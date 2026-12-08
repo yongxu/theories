@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 46,
+  "zero_fan_in_total": 45,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -2353,7 +2353,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -2752,7 +2752,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 14,
+      "file_count": 17,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2967,7 +2967,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 7,
+      "fan_in": 8,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4183,7 +4183,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 9,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4197,6 +4197,7 @@
         "P4"
       ],
       "periphery_deps": [
+        "AlignmentFrontiers",
         "AlignmentReals",
         "CoAlignmentGrandUnification",
         "ConstructiveSynthesis",
@@ -4205,6 +4206,7 @@
         "OperationalSpace",
         "OverlapGapGluing",
         "PnPFrontierBridge",
+        "ProbabilityClosure",
         "ProbabilityCore"
       ]
     },

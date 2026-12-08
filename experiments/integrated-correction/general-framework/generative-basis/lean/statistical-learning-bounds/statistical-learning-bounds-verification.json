@@ -1,14 +1,14 @@
 {
   "status": "passed",
-  "utc": "20261208T120928.127365Z",
+  "utc": "20261208T175910.978596Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "StatisticalLearningBounds",
   "python_optimize": true,
   "tampers_checked": true,
-  "tamper_count": 24,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120928.127365Z",
+  "tamper_count": 27,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175910.978596Z",
   "bridge_module": "StatisticalLearningBounds",
   "compile_order": [
     "Becoming.Prelude",
@@ -232,6 +232,9 @@
     "StatisticalLearningBounds.HomogeneousKKTImplicitBias",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall",
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls",
     "StatisticalLearningBounds"
   ],
   "source_paths": {
@@ -248,6 +251,9 @@
     "StatisticalLearningBounds.HomogeneousKKTImplicitBias": "statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank": "statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall": "statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean",
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization": "statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS": "statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls": "statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean",
     "StatisticalLearningBounds": "statistical-learning-bounds/StatisticalLearningBounds.lean"
   },
   "source_sha256": {
@@ -264,7 +270,10 @@
     "StatisticalLearningBounds.HomogeneousKKTImplicitBias": "7bae636b38705d871f5f2e9caa86eac11ff36dbc71a26768bf04d7b38291efb6",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank": "ae033546ee71e9e6a75a60578f3afb4fc43a017ca35bd964c12bcc3d0cf4b01d",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall": "890e8ef04c1939b6bc5de0d78bb1ef2a201e21199c66f65d96e947a2040f1b0a",
-    "StatisticalLearningBounds": "25dc4631447665f13328697204e34d3b7f39d7cb3a6b1036d0d611be6aeb78c5"
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization": "d052e5fa20cb9138602a052b9c680db9342b6d9060193d6db407fbdf3e5d9d94",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS": "723ab5bf3dc4f19351102978b76aaded34a90828449a8c4aca6d02751d85e167",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls": "09ad7b0b388f8982e73b11ce57fd91458b93181e26ba84cf87b3da5c80884f06",
+    "StatisticalLearningBounds": "21a979d238e287c6210e8d7d3c5e83940ae064ebb439113a6239c455d699b63c"
   },
   "transitive_import_artifact_paths": {
     "Becoming.Prelude": "becoming/Becoming/Prelude.lean",
@@ -687,255 +696,255 @@
     "Representation": "5169f8d2749de3189b9ff3b3e37515935ce169ec26f754a1f7c9c50d0c41704d"
   },
   "checker_sha256": {
-    "check_statistical_learning_bounds.py": "a5662e5e3de2368649ed92ac97926fc51fa31b9489f74c1aeb026f8871c825d1",
+    "check_statistical_learning_bounds.py": "caa074af3c52616958e1c8d5fb13e8c6461616caca5cc62989b74f734db87d7d",
     "module_checker.py": "805ba5443b9bf0dac5c63cab60671d04a5f4a2defeab3c28c86328d6c1c780ea",
     "check_becoming.py": "fbe680db6376a3eea8166a2167b5f31eb776b38f8c7be32df6eadafcf2d4cff2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "6e4b1207c550c82a3155866539c10c4e0ff56a17",
+    "main": "7e095d78b9f21a411d18f76aae0ab025085c5d20",
     "copied": [
-      "StatisticalLearningBounds.DeepMatrixBalanceAndRank.lean",
-      "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lean",
-      "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.lean",
+      "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.lean",
+      "StatisticalLearningBounds.EdgeOfStabilityWalls.lean",
+      "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.lean",
       "StatisticalLearningBounds.lean",
       "check_statistical_learning_bounds.py"
     ]
   },
-  "scope": "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2, L2-statistical-learning over Mathlib): VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer variational l2-to-l1 identity & strict separation, Wall D off-span init via probabilistic-learning-backed generalization bounds, algorithmic uniform stability (Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and 2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank (deep linear layer balance conservation and depth-2 logistic mode exponential separation); ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and Becoming.Kernel.Modal.FiberSplit OOD blindness wall); and import-only root StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across arbitrary architectures, and normative claims.",
+  "scope": "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2, L2-statistical-learning over Mathlib): VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer variational l2-to-l1 identity & strict separation, Wall D off-span init via probabilistic-learning-backed generalization bounds, algorithmic uniform stability (Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and 2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank (deep linear layer balance conservation and depth-2 logistic mode exponential separation); ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and Becoming.Kernel.Modal.FiberSplit OOD blindness wall); EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous factorization breaking homogeneity/balance with exact flatness region, plus softening potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative independence Wall 4, and eos_SLB4Synthesis); and import-only root StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across arbitrary architectures and non-smooth multi-eigenvalue EoS, and normative claims.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
       "version.log",
-      "StatisticalLearningBounds.HomogeneousKKTImplicitBias.log",
+      "StatisticalLearningBounds.EdgeOfStabilityWalls.log",
       "StatisticalLearningBounds.log",
-      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasAxiomAudit.log",
-      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasSignatures.log",
-      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasEnvAudit.log",
+      "StatisticalLearningBounds_EdgeOfStabilityWallsAxiomAudit.log",
+      "StatisticalLearningBounds_EdgeOfStabilityWallsSignatures.log",
+      "StatisticalLearningBounds_EdgeOfStabilityWallsEnvAudit.log",
       "StatisticalLearningBoundsEnvAudit.log"
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.World.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Weighted.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Typicality.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ConditionalWeights.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "InquirySufficiency.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Inquiry.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Narrowing.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LevelsRelated.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Interdependence.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Feedback.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Testing.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Response.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Counterfactual.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.TimedResponse.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Propagation.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Loops.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Routes.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "Becoming.Laws.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Labelled.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Joint.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Situations.log": {
         "utc": "20261208T114139.600421Z",
@@ -950,104 +959,104 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "Becoming.LegacyPrelude.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SurvivingDraws.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "Becoming.Experiment.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Mechanism.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Unfolding.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Kernel.PredicateIteration.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Attraction.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Capture.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Branching.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Diagonal.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Selection.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.FinitePrefixFirewall.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Learning.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Description.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Decidedness.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Refinement.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Identification.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Histories.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Likeness.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Distinguishing.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Lasting.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Parting.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.TypicalRuns.log": {
         "utc": "20261208T114139.600421Z",
@@ -1070,452 +1079,452 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "ProbabilityCore.FiniteProbKrylov.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ProbabilityCore.DonskerVaradhan.log": {
-        "utc": "20261208T113423.234485Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "StatisticalLearningBounds.PACBayes.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "Becoming.Metaethics.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.EvaluativeIndependence.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Significance.log": {
-        "utc": "20261208T113423.234485Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "OperationalSpace.RealScale.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "OperationalSpace.Base.log": {
-        "utc": "20261208T113423.234485Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "OperationalSpace.Classicality.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "OperationalSpace.SimplexBase.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ProbabilityCore.ClassicalRecovery.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.FreeEnergyCounting.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "FreeEnergyReals.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.PaceCore.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Pace.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Premises.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.GrammarMapWitnesses.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Sampling.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Joining.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Segmentation.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Granularity.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Keeping.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.JointKeeping.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Seeking.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SeekingRuns.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Enough.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Settling.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LastChange.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.BandRest.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.RegimeMargin.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.WayStepCore.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.MultiScaleViability.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.PacedStock.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Blanket.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ShownOrder.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ReadingLoop.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Ideals.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.RuleCapture.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LumpingCore.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ClosedCapture.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SelectionTerm.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Integers.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Reproduction.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SelectionLevels.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.RuleShaping.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.PoolFromCourse.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SelectionGap.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SelectionPoolCore.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SelectionPool.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Openness.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Resolution.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Entropy.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SelectionReach.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.DrawnBeyond.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Lexical.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Frontier.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Optimum.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.CoupledDrawers.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Horizon.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Onward.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LawAlongRun.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Extension.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Bundles.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Identity.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Persistence.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ContinuedClasses.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.EventualWidening.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ReachableRanges.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Undecided.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Junctures.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Learnable.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.HistoryLanguages.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.HistoryIdeals.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Verification.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LimitVerification.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LearnableRuns.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.LearningRuns.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Commuting.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.JointPlans.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Exclusion.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Regulation.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.SetPointOptimum.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Composition.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.OpenComposition.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.AdaptiveLoops.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "AlignmentReals.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.RelSpan.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.OplaxHistory.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Readout.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ProjectedLaws.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.CausalAbstraction.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.PolyCompositionCore.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ContingentPlans.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Actuation.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.TreeSearch.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.FaultEnvelopes.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Transactions.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Reconfiguration.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.PolyComposition.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.OplaxHistoryBridges.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ObservationalChannels.ObservationalFidelity.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.VilleSupermartingale.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.WaldChernoffDetectionTheory.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "RealDynamics.OperationalDichotomy.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.WaldChernoffDetection.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.IntegerOrder.log": {
-        "utc": "20261208T113138.978588Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Acceptance.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.CommonResponseWitnesses.log": {
-        "utc": "20261208T113612.124205Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.ControlKernel.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.GuardHorizon.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.PassThroughWaldBridge.log": {
         "utc": "20261208T114139.600421Z",
@@ -1526,20 +1535,20 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "RealDynamics.FrobeniusResidual.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.NonStationarySGDTrackingTheory.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ConstructiveSynthesis.NonStationarySGDTracking.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "ProbabilisticLearning.UpdatesKeepFree.log": {
         "utc": "20261208T114139.600421Z",
@@ -1570,16 +1579,16 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
       "Becoming.Remainder.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Closing.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Becoming.Frequency.log": {
-        "utc": "20261208T114139.600421Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
+        "utc": "20261208T175028.676431Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175028.676431Z"
       },
       "Representation.log": {
         "utc": "20261208T114139.600421Z",
@@ -1589,6 +1598,10 @@
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
       },
+      "StatisticalLearningBounds.HomogeneousKKTImplicitBias.log": {
+        "utc": "20261208T120928.127365Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120928.127365Z"
+      },
       "StatisticalLearningBounds.DeepMatrixBalanceAndRank.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
@@ -1596,6 +1609,14 @@
       "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.log": {
         "utc": "20261208T120037.298796Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120037.298796Z"
+      },
+      "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
+      },
+      "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.log": {
+        "utc": "20261208T175405.128451Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175405.128451Z"
       },
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": {
         "utc": "20261208T114139.600421Z",
@@ -1677,6 +1698,14 @@
         "utc": "20261208T115302.048252Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T115302.048252Z"
       },
+      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasAxiomAudit.log": {
+        "utc": "20261208T120928.127365Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120928.127365Z"
+      },
+      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasSignatures.log": {
+        "utc": "20261208T120928.127365Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120928.127365Z"
+      },
       "StatisticalLearningBounds_DeepMatrixBalanceAndRankAxiomAudit.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
@@ -1692,6 +1721,22 @@
       "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallSignatures.log": {
         "utc": "20261208T120037.298796Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120037.298796Z"
+      },
+      "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationAxiomAudit.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
+      },
+      "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationSignatures.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
+      },
+      "StatisticalLearningBounds_NonHomogeneousDiscreteEoSAxiomAudit.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
+      },
+      "StatisticalLearningBounds_NonHomogeneousDiscreteEoSSignatures.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
       },
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": {
         "utc": "20261208T114139.600421Z",
@@ -1733,6 +1778,10 @@
         "utc": "20261208T120037.298796Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120037.298796Z"
       },
+      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasEnvAudit.log": {
+        "utc": "20261208T120928.127365Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120928.127365Z"
+      },
       "StatisticalLearningBounds_DeepMatrixBalanceAndRankEnvAudit.log": {
         "utc": "20261208T115302.048252Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T115302.048252Z"
@@ -1740,6 +1789,14 @@
       "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallEnvAudit.log": {
         "utc": "20261208T120037.298796Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T120037.298796Z"
+      },
+      "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationEnvAudit.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
+      },
+      "StatisticalLearningBounds_NonHomogeneousDiscreteEoSEnvAudit.log": {
+        "utc": "20261208T175653.775468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T175653.775468Z"
       }
     },
     "keys": {
@@ -1964,7 +2021,10 @@
       "StatisticalLearningBounds.HomogeneousKKTImplicitBias.log": "c0d1e6a06ec9dc3b44df352dbd657ed02dccf9c104ee3dbdaef1f284c6d86863",
       "StatisticalLearningBounds.DeepMatrixBalanceAndRank.log": "92061ef832557c26338d07f89a4202d339a352ac99d80a5ec450ae174f3e4db1",
       "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.log": "62339e8955795c28bdeb6bc02e808a1c0a54f7716e4d1e0037f7710762e911fe",
-      "StatisticalLearningBounds.log": "54d63ab9a1b2adc9822adcde0955bc446fc1eba55d2a6e2dca77258fb4b54e7e",
+      "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.log": "d56d6f0c7e7a4245bd1596c5871ba28ae67bb84a0b2d71975fbc5a7011828f49",
+      "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.log": "2ea95bcba3c3338d0decea089a4759f58f6fe4e90cdf7d2801fbaa0fa7e37cd7",
+      "StatisticalLearningBounds.EdgeOfStabilityWalls.log": "8f33975572a4bc9b92d350b7a32dcd2c1816f73d2adf34af95136d397845869c",
+      "StatisticalLearningBounds.log": "f3aa88c32acb8a4f1a996d01085acab0e03f371db96fb78277de5ba53ec2a2ff",
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": "ba00312ca7fa6864a679432d64979fc0e2d0d80d91f2a364214a821fd5f14836",
       "StatisticalLearningBounds_VCRademacherSignatures.log": "ec2bea576155f9ffa2c6aa23d60dab134b631425d57955867de5749653101d09",
       "StatisticalLearningBounds_PACBayesAxiomAudit.log": "9b08ce6ff59ae058ab0d5d1ab817ac2a2c357c927417f3908c924a8a6ec76f08",
@@ -1991,6 +2051,12 @@
       "StatisticalLearningBounds_DeepMatrixBalanceAndRankSignatures.log": "228d78e74a23be77594fd9fb4ed34fbd0cd5b5c87a308f78a2b56eb63ccb2a7b",
       "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallAxiomAudit.log": "ea61cd6d3040f572abcd11d5005b296696417fe89e00104f8b528a1c68cbb964",
       "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallSignatures.log": "15db5fb46a794b553379a62958d8d6d829e1c937b23b0ee4a473be889a694982",
+      "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationAxiomAudit.log": "0d30c303392a28cc3f216e30b15a5e9256459c149e2ac8fdf805b8345560bd5e",
+      "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationSignatures.log": "e5edcddd394ebd9033e50a58a41977d840fcc2b90bedd3bce34568cbdb4583f4",
+      "StatisticalLearningBounds_NonHomogeneousDiscreteEoSAxiomAudit.log": "ed9d9b9f6a51e7af8a2ae9fd38c2cd781c2f9475fbb77fd9db5625df62702e75",
+      "StatisticalLearningBounds_NonHomogeneousDiscreteEoSSignatures.log": "60782b0cc9f87761fc4196d221019315a33c1c1e1aed1de5f38b4d3982eab107",
+      "StatisticalLearningBounds_EdgeOfStabilityWallsAxiomAudit.log": "e67184537c5feb986d0ae40524a8116ecce3d124fdc3823dbf571a4099d4b858",
+      "StatisticalLearningBounds_EdgeOfStabilityWallsSignatures.log": "d07f47e792170c984de3440f72830b598049602c21aadb90a34bdfb860849bef",
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": "769c24387b08a845a794ba2e9041f269479549a307dff0f5c0c2b62ce3130781",
       "StatisticalLearningBounds_PACBayesEnvAudit.log": "869604fa4e779ef377c102c2b34ff40c884de1497600c57aea5259dd0bfecb42",
       "StatisticalLearningBounds_BanditBlindnessEnvAudit.log": "681cd436eece9e9b18677e619845b05e8f5c2c1c0b2ecbbe5ae0156b5f422c2b",
@@ -2004,18 +2070,21 @@
       "StatisticalLearningBounds_HomogeneousKKTImplicitBiasEnvAudit.log": "3aae8c6ad5135fcb88de2832b09428638e93e35ea22b05cf307aa6fc94594a75",
       "StatisticalLearningBounds_DeepMatrixBalanceAndRankEnvAudit.log": "fb97ba73e538fa84a9004d8a902864cdb6fde6944b9277b069bba927528bb46e",
       "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallEnvAudit.log": "25d77388bda1768dbaf3c060dd10aad3829a56ec0bb70e1e3ff7fd5d5207712b",
-      "StatisticalLearningBoundsEnvAudit.log": "2f7bd0e78de9962db0aa13fd2bcc82e3c06c97064b799b9f5b90fc5cdbc8aa02"
+      "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationEnvAudit.log": "e16095262b8c99bd3b66d5a90ab516e1b0c721e5f49818c602452cf77e65b062",
+      "StatisticalLearningBounds_NonHomogeneousDiscreteEoSEnvAudit.log": "26526803f5fc8f8f137725fcd09dab922c92609ab569ec4f2f64defe4d88d199",
+      "StatisticalLearningBounds_EdgeOfStabilityWallsEnvAudit.log": "052d842d48657b29ffac9f8e8454858dcd55f5fa3208fa55e71e6e7514f57f5a",
+      "StatisticalLearningBoundsEnvAudit.log": "59f35978d250ab7e5fdc7adb05bb5e01461c676b5d0d46fdb2527e51a349b9af"
     },
     "seconds": {
-      "version.log": 0.25,
-      "StatisticalLearningBounds.HomogeneousKKTImplicitBias.log": 31.023,
-      "StatisticalLearningBounds.log": 5.146,
-      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasAxiomAudit.log": 4.163,
-      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasSignatures.log": 4.25,
-      "StatisticalLearningBounds_HomogeneousKKTImplicitBiasEnvAudit.log": 4.687,
-      "StatisticalLearningBoundsEnvAudit.log": 3.36
+      "version.log": 0.205,
+      "StatisticalLearningBounds.EdgeOfStabilityWalls.log": 28.483,
+      "StatisticalLearningBounds.log": 13.025,
+      "StatisticalLearningBounds_EdgeOfStabilityWallsAxiomAudit.log": 13.052,
+      "StatisticalLearningBounds_EdgeOfStabilityWallsSignatures.log": 13.062,
+      "StatisticalLearningBounds_EdgeOfStabilityWallsEnvAudit.log": 13.553,
+      "StatisticalLearningBoundsEnvAudit.log": 3.338
     },
-    "wall_seconds": 40.13
+    "wall_seconds": 45.312
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -5730,14 +5799,42 @@
       "Mathlib.Analysis.Calculus.FDeriv.Comp",
       "Mathlib.Tactic"
     ],
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization": [
+      "Mathlib.Analysis.Matrix.Spectrum",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Comp",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Tactic"
+    ],
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Comp",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.Tactic"
+    ],
+    "StatisticalLearningBounds.EdgeOfStabilityWalls": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Comp",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Data.Real.Sqrt",
+      "Mathlib.Tactic"
+    ],
     "StatisticalLearningBounds": []
   },
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "tamper_suite": {
-    "tamper_count": 24,
-    "passed": 24,
+    "tamper_count": 27,
+    "passed": 27,
     "cases": [
       {
         "name": "olean_freshness",
@@ -5879,6 +5976,24 @@
       },
       {
         "name": "neg_flatness_sharp_mode_stable",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_eos_self_stabilization_drop_x0_nonzero",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_eos_soft_period2_above_upper_threshold",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_eos_walls_relu_differentiable_at_zero",
         "kind": "lean_negative",
         "passed": true,
         "returncode": 1
@@ -9010,6 +9125,818 @@
       "kernel_checked": true
     },
     {
+      "module": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization",
+      "layer": "bridges-domain",
+      "theorems": 10,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_ge_rayleigh"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_eq_top_eigval"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpnessGrad"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_sharpness_deriv"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_top_eigval_deriv_eq_cubic"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_deriv_eq_cubic"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_localSharpness"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubicStep"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubicTraj"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_self_stabilization_step"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_centralFlowDrift"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_orthProjPerp"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_equilibrium_variance"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_effective_drift"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_strict_loss_descent"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_ge_rayleigh": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_eq_top_eigval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpnessGrad": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_sharpness_deriv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_top_eigval_deriv_eq_cubic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_deriv_eq_cubic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_localSharpness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubicStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubicTraj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_self_stabilization_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_centralFlowDrift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_orthProjPerp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_equilibrium_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_effective_drift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_strict_loss_descent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 25,
+      "kernel_checked": true
+    },
+    {
+      "module": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS",
+      "layer": "bridges-domain",
+      "theorems": 21,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedLoss"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedPred"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_not_homogeneous"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_scalar_not_homogeneous"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedGradFlowAt"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_layer_balance_laws"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_uv_balance_conserved"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedBalanceBreakAt"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedBalanceBreakWitness"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_breaks_layer_balance"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedGradVec"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedHessian"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedSharpness"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedNormal"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedTan1"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedTan2"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedGradVec_sqNorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedHessian_matVec"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedManifoldHessian"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_manifold_sharpness_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_empty_of_two_le"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softLoss"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softGrad"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softHess"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softStep"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_not_homogeneous"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_grad_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_hess_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softStep_hasDerivAt"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_progressive_sharpening"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_exact_period2_orbit"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_unique"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_exists_iff_above_threshold"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_lt_one_iff"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_SoftPeriod2At"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_SoftPeriod2Stable"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_stable_iff"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedPred": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_not_homogeneous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_scalar_not_homogeneous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedGradFlowAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_layer_balance_laws": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_uv_balance_conserved": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedBalanceBreakAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedBalanceBreakWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_breaks_layer_balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedGradVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedHessian": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedSharpness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedNormal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedTan1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedTan2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedGradVec_sqNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedHessian_matVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedManifoldHessian": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_manifold_sharpness_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_empty_of_two_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softGrad": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softHess": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_not_homogeneous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_grad_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_hess_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softStep_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_progressive_sharpening": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_exact_period2_orbit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_exists_iff_above_threshold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_lt_one_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_SoftPeriod2At": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_SoftPeriod2Stable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_stable_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 94,
+      "kernel_checked": true
+    },
+    {
+      "module": "StatisticalLearningBounds.EdgeOfStabilityWalls",
+      "layer": "bridges-domain",
+      "theorems": 17,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardLoss"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGrad"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardLoss_hasDerivAt"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGdStep"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGdIter"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_step_sub_center"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_step_expansion"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_iter_growth"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_cubic_blowup_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_loss_unbounded"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_relu"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_biasedReluLoss"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_relu_not_differentiableAt_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_biasedReluLoss_not_differentiableAt_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_nonsmooth_relu_kink_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_softGdIter"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_soft_period2_orbit_parity"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_period2_limit_cycle_traps_positive_loss_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_trainObs"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_oodDeployOK"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_witness_both_eos_flat"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_blind_to_uncoupled_ood_fiber_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefixObs"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_trajBounded"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefixTwin"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefix_twin_cannot_certify_asymptotic_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_dynStabilityLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_non_entails"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_witness_non_entails"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_SLB4Synthesis"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_slb4_synthesis"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGrad": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardLoss_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGdStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGdIter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_step_sub_center": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_step_expansion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_iter_growth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_cubic_blowup_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_loss_unbounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_relu": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_biasedReluLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_relu_not_differentiableAt_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_biasedReluLoss_not_differentiableAt_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_nonsmooth_relu_kink_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_softGdIter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_soft_period2_orbit_parity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_period2_limit_cycle_traps_positive_loss_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_trainObs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_oodDeployOK": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_witness_both_eos_flat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_blind_to_uncoupled_ood_fiber_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefixObs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_trajBounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefixTwin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefix_twin_cannot_certify_asymptotic_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_dynStabilityLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_non_entails": [],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_witness_non_entails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_SLB4Synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_slb4_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 70,
+      "kernel_checked": true
+    },
+    {
       "module": "StatisticalLearningBounds",
       "layer": "bridges-domain",
       "theorems": 0,
@@ -9230,24 +10157,27 @@
     "Representation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.AlmostSureConsistency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.BanditBlindness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.DeepMatrixBalanceAndRank.lean": "ae033546ee71e9e6a75a60578f3afb4fc43a017ca35bd964c12bcc3d0cf4b01d",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.lean": "d052e5fa20cb9138602a052b9c680db9342b6d9060193d6db407fbdf3e5d9d94",
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls.lean": "09ad7b0b388f8982e73b11ce57fd91458b93181e26ba84cf87b3da5c80884f06",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.FlatnessStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lean": "7bae636b38705d871f5f2e9caa86eac11ff36dbc71a26768bf04d7b38291efb6",
     "StatisticalLearningBounds.HomogeneousKKTImplicitBias.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.ImplicitBias.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.LazyRichPhaseTransition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.lean": "890e8ef04c1939b6bc5de0d78bb1ef2a201e21199c66f65d96e947a2040f1b0a",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.log": "e345f8a3612ed06a1c3c49ade2cfb8ecbe9f17dc58767324d4c98e499bf6d164",
     "StatisticalLearningBounds.MaxMarginOptimizerGeometry.log": "7512b1cd139ccdd3516975d5e0d371239c94baa5a8f12681c45c86e1fba030f9",
     "StatisticalLearningBounds.NoStaticRegularizerWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.lean": "723ab5bf3dc4f19351102978b76aaded34a90828449a8c4aca6d02751d85e167",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.PACBayes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.UniformStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.VCRademacher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.lean": "25dc4631447665f13328697204e34d3b7f39d7cb3a6b1036d0d611be6aeb78c5",
+    "StatisticalLearningBounds.lean": "21a979d238e287c6210e8d7d3c5e83940ae064ebb439113a6239c455d699b63c",
     "StatisticalLearningBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBoundsEnvAudit.lean": "0c12320daf0f7f72fbcc4ec16b9f990e508d1b882844fb0373e2210b1743115b",
-    "StatisticalLearningBoundsEnvAudit.log": "ebb50c52963ed5ffc883e3d4aa85235e85c509e71238d35b4dcb7e59e7bf30bb",
+    "StatisticalLearningBoundsEnvAudit.log": "45de2a2fd5257f9606de969218a9817894740e012463df0dece850d178fb0d26",
     "StatisticalLearningBounds_AlmostSureConsistencyAxiomAudit.lean": "0aae2595bdbecce797da93be853b851b2f2e511434d0ddb851090880ea1105d9",
     "StatisticalLearningBounds_AlmostSureConsistencyAxiomAudit.log": "fbbc137df19dfe4c1ae3dcbcec8b73ca186a50db4ed8812de11a72ca8e8d7247",
     "StatisticalLearningBounds_AlmostSureConsistencyEnvAudit.lean": "a7dff23c4306db6846d02c18054600464c69c4199f52f77a06c404413d2e448b",
@@ -9266,6 +10196,18 @@
     "StatisticalLearningBounds_DeepMatrixBalanceAndRankEnvAudit.log": "4d8bdb28960422743e69f8820abedb25cbae0bff6dfb19ffee55e55d48ee3809",
     "StatisticalLearningBounds_DeepMatrixBalanceAndRankSignatures.lean": "f92762a0c97d376325dbfc189eb4498ef82016c02797a4d0255ccd172f2ae29e",
     "StatisticalLearningBounds_DeepMatrixBalanceAndRankSignatures.log": "7d7ad9668727db0cbee13f99054caa50f398e86e8111dacaf6a7d2f3d1eabf16",
+    "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationAxiomAudit.lean": "0efdf76e2cf09e8a07221fdb8fc9bb19b14f3d71d40e4c2b0fa17a4090e04b7e",
+    "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationAxiomAudit.log": "e096ccf55dab1b9b88112b30c2f1dfacbfef89e367be74f7ac422108f7734589",
+    "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationEnvAudit.lean": "501c2ecbd468d875f4a70a4964f8ccc1dad2d11b3da65fa1f9dde43bd7f67aeb",
+    "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationEnvAudit.log": "d47b2ca5df1494554a66ca878ac7d32fc3422c6f2005da1351dd929933cf9839",
+    "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationSignatures.lean": "e24774fb280271faed5715d0b286ffa02ba00473d4c7989b1f3302f104002b1d",
+    "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationSignatures.log": "33ef49a250d3e827d3fb3650c453c10ae8afd285111e6ecbb3b4fba0cfa18ace",
+    "StatisticalLearningBounds_EdgeOfStabilityWallsAxiomAudit.lean": "ad419cea47a0590be03b5c8bf0eb7e0193db52b963d946b32fd2af76aaad0cd7",
+    "StatisticalLearningBounds_EdgeOfStabilityWallsAxiomAudit.log": "59fcec06039e4e0d23765fc8cd92e808a00bb410a3410752ab4dcb6f3a97cd45",
+    "StatisticalLearningBounds_EdgeOfStabilityWallsEnvAudit.lean": "556db5cbb1197b6b25995b615c9d1a6a8cb7a525f1c5aabd0a78f234c1e552ea",
+    "StatisticalLearningBounds_EdgeOfStabilityWallsEnvAudit.log": "fae0f5d0ec8d16cf6c476aa0ef834d39e476270de48d4d6a7bc9c546b749af0f",
+    "StatisticalLearningBounds_EdgeOfStabilityWallsSignatures.lean": "e6cd6d5ad150265f49287e7bd7fc741c0d886877b0532560adb384af8aa4cbec",
+    "StatisticalLearningBounds_EdgeOfStabilityWallsSignatures.log": "a38012f19992c0d5ca5427e5c52615c3634a35c3dd3b0e873bffdf3267b3721f",
     "StatisticalLearningBounds_FlatnessStabilityAxiomAudit.lean": "162fecd9fe99e02f804a26b465974184ce0f46761a37e4f5c93f57b5039335db",
     "StatisticalLearningBounds_FlatnessStabilityAxiomAudit.log": "2a388a1233f8aa90e5614735655240bfeeb5e7c53cd5ce7cba851a0e1e15406a",
     "StatisticalLearningBounds_FlatnessStabilityEnvAudit.lean": "610b87ed87fe10a4e529f3a8fdca888396c872e33a158535e0692ff01a5d212e",
@@ -9308,6 +10250,12 @@
     "StatisticalLearningBounds_NoStaticRegularizerWallEnvAudit.log": "cd98535bd2f14a4136b8483226413c5851cdd276672c06601ca0149fa1b02fe6",
     "StatisticalLearningBounds_NoStaticRegularizerWallSignatures.lean": "5663686f26e189f2503f63d5704d566ec3f48a696f31def9d37fc6e59dcad098",
     "StatisticalLearningBounds_NoStaticRegularizerWallSignatures.log": "d1da94329d682168678029a1adb0079d70706e6605f663c23613f58f643bc5cf",
+    "StatisticalLearningBounds_NonHomogeneousDiscreteEoSAxiomAudit.lean": "abd24b3961a0d3f5615467d76f9cdcc70c45f2d65a8e9161de5e41574abb5ed2",
+    "StatisticalLearningBounds_NonHomogeneousDiscreteEoSAxiomAudit.log": "735b0d3f346aeb81e05863d4b43418c46838b6716b36e179b9392a558d453ff1",
+    "StatisticalLearningBounds_NonHomogeneousDiscreteEoSEnvAudit.lean": "305e113ea44bb453cac29d5a9215aa908738a98344a5fcd8049a1ad4b76cc8c4",
+    "StatisticalLearningBounds_NonHomogeneousDiscreteEoSEnvAudit.log": "8e4dbaee45fcde95917448fb7be835ccc4675b4dc23423aee1338261ad25a189",
+    "StatisticalLearningBounds_NonHomogeneousDiscreteEoSSignatures.lean": "064632cc64f2f9f51e76de57eee9315b6031c994096d30476a2bc338521eea8a",
+    "StatisticalLearningBounds_NonHomogeneousDiscreteEoSSignatures.log": "aa33ab7f6c5ecd7e854518ad97d06e882dfda31518b4dc807bda711fdc18ef6a",
     "StatisticalLearningBounds_PACBayesAxiomAudit.lean": "645e4d78ec17b3295eca04767d0afba7ae76eeefc8aeeeee93169ebc09a5731f",
     "StatisticalLearningBounds_PACBayesAxiomAudit.log": "5f3afc7f606d838558b1ba82e309c3a594844295a3513764e334736e3d04e6be",
     "StatisticalLearningBounds_PACBayesEnvAudit.lean": "d1e8426c3e4a36197e4d0d2227e96d20333df13b3a87d65b71c50096ae0a9066",
@@ -9326,7 +10274,7 @@
     "StatisticalLearningBounds_VCRademacherEnvAudit.log": "98385134d1f2c96586571b157666b7eb7aaab18971c7287bf8a5cbe224357b1a",
     "StatisticalLearningBounds_VCRademacherSignatures.lean": "0d4ebc25494622e3e43dceac88e4182cbc963419ff3270953568720f857bdcf2",
     "StatisticalLearningBounds_VCRademacherSignatures.log": "6152d3b8f13e750999dd3a0d89e588f3bb1c99f1180ad613f01ec6735312d527",
-    "check_statistical_learning_bounds.py": "a5662e5e3de2368649ed92ac97926fc51fa31b9489f74c1aeb026f8871c825d1",
+    "check_statistical_learning_bounds.py": "caa074af3c52616958e1c8d5fb13e8c6461616caca5cc62989b74f734db87d7d",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

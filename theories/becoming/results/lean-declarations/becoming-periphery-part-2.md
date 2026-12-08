@@ -11,6 +11,108 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 10
 
+<a id="module-dcefa9bf4c71"></a>
+
+<details>
+<summary>NonPerturbative2DJTAndPageCurve.lean — 83 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean`
+
+Imports: `Becoming.Kernel.Modal`, `OperationalSpace.Base`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CFP9AnalyticFrontiers.jtTotalBHBound_eq_generalizedEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L117) | 117 |
+| [CFP9AnalyticFrontiers.jtTotalBHBound_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L122) | 122 |
+| [CFP9AnalyticFrontiers.islandSaddleEntropy_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L143) | 143 |
+| [CFP9AnalyticFrontiers.hawkingSaddleEntropy_strictMono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L165) | 165 |
+| [CFP9AnalyticFrontiers.hawkingSaddleEntropy_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L170) | 170 |
+| [CFP9AnalyticFrontiers.evapDilaton_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L175) | 175 |
+| [CFP9AnalyticFrontiers.evapDilaton_le_phi_h](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L179) | 179 |
+| [CFP9AnalyticFrontiers.evapDilaton_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L184) | 184 |
+| [CFP9AnalyticFrontiers.islandSaddleEntropy_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L189) | 189 |
+| [CFP9AnalyticFrontiers.islandSaddleEntropy_le_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L194) | 194 |
+| [CFP9AnalyticFrontiers.islandSaddleEntropy_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L203) | 203 |
+| [CFP9AnalyticFrontiers.islandSaddleEntropy_ge_extremal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L211) | 211 |
+| [CFP9AnalyticFrontiers.islandSaddleEntropy_reaches_extremal_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L220) | 220 |
+| [CFP9AnalyticFrontiers.pageTime_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L232) | 232 |
+| [CFP9AnalyticFrontiers.hawking_eq_island_at_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L249) | 249 |
+| [CFP9AnalyticFrontiers.hawking_lt_island_of_lt_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L321) | 321 |
+| [CFP9AnalyticFrontiers.island_le_hawking_of_ge_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L329) | 329 |
+| [CFP9AnalyticFrontiers.island_lt_hawking_of_gt_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L337) | 337 |
+| [CFP9AnalyticFrontiers.jtPageEntropy_eq_hawking_of_le_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L345) | 345 |
+| [CFP9AnalyticFrontiers.jtPageEntropy_eq_island_of_ge_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L352) | 352 |
+| [CFP9AnalyticFrontiers.jtPageEntropy_unitarity_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L357) | 357 |
+| [CFP9AnalyticFrontiers.jtPageEntropy_increasing_pre_page](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L361) | 361 |
+| [CFP9AnalyticFrontiers.jtPageEntropy_nonincreasing_post_page](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L368) | 368 |
+| [CFP9AnalyticFrontiers.eternal_jt_pageTime_eq_unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L375) | 375 |
+| [CFP9AnalyticFrontiers.unitarityViolationTime_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L383) | 383 |
+| [CFP9AnalyticFrontiers.hawkingSaddleEntropy_at_unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L387) | 387 |
+| [CFP9AnalyticFrontiers.pageTime_le_unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L393) | 393 |
+| [CFP9AnalyticFrontiers.replicaWormholeTerm_eq_exp_neg_S0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L416) | 416 |
+| [CFP9AnalyticFrontiers.jtTwoSaddlePurity_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L435) | 435 |
+| [CFP9AnalyticFrontiers.jtTwoSaddlePurity_ge_max_saddle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L439) | 439 |
+| [CFP9AnalyticFrontiers.jtTwoSaddlePurity_le_two_mul_max_saddle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L448) | 448 |
+| [CFP9AnalyticFrontiers.jtEffectiveEntropy_le_jtPageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L459) | 459 |
+| [CFP9AnalyticFrontiers.jtPageEntropy_sub_log_two_le_jtEffectiveEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L467) | 467 |
+| [CFP9AnalyticFrontiers.jtEffectiveEntropy_unitarity_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L476) | 476 |
+| [CFP9AnalyticFrontiers.replicaWormhole_dominates_post_page](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L480) | 480 |
+| [CFP9AnalyticFrontiers.jtPageCurveLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L497) | 497 |
+| [CFP9AnalyticFrontiers.jtRenormIsland_eq_island_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L523) | 523 |
+| [CFP9AnalyticFrontiers.jtRenormPageEntropy_eq_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L528) | 528 |
+| [CFP9AnalyticFrontiers.jtRenorm_crossover_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L537) | 537 |
+| [CFP9AnalyticFrontiers.jtRenorm_deltaS_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L544) | 544 |
+| [CFP9AnalyticFrontiers.jt_hawking_crossed_product_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L570) | 570 |
+| [CFP9AnalyticFrontiers.jt_clpw_trace_and_page_diff_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L597) | 597 |
+| [CFP9AnalyticFrontiers.jt_pre_page_matches_horizon_gsl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L621) | 621 |
+| [CFP9AnalyticFrontiers.jt_horizon_laws_hold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L647) | 647 |
+| [CFP9AnalyticFrontiers.jtRenormTransitionLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L677) | 677 |
+| [CFP9AnalyticFrontiers.jtRenormTransitionLaw_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L687) | 687 |
+| [CFP9AnalyticFrontiers.perturbative_truncation_violates_unitarity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L719) | 719 |
+| [CFP9AnalyticFrontiers.perturbative_omits_wormhole_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L756) | 756 |
+| [CFP9AnalyticFrontiers.canonicalJTParams_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L789) | 789 |
+| [CFP9AnalyticFrontiers.canonicalJTParams_post_page_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L813) | 813 |
+| [CFP9AnalyticFrontiers.jt_cShift_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L825) | 825 |
+| [CFP9AnalyticFrontiers.jt_descriptive_paramIndep_4d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L852) | 852 |
+| [CFP9AnalyticFrontiers.jt_2d_cannot_entail_4d_curved_qg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L860) | 860 |
+| [CFP9AnalyticFrontiers.jt_2d_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L884) | 884 |
+
+Definitions and types:
+
+- `structure` [CFP9AnalyticFrontiers.JTGravityParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L95) (L95)
+- `def` [CFP9AnalyticFrontiers.jtTotalBHBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L114) (L114)
+- `def` [CFP9AnalyticFrontiers.hawkingSaddleEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L130) (L130)
+- `def` [CFP9AnalyticFrontiers.evapDilaton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L135) (L135)
+- `def` [CFP9AnalyticFrontiers.islandSaddleEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L140) (L140)
+- `def` [CFP9AnalyticFrontiers.jtPageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L149) (L149)
+- `def` [CFP9AnalyticFrontiers.pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L155) (L155)
+- `def` [CFP9AnalyticFrontiers.unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L162) (L162)
+- `def` [CFP9AnalyticFrontiers.hawkingPurityTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L408) (L408)
+- `def` [CFP9AnalyticFrontiers.replicaWormholeTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L413) (L413)
+- `def` [CFP9AnalyticFrontiers.jtTwoSaddlePurity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L427) (L427)
+- `def` [CFP9AnalyticFrontiers.jtEffectiveEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L432) (L432)
+- `structure` [CFP9AnalyticFrontiers.JTPageCurveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L487) (L487)
+- `def` [CFP9AnalyticFrontiers.jtRenormHawking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L511) (L511)
+- `def` [CFP9AnalyticFrontiers.jtRenormIsland](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L516) (L516)
+- `def` [CFP9AnalyticFrontiers.jtRenormPageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L520) (L520)
+- `def` [CFP9AnalyticFrontiers.jtHawkingCrossedData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L554) (L554)
+- `structure` [CFP9AnalyticFrontiers.JTCLPWTraceBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L577) (L577)
+- `structure` [CFP9AnalyticFrontiers.JTHorizonGSLBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L607) (L607)
+- `def` [CFP9AnalyticFrontiers.jtToHorizonParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L640) (L640)
+- `structure` [CFP9AnalyticFrontiers.JTRenormConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L658) (L658)
+- `structure` [CFP9AnalyticFrontiers.JTRenormTransitionLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L667) (L667)
+- `def` [CFP9AnalyticFrontiers.PerturbativeOnlyEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L708) (L708)
+- `def` [CFP9AnalyticFrontiers.canonicalJTParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L765) (L765)
+- `def` [CFP9AnalyticFrontiers.canonicalJTRenormConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L782) (L782)
+- `structure` [CFP9AnalyticFrontiers.FourDCurvedSpacetimeSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L837) (L837)
+- `def` [CFP9AnalyticFrontiers.FourDQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L844) (L844)
+- `def` [CFP9AnalyticFrontiers.JTDescriptiveWith4DSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L849) (L849)
+- `def` [CFP9AnalyticFrontiers.jtEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L871) (L871)
+
+</details>
+
 <a id="module-e04bfc573366"></a>
 
 <details>
@@ -4054,6 +4156,208 @@ Definitions and types:
 - `def` [OpenConcern.CrossLayerCondensation.w3PostChannelLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean#L688) (L688)
 - `def` [OpenConcern.CrossLayerCondensation.w3TowerState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean#L699) (L699)
 - `def` [OpenConcern.CrossLayerCondensation.w3FitsReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean#L815) (L815)
+
+</details>
+
+<a id="module-2f957c6b7d11"></a>
+
+<details>
+<summary>HarmAwareCondensation.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean`
+
+Imports: `OpenConcern.HarmAwareCondensationTheory`, `OpenConcern.HarmAwareCondensationW3`, `OpenConcern.HarmAwareCondensationWitnesses`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-31dcc890697e"></a>
+
+<details>
+<summary>HarmAwareCondensationTheory.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean`
+
+Imports: `OpenConcern.Core`, `OpenOntology.ScaleCondensation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.HarmAwareCondensation.harmSignatureEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L65) | 65 |
+| [OpenConcern.HarmAwareCondensation.harmBehavRefineEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L99) | 99 |
+| [OpenConcern.HarmAwareCondensation.harmBehavRefineEq_refines_behavRefineEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L125) | 125 |
+| [OpenConcern.HarmAwareCondensation.harmBehavRefineEq_implies_harm_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L142) | 142 |
+| [OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L162) | 162 |
+| [OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L197) | 197 |
+| [OpenConcern.HarmAwareCondensation.condensationConcern_uniform_fiber_protection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L301) | 301 |
+| [OpenConcern.HarmAwareCondensation.condensationConcern_preserves_anchor_and_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L336) | 336 |
+| [OpenConcern.HarmAwareCondensation.mem_w3Acts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L396) | 396 |
+| [OpenConcern.HarmAwareCondensation.w3HarmEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L465) | 465 |
+| [OpenConcern.HarmAwareCondensation.w3Next_eqLeft_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L479) | 479 |
+| [OpenConcern.HarmAwareCondensation.w3Next_harmEq_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L483) | 483 |
+| [OpenConcern.HarmAwareCondensation.w3Next_harmEq_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L488) | 488 |
+| [OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L501) | 501 |
+| [OpenConcern.HarmAwareCondensation.w2_jointDebit_behavRefine_matches_harmAware](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L544) | 544 |
+| [OpenConcern.HarmAwareCondensation.mem_w2MsActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L556) | 556 |
+| [OpenConcern.HarmAwareCondensation.w2_multistep_moore_refinement_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L590) | 590 |
+| [OpenConcern.HarmAwareCondensation.w2_harmCore_matches_macroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L644) | 644 |
+| [OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L772) | 772 |
+| [OpenConcern.HarmAwareCondensation.w2_harm_aware_condensation_protects_minority](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L880) | 880 |
+
+Definitions and types:
+
+- `def` [OpenConcern.HarmAwareCondensation.harmSignatureEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L59) (L59)
+- `def` [OpenConcern.HarmAwareCondensation.harmBehavRefineEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L91) (L91)
+- `def` [OpenConcern.HarmAwareCondensation.condensedConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L228) (L228)
+- `def` [OpenConcern.HarmAwareCondensation.condensationConcernPullbackAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L241) (L241)
+- `def` [OpenConcern.HarmAwareCondensation.condensationConcernHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L268) (L268)
+- `inductive` [OpenConcern.HarmAwareCondensation.W3Act](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L389) (L389)
+- `def` [OpenConcern.HarmAwareCondensation.w3Acts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L394) (L394)
+- `inductive` [OpenConcern.HarmAwareCondensation.W2Entity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L402) (L402)
+- `def` [OpenConcern.HarmAwareCondensation.w3Next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L407) (L407)
+- `def` [OpenConcern.HarmAwareCondensation.w3DynDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L414) (L414)
+- `def` [OpenConcern.HarmAwareCondensation.w3MinDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L425) (L425)
+- `def` [OpenConcern.HarmAwareCondensation.w3JointDebitNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L442) (L442)
+- `def` [OpenConcern.HarmAwareCondensation.w3HarmB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L446) (L446)
+- `def` [OpenConcern.HarmAwareCondensation.w3HarmEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L462) (L462)
+- `def` [OpenConcern.HarmAwareCondensation.w3GuardB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L477) (L477)
+- `def` [OpenConcern.HarmAwareCondensation.w2MsActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L554) (L554)
+- `def` [OpenConcern.HarmAwareCondensation.w2MsGuardB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L560) (L560)
+- `def` [OpenConcern.HarmAwareCondensation.w2MsDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L563) (L563)
+- `def` [OpenConcern.HarmAwareCondensation.w2MsHarmB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L566) (L566)
+- `def` [OpenConcern.HarmAwareCondensation.w2MsNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L570) (L570)
+- `def` [OpenConcern.HarmAwareCondensation.w2MajStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L738) (L738)
+- `def` [OpenConcern.HarmAwareCondensation.w2MinStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L743) (L743)
+- `def` [OpenConcern.HarmAwareCondensation.w2DynPol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L747) (L747)
+- `def` [OpenConcern.HarmAwareCondensation.w2HarmPol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationTheory.lean#L751) (L751)
+
+</details>
+
+<a id="module-a0481104223c"></a>
+
+<details>
+<summary>HarmAwareCondensationW3.lean — 25 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean`
+
+Imports: `OpenConcern.HarmAwareCondensationTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.HarmAwareCondensation.w3CareIface_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L26) | 26 |
+| [OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L85) | 85 |
+| [OpenConcern.HarmAwareCondensation.w3MicroConeStage_exhausts_at_reserve_5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L307) | 307 |
+| [OpenConcern.HarmAwareCondensation.w3DynOnlyStage_blind_policy_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L358) | 358 |
+| [OpenConcern.HarmAwareCondensation.w3HarmMacroStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L436) | 436 |
+| [OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L470) | 470 |
+| [OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L549) | 549 |
+
+Definitions and types:
+
+- `def` [OpenConcern.HarmAwareCondensation.w3JointDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L17) (L17)
+- `def` [OpenConcern.HarmAwareCondensation.w3CareIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L22) (L22)
+- `def` [OpenConcern.HarmAwareCondensation.w3OOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L67) (L67)
+- `def` [OpenConcern.HarmAwareCondensation.w3ODynOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L70) (L70)
+- `def` [OpenConcern.HarmAwareCondensation.w3OHarmCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L73) (L73)
+- `def` [OpenConcern.HarmAwareCondensation.w3OMicro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L76) (L76)
+- `def` [OpenConcern.HarmAwareCondensation.w3BlockFF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L257) (L257)
+- `def` [OpenConcern.HarmAwareCondensation.w3BlockFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L260) (L260)
+- `def` [OpenConcern.HarmAwareCondensation.w3BlockT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L263) (L263)
+- `def` [OpenConcern.HarmAwareCondensation.w3HarmBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L266) (L266)
+- `def` [OpenConcern.HarmAwareCondensation.w3OptAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L270) (L270)
+- `def` [OpenConcern.HarmAwareCondensation.w3PairStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L274) (L274)
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L281) (L281)
+- `def` [OpenConcern.HarmAwareCondensation.w3DynOnlyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L332) (L332)
+- `def` [OpenConcern.HarmAwareCondensation.w3HarmMacroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L404) (L404)
+- `def` [OpenConcern.HarmAwareCondensation.w3HarmMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L411) (L411)
+- `def` [OpenConcern.HarmAwareCondensation.w3CondensePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L536) (L536)
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroClosedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationW3.lean#L540) (L540)
+
+</details>
+
+<a id="module-b58d07fbf781"></a>
+
+<details>
+<summary>HarmAwareCondensationWitnesses.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean`
+
+Imports: `OpenConcern.HarmAwareCondensationTheory`, `OpenConcern.HarmAwareCondensationW3`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.HarmAwareCondensation.w3MicroRichStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L48) | 48 |
+| [OpenConcern.HarmAwareCondensation.w3NextScaleStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L146) | 146 |
+| [OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L300) | 300 |
+| [OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L414) | 414 |
+| [OpenConcern.HarmAwareCondensation.w3_closed_paths_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L503) | 503 |
+| [OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L513) | 513 |
+| [OpenConcern.HarmAwareCondensation.hoareBetter_of_unanimous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L541) | 541 |
+| [OpenConcern.HarmAwareCondensation.HoareBetter.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L549) | 549 |
+| [OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L558) | 558 |
+| [OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L575) | 575 |
+
+Definitions and types:
+
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroRichStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L19) (L19)
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroRichStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L25) (L25)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L69) (L69)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L73) (L73)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L89) (L89)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L137) (L137)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextScaleEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L140) (L140)
+- `def` [OpenConcern.HarmAwareCondensation.w2Entities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L143) (L143)
+- `def` [OpenConcern.HarmAwareCondensation.w3MacroToNextRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L177) (L177)
+- `def` [OpenConcern.HarmAwareCondensation.w3RichToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L200) (L200)
+- `def` [OpenConcern.HarmAwareCondensation.w3MacroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L243) (L243)
+- `def` [OpenConcern.HarmAwareCondensation.w3MicroToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L279) (L279)
+- `def` [OpenConcern.HarmAwareCondensation.w3NextOpenProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L289) (L289)
+- `def` [OpenConcern.HarmAwareCondensation.careFieldSoloStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L344) (L344)
+- `def` [OpenConcern.HarmAwareCondensation.careFieldCoalitionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L372) (L372)
+- `def` [OpenConcern.HarmAwareCondensation.careFieldOpenProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L400) (L400)
+- `def` [OpenConcern.HarmAwareCondensation.HoareBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensationWitnesses.lean#L537) (L537)
+
+</details>
+
+<a id="module-24b6dea69558"></a>
+
+<details>
+<summary>MeasuredHandoffs.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean`
+
+Imports: `OpenConcern.Core`, `Mathlib.Analysis.ODE.DiscreteGronwall`, `Mathlib.Data.Real.Basic`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenConcern.MeasuredHandoffs.MeasuredReserveHandoff.floor_and_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L49) | 49 |
+| [OpenConcern.MeasuredHandoffs.verified_inflow_allows_reserve_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L123) | 123 |
+| [OpenConcern.MeasuredHandoffs.SlackConcernPullback.shared_inflow_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L157) | 157 |
+| [OpenConcern.MeasuredHandoffs.reserve_inflation_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L169) | 169 |
+| [OpenConcern.MeasuredHandoffs.measured_error_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L181) | 181 |
+| [OpenConcern.MeasuredHandoffs.measured_error_tube_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L188) | 188 |
+| [OpenConcern.MeasuredHandoffs.measured_handoff_product_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L203) | 203 |
+| [OpenConcern.MeasuredHandoffs.measured_handoff_invariant_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L214) | 214 |
+
+Definitions and types:
+
+- `structure` [OpenConcern.MeasuredHandoffs.MeasuredReserveHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L41) (L41)
+- `structure` [OpenConcern.MeasuredHandoffs.SlackConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L58) (L58)
+- `def` [OpenConcern.MeasuredHandoffs.SlackConcernPullback.toExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L75) (L75)
+- `def` [OpenConcern.MeasuredHandoffs.slackConcernPullback_zero_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L94) (L94)
+- `def` [OpenConcern.MeasuredHandoffs.replenishedConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L128) (L128)
+- `def` [OpenConcern.MeasuredHandoffs.replenishedConcernPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L135) (L135)
+- `def` [OpenConcern.MeasuredHandoffs.reserveErrorBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean#L175) (L175)
 
 </details>
 

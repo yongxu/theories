@@ -50,10 +50,18 @@ SCOPE = (
     "stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank "
     "(deep linear layer balance conservation and depth-2 logistic mode exponential separation); "
     "ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and "
-    "Becoming.Kernel.Modal.FiberSplit OOD blindness wall); and import-only root "
+    "Becoming.Kernel.Modal.FiberSplit OOD blindness wall); "
+    "EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic "
+    "derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow "
+    "projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous "
+    "factorization breaking homogeneity/balance with exact flatness region, plus softening "
+    "potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); "
+    "EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss "
+    "trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative "
+    "independence Wall 4, and eos_SLB4Synthesis); and import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
-    "arbitrary architectures, and normative claims."
+    "arbitrary architectures and non-smooth multi-eigenvalue EoS, and normative claims."
 )
 
 SUBMODULES = [
@@ -70,11 +78,17 @@ SUBMODULES = [
     "StatisticalLearningBounds.HomogeneousKKTImplicitBias",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall",
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls",
 ]
 
 ISOLATION_RULES = {
     "ban_metaprogramming": True,
     "allow_private": False,
+    "forbidden_mathlib_prefixes": tuple(
+        p for p in mc.FORBIDDEN_UNBUILT_MATHLIB if p != "Mathlib.Analysis.Matrix.Spectrum"
+    ),
 }
 
 REQUIRED_DECLARATIONS = {
@@ -200,6 +214,40 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_expected_sharpness_decreases",
         "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_implicit_bias_blind_to_uncoupled_fiber",
         "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_uncoupled_ood_fiber_witness",
+    ],
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization": [
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_ge_rayleigh",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_eq_top_eigval",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_top_eigval_deriv_eq_cubic",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_deriv_eq_cubic",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_self_stabilization_step",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_equilibrium_variance",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_effective_drift",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_strict_loss_descent",
+    ],
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS": [
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_not_homogeneous",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_breaks_layer_balance",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_manifold_sharpness_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_iff",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_grad_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_hess_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_progressive_sharpening",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_exact_period2_orbit",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_exists_iff_above_threshold",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_stable_iff",
+    ],
+    "StatisticalLearningBounds.EdgeOfStabilityWalls": [
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_cubic_blowup_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_nonsmooth_relu_kink_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_period2_limit_cycle_traps_positive_loss_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_blind_to_uncoupled_ood_fiber_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefix_twin_cannot_certify_asymptotic_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_non_entails",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_slb4_synthesis",
     ],
 }
 
