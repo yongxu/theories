@@ -274,17 +274,17 @@
     ]
   },
   "live_post_m5_state": {
-    "active_periphery_modules": 148,
-    "active_mathlib_modules": 109,
+    "active_periphery_modules": 138,
+    "active_mathlib_modules": 99,
     "active_non_mathlib_modules": 39,
     "compat_alias_modules_remaining": 0,
     "lakefile_lean_libs": 145,
     "active_layers": {
       "L0-universal": 1,
       "L1-L3-constructive": 83,
-      "L2-continuous": 16,
+      "L2-continuous": 15,
       "L3-operator": 4,
-      "bridges-domain": 44
+      "bridges-domain": 35
     },
     "foundation_freeze_count_mode": "dynamic",
     "foundation_freeze_floor_ok": true,
@@ -905,7 +905,7 @@
     ],
     "manifest_sync": {
       "lake_libs_count": 145,
-      "manifest_modules_count": 148,
+      "manifest_modules_count": 138,
       "orphan_shell_libs_in_lakefile": [],
       "orphan_shell_entries_in_architecture": [],
       "missing_from_arch": [],
@@ -919,8 +919,8 @@
       "package_scc_cycles": []
     },
     "gate4_admission_cards": {
-      "missing_count": 22,
-      "grandfathered_count": 22,
+      "missing_count": 19,
+      "grandfathered_count": 19,
       "new_offenders": [],
       "stale_entries": [],
       "invalid_compat_alias_modules": [],
@@ -928,15 +928,15 @@
     },
     "foundation_freeze_tier_b": {
       "count_mode": "dynamic",
-      "active_total": 148,
-      "active_mathlib": 109,
+      "active_total": 138,
+      "active_mathlib": 99,
       "active_non_mathlib": 39,
       "active_layers": {
         "L0-universal": 1,
         "L1-L3-constructive": 83,
-        "L2-continuous": 16,
+        "L2-continuous": 15,
         "L3-operator": 4,
-        "bridges-domain": 44
+        "bridges-domain": 35
       },
       "missing_required_mother_modules": [],
       "floor_ok": true
