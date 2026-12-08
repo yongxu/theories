@@ -1,0 +1,141 @@
+# Palomar formalization metadata v0.4 (template derived from PalomarRegistry/PalomarTemplate, Apache-2.0)
+version: "v0.4"
+
+project:
+  name: "Becoming Core Kernel & Dual Non-Entailment Facade"
+  description: >-
+    A zero-axiom, Init-only (zero Mathlib) Palomar Challenge/Solution facade for the Becoming
+    core kernel (`Becoming.Kernel.{Modal,DissipativeOpen,Enriched,Diagonal}` and
+    `Becoming.FinitePrefixFirewall`), exposing the Four Pillars (P1 quotient blindness and exact
+    summaries, P2 Modal.Gfp viability and carrier-polymorphic cyclic dissipative balance, P3
+    anti-scalarity, P4 Lawvere diagonal unsaid and open unfolding) and Dual Non-Entailment
+    firewalls (finite-prefix verification limits and parameter-independence non-entailment).
+  authors:
+    - "Ren & Becoming Research Collective"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Becoming Research Collective"
+
+classification:
+  arxiv: ["cs.LO", "math.LO"]
+  msc2020: ["03B35", "93D05"]
+
+sources:
+  - title: "Becoming Core Kernel I and Finite-Prefix Firewall"
+    type: "original-proof"
+    relationship: "other"
+    note: "Proves original machine-checked structural results in the local Becoming kernel."
+  - title: "PalomarRegistry/PalomarTemplate"
+    id: "https://github.com/PalomarRegistry/PalomarTemplate"
+    type: "formalization"
+    location: "commit 2891de4c48955af824969a263d31b25e7a9a1406"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    note: "Adopts the Challenge/Solution/comparator/formalization.yaml layout under Apache-2.0."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Exposes 14 headline theorems from Becoming.Kernel.{Modal,DissipativeOpen,Enriched,Diagonal}
+    and Becoming.FinitePrefixFirewall using only Lean Init (zero Mathlib, zero axioms).
+    Does not certify that empirical systems satisfy theorem premises or resolve normativity
+    from pure dynamics (preserving the finite-prefix and parameter-independence firewalls).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity / multi-agent swarm"]
+      framework: "Lean 4 v4.30.0-rc2 + lake"
+      tool_setup: "Zero-axiom Init-only BecomingPalomarFacade inside unified Lean workspace (standalone Palomar Challenge.lean.template contract)."
+  notes: "Challenge.lean.template states the 14 contract theorems; BecomingPalomarFacade.lean proves them directly from Becoming.* with zero axioms."
+
+fidelity:
+  divergences: >-
+    Pinned to leanprover/lean4:v4.30.0-rc2 to match the Becoming core toolchain rather than
+    PalomarTemplate's v4.35.0-rc2 Mathlib pin; uses standard Lean 4 modules instead of Mathlib.
+
+review:
+  status: "self-assessed-and-swarm-verified"
+  reviewers:
+    - "Becoming adversarial swarm verifier"
+  notes: "Verified via unified `check_becoming_palomar_facade.py --with-tampers` (`lean v4.30.0-rc2 -DwarningAsError=true`), 14/14 `#print axioms` = [], 6/6 tamper controls, and exact Challenge.lean.template / BecomingPalomarFacade.lean signature matching."
+
+alignment:
+  namespace: "BecomingPalomar"
+  statements:
+    - source: "P1: Quotient blindness / fiber splitting"
+      lean: "BecomingPalomar.p1_fiberSplit_refutes_closed_cert"
+      module: "Becoming.Kernel.Modal"
+      status: "proved"
+      note: "Direct specialization of `fiberSplit_refutes_closed_cert`."
+    - source: "P1: Window coarsening preserves fiber split"
+      lean: "BecomingPalomar.p1_fiberSplit_map_coarsen"
+      module: "Becoming.Kernel.Modal"
+      status: "proved"
+      note: "Direct specialization of `fiberSplit_map_coarsen`."
+    - source: "P1: Exact contextual summary characterization"
+      lean: "BecomingPalomar.p1_exactSummary_iff_fibers"
+      module: "Becoming.Kernel.Modal"
+      status: "proved"
+      note: "Direct specialization of `exactSummary_iff_fibers`."
+    - source: "P2: Knaster-Tarski Gfp step viability"
+      lean: "BecomingPalomar.p2_gfp_step_viability"
+      module: "Becoming.Kernel.Modal"
+      status: "proved"
+      note: "Direct specialization of `gfp_step_viability`."
+    - source: "P2: Carrier-polymorphic cyclic dissipative invariance"
+      lean: "BecomingPalomar.p2_cyclic_scale_pair_dissipative_invariant"
+      module: "Becoming.Kernel.DissipativeOpen"
+      status: "proved"
+      note: "Direct specialization of `cyclic_scale_pair_dissipative_invariant`."
+    - source: "P2: Absorbing radius Gfp transfer via VSimulation"
+      lean: "BecomingPalomar.p2_absorbing_radius_transfer"
+      module: "Becoming.Kernel.Enriched"
+      status: "proved"
+      note: "Direct specialization of `VSimulation.absorbing_radius_transfer`."
+    - source: "P3: Crossed-context anti-ranking"
+      lean: "BecomingPalomar.p3_total_refutes_crossed_relations"
+      module: "Becoming.Kernel.Enriched"
+      status: "proved"
+      note: "Direct specialization of `total_refutes_crossed_relations`."
+    - source: "P3: Monotone scalar collapse"
+      lean: "BecomingPalomar.p3_monotone_scalar_collapse"
+      module: "Becoming.Kernel.Enriched"
+      status: "proved"
+      note: "Direct specialization of `monotone_scalar_collapse`."
+    - source: "P4: Lawvere diagonal gap unsaid"
+      lean: "BecomingPalomar.p4_gap_unsaid"
+      module: "Becoming.Kernel.Diagonal"
+      status: "proved"
+      note: "Direct specialization of `gap_unsaid`."
+    - source: "P4: Open unfolding never returns"
+      lean: "BecomingPalomar.p4_unfolds_never_returns"
+      module: "Becoming.Kernel.Diagonal"
+      status: "proved"
+      note: "Direct specialization of `Unfolds.never_returns`."
+    - source: "Dual Non-Entailment (verify): Sound prefix monitor passes counterexample"
+      lean: "BecomingPalomar.bp_finite_prefix_sound_monitor_passes_bad"
+      module: "Becoming.FinitePrefixFirewall"
+      status: "proved"
+      note: "Direct specialization of `FinitePrefixFirewall.sound_prefix_monitor_passes_bad`."
+    - source: "Dual Non-Entailment (verify): Agree-closed classifier impossibility"
+      lean: "BecomingPalomar.bp_finite_prefix_agree_refutes_exact_classifier"
+      module: "Becoming.FinitePrefixFirewall"
+      status: "proved"
+      note: "Direct specialization of `FinitePrefixFirewall.agree_refutes_exact_classifier`."
+    - source: "Dual Non-Entailment (ought): Parameter-independent law cannot entail"
+      lean: "BecomingPalomar.bp_param_indep_cannot_entail"
+      module: "Becoming.Kernel.Modal"
+      status: "proved"
+      note: "Direct specialization of `ParamIndep.cannot_entail`."
+    - source: "Dual Non-Entailment (ought): Instance-dependent form"
+      lean: "BecomingPalomar.bp_param_indep_cannot_entail_dep"
+      module: "Becoming.Kernel.Modal"
+      status: "proved"
+      note: "Direct specialization of `ParamIndep.cannot_entail_dep`."
+
+acknowledgements: "Adapted from PalomarRegistry/PalomarTemplate (Apache-2.0)."

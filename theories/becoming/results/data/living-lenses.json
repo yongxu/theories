@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 140,
+  "manifest_total_modules": 142,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 124,
+    "living-lens": 125,
     "spine-constructive": 2,
     "spine-operational": 4,
-    "transverse-bridge": 6
+    "transverse-bridge": 7
   },
-  "zero_fan_in_total": 46,
+  "zero_fan_in_total": 48,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -524,14 +524,14 @@
       "id": "L-computation-complexity",
       "en": "Computation, Circuits & Combinatorial Barriers",
       "zh": "计算、电路与组合复杂度壁垒",
-      "module_count": 16,
-      "zero_axiom_count": 2,
+      "module_count": 17,
+      "zero_axiom_count": 3,
       "mathlib_count": 14,
       "verified_pillar_coverage": {
-        "P1": 15,
-        "P2": 14,
-        "P3": 11,
-        "P4": 13
+        "P1": 16,
+        "P2": 15,
+        "P3": 12,
+        "P4": 14
       },
       "modules": [
         "CatClosure",
@@ -544,6 +544,7 @@
         "KRWComposition",
         "KolmogorovCodes",
         "MetamathematicalMinimalBasis",
+        "NativeStructuralBridges",
         "OverlapGapGluing",
         "PnPFrontierBridge",
         "ProbabilityClosure",
@@ -634,8 +635,9 @@
     "irreducible_carrier_zh": "爱尔兰根跨载体结构基、`DaoliNativeKernel` 关系核、开放中文关系语义编译器（`daoli-wasm/`）、`28` 组跨文明 `CROSSWALK` 与可追溯铭文桥。",
     "divergence_and_walls_en": "Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).",
     "divergence_and_walls_zh": "编译器严格执行 `独 ⊭`（`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`）拒绝从定律偷渡命令；跨文明对读公开留存大量 `相分` 与 `相反` 条目，绝不强行合流。",
-    "module_count": 6,
+    "module_count": 7,
     "modules": [
+      "BecomingPalomarFacade",
       "BoundaryCalculus",
       "CompilerTarget",
       "DaoliGrammar",
@@ -644,10 +646,10 @@
       "StructuralBasis"
     ],
     "verified_pillar_coverage": {
-      "P1": 5,
-      "P2": 4,
-      "P3": 4,
-      "P4": 5
+      "P1": 6,
+      "P2": 5,
+      "P3": 5,
+      "P4": 6
     }
   },
   "archived_capstones": [
@@ -3760,7 +3762,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4255,6 +4257,54 @@
         "P1",
         "P2",
         "P3"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "BecomingPalomarFacade",
+      "source": "becoming-palomar-facade/BecomingPalomarFacade.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "NativeStructuralBridges",
+      "source": "native-structural-bridges/NativeStructuralBridges.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
       ],
       "periphery_deps": []
     }

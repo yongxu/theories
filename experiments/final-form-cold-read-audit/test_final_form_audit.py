@@ -178,11 +178,50 @@ class FinalFormAuditTests(unittest.TestCase):
             self.assertEqual(res["broken_links"][0].line, 5)
 
     def test_11_dw_bounded_scan_detects_candidates_without_false_heading_hits(self) -> None:
-        self.assertGreaterEqual(len(self.dw_hits), 10)
-        matched_phrases = [h.matched_phrase for h in self.dw_hits]
-        self.assertNotIn("Locks in", matched_phrases)
-        self.assertTrue(any(h.file == "theories/becoming/topics/START-HERE.md" for h in self.dw_hits))
-        self.assertTrue(any(h.file == "theories/becoming/topics/USES.zh.md" for h in self.dw_hits))
+        self.assertEqual(self.dw_hits, [], msg=str(self.dw_hits))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            en = troot / "theories/becoming/topics/START-HERE.md"
+            zh = troot / "theories/becoming/topics/USES.zh.md"
+            en.parent.mkdir(parents=True, exist_ok=True)
+            en.write_text(
+                "### Locks in shared life\n"
+                "`what the goal cannot see`\n"
+                "Optimization drains what the goal cannot see.\n"
+                "What lies outside its view is dropped.\n"
+                "Under three conditions, a self-resetting rule can stay locked.\n",
+                encoding="utf-8",
+            )
+            zh.write_text(
+                "### 共同生活中的锁定\n"
+                "`评判者读取什么`\n"
+                "什么落在它的视野之外？\n"
+                "耦合闭包之外的损失增长。\n"
+                "还是在规则已经锁定之后？\n",
+                encoding="utf-8",
+            )
+            hits = audit_final_form.scan_dw_wording(
+                troot,
+                targets=(
+                    "theories/becoming/topics/START-HERE.md",
+                    "theories/becoming/topics/USES.zh.md",
+                ),
+            )
+            matched = [h.matched_phrase for h in hits]
+            self.assertNotIn("Locks in", matched)
+            self.assertEqual(len(hits), 6)
+            self.assertEqual(
+                {h.category for h in hits},
+                {
+                    "en_knower_verb_read_see",
+                    "en_container_beyond_outside",
+                    "en_ruler_contest_metaphor",
+                    "zh_knower_verb_read_see",
+                    "zh_container_beyond_outside",
+                    "zh_ruler_contest_metaphor",
+                },
+            )
 
     def test_12_deterministic_report_emission_and_cli_check_only(self) -> None:
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
