@@ -11,112 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 10
 
-<a id="module-683c549ac8c6"></a>
-
-<details>
-<summary>NeuralCognitiveDynamics.lean — 1 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean`
-
-Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L90) | 90 |
-
-</details>
-
-<a id="module-23427b73aa70"></a>
-
-<details>
-<summary>Core.lean — 35 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean`
-
-Imports: `Becoming.Viability`, `Becoming.Kernel.Modal`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuralCognitiveDynamics.natBle_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L54) | 54 |
-| [NeuralCognitiveDynamics.nat_sub_one_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L57) | 57 |
-| [NeuralCognitiveDynamics.viableStep_preserves_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L94) | 94 |
-| [NeuralCognitiveDynamics.dualTimescale_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L125) | 125 |
-| [NeuralCognitiveDynamics.runaway_history_fast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L142) | 142 |
-| [NeuralCognitiveDynamics.frozen_history_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L154) | 154 |
-| [NeuralCognitiveDynamics.nat_lt_add_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L164) | 164 |
-| [NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L176) | 176 |
-| [NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L266) | 266 |
-| [NeuralCognitiveDynamics.unaliased_probe_restores_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L280) | 280 |
-| [NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L309) | 309 |
-| [NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L355) | 355 |
-| [NeuralCognitiveDynamics.neural_core_l1_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L372) | 372 |
-
-Definitions and types:
-
-- `inductive` [NeuralCognitiveDynamics.DualRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L34) (L34)
-- `structure` [NeuralCognitiveDynamics.DualState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L42) (L42)
-- `def` [NeuralCognitiveDynamics.DualGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L51) (L51)
-- `def` [NeuralCognitiveDynamics.viableStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L64) (L64)
-- `def` [NeuralCognitiveDynamics.runawayStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L76) (L76)
-- `def` [NeuralCognitiveDynamics.frozenStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L80) (L80)
-- `def` [NeuralCognitiveDynamics.dualStepFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L84) (L84)
-- `def` [NeuralCognitiveDynamics.dualProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L90) (L90)
-- `structure` [NeuralCognitiveDynamics.SuperposedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L237) (L237)
-- `def` [NeuralCognitiveDynamics.coarseReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L243) (L243)
-- `def` [NeuralCognitiveDynamics.AliasedCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L247) (L247)
-- `def` [NeuralCognitiveDynamics.TargetFeatureActive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L251) (L251)
-- `def` [NeuralCognitiveDynamics.WideProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L255) (L255)
-- `def` [NeuralCognitiveDynamics.sTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L258) (L258)
-- `def` [NeuralCognitiveDynamics.sDistractor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L259) (L259)
-- `structure` [NeuralCognitiveDynamics.NeuralMechConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L324) (L324)
-- `structure` [NeuralCognitiveDynamics.NeuralNormativeOrient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L332) (L332)
-- `def` [NeuralCognitiveDynamics.NeuralMechLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L338) (L338)
-- `def` [NeuralCognitiveDynamics.OpenEthicalOrient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L343) (L343)
-- `def` [NeuralCognitiveDynamics.mechWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L346) (L346)
-- `def` [NeuralCognitiveDynamics.orientOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L347) (L347)
-- `def` [NeuralCognitiveDynamics.orientBlind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L348) (L348)
-
-</details>
-
-<a id="module-63a67838f9d7"></a>
-
-<details>
-<summary>DualTimescalePlasticity.lean — 16 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean`
-
-Imports: `OperationalSpace.WillemsDissipative`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuralCognitiveDynamics.DualTimescale.dualSupplyLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L62) | 62 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L111) | 111 |
-| [NeuralCognitiveDynamics.DualTimescale.dualColOfStrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L148) | 148 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L158) | 158 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L218) | 218 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L283) | 283 |
-| [NeuralCognitiveDynamics.DualTimescale.frozen_history_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L296) | 296 |
-| [NeuralCognitiveDynamics.DualTimescale.const_drift_history_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L310) | 310 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L329) | 329 |
-
-Definitions and types:
-
-- `def` [NeuralCognitiveDynamics.DualTimescale.absCoupledComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L38) (L38)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualGainMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L51) (L51)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualCompFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L58) (L58)
-- `abbrev` [NeuralCognitiveDynamics.DualTimescale.dualTimescaleNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L78) (L78)
-- `abbrev` [NeuralCognitiveDynamics.DualTimescale.DualTrackingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L198) (L198)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L201) (L201)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L208) (L208)
-
-</details>
-
 <a id="module-64f9fd87262a"></a>
 
 <details>
@@ -568,13 +462,52 @@ Definitions and types:
 <details>
 <summary>ObservationalChannels.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean`
 
-Imports: `ObservationalChannels.ObservationalFidelity`, `ObservationalChannels.ClassicalL2`, `ObservationalChannels.SureSafety`
+Imports: `ObservationalChannels.ObservationalFidelity`, `ObservationalChannels.ClassicalL2`, `ObservationalChannels.SureSafety`, `ObservationalChannels.BlackwellEquivalence`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-5ba1c893076a"></a>
+
+<details>
+<summary>BlackwellEquivalence.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean`
+
+Imports: `ObservationalChannels.ObservationalFidelity`, `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.LocallyConvex.WithSeminorms`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ObservationalChannels.BlackwellEquivalence.blackwell_compKernel_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L58) | 58 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_compKernel_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L74) | 74 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_garbling_implies_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L91) | 91 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_embed_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L107) | 107 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_mem_garblingSet_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L135) | 135 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_garblingSet_convex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L150) | 150 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_garblingSet_compact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L155) | 155 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_dominates_implies_garbling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L166) | 166 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_equivalence_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L219) | 219 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_incomparable_experiments_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L253) | 253 |
+
+Definitions and types:
+
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellExpUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L40) (L40)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellIdKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L45) (L45)
+- `def` [ObservationalChannels.BlackwellEquivalence.BlackwellDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L51) (L51)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellEmbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L103) (L103)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellGarbleLinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L114) (L114)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellKernelSimplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L126) (L126)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellGarblingSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L130) (L130)
+- `structure` [ObservationalChannels.BlackwellEquivalence.BlackwellIncomparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L227) (L227)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellWitnessP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L235) (L235)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellWitnessQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L243) (L243)
 
 </details>
 

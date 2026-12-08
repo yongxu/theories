@@ -837,11 +837,11 @@ Definitions and types:
 <details>
 <summary>ProbabilityClosure.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean`
 
-Imports: `ProbabilityClosure.CausalCore`, `ProbabilityClosure.SequentialDetection`, `ProbabilityClosure.DriftCoupling`, `ProbabilityClosure.CausalSCM`
+Imports: `ProbabilityClosure.CausalCore`, `ProbabilityClosure.SequentialDetection`, `ProbabilityClosure.DriftCoupling`, `ProbabilityClosure.CausalSCM`, `ProbabilityClosure.CausalDoCalculus`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -895,6 +895,108 @@ Definitions and types:
 - `def` [ProbabilityClosure.CausalCore.EternallyHelpful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L213) (L213)
 - `def` [ProbabilityClosure.CausalCore.alwaysHelpfulStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L217) (L217)
 - `def` [ProbabilityClosure.CausalCore.delayedConfoundStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L221) (L221)
+
+</details>
+
+<a id="module-600ce776c0e9"></a>
+
+<details>
+<summary>CausalDoCalculus.lean — 83 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`, `ObservationalChannels.ObservationalFidelity`, `ProbabilityClosure.CausalCore`, `ProbabilityClosure.CausalSCM`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L93) | 93 |
+| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L97) | 97 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_iter_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L101) | 101 |
+| [ProbabilityClosure.CausalDoCalculus.dag_subset_anc_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L109) | 109 |
+| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_fixpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L117) | 117 |
+| [ProbabilityClosure.CausalDoCalculus.dag_subset_anc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L152) | 152 |
+| [ProbabilityClosure.CausalDoCalculus.dag_pa_mem_anc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L155) | 155 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L160) | 160 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_min](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L164) | 164 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_graph_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L182) | 182 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_union](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L188) | 188 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_marginal_prod_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L202) | 202 |
+| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_anc_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L342) | 342 |
+| [ProbabilityClosure.CausalDoCalculus.dag_doKernel_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L359) | 359 |
+| [ProbabilityClosure.CausalDoCalculus.dag_eventProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L386) | 386 |
+| [ProbabilityClosure.CausalDoCalculus.dag_eventProb_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L391) | 391 |
+| [ProbabilityClosure.CausalDoCalculus.dag_mutilateIn_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L401) | 401 |
+| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_marginal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L406) | 406 |
+| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_restrict_dirac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L455) | 455 |
+| [ProbabilityClosure.CausalDoCalculus.dag_doDist_restrict_X](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L481) | 481 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_not_mem_C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L508) | 508 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_subgraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L512) | 512 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_subgraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L523) | 523 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_mono_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L528) | 528 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralStep_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L549) | 549 |
+| [ProbabilityClosure.CausalDoCalculus.dag_subset_moralComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L553) | 553 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L564) | 564 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_fixpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L579) | 579 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_adj_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L614) | 614 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_bwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L620) | 620 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_fwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L640) | 640 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_implies_moralSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L669) | 669 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralPartition_eventProb_sub_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L827) | 827 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralSep_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L992) | 992 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1026) | 1026 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralSep_kernel_mod_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1040) | 1040 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule1_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1098) | 1098 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule1_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1130) | 1130 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule2_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1146) | 1146 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule2_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1266) | 1266 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule3_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1283) | 1283 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule3_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1426) | 1426 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_obs_eq_doEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1476) | 1476 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1484) | 1484 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_eq_of_eq_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1490) | 1490 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_condProb_eq_of_eq_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1501) | 1501 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_total_partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1509) | 1509 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_identifies_doDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1540) | 1540 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_bool_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1957) | 1957 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_obs_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1970) | 1970 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_do_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1982) | 1982 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_obs_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1993) | 1993 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_do_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L2019) | 2019 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_effect_breaks_formula_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L2030) | 2030 |
+
+Definitions and types:
+
+- `structure` [ProbabilityClosure.CausalDoCalculus.TopoDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L47) (L47)
+- `structure` [ProbabilityClosure.CausalDoCalculus.FinDAGSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L53) (L53)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMutilateIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L59) (L59)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMutilateOut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L67) (L67)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDoAssign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L72) (L72)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDoKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L77) (L77)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagAncStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L86) (L86)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagAnc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L90) (L90)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagJointOfKer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L325) (L325)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagObsDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L353) (L353)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDoDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L371) (L371)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagEventProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L377) (L377)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagCondProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L382) (L382)
+- `inductive` [ProbabilityClosure.CausalDoCalculus.ActiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L492) (L492)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L505) (L505)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralAdj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L533) (L533)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L538) (L538)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L542) (L542)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L546) (L546)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagSplice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L741) (L741)
+- `structure` [ProbabilityClosure.CausalDoCalculus.MoralPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L746) (L746)
+- `def` [ProbabilityClosure.CausalDoCalculus.dag_moralPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L759) (L759)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1444) (L1444)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1454) (L1454)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1462) (L1462)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorFormula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1468) (L1468)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDirectWitnessDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1920) (L1920)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagBernBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1930) (L1930)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDirectWitnessSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1938) (L1938)
 
 </details>
 

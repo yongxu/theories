@@ -1226,13 +1226,44 @@ Definitions and types:
 <details>
 <summary>RealDynamics.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean`
 
-Imports: `AlignmentReals`, `RegimeReals`, `MovingFeatureCone`, `RealDynamics.OperationalDichotomy`, `RealDynamics.FrobeniusResidual`
+Imports: `AlignmentReals`, `RegimeReals`, `MovingFeatureCone`, `RealDynamics.OperationalDichotomy`, `RealDynamics.FrobeniusResidual`, `RealDynamics.ContinuousLyapunovLaSalle`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-57ab64a9d73d"></a>
+
+<details>
+<summary>ContinuousLyapunovLaSalle.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean`
+
+Imports: `Mathlib.Analysis.Normed.Group.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Topology.Order.Compact`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_continuous_flow_space](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L42) | 42 |
+| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_tailOrbit_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L59) | 59 |
+| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L80) | 80 |
+| [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa_bddAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L168) | 168 |
+| [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_exponential_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L204) | 204 |
+| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_noncompact_escape_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L286) | 286 |
+
+Definitions and types:
+
+- `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_Semiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L35) (L35)
+- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_tailOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L49) (L49)
+- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_omegaLimit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L54) (L54)
+- `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_InvarianceConclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L67) (L67)
+- `def` [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L162) (L162)
+- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_translationSemiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L275) (L275)
 
 </details>
 
@@ -2448,78 +2479,81 @@ Definitions and types:
 <a id="module-538282922fb4"></a>
 
 <details>
-<summary>PerronIrreducible.lean — 59 explicit declarations</summary>
+<summary>PerronIrreducible.lean — 62 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean) · [Theory](../../chapters/08-METHOD.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean`
 
-Imports: `Representation.PerronPrimitive`, `Mathlib.LinearAlgebra.Matrix.Irreducible.Defs`, `Mathlib.NumberTheory.FrobeniusNumber`
+Imports: `Representation.PerronPrimitive`, `Mathlib.LinearAlgebra.Matrix.Irreducible.Defs`, `Mathlib.NumberTheory.FrobeniusNumber`, `Mathlib.LinearAlgebra.Eigenspace.Zero`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.Representation.PerronIrreducible.weighted_sum_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L36) | 36 |
-| [Becoming.Representation.PerronIrreducible.irreducible_iff_walks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L65) | 65 |
-| [Becoming.Representation.PerronIrreducible.primitive_iff_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L71) | 71 |
-| [Becoming.Representation.PerronIrreducible.shift_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L77) | 77 |
-| [Becoming.Representation.PerronIrreducible.pow_le_shift_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L82) | 82 |
-| [Becoming.Representation.PerronIrreducible.shift_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L102) | 102 |
-| [Becoming.Representation.PerronIrreducible.shift_eigen_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L111) | 111 |
-| [Becoming.Representation.PerronIrreducible.positive_incoming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L117) | 117 |
-| [Becoming.Representation.PerronIrreducible.irreducible_perron](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L128) | 128 |
-| [Becoming.Representation.PerronIrreducible.irreducible_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L145) | 145 |
-| [Becoming.Representation.PerronIrreducible.irreducible_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L155) | 155 |
-| [Becoming.Representation.PerronIrreducible.irreducible_generalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L166) | 166 |
-| [Becoming.Representation.PerronIrreducible.wielandt_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L182) | 182 |
-| [Becoming.Representation.PerronIrreducible.walk_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L230) | 230 |
-| [Becoming.Representation.PerronIrreducible.phase_along_walk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L239) | 239 |
-| [Becoming.Representation.PerronIrreducible.phases_of_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L257) | 257 |
-| [Becoming.Representation.PerronIrreducible.phase_mulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L277) | 277 |
-| [Becoming.Representation.PerronIrreducible.rotate_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L290) | 290 |
-| [Becoming.Representation.PerronIrreducible.peripheral_iff_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L304) | 304 |
-| [Becoming.Representation.PerronIrreducible.peripheral_spectrum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L325) | 325 |
-| [Becoming.Representation.PerronIrreducible.two_return_gcd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L341) | 341 |
-| [Becoming.Representation.PerronIrreducible.rotation_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L349) | 349 |
-| [Becoming.Representation.PerronIrreducible.rotated_generalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L365) | 365 |
-| [Becoming.Representation.PerronIrreducible.peripheral_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L413) | 413 |
-| [Becoming.Representation.PerronIrreducible.primitive_only_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L433) | 433 |
-| [Becoming.Representation.PerronIrreducible.swap_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L449) | 449 |
-| [Becoming.Representation.PerronIrreducible.swap_return_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L455) | 455 |
-| [Becoming.Representation.PerronIrreducible.identity_irreducibility_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L476) | 476 |
-| [Becoming.Representation.PerronIrreducible.fixed_vertex_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L496) | 496 |
-| [Becoming.Representation.PerronIrreducible.cycle_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L531) | 531 |
-| [Becoming.Representation.PerronIrreducible.cycle_irreducible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L542) | 542 |
-| [Becoming.Representation.PerronIrreducible.cycle_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L553) | 553 |
-| [Becoming.Representation.PerronIrreducible.cycle_return_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L559) | 559 |
-| [Becoming.Representation.PerronIrreducible.cycle_peripheral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L567) | 567 |
-| [Becoming.Representation.PerronIrreducible.period_dvd_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L589) | 589 |
-| [Becoming.Representation.PerronIrreducible.dvd_period_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L594) | 594 |
-| [Becoming.Representation.PerronIrreducible.period_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L600) | 600 |
-| [Becoming.Representation.PerronIrreducible.closed_iff_period_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L606) | 606 |
-| [Becoming.Representation.PerronIrreducible.peripheral_iff_period_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L610) | 610 |
-| [Becoming.Representation.PerronIrreducible.peripheral_spectrum_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L615) | 615 |
-| [Becoming.Representation.PerronIrreducible.period_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L623) | 623 |
-| [Becoming.Representation.PerronIrreducible.peripheral_ncard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L636) | 636 |
-| [Becoming.Representation.PerronIrreducible.zero_or_mem_of_mem_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L657) | 657 |
-| [Becoming.Representation.PerronIrreducible.eventual_mem_iff_gcd_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L670) | 670 |
-| [Becoming.Representation.PerronIrreducible.eventual_return_iff_period_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L678) | 678 |
-| [Becoming.Representation.PerronIrreducible.period_attained_by_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L685) | 685 |
-| [Becoming.Representation.PerronIrreducible.eventually_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L699) | 699 |
-| [Becoming.Representation.PerronIrreducible.primitive_iff_irreducible_period_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L715) | 715 |
-| [Becoming.Representation.PerronIrreducible.positive_power_iff_only_perron](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L729) | 729 |
-| [Becoming.Representation.PerronIrreducible.cyclic_classes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L752) | 752 |
-| [Becoming.Representation.PerronIrreducible.period_one_of_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L784) | 784 |
-| [Becoming.Representation.PerronIrreducible.cycle_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L790) | 790 |
-| [Becoming.Representation.PerronIrreducible.swap_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L796) | 796 |
-| [Becoming.Representation.PerronIrreducible.golden_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L802) | 802 |
+| [Becoming.Representation.PerronIrreducible.weighted_sum_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L39) | 39 |
+| [Becoming.Representation.PerronIrreducible.irreducible_iff_walks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L68) | 68 |
+| [Becoming.Representation.PerronIrreducible.primitive_iff_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L74) | 74 |
+| [Becoming.Representation.PerronIrreducible.shift_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L80) | 80 |
+| [Becoming.Representation.PerronIrreducible.pow_le_shift_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L85) | 85 |
+| [Becoming.Representation.PerronIrreducible.shift_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L105) | 105 |
+| [Becoming.Representation.PerronIrreducible.shift_eigen_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L114) | 114 |
+| [Becoming.Representation.PerronIrreducible.positive_incoming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L120) | 120 |
+| [Becoming.Representation.PerronIrreducible.irreducible_perron](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L131) | 131 |
+| [Becoming.Representation.PerronIrreducible.irreducible_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L148) | 148 |
+| [Becoming.Representation.PerronIrreducible.irreducible_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L158) | 158 |
+| [Becoming.Representation.PerronIrreducible.irreducible_generalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L169) | 169 |
+| [Becoming.Representation.PerronIrreducible.wielandt_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L185) | 185 |
+| [Becoming.Representation.PerronIrreducible.walk_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L233) | 233 |
+| [Becoming.Representation.PerronIrreducible.phase_along_walk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L242) | 242 |
+| [Becoming.Representation.PerronIrreducible.phases_of_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L260) | 260 |
+| [Becoming.Representation.PerronIrreducible.phase_mulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L280) | 280 |
+| [Becoming.Representation.PerronIrreducible.rotate_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L293) | 293 |
+| [Becoming.Representation.PerronIrreducible.peripheral_iff_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L307) | 307 |
+| [Becoming.Representation.PerronIrreducible.peripheral_spectrum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L328) | 328 |
+| [Becoming.Representation.PerronIrreducible.two_return_gcd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L344) | 344 |
+| [Becoming.Representation.PerronIrreducible.rotation_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L352) | 352 |
+| [Becoming.Representation.PerronIrreducible.rotated_generalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L368) | 368 |
+| [Becoming.Representation.PerronIrreducible.peripheral_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L416) | 416 |
+| [Becoming.Representation.PerronIrreducible.primitive_only_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L436) | 436 |
+| [Becoming.Representation.PerronIrreducible.swap_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L452) | 452 |
+| [Becoming.Representation.PerronIrreducible.swap_return_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L458) | 458 |
+| [Becoming.Representation.PerronIrreducible.identity_irreducibility_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L479) | 479 |
+| [Becoming.Representation.PerronIrreducible.fixed_vertex_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L499) | 499 |
+| [Becoming.Representation.PerronIrreducible.cycle_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L534) | 534 |
+| [Becoming.Representation.PerronIrreducible.cycle_irreducible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L545) | 545 |
+| [Becoming.Representation.PerronIrreducible.cycle_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L556) | 556 |
+| [Becoming.Representation.PerronIrreducible.cycle_return_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L562) | 562 |
+| [Becoming.Representation.PerronIrreducible.cycle_peripheral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L570) | 570 |
+| [Becoming.Representation.PerronIrreducible.period_dvd_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L592) | 592 |
+| [Becoming.Representation.PerronIrreducible.dvd_period_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L597) | 597 |
+| [Becoming.Representation.PerronIrreducible.period_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L603) | 603 |
+| [Becoming.Representation.PerronIrreducible.closed_iff_period_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L609) | 609 |
+| [Becoming.Representation.PerronIrreducible.peripheral_iff_period_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L613) | 613 |
+| [Becoming.Representation.PerronIrreducible.peripheral_spectrum_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L618) | 618 |
+| [Becoming.Representation.PerronIrreducible.period_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L626) | 626 |
+| [Becoming.Representation.PerronIrreducible.peripheral_ncard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L639) | 639 |
+| [Becoming.Representation.PerronIrreducible.zero_or_mem_of_mem_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L660) | 660 |
+| [Becoming.Representation.PerronIrreducible.eventual_mem_iff_gcd_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L673) | 673 |
+| [Becoming.Representation.PerronIrreducible.eventual_return_iff_period_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L681) | 681 |
+| [Becoming.Representation.PerronIrreducible.period_attained_by_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L688) | 688 |
+| [Becoming.Representation.PerronIrreducible.eventually_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L702) | 702 |
+| [Becoming.Representation.PerronIrreducible.primitive_iff_irreducible_period_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L718) | 718 |
+| [Becoming.Representation.PerronIrreducible.positive_power_iff_only_perron](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L732) | 732 |
+| [Becoming.Representation.PerronIrreducible.cyclic_classes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L755) | 755 |
+| [Becoming.Representation.PerronIrreducible.period_one_of_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L787) | 787 |
+| [Becoming.Representation.PerronIrreducible.cycle_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L793) | 793 |
+| [Becoming.Representation.PerronIrreducible.swap_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L799) | 799 |
+| [Becoming.Representation.PerronIrreducible.golden_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L805) | 805 |
+| [Becoming.Representation.PerronIrreducible.perron_charpoly_simple_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L820) | 820 |
+| [Becoming.Representation.PerronIrreducible.perron_charpoly_simple_root_of_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L861) | 861 |
+| [Becoming.Representation.PerronIrreducible.perron_reducible_double_root_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L870) | 870 |
 
 Definitions and types:
 
-- `def` [Becoming.Representation.PerronIrreducible.ClosedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L220) (L220)
-- `structure` [Becoming.Representation.PerronIrreducible.EdgePhases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L224) (L224)
-- `def` [Becoming.Representation.PerronIrreducible.swapFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L493) (L493)
-- `def` [Becoming.Representation.PerronIrreducible.cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L525) (L525)
-- `def` [Becoming.Representation.PerronIrreducible.period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L584) (L584)
+- `def` [Becoming.Representation.PerronIrreducible.ClosedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L223) (L223)
+- `structure` [Becoming.Representation.PerronIrreducible.EdgePhases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L227) (L227)
+- `def` [Becoming.Representation.PerronIrreducible.swapFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L496) (L496)
+- `def` [Becoming.Representation.PerronIrreducible.cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L528) (L528)
+- `def` [Becoming.Representation.PerronIrreducible.period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean#L587) (L587)
 
 </details>
 
@@ -4215,7 +4249,7 @@ Definitions and types:
 <details>
 <summary>StatisticalLearningBounds.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean`
 
@@ -4348,7 +4382,7 @@ Definitions and types:
 <details>
 <summary>DeepMatrixBalanceAndRank.lean — 12 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean`
 

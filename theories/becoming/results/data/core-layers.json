@@ -605,11 +605,11 @@
       "layer": "core_developments",
       "loc": 2476,
       "module": "Becoming.CausalAbstraction",
-      "periphery_importers": 4,
+      "periphery_importers": 5,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalAbstraction.lean",
       "theorems": 57,
-      "total_importers": 9
+      "total_importers": 10
     },
     {
       "core_importers": 4,
@@ -3478,11 +3478,11 @@
       "layer": "mother_kernel",
       "loc": 919,
       "module": "Becoming.Kernel.FiniteCounting",
-      "periphery_importers": 54,
+      "periphery_importers": 53,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "theorems": 43,
-      "total_importers": 69
+      "total_importers": 68
     },
     {
       "core_importers": 27,
@@ -8203,11 +8203,11 @@
       "layer": "mother_kernel",
       "loc": 919,
       "module": "Becoming.Kernel.FiniteCounting",
-      "periphery_importers": 54,
+      "periphery_importers": 53,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
       "theorems": 43,
-      "total_importers": 69
+      "total_importers": 68
     },
     {
       "core_importers": 26,
