@@ -11,20 +11,20 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 784 modules are listed on 10 parts of about equal size, the largest 746,083 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 785 modules are listed on 10 parts of about equal size, the largest 749,534 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 10](../lean-declarations/becoming-periphery-part-1.md) | 89, from AestheticCognitionMirror.lean to NonPerturbative2DJTAndPageCurve.lean | 1,653 |
-| [Part 2 of 10](../lean-declarations/becoming-periphery-part-2.md) | 59, from PowersTypeIIIFactors.lean to APSSelfGeneration.lean | 1,589 |
-| [Part 3 of 10](../lean-declarations/becoming-periphery-part-3.md) | 83, from APSSelfGenerationTheory.lean to Consistency.lean | 1,845 |
-| [Part 4 of 10](../lean-declarations/becoming-periphery-part-4.md) | 56, from LevelAlgebra.lean to FrontierB.lean | 1,721 |
-| [Part 5 of 10](../lean-declarations/becoming-periphery-part-5.md) | 91, from ContinuousOntologyDiscovery.lean to EndogenousCouplingEvolution.lean | 1,659 |
-| [Part 6 of 10](../lean-declarations/becoming-periphery-part-6.md) | 76, from OverlappingGenerationsCrux.lean to DualTimescalePlasticity.lean | 1,471 |
-| [Part 7 of 10](../lean-declarations/becoming-periphery-part-7.md) | 98, from PrecisionAndEoS.lean to SuperlinearWireTC0FastCAPP.lean | 1,586 |
+| [Part 1 of 10](../lean-declarations/becoming-periphery-part-1.md) | 89, from AestheticCognitionMirror.lean to LatticeYMAreaLawAnd2DYM.lean | 1,611 |
+| [Part 2 of 10](../lean-declarations/becoming-periphery-part-2.md) | 56, from NonPerturbative2DJTAndPageCurve.lean to ReplicatorThresholdsWitnesses.lean | 1,628 |
+| [Part 3 of 10](../lean-declarations/becoming-periphery-part-3.md) | 87, from RenewalBridge.lean to Consistency.lean | 1,860 |
+| [Part 4 of 10](../lean-declarations/becoming-periphery-part-4.md) | 55, from LevelAlgebra.lean to LinearBlankets.lean | 1,721 |
+| [Part 5 of 10](../lean-declarations/becoming-periphery-part-5.md) | 92, from FrontierB.lean to EndogenousCouplingEvolution.lean | 1,659 |
+| [Part 6 of 10](../lean-declarations/becoming-periphery-part-6.md) | 75, from OverlappingGenerationsCrux.lean to Core.lean | 1,462 |
+| [Part 7 of 10](../lean-declarations/becoming-periphery-part-7.md) | 99, from DualTimescalePlasticity.lean to SuperlinearWireTC0FastCAPP.lean | 1,595 |
 | [Part 8 of 10](../lean-declarations/becoming-periphery-part-8.md) | 76, from WhiteBoxSeamAndDepth3TC0.lean to SharpCompatibility.lean | 2,088 |
-| [Part 9 of 10](../lean-declarations/becoming-periphery-part-9.md) | 79, from SubalgebraBoundary.lean to FlatnessStability.lean | 1,795 |
-| [Part 10 of 10](../lean-declarations/becoming-periphery-part-10.md) | 77, from HomogeneousKKTImplicitBias.lean to PerformativeCoadaptation.lean | 1,779 |
+| [Part 9 of 10](../lean-declarations/becoming-periphery-part-9.md) | 78, from SubalgebraBoundary.lean to DeepMatrixBalanceAndRank.lean | 1,775 |
+| [Part 10 of 10](../lean-declarations/becoming-periphery-part-10.md) | 78, from FlatnessStability.lean to PerformativeCoadaptation.lean | 1,799 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -97,6 +97,7 @@ This group's 784 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-56e118807d3b"></a>[Core.lean](../lean-declarations/becoming-periphery-part-1.md#module-56e118807d3b) | part 1 | 10 |
 | <a id="module-11a1b29892f0"></a>[FourWallUnifiedCone.lean](../lean-declarations/becoming-periphery-part-1.md#module-11a1b29892f0) | part 1 | 21 |
 | <a id="module-a94fe0c95140"></a>[GroupSliceDegeneration.lean](../lean-declarations/becoming-periphery-part-1.md#module-a94fe0c95140) | part 1 | 19 |
+| <a id="module-b0fdc617d1ee"></a>[PluralFoundations.lean](../lean-declarations/becoming-periphery-part-1.md#module-b0fdc617d1ee) | part 1 | 12 |
 | <a id="module-c22275349f68"></a>[PluralHarmonicNexus.lean](../lean-declarations/becoming-periphery-part-1.md#module-c22275349f68) | part 1 | 30 |
 | <a id="module-620c86315b04"></a>[BoundaryCalculusCore.lean](../lean-declarations/becoming-periphery-part-1.md#module-620c86315b04) | part 1 | 40 |
 | <a id="module-9b0d68cfd9c9"></a>[CatClosure.lean](../lean-declarations/becoming-periphery-part-1.md#module-9b0d68cfd9c9) | part 1 | 2 |
@@ -116,7 +117,7 @@ This group's 784 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-fde5d85a660b"></a>[SpaceHierarchy.lean](../lean-declarations/becoming-periphery-part-1.md#module-fde5d85a660b) | part 1 | 23 |
 | <a id="module-73d9fa5bc917"></a>[CFP9AnalyticFrontiers.lean](../lean-declarations/becoming-periphery-part-1.md#module-73d9fa5bc917) | part 1 | 7 |
 | <a id="module-77eb2307bcdb"></a>[LatticeYMAreaLawAnd2DYM.lean](../lean-declarations/becoming-periphery-part-1.md#module-77eb2307bcdb) | part 1 | 60 |
-| <a id="module-dcefa9bf4c71"></a>[NonPerturbative2DJTAndPageCurve.lean](../lean-declarations/becoming-periphery-part-1.md#module-dcefa9bf4c71) | part 1 | 54 |
+| <a id="module-dcefa9bf4c71"></a>[NonPerturbative2DJTAndPageCurve.lean](../lean-declarations/becoming-periphery-part-2.md#module-dcefa9bf4c71) | part 2 | 54 |
 | <a id="module-e04bfc573366"></a>[PowersTypeIIIFactors.lean](../lean-declarations/becoming-periphery-part-2.md#module-e04bfc573366) | part 2 | 115 |
 | <a id="module-9f034f46b983"></a>[UnifiedMotherLaw.lean](../lean-declarations/becoming-periphery-part-2.md#module-9f034f46b983) | part 2 | 22 |
 | <a id="module-9d9264f42b77"></a>[CFP9DiscreteGaugeGravity.lean](../lean-declarations/becoming-periphery-part-2.md#module-9d9264f42b77) | part 2 | 3 |
@@ -172,10 +173,10 @@ This group's 784 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-c1d0819b9fe0"></a>[ReplicatorThresholds.lean](../lean-declarations/becoming-periphery-part-2.md#module-c1d0819b9fe0) | part 2 | 0 |
 | <a id="module-151d288f9dad"></a>[ReplicatorThresholdsTheory.lean](../lean-declarations/becoming-periphery-part-2.md#module-151d288f9dad) | part 2 | 26 |
 | <a id="module-9796f5a423f7"></a>[ReplicatorThresholdsWitnesses.lean](../lean-declarations/becoming-periphery-part-2.md#module-9796f5a423f7) | part 2 | 22 |
-| <a id="module-2a8248ef137c"></a>[RenewalBridge.lean](../lean-declarations/becoming-periphery-part-2.md#module-2a8248ef137c) | part 2 | 7 |
-| <a id="module-09f139f8e531"></a>[DualGluing.lean](../lean-declarations/becoming-periphery-part-2.md#module-09f139f8e531) | part 2 | 8 |
-| <a id="module-cdabed126d87"></a>[ConstructiveSynthesis.lean](../lean-declarations/becoming-periphery-part-2.md#module-cdabed126d87) | part 2 | 0 |
-| <a id="module-a72b294c2f80"></a>[APSSelfGeneration.lean](../lean-declarations/becoming-periphery-part-2.md#module-a72b294c2f80) | part 2 | 0 |
+| <a id="module-2a8248ef137c"></a>[RenewalBridge.lean](../lean-declarations/becoming-periphery-part-3.md#module-2a8248ef137c) | part 3 | 7 |
+| <a id="module-09f139f8e531"></a>[DualGluing.lean](../lean-declarations/becoming-periphery-part-3.md#module-09f139f8e531) | part 3 | 8 |
+| <a id="module-cdabed126d87"></a>[ConstructiveSynthesis.lean](../lean-declarations/becoming-periphery-part-3.md#module-cdabed126d87) | part 3 | 0 |
+| <a id="module-a72b294c2f80"></a>[APSSelfGeneration.lean](../lean-declarations/becoming-periphery-part-3.md#module-a72b294c2f80) | part 3 | 0 |
 | <a id="module-be35a4722057"></a>[APSSelfGenerationTheory.lean](../lean-declarations/becoming-periphery-part-3.md#module-be35a4722057) | part 3 | 27 |
 | <a id="module-7d2f8fbe64ed"></a>[APSSelfGenerationWitnesses.lean](../lean-declarations/becoming-periphery-part-3.md#module-7d2f8fbe64ed) | part 3 | 24 |
 | <a id="module-2237092f7bdb"></a>[ContinualWeightFlowBridge.lean](../lean-declarations/becoming-periphery-part-3.md#module-2237092f7bdb) | part 3 | 21 |
@@ -314,7 +315,7 @@ This group's 784 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-08914cd7e653"></a>[ExpectedFreeEnergyReals.lean](../lean-declarations/becoming-periphery-part-4.md#module-08914cd7e653) | part 4 | 49 |
 | <a id="module-00dcabf3b882"></a>[FreeEnergyReals.lean](../lean-declarations/becoming-periphery-part-4.md#module-00dcabf3b882) | part 4 | 71 |
 | <a id="module-4cd0718b9ba1"></a>[LinearBlankets.lean](../lean-declarations/becoming-periphery-part-4.md#module-4cd0718b9ba1) | part 4 | 62 |
-| <a id="module-9e5b005989da"></a>[FrontierB.lean](../lean-declarations/becoming-periphery-part-4.md#module-9e5b005989da) | part 4 | 0 |
+| <a id="module-9e5b005989da"></a>[FrontierB.lean](../lean-declarations/becoming-periphery-part-5.md#module-9e5b005989da) | part 5 | 0 |
 | <a id="module-a16dd3fb9bfd"></a>[ContinuousOntologyDiscovery.lean](../lean-declarations/becoming-periphery-part-5.md#module-a16dd3fb9bfd) | part 5 | 59 |
 | <a id="module-61b6bf755a7c"></a>[MarkovBasinStability.lean](../lean-declarations/becoming-periphery-part-5.md#module-61b6bf755a7c) | part 5 | 49 |
 | <a id="module-8630613d8d5d"></a>[PostQuantumUniversality.lean](../lean-declarations/becoming-periphery-part-5.md#module-8630613d8d5d) | part 5 | 74 |
@@ -481,7 +482,7 @@ This group's 784 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-f365e24c08db"></a>[RelationalGluingCore.lean](../lean-declarations/becoming-periphery-part-6.md#module-f365e24c08db) | part 6 | 25 |
 | <a id="module-683c549ac8c6"></a>[NeuralCognitiveDynamics.lean](../lean-declarations/becoming-periphery-part-6.md#module-683c549ac8c6) | part 6 | 1 |
 | <a id="module-23427b73aa70"></a>[Core.lean](../lean-declarations/becoming-periphery-part-6.md#module-23427b73aa70) | part 6 | 13 |
-| <a id="module-63a67838f9d7"></a>[DualTimescalePlasticity.lean](../lean-declarations/becoming-periphery-part-6.md#module-63a67838f9d7) | part 6 | 9 |
+| <a id="module-63a67838f9d7"></a>[DualTimescalePlasticity.lean](../lean-declarations/becoming-periphery-part-7.md#module-63a67838f9d7) | part 7 | 9 |
 | <a id="module-64f9fd87262a"></a>[PrecisionAndEoS.lean](../lean-declarations/becoming-periphery-part-7.md#module-64f9fd87262a) | part 7 | 12 |
 | <a id="module-85d76f5d06ec"></a>[SuperpositionInterference.lean](../lean-declarations/becoming-periphery-part-7.md#module-85d76f5d06ec) | part 7 | 8 |
 | <a id="module-7868c03d61be"></a>[WorldModelBridge.lean](../lean-declarations/becoming-periphery-part-7.md#module-7868c03d61be) | part 7 | 10 |
@@ -734,7 +735,7 @@ This group's 784 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-b3590527580b"></a>[AlmostSureConsistency.lean](../lean-declarations/becoming-periphery-part-9.md#module-b3590527580b) | part 9 | 14 |
 | <a id="module-ab65b59bd8df"></a>[BanditBlindness.lean](../lean-declarations/becoming-periphery-part-9.md#module-ab65b59bd8df) | part 9 | 36 |
 | <a id="module-691114c47f9f"></a>[DeepMatrixBalanceAndRank.lean](../lean-declarations/becoming-periphery-part-9.md#module-691114c47f9f) | part 9 | 7 |
-| <a id="module-71f539e6dc78"></a>[FlatnessStability.lean](../lean-declarations/becoming-periphery-part-9.md#module-71f539e6dc78) | part 9 | 20 |
+| <a id="module-71f539e6dc78"></a>[FlatnessStability.lean](../lean-declarations/becoming-periphery-part-10.md#module-71f539e6dc78) | part 10 | 20 |
 | <a id="module-3b42c8427953"></a>[HomogeneousKKTImplicitBias.lean](../lean-declarations/becoming-periphery-part-10.md#module-3b42c8427953) | part 10 | 11 |
 | <a id="module-4199be486ae3"></a>[ImplicitBias.lean](../lean-declarations/becoming-periphery-part-10.md#module-4199be486ae3) | part 10 | 18 |
 | <a id="module-151e5fa784cb"></a>[LazyRichPhaseTransition.lean](../lean-declarations/becoming-periphery-part-10.md#module-151e5fa784cb) | part 10 | 15 |

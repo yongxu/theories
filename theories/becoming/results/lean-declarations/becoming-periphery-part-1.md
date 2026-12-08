@@ -3105,7 +3105,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean`
 
-Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`, `BipolarOpenTower.PluralHarmonicNexus`
+Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`, `BipolarOpenTower.PluralHarmonicNexus`, `BipolarOpenTower.PluralFoundations`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3314,6 +3314,71 @@ Definitions and types:
 - `def` [BipolarOpenTower.GroupSlice.v4StepSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L238) (L238)
 - `def` [BipolarOpenTower.GroupSlice.unitDropNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L272) (L272)
 - `def` [BipolarOpenTower.GroupSlice.unitDropDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L276) (L276)
+
+</details>
+
+<a id="module-b0fdc617d1ee"></a>
+
+<details>
+<summary>PluralFoundations.lean — 46 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Diagonal`, `Becoming.Grammar`, `Becoming.FinitePrefixFirewall`, `BipolarOpenTower.Core`, `BipolarOpenTower.PluralHarmonicNexus`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.PluralFoundations.phn2_coarsening_breaks_exact_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L140) | 140 |
+| [BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L157) | 157 |
+| [BipolarOpenTower.PluralFoundations.phn2_homogeneous_pair_fails_together](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L236) | 236 |
+| [BipolarOpenTower.PluralFoundations.phn2_homogeneous_multiplicity_collapses_under_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L248) | 248 |
+| [BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L270) | 270 |
+| [BipolarOpenTower.PluralFoundations.phn2_common_coarsening_is_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L346) | 346 |
+| [BipolarOpenTower.PluralFoundations.phn2_uniform_bool_quotient_splits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L359) | 359 |
+| [BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L384) | 384 |
+| [BipolarOpenTower.PluralFoundations.phn2_blindness_and_shift_recur_at_every_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L456) | 456 |
+| [BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L557) | 557 |
+| [BipolarOpenTower.PluralFoundations.phn2_prefix_agree_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L617) | 617 |
+| [BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L652) | 652 |
+
+Definitions and types:
+
+- `inductive` [BipolarOpenTower.PluralFoundations.Phn2DiffState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L75) (L75)
+- `def` [BipolarOpenTower.PluralFoundations.phn2DiffStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L81) (L81)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L87) (L87)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L97) (L97)
+- `def` [BipolarOpenTower.PluralFoundations.phn2DiffCoarseProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L113) (L113)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffFineInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L119) (L119)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffCoarseInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L129) (L129)
+- `def` [BipolarOpenTower.PluralFoundations.phn2LocusSurvivesShock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L223) (L223)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2HomogeneousPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L230) (L230)
+- `inductive` [BipolarOpenTower.PluralFoundations.Phn2TriWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L292) (L292)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L298) (L298)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L304) (L304)
+- `def` [BipolarOpenTower.PluralFoundations.phn2TargetA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L310) (L310)
+- `def` [BipolarOpenTower.PluralFoundations.phn2TargetB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L316) (L316)
+- `def` [BipolarOpenTower.PluralFoundations.phn2SafeRoute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L322) (L322)
+- `def` [BipolarOpenTower.PluralFoundations.phn2RespA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L325) (L325)
+- `def` [BipolarOpenTower.PluralFoundations.phn2RespB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L330) (L330)
+- `def` [BipolarOpenTower.PluralFoundations.phn2CrossRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L335) (L335)
+- `def` [BipolarOpenTower.PluralFoundations.phn2CrossResp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L339) (L339)
+- `structure` [BipolarOpenTower.PluralFoundations.Phn2PublicWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L479) (L479)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsSelf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L484) (L484)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsPublic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L487) (L487)
+- `def` [BipolarOpenTower.PluralFoundations.phn2JointViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L490) (L490)
+- `def` [BipolarOpenTower.PluralFoundations.phn2SelfAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L494) (L494)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PublicPairAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L498) (L498)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2PublicCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L502) (L502)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2PublicDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L512) (L512)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2SelfInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L527) (L527)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2PublicPairInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L537) (L537)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PublicGoodSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L601) (L601)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PublicDelayedBlindSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L606) (L606)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PrefixList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L611) (L611)
+- `structure` [BipolarOpenTower.PluralFoundations.Phn2PluralFoundationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L634) (L634)
+- `def` [BipolarOpenTower.PluralFoundations.phn2CanonicalFoundationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L640) (L640)
 
 </details>
 
@@ -4504,108 +4569,6 @@ Definitions and types:
 - `def` [CFP9AnalyticFrontiers.alwaysGappedTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/LatticeYMAreaLawAnd2DYM.lean#L1353) (L1353)
 - `def` [CFP9AnalyticFrontiers.lateGapCollapseTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/LatticeYMAreaLawAnd2DYM.lean#L1357) (L1357)
 - `def` [CFP9AnalyticFrontiers.latticeYMEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/LatticeYMAreaLawAnd2DYM.lean#L1378) (L1378)
-
-</details>
-
-<a id="module-dcefa9bf4c71"></a>
-
-<details>
-<summary>NonPerturbative2DJTAndPageCurve.lean — 83 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean`
-
-Imports: `Becoming.Kernel.Modal`, `OperationalSpace.Base`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9AnalyticFrontiers.jtTotalBHBound_eq_generalizedEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L117) | 117 |
-| [CFP9AnalyticFrontiers.jtTotalBHBound_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L122) | 122 |
-| [CFP9AnalyticFrontiers.islandSaddleEntropy_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L143) | 143 |
-| [CFP9AnalyticFrontiers.hawkingSaddleEntropy_strictMono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L165) | 165 |
-| [CFP9AnalyticFrontiers.hawkingSaddleEntropy_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L170) | 170 |
-| [CFP9AnalyticFrontiers.evapDilaton_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L175) | 175 |
-| [CFP9AnalyticFrontiers.evapDilaton_le_phi_h](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L179) | 179 |
-| [CFP9AnalyticFrontiers.evapDilaton_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L184) | 184 |
-| [CFP9AnalyticFrontiers.islandSaddleEntropy_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L189) | 189 |
-| [CFP9AnalyticFrontiers.islandSaddleEntropy_le_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L194) | 194 |
-| [CFP9AnalyticFrontiers.islandSaddleEntropy_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L203) | 203 |
-| [CFP9AnalyticFrontiers.islandSaddleEntropy_ge_extremal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L211) | 211 |
-| [CFP9AnalyticFrontiers.islandSaddleEntropy_reaches_extremal_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L220) | 220 |
-| [CFP9AnalyticFrontiers.pageTime_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L232) | 232 |
-| [CFP9AnalyticFrontiers.hawking_eq_island_at_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L249) | 249 |
-| [CFP9AnalyticFrontiers.hawking_lt_island_of_lt_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L321) | 321 |
-| [CFP9AnalyticFrontiers.island_le_hawking_of_ge_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L329) | 329 |
-| [CFP9AnalyticFrontiers.island_lt_hawking_of_gt_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L337) | 337 |
-| [CFP9AnalyticFrontiers.jtPageEntropy_eq_hawking_of_le_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L345) | 345 |
-| [CFP9AnalyticFrontiers.jtPageEntropy_eq_island_of_ge_pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L352) | 352 |
-| [CFP9AnalyticFrontiers.jtPageEntropy_unitarity_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L357) | 357 |
-| [CFP9AnalyticFrontiers.jtPageEntropy_increasing_pre_page](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L361) | 361 |
-| [CFP9AnalyticFrontiers.jtPageEntropy_nonincreasing_post_page](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L368) | 368 |
-| [CFP9AnalyticFrontiers.eternal_jt_pageTime_eq_unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L375) | 375 |
-| [CFP9AnalyticFrontiers.unitarityViolationTime_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L383) | 383 |
-| [CFP9AnalyticFrontiers.hawkingSaddleEntropy_at_unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L387) | 387 |
-| [CFP9AnalyticFrontiers.pageTime_le_unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L393) | 393 |
-| [CFP9AnalyticFrontiers.replicaWormholeTerm_eq_exp_neg_S0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L416) | 416 |
-| [CFP9AnalyticFrontiers.jtTwoSaddlePurity_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L435) | 435 |
-| [CFP9AnalyticFrontiers.jtTwoSaddlePurity_ge_max_saddle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L439) | 439 |
-| [CFP9AnalyticFrontiers.jtTwoSaddlePurity_le_two_mul_max_saddle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L448) | 448 |
-| [CFP9AnalyticFrontiers.jtEffectiveEntropy_le_jtPageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L459) | 459 |
-| [CFP9AnalyticFrontiers.jtPageEntropy_sub_log_two_le_jtEffectiveEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L467) | 467 |
-| [CFP9AnalyticFrontiers.jtEffectiveEntropy_unitarity_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L476) | 476 |
-| [CFP9AnalyticFrontiers.replicaWormhole_dominates_post_page](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L480) | 480 |
-| [CFP9AnalyticFrontiers.jtPageCurveLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L497) | 497 |
-| [CFP9AnalyticFrontiers.jtRenormIsland_eq_island_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L523) | 523 |
-| [CFP9AnalyticFrontiers.jtRenormPageEntropy_eq_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L528) | 528 |
-| [CFP9AnalyticFrontiers.jtRenorm_crossover_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L537) | 537 |
-| [CFP9AnalyticFrontiers.jtRenorm_deltaS_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L544) | 544 |
-| [CFP9AnalyticFrontiers.jt_hawking_crossed_product_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L570) | 570 |
-| [CFP9AnalyticFrontiers.jt_clpw_trace_and_page_diff_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L597) | 597 |
-| [CFP9AnalyticFrontiers.jt_pre_page_matches_horizon_gsl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L621) | 621 |
-| [CFP9AnalyticFrontiers.jt_horizon_laws_hold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L647) | 647 |
-| [CFP9AnalyticFrontiers.jtRenormTransitionLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L677) | 677 |
-| [CFP9AnalyticFrontiers.jtRenormTransitionLaw_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L687) | 687 |
-| [CFP9AnalyticFrontiers.perturbative_truncation_violates_unitarity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L719) | 719 |
-| [CFP9AnalyticFrontiers.perturbative_omits_wormhole_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L756) | 756 |
-| [CFP9AnalyticFrontiers.canonicalJTParams_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L789) | 789 |
-| [CFP9AnalyticFrontiers.canonicalJTParams_post_page_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L813) | 813 |
-| [CFP9AnalyticFrontiers.jt_cShift_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L825) | 825 |
-| [CFP9AnalyticFrontiers.jt_descriptive_paramIndep_4d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L852) | 852 |
-| [CFP9AnalyticFrontiers.jt_2d_cannot_entail_4d_curved_qg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L860) | 860 |
-| [CFP9AnalyticFrontiers.jt_2d_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L884) | 884 |
-
-Definitions and types:
-
-- `structure` [CFP9AnalyticFrontiers.JTGravityParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L95) (L95)
-- `def` [CFP9AnalyticFrontiers.jtTotalBHBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L114) (L114)
-- `def` [CFP9AnalyticFrontiers.hawkingSaddleEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L130) (L130)
-- `def` [CFP9AnalyticFrontiers.evapDilaton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L135) (L135)
-- `def` [CFP9AnalyticFrontiers.islandSaddleEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L140) (L140)
-- `def` [CFP9AnalyticFrontiers.jtPageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L149) (L149)
-- `def` [CFP9AnalyticFrontiers.pageTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L155) (L155)
-- `def` [CFP9AnalyticFrontiers.unitarityViolationTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L162) (L162)
-- `def` [CFP9AnalyticFrontiers.hawkingPurityTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L408) (L408)
-- `def` [CFP9AnalyticFrontiers.replicaWormholeTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L413) (L413)
-- `def` [CFP9AnalyticFrontiers.jtTwoSaddlePurity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L427) (L427)
-- `def` [CFP9AnalyticFrontiers.jtEffectiveEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L432) (L432)
-- `structure` [CFP9AnalyticFrontiers.JTPageCurveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L487) (L487)
-- `def` [CFP9AnalyticFrontiers.jtRenormHawking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L511) (L511)
-- `def` [CFP9AnalyticFrontiers.jtRenormIsland](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L516) (L516)
-- `def` [CFP9AnalyticFrontiers.jtRenormPageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L520) (L520)
-- `def` [CFP9AnalyticFrontiers.jtHawkingCrossedData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L554) (L554)
-- `structure` [CFP9AnalyticFrontiers.JTCLPWTraceBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L577) (L577)
-- `structure` [CFP9AnalyticFrontiers.JTHorizonGSLBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L607) (L607)
-- `def` [CFP9AnalyticFrontiers.jtToHorizonParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L640) (L640)
-- `structure` [CFP9AnalyticFrontiers.JTRenormConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L658) (L658)
-- `structure` [CFP9AnalyticFrontiers.JTRenormTransitionLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L667) (L667)
-- `def` [CFP9AnalyticFrontiers.PerturbativeOnlyEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L708) (L708)
-- `def` [CFP9AnalyticFrontiers.canonicalJTParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L765) (L765)
-- `def` [CFP9AnalyticFrontiers.canonicalJTRenormConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L782) (L782)
-- `structure` [CFP9AnalyticFrontiers.FourDCurvedSpacetimeSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L837) (L837)
-- `def` [CFP9AnalyticFrontiers.FourDQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L844) (L844)
-- `def` [CFP9AnalyticFrontiers.JTDescriptiveWith4DSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L849) (L849)
-- `def` [CFP9AnalyticFrontiers.jtEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L871) (L871)
 
 </details>
 
