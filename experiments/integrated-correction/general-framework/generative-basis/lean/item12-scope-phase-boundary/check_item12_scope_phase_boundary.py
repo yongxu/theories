@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C`: 2 L1 0-axiom + 4 L2 Mathlib + root).
+"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C` / `IT12E`: 3 L1 0-axiom + 6 L2 Mathlib + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
 1. Stateful lexical comment & string stripper (`/- /- ... -/ -/`, `-- ...`, `"..."`, preserving newlines).
 2. Forbidden-token & multi-line import scanner:
-   - L1 modules (`EndogenousCouplingEvolution`, `OverlappingGenerationsCrux`): forbids `sorry`, `admit`,
+   - L1 modules (`EndogenousCouplingEvolution`, `OverlappingGenerationsCrux`, `CruxAndInvarianceDissection`): forbids `sorry`, `admit`,
      `axiom`, `unsafe`, `implemented_by`, `extern`, `native_decide`, `skipKernelTC`, `opaque`, `partial`,
      `lemma`, `private`, `class`, `instance`, `#eval`, `#reduce`, `#exit`, `funext`, `by_cases`,
      `Classical.*`, plus `Mathlib`, `UniversalKernel`, `QuantumOperatorLayer`, and retired M5 compat shells
@@ -101,28 +101,34 @@ MARKET_WORDS = frozenset({
 FORBIDDEN_REDEF_NAMES = frozenset({"FiberSplit", "ParamIndep"})
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C`) "
-    "across two zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution` and "
-    "`OverlappingGenerationsCrux`), four standard-Mathlib L2 modules (`StochasticOrderThreshold`, "
-    "`ContinuousCouplingNetwork`, `StochasticMultiAgentPercolation`, and `ContinuousOneWayFirewall`), "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C` / `IT12E`) "
+    "across three zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution`, "
+    "`OverlappingGenerationsCrux`, and `CruxAndInvarianceDissection`), six standard-Mathlib L2 modules "
+    "(`StochasticOrderThreshold`, `ContinuousCouplingNetwork`, `StochasticMultiAgentPercolation`, "
+    "`ContinuousOneWayFirewall`, `ContinuousSelfConcernGenesis`, and `ContinuousNonBinaryCourseMenus`), "
     "and root barrel (`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph "
     "persistence with the decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), "
     "assortative reciprocal lock threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / "
     "Le Cam sub-threshold confusion wall (`T_headroom * Δ`, `WALL_IT12_2`) vs constructive SPRT "
     "log-likelihood updater switching to `Weighting.IncreasingInOwn` (`<= δ` error); OLG transitive "
     "scope lift past own finite lifespan vs terminal-generation cutoff (`WALL_IT12_3`) plus `07 §4.7` "
-    "Crux biconditional; continuous-time `Fin n` coupling-weight & reserve co-evolution joining "
-    "`OperationalSpace` (`ContinuousDissipative`/`Willems`) and `ContinuousFourWallCone` (Grönwall "
-    "absorption tube, continuous `WALL_IT12_1`, and hysteresis irreversibility); multi-agent `Fin n` "
-    "reciprocal-cluster percolation expansion vs sub-threshold KL-DPI/Pinsker and adaptive "
-    "Wald–Chernoff fragmentation bounds; and continuous-stochastic exclusion of any zero-return subset "
-    "`U_oneWay` preserving `独 ⊭` (`EvaluativeIndependence.Independent` / `ParamIndep.cannot_entail`) "
-    "and `验 ⊭` (`FinitePrefixFirewall`). "
+    "Crux biconditional; `07 §4.6` `P2`/`P4` effect-closure dissection, four structural `07 §4.7` "
+    "Crux obstructions, `07 §4.2` Step-of-Invariance reduction to non-privileged `de dicto` positionality, "
+    "and finite non-binary multi-level course menus; continuous-time `Fin n` coupling-weight & reserve "
+    "co-evolution joining `OperationalSpace` (`ContinuousDissipative`/`Willems`) and "
+    "`ContinuousFourWallCone`; multi-agent `Fin n` reciprocal-cluster percolation expansion vs "
+    "sub-threshold KL-DPI/Pinsker and adaptive Wald–Chernoff fragmentation bounds; continuous-stochastic "
+    "exclusion of zero-return `U_oneWay`; universal continuous gradient & replicator genesis of "
+    "`Weighting.IncreasingInOwn` vs `WALL_G1..G3` (proxy overpowering, steep discount blindness, zero-return "
+    "one-way invariant); and continuous compact-interval `[0, M]^N` N-player course menus (unique Nash, "
+    "widening reserve/payoff drop, two-threshold continuous reciprocal gate `(N-1)R/(2N) <= κ` local vs "
+    "`(2N-1)R/(2N) < κ` global unique, uncoupled non-interference converse) preserving `独 ⊭` "
+    "(`EvaluativeIndependence.Independent` / `ParamIndep.cannot_entail`) and `验 ⊭` (`FinitePrefixFirewall`). "
     "Limitations & failure walls: theorems hold only inside explicit discrete/continuous/stochastic "
-    "finite-graph models and never establish Rule 2 empirical correspondence; finite passing traces "
-    "never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold "
-    "under cheap severing (`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), terminal cutoff "
-    "(`WALL_IT12_3`), and bounded-drift hysteresis barriers; and dynamics never entail ethical "
+    "models and never establish Rule 2 empirical correspondence; finite passing traces never certify "
+    "eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold under cheap severing "
+    "(`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), terminal cutoff (`WALL_IT12_3`), bounded-drift "
+    "hysteresis barriers, and genesis failure walls (`WALL_G1..G3`); and dynamics never entail ethical "
     "choices toward `U_oneWay` (`独 ⊭`)."
 )
 
@@ -322,6 +328,76 @@ MODULE_SPECS = [
             "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_unrestricted_unentailed",
             "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before",
             "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_prefix_noncertification",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.CruxAndInvarianceDissection",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_carries_downstream",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_satisfies_p2_split",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.wakeRel_dec_all",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.allEffectsPred_closed",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.p2_p4_three_way_separation_witness",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.actual_effect_scope_blind_to_foreclosed_loss",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.ownLine_and_separateBearer_agree_on_joint_widening",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.conflated_bearer_permits_sacrifice_separate_blocks",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.foreseen_scope_rewards_willful_blindness",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.reasonable_foresight_beats_blind_sensor",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.reasonable_foresight_fails_p4_beyond_inquiry",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonPrivileged_deDicto_forces_boundaryInvariant",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonPrivileged_deDicto_forces_unrestricted",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.deSe_indexical_refutes_step_of_invariance",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.privileged_boundary_refutes_step_of_invariance",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.step_of_invariance_exact_reduction_and_nonentailment",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.mem_levelList_iff",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_true_iff",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_widensOn",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal_strict_mono_in_first",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discrete_menu_unique_nash_at_cap",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonBinary_menu_widening_shifts_nash_and_drops_continuation",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_lt_of_lt_add",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonBinary_reciprocal_gate_restores_viable_nash",
+            "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonBinary_four_level_menu_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousSelfConcernGenesis.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.realWeightOrder_increasingInOwn_of_pos_on_own",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.gradient_weight_linear_lower_bound",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.exists_finite_crossing_time",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.universal_gradient_genesis_of_increasingInOwn",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.replicator_selection_generates_self_concern_dominance",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.proxy_overpowering_destroys_self_concern_wall",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.steep_discount_horizon_blinds_delayed_return_wall",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.zero_return_outside_own_invariant_wall",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_paramIndep_nonentailment",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.trajPrefix_agree_before",
+            "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_finite_prefix_wall",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousNonBinaryCourseMenus.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.contMenuWidens_iff_lt",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.xOpt_lt_xNE",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sum_update_eq",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sharedPoolReturn_update_diff",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_at_cap",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_unconstrained",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_widening_nash_obstruction",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_n_player_reserve_collapse",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_stabilizes_opt_iff",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_unique_viable_nash",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_independent_menus_never_drop_nash",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_finite_prefix_wall",
+            "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_evaluative_nonentailment",
         }),
     },
     {

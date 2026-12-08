@@ -1,0 +1,122 @@
+{
+  "lab": "item12-crux-genesis-menu-lab",
+  "row": "IT12E",
+  "split": "heldout",
+  "n_per_arm": 60,
+  "seed_range": [
+    88101,
+    88160
+  ],
+  "freeze_spec_sha256": "52f05f8ecc6ac89c7a67db7b733e77f2525286a4c0e871c9bc379ea6c3809109",
+  "rule2_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "exp1": {
+    "E1_0_p2_p4_three_way_separation": {
+      "n": 60,
+      "separated_count": 60,
+      "separated_rate": 1.0,
+      "foreclosed_ambiguity_count": 60,
+      "foreclosed_ambiguity_rate": 1.0
+    },
+    "E1_1_bearer_conflation_vs_separate_veto": {
+      "n": 60,
+      "conflated_accepts_count": 60,
+      "conflated_accepts_rate": 1.0,
+      "separate_blocks_count": 60,
+      "separate_blocks_rate": 1.0,
+      "inquiry_beats_blind_count": 60,
+      "inquiry_beats_blind_rate": 1.0,
+      "post_inquiry_p4_holds_count": 0,
+      "post_inquiry_p4_holds_rate": 0.0
+    },
+    "E1_2_step_of_invariance_reduction": {
+      "n": 60,
+      "de_dicto_forces_count": 60,
+      "de_dicto_forces_rate": 1.0,
+      "de_se_defeats_count": 60,
+      "de_se_defeats_rate": 1.0,
+      "priv_boundary_defeats_count": 60,
+      "priv_boundary_defeats_rate": 1.0,
+      "normative_entailed_count": 0
+    }
+  },
+  "exp2": {
+    "E2_0_universal_gradient_and_replicator_genesis": {
+      "n": 60,
+      "genesis_count": 60,
+      "genesis_rate": 1.0,
+      "ci95_genesis": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "replicator_dominant_count": 60,
+      "replicator_dominant_rate": 1.0
+    },
+    "E2_1_wall_g1_proxy_overpowering": {
+      "n": 60,
+      "preserved_count": 0,
+      "preserved_rate": 0.0,
+      "wall_triggered_count": 60,
+      "wall_triggered_rate": 1.0
+    },
+    "E2_2_wall_g2_steep_discount_blindness": {
+      "n": 60,
+      "preserved_count": 0,
+      "preserved_rate": 0.0,
+      "wall_triggered_count": 60,
+      "wall_triggered_rate": 1.0
+    },
+    "E2_3_wall_g3_oneway_outsider_invariance": {
+      "n": 60,
+      "identical_survival_count": 60,
+      "identical_survival_rate": 1.0,
+      "prefix_indistinguishable_count": 60,
+      "prefix_indistinguishable_rate": 1.0,
+      "post_horizon_takeover_detected_count": 60,
+      "post_horizon_takeover_detected_rate": 1.0,
+      "steady_false_alarm_count": 0
+    },
+    "p_e2_0_vs_g1": 1.734723475976807e-18,
+    "p_e2_0_vs_g2": 1.734723475976807e-18
+  },
+  "exp3": {
+    "E3_0_nonbinary_and_continuous_widening_drop": {
+      "n": 60,
+      "widening_drop_count": 60,
+      "widening_drop_rate": 1.0,
+      "ci95_drop": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "ville_alarm_count": 60,
+      "ville_alarm_rate": 1.0
+    },
+    "E3_1_weak_gate_wall_below_local_threshold": {
+      "n": 60,
+      "destabilized_count": 60,
+      "destabilized_rate": 1.0
+    },
+    "E3_2_two_threshold_gate_restoration_and_noninterference": {
+      "n": 60,
+      "restored_opt_count": 60,
+      "restored_opt_rate": 1.0,
+      "ci95_restored": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "indep_non_dropping_count": 60,
+      "indep_non_dropping_rate": 1.0
+    },
+    "p_e3_2_vs_ungated": 1.734723475976807e-18,
+    "p_e3_2_vs_weak_gate": 1.734723475976807e-18
+  },
+  "criteria": {
+    "C1_p2_p4_crux_separation": true,
+    "C2_bearer_veto_and_step_invariance": true,
+    "C3_universal_continuous_genesis": true,
+    "C4_genesis_walls_g1_g2": true,
+    "C5_oneway_invariance_and_prefix_wall": true,
+    "C6_continuous_and_nonbinary_menu_widening_drop": true,
+    "C7_two_threshold_gate_restoration_and_noninterference": true
+  },
+  "all_criteria_pass": true
+}

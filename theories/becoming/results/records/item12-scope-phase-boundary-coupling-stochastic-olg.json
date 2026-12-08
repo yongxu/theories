@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F05",
-  "reviewed_at_utc": "2026-12-07T05:46:19+00:00",
+  "reviewed_at_utc": "2026-12-08T11:35:26+00:00",
   "statement": {
-    "en": "Proves discrete and continuous-time phase boundaries for Method Open Item 12: the myopic wall-building trap (`cSever < cSustain`) and hysteresis lock, KL-DPI/Pinsker confusion floor vs. constructive SPRT order switching, overlapping-generations handoff lifting vs. terminal cutoff and 07-SIGNIFICANCE continuity crux equivalence, Gronwall continuous absorption, and stochastic percolation thresholds alongside both non-entailments. (Item12ScopePhaseBoundary: 7 verified Lean files, 162 authored theorems, 364 authored definitions and types under Lean v4.30.0-rc2)."
+    "en": "Proves discrete and continuous-time phase boundaries for Method Open Item 12, 07-SIGNIFICANCE sections 4.2 and 4.6-4.7 The Crux, and 07-SIGNIFICANCE section 10 Course Menus: myopic wall-building trap (cSever < cSustain) and hysteresis lock; KL-DPI/Pinsker confusion floor vs. constructive SPRT order switching; OLG handoff lifting vs. terminal cutoff; P2/P4 effect-closure separation, four structural Crux obstructions, and Step-of-Invariance reduction to non-privileged de dicto positionality; universal continuous gradient/replicator genesis of Weighting.IncreasingInOwn vs. WALL_G1..G3; and discrete non-binary & continuous compact-interval [0, M]^N course menus with two-threshold reciprocal gate restoration alongside both non-entailments. (Item12ScopePhaseBoundary: 10 verified Lean files — 3 L1 zero-axiom + 6 L2 Mathlib + root barrel, 227 authored theorems, 476 authored defs/types / 703 authored declarations under Lean v4.30.0-rc2)."
   },
   "laws": [
     {
@@ -110,6 +110,56 @@
         "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet_holds",
         "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWay_zeroReturn"
       ]
+    },
+    {
+      "en": "Item12ScopePhaseBoundary.CruxAndInvarianceDissection verified L1 zero-axiom module (38 authored theorems, 79 authored defs/types): effect-closure P2/P4 three-way separation, four structural 07-SIGNIFICANCE section 4.7 Crux obstructions, 07-SIGNIFICANCE section 4.2 Step-of-Invariance reduction to non-privileged de dicto positionality, and finite non-binary multi-level course menus. Key theorems: Item12ScopePhaseBoundary.CruxAndInvarianceDissection.actual_effect_scope_blind_to_foreclosed_loss, Item12ScopePhaseBoundary.CruxAndInvarianceDissection.allEffectsPred_closed, Item12ScopePhaseBoundary.CruxAndInvarianceDissection.conflated_bearer_permits_sacrifice_separate_blocks, Item12ScopePhaseBoundary.CruxAndInvarianceDissection.deSe_indexical_refutes_step_of_invariance, Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal_strict_mono_in_first, Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discrete_menu_unique_nash_at_cap.",
+      "declarations": [
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.actual_effect_scope_blind_to_foreclosed_loss",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.allEffectsPred_closed",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.conflated_bearer_permits_sacrifice_separate_blocks",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.deSe_indexical_refutes_step_of_invariance",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal_strict_mono_in_first",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discrete_menu_unique_nash_at_cap",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_carries_downstream",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_satisfies_p2_split",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.foreseen_scope_rewards_willful_blindness",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.mem_levelList_iff",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_true_iff",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_widensOn"
+      ]
+    },
+    {
+      "en": "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis verified L2 module (11 top-level authored theorems / 14 total kernel theorem constants, 21 authored defs/types): universal finite-time gradient and replicator genesis of Weighting.IncreasingInOwn vs walls WALL_G1 (proxy overpowering), WALL_G2 (steep discount blindness), WALL_G3 (zero-return outsider invariance), ParamIndep non-entailment, and finite-prefix wall. Key theorems: Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_finite_prefix_wall, Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_paramIndep_nonentailment, Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.exists_finite_crossing_time, Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.gradient_weight_linear_lower_bound, Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.proxy_overpowering_destroys_self_concern_wall, Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.realWeightOrder_increasingInOwn_of_pos_on_own.",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_paramIndep_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.exists_finite_crossing_time",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.gradient_weight_linear_lower_bound",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.proxy_overpowering_destroys_self_concern_wall",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.realWeightOrder_increasingInOwn_of_pos_on_own",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.replicator_selection_generates_self_concern_dominance",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.steep_discount_horizon_blinds_delayed_return_wall",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.trajPrefix_agree_before",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.universal_gradient_genesis_of_increasingInOwn",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.zero_return_outside_own_invariant_wall"
+      ]
+    },
+    {
+      "en": "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus verified L2 module (13 authored theorems, 12 authored defs/types): compact-interval [0, M]^N equilibrium uniqueness, widening reserve/return drop, two-threshold continuous reciprocal gate ((N-1)R/(2N) <= kappa local vs (2N-1)R/(2N) < kappa global unique), uncoupled non-interference converse, finite-prefix wall, and ParamIndep non-entailment. Key theorems: Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.contMenuWidens_iff_lt, Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_independent_menus_never_drop_nash, Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_evaluative_nonentailment, Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_finite_prefix_wall, Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_at_cap, Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_unconstrained.",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.contMenuWidens_iff_lt",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_independent_menus_never_drop_nash",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_evaluative_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_at_cap",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_unconstrained",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_widening_nash_obstruction",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_n_player_reserve_collapse",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_stabilizes_opt_iff",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_unique_viable_nash",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sharedPoolReturn_update_diff",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sum_update_eq"
+      ]
     }
   ],
   "hypotheses": [
@@ -165,7 +215,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json (status: passed, receipt_sha256: 3ab5ca11d74fd0c2479b0313198ce50c01f0e1876a357e6a6186af56297c0652): 7 files, 162 authored theorems, 364 authored defs/types."
+    "en": "Verified under Lean v4.30.0-rc2 in item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json (status: passed, receipt_sha256: 55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739): 10 files (3 L1 0-axiom + 6 L2 Mathlib + root), 227 authored theorems, 476 authored defs/types (703 total authored declarations)."
   },
   "correspondence": {
     "en": "Formalizes Rows IT12 and IT12C (stage 2 of MindGenesisChain) paired with pre-registered Item 12 and Items 3/5/12 boundary labs."
@@ -389,21 +439,104 @@
       "sha256": "1c69ed0011ff5f3e715c6f3d52082565d619b078a520c605a7a8238930fcde04"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean",
+      "role": "proof",
+      "declarations": [
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.actual_effect_scope_blind_to_foreclosed_loss",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.allEffectsPred_closed",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.conflated_bearer_permits_sacrifice_separate_blocks",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.deSe_indexical_refutes_step_of_invariance",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal_strict_mono_in_first",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discrete_menu_unique_nash_at_cap",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_carries_downstream",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_satisfies_p2_split",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.foreseen_scope_rewards_willful_blindness",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.mem_levelList_iff",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_true_iff",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_widensOn",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natAdd_mul",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natAdd_sub_cancel",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natAdd_sub_of_le",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natLt_sub_of_add_lt",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natMul_assoc",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_add_cancel",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_eq_of_eq_add",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_eq_zero_of_le",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_le_sub_left",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_lt_left_of_lt_add",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_lt_of_lt_add",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_lt_sub_left",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natSub_pos_of_lt",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.natZero_sub",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonBinary_four_level_menu_witness",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonBinary_menu_widening_shifts_nash_and_drops_continuation",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonBinary_reciprocal_gate_restores_viable_nash",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonPrivileged_deDicto_forces_boundaryInvariant",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.nonPrivileged_deDicto_forces_unrestricted",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.ownLine_and_separateBearer_agree_on_joint_widening",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.p2_p4_three_way_separation_witness",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.privileged_boundary_refutes_step_of_invariance",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.reasonable_foresight_beats_blind_sensor",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.reasonable_foresight_fails_p4_beyond_inquiry",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.step_of_invariance_exact_reduction_and_nonentailment",
+        "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.wakeRel_dec_all"
+      ],
+      "sha256": "cc3f6db3407974a051ace9c1515e0173dbb3d5bfe17cf6edd39ac152413660e9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousSelfConcernGenesis.lean",
+      "role": "proof",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_paramIndep_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.exists_finite_crossing_time",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.gradient_weight_linear_lower_bound",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.proxy_overpowering_destroys_self_concern_wall",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.realWeightOrder_increasingInOwn_of_pos_on_own",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.replicator_selection_generates_self_concern_dominance",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.steep_discount_horizon_blinds_delayed_return_wall",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.trajPrefix_agree_before",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.universal_gradient_genesis_of_increasingInOwn",
+        "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.zero_return_outside_own_invariant_wall"
+      ],
+      "sha256": "04f7b5372e33e991d6356879d310c50ba0daf9478afdd8bbf69e93a614a8c899"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousNonBinaryCourseMenus.lean",
+      "role": "proof",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.contMenuWidens_iff_lt",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_independent_menus_never_drop_nash",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_evaluative_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_at_cap",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_unconstrained",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_widening_nash_obstruction",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_n_player_reserve_collapse",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_stabilizes_opt_iff",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_unique_viable_nash",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sharedPoolReturn_update_diff",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sum_update_eq",
+        "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.xOpt_lt_xNE"
+      ],
+      "sha256": "ed9f5565e1327d5e17266c1fc1da1aa70b7840f9e183650c108ea08e12a0ed0e"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "285160ffbe0028f6591bd78ceafd3055c9cc66b0b1ce7bb6c0ecaf3d2724afd0"
+      "sha256": "18ee2d7c3c5a5c6884166284691f60d981ebcc416e80aab0ee70708d64d9e4da"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "3ab5ca11d74fd0c2479b0313198ce50c01f0e1876a357e6a6186af56297c0652"
+      "sha256": "55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
       "role": "integration",
-      "sha256": "b6590e04761791eab48e970cecc7d611579179edfb6af0f5a95a401595ddf7f8"
+      "sha256": "3e504eba5b1711677799bd51766d6ff8501fb7ef043d21bd19da66c467670471"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/test_item12_scope_phase_boundary_tampers.py",
@@ -419,6 +552,11 @@
       "path": "experiments/items3512-closure-boundary-lab/RESULTS.md",
       "role": "provenance",
       "sha256": "e83f489a205bab84f0cae0740140788741defae4949d4f25cd512a06ed1b72a3"
+    },
+    {
+      "path": "experiments/item12-crux-genesis-menu-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "d40e3c96cbff1be832145d50e2c950fc28c5f3f67901e475414de768af129088"
     }
   ],
   "proof_bindings": [
@@ -465,6 +603,27 @@
       "success_value": "passed"
     },
     {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary.CruxAndInvarianceDissection",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousSelfConcernGenesis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousNonBinaryCourseMenus.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
       "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary",
@@ -475,6 +634,9 @@
   "history": [
     {
       "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified Item12ScopePhaseBoundary package (162 authored theorems) into THEORY-GRAPH and JOINS."
+    },
+    {
+      "en": "2026-12-08 (Row IT12E): Extended Item12ScopePhaseBoundary with CruxAndInvarianceDissection (L1 0-axiom, 38 thms), ContinuousSelfConcernGenesis (L2, 14 thms), and ContinuousNonBinaryCourseMenus (L2, 13 thms), bringing package to 227 authored theorems / 703 authored declarations (receipt sha256 55828f7c75cd13d7...)."
     }
   ]
 }
