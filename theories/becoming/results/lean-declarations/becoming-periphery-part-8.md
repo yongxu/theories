@@ -2265,7 +2265,7 @@ Definitions and types:
 <details>
 <summary>ObservableInquiryAndException.lean — 42 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean) · [Theory](../../topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean`
 
@@ -2326,7 +2326,7 @@ Definitions and types:
 <details>
 <summary>StoppingConflictCore.lean — 16 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean) · [Theory](../../topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean`
 

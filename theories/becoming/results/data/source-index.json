@@ -16304,6 +16304,52 @@
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
       ]
     },
+    "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md": {
+      "title": "Stopping the Halberd and the Dragon-Slayer: Principles of Finding a Way Out in Struggle Without Self-Capture",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/daoli/WISDOM-KERNEL.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
+      ]
+    },
+    "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md": {
+      "title": "止戈与屠龙者：斗争中寻路与免于自锁的完整道理",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+      ]
+    },
     "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md": {
       "title": "Strategic Struggle, Coalition & Asymmetric Game Dynamics",
       "local_links": [

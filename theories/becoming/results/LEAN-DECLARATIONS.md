@@ -24,7 +24,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
 | [Generative core and relational structure](lean-declarations/core.md) | 198 | 2,278 |
-| [Other formal studies](lean-declarations/other.md) | 148 | 6,356 |
+| [Other formal studies](lean-declarations/other.md) | 150 | 6,386 |
 
 <a id="按名称查找--find-by-name"></a>
 ## Find by name
@@ -584,7 +584,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [DualTraceExtinction.lean](lean-declarations/becoming-periphery-part-7.md#module-bd3af83a48d5) | Becoming active periphery |
 | [DualityBridges.lean](lean-declarations/core-part-1.md#module-5d64e090ca32) | Generative core and relational structure |
 | [DualityLifting.lean](lean-declarations/core-part-1.md#module-6972f0e89d4e) | Generative core and relational structure |
-| [Dump.lean](lean-declarations/other-part-2.md#module-32cdeb7712e1) | Other formal studies |
+| [Dump.lean](lean-declarations/other-part-3.md#module-32cdeb7712e1) | Other formal studies |
 | [DynamicCausalSets.lean](lean-declarations/becoming-periphery-part-2.md#module-cfc6d45e6aed) | Becoming active periphery |
 | [DynamicClassification.lean](lean-declarations/core-part-1.md#module-b7c8638a14c9) | Generative core and relational structure |
 | [DynamicConsequences.lean](lean-declarations/core-part-1.md#module-bf65a1ee68e5) | Generative core and relational structure |
@@ -1891,6 +1891,8 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [SealedLaxComposition.lean](lean-declarations/becoming-core-part-9.md#module-67dc0cf85920) | Becoming pure core |
 | [SeamAndTurn.lean](lean-declarations/becoming-periphery-part-8.md#module-f4056436f78b) | Becoming active periphery |
 | [SeamLoop.lean](lean-declarations/becoming-core-part-9.md#module-e35f1631a715) | Becoming pure core |
+| [SeamLoopIdealEquiv.lean](lean-declarations/other-part-2.md#module-c06a5b8bce77) | Other formal studies |
+| [SeamLoopIdealExport.lean](lean-declarations/other-part-2.md#module-1b5e7705114b) | Other formal studies |
 | [SeamLoopSwitchoverBridge.lean](lean-declarations/becoming-core-part-9.md#module-8d1c2fa2a340) | Becoming pure core |
 | [SecondOrder.lean](lean-declarations/abstraction.md#module-438373a5bced) | Abstraction, applicability and constitution |
 | [SecondOrderCondensation.lean](lean-declarations/becoming-periphery-part-8.md#module-d2b3c6978240) | Becoming active periphery |
@@ -2245,7 +2247,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [XRayDichotomy.lean](lean-declarations/becoming-periphery-part-3.md#module-d4c80de1ccd5) | Becoming active periphery |
 | [XorSatJumpWall.lean](lean-declarations/becoming-periphery-part-8.md#module-5c5c5747dedb) | Becoming active periphery |
 | [ZeroKnowledgeAndThreshold.lean](lean-declarations/becoming-periphery-part-3.md#module-7f2fdf46c648) | Becoming active periphery |
-| [boundary_check.lean](lean-declarations/other-part-2.md#module-9c753b6e9d67) | Other formal studies |
+| [boundary_check.lean](lean-declarations/other-part-3.md#module-9c753b6e9d67) | Other formal studies |
 | [delegated_umegaki.lean](lean-declarations/other-part-1.md#module-e6d09b454c8e) | Other formal studies |
 | [export_FiniteWitnessSoundness.lean](lean-declarations/other-part-1.md#module-bd9c52933048) | Other formal studies |
 | [export_TaintPreservation.lean](lean-declarations/other-part-1.md#module-4cfc5272a9b7) | Other formal studies |
