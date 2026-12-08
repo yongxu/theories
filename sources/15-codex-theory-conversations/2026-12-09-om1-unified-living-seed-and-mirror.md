@@ -31,12 +31,28 @@
 
 > 请开一个 swarm，然后把这些一起优雅和谐地与当下的进度共进的方式做完。
 
+### Message 7 (`2026-12-09`, 03:16–03:22 follow-up)
+
+> 我觉得还可以，先这样吧，我们继续推进其他的。
+
+### Message 8 (`2026-12-09`, 03:16–03:22 follow-up)
+
+> 把“一体之器（无执宰互镜）”推到能嵌进真实日常工作流的形态
+> 刚才的是独立 CLI/Web 第一版；下一步可以把它接成真正低摩擦的日常形态（例如直接做成 MCP 工具 / 轻量本地代理 挂进日常 AI 对话或编码工作流，并用真实复杂问答打磨它的反馈质地，做到“不啰嗦、不抢戏、但每次都真照出你漏掉的盲区”）。
+>
+> 我觉得这是个非常好的主意 - 但是我们的文，以及它的“语法”，完全完成了吗
+
+### Message 9 (`2026-12-09`, 03:16–03:22 follow-up)
+
+> 可以，开始吧，优雅完满结束
+
 ---
 
 ## AI Context & Swarm Synthesis (`OM1` — Not Ren's Words)
 
 - **Strategic diagnostic wave (`OM1` Round 2, read-only board `#1`–`#12`):** Four independent read-only analysts (`leverage-auditor`, `training-frontier`, `transition-strategist`, `redteam-critic`) audited the repository against Ren's primary purpose under strict epistemic discipline (`理 ⊢` proved-under-premises, `用 ▷` empirically tested, argued, and open; respecting `验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS` and `独 ⊭` / `THEWAY.md`), surfacing both core surviving assets (real-LLM wall dossier `Paper 27`, compositional impossibility spine `Paper 28`, 4-channel provenance + `OPEN_LOCUS` + anytime Ville ledger) and sharp external-contact gaps (`0` external human readers, `AD3`/`EX8-WASM` unparsed-prose and oracle walls, `ClosedCapture` risk inside local-only train churn).
-- **Unified convergence deliverables (`OM1` Execution Wave):** Rather than splitting natural wisdom (`道 / Becoming`), AI alignment, and exiting the self-converging `meta-attractor` into separate competing brands, `OM1` lands them as one inseparable whole across three tracks coordinated alongside existing workboard progress:
+- **Unified convergence deliverables (`OM1` Phase 1 landed on `main @ 98f15004a0` via `HC-TRAIN-189`):** Rather than splitting natural wisdom (`道 / Becoming`), AI alignment, and exiting the self-converging `meta-attractor` into separate competing brands, `OM1` Phase 1 landed them as one inseparable whole across three tracks coordinated alongside existing workboard progress:
   1. **一体之言 (`living-essay-author`):** Bilingual public-facing living seed ([`LIVING-SEED.zh.md`](../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md) / [`LIVING-SEED.md`](../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.md)).
   2. **一体之器 (`mirror-builder`):** Pure Python stdlib, non-sovereign local mirror tool ([`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md)).
   3. **一体之向与和解共进 (`direction-steward`):** This verbatim source record, updated [`_process/DIRECTION.md`](../../_process/DIRECTION.md), respectful stopping-boundary memo for `CC2` / `HC1` ([`HARMONIOUS-CONVERGENCE-NOTE.md`](../../drafts/2026-12-09-om1-living-seed/HARMONIOUS-CONVERGENCE-NOTE.md)), and workboard row [`_process/board/rows/OM1.md`](../../_process/board/rows/OM1.md).
+- **Phase 2 daily-workflow upgrade (`OM1` Phase 2, `#25`–`#29`):** Following Ren's 03:16–03:22 confirmation (`Messages 7–9`), `mirror-builder` and `coldread-verifier` upgraded `tools/non_sovereign_mirror/` with the 5-slot `WenMirrorFrame` (`定 / 境·略 / 缺 / 探 / 守界` + `is_ought_smuggling_detected`), 6-line `format_compact_card`, `check_action` (`ALLOW` / `RETRY_WITH_TAINT_DIFF` / `OPEN_LOCUS_CONFIRM` / `OBSTRUCTED`), 5 built-in scenarios, extended feedback ledger (`unmapped_edge`), and a pure-stdlib stdio MCP JSON-RPC 2.0 server (`mcp_server.py`) without introducing brittle NL-to-IR regexes (`CGG4` / `EX8-PARA-UNPARSED` walls respected).
