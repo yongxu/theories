@@ -333,12 +333,19 @@ def validate_algebra_contract(
     if not isinstance(ta, dict):
         errors.append("missing task_a_10_defects_resolution")
     else:
-        # #1 Unsplit 当 removed from pure_grammar & split into 即/今/应
+        # #1 Unsplit 当 removed from structural_relators & split into 即/今/应
         d1 = ta.get("defect_01_unsplit_dang") or {}
         actions = d1.get("actions") or []
-        pg_after = next((a.get("after", "") for a in actions if a.get("target") == "lexical_substrate.pure_grammar"), "")
+        pg_after = next(
+            (
+                a.get("after", "")
+                for a in actions
+                if a.get("target") == "lexical_substrate.structural_relators"
+            ),
+            "",
+        )
         if not pg_after or "当" in pg_after:
-            errors.append("Task A #1 violation: defect_01 pure_grammar.after missing or still contains '当'")
+            errors.append("Task A #1 violation: defect_01 structural_relators.after missing or still contains '当'")
         d1_blob = json.dumps(d1, ensure_ascii=False)
         for rep in ("即", "今", "应"):
             if rep not in d1_blob:

@@ -2,16 +2,16 @@
   "suite_version": "1.0.0",
   "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "dag_path": "theories/becoming/results/data/daoli-glyph-dag.json",
-  "dag_schema_version": "3.0.0",
+  "dag_schema_version": "3.1.0",
   "experiment_1": {
     "experiment": "Experiment 1: Held-Out Classical Corpus Falsification",
     "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
-    "dag_schema_version": "3.0.0",
+    "dag_schema_version": "3.1.0",
     "vocab_sizes": {
-      "baseline_substrate": 154,
+      "baseline_substrate": 162,
       "baseline_closed_vocab": 431,
-      "expanded_structural_basis": 271,
-      "expanded_closed_vocab": 462,
+      "expanded_structural_basis": 279,
+      "expanded_closed_vocab": 464,
       "banned_nicknames_excluded": [
         "克",
         "凯",
@@ -34,14 +34,14 @@
     "aggregate": {
       "baseline_substrate": {
         "total_tokens": 20487,
-        "covered_tokens": 8682,
-        "token_coverage_pct": 42.38,
+        "covered_tokens": 8914,
+        "token_coverage_pct": 43.51,
         "unique_types": 1601,
-        "covered_types": 127,
-        "type_coverage_pct": 7.93,
+        "covered_types": 135,
+        "type_coverage_pct": 8.43,
         "fw_tokens": 10898,
-        "fw_covered": 8423,
-        "fw_coverage_pct": 77.29
+        "fw_covered": 8655,
+        "fw_coverage_pct": 79.42
       },
       "baseline_closed_vocab": {
         "total_tokens": 20487,
@@ -56,39 +56,39 @@
       },
       "expanded_structural_basis": {
         "total_tokens": 20487,
-        "covered_tokens": 10139,
-        "token_coverage_pct": 49.49,
+        "covered_tokens": 10557,
+        "token_coverage_pct": 51.53,
         "unique_types": 1601,
-        "covered_types": 216,
-        "type_coverage_pct": 13.49,
+        "covered_types": 223,
+        "type_coverage_pct": 13.93,
         "fw_tokens": 10898,
-        "fw_covered": 9045,
-        "fw_coverage_pct": 83.0
+        "fw_covered": 9161,
+        "fw_coverage_pct": 84.06
       },
       "expanded_structural_basis_with_a_reductions": {
         "total_tokens": 20550,
-        "covered_tokens": 10566,
-        "token_coverage_pct": 51.42,
+        "covered_tokens": 10984,
+        "token_coverage_pct": 53.45,
         "unique_types": 1576,
-        "covered_types": 219,
-        "type_coverage_pct": 13.9,
+        "covered_types": 226,
+        "type_coverage_pct": 14.34,
         "fw_tokens": 10996,
-        "fw_covered": 9466,
-        "fw_coverage_pct": 86.09
+        "fw_covered": 9582,
+        "fw_coverage_pct": 87.14
       },
       "expanded_closed_vocab_with_a_reductions": {
         "total_tokens": 20550,
-        "covered_tokens": 11516,
-        "token_coverage_pct": 56.04,
+        "covered_tokens": 11818,
+        "token_coverage_pct": 57.51,
         "unique_types": 1576,
-        "covered_types": 321,
-        "type_coverage_pct": 20.37,
+        "covered_types": 323,
+        "type_coverage_pct": 20.49,
         "fw_tokens": 10996,
         "fw_covered": 9991,
         "fw_coverage_pct": 90.86
       },
-      "delta_substrate_token_pp": 9.04,
-      "delta_substrate_fw_pp": 8.8,
+      "delta_substrate_token_pp": 9.94,
+      "delta_substrate_fw_pp": 7.72,
       "a_grade_reductions_total_fired": 423,
       "a_grade_reductions_breakdown": {
         "不然:=不然": 15,
@@ -158,14 +158,14 @@
         ],
         "baseline_substrate": {
           "total_tokens": 8384,
-          "covered_tokens": 4478,
-          "token_coverage_pct": 53.41,
+          "covered_tokens": 4597,
+          "token_coverage_pct": 54.83,
           "unique_types": 757,
-          "covered_types": 107,
-          "type_coverage_pct": 14.13,
+          "covered_types": 114,
+          "type_coverage_pct": 15.06,
           "fw_tokens": 5425,
-          "fw_covered": 4353,
-          "fw_coverage_pct": 80.24
+          "fw_covered": 4472,
+          "fw_coverage_pct": 82.43
         },
         "baseline_closed_vocab": {
           "total_tokens": 8384,
@@ -180,33 +180,33 @@
         },
         "expanded_structural_basis": {
           "total_tokens": 8384,
-          "covered_tokens": 5038,
-          "token_coverage_pct": 60.09,
+          "covered_tokens": 5131,
+          "token_coverage_pct": 61.2,
           "unique_types": 757,
-          "covered_types": 168,
-          "type_coverage_pct": 22.19,
+          "covered_types": 174,
+          "type_coverage_pct": 22.99,
           "fw_tokens": 5425,
-          "fw_covered": 4633,
-          "fw_coverage_pct": 85.4
+          "fw_covered": 4699,
+          "fw_coverage_pct": 86.62
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 8398,
-          "covered_tokens": 5221,
-          "token_coverage_pct": 62.17,
+          "covered_tokens": 5314,
+          "token_coverage_pct": 63.28,
           "unique_types": 747,
-          "covered_types": 171,
-          "type_coverage_pct": 22.89,
+          "covered_types": 177,
+          "type_coverage_pct": 23.69,
           "fw_tokens": 5463,
-          "fw_covered": 4816,
-          "fw_coverage_pct": 88.16
+          "fw_covered": 4882,
+          "fw_coverage_pct": 89.36
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 8398,
-          "covered_tokens": 5700,
-          "token_coverage_pct": 67.87,
+          "covered_tokens": 5727,
+          "token_coverage_pct": 68.19,
           "unique_types": 747,
-          "covered_types": 236,
-          "type_coverage_pct": 31.59,
+          "covered_types": 238,
+          "type_coverage_pct": 31.86,
           "fw_tokens": 5463,
           "fw_covered": 5088,
           "fw_coverage_pct": 93.14
@@ -221,14 +221,14 @@
         ],
         "baseline_substrate": {
           "total_tokens": 10700,
-          "covered_tokens": 3559,
-          "token_coverage_pct": 33.26,
+          "covered_tokens": 3655,
+          "token_coverage_pct": 34.16,
           "unique_types": 1273,
-          "covered_types": 117,
-          "type_coverage_pct": 9.19,
+          "covered_types": 125,
+          "type_coverage_pct": 9.82,
           "fw_tokens": 4648,
-          "fw_covered": 3441,
-          "fw_coverage_pct": 74.03
+          "fw_covered": 3537,
+          "fw_coverage_pct": 76.1
         },
         "baseline_closed_vocab": {
           "total_tokens": 10700,
@@ -243,33 +243,33 @@
         },
         "expanded_structural_basis": {
           "total_tokens": 10700,
-          "covered_tokens": 4252,
-          "token_coverage_pct": 39.74,
+          "covered_tokens": 4567,
+          "token_coverage_pct": 42.68,
           "unique_types": 1273,
-          "covered_types": 183,
-          "type_coverage_pct": 14.38,
+          "covered_types": 189,
+          "type_coverage_pct": 14.85,
           "fw_tokens": 4648,
-          "fw_covered": 3731,
-          "fw_coverage_pct": 80.27
+          "fw_covered": 3773,
+          "fw_coverage_pct": 81.17
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 10746,
-          "covered_tokens": 4470,
-          "token_coverage_pct": 41.6,
+          "covered_tokens": 4785,
+          "token_coverage_pct": 44.53,
           "unique_types": 1254,
-          "covered_types": 187,
-          "type_coverage_pct": 14.91,
+          "covered_types": 193,
+          "type_coverage_pct": 15.39,
           "fw_tokens": 4704,
-          "fw_covered": 3943,
-          "fw_coverage_pct": 83.82
+          "fw_covered": 3985,
+          "fw_coverage_pct": 84.72
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 10746,
-          "covered_tokens": 4837,
-          "token_coverage_pct": 45.01,
+          "covered_tokens": 5110,
+          "token_coverage_pct": 47.55,
           "unique_types": 1254,
-          "covered_types": 261,
-          "type_coverage_pct": 20.81,
+          "covered_types": 262,
+          "type_coverage_pct": 20.89,
           "fw_tokens": 4704,
           "fw_covered": 4151,
           "fw_coverage_pct": 88.24
@@ -284,14 +284,14 @@
         ],
         "baseline_substrate": {
           "total_tokens": 1403,
-          "covered_tokens": 645,
-          "token_coverage_pct": 45.97,
+          "covered_tokens": 662,
+          "token_coverage_pct": 47.18,
           "unique_types": 379,
-          "covered_types": 79,
-          "type_coverage_pct": 20.84,
+          "covered_types": 85,
+          "type_coverage_pct": 22.43,
           "fw_tokens": 825,
-          "fw_covered": 629,
-          "fw_coverage_pct": 76.24
+          "fw_covered": 646,
+          "fw_coverage_pct": 78.3
         },
         "baseline_closed_vocab": {
           "total_tokens": 1403,
@@ -306,33 +306,33 @@
         },
         "expanded_structural_basis": {
           "total_tokens": 1403,
-          "covered_tokens": 849,
-          "token_coverage_pct": 60.51,
+          "covered_tokens": 859,
+          "token_coverage_pct": 61.23,
           "unique_types": 379,
-          "covered_types": 131,
-          "type_coverage_pct": 34.56,
+          "covered_types": 135,
+          "type_coverage_pct": 35.62,
           "fw_tokens": 825,
-          "fw_covered": 681,
-          "fw_coverage_pct": 82.55
+          "fw_covered": 689,
+          "fw_coverage_pct": 83.52
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 1406,
-          "covered_tokens": 875,
-          "token_coverage_pct": 62.23,
+          "covered_tokens": 885,
+          "token_coverage_pct": 62.94,
           "unique_types": 375,
-          "covered_types": 134,
-          "type_coverage_pct": 35.73,
+          "covered_types": 138,
+          "type_coverage_pct": 36.8,
           "fw_tokens": 829,
-          "fw_covered": 707,
-          "fw_coverage_pct": 85.28
+          "fw_covered": 715,
+          "fw_coverage_pct": 86.25
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 1406,
-          "covered_tokens": 979,
-          "token_coverage_pct": 69.63,
+          "covered_tokens": 981,
+          "token_coverage_pct": 69.77,
           "unique_types": 375,
-          "covered_types": 178,
-          "type_coverage_pct": 47.47,
+          "covered_types": 179,
+          "type_coverage_pct": 47.73,
           "fw_tokens": 829,
           "fw_covered": 752,
           "fw_coverage_pct": 90.71
@@ -344,8 +344,8 @@
     "unmapped_yet_frontier": {
       "rule2_compliance": "all_escaped_or_zero_hit_items_labeled_unmapped_yet",
       "deadwood_count": 0,
-      "total_oov_types": 1255,
-      "total_oov_tokens": 9034,
+      "total_oov_types": 1253,
+      "total_oov_tokens": 8732,
       "structural_candidates": [
         {
           "char": "齐",
@@ -1519,23 +1519,6 @@
           ]
         },
         {
-          "char": "子",
-          "count": 301,
-          "corpora_hit": [
-            "ch06_direct_quotes",
-            "mojing_6",
-            "zuozhuan_xuangong"
-          ],
-          "corpora_count": 3,
-          "status": "unmapped_yet",
-          "banned_nickname_collision": false,
-          "sample_contexts": [
-            "mojing_6:不知其所处，不害爱之，说在丧子者",
-            "zuozhuan_xuangong:公子遂如齐逆女",
-            "ch06_direct_quotes:天行健，君子以自强不息"
-          ]
-        },
-        {
           "char": "晋",
           "count": 157,
           "corpora_hit": [
@@ -1879,6 +1862,21 @@
             "zuozhuan_xuangong:公会齐侯于平州",
             "ch06_direct_quotes:之于根合会是成相，之于缘各住自位是坏相"
           ]
+        },
+        {
+          "char": "军",
+          "count": 40,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:无，子在军，不必其死生",
+            "zuozhuan_xuangong:秋，废胥克，使赵朔佐下军"
+          ]
         }
       ]
     },
@@ -2046,7 +2044,7 @@
   },
   "experiment_3": {
     "experiment": "Experiment 3: treatise_40 & native_kernel_bindings Slot-Type & FW2 Audit",
-    "dag_schema_version": "3.0.0",
+    "dag_schema_version": "3.1.0",
     "fw2_watchlist_chars": [
       "当",
       "则",
@@ -2424,6 +2422,7 @@
             "亦",
             "从",
             "使",
+            "共",
             "可",
             "在",
             "无",
@@ -2452,6 +2451,7 @@
         "tier_profile": {
           "tier_a": [
             "两",
+            "随",
             "非"
           ],
           "tier_b": [],
@@ -2528,6 +2528,7 @@
             "各",
             "在",
             "始",
+            "实",
             "沿",
             "近"
           ],
@@ -2679,7 +2680,8 @@
           "tier_a": [
             "不",
             "于",
-            "每"
+            "每",
+            "随"
           ],
           "tier_b": [],
           "tier_c": [
@@ -2708,7 +2710,8 @@
             "亦",
             "则",
             "在",
-            "无"
+            "无",
+            "随"
           ],
           "tier_b": [],
           "tier_c": [
@@ -2733,6 +2736,7 @@
         "tier_profile": {
           "tier_a": [
             "于",
+            "先",
             "可",
             "唯",
             "既",
@@ -2816,6 +2820,7 @@
         "tier_profile": {
           "tier_a": [
             "不",
+            "先",
             "则",
             "而",
             "至"
@@ -2886,7 +2891,8 @@
             "为",
             "可",
             "无",
-            "有"
+            "有",
+            "随"
           ],
           "tier_b": [
             "定",
@@ -2928,9 +2934,11 @@
           "tier_a": [
             "不",
             "临",
+            "先",
             "向",
             "在",
             "抑",
+            "未",
             "每",
             "而",
             "若",
@@ -2976,6 +2984,9 @@
             "乃",
             "例",
             "依",
+            "先",
+            "共",
+            "实",
             "必",
             "有",
             "行"
@@ -3097,9 +3108,11 @@
             "全",
             "唯",
             "在",
+            "实",
             "或",
             "无",
             "有",
+            "未",
             "每"
           ],
           "tier_b": [
@@ -3306,8 +3319,10 @@
             "与",
             "于",
             "从",
+            "先",
             "其",
-            "所"
+            "所",
+            "随"
           ],
           "tier_b": [],
           "tier_c": [
@@ -3372,11 +3387,14 @@
             "其",
             "可",
             "各",
+            "后",
+            "实",
             "所",
             "有",
             "离",
             "等",
-            "至"
+            "至",
+            "随"
           ],
           "tier_b": [
             "取",
@@ -3527,6 +3545,7 @@
             "且",
             "两",
             "使",
+            "共",
             "其",
             "可",
             "换",
@@ -3584,6 +3603,7 @@
             "二",
             "任",
             "全",
+            "共",
             "其",
             "则",
             "唯",
@@ -3594,6 +3614,7 @@
             "由",
             "等",
             "至",
+            "间",
             "零",
             "非"
           ],
@@ -3636,6 +3657,7 @@
             "之",
             "于",
             "互",
+            "共",
             "其",
             "则",
             "唯",
@@ -3704,6 +3726,7 @@
             "则",
             "可",
             "在",
+            "实",
             "或",
             "所",
             "换",
@@ -3751,6 +3774,7 @@
             "与",
             "之",
             "互",
+            "先",
             "可",
             "有",
             "相"
@@ -4128,6 +4152,7 @@
           "tier_a": [
             "一",
             "两",
+            "中",
             "每",
             "许"
           ],
@@ -4185,7 +4210,8 @@
         "tier_profile": {
           "tier_a": [
             "不",
-            "全"
+            "全",
+            "未"
           ],
           "tier_b": [
             "闭"
@@ -4449,11 +4475,14 @@
         "tier_profile": {
           "tier_a": [
             "一",
+            "中",
             "其",
             "在",
             "有",
             "每",
-            "至"
+            "至",
+            "间",
+            "随"
           ],
           "tier_b": [],
           "tier_c": []
@@ -4517,7 +4546,8 @@
           "tier_a": [
             "始",
             "每",
-            "许"
+            "许",
+            "随"
           ],
           "tier_b": [
             "起",
@@ -4626,6 +4656,7 @@
             "不",
             "且",
             "两",
+            "中",
             "从",
             "其",
             "可",
@@ -4692,6 +4723,7 @@
         "tier_profile": {
           "tier_a": [
             "可",
+            "实",
             "无",
             "皆",
             "阻"
@@ -4776,6 +4808,7 @@
             "全",
             "可",
             "四",
+            "实",
             "无",
             "皆",
             "自"
@@ -4902,6 +4935,7 @@
         ],
         "tier_profile": {
           "tier_a": [
+            "实",
             "非"
           ],
           "tier_b": [
@@ -5104,6 +5138,7 @@
         "domain_hijack_findings": [],
         "tier_profile": {
           "tier_a": [
+            "共",
             "即",
             "自"
           ],
@@ -5121,7 +5156,9 @@
         "fw2_signature_findings": [],
         "domain_hijack_findings": [],
         "tier_profile": {
-          "tier_a": [],
+          "tier_a": [
+            "共"
+          ],
           "tier_b": [
             "止"
           ],
@@ -5164,6 +5201,7 @@
         "tier_profile": {
           "tier_a": [
             "上",
+            "随",
             "非"
           ],
           "tier_b": [],
@@ -5209,7 +5247,9 @@
         "fw2_signature_findings": [],
         "domain_hijack_findings": [],
         "tier_profile": {
-          "tier_a": [],
+          "tier_a": [
+            "未"
+          ],
           "tier_b": [],
           "tier_c": [
             "率",
@@ -5274,6 +5314,7 @@
             "二",
             "何",
             "例",
+            "实",
             "必"
           ],
           "tier_b": [

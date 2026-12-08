@@ -162,7 +162,8 @@ def _select_sense_entry(
             s_school = str(s.get("school", "")).lower()
             s_name = str(s.get("sense", "")).lower()
             s_tag = str(s.get("sense_tag", "")).lower()
-            if key in (s_school, s_name) or (s_tag and key in s_tag):
+            s_tag_suffix = s_tag.partition("@")[2] if "@" in s_tag else ""
+            if key in (s_school, s_name, s_tag, s_tag_suffix):
                 new_cat = str(s.get("category", entry.category))
                 new_erl = str(s.get("erlangen", entry.erlangen))
                 new_stratum = _coerce_stratum(s.get("stratum", entry.stratum))

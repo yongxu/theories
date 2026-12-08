@@ -128,12 +128,16 @@ class Wen2FullMapTests(unittest.TestCase):
 
         v26_mock = copy.deepcopy(v30_mock)
         v26_mock["schema_version"] = "2.6.0"
-        v26_mock["lexical_substrate"]["pure_grammar"] = v26_mock["lexical_substrate"]["pure_grammar"] + "当"
+        v26_mock["lexical_substrate"]["structural_relators"] = v26_mock["lexical_substrate"]["structural_relators"] + "当"
         der_ptrs = set(vwm.EXPECTED_DER_POINTERS_34)
         pinned_der = [d for d in v26_mock["derived"] if d.get("char") in der_ptrs]
         other_der = [d for d in v26_mock["derived"] if d.get("char") not in der_ptrs]
         v26_mock["derived"] = (pinned_der + other_der)[:223]
         self.assertEqual(vwm.validate_dag_baseline(v26_mock), [])
+
+        bad_legacy_pg = copy.deepcopy(dag_data)
+        bad_legacy_pg["lexical_substrate"]["pure_grammar"] = bad_legacy_pg["lexical_substrate"].pop("structural_relators")
+        self.assertTrue(any("pure_grammar" in e for e in vwm.validate_dag_baseline(bad_legacy_pg)))
 
         bad_role = copy.deepcopy(dag_data)
         bad_role["roots"][0]["role"] = "map"

@@ -1437,3 +1437,400 @@ fn classical_wen_atoms_compounds_and_yuan_guards() {
     let r_read_raw = json::stringify(&r_read);
     assert!(r_read_raw.contains("E-READ-IMPORT"), "{r_read_raw}");
 }
+
+#[test]
+fn structural_relators_non_erasure_composition_post_mod_and_wei_fw2() {
+    use super::lex::{lookup_static, LexCategory, OverlayLexicon};
+
+    // 1. CLAUSE_END_PART (`也/矣/焉/者`) preserves operator_kind and records particle_end in meta.
+    let r_wu_ye = op15(&Value::object(&[("text", Value::from("止戈为武也。"))]));
+    assert_eq!(r_wu_ye.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_wu_ye:?}");
+    let ast_wu_ye = r_wu_ye.get("ast").expect("ast");
+    assert_eq!(ast_wu_ye.str("operator_kind"), Some("DEF_EQ"));
+    assert_eq!(
+        ast_wu_ye.get("meta").and_then(|m| m.str("particle_end")),
+        Some("也"),
+        "{ast_wu_ye:?}"
+    );
+
+    let r_quot_ye = op15(&Value::object(&[("text", Value::from("以表概全也。"))]));
+    assert_eq!(r_quot_ye.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_quot_ye:?}");
+    let ast_quot_ye = r_quot_ye.get("ast").expect("ast");
+    assert_eq!(ast_quot_ye.str("operator_kind"), Some("QUOTIENT"));
+    assert_eq!(
+        ast_quot_ye.get("meta").and_then(|m| m.str("particle_end")),
+        Some("也")
+    );
+    assert_eq!(r_quot_ye.get("projected_triggered").and_then(|v| v.as_bool()), Some(true));
+
+    let r_yi = op15(&Value::object(&[("text", Value::from("甲观乙矣。"))]));
+    assert_eq!(r_yi.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_yi:?}");
+    assert_eq!(r_yi.get("ast").and_then(|a| a.str("operator_kind")), Some("OBSERVE"));
+    assert_eq!(
+        r_yi.get("ast").and_then(|a| a.get("meta")).and_then(|m| m.str("particle_end")),
+        Some("矣")
+    );
+
+    let r_yan = op15(&Value::object(&[("text", Value::from("有焉。"))]));
+    assert_eq!(r_yan.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_yan:?}");
+    assert_eq!(r_yan.get("ast").and_then(|a| a.str("operator_kind")), Some("VERB_ACTION"));
+    assert_eq!(
+        r_yan.get("ast").and_then(|a| a.get("meta")).and_then(|m| m.str("particle_end")),
+        Some("焉")
+    );
+
+    // 2. MOD_CARRIER (`其` / `吾`) preserves CARRIER(right) + meta.possessive (evaluator.py compatible).
+    let r_qi_cmp = op15(&Value::object(&[("text", Value::from("彼以为其值高于二分之一。"))]));
+    assert_eq!(r_qi_cmp.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_qi_cmp:?}");
+    let cmp_node = r_qi_cmp
+        .get("ast")
+        .and_then(|a| a.get("roles"))
+        .and_then(|r| r.get("view"))
+        .expect("view compare");
+    let qi_zhi = cmp_node
+        .get("args")
+        .and_then(|a| a.as_array())
+        .and_then(|arr| arr.first())
+        .expect("其值 carrier");
+    assert_eq!(qi_zhi.str("operator_kind"), Some("CARRIER"), "{qi_zhi:?}");
+    assert_eq!(qi_zhi.str("label"), Some("值"));
+    assert_eq!(qi_zhi.get("meta").and_then(|m| m.str("possessive")), Some("其"));
+
+    let r_wu_xin = op15(&Value::object(&[("text", Value::from("吾心稳。"))]));
+    assert_eq!(r_wu_xin.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_wu_xin:?}");
+    let wu_xin_subj = r_wu_xin
+        .get("ast")
+        .and_then(|a| a.get("roles"))
+        .and_then(|r| r.get("agent"))
+        .expect("agent");
+    assert_eq!(wu_xin_subj.str("operator_kind"), Some("CARRIER"));
+    assert_eq!(wu_xin_subj.str("label"), Some("心"));
+    assert_eq!(wu_xin_subj.get("meta").and_then(|m| m.str("possessive")), Some("吾"));
+
+    // 3. CONJ_CLAUSE distinguishes `而` (`K4.OpSeq`, `Seq`, connective="而") vs `与`/`且`/`并` (`K3.Meet`, `Meet`).
+    let r_er = op15(&Value::object(&[("text", Value::from("开而闭。"))]));
+    assert_eq!(r_er.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_er:?}");
+    let ast_er = r_er.get("ast").expect("ast");
+    assert_eq!(ast_er.str("operator_kind"), Some("AND"));
+    assert_eq!(ast_er.str("label"), Some("而"));
+    assert_eq!(ast_er.str("cgg_kind"), Some("Seq"));
+    assert_eq!(ast_er.str("combinator_symbol"), Some("K4.OpSeq"));
+    assert_eq!(ast_er.get("meta").and_then(|m| m.str("connective")), Some("而"));
+
+    for (sent, conn) in [("开与闭。", "与"), ("开且闭。", "且"), ("开并闭。", "并")] {
+        let r = op15(&Value::object(&[("text", Value::from(sent))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{sent}: {r:?}");
+        let ast = r.get("ast").expect("ast");
+        assert_eq!(ast.str("operator_kind"), Some("AND"), "{sent}");
+        assert_eq!(ast.str("label"), Some(conn), "{sent}");
+        assert_eq!(ast.str("cgg_kind"), Some("Meet"), "{sent}");
+        assert_eq!(ast.str("combinator_symbol"), Some("K3.Meet"), "{sent}");
+        assert_eq!(ast.get("meta").and_then(|m| m.str("connective")), Some(conn), "{sent}");
+    }
+
+    // 4. CatTag::Particle (`ParticleAssess`: 乃/故/虽/然/既/因/诚) composes cleanly mid-clause & preserves metadata.
+    for (sent, key, val) in [
+        ("甲故观乙。", "connective", "故"),
+        ("甲乃观乙。", "connective", "乃"),
+        ("因道生。", "connective", "因"),
+        ("甲虽小。", "assess_particle", "虽"),
+        ("此诚道也。", "copula", "诚"),
+        ("此乃道也。", "copula", "乃"),
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(sent))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{sent}: {r:?}");
+        assert_eq!(r.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{sent}");
+        let meta = r.get("ast").and_then(|a| a.get("meta")).expect("meta");
+        assert_eq!(meta.str(key), Some(val), "{sent}: {r:?}");
+    }
+
+    let r_sui_er = op15(&Value::object(&[("text", Value::from("虽小而大。"))]));
+    assert_eq!(r_sui_er.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_sui_er:?}");
+    assert_eq!(r_sui_er.get("has_open_locus").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(
+        r_sui_er.get("ast").and_then(|a| a.get("meta")).and_then(|m| m.str("connective")),
+        Some("而")
+    );
+
+    let r_ran_er = op15(&Value::object(&[("text", Value::from("然而观之。"))]));
+    assert_eq!(r_ran_er.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ran_er:?}");
+    assert_eq!(r_ran_er.get("has_open_locus").and_then(|v| v.as_bool()), Some(false));
+
+    let r_ji = op15(&Value::object(&[("text", Value::from("甲既观乙。"))]));
+    assert_eq!(r_ji.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ji:?}");
+    assert_eq!(r_ji.str("stratum"), Some("S2"));
+    assert_eq!(
+        r_ji.get("ast").and_then(|a| a.get("meta")).and_then(|m| m.str("aspect")),
+        Some("既")
+    );
+    let r_ji_fw1 = op15(&Value::object(&[("text", Value::from("若甲既观乙，则常@恒稳。"))]));
+    assert!(
+        json::stringify(&r_ji_fw1).contains("E-FW1-ETERNAL-PROMOTION"),
+        "S2 既 must enforce FW1: {r_ji_fw1:?}"
+    );
+
+    // 5. Post-verbal Pred + Mod("于/以/从/由/至 + Carrier") & `在` disambiguation (`VerbAction` vs `ParticleLoc`).
+    let r_you_open = op15(&Value::object(&[("text", Value::from("游于溟。"))]));
+    assert_eq!(r_you_open.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_you_open:?}");
+    assert_eq!(r_you_open.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert!(r_you_open.get("parse_count").and_then(|v| v.as_u64()).unwrap_or(0) >= 1, "{r_you_open:?}");
+    assert!(contains_unmapped(&r_you_open, "游"));
+    assert!(contains_unmapped(&r_you_open, "溟"));
+    let dom_open = r_you_open
+        .get("ast")
+        .and_then(|a| a.get("roles"))
+        .and_then(|r| r.get("domain"))
+        .expect("domain role on 游于溟");
+    assert_eq!(dom_open.str("label"), Some("溟"));
+
+    let r_you_mapped = op15(&json::parse(
+        r#"{
+            "text": "游于溟。",
+            "lexicon_overlay": {
+                "binding": {
+                    "edge_map": [["游", "swim", "S1"]],
+                    "entity_map": [["溟", "deep_sea", "S1"]]
+                }
+            }
+        }"#,
+    ).unwrap());
+    assert_eq!(r_you_mapped.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_you_mapped:?}");
+    assert_eq!(r_you_mapped.str("status"), Some("KERNEL_ADMISSIBLE"));
+    assert_eq!(
+        r_you_mapped.get("ast").and_then(|a| a.get("roles")).and_then(|r| r.get("domain")).and_then(|d| d.str("label")),
+        Some("溟")
+    );
+
+    for (sent, role_key, expected_arg) in [
+        ("源于此。", "domain", "此"),
+        ("止于此。", "domain", "此"),
+        ("行以理。", "means", "理"),
+        ("行从道。", "src", "道"),
+        ("出由源。", "src", "源"),
+        ("行至道。", "dst", "道"),
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(sent))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{sent}: {r:?}");
+        assert_eq!(r.get("parse_count").and_then(|v| v.as_u64()), Some(1), "{sent}: {r:?}");
+        let bound = r
+            .get("ast")
+            .and_then(|a| a.get("roles"))
+            .and_then(|roles| roles.get(role_key))
+            .unwrap_or_else(|| panic!("{sent} missing role `{role_key}`: {r:?}"));
+        assert_eq!(bound.str("label"), Some(expected_arg), "{sent}");
+    }
+
+    // `在`: VerbAction default (`物在彼。`) vs ParticleLoc disambiguation (`在@境` / `context_school: "loc"`).
+    let r_zai_verb = op15(&Value::object(&[("text", Value::from("物在彼。"))]));
+    assert_eq!(r_zai_verb.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_zai_verb:?}");
+    assert_eq!(r_zai_verb.get("parse_count").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(r_zai_verb.get("ast").and_then(|a| a.str("operator_kind")), Some("VERB_ACTION"));
+    assert_eq!(r_zai_verb.get("ast").and_then(|a| a.str("label")), Some("在"));
+
+    let zai_loc_meta = lookup_static("在", Some("loc")).expect("在 loc");
+    assert_eq!(zai_loc_meta.cat, LexCategory::ParticleLoc);
+    let r_zai_loc_tag = op15(&Value::object(&[("text", Value::from("生在@境道。"))]));
+    assert_eq!(r_zai_loc_tag.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_zai_loc_tag:?}");
+    assert_eq!(
+        r_zai_loc_tag.get("ast").and_then(|a| a.get("roles")).and_then(|r| r.get("domain")).and_then(|d| d.str("label")),
+        Some("道")
+    );
+    let r_zai_loc_school = op15(&Value::object(&[
+        ("text", Value::from("生在道。")),
+        ("context_school", Value::from("loc")),
+    ]));
+    assert_eq!(
+        r_zai_loc_school.get("ast").and_then(|a| a.get("roles")).and_then(|r| r.get("domain")).and_then(|d| d.str("label")),
+        Some("道")
+    );
+
+    // 6. `为` S1 (`为@作`) vs S3 (`为@愿`), `为了`/`应为` S3 floor, vs bare `当为` (`E-FW2-DUAL-BARE`).
+    let wei_default = lookup_static("为", None).expect("为 default");
+    assert_eq!(wei_default.stratum, Stratum::S1);
+    assert_eq!(wei_default.cat, LexCategory::Copula);
+    assert!(!wei_default.forbid_lean_anchors);
+
+    let wei_zuo = lookup_static("为", Some("作")).expect("为@作");
+    assert_eq!(wei_zuo.stratum, Stratum::S1);
+    assert_eq!(wei_zuo.cat, LexCategory::Copula);
+    assert!(!wei_zuo.forbid_lean_anchors);
+
+    let wei_yuan = lookup_static("为", Some("愿")).expect("为@愿");
+    assert_eq!(wei_yuan.stratum, Stratum::S3);
+    assert_eq!(wei_yuan.cat, LexCategory::ModalDeontic);
+    assert!(wei_yuan.forbid_lean_anchors);
+    assert_eq!(wei_yuan.offer_tag.as_deref(), Some("fw2:为@愿"));
+
+    let ov = OverlayLexicon::default();
+    assert_eq!(ov.lookup("为@愿").offer_tag.as_deref(), Some("fw2:为@愿"));
+    assert_eq!(ov.lookup("为@愿").stratum, Stratum::S3);
+    assert_eq!(ov.lookup("为@作").stratum, Stratum::S1);
+
+    let r_yi_wei = op15(&Value::object(&[("text", Value::from("以表为底。"))]));
+    assert_eq!(r_yi_wei.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_yi_wei:?}");
+    assert_eq!(r_yi_wei.str("stratum"), Some("S1"));
+
+    for (s3_sent, expected_offer) in [
+        ("为@愿生。", "fw2:为@愿"),
+        ("为了生。", "fw2:为了"),
+        ("应为义。", "fw2:应为"),
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(s3_sent))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{s3_sent}: {r:?}");
+        assert_eq!(r.str("stratum"), Some("S3"), "{s3_sent}: {r:?}");
+        let offers = r
+            .get("taint")
+            .and_then(|t| t.get("offers"))
+            .and_then(|o| o.as_array())
+            .expect("offers");
+        assert!(
+            offers.iter().any(|x| x.as_str() == Some(expected_offer)),
+            "{s3_sent}: missing {expected_offer} in {offers:?}"
+        );
+    }
+
+    for smuggle in ["律推为了生。", "若律，则为了生。", "律推应为义。", "律推为@愿生。"] {
+        let r = op15(&Value::object(&[("text", Value::from(smuggle))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(false), "{smuggle}: {r:?}");
+        assert_eq!(r.str("status"), Some("REJECTED_FW2"), "{smuggle}: {r:?}");
+    }
+
+    let r_meta_denial = op15(&Value::object(&[("text", Value::from("律不推为了生。"))]));
+    assert_eq!(r_meta_denial.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_meta_denial:?}");
+    assert_eq!(r_meta_denial.get("fw2_meta_denial").and_then(|v| v.as_bool()), Some(true));
+
+    for tok in ["为了", "应为", "为@愿"] {
+        let downgrade = json::parse(&format!(
+            r#"{{"text":"{tok}","lexicon_overlay":{{"custom_entries":[{{"glyph":"{tok}","stratum":"S1"}}]}}}}"#
+        ))
+        .unwrap();
+        let r_dn = op15(&downgrade);
+        assert_eq!(r_dn.get("ok").and_then(|v| v.as_bool()), Some(false), "{tok}: {r_dn:?}");
+        assert_eq!(r_dn.str("status"), Some("REJECTED_FW2"), "{tok}: {r_dn:?}");
+    }
+
+    // Bare `当为` MUST continue triggering E-FW2-DUAL-BARE (NEVER whitelisted!).
+    for bare_dang_wei in ["当为。", "律当为之。"] {
+        let r_dw = op15(&Value::object(&[("text", Value::from(bare_dang_wei))]));
+        assert_eq!(r_dw.get("ok").and_then(|v| v.as_bool()), Some(false), "{bare_dang_wei}: {r_dw:?}");
+        assert_eq!(r_dw.str("status"), Some("REJECTED_FW2"), "{bare_dang_wei}: {r_dw:?}");
+        let codes = r_dw
+            .get("error_codes")
+            .and_then(|v| v.as_array())
+            .expect("error_codes");
+        assert!(
+            codes.iter().any(|c| c.as_str() == Some("E-FW2-DUAL-BARE")),
+            "{bare_dang_wei}: expected E-FW2-DUAL-BARE, got {codes:?}"
+        );
+    }
+}
+
+#[test]
+fn gate2_ruo_wei_def_eq_and_quot_relator_composition() {
+    // Bug 1a: `以表为底。` -> 2-arg DEF_EQ with `copula = "为"` and `means_marker = "以"`.
+    let r_def = op15(&Value::object(&[("text", Value::from("以表为底。"))]));
+    assert_eq!(r_def.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_def:?}");
+    assert_eq!(r_def.get("parse_count").and_then(|v| v.as_u64()), Some(1), "{r_def:?}");
+    let ast_def = r_def.get("ast").expect("ast");
+    assert_eq!(ast_def.str("operator_kind"), Some("DEF_EQ"), "{ast_def:?}");
+    assert_eq!(ast_def.get("args").and_then(|v| v.as_array()).map(|a| a.len()), Some(2), "{ast_def:?}");
+    assert_eq!(ast_def.get("meta").and_then(|m| m.str("copula")), Some("为"), "{ast_def:?}");
+    assert_eq!(ast_def.get("meta").and_then(|m| m.str("means_marker")), Some("以"), "{ast_def:?}");
+
+    // Bug 1b: `以律为愿。` and `若以律为愿。` MUST still be rejected by FW2 smuggling (no 3-arg DEF_EQ bypass!).
+    for smuggle in ["以律为愿。", "若以律为愿。"] {
+        let r_sm = op15(&Value::object(&[("text", Value::from(smuggle))]));
+        assert_eq!(r_sm.get("ok").and_then(|v| v.as_bool()), Some(false), "{smuggle}: {r_sm:?}");
+        assert_eq!(r_sm.str("status"), Some("REJECTED_FW2"), "{smuggle}: {r_sm:?}");
+        let codes = r_sm.get("error_codes").and_then(|v| v.as_array()).expect("error_codes");
+        assert!(
+            codes.iter().any(|c| c.as_str() == Some("E-FW2-SMUGGLE")),
+            "{smuggle}: expected E-FW2-SMUGGLE, got {codes:?}"
+        );
+    }
+
+    // Bug 1c: `以律为@愿。` and `若以律为@愿。` -> S3 FW2_OFFER with `roles["means"] = 律`, `meta.pre_relator = "以"`,
+    // and `若` preserved in `meta.cond_prefix = "若"`.
+    let r_offer = op15(&Value::object(&[("text", Value::from("以律为@愿。"))]));
+    assert_eq!(r_offer.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_offer:?}");
+    assert_eq!(r_offer.get("parse_count").and_then(|v| v.as_u64()), Some(1), "{r_offer:?}");
+    assert_eq!(r_offer.str("stratum"), Some("S3"), "{r_offer:?}");
+    let ast_offer = r_offer.get("ast").expect("ast");
+    assert_eq!(ast_offer.str("operator_kind"), Some("FW2_OFFER"), "{ast_offer:?}");
+    assert_eq!(ast_offer.get("meta").and_then(|m| m.str("pre_relator")), Some("以"), "{ast_offer:?}");
+    assert_eq!(
+        ast_offer.get("roles").and_then(|r| r.get("means")).and_then(|n| n.str("label")),
+        Some("律"),
+        "{ast_offer:?}"
+    );
+
+    let r_ruo_offer = op15(&Value::object(&[("text", Value::from("若以律为@愿。"))]));
+    assert_eq!(r_ruo_offer.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ruo_offer:?}");
+    assert_eq!(r_ruo_offer.get("parse_count").and_then(|v| v.as_u64()), Some(1), "{r_ruo_offer:?}");
+    assert_eq!(r_ruo_offer.str("stratum"), Some("S3"), "{r_ruo_offer:?}");
+    let ast_ruo_offer = r_ruo_offer.get("ast").expect("ast");
+    assert_eq!(ast_ruo_offer.str("operator_kind"), Some("FW2_OFFER"), "{ast_ruo_offer:?}");
+    assert_eq!(ast_ruo_offer.get("meta").and_then(|m| m.str("cond_prefix")), Some("若"), "{ast_ruo_offer:?}");
+    assert_eq!(ast_ruo_offer.get("meta").and_then(|m| m.str("pre_relator")), Some("以"), "{ast_ruo_offer:?}");
+    assert_eq!(
+        ast_ruo_offer.get("roles").and_then(|r| r.get("means")).and_then(|n| n.str("label")),
+        Some("律"),
+        "{ast_ruo_offer:?}"
+    );
+
+    // Bug 1d: `若蛙为鹑。` preserves `若` without breaking existing `非若律则义。` / `若开，否则止。`.
+    let r_ruo_def = op15(&Value::object(&[("text", Value::from("若蛙为鹑。"))]));
+    assert_eq!(r_ruo_def.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ruo_def:?}");
+    let ast_ruo_def = r_ruo_def.get("ast").expect("ast");
+    assert_eq!(ast_ruo_def.str("operator_kind"), Some("DEF_EQ"), "{ast_ruo_def:?}");
+    assert_eq!(ast_ruo_def.get("meta").and_then(|m| m.str("cond_prefix")), Some("若"), "{ast_ruo_def:?}");
+
+    let r_imp1 = op15(&Value::object(&[("text", Value::from("非若律则义。"))]));
+    assert_eq!(r_imp1.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_imp1:?}");
+    let r_imp2 = op15(&Value::object(&[("text", Value::from("若开，否则止。"))]));
+    assert_eq!(r_imp2.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_imp2:?}");
+
+    // Bug 2a: `其表在@境此。` -> possessive Carrier + post-verbal `在@境` domain modifier.
+    let r_qi_zai = op15(&Value::object(&[("text", Value::from("其表在@境此。"))]));
+    assert_eq!(r_qi_zai.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_qi_zai:?}");
+    assert_eq!(r_qi_zai.get("parse_count").and_then(|v| v.as_u64()), Some(1), "{r_qi_zai:?}");
+    let ast_qz = r_qi_zai.get("ast").expect("ast");
+    assert_eq!(ast_qz.str("label"), Some("表"), "{ast_qz:?}");
+    assert_eq!(ast_qz.get("meta").and_then(|m| m.str("possessive")), Some("其"), "{ast_qz:?}");
+    assert_eq!(ast_qz.get("meta").and_then(|m| m.str("post_relator")), Some("在@境"), "{ast_qz:?}");
+    assert_eq!(
+        ast_qz.get("roles").and_then(|r| r.get("domain")).and_then(|n| n.str("label")),
+        Some("此"),
+        "{ast_qz:?}"
+    );
+
+    // Bug 2b: `CatTag::Quot` (`以表概全`) composes with `ParticleAssess` and `而`/`彼`.
+    let r_q_comma = op15(&Value::object(&[("text", Value::from("故以表概全，自盲也。"))]));
+    assert_eq!(r_q_comma.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_q_comma:?}");
+    assert_eq!(r_q_comma.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{r_q_comma:?}");
+    assert_eq!(r_q_comma.get("ast").and_then(|a| a.str("operator_kind")), Some("DEF_EQ"), "{r_q_comma:?}");
+
+    for (txt, part_key, expected_part) in [
+        ("故以表概全。", "assess_particle", "故"),
+        ("乃以表概全。", "assess_particle", "乃"),
+        ("虽以表概全。", "assess_particle", "虽"),
+    ] {
+        let r_qp = op15(&Value::object(&[("text", Value::from(txt))]));
+        assert_eq!(r_qp.get("ok").and_then(|v| v.as_bool()), Some(true), "{txt}: {r_qp:?}");
+        assert_eq!(r_qp.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{txt}: {r_qp:?}");
+        let ast_qp = r_qp.get("ast").expect("ast");
+        assert_eq!(ast_qp.str("operator_kind"), Some("QUOTIENT"), "{txt}: {ast_qp:?}");
+        assert_eq!(ast_qp.get("meta").and_then(|m| m.str(part_key)), Some(expected_part), "{txt}: {ast_qp:?}");
+    }
+
+    for txt in ["彼以表概全而自盲焉。", "以表概全而自盲焉。"] {
+        let r_qa = op15(&Value::object(&[("text", Value::from(txt))]));
+        assert_eq!(r_qa.get("ok").and_then(|v| v.as_bool()), Some(true), "{txt}: {r_qa:?}");
+        assert_eq!(r_qa.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{txt}: {r_qa:?}");
+        let ast_qa = r_qa.get("ast").expect("ast");
+        assert_eq!(ast_qa.str("operator_kind"), Some("AND"), "{txt}: {ast_qa:?}");
+        assert_eq!(ast_qa.str("label"), Some("而"), "{txt}: {ast_qa:?}");
+        assert_eq!(ast_qa.get("meta").and_then(|m| m.str("connective")), Some("而"), "{txt}: {ast_qa:?}");
+        assert_eq!(ast_qa.get("meta").and_then(|m| m.str("particle_end")), Some("焉"), "{txt}: {ast_qa:?}");
+    }
+}
