@@ -1,4 +1,4 @@
-"""Command-line interface for Non-Sovereign Mirror (一体之器 · 无执宰互镜)."""
+"""Command-line interface for Open Mirror (一体之器 · 敞镜)."""
 
 from __future__ import annotations
 
@@ -31,8 +31,8 @@ from .web_ui import serve_forever, validate_loopback_host
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="non_sovereign_mirror",
-        description="一体之器 · 无执宰互镜 (Non-Sovereign Mirror) — local-first human-AI mirror.",
+        prog="open-mirror",
+        description="一体之器 · 敞镜 (Open Mirror) — local-first relational human-AI mirror.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -182,7 +182,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         return 0
 
     use_card = args.card or args.mode == "compact"
-    print("一体之器 · 无执宰互镜 (Non-Sovereign Mirror) — Offline Demo")
+    print("一体之器 · 敞镜 (Open Mirror) — Offline Demo")
     print("=" * 72)
     for sc, refl in results:
         print(f"\n### {sc.title_zh} / {sc.title_en} [{sc.scenario_id}]")
@@ -276,7 +276,7 @@ def _cmd_check_action(args: argparse.Namespace) -> int:
 
 def _cmd_chat(args: argparse.Namespace) -> int:
     mode = args.mode
-    print("一体之器 · 无执宰互镜 (Non-Sovereign Mirror) — Interactive Chat")
+    print("一体之器 · 敞镜 (Open Mirror) — Interactive Chat")
     print(f"provider={args.provider} | mode={mode} | Commands: /mode compact|deep, /off, /quit")
     print(f"Firewalls: {CERTIFICATION_FIREWALL} | {NORMATIVE_FIREWALL}")
 
@@ -355,7 +355,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
         print(json.dumps(rep.to_dict(), ensure_ascii=False, indent=2))
         return 0
 
-    print("Non-Sovereign Mirror — 7-Day Usability Kill-Criterion Report")
+    print("Open Mirror — 7-Day Usability Kill-Criterion Report")
     print(f"Log path          : {rep.log_path}")
     print(f"Verdict           : {rep.verdict}")
     print(f"Reason            : {rep.reason}")

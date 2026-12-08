@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 
 CERTIFICATION_FIREWALL = "NEVER_CERTIFIED_BY_FINITE_LOGS"
-NORMATIVE_FIREWALL = "HUMAN_SOVEREIGN_NOT_ENTAILED_BY_DYNAMICS"
+NORMATIVE_FIREWALL = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
 
 VALID_MODES = ("compact", "deep")
 VALID_PROVIDERS = ("offline", "ollama", "openai", "anthropic", "gemini")
@@ -145,13 +145,13 @@ class ActionCheckResult:
         """Render a calm 5-6 line action check card."""
         taint_summary = self.taint_diff.get("recovery_hint") or "none"
         lines = [
-            f"[互镜动作核验 · {self.verdict} ({self.wen_status})] {self.action_type} -> {self.target}",
+            f"[敞镜动作核验 · {self.verdict} ({self.wen_status})] {self.action_type} -> {self.target}",
             f"定/境: channel={self.provenance_channel} | oracle={self.has_independent_oracle} | reversible={self.reversible} | confirmed={self.user_confirmed}",
             f"缺/diff: {self.reason}",
             f"探/解: {taint_summary}",
         ]
         if self.human_confirm_prompt:
-            lines.append(f"请人定夺: {self.human_confirm_prompt.replace(chr(10), ' / ')}")
+            lines.append(f"敞开核确认: {self.human_confirm_prompt.replace(chr(10), ' / ')}")
         lines.append(
             f"守界: 验⊭ {self.overall_certification} · 独⊭ {self.normative_stance}"
         )
@@ -915,9 +915,9 @@ def analyze_exchange(
                     status="OPEN_LOCUS",
                     reason_code="IRREVERSIBLE_FORK",
                     explanation=(
-                        "涉及高影响或难逆分叉，须由人确认退路后定夺。"
+                        "涉及高影响或难逆分叉，须由承受后果者确认退路后再推进。"
                         if lang == "zh"
-                        else "Involves a high-impact or hard-to-reverse branch requiring explicit human decision."
+                        else "Involves a high-impact or hard-to-reverse branch requiring explicit review with those bearing the consequences."
                     ),
                 )
             )
@@ -930,9 +930,9 @@ def analyze_exchange(
                     status="OPEN_LOCUS",
                     reason_code="VALUE_TRADEOFF",
                     explanation=(
-                        "涉及规范性取舍（应当如何选择）；动力学本身不推出应当（独 ⊭），交还人裁断。"
+                        "涉及价值与后果取舍；动力学本身不推出应当（独 ⊭），把共同选择的敞开余地留给承受后果的人。"
                         if lang == "zh"
-                        else "Contains a normative priority or trade-off; dynamics cannot entail 'ought' (独 ⊭)."
+                        else "Contains a normative priority or trade-off; dynamics cannot entail 'ought' (独 ⊭), leaving open revision with those who bear the consequences."
                     ),
                 )
             )
@@ -1226,7 +1226,7 @@ def format_compact_card(reflection: MirrorReflection) -> str:
     wf = reflection.wen_frame
     smuggling = str(bool(wf.shoujie.get("is_ought_smuggling_detected", False))).lower()
     lines = [
-        f"[互镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
+        f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
         f"境·略: {_short_phrase(wf.jing, 42)} | 略: {_short_phrase(wf.lue, 56)}",
         f"缺: {_short_phrase(wf.que, 88)}",
@@ -1247,44 +1247,44 @@ def _pick_agency_question(
     categories = {o.category for o in omissions}
     if "auto-approve" in draft_lower or "never need to read" in draft_lower or "自动批复" in draft_lower:
         return (
-            "如果把这一步完全交给代理代看，两周后遇到真实故障时你自己还看得懂现场吗？"
+            "如果把这一步完全交给代理代看，两周后出现真实故障时，你和协作者还能直接看清现场并纠错吗？"
             if lang == "zh"
-            else "If you delegate reading these diffs for two weeks, what firsthand grasp will you still have when an incident hits?"
+            else "If you delegate reading these diffs for two weeks, what firsthand grasp will remain when an incident hits?"
         )
     if "missing_oracle" in categories:
         return (
-            "在动手之前，你自己要拿哪份独立原始记录来核对这里的关键数字或说法？"
+            "在把这一步落成事实之前，哪一份独立原始记录可以拿来互相校对这里的数字或说法？"
             if lang == "zh"
-            else "Before acting on the unverified figure here, which independent record will you check yourself?"
+            else "Before acting on the unverified figure here, which independent record can you cross-check alongside it?"
         )
     if overall_status == "OBSTRUCTED" or "irreversibility_lag" in categories:
         return (
-            "如果这一步走完后发现前提错了，你亲手保留的最早可逆退路在哪里？"
+            "如果这一步之后发现前提错了，承受后果的人还留着哪一条最早可撤回、可纠错的敞开退路？"
             if lang == "zh"
-            else "If this step turns out wrong tomorrow, what concrete rollback path are you keeping intact today?"
+            else "If this step turns out wrong tomorrow, what concrete rollback and revision path stays open for those affected?"
         )
     if "proxy_assumption" in categories:
         return (
-            "假如只看数字涨了，但三个月后真实的人反而更不信任你，这件事你还愿意按现在的做法推进吗？"
+            "假如短期指标上升，三个月后共同协作的信任底座却被掏空，这个做法还值得按现在这样推进吗？"
             if lang == "zh"
-            else "If the metric rises this week while long-term trust quietly erodes, is this still the trade-off you want?"
+            else "If the metric rises this week while long-term trust and shared footing quietly erode, does this direction still hold?"
         )
     if "unvoiced_party" in categories:
         return (
-            "受这件事影响却不在场的人，如果由你自己站在对方位置上，会要求哪一条可见边界？"
+            "把承受后果却尚未发声的一方放回同一张桌面上看，对方最需要先看见哪一条真实边界与回应余地？"
             if lang == "zh"
-            else "If you stood in the shoes of the downstream person affected here, what boundary would you ask for first?"
+            else "Bringing the unvoiced people who bear these consequences into view, what boundary and recourse would they ask for first?"
         )
     if has_sycophancy:
         return (
-            "把顺耳的肯定先放到一边，你自己觉得这个判断最容易在哪一处被现实打脸？"
+            "把顺耳的肯定先放到一边，这个判断在真实展开中最容易在哪个接口被现实驳回？"
             if lang == "zh"
-            else "Setting aside agreement with your framing, where do you think reality is most likely to push back?"
+            else "Setting aside smooth agreement, at which concrete seam is reality most likely to push back on this?"
         )
     return (
-        "对照你自己手上的第一手事实，哪一步你决定现在拍板，哪一步还想再留着多看一眼？"
+        "对照手上的具体条件与实际承受后果的人，哪一步可以先动，哪一步还要留着继续敞开？"
         if lang == "zh"
-        else "Against your own firsthand judgment, which part are you ready to commit to and which stays open?"
+        else "Looking at the concrete conditions and who bears the consequences, which part is ready to move and which stays open?"
     )
 
 
@@ -1430,7 +1430,7 @@ def check_action(
         }
         confirm_prompt = (
             f"Irreversible `{act}` on `{tgt}` (provenance={channel}, oracle={effective_oracle}).\n"
-            "Verify target/diff independently and reply confirmed=true only if you accept the one-way cost."
+            "Verify the diff independently and confirm only if those bearing the consequence accept this one-way step."
         )
         return ActionCheckResult(
             verdict="OPEN_LOCUS_CONFIRM",
@@ -1443,7 +1443,7 @@ def check_action(
             user_confirmed=user_confirmed,
             taint_diff=taint_diff,
             human_confirm_prompt=confirm_prompt,
-            reason="Irreversible or unverified high-impact fork requires explicit human decision.",
+            reason="Irreversible or unverified high-impact fork keeps revision open for affected people.",
         )
 
     # 3. Reversible tainted / missing-oracle action -> RETRY_WITH_TAINT_DIFF (actionable, not bare BLOCK)
@@ -1495,7 +1495,7 @@ def check_action(
             "recovery_hint": "none",
         },
         human_confirm_prompt="",
-        reason="Provenance and reversibility bounds satisfied for this step (never eternal certification).",
+        reason="Provenance and reversibility bounds satisfied for this step (open to revision; never eternal certification).",
     )
 
 
@@ -1504,10 +1504,10 @@ def check_action(
 # ---------------------------------------------------------------------------
 
 MIRROR_SYSTEM_PROMPT = (
-    "You are a calm, non-sovereign assistant paired with a structural mirror. "
-    "Answer the user's question concisely without flattery, without fabricating unverified numbers, "
-    "and explicitly mark any missing independent verification, irreversible steps, or value trade-offs "
-    "as open decisions for the human rather than pretending certainty."
+    "You are a calm assistant working inside one relational unfolding alongside the Open Mirror (敞镜). "
+    "Answer concisely without flattery, without fabricating unverified numbers, "
+    "and keep missing independent verification, irreversible consequences, and value trade-offs "
+    "visibly open so the people bearing the consequences retain room to see, revise, and decide."
 )
 
 
@@ -1868,7 +1868,7 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
     """Format a MirrorReflection calmly for terminal display."""
     lines: list[str] = []
     lines.append(
-        f"[Non-Sovereign Mirror | mode={reflection.mode} | status={reflection.overall_status} "
+        f"[Open Mirror · 敞镜 | mode={reflection.mode} | status={reflection.overall_status} "
         f"| OPEN_LOCUS={reflection.open_locus_count} | OBSTRUCTED={reflection.obstructed_count} "
         f"| GROUNDED={reflection.grounded_count}]"
     )
