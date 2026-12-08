@@ -44,8 +44,13 @@ SCOPE = (
     "log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and "
     "2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta "
     "spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter "
-    "label-noise SGD bound, and Wall H non-normal transient kickout via "
-    "Becoming.Representation.nonnormal_damped_transient_amplification_wall); and import-only root "
+    "label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H "
+    "non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); "
+    "HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT "
+    "stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank "
+    "(deep linear layer balance conservation and depth-2 logistic mode exponential separation); "
+    "ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and "
+    "Becoming.Kernel.Modal.FiberSplit OOD blindness wall); and import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
     "arbitrary architectures, and normative claims."
@@ -62,6 +67,9 @@ SUBMODULES = [
     "StatisticalLearningBounds.LazyRichPhaseTransition",
     "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
     "StatisticalLearningBounds.FlatnessStability",
+    "StatisticalLearningBounds.HomogeneousKKTImplicitBias",
+    "StatisticalLearningBounds.DeepMatrixBalanceAndRank",
+    "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall",
 ]
 
 ISOLATION_RULES = {
@@ -175,6 +183,23 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.FlatnessStability.label_noise_strictly_tightens_flatness_bound",
         "StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_transient_kickout_wall",
         "StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_escapes_any_ball",
+    ],
+    "StatisticalLearningBounds.HomogeneousKKTImplicitBias": [
+        "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_homogeneous_identity",
+        "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_grad_posHomogeneous",
+        "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalized_margin_deriv_nonneg",
+        "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_aligned_direction_satisfies_kkt",
+        "StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_nonconvex_kkt_not_global_max_margin_wall",
+    ],
+    "StatisticalLearningBounds.DeepMatrixBalanceAndRank": [
+        "StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_layer_balance_deriv_zero",
+        "StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_layer_balance_conserved",
+        "StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_depth2_mode_exponential_separation",
+    ],
+    "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall": [
+        "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_expected_sharpness_decreases",
+        "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_implicit_bias_blind_to_uncoupled_fiber",
+        "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_uncoupled_ood_fiber_witness",
     ],
 }
 
