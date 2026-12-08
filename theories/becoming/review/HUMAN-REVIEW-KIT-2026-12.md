@@ -16,7 +16,7 @@ This self-contained packet breaks the "AI-auditing-AI" loop in a single **30–6
 |---|---:|---|---|
 | **Track 1 · Formal & Runtime Audit** | ~15–20 min | `0`-axiom core receipt, one connected Lean proof + tamper rejection, guarded runtime `NEVER_CERTIFIED_BY_FINITE_LOGS`, and upfront failure walls (`UE31b`, `B4`/`B5`, `not_entails`) | [`HUMAN-AUDIT-GUIDE.md`](../topics/HUMAN-AUDIT-GUIDE.md) |
 | **Track 2 · Blind Classical Recoding Pilot** | ~15–20 min | Independent blind classification of a 20-unit stratified pilot from the frozen `237`-unit spreadsheet (`SHEET.xlsx`) using *only* `CODEBOOK.md` (save before checking `agreement.py`) | [`SHEET.xlsx`](recoding/SHEET.xlsx) · [`CODEBOOK.md`](recoding/CODEBOOK.md) · [`agreement.py`](recoding/agreement.py) |
-| **Track 3 · Bonfire Semantic Sign-Off** | ~10–15 min | Human judgment on the repaired glyph definitions (`续/显/解/存/环/锥/异/亡/入/间`), common-word substrate liberations (`间/中/实/随/共/未/先/后`), and unresolved design calls (`类/一/生/核`, `206` `name_checked_only` derived glyphs) | [`BONFIRE-REVIEW-2026-12-06.md`](BONFIRE-REVIEW-2026-12-06.md) · [`BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md`](BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md) |
+| **Track 3 · Bonfire Semantic Sign-Off** | ~10–15 min | Human judgment on the repaired glyph definitions (`续/显/解/存/环/锥/异/亡/入/间`), common-word substrate liberations (`间/中/实/随/共/未/先/后`), and unresolved design calls (`类/一/生/核`, `206` *name_checked_only* derived glyphs) | [`BONFIRE-REVIEW-2026-12-06.md`](BONFIRE-REVIEW-2026-12-06.md) · [`BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md`](BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md) |
 | **Wrap-up · Score Sheet Sign-Off** | ~5 min | Lock verbatim notes & `Pass / Partial / Fail` verdicts in the Scoring Sheet below | [Scoring Sheet](#scoring-sheet-awaiting_external_human_review) |
 
 **Grounding Rules:**
@@ -81,10 +81,10 @@ Full `237`-unit recoding takes 5–8 hours; for this 30–60 minute review kit, 
    python3 -B -O tools/research/daoli_glyph_dag.py --dump-semantic 续 环 入 锥 显 间
    ```
 3. Using [`BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md`](BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md) and [`BONFIRE-REVIEW-2026-12-06.md`](BONFIRE-REVIEW-2026-12-06.md), decide as a human reader:
-   - **B1 (Repaired §1.2 Definitions):** Do the `v3.1.0` definitions of `续/显/解/存/环/锥/异/亡/入/动/立/及` now faithfully match their Lean signatures?
-   - **B2 (`间` & Common-Word Liberation):** Is liberating `间/中/实/随/共/未/先/后` to `lexical_substrate` (while moving headroom to `裕/余` and `Optimum.Room` to `余地`) clear, or do the `2` remaining un-aliased residuals (`鞅: 随->随流`, `孤: 共->共衡`) and `42` `先` / `20` `后` downstream uses still confuse readers?
+   - **B1 (Repaired §1.2 Definitions):** Do the v3.1.0 definitions of `续/显/解/存/环/锥/异/亡/入/动/立/及` now faithfully match their Lean signatures?
+   - **B2 (`间` & Common-Word Liberation):** Is liberating `间/中/实/随/共/未/先/后` to *lexical_substrate* (while moving headroom to `裕/余` and `Optimum.Room` to `余地`) clear, or do the `2` remaining un-aliased residuals (`鞅: 随->随流`, `孤: 共->共衡`) and `42` `先` / `20` `后` downstream uses still confuse readers?
    - **B3 (Grammar Symbols `类 / 一 / 生 / 核`):** Should `类` (`Grammar.«类»`) and `一` (`Grammar.«一»`) become formal entries, and should `核` (`Modal.Gfp` region vs `Grammar.«核»` relation) be split onto two distinct symbols?
-   - **B4 (`206 / 239` `name_checked_only` Coverage):** Is the current `60 / 269` (`22.3%`) Lean-verified semantic coverage acceptable as an interim ratchet, or which module cluster should be audited next?
+   - **B4 (`206 / 239` *name_checked_only* Coverage):** Is the current `60 / 269` (`22.3%`) Lean-verified semantic coverage acceptable as an interim ratchet, or which module cluster should be audited next?
 
 ---
 
@@ -107,11 +107,11 @@ prior_exposure: none | brief | collaborator
 
 | # | Question | Verified Artifact | Verdict (`Pass / Partial / Fail / Skip`) | Human Notes |
 |---|---|---|---|---|
-| **A1** | `0`-axiom core receipt (`authored_axioms=0`) & `generated_axiom_dependencies` separation | `becoming-verification.json` | _[unscored]_ | |
+| **A1** | `0`-axiom core receipt (`authored_axioms=0`) & *generated_axiom_dependencies* separation | `becoming-verification.json` | _[unscored]_ | |
 | **A2** | `SeamLoop.recognition_backedge_witness` proof & tamper failure | `SeamLoop.lean`, `test_seam_loop_tampers.py` | _[unscored]_ | |
 | **A3** | Prior-literature candor & credit | `ALIGNMENT-FOUNDATION.md §4` | _[unscored]_ | |
 | **A4** | Failure-first honesty (`UE31b`, `MQ3`, `B4` `25–50%`, `B5` `4/11`) | `TESTS.md#failed`, `neural-alignment-stress-lab/RESULTS.md` | _[unscored]_ | |
-| **A5** | Rule 2 `NEVER_CERTIFIED_BY_FINITE_LOGS` & `not_entails` firewall | `guarded_alignment`, `ScopeDynamics.lean` | _[unscored]_ | |
+| **A5** | Rule 2 `NEVER_CERTIFIED_BY_FINITE_LOGS` & `not_entails` firewall | *guarded_alignment*, `ScopeDynamics.lean` | _[unscored]_ | |
 | **A6** | Front-to-source consistency | `CANONICAL-MAP.md`, `RESULTS.md`, `TESTS.md` | _[unscored]_ | |
 
 ### Part B — Blind Classical Recoding Pilot (`Track 2`, `20` units in `SHEET.xlsx`)
@@ -128,10 +128,10 @@ prior_exposure: none | brief | collaborator
 
 | # | Audit Item | Reference | Verdict (`Approve / Revise / Reject / Cannot Judge`) | Human Decision / Follow-up |
 |---|---|---|---|---|
-| **B1** | `v3.1.0` fixes for `续/显/解/存/环/锥/异/亡/入/动/立/及` match Lean signatures | `BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md §1` | _[unscored]_ | |
+| **B1** | v3.1.0 fixes for `续/显/解/存/环/锥/异/亡/入/动/立/及` match Lean signatures | `BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md §1` | _[unscored]_ | |
 | **B2** | Liberation of `间` (`余地`/`裕`/`余`) and `中/实/随/共/未/先/后` (plus `鞅`/`孤` cleanup priority) | `BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md §2` | _[unscored]_ | |
 | **B3** | Decision on Grammar `«类»`, `«一»`, `«生»`/`«生生»`, and `核` homonym split | `BONFIRE-REVIEW-2026-12-06.md §1.1, §2.3` | _[unscored]_ | |
-| **B4** | Accept `<= 206` `name_checked_only` ratchet as interim gate & prioritize next audit batch | `test_daoli_glyph_semantics.py` | _[unscored]_ | |
+| **B4** | Accept `<= 206` *name_checked_only* ratchet as interim gate & prioritize next audit batch | `test_daoli_glyph_semantics.py` | _[unscored]_ | |
 
 ### Overall External Verdict
 

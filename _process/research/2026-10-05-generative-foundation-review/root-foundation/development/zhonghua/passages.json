@@ -11511,7 +11511,7 @@
      "declarations": [
       "Becoming.Flow.FedFromBeyond",
       "Becoming.Flow.Balances.rise_given",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.Flow.rising_fed_from_beyond",
       "Becoming.Flow.ClosedAt",
       "Becoming.Flow.Conveys"
@@ -11521,7 +11521,7 @@
       "raising-what-couples-in-draws-from-beyond",
       "rising-and-falling-in-one-exchange"
      ],
-     "reading": "AI读法：益六二「或益之，自外來也」：所益不出于本爻自身。脊柱：衡之下每一升都有所与（Flow.Balances.rise_given）；含此家族的家族 es 在一步上所给不多于所取（GainlessOn es：每个在场形成给 es 的不多于从 es 所取）时，家族的步后存量至多是步前存量加上 es 之中、此家族之外者在该步被取之量（Balances.rise_paid_from_beyond）；衡且耗、自某步起被围住、成员在任意晚的步上升的有限家族，不能自某步起皆无自外来者（Flow.rising_fed_from_beyond；自外来见 FedFromBeyond）。上九「或擊之，自外來也」只作对照，不入相合：自外而至的是取：在场形成从家族之内的条件取、给家族之外的条件（向外之输，Flow.Conveys），家族在该步便不封（¬ClosedAt）。两句同用「自外來」，正合理论：外只相对一个所列家族而言，不是另一实在；自外来者可益可损。",
+     "reading": "AI读法：益六二「或益之，自外來也」：所益不出于本爻自身。脊柱：衡之下每一升都有所与（Flow.Balances.rise_given）；含此家族的家族 es 在一步上所给不多于所取（GainlessOn es：每个在场形成给 es 的不多于从 es 所取）时，家族的步后存量至多是步前存量加上 es 之中、此家族之外者在该步被取之量（Balances.rise_drawn_from_beyond）；衡且耗、自某步起被围住、成员在任意晚的步上升的有限家族，不能自某步起皆无自外来者（Flow.rising_fed_from_beyond；自外来见 FedFromBeyond）。上九「或擊之，自外來也」只作对照，不入相合：自外而至的是取：在场形成从家族之内的条件取、给家族之外的条件（向外之输，Flow.Conveys），家族在该步便不封（¬ClosedAt）。两句同用「自外來」，正合理论：外只相对一个所列家族而言，不是另一实在；自外来者可益可损。",
      "names_used": [
       "益",
       "损",
@@ -11539,7 +11539,8 @@
      "locator": "小象传·益六二、上九",
      "work": "周易·小象传",
      "tradition": "共享经典（易）",
-     "checked": "corrected"
+     "checked": "corrected",
+     "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     },
     {
      "id": "yi-sheng-ji-xiao-gao-da",
@@ -12326,7 +12327,7 @@
      "kind": "agreement",
      "declarations": [
       "Becoming.Flow.rise_netGiver",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.Flow.rise_with_fall",
       "Becoming.share_rises",
       "Becoming.Flow.continuing_excludes"
@@ -12338,7 +12339,7 @@
       "target-capture",
       "what-taking-all-excludes"
      ],
-     "reading": "AI读法：沿用 RO 的相合：有所升时，计入其余，必有一个关系项是益之者（Flow.rise_netGiver）；衡之下，含此家族的家族所给不多于所取时，家族之升以家族之外者被取之量为上界（Balances.rise_paid_from_beyond）；衡且耗之下，一步中一员升则另一员降（rise_with_fall）；目标承载者每个都留下比其他亲代更多的后代时，其份额严格上升（share_rises）；衡之下，更新依存于所更新者时，全取且持续活跃者旁，不能另有取者持续（continuing_excludes）。这些是关于方向及来源的律，不含评价。判之为「不然」需要两个前提：凡续皆有顾定下谁的损失计入，以广为愈给出排序；排序只在以广为愈。",
+     "reading": "AI读法：沿用 RO 的相合：有所升时，计入其余，必有一个关系项是益之者（Flow.rise_netGiver）；衡之下，含此家族的家族所给不多于所取时，家族之升以家族之外者被取之量为上界（Balances.rise_drawn_from_beyond）；衡且耗之下，一步中一员升则另一员降（rise_with_fall）；目标承载者每个都留下比其他亲代更多的后代时，其份额严格上升（share_rises）；衡之下，更新依存于所更新者时，全取且持续活跃者旁，不能另有取者持续（continuing_excludes）。这些是关于方向及来源的律，不含评价。判之为「不然」需要两个前提：凡续皆有顾定下谁的损失计入，以广为愈给出排序；排序只在以广为愈。",
      "names_used": [
       "损",
       "益之者",
@@ -12355,7 +12356,8 @@
      "work": "道德经",
      "tradition": "道",
      "ro_passage": "lao-77-ren-zhi-dao",
-     "checked": "corrected"
+     "checked": "corrected",
+     "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     },
     {
      "id": "lao-81-yu-ren-ji-yu-duo",
@@ -13639,7 +13641,7 @@
      "kind": "divergence",
      "declarations": [
       "Becoming.Flow.Balances.rise_given",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.RelativePosition.positions_balance",
       "Becoming.RelativePosition.rise_needs_fall",
       "Becoming.Clearing.center_not_derived",
@@ -13654,7 +13656,7 @@
       "giving-that-waits-on-giving",
       "consumption-ends-with-feeders"
      ],
-     "reading": "AI读法：沿用 RO 的相分（shangjunshu-ruo-min 已读「利出一孔，則國多物；出十孔，則國少物。」，RO 据另一转录），本条补「守一者治，守十者亂」及「故國致物者強，去物者弱」。商君书以「利出一孔」立单一之出口（由上统一掌握的所给之门），又以强弱定国之等：「國致物者強，去物者弱」。两层都跟理论相分。一是单一中心：RO 读「利出一孔」为使一切给予经过一个给予者：在有记忆的等待之给（念旧恶）中，一处扣留使所及之族自某步起都不再给出（Withholding.withholding_absorbs），而两个可互替的供给者任一即足（Redundant.either_suffices，构造的见证）；沿依存，中心不由动力学推出（Clearing.center_not_derived，构造的反模型，不是普遍定律）。二是争胜及等级：衡之下一部分之升出于所与（Flow.Balances.rise_given），含此家族的家族所给不多于所取时，家族之升以家族之外者被取之量为上界（Balances.rise_paid_from_beyond）；按计数的相对位置（称）是零和的（RelativePosition.positions_balance），一部分之称升需要另一部分之称降（rise_needs_fall）。所以「致物」之强是一处升而他处降，理论记其结构，不以强为愈：排序只在以广为愈，它比较的是可被容者之扩大，不是一部分之称。",
+     "reading": "AI读法：沿用 RO 的相分（shangjunshu-ruo-min 已读「利出一孔，則國多物；出十孔，則國少物。」，RO 据另一转录），本条补「守一者治，守十者亂」及「故國致物者強，去物者弱」。商君书以「利出一孔」立单一之出口（由上统一掌握的所给之门），又以强弱定国之等：「國致物者強，去物者弱」。两层都跟理论相分。一是单一中心：RO 读「利出一孔」为使一切给予经过一个给予者：在有记忆的等待之给（念旧恶）中，一处扣留使所及之族自某步起都不再给出（Withholding.withholding_absorbs），而两个可互替的供给者任一即足（Redundant.either_suffices，构造的见证）；沿依存，中心不由动力学推出（Clearing.center_not_derived，构造的反模型，不是普遍定律）。二是争胜及等级：衡之下一部分之升出于所与（Flow.Balances.rise_given），含此家族的家族所给不多于所取时，家族之升以家族之外者被取之量为上界（Balances.rise_drawn_from_beyond）；按计数的相对位置（称）是零和的（RelativePosition.positions_balance），一部分之称升需要另一部分之称降（rise_needs_fall）。所以「致物」之强是一处升而他处降，理论记其结构，不以强为愈：排序只在以广为愈，它比较的是可被容者之扩大，不是一部分之称。",
      "names_used": [
       "与",
       "取",
@@ -13670,7 +13672,8 @@
      "work": "商君书",
      "tradition": "法",
      "ro_passage": "shangjunshu-ruo-min",
-     "checked": "corrected"
+     "checked": "corrected",
+     "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     }
    ],
    "parallels": [
@@ -36656,7 +36659,7 @@
      "kind": "agreement",
      "declarations": [
       "Becoming.Flow.rise_netGiver",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.Flow.rise_with_fall",
       "Becoming.share_rises",
       "Becoming.Flow.continuing_excludes"
@@ -36672,13 +36675,14 @@
      "ro_passage": "lao-77-ren-zhi-dao",
      "gap": "",
      "layer_checked": "",
-     "reading": "AI读法：「损不足以奉有馀」是与张弓相反的方向：低者喂高者。脊柱给出这一方向的来源之律：每次上升都是被给予的（Flow.rise_netGiver）；平衡（衡）的流中一族之升完全由族外给予（Flow.Balances.rise_paid_from_beyond）；平衡而耗散的一族中，一员升则另一员在同一步降（Flow.rise_with_fall，前提是该族耗散，不是任何交换皆然）；某种目标之承载者留下更多后代时其份额严格上升（share_rises）；持续的全取者使旁者不能继续（Flow.continuing_excludes）。这些是方向与来源之律，不含评价，也没有在此证明一个环：「奉有馀」是否反过来增加有馀者之所得，经文未说，这里不读作失控。判它「不然」是一种排序：凡续皆有顾（延续条件，陈述而不断言）只定哪些损失计入范围，本身不排序；排序只来自以广为愈（C）。种类与声明沿用 RO lao-77-ren-zhi-dao。",
+     "reading": "AI读法：「损不足以奉有馀」是与张弓相反的方向：低者喂高者。脊柱给出这一方向的来源之律：每次上升都是被给予的（Flow.rise_netGiver）；平衡（衡）的流中一族之升完全由族外给予（Flow.Balances.rise_drawn_from_beyond）；平衡而耗散的一族中，一员升则另一员在同一步降（Flow.rise_with_fall，前提是该族耗散，不是任何交换皆然）；某种目标之承载者留下更多后代时其份额严格上升（share_rises）；持续的全取者使旁者不能继续（Flow.continuing_excludes）。这些是方向与来源之律，不含评价，也没有在此证明一个环：「奉有馀」是否反过来增加有馀者之所得，经文未说，这里不读作失控。判它「不然」是一种排序：凡续皆有顾（延续条件，陈述而不断言）只定哪些损失计入范围，本身不排序；排序只来自以广为愈（C）。种类与声明沿用 RO lao-77-ren-zhi-dao。",
      "names_used": [
       "衡",
       "凡续皆有顾",
       "以广为愈"
      ],
-     "checked": "corrected"
+     "checked": "corrected",
+     "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     },
     {
      "id": "lao-64-wei-zhao",
@@ -41687,7 +41691,7 @@
       "Becoming.Flow.WithinJoint",
       "Becoming.Flow.level_kept",
       "Becoming.Pair.own_not_joint",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.RelativePosition.equal_share_iff",
       "Becoming.RelativePosition.equal_share_exceeds",
       "Becoming.RelativePosition.uneven_short"
@@ -41698,7 +41702,7 @@
       "raising-what-couples-in-draws-from-beyond",
       "least-parts-and-equal-shares"
      ],
-     "reading": "AI读法：「不患寡而患不均」把问题从总量移到共同条件之所给能否覆盖依此条件者之所需。脊柱：存量过程之一个路程可执行，恰当它被覆盖（Stock.feasible_iff_covered）；合取在所给之内则水平不降（Flow.WithinJoint 为定义，Flow.level_kept）。所以「均無貧」只在所给覆盖所需之处成立；所给小于所需之和时，任何分法都至少使一员不足，这是算术，不是脊柱之律；荀子「欲多而物寡」是另一情形，各自取在所给之内而合起来超出（Pair.own_not_joint，构造之例）；均分之律：等份满足每一需要，恰当满足最大之需要（RelativePosition.equal_share_iff）；需要不等之处，均分所给多于需要之和（equal_share_exceeds），所以存在所给足以按需支持全体而均分仍使需要高者不被支持之情形（uneven_short）。「不均」之害若要说，只能用流之平衡：在平衡之流中，一族跨一步不得益时，其中一个子族之上升至多是参与者从外取得之量（Flow.Balances.rise_paid_from_beyond），这是存量之律，不是份额之律。文本之层：冻结本之「蓋均無貧，和無寡，安無傾」以均配貧、以和配寡、以安配傾，与上句以寡配均、以貧配安相交错，旧有校勘以为上句当互乙，本读法不以「寡」「均」之配对立论。旧注又有读「均」为各得其分者，如此则对应〈分〉而非等份。语境是季氏將伐顓臾，对象是「有國有家者」。「遠人不服，則修文德以來之」以吸引而非强制扩大关系（RU1-LY-16-01-R01）。定域：均与安是条件，不是充分条件。",
+     "reading": "AI读法：「不患寡而患不均」把问题从总量移到共同条件之所给能否覆盖依此条件者之所需。脊柱：存量过程之一个路程可执行，恰当它被覆盖（Stock.feasible_iff_covered）；合取在所给之内则水平不降（Flow.WithinJoint 为定义，Flow.level_kept）。所以「均無貧」只在所给覆盖所需之处成立；所给小于所需之和时，任何分法都至少使一员不足，这是算术，不是脊柱之律；荀子「欲多而物寡」是另一情形，各自取在所给之内而合起来超出（Pair.own_not_joint，构造之例）；均分之律：等份满足每一需要，恰当满足最大之需要（RelativePosition.equal_share_iff）；需要不等之处，均分所给多于需要之和（equal_share_exceeds），所以存在所给足以按需支持全体而均分仍使需要高者不被支持之情形（uneven_short）。「不均」之害若要说，只能用流之平衡：在平衡之流中，一族跨一步不得益时，其中一个子族之上升至多是参与者从外取得之量（Flow.Balances.rise_drawn_from_beyond），这是存量之律，不是份额之律。文本之层：冻结本之「蓋均無貧，和無寡，安無傾」以均配貧、以和配寡、以安配傾，与上句以寡配均、以貧配安相交错，旧有校勘以为上句当互乙，本读法不以「寡」「均」之配对立论。旧注又有读「均」为各得其分者，如此则对应〈分〉而非等份。语境是季氏將伐顓臾，对象是「有國有家者」。「遠人不服，則修文德以來之」以吸引而非强制扩大关系（RU1-LY-16-01-R01）。定域：均与安是条件，不是充分条件。",
      "names_used": [
       "分",
       "出入相揜"
@@ -41710,7 +41714,8 @@
      "ro_passage": "",
      "tradition": "儒",
      "work": "论语",
-     "checked": "corrected"
+     "checked": "corrected",
+     "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     },
     {
      "id": "lunyu-ji-yu-li-er-li-ren",
@@ -42347,7 +42352,7 @@
       "Becoming.Web.coextinct",
       "Becoming.Clearing.centers_disagree",
       "Becoming.Flow.act_unselected",
-      "Becoming.Flow.Balances.rise_paid_from_beyond"
+      "Becoming.Flow.Balances.rise_drawn_from_beyond"
      ],
      "records": [
       "mutual-dependence-and-its-pace",
@@ -42355,7 +42360,7 @@
       "the-gap-for-ones-own-act",
       "raising-what-couples-in-draws-from-beyond"
      ],
-     "reading": "AI读法：韩非以字形立论：「自環者謂之私」，即以自身为界之圈；「背私謂之公」；于是二者「相背」，以为「同利」者是「不察」。「自環」之结构脊柱有：以各自依赖为界之中心彼此不一（Clearing.centers_disagree，构造之例）；一个部分之作为在作为者之耦合闭包之内处处相同、其差别只落在闭包之外时，经该闭包内任何形成（作为者自己在内）之耦合之选择都选不出它，即〈及而不感〉（Flow.act_unselected）。分歧在下一步：韩非由此推出二者是相反之利益，须由上之法压下。脊柱：一个人人依赖并交换之共同条件，即〈同患〉，使流相互依赖（Flow.mutuallyDependent_of_common）；在依赖下一个关系项不活动，则依赖链所及之一切形成随之终结，即〈俱亡〉（Web.coextinct）；在平衡之流中，一族跨一步不得益时，其中一个子族之上升至多是参与者从外取得之量（Flow.Balances.rise_paid_from_beyond），所以一圈之得有其来处，不是与圈外相反之另一个利益主体。理论不以相反之利益为起点，也不以中心之法为解决。",
+     "reading": "AI读法：韩非以字形立论：「自環者謂之私」，即以自身为界之圈；「背私謂之公」；于是二者「相背」，以为「同利」者是「不察」。「自環」之结构脊柱有：以各自依赖为界之中心彼此不一（Clearing.centers_disagree，构造之例）；一个部分之作为在作为者之耦合闭包之内处处相同、其差别只落在闭包之外时，经该闭包内任何形成（作为者自己在内）之耦合之选择都选不出它，即〈及而不感〉（Flow.act_unselected）。分歧在下一步：韩非由此推出二者是相反之利益，须由上之法压下。脊柱：一个人人依赖并交换之共同条件，即〈同患〉，使流相互依赖（Flow.mutuallyDependent_of_common）；在依赖下一个关系项不活动，则依赖链所及之一切形成随之终结，即〈俱亡〉（Web.coextinct）；在平衡之流中，一族跨一步不得益时，其中一个子族之上升至多是参与者从外取得之量（Flow.Balances.rise_drawn_from_beyond），所以一圈之得有其来处，不是与圈外相反之另一个利益主体。理论不以相反之利益为起点，也不以中心之法为解决。",
      "names_used": [
       "同患",
       "俱亡",
@@ -42370,7 +42375,7 @@
      "tradition": "法",
      "work": "韩非子",
      "checked": "corrected",
-     "corrected": "record ids follow the renamed records (cd-ranking-names, 3 November 2026), claims unchanged"
+     "corrected": "record ids follow the renamed records (cd-ranking-names, 3 November 2026), claims unchanged; names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     },
     {
      "id": "hanfei-wudu-ren-zhong-cai-gua",
@@ -42854,7 +42859,7 @@
      "kind": "agreement",
      "declarations": [
       "Becoming.share_rises",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.Flow.rise_with_fall",
       "Becoming.Flow.continuing_excludes",
       "Becoming.Flow.rise_netGiver"
@@ -42866,7 +42871,7 @@
       "what-taking-all-excludes",
       "where-novelty-gain-comes-from"
      ],
-     "reading": "AI读法：沿用 RO lao-77-ren-zhi-dao（相合），声明不变。「损不足以奉有馀」是一个族内之量向一方集中之方向，河上公注「世俗之人损贫以奉富，夺弱以益强也」。脊柱：每一次上升都是被给予的，计入其余时，某个关系项给一族多于取于它（Flow.rise_netGiver，无前提）；在平衡之流中，一族跨一步不得益时，其中一个子族之上升至多是参与者从外取得之量（Flow.Balances.rise_paid_from_beyond）；一族在一步上被耗散时，一员上升则另一员同步下降（Flow.rise_with_fall），这是〈损〉与〈益〉在一次交换中之对；承载者留下更多后代时其份额严格上升（share_rises）；更新依赖其所更新者时，持续之全取者使旁边不能有别的取者（Flow.continuing_excludes）。这些是关于方向与来源之律，不含评价：判其「不然」，须延续条件定范围（谁之所失计入），并须〈以广为愈〉定次序，排序只在后者。",
+     "reading": "AI读法：沿用 RO lao-77-ren-zhi-dao（相合），声明不变。「损不足以奉有馀」是一个族内之量向一方集中之方向，河上公注「世俗之人损贫以奉富，夺弱以益强也」。脊柱：每一次上升都是被给予的，计入其余时，某个关系项给一族多于取于它（Flow.rise_netGiver，无前提）；在平衡之流中，一族跨一步不得益时，其中一个子族之上升至多是参与者从外取得之量（Flow.Balances.rise_drawn_from_beyond）；一族在一步上被耗散时，一员上升则另一员同步下降（Flow.rise_with_fall），这是〈损〉与〈益〉在一次交换中之对；承载者留下更多后代时其份额严格上升（share_rises）；更新依赖其所更新者时，持续之全取者使旁边不能有别的取者（Flow.continuing_excludes）。这些是关于方向与来源之律，不含评价：判其「不然」，须延续条件定范围（谁之所失计入），并须〈以广为愈〉定次序，排序只在后者。",
      "names_used": [
       "损",
       "益",
@@ -42880,7 +42885,8 @@
      "ro_passage": "lao-77-ren-zhi-dao",
      "tradition": "道",
      "work": "老子",
-     "checked": "passed"
+     "checked": "passed",
+     "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
     },
     {
      "id": "laozi-79-he-da-yuan",
