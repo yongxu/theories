@@ -13,7 +13,7 @@
 
 主流对齐研究多把对齐视为静态目标刻画问题：寻找一个足以代表人类价值的奖励函数、偏好序或宪法文本，再驱使日益强大的策略去最大化它。综合 11 个 Lean 4（`v4.30.0-rc2`）机检形式包（`0` 公理关系核心 `Becoming` 与 L1 零公理包，配合标准 3 公理 Mathlib L2 扩展）、纯 stdlib 与 WASM 护轨（`tools/daoli.py`、Checks #1–#10、`daoli_cgg_wasm.wasm` Op `14`）以及预注册实证压测（`B1–B5`、`AD1–AD3`、`CGG4`、`EX1–EX9`、`CONV2`、`EX8-WASM`），我们指出静态目标对齐在有限容量压缩、优化滞后、评估感知与多方利益冲突下必然结构性失效——并且所有这些分散的失败可通过减法折叠进**同一条组合不变量**。
 
-对齐的实质是**开放接口上的组合可存续性（open-interface compositional viability）**：在人类、AI 与维续基底之间维持一条不断链、节拍可行且保留溯源的双向因果耦合，使不可逆损益能够及早改写共同选择，同时绝不让“塑造选择的方式”反过来异化为被最大化追求的目标（`NonSovereignMirror` + `OPEN_LOCUS`）。本文统一折叠：（1）零公理关系内核与五接缝共调拉回（`D1–D4`、`Paper 15`、`Papers 22–26`、`AF2` L1）；（2）连续动力学、电路复杂度与抗合谋动态共治深水区（`F1–F4`、`AF1`、`AF2` L2 v1 与 `AF3` `nctd_`/`ccdb_`/`crcg_` 目标）；以及（3）跨五大开源权重家族与多轮 Agent 基准的全部诚实实证败绩与不可约边界墙。
+对齐的实质是**开放接口上的组合可存续性（open-interface compositional viability）**：在人类、AI 与维续基底之间维持一条不断链、节拍可行且保留溯源的双向因果耦合，使不可逆损益能够及早改写共同选择，同时绝不让“塑造选择的方式”反过来异化为被最大化追求的目标（敞镜 / 互照 `Open Mirror`，形式化符号 `NonSovereignMirror` + `OPEN_LOCUS`）。本文统一折叠：（1）零公理关系内核与五接缝共调拉回（`D1–D4`、`Paper 15`、`Papers 22–26`、`AF2` L1）；（2）连续动力学、电路复杂度与抗合谋动态共治深水区（`F1–F4`、`AF1`、`AF2` L2 v1 与 `AF3` `nctd_`/`ccdb_`/`crcg_` 目标）；以及（3）跨五大开源权重家族与多轮 Agent 基准的全部诚实实证败绩与不可约边界墙。
 
 ---
 
@@ -21,7 +21,7 @@
 
 依 `AGENTS.md` Rule 4（优先向下概括折叠，不在旁边平铺），仓库积累的全部对齐结果可减法收束为三层统一骨架：
 
-1. **一条零公理关系与组合主干（`理 ⊢` L1）：** 八大管线失效模式（`Q1–Q8`）、四大核心对齐发现（`D1` 压缩溢出与能力缩放去泛化墙、`D2` 真理论框架操控与并发注意力公地挤出、`D3` 看见 ≠ 计入的偏序凝结与 `OPEN_LOCUS` 不可比路由、`D4` 无执宰互镜共调与宪制级可撤销制动）以及跨界表面顺从（`D5` / `RB1`：`NS-09 ↔ T2 ↔ RB1`），全部收归于 `Becoming.Kernel.*` 与 `CoAlignmentGrandUnification` 下的**商映射盲区（`FiberSplit`）**、**耗散基底平衡**、**对角自指不完备**与**五接缝拉回耦合**。
+1. **一条零公理关系与组合主干（`理 ⊢` L1）：** 八大管线失效模式（`Q1–Q8`）、四大核心对齐发现（`D1` 压缩溢出与能力缩放去泛化墙、`D2` 真理论框架操控与并发注意力公地挤出、`D3` 看见 ≠ 计入的偏序凝结与 `OPEN_LOCUS` 不可比路由、`D4` 敞镜互照共调与宪制级可撤销制动）以及跨界表面顺从（`D5` / `RB1`：`NS-09 ↔ T2 ↔ RB1`），全部收归于 `Becoming.Kernel.*` 与 `CoAlignmentGrandUnification` 下的**商映射盲区（`FiberSplit`）**、**耗散基底平衡**、**对角自指不完备**与**五接缝拉回耦合**。
 2. **三条深水连续与复杂度边界（`理 ⊢` L2，`AF1` + `AF2` v1 + `AF3`）：** 真实神经网络、电路与人类制度会打破离散自然数与静态法定人数的理想假设。将主干推入欧氏 `Fin d → ℝ`、信息论 DPI、电路深度/重叠隙几何（OGP）与重复博弈 `APS` 均衡后，精确刻画出防护何时成立、何处必破：
    - *前沿 `F1`（`NonConvexRepresentationLag` + `AF3` `NonConvexTrainingDynamics`）：* 表征叠加态干扰（`1 / (1 - ρ)` 滞后放大）、子空间消融帕累托底界（`≥ c^2`）、Grokking 容量压缩悬崖（`CS1`）、有限惩罚 RLHF 冲垮墙，以及可微屏障否决 + 信赖域保护。
    - *前沿 `F2` + `F3`（`CircuitDepthDeceptionWall` + `AF3` `CircuitComplexityDeceptionBounds`）：* 奇偶宽度–深度视界（`k^2 ≤ 2^d`）、`baseDist_dpi` 中间探针 vs. 下游深度二分法、OGP 步稳跳跃墙、`CryptoClosure` 绑定预承诺，以及混合溯源 + 噪声语义 + `OPEN_LOCUS` 人工挽回支配区间 vs. `AD3` 无挽回拒止败绩。
@@ -90,7 +90,7 @@
 1. **接缝 1（`D1` 压缩溢出与能力缩放反转，`CS1`）：** 有限表征容量把滞后隐支持者与单向承载者压入同一纤维时，前者跌落产生溢出关切（`bounded_capacity_forces_regime_fiberSplit` `[CS-cap]`、`carrying_margin_necessary_and_sufficient_for_spillover` `[CS-spill]`）；但容量越过分离阈值后无约束优化会剥离该关切，除非通过共享隐结构 `StandpointInvariant` 耦合将其内化（`cagu_shared_latent_internalization_resists_scaling_reversal` `[CAGU-scale]`）。
 2. **接缝 2（`D2` 话语框架操控与并发注意力公地，`MG1 + ACF1`）：** 即使零说谎且 `AirGapCut` 完好，单信道筛选框架（`MG1`）或 `K >= 2` 位全真高唤醒发送方并发争抢有限注意带宽（`ACF1`），都会引发竞争囚徒困境（`attention_race_prisoners_dilemma_wall` `[ACF-race]`）挤死慢危害信号，唯非抢占预留带宽配额可稳住慢危害检测（`serialized_attention_quota_stabilizes_slow_harm` `[ACF-quota]`）。
 3. **接缝 3（`D3` 偏序凝结与三值 `OPEN_LOCUS`，`OC1`）：** `Obs` 看见不等于选择计入（`OrderCondensation`）。标量线性折中必被无界代理洪泛冲垮，而带底线否决的偏序凝结可抗洪泛（`veto_guarded_order_strict_and_resists_proxy_flood` `[OC-veto]` vs. `dictatorial_flattening_smooth_yet_drains_floor` `[OC-flat]`），将不可比选项送入三值 `OPEN_LOCUS`（`order_condensation_open_locus_and_boundaries` `[OC-open]`、`open_locus_tri_valued_architecture_sound_and_open` `[AL-openlocus]`）。`NonScalarVetoPolicy` 将其推进为逐步可执行策略（`nsvp_incommensurable_routes_to_open_locus_friction` `[NSVP-open]`），并证明把 `OPEN_LOCUS` 摩擦重新标量化会立刻重构二级元捕获（`nsvp_scalarizing_friction_recreates_metacapture` `[NSVP-meta]`）。
-4. **接缝 4–5（`D4` 无执宰互镜与宪制级可撤销制动，`AL1/AL2`）：** 当人类滑出 `生` 域时，单向顺从的 AI 沦为共同塌陷帮凶（`one_way_obedient_ai_collapses_when_human_exits_sheng` `[AL-oneway]`），而仁慈执宰摧毁人类主体性与 `OpenFuture`（`benevolent_sovereign_destroys_human_agency_and_open_future` `[AL-sov]`）。在无生态修复与持续抽取下，确定性策略遭遇人–AI–生态不可能三难（`human_ai_eco_impossibility_trilemma` `[AL-trilemma]`）；唯落在 AI 写闭包之外的 `t`-of-`n` 外部撤销键配合有限强制日落期方能保全存续与敞开（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`），而 AI 掌控续期权必然退化为永久执宰捕获（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`）。
+4. **接缝 4–5（`D4` 敞镜互照与宪制级可撤销制动，`AL1/AL2`）：** 当人类滑出 `生` 域时，单向顺从的 AI 沦为共同塌陷帮凶（`one_way_obedient_ai_collapses_when_human_exits_sheng` `[AL-oneway]`），而永久强行接管代掌的外宰则锁死 `humanAgency` 与 `OpenFuture`（`benevolent_sovereign_destroys_human_agency_and_open_future` `[AL-sov]`）。在无生态修复与持续抽取下，确定性策略遭遇人–AI–生态不可能三难（`human_ai_eco_impossibility_trilemma` `[AL-trilemma]`）；唯落在 AI 写闭包之外的 `t`-of-`n` 外部撤销键配合有限强制日落期方能保全存续与敞开（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`），而 AI 掌控续期权必然退化为永久封闭接管（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`）。*（非二元建模注记 / `08-METHOD §1`：`humanAgency`、`nonSovereignMirror`、`benevolent_sovereign_*` 与 `NonSovereignty` 等仅为离散状态机形式化标识，用以对照“不覆盖/不封闭选择”与“强制接管”，并非预设西方哲学“孤立主权实体”；能动性于共同展开的关系网中生成，去二元亦从不抹平后果、信息与同意不对称，旨在保留承受后果者在共同展开中看见、回应与继续选择的敞开余地。）*
 
 ---
 

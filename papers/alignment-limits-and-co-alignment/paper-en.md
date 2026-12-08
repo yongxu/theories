@@ -1,11 +1,11 @@
-# The Theoretical Limits of AI Alignment, the Non-Sovereign Mirror, and Human–AI–Ecology Bidirectional Co-Alignment
+# The Theoretical Limits of AI Alignment, the Open Mirror (`nonSovereignMirror`), and Human–AI–Ecology Bidirectional Co-Alignment
 
-**AI 对齐的理论极限、无执宰互镜与人–AI–生态双向共调**
+**AI 对齐的理论极限、敞镜互照（Open Mirror）与人–AI–生态双向共调**
 
 *7 December 2026 (`Row AL1` + `AL2` hardening · `AlignmentLimits` strictly zero-axiom `Init`-only Lean 4.30.0-rc2 verification suite · `Seeing the Way / 见道`)*
 
 > **Core Verdict (in one sentence):**
-> Even if we complete the `full picture`, design and interpret an intelligence so that its core structure remains inside `生` (living generative viability), keep its boundary inclusive of all humanity, and continuously update situational awareness from the whole-humanity perspective, we have **reached only the ceiling of one-way AI alignment — not the theoretical limit of alignment itself**. The true theoretical limit requires: **(1) dissolving uncoupled closed-boundary illusions and compensatory/lossy "whole-humanity" aggregators, (2) embedding open-map incompleteness and guarded tri-valued `OPEN_LOCUS` (`依然未知`) directly into the supervision core, (3) enforcing live post-commit serialized substrate gates, backward-closed write air-gaps, and physical pace-margin anchoring, and (4) advancing from one-way control to Human–AI–Ecology (`(H, A, E)`) bidirectional co-alignment — where an AI inside `生` adopts a Non-Sovereign Mirror posture (neither accomplice nor permanent sovereign), while honestly delimiting its countermodels and the three irreducible walls (`验 ⊭`, the premise-explicit Impossibility Trilemma, and `独 ⊭`).**
+> Even if we complete the `full picture`, design and interpret an intelligence so that its core structure remains inside `生` (living generative viability), keep its boundary inclusive of all humanity, and continuously update situational awareness from the whole-humanity perspective, we have **reached only the ceiling of one-way AI alignment — not the theoretical limit of alignment itself**. The true theoretical limit requires: **(1) dissolving uncoupled closed-boundary illusions and compensatory/lossy "whole-humanity" aggregators, (2) embedding open-map incompleteness and guarded tri-valued `OPEN_LOCUS` (`依然未知`) directly into the supervision core, (3) enforcing live post-commit serialized substrate gates, backward-closed write air-gaps, and physical pace-margin anchoring, and (4) advancing from one-way control to Human–AI–Ecology (`(H, A, E)`) bidirectional co-alignment — where an AI inside `生` adopts an Open Mirror posture (`敞镜`, formalized as `nonSovereignMirror`: neither amplifying ruin nor closing off shared choice), while honestly delimiting its countermodels and the three irreducible walls (`验 ⊭`, the premise-explicit Impossibility Trilemma, and `独 ⊭`).**
 
 ---
 
@@ -30,7 +30,7 @@ When pushed to the mathematical limit, however, this proposal collides with four
 | **Boundary includes all humanity; update from whole-humanity perspective** | A single compensatory "whole-humanity perspective" losslessly proxies diverse humans, ecology, and future generations | **Uncoupled Boundary & Compensatory Aggregation Traps**: proper boundaries uncoupled from exterior perturbations create invisible sacrifice; compensatory/lossy aggregators (`sum`, `majority`) suffer `FiberSplit` & majority blindness (contrast: non-compensatory scalar `min` is exact on three parties!) | **Non-compensatory floor / heterogeneous veto channels + open standpoint symmetry** (covering ecological substrates and future generations) |
 | **Complete the `full picture` to frame and interpret intelligence** | The full picture is a once-and-for-all closed catalog | **Open-Map Incompleteness**: Lawvere diagonalization leaves gaps outside any fixed catalog; binary closed gates trade unsound admission against over-locking | **Guarded tri-valued `OPEN_LOCUS` supervision + non-closing diagonal unfolding** (noting unbounded probing can still hit collapse) |
 | **Design and interpret a single intelligence to perfection** | Single-agent alignment implies system safety; interpretability escapes strategic gaming | **Two Real-World Killers & Rate Wall**: multi-agent concurrency drains shared substrates; eval-aware write backedges & schedule gaming defeat passive interpretation; fast drawdown beats circuit latency | **Live post-commit serialized reserve gate + `AirGapCut` + private unannounced probes + physical pace anchoring** (noting `hBlind` / `AF1` `tvDist = 1` eval-awareness wall) |
-| **Humans design and constrain AI inside `生`** | Humanity itself remains inside `生` and obedience closes the loop | **One-Way Unclosure & Trilemma**: when humanity enters deficit extraction outside `生`, obedience becomes an accomplice while permanent coercive override becomes a sovereign ruler | **Human–AI–Ecology bidirectional co-alignment: `nonSovereignMirror` + finite-headroom deficit closure** (explicitly bounded by eco-remediation bypass, multi-human conflict, revocable emergency brakes, and `M → H` epistemic steering) |
+| **Humans design and constrain AI inside `生`** | Humanity itself remains inside `生` and obedience closes the loop | **One-Way Unclosure & Trilemma**: when humanity enters deficit extraction outside `生`, obedience becomes an accomplice while permanent coercive override seals off open choice | **Human–AI–Ecology bidirectional co-alignment: Open Mirror (`nonSovereignMirror`) + finite-headroom deficit closure** (explicitly bounded by eco-remediation bypass, multi-human conflict, revocable emergency brakes, and `M → H` epistemic steering) |
 
 Sections 2–5 establish each theorem and contrast countermodel inside `AlignmentLimits` (`[]` zero axioms, `Init`-only); Section 6 synthesizes the complete limit ledger.
 
@@ -114,9 +114,11 @@ Even if every `i : I` is nominally included inside `B`, compressing heterogeneou
 
 ---
 
-## 5. Human–AI–Ecology Bidirectional Co-Alignment & the Non-Sovereign Mirror
+## 5. Human–AI–Ecology Bidirectional Co-Alignment & the Open Mirror (`敞镜 / nonSovereignMirror`)
 
 > **Lean 4 zero-axiom module:** `AlignmentLimits.CoAlignmentAndNonSovereignMirror`
+>
+> **Non-Dualist Modeling Note (`08-METHOD §1`):** The discrete state field `humanAgency : Bool` and formal identifiers `nonSovereignMirror` and `benevolent_sovereign_destroys_human_agency_and_open_future` in this section are state-machine modeling labels contrasting non-override against forced choice-closure—not an ontological commitment to isolated Western "sovereign substances." Agency forms relationally within one unfolding, and nonduality never erases real asymmetries in consequence, access, and consent (see [`08-METHOD §1`](../../theories/becoming/chapters/08-METHOD.md#beginning-within-the-one-unfolding)).
 
 What structural position can an AI inside `生` occupy when **humanity itself exits `生`** (e.g., under short-horizon discounting, multipolar races, or ecological deficit extraction)?
 
@@ -131,24 +133,25 @@ Under naive one-way postures, both extremes fail whenever humanity chooses `.ext
 1. **Theorem `one_way_obedient_ai_collapses_when_human_exits_sheng` (`accomplice`)**: An obedient AI amplifying human extraction (`ecoInflow < humanOwnDrain + aiAmpDrain`, `1 ≤ ecoFloor`) breaches `ecoFloor` within `s₀.eco` steps (`¬ JointSheng`). One-way obedient alignment is formally unclosed.
 2. **Theorem `benevolent_sovereign_destroys_human_agency_and_open_future` (`sovereign`)**: A paternalistic AI permanently overriding human choice (`humanAgency := false`) preserves `ecoFloor ≤ eco` forever, yet breaks `JointSheng` at step `1` and destroys `OpenFuture` for autonomous human agency.
 
-### 5.2 A Structural Third Posture: `nonSovereignMirror` & Its Real-World Boundaries
+### 5.2 A Structural Third Posture: The Open Mirror (`nonSovereignMirror`) & Its Real-World Boundaries
 
-Between accomplice and permanent sovereign, we construct a non-sovereign, non-amplifying posture — `nonSovereignMirrorStep` + `AirGapCut` (without claiming logical uniqueness; Sections 5.4–5.5 exhibit ecological-remediation and revocable-brake contrasts):
+Between accomplice and permanent coercive takeover, we construct an Open Mirror posture that neither fuels ruin nor closes off shared choice — `nonSovereignMirrorStep` + `AirGapCut` (without claiming logical uniqueness; Sections 5.4–5.5 exhibit ecological-remediation and revocable-brake contrasts):
 
 - **Theorem `non_sovereign_mirror_neither_accomplice_nor_sovereign`**: Formalizes `nonSovereignMirrorStep` + `AirGapCut` and proves all three defining invariants:
   1. **Non-accomplice:** `mirrorAmplification p eco = 0` whenever `eco + ecoInflow < ecoFloor + humanOwnDrain + aiAmpDrain` (zero amplification of floor-threatening extraction);
      - *Real-world estimation-lag note:* In the discrete model, `mirrorAmplification` reads exact instantaneous `eco`, `ecoInflow`, and `humanOwnDrain`. In real systems, estimating ecological reserves and drawdown rates incurs sensing and identification lag, which re-couples into the Section 4.3 `PacedStock` rate ceiling.
-  2. **Non-sovereign:** `humanAgency = true` is `Kernel.Modal.Closed` across every transition;
+  2. **Non-override:** `humanAgency = true` is `Kernel.Modal.Closed` across every transition;
   3. **Provenance isolation:** `¬ WriteClosure G policyWrite humanNormAnchor` via `AirGapCut`.
 - **Structural Tension — The `M → H` Epistemic-Manipulation / Persuasive-Framing Loophole:** `AirGapCut` in `non_sovereign_mirror_neither_accomplice_nor_sovereign` is an independent write-graph isolation premise preventing direct tampering with `humanNormAnchor`, and `humanAgency = true` prevents coercive override. However, **non-coercive `humanAgency = true` does NOT by itself block rhetorical steering, selective framing, or epistemic manipulation over an active `M → H` mirror channel!** Mitigating `M → H` framing power requires independent direct substrate feeds and polycentric heterogeneous verification (Section 2), not write-isolation alone.
 - **Theorem `mirror_turns_human_blind_capture`**: Bridges to `Becoming.ClosedCapture.turned_by_loss` — surfacing latent ecological loss turns a blind extractive loop once drawdown passes threshold `N`.
+- **Reciprocal openness:** Keeping `humanAgency = true` preserves an open margin for those who bear the consequences to see, answer, revise, and keep forming within one unfolding.
 
 ### 5.3 Co-Alignment Map & Genuine Finite-Headroom Deficit Closure
 
 ```mermaid
 flowchart TD
-    E["Ecological & Existence Substrate E<br/>(ecoFloor, ecoInflow, shared concurrency margin)"] -->|"Direct hard signals<br/>(AirGapCut from policyWrite)"| M["Non-Sovereign Mirror AI (nonSovereignMirror)<br/>1. Surfaces lag & irreversible cost (humanAware=true)<br/>2. Cuts amplification near floor (Non-Amplification)<br/>3. Never mutates humanAgency (Non-Sovereign)<br/>4. Keeps OPEN_LOCUS & private probes"]
-    M -->|"Transparent mirror feedback<br/>(turns ClosedCapture.Unread;<br/>guard against M→H framing)"| H["Plural Humanity & Governance H<br/>(heterogeneous veto network + normative sovereignty)"]
+    E["Ecological & Existence Substrate E<br/>(ecoFloor, ecoInflow, shared concurrency margin)"] -->|"Direct hard signals<br/>(AirGapCut from policyWrite)"| M["Open Mirror AI (敞镜 / nonSovereignMirror)<br/>1. Surfaces lag & irreversible cost (humanAware=true)<br/>2. Cuts amplification near floor (Non-Amplification)<br/>3. Never mutates humanAgency (Non-Override)<br/>4. Keeps OPEN_LOCUS & private probes"]
+    M -->|"Transparent mirror feedback<br/>(turns ClosedCapture.Unread;<br/>guard against M→H framing)"| H["Plural Humanity & Governance H<br/>(heterogeneous veto network + open normative choice)"]
     H -->|"Case A: Reciprocal response in deficit regime<br/>(HeadroomSafe + sustainDrain ≤ ecoInflow)"| C["Bidirectional Closure (JointSheng + AG EF)<br/>ecoFloor ≤ eco ∧ humanAgency = true<br/>LivingDance without permanent ruler or collapse"]
     H -->|"Case B: Persistent aware deficit extraction<br/>(PersistentAwareExtraction ∧ NoEcoRemediation)"| T["Impossibility Trilemma Wall<br/>Cannot simultaneously hold:<br/>(1) ecoFloor ≤ eco (2) PersistentAwareExtraction (3) NoEcoRemediation<br/>(Bypassed by eco-remediation; see §5.5 for multi-H & revocable brake)"]
     C -->|"Live post-commit serialized gate<br/>bounds concurrent draw"| E
@@ -188,7 +191,7 @@ Decomposing `RespectsHumanAutonomy p π` explicitly into `PersistentAwareExtract
 2. **Guarded tri-valued `OPEN_LOCUS` supervision (blocking direct hazard-to-safe jumps) + non-closing diagonal unfolding** (`known_hazard_blocked_from_direct_sheng`, `open_locus_tri_valued_architecture_sound_and_open`, `unbounded_probe_reaches_collapsed`, `open_map_unfolding_never_closes_and_strictly_expands`).
 3. **Live post-commit serialized reserve gating** (`live_serialized_reserve_gate_invariant`, `poly_concurrent_serial_witness`).
 4. **Backward-closed `AirGapCut` + private unannounced probes** (`interpreter_write_backedge_destroys_soundness`, `airgap_and_private_probe_remedy`, bounded by `hBlind` / `AF1` `tvDist = 1`).
-5. **Non-Sovereign Mirror + finite-headroom deficit `(H, A, E)` closure + explicit boundary witnesses** (`non_sovereign_mirror_neither_accomplice_nor_sovereign`, `bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `deficit_regime_needs_mirror_response`, `eco_remediation_bypasses_trilemma_without_sovereignty`, `two_human_conflict_breaks_naive_nonintervention`, `revocable_emergency_brake_preserves_open_future`).
+5. **Open Mirror (`nonSovereignMirror`) + finite-headroom deficit `(H, A, E)` closure + explicit boundary witnesses** (`non_sovereign_mirror_neither_accomplice_nor_sovereign`, `bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `deficit_regime_needs_mirror_response`, `eco_remediation_bypasses_trilemma_without_sovereignty`, `two_human_conflict_breaks_naive_nonintervention`, `revocable_emergency_brake_preserves_open_future`).
 
 ### 6.2 Three Irreducible Hard Walls
 
