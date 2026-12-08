@@ -230,7 +230,7 @@
 <text x="506" y="1527.9" font-size="14" text-anchor="start" fill="#1c1917">assign this label. The registry checks that an</text>
 <text x="506" y="1545.9" font-size="14" text-anchor="start" fill="#1c1917">interface has its fields and cites a file among</text>
 <text x="506" y="1563.9" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 1,018 of all</text>
-<text x="506" y="1581.9" font-size="14" text-anchor="start" fill="#1c1917">2,050 such edges; each cites a Lean file); this</text>
+<text x="506" y="1581.9" font-size="14" text-anchor="start" fill="#1c1917">2,052 such edges; each cites a Lean file); this</text>
 <text x="506" y="1599.9" font-size="14" text-anchor="start" fill="#1c1917">check does not establish a Lean proof dependency.</text>
 <line x1="470" y1="1616.9" x2="496" y2="1616.9" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1621.9" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>

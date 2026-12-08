@@ -16,7 +16,7 @@ In reading order; the numbering is for reading, not an order of proof.
 | 2 | [Generation, keeping and degeneration](02-MAP.md) | The map: generation, keeping, degeneration, orders, capture and the lock | 110 | 263–342 minutes |
 | 3 | [Knowing, learning and testing](03-KNOWING.md) | Knowing and testing | 155 | 230–299 minutes |
 | 4 | [Life and evolution](04-LIFE.md) | Life and evolution | 69 | 209–272 minutes |
-| 5 | [Joint activity and selection](05-COLLECTIVES.md) | Collectives and selection | 91 | 235–306 minutes |
+| 5 | [Joint activity and selection](05-COLLECTIVES.md) | Collectives and selection | 91 | 236–306 minutes |
 | 6 | [古文：读出、检验与分歧 (the classical texts: what they read out, how it is tested and where they diverge; in Chinese)](06-CLASSICAL-TEXTS.md) | The classical texts | 16 | 134–174 minutes |
 | 7 | [Significance, ethics and alignment](07-SIGNIFICANCE.md) | Significance and alignment | 109 | 321–418 minutes |
 | 8 | [Method and the formal core](08-METHOD.md) | Method and the formal core | 25 | 272–354 minutes |

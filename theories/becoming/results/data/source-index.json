@@ -8272,6 +8272,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "tools/daoli.py",
         "tools/research/living_lenses.py"
       ]
@@ -8301,6 +8302,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/START-HERE.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "tools/daoli.py",
         "tools/research/living_lenses.py"
       ]
@@ -8631,6 +8633,7 @@
         "theories/becoming/review/README.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/USES.md",
         "theories/evolving-community-swarms/README.md",
@@ -15818,6 +15821,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean",
         "palomar/Challenge.lean",
         "palomar/README.md",
         "palomar/verify_palomar.py",
@@ -15825,7 +15829,8 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/topics/PROVENANCE.zh.md"
+        "theories/becoming/topics/PROVENANCE.zh.md",
+        "theories/becoming/topics/TRANSITION-GLUING-SPLIT.md"
       ]
     },
     "theories/becoming/topics/PROVENANCE.zh.md": {
@@ -15843,6 +15848,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean",
         "palomar/Challenge.lean",
         "palomar/README.md",
         "palomar/comparator.json",
@@ -15852,7 +15858,8 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-        "theories/becoming/topics/PROVENANCE.md"
+        "theories/becoming/topics/PROVENANCE.md",
+        "theories/becoming/topics/TRANSITION-GLUING-SPLIT.zh.md"
       ]
     },
     "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.md": {
@@ -16268,7 +16275,8 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/topics/START-HERE.zh.md"
+        "theories/becoming/topics/START-HERE.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
       ]
     },
     "theories/becoming/topics/START-HERE.zh.md": {
@@ -16292,7 +16300,8 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-        "theories/becoming/topics/START-HERE.md"
+        "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
       ]
     },
     "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md": {
@@ -16300,12 +16309,18 @@
       "local_links": [
         "TESTS.md",
         "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md",
+        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
+        "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/chapters/05-COLLECTIVES.md",
+        "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/START-HERE.zh.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
       ]
     },
@@ -16314,12 +16329,18 @@
       "local_links": [
         "TESTS.md",
         "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md",
+        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
+        "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/chapters/05-COLLECTIVES.md",
+        "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/START-HERE.zh.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
       ]
     },

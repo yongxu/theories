@@ -30,10 +30,10 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
 | Live theorem records the atlas's dynamics do not cite | 309 of 793 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,874 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,050 of 9,593 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,052 of 9,595 |
 | Live hypotheses, and their distinct wordings | 2,010, 1,912 |
 | Wisdoms with no law | 0 |
-| Teachings with no counterpart | 128 |
+| Teachings with no counterpart | 133 |
 | Texts owed | 570 |
 | Probable duplicates (saying pairs) | 147 |
 
@@ -760,11 +760,11 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 
 The theory graph has 3,874 nodes (1,724 text, 825 result, 666 section, 615 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 265 of 272 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,874 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,050 `formal-reuse` edges (of 9,593 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,874 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,052 `formal-reuse` edges (of 9,595 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 
-The core run lists 40,776 declarations. The atlas's dynamics name 4,368, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,484 times a dynamic names a declaration, 26 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 36,850 declarations, 29,469 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 40,776 declarations. The atlas's dynamics name 4,368, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,484 times a dynamic names a declaration, 26 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 36,890 declarations, 29,469 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 
