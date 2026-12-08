@@ -519,9 +519,14 @@ def build_finite_basis_b0_projection(
 
     contractions = basis_table.get("contraction_mappings", {})
     legacy_431 = contractions.get("legacy_431_summary", {})
-    legacy_30 = contractions.get("legacy_roots_30", {})
+    legacy_30 = contractions.get("legacy_roots_30", [])
+    legacy_30_rows = (
+        legacy_30
+        if isinstance(legacy_30, list)
+        else (legacy_30.get("mappings", []) if isinstance(legacy_30, dict) else [])
+    )
     r30_counts: dict[str, int] = {}
-    for row in legacy_30.get("mappings", []) if isinstance(legacy_30, dict) else ():
+    for row in legacy_30_rows:
         if isinstance(row, dict):
             layer = str(row.get("target_layer", ""))
             if layer:
@@ -584,6 +589,11 @@ def validate_finite_basis_b0(
         errors.append(f"finite_basis_b0 must contain exactly 34 B_0 primitives")
     if "如" not in wa_b0.get("unmapped_yet", []):
         errors.append("finite_basis_b0 must preserve `如` in unmapped_yet")
+    r30_counts = wa_b0.get("layer_projection", {}).get("legacy_roots_30_counts", {})
+    if not isinstance(r30_counts, dict) or sum(int(v) for v in r30_counts.values()) != 30:
+        errors.append(
+            f"finite_basis_b0 layer_projection.legacy_roots_30_counts must sum to 30 (got {r30_counts!r})"
+        )
     for tok in wa_b0.get("primitives", []):
         g = tok.get("glyph")
         st = tok.get("stratum")

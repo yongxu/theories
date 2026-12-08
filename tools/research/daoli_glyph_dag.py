@@ -2009,6 +2009,11 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             errors.append("Check 27 Rule 2 violation: '如' missing from finite_basis_b0.unmapped_yet")
         if fb_b0.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS":
             errors.append("Check 27 FW1 violation: finite_basis_b0 overall_certification must be NEVER_CERTIFIED_BY_FINITE_LOGS")
+        r30_counts = fb_b0.get("layer_projection", {}).get("legacy_roots_30_counts", {})
+        if not isinstance(r30_counts, dict) or sum(int(v) for v in r30_counts.values()) != 30:
+            errors.append(
+                f"Check 27: finite_basis_b0.layer_projection.legacy_roots_30_counts must sum to 30 (got {r30_counts!r})"
+            )
         for m_row in fb_b0.get("macro_expansions", []):
             st_raw = str(m_row.get("stratum", ""))
             st_parts = {p.strip() for p in st_raw.replace(",", "|").split("|") if p.strip()}
@@ -3078,9 +3083,9 @@ def format_summary(metrics: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Verify (26 structural/vocab/DAG/decl-name checks + semantic ledger) & render Full-Picture Daoli Glyph Atlas, Native Glyph×Math Kernel, Trilayer Treatise, SA Context Pack & Classical Wisdom Lexicon"
+        description="Verify (27 structural/vocab/DAG/decl-name checks + semantic ledger) & render Full-Picture Daoli Glyph Atlas, Native Glyph×Math Kernel, Trilayer Treatise, SA Context Pack & Classical Wisdom Lexicon"
     )
-    parser.add_argument("--verify", action="store_true", help="Run structural, vocabulary, DAG, and Lean-declaration-name checks (checks 1–26)")
+    parser.add_argument("--verify", action="store_true", help="Run structural, vocabulary, DAG, and Lean-declaration-name checks (checks 1–27)")
     parser.add_argument("--render", action="store_true", help="Verify and render markdown pages")
     parser.add_argument("--write", action="store_true", help="Alias for --render: verify and write markdown pages")
     parser.add_argument(
@@ -3108,7 +3113,7 @@ def main(argv: list[str] | None = None) -> int:
             print("  -", e)
         return 1
     print(
-        "ALL 26 STRUCTURAL/VOCAB/DAG/DECL-NAME CHECKS PASSED "
+        "ALL 27 STRUCTURAL/VOCAB/DAG/DECL-NAME CHECKS PASSED "
         "(0 errors; syntactic & decl-name checks do not substitute for Lean semantic review — see Check 25 counts)."
     )
     if args.render or args.write:

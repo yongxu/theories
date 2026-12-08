@@ -10452,7 +10452,11 @@
         "称",
         "缺"
       ],
-      "legacy_roots_30_counts": {}
+      "legacy_roots_30_counts": {
+        "Basis": 10,
+        "Macro": 14,
+        "OpenAnchor": 6
+      }
     }
   }
 }
