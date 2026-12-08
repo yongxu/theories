@@ -1,0 +1,32 @@
+name = "BecomingPalomarFacade"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "GenerativeCore"
+srcDir = ".."
+roots = ["GenerativeCore"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "BecomingKernel"
+srcDir = "../becoming"
+roots = [
+  "Becoming.Prelude",
+  "Becoming.CoreHelpers",
+  "Becoming.Kernel.Modal",
+  "Becoming.Kernel.DissipativeOpen",
+  "Becoming.Kernel.Enriched",
+  "Becoming.Kernel.Diagonal",
+  "Becoming.FinitePrefixFirewall",
+]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+moreLeanArgs = ["-DwarningAsError=true"]
