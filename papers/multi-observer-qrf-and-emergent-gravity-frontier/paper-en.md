@@ -51,7 +51,7 @@ Extending the single-observer `CLPW` escape route to three observers $(A, B, C)$
 
 ### 2.2 Concrete `L2Real` Gravitational Dressing & $\varepsilon_{\mathrm{QRF}}$ Corridor (`CLPWMultiObserverBridge`)
 
-On `L2Real` (`Std 3`), `CLPWMultiObserverBridge.lean` instantiates dressed multi-observer frame transitions (`MultiObserverQRFGluing`, receipt `b826a322f12c`):
+On `L2Real` (`Std 3`), `CLPWMultiObserverBridge.lean` instantiates dressed multi-observer frame transitions (`MultiObserverQRFGluing`, receipt `e93c0c2bc93e`):
 
 - **Exact Flat Recovery vs. Perturbative Holonomy Lower Bound (`F8`–`F10`):** When $G = 0$ or triangle flux $\Phi_{ABC} = 0$, the dressed triangle loop reduces identically to the identity (`F8`: `flat_holonomy_recovers_exact_clpw_gluing`). Once $G \neq 0$ couples interior observables via gravitational Gauss-law dressing, the non-commuting affine boost and translation generators (`F10`: `affineBoost_trans_commutator_ne_zero`) force a strictly positive gluing defect bounded below by $|G \cdot \Phi_{ABC}|$ (`F9`: `curved_gravitational_dressing_gluing_nogo`).
 - **Approximate $\varepsilon_{\mathrm{QRF}}$ Corridor & Epistemic Locks (`F11`–`F14`):** Relaxing exact equality to a finite-clock corridor $D_{\mathrm{hol}} + \delta_{\mathrm{clock}}(d) \le \varepsilon_{\mathrm{QRF}}$ restores relational compatibility and folds cleanly into `CFP9AnalyticFrontiers.MotherSystem` (`F11`: `qrf_mother_system_corridor_and_fiber_split`), unified at the package root (`F12`: `multiObserverQRFGluingLaw_holds`) alongside Strong Wall 2 (`F13`: `multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`) and Is–Ought `ParamIndep` locks (`F14`: `multi_observer_qrf_evaluative_non_entails`).
@@ -143,7 +143,7 @@ All **49** anchors (`F1`–`F49`) resolve to **4** sealed SHA-256 receipts (`lea
 
 | Package | Receipt Path (`experiments/integrated-correction/general-framework/generative-basis/lean/...`) | Receipt SHA-256 (prefix) | Authored Thms / Decls |
 |---|---|---|---|
-| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `b826a322f12c` | `102` / `214` (`20` `0`-ax / `Std 3`) |
+| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `e93c0c2bc93e` | `102` / `214` (`20` `0`-ax / `Std 3`) |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126` (`Std 3`) |
 | `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `6e6d43a74f53` | `157` / `285` (`Std 3`) |
 | `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108` (`Std 3`) |

@@ -51,7 +51,7 @@
 
 ### 2.2 具体 `L2Real` 引力缀饰与 $\varepsilon_{\mathrm{QRF}}$ 走廊（`CLPWMultiObserverBridge`）
 
-在 `L2Real`（`Std 3`）上，`CLPWMultiObserverBridge.lean` 构造了带缀饰的多观察者参考系变换（`MultiObserverQRFGluing`，收据 `b826a322f12c`）：
+在 `L2Real`（`Std 3`）上，`CLPWMultiObserverBridge.lean` 构造了带缀饰的多观察者参考系变换（`MultiObserverQRFGluing`，收据 `e93c0c2bc93e`）：
 
 - **平直恢复与微扰和乐下界（`F8`–`F10`）：** 当 $G = 0$ 或三角形通量 $\Phi_{ABC} = 0$ 时，缀饰三角形回路精确退回恒等算子（`F8`: `flat_holonomy_recovers_exact_clpw_gluing`）。一旦 $G \neq 0$ 通过引力 Gauss 律缀饰耦合内部可观测量，仿射助推与空间平移生成元的非对易性（`F10`: `affineBoost_trans_commutator_ne_zero`）迫使粘合缺陷严格满足下界 $|G \cdot \Phi_{ABC}|$（`F9`: `curved_gravitational_dressing_gluing_nogo`）。
 - **近似 $\varepsilon_{\mathrm{QRF}}$ 走廊与认知边界锁（`F11`–`F14`）：** 将精确相等放松为有限时钟容差走廊 $D_{\mathrm{hol}} + \delta_{\mathrm{clock}}(d) \le \varepsilon_{\mathrm{QRF}}$ 后，关系粘合得以恢复并直接折叠入 `CFP9AnalyticFrontiers.MotherSystem`（`F11`: `qrf_mother_system_corridor_and_fiber_split`），在根包统一（`F12`: `multiObserverQRFGluingLaw_holds`）并配齐 Strong Wall 2（`F13`: `multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`）与律义 `ParamIndep` 锁（`F14`: `multi_observer_qrf_evaluative_non_entails`）。
@@ -143,7 +143,7 @@
 
 | 形式包 | 收据路径（`experiments/integrated-correction/general-framework/generative-basis/lean/...`） | 收据 SHA-256 前缀 | 自撰定理 / 声明数 |
 |---|---|---|---|
-| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `b826a322f12c` | `102` / `214`（`20` `0`公理 / `Std 3`） |
+| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `e93c0c2bc93e` | `102` / `214`（`20` `0`公理 / `Std 3`） |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126`（`Std 3`） |
 | `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `6e6d43a74f53` | `157` / `285`（`Std 3`） |
 | `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108`（`Std 3`） |
