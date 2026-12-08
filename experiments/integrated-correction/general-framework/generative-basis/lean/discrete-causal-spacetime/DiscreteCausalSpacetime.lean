@@ -1,6 +1,7 @@
 import DiscreteCausalSpacetime.CausalOrderAndProperTime
 import DiscreteCausalSpacetime.ContinuumPreGeometry
 import DiscreteCausalSpacetime.BusemannSplittingAndRadar
+import DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit
 import Becoming.Significance
 
 /-!
@@ -288,5 +289,29 @@ theorem discrete_causal_spacetime_unrestricted_countermodel
     (v₀ := boundedInTime (Pos := Pos) (F := F) 0)
     (fun _ _ _ h => h) discreteCausalSpacetimeLaw_holds
     ((bounded_in_time_rival (Pos := Pos) (F := F) 0).2 p₀ f₀)
+
+/-- **KR Suppression & `P_2D_6` Synthesis Law (`DiscreteCausalSpacetimeSuppressionLaw`, `0` axioms):**
+Bundles the constructive `P_2D_6` link-budget `FiberSplit`, `N₁`-widening resolution,
+Loomis–Carlip threshold dominance, and KR-suppression non-entailment of higher-dimensional
+causal geometry. -/
+structure DiscreteCausalSpacetimeSuppressionLaw : Prop where
+  p2d6Split : ∀ k : Nat, 2 ≤ k →
+    FiberSplit SizeAndLinkSummary HasThreeChain ∧ FiberSplit SizeAndLinkSummary HasN1Interval
+  p2d6Widening : ∀ k : Nat, 2 ≤ k →
+    SizeLinkAndN1Summary (linearChainPoset k) ≠ SizeLinkAndN1Summary (sparseBipartitePoset k)
+  loomisCarlipThreshold : ∀ m subLinearBits betaMult margin : Nat,
+    4 * m * m + subLinearBits + margin ≤ betaMult * (4 * m * m) →
+    2 ^ (krEntropyBits m subLinearBits) * 2 ^ margin ≤
+      2 ^ (loomisCarlipLinkAction betaMult (krPoset m))
+  krInsufficientForHigherDim : ∀ n : Nat, 2 ≤ n →
+    FiberSplit subKRProfile IsExtendedCandidate
+
+/-- Constructively witnesses `DiscreteCausalSpacetimeSuppressionLaw` with `0` axioms. -/
+theorem discreteCausalSpacetime_suppression_law_holds :
+    DiscreteCausalSpacetimeSuppressionLaw where
+  p2d6Split := p2d6_link_budget_fiber_split
+  p2d6Widening := fun k hk => (p2d6_interval_widening_resolves k hk).2.2
+  loomisCarlipThreshold := loomis_carlip_kr_suppression_threshold
+  krInsufficientForHigherDim := fun n hn => (kr_suppression_insufficient_for_higher_dim n hn).1
 
 end DiscreteCausalSpacetime

@@ -171,7 +171,7 @@ An academic framework earns trust by stating clearly how it could fail and who c
 Every formal claim in Sections 1–5 maps onto 8 sealed Lean verification receipts on `main` (exact 12-char SHA-256 prefixes recorded below) and reproduces with standard library tools:
 
 - `becoming/becoming-verification.json` (`371bb4e194cb`, `40,617` decls) — `B1`–`B6`
-- `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` (`e0329bc3b2f3`, `265` thms / `606` decls) — `B7`–`B10`
+- `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` (`0cfd45c085bc`, `296` thms / `661` decls) — `B7`–`B10`
 - `gravity-attraction-bridge/gravity-attraction-bridge-verification.json` (`01d6df6ed610`, `49` thms / `22` defs / `3` types) — `B11`–`B14`
 - `typeiii-qnec/typeiii-qnec-verification.json` (`7b2460ec8fb2`, `64` thms / `32` defs / `12` types) — `B15`–`B16`
 - `wall2-qg-nogo/wall2-qg-nogo-verification.json` (`60b86a9d1dc6`, `27` thms / `12` defs / `9` types) — `B17`–`B19`
