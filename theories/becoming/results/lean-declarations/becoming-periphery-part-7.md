@@ -4495,5 +4495,37 @@ Definitions and types:
 
 </details>
 
+<a id="module-364b941eb691"></a>
+
+<details>
+<summary>OperatorTowerWitnesses.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean`
+
+Imports: `OpenOntology.OperatorTowerTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L20) | 20 |
+| [OpenOntology.OperatorTower.l2_classical_extension_nondisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L49) | 49 |
+| [OpenOntology.OperatorTower.l3_noncommuting_tower_step_incurs_disturbance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L82) | 82 |
+| [OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L102) | 102 |
+| [OpenOntology.OperatorTower.bellXXOp_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L146) | 146 |
+| [OpenOntology.OperatorTower.bellXXOp_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L153) | 153 |
+| [OpenOntology.OperatorTower.bellXXProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L160) | 160 |
+| [OpenOntology.OperatorTower.bellXXOp_comm_ZZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L206) | 206 |
+| [OpenOntology.OperatorTower.bellXXOp_noncomm_Z_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L215) | 215 |
+| [OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L230) | 230 |
+| [OpenOntology.OperatorTower.tower_commutative_recovers_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L288) | 288 |
+
+Definitions and types:
+
+- `def` [OpenOntology.OperatorTower.bellXXOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L138) (L138)
+- `def` [OpenOntology.OperatorTower.bellXXProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerWitnesses.lean#L142) (L142)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 6](../lean-declarations/becoming-periphery-part-6.md) · [part 8](../lean-declarations/becoming-periphery-part-8.md)
 

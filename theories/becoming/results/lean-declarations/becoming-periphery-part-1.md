@@ -4413,5 +4413,113 @@ Definitions and types:
 
 </details>
 
+<a id="module-0333a8824a7c"></a>
+
+<details>
+<summary>ComplexNecessity.lean — 89 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer`, `Mathlib.Data.Sym.Card`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalSpaceProjection.realRotGen_skew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L20) | 20 |
+| [CausalSpaceProjection.realRotGen_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L24) | 24 |
+| [CausalSpaceProjection.realRotGen_no_real_eigenvalue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L28) | 28 |
+| [CausalSpaceProjection.realRot2D_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L45) | 45 |
+| [CausalSpaceProjection.realRot2D_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L51) | 51 |
+| [CausalSpaceProjection.complex_generator_observable_bijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L56) | 56 |
+| [CausalSpaceProjection.qubitPhaseUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L70) | 70 |
+| [CausalSpaceProjection.qubitPhaseUnitary_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L75) | 75 |
+| [CausalSpaceProjection.qubitPhaseUnitary_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L80) | 80 |
+| [CausalSpaceProjection.real_gram_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L101) | 101 |
+| [CausalSpaceProjection.real_psd_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L107) | 107 |
+| [CausalSpaceProjection.realifyMat_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L151) | 151 |
+| [CausalSpaceProjection.realifyMat_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L158) | 158 |
+| [CausalSpaceProjection.realifyMat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L166) | 166 |
+| [CausalSpaceProjection.realifyMat_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L172) | 172 |
+| [CausalSpaceProjection.realifyMat_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L177) | 177 |
+| [CausalSpaceProjection.realifyMat_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L181) | 181 |
+| [CausalSpaceProjection.realifyMat_preserves_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L187) | 187 |
+| [CausalSpaceProjection.realifyEffect_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L205) | 205 |
+| [CausalSpaceProjection.realifyUnitary_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L211) | 211 |
+| [CausalSpaceProjection.single_system_real_reproduces_complex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L218) | 218 |
+| [CausalSpaceProjection.single_system_real_probability_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L230) | 230 |
+| [CausalSpaceProjection.finrank_realSymMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L260) | 260 |
+| [CausalSpaceProjection.finrank_complexHermMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L294) | 294 |
+| [CausalSpaceProjection.realSymDim_strict_excess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L299) | 299 |
+| [CausalSpaceProjection.complexHermDim_exact_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L311) | 311 |
+| [CausalSpaceProjection.quatHermDim_strict_deficit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L316) | 316 |
+| [CausalSpaceProjection.complex_unique_local_tomography_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L329) | 329 |
+| [CausalSpaceProjection.linearProbe_single_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L342) | 342 |
+| [CausalSpaceProjection.complex_local_tomography_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L359) | 359 |
+| [CausalSpaceProjection.realSigmaYTensorSigmaY_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L393) | 393 |
+| [CausalSpaceProjection.realSigmaYTensorSigmaY_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L398) | 398 |
+| [CausalSpaceProjection.realSigmaYTensorSigmaY_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L406) | 406 |
+| [CausalSpaceProjection.real_one_add_involution_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L414) | 414 |
+| [CausalSpaceProjection.realBlindStates_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L425) | 425 |
+| [CausalSpaceProjection.realBlindStates_global_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L436) | 436 |
+| [CausalSpaceProjection.realBlindStates_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L443) | 443 |
+| [CausalSpaceProjection.realBlindStates_product_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L449) | 449 |
+| [CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L462) | 462 |
+| [CausalSpaceProjection.complexifyReal_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L483) | 483 |
+| [CausalSpaceProjection.complexifyReal_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L487) | 487 |
+| [CausalSpaceProjection.complexifyReal_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L491) | 491 |
+| [CausalSpaceProjection.complexifyReal_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L496) | 496 |
+| [CausalSpaceProjection.real_psd_of_complexify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L502) | 502 |
+| [CausalSpaceProjection.realBellPhiPlus_complexify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L517) | 517 |
+| [CausalSpaceProjection.realBellPhiPlus_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L523) | 523 |
+| [CausalSpaceProjection.realBellPhiPlus_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L530) | 530 |
+| [CausalSpaceProjection.realChsh_complexify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L540) | 540 |
+| [CausalSpaceProjection.realChsh_involutions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L550) | 550 |
+| [CausalSpaceProjection.single_source_chsh_real_attains_tsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L563) | 563 |
+| [CausalSpaceProjection.isPosSemidef_le_trace_add_one_mul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L578) | 578 |
+| [CausalSpaceProjection.positive_matrix_effect_rescaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L613) | 613 |
+| [CausalSpaceProjection.complex_local_tomography_holds_effects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L631) | 631 |
+| [CausalSpaceProjection.real_gram_trace_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L687) | 687 |
+| [CausalSpaceProjection.real_half_involution_gram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L704) | 704 |
+| [CausalSpaceProjection.realBlindPOVM_gram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L713) | 713 |
+| [CausalSpaceProjection.realBlindPOVM_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L721) | 721 |
+| [CausalSpaceProjection.realBlindPOVM_trace_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L727) | 727 |
+| [CausalSpaceProjection.realBlindStates_povm_and_baseDist_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L755) | 755 |
+
+Definitions and types:
+
+- `def` [CausalSpaceProjection.realRotGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L18) (L18)
+- `def` [CausalSpaceProjection.realRot2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L42) (L42)
+- `def` [CausalSpaceProjection.qubitPhaseUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L67) (L67)
+- `def` [CausalSpaceProjection.realSymSubmodule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L90) (L90)
+- `abbrev` [CausalSpaceProjection.RealSymMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L96) (L96)
+- `def` [CausalSpaceProjection.RealIsPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L98) (L98)
+- `def` [CausalSpaceProjection.realQuantumBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L115) (L115)
+- `def` [CausalSpaceProjection.realifyMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L146) (L146)
+- `def` [CausalSpaceProjection.realifyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L193) (L193)
+- `abbrev` [CausalSpaceProjection.realifyEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L203) (L203)
+- `def` [CausalSpaceProjection.realSymDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L246) (L246)
+- `def` [CausalSpaceProjection.complexHermDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L247) (L247)
+- `def` [CausalSpaceProjection.quatHermDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L248) (L248)
+- `def` [CausalSpaceProjection.realSymCoordinates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L251) (L251)
+- `def` [CausalSpaceProjection.complexHermCoordinates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L267) (L267)
+- `def` [CausalSpaceProjection.realSigmaYTensorSigmaY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L391) (L391)
+- `def` [CausalSpaceProjection.realBlindStatePlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L410) (L410)
+- `def` [CausalSpaceProjection.realBlindStateMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L411) (L411)
+- `abbrev` [CausalSpaceProjection.complexifyReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L480) (L480)
+- `def` [CausalSpaceProjection.realBellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L509) (L509)
+- `def` [CausalSpaceProjection.realChshA₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L512) (L512)
+- `def` [CausalSpaceProjection.realChshA₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L513) (L513)
+- `def` [CausalSpaceProjection.realChshB₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L514) (L514)
+- `def` [CausalSpaceProjection.realChshB₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L515) (L515)
+- `def` [CausalSpaceProjection.RealSymmetricInvolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L547) (L547)
+- `def` [CausalSpaceProjection.realBlindPOVMPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L673) (L673)
+- `def` [CausalSpaceProjection.realBlindPOVMMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L674) (L674)
+- `def` [CausalSpaceProjection.realBlindStatePlusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L676) (L676)
+- `def` [CausalSpaceProjection.realBlindStateMinusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L681) (L681)
+- `def` [CausalSpaceProjection.realBlindEffectPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean#L736) (L736)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

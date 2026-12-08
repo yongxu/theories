@@ -85,6 +85,7 @@ Aliases: `ReflexiveEpistemicGame.coupled_conservation_anchor_enforces_viability`
 
 - 2026-12-07 (Row FM4): Added Schema-2 record wiring verified ReflexiveEpistemicGame package (136 authored theorems) into THEORY-GRAPH and JOINS.
 - 2026-12-09 (Row SD4): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding MetaAttractorAndStoppingHalberdBridge (unified 13-module receipt ee22f44c258a2a9b5a5927afc92f186af52ad9b824bf49b564349f7b96f3f376).
+- 2026-12-09 (Row SD5): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding BeyondGameLivingCounterAttractor (unified 14-module receipt 96fa241888785955e5a2f31703682e16ea873d995218fdbf7b03b740f85e7d7b, 679 authored theorems / 2093 authored declarations, 0 axioms, 18/18 tampers).
 
 </details>
 

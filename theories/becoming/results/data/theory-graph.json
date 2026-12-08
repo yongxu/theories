@@ -4,18 +4,18 @@
  "honesty_metadata": {
   "atlas_nodes": 0,
   "total_nodes": 3874,
-  "formal_reuse_edges": 2056,
-  "total_edges": 9598,
+  "formal_reuse_edges": 2058,
+  "total_edges": 9600,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1368,
    "confirmed_reverse_only": 69,
    "unconfirmed_direct": 342,
-   "no_theorem_data": 277
+   "no_theorem_data": 279
   },
   "formal_reuse_lean_verified_count": 1368,
   "formal_reuse_lean_verified": false,
   "formal_reuse_proof_use_note": "Each [a, b] pair in an edge's proof_use_matches means that the Lean proof of declaration a uses declaration b (a direct constant reference in the proof-uses print). For confirmed_direct, a is the source (from) record's and b the target (to) record's, the direction the prose link states; for confirmed_reverse_only, a is the target record's and b the source record's, opposite to the prose link.",
-  "warning": "Record graph: 0 of 3874 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 2056 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
+  "warning": "Record graph: 0 of 3874 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 2058 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
  },
  "classified_total": 4116,
  "regions": {
@@ -89390,6 +89390,12 @@
   },
   {
    "from": "record:strategic-struggle-coalition-and-asymmetric-games",
+   "to": "record:a-response-common-over-a-reading",
+   "type": "formal-reuse",
+   "proof_use_status": "no_theorem_data"
+  },
+  {
+   "from": "record:strategic-struggle-coalition-and-asymmetric-games",
    "to": "record:alignment-frontiers-eval-aware-krylov-and-airgap",
    "type": "formal-reuse",
    "proof_use_status": "no_theorem_data"
@@ -89421,6 +89427,12 @@
   {
    "from": "record:strategic-struggle-coalition-and-asymmetric-games",
    "to": "record:loss-read-in-time-by-the-others",
+   "type": "formal-reuse",
+   "proof_use_status": "no_theorem_data"
+  },
+  {
+   "from": "record:strategic-struggle-coalition-and-asymmetric-games",
+   "to": "record:recurring-reference-revision",
    "type": "formal-reuse",
    "proof_use_status": "no_theorem_data"
   },

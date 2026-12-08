@@ -81,7 +81,7 @@ Observation, method, response, production and carriers are roles in one unfoldin
 - **formal-reuse**: [process-and-frame-as-readings](process-and-frame-as-readings.md). Trace composition through actual boundary configurations and stepwise Run, not a renamed model.
 - related, not a proved adapter: [selection-when-the-lumping-changes](selection-when-the-lumping-changes.md). New contact and retirement show why continuing activity cannot substitute for the exact selection-preservation criterion.
 
-**Used by:** [wisdom-root](wisdom-root.md) (interpretive)
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md) · [wisdom-root](wisdom-root.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources
