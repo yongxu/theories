@@ -87,6 +87,34 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   exact law''',
         r'type mismatch.*Unrestricted',
     ),
+    'sw2_strong_wall2_non_entailment_wall': (
+        '''∀ cfg s, StrongWall2LawWithStrongQG cfg s → QRFStrongQGCertified s''',
+        '''exact (sw2_cannot_entail_nonperturbative_strong_qg unprovedQRFStrongQG).2''',
+        '''intro cfg s h
+  exact h''',
+        r'type mismatch',
+    ),
+    'sw2_quantum_switch_scalar_order_wall': (
+        '''∃ (P : TotalPreorder CausalOrderBranch), SafeOrder sw2CausalOrderLive P.le''',
+        '''intro ⟨P, hSafe⟩
+  exact (sw2_quantum_switch_unitary_without_scalar_order
+    isUnitary_one isUnitary_one).2.2.2.1 P hSafe''',
+        '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'sw2_uv_caustic_wall': (
+        '''∀ (s : SW2ConjugateAreaState sw2CanonicalUVParams), s.dA = 0''',
+        '''intro h
+  let s : SW2ConjugateAreaState sw2CanonicalUVParams :=
+    { A_mean := 1, dA := 1, dtheta := 1 / 4, hA := zero_le_one, hdA := zero_le_one,
+      hdTheta := by norm_num, hUncert := by norm_num [sw2CanonicalUVParams,
+        SW2FiniteCapacityParams.newtonG] }
+  have hPos := (sw2_uv_capacity_floor_forbids_sharp_caustic sw2CanonicalUVParams s).2.1.1
+  linarith [hPos, h s]''',
+        '''intro s
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
 }
 
 
