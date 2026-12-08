@@ -118,7 +118,7 @@ impl Dec {
     pub(crate) fn looks_binder_at(&self, start: usize, brace: bool) -> bool {
         let (close, mut i, mut seen) = (if brace { Sym::RB } else { Sym::RP }, 1, false);
         while let Some(t) = self.toks.get(start + i) {
-            if Self::is_goal_name_tok(t) {
+            if !self.is_decl_head_at(start + i) && Self::is_goal_name_tok(t) {
                 seen = true;
                 i += 1;
             } else if Self::is_type_sep(t) {
@@ -937,6 +937,67 @@ impl Dec {
         Err(GoalError::new("E-ELAB-TYPE-MISMATCH", "cannot infer ⟨a, b⟩"))
     }
 
+    fn proj_field(&mut self, ctx: &Ctx, base: Term, field: &str) -> Result<Term, GoalError> {
+        let mut kc = Self::kctx(ctx);
+        let (base_ty, _) = infer_type_with_ctx(&self.env, &mut kc, &base, &mut self.budget)?;
+        let wn_ty = whnf_with_ctx(&self.env, &mut kc, &base_ty, &mut self.budget)?;
+        let mut cur = &wn_ty;
+        let mut rev_args = Vec::new();
+        while let Term::App(f, a) = cur {
+            rev_args.push((**a).clone());
+            cur = f.as_ref();
+        }
+        rev_args.reverse();
+        let Term::Const(ind_id, lvls, effs) = cur else {
+            return Err(GoalError::new(
+                "E-ELAB-TYPE-MISMATCH",
+                format!("cannot project '.{}' from non-structure type", field),
+            ));
+        };
+        let Some(ind_decl) = self.env.get(*ind_id) else {
+            return Err(GoalError::new("E-ELAB-UNKNOWN-IDENT", field));
+        };
+        let is_struct = matches!(
+            &ind_decl.kind,
+            DeclKind::Inductive(info) if info.ctor_ids.len() == 1 && info.num_indices == 0
+        );
+        if !is_struct {
+            return Err(GoalError::new(
+                "E-ELAB-TYPE-MISMATCH",
+                format!("type '{}' is not a structure for '.{}'", ind_decl.name, field),
+            ));
+        }
+        let proj_name = format!("{}.{}", ind_decl.name, field);
+        let Some(&proj_id) = self.names.get(&proj_name) else {
+            return Err(GoalError::new("E-ELAB-UNKNOWN-IDENT", proj_name));
+        };
+        rev_args.push(base);
+        Ok(Term::mk_apps(
+            Term::const_with(proj_id, lvls.to_vec(), effs.to_vec()),
+            rev_args,
+            &mut self.budget,
+        )?)
+    }
+
+    fn apply_postfix_dots(
+        &mut self,
+        ctx: &Ctx,
+        mut base: Term,
+    ) -> Result<Term, GoalError> {
+        while *self.peek() == Tok::S(Sym::Dot) {
+            let next_ok = matches!(self.toks.get(self.pos + 1), Some(Tok::Id(_)));
+            if !next_ok {
+                break;
+            }
+            self.bump();
+            let field = self.exp_id()?;
+            for seg in field.split('.') {
+                base = self.proj_field(ctx, base, seg)?;
+            }
+        }
+        Ok(base)
+    }
+
     fn atom(
         &mut self,
         lps: &[String],
@@ -1007,6 +1068,7 @@ impl Dec {
         };
         let mut arg_ts = Vec::new();
         if let Some(h) = non_id {
+            let h = self.apply_postfix_dots(ctx, h)?;
             if with_args {
                 while self.can_atom() {
                     arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
@@ -1026,6 +1088,79 @@ impl Dec {
             self.list(Sym::DotLB, |s| s.lvl(lps))?,
             self.list(Sym::AtLB, |s| s.parse_eff(eps))?,
         );
+        // Handle local/global dotted field projections (`s.sub`, `s.sub.val`) before eating app args.
+        let direct_local = ctx.iter().rposition(|b| b.0 == name);
+        let direct_global = if direct_local.is_none() {
+            self.resolve_name(&name)
+        } else {
+            None
+        };
+        let si_hit = si.is_some_and(|(sn, _, _, _)| sn == name);
+        if direct_local.is_none()
+            && direct_global.is_none()
+            && !si_hit
+            && !explicit
+            && lvls.is_none()
+            && effs.is_none()
+            && name.contains('.')
+        {
+            let parts: Vec<&str> = name.split('.').collect();
+            for split_at in (1..parts.len()).rev() {
+                let prefix = parts[..split_at].join(".");
+                let base_opt = if let Some(pos) = ctx.iter().rposition(|b| b.0 == prefix) {
+                    if ctx[pos].1.is_reading_u() {
+                        return Err(GoalError::new("E-READ-IMPORT", prefix));
+                    }
+                    Some(Term::Var((ctx.len() - 1 - pos) as u32))
+                } else if let Some(cid) = self.resolve_name(&prefix) {
+                    let decl = self
+                        .env
+                        .get(cid)
+                        .ok_or_else(|| GoalError::new("E-ELAB-UNKNOWN-IDENT", prefix.clone()))?;
+                    if decl.level_params == 0 && decl.eff_params == 0 {
+                        Some(Term::const_simple(cid))
+                    } else {
+                        Some(Term::const_with(
+                            cid,
+                            vec![Level::Zero; decl.level_params as usize],
+                            vec![TaintEffect::clean_s1(); decl.eff_params as usize],
+                        ))
+                    }
+                } else {
+                    None
+                };
+                if let Some(mut head_term) = base_opt {
+                    for field in &parts[split_at..] {
+                        head_term = self.proj_field(ctx, head_term, field)?;
+                    }
+                    head_term = self.apply_postfix_dots(ctx, head_term)?;
+                    if with_args {
+                        while self.can_atom() {
+                            arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
+                        }
+                    }
+                    return Ok(Term::mk_apps(head_term, arg_ts, &mut self.budget)?);
+                }
+            }
+        }
+        // Check immediate `.field` postfix after local/simple ident when base is not taking args yet
+        if !with_args || *self.peek() == Tok::S(Sym::Dot) {
+            if let Some(pos) = direct_local {
+                if ctx[pos].1.is_reading_u() {
+                    return Err(GoalError::new("E-READ-IMPORT", name));
+                }
+                let head_term = self.apply_postfix_dots(
+                    ctx,
+                    Term::Var((ctx.len() - 1 - pos) as u32),
+                )?;
+                if with_args {
+                    while self.can_atom() {
+                        arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
+                    }
+                }
+                return Ok(Term::mk_apps(head_term, arg_ts, &mut self.budget)?);
+            }
+        }
         if with_args {
             while self.can_atom() {
                 arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);

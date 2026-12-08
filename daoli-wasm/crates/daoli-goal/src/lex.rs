@@ -27,6 +27,7 @@ pub enum Sym {
     Turn,
     Pipe,
     At,
+    Dot,
     DotLB,
     AtLB,
     Plus,
@@ -242,6 +243,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
             '⟩' => Some(Sym::RAngle),
             '·' => Some(Sym::Bullet),
             '×' => Some(Sym::Times),
+            '.' | '．' => Some(Sym::Dot),
             _ => None,
         } {
             out.push(Tok::S(s));

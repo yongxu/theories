@@ -751,9 +751,9 @@ impl Dec {
             if let Some((bs, be)) = skip_span {
                 for (i, (cd, _)) in cand.iter().enumerate() {
                     if !used[i]
-                        && self.toks[bs..be]
-                            .iter()
-                            .any(|t| matches!(t, Tok::Id(w) if w == &cd.name))
+                        && self.toks[bs..be].iter().any(|t| {
+                            matches!(t, Tok::Id(w) if w == &cd.name || w.split('.').next() == Some(cd.name.as_str()))
+                        })
                     {
                         used[i] = true;
                     }

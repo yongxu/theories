@@ -612,6 +612,49 @@ fn simp_tactic(
         return Ok(vec![]);
     }
     if lemmas.is_empty() {
+        if let Some(proof) = try_close_eq_by_chain_or_congr(
+            ectx,
+            &mut cur.ctx,
+            &cur.eff,
+            &ctx_facts,
+            &nf,
+        )? {
+            ectx.state.metas[cur.meta_id as usize].solution = Some(proof);
+            return Ok(vec![]);
+        }
+    }
+    if lemmas.is_empty() && nf == target_z && rewrites == 0 {
+        // Fallback: allow reverse orientation of context equalities when forward rewrites made no progress.
+        let mut rctx_facts = ctx_facts.clone();
+        if rctx_facts.is_empty() {
+            collect_ctx_facts_and_unpack(ectx, &mut cur.ctx, &cur.eff, &mut rctx_facts);
+        }
+        for f in &rctx_facts {
+            if !is_deq_fact(ectx, &cur.ctx, &f.ty) {
+                continue;
+            }
+            let snap = ectx.state.snapshot();
+            match rewrite_goal_with_eq_term(
+                ectx,
+                cur.clone(),
+                f.term.clone(),
+                f.ty.clone(),
+                f.eff.clone(),
+                true,
+            ) {
+                Ok(mut gs) if gs.len() == 1 => {
+                    let rev_t = gs[0].target.clone();
+                    let rev_nf = eterm_nf(ectx, &mut gs[0].ctx, &rev_t, SIMP_NF_FUEL)?;
+                    if let Some(proof) = try_close_trivial(ectx, &mut gs[0].ctx, &rev_nf)? {
+                        ectx.state.metas[gs[0].meta_id as usize].solution = Some(proof);
+                        return Ok(vec![]);
+                    }
+                }
+                _ => ectx.state.restore(snap),
+            }
+        }
+    }
+    if lemmas.is_empty() {
         for f in &ctx_facts {
             if has_unsolved_meta(&ectx.state.metas, &f.term) {
                 continue;
@@ -1118,6 +1161,517 @@ fn build_sym_eq_term(
             eq_t,
         ],
     )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn build_eq_trans_term(
+    eq_id: ConstId,
+    eq_rec_id: ConstId,
+    eq_lvls: &[Level],
+    eq_effs: &[TaintEffect],
+    carrier_ty: &ETerm,
+    a: &ETerm,
+    b: &ETerm,
+    c: &ETerm,
+    eff: &TaintEffect,
+    p_ab: ETerm,
+    p_bc: ETerm,
+) -> ETerm {
+    let trans_motive = ETerm::Lam {
+        role: RoleSlot::Value,
+        dom_eff: TaintEffect::clean_s1(),
+        capture_eff: eff.clone(),
+        dom: Box::new(carrier_ty.clone()),
+        body: Box::new(ETerm::Lam {
+            role: RoleSlot::Proof,
+            dom_eff: TaintEffect::clean_s1(),
+            capture_eff: eff.clone(),
+            dom: Box::new(mk_eterm_apps(
+                ETerm::Const(
+                    eq_id,
+                    eq_lvls.to_vec().into_boxed_slice(),
+                    eq_effs.to_vec().into_boxed_slice(),
+                ),
+                vec![
+                    eterm_shift(carrier_ty, 1, 0),
+                    eterm_shift(b, 1, 0),
+                    ETerm::Var(0),
+                ],
+            )),
+            body: Box::new(mk_eterm_apps(
+                ETerm::Const(
+                    eq_id,
+                    eq_lvls.to_vec().into_boxed_slice(),
+                    eq_effs.to_vec().into_boxed_slice(),
+                ),
+                vec![
+                    eterm_shift(carrier_ty, 2, 0),
+                    eterm_shift(a, 2, 0),
+                    ETerm::Var(1),
+                ],
+            )),
+        }),
+    };
+    let mut rec_lvls_prop = eq_lvls.to_vec();
+    rec_lvls_prop.push(Level::Zero);
+    mk_eterm_apps(
+        ETerm::Const(
+            eq_rec_id,
+            rec_lvls_prop.into_boxed_slice(),
+            eq_effs.to_vec().into_boxed_slice(),
+        ),
+        vec![
+            carrier_ty.clone(),
+            b.clone(),
+            trans_motive,
+            p_ab,
+            c.clone(),
+            p_bc,
+        ],
+    )
+}
+
+#[derive(Clone)]
+struct EqEdge {
+    carrier: ETerm,
+    lhs: ETerm,
+    rhs: ETerm,
+    proof: ETerm,
+    eff: TaintEffect,
+}
+
+fn collect_eq_edges(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    goal_eff: &TaintEffect,
+    facts: &[FwdFact],
+    eq_id: ConstId,
+    refl_id: ConstId,
+    eq_rec_id: ConstId,
+) -> Vec<EqEdge> {
+    let mut edges = Vec::new();
+    for f in facts {
+        if !f.eff.le_taint(goal_eff) || has_unsolved_meta(&ectx.state.metas, &f.term) {
+            continue;
+        }
+        let Ok(wn) = eterm_whnf(ectx.state, ctx, &f.ty, 0) else {
+            continue;
+        };
+        let (h, args) = unfold_eterm_apps(&wn);
+        let ETerm::Const(cid, lvls, effs) = h else {
+            continue;
+        };
+        if *cid != eq_id || args.len() != 3 {
+            continue;
+        }
+        if has_unsolved_meta(&ectx.state.metas, args[1])
+            || has_unsolved_meta(&ectx.state.metas, args[2])
+        {
+            continue;
+        }
+        edges.push(EqEdge {
+            carrier: args[0].clone(),
+            lhs: args[1].clone(),
+            rhs: args[2].clone(),
+            proof: f.term.clone(),
+            eff: f.eff.clone(),
+        });
+        let sym_pf = build_sym_eq_term(
+            eq_id,
+            refl_id,
+            eq_rec_id,
+            lvls,
+            effs,
+            args[0],
+            args[1],
+            args[2],
+            &f.eff,
+            f.term.clone(),
+        );
+        edges.push(EqEdge {
+            carrier: args[0].clone(),
+            lhs: args[2].clone(),
+            rhs: args[1].clone(),
+            proof: sym_pf,
+            eff: f.eff.clone(),
+        });
+    }
+    edges
+}
+
+#[allow(clippy::too_many_arguments)]
+fn prove_eq_via_bfs(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    edges: &[EqEdge],
+    eq_id: ConstId,
+    eq_rec_id: ConstId,
+    eq_lvls: &[Level],
+    eq_effs: &[TaintEffect],
+    carrier: &ETerm,
+    start: &ETerm,
+    target: &ETerm,
+) -> Option<(ETerm, TaintEffect)> {
+    let mut visited: Vec<ETerm> = alloc::vec![start.clone()];
+    let mut parent: Vec<(usize, Option<usize>)> = alloc::vec![(0, None)];
+    let mut head = 0usize;
+    let mut found_idx: Option<usize> = None;
+
+    while head < visited.len() && visited.len() < 48 {
+        let cur = visited[head].clone();
+        for (ei, e) in edges.iter().enumerate() {
+            if !def_eq_no_mutate(ectx, ctx, &e.carrier, carrier) {
+                continue;
+            }
+            if !def_eq_no_mutate(ectx, ctx, &cur, &e.lhs) {
+                continue;
+            }
+            if def_eq_no_mutate(ectx, ctx, &e.rhs, target) {
+                visited.push(e.rhs.clone());
+                parent.push((head, Some(ei)));
+                found_idx = Some(visited.len() - 1);
+                break;
+            }
+            if !visited.iter().any(|v| def_eq_no_mutate(ectx, ctx, v, &e.rhs)) {
+                visited.push(e.rhs.clone());
+                parent.push((head, Some(ei)));
+            }
+        }
+        if found_idx.is_some() {
+            break;
+        }
+        head += 1;
+    }
+
+    let mut idx = found_idx?;
+    let mut step_edges: Vec<&EqEdge> = Vec::new();
+    while let (prev, Some(ei)) = parent[idx] {
+        step_edges.push(&edges[ei]);
+        idx = prev;
+    }
+    if step_edges.is_empty() {
+        return None;
+    }
+    step_edges.reverse();
+    let mut acc_rhs = step_edges[0].rhs.clone();
+    let mut acc_pf = step_edges[0].proof.clone();
+    let mut acc_eff = step_edges[0].eff.clone();
+    for e in step_edges.iter().skip(1) {
+        acc_eff = acc_eff.join(&e.eff).ok()?;
+        acc_pf = build_eq_trans_term(
+            eq_id,
+            eq_rec_id,
+            eq_lvls,
+            eq_effs,
+            carrier,
+            start,
+            &acc_rhs,
+            &e.rhs,
+            &acc_eff,
+            acc_pf,
+            e.proof.clone(),
+        );
+        acc_rhs = e.rhs.clone();
+    }
+    Some((acc_pf, acc_eff))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn prove_eq_rec(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    goal_eff: &TaintEffect,
+    edges: &[EqEdge],
+    eq_id: ConstId,
+    refl_id: ConstId,
+    eq_rec_id: ConstId,
+    eq_lvls: &[Level],
+    eq_effs: &[TaintEffect],
+    carrier: &ETerm,
+    lhs: &ETerm,
+    rhs: &ETerm,
+    fuel: u32,
+) -> Option<(ETerm, TaintEffect)> {
+    if lhs == rhs || def_eq_no_mutate(ectx, ctx, lhs, rhs) {
+        return Some((
+            mk_eterm_apps(
+                ETerm::Const(
+                    refl_id,
+                    eq_lvls.to_vec().into_boxed_slice(),
+                    eq_effs.to_vec().into_boxed_slice(),
+                ),
+                vec![carrier.clone(), lhs.clone()],
+            ),
+            TaintEffect::clean_s1(),
+        ));
+    }
+    if let Some((pf, eff)) = prove_eq_via_bfs(
+        ectx, ctx, edges, eq_id, eq_rec_id, eq_lvls, eq_effs, carrier, lhs, rhs,
+    ) {
+        return Some((pf, eff));
+    }
+    if fuel == 0 {
+        return None;
+    }
+
+    // Structural congruence lifting (`congrArg`): try raw apps first (keeps struct projections intact),
+    // then WHNF-reduced apps.
+    let mut candidates = alloc::vec![(lhs.clone(), rhs.clone())];
+    if let (Ok(wl), Ok(wr)) = (
+        eterm_whnf(ectx.state, ctx, lhs, 0),
+        eterm_whnf(ectx.state, ctx, rhs, 0),
+    ) {
+        if wl != *lhs || wr != *rhs {
+            candidates.push((wl, wr));
+        }
+    }
+
+    for (cl, cr) in candidates {
+        let (hl, al_ref) = unfold_eterm_apps(&cl);
+        let (hr, ar_ref) = unfold_eterm_apps(&cr);
+        if al_ref.is_empty() || al_ref.len() != ar_ref.len() {
+            continue;
+        }
+        if !def_eq_no_mutate(ectx, ctx, hl, hr) {
+            continue;
+        }
+        let al: Vec<ETerm> = al_ref.into_iter().cloned().collect();
+        let ar: Vec<ETerm> = ar_ref.into_iter().cloned().collect();
+        let mut cur_args = al.clone();
+        let mut cur_term = cl.clone();
+        let mut acc_pf: Option<ETerm> = None;
+        let mut acc_eff = TaintEffect::clean_s1();
+        let mut step_failed = false;
+
+        for i in 0..al.len() {
+            if def_eq_no_mutate(ectx, ctx, &cur_args[i], &ar[i]) {
+                cur_args[i] = ar[i].clone();
+                cur_term = mk_eterm_apps(hl.clone(), cur_args.clone());
+                continue;
+            }
+            // Infer domain type of argument i from `mk_eterm_apps(hl, cur_args[..i])`
+            let prefix_term = mk_eterm_apps(hl.clone(), cur_args[..i].to_vec());
+            let Ok((prefix_ty, _)) = ectx.infer_eterm_type(ctx, &prefix_term, 0) else {
+                step_failed = true;
+                break;
+            };
+            let Ok(ETerm::Pi { dom: dom_i, .. }) = eterm_whnf(ectx.state, ctx, &prefix_ty, 0) else {
+                step_failed = true;
+                break;
+            };
+            let Ok((dom_sort, _)) = ectx.infer_eterm_type(ctx, &dom_i, 0) else {
+                step_failed = true;
+                break;
+            };
+            let Ok(ETerm::Sort(dom_lvl)) = eterm_whnf(ectx.state, ctx, &dom_sort, 0) else {
+                step_failed = true;
+                break;
+            };
+            let dom_u = ectx.zonk_level(&dom_lvl, true);
+            let mut slot_args_in_lam: Vec<ETerm> = cur_args
+                .iter()
+                .enumerate()
+                .map(|(j, a)| {
+                    if j == i {
+                        ETerm::Var(1)
+                    } else {
+                        eterm_shift(a, 2, 0)
+                    }
+                })
+                .collect();
+            let app_in_motive = mk_eterm_apps(eterm_shift(hl, 2, 0), core::mem::take(&mut slot_args_in_lam));
+            let next_term = {
+                let mut next_args = cur_args.clone();
+                next_args[i] = ar[i].clone();
+                mk_eterm_apps(hl.clone(), next_args)
+            };
+            // Verify `fun z : dom_i => mk_eterm_apps(hl, ... z ...)` is well-typed with non-dependent codomain == carrier
+            let mut chk_args: Vec<ETerm> = cur_args
+                .iter()
+                .enumerate()
+                .map(|(j, a)| {
+                    if j == i {
+                        ETerm::Var(0)
+                    } else {
+                        eterm_shift(a, 1, 0)
+                    }
+                })
+                .collect();
+            let lam_check = ETerm::lam_clean(
+                RoleSlot::Value,
+                (*dom_i).clone(),
+                mk_eterm_apps(eterm_shift(hl, 1, 0), core::mem::take(&mut chk_args)),
+            );
+            let Ok((lam_ty, lam_eff)) = ectx.infer_eterm_type(ctx, &lam_check, 0) else {
+                step_failed = true;
+                break;
+            };
+            if !lam_eff.le_taint(goal_eff) {
+                step_failed = true;
+                break;
+            }
+            let ETerm::Pi { cod, .. } = lam_ty else {
+                step_failed = true;
+                break;
+            };
+            let Some(out_ty) = unshift_if_closed_above(&cod, 1) else {
+                step_failed = true;
+                break;
+            };
+            if !def_eq_no_mutate(ectx, ctx, &out_ty, carrier) {
+                step_failed = true;
+                break;
+            }
+            let dom_lvls = [dom_u];
+            let dom_effs: [TaintEffect; 0] = [];
+            let Some((arg_pf, arg_eff)) = prove_eq_rec(
+                ectx,
+                ctx,
+                goal_eff,
+                edges,
+                eq_id,
+                refl_id,
+                eq_rec_id,
+                &dom_lvls,
+                &dom_effs,
+                &dom_i,
+                &cur_args[i],
+                &ar[i],
+                fuel - 1,
+            ) else {
+                step_failed = true;
+                break;
+            };
+            let Ok(step_eff) = lam_eff.join(&arg_eff) else {
+                step_failed = true;
+                break;
+            };
+            if !step_eff.le_taint(goal_eff) {
+                step_failed = true;
+                break;
+            }
+            let cong_motive = ETerm::Lam {
+                role: RoleSlot::Value,
+                dom_eff: TaintEffect::clean_s1(),
+                capture_eff: step_eff.clone(),
+                dom: Box::new((*dom_i).clone()),
+                body: Box::new(ETerm::Lam {
+                    role: RoleSlot::Proof,
+                    dom_eff: TaintEffect::clean_s1(),
+                    capture_eff: step_eff.clone(),
+                    dom: Box::new(mk_eterm_apps(
+                        ETerm::Const(eq_id, alloc::vec![dom_lvls[0].clone()].into_boxed_slice(), Box::new([])),
+                        vec![
+                            eterm_shift(&dom_i, 1, 0),
+                            eterm_shift(&cur_args[i], 1, 0),
+                            ETerm::Var(0),
+                        ],
+                    )),
+                    body: Box::new(mk_eterm_apps(
+                        ETerm::Const(
+                            eq_id,
+                            eq_lvls.to_vec().into_boxed_slice(),
+                            eq_effs.to_vec().into_boxed_slice(),
+                        ),
+                        vec![
+                            eterm_shift(carrier, 2, 0),
+                            eterm_shift(&cur_term, 2, 0),
+                            app_in_motive,
+                        ],
+                    )),
+                }),
+            };
+            let step_pf = mk_eterm_apps(
+                ETerm::Const(
+                    eq_rec_id,
+                    alloc::vec![dom_lvls[0].clone(), Level::Zero].into_boxed_slice(),
+                    Box::new([]),
+                ),
+                vec![
+                    (*dom_i).clone(),
+                    cur_args[i].clone(),
+                    cong_motive,
+                    mk_eterm_apps(
+                        ETerm::Const(
+                            refl_id,
+                            eq_lvls.to_vec().into_boxed_slice(),
+                            eq_effs.to_vec().into_boxed_slice(),
+                        ),
+                        vec![carrier.clone(), cur_term.clone()],
+                    ),
+                    ar[i].clone(),
+                    arg_pf,
+                ],
+            );
+            acc_eff = match acc_eff.join(&step_eff) {
+                Ok(e) => e,
+                Err(_) => {
+                    step_failed = true;
+                    break;
+                }
+            };
+            acc_pf = Some(match acc_pf {
+                None => step_pf,
+                Some(prev_pf) => build_eq_trans_term(
+                    eq_id,
+                    eq_rec_id,
+                    eq_lvls,
+                    eq_effs,
+                    carrier,
+                    &cl,
+                    &cur_term,
+                    &next_term,
+                    &acc_eff,
+                    prev_pf,
+                    step_pf,
+                ),
+            });
+            cur_args[i] = ar[i].clone();
+            cur_term = next_term;
+        }
+
+        if !step_failed {
+            if let Some(pf) = acc_pf {
+                return Some((pf, acc_eff));
+            }
+        }
+    }
+
+    None
+}
+
+fn try_close_eq_by_chain_or_congr(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    goal_eff: &TaintEffect,
+    facts: &[FwdFact],
+    target: &ETerm,
+) -> Result<Option<ETerm>, ElabError> {
+    let Some((eq_id, refl_id)) = ectx.find_eq_inductive() else {
+        return Ok(None);
+    };
+    let DeclKind::Inductive(eq_info) = &ectx.state.env.get(eq_id).unwrap().kind else {
+        return Ok(None);
+    };
+    let eq_rec_id = eq_info.rec_id;
+    let wn = eterm_whnf(ectx.state, ctx, target, 0)?;
+    let (h, args) = unfold_eterm_apps(&wn);
+    let ETerm::Const(cid, eq_lvls, eq_effs) = h else {
+        return Ok(None);
+    };
+    if *cid != eq_id || args.len() != 3 {
+        return Ok(None);
+    }
+    let edges = collect_eq_edges(ectx, ctx, goal_eff, facts, eq_id, refl_id, eq_rec_id);
+    if let Some((pf, eff)) = prove_eq_rec(
+        ectx, ctx, goal_eff, &edges, eq_id, refl_id, eq_rec_id, eq_lvls, eq_effs, args[0],
+        args[1], args[2], 3,
+    ) {
+        if eff.le_taint(goal_eff) {
+            return Ok(Some(pf));
+        }
+    }
+    Ok(None)
 }
 
 fn rewrite_goal_with_eq_term(
@@ -3438,6 +3992,16 @@ fn forward_tactic(
      -> Result<bool, ElabError> {
         let tz = eterm_zonk(&ectx.state.metas, &goal.target);
         if let Some(proof) = try_close_trivial(ectx, &mut goal.ctx, &tz)? {
+            ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
+            return Ok(true);
+        }
+        if let Some(proof) = try_close_eq_by_chain_or_congr(
+            ectx,
+            &mut goal.ctx,
+            &goal.eff,
+            facts,
+            &tz,
+        )? {
             ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
             return Ok(true);
         }
