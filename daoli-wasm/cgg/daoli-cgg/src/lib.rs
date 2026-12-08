@@ -14,6 +14,7 @@ extern crate alloc;
 pub mod checker;
 pub mod fiber_chart;
 pub mod field_smt;
+pub mod guard_trace_cert;
 pub mod ir;
 pub mod json {
     //! Adapter over `daoli_core::json` (`#![no_std]`, zero floats, iterative parse/stringify).
@@ -617,6 +618,8 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             14 => Ok(unfolding_cert::execute_verb_transition_cert_op(&v)),
             // Op 15: `#![no_std]` SPPF Fiber-Chart 4-Fate Algebraic Compiler Engine
             15 => fiber_chart::execute_fiber_chart_op(&v),
+            // Op 16: `pcgt-v1` Proof-Carrying Guard Trace over binary `DPos`/`DNat` `DCERT\x01`
+            16 => Ok(guard_trace_cert::execute_guard_trace_cert_op(&v)),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

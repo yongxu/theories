@@ -11,6 +11,9 @@ import StatisticalLearningBounds.FlatnessStability
 import StatisticalLearningBounds.HomogeneousKKTImplicitBias
 import StatisticalLearningBounds.DeepMatrixBalanceAndRank
 import StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall
+import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization
+import StatisticalLearningBounds.NonHomogeneousDiscreteEoS
+import StatisticalLearningBounds.EdgeOfStabilityWalls
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
@@ -58,4 +61,14 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 import-only root barrel uniting:
 - `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall` (zero-loss manifold 2-step
   label-noise SGD trace-sharpness drift along `-∇_M Tr(H)` and `Becoming.Kernel.Modal.FiberSplit`
   uncoupled OOD deployment blindness wall).
+- `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization` (Mathlib symmetric-matrix
+  spectral sharpness `eos_sharpness`, Hellmann–Feynman cubic derivative, local non-homogeneous
+  cubic self-stabilization below `2 / η`, and Central Flow equilibrium variance / projected
+  gradient drift / strict descent).
+- `StatisticalLearningBounds.NonHomogeneousDiscreteEoS` (biased non-homogeneous factorization
+  breaking homogeneity and layer balance with exact `u^2 + v^2 < 2 / η - 1` flatness region,
+  plus exact softening potential progressive sharpening and period-2 bifurcation `2/η < a < 4/η`).
+- `StatisticalLearningBounds.EdgeOfStabilityWalls` (hardening blowup Wall 1, ReLU kink
+  non-differentiability Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD `FiberSplit` +
+  finite-prefix `验 ⊭` + evaluative `独 ⊭` Wall 4, and `eos_SLB4Synthesis`).
 -/

@@ -231,6 +231,27 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.FlatnessStability\nopen StatisticalLearningBounds.FlatnessStability\nexample : 1 < Becoming.Representation.rate (1 - (1 : ℝ) * 3) :=\n  (sharp_mode_escapes_above_two_div_eta (η := 1) (lam := 3) zero_lt_one (by norm_num)).1\n",
       "body": "import StatisticalLearningBounds.FlatnessStability\nopen StatisticalLearningBounds.FlatnessStability\nexample : Becoming.Representation.rate (1 - (1 : ℝ) * 3) < 1 := by\n  have h := (sharp_mode_escapes_above_two_div_eta (η := 1) (lam := 3) zero_lt_one (by norm_num)).1\n  linarith\n"
+    },
+    {
+      "name": "neg_eos_self_stabilization_drop_x0_nonzero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nopen StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nexample : ∃ t : ℕ, eos_localSharpness 3 ![1] (eos_cubicTraj 3 1 ![1] ![0] 1 ![0] t).2 < 2 / 1 :=\n  eos_self_stabilization_restores_below_threshold 3 1 zero_lt_one ![1] ![0] (by intro h; have h0 := congrFun h 0; norm_num at h0) 1 one_ne_zero ![0] (by simp [eos_localSharpness, PassThrough.eucDot]; norm_num)\n",
+      "body": "import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nopen StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nexample : eos_localSharpness 3 ![1] (eos_cubicTraj 3 1 ![1] ![0] 0 ![0] 1).2 < 2 / 1 := by\n  simp [eos_localSharpness, eos_cubicTraj, eos_cubicStep, PassThrough.eucDot]\n  norm_num\n"
+    },
+    {
+      "name": "neg_eos_soft_period2_above_upper_threshold",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nopen StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nexample : ¬ eos_SoftPeriod2Stable 1 5 1 := by\n  intro h\n  have hBnd := (eos_soft_period2_stable_iff (η := 1) (a := 5) (c := 1) zero_lt_one).mp h\n  norm_num at hBnd\n",
+      "body": "import StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nopen StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nexample : eos_SoftPeriod2Stable 1 5 1 :=\n  (eos_soft_period2_stable_iff (η := 1) (a := 5) (c := 1) zero_lt_one).mpr ⟨by norm_num, by norm_num⟩\n"
+    },
+    {
+      "name": "neg_eos_walls_relu_differentiable_at_zero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.EdgeOfStabilityWalls\nopen StatisticalLearningBounds.EdgeOfStabilityWalls\nexample : ¬ DifferentiableAt ℝ eos_biasedReluLoss 0 :=\n  eos_nonsmooth_relu_kink_wall.2\n",
+      "body": "import StatisticalLearningBounds.EdgeOfStabilityWalls\nopen StatisticalLearningBounds.EdgeOfStabilityWalls\nexample : DifferentiableAt ℝ eos_biasedReluLoss 0 := by\n  have h := eos_nonsmooth_relu_kink_wall.2\n  exact False.elim (h (by assumption))\n"
     }
   ]
 }

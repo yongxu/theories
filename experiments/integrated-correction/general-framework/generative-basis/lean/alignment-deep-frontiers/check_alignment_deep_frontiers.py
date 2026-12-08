@@ -88,10 +88,10 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3`) across "
-    "seven standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1`) across "
+    "eight standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
     "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, "
-    "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`) plus 0-decl root barrel "
+    "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`) plus 0-decl root barrel "
     "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5 plus AF3 Deep-Water "
     "1-3 in continuous, circuit, and repeated-game spaces: superposition 1/(1-rho) lag & Pareto ablation "
     "wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), "
@@ -108,7 +108,12 @@ SCOPE = (
     "`ccdb_crypto_precommit_plus_full_depth_probe_boundary`), and t-of-n key capture, Byzantine threshold "
     "band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE "
     "(`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, "
-    "`crcg_skin_in_game_rotating_veto_aps_ppe`). "
+    "`crcg_skin_in_game_rotating_veto_aps_ppe`), and AF2/AF3 x IT12E x spectral-cone continuum alignment bridge "
+    "(`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, "
+    "`cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, "
+    "`cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, "
+    "`cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, "
+    "`cab_continuum_bridge_not_entails_unrestricted`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish "
     "empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify "
@@ -250,6 +255,24 @@ MODULE_SPECS = [
             "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_concrete_phase_transition_witness",
             "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_finite_prefix_never_certifies_co_governance",
             "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_cogov_law_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.ContinuumAlignmentBridge",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_two_div_duality_iff",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_linear_stability_iff_curvature_lt_two_div_eta",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_sharp_mode_escapes_above_two_div_eta",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_cone_barrier_veto_dichotomy",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_barrier_witness",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_proxy_flood_and_patience_joint_wall",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_patience_vs_proxy_coupling_phase_threshold",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_reciprocal_gate_byzantine_band",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_gate_vs_supermajority_collapse",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_finite_prefix_never_certifies_continuum_bridge",
+            "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuum_bridge_not_entails_unrestricted",
         }),
     },
     {
@@ -829,7 +852,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "AlignmentDeepFrontiers",
         "bridge_module": "AlignmentDeepFrontiers",
-        "row": "AF2+AF3",
+        "row": "AF2+AF3+CAB1",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

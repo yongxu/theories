@@ -3164,7 +3164,7 @@ Definitions and types:
 <a id="module-4381b3b51210"></a>
 
 <details>
-<summary>CoreTheory.lean — 77 explicit declarations</summary>
+<summary>CoreTheory.lean — 65 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md) · No direct module-documentation link found
 
@@ -3175,85 +3175,73 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.F
 | Theorem or lemma | Line |
 |---|---:|
 | [ScaleIrreducibility.natBle_true_to_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L55) | 55 |
-| [ScaleIrreducibility.le_to_natBle_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L60) | 60 |
-| [ScaleIrreducibility.nat_add_one_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L65) | 65 |
-| [ScaleIrreducibility.nat_sub_add_eq_sub_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L73) | 73 |
-| [ScaleIrreducibility.nat_sub_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L80) | 80 |
-| [ScaleIrreducibility.nat_sub_anti_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L87) | 87 |
-| [ScaleIrreducibility.nat_le_sub_of_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L95) | 95 |
-| [ScaleIrreducibility.nat_sub_lt_of_lt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L103) | 103 |
-| [ScaleIrreducibility.exists_pos_of_pos_sumList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L116) | 116 |
-| [ScaleIrreducibility.eq_of_natBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L131) | 131 |
-| [ScaleIrreducibility.mem_flatMap_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L137) | 137 |
-| [ScaleIrreducibility.kernel_projects_of_adversaryLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L154) | 154 |
-| [ScaleIrreducibility.contextEq_is_grammar_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L188) | 188 |
-| [ScaleIrreducibility.exactSummary_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L194) | 194 |
-| [ScaleIrreducibility.nonExact_gives_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L198) | 198 |
-| [ScaleIrreducibility.crossed_contexts_no_total_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L227) | 227 |
-| [ScaleIrreducibility.total_safe_iff_nested_profiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L236) | 236 |
-| [ScaleIrreducibility.monotone_scalar_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L251) | 251 |
-| [ScaleIrreducibility.monotone_aggregator_clone_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L262) | 262 |
-| [ScaleIrreducibility.distinctUnder_of_pairwiseContextDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L274) | 274 |
-| [ScaleIrreducibility.distinct_of_pairwiseContextDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L279) | 279 |
-| [ScaleIrreducibility.exactSummary_card_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L287) | 287 |
-| [ScaleIrreducibility.mem_rangeList_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L303) | 303 |
-| [ScaleIrreducibility.distinct_rangeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L316) | 316 |
-| [ScaleIrreducibility.rangeList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L320) | 320 |
-| [ScaleIrreducibility.nat_pigeonhole_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L326) | 326 |
-| [ScaleIrreducibility.finite_code_complementarity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L332) | 332 |
-| [ScaleIrreducibility.mem_zipWith_of_mem_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L369) | 369 |
-| [ScaleIrreducibility.conservative_mfold_clone_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L384) | 384 |
-| [ScaleIrreducibility.conservative_mfold_route_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L406) | 406 |
-| [ScaleIrreducibility.twoCoupler_dead_partner_exposes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L424) | 424 |
-| [ScaleIrreducibility.nat_sub_le_sub_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L431) | 431 |
-| [ScaleIrreducibility.additive_drain_breaches_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L453) | 453 |
-| [ScaleIrreducibility.length_flatMap_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L487) | 487 |
-| [ScaleIrreducibility.allWords_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L496) | 496 |
-| [ScaleIrreducibility.distinct_append_flatMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L506) | 506 |
-| [ScaleIrreducibility.allWords_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L520) | 520 |
-| [ScaleIrreducibility.allWords_mem_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L536) | 536 |
-| [ScaleIrreducibility.crossSupply_solo_exhausts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L593) | 593 |
-| [ScaleIrreducibility.crossSupply_context_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L635) | 635 |
-| [ScaleIrreducibility.crossSupply_dominance_iff_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L690) | 690 |
-| [ScaleIrreducibility.crossSupply_anti_ranking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L705) | 705 |
-| [ScaleIrreducibility.getNat_eq_of_lt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L718) | 718 |
-| [ScaleIrreducibility.natMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L737) | 737 |
-| [ScaleIrreducibility.natMin_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L743) | 743 |
-| [ScaleIrreducibility.natMin_eq_left_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L755) | 755 |
-| [ScaleIrreducibility.clampWordFrom_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L769) | 769 |
-| [ScaleIrreducibility.getNat_clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L774) | 774 |
-| [ScaleIrreducibility.clampWord_mem_allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L784) | 784 |
-| [ScaleIrreducibility.crossSupply_exact_summary_sharp_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L793) | 793 |
-| [ScaleIrreducibility.sat_drain_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L866) | 866 |
-| [ScaleIrreducibility.sat_drain_hits_zero_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L883) | 883 |
-| [ScaleIrreducibility.crossSupply_withdrawal_kills_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L899) | 899 |
-| [ScaleIrreducibility.rigid_info_empty_intersection_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L928) | 928 |
+| [ScaleIrreducibility.le_to_natBle_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L58) | 58 |
+| [ScaleIrreducibility.nat_add_one_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L61) | 61 |
+| [ScaleIrreducibility.nat_sub_add_eq_sub_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L67) | 67 |
+| [ScaleIrreducibility.nat_sub_lt_of_lt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L70) | 70 |
+| [ScaleIrreducibility.kernel_projects_of_adversaryLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L83) | 83 |
+| [ScaleIrreducibility.contextEq_is_grammar_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L117) | 117 |
+| [ScaleIrreducibility.exactSummary_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L123) | 123 |
+| [ScaleIrreducibility.nonExact_gives_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L127) | 127 |
+| [ScaleIrreducibility.crossed_contexts_no_total_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L151) | 151 |
+| [ScaleIrreducibility.total_safe_iff_nested_profiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L158) | 158 |
+| [ScaleIrreducibility.monotone_scalar_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L167) | 167 |
+| [ScaleIrreducibility.monotone_aggregator_clone_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L177) | 177 |
+| [ScaleIrreducibility.distinct_of_pairwiseContextDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L187) | 187 |
+| [ScaleIrreducibility.exactSummary_card_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L194) | 194 |
+| [ScaleIrreducibility.mem_rangeList_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L209) | 209 |
+| [ScaleIrreducibility.distinct_rangeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L217) | 217 |
+| [ScaleIrreducibility.rangeList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L221) | 221 |
+| [ScaleIrreducibility.nat_pigeonhole_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L226) | 226 |
+| [ScaleIrreducibility.finite_code_complementarity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L232) | 232 |
+| [ScaleIrreducibility.mem_zipWith_of_mem_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L269) | 269 |
+| [ScaleIrreducibility.conservative_mfold_clone_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L284) | 284 |
+| [ScaleIrreducibility.conservative_mfold_route_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L306) | 306 |
+| [ScaleIrreducibility.twoCoupler_dead_partner_exposes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L324) | 324 |
+| [ScaleIrreducibility.additive_drain_breaches_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L335) | 335 |
+| [ScaleIrreducibility.length_flatMap_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L369) | 369 |
+| [ScaleIrreducibility.allWords_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L378) | 378 |
+| [ScaleIrreducibility.distinct_append_flatMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L388) | 388 |
+| [ScaleIrreducibility.allWords_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L402) | 402 |
+| [ScaleIrreducibility.allWords_mem_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L418) | 418 |
+| [ScaleIrreducibility.crossSupply_solo_exhausts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L475) | 475 |
+| [ScaleIrreducibility.crossSupply_context_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L517) | 517 |
+| [ScaleIrreducibility.crossSupply_dominance_iff_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L572) | 572 |
+| [ScaleIrreducibility.crossSupply_anti_ranking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L587) | 587 |
+| [ScaleIrreducibility.getNat_eq_of_lt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L600) | 600 |
+| [ScaleIrreducibility.clampWordFrom_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L623) | 623 |
+| [ScaleIrreducibility.getNat_clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L628) | 628 |
+| [ScaleIrreducibility.clampWord_mem_allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L638) | 638 |
+| [ScaleIrreducibility.crossSupply_exact_summary_sharp_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L647) | 647 |
+| [ScaleIrreducibility.sat_drain_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L717) | 717 |
+| [ScaleIrreducibility.sat_drain_hits_zero_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L734) | 734 |
+| [ScaleIrreducibility.crossSupply_withdrawal_kills_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L750) | 750 |
+| [ScaleIrreducibility.rigid_info_empty_intersection_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L779) | 779 |
 
 Definitions and types:
 
-- `def` [ScaleIrreducibility.sumList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L111) (L111)
-- `abbrev` [ScaleIrreducibility.ContextEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L180) (L180)
-- `abbrev` [ScaleIrreducibility.ContextDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L183) (L183)
-- `structure` [ScaleIrreducibility.TotalPreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L208) (L208)
-- `structure` [ScaleIrreducibility.Preorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L214) (L214)
-- `def` [ScaleIrreducibility.SafeOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L219) (L219)
-- `def` [ScaleIrreducibility.NestedProfiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L222) (L222)
-- `def` [ScaleIrreducibility.UpwardClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L246) (L246)
-- `def` [ScaleIrreducibility.PairwiseContextDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L270) (L270)
-- `def` [ScaleIrreducibility.rangeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L299) (L299)
-- `structure` [ScaleIrreducibility.OpenSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L356) (L356)
-- `def` [ScaleIrreducibility.mfoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L362) (L362)
-- `def` [ScaleIrreducibility.allGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L366) (L366)
-- `structure` [ScaleIrreducibility.TwoCoupler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L417) (L417)
-- `def` [ScaleIrreducibility.getNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L478) (L478)
-- `def` [ScaleIrreducibility.allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L483) (L483)
-- `structure` [ScaleIrreducibility.CrossSupplyRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L571) (L571)
-- `def` [ScaleIrreducibility.CrossSupplyLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L582) (L582)
-- `structure` [ScaleIrreducibility.SoloRunA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L585) (L585)
-- `structure` [ScaleIrreducibility.SoloRunB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L589) (L589)
-- `def` [ScaleIrreducibility.natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L732) (L732)
-- `def` [ScaleIrreducibility.clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L760) (L760)
-- `def` [ScaleIrreducibility.clampWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L766) (L766)
+- `abbrev` [ScaleIrreducibility.sumList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L76) (L76)
+- `abbrev` [ScaleIrreducibility.ContextEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L109) (L109)
+- `abbrev` [ScaleIrreducibility.ContextDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L112) (L112)
+- `abbrev` [ScaleIrreducibility.TotalPreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L137) (L137)
+- `abbrev` [ScaleIrreducibility.Preorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L140) (L140)
+- `abbrev` [ScaleIrreducibility.SafeOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L143) (L143)
+- `abbrev` [ScaleIrreducibility.NestedProfiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L146) (L146)
+- `abbrev` [ScaleIrreducibility.UpwardClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L162) (L162)
+- `abbrev` [ScaleIrreducibility.PairwiseContextDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L184) (L184)
+- `abbrev` [ScaleIrreducibility.rangeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L206) (L206)
+- `structure` [ScaleIrreducibility.OpenSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L256) (L256)
+- `def` [ScaleIrreducibility.mfoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L262) (L262)
+- `def` [ScaleIrreducibility.allGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L266) (L266)
+- `structure` [ScaleIrreducibility.TwoCoupler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L317) (L317)
+- `def` [ScaleIrreducibility.getNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L360) (L360)
+- `def` [ScaleIrreducibility.allWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L365) (L365)
+- `structure` [ScaleIrreducibility.CrossSupplyRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L453) (L453)
+- `def` [ScaleIrreducibility.CrossSupplyLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L464) (L464)
+- `structure` [ScaleIrreducibility.SoloRunA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L467) (L467)
+- `structure` [ScaleIrreducibility.SoloRunB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L471) (L471)
+- `def` [ScaleIrreducibility.clampWordFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L614) (L614)
+- `def` [ScaleIrreducibility.clampWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreTheory.lean#L620) (L620)
 
 </details>
 
@@ -4253,7 +4241,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean`
 
-Imports: `StatisticalLearningBounds.VCRademacher`, `StatisticalLearningBounds.PACBayes`, `StatisticalLearningBounds.BanditBlindness`, `StatisticalLearningBounds.ImplicitBias`, `StatisticalLearningBounds.UniformStability`, `StatisticalLearningBounds.AlmostSureConsistency`, `StatisticalLearningBounds.NoStaticRegularizerWall`, `StatisticalLearningBounds.LazyRichPhaseTransition`, `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.HomogeneousKKTImplicitBias`, `StatisticalLearningBounds.DeepMatrixBalanceAndRank`, `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall`
+Imports: `StatisticalLearningBounds.VCRademacher`, `StatisticalLearningBounds.PACBayes`, `StatisticalLearningBounds.BanditBlindness`, `StatisticalLearningBounds.ImplicitBias`, `StatisticalLearningBounds.UniformStability`, `StatisticalLearningBounds.AlmostSureConsistency`, `StatisticalLearningBounds.NoStaticRegularizerWall`, `StatisticalLearningBounds.LazyRichPhaseTransition`, `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.HomogeneousKKTImplicitBias`, `StatisticalLearningBounds.DeepMatrixBalanceAndRank`, `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall`, `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization`, `StatisticalLearningBounds.NonHomogeneousDiscreteEoS`, `StatisticalLearningBounds.EdgeOfStabilityWalls`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -4405,6 +4393,136 @@ Definitions and types:
 - `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_balanceMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L75) (L75)
 - `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_GradFlowAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L82) (L82)
 - `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_logisticSol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L191) (L191)
+
+</details>
+
+<a id="module-cee2a37eda02"></a>
+
+<details>
+<summary>EdgeOfStabilitySelfStabilization.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean) · [Theory](../../topics/SLB4-EDGE-OF-STABILITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean`
+
+Imports: `RealDynamics.FrobeniusResidual`, `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `Mathlib.Analysis.Matrix.Spectrum`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Comp`, `Mathlib.Analysis.Calculus.Deriv.Pow`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_ge_rayleigh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L64) | 64 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_eq_top_eigval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L110) | 110 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_sharpness_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L150) | 150 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_top_eigval_deriv_eq_cubic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L174) | 174 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_deriv_eq_cubic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L262) | 262 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_self_stabilization_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L301) | 301 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L347) | 347 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_equilibrium_variance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L534) | 534 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_effective_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L573) | 573 |
+| [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_strict_loss_descent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L599) | 599 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L57) (L57)
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpnessGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L143) (L143)
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_localSharpness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L278) (L278)
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubicStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L283) (L283)
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubicTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L291) (L291)
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_centralFlowDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L523) (L523)
+- `def` [StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_orthProjPerp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean#L528) (L528)
+
+</details>
+
+<a id="module-1b3f5818ac32"></a>
+
+<details>
+<summary>EdgeOfStabilityWalls.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean) · [Theory](../../topics/SLB4-EDGE-OF-STABILITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean`
+
+Imports: `Becoming.Kernel.Modal`, `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall`, `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization`, `StatisticalLearningBounds.NonHomogeneousDiscreteEoS`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Comp`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardLoss_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L63) | 63 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_step_sub_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L82) | 82 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_step_expansion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L90) | 90 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hard_iter_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L102) | 102 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_cubic_blowup_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L125) | 125 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_loss_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L146) | 146 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_relu_not_differentiableAt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L183) | 183 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_biasedReluLoss_not_differentiableAt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L218) | 218 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_nonsmooth_relu_kink_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L266) | 266 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_soft_period2_orbit_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L278) | 278 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_period2_limit_cycle_traps_positive_loss_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L303) | 303 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_witness_both_eos_flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L349) | 349 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_blind_to_uncoupled_ood_fiber_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L374) | 374 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefix_twin_cannot_certify_asymptotic_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L408) | 408 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L441) | 441 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_witness_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L449) | 449 |
+| [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_slb4_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L492) | 492 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L55) (L55)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L59) (L59)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGdStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L72) (L72)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardGdIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L76) (L76)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_relu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L175) (L175)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_biasedReluLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L179) (L179)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_softGdIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L273) (L273)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_trainObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L338) (L338)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_oodDeployOK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L343) (L343)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefixObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L392) (L392)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_trajBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L396) (L396)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefixTwin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L400) (L400)
+- `def` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_dynStabilityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L434) (L434)
+- `structure` [StatisticalLearningBounds.EdgeOfStabilityWalls.eos_SLB4Synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean#L462) (L462)
+
+</details>
+
+<a id="module-71f539e6dc78"></a>
+
+<details>
+<summary>FlatnessStability.lean — 25 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean`
+
+Imports: `Representation`, `RealDynamics.FrobeniusResidual`, `StatisticalLearningBounds.ImplicitBias`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.FlatnessStability.gd_error_step_rate_eq_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L54) | 54 |
+| [StatisticalLearningBounds.FlatnessStability.gd_linear_stability_iff_curvature_lt_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L60) | 60 |
+| [StatisticalLearningBounds.FlatnessStability.gd_error_vanishes_iff_curvature_lt_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L76) | 76 |
+| [StatisticalLearningBounds.FlatnessStability.sharp_mode_escapes_above_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L84) | 84 |
+| [StatisticalLearningBounds.FlatnessStability.hyperLoss_zero_on_manifold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L121) | 121 |
+| [StatisticalLearningBounds.FlatnessStability.hyperCurvature_eq_add_inv_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L126) | 126 |
+| [StatisticalLearningBounds.FlatnessStability.hyperCurvature_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L133) | 133 |
+| [StatisticalLearningBounds.FlatnessStability.hyperCurvature_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L160) | 160 |
+| [StatisticalLearningBounds.FlatnessStability.hyperNormal_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L165) | 165 |
+| [StatisticalLearningBounds.FlatnessStability.hyperNormal_orth_hyperTangent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L182) | 182 |
+| [StatisticalLearningBounds.FlatnessStability.hyperbola_second_dir_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L192) | 192 |
+| [StatisticalLearningBounds.FlatnessStability.hyperbola_normal_curvature_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L234) | 234 |
+| [StatisticalLearningBounds.FlatnessStability.hyperbola_flatness_stability_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L301) | 301 |
+| [StatisticalLearningBounds.FlatnessStability.sharp_unbalanced_interpolants_ejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L309) | 309 |
+| [StatisticalLearningBounds.FlatnessStability.balanced_flat_minimum_unique_widest_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L360) | 360 |
+| [StatisticalLearningBounds.FlatnessStability.label_noise_sgd_stability_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L411) | 411 |
+| [StatisticalLearningBounds.FlatnessStability.label_noise_strictly_tightens_flatness_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L439) | 439 |
+| [StatisticalLearningBounds.FlatnessStability.nonnormal_asymptotic_gelfand_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L482) | 482 |
+| [StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_transient_kickout_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L500) | 500 |
+| [StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_escapes_any_ball](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L527) | 527 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.FlatnessStability.hyperLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L101) (L101)
+- `def` [StatisticalLearningBounds.FlatnessStability.hyperCurvature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L105) (L105)
+- `def` [StatisticalLearningBounds.FlatnessStability.hyperNormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L109) (L109)
+- `def` [StatisticalLearningBounds.FlatnessStability.hyperTangent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L113) (L113)
+- `def` [StatisticalLearningBounds.FlatnessStability.hyperHessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L117) (L117)
 
 </details>
 

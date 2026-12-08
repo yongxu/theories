@@ -258,7 +258,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "994d974ac53a0443d50950defa04836145d3c14d716c1cd94e852a77a2be8005"
+      "sha256": "7ef17c85eb5bc182d9a145f279e5617ea66acf5d04cd8241c7dc8ece6f22041f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
@@ -312,7 +312,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "0cfa5a509e5254208985ebbcb8953686ee60e5e852da58d037aa3c97b3601047"
+      "sha256": "d9543e55579b0384dc9f7f8dca5031e40a231c4c8653b88b3e8bf119d8f4a030"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",

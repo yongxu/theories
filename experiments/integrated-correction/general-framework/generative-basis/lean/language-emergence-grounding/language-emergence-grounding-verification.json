@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T110551.218927Z",
+  "utc": "20261208T132554.668730Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) across five zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`, `CanonicalizationDichotomy`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall; and (D) `KernelBridge` folding these results directly onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}` (`ExactSummary`, `agree_refutes_closed_cert`, `no_injective_into_shorter_list`, `gap_unsaid`, `ParamIndep.not_entails`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}` (`Process`/`Viable`, `FiberSplit`/`corpus_cert_refutes_soundness`, `grounded_tape_succeeds_all`). Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
   "source_paths": {
@@ -2879,7 +2879,7 @@
         "WorldModelLanguage.MetaPolarity",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "transitive_import_count": 603,
+      "transitive_import_count": 612,
       "total_env_constants": 33,
       "authored_theorem_count": 16,
       "authored_def_and_type_count": 13,
@@ -3779,7 +3779,7 @@
         "LanguageEmergenceGrounding.KernelBridge",
         "LanguageEmergenceGrounding.MultiGenCorpusRenewal"
       ],
-      "transitive_import_count": 605,
+      "transitive_import_count": 614,
       "total_env_constants": 18,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 4,

@@ -2752,7 +2752,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 14,
+      "file_count": 17,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3395,7 +3395,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 10,
       "direct_pillars": [
         "P1",
@@ -3952,7 +3952,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 3,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4121,7 +4121,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4149,11 +4149,12 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 4,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2",
-        "P3"
+        "P3",
+        "P4"
       ],
       "transitive_pillars": [
         "P1",
@@ -4182,7 +4183,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 8,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4200,6 +4201,7 @@
         "CoAlignmentGrandUnification",
         "ConstructiveSynthesis",
         "CryptoClosure",
+        "Item12ScopePhaseBoundary",
         "OperationalSpace",
         "OverlapGapGluing",
         "PnPFrontierBridge",

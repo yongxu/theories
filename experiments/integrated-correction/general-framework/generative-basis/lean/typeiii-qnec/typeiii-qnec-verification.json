@@ -5,7 +5,7 @@
     "propext"
   ],
   "anti_drift_gates": {
-    "declarations_scanned": 92,
+    "declarations_scanned": 108,
     "findings": {
       "gate2_underscore_premises": [],
       "gate3a_empty_firewall2": [],
@@ -20,18 +20,18 @@
       "gate3b": true,
       "gate3c": true
     },
-    "theorems_scanned": 56
+    "theorems_scanned": 64
   },
   "bridge_module": "TypeIIIQNEC",
   "checker_files": {
-    "HeadlineContracts.lean": "35f297963943e65a7105fe9b13dcbe72c858b3c2c70da75f0f7539805a876be9",
-    "check_typeiii_qnec.py": "a386a97350c7730967a1226c03a654188a01d3264be7907b0383857c550fab4a",
-    "test_typeiii_qnec_tampers.py": "e790390e9ca59933eba8223c7b0e817be566ff3af81593f5e83a605ba3a9a04d"
+    "HeadlineContracts.lean": "815be5548f627ffd517278d554a2e5d5a99156122ca9b6ac9b04ee16c4a2ca43",
+    "check_typeiii_qnec.py": "6b0ea6f241e5a4fa3a618028cca03e324a24c70a30410e6fb7de8a8c3956d4cd",
+    "test_typeiii_qnec_tampers.py": "602c68bb173e666a0fc80a38f96c45feb618953395748a50c65330d745e01c22"
   },
   "counts": {
-    "def": 27,
-    "theorem": 56,
-    "type": 9
+    "def": 32,
+    "theorem": 64,
+    "type": 12
   },
   "frozen": {
     "diff_main_tip": [],
@@ -59,12 +59,12 @@
       "papers/README.md",
       "_process/FOUNDATION-FREEZE-v1.json"
     ],
-    "head": "d94c2e2c7caddc4df889b67bc6cbf83015c75af7",
-    "main": "4bb3be972befd356d64591866c59076de3f5a363",
+    "head": "b7f292c1e6f96b4e2b29af3dceb4cc0d1ae4fd4d",
+    "main": "b7f292c1e6f96b4e2b29af3dceb4cc0d1ae4fd4d",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
-  "headline_contract_count": 45,
+  "headline_contract_count": 53,
   "headline_contracts_verified": true,
   "modules": {
     "TypeIIIQNEC": {
@@ -260,6 +260,7 @@
         "TypeIIIQNEC.HalfSidedModularInclusion",
         "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
         "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
         "OperationalSpace.Base",
@@ -829,7 +830,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "70b97bc14f754f2a33786e8f37883e8778982bc249dfac5080848e36d695541d",
+      "sha256": "d27882fbc60caa1877399fb2b66625496539ec45674133e1f1db5ceb017434f4",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2907,23 +2908,616 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "TypeIIIQNEC.RaychaudhuriCLPWBackreaction": {
+      "authored": {
+        "TypeIIIQNEC.NonPerturbativeBackreactionCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 488
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 474
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 295
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 426
+        },
+        "TypeIIIQNEC.SemiclassicalBackreactionWithNonPerturbative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 484
+        },
+        "TypeIIIQNEC.SemiclassicalRaychaudhuriCLPWLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 440
+        },
+        "TypeIIIQNEC.canonicalRaychaudhuriCLPWConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 432
+        },
+        "TypeIIIQNEC.out_of_stationarity_expansion_breaks_area_concavity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 238
+        },
+        "TypeIIIQNEC.out_of_stationarity_expansion_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 318
+        },
+        "TypeIIIQNEC.raychaudhuri_clpw_stationary_focusing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 118
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 56
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv_on_open": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 87
+        },
+        "TypeIIIQNEC.raychaudhuri_feeds_clpw_bridge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 178
+        },
+        "TypeIIIQNEC.semiclassicalRaychaudhuriCLPWLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 460
+        },
+        "TypeIIIQNEC.semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 495
+        },
+        "TypeIIIQNEC.unprovedNonPerturbativeBackreaction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 479
+        }
+      },
+      "authored_def_count": 5,
+      "authored_theorem_count": 8,
+      "authored_type_count": 3,
+      "expected_theorems": [
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv",
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv_on_open",
+        "TypeIIIQNEC.raychaudhuri_clpw_stationary_focusing",
+        "TypeIIIQNEC.raychaudhuri_feeds_clpw_bridge",
+        "TypeIIIQNEC.out_of_stationarity_expansion_breaks_area_concavity",
+        "TypeIIIQNEC.out_of_stationarity_expansion_witness",
+        "TypeIIIQNEC.semiclassicalRaychaudhuriCLPWLaw_holds",
+        "TypeIIIQNEC.semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction"
+      ],
+      "file": "TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.loopOrder": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.nonPerturbativeEinsteinCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.planckRatio": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.NonPerturbativeBackreactionSpec.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.areaConcavityFails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.kinematicsOnIoi": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.qnecMarginAbsorbs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.OutOfStationarityWitnessSummary.unabsorbedBreaksQFC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.cShift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.clockTerm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.hG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.RaychaudhuriCLPWConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.SemiclassicalRaychaudhuriCLPWLaw._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.SemiclassicalRaychaudhuriCLPWLaw._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.SemiclassicalRaychaudhuriCLPWLaw._proof_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.SemiclassicalRaychaudhuriCLPWLaw._proof_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalRaychaudhuriCLPWConfig._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "b8c1a4355b6b6ae2565656d9a90ea7ad710fb98c1b0b1c1468caf817b8d3bad7",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     }
   },
   "package": "TypeIIIQNEC",
   "python_optimize": true,
   "row": "CFP11C",
-  "scope": "Type III Algebraic QFT & Quantum Null Energy Condition via Connes Cocycle Flow & HSMI (CFP11C): (1) HalfSidedModularInclusion: HalfSidedModularInclusion on VonNeumannAlgebra H with nested algebras A_lambda <= A_0 (lambda >= 0), unitary boost/modular group U(t) and null translation V(lambda) obeying exact Borchers-Wiesbrock affine commutation U(t) V(lambda) U(-t) = V(exp(-2*pi*t)*lambda) and shift covariance V(lambda) A_0 V(-lambda) = A_lambda <= A_0, concrete inhabited operator witness affineHSMIWitness on L2Real = lp (fun _ : Real => Complex) 2, ANEC positivity P >= 0, modular shift K_0 - K_lambda = lambda * P, Bisognano-Wichmann second derivative d^2/dlambda^2 <K_lambda> = 2*pi*<T_kk(lambda)> via Mathlib HasDerivAt, and misaligned-boost countermodel extending QuantumFrontierFoundations; (2) ConnesCocycleAndKMSStrip: ConnesCocycleFlow (unitarity, u_0 = 1, 1-cocycle law u(s+t) = u(s) sigma_s(u(t)), expectation invariance), concrete matrix and Powers R_lambda cocycle u_s = rho_Psi^{is} rho_Omega^{-is} proving exact UV-cutoff independence across all cylinder cutoffs N >= k, and kms_strip_sum_rule_convexity via Mathlib HasDerivAt / ConvexOn; (3) ArakiQNECAndCLPWBridge: trace-free Type III QNEC (S_rel >= 0, S_rel' <= 0 from arakiRelEnt_dpi + WH1 baseDist DPI survival, S_rel'' >= 0), finite UV-stable Araki QNEC vs. linear slice vN entropy divergence (powersCylinder_vonNeumannEntropy_diverges), stress-tensor QNEC equivalence S_rel'' >= 0 <-> S_out'' <= 2*pi*<T_kk>, CLPW Type III -> Type II QFC bridge S_gen_II'' <= 0 invariant under cShift, plus three countermodels (ANEC violation, curved null shear, and Type III no-trace obstruction vs. Araki/WH1 survival); (4) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 (ParamIndep / MetaethicalFirewallWitness), and two open-frontier non-entailments. Explicit limitations and open frontiers (Not proved): 4D interacting constructive QFT existence, general dynamical curved-spacetime QFC, general unbounded Tomita-Takesaki beyond L2Real/Powers core, and finite-cut certification of eternal Type III QNEC.",
+  "scope": "Type III Algebraic QFT & Quantum Null Energy Condition via Connes Cocycle Flow & HSMI (CFP11C): (1) HalfSidedModularInclusion: HalfSidedModularInclusion on VonNeumannAlgebra H with nested algebras A_lambda <= A_0 (lambda >= 0), unitary boost/modular group U(t) and null translation V(lambda) obeying exact Borchers-Wiesbrock affine commutation U(t) V(lambda) U(-t) = V(exp(-2*pi*t)*lambda) and shift covariance V(lambda) A_0 V(-lambda) = A_lambda <= A_0, concrete inhabited operator witness affineHSMIWitness on L2Real = lp (fun _ : Real => Complex) 2, ANEC positivity P >= 0, modular shift K_0 - K_lambda = lambda * P, Bisognano-Wichmann second derivative d^2/dlambda^2 <K_lambda> = 2*pi*<T_kk(lambda)> via Mathlib HasDerivAt, and misaligned-boost countermodel extending QuantumFrontierFoundations; (2) ConnesCocycleAndKMSStrip: ConnesCocycleFlow (unitarity, u_0 = 1, 1-cocycle law u(s+t) = u(s) sigma_s(u(t)), expectation invariance), concrete matrix and Powers R_lambda cocycle u_s = rho_Psi^{is} rho_Omega^{-is} proving exact UV-cutoff independence across all cylinder cutoffs N >= k, and kms_strip_sum_rule_convexity via Mathlib HasDerivAt / ConvexOn; (3) ArakiQNECAndCLPWBridge: trace-free Type III QNEC (S_rel >= 0, S_rel' <= 0 from arakiRelEnt_dpi + WH1 baseDist DPI survival, S_rel'' >= 0), finite UV-stable Araki QNEC vs. linear slice vN entropy divergence (powersCylinder_vonNeumannEntropy_diverges), stress-tensor QNEC equivalence S_rel'' >= 0 <-> S_out'' <= 2*pi*<T_kk>, CLPW Type III -> Type II QFC bridge S_gen_II'' <= 0 invariant under cShift, plus three countermodels (ANEC violation, curved null shear, and Type III no-trace obstruction vs. Araki/WH1 survival); (4) RaychaudhuriCLPWBackreaction: peels C03 by deriving (area/(4G))'' = (area/(4G))*(theta^2/2 - sigmaSq) - 2*pi*area*T_kk from null Raychaudhuri kinematics + Einstein balance via Mathlib HasDerivAt, proves stationary focusing S_gen_II'' <= -S_rel'' - A*sigmaSq/(4G) <= 0 (cShift-invariant, feeding clpw_crossed_product_qnec_to_qfc), sharp out-of-stationarity expansion countermodel (theta^2/2 > sigmaSq), and Wall 2 ParamIndep lock for non-perturbative backreaction; (5) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 (ParamIndep / MetaethicalFirewallWitness), and two open-frontier non-entailments. Explicit limitations and open frontiers (Not proved): 4D interacting constructive QFT existence, general dynamical curved-spacetime QFC, non-perturbative quantum stress-tensor backreaction (Wall 2), general unbounded Tomita-Takesaki beyond L2Real/Powers core, and finite-cut certification of eternal Type III QNEC.",
   "source_paths": {
     "TypeIIIQNEC": "typeiii-qnec/TypeIIIQNEC.lean",
     "TypeIIIQNEC.ArakiQNECAndCLPWBridge": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
     "TypeIIIQNEC.ConnesCocycleAndKMSStrip": "typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
-    "TypeIIIQNEC.HalfSidedModularInclusion": "typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean"
+    "TypeIIIQNEC.HalfSidedModularInclusion": "typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean",
+    "TypeIIIQNEC.RaychaudhuriCLPWBackreaction": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean"
   },
   "source_sha256": {
-    "TypeIIIQNEC": "70b97bc14f754f2a33786e8f37883e8778982bc249dfac5080848e36d695541d",
+    "TypeIIIQNEC": "d27882fbc60caa1877399fb2b66625496539ec45674133e1f1db5ceb017434f4",
     "TypeIIIQNEC.ArakiQNECAndCLPWBridge": "9c0778cd495dbf666f2557d374394025c07319ab4b02871c000eac53409a77e1",
     "TypeIIIQNEC.ConnesCocycleAndKMSStrip": "9414821550b997cc00844cc0356214eee0a015ade89415a2b0763755e1d19d72",
-    "TypeIIIQNEC.HalfSidedModularInclusion": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a"
+    "TypeIIIQNEC.HalfSidedModularInclusion": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a",
+    "TypeIIIQNEC.RaychaudhuriCLPWBackreaction": "b8c1a4355b6b6ae2565656d9a90ea7ad710fb98c1b0b1c1468caf817b8d3bad7"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -2943,7 +3537,9 @@
     "hsmi_misaligned_boost_wall": "passed",
     "lexical_injection": "passed",
     "missing_or_renamed_tamper_receipt": "passed",
+    "nonperturbative_backreaction_wall": "passed",
     "open_frontier_4d_qft_wall": "passed",
+    "out_of_stationarity_expansion_wall": "passed",
     "positive_control": "passed",
     "source_hygiene": "passed",
     "typeIII_no_faithful_trace_wall": "passed",
@@ -2960,9 +3556,9 @@
         "olean_sha256": "2560420bfc18d55fb6f10bcc6cb5379b5a9a0e0d5a97da754571e42ec2526350"
       },
       "Becoming.Kernel.Modal": {
-        "lake_uint64_hash": "00603bbab2d740c8",
-        "lean_sha256": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
-        "olean_sha256": "3327142dde1b8e66578bf3999940c2995dbf960920d0d716d21deb55677fa98b"
+        "lake_uint64_hash": "d59810ababcd28ad",
+        "lean_sha256": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
+        "olean_sha256": "a48c7efdf3b8347b71ddae78778ebfa513fc282205668cf83cbb9f71819f7559"
       },
       "CFP9AnalyticFrontiers.PowersTypeIIIFactors": {
         "lake_uint64_hash": "1d084d8e9bdcd440",
@@ -2998,6 +3594,6 @@
     "mode": "lake_no_build_and_leaf_trace_verified",
     "rehash_enabled": false
   },
-  "utc": "20261207T124652Z",
+  "utc": "20261208T135122Z",
   "zero_axiom_expected": []
 }
