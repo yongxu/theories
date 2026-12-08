@@ -335,9 +335,8 @@ def verify(gate_mode: bool) -> dict[str, object]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify Row UF2 dynamic cut & five full-picture frontiers paper.")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--gate", action="store_true", help="Refactor-resilient gate mode (default).")
-    mode.add_argument("--strict-lines", action="store_true", help="Require exact manifest line numbers.")
+    parser.add_argument("--gate", action="store_true", help="Refactor-resilient gate mode (default unless --strict-lines is set).")
+    parser.add_argument("--strict-lines", action="store_true", help="Require exact manifest line numbers.")
     args = parser.parse_args(argv)
     gate_mode = not args.strict_lines
     payload = verify(gate_mode)
