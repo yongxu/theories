@@ -37,7 +37,7 @@ theorem postFixed_iff {S : Type u} (F : (S → Prop) → S → Prop) (P : S → 
 
 theorem gfp_iff {S : Type u} (F : (S → Prop) → S → Prop) (x : S) :
     DaoliKernelExport.Gfp.{u} S F x ↔ Becoming.Kernel.Modal.Gfp F x :=
-  ⟨fun h => @DaoliKernelExport.Exists.rec.{u + 2} (S → Prop)
+  ⟨fun h => @DaoliKernelExport.Exists.rec.{u + 1} (S → Prop)
       (fun P => DAnd (DaoliKernelExport.PostFixed.{u} S F P) (P x))
       (fun _ => Becoming.Kernel.Modal.Gfp F x)
       (fun P hp => ⟨P, fstP _ _ hp, sndP _ _ hp⟩) h,
@@ -55,7 +55,7 @@ theorem gfp_greatest_wen_witness {S : Type u} (F : (S → Prop) → S → Prop) 
 theorem gfp_greatest_becoming_witness {S : Type u} (F : (S → Prop) → S → Prop) (P : S → Prop)
     (hp : Becoming.Kernel.Modal.PostFixed F P) (x : S) (hx : P x) :
     Becoming.Kernel.Modal.Gfp F x :=
-  Becoming.Kernel.Modal.gfp_greatest F P hp x hx
+  @Becoming.Kernel.Modal.gfp_greatest.{u} S F P hp x hx
 
 theorem gfp_greatest_equiv {S : Type u} (F : (S → Prop) → S → Prop) (P : S → Prop) (x : S) :
     (DaoliKernelExport.PostFixed.{u} S F P → P x → DaoliKernelExport.Gfp.{u} S F x) ↔
@@ -74,7 +74,7 @@ theorem gfp_postfixed_wen_witness {S : Type u} (F : (S → Prop) → S → Prop)
 theorem gfp_postfixed_becoming_witness {S : Type u} (F : (S → Prop) → S → Prop)
     (hm : Becoming.Kernel.Modal.MonotoneOp F) :
     Becoming.Kernel.Modal.PostFixed F (Becoming.Kernel.Modal.Gfp F) :=
-  Becoming.Kernel.Modal.gfp_postfixed F hm
+  @Becoming.Kernel.Modal.gfp_postfixed.{u} S F hm
 
 theorem gfp_postfixed_equiv {S : Type u} (F : (S → Prop) → S → Prop) :
     (DaoliKernelExport.MonotoneOp.{u} S F →
@@ -100,7 +100,7 @@ theorem gfp_fixed_wen_witness {S : Type u} (F : (S → Prop) → S → Prop)
 theorem gfp_fixed_becoming_witness {S : Type u} (F : (S → Prop) → S → Prop)
     (hm : Becoming.Kernel.Modal.MonotoneOp F) (x : S) :
     Becoming.Kernel.Modal.Gfp F x ↔ F (Becoming.Kernel.Modal.Gfp F) x :=
-  Becoming.Kernel.Modal.gfp_fixed F hm x
+  @Becoming.Kernel.Modal.gfp_fixed.{u} S F hm x
 
 theorem gfp_fixed_equiv {S : Type u} (F : (S → Prop) → S → Prop) (x : S) :
     (DaoliKernelExport.MonotoneOp.{u} S F →
@@ -132,7 +132,8 @@ theorem gfp_step_viability_wen_witness {S : Type u} (R : S → S → Prop) (g : 
 theorem gfp_step_viability_becoming_witness {S : Type u} (R : S → S → Prop) (g : S → Prop) (x : S)
     (hv : Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R g) x) :
     g x ∧ ∀ y : S, R x y → Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R g) y :=
-  Becoming.Kernel.Modal.gfp_step_viability R g x hv
+  (@Becoming.Kernel.Modal.gfp_fixed.{u} S (Becoming.Kernel.Modal.guardBoxOp R g)
+    (Becoming.Kernel.Modal.guardBoxOp_mono R g) x).mp hv
 
 theorem gfp_step_viability_equiv {S : Type u} (R : S → S → Prop) (g : S → Prop) (x : S) :
     (DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S R g) x →
@@ -147,13 +148,13 @@ theorem gfp_step_viability_equiv {S : Type u} (R : S → S → Prop) (g : S → 
     have d := hw hv'
     refine ⟨fstP _ _ d, fun y ry => ?_⟩
     have gy := sndP _ _ d y ry
-    exact @DaoliKernelExport.Exists.rec.{u + 2} (S → Prop)
+    exact @DaoliKernelExport.Exists.rec.{u + 1} (S → Prop)
       (fun P => DAnd (DaoliKernelExport.PostFixed.{u} S (DaoliKernelExport.guardBoxOp.{u} S R g) P) (P y))
       (fun _ => Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R g) y)
       (fun P hp => ⟨P, fun z pz => ⟨fstP _ _ (fstP _ _ hp z pz), sndP _ _ (fstP _ _ hp z pz)⟩, sndP _ _ hp⟩) gy
   · intro hb hv
     have hv' : Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R g) x :=
-      @DaoliKernelExport.Exists.rec.{u + 2} (S → Prop)
+      @DaoliKernelExport.Exists.rec.{u + 1} (S → Prop)
         (fun P => DAnd (DaoliKernelExport.PostFixed.{u} S (DaoliKernelExport.guardBoxOp.{u} S R g) P) (P x))
         (fun _ => Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R g) x)
         (fun P hp => ⟨P, fun z pz => ⟨fstP _ _ (fstP _ _ hp z pz), sndP _ _ (fstP _ _ hp z pz)⟩, sndP _ _ hp⟩) hv

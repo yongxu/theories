@@ -19,7 +19,7 @@ theorem deq_iff_eq {A : Type u} (a b : A) : DEq.{u + 1} A a b ↔ a = b :=
    fun h => by subst h; exact DEq.refl⟩
 
 theorem dand_iff_and {P Q : Prop} : DAnd P Q ↔ P ∧ Q :=
-  ⟨fun h => ⟨fstP P Q h, sndP P Q (@DAnd.rec P Q (fun _ => Q) (fun _ hq => hq) h)⟩,
+  ⟨fun h => ⟨fstP P Q h, @DAnd.rec P Q (fun _ => Q) (fun _ hq => hq) h⟩,
    fun ⟨a, b⟩ => DAnd.conj a b⟩
 
 theorem dfalse_iff_false : DFalse ↔ False :=
@@ -53,7 +53,7 @@ theorem closed_iff_respects_wen_witness {S : Type u} (R : S → S → Prop) (P :
 
 theorem closed_iff_respects_becoming_witness {S : Type u} (R : S → S → Prop) (P : S → Prop) :
     Becoming.Kernel.Modal.Closed R P ↔ (∀ x y : S, R x y → P x → P y) :=
-  Becoming.Kernel.Modal.closed_iff_respects R P
+  @Becoming.Kernel.Modal.closed_iff_respects.{u} S R P
 
 theorem closed_iff_respects_equiv {S : Type u} (R : S → S → Prop) (P : S → Prop) :
     DAnd (DaoliKernelExport.Closed.{u} S R P → ∀ x y : S, R x y → P x → P y)
@@ -79,7 +79,10 @@ theorem exactSummary_iff_closed_fibers_becoming_witness {S : Type u} {A : Type v
     (q : S → A) (P : S → Prop) :
     Becoming.Kernel.Modal.Closed (fun x y => q x = q y) P ↔
       (∀ x y : S, q x = q y → (P x ↔ P y)) :=
-  Becoming.Kernel.Modal.exactSummary_iff_closed_fibers q P
+  ⟨fun hc x y hxy => (Becoming.Kernel.Modal.exactSummary_iff_fibers (fun _ : PUnit.{1} => P) q).mp
+      ((Becoming.Kernel.Modal.exactSummary_iff_closed_fibers (fun _ : PUnit.{1} => P) q).mpr (fun _ => hc)) x y hxy PUnit.unit,
+   fun hb => (Becoming.Kernel.Modal.exactSummary_iff_closed_fibers (fun _ : PUnit.{1} => P) q).mp
+      ((Becoming.Kernel.Modal.exactSummary_iff_fibers (fun _ : PUnit.{1} => P) q).mpr (fun _ _ hst _ => hb _ _ hst)) PUnit.unit⟩
 
 theorem exactSummary_iff_closed_fibers_equiv {S : Type u} {A : Type v}
     (q : S → A) (P : S → Prop) :
@@ -123,7 +126,7 @@ theorem paramIndep_witness_split_wen_witness {D : Type u} {V : Type v}
 
 theorem paramIndep_witness_split_becoming_witness {D : Type u} {V : Type v}
     (l g : D → V → Prop) (d : D) (v1 v2 : V)
-    (h1 : l d v1) (h2 : l d v2) (hg1 : g d v1) (hg2 : ¬ g d v2) :
+    (h1 : l d v1) (h2 : l d v2) (_hg1 : g d v1) (hg2 : ¬ g d v2) :
     ¬ (∀ x : D, (∃ v : V, l x v) → ∀ v : V, l x v → g x v) :=
   fun h => hg2 (h d ⟨v1, h1⟩ v2 h2)
 

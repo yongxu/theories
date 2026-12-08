@@ -63,7 +63,7 @@ theorem gap_unsaid_equiv {Code : Type u} (says : Code → Code → Prop)
   constructor
   · intro hw hm hs
     have hm' : Moves.{u} Code says d := fun k =>
-      DAnd.conj (fun a b => (hm k).mp a b) (fun f => (hm k).mpr (fun a => dfalse_iff_false.mp (f a)))
+      DAnd.conj (fun a b => False.elim ((hm k).mp a b)) (fun f => (hm k).mpr (fun a => dfalse_iff_false.mp (f a)))
     exact dfalse_iff_false.mp (hw hm' hs)
   · intro hb hm hs
     have hm' : ∀ k : Code, says k (d k) ↔ ¬ says k (d k) := fun k =>
@@ -109,7 +109,7 @@ theorem unfolds_never_returns_becoming_witness {Code : Type u} (says : Code → 
     (hm : ∀ k : Code, says k (d k) ↔ ¬ says k (d k)) (n : Nat) :
     seq (n + 1) ≠ seq n := by
   intro heq
-  have h1 : says (seq n) (d (seq n)) := by rw [← heq]; exact hu.2 n
+  have h1 : says (seq n) (d (seq n)) := Eq.subst (motive := fun z => says z (d (seq n))) heq (hu.2 n)
   exact (hm (seq n)).mp h1 h1
 
 theorem unfolds_never_returns_equiv {Code : Type u} (says : Code → Code → Prop)
@@ -124,7 +124,7 @@ theorem unfolds_never_returns_equiv {Code : Type u} (says : Code → Code → Pr
   · intro hw hu hm heq
     have hu' : IsUnfolding.{u} Code says d seq := DAnd.conj hu.1 hu.2
     have hm' : Moves.{u} Code says d := fun k =>
-      DAnd.conj (fun a b => (hm k).mp a b) (fun f => (hm k).mpr (fun a => dfalse_iff_false.mp (f a)))
+      DAnd.conj (fun a b => False.elim ((hm k).mp a b)) (fun f => (hm k).mpr (fun a => dfalse_iff_false.mp (f a)))
     exact dfalse_iff_false.mp (hw hu' hm' ((deq_iff_eq _ _).mpr heq))
   · intro hb hu hm heq
     have hu' : (∀ (k : DNat) (x : Code), says (seq k) x → says (seq (DNat.succ k)) x) ∧

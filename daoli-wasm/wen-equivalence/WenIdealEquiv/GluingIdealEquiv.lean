@@ -17,7 +17,7 @@ theorem dfalse_iff_false : DFalse ↔ False :=
   ⟨fun h => DFalse.rec (fun _ => False) h, fun h => False.elim h⟩
 
 theorem dor_iff_or {P Q : Prop} : DOr P Q ↔ P ∨ Q :=
-  ⟨fun h => DOr.rec P Q (fun _ => P ∨ Q) Or.inl Or.inr h,
+  ⟨fun h => @DOr.rec P Q (fun _ => P ∨ Q) Or.inl Or.inr h,
    fun h => match h with | Or.inl p => DOr.inl p | Or.inr q => DOr.inr q⟩
 
 -- ============================================================================

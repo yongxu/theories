@@ -84,7 +84,7 @@ theorem prefix_factored_closed_wen_witness {T : Type u} {A : Type v}
   DaoliKernelExport.prefix_factored_closed.{u, v} T A prefixOf obs k target hf
 
 theorem prefix_factored_closed_becoming_witness {T : Type u} {A : Type v}
-    (prefixOf : DNat → T → T) (obs : T → A) (k : DNat) (target : A) :
+    (_prefixOf : DNat → T → T) (obs : T → A) (_k : DNat) (target : A) :
     ∀ (select : T → Prop), (∀ x : T, select x → obs x = target) →
       ∀ x y : T, (obs x = target → obs y = target) → select x → select x :=
   fun _ _ _ _ _ hx => hx

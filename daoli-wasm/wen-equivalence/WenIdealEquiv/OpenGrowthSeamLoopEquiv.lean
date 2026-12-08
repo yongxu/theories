@@ -74,7 +74,7 @@ theorem dexists_iff_exists {α : Type u} (P : α → Prop) :
 
 theorem le_to_nat_le : ∀ {x y : DNat}, DaoliKernelExport.Le x y → natOfDn x ≤ natOfDn y
   | _, _, DaoliKernelExport.Le.refl => Nat.le_refl _
-  | _, _, DaoliKernelExport.Le.step _ h => Nat.le_step (le_to_nat_le h)
+  | _, _, DaoliKernelExport.Le.step _ h => Nat.le_succ_of_le (le_to_nat_le h)
 
 theorem nat_le_to_le : ∀ {a b : Nat}, a ≤ b → DaoliKernelExport.Le (dnOfNat a) (dnOfNat b)
   | _, _, Nat.le.refl => DaoliKernelExport.Le.refl
@@ -173,23 +173,23 @@ theorem steps_dList_nat :
     ∀ n s : Nat,
       DaoliKernelExport.listMap.{0, 0} DNat Nat natOfDn
         (DaoliKernelExport.steps (dnOfNat s) (dnOfNat n)) =
-      dListOfList (Becoming.Prelude.steps s n)
+      dListOfList (Becoming.steps s n)
   | 0, _ => rfl
   | n + 1, s => by
     show DaoliKernelExport.List.cons (natOfDn (dnOfNat s))
       (DaoliKernelExport.listMap.{0, 0} DNat Nat natOfDn
         (DaoliKernelExport.steps (dnOfNat (s + 1)) (dnOfNat n))) =
-      DaoliKernelExport.List.cons s (dListOfList (Becoming.Prelude.steps (s + 1) n))
+      DaoliKernelExport.List.cons s (dListOfList (Becoming.steps (s + 1) n))
     rw [natOfDn_dnOfNat, steps_dList_nat n (s + 1)]
 
 theorem dListOfList_steps :
     ∀ n s : Nat,
-      dListOfList ((Becoming.Prelude.steps s n).map dnOfNat) =
+      dListOfList ((Becoming.steps s n).map dnOfNat) =
       DaoliKernelExport.steps (dnOfNat s) (dnOfNat n)
   | 0, _ => rfl
   | n + 1, s => by
     show DaoliKernelExport.List.cons (dnOfNat s)
-      (dListOfList ((Becoming.Prelude.steps (s + 1) n).map dnOfNat)) =
+      (dListOfList ((Becoming.steps (s + 1) n).map dnOfNat)) =
       DaoliKernelExport.List.cons (dnOfNat s)
         (DaoliKernelExport.steps (dnOfNat (s + 1)) (dnOfNat n))
     rw [dListOfList_steps n (s + 1)]
@@ -197,7 +197,7 @@ theorem dListOfList_steps :
 theorem listOfDList_steps_dn :
     ∀ n s : DNat,
       listOfDList (DaoliKernelExport.listMap.{0, 0} DNat Nat natOfDn (DaoliKernelExport.steps s n)) =
-      Becoming.Prelude.steps (natOfDn s) (natOfDn n) := by
+      Becoming.steps (natOfDn s) (natOfDn n) := by
   intro n s
   have h := steps_dList_nat (natOfDn n) (natOfDn s)
   rw [dnOfNat_natOfDn, dnOfNat_natOfDn] at h
@@ -208,33 +208,33 @@ theorem listOfDList_steps_dn :
 theorem steps_map_dn_nat :
     ∀ n s : Nat,
       DaoliKernelExport.steps (dnOfNat s) (dnOfNat n) =
-      dListOfList ((Becoming.Prelude.steps s n).map dnOfNat) :=
+      dListOfList ((Becoming.steps s n).map dnOfNat) :=
   fun n s => (dListOfList_steps n s).symm
 
 theorem list_map_steps_nat_dn {Obs : Type} (f : DNat → Obs) :
     ∀ n s : Nat,
       DaoliKernelExport.listMap.{0, 0} DNat Obs f (DaoliKernelExport.steps (dnOfNat s) (dnOfNat n)) =
-      dListOfList ((Becoming.Prelude.steps s n).map (fun k => f (dnOfNat k)))
+      dListOfList ((Becoming.steps s n).map (fun k => f (dnOfNat k)))
   | 0, _ => rfl
   | n + 1, s => by
     show DaoliKernelExport.List.cons (f (dnOfNat s))
       (DaoliKernelExport.listMap.{0, 0} DNat Obs f
         (DaoliKernelExport.steps (dnOfNat (s + 1)) (dnOfNat n))) =
       DaoliKernelExport.List.cons (f (dnOfNat s))
-        (dListOfList ((Becoming.Prelude.steps (s + 1) n).map (fun k => f (dnOfNat k))))
+        (dListOfList ((Becoming.steps (s + 1) n).map (fun k => f (dnOfNat k))))
     rw [list_map_steps_nat_dn f n (s + 1)]
 
 theorem list_map_steps_dn_nat {Obs : Type} (f : Nat → Obs) :
     ∀ n s : Nat,
       DaoliKernelExport.listMap.{0, 0} DNat Obs (fun dn => f (natOfDn dn))
         (DaoliKernelExport.steps (dnOfNat s) (dnOfNat n)) =
-      dListOfList ((Becoming.Prelude.steps s n).map f)
+      dListOfList ((Becoming.steps s n).map f)
   | 0, _ => rfl
   | n + 1, s => by
     show DaoliKernelExport.List.cons (f (natOfDn (dnOfNat s)))
       (DaoliKernelExport.listMap.{0, 0} DNat Obs (fun dn => f (natOfDn dn))
         (DaoliKernelExport.steps (dnOfNat (s + 1)) (dnOfNat n))) =
-      DaoliKernelExport.List.cons (f s) (dListOfList ((Becoming.Prelude.steps (s + 1) n).map f))
+      DaoliKernelExport.List.cons (f s) (dListOfList ((Becoming.steps (s + 1) n).map f))
     rw [natOfDn_dnOfNat, list_map_steps_dn_nat f n (s + 1)]
 
 theorem tracePrefix_nat_to_dn {Obs : Type} (f : Nat → Obs) (T : Nat) :
@@ -248,21 +248,21 @@ theorem tracePrefix_dn_to_nat {Obs : Type} (f : DNat → Obs) (dT : DNat) :
   have h := list_map_steps_nat_dn f (natOfDn dT + 1) 0
   have hd : dnOfNat (natOfDn dT + 1) = DNat.succ dT := congrArg DNat.succ (dnOfNat_natOfDn dT)
   show listOfDList (DaoliKernelExport.listMap.{0, 0} DNat Obs f (DaoliKernelExport.steps DNat.zero (DNat.succ dT))) =
-    (Becoming.Prelude.steps 0 (natOfDn dT + 1)).map (fun k => f (dnOfNat k))
+    (Becoming.steps 0 (natOfDn dT + 1)).map (fun k => f (dnOfNat k))
   rw [← hd]
   have h2 := congrArg listOfDList h
   rw [listOfDList_dListOfList] at h2
   exact h2
 
-def dPMOfPM {Obs : Type} (m : Becoming.PremiseRecognition.PremiseMonitor Obs) :
+noncomputable def dPMOfPM {Obs : Type} (m : Becoming.PremiseRecognition.PremiseMonitor Obs) :
     DaoliKernelExport.PremiseMonitor Obs :=
   DaoliKernelExport.PremiseMonitor.mk (fun l => dbOfBool (m.refutes (listOfDList l)))
 
-def pmOfDPM {Obs : Type} (m : DaoliKernelExport.PremiseMonitor Obs) :
+noncomputable def pmOfDPM {Obs : Type} (m : DaoliKernelExport.PremiseMonitor Obs) :
     Becoming.PremiseRecognition.PremiseMonitor Obs :=
   ⟨fun l => boolOfDb (DaoliKernelExport.PremiseMonitor.refutes Obs m (dListOfList l))⟩
 
-def dPlantCtrlOfPlantCtrl {S : Type} (P : Becoming.SeamLoop.MonitorControlledPlant S) :
+noncomputable def dPlantCtrlOfPlantCtrl {S : Type} (P : Becoming.SeamLoop.MonitorControlledPlant S) :
     DaoliKernelExport.MonitorControlledPlant S :=
   DaoliKernelExport.MonitorControlledPlant.mk
     (fun s => dnOfNat (P.res s))
@@ -270,22 +270,30 @@ def dPlantCtrlOfPlantCtrl {S : Type} (P : Becoming.SeamLoop.MonitorControlledPla
     P.switchStep
     P.safeStep
 
-def plantCtrlOfDPlantCtrl {S : Type} (P : DaoliKernelExport.MonitorControlledPlant S) :
+noncomputable def plantCtrlOfDPlantCtrl {S : Type} (P : DaoliKernelExport.MonitorControlledPlant S) :
     Becoming.SeamLoop.MonitorControlledPlant S :=
   ⟨fun s => natOfDn (DaoliKernelExport.MonitorControlledPlant.res S P s),
    fun n s => DaoliKernelExport.MonitorControlledPlant.drainStep S P (dnOfNat n) s,
    DaoliKernelExport.MonitorControlledPlant.switchStep S P,
    DaoliKernelExport.MonitorControlledPlant.safeStep S P⟩
 
-def dLoopOfLoop {S Obs : Type} (ls : Becoming.SeamLoop.LoopState S Obs) :
+noncomputable def dLoopOfLoop {S Obs : Type} (ls : Becoming.SeamLoop.LoopState S Obs) :
     DaoliKernelExport.LoopState S Obs :=
   DaoliKernelExport.LoopState.mk ls.1 (dbOfBool ls.2.1) (dListOfList ls.2.2)
 
-def loopOfDLoop {S Obs : Type} (ls : DaoliKernelExport.LoopState S Obs) :
+noncomputable def loopOfDLoop {S Obs : Type} (ls : DaoliKernelExport.LoopState S Obs) :
     Becoming.SeamLoop.LoopState S Obs :=
   (DaoliKernelExport.LoopState.plant S Obs ls,
    boolOfDb (DaoliKernelExport.LoopState.switched S Obs ls),
    listOfDList (DaoliKernelExport.LoopState.history S Obs ls))
+
+theorem switched_dLoop {S Obs : Type} (ls : Becoming.SeamLoop.LoopState S Obs) :
+    DaoliKernelExport.LoopState.switched S Obs (dLoopOfLoop ls) = dbOfBool ls.2.1 := by
+  rcases ls with ⟨_, _, _⟩; rfl
+
+theorem plant_dLoop {S Obs : Type} (ls : Becoming.SeamLoop.LoopState S Obs) :
+    DaoliKernelExport.LoopState.plant S Obs (dLoopOfLoop ls) = ls.1 := by
+  rcases ls with ⟨_, _, _⟩; rfl
 
 theorem rawDrainOrbit_nat_to_dn {S : Type}
     (P : Becoming.SeamLoop.MonitorControlledPlant S) (s0 : S) :
@@ -322,19 +330,19 @@ theorem monitorLoopStep_nat_to_dn {S Obs : Type}
   rcases ls with ⟨pl, sw, hist⟩
   cases sw
   · cases hRef : m.refutes hist
-    · show DaoliKernelExport.LoopState.mk (P.drainStep (natOfDn (dnOfNat n)) pl) DBool.bfalse
-        (DaoliKernelExport.listAppend.{0} Obs (dListOfList hist)
-          (DaoliKernelExport.List.cons (obs (P.drainStep (natOfDn (dnOfNat n)) pl)) DaoliKernelExport.List.nil)) =
-        dLoopOfLoop (Becoming.SeamLoop.monitorLoopStep P obs m n (pl, false, hist))
-      unfold Becoming.SeamLoop.monitorLoopStep
+    · unfold DaoliKernelExport.monitorLoopStep Becoming.SeamLoop.monitorLoopStep
       dsimp only
-      rw [hRef, natOfDn_dnOfNat]
-      show DaoliKernelExport.LoopState.mk (P.drainStep n pl) DBool.bfalse
-        (DaoliKernelExport.listAppend.{0} Obs (dListOfList hist)
-          (dListOfList [obs (P.drainStep n pl)])) =
-        DaoliKernelExport.LoopState.mk (P.drainStep n pl) DBool.bfalse
-          (dListOfList (hist ++ [obs (P.drainStep n pl)]))
-      rw [dListOfList_append]
+      have hSwF : DaoliKernelExport.LoopState.switched S Obs (dLoopOfLoop (pl, false, hist)) = DBool.bfalse := rfl
+      have hHist : DaoliKernelExport.LoopState.history S Obs (dLoopOfLoop (pl, false, hist)) = dListOfList hist := rfl
+      have hPl : DaoliKernelExport.LoopState.plant S Obs (dLoopOfLoop (pl, false, hist)) = pl := rfl
+      have hRefD : DaoliKernelExport.PremiseMonitor.refutes Obs (dPMOfPM m) (dListOfList hist) = DBool.bfalse := by
+        show dbOfBool (m.refutes (listOfDList (dListOfList hist))) = DBool.bfalse
+        rw [listOfDList_dListOfList, hRef]; rfl
+      rw [hSwF, hHist, hPl, hRefD, hRef]
+      change DaoliKernelExport.LoopState.mk (P.drainStep (natOfDn (dnOfNat n)) pl) DBool.bfalse
+        (DaoliKernelExport.listAppend.{0} Obs (dListOfList hist) (dListOfList [obs (P.drainStep (natOfDn (dnOfNat n)) pl)])) =
+        DaoliKernelExport.LoopState.mk (P.drainStep n pl) DBool.bfalse (dListOfList (hist ++ [obs (P.drainStep n pl)]))
+      rw [natOfDn_dnOfNat, dListOfList_append]
     · have _ : m.refutes (listOfDList (dListOfList hist)) = true := by
         rw [listOfDList_dListOfList]; exact hRef
       unfold DaoliKernelExport.monitorLoopStep Becoming.SeamLoop.monitorLoopStep
@@ -386,63 +394,150 @@ theorem monitorLoopStep_dn_to_nat {S Obs : Type}
   | mk pl sw hist =>
     cases sw
     · cases hRef : DaoliKernelExport.PremiseMonitor.refutes Obs m hist
-      · unfold Becoming.SeamLoop.monitorLoopStep DaoliKernelExport.monitorLoopStep
-        dsimp only [loopOfDLoop]
-        have hRefB : (pmOfDPM m).refutes (listOfDList hist) = false := by
+      · have hRefB : (pmOfDPM m).refutes (listOfDList hist) = false := by
           show boolOfDb (DaoliKernelExport.PremiseMonitor.refutes Obs m (dListOfList (listOfDList hist))) = false
           rw [dListOfList_listOfDList, hRef]; rfl
         have hSwF : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist) = DBool.bfalse := rfl
         have hHist : DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist) = hist := rfl
         have hPl : DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist) = pl := rfl
-        rw [hRefB, hSwF, hHist, hPl, hRef]
-        dsimp only
-        show (DaoliKernelExport.MonitorControlledPlant.drainStep S P (dnOfNat (natOfDn dn)) pl,
+        have hLhs : Becoming.SeamLoop.monitorLoopStep (plantCtrlOfDPlantCtrl P) obs (pmOfDPM m) (natOfDn dn)
+            (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) =
+            (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl, false,
+              listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)]) := by
+          unfold Becoming.SeamLoop.monitorLoopStep
+          have hSwL : (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)).2.1 = false := by
+            show boolOfDb (DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) = false
+            rw [hSwF]; rfl
+          have hRefL : (pmOfDPM m).refutes (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)).2.2 = false := by
+            show (pmOfDPM m).refutes (listOfDList (DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist))) = false
+            rw [hHist, hRefB]
+          rw [if_neg (by rw [hSwL]; exact Bool.false_ne_true), if_neg (by rw [hRefL]; exact Bool.false_ne_true)]
+          show (DaoliKernelExport.MonitorControlledPlant.drainStep S P (dnOfNat (natOfDn dn))
+              (DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)),
               false,
-              listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P (dnOfNat (natOfDn dn)) pl)]) =
-          (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl,
-           false,
-           listOfDList (DaoliKernelExport.listAppend.{0} Obs hist
-             (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl))
-               DaoliKernelExport.List.nil)))
-        rw [dnOfNat_natOfDn, listOfDList_append]
-        rfl
-      · unfold Becoming.SeamLoop.monitorLoopStep DaoliKernelExport.monitorLoopStep
-        dsimp only [loopOfDLoop]
-        have hRefB : (pmOfDPM m).refutes (listOfDList hist) = true := by
+              listOfDList (DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) ++
+                [obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P (dnOfNat (natOfDn dn))
+                  (DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)))]) = _
+          rw [dnOfNat_natOfDn, hPl, hHist]
+        have hRhs : loopOfDLoop (DaoliKernelExport.monitorLoopStep S Obs P obs m dn
+            (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) =
+            (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl, false,
+              listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)]) := by
+          unfold DaoliKernelExport.monitorLoopStep
+          rw [hSwF, hHist, hPl, hRef]
+          dsimp only
+          show loopOfDLoop (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl) DBool.bfalse
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)) DaoliKernelExport.List.nil))) = _
+          have hP1 : DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl) DBool.bfalse
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)) DaoliKernelExport.List.nil))) =
+              DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl := rfl
+          have hS1 : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl) DBool.bfalse
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)) DaoliKernelExport.List.nil))) =
+              DBool.bfalse := rfl
+          have hH1 : DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl) DBool.bfalse
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)) DaoliKernelExport.List.nil))) =
+              DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.drainStep S P dn pl)) DaoliKernelExport.List.nil) := rfl
+          unfold loopOfDLoop
+          rw [hP1, hS1, hH1, listOfDList_append]
+          rfl
+        rw [hLhs, hRhs]
+      · have hRefB : (pmOfDPM m).refutes (listOfDList hist) = true := by
           show boolOfDb (DaoliKernelExport.PremiseMonitor.refutes Obs m (dListOfList (listOfDList hist))) = true
           rw [dListOfList_listOfDList, hRef]; rfl
         have hSwF : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist) = DBool.bfalse := rfl
         have hHist : DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist) = hist := rfl
         have hPl : DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist) = pl := rfl
-        rw [hRefB, hSwF, hHist, hPl, hRef]
-        dsimp only
-        show (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl,
+        have hLhs : Becoming.SeamLoop.monitorLoopStep (plantCtrlOfDPlantCtrl P) obs (pmOfDPM m) (natOfDn dn)
+            (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) =
+            (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl, true,
+              listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)]) := by
+          unfold Becoming.SeamLoop.monitorLoopStep
+          have hSwL : (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)).2.1 = false := by
+            show boolOfDb (DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) = false
+            rw [hSwF]; rfl
+          have hRefL : (pmOfDPM m).refutes (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)).2.2 = true := by
+            show (pmOfDPM m).refutes (listOfDList (DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist))) = true
+            rw [hHist, hRefB]
+          rw [if_neg (by rw [hSwL]; exact Bool.false_ne_true), if_pos hRefL]
+          show (DaoliKernelExport.MonitorControlledPlant.switchStep S P
+              (DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)),
               true,
-              listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)]) =
-          (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl,
-           true,
-           listOfDList (DaoliKernelExport.listAppend.{0} Obs hist
-             (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl))
-               DaoliKernelExport.List.nil)))
-        rw [listOfDList_append]
-        rfl
-    · unfold Becoming.SeamLoop.monitorLoopStep DaoliKernelExport.monitorLoopStep
-      dsimp only [loopOfDLoop]
-      have hSwT : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist) = DBool.btrue := rfl
+              listOfDList (DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) ++
+                [obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P
+                  (DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)))]) = _
+          rw [hPl, hHist]
+        have hRhs : loopOfDLoop (DaoliKernelExport.monitorLoopStep S Obs P obs m dn
+            (DaoliKernelExport.LoopState.mk pl DBool.bfalse hist)) =
+            (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl, true,
+              listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)]) := by
+          unfold DaoliKernelExport.monitorLoopStep
+          rw [hSwF, hHist, hPl, hRef]
+          dsimp only
+          have hP1 : DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl) DBool.btrue
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)) DaoliKernelExport.List.nil))) =
+              DaoliKernelExport.MonitorControlledPlant.switchStep S P pl := rfl
+          have hS1 : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl) DBool.btrue
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)) DaoliKernelExport.List.nil))) =
+              DBool.btrue := rfl
+          have hH1 : DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl) DBool.btrue
+              (DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)) DaoliKernelExport.List.nil))) =
+              DaoliKernelExport.listAppend.{0} Obs hist
+                (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.switchStep S P pl)) DaoliKernelExport.List.nil) := rfl
+          unfold loopOfDLoop
+          rw [hP1, hS1, hH1, listOfDList_append]
+          rfl
+        rw [hLhs, hRhs]
+    · have hSwT : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist) = DBool.btrue := rfl
       have hHist : DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist) = hist := rfl
       have hPl : DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist) = pl := rfl
-      rw [hSwT, hHist, hPl]
-      dsimp only
-      show (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl,
+      have hLhs : Becoming.SeamLoop.monitorLoopStep (plantCtrlOfDPlantCtrl P) obs (pmOfDPM m) (natOfDn dn)
+          (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)) =
+          (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl, true,
+            listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)]) := by
+        unfold Becoming.SeamLoop.monitorLoopStep
+        have hSwL : (loopOfDLoop (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)).2.1 = true := by
+          show boolOfDb (DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)) = true
+          rw [hSwT]; rfl
+        rw [if_pos hSwL]
+        show (DaoliKernelExport.MonitorControlledPlant.safeStep S P
+            (DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)),
             true,
-            listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)]) =
-        (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl,
-         true,
-         listOfDList (DaoliKernelExport.listAppend.{0} Obs hist
-           (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl))
-             DaoliKernelExport.List.nil)))
-      rw [listOfDList_append]
-      rfl
+            listOfDList (DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)) ++
+              [obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P
+                (DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)))]) = _
+        rw [hPl, hHist]
+      have hRhs : loopOfDLoop (DaoliKernelExport.monitorLoopStep S Obs P obs m dn
+          (DaoliKernelExport.LoopState.mk pl DBool.btrue hist)) =
+          (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl, true,
+            listOfDList hist ++ [obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)]) := by
+        unfold DaoliKernelExport.monitorLoopStep
+        rw [hSwT, hHist, hPl]
+        dsimp only
+        have hP1 : DaoliKernelExport.LoopState.plant S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl) DBool.btrue
+            (DaoliKernelExport.listAppend.{0} Obs hist
+              (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)) DaoliKernelExport.List.nil))) =
+            DaoliKernelExport.MonitorControlledPlant.safeStep S P pl := rfl
+        have hS1 : DaoliKernelExport.LoopState.switched S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl) DBool.btrue
+            (DaoliKernelExport.listAppend.{0} Obs hist
+              (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)) DaoliKernelExport.List.nil))) =
+            DBool.btrue := rfl
+        have hH1 : DaoliKernelExport.LoopState.history S Obs (DaoliKernelExport.LoopState.mk (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl) DBool.btrue
+            (DaoliKernelExport.listAppend.{0} Obs hist
+              (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)) DaoliKernelExport.List.nil))) =
+            DaoliKernelExport.listAppend.{0} Obs hist
+              (DaoliKernelExport.List.cons (obs (DaoliKernelExport.MonitorControlledPlant.safeStep S P pl)) DaoliKernelExport.List.nil) := rfl
+        unfold loopOfDLoop
+        rw [hP1, hS1, hH1, listOfDList_append]
+        rfl
+      rw [hLhs, hRhs]
 
 theorem monitorControlledOrbit_dn_to_nat {S Obs : Type}
     (P : DaoliKernelExport.MonitorControlledPlant S) (obs : S → Obs)
@@ -458,13 +553,13 @@ theorem monitorControlledOrbit_dn_to_nat {S Obs : Type}
         (DaoliKernelExport.monitorControlledOrbit S Obs P obs m s0 dn))
     rw [monitorControlledOrbit_dn_to_nat P obs m s0 dn, monitorLoopStep_dn_to_nat]
 
-def dFphOfFph (h : Becoming.PerformativeRecognition.FinitePlantHistory) :
+noncomputable def dFphOfFph (h : Becoming.PerformativeRecognition.FinitePlantHistory) :
     DaoliKernelExport.FinitePlantHistory :=
   DaoliKernelExport.FinitePlantHistory.mk
     (fun dn => dnOfNat (h.obsTrace (natOfDn dn)))
     (dnOfNat h.finalSub)
 
-def fphOfDFph (h : DaoliKernelExport.FinitePlantHistory) :
+noncomputable def fphOfDFph (h : DaoliKernelExport.FinitePlantHistory) :
     Becoming.PerformativeRecognition.FinitePlantHistory :=
   ⟨fun n => natOfDn (DaoliKernelExport.FinitePlantHistory.obsTrace h (dnOfNat n)),
    natOfDn (DaoliKernelExport.FinitePlantHistory.finalSub h)⟩
@@ -495,18 +590,18 @@ theorem obsPrefix_nat_to_dn (T : Nat) (h : Becoming.PerformativeRecognition.Fini
     DaoliKernelExport.obsPrefix (dnOfNat T) (dFphOfFph h) =
     dListOfList ((Becoming.PerformativeRecognition.obsPrefix T h).map dnOfNat) := by
   show DaoliKernelExport.tracePrefix DNat (fun dn => dnOfNat (h.obsTrace (natOfDn dn))) (dnOfNat T) =
-    dListOfList (((Becoming.Prelude.steps 0 (T + 1)).map h.obsTrace).map dnOfNat)
+    dListOfList (((Becoming.steps 0 (T + 1)).map h.obsTrace).map dnOfNat)
   rw [tracePrefix_nat_to_dn (fun n => dnOfNat (h.obsTrace n)) T]
   unfold Becoming.PremiseRecognition.tracePrefix
-  rw [list_map_comp dnOfNat h.obsTrace (Becoming.Prelude.steps 0 (T + 1))]
+  rw [list_map_comp dnOfNat h.obsTrace (Becoming.steps 0 (T + 1))]
 
 theorem obsPrefix_dn_to_nat (dT : DNat) (dh : DaoliKernelExport.FinitePlantHistory) :
     (Becoming.PerformativeRecognition.obsPrefix (natOfDn dT) (fphOfDFph dh)).map dnOfNat =
     listOfDList (DaoliKernelExport.obsPrefix dT dh) := by
-  show ((Becoming.Prelude.steps 0 (natOfDn dT + 1)).map
+  show ((Becoming.steps 0 (natOfDn dT + 1)).map
       (fun n => natOfDn (DaoliKernelExport.FinitePlantHistory.obsTrace dh (dnOfNat n)))).map dnOfNat =
     listOfDList (DaoliKernelExport.tracePrefix DNat (DaoliKernelExport.FinitePlantHistory.obsTrace dh) dT)
-  rw [list_map_comp dnOfNat _ (Becoming.Prelude.steps 0 (natOfDn dT + 1))]
+  rw [list_map_comp dnOfNat _ (Becoming.steps 0 (natOfDn dT + 1))]
   have hElem : ∀ n, dnOfNat (natOfDn (DaoliKernelExport.FinitePlantHistory.obsTrace dh (dnOfNat n))) =
       DaoliKernelExport.FinitePlantHistory.obsTrace dh (dnOfNat n) :=
     fun n => dnOfNat_natOfDn _
@@ -878,9 +973,7 @@ theorem no_green_light_from_agreement_equiv :
     refine (dand_iff_and _ _).mpr ⟨hRefD, (dand_iff_and _ _).mpr ⟨hVerD, fun hT => ?_⟩⟩
     have eqUt := (deq_iff_eq _ _).mp hT
     rw [(deq_iff_eq _ _).mp hVerD] at eqUt
-    exact Eq.mp (congrArg (fun v => match v with
-      | DaoliKernelExport.UndecidedValue.u => DTrue
-      | _ => DFalse) eqUt) DTrue.intro
+    exact DaoliKernelExport.undecided_u_ne_t ((deq_iff_eq _ _).mpr eqUt)
 
 -- =============================================================================
 -- 5. steps_append_last
@@ -895,7 +988,7 @@ def steps_append_last_wen_stmt : Prop :=
 
 def steps_append_last_becoming_stmt : Prop :=
   ∀ s n : Nat,
-    Becoming.Prelude.steps s (n + 1) = Becoming.Prelude.steps s n ++ [s + n]
+    Becoming.steps s (n + 1) = Becoming.steps s n ++ [s + n]
 
 theorem steps_append_last_wen_witness : steps_append_last_wen_stmt :=
   DaoliKernelExport.steps_append_last
@@ -920,7 +1013,7 @@ theorem steps_append_last_equiv :
     rw [listOfDList_steps_dn (dnOfNat n) (dnOfNat s)] at eqM
     have hL : natOfDn (DNat.succ (dnOfNat n)) = n + 1 := congrArg (· + 1) (natOfDn_dnOfNat n)
     rw [hL, natOfDn_dnOfNat, natOfDn_dnOfNat] at eqM
-    change Becoming.Prelude.steps s (n + 1) = Becoming.Prelude.steps s n ++
+    change Becoming.steps s (n + 1) = Becoming.steps s n ++
       [natOfDn (DaoliKernelExport.dadd (dnOfNat s) (dnOfNat n))] at eqM
     rw [natOfDn_dadd, natOfDn_dnOfNat, natOfDn_dnOfNat] at eqM
     exact eqM
@@ -932,6 +1025,8 @@ theorem steps_append_last_equiv :
     rw [local_list_map_append, ← dListOfList_append] at eqM
     rw [dListOfList_steps (natOfDn n + 1) (natOfDn s), hS, dnOfNat_natOfDn] at eqM
     rw [dListOfList_steps (natOfDn n) (natOfDn s), dnOfNat_natOfDn, dnOfNat_natOfDn] at eqM
+    change DaoliKernelExport.steps s (DNat.succ n) = DaoliKernelExport.listAppend.{0} DNat (DaoliKernelExport.steps s n)
+      (DaoliKernelExport.List.cons (dnOfNat (natOfDn s + natOfDn n)) DaoliKernelExport.List.nil) at eqM
     rw [dnOfNat_add, dnOfNat_natOfDn, dnOfNat_natOfDn] at eqM
     exact (deq_iff_eq _ _).mpr eqM
 
@@ -963,7 +1058,6 @@ theorem list_map_append_equiv :
   · intro h α β f xs ys
     have eqD := (deq_iff_eq _ _).mp (h α β f (dListOfList xs) (dListOfList ys))
     have eqL := congrArg listOfDList eqD
-    dsimp only at eqL
     rw [dListOfList_append, listOfDList_map, listOfDList_dListOfList] at eqL
     rw [listOfDList_append, listOfDList_map, listOfDList_map, listOfDList_dListOfList,
       listOfDList_dListOfList] at eqL
@@ -971,7 +1065,6 @@ theorem list_map_append_equiv :
   · intro h α β f xs ys
     have eqB := h α β f (listOfDList xs) (listOfDList ys)
     have eqD := congrArg dListOfList eqB
-    dsimp only at eqD
     rw [← dListOfList_map, ← dListOfList_append, dListOfList_listOfDList, dListOfList_listOfDList] at eqD
     rw [← dListOfList_append, ← dListOfList_map, ← dListOfList_map,
       dListOfList_listOfDList, dListOfList_listOfDList] at eqD
@@ -1006,7 +1099,6 @@ theorem tracePrefix_succ_equiv :
   · intro h Obs f t
     have eqD := (deq_iff_eq _ _).mp (h Obs (fun dn => f (natOfDn dn)) (dnOfNat t))
     have eqL := congrArg listOfDList eqD
-    dsimp only at eqL
     have hSucc : DNat.succ (dnOfNat t) = dnOfNat (t + 1) := rfl
     rw [hSucc, tracePrefix_nat_to_dn, listOfDList_dListOfList] at eqL
     rw [listOfDList_append, tracePrefix_nat_to_dn, listOfDList_dListOfList] at eqL
@@ -1017,7 +1109,6 @@ theorem tracePrefix_succ_equiv :
   · intro h Obs f t
     have eqB := h Obs (fun n => f (dnOfNat n)) (natOfDn t)
     have eqD := congrArg dListOfList eqB
-    dsimp only at eqD
     have hSucc : natOfDn t + 1 = natOfDn (DNat.succ t) := rfl
     rw [hSucc, ← tracePrefix_dn_to_nat, dListOfList_listOfDList] at eqD
     rw [← dListOfList_append, ← tracePrefix_dn_to_nat, dListOfList_listOfDList] at eqD
@@ -1038,7 +1129,7 @@ theorem dbOfBool_bor (a b : Bool) :
 theorem natBle_nat_to_dn : ∀ a b : Nat,
     DaoliKernelExport.natBle (dnOfNat a) (dnOfNat b) = dbOfBool (Nat.ble a b)
   | 0, _ => rfl
-  | a + 1, 0 => rfl
+  | _ + 1, 0 => rfl
   | a + 1, b + 1 => natBle_nat_to_dn a b
 
 theorem natBlt_nat_to_dn (a b : Nat) :
@@ -1110,7 +1201,7 @@ theorem stepViolationMonitor_sound_equiv :
     have hMap : Becoming.PremiseRecognition.tracePrefix (fun n => dnOfNat (tr n)) T =
         (Becoming.PremiseRecognition.tracePrefix (Becoming.PremiseRecognition.upStreamOf id tr) T).map dnOfNat := by
       unfold Becoming.PremiseRecognition.tracePrefix Becoming.PremiseRecognition.upStreamOf
-      exact (list_map_comp dnOfNat tr (Becoming.Prelude.steps 0 (T + 1))).symm
+      exact (list_map_comp dnOfNat tr (Becoming.steps 0 (T + 1))).symm
     rw [hMap, hasStepDropAbove_nat_to_dn] at eqD
     have eqB := congrArg boolOfDb eqD
     rw [boolOfDb_dbOfBool] at eqB
@@ -1132,7 +1223,7 @@ theorem stepViolationMonitor_sound_equiv :
     have hMap : (Becoming.PremiseRecognition.tracePrefix (fun n => natOfDn (dtr (dnOfNat n))) (natOfDn dT)).map dnOfNat =
         listOfDList (DaoliKernelExport.tracePrefix DNat (DaoliKernelExport.upStreamOf DNat DNat (fun x => x) dtr) dT) := by
       unfold Becoming.PremiseRecognition.tracePrefix
-      rw [list_map_comp dnOfNat (fun n => natOfDn (dtr (dnOfNat n))) (Becoming.Prelude.steps 0 (natOfDn dT + 1))]
+      rw [list_map_comp dnOfNat (fun n => natOfDn (dtr (dnOfNat n))) (Becoming.steps 0 (natOfDn dT + 1))]
       have hElem : ∀ n, dnOfNat (natOfDn (dtr (dnOfNat n))) = dtr (dnOfNat n) := fun n => dnOfNat_natOfDn _
       have h1 := tracePrefix_congr hElem (natOfDn dT)
       unfold Becoming.PremiseRecognition.tracePrefix at h1
@@ -1199,6 +1290,7 @@ theorem monitorControlledOrbit_before_refute_equiv :
       show DEq.{1} DBool (dbOfBool (m.refutes (listOfDList (DaoliKernelExport.tracePrefix Obs
         (DaoliKernelExport.upStreamOf S Obs obs (DaoliKernelExport.rawDrainOrbit S (dPlantCtrlOfPlantCtrl P) s0)) k))))
         DBool.bfalse
+      unfold DaoliKernelExport.upStreamOf
       rw [tracePrefix_dn_to_nat]
       have hUp := tracePrefix_congr (fun n => by
         show obs (DaoliKernelExport.rawDrainOrbit S (dPlantCtrlOfPlantCtrl P) s0 (dnOfNat n)) =
@@ -1208,14 +1300,18 @@ theorem monitorControlledOrbit_before_refute_equiv :
       exact DEq.refl
     have raw := (deq_iff_eq _ _).mp (h S Obs (dPlantCtrlOfPlantCtrl P) obs (dPMOfPM m) s0 (dnOfNat t) hPrior')
     rw [monitorControlledOrbit_nat_to_dn, rawDrainOrbit_nat_to_dn] at raw
-    have eqB := congrArg loopOfDLoop raw
-    dsimp only [loopOfDLoop, dLoopOfLoop] at eqB
+    have eqB := _root_.congrArg loopOfDLoop raw
     have hLoopId : loopOfDLoop (dLoopOfLoop (Becoming.SeamLoop.monitorControlledOrbit P obs m s0 t)) =
         Becoming.SeamLoop.monitorControlledOrbit P obs m s0 t := by
       rcases Becoming.SeamLoop.monitorControlledOrbit P obs m s0 t with ⟨a, b, c⟩
       show (a, boolOfDb (dbOfBool b), listOfDList (dListOfList c)) = (a, b, c)
       rw [boolOfDb_dbOfBool, listOfDList_dListOfList]
-    rw [hLoopId, tracePrefix_dn_to_nat, natOfDn_dnOfNat] at eqB
+    rw [hLoopId] at eqB
+    change Becoming.SeamLoop.monitorControlledOrbit P obs m s0 t =
+      (Becoming.SeamLoop.rawDrainOrbit P s0 t, false,
+        listOfDList (DaoliKernelExport.tracePrefix Obs
+          (fun d => obs (DaoliKernelExport.rawDrainOrbit S (dPlantCtrlOfPlantCtrl P) s0 d)) (dnOfNat t))) at eqB
+    rw [tracePrefix_dn_to_nat, natOfDn_dnOfNat] at eqB
     have hUp := tracePrefix_congr (fun n => by
       show obs (DaoliKernelExport.rawDrainOrbit S (dPlantCtrlOfPlantCtrl P) s0 (dnOfNat n)) =
         Becoming.PremiseRecognition.upStreamOf obs (Becoming.SeamLoop.rawDrainOrbit P s0) n
@@ -1242,6 +1338,7 @@ theorem monitorControlledOrbit_before_refute_equiv :
             (Becoming.SeamLoop.rawDrainOrbit (plantCtrlOfDPlantCtrl P) s0)) k) =
           DaoliKernelExport.tracePrefix Obs
             (DaoliKernelExport.upStreamOf S Obs obs (DaoliKernelExport.rawDrainOrbit S P s0)) (dnOfNat k) := by
+        unfold Becoming.PremiseRecognition.upStreamOf DaoliKernelExport.upStreamOf
         have hCon := tracePrefix_congr (fun n => by
           show obs (Becoming.SeamLoop.rawDrainOrbit (plantCtrlOfDPlantCtrl P) s0 n) =
             obs (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat n))
@@ -1258,8 +1355,7 @@ theorem monitorControlledOrbit_before_refute_equiv :
       rw [hPref, hRefD]; rfl
     have raw := h S Obs (plantCtrlOfDPlantCtrl P) obs (pmOfDPM m) s0 (natOfDn t) hPrior'
     rw [monitorControlledOrbit_dn_to_nat, rawDrainOrbit_dn_to_nat] at raw
-    have eqD := congrArg dLoopOfLoop raw
-    dsimp only [dLoopOfLoop, loopOfDLoop] at eqD
+    have eqD := _root_.congrArg dLoopOfLoop raw
     have hDLoopId : dLoopOfLoop (loopOfDLoop (DaoliKernelExport.monitorControlledOrbit S Obs P obs m s0 t)) =
         DaoliKernelExport.monitorControlledOrbit S Obs P obs m s0 t := by
       cases DaoliKernelExport.monitorControlledOrbit S Obs P obs m s0 t with
@@ -1267,12 +1363,12 @@ theorem monitorControlledOrbit_before_refute_equiv :
         show DaoliKernelExport.LoopState.mk a (dbOfBool (boolOfDb b)) (dListOfList (listOfDList c)) =
           DaoliKernelExport.LoopState.mk a b c
         rw [dbOfBool_boolOfDb, dListOfList_listOfDList]
-    rw [hDLoopId] at eqD
     have hPrefD : dListOfList (Becoming.PremiseRecognition.tracePrefix
         (Becoming.PremiseRecognition.upStreamOf obs
           (Becoming.SeamLoop.rawDrainOrbit (plantCtrlOfDPlantCtrl P) s0)) (natOfDn t)) =
         DaoliKernelExport.tracePrefix Obs
           (DaoliKernelExport.upStreamOf S Obs obs (DaoliKernelExport.rawDrainOrbit S P s0)) t := by
+      unfold Becoming.PremiseRecognition.upStreamOf DaoliKernelExport.upStreamOf
       have hCon := tracePrefix_congr (fun n => by
         show obs (Becoming.SeamLoop.rawDrainOrbit (plantCtrlOfDPlantCtrl P) s0 n) =
           obs (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat n))
@@ -1283,6 +1379,12 @@ theorem monitorControlledOrbit_before_refute_equiv :
         show obs (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat (natOfDn d))) =
           obs (DaoliKernelExport.rawDrainOrbit S P s0 d)
         rw [dnOfNat_natOfDn]) t
+    rw [hDLoopId] at eqD
+    change DaoliKernelExport.monitorControlledOrbit S Obs P obs m s0 t =
+      DaoliKernelExport.LoopState.mk (DaoliKernelExport.rawDrainOrbit S P s0 t) DBool.bfalse
+        (dListOfList (Becoming.PremiseRecognition.tracePrefix
+          (Becoming.PremiseRecognition.upStreamOf obs
+            (Becoming.SeamLoop.rawDrainOrbit (plantCtrlOfDPlantCtrl P) s0)) (natOfDn t))) at eqD
     rw [hPrefD] at eqD
     exact (deq_iff_eq _ _).mpr eqD
 
@@ -1337,17 +1439,20 @@ theorem monitorControlledOrbit_post_safe_equiv :
       fun s hs => (le_iff_nat_le _ _).mpr (hSafe s ((le_iff_nat_le _ _).mp hs))
     have hSwD : DEq.{1} DBool (DaoliKernelExport.LoopState.switched S Obs
         (DaoliKernelExport.monitorControlledOrbit S Obs (dPlantCtrlOfPlantCtrl P) obs (dPMOfPM m) s0 (dnOfNat t0))) DBool.btrue := by
-      rw [monitorControlledOrbit_nat_to_dn]
-      exact (deq_iff_eq _ _).mpr (congrArg dbOfBool hSw)
+      rw [monitorControlledOrbit_nat_to_dn, switched_dLoop]
+      exact (deq_iff_eq _ _).mpr (_root_.congrArg dbOfBool hSw)
     have hFlD : Le (dnOfNat floor) (DaoliKernelExport.MonitorControlledPlant.res S (dPlantCtrlOfPlantCtrl P)
         (DaoliKernelExport.LoopState.plant S Obs
           (DaoliKernelExport.monitorControlledOrbit S Obs (dPlantCtrlOfPlantCtrl P) obs (dPMOfPM m) s0 (dnOfNat t0)))) := by
-      rw [monitorControlledOrbit_nat_to_dn]
+      rw [monitorControlledOrbit_nat_to_dn, plant_dLoop]
       exact (le_iff_nat_le _ _).mpr hFl
     have raw := h S Obs (dPlantCtrlOfPlantCtrl P) obs (dPMOfPM m) s0 (dnOfNat floor) (dnOfNat t0) hSafeD hSwD hFlD (dnOfNat d)
     have ⟨rSw, rFl⟩ := (dand_iff_and _ _).mp raw
-    rw [← dnOfNat_add, monitorControlledOrbit_nat_to_dn] at rSw rFl
-    exact ⟨congrArg boolOfDb ((deq_iff_eq _ _).mp rSw), (le_iff_nat_le _ _).mp rFl⟩
+    rw [← dnOfNat_add, monitorControlledOrbit_nat_to_dn, switched_dLoop] at rSw
+    rw [← dnOfNat_add, monitorControlledOrbit_nat_to_dn, plant_dLoop] at rFl
+    have rSwB := _root_.congrArg boolOfDb ((deq_iff_eq _ _).mp rSw)
+    rw [boolOfDb_dbOfBool] at rSwB
+    exact ⟨rSwB, (le_iff_nat_le _ _).mp rFl⟩
   · intro h S Obs P obs m s0 floor t0 hSafe hSw hFl d
     have hSafeB : ∀ s, natOfDn floor ≤ (plantCtrlOfDPlantCtrl P).res s →
         natOfDn floor ≤ (plantCtrlOfDPlantCtrl P).res (DaoliKernelExport.MonitorControlledPlant.safeStep S P s) :=
@@ -1406,11 +1511,13 @@ theorem monitorControlledOrbit_switched_persists_equiv :
   · intro h S Obs P obs m s0 t0 hSw d
     have hSwD : DEq.{1} DBool (DaoliKernelExport.LoopState.switched S Obs
         (DaoliKernelExport.monitorControlledOrbit S Obs (dPlantCtrlOfPlantCtrl P) obs (dPMOfPM m) s0 (dnOfNat t0))) DBool.btrue := by
-      rw [monitorControlledOrbit_nat_to_dn]
-      exact (deq_iff_eq _ _).mpr (congrArg dbOfBool hSw)
+      rw [monitorControlledOrbit_nat_to_dn, switched_dLoop]
+      exact (deq_iff_eq _ _).mpr (_root_.congrArg dbOfBool hSw)
     have raw := (deq_iff_eq _ _).mp (h S Obs (dPlantCtrlOfPlantCtrl P) obs (dPMOfPM m) s0 (dnOfNat t0) hSwD (dnOfNat d))
-    rw [← dnOfNat_add, monitorControlledOrbit_nat_to_dn] at raw
-    exact congrArg boolOfDb raw
+    rw [← dnOfNat_add, monitorControlledOrbit_nat_to_dn, switched_dLoop] at raw
+    have rawB := _root_.congrArg boolOfDb raw
+    rw [boolOfDb_dbOfBool] at rawB
+    exact rawB
   · intro h S Obs P obs m s0 t0 hSw d
     have hSwB : (Becoming.SeamLoop.monitorControlledOrbit (plantCtrlOfDPlantCtrl P) obs (pmOfDPM m) s0 (natOfDn t0)).2.1 = true := by
       rw [monitorControlledOrbit_dn_to_nat]
@@ -1568,6 +1675,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
         rw [dnOfNat_natOfDn]; exact hk)
       show DEq.{1} DBool (dbOfBool (m1.refutes (listOfDList (DaoliKernelExport.tracePrefix Obs1
         (DaoliKernelExport.upStreamOf S Obs1 obs1 (DaoliKernelExport.rawDrainOrbit S PD s0)) k)))) DBool.bfalse
+      unfold DaoliKernelExport.upStreamOf
       rw [tracePrefix_dn_to_nat]
       have hUp := tracePrefix_congr (fun n => by
         show obs1 (DaoliKernelExport.rawDrainOrbit S PD s0 (dnOfNat n)) =
@@ -1580,6 +1688,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
           (DaoliKernelExport.rawDrainOrbit S PD s0)) (dnOfNat t_ref))) DBool.btrue := by
       show DEq.{1} DBool (dbOfBool (m1.refutes (listOfDList (DaoliKernelExport.tracePrefix Obs1
         (DaoliKernelExport.upStreamOf S Obs1 obs1 (DaoliKernelExport.rawDrainOrbit S PD s0)) (dnOfNat t_ref))))) DBool.btrue
+      unfold DaoliKernelExport.upStreamOf
       rw [tracePrefix_dn_to_nat, natOfDn_dnOfNat]
       have hUp := tracePrefix_congr (fun n => by
         show obs1 (DaoliKernelExport.rawDrainOrbit S PD s0 (dnOfNat n)) =
@@ -1625,16 +1734,20 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
       have eq1 := (deq_iff_eq _ _).mp hSwRefD
       change DaoliKernelExport.LoopState.switched S Obs1
         (DaoliKernelExport.monitorControlledOrbit S Obs1 PD obs1 (dPMOfPM m1) s0 (dnOfNat (t_ref + 1))) = DBool.btrue at eq1
-      rw [monitorControlledOrbit_nat_to_dn] at eq1
-      exact congrArg boolOfDb eq1
+      rw [monitorControlledOrbit_nat_to_dn, switched_dLoop] at eq1
+      have eqB := _root_.congrArg boolOfDb eq1
+      rw [boolOfDb_dbOfBool] at eqB
+      exact eqB
     have hSwDead : (Becoming.SeamLoop.monitorControlledOrbit P obs1 m1 s0 t_dead).2.1 = true := by
       have eq1 := (deq_iff_eq _ _).mp hSwDeadD
-      rw [monitorControlledOrbit_nat_to_dn] at eq1
-      exact congrArg boolOfDb eq1
+      rw [monitorControlledOrbit_nat_to_dn, switched_dLoop] at eq1
+      have eqB := _root_.congrArg boolOfDb eq1
+      rw [boolOfDb_dbOfBool] at eqB
+      exact eqB
     have hAll : ∀ t : Nat, floor ≤ P.res (Becoming.SeamLoop.monitorControlledOrbit P obs1 m1 s0 t).1 := by
       intro t
       have htD := hAllD (dnOfNat t)
-      rw [monitorControlledOrbit_nat_to_dn] at htD
+      rw [monitorControlledOrbit_nat_to_dn, plant_dLoop] at htD
       exact (le_iff_nat_le _ _).mp htD
     refine ⟨⟨hNotP1, hSwRef, hSwDead, hAll⟩, fun m2 hSound2 => ?_⟩
     have hSound2' : DaoliKernelExport.MonitorSound S Obs2 Premise2' obs2 (dPMOfPM m2) := by
@@ -1653,11 +1766,11 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
         Becoming.Undecided.Value.u := by
       intro t ht
       have eq1 := (deq_iff_eq _ _).mp (hVerAllD (dnOfNat t) ((le_iff_nat_le _ _).mpr ht))
-      unfold DaoliKernelExport.monitorVerdict at eq1
-      change (DBool.rec (fun _ => DaoliKernelExport.UndecidedValue)
+      unfold DaoliKernelExport.monitorVerdict DaoliKernelExport.upStreamOf at eq1
+      change (@DBool.rec.{1} (fun _ => DaoliKernelExport.UndecidedValue)
         DaoliKernelExport.UndecidedValue.u DaoliKernelExport.UndecidedValue.f
         (dbOfBool (m2.refutes (listOfDList (DaoliKernelExport.tracePrefix Obs2
-          (DaoliKernelExport.upStreamOf S Obs2 obs2 (DaoliKernelExport.rawDrainOrbit S PD s0)) (dnOfNat t)))))) =
+          (fun d => obs2 (DaoliKernelExport.rawDrainOrbit S PD s0 d)) (dnOfNat t)))))) =
         DaoliKernelExport.UndecidedValue.u at eq1
       rw [tracePrefix_dn_to_nat, natOfDn_dnOfNat] at eq1
       have hUp := tracePrefix_congr (fun n => by
@@ -1665,19 +1778,22 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
           Becoming.PremiseRecognition.upStreamOf obs2 (Becoming.SeamLoop.rawDrainOrbit P s0) n
         rw [rawDrainOrbit_nat_to_dn]; rfl) t
       rw [hUp] at eq1
-      have eqU := congrArg undecOfDUndec eq1
+      have eqU := _root_.congrArg undecOfDUndec eq1
       cases hR : m2.refutes (Becoming.PremiseRecognition.tracePrefix
           (Becoming.PremiseRecognition.upStreamOf obs2 (Becoming.SeamLoop.rawDrainOrbit P s0)) t)
       · unfold Becoming.PremiseRecognition.monitorVerdict; rw [hR]; rfl
       · rw [hR] at eqU; exact False.elim (Becoming.Undecided.Value.noConfusion eqU)
     have hSw2Dead : (Becoming.SeamLoop.monitorControlledOrbit P obs2 m2 s0 t_dead).2.1 = false := by
       have eq1 := (deq_iff_eq _ _).mp hSw2DeadD
-      rw [monitorControlledOrbit_nat_to_dn] at eq1
-      exact congrArg boolOfDb eq1
+      rw [monitorControlledOrbit_nat_to_dn, switched_dLoop] at eq1
+      have eqB := _root_.congrArg boolOfDb eq1
+      rw [boolOfDb_dbOfBool] at eqB
+      exact eqB
     have hRes2Dead : P.res (Becoming.SeamLoop.monitorControlledOrbit P obs2 m2 s0 t_dead).1 = 0 := by
       have eq1 := (deq_iff_eq _ _).mp hRes2DeadD
-      rw [monitorControlledOrbit_nat_to_dn] at eq1
-      have eqN := congrArg natOfDn eq1
+      rw [monitorControlledOrbit_nat_to_dn, plant_dLoop] at eq1
+      have eqN := _root_.congrArg natOfDn eq1
+      change natOfDn (dnOfNat (P.res (Becoming.SeamLoop.monitorControlledOrbit P obs2 m2 s0 t_dead).1)) = 0 at eqN
       rw [natOfDn_dnOfNat] at eqN
       exact eqN
     exact ⟨hVerAll, hSw2Dead, hRes2Dead⟩
@@ -1714,6 +1830,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
       show boolOfDb (DaoliKernelExport.PremiseMonitor.refutes Obs1 m1
         (dListOfList (Becoming.PremiseRecognition.tracePrefix
           (Becoming.PremiseRecognition.upStreamOf obs1 (Becoming.SeamLoop.rawDrainOrbit PB s0)) k))) = false
+      unfold Becoming.PremiseRecognition.upStreamOf
       have hCon := tracePrefix_congr (fun n => by
         show obs1 (Becoming.SeamLoop.rawDrainOrbit PB s0 n) =
           obs1 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat n))
@@ -1724,6 +1841,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
         show obs1 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat (natOfDn d))) =
           obs1 (DaoliKernelExport.rawDrainOrbit S P s0 d)
         rw [dnOfNat_natOfDn]) (dnOfNat k)
+      unfold DaoliKernelExport.upStreamOf at hRefD
       rw [hDCon, hRefD]; rfl
     have hFire' : (pmOfDPM m1).refutes (Becoming.PremiseRecognition.tracePrefix
         (Becoming.PremiseRecognition.upStreamOf obs1 (Becoming.SeamLoop.rawDrainOrbit PB s0)) (natOfDn t_ref)) = true := by
@@ -1731,6 +1849,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
       show boolOfDb (DaoliKernelExport.PremiseMonitor.refutes Obs1 m1
         (dListOfList (Becoming.PremiseRecognition.tracePrefix
           (Becoming.PremiseRecognition.upStreamOf obs1 (Becoming.SeamLoop.rawDrainOrbit PB s0)) (natOfDn t_ref)))) = true
+      unfold Becoming.PremiseRecognition.upStreamOf
       have hCon := tracePrefix_congr (fun n => by
         show obs1 (Becoming.SeamLoop.rawDrainOrbit PB s0 n) =
           obs1 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat n))
@@ -1741,6 +1860,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
         show obs1 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat (natOfDn d))) =
           obs1 (DaoliKernelExport.rawDrainOrbit S P s0 d)
         rw [dnOfNat_natOfDn]) t_ref
+      unfold DaoliKernelExport.upStreamOf at hRefD
       rw [hDCon, hRefD]; rfl
     have hPreFloor' : ∀ t, t ≤ natOfDn t_ref → natOfDn floor ≤ PB.res (Becoming.SeamLoop.rawDrainOrbit PB s0 t) := by
       intro t ht
@@ -1811,6 +1931,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
             (DaoliKernelExport.rawDrainOrbit S P s0)) t)) DaoliKernelExport.UndecidedValue.u := by
       intro t ht
       have hVB := hVerAll (natOfDn t) ((le_iff_nat_le_d _ _).mp ht)
+      unfold Becoming.PremiseRecognition.upStreamOf at hVB
       have hCon := tracePrefix_congr (fun n => by
         show obs2 (Becoming.SeamLoop.rawDrainOrbit PB s0 n) =
           obs2 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat n))
@@ -1822,6 +1943,7 @@ theorem recognition_backedge_early_saves_vs_late_collapses_equiv :
           (fun n => obs2 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat n))) (natOfDn t)) =
           DaoliKernelExport.tracePrefix Obs2 (DaoliKernelExport.upStreamOf S Obs2 obs2
             (DaoliKernelExport.rawDrainOrbit S P s0)) t := by
+        unfold DaoliKernelExport.upStreamOf
         rw [← tracePrefix_nat_to_dn, dnOfNat_natOfDn]
         exact dtracePrefix_congr (fun d => by
           show obs2 (DaoliKernelExport.rawDrainOrbit S P s0 (dnOfNat (natOfDn d))) =
