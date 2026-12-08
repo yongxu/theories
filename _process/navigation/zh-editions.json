@@ -2,10 +2,10 @@
  "note": "Each translated Chinese front and the Chinese landing page's template: the day it was last revised, the digests of the English it then followed and of the Chinese, and the English's last commit (tools/research/zh_fronts.py). Written by --revised after a revision, never by hand; an entry with \"unchanged\" recorded a new English that needed no change in the Chinese, and says why.",
  "editions": {
   "GLOSSARY.zh.md": {
-   "revised": "2026-12-08",
-   "english": "724e9b601fd5f42b258c6095845fe166db4bdfb5f76b5a2b4c08d9980a2bfd05",
-   "chinese": "de2c85b625bc547372008c8bf8d00c7c39206e7c9662244fbb60779e7726a4a3",
-   "english_commit": "f24eeb7019"
+   "revised": "2026-12-09",
+   "english": "f7856ff18e86b614951b5812e8a2a6baacd561a25ef5ec50142bfac256f83bc1",
+   "chinese": "ea65a7ff352063245d0a3d9384629f697e1d21dd296df55fed83a3fda2ccf34b",
+   "english_commit": "4d5257181f"
   },
   "_process/navigation/README-ZH.md": {
    "revised": "2026-12-08",
@@ -26,10 +26,10 @@
    "english_commit": "51b98d0203"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-12-08",
-   "english": "74b2b0fc754bbf736325969b03b963f041175d78c32d481758ac54200d913d2d",
-   "chinese": "950ff048666c36e5930021f76484f46fe8987c11553958f53b5cad26d52ba981",
-   "english_commit": "e1e15366f4"
+   "revised": "2026-12-09",
+   "english": "fd29e53295be1af8aff996149ce066b6b03e9d9ab6d0a9d00c724f0cab34aaba",
+   "chinese": "7ca7919f361ab29dcefc268d8a65b8b678c810b75454e594c37cbb656ea8d378",
+   "english_commit": "4d5257181f"
   },
   "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md": {
    "revised": "2026-12-08",
