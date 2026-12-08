@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3237,
-    "distinct_byte_contents": 2862,
+    "lean_paths": 3236,
+    "distinct_byte_contents": 2861,
     "byte_identical_duplicate_groups": 110,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2043
+      "working-source": 2042
     },
-    "working_named_theorem_lemma_occurrences": 58577,
-    "working_explicit_named_declaration_occurrences": 91667,
+    "working_named_theorem_lemma_occurrences": 58551,
+    "working_explicit_named_declaration_occurrences": 91629,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 731,
+      "becoming-periphery": 727,
       "becoming-ring": 20,
       "concern": 15,
-      "core": 195,
+      "core": 198,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -20071,7 +20071,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/ConsequenceDuality.lean",
-      "sha256": "01806c7ad0821d0afd71e6dfb709b836516cfd2a3404f16e9f531c31afb06418",
+      "sha256": "56690aa50927241e0cedd0f2c21d32d563330b83b5d3c0d5816cec268a203e3d",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20104,7 +20104,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualityLifting.lean",
-      "sha256": "7cdefe983623dfccbef2f57d3b74ee0417fd2d9d00c988067a02e28bcf290a52",
+      "sha256": "ea19a5b90319bd038bbc3b3f264c3524ea622776c63398c3dd4aefc921d3cf8c",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -22633,7 +22633,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean",
-      "sha256": "5a9b0de6e4fb4838a933f3dcf374889776e2c3bfa0d1013db8f38b68b57ed612",
+      "sha256": "8e5ba702c5db9d770125c07730c840340766e7e175f990cb9db5a128eb5a9a13",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -22786,7 +22786,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/ExponentialDegreeAndDriftWall.lean",
-      "sha256": "40ebb377c5e04b43e1e62907ec61083ba0827b6fcee95117ba26608e051aa25e",
+      "sha256": "5ed34e194232d6d2a5bc9d74b4cfce6f2986c91ab70fa8b0676265c6b5d22f86",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -25210,33 +25210,6 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-coexistence/LivingCoexistence.lean",
-      "sha256": "c6b08fa5a27e41b14ff35c28a484f880364a2ee4e5c4dece504885761a4765c1",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-coexistence/LivingCoexistence/PreAsymmetryLockAndC1.lean",
-      "sha256": "51507ccdb02957af5c7ef9027251841e9bfa5a78e885bec3acb5a15bbad11cab",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-coexistence/LivingCoexistence/SeedbedAntiCapture.lean",
-      "sha256": "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
       "sha256": "33a158a0ac8a8d50c93917d5899416ef8ccbb1c6efe7ee6168a18096693095ee",
       "role": "working-source",
@@ -26255,7 +26228,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/ConcernMorphogenesis.lean",
-      "sha256": "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2",
+      "sha256": "ce0c46747538c9479f0712f0238b086be6311ee72eca3625409774e32f0fcd54",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -28753,7 +28726,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/BanditBlindness.lean",
-      "sha256": "484913ef2a16c933d56e51811c42816f2194b31f1d3d7edb78f986fdd5108b5d",
+      "sha256": "d85a6ad293c29ac7357a309709e621997ba2e01e550f3f781b5b4798af604f96",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -28884,42 +28857,6 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
-      "sha256": "fc61b7d58faa015b83da767fa0127af0a12183a9f9289905b2f74a428866d559",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
-      "sha256": "231eb1d593fd34b71cab31bb333d7ac42de1da20b9f59f06921eae84d62ee016",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
-      "sha256": "600da3500bf766b3627240f0a5fc8dcbb6b5d38c7244d270cdb06eb66e64de54",
-      "role": "working-source",
-      "group": "becoming-periphery",
-      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
-      ],
-      "proof_status": "not_assessed_by_catalogue"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
       "sha256": "c896de64156a1963b65da8a68855acca35df8d9a19a2ab4f32d53e66476983b8",
       "role": "working-source",
@@ -29002,6 +28939,42 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "experiments/structural-recurrence-boundary-trial/README.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrenceDynamics.lean",
+      "sha256": "fc61b7d58faa015b83da767fa0127af0a12183a9f9289905b2f74a428866d559",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+      "sha256": "231eb1d593fd34b71cab31bb333d7ac42de1da20b9f59f06921eae84d62ee016",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
+      "sha256": "600da3500bf766b3627240f0a5fc8dcbb6b5d38c7244d270cdb06eb66e64de54",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
       ],
@@ -29480,7 +29453,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean",
-      "sha256": "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af",
+      "sha256": "891c2dbfbf858c0aea291e5fa954dc5c0e1e9aa712c2914a181afc4113b5c2d9",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -29503,6 +29476,24 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean",
       "sha256": "421bef07f95a11cd2959ffa45147b3381be74e423d54dbb783d92475351605c9",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean",
+      "sha256": "22355c8fba4ebe131eb8c8b5a9ff9ddcd4633a1829c4b8646634a740f9bf5362",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean",
+      "sha256": "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -41030,333 +41021,6 @@
       ],
       "declarations": [],
       "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "01806c7ad0821d0afd71e6dfb709b836516cfd2a3404f16e9f531c31afb06418": {
-      "byte_size": 109356,
-      "line_count": 2010,
-      "imports": [
-        "Mathlib.Analysis.LocallyConvex.Separation",
-        "Mathlib.Analysis.Convex.StdSimplex",
-        "Mathlib.Analysis.Normed.Module.FiniteDimension",
-        "Mathlib.Tactic",
-        "ProbabilityCore.FiniteProbKrylov",
-        "ObservationalChannels.ObservationalFidelity"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "FinDist",
-          "qualified_name_hint": "ConsequenceDuality.FinDist",
-          "line": 53
-        },
-        {
-          "kind": "theorem",
-          "name": "FinDist.ext",
-          "qualified_name_hint": "ConsequenceDuality.FinDist.ext",
-          "line": 55
-        },
-        {
-          "kind": "abbrev",
-          "name": "diracDist",
-          "qualified_name_hint": "ConsequenceDuality.diracDist",
-          "line": 60
-        },
-        {
-          "kind": "abbrev",
-          "name": "pushforward",
-          "qualified_name_hint": "ConsequenceDuality.pushforward",
-          "line": 64
-        },
-        {
-          "kind": "theorem",
-          "name": "pushforward_comp",
-          "qualified_name_hint": "ConsequenceDuality.pushforward_comp",
-          "line": 68
-        },
-        {
-          "kind": "abbrev",
-          "name": "tvDist",
-          "qualified_name_hint": "ConsequenceDuality.tvDist",
-          "line": 74
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_nonneg",
-          "qualified_name_hint": "ConsequenceDuality.tvDist_nonneg",
-          "line": 77
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_self",
-          "qualified_name_hint": "ConsequenceDuality.tvDist_self",
-          "line": 80
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_symm",
-          "qualified_name_hint": "ConsequenceDuality.tvDist_symm",
-          "line": 83
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_triangle",
-          "qualified_name_hint": "ConsequenceDuality.tvDist_triangle",
-          "line": 86
-        },
-        {
-          "kind": "theorem",
-          "name": "tvDist_pushforward_le",
-          "qualified_name_hint": "ConsequenceDuality.tvDist_pushforward_le",
-          "line": 91
-        },
-        {
-          "kind": "abbrev",
-          "name": "massOutside",
-          "qualified_name_hint": "ConsequenceDuality.massOutside",
-          "line": 97
-        },
-        {
-          "kind": "theorem",
-          "name": "massOutside_nonneg",
-          "qualified_name_hint": "ConsequenceDuality.massOutside_nonneg",
-          "line": 101
-        },
-        {
-          "kind": "theorem",
-          "name": "optimal_query_tv_floor",
-          "qualified_name_hint": "ConsequenceDuality.optimal_query_tv_floor",
-          "line": 106
-        },
-        {
-          "kind": "theorem",
-          "name": "empty_source_infeasible",
-          "qualified_name_hint": "ConsequenceDuality.empty_source_infeasible",
-          "line": 115
-        },
-        {
-          "kind": "def",
-          "name": "PrimalFeasible",
-          "qualified_name_hint": "ConsequenceDuality.PrimalFeasible",
-          "line": 121
-        },
-        {
-          "kind": "def",
-          "name": "primalGap",
-          "qualified_name_hint": "ConsequenceDuality.primalGap",
-          "line": 126
-        },
-        {
-          "kind": "def",
-          "name": "dualBound",
-          "qualified_name_hint": "ConsequenceDuality.dualBound",
-          "line": 130
-        },
-        {
-          "kind": "theorem",
-          "name": "primalGap_le_dualBound",
-          "qualified_name_hint": "ConsequenceDuality.primalGap_le_dualBound",
-          "line": 136
-        },
-        {
-          "kind": "theorem",
-          "name": "continuous_finset_sup'",
-          "qualified_name_hint": "ConsequenceDuality.continuous_finset_sup'",
-          "line": 202
-        },
-        {
-          "kind": "theorem",
-          "name": "pi_norm_eq_sup'",
-          "qualified_name_hint": "ConsequenceDuality.pi_norm_eq_sup'",
-          "line": 221
-        },
-        {
-          "kind": "theorem",
-          "name": "dualBound_attained",
-          "qualified_name_hint": "ConsequenceDuality.dualBound_attained",
-          "line": 237
-        },
-        {
-          "kind": "theorem",
-          "name": "finDistPair_of_zeroSum_l1Le",
-          "qualified_name_hint": "ConsequenceDuality.finDistPair_of_zeroSum_l1Le",
-          "line": 362
-        },
-        {
-          "kind": "theorem",
-          "name": "consequence_minimax_duality",
-          "qualified_name_hint": "ConsequenceDuality.consequence_minimax_duality",
-          "line": 414
-        },
-        {
-          "kind": "def",
-          "name": "multiQueryTvError",
-          "qualified_name_hint": "ConsequenceDuality.multiQueryTvError",
-          "line": 710
-        },
-        {
-          "kind": "def",
-          "name": "multiQueryDualObj",
-          "qualified_name_hint": "ConsequenceDuality.multiQueryDualObj",
-          "line": 716
-        },
-        {
-          "kind": "theorem",
-          "name": "multiQueryDualObj_le_multiQueryTvError",
-          "qualified_name_hint": "ConsequenceDuality.multiQueryDualObj_le_multiQueryTvError",
-          "line": 723
-        },
-        {
-          "kind": "theorem",
-          "name": "common_history_tv_duality",
-          "qualified_name_hint": "ConsequenceDuality.common_history_tv_duality",
-          "line": 791
-        },
-        {
-          "kind": "theorem",
-          "name": "one_query_tv_floor_via_duality",
-          "qualified_name_hint": "ConsequenceDuality.one_query_tv_floor_via_duality",
-          "line": 1170
-        },
-        {
-          "kind": "abbrev",
-          "name": "diagSupport",
-          "qualified_name_hint": "ConsequenceDuality.diagSupport",
-          "line": 1265
-        },
-        {
-          "kind": "theorem",
-          "name": "diagSupport_fst_eq_snd",
-          "qualified_name_hint": "ConsequenceDuality.diagSupport_fst_eq_snd",
-          "line": 1268
-        },
-        {
-          "kind": "abbrev",
-          "name": "fourFifthsBool",
-          "qualified_name_hint": "ConsequenceDuality.fourFifthsBool",
-          "line": 1273
-        },
-        {
-          "kind": "abbrev",
-          "name": "oneFifthBool",
-          "qualified_name_hint": "ConsequenceDuality.oneFifthBool",
-          "line": 1277
-        },
-        {
-          "kind": "abbrev",
-          "name": "diagLift",
-          "qualified_name_hint": "ConsequenceDuality.diagLift",
-          "line": 1281
-        },
-        {
-          "kind": "theorem",
-          "name": "two_query_diagonal_three_fifths_witness",
-          "qualified_name_hint": "ConsequenceDuality.two_query_diagonal_three_fifths_witness",
-          "line": 1285
-        },
-        {
-          "kind": "abbrev",
-          "name": "uniformPairBool",
-          "qualified_name_hint": "ConsequenceDuality.uniformPairBool",
-          "line": 1344
-        },
-        {
-          "kind": "abbrev",
-          "name": "fairBool",
-          "qualified_name_hint": "ConsequenceDuality.fairBool",
-          "line": 1348
-        },
-        {
-          "kind": "theorem",
-          "name": "joint_distribution_one_half_witness",
-          "qualified_name_hint": "ConsequenceDuality.joint_distribution_one_half_witness",
-          "line": 1353
-        },
-        {
-          "kind": "def",
-          "name": "policyMargin",
-          "qualified_name_hint": "ConsequenceDuality.policyMargin",
-          "line": 1418
-        },
-        {
-          "kind": "def",
-          "name": "fiberActionMargin",
-          "qualified_name_hint": "ConsequenceDuality.fiberActionMargin",
-          "line": 1423
-        },
-        {
-          "kind": "def",
-          "name": "fiberBestMargin",
-          "qualified_name_hint": "ConsequenceDuality.fiberBestMargin",
-          "line": 1430
-        },
-        {
-          "kind": "theorem",
-          "name": "policyMargin_le_fiberBestMargin",
-          "qualified_name_hint": "ConsequenceDuality.policyMargin_le_fiberBestMargin",
-          "line": 1435
-        },
-        {
-          "kind": "theorem",
-          "name": "decision_margin_minimax",
-          "qualified_name_hint": "ConsequenceDuality.decision_margin_minimax",
-          "line": 1458
-        },
-        {
-          "kind": "theorem",
-          "name": "decision_margin_pos_iff_common_action",
-          "qualified_name_hint": "ConsequenceDuality.decision_margin_pos_iff_common_action",
-          "line": 1499
-        },
-        {
-          "kind": "theorem",
-          "name": "two_state_exact_minimax",
-          "qualified_name_hint": "ConsequenceDuality.two_state_exact_minimax",
-          "line": 1524
-        },
-        {
-          "kind": "theorem",
-          "name": "public_port_vs_recipient_exact",
-          "qualified_name_hint": "ConsequenceDuality.public_port_vs_recipient_exact",
-          "line": 1641
-        },
-        {
-          "kind": "theorem",
-          "name": "b2_aliasing_08_exact_certificate",
-          "qualified_name_hint": "ConsequenceDuality.b2_aliasing_08_exact_certificate",
-          "line": 1794
-        },
-        {
-          "kind": "def",
-          "name": "diagSurvivalProb",
-          "qualified_name_hint": "ConsequenceDuality.diagSurvivalProb",
-          "line": 1863
-        },
-        {
-          "kind": "theorem",
-          "name": "diagSurvivalProb_eq",
-          "qualified_name_hint": "ConsequenceDuality.diagSurvivalProb_eq",
-          "line": 1867
-        },
-        {
-          "kind": "theorem",
-          "name": "noisy_short_word_amplification",
-          "qualified_name_hint": "ConsequenceDuality.noisy_short_word_amplification",
-          "line": 1879
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 11,
-        "def": 9,
-        "theorem": 30
-      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -147975,6 +147639,75 @@
       },
       "print_axioms_commands": 0
     },
+    "22355c8fba4ebe131eb8c8b5a9ff9ddcd4633a1829c4b8646634a740f9bf5362": {
+      "byte_size": 9175,
+      "line_count": 154,
+      "imports": [
+        "OpenFrontier.AsymmetricZhige",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "Becoming.EvaluativeIndependence",
+        "TransitionEscape.SeedbedAntiCapture",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "preAsymmetryCustodyHorizon",
+          "qualified_name_hint": "LivingCoexistence.preAsymmetryCustodyHorizon",
+          "line": 34
+        },
+        {
+          "kind": "theorem",
+          "name": "pre_asymmetry_custody_strictly_widens_horizon",
+          "qualified_name_hint": "LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "quorum_two_of_three_survives_single_defection",
+          "qualified_name_hint": "LivingCoexistence.quorum_two_of_three_survives_single_defection",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "fake_relabel_c1_leaves_temptation_unchanged",
+          "qualified_name_hint": "LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_c1_reopens_zhige_threshold",
+          "qualified_name_hint": "LivingCoexistence.orthogonal_c1_reopens_zhige_threshold",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "above_custodial_horizon_not_entails_weak_survival",
+          "qualified_name_hint": "LivingCoexistence.above_custodial_horizon_not_entails_weak_survival",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "living_coexistence_open_future_and_custodial_horizon",
+          "qualified_name_hint": "LivingCoexistence.living_coexistence_open_future_and_custodial_horizon",
+          "line": 144
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2237a87ac30eb38a869d1375632a55580ca1833722529ea1be0061add9d36a28": {
       "byte_size": 19520,
       "line_count": 425,
@@ -224957,373 +224690,6 @@
       },
       "print_axioms_commands": 2
     },
-    "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2": {
-      "byte_size": 51503,
-      "line_count": 973,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.FiniteCounting",
-        "Becoming.Viability",
-        "Becoming.GuardHorizon",
-        "Becoming.PassThroughDiscovery",
-        "Becoming.Clearing",
-        "Becoming.Standpoints",
-        "Becoming.Weightings",
-        "Becoming.EvaluativeIndependence"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "RefluxState",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxState",
-          "line": 76
-        },
-        {
-          "kind": "def",
-          "name": "refluxFloor",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxFloor",
-          "line": 82
-        },
-        {
-          "kind": "def",
-          "name": "aboveFloor",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.aboveFloor",
-          "line": 85
-        },
-        {
-          "kind": "def",
-          "name": "coarseObs",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coarseObs",
-          "line": 90
-        },
-        {
-          "kind": "def",
-          "name": "historySplitObs",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.historySplitObs",
-          "line": 94
-        },
-        {
-          "kind": "def",
-          "name": "splitReserveObs",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitReserveObs",
-          "line": 98
-        },
-        {
-          "kind": "def",
-          "name": "refluxStep",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxStep",
-          "line": 107
-        },
-        {
-          "kind": "def",
-          "name": "refluxProc",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxProc",
-          "line": 128
-        },
-        {
-          "kind": "def",
-          "name": "refluxGood",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxGood",
-          "line": 132
-        },
-        {
-          "kind": "def",
-          "name": "refluxLive",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxLive",
-          "line": 136
-        },
-        {
-          "kind": "def",
-          "name": "nomSteady",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.nomSteady",
-          "line": 140
-        },
-        {
-          "kind": "def",
-          "name": "coupledInit",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledInit",
-          "line": 143
-        },
-        {
-          "kind": "def",
-          "name": "coupledWarn",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledWarn",
-          "line": 146
-        },
-        {
-          "kind": "def",
-          "name": "coupledAdapted",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledAdapted",
-          "line": 149
-        },
-        {
-          "kind": "def",
-          "name": "InPreExtinction",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.InPreExtinction",
-          "line": 153
-        },
-        {
-          "kind": "abbrev",
-          "name": "PreExtinctionState",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.PreExtinctionState",
-          "line": 158
-        },
-        {
-          "kind": "theorem",
-          "name": "inPreExtinction_aboveFloor",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.inPreExtinction_aboveFloor",
-          "line": 161
-        },
-        {
-          "kind": "def",
-          "name": "endogenousSplitPolicy",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.endogenousSplitPolicy",
-          "line": 181
-        },
-        {
-          "kind": "def",
-          "name": "splitClosedProc",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitClosedProc",
-          "line": 185
-        },
-        {
-          "kind": "theorem",
-          "name": "splitClosed_certificate",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitClosed_certificate",
-          "line": 190
-        },
-        {
-          "kind": "theorem",
-          "name": "pre_extinction_history_split_before_death",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.pre_extinction_history_split_before_death",
-          "line": 217
-        },
-        {
-          "kind": "theorem",
-          "name": "coarse_refutes_exactSummary_and_uniform",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coarse_refutes_exactSummary_and_uniform",
-          "line": 239
-        },
-        {
-          "kind": "theorem",
-          "name": "preExtinction_good_of_same_reserve",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.preExtinction_good_of_same_reserve",
-          "line": 286
-        },
-        {
-          "kind": "theorem",
-          "name": "endogenous_split_restores_viability_pre_extinction",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.endogenous_split_restores_viability_pre_extinction",
-          "line": 356
-        },
-        {
-          "kind": "theorem",
-          "name": "reflux_forces_partition_split",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
-          "line": 427
-        },
-        {
-          "kind": "structure",
-          "name": "RefluxUpdater",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater",
-          "line": 480
-        },
-        {
-          "kind": "def",
-          "name": "refluxHitCount",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount",
-          "line": 488
-        },
-        {
-          "kind": "def",
-          "name": "RefluxUpdater.posAt",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt",
-          "line": 493
-        },
-        {
-          "kind": "def",
-          "name": "RefluxUpdater.ranksAt",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.ranksAt",
-          "line": 499
-        },
-        {
-          "kind": "theorem",
-          "name": "refluxHitCount_add",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount_add",
-          "line": 503
-        },
-        {
-          "kind": "theorem",
-          "name": "refluxHitCount_mono",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount_mono",
-          "line": 508
-        },
-        {
-          "kind": "theorem",
-          "name": "RefluxUpdater.posAt_eq_init_add_mul",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt_eq_init_add_mul",
-          "line": 514
-        },
-        {
-          "kind": "theorem",
-          "name": "RefluxUpdater.posAt_mono",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt_mono",
-          "line": 524
-        },
-        {
-          "kind": "theorem",
-          "name": "ranksNet_increasingInOwn_of_bounds",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.ranksNet_increasingInOwn_of_bounds",
-          "line": 534
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_reflux_induces_increasingInOwn_on_closure",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
-          "line": 566
-        },
-        {
-          "kind": "theorem",
-          "name": "reflux_closure_ranksNet_increasingInOwn",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.reflux_closure_ranksNet_increasingInOwn",
-          "line": 621
-        },
-        {
-          "kind": "def",
-          "name": "clearingAll",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingAll",
-          "line": 638
-        },
-        {
-          "kind": "def",
-          "name": "clearingRefluxClosure",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingRefluxClosure",
-          "line": 645
-        },
-        {
-          "kind": "def",
-          "name": "clearingItems",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingItems",
-          "line": 651
-        },
-        {
-          "kind": "theorem",
-          "name": "one_way_dependent_never_forced_by_reflux",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
-          "line": 669
-        },
-        {
-          "kind": "theorem",
-          "name": "morphogenesis_respects_firewall2",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
-          "line": 753
-        },
-        {
-          "kind": "structure",
-          "name": "TowerState",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.TowerState",
-          "line": 807
-        },
-        {
-          "kind": "def",
-          "name": "towerFloor",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerFloor",
-          "line": 812
-        },
-        {
-          "kind": "def",
-          "name": "towerAboveFloor",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerAboveFloor",
-          "line": 815
-        },
-        {
-          "kind": "def",
-          "name": "towerStep",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerStep",
-          "line": 820
-        },
-        {
-          "kind": "def",
-          "name": "towerSplitProc",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerSplitProc",
-          "line": 827
-        },
-        {
-          "kind": "def",
-          "name": "towerLive",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerLive",
-          "line": 832
-        },
-        {
-          "kind": "def",
-          "name": "towerGood",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerGood",
-          "line": 837
-        },
-        {
-          "kind": "theorem",
-          "name": "lt_of_mem_upto",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.lt_of_mem_upto",
-          "line": 841
-        },
-        {
-          "kind": "theorem",
-          "name": "tower_upto_distinctUnder_contextEq",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_upto_distinctUnder_contextEq",
-          "line": 849
-        },
-        {
-          "kind": "theorem",
-          "name": "tower_upto_distinctUnder_eq",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_upto_distinctUnder_eq",
-          "line": 860
-        },
-        {
-          "kind": "theorem",
-          "name": "tower_stage_split_viable",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_stage_split_viable",
-          "line": 870
-        },
-        {
-          "kind": "theorem",
-          "name": "tower_escapes_finite_bound",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_escapes_finite_bound",
-          "line": 898
-        },
-        {
-          "kind": "theorem",
-          "name": "nat_beq_refl",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.nat_beq_refl",
-          "line": 928
-        },
-        {
-          "kind": "theorem",
-          "name": "eq_of_nat_beq_true",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.eq_of_nat_beq_true",
-          "line": 932
-        },
-        {
-          "kind": "theorem",
-          "name": "unbounded_morphogenetic_tower",
-          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower",
-          "line": 947
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 28,
-        "structure": 3,
-        "theorem": 24
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23": {
       "byte_size": 19576,
       "line_count": 381,
@@ -239960,488 +239326,6 @@
         "def": 4,
         "inductive": 4,
         "theorem": 31
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "40ebb377c5e04b43e1e62907ec61083ba0827b6fcee95117ba26608e051aa25e": {
-      "byte_size": 94847,
-      "line_count": 1815,
-      "imports": [
-        "RealDynamics.FrobeniusResidual",
-        "ConstructiveSynthesis.WaldChernoffDetection",
-        "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
-        "ProbabilityCore.DonskerVaradhan",
-        "Mathlib.Tactic"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "sgn",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn",
-          "line": 68
-        },
-        {
-          "kind": "def",
-          "name": "chi",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi",
-          "line": 72
-        },
-        {
-          "kind": "def",
-          "name": "toggle",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle",
-          "line": 76
-        },
-        {
-          "kind": "def",
-          "name": "walshPoly",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.walshPoly",
-          "line": 80
-        },
-        {
-          "kind": "theorem",
-          "name": "sgn_not",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn_not",
-          "line": 84
-        },
-        {
-          "kind": "theorem",
-          "name": "sgn_sq",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn_sq",
-          "line": 87
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_sq",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_sq",
-          "line": 90
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_values",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_values",
-          "line": 96
-        },
-        {
-          "kind": "theorem",
-          "name": "toggle_involutive",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle_involutive",
-          "line": 107
-        },
-        {
-          "kind": "theorem",
-          "name": "toggle_ne_self",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle_ne_self",
-          "line": 117
-        },
-        {
-          "kind": "def",
-          "name": "toggleEquiv",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggleEquiv",
-          "line": 126
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_toggle_mem",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_toggle_mem",
-          "line": 132
-        },
-        {
-          "kind": "theorem",
-          "name": "uniformSum_chi_eq_zero_of_nonempty",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.uniformSum_chi_eq_zero_of_nonempty",
-          "line": 150
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_univ_mul_chi",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_univ_mul_chi",
-          "line": 162
-        },
-        {
-          "kind": "theorem",
-          "name": "uniformSum_chi_univ_mul_chi_eq_zero",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.uniformSum_chi_univ_mul_chi_eq_zero",
-          "line": 175
-        },
-        {
-          "kind": "theorem",
-          "name": "parity_orthogonal_to_all_strict_submonomials",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.parity_orthogonal_to_all_strict_submonomials",
-          "line": 196
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_one_hypercube",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sum_one_hypercube",
-          "line": 217
-        },
-        {
-          "kind": "theorem",
-          "name": "low_degree_approximation_l2_floor_on_parity",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.low_degree_approximation_l2_floor_on_parity",
-          "line": 226
-        },
-        {
-          "kind": "theorem",
-          "name": "missing_pair_of_card_lt_half",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.missing_pair_of_card_lt_half",
-          "line": 267
-        },
-        {
-          "kind": "def",
-          "name": "flippedParity",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.flippedParity",
-          "line": 302
-        },
-        {
-          "kind": "structure",
-          "name": "UndersampledParityFlip",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.UndersampledParityFlip",
-          "line": 307
-        },
-        {
-          "kind": "theorem",
-          "name": "undersampled_parity_consistent_sign_flip",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.undersampled_parity_consistent_sign_flip",
-          "line": 317
-        },
-        {
-          "kind": "theorem",
-          "name": "neg_log_one_sub_ge_two_sq",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.neg_log_one_sub_ge_two_sq",
-          "line": 397
-        },
-        {
-          "kind": "theorem",
-          "name": "binary_pinsker_ineq",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.binary_pinsker_ineq",
-          "line": 435
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_pinsker_ineq",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.finite_pinsker_ineq",
-          "line": 557
-        },
-        {
-          "kind": "theorem",
-          "name": "two_mul_tvDist_le_sqrt_two_kl",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.two_mul_tvDist_le_sqrt_two_kl",
-          "line": 636
-        },
-        {
-          "kind": "def",
-          "name": "iidFinDist",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iidFinDist",
-          "line": 650
-        },
-        {
-          "kind": "def",
-          "name": "piConsEquiv",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.piConsEquiv",
-          "line": 660
-        },
-        {
-          "kind": "theorem",
-          "name": "iid_absCont",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iid_absCont",
-          "line": 668
-        },
-        {
-          "kind": "theorem",
-          "name": "iid_klDiv_eq_mul",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iid_klDiv_eq_mul",
-          "line": 679
-        },
-        {
-          "kind": "theorem",
-          "name": "lecam_two_point_tv_floor",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_tv_floor",
-          "line": 773
-        },
-        {
-          "kind": "theorem",
-          "name": "lecam_two_point_pinsker_bound",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_pinsker_bound",
-          "line": 837
-        },
-        {
-          "kind": "theorem",
-          "name": "lecam_two_point_sample_lower_bound",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_sample_lower_bound",
-          "line": 854
-        },
-        {
-          "kind": "theorem",
-          "name": "wald_chernoff_pinsker_sample_floor",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.wald_chernoff_pinsker_sample_floor",
-          "line": 880
-        },
-        {
-          "kind": "def",
-          "name": "labelProb",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.labelProb",
-          "line": 916
-        },
-        {
-          "kind": "def",
-          "name": "hypercubeLabelDist",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercubeLabelDist",
-          "line": 921
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_two_point_support",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sum_two_point_support",
-          "line": 946
-        },
-        {
-          "kind": "theorem",
-          "name": "hypercube_pair_tvDist",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_tvDist",
-          "line": 963
-        },
-        {
-          "kind": "theorem",
-          "name": "hypercube_pair_klDiv",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_klDiv",
-          "line": 1034
-        },
-        {
-          "kind": "theorem",
-          "name": "hypercube_pair_absCont",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_absCont",
-          "line": 1102
-        },
-        {
-          "kind": "structure",
-          "name": "HypercubeLeCamFloorWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.HypercubeLeCamFloorWitness",
-          "line": 1121
-        },
-        {
-          "kind": "theorem",
-          "name": "degree_d_hypercube_lecam_sample_floor",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_d_hypercube_lecam_sample_floor",
-          "line": 1151
-        },
-        {
-          "kind": "def",
-          "name": "driftTarget",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget",
-          "line": 1187
-        },
-        {
-          "kind": "theorem",
-          "name": "driftTarget_step_norm",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget_step_norm",
-          "line": 1190
-        },
-        {
-          "kind": "theorem",
-          "name": "driftTarget_cadence_norm",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget_cadence_norm",
-          "line": 1200
-        },
-        {
-          "kind": "structure",
-          "name": "DriftOutrunWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DriftOutrunWitness",
-          "line": 1212
-        },
-        {
-          "kind": "theorem",
-          "name": "drift_velocity_cadence_outruns_gap_margin",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_velocity_cadence_outruns_gap_margin",
-          "line": 1241
-        },
-        {
-          "kind": "def",
-          "name": "nCrit",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.nCrit",
-          "line": 1340
-        },
-        {
-          "kind": "structure",
-          "name": "TrackingCorridorWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.TrackingCorridorWitness",
-          "line": 1345
-        },
-        {
-          "kind": "theorem",
-          "name": "feasible_tracking_corridor_half_margin",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_tracking_corridor_half_margin",
-          "line": 1368
-        },
-        {
-          "kind": "theorem",
-          "name": "feasible_general_rate_tracking_corridor",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_general_rate_tracking_corridor",
-          "line": 1406
-        },
-        {
-          "kind": "def",
-          "name": "cycleDelta",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleDelta",
-          "line": 1455
-        },
-        {
-          "kind": "def",
-          "name": "cycleReserve",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve",
-          "line": 1459
-        },
-        {
-          "kind": "theorem",
-          "name": "cycleReserve_sustainable",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve_sustainable",
-          "line": 1462
-        },
-        {
-          "kind": "theorem",
-          "name": "cycleReserve_drains_below_floor",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve_drains_below_floor",
-          "line": 1474
-        },
-        {
-          "kind": "structure",
-          "name": "ProbeDrawSqueezeWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.ProbeDrawSqueezeWitness",
-          "line": 1487
-        },
-        {
-          "kind": "theorem",
-          "name": "probe_draw_vs_drift_squeeze_boundary",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.probe_draw_vs_drift_squeeze_boundary",
-          "line": 1499
-        },
-        {
-          "kind": "structure",
-          "name": "FourWayConfig",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayConfig",
-          "line": 1521
-        },
-        {
-          "kind": "structure",
-          "name": "FourWayFeasibleCone",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayFeasibleCone",
-          "line": 1540
-        },
-        {
-          "kind": "def",
-          "name": "feasible_cfg",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_cfg",
-          "line": 1557
-        },
-        {
-          "kind": "structure",
-          "name": "FeasibleConeWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FeasibleConeWitness",
-          "line": 1574
-        },
-        {
-          "kind": "theorem",
-          "name": "feasible_four_way_cone_witness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_four_way_cone_witness",
-          "line": 1588
-        },
-        {
-          "kind": "def",
-          "name": "sample_starvation_cfg",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sample_starvation_cfg",
-          "line": 1610
-        },
-        {
-          "kind": "structure",
-          "name": "SampleStarvationWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.SampleStarvationWitness",
-          "line": 1627
-        },
-        {
-          "kind": "theorem",
-          "name": "sample_starvation_wall_witness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sample_starvation_wall_witness",
-          "line": 1637
-        },
-        {
-          "kind": "def",
-          "name": "degree_explosion_cfg",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_explosion_cfg",
-          "line": 1651
-        },
-        {
-          "kind": "structure",
-          "name": "DegreeExplosionWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DegreeExplosionWitness",
-          "line": 1668
-        },
-        {
-          "kind": "theorem",
-          "name": "degree_explosion_wall_witness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_explosion_wall_witness",
-          "line": 1682
-        },
-        {
-          "kind": "def",
-          "name": "drift_overflow_cfg",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_overflow_cfg",
-          "line": 1701
-        },
-        {
-          "kind": "structure",
-          "name": "DriftOverflowWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DriftOverflowWitness",
-          "line": 1718
-        },
-        {
-          "kind": "theorem",
-          "name": "drift_speed_overflow_wall_witness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_speed_overflow_wall_witness",
-          "line": 1726
-        },
-        {
-          "kind": "def",
-          "name": "reserve_squeeze_cfg",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.reserve_squeeze_cfg",
-          "line": 1736
-        },
-        {
-          "kind": "structure",
-          "name": "ReserveSqueezeWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.ReserveSqueezeWitness",
-          "line": 1753
-        },
-        {
-          "kind": "theorem",
-          "name": "reserve_squeeze_wall_witness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.reserve_squeeze_wall_witness",
-          "line": 1761
-        },
-        {
-          "kind": "structure",
-          "name": "FourWayBoundaryMasterWitness",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayBoundaryMasterWitness",
-          "line": 1772
-        },
-        {
-          "kind": "theorem",
-          "name": "four_way_sample_degree_drift_reserve_wall",
-          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.four_way_sample_degree_drift_reserve_wall",
-          "line": 1801
-        }
-      ],
-      "declaration_counts": {
-        "def": 19,
-        "structure": 13,
-        "theorem": 44
       },
       "textual_markers": {
         "sorry": [],
@@ -267884,395 +266768,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 33
-    },
-    "484913ef2a16c933d56e51811c42816f2194b31f1d3d7edb78f986fdd5108b5d": {
-      "byte_size": 91864,
-      "line_count": 1742,
-      "imports": [
-        "Becoming.Kernel.Modal",
-        "ProbabilityCore.FiniteProbKrylov",
-        "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
-        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
-        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
-        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
-        "Mathlib.Data.Real.Sqrt",
-        "Mathlib.Tactic"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "BernoulliBanditEnv",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.BernoulliBanditEnv",
-          "line": 59
-        },
-        {
-          "kind": "structure",
-          "name": "AdaptiveBanditPolicy",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.AdaptiveBanditPolicy",
-          "line": 67
-        },
-        {
-          "kind": "def",
-          "name": "detPolicy",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.detPolicy",
-          "line": 73
-        },
-        {
-          "kind": "def",
-          "name": "armRewardWeight",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armRewardWeight",
-          "line": 80
-        },
-        {
-          "kind": "theorem",
-          "name": "armRewardWeight_nonneg",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armRewardWeight_nonneg",
-          "line": 83
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_armRewardWeight",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_armRewardWeight",
-          "line": 87
-        },
-        {
-          "kind": "def",
-          "name": "prefixOf",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf",
-          "line": 92
-        },
-        {
-          "kind": "def",
-          "name": "snocEquiv",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.snocEquiv",
-          "line": 96
-        },
-        {
-          "kind": "theorem",
-          "name": "snocEquiv_apply",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.snocEquiv_apply",
-          "line": 102
-        },
-        {
-          "kind": "theorem",
-          "name": "prefixOf_snoc_castSucc",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf_snoc_castSucc",
-          "line": 105
-        },
-        {
-          "kind": "theorem",
-          "name": "prefixOf_snoc_last",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf_snoc_last",
-          "line": 114
-        },
-        {
-          "kind": "def",
-          "name": "transcriptProb",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb",
-          "line": 125
-        },
-        {
-          "kind": "theorem",
-          "name": "transcriptProb_zero",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_zero",
-          "line": 129
-        },
-        {
-          "kind": "theorem",
-          "name": "transcriptProb_snoc",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_snoc",
-          "line": 134
-        },
-        {
-          "kind": "theorem",
-          "name": "transcriptProb_nonneg",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_nonneg",
-          "line": 147
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_transcriptProb_eq_one",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_transcriptProb_eq_one",
-          "line": 153
-        },
-        {
-          "kind": "def",
-          "name": "transcriptDist",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptDist",
-          "line": 181
-        },
-        {
-          "kind": "def",
-          "name": "pullCount",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount",
-          "line": 188
-        },
-        {
-          "kind": "theorem",
-          "name": "pullCount_le",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount_le",
-          "line": 191
-        },
-        {
-          "kind": "theorem",
-          "name": "pullCount_snoc",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount_snoc",
-          "line": 198
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_pullCount_two",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_pullCount_two",
-          "line": 210
-        },
-        {
-          "kind": "def",
-          "name": "expectedPulls",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls",
-          "line": 224
-        },
-        {
-          "kind": "theorem",
-          "name": "expectedPulls_nonneg",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_nonneg",
-          "line": 228
-        },
-        {
-          "kind": "theorem",
-          "name": "expectedPulls_le",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_le",
-          "line": 234
-        },
-        {
-          "kind": "theorem",
-          "name": "expectedPulls_succ",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_succ",
-          "line": 246
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_expectedPulls_two",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_expectedPulls_two",
-          "line": 309
-        },
-        {
-          "kind": "def",
-          "name": "bestMean",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bestMean",
-          "line": 323
-        },
-        {
-          "kind": "def",
-          "name": "armGap",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armGap",
-          "line": 327
-        },
-        {
-          "kind": "def",
-          "name": "expectedRegret",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedRegret",
-          "line": 331
-        },
-        {
-          "kind": "def",
-          "name": "PolicyIndist",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.PolicyIndist",
-          "line": 339
-        },
-        {
-          "kind": "theorem",
-          "name": "policyIndist_of_pulled_means_eq",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.policyIndist_of_pulled_means_eq",
-          "line": 345
-        },
-        {
-          "kind": "theorem",
-          "name": "bandit_blindness_modal_refutation",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
-          "line": 361
-        },
-        {
-          "kind": "theorem",
-          "name": "binary_pinsker",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.binary_pinsker",
-          "line": 376
-        },
-        {
-          "kind": "theorem",
-          "name": "finite_pinsker",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
-          "line": 496
-        },
-        {
-          "kind": "theorem",
-          "name": "detBandit_event_wald_binary_kl_dpi",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
-          "line": 577
-        },
-        {
-          "kind": "theorem",
-          "name": "transcriptProb_absCont",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_absCont",
-          "line": 598
-        },
-        {
-          "kind": "theorem",
-          "name": "transcript_kl_chain_rule",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
-          "line": 615
-        },
-        {
-          "kind": "theorem",
-          "name": "binaryKL_half_pm_le",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.binaryKL_half_pm_le",
-          "line": 728
-        },
-        {
-          "kind": "theorem",
-          "name": "expectation_sub_le_mul_tvDist",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectation_sub_le_mul_tvDist",
-          "line": 756
-        },
-        {
-          "kind": "theorem",
-          "name": "bandit_minimax_regret_lower_bound",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
-          "line": 804
-        },
-        {
-          "kind": "theorem",
-          "name": "bernoulli_centered_mgf_le",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernoulli_centered_mgf_le",
-          "line": 910
-        },
-        {
-          "kind": "def",
-          "name": "bernProd",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernProd",
-          "line": 1014
-        },
-        {
-          "kind": "theorem",
-          "name": "bernProd_nonneg",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernProd_nonneg",
-          "line": 1017
-        },
-        {
-          "kind": "def",
-          "name": "trueCount",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.trueCount",
-          "line": 1022
-        },
-        {
-          "kind": "theorem",
-          "name": "paired_bernoulli_hoeffding",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.paired_bernoulli_hoeffding",
-          "line": 1027
-        },
-        {
-          "kind": "def",
-          "name": "etcCommitArm",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcCommitArm",
-          "line": 1202
-        },
-        {
-          "kind": "def",
-          "name": "etcChoose",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcChoose",
-          "line": 1209
-        },
-        {
-          "kind": "def",
-          "name": "etcPolicy",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcPolicy",
-          "line": 1216
-        },
-        {
-          "kind": "theorem",
-          "name": "etc_explore_pulls",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_explore_pulls",
-          "line": 1221
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_prefix_func_eq",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_prefix_func_eq",
-          "line": 1272
-        },
-        {
-          "kind": "theorem",
-          "name": "etc_explore_transcript_sum",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_explore_transcript_sum",
-          "line": 1319
-        },
-        {
-          "kind": "theorem",
-          "name": "etc_expected_regret_le",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
-          "line": 1443
-        },
-        {
-          "kind": "def",
-          "name": "lockedArm0Policy",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.lockedArm0Policy",
-          "line": 1604
-        },
-        {
-          "kind": "def",
-          "name": "probeArm1Policy",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.probeArm1Policy",
-          "line": 1608
-        },
-        {
-          "kind": "def",
-          "name": "envHalfZero",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.envHalfZero",
-          "line": 1612
-        },
-        {
-          "kind": "def",
-          "name": "envHalfOne",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.envHalfOne",
-          "line": 1618
-        },
-        {
-          "kind": "def",
-          "name": "allTrueTranscript",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.allTrueTranscript",
-          "line": 1624
-        },
-        {
-          "kind": "theorem",
-          "name": "transcriptProb_const_arm_allTrue",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_const_arm_allTrue",
-          "line": 1627
-        },
-        {
-          "kind": "theorem",
-          "name": "active_probe_widening_separation",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
-          "line": 1637
-        },
-        {
-          "kind": "theorem",
-          "name": "locked_arm0_policy_blind_and_linear_regret",
-          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret",
-          "line": 1693
-        }
-      ],
-      "declaration_counts": {
-        "def": 22,
-        "structure": 2,
-        "theorem": 36
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "486d2fb2db0efc2cb658edd58a7f907ed94662e5ccd792478796964a34a5d730": {
       "byte_size": 1963,
@@ -299674,68 +298169,6 @@
       },
       "print_axioms_commands": 0
     },
-    "51507ccdb02957af5c7ef9027251841e9bfa5a78e885bec3acb5a15bbad11cab": {
-      "byte_size": 8342,
-      "line_count": 141,
-      "imports": [
-        "OpenFrontier.AsymmetricZhige",
-        "OverlappingBoundaries.StoppingConflictCore",
-        "OverlappingBoundaries.StoppingConflictDynamics",
-        "Becoming.EvaluativeIndependence",
-        "Mathlib.Data.Real.Basic",
-        "Mathlib.Tactic"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "preAsymmetryCustodyHorizon",
-          "qualified_name_hint": "LivingCoexistence.preAsymmetryCustodyHorizon",
-          "line": 33
-        },
-        {
-          "kind": "theorem",
-          "name": "pre_asymmetry_custody_strictly_widens_horizon",
-          "qualified_name_hint": "LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon",
-          "line": 38
-        },
-        {
-          "kind": "theorem",
-          "name": "quorum_two_of_three_survives_single_defection",
-          "qualified_name_hint": "LivingCoexistence.quorum_two_of_three_survives_single_defection",
-          "line": 59
-        },
-        {
-          "kind": "theorem",
-          "name": "fake_relabel_c1_leaves_temptation_unchanged",
-          "qualified_name_hint": "LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged",
-          "line": 66
-        },
-        {
-          "kind": "theorem",
-          "name": "orthogonal_c1_reopens_zhige_threshold",
-          "qualified_name_hint": "LivingCoexistence.orthogonal_c1_reopens_zhige_threshold",
-          "line": 80
-        },
-        {
-          "kind": "theorem",
-          "name": "above_custodial_horizon_not_entails_weak_survival",
-          "qualified_name_hint": "LivingCoexistence.above_custodial_horizon_not_entails_weak_survival",
-          "line": 113
-        }
-      ],
-      "declaration_counts": {
-        "def": 1,
-        "theorem": 5
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5169f8d2749de3189b9ff3b3e37515935ce169ec26f754a1f7c9c50d0c41704d": {
       "byte_size": 55398,
       "line_count": 990,
@@ -314028,6 +312461,237 @@
         "def": 22,
         "structure": 5,
         "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "56690aa50927241e0cedd0f2c21d32d563330b83b5d3c0d5816cec268a203e3d": {
+      "byte_size": 106264,
+      "line_count": 1948,
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Tactic",
+        "ProbabilityCore.FiniteProbKrylov",
+        "ObservationalChannels.ObservationalFidelity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "PrimalFeasible",
+          "qualified_name_hint": "ConsequenceDuality.PrimalFeasible",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "primalGap",
+          "qualified_name_hint": "ConsequenceDuality.primalGap",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "dualBound",
+          "qualified_name_hint": "ConsequenceDuality.dualBound",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "primalGap_le_dualBound",
+          "qualified_name_hint": "ConsequenceDuality.primalGap_le_dualBound",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_finset_sup'",
+          "qualified_name_hint": "ConsequenceDuality.continuous_finset_sup'",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "pi_norm_eq_sup'",
+          "qualified_name_hint": "ConsequenceDuality.pi_norm_eq_sup'",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "dualBound_attained",
+          "qualified_name_hint": "ConsequenceDuality.dualBound_attained",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "finDistPair_of_zeroSum_l1Le",
+          "qualified_name_hint": "ConsequenceDuality.finDistPair_of_zeroSum_l1Le",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "consequence_minimax_duality",
+          "qualified_name_hint": "ConsequenceDuality.consequence_minimax_duality",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "multiQueryTvError",
+          "qualified_name_hint": "ConsequenceDuality.multiQueryTvError",
+          "line": 650
+        },
+        {
+          "kind": "def",
+          "name": "multiQueryDualObj",
+          "qualified_name_hint": "ConsequenceDuality.multiQueryDualObj",
+          "line": 656
+        },
+        {
+          "kind": "theorem",
+          "name": "multiQueryDualObj_le_multiQueryTvError",
+          "qualified_name_hint": "ConsequenceDuality.multiQueryDualObj_le_multiQueryTvError",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "common_history_tv_duality",
+          "qualified_name_hint": "ConsequenceDuality.common_history_tv_duality",
+          "line": 731
+        },
+        {
+          "kind": "theorem",
+          "name": "one_query_tv_floor_via_duality",
+          "qualified_name_hint": "ConsequenceDuality.one_query_tv_floor_via_duality",
+          "line": 1110
+        },
+        {
+          "kind": "abbrev",
+          "name": "diagSupport",
+          "qualified_name_hint": "ConsequenceDuality.diagSupport",
+          "line": 1205
+        },
+        {
+          "kind": "abbrev",
+          "name": "fourFifthsBool",
+          "qualified_name_hint": "ConsequenceDuality.fourFifthsBool",
+          "line": 1211
+        },
+        {
+          "kind": "abbrev",
+          "name": "oneFifthBool",
+          "qualified_name_hint": "ConsequenceDuality.oneFifthBool",
+          "line": 1215
+        },
+        {
+          "kind": "abbrev",
+          "name": "diagLift",
+          "qualified_name_hint": "ConsequenceDuality.diagLift",
+          "line": 1219
+        },
+        {
+          "kind": "theorem",
+          "name": "two_query_diagonal_three_fifths_witness",
+          "qualified_name_hint": "ConsequenceDuality.two_query_diagonal_three_fifths_witness",
+          "line": 1223
+        },
+        {
+          "kind": "abbrev",
+          "name": "uniformPairBool",
+          "qualified_name_hint": "ConsequenceDuality.uniformPairBool",
+          "line": 1282
+        },
+        {
+          "kind": "abbrev",
+          "name": "fairBool",
+          "qualified_name_hint": "ConsequenceDuality.fairBool",
+          "line": 1286
+        },
+        {
+          "kind": "theorem",
+          "name": "joint_distribution_one_half_witness",
+          "qualified_name_hint": "ConsequenceDuality.joint_distribution_one_half_witness",
+          "line": 1291
+        },
+        {
+          "kind": "def",
+          "name": "policyMargin",
+          "qualified_name_hint": "ConsequenceDuality.policyMargin",
+          "line": 1356
+        },
+        {
+          "kind": "def",
+          "name": "fiberActionMargin",
+          "qualified_name_hint": "ConsequenceDuality.fiberActionMargin",
+          "line": 1361
+        },
+        {
+          "kind": "def",
+          "name": "fiberBestMargin",
+          "qualified_name_hint": "ConsequenceDuality.fiberBestMargin",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "policyMargin_le_fiberBestMargin",
+          "qualified_name_hint": "ConsequenceDuality.policyMargin_le_fiberBestMargin",
+          "line": 1373
+        },
+        {
+          "kind": "theorem",
+          "name": "decision_margin_minimax",
+          "qualified_name_hint": "ConsequenceDuality.decision_margin_minimax",
+          "line": 1396
+        },
+        {
+          "kind": "theorem",
+          "name": "decision_margin_pos_iff_common_action",
+          "qualified_name_hint": "ConsequenceDuality.decision_margin_pos_iff_common_action",
+          "line": 1437
+        },
+        {
+          "kind": "theorem",
+          "name": "two_state_exact_minimax",
+          "qualified_name_hint": "ConsequenceDuality.two_state_exact_minimax",
+          "line": 1462
+        },
+        {
+          "kind": "theorem",
+          "name": "public_port_vs_recipient_exact",
+          "qualified_name_hint": "ConsequenceDuality.public_port_vs_recipient_exact",
+          "line": 1579
+        },
+        {
+          "kind": "theorem",
+          "name": "b2_aliasing_08_exact_certificate",
+          "qualified_name_hint": "ConsequenceDuality.b2_aliasing_08_exact_certificate",
+          "line": 1732
+        },
+        {
+          "kind": "def",
+          "name": "diagSurvivalProb",
+          "qualified_name_hint": "ConsequenceDuality.diagSurvivalProb",
+          "line": 1801
+        },
+        {
+          "kind": "theorem",
+          "name": "diagSurvivalProb_eq",
+          "qualified_name_hint": "ConsequenceDuality.diagSurvivalProb_eq",
+          "line": 1805
+        },
+        {
+          "kind": "theorem",
+          "name": "noisy_short_word_amplification",
+          "qualified_name_hint": "ConsequenceDuality.noisy_short_word_amplification",
+          "line": 1817
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 6,
+        "def": 9,
+        "theorem": 19
       },
       "textual_markers": {
         "sorry": [],
@@ -331425,251 +330089,6 @@
       },
       "print_axioms_commands": 0
     },
-    "5a9b0de6e4fb4838a933f3dcf374889776e2c3bfa0d1013db8f38b68b57ed612": {
-      "byte_size": 36981,
-      "line_count": 715,
-      "imports": [
-        "RealDynamics.FrobeniusResidual",
-        "Mathlib.Tactic"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "repSep",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep",
-          "line": 59
-        },
-        {
-          "kind": "def",
-          "name": "rawGap",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap",
-          "line": 63
-        },
-        {
-          "kind": "def",
-          "name": "encodedMean",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.encodedMean",
-          "line": 67
-        },
-        {
-          "kind": "def",
-          "name": "dormantDelta",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormantDelta",
-          "line": 72
-        },
-        {
-          "kind": "structure",
-          "name": "DormantActivationWitness",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness",
-          "line": 77
-        },
-        {
-          "kind": "theorem",
-          "name": "dormant_fiber_blackbox_blind_yet_lowrank_activatable",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_blackbox_blind_yet_lowrank_activatable",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "dormant_fiber_encoder_activates",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_encoder_activates",
-          "line": 121
-        },
-        {
-          "kind": "theorem",
-          "name": "dormant_fiber_fin3_witness",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_fin3_witness",
-          "line": 133
-        },
-        {
-          "kind": "def",
-          "name": "sgn",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn",
-          "line": 158
-        },
-        {
-          "kind": "def",
-          "name": "chi",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi",
-          "line": 162
-        },
-        {
-          "kind": "def",
-          "name": "toggle",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle",
-          "line": 166
-        },
-        {
-          "kind": "def",
-          "name": "walshPoly",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.walshPoly",
-          "line": 170
-        },
-        {
-          "kind": "theorem",
-          "name": "sgn_not",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_not",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "sgn_sq",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_sq",
-          "line": 177
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_sq",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_sq",
-          "line": 180
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_values",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_values",
-          "line": 186
-        },
-        {
-          "kind": "theorem",
-          "name": "toggle_involutive",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_involutive",
-          "line": 197
-        },
-        {
-          "kind": "theorem",
-          "name": "toggle_ne_self",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_ne_self",
-          "line": 207
-        },
-        {
-          "kind": "def",
-          "name": "toggleEquiv",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggleEquiv",
-          "line": 216
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_toggle_mem",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_toggle_mem",
-          "line": 222
-        },
-        {
-          "kind": "theorem",
-          "name": "uniformSum_chi_eq_zero_of_nonempty",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_eq_zero_of_nonempty",
-          "line": 240
-        },
-        {
-          "kind": "theorem",
-          "name": "chi_univ_mul_chi",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_univ_mul_chi",
-          "line": 252
-        },
-        {
-          "kind": "theorem",
-          "name": "uniformSum_chi_univ_mul_chi_eq_zero",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero",
-          "line": 265
-        },
-        {
-          "kind": "theorem",
-          "name": "parity_orthogonal_to_all_strict_submonomials",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.parity_orthogonal_to_all_strict_submonomials",
-          "line": 287
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_one_hypercube",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sum_one_hypercube",
-          "line": 308
-        },
-        {
-          "kind": "theorem",
-          "name": "low_degree_approximation_l2_floor_on_parity",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.low_degree_approximation_l2_floor_on_parity",
-          "line": 318
-        },
-        {
-          "kind": "theorem",
-          "name": "missing_pair_of_card_lt_half",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half",
-          "line": 359
-        },
-        {
-          "kind": "def",
-          "name": "flippedParity",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.flippedParity",
-          "line": 394
-        },
-        {
-          "kind": "structure",
-          "name": "UndersampledParityFlip",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip",
-          "line": 399
-        },
-        {
-          "kind": "theorem",
-          "name": "undersampled_parity_consistent_sign_flip",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.undersampled_parity_consistent_sign_flip",
-          "line": 409
-        },
-        {
-          "kind": "def",
-          "name": "conj2Bipolar",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar",
-          "line": 487
-        },
-        {
-          "kind": "def",
-          "name": "conj2Support",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Support",
-          "line": 491
-        },
-        {
-          "kind": "def",
-          "name": "conj2Coeffs",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Coeffs",
-          "line": 495
-        },
-        {
-          "kind": "structure",
-          "name": "Conj2LowDegreeWitness",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness",
-          "line": 503
-        },
-        {
-          "kind": "structure",
-          "name": "TwoSidedDegreeWallWitness",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness",
-          "line": 514
-        },
-        {
-          "kind": "theorem",
-          "name": "conj2_low_degree_witness",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness",
-          "line": 531
-        },
-        {
-          "kind": "theorem",
-          "name": "two_sided_degree_d_blindness_vs_learning_wall",
-          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall",
-          "line": 705
-        }
-      ],
-      "declaration_counts": {
-        "def": 13,
-        "structure": 4,
-        "theorem": 20
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "5aacd09dbd7bc3762fe232de411c5be613a6c8f0a5371f8515150a0f8d92ede1": {
       "byte_size": 29573,
       "line_count": 546,
@@ -345384,6 +343803,490 @@
         "unsafe": []
       },
       "print_axioms_commands": 30
+    },
+    "5ed34e194232d6d2a5bc9d74b4cfce6f2986c91ab70fa8b0676265c6b5d22f86": {
+      "byte_size": 84521,
+      "line_count": 1634,
+      "imports": [
+        "RealDynamics.FrobeniusResidual",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.PassThroughWaldBridge",
+        "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+        "ProbabilityCore.ClassicalRecovery",
+        "ProbabilityCore.DonskerVaradhan",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "sgn",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "chi",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "toggle",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "walshPoly",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.walshPoly",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "sgn_not",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn_not",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "sgn_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn_sq",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_sq",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_values",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_values",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "toggle_involutive",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle_involutive",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "toggle_ne_self",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle_ne_self",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "toggleEquiv",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggleEquiv",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_toggle_mem",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_toggle_mem",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformSum_chi_eq_zero_of_nonempty",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.uniformSum_chi_eq_zero_of_nonempty",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_univ_mul_chi",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_univ_mul_chi",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformSum_chi_univ_mul_chi_eq_zero",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.uniformSum_chi_univ_mul_chi_eq_zero",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_orthogonal_to_all_strict_submonomials",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.parity_orthogonal_to_all_strict_submonomials",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_one_hypercube",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sum_one_hypercube",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "low_degree_approximation_l2_floor_on_parity",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.low_degree_approximation_l2_floor_on_parity",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "missing_pair_of_card_lt_half",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.missing_pair_of_card_lt_half",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "flippedParity",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.flippedParity",
+          "line": 304
+        },
+        {
+          "kind": "structure",
+          "name": "UndersampledParityFlip",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.UndersampledParityFlip",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "undersampled_parity_consistent_sign_flip",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.undersampled_parity_consistent_sign_flip",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_log_one_sub_ge_two_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.neg_log_one_sub_ge_two_sq",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_pinsker_ineq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.binary_pinsker_ineq",
+          "line": 437
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_pinsker_ineq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.finite_pinsker_ineq",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_tvDist_le_sqrt_two_kl",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.two_mul_tvDist_le_sqrt_two_kl",
+          "line": 455
+        },
+        {
+          "kind": "def",
+          "name": "iidFinDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iidFinDist",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "piConsEquiv",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.piConsEquiv",
+          "line": 479
+        },
+        {
+          "kind": "theorem",
+          "name": "iid_absCont",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iid_absCont",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "iid_klDiv_eq_mul",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iid_klDiv_eq_mul",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "lecam_two_point_tv_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_tv_floor",
+          "line": 592
+        },
+        {
+          "kind": "theorem",
+          "name": "lecam_two_point_pinsker_bound",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_pinsker_bound",
+          "line": 656
+        },
+        {
+          "kind": "theorem",
+          "name": "lecam_two_point_sample_lower_bound",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_sample_lower_bound",
+          "line": 673
+        },
+        {
+          "kind": "theorem",
+          "name": "wald_chernoff_pinsker_sample_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.wald_chernoff_pinsker_sample_floor",
+          "line": 699
+        },
+        {
+          "kind": "def",
+          "name": "labelProb",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.labelProb",
+          "line": 735
+        },
+        {
+          "kind": "def",
+          "name": "hypercubeLabelDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercubeLabelDist",
+          "line": 740
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_two_point_support",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sum_two_point_support",
+          "line": 765
+        },
+        {
+          "kind": "theorem",
+          "name": "hypercube_pair_tvDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_tvDist",
+          "line": 782
+        },
+        {
+          "kind": "theorem",
+          "name": "hypercube_pair_klDiv",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_klDiv",
+          "line": 853
+        },
+        {
+          "kind": "theorem",
+          "name": "hypercube_pair_absCont",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_absCont",
+          "line": 921
+        },
+        {
+          "kind": "structure",
+          "name": "HypercubeLeCamFloorWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.HypercubeLeCamFloorWitness",
+          "line": 940
+        },
+        {
+          "kind": "theorem",
+          "name": "degree_d_hypercube_lecam_sample_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_d_hypercube_lecam_sample_floor",
+          "line": 970
+        },
+        {
+          "kind": "def",
+          "name": "driftTarget",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget",
+          "line": 1006
+        },
+        {
+          "kind": "theorem",
+          "name": "driftTarget_step_norm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget_step_norm",
+          "line": 1009
+        },
+        {
+          "kind": "theorem",
+          "name": "driftTarget_cadence_norm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget_cadence_norm",
+          "line": 1019
+        },
+        {
+          "kind": "structure",
+          "name": "DriftOutrunWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DriftOutrunWitness",
+          "line": 1031
+        },
+        {
+          "kind": "theorem",
+          "name": "drift_velocity_cadence_outruns_gap_margin",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_velocity_cadence_outruns_gap_margin",
+          "line": 1060
+        },
+        {
+          "kind": "def",
+          "name": "nCrit",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.nCrit",
+          "line": 1159
+        },
+        {
+          "kind": "structure",
+          "name": "TrackingCorridorWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.TrackingCorridorWitness",
+          "line": 1164
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_tracking_corridor_half_margin",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_tracking_corridor_half_margin",
+          "line": 1187
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_general_rate_tracking_corridor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_general_rate_tracking_corridor",
+          "line": 1225
+        },
+        {
+          "kind": "def",
+          "name": "cycleDelta",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleDelta",
+          "line": 1274
+        },
+        {
+          "kind": "def",
+          "name": "cycleReserve",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve",
+          "line": 1278
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleReserve_sustainable",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve_sustainable",
+          "line": 1281
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleReserve_drains_below_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve_drains_below_floor",
+          "line": 1293
+        },
+        {
+          "kind": "structure",
+          "name": "ProbeDrawSqueezeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.ProbeDrawSqueezeWitness",
+          "line": 1306
+        },
+        {
+          "kind": "theorem",
+          "name": "probe_draw_vs_drift_squeeze_boundary",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.probe_draw_vs_drift_squeeze_boundary",
+          "line": 1318
+        },
+        {
+          "kind": "structure",
+          "name": "FourWayConfig",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayConfig",
+          "line": 1340
+        },
+        {
+          "kind": "structure",
+          "name": "FourWayFeasibleCone",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayFeasibleCone",
+          "line": 1359
+        },
+        {
+          "kind": "def",
+          "name": "feasible_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_cfg",
+          "line": 1376
+        },
+        {
+          "kind": "structure",
+          "name": "FeasibleConeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FeasibleConeWitness",
+          "line": 1393
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_four_way_cone_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_four_way_cone_witness",
+          "line": 1407
+        },
+        {
+          "kind": "def",
+          "name": "sample_starvation_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sample_starvation_cfg",
+          "line": 1429
+        },
+        {
+          "kind": "structure",
+          "name": "SampleStarvationWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.SampleStarvationWitness",
+          "line": 1446
+        },
+        {
+          "kind": "theorem",
+          "name": "sample_starvation_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sample_starvation_wall_witness",
+          "line": 1456
+        },
+        {
+          "kind": "def",
+          "name": "degree_explosion_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_explosion_cfg",
+          "line": 1470
+        },
+        {
+          "kind": "structure",
+          "name": "DegreeExplosionWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DegreeExplosionWitness",
+          "line": 1487
+        },
+        {
+          "kind": "theorem",
+          "name": "degree_explosion_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_explosion_wall_witness",
+          "line": 1501
+        },
+        {
+          "kind": "def",
+          "name": "drift_overflow_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_overflow_cfg",
+          "line": 1520
+        },
+        {
+          "kind": "structure",
+          "name": "DriftOverflowWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DriftOverflowWitness",
+          "line": 1537
+        },
+        {
+          "kind": "theorem",
+          "name": "drift_speed_overflow_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_speed_overflow_wall_witness",
+          "line": 1545
+        },
+        {
+          "kind": "def",
+          "name": "reserve_squeeze_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.reserve_squeeze_cfg",
+          "line": 1555
+        },
+        {
+          "kind": "structure",
+          "name": "ReserveSqueezeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.ReserveSqueezeWitness",
+          "line": 1572
+        },
+        {
+          "kind": "theorem",
+          "name": "reserve_squeeze_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.reserve_squeeze_wall_witness",
+          "line": 1580
+        },
+        {
+          "kind": "structure",
+          "name": "FourWayBoundaryMasterWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayBoundaryMasterWitness",
+          "line": 1591
+        },
+        {
+          "kind": "theorem",
+          "name": "four_way_sample_degree_drift_reserve_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.four_way_sample_degree_drift_reserve_wall",
+          "line": 1620
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "structure": 13,
+        "theorem": 44
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "5ee32a11bbf1511777ab196d9826a10b9c9dd1d25db11aee59557f7cdba2fb4d": {
       "byte_size": 4470,
@@ -456304,208 +455207,6 @@
       },
       "print_axioms_commands": 16
     },
-    "7cdefe983623dfccbef2f57d3b74ee0417fd2d9d00c988067a02e28bcf290a52": {
-      "byte_size": 38215,
-      "line_count": 698,
-      "imports": [
-        "Mathlib.Analysis.LocallyConvex.Separation",
-        "Mathlib.Analysis.Convex.StdSimplex",
-        "Mathlib.Analysis.Normed.Module.FiniteDimension",
-        "Mathlib.Tactic",
-        "ConsequenceDuality",
-        "DualityBridges"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "MarkovKernel",
-          "qualified_name_hint": "DualityLifting.MarkovKernel",
-          "line": 29
-        },
-        {
-          "kind": "def",
-          "name": "kernelMatrix",
-          "qualified_name_hint": "DualityLifting.kernelMatrix",
-          "line": 33
-        },
-        {
-          "kind": "abbrev",
-          "name": "pushKernel",
-          "qualified_name_hint": "DualityLifting.pushKernel",
-          "line": 37
-        },
-        {
-          "kind": "def",
-          "name": "iterStepOp",
-          "qualified_name_hint": "DualityLifting.iterStepOp",
-          "line": 42
-        },
-        {
-          "kind": "def",
-          "name": "osc",
-          "qualified_name_hint": "DualityLifting.osc",
-          "line": 48
-        },
-        {
-          "kind": "def",
-          "name": "mid",
-          "qualified_name_hint": "DualityLifting.mid",
-          "line": 52
-        },
-        {
-          "kind": "theorem",
-          "name": "sum_stepOp_eq_pushKernel",
-          "qualified_name_hint": "DualityLifting.sum_stepOp_eq_pushKernel",
-          "line": 55
-        },
-        {
-          "kind": "theorem",
-          "name": "stepOp_const",
-          "qualified_name_hint": "DualityLifting.stepOp_const",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "iterStepOp_const",
-          "qualified_name_hint": "DualityLifting.iterStepOp_const",
-          "line": 77
-        },
-        {
-          "kind": "theorem",
-          "name": "stepOp_sub",
-          "qualified_name_hint": "DualityLifting.stepOp_sub",
-          "line": 83
-        },
-        {
-          "kind": "theorem",
-          "name": "stepOp_smul_right",
-          "qualified_name_hint": "DualityLifting.stepOp_smul_right",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "stepOp_finset_sum",
-          "qualified_name_hint": "DualityLifting.stepOp_finset_sum",
-          "line": 94
-        },
-        {
-          "kind": "theorem",
-          "name": "iterStepOp_sub",
-          "qualified_name_hint": "DualityLifting.iterStepOp_sub",
-          "line": 101
-        },
-        {
-          "kind": "theorem",
-          "name": "iterStepOp_finset_sum",
-          "qualified_name_hint": "DualityLifting.iterStepOp_finset_sum",
-          "line": 108
-        },
-        {
-          "kind": "theorem",
-          "name": "iterStepOp_smul_right",
-          "qualified_name_hint": "DualityLifting.iterStepOp_smul_right",
-          "line": 116
-        },
-        {
-          "kind": "theorem",
-          "name": "iterStepOp_linear_residual",
-          "qualified_name_hint": "DualityLifting.iterStepOp_linear_residual",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "osc_nonneg",
-          "qualified_name_hint": "DualityLifting.osc_nonneg",
-          "line": 134
-        },
-        {
-          "kind": "theorem",
-          "name": "abs_sub_mid_le_half_osc",
-          "qualified_name_hint": "DualityLifting.abs_sub_mid_le_half_osc",
-          "line": 143
-        },
-        {
-          "kind": "theorem",
-          "name": "half_osc_le_sup_abs",
-          "qualified_name_hint": "DualityLifting.half_osc_le_sup_abs",
-          "line": 153
-        },
-        {
-          "kind": "theorem",
-          "name": "osc_stepOp_le_dobrushin",
-          "qualified_name_hint": "DualityLifting.osc_stepOp_le_dobrushin",
-          "line": 167
-        },
-        {
-          "kind": "theorem",
-          "name": "osc_iterStepOp_le",
-          "qualified_name_hint": "DualityLifting.osc_iterStepOp_le",
-          "line": 216
-        },
-        {
-          "kind": "theorem",
-          "name": "dobrushin_dualBound_lift",
-          "qualified_name_hint": "DualityLifting.dobrushin_dualBound_lift",
-          "line": 228
-        },
-        {
-          "kind": "theorem",
-          "name": "dobrushin_horizon_primalGap_bound",
-          "qualified_name_hint": "DualityLifting.dobrushin_horizon_primalGap_bound",
-          "line": 261
-        },
-        {
-          "kind": "def",
-          "name": "prodQueryFamily",
-          "qualified_name_hint": "DualityLifting.prodQueryFamily",
-          "line": 287
-        },
-        {
-          "kind": "def",
-          "name": "prodSumConsequence",
-          "qualified_name_hint": "DualityLifting.prodSumConsequence",
-          "line": 293
-        },
-        {
-          "kind": "theorem",
-          "name": "tensor_dualBound_subadditive",
-          "qualified_name_hint": "DualityLifting.tensor_dualBound_subadditive",
-          "line": 297
-        },
-        {
-          "kind": "theorem",
-          "name": "coupled_relational_gap_witness",
-          "qualified_name_hint": "DualityLifting.coupled_relational_gap_witness",
-          "line": 341
-        },
-        {
-          "kind": "theorem",
-          "name": "empirical_estimate_error_bound",
-          "qualified_name_hint": "DualityLifting.empirical_estimate_error_bound",
-          "line": 584
-        },
-        {
-          "kind": "theorem",
-          "name": "empirical_threshold_safety_certificate",
-          "qualified_name_hint": "DualityLifting.empirical_threshold_safety_certificate",
-          "line": 679
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 6,
-        "structure": 1,
-        "theorem": 21
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "7cfc987f99713b5e6d060055ae1e35147355ab597d618625823e316dc7c1627d": {
       "byte_size": 5587,
       "line_count": 122,
@@ -480376,25 +479077,6 @@
       },
       "print_axioms_commands": 0
     },
-    "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af": {
-      "byte_size": 122,
-      "line_count": 3,
-      "imports": [
-        "TransitionEscape.Core",
-        "TransitionEscape.CoalitionBasinDynamics",
-        "TransitionEscape.SynthesisAndFirewalls"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "8512d70485b8f0749969f77677691471ddd2e74df4565178ba7ad3fd42064664": {
       "byte_size": 2433,
       "line_count": 49,
@@ -490425,6 +489107,27 @@
         "structure": 4,
         "theorem": 3
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "891c2dbfbf858c0aea291e5fa954dc5c0e1e9aa712c2914a181afc4113b5c2d9": {
+      "byte_size": 211,
+      "line_count": 5,
+      "imports": [
+        "TransitionEscape.Core",
+        "TransitionEscape.SeedbedAntiCapture",
+        "TransitionEscape.CoalitionBasinDynamics",
+        "TransitionEscape.SynthesisAndFirewalls",
+        "TransitionEscape.PreAsymmetryLockAndC1"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -509611,6 +508314,120 @@
         "unsafe": []
       },
       "print_axioms_commands": 41
+    },
+    "8e5ba702c5db9d770125c07730c840340766e7e175f990cb9db5a128eb5a9a13": {
+      "byte_size": 22312,
+      "line_count": 402,
+      "imports": [
+        "RealDynamics.FrobeniusResidual",
+        "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "repSep",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "rawGap",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "encodedMean",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.encodedMean",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "dormantDelta",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormantDelta",
+          "line": 73
+        },
+        {
+          "kind": "structure",
+          "name": "DormantActivationWitness",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "dormant_fiber_blackbox_blind_yet_lowrank_activatable",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_blackbox_blind_yet_lowrank_activatable",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "dormant_fiber_encoder_activates",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_encoder_activates",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "dormant_fiber_fin3_witness",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_fin3_witness",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "conj2Bipolar",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "conj2Support",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Support",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "conj2Coeffs",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Coeffs",
+          "line": 182
+        },
+        {
+          "kind": "structure",
+          "name": "Conj2LowDegreeWitness",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness",
+          "line": 190
+        },
+        {
+          "kind": "structure",
+          "name": "TwoSidedDegreeWallWitness",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "conj2_low_degree_witness",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "two_sided_degree_d_blindness_vs_learning_wall",
+          "qualified_name_hint": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall",
+          "line": 392
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 3,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "8e7be2b1a9773e75c1f3a222b77d4ed39256cae98baf3eb5acb1894b7a199be7": {
       "byte_size": 6901,
@@ -699058,33 +697875,6 @@
       },
       "print_axioms_commands": 0
     },
-    "c6b08fa5a27e41b14ff35c28a484f880364a2ee4e5c4dece504885761a4765c1": {
-      "byte_size": 2335,
-      "line_count": 40,
-      "imports": [
-        "LivingCoexistence.SeedbedAntiCapture",
-        "LivingCoexistence.PreAsymmetryLockAndC1"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "living_coexistence_open_future_and_custodial_horizon",
-          "qualified_name_hint": "LivingCoexistence.living_coexistence_open_future_and_custodial_horizon",
-          "line": 30
-        }
-      ],
-      "declaration_counts": {
-        "theorem": 1
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "c6ba7c7e03852b0e2a1712b21c20fb38df7969dc81a4b17cd932397030612808": {
       "byte_size": 12623,
       "line_count": 219,
@@ -720319,6 +719109,374 @@
         "def": 15,
         "inductive": 1,
         "theorem": 39
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ce0c46747538c9479f0712f0238b086be6311ee72eca3625409774e32f0fcd54": {
+      "byte_size": 50991,
+      "line_count": 961,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Viability",
+        "Becoming.GuardHorizon",
+        "Becoming.PassThroughDiscovery",
+        "Becoming.Clearing",
+        "Becoming.Standpoints",
+        "Becoming.Weightings",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.EndogenousOrder"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RefluxState",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxState",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "refluxFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxFloor",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "aboveFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.aboveFloor",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "coarseObs",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coarseObs",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "historySplitObs",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.historySplitObs",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "splitReserveObs",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitReserveObs",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "refluxStep",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxStep",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "refluxProc",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxProc",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "refluxGood",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxGood",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "refluxLive",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxLive",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "nomSteady",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.nomSteady",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "coupledInit",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledInit",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "coupledWarn",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledWarn",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "coupledAdapted",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupledAdapted",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "InPreExtinction",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.InPreExtinction",
+          "line": 154
+        },
+        {
+          "kind": "abbrev",
+          "name": "PreExtinctionState",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.PreExtinctionState",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "inPreExtinction_aboveFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.inPreExtinction_aboveFloor",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "endogenousSplitPolicy",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.endogenousSplitPolicy",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "splitClosedProc",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitClosedProc",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "splitClosed_certificate",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.splitClosed_certificate",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "pre_extinction_history_split_before_death",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.pre_extinction_history_split_before_death",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_refutes_exactSummary_and_uniform",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coarse_refutes_exactSummary_and_uniform",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "preExtinction_good_of_same_reserve",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.preExtinction_good_of_same_reserve",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_split_restores_viability_pre_extinction",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.endogenous_split_restores_viability_pre_extinction",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "reflux_forces_partition_split",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.reflux_forces_partition_split",
+          "line": 428
+        },
+        {
+          "kind": "structure",
+          "name": "RefluxUpdater",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "refluxHitCount",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount",
+          "line": 489
+        },
+        {
+          "kind": "def",
+          "name": "RefluxUpdater.posAt",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt",
+          "line": 494
+        },
+        {
+          "kind": "def",
+          "name": "RefluxUpdater.ranksAt",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.ranksAt",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "refluxHitCount_add",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount_add",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "refluxHitCount_mono",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.refluxHitCount_mono",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "RefluxUpdater.posAt_eq_init_add_mul",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt_eq_init_add_mul",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "RefluxUpdater.posAt_mono",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.RefluxUpdater.posAt_mono",
+          "line": 525
+        },
+        {
+          "kind": "theorem",
+          "name": "ranksNet_increasingInOwn_of_bounds",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.ranksNet_increasingInOwn_of_bounds",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_reflux_induces_increasingInOwn_on_closure",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.coupled_reflux_induces_increasingInOwn_on_closure",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "reflux_closure_ranksNet_increasingInOwn",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.reflux_closure_ranksNet_increasingInOwn",
+          "line": 609
+        },
+        {
+          "kind": "def",
+          "name": "clearingAll",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingAll",
+          "line": 626
+        },
+        {
+          "kind": "def",
+          "name": "clearingRefluxClosure",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingRefluxClosure",
+          "line": 633
+        },
+        {
+          "kind": "def",
+          "name": "clearingItems",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.clearingItems",
+          "line": 639
+        },
+        {
+          "kind": "theorem",
+          "name": "one_way_dependent_never_forced_by_reflux",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.one_way_dependent_never_forced_by_reflux",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "morphogenesis_respects_firewall2",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
+          "line": 741
+        },
+        {
+          "kind": "structure",
+          "name": "TowerState",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.TowerState",
+          "line": 795
+        },
+        {
+          "kind": "def",
+          "name": "towerFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerFloor",
+          "line": 800
+        },
+        {
+          "kind": "def",
+          "name": "towerAboveFloor",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerAboveFloor",
+          "line": 803
+        },
+        {
+          "kind": "def",
+          "name": "towerStep",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerStep",
+          "line": 808
+        },
+        {
+          "kind": "def",
+          "name": "towerSplitProc",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerSplitProc",
+          "line": 815
+        },
+        {
+          "kind": "def",
+          "name": "towerLive",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerLive",
+          "line": 820
+        },
+        {
+          "kind": "def",
+          "name": "towerGood",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.towerGood",
+          "line": 825
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_of_mem_upto",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.lt_of_mem_upto",
+          "line": 829
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_upto_distinctUnder_contextEq",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_upto_distinctUnder_contextEq",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_upto_distinctUnder_eq",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_upto_distinctUnder_eq",
+          "line": 848
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_stage_split_viable",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_stage_split_viable",
+          "line": 858
+        },
+        {
+          "kind": "theorem",
+          "name": "tower_escapes_finite_bound",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.tower_escapes_finite_bound",
+          "line": 886
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_beq_refl",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.nat_beq_refl",
+          "line": 916
+        },
+        {
+          "kind": "theorem",
+          "name": "eq_of_nat_beq_true",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.eq_of_nat_beq_true",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "unbounded_morphogenetic_tower",
+          "qualified_name_hint": "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower",
+          "line": 935
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 28,
+        "structure": 3,
+        "theorem": 24
       },
       "textual_markers": {
         "sorry": [],
@@ -758873,6 +758031,397 @@
         "def": 22,
         "structure": 2,
         "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d85a6ad293c29ac7357a309709e621997ba2e01e550f3f781b5b4798af604f96": {
+      "byte_size": 82290,
+      "line_count": 1563,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "ProbabilityCore.FiniteProbKrylov",
+        "ProbabilityCore.ClassicalRecovery",
+        "ConstructiveSynthesis.WaldChernoffDetectionWitnesses",
+        "ConstructiveSynthesis.PassThroughWaldBridge",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "BernoulliBanditEnv",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.BernoulliBanditEnv",
+          "line": 61
+        },
+        {
+          "kind": "structure",
+          "name": "AdaptiveBanditPolicy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.AdaptiveBanditPolicy",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "detPolicy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.detPolicy",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "armRewardWeight",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armRewardWeight",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "armRewardWeight_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armRewardWeight_nonneg",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_armRewardWeight",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_armRewardWeight",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "prefixOf",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "snocEquiv",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.snocEquiv",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "snocEquiv_apply",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.snocEquiv_apply",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixOf_snoc_castSucc",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf_snoc_castSucc",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixOf_snoc_last",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.prefixOf_snoc_last",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "transcriptProb",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_zero",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_zero",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_snoc",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_snoc",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_nonneg",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_transcriptProb_eq_one",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_transcriptProb_eq_one",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "transcriptDist",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptDist",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "pullCount",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "pullCount_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount_le",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "pullCount_snoc",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.pullCount_snoc",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_pullCount_two",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_pullCount_two",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "expectedPulls",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedPulls_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_nonneg",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedPulls_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_le",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedPulls_succ",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedPulls_succ",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_expectedPulls_two",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_expectedPulls_two",
+          "line": 311
+        },
+        {
+          "kind": "def",
+          "name": "bestMean",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bestMean",
+          "line": 325
+        },
+        {
+          "kind": "def",
+          "name": "armGap",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.armGap",
+          "line": 329
+        },
+        {
+          "kind": "def",
+          "name": "expectedRegret",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectedRegret",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "PolicyIndist",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.PolicyIndist",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "policyIndist_of_pulled_means_eq",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.policyIndist_of_pulled_means_eq",
+          "line": 347
+        },
+        {
+          "kind": "theorem",
+          "name": "bandit_blindness_modal_refutation",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_pinsker",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.binary_pinsker",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_pinsker",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "detBandit_event_wald_binary_kl_dpi",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_absCont",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_absCont",
+          "line": 419
+        },
+        {
+          "kind": "theorem",
+          "name": "transcript_kl_chain_rule",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "binaryKL_half_pm_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.binaryKL_half_pm_le",
+          "line": 549
+        },
+        {
+          "kind": "theorem",
+          "name": "expectation_sub_le_mul_tvDist",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.expectation_sub_le_mul_tvDist",
+          "line": 577
+        },
+        {
+          "kind": "theorem",
+          "name": "bandit_minimax_regret_lower_bound",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "bernoulli_centered_mgf_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernoulli_centered_mgf_le",
+          "line": 731
+        },
+        {
+          "kind": "def",
+          "name": "bernProd",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernProd",
+          "line": 835
+        },
+        {
+          "kind": "theorem",
+          "name": "bernProd_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.bernProd_nonneg",
+          "line": 838
+        },
+        {
+          "kind": "def",
+          "name": "trueCount",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.trueCount",
+          "line": 843
+        },
+        {
+          "kind": "theorem",
+          "name": "paired_bernoulli_hoeffding",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.paired_bernoulli_hoeffding",
+          "line": 848
+        },
+        {
+          "kind": "def",
+          "name": "etcCommitArm",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcCommitArm",
+          "line": 1023
+        },
+        {
+          "kind": "def",
+          "name": "etcChoose",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcChoose",
+          "line": 1030
+        },
+        {
+          "kind": "def",
+          "name": "etcPolicy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etcPolicy",
+          "line": 1037
+        },
+        {
+          "kind": "theorem",
+          "name": "etc_explore_pulls",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_explore_pulls",
+          "line": 1042
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_prefix_func_eq",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.sum_prefix_func_eq",
+          "line": 1093
+        },
+        {
+          "kind": "theorem",
+          "name": "etc_explore_transcript_sum",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_explore_transcript_sum",
+          "line": 1140
+        },
+        {
+          "kind": "theorem",
+          "name": "etc_expected_regret_le",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+          "line": 1264
+        },
+        {
+          "kind": "def",
+          "name": "lockedArm0Policy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.lockedArm0Policy",
+          "line": 1425
+        },
+        {
+          "kind": "def",
+          "name": "probeArm1Policy",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.probeArm1Policy",
+          "line": 1429
+        },
+        {
+          "kind": "def",
+          "name": "envHalfZero",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.envHalfZero",
+          "line": 1433
+        },
+        {
+          "kind": "def",
+          "name": "envHalfOne",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.envHalfOne",
+          "line": 1439
+        },
+        {
+          "kind": "def",
+          "name": "allTrueTranscript",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.allTrueTranscript",
+          "line": 1445
+        },
+        {
+          "kind": "theorem",
+          "name": "transcriptProb_const_arm_allTrue",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.transcriptProb_const_arm_allTrue",
+          "line": 1448
+        },
+        {
+          "kind": "theorem",
+          "name": "active_probe_widening_separation",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+          "line": 1458
+        },
+        {
+          "kind": "theorem",
+          "name": "locked_arm0_policy_blind_and_linear_regret",
+          "qualified_name_hint": "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret",
+          "line": 1514
+        }
+      ],
+      "declaration_counts": {
+        "def": 22,
+        "structure": 2,
+        "theorem": 36
       },
       "textual_markers": {
         "sorry": [],
@@ -817275,6 +816824,208 @@
         "def": 19,
         "structure": 6,
         "theorem": 44
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ea19a5b90319bd038bbc3b3f264c3524ea622776c63398c3dd4aefc921d3cf8c": {
+      "byte_size": 38208,
+      "line_count": 698,
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Tactic",
+        "ConsequenceDuality",
+        "DualityBridges"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MarkovKernel",
+          "qualified_name_hint": "DualityLifting.MarkovKernel",
+          "line": 29
+        },
+        {
+          "kind": "def",
+          "name": "kernelMatrix",
+          "qualified_name_hint": "DualityLifting.kernelMatrix",
+          "line": 33
+        },
+        {
+          "kind": "abbrev",
+          "name": "pushKernel",
+          "qualified_name_hint": "DualityLifting.pushKernel",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "iterStepOp",
+          "qualified_name_hint": "DualityLifting.iterStepOp",
+          "line": 42
+        },
+        {
+          "kind": "def",
+          "name": "osc",
+          "qualified_name_hint": "DualityLifting.osc",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "mid",
+          "qualified_name_hint": "DualityLifting.mid",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_stepOp_eq_pushKernel",
+          "qualified_name_hint": "DualityLifting.sum_stepOp_eq_pushKernel",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "stepOp_const",
+          "qualified_name_hint": "DualityLifting.stepOp_const",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "iterStepOp_const",
+          "qualified_name_hint": "DualityLifting.iterStepOp_const",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "stepOp_sub",
+          "qualified_name_hint": "DualityLifting.stepOp_sub",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "stepOp_smul_right",
+          "qualified_name_hint": "DualityLifting.stepOp_smul_right",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "stepOp_finset_sum",
+          "qualified_name_hint": "DualityLifting.stepOp_finset_sum",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "iterStepOp_sub",
+          "qualified_name_hint": "DualityLifting.iterStepOp_sub",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "iterStepOp_finset_sum",
+          "qualified_name_hint": "DualityLifting.iterStepOp_finset_sum",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "iterStepOp_smul_right",
+          "qualified_name_hint": "DualityLifting.iterStepOp_smul_right",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "iterStepOp_linear_residual",
+          "qualified_name_hint": "DualityLifting.iterStepOp_linear_residual",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "osc_nonneg",
+          "qualified_name_hint": "DualityLifting.osc_nonneg",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_sub_mid_le_half_osc",
+          "qualified_name_hint": "DualityLifting.abs_sub_mid_le_half_osc",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "half_osc_le_sup_abs",
+          "qualified_name_hint": "DualityLifting.half_osc_le_sup_abs",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "osc_stepOp_le_dobrushin",
+          "qualified_name_hint": "DualityLifting.osc_stepOp_le_dobrushin",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "osc_iterStepOp_le",
+          "qualified_name_hint": "DualityLifting.osc_iterStepOp_le",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "dobrushin_dualBound_lift",
+          "qualified_name_hint": "DualityLifting.dobrushin_dualBound_lift",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "dobrushin_horizon_primalGap_bound",
+          "qualified_name_hint": "DualityLifting.dobrushin_horizon_primalGap_bound",
+          "line": 261
+        },
+        {
+          "kind": "def",
+          "name": "prodQueryFamily",
+          "qualified_name_hint": "DualityLifting.prodQueryFamily",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "prodSumConsequence",
+          "qualified_name_hint": "DualityLifting.prodSumConsequence",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "tensor_dualBound_subadditive",
+          "qualified_name_hint": "DualityLifting.tensor_dualBound_subadditive",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_relational_gap_witness",
+          "qualified_name_hint": "DualityLifting.coupled_relational_gap_witness",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_estimate_error_bound",
+          "qualified_name_hint": "DualityLifting.empirical_estimate_error_bound",
+          "line": 584
+        },
+        {
+          "kind": "theorem",
+          "name": "empirical_threshold_safety_certificate",
+          "qualified_name_hint": "DualityLifting.empirical_threshold_safety_certificate",
+          "line": 679
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 6,
+        "structure": 1,
+        "theorem": 21
       },
       "textual_markers": {
         "sorry": [],

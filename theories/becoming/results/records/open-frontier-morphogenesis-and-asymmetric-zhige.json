@@ -174,7 +174,7 @@
         "OpenFrontier.ConcernMorphogenesis.morphogenesis_respects_firewall2",
         "OpenFrontier.ConcernMorphogenesis.unbounded_morphogenetic_tower"
       ],
-      "sha256": "3c4dda1415592d1cd595353d04de12955cfa0eac252774d300dc4b220318c7a2"
+      "sha256": "ce0c46747538c9479f0712f0238b086be6311ee72eca3625409774e32f0fcd54"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCore.lean",
@@ -235,7 +235,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "708d46fa3eb8112e2b31252ae6d1d686191057400c8b22d8ddc670de9c089b8b"
+      "sha256": "b43b0b29381dc35f7e639b51d3e815b765950f979b2d1ef83a1ce0841b5c359e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",

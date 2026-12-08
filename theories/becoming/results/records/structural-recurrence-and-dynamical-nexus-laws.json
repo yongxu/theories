@@ -243,17 +243,17 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/structural-recurrence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "885f083b5f8bff3662d71f4968f9ece79a592e115d89ed352d759884009fbcf1"
+      "sha256": "ce7f08cba67356a92e0031cd62a4ee34371ee62e6e0c56281c9c995ae5f190b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/check_structural_recurrence.py",
       "role": "integration",
-      "sha256": "6df47eab29a509ef47673be0925a4577e9781f4efed6b1125b1879fb8ff57a38"
+      "sha256": "a163fc4dca00989c1853a7a91a02cb45f4a08218720011652320c5cd3214c95d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/test_structural_recurrence_tampers.py",
       "role": "provenance",
-      "sha256": "b7d20beca408fb84336c71b57ed3bc0bcbffb82d0abdba5554bc4341ac2b4a14"
+      "sha256": "c238478dcf7460342b1081dd6298f110e2535c1047500a2560e205ed60e32e9c"
     }
   ],
   "proof_bindings": [

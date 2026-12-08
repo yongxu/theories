@@ -130,7 +130,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af"
+      "sha256": "891c2dbfbf858c0aea291e5fa954dc5c0e1e9aa712c2914a181afc4113b5c2d9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
@@ -175,17 +175,17 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/transition-escape-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5122f06aaa8cbe9708fa4caecc7377e3cb4f3004dd11e22d913d129df36b03ac"
+      "sha256": "3c7f76e946e03ad0f23610598576c4366f2bad5ac413df88f33e20c366d3f391"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
       "role": "integration",
-      "sha256": "a19829d48b144d9bab76fcbf9ec56293a7a3bfc4987ba479079aaf76eb33fef6"
+      "sha256": "a5d969a502ee0738d419785940bfc9974ad65b117a26cf58126b3035fcf21e97"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/test_transition_escape_tampers.py",
       "role": "provenance",
-      "sha256": "eae32635e44a223cce5315e00597fcb0ed620f10475ff4c7eb9c7c3c86ea0768"
+      "sha256": "e48430c20e6b46655eeca0cc05abc54f7ff3108c17f5639f27a3aa78826cd5d8"
     },
     {
       "path": "experiments/seedbed-escape-lab/RESULTS.md",

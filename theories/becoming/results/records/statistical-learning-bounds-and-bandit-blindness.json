@@ -189,7 +189,7 @@
         "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
         "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret"
       ],
-      "sha256": "484913ef2a16c933d56e51811c42816f2194b31f1d3d7edb78f986fdd5108b5d"
+      "sha256": "d85a6ad293c29ac7357a309709e621997ba2e01e550f3f781b5b4798af604f96"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean",
@@ -209,7 +209,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d0c224ef3782bcd6a2e1aa3accf6769e8cb7cf652cdf937b0429ef35a4f63099"
+      "sha256": "632c6ec9793fe975ac7bf3df59df673a0a989cdf85cb92e2730f051ac505596e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/check_statistical_learning_bounds.py",

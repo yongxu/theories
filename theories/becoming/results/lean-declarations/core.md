@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 195 modules are listed on 2 parts of about equal size, the largest 413,942 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 198 modules are listed on 2 parts of about equal size, the largest 414,796 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 104, from AcquiredPerspective.lean to ExplanatoryInfiniteBranches.lean | 1,112 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 91, from ExplanatoryInquiry.lean to FoldBifurcation.lean | 1,165 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 104, from AcquiredPerspective.lean to ExplanatoryInfiniteBranches.lean | 1,101 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 94, from ExplanatoryInquiry.lean to FoldBifurcation.lean | 1,177 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -76,7 +76,7 @@ This group's 195 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-1af2173c9ccb"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-1af2173c9ccb) | part 1 | 0 |
 | <a id="module-bef32a0fc4c0"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-bef32a0fc4c0) | part 1 | 0 |
 | <a id="module-fff9fd59cb23"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-fff9fd59cb23) | part 1 | 0 |
-| <a id="module-cb48109db1d1"></a>[ConsequenceDuality.lean](../lean-declarations/core-part-1.md#module-cb48109db1d1) | part 1 | 30 |
+| <a id="module-cb48109db1d1"></a>[ConsequenceDuality.lean](../lean-declarations/core-part-1.md#module-cb48109db1d1) | part 1 | 19 |
 | <a id="module-5d64e090ca32"></a>[DualityBridges.lean](../lean-declarations/core-part-1.md#module-5d64e090ca32) | part 1 | 17 |
 | <a id="module-6972f0e89d4e"></a>[DualityLifting.lean](../lean-declarations/core-part-1.md#module-6972f0e89d4e) | part 1 | 21 |
 | <a id="module-76c18810e63a"></a>[TrackBKrylovBridge.lean](../lean-declarations/core-part-1.md#module-76c18810e63a) | part 1 | 5 |
@@ -212,6 +212,9 @@ This group's 195 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-f66f4dba8a1b"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-f66f4dba8a1b) | part 2 | 0 |
 | <a id="module-5d79125faf2b"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-5d79125faf2b) | part 2 | 0 |
 | <a id="module-43dd6975e398"></a>[SocietalAllostasisDynamics.lean](../lean-declarations/core-part-2.md#module-43dd6975e398) | part 2 | 14 |
+| <a id="module-a3dec26e2dc8"></a>[StructuralRecurrenceDynamics.lean](../lean-declarations/core-part-2.md#module-a3dec26e2dc8) | part 2 | 0 |
+| <a id="module-76b8978109fa"></a>[ReservePhaseTransition.lean](../lean-declarations/core-part-2.md#module-76b8978109fa) | part 2 | 7 |
+| <a id="module-c394de63879a"></a>[RiskSensitiveRecurrence.lean](../lean-declarations/core-part-2.md#module-c394de63879a) | part 2 | 5 |
 | <a id="module-c5275c08c5a1"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-c5275c08c5a1) | part 2 | 0 |
 | <a id="module-d9edb1616f6e"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-d9edb1616f6e) | part 2 | 0 |
 | <a id="module-2f5b063b25d2"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-2f5b063b25d2) | part 2 | 0 |

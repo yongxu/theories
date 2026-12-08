@@ -17,14 +17,14 @@
   "extended_domains_summary": {
     "layer_counts": {
       "L0-universal": 1,
-      "L1-L3-constructive": 83,
+      "L1-L3-constructive": 81,
       "L2-continuous": 15,
       "L3-operator": 4,
       "bridges-domain": 35
     },
-    "mathlib": 99,
-    "non_mathlib": 39,
-    "total": 138
+    "mathlib": 98,
+    "non_mathlib": 38,
+    "total": 136
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,
@@ -1903,11 +1903,11 @@
       "layer": "core_developments",
       "loc": 3774,
       "module": "Becoming.EndogenousOrder",
-      "periphery_importers": 1,
+      "periphery_importers": 2,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean",
       "theorems": 124,
-      "total_importers": 6
+      "total_importers": 7
     },
     {
       "core_importers": 2,
