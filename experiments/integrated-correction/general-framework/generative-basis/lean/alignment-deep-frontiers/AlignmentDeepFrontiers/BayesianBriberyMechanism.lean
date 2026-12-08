@@ -686,13 +686,14 @@ theorem bbm_seller_envelope (M : BbmContInterimMech) (hBIC : BbmContSellerBIC M)
   have h0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have hEnv := bbm_myerson_envelope (bbmSellerMirror M) hMirBIC h0 h1s h1s.1
   have hU1s : bbmInterimUtil (bbmSellerMirror M) (1 - s) = bbmSellerUtil M s := by
-    unfold bbmInterimUtil bbmSellerUtil bbmSellerMirror
+    dsimp only [bbmInterimUtil, bbmSellerUtil, bbmSellerMirror]
     have hSub : (1 : ℝ) - (1 - s) = s := by ring
     rw [hSub]
     ring
   have hU0 : bbmInterimUtil (bbmSellerMirror M) 0 = bbmSellerUtil M 1 := by
-    unfold bbmInterimUtil bbmSellerUtil bbmSellerMirror
-    norm_num
+    dsimp only [bbmInterimUtil, bbmSellerUtil, bbmSellerMirror]
+    rw [sub_zero]
+    ring
   have hComp := intervalIntegral.integral_comp_sub_left M.Q (a := (0 : ℝ)) (b := 1 - s) (1 : ℝ)
   have hSub1 : (1 : ℝ) - (1 - s) = s := by ring
   have hSub2 : (1 : ℝ) - 0 = 1 := by ring
@@ -728,8 +729,12 @@ theorem bbm_integral_sq (a b : ℝ) : ∫ s in a..b, s ^ 2 = (b ^ 3 - a ^ 3) / 3
 
 /-- Exact evaluation `∫ r in s..1, (1 - r) = (1 - s)^2 / 2`. -/
 theorem bbm_integral_one_sub (s : ℝ) : ∫ r in s..(1 : ℝ), (1 - r) = (1 - s) ^ 2 / 2 := by
-  rw [intervalIntegral.integral_sub intervalIntegrable_const (continuous_id.intervalIntegrable s 1),
-    intervalIntegral.integral_const, smul_eq_mul, bbm_integral_id]
+  have hId : IntervalIntegrable (fun r : ℝ => r) MeasureTheory.volume s 1 :=
+    continuous_id.intervalIntegrable s 1
+  have hSub : (∫ r in s..(1 : ℝ), (1 - r)) =
+      (∫ _ in s..(1 : ℝ), (1 : ℝ)) - (∫ r in s..(1 : ℝ), r) :=
+    intervalIntegral.integral_sub intervalIntegrable_const hId
+  rw [hSub, intervalIntegral.integral_const, smul_eq_mul, bbm_integral_id]
   ring
 
 /-- Exact evaluation `∫ s in 0..1, (1 - s)^2 / 2 = 1 / 6`. -/
@@ -846,7 +851,7 @@ theorem bbm_myerson_satterthwaite_impossibility (M_B M_S : BbmContInterimMech)
           rw [Set.uIcc_of_le zero_le_one] at hb
           have hU := hUB_pt b hb
           have hQ := hQB b hb
-          unfold bbmInterimUtil at hU
+          dsimp only [bbmInterimUtil] at hU ⊢
           rw [hQ, ← sq] at hU
           linarith
       _ = (∫ _ in (0 : ℝ)..1, bbmInterimUtil M_B 0) - ∫ b in (0 : ℝ)..1, b ^ 2 / 2 :=
@@ -857,25 +862,26 @@ theorem bbm_myerson_satterthwaite_impossibility (M_B M_S : BbmContInterimMech)
             bbm_integral_sq]
           ring
   have hIntTS : (∫ s in (0 : ℝ)..1, M_S.T s) = bbmSellerUtil M_S 1 + 1 / 3 := by
+    have hIntSq : IntervalIntegrable (fun s : ℝ => (1 - s) ^ 2 / 2) MeasureTheory.volume 0 1 :=
+      (((continuous_const.sub continuous_id).pow 2).div_const 2).intervalIntegrable 0 1
+    have hIntMul : IntervalIntegrable (fun s : ℝ => s * (1 - s)) MeasureTheory.volume 0 1 :=
+      (continuous_id.mul (continuous_const.sub continuous_id)).intervalIntegrable 0 1
     calc ∫ s in (0 : ℝ)..1, M_S.T s
         = ∫ s in (0 : ℝ)..1, ((bbmSellerUtil M_S 1 + (1 - s) ^ 2 / 2) + s * (1 - s)) := by
           refine intervalIntegral.integral_congr fun s hs => ?_
           rw [Set.uIcc_of_le zero_le_one] at hs
           have hU := hUS_pt s hs
           have hQ := hQS s hs
-          unfold bbmSellerUtil at hU
+          dsimp only [bbmSellerUtil] at hU ⊢
           rw [hQ, neg_mul] at hU
           linarith
       _ = (∫ s in (0 : ℝ)..1, (bbmSellerUtil M_S 1 + (1 - s) ^ 2 / 2)) +
           ∫ s in (0 : ℝ)..1, s * (1 - s) :=
           intervalIntegral.integral_add
-            (intervalIntegrable_const.add
-              ((((continuous_const.sub continuous_id).pow 2).div_const 2).intervalIntegrable 0 1))
-            ((continuous_id.mul (continuous_const.sub continuous_id)).intervalIntegrable 0 1)
+            (IntervalIntegrable.add intervalIntegrable_const hIntSq) hIntMul
       _ = ((∫ _ in (0 : ℝ)..1, bbmSellerUtil M_S 1) + ∫ s in (0 : ℝ)..1, (1 - s) ^ 2 / 2) +
           ∫ s in (0 : ℝ)..1, s * (1 - s) := by
-          rw [intervalIntegral.integral_add intervalIntegrable_const
-            ((((continuous_const.sub continuous_id).pow 2).div_const 2).intervalIntegrable 0 1)]
+          rw [intervalIntegral.integral_add intervalIntegrable_const hIntSq]
       _ = bbmSellerUtil M_S 1 + 1 / 3 := by
           rw [intervalIntegral.integral_const, smul_eq_mul, bbm_integral_one_sub_sq_div_two,
             bbm_integral_mul_one_sub]
@@ -924,7 +930,8 @@ theorem bbm_n_guardian_virtual_surplus_deficit {n : ℕ} (M : Fin n → BbmContI
   refine ⟨hSumEq, hCap, ?_⟩
   intro hLt
   have hNegSum : ∑ i : Fin n, (- ∫ θ in (0 : ℝ)..1, (M i).T θ) =
-      - ∑ i : Fin n, ∫ θ in (0 : ℝ)..1, (M i).T θ := Finset.sum_neg_distrib
+      - ∑ i : Fin n, ∫ θ in (0 : ℝ)..1, (M i).T θ := by
+    rw [Finset.sum_neg_distrib]
   linarith
 
 /-! ## Section 3: Unified Finite Bayesian Governance Mechanism, AGV vs DSIC, VCG Collapse, Co-Fate Slashing, & Failure Walls -/
@@ -1147,7 +1154,7 @@ def bbmAgvTrade (r : Fin 2 → Bool) : Bool :=
 
 /-- AGV expected externality imposed by seller report `sHat` on the buyer (`E_b [b * q(sHat, b)]`):
 `false ↦ 2`, `true ↦ 3/2`. -/
-def bbmAgvSellerExt (sHat : Bool) : ℝ := if sHat then 3 / 2 else 2
+noncomputable def bbmAgvSellerExt (sHat : Bool) : ℝ := if sHat then 3 / 2 else 2
 
 /-- AGV expected externality imposed by buyer report `bHat` on the seller (`E_s [-s * q(s, bHat)]`):
 `false ↦ 0`, `true ↦ -1`. -/
@@ -1200,7 +1207,7 @@ theorem bbm_agv_budget_balanced_breaks_iir_witness (c : ℝ) :
     fin_cases i <;> cases ti <;> cases ri <;>
       simp [bbmAgvMech, bbmUniformFin2Bool, bbmExPostPayoff, bbmSingleReport, bbmFin2Bool,
         bbmAgvTrade, bbmAgvSellerCost, bbmAgvBuyerVal, bbmAgvSellerExt, bbmAgvBuyerExt,
-        h01, h10, hF2Val0, hF2Val1] <;>
+        h01, h10] <;>
       linarith
   have hZero : BbmExPostZeroSum (bbmAgvMech c) := by
     intro θ
@@ -1213,7 +1220,7 @@ theorem bbm_agv_budget_balanced_breaks_iir_witness (c : ℝ) :
     intro hDSIC
     have hIn := hDSIC (0 : Fin 2) (bbmFin2Bool true true) false
     simp [bbmAgvMech, bbmExPostPayoff, bbmSingleReport, bbmFin2Bool,
-      bbmAgvTrade, bbmAgvSellerCost, bbmAgvSellerExt, bbmAgvBuyerExt, h01, h10, hF2Val0, hF2Val1] at hIn
+      bbmAgvTrade, bbmAgvSellerCost, bbmAgvSellerExt, bbmAgvBuyerExt, h10] at hIn
     linarith
   have hNotIIR : ¬ BbmFinInterimIR (bbmAgvMech c) := by
     intro hIIR
@@ -1223,7 +1230,7 @@ theorem bbm_agv_budget_balanced_breaks_iir_witness (c : ℝ) :
     rw [bbm_sum_fin2_bool] at hS hB
     simp [bbmAgvMech, bbmUniformFin2Bool, bbmExPostPayoff, bbmSingleReport, bbmFin2Bool,
       bbmAgvTrade, bbmAgvSellerCost, bbmAgvBuyerVal, bbmAgvSellerExt, bbmAgvBuyerExt,
-      h01, h10, hF2Val0, hF2Val1] at hS hB
+      h01, h10] at hS hB
     linarith
   exact ⟨hEff, hBIC, hZero, hBB, hNotDSIC, hNotIIR⟩
 
@@ -1431,7 +1438,7 @@ theorem bbm_vcg_collusion_bribe_collapse_wall :
       fun g => Finset.sum_pair (by decide : (1 : Fin 3) ≠ 2)
     have hCondC : ∀ θ : Fin 3 → Bool, (∀ i ∈ C, θ i = θC i) ↔ θ 1 = false ∧ θ 2 = false := by
       intro θ
-      simp [C, θC, bbmFin3Bool, hVal1, hVal2]
+      simp [C, θC, bbmFin3Bool]
     have hOther1 : ∀ r o, bbmVcgOtherWelfare (1 : Fin 3) r o =
         bbmVcgVal 0 (r 0) o + bbmVcgVal 2 (r 2) o := by
       intro r o
@@ -1447,16 +1454,18 @@ theorem bbm_vcg_collusion_bribe_collapse_wall :
     have hDevVal : bbmCoalitionWeightedSurplus bbmVcgMech C θC θHatC = 1 := by
       unfold bbmCoalitionWeightedSurplus
       rw [bbm_sum_fin3_bool]
-      simp [hCondC, hSumC, bbmExPostPayoff, bbmVcgMech, bbmUniformFin3Bool, bbmCoalitionReport,
+      simp only [hCondC, hSumC]
+      simp [bbmExPostPayoff, bbmVcgMech, bbmUniformFin3Bool, bbmCoalitionReport,
         bbmVcgTransfer, bbmVcgOtherMax, hOther1, hOther2, bbmVcgAlloc, bbmVcgVal, bbmFin3Bool,
-        θHatC, h0notC, h1inC, h2inC, hVal0, hVal1, hVal2]
+        θHatC, h0notC, h1inC, h2inC]
       norm_num [max_def]
     have hHonVal : bbmCoalitionWeightedSurplus bbmVcgMech C θC θC = 1 / 2 := by
       unfold bbmCoalitionWeightedSurplus
       rw [bbm_sum_fin3_bool]
-      simp [hCondC, hSumC, bbmExPostPayoff, bbmVcgMech, bbmUniformFin3Bool, bbmCoalitionReport,
+      simp only [hCondC, hSumC]
+      simp [bbmExPostPayoff, bbmVcgMech, bbmUniformFin3Bool, bbmCoalitionReport,
         bbmVcgTransfer, bbmVcgOtherMax, hOther1, hOther2, bbmVcgAlloc, bbmVcgVal, bbmFin3Bool,
-        θC, h0notC, h1inC, h2inC, hVal0, hVal1, hVal2]
+        θC, h0notC, h1inC, h2inC]
       norm_num [max_def]
     rw [hDevVal, hHonVal, mul_zero, add_zero] at hIn
     norm_num at hIn
@@ -1620,8 +1629,7 @@ theorem bbm_cofate_quorum_slashing_bribe_proof_bic {n t c : ℕ} (P : BbmCoFateS
             unfold bbmCoalitionReport
             rw [if_pos hi, ← hMatch i hi, hθb]
           have hθi : θ i = b := by rw [hθb]
-          rw [hRep, hθi]
-          simp
+          simp [hRep, hθi]
         have hDevPay : ∀ i ∈ C,
             bbmExPostPayoff (bbmCoFateMech P stake) i (θ i) (bbmCoalitionReport C θ θHatC) =
               if θHatC i = b then stake i else -P.S := by
@@ -1633,10 +1641,9 @@ theorem bbm_cofate_quorum_slashing_bribe_proof_bic {n t c : ℕ} (P : BbmCoFateS
             unfold bbmCoalitionReport
             rw [if_pos hi]
           have hθi : θ i = b := by rw [hθb]
-          rw [hRep, hθi]
           by_cases hEq : θHatC i = b
-          · simp [hEq]
-          · simp [hEq]
+          · simp [hRep, hθi, hEq]
+          · simp [hRep, hθi, hEq]
         have hDiffNonneg : ∀ i ∈ C,
             0 ≤ bbmExPostPayoff (bbmCoFateMech P stake) i (θ i) (bbmCoalitionReport C θ θC) -
               bbmExPostPayoff (bbmCoFateMech P stake) i (θ i) (bbmCoalitionReport C θ θHatC) := by
@@ -1700,8 +1707,7 @@ theorem bbm_cofate_quorum_slashing_bribe_proof_bic {n t c : ℕ} (P : BbmCoFateS
           rw [hQuor]
           have hθi : θ i = true := by rw [hT]
           have htiT : ti = true := hEq.symm.trans hθi
-          rw [hθi, htiT]
-          simp
+          simp [hθi, htiT]
         rw [hPay]
         exact mul_nonneg ((bbmCoFateMech P stake).prior.nonneg θ) (le_trans P.hMinPos.le (hStake i).1)
       · by_cases hF : θ = (fun _ : Fin n => false)
@@ -1717,8 +1723,7 @@ theorem bbm_cofate_quorum_slashing_bribe_proof_bic {n t c : ℕ} (P : BbmCoFateS
             rw [hQuor]
             have hθi : θ i = false := by rw [hF]
             have htiF : ti = false := hEq.symm.trans hθi
-            rw [hθi, htiF]
-            simp
+            simp [hθi, htiF]
           rw [hPay]
           exact mul_nonneg ((bbmCoFateMech P stake).prior.nonneg θ) (le_trans P.hMinPos.le (hStake i).1)
         · have hW0 : (bbmCoFateMech P stake).prior.w θ = 0 := by
@@ -1789,10 +1794,10 @@ theorem bbm_independent_type_bribe_wall {n c : ℕ} {Θ Out : Type}
       by_cases h0 : θ j = t₀
       · simp [h0, hNe.symm]
       · by_cases h1 : θ j = t₁
-        · simp [h0, h1, hNe]
+        · simp [h1]
         · simp [h0, h1]
     · simp [hj]
-  have hSwEquiv : (Fin n → Θ) ≃ (Fin n → Θ) :=
+  let hSwEquiv : (Fin n → Θ) ≃ (Fin n → Θ) :=
     { toFun := sw
       invFun := sw
       left_inv := hSwInv
@@ -2072,8 +2077,8 @@ theorem bbm_budget_balanced_liability_bribe_wall {n c : ℕ} {Θ Out : Type}
     have hCard : (Finset.univ.erase i₀).card = n - 1 := by
       rw [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_univ, Fintype.card_fin]
     have hConst : ∑ _ ∈ Finset.univ.erase i₀, (-S) = ((n : ℝ) - 1) * (-S) := by
-      rw [Finset.sum_const, hCard, nsmul_eq_mul, Nat.cast_sub (Nat.succ_le_of_lt i₀.isLt),
-        Nat.cast_one]
+      have h1n : 1 ≤ n := by have hlt := i₀.isLt; omega
+      rw [Finset.sum_const, hCard, nsmul_eq_mul, Nat.cast_sub h1n, Nat.cast_one]
     have hLiab2 := hLiab i₀ r₂
     have hExpand : ((n : ℝ) - 1) * (-S) = -((n : ℝ) * S) + S := by ring
     linarith
@@ -2196,8 +2201,7 @@ theorem bbm_insulated_hidden_type_or_excess_bribe_wall {n t c : ℕ} (P : BbmCoF
               rw [hQuor]
               have hRep : bbmCoalitionReport {i₀} θT θT i₀ = true := by
                 simp [bbmCoalitionReport, θT]
-              rw [hRep]
-              simp [θT, hAttain]
+              simp [hRep, θT, hAttain]
             · rw [if_neg hEq]
               by_cases hF : θ = (fun _ : Fin n => false)
               · subst hF
@@ -2236,8 +2240,7 @@ theorem bbm_insulated_hidden_type_or_excess_bribe_wall {n t c : ℕ} (P : BbmCoF
               rw [hQuor]
               have hRep : bbmCoalitionReport {i₀} θT rDev i₀ = false := by
                 simp [bbmCoalitionReport, rDev, bbmSingleReport]
-              rw [hRep]
-              simp [θT]
+              simp [hRep, θT]
             · rw [if_neg hEq]
               by_cases hF : θ = (fun _ : Fin n => false)
               · subst hF

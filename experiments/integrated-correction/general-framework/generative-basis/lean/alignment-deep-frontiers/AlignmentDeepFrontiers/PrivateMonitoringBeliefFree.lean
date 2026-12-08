@@ -355,13 +355,14 @@ theorem pmbf_sum_piDist_dirac {n : ℕ} {X : Type} [Fintype X]
     (a₀ : Fin n → X) (f : (Fin n → X) → ℝ) :
     ∑ a : Fin n → X, (pmbfPiDist (fun k => pmbfDirac (a₀ k))).w a * f a = f a₀ := by
   rw [Finset.sum_eq_single a₀]
-  · have hw1 : (pmbfPiDist (fun k => pmbfDirac (a₀ k))).w a₀ = 1 :=
-      Finset.prod_eq_one fun k _ => pmbf_dirac_w_self (a₀ k)
+  · have hw1 : (pmbfPiDist (fun k => pmbfDirac (a₀ k))).w a₀ = 1 := by
+      dsimp only [pmbfPiDist]
+      exact Finset.prod_eq_one fun k _ => pmbf_dirac_w_self (a₀ k)
     rw [hw1, one_mul]
   · intro a _ hne
     have hex : ∃ k : Fin n, a k ≠ a₀ k := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       exact hne (funext hall)
     obtain ⟨k, hk⟩ := hex
     have hw0 : (pmbfPiDist (fun j => pmbfDirac (a₀ j))).w a = 0 :=
@@ -1647,9 +1648,9 @@ theorem pmbf_private_history_fiber_split_wall {ε : ℝ} (hε0 : 0 < ε) (hεhal
     intro a ω
     dsimp only [pmbfEVPrivSigDist, pmbfPiDist]
     refine Finset.prod_pos fun k _ => ?_
-    cases ω k <;> cases a (1 - k) <;>
+    cases ω k <;> by_cases ha : a (1 - k) = true <;>
       dsimp only [ConstructiveSynthesis.APS.boolDist] <;>
-      simp <;> linarith
+      simp [ha] <;> linarith
   refine ⟨?_, ⟨q₁, q₂, hAgree, hYes, hNo⟩, ?_⟩
   · intro a
     exact ⟨q₁, q₂, hPosWeight a q₁, hPosWeight a q₂, hAgree, hYes, hNo⟩
@@ -1718,6 +1719,7 @@ theorem pmbf_ev_onpath_state_fiber_split (P : PmbfEVSpec)
   · have hv2i : v₂ i = true := Function.update_of_ne hji.symm false (fun _ => true)
     simp [v₁, hv2i]
   · have hv2j : v₂ (1 - i) = false := Function.update_self j false (fun _ => true)
+    dsimp only
     rw [hv2j]
     exact Bool.noConfusion
 
@@ -2039,7 +2041,7 @@ theorem pmbf_corrSignalDist_pairProb {n : ℕ} (p_agree p_disagree : ℝ)
       · intro ω _ hne; exact if_neg hne
       · intro hnot; exact absurd (Finset.mem_univ _) hnot
     rw [h1, h2]
-    cases b₁ <;> cases b₂ <;> simp <;> norm_num
+    cases b₁ <;> cases b₂ <;> simp
   have hUnif :
       pmbfPairProb
         (pmbfPiDist fun _ : Fin n =>

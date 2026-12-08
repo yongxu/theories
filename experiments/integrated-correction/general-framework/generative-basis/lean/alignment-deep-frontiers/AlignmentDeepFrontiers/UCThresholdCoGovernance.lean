@@ -212,7 +212,8 @@ theorem uctc_listBind_sum {α β : Type} {xs : List (ℝ × α)} {step : α → 
     (hstep : ∀ a, ((step a).map Prod.fst).sum = 1) :
     ((uctcListBind xs step).map Prod.fst).sum = (xs.map Prod.fst).sum := by
   rw [← uctc_listExpect_one, uctc_listExpect_bind]
-  rw [uctc_listExpect_congr (fun p _ => by rw [uctc_listExpect_one, hstep p.2]), uctc_listExpect_one]
+  rw [uctc_listExpect_congr (g := fun _ => 1) (fun p _ => by rw [uctc_listExpect_one, hstep p.2]),
+    uctc_listExpect_one]
 
 /-- Convert a finite distribution `FinDist A` into an equivalent weighted list `List (ℝ × A)`. -/
 noncomputable def uctcFinDistToList {A : Type} [Fintype A] (μ : FinDist A) : List (ℝ × A) :=
@@ -338,13 +339,15 @@ theorem uctc_condMix_expect_mul {Out₂ α : Type} (joint : List (ℝ × (Out₂
   dsimp only
   set p := uctcListExpect joint (fun t => if t.1 = y₂ then (1 : ℝ) else 0)
   by_cases hp : p = 0
-  · rw [dif_pos hp, hp, zero_mul]
+  · rw [dif_pos hp]
+    change p * _ = _
+    rw [hp, zero_mul]
     exact (uctc_listExpect_zero_of_ind_zero hnn y₂ g hp).symm
   · rw [dif_neg hp]
     dsimp only
     rw [uctc_condList_expect, mul_div_cancel₀ _ hp]
 
-/-- **Finite Layer-Cake Induction:** any `[0, M]`-bounded real observable whose upper level sets
+/- **Finite Layer-Cake Induction:** any `[0, M]`-bounded real observable whose upper level sets
 `fun y => decide (t ≤ p y)` lie in `𝒟` has expectation difference bounded by `M * ε` under
 `CompIndist 𝒟 ε μ ν`. Avoids all `MeasureTheory` while handling randomized `[0, 1]` continuations. -/
 /-- Classical Boolean threshold indicator `t ≤ x` (single canonical `Decidable` choice across
@@ -405,8 +408,8 @@ theorem uctc_expect_diff_le_of_compIndist_aux {Y : Type} [Fintype Y]
       have hp'Bnd : ∀ y : Y, 0 ≤ p' y ∧ p' y ≤ M - t := by
         intro y
         rcases hpAlt y with hy0 | hty
-        · have hnot : ¬ t ≤ p y := by rw [hy0]; exact not_le_of_gt htPos
-          simp only [p', hy0, if_neg hnot, sub_zero]
+        · have hnot0 : ¬ t ≤ 0 := not_le_of_gt htPos
+          simp only [p', hy0, if_neg hnot0, sub_zero]
           exact ⟨le_rfl, hMt⟩
         · simp only [p', if_pos hty]
           exact ⟨sub_nonneg.mpr hty, sub_le_sub_right (hp y).2 t⟩
@@ -425,8 +428,8 @@ theorem uctc_expect_diff_le_of_compIndist_aux {Y : Type} [Fintype Y]
             funext y
             rcases hpAlt y with hy0 | hty
             · have hnot1 : ¬ u ≤ p' y := by
-                have hnot : ¬ t ≤ p y := by rw [hy0]; exact not_le_of_gt htPos
-                simp only [p', hy0, if_neg hnot, sub_zero]
+                have hnot0 : ¬ t ≤ 0 := not_le_of_gt htPos
+                simp only [p', hy0, if_neg hnot0, sub_zero]
                 exact not_le_of_gt huPos
               have hnot2 : ¬ t + u ≤ p y := by rw [hy0]; linarith
               rw [uctc_geBool_of_not_le hnot1, uctc_geBool_of_not_le hnot2]
@@ -446,8 +449,8 @@ theorem uctc_expect_diff_le_of_compIndist_aux {Y : Type} [Fintype Y]
         have hty : t ≤ p y := by
           rcases hpAlt y with hy0 | hty
           · exfalso
-            have hnot : ¬ t ≤ p y := by rw [hy0]; exact not_le_of_gt htPos
-            simp only [p', hy0, if_neg hnot, sub_zero] at hyx
+            have hnot0 : ¬ t ≤ 0 := not_le_of_gt htPos
+            simp only [p', hy0, if_neg hnot0, sub_zero] at hyx
             exact hxNe0 hyx.symm
           · exact hty
         have hEq : x + t = p y := by
@@ -564,7 +567,7 @@ theorem uctc_sum_unifDist_splitCoord {n : ℕ} {α : Type} [Fintype α] [Nonempt
     (fun p : α × ({j : Fin n // j ≠ h} → α) =>
       (unifDist (Fin n → α)).w ((uctcSplitCoordEquiv h).symm p) *
         F ((uctcSplitCoordEquiv h).symm p))
-    (fun f => by rw [(uctcSplitCoordEquiv h).symm_apply_apply f])]
+    (fun f => by dsimp only; rw [(uctcSplitCoordEquiv h).symm_apply_apply f])]
   rw [Fintype.sum_prod_type_right]
   refine Finset.sum_congr rfl fun rest _ => ?_
   rw [Finset.mul_sum]
@@ -744,7 +747,7 @@ theorem uctc_listExpect_runProg_coin {Rand In₁ Out₁ Ret SState : Type}
     (k : Rand → UctcOracleProg Rand In₁ Out₁ Ret) (g : Ret × SState → ℝ) :
     uctcListExpect (uctcRunProg coinDist outDist nextState s (.coin k)) g =
       ∑ r : Rand, coinDist.w r * uctcListExpect (uctcRunProg coinDist outDist nextState s (k r)) g := by
-  unfold uctcRunProg
+  conv_lhs => unfold uctcRunProg
   rw [uctc_listExpect_bind, uctc_listExpect_finDistToList]
 
 theorem uctc_listExpect_runProg_call {Rand In₁ Out₁ Ret SState : Type}
@@ -755,7 +758,7 @@ theorem uctc_listExpect_runProg_call {Rand In₁ Out₁ Ret SState : Type}
     uctcListExpect (uctcRunProg coinDist outDist nextState s (.call x k)) g =
       ∑ y : Out₁, (outDist s x).w y *
         uctcListExpect (uctcRunProg coinDist outDist nextState (nextState s x y) (k y)) g := by
-  unfold uctcRunProg
+  conv_lhs => unfold uctcRunProg
   rw [uctc_listExpect_bind, uctc_listExpect_finDistToList]
 
 /-- Stateful randomized oracle wrapper (protocol or simulator) translating interface `(In₂, Out₂)`
@@ -824,7 +827,7 @@ theorem uctc_composeJoint_sum_one {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     ((uctcComposeJoint W S lam μ x₂).map Prod.fst).sum = 1 := by
   letI : Fintype (W.Rand lam) := W.fintypeRand lam
   rw [← uctc_listExpect_one, uctc_composeJoint_expect]
-  rw [uctc_listExpect_congr (fun ws _ => by
+  rw [uctc_listExpect_congr (g := fun _ => 1) (fun ws _ => by
     rw [uctc_listExpect_one,
       uctc_runProg_sum_one (W.coinDist lam) (S.outDist lam) (S.nextState lam)]),
     uctc_listExpect_one, μ.sum_eq_one]
@@ -844,6 +847,7 @@ noncomputable def uctcComposeSystem {In₂ Out₂ In₁ Out₁ : ℕ → Type}
         uctc_listExpect_nonneg (uctc_composeJoint_nonneg W S lam μ x₂)
           (fun _ _ => by split_ifs <;> norm_num)
       sum_eq_one := by
+        classical
         rw [uctc_listExpect_finset_sum]
         have h1 : uctcListExpect (uctcComposeJoint W S lam μ x₂)
             (fun t => ∑ y₂ : Out₂ lam, if t.1 = y₂ then (1 : ℝ) else 0) =
@@ -930,7 +934,9 @@ theorem uctc_execProbFrom_compose_eq_expect {In₂ Out₂ In₁ Out₁ : ℕ →
       unfold uctcExecProbFrom uctcInlineEnv uctcExecProbFrom
       rw [uctc_listExpect_const, μ.sum_eq_one, one_mul]
   | .rand m μr k, μ => by
-      unfold uctcExecProbFrom uctcInlineEnv uctcExecProbFrom
+      show ∑ i : Fin m, μr.w i * uctcExecProbFrom (uctcComposeSystem W S) lam μ (k i) =
+        uctcListExpect μ.entries (fun ws =>
+          ∑ i : Fin m, μr.w i * uctcExecProbFrom S lam ws.2 (uctcInlineEnv W lam ws.1 (k i)))
       have hStep : ∀ i : Fin m,
           uctcExecProbFrom (uctcComposeSystem W S) lam μ (k i) =
             uctcListExpect μ.entries (fun ws =>
@@ -943,7 +949,11 @@ theorem uctc_execProbFrom_compose_eq_expect {In₂ Out₂ In₁ Out₁ : ℕ →
   | .query x₂ k₂, μ => by
       classical
       letI : Fintype (W.Rand lam) := W.fintypeRand lam
-      unfold uctcExecProbFrom uctcInlineEnv
+      show ∑ y₂ : Out₂ lam, ((uctcComposeSystem W S).outDist lam μ x₂).w y₂ *
+          uctcExecProbFrom (uctcComposeSystem W S) lam ((uctcComposeSystem W S).nextState lam μ x₂ y₂) (k₂ y₂) =
+        uctcListExpect μ.entries (fun ws =>
+          uctcExecProbFrom S lam ws.2
+            (uctcInlineProg W lam (W.step lam ws.1 x₂) (fun y₂ w' => uctcInlineEnv W lam w' (k₂ y₂))))
       have hIH : ∀ y₂ : Out₂ lam,
           uctcExecProbFrom (uctcComposeSystem W S) lam
               ((uctcComposeSystem W S).nextState lam μ x₂ y₂) (k₂ y₂) =
@@ -1012,7 +1022,8 @@ theorem uctc_inlineEnv_id {In Out : ℕ → Type} [∀ lam, Fintype (Out lam)] (
 theorem uctc_execProb_idWrapper {In Out : ℕ → Type} [∀ lam, Fintype (Out lam)]
     (S : UctcReactiveSystem In Out) (lam : ℕ) (E : UctcEnvTree (In lam) (Out lam)) :
     uctcExecProb (uctcComposeSystem uctcIdWrapper S) lam E = uctcExecProb S lam E := by
-  rw [uctc_execProb_compose_eq_inline, uctc_inlineEnv_id]
+  rw [uctc_execProb_compose_eq_inline]
+  exact congrArg (uctcExecProb S lam) (uctc_inlineEnv_id lam E)
 
 /-- Lift an inner oracle program of `W₂` to use joint coin space `W₁.Rand lam × W₂.Rand lam`. -/
 def uctcLiftProgRight {R₁ R₂ In₀ Out₀ Ret : Type} :
@@ -1100,9 +1111,19 @@ theorem uctc_inlineProg_bind_liftRight {In₂ Out₂ In₁ Out₁ In₀ Out₀ :
               (uctcBindProg (uctcLiftProgRight (k₂ r₂)) f) contC) =
           uctcExecProbFrom S lam s (uctcInlineProg W₂ lam (k₂ r₂) cont₂) :=
         fun _ => uctc_inlineProg_bind_liftRight W₁ W₂ S lam (k₂ r₂) s f contC cont₂ hMatch
-      simp_rw [hInner]
-      show ∑ r₁ : W₁.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
-          uctcExecProbFrom S lam s (uctcInlineProg W₂ lam (k₂ r₂) cont₂) = _
+      have hCongr :
+          (∑ r₁ : W₁.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
+            uctcExecProbFrom S lam s
+              (uctcInlineProg (uctcComposeWrapper W₁ W₂) lam
+                (uctcBindProg (uctcLiftProgRight (k₂ r₂)) f) contC)) =
+          ∑ r₁ : W₁.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
+            uctcExecProbFrom S lam s (uctcInlineProg W₂ lam (k₂ r₂) cont₂) :=
+        Finset.sum_congr rfl fun r₁ _ => congrArg _ (hInner r₁)
+      change (∑ r₁ : W₁.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
+          uctcExecProbFrom S lam s
+            (uctcInlineProg (uctcComposeWrapper W₁ W₂) lam
+              (uctcBindProg (uctcLiftProgRight (k₂ r₂)) f) contC)) = _
+      rw [hCongr]
       have hFac : (∑ r₁ : W₁.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
           uctcExecProbFrom S lam s (uctcInlineProg W₂ lam (k₂ r₂) cont₂)) =
           (∑ r₁ : W₁.Rand lam, (W₁.coinDist lam).w r₁) *
@@ -1159,15 +1180,24 @@ theorem uctc_inlineProg_composeStep {In₂ Out₂ In₁ Out₁ In₀ Out₀ : �
               (uctcComposeStep W₁ W₂ lam (k₁ r₁) w₂) contC) =
           uctcExecProbFrom S lam s (uctcInlineEnv W₂ lam w₂ (uctcInlineProg W₁ lam (k₁ r₁) cont₁)) :=
         fun _ => uctc_inlineProg_composeStep W₁ W₂ S lam (k₁ r₁) w₂ s contC cont₁ hMatch
-      simp_rw [hInner]
-      show ∑ r₂ : W₂.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
-          uctcExecProbFrom S lam s (uctcInlineEnv W₂ lam w₂ (uctcInlineProg W₁ lam (k₁ r₁) cont₁)) = _
+      have hCongr :
+          (∑ r₂ : W₂.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
+            uctcExecProbFrom S lam s
+              (uctcInlineProg (uctcComposeWrapper W₁ W₂) lam
+                (uctcComposeStep W₁ W₂ lam (k₁ r₁) w₂) contC)) =
+          ∑ r₂ : W₂.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
+            uctcExecProbFrom S lam s (uctcInlineEnv W₂ lam w₂ (uctcInlineProg W₁ lam (k₁ r₁) cont₁)) :=
+        Finset.sum_congr rfl fun r₂ _ => congrArg _ (hInner r₂)
+      change (∑ r₂ : W₂.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
+          uctcExecProbFrom S lam s
+            (uctcInlineProg (uctcComposeWrapper W₁ W₂) lam
+              (uctcComposeStep W₁ W₂ lam (k₁ r₁) w₂) contC)) = _
+      rw [hCongr]
       have hFac : (∑ r₂ : W₂.Rand lam, (W₁.coinDist lam).w r₁ * (W₂.coinDist lam).w r₂ *
           uctcExecProbFrom S lam s (uctcInlineEnv W₂ lam w₂ (uctcInlineProg W₁ lam (k₁ r₁) cont₁))) =
           (W₁.coinDist lam).w r₁ * (∑ r₂ : W₂.Rand lam, (W₂.coinDist lam).w r₂) *
             uctcExecProbFrom S lam s (uctcInlineEnv W₂ lam w₂ (uctcInlineProg W₁ lam (k₁ r₁) cont₁)) := by
         rw [Finset.mul_sum, Finset.sum_mul]
-        refine Finset.sum_congr rfl fun r₂ _ => by ring
       rw [hFac, (W₂.coinDist lam).sum_eq_one, mul_one]
   | .call x₁ k₁, w₂, s, contC, cont₁, hMatch =>
       uctc_inlineProg_bind_liftRight W₁ W₂ S lam (W₂.step lam w₂ x₁) s
@@ -1253,7 +1283,7 @@ def uctcOneQuerySet {Y : Type} (𝒟 : Set (Y → Bool)) : Set (UctcEnvTree Unit
 theorem uctc_execProb_oneShot_oneQuery {Y : ℕ → Type} [∀ lam, Fintype (Y lam)]
     (μ : ∀ lam, FinDist (Y lam)) (lam : ℕ) (D : Y lam → Bool) :
     uctcExecProb (uctcOneShotSystem μ) lam (uctcOneQueryEnv D) = acceptProb (μ lam) D := by
-  unfold uctcExecProb uctcExecProbFrom uctcOneShotSystem uctcOneQueryEnv acceptProb
+  simp only [uctcExecProb, uctcExecProbFrom, uctcOneShotSystem, uctcOneQueryEnv, acceptProb]
   refine Finset.sum_congr rfl fun y _ => ?_
   cases D y <;> simp
 
@@ -1329,8 +1359,9 @@ def uctcLiftHonestProg {R HIn₁ HOut₁ HOut₂ AIn AOut WState : Type} (w : WS
 
 /-- Lift a pure honest-port protocol `ρ` to a two-port wrapper forwarding adversarial port `AIn`
 untouched to the underlying subroutine. -/
-def uctcLiftHonest {HIn₂ HOut₂ HIn₁ HOut₁ AIn AOut : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Fintype (AOut lam)]
+noncomputable def uctcLiftHonest {HIn₂ HOut₂ HIn₁ HOut₁ AIn AOut : ℕ → Type}
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
+    [∀ lam, Fintype (AOut lam)] [∀ lam, Nonempty (AOut lam)]
     (ρ : UctcWrapper HIn₂ HOut₂ HIn₁ HOut₁) :
     UctcWrapper (fun lam => HIn₂ lam ⊕ AIn lam) (fun lam => HOut₂ lam ⊕ AOut lam)
       (fun lam => HIn₁ lam ⊕ AIn lam) (fun lam => HOut₁ lam ⊕ AOut lam) where
@@ -1341,10 +1372,13 @@ def uctcLiftHonest {HIn₂ HOut₂ HIn₁ HOut₁ AIn AOut : ℕ → Type}
   coinDist := ρ.coinDist
   step lam w x := match x with
     | Sum.inl h₂ => uctcLiftHonestProg w (ρ.step lam w h₂)
-    | Sum.inr a => .call (Sum.inr a) (fun y => .pure (y, w))
+    | Sum.inr a =>
+        .call (Sum.inr a) (fun y => match y with
+          | Sum.inr b => .pure (Sum.inr b, w)
+          | Sum.inl _ => .pure (Sum.inr (Classical.arbitrary (AOut lam)), w))
 
 /-- Lift an adversarial-port simulator program into a two-port program calling `Sum.inr`. -/
-def uctcLiftAdvProg {R HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ WState : Type} (w : WState) :
+def uctcLiftAdvProg {R HIn HOut AOut₂ AIn₁ AOut₁ WState : Type} (w : WState) :
     UctcOracleProg R AIn₁ AOut₁ (AOut₂ × WState) →
       UctcOracleProg R (HIn ⊕ AIn₁) (HOut ⊕ AOut₁) ((HOut ⊕ AOut₂) × WState)
   | .pure (b₂, w') => .pure (Sum.inr b₂, w')
@@ -1356,8 +1390,9 @@ def uctcLiftAdvProg {R HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ WState : Type} (w 
 
 /-- Lift an adversarial-port simulator `Sim` to a two-port wrapper forwarding honest port `HIn`
 untouched to the ideal functionality. -/
-def uctcLiftAdv {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut lam)] [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+noncomputable def uctcLiftAdv {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
+    [∀ lam, Fintype (HOut lam)] [∀ lam, Nonempty (HOut lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
     (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁) :
     UctcWrapper (fun lam => HIn lam ⊕ AIn₂ lam) (fun lam => HOut lam ⊕ AOut₂ lam)
       (fun lam => HIn lam ⊕ AIn₁ lam) (fun lam => HOut lam ⊕ AOut₁ lam) where
@@ -1367,12 +1402,17 @@ def uctcLiftAdv {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
   fintypeRand := Sim.fintypeRand
   coinDist := Sim.coinDist
   step lam w x := match x with
-    | Sum.inl h => .call (Sum.inl h) (fun y => .pure (y, w))
+    | Sum.inl h =>
+        .call (Sum.inl h) (fun y => match y with
+          | Sum.inl h' => .pure (Sum.inl h', w)
+          | Sum.inr _ => .pure (Sum.inl (Classical.arbitrary (HOut lam)), w))
     | Sum.inr a => uctcLiftAdvProg w (Sim.step lam w a)
 
 theorem uctc_honest_adv_inline_honestProg {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
-    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Nonempty (HOut₂ lam)]
+    [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Nonempty (HOut₁ lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Nonempty (AOut₂ lam)]
+    [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Nonempty (AOut₁ lam)]
     (ρ : UctcWrapper HIn₂ HOut₂ HIn₁ HOut₁)
     (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁)
     (ℱ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₁ lam) (fun lam => HOut₁ lam ⊕ AOut₁ lam))
@@ -1409,21 +1449,27 @@ theorem uctc_honest_adv_inline_honestProg {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ 
         ∑ i : Fin (Fintype.card (ρ.Rand lam)),
           (pushforward e (ρ.coinDist lam)).w i * _
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_honest_adv_inline_honestProg ρ Sim ℱ hPort lam wP₀ wS (f (e.symm i)) s k hIH]
+      congr 1
+      exact uctc_honest_adv_inline_honestProg ρ Sim ℱ hPort lam wP₀ wS (f (e.symm i)) s k hIH
   | .call h₁ f, s, k, hIH => by
+      rw [uctcLiftHonestProg.eq_def, uctcLiftHonestProg.eq_def]
+      dsimp only
       show ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s (Sum.inl h₁)).w y * _ =
         ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s (Sum.inl h₁)).w y * _
       rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
       congr 1
       · refine Finset.sum_congr rfl fun y₁ _ => ?_
-        rw [uctc_honest_adv_inline_honestProg ρ Sim ℱ hPort lam wP₀ wS (f y₁)
-          (ℱ.nextState lam s (Sum.inl h₁) (Sum.inl y₁)) k hIH]
+        congr 1
+        exact uctc_honest_adv_inline_honestProg ρ Sim ℱ hPort lam wP₀ wS (f y₁)
+          (ℱ.nextState lam s (Sum.inl h₁) (Sum.inl y₁)) k hIH
       · refine Finset.sum_congr rfl fun a₁ _ => ?_
         rw [(hPort lam s).1 h₁ a₁, zero_mul, zero_mul]
 
 theorem uctc_honest_adv_inline_advProg {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
-    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Nonempty (HOut₂ lam)]
+    [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Nonempty (HOut₁ lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Nonempty (AOut₂ lam)]
+    [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Nonempty (AOut₁ lam)]
     (ρ : UctcWrapper HIn₂ HOut₂ HIn₁ HOut₁)
     (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁)
     (ℱ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₁ lam) (fun lam => HOut₁ lam ⊕ AOut₁ lam))
@@ -1461,8 +1507,11 @@ theorem uctc_honest_adv_inline_advProg {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
         ∑ i : Fin (Fintype.card (Sim.Rand lam)),
           (pushforward e (Sim.coinDist lam)).w i * _
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_honest_adv_inline_advProg ρ Sim ℱ hPort lam wP wS₀ (f (e.symm i)) s k hIH]
+      congr 1
+      exact uctc_honest_adv_inline_advProg ρ Sim ℱ hPort lam wP wS₀ (f (e.symm i)) s k hIH
   | .call a₁ f, s, k, hIH => by
+      rw [uctcLiftAdvProg.eq_def, uctcLiftAdvProg.eq_def]
+      dsimp only
       show ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s (Sum.inr a₁)).w y * _ =
         ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s (Sum.inr a₁)).w y * _
       rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
@@ -1470,12 +1519,15 @@ theorem uctc_honest_adv_inline_advProg {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
       · refine Finset.sum_congr rfl fun h₁ _ => ?_
         rw [(hPort lam s).2 a₁ h₁, zero_mul, zero_mul]
       · refine Finset.sum_congr rfl fun b₁ _ => ?_
-        rw [uctc_honest_adv_inline_advProg ρ Sim ℱ hPort lam wP wS₀ (f b₁)
-          (ℱ.nextState lam s (Sum.inr a₁) (Sum.inr b₁)) k hIH]
+        congr 1
+        exact uctc_honest_adv_inline_advProg ρ Sim ℱ hPort lam wP wS₀ (f b₁)
+          (ℱ.nextState lam s (Sum.inr a₁) (Sum.inr b₁)) k hIH
 
 theorem uctc_honest_adv_inline_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
-    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Nonempty (HOut₂ lam)]
+    [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Nonempty (HOut₁ lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Nonempty (AOut₂ lam)]
+    [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Nonempty (AOut₁ lam)]
     (ρ : UctcWrapper HIn₂ HOut₂ HIn₁ HOut₁)
     (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁)
     (ℱ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₁ lam) (fun lam => HOut₁ lam ⊕ AOut₁ lam))
@@ -1520,7 +1572,10 @@ theorem uctc_honest_adv_inline_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
               (uctcInlineProg (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) lam
                 (uctcLiftHonestProg wP p)
                 (fun y w' => uctcInlineEnv (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) lam w'
-                  (uctcInlineEnv (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim) lam wS (k y)))) := by
+                  (match y with
+                   | Sum.inl y₂ => uctcInlineEnv (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim) lam wS (k (Sum.inl y₂))
+                   | Sum.inr _ => uctcInlineEnv (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim) lam wS
+                       (k (Sum.inl (Classical.arbitrary (HOut₂ lam))))))) := by
           intro p
           induction p with
           | pure _ => intro _; rfl
@@ -1531,18 +1586,27 @@ theorem uctc_honest_adv_inline_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
             show ∑ i : Fin (Fintype.card (ρ.Rand lam)), (pushforward e (ρ.coinDist lam)).w i * _ =
               ∑ i : Fin (Fintype.card (ρ.Rand lam)), (pushforward e (ρ.coinDist lam)).w i * _
             refine Finset.sum_congr rfl fun i _ => ?_
-            rw [ih (e.symm i) s']
+            congr 1
+            exact ih (e.symm i) s'
           | call h₁ _ ih =>
             intro s'
+            rw [uctcLiftHonestProg.eq_def]
+            dsimp only
             show ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s' (Sum.inl h₁)).w y * _ =
               ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s' (Sum.inl h₁)).w y * _
             rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
             congr 1
             · refine Finset.sum_congr rfl fun y₁ _ => ?_
-              rw [ih y₁ (ℱ.nextState lam s' (Sum.inl h₁) (Sum.inl y₁))]
+              congr 1
+              exact ih y₁ (ℱ.nextState lam s' (Sum.inl h₁) (Sum.inl y₁))
             · refine Finset.sum_congr rfl fun a₁ _ => ?_
               rw [(hPort lam s').1 h₁ a₁, zero_mul, zero_mul]
-        exact hGen (ρ.step lam wP h₂) s
+        refine (hGen (ρ.step lam wP h₂) s).trans ?_
+        refine congrArg (fun fn => uctcExecProbFrom ℱ lam s
+          (uctcInlineProg (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) lam
+            (uctcLiftHonestProg wP (ρ.step lam wP h₂)) fn)) ?_
+        funext y₂ w'
+        cases y₂ <;> rfl
       exact hMain.trans hRhs
   | .query (Sum.inr a₂) k, wP, wS, s => by
       have hMain := uctc_honest_adv_inline_advProg ρ Sim ℱ hPort lam wP wS
@@ -1565,7 +1629,10 @@ theorem uctc_honest_adv_inline_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
               (uctcInlineProg (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim) lam
                 (uctcLiftAdvProg wS p)
                 (fun y w' => uctcInlineEnv (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim) lam w'
-                  (uctcInlineEnv (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) lam wP (k y)))) =
+                  (uctcInlineEnv (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) lam wP
+                    (match y with
+                     | Sum.inr b₂ => k (Sum.inr b₂)
+                     | Sum.inl _ => k (Sum.inr (Classical.arbitrary (AOut₂ lam))))))) =
             uctcExecProbFrom ℱ lam s'
               (uctcInlineProg (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim) lam
                 (uctcLiftAdvProg wS p)
@@ -1584,9 +1651,12 @@ theorem uctc_honest_adv_inline_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
             show ∑ i : Fin (Fintype.card (Sim.Rand lam)), (pushforward e (Sim.coinDist lam)).w i * _ =
               ∑ i : Fin (Fintype.card (Sim.Rand lam)), (pushforward e (Sim.coinDist lam)).w i * _
             refine Finset.sum_congr rfl fun i _ => ?_
-            rw [ih (e.symm i) s']
+            congr 1
+            exact ih (e.symm i) s'
           | call a₁ _ ih =>
             intro s'
+            rw [uctcLiftAdvProg.eq_def]
+            dsimp only
             show ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s' (Sum.inr a₁)).w y * _ =
               ∑ y : HOut₁ lam ⊕ AOut₁ lam, (ℱ.outDist lam s' (Sum.inr a₁)).w y * _
             rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
@@ -1594,16 +1664,24 @@ theorem uctc_honest_adv_inline_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOu
             · refine Finset.sum_congr rfl fun h₁ _ => ?_
               rw [(hPort lam s').2 a₁ h₁, zero_mul, zero_mul]
             · refine Finset.sum_congr rfl fun b₁ _ => ?_
-              rw [ih b₁ (ℱ.nextState lam s' (Sum.inr a₁) (Sum.inr b₁))]
-        exact hGen (Sim.step lam wS a₂) s
+              congr 1
+              exact ih b₁ (ℱ.nextState lam s' (Sum.inr a₁) (Sum.inr b₁))
+        refine Eq.trans ?_ (hGen (Sim.step lam wS a₂) s)
+        refine congrArg (fun fn => uctcExecProbFrom ℱ lam s
+          (uctcInlineProg (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim) lam
+            (uctcLiftAdvProg wS (Sim.step lam wS a₂)) fn)) ?_
+        funext y₂ w'
+        cases y₂ <;> rfl
       exact hLhs.trans hMain
 
 /-- **Exact Honest/Adversarial Port Commutation (`uctc_honest_adv_commute`):**
 For any port-respecting ideal functionality `ℱ`, placing honest protocol `ρ` atop `Sim^{ℱ}` is
 observationally identical to placing `Sim` atop `ρ^{ℱ}`. -/
 theorem uctc_honest_adv_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
-    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Nonempty (HOut₂ lam)]
+    [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Nonempty (HOut₁ lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Nonempty (AOut₂ lam)]
+    [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Nonempty (AOut₁ lam)]
     (ρ : UctcWrapper HIn₂ HOut₂ HIn₁ HOut₁)
     (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁)
     (ℱ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₁ lam) (fun lam => HOut₁ lam ⊕ AOut₁ lam))
@@ -1620,18 +1698,21 @@ theorem uctc_honest_adv_commute {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AI
   exact uctc_honest_adv_inline_commute ρ Sim ℱ hPort lam E (ρ.init lam) (Sim.init lam) (ℱ.init lam)
 
 /-- **Flagship Theorem 5a — Single-Session Modular Universal Composition (`uctc_universal_composition`):**
-If `Π₁` UC-realizes port-respecting `ℱ₁` via adversarial simulator `Sim₁` (`ε₁`) under `𝒟₁`,
+If `Proto₁` UC-realizes port-respecting `ℱ₁` via adversarial simulator `Sim₁` (`ε₁`) under `𝒟₁`,
 `ρ^{ℱ₁}` UC-realizes `ℱ₂` via `Sim₂` (`ε₂`) under `𝒟₂'`, `𝒟₂` closes into `𝒟₁` under `ρ` and into
-`𝒟₂'` under `Sim₁`, then `ρ^{Π₁}` UC-realizes `ℱ₂` via `(uctcLiftAdv Sim₁) ∘ Sim₂` under `𝒟₂` with
+`𝒟₂'` under `Sim₁`, then `ρ^{Proto₁}` UC-realizes `ℱ₂` via `(uctcLiftAdv Sim₁) ∘ Sim₂` under `𝒟₂` with
 total advantage `≤ ε₂ lam + ε₁ lam` (`PolyTimeOversight.negl_add`). -/
 theorem uctc_universal_composition
     {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AIn₁ AOut₁ InF₂ OutF₂ : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
-    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Fintype (OutF₂ lam)]
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Nonempty (HOut₂ lam)]
+    [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Nonempty (HOut₁ lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Nonempty (AOut₂ lam)]
+    [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Nonempty (AOut₁ lam)]
+    [∀ lam, Fintype (OutF₂ lam)]
     {𝒟₁ : ∀ lam, Set (UctcEnvTree (HIn₁ lam ⊕ AIn₂ lam) (HOut₁ lam ⊕ AOut₂ lam))}
     {𝒟₂ : ∀ lam, Set (UctcEnvTree (HIn₂ lam ⊕ AIn₂ lam) (HOut₂ lam ⊕ AOut₂ lam))}
     {𝒟₂' : ∀ lam, Set (UctcEnvTree (HIn₂ lam ⊕ AIn₁ lam) (HOut₂ lam ⊕ AOut₁ lam))}
-    {Π₁ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₂ lam) (fun lam => HOut₁ lam ⊕ AOut₂ lam)}
+    {Proto₁ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₂ lam) (fun lam => HOut₁ lam ⊕ AOut₂ lam)}
     {ℱ₁ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₁ lam) (fun lam => HOut₁ lam ⊕ AOut₁ lam)}
     {ℱ₂ : UctcReactiveSystem InF₂ OutF₂}
     {ρ : UctcWrapper HIn₂ HOut₂ HIn₁ HOut₁}
@@ -1640,7 +1721,7 @@ theorem uctc_universal_composition
     (hPort : UctcPortRespecting ℱ₁)
     {ε₁ ε₂ : ℕ → ℝ} (hε₁ : Negligible ε₁) (hε₂ : Negligible ε₂)
     (hReal₁ : ∀ lam, ∀ E ∈ 𝒟₁ lam,
-      uctcAdv Π₁ (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁) lam E ≤ ε₁ lam)
+      uctcAdv Proto₁ (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁) lam E ≤ ε₁ lam)
     (hReal₂ : ∀ lam, ∀ E ∈ 𝒟₂' lam,
       uctcAdv (uctcComposeSystem (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) ℱ₁)
         (uctcComposeSystem Sim₂ ℱ₂) lam E ≤ ε₂ lam)
@@ -1648,17 +1729,17 @@ theorem uctc_universal_composition
     (hClosedSim₁ : UctcEnvClosedUnder (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁) 𝒟₂ 𝒟₂') :
     let SimComp := uctcComposeWrapper (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁) Sim₂
     UctcUCRealizes 𝒟₂
-      (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Π₁) ℱ₂ SimComp ∧
+      (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Proto₁) ℱ₂ SimComp ∧
     ∀ lam, ∀ E ∈ 𝒟₂ lam,
-      uctcAdv (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Π₁)
+      uctcAdv (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Proto₁)
         (uctcComposeSystem SimComp ℱ₂) lam E ≤ ε₂ lam + ε₁ lam := by
   intro SimComp
   have hBound : ∀ lam, ∀ E ∈ 𝒟₂ lam,
-      uctcAdv (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Π₁)
+      uctcAdv (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Proto₁)
         (uctcComposeSystem SimComp ℱ₂) lam E ≤ ε₂ lam + ε₁ lam := by
     intro lam E hE
     have h1 : uctcAdv
-        (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Π₁)
+        (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Proto₁)
         (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ)
           (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁)) lam E ≤ ε₁ lam := by
       unfold uctcAdv
@@ -1669,12 +1750,29 @@ theorem uctc_universal_composition
           (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁))
         (uctcComposeSystem SimComp ℱ₂) lam E ≤ ε₂ lam := by
       unfold uctcAdv
+      have hL :
+          uctcExecProb
+            (uctcComposeSystem (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁)
+              (uctcComposeSystem (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) ℱ₁)) lam E =
+          uctcExecProb (uctcComposeSystem (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) ℱ₁) lam
+            (uctcInlineEnv (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁) lam
+              ((uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁).init lam) E) :=
+        uctc_execProb_compose_eq_inline (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁)
+          (uctcComposeSystem (uctcLiftHonest (AIn := AIn₁) (AOut := AOut₁) ρ) ℱ₁) lam E
+      have hR :
+          uctcExecProb
+            (uctcComposeSystem (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁)
+              (uctcComposeSystem Sim₂ ℱ₂)) lam E =
+          uctcExecProb (uctcComposeSystem Sim₂ ℱ₂) lam
+            (uctcInlineEnv (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁) lam
+              ((uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁).init lam) E) :=
+        uctc_execProb_compose_eq_inline (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) Sim₁)
+          (uctcComposeSystem Sim₂ ℱ₂) lam E
       rw [uctc_honest_adv_commute ρ Sim₁ ℱ₁ hPort lam E,
-        uctc_execProb_composeWrapper,
-        uctc_execProb_compose_eq_inline, uctc_execProb_compose_eq_inline]
+        uctc_execProb_composeWrapper, hL, hR]
       exact hReal₂ lam _ (hClosedSim₁ lam E hE)
     have hTri := uctc_adv_triangle
-      (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Π₁)
+      (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ) Proto₁)
       (uctcComposeSystem (uctcLiftHonest (AIn := AIn₂) (AOut := AOut₂) ρ)
         (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁))
       (uctcComposeSystem SimComp ℱ₂) lam E
@@ -1714,17 +1812,17 @@ def uctcMultiWrapper {In₂ Out₂ In₁ Out₁ : ℕ → Type}
   step lam st x := uctcLiftSlotProg x.1 st (W.step lam (st x.1) x.2)
 
 /-- Explicit `k`-th interactive hybrid acceptance probability (`0 ≤ k ≤ q lam`):
-sessions `j < k` run `Sim₁^{ℱ₁}`, while sessions `k ≤ j` run `Π₁`. -/
+sessions `j < k` run `Sim₁^{ℱ₁}`, while sessions `k ≤ j` run `Proto₁`. -/
 noncomputable def uctcMultiHybridProb {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁) (k lam : ℕ) :
-    (Fin (q lam) → Π₁.State lam) → (Fin (q lam) → ℱ₁.State lam) → (Fin (q lam) → Sim₁.State lam) →
+    (Fin (q lam) → Proto₁.State lam) → (Fin (q lam) → ℱ₁.State lam) → (Fin (q lam) → Sim₁.State lam) →
       UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam) → ℝ
   | _, _, _, .decide b => if b then 1 else 0
   | stP, stF, stSim, .rand m μ f =>
-      ∑ i : Fin m, μ.w i * uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ k lam stP stF stSim (f i)
+      ∑ i : Fin m, μ.w i * uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ k lam stP stF stSim (f i)
   | stP, stF, stSim, .query (j, x) cont =>
       if j.val < k then
         letI : Fintype (Sim₁.Rand lam) := Sim₁.fintypeRand lam
@@ -1732,33 +1830,33 @@ noncomputable def uctcMultiHybridProb {In₂ Out₂ In₁ Out₁ : ℕ → Type}
           (uctcRunProg (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam)
             (stF j) (Sim₁.step lam (stSim j) x))
           (fun t =>
-            uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ k lam stP
+            uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ k lam stP
               (Function.update stF j t.2) (Function.update stSim j t.1.2) (cont t.1.1))
       else
-        ∑ y : Out₂ lam, (Π₁.outDist lam (stP j) x).w y *
-          uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ k lam
-            (Function.update stP j (Π₁.nextState lam (stP j) x y)) stF stSim (cont y)
+        ∑ y : Out₂ lam, (Proto₁.outDist lam (stP j) x).w y *
+          uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ k lam
+            (Function.update stP j (Proto₁.nextState lam (stP j) x y)) stF stSim (cont y)
 
 theorem uctc_multiHybridProb_zero {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁) (lam : ℕ) :
     ∀ (E : UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))
-      (stP : Fin (q lam) → Π₁.State lam)
+      (stP : Fin (q lam) → Proto₁.State lam)
       (stF : Fin (q lam) → ℱ₁.State lam) (stSim : Fin (q lam) → Sim₁.State lam),
-      uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ 0 lam stP stF stSim E =
-        uctcExecProbFrom (uctcMultiSession q Π₁) lam stP E
+      uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ 0 lam stP stF stSim E =
+        uctcExecProbFrom (uctcMultiSession q Proto₁) lam stP E
   | .decide _, _, _, _ => rfl
   | .rand _ μ f, stP, stF, stSim => by
       unfold uctcMultiHybridProb uctcExecProbFrom
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_multiHybridProb_zero q Π₁ ℱ₁ Sim₁ lam (f i) stP stF stSim]
+      rw [uctc_multiHybridProb_zero q Proto₁ ℱ₁ Sim₁ lam (f i) stP stF stSim]
   | .query (j, _) cont, _, _, _ => by
       unfold uctcMultiHybridProb uctcExecProbFrom
       rw [if_neg (Nat.not_lt_zero j.val)]
       refine Finset.sum_congr rfl fun y _ => ?_
-      rw [uctc_multiHybridProb_zero q Π₁ ℱ₁ Sim₁ lam (cont y)]
+      rw [uctc_multiHybridProb_zero q Proto₁ ℱ₁ Sim₁ lam (cont y)]
       rfl
 
 theorem uctc_multiSlotProg_exec {In₂ Out₂ In₁ Out₁ : ℕ → Type}
@@ -1808,41 +1906,50 @@ theorem uctc_multiSlotProg_exec {In₂ Out₂ In₁ Out₁ : ℕ → Type}
 theorem uctc_multiHybridProb_full {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁) (lam : ℕ) :
     ∀ (E : UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))
-      (stP : Fin (q lam) → Π₁.State lam)
+      (stP : Fin (q lam) → Proto₁.State lam)
       (stF : Fin (q lam) → ℱ₁.State lam) (stSim : Fin (q lam) → Sim₁.State lam),
-      uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ (q lam) lam stP stF stSim E =
+      uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ (q lam) lam stP stF stSim E =
         uctcExecProbFrom (uctcMultiSession q ℱ₁) lam stF
           (uctcInlineEnv (uctcMultiWrapper q Sim₁) lam stSim E)
   | .decide _, _, _, _ => rfl
   | .rand _ μ f, stP, stF, stSim => by
       unfold uctcMultiHybridProb uctcInlineEnv uctcExecProbFrom
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_multiHybridProb_full q Π₁ ℱ₁ Sim₁ lam (f i) stP stF stSim]
+      rw [uctc_multiHybridProb_full q Proto₁ ℱ₁ Sim₁ lam (f i) stP stF stSim]
   | .query (j, x) cont, stP, stF, stSim => by
       letI : Fintype (Sim₁.Rand lam) := Sim₁.fintypeRand lam
-      unfold uctcMultiHybridProb uctcInlineEnv
+      change (if j.val < q lam then
+          uctcListExpect
+            (uctcRunProg (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) (stF j) (Sim₁.step lam (stSim j) x))
+            (fun t => uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ (q lam) lam stP
+              (Function.update stF j t.2) (Function.update stSim j t.1.2) (cont t.1.1))
+        else _) =
+        uctcExecProbFrom (uctcMultiSession q ℱ₁) lam stF
+          (uctcInlineProg (uctcMultiWrapper q Sim₁) lam
+            (uctcLiftSlotProg j stSim (Sim₁.step lam (stSim j) x))
+            (fun y₂ stSim' => uctcInlineEnv (uctcMultiWrapper q Sim₁) lam stSim' (cont y₂)))
       rw [if_pos j.isLt]
-      rw [uctc_multiSlotProg_exec q ℱ₁ Sim₁ lam j stSim (Sim₁.step lam (stSim j) x) stF
-        (fun y₂ stSim' => uctcInlineEnv (uctcMultiWrapper q Sim₁) lam stSim' (cont y₂))]
+      refine Eq.trans ?_ (uctc_multiSlotProg_exec q ℱ₁ Sim₁ lam j stSim (Sim₁.step lam (stSim j) x) stF
+        (fun y₂ stSim' => uctcInlineEnv (uctcMultiWrapper q Sim₁) lam stSim' (cont y₂))).symm
       exact uctc_listExpect_congr fun t _ =>
-        uctc_multiHybridProb_full q Π₁ ℱ₁ Sim₁ lam (cont t.2.1.1) stP
+        uctc_multiHybridProb_full q Proto₁ ℱ₁ Sim₁ lam (cont t.2.1.1) stP
           (Function.update stF j t.2.2) (Function.update stSim j t.2.1.2)
 
 /-- Single-slot interactive reduction environment isolating session `k < q lam` while simulating
-sessions `j < k` internally via `Sim₁^{ℱ₁}` and sessions `k < j` internally via `Π₁`. -/
+sessions `j < k` internally via `Sim₁^{ℱ₁}` and sessions `k < j` internally via `Proto₁`. -/
 noncomputable def uctcSingleSlotInlineEnv {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁) (k lam : ℕ) :
-    (Fin (q lam) → Π₁.State lam) → (Fin (q lam) → ℱ₁.State lam) → (Fin (q lam) → Sim₁.State lam) →
+    (Fin (q lam) → Proto₁.State lam) → (Fin (q lam) → ℱ₁.State lam) → (Fin (q lam) → Sim₁.State lam) →
       UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam) → UctcEnvTree (In₂ lam) (Out₂ lam)
   | _, _, _, .decide b => .decide b
   | stP, stF, stSim, .rand m μ f =>
-      .rand m μ (fun i => uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP stF stSim (f i))
+      .rand m μ (fun i => uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP stF stSim (f i))
   | stP, stF, stSim, .query (j, x) cont =>
       if j.val < k then
         letI : Fintype (Sim₁.Rand lam) := Sim₁.fintypeRand lam
@@ -1854,42 +1961,46 @@ noncomputable def uctcSingleSlotInlineEnv {In₂ Out₂ In₁ Out₁ : ℕ → T
           (Sim₁.step lam (stSim j) x) (stF j)
         .rand l.length (uctcListToFinDist l hnn hsum) (fun i =>
           let t := (l[i.1]).2
-          uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP
+          uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP
             (Function.update stF j t.2) (Function.update stSim j t.1.2) (cont t.1.1))
       else if j.val = k then
-        .query x (fun y => uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP stF stSim (cont y))
+        .query x (fun y => uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP stF stSim (cont y))
       else
         let e := Fintype.equivFin (Out₂ lam)
-        .rand (Fintype.card (Out₂ lam)) (pushforward e (Π₁.outDist lam (stP j) x)) (fun i =>
+        .rand (Fintype.card (Out₂ lam)) (pushforward e (Proto₁.outDist lam (stP j) x)) (fun i =>
           let y := e.symm i
-          uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam
-            (Function.update stP j (Π₁.nextState lam (stP j) x y)) stF stSim (cont y))
+          uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam
+            (Function.update stP j (Proto₁.nextState lam (stP j) x y)) stF stSim (cont y))
 
 theorem uctc_multiHybridProb_eq_real_slot {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁) {k lam : ℕ} (hk : k < q lam) :
     ∀ (E : UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))
-      (stP : Fin (q lam) → Π₁.State lam)
+      (stP : Fin (q lam) → Proto₁.State lam)
       (stF : Fin (q lam) → ℱ₁.State lam) (stSim : Fin (q lam) → Sim₁.State lam),
-      uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ k lam stP stF stSim E =
-        uctcExecProbFrom Π₁ lam (stP ⟨k, hk⟩)
-          (uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP stF stSim E)
+      uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ k lam stP stF stSim E =
+        uctcExecProbFrom Proto₁ lam (stP ⟨k, hk⟩)
+          (uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP stF stSim E)
   | .decide _, _, _, _ => rfl
   | .rand _ μ f, stP, stF, stSim => by
       unfold uctcMultiHybridProb uctcSingleSlotInlineEnv uctcExecProbFrom
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_multiHybridProb_eq_real_slot q Π₁ ℱ₁ Sim₁ hk (f i) stP stF stSim]
+      rw [uctc_multiHybridProb_eq_real_slot q Proto₁ ℱ₁ Sim₁ hk (f i) stP stF stSim]
   | .query (j, x) cont, stP, stF, stSim => by
       letI : Fintype (Sim₁.Rand lam) := Sim₁.fintypeRand lam
       unfold uctcMultiHybridProb uctcSingleSlotInlineEnv
       by_cases hlt : j.val < k
       · rw [if_pos hlt, if_pos hlt]
         dsimp only [uctcExecProbFrom]
-        rw [uctc_sum_listToFinDist]
+        rw [uctc_sum_listToFinDist
+          (f := fun (t : (Out₂ lam × Sim₁.State lam) × ℱ₁.State lam) =>
+            uctcExecProbFrom Proto₁ lam (stP ⟨k, hk⟩)
+              (uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP
+                (Function.update stF j t.2) (Function.update stSim j t.1.2) (cont t.1.1)))]
         exact uctc_listExpect_congr fun t _ =>
-          uctc_multiHybridProb_eq_real_slot q Π₁ ℱ₁ Sim₁ hk (cont t.2.1.1) stP
+          uctc_multiHybridProb_eq_real_slot q Proto₁ ℱ₁ Sim₁ hk (cont t.2.1.1) stP
             (Function.update stF j t.2.2) (Function.update stSim j t.2.1.2)
       · rw [if_neg hlt, if_neg hlt]
         by_cases heq : j.val = k
@@ -1898,15 +2009,15 @@ theorem uctc_multiHybridProb_eq_real_slot {In₂ Out₂ In₁ Out₁ : ℕ → T
           subst hj
           unfold uctcExecProbFrom
           refine Finset.sum_congr rfl fun y _ => ?_
-          have hStep := uctc_multiHybridProb_eq_real_slot q Π₁ ℱ₁ Sim₁ hk (cont y)
-            (Function.update stP ⟨k, hk⟩ (Π₁.nextState lam (stP ⟨k, hk⟩) x y)) stF stSim
+          have hStep := uctc_multiHybridProb_eq_real_slot q Proto₁ ℱ₁ Sim₁ hk (cont y)
+            (Function.update stP ⟨k, hk⟩ (Proto₁.nextState lam (stP ⟨k, hk⟩) x y)) stF stSim
           rw [Function.update_self] at hStep
           rw [hStep]
           have hIndep : ∀ (E' : UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))
-              (s₁ s₂ : Π₁.State lam) (stP' : Fin (q lam) → Π₁.State lam)
+              (s₁ s₂ : Proto₁.State lam) (stP' : Fin (q lam) → Proto₁.State lam)
               (stF' : Fin (q lam) → ℱ₁.State lam) (stSim' : Fin (q lam) → Sim₁.State lam),
-              uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam (Function.update stP' ⟨k, hk⟩ s₁) stF' stSim' E' =
-              uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam (Function.update stP' ⟨k, hk⟩ s₂) stF' stSim' E' := by
+              uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam (Function.update stP' ⟨k, hk⟩ s₁) stF' stSim' E' =
+              uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam (Function.update stP' ⟨k, hk⟩ s₂) stF' stSim' E' := by
             intro E'
             induction E' with
             | decide _ => intro _ _ _ _ _; rfl
@@ -1934,7 +2045,7 @@ theorem uctc_multiHybridProb_eq_real_slot {In₂ Out₂ In₁ Out₁ : ℕ → T
                   refine funext fun i => ?_
                   rw [Function.update_comm hne.symm, Function.update_comm hne.symm]
                   exact ih _ s₁ s₂ _ stF' stSim'
-          have hEqEnv := hIndep (cont y) (Π₁.nextState lam (stP ⟨k, hk⟩) x y) (stP ⟨k, hk⟩) stP stF stSim
+          have hEqEnv := hIndep (cont y) (Proto₁.nextState lam (stP ⟨k, hk⟩) x y) (stP ⟨k, hk⟩) stP stF stSim
           rw [Function.update_eq_self] at hEqEnv
           rw [hEqEnv]
         · rw [if_neg heq]
@@ -1943,28 +2054,28 @@ theorem uctc_multiHybridProb_eq_real_slot {In₂ Out₂ In₁ Out₁ : ℕ → T
           rw [sum_pushforward_mul (Fintype.equivFin (Out₂ lam))]
           refine Finset.sum_congr rfl fun y _ => ?_
           rw [(Fintype.equivFin (Out₂ lam)).symm_apply_apply y]
-          have hStep := uctc_multiHybridProb_eq_real_slot q Π₁ ℱ₁ Sim₁ hk (cont y)
-            (Function.update stP j (Π₁.nextState lam (stP j) x y)) stF stSim
+          have hStep := uctc_multiHybridProb_eq_real_slot q Proto₁ ℱ₁ Sim₁ hk (cont y)
+            (Function.update stP j (Proto₁.nextState lam (stP j) x y)) stF stSim
           rw [Function.update_of_ne hne.symm] at hStep
-          exact congrArg (fun z => (Π₁.outDist lam (stP j) x).w y * z) hStep
+          exact congrArg (fun z => (Proto₁.outDist lam (stP j) x).w y * z) hStep
 
 theorem uctc_multiHybridProb_eq_ideal_slot {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁) {k lam : ℕ} (hk : k < q lam) :
     ∀ (E : UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))
-      (stP : Fin (q lam) → Π₁.State lam)
+      (stP : Fin (q lam) → Proto₁.State lam)
       (stF : Fin (q lam) → ℱ₁.State lam) (stSim : Fin (q lam) → Sim₁.State lam),
-      uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ (k + 1) lam stP stF stSim E =
+      uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ (k + 1) lam stP stF stSim E =
         uctcExecProbFrom ℱ₁ lam (stF ⟨k, hk⟩)
           (uctcInlineEnv Sim₁ lam (stSim ⟨k, hk⟩)
-            (uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP stF stSim E))
+            (uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP stF stSim E))
   | .decide _, _, _, _ => rfl
   | .rand _ μ f, stP, stF, stSim => by
       unfold uctcMultiHybridProb uctcSingleSlotInlineEnv uctcInlineEnv uctcExecProbFrom
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_multiHybridProb_eq_ideal_slot q Π₁ ℱ₁ Sim₁ hk (f i) stP stF stSim]
+      rw [uctc_multiHybridProb_eq_ideal_slot q Proto₁ ℱ₁ Sim₁ hk (f i) stP stF stSim]
   | .query (j, x) cont, stP, stF, stSim => by
       letI : Fintype (Sim₁.Rand lam) := Sim₁.fintypeRand lam
       unfold uctcMultiHybridProb uctcSingleSlotInlineEnv
@@ -1973,9 +2084,14 @@ theorem uctc_multiHybridProb_eq_ideal_slot {In₂ Out₂ In₁ Out₁ : ℕ → 
         have hne : j ≠ ⟨k, hk⟩ := fun hEq => Nat.ne_of_lt hlt (congrArg Fin.val hEq)
         rw [if_pos hlt1, if_pos hlt]
         dsimp only [uctcInlineEnv, uctcExecProbFrom]
-        rw [uctc_sum_listToFinDist]
+        rw [uctc_sum_listToFinDist
+          (f := fun (t : (Out₂ lam × Sim₁.State lam) × ℱ₁.State lam) =>
+            uctcExecProbFrom ℱ₁ lam (stF ⟨k, hk⟩)
+              (uctcInlineEnv Sim₁ lam (stSim ⟨k, hk⟩)
+                (uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP
+                  (Function.update stF j t.2) (Function.update stSim j t.1.2) (cont t.1.1))))]
         refine uctc_listExpect_congr fun t _ => ?_
-        have hStep := uctc_multiHybridProb_eq_ideal_slot q Π₁ ℱ₁ Sim₁ hk (cont t.2.1.1) stP
+        have hStep := uctc_multiHybridProb_eq_ideal_slot q Proto₁ ℱ₁ Sim₁ hk (cont t.2.1.1) stP
           (Function.update stF j t.2.2) (Function.update stSim j t.2.1.2)
         rw [Function.update_of_ne hne.symm, Function.update_of_ne hne.symm] at hStep
         exact hStep
@@ -1987,17 +2103,17 @@ theorem uctc_multiHybridProb_eq_ideal_slot {In₂ Out₂ In₁ Out₁ : ℕ → 
           unfold uctcInlineEnv
           rw [uctc_execProbFrom_inlineProg]
           refine uctc_listExpect_congr fun t _ => ?_
-          have hStep := uctc_multiHybridProb_eq_ideal_slot q Π₁ ℱ₁ Sim₁ hk (cont t.2.1.1) stP
+          have hStep := uctc_multiHybridProb_eq_ideal_slot q Proto₁ ℱ₁ Sim₁ hk (cont t.2.1.1) stP
             (Function.update stF ⟨k, hk⟩ t.2.2) (Function.update stSim ⟨k, hk⟩ t.2.1.2)
           rw [Function.update_self, Function.update_self] at hStep
           rw [hStep]
           have hIndep : ∀ (E' : UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))
               (sF₁ sF₂ : ℱ₁.State lam) (sS₁ sS₂ : Sim₁.State lam)
-              (stP' : Fin (q lam) → Π₁.State lam)
+              (stP' : Fin (q lam) → Proto₁.State lam)
               (stF' : Fin (q lam) → ℱ₁.State lam) (stSim' : Fin (q lam) → Sim₁.State lam),
-              uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP'
+              uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP'
                 (Function.update stF' ⟨k, hk⟩ sF₁) (Function.update stSim' ⟨k, hk⟩ sS₁) E' =
-              uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam stP'
+              uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP'
                 (Function.update stF' ⟨k, hk⟩ sF₂) (Function.update stSim' ⟨k, hk⟩ sS₂) E' := by
             intro E'
             induction E' with
@@ -2006,20 +2122,44 @@ theorem uctc_multiHybridProb_eq_ideal_slot {In₂ Out₂ In₁ Out₁ : ℕ → 
               intro sF₁ sF₂ sS₁ sS₂ stP' stF' stSim'
               unfold uctcSingleSlotInlineEnv
               congr 1; exact funext fun i => ih i sF₁ sF₂ sS₁ sS₂ stP' stF' stSim'
-            | query qx _ ih =>
+            | query qx cont' ih =>
               intro sF₁ sF₂ sS₁ sS₂ stP' stF' stSim'
-              rcases qx with ⟨j', _⟩
+              rcases qx with ⟨j', x'⟩
               unfold uctcSingleSlotInlineEnv
               by_cases h1 : j'.val < k
               · rw [if_pos h1, if_pos h1]
                 have hne : j' ≠ ⟨k, hk⟩ := fun hEq => Nat.ne_of_lt h1 (congrArg Fin.val hEq)
-                dsimp only
-                simp only [Function.update_of_ne hne]
-                congr 1
-                refine funext fun i => ?_
-                rw [Function.update_comm hne.symm, Function.update_comm hne.symm,
-                  Function.update_comm hne.symm, Function.update_comm hne.symm]
-                exact ih _ sF₁ sF₂ sS₁ sS₂ stP' _ _
+                have hF1 : Function.update stF' ⟨k, hk⟩ sF₁ j' = stF' j' := Function.update_of_ne hne sF₁ stF'
+                have hF2 : Function.update stF' ⟨k, hk⟩ sF₂ j' = stF' j' := Function.update_of_ne hne sF₂ stF'
+                have hS1 : Function.update stSim' ⟨k, hk⟩ sS₁ j' = stSim' j' := Function.update_of_ne hne sS₁ stSim'
+                have hS2 : Function.update stSim' ⟨k, hk⟩ sS₂ j' = stSim' j' := Function.update_of_ne hne sS₂ stSim'
+                have hRand : ∀ (a₁ a₂ : ℱ₁.State lam) (b₁ b₂ : Sim₁.State lam)
+                    (_ha : a₁ = a₂) (_hb : b₁ = b₂),
+                    let l₁ := uctcRunProg (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) a₁ (Sim₁.step lam b₁ x')
+                    let l₂ := uctcRunProg (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) a₂ (Sim₁.step lam b₂ x')
+                    UctcEnvTree.rand l₁.length
+                      (uctcListToFinDist l₁
+                        (uctc_runProg_nonneg (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) _ a₁)
+                        (uctc_runProg_sum_one (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) _ a₁))
+                      (fun i => uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP'
+                        (Function.update (Function.update stF' ⟨k, hk⟩ sF₁) j' (l₁[i.1]).2.2)
+                        (Function.update (Function.update stSim' ⟨k, hk⟩ sS₁) j' (l₁[i.1]).2.1.2)
+                        (cont' (l₁[i.1]).2.1.1)) =
+                    UctcEnvTree.rand l₂.length
+                      (uctcListToFinDist l₂
+                        (uctc_runProg_nonneg (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) _ a₂)
+                        (uctc_runProg_sum_one (Sim₁.coinDist lam) (ℱ₁.outDist lam) (ℱ₁.nextState lam) _ a₂))
+                      (fun i => uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam stP'
+                        (Function.update (Function.update stF' ⟨k, hk⟩ sF₂) j' (l₂[i.1]).2.2)
+                        (Function.update (Function.update stSim' ⟨k, hk⟩ sS₂) j' (l₂[i.1]).2.1.2)
+                        (cont' (l₂[i.1]).2.1.1)) := by
+                  rintro a _ b _ rfl rfl
+                  congr 1
+                  refine funext fun i => ?_
+                  rw [Function.update_comm hne.symm, Function.update_comm hne.symm,
+                    Function.update_comm hne.symm, Function.update_comm hne.symm]
+                  exact ih _ sF₁ sF₂ sS₁ sS₂ stP' _ _
+                exact hRand _ _ _ _ (hF1.trans hF2.symm) (hS1.trans hS2.symm)
               · rw [if_neg h1, if_neg h1]
                 by_cases h2 : j'.val = k
                 · rw [if_pos h2, if_pos h2]
@@ -2036,59 +2176,59 @@ theorem uctc_multiHybridProb_eq_ideal_slot {In₂ Out₂ In₁ Out₁ : ℕ → 
           rw [sum_pushforward_mul (Fintype.equivFin (Out₂ lam))]
           refine Finset.sum_congr rfl fun y _ => ?_
           rw [(Fintype.equivFin (Out₂ lam)).symm_apply_apply y]
-          exact congrArg (fun z => (Π₁.outDist lam (stP j) x).w y * z)
-            (uctc_multiHybridProb_eq_ideal_slot q Π₁ ℱ₁ Sim₁ hk (cont y)
-              (Function.update stP j (Π₁.nextState lam (stP j) x y)) stF stSim)
+          exact congrArg (fun z => (Proto₁.outDist lam (stP j) x).w y * z)
+            (uctc_multiHybridProb_eq_ideal_slot q Proto₁ ℱ₁ Sim₁ hk (cont y)
+              (Function.update stP j (Proto₁.nextState lam (stP j) x y)) stF stSim)
 
 /-- Multi-session slot-reduction closure: for every `k < q lam`, isolating session `k` in any
 environment `E ∈ 𝒟_multi lam` produces a single-session environment in `𝒟₁ lam`. -/
 def UctcMultiSlotClosedUnder {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ)
-    (Π₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
+    (Proto₁ : UctcReactiveSystem In₂ Out₂) (ℱ₁ : UctcReactiveSystem In₁ Out₁)
     (Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁)
     (𝒟_multi : ∀ lam, Set (UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam)))
     (𝒟₁ : ∀ lam, Set (UctcEnvTree (In₂ lam) (Out₂ lam))) : Prop :=
   ∀ lam, ∀ k < q lam, ∀ E ∈ 𝒟_multi lam,
-    uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam
-      (fun _ => Π₁.init lam) (fun _ => ℱ₁.init lam) (fun _ => Sim₁.init lam) E ∈ 𝒟₁ lam
+    uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam
+      (fun _ => Proto₁.init lam) (fun _ => ℱ₁.init lam) (fun _ => Sim₁.init lam) E ∈ 𝒟₁ lam
 
 /-- **Multi-Session `q(lam)`-Hybrid UC Composition (`uctc_multiSession_uc_realizes`):**
 Via the explicit `q(lam)`-step interactive hybrid chain `uctcMultiHybridProb`, replacing all
-`q(lam)` concurrent instances of `Π₁` by `Sim₁^{ℱ₁}` incurs advantage at most `(q lam : ℝ) * ε₁ lam`,
+`q(lam)` concurrent instances of `Proto₁` by `Sim₁^{ℱ₁}` incurs advantage at most `(q lam : ℝ) * ε₁ lam`,
 which is `Negligible` whenever `PolyBounded (fun lam => (q lam : ℝ))`. -/
 theorem uctc_multiSession_uc_realizes {In₂ Out₂ In₁ Out₁ : ℕ → Type}
     [∀ lam, Fintype (Out₂ lam)] [∀ lam, Fintype (Out₁ lam)]
     (q : ℕ → ℕ) (hq : PolyBounded (fun lam => (q lam : ℝ)))
     {𝒟₁ : ∀ lam, Set (UctcEnvTree (In₂ lam) (Out₂ lam))}
     {𝒟_multi : ∀ lam, Set (UctcEnvTree (Fin (q lam) × In₂ lam) (Out₂ lam))}
-    {Π₁ : UctcReactiveSystem In₂ Out₂} {ℱ₁ : UctcReactiveSystem In₁ Out₁}
+    {Proto₁ : UctcReactiveSystem In₂ Out₂} {ℱ₁ : UctcReactiveSystem In₁ Out₁}
     {Sim₁ : UctcWrapper In₂ Out₂ In₁ Out₁}
     {ε₁ : ℕ → ℝ} (hε₁ : Negligible ε₁)
-    (hReal₁ : ∀ lam, ∀ E ∈ 𝒟₁ lam, uctcAdv Π₁ (uctcComposeSystem Sim₁ ℱ₁) lam E ≤ ε₁ lam)
-    (hSlot : UctcMultiSlotClosedUnder q Π₁ ℱ₁ Sim₁ 𝒟_multi 𝒟₁) :
-    UctcUCRealizes 𝒟_multi (uctcMultiSession q Π₁) (uctcMultiSession q ℱ₁) (uctcMultiWrapper q Sim₁) ∧
+    (hReal₁ : ∀ lam, ∀ E ∈ 𝒟₁ lam, uctcAdv Proto₁ (uctcComposeSystem Sim₁ ℱ₁) lam E ≤ ε₁ lam)
+    (hSlot : UctcMultiSlotClosedUnder q Proto₁ ℱ₁ Sim₁ 𝒟_multi 𝒟₁) :
+    UctcUCRealizes 𝒟_multi (uctcMultiSession q Proto₁) (uctcMultiSession q ℱ₁) (uctcMultiWrapper q Sim₁) ∧
     ∀ lam, ∀ E ∈ 𝒟_multi lam,
-      uctcAdv (uctcMultiSession q Π₁)
+      uctcAdv (uctcMultiSession q Proto₁)
         (uctcComposeSystem (uctcMultiWrapper q Sim₁) (uctcMultiSession q ℱ₁)) lam E ≤
         (q lam : ℝ) * ε₁ lam := by
   have hBound : ∀ lam, ∀ E ∈ 𝒟_multi lam,
-      uctcAdv (uctcMultiSession q Π₁)
+      uctcAdv (uctcMultiSession q Proto₁)
         (uctcComposeSystem (uctcMultiWrapper q Sim₁) (uctcMultiSession q ℱ₁)) lam E ≤
         (q lam : ℝ) * ε₁ lam := by
     intro lam E hE
     let H : ℕ → ℝ := fun k =>
-      uctcMultiHybridProb q Π₁ ℱ₁ Sim₁ k lam
-        (fun _ => Π₁.init lam) (fun _ => ℱ₁.init lam) (fun _ => Sim₁.init lam) E
+      uctcMultiHybridProb q Proto₁ ℱ₁ Sim₁ k lam
+        (fun _ => Proto₁.init lam) (fun _ => ℱ₁.init lam) (fun _ => Sim₁.init lam) E
     have hStep : ∀ k < q lam, |H k - H (k + 1)| ≤ ε₁ lam := by
       intro k hk
-      let Ek := uctcSingleSlotInlineEnv q Π₁ ℱ₁ Sim₁ k lam
-        (fun _ => Π₁.init lam) (fun _ => ℱ₁.init lam) (fun _ => Sim₁.init lam) E
-      have hL : H k = uctcExecProb Π₁ lam Ek :=
-        uctc_multiHybridProb_eq_real_slot q Π₁ ℱ₁ Sim₁ hk E _ _ _
+      let Ek := uctcSingleSlotInlineEnv q Proto₁ ℱ₁ Sim₁ k lam
+        (fun _ => Proto₁.init lam) (fun _ => ℱ₁.init lam) (fun _ => Sim₁.init lam) E
+      have hL : H k = uctcExecProb Proto₁ lam Ek :=
+        uctc_multiHybridProb_eq_real_slot q Proto₁ ℱ₁ Sim₁ hk E _ _ _
       have hR : H (k + 1) = uctcExecProb (uctcComposeSystem Sim₁ ℱ₁) lam Ek := by
         rw [uctc_execProb_compose_eq_inline]
-        exact uctc_multiHybridProb_eq_ideal_slot q Π₁ ℱ₁ Sim₁ hk E _ _ _
+        exact uctc_multiHybridProb_eq_ideal_slot q Proto₁ ℱ₁ Sim₁ hk E _ _ _
       rw [hL, hR]
       exact hReal₁ lam Ek (hSlot lam k hk E hE)
     have hTele : ∀ m ≤ q lam, |H 0 - H m| ≤ (m : ℝ) * ε₁ lam := by
@@ -2103,16 +2243,17 @@ theorem uctc_multiSession_uc_realizes {In₂ Out₂ In₁ Out₁ : ℕ → Type}
           push_cast; ring
         rw [hCast]
         exact le_trans (abs_sub_le (H 0) (H m) (H (m + 1))) (add_le_add hPrev hCur)
-    have h0 : H 0 = uctcExecProb (uctcMultiSession q Π₁) lam E :=
-      uctc_multiHybridProb_zero q Π₁ ℱ₁ Sim₁ lam E _ _ _
+    have h0 : H 0 = uctcExecProb (uctcMultiSession q Proto₁) lam E :=
+      uctc_multiHybridProb_zero q Proto₁ ℱ₁ Sim₁ lam E _ _ _
     have hQ : H (q lam) =
         uctcExecProb (uctcComposeSystem (uctcMultiWrapper q Sim₁) (uctcMultiSession q ℱ₁)) lam E := by
       rw [uctc_execProb_compose_eq_inline]
-      exact uctc_multiHybridProb_full q Π₁ ℱ₁ Sim₁ lam E _ _ _
+      exact uctc_multiHybridProb_full q Proto₁ ℱ₁ Sim₁ lam E _ _ _
     unfold uctcAdv
     rw [← h0, ← hQ]
     exact hTele (q lam) le_rfl
   refine ⟨⟨fun lam => ε₁ lam * (q lam : ℝ), negl_mul_polyBounded hε₁ hq, fun lam E hE => ?_⟩, hBound⟩
+  dsimp only
   rw [mul_comm]
   exact hBound lam E hE
 
@@ -2152,14 +2293,17 @@ theorem uctc_execProbFrom_reindex {In In' Out : ℕ → Type} [∀ lam, Fintype 
         uctcExecProbFrom S lam s (uctcReindexEnv (e lam) E)
   | .decide _, _ => rfl
   | .rand _ μ k, s => by
-      unfold uctcExecProbFrom uctcReindexEnv uctcExecProbFrom
+      show ∑ i, μ.w i * uctcExecProbFrom (uctcReindexSystem e S) lam s (k i) =
+        ∑ i, μ.w i * uctcExecProbFrom S lam s (uctcReindexEnv (e lam) (k i))
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [uctc_execProbFrom_reindex e S lam (k i) s]
-  | .query _ k, _ => by
-      unfold uctcExecProbFrom uctcReindexEnv uctcExecProbFrom
+  | .query x k, s => by
+      show ∑ y, (S.outDist lam s (e lam x)).w y *
+          uctcExecProbFrom (uctcReindexSystem e S) lam (S.nextState lam s (e lam x) y) (k y) =
+        ∑ y, (S.outDist lam s (e lam x)).w y *
+          uctcExecProbFrom S lam (S.nextState lam s (e lam x) y) (uctcReindexEnv (e lam) (k y))
       refine Finset.sum_congr rfl fun y _ => ?_
       rw [uctc_execProbFrom_reindex e S lam (k y)]
-      rfl
 
 /-- Two-port `q(lam)`-session multi-instance reactive system `(Fin q × HIn) ⊕ (Fin q × AIn)`. -/
 def uctcSplitMultiSession {HIn HOut AIn AOut : ℕ → Type}
@@ -2179,7 +2323,8 @@ theorem uctc_portRespecting_splitMultiSession {HIn HOut AIn AOut : ℕ → Type}
   fun lam st => ⟨fun ⟨j, h⟩ a => (hPort lam (st j)).1 h a, fun ⟨j, a⟩ h => (hPort lam (st j)).2 a h⟩
 
 theorem uctc_splitMulti_liftAdv_prog_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut lam)] [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+    [∀ lam, Fintype (HOut lam)] [∀ lam, Nonempty (HOut lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
     (q : ℕ → ℕ) (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁)
     (ℱ : UctcReactiveSystem (fun lam => HIn lam ⊕ AIn₁ lam) (fun lam => HOut lam ⊕ AOut₁ lam))
     (lam : ℕ) (j : Fin (q lam)) (st : Fin (q lam) → Sim.State lam) :
@@ -2204,8 +2349,13 @@ theorem uctc_splitMulti_liftAdv_prog_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ 
       show ∑ i : Fin (Fintype.card (Sim.Rand lam)), (pushforward e (Sim.coinDist lam)).w i * _ =
         ∑ i : Fin (Fintype.card (Sim.Rand lam)), (pushforward e (Sim.coinDist lam)).w i * _
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [uctc_splitMulti_liftAdv_prog_eq q Sim ℱ lam j st (f (e.symm i)) stF cont]
+      congr 1
+      exact uctc_splitMulti_liftAdv_prog_eq q Sim ℱ lam j st (f (e.symm i)) stF cont
   | .call a₁ f, stF, cont => by
+      rw [uctcLiftSlotProg.eq_def, uctcLiftAdvProg.eq_def]
+      dsimp only
+      rw [uctcLiftAdvProg.eq_def, uctcLiftSlotProg.eq_def]
+      dsimp only
       show ∑ y : HOut lam ⊕ AOut₁ lam, (ℱ.outDist lam (stF j) (Sum.inr a₁)).w y * _ =
         ∑ y : HOut lam ⊕ AOut₁ lam, (ℱ.outDist lam (stF j) (Sum.inr a₁)).w y * _
       rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
@@ -2216,11 +2366,13 @@ theorem uctc_splitMulti_liftAdv_prog_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ 
           (cont (Sum.inl h) st) (Function.update stF j (ℱ.nextState lam (stF j) (Sum.inr a₁) (Sum.inl h)))
         simpa [uctcLiftAdvProg, uctcLiftSlotProg, uctcInlineProg, Function.update_eq_self] using hEq
       · refine Finset.sum_congr rfl fun b₁ _ => ?_
-        rw [uctc_splitMulti_liftAdv_prog_eq q Sim ℱ lam j st (f b₁)
-          (Function.update stF j (ℱ.nextState lam (stF j) (Sum.inr a₁) (Sum.inr b₁))) cont]
+        congr 1
+        exact uctc_splitMulti_liftAdv_prog_eq q Sim ℱ lam j st (f b₁)
+          (Function.update stF j (ℱ.nextState lam (stF j) (Sum.inr a₁) (Sum.inr b₁))) cont
 
 theorem uctc_splitMulti_liftAdv_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ → Type}
-    [∀ lam, Fintype (HOut lam)] [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
+    [∀ lam, Fintype (HOut lam)] [∀ lam, Nonempty (HOut lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)]
     (q : ℕ → ℕ) (Sim : UctcWrapper AIn₂ AOut₂ AIn₁ AOut₁)
     (ℱ : UctcReactiveSystem (fun lam => HIn lam ⊕ AIn₁ lam) (fun lam => HOut lam ⊕ AOut₁ lam))
     (lam : ℕ) :
@@ -2242,9 +2394,17 @@ theorem uctc_splitMulti_liftAdv_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ
         ∑ y : HOut lam ⊕ AOut₁ lam, (ℱ.outDist lam (stF j) (Sum.inl h)).w y * _
       refine Finset.sum_congr rfl fun y _ => ?_
       congr 1
-      have hRec := uctc_splitMulti_liftAdv_eq q Sim ℱ lam (k y) st
-        (Function.update stF j (ℱ.nextState lam (stF j) (Sum.inl h) y))
-      simpa [Function.update_eq_self] using hRec
+      cases y with
+      | inl h' =>
+        have hRec := uctc_splitMulti_liftAdv_eq q Sim ℱ lam (k (Sum.inl h')) st
+          (Function.update stF j (ℱ.nextState lam (stF j) (Sum.inl h) (Sum.inl h')))
+        simpa [uctcSplitMultiSession, uctcReindexSystem, uctcMultiSession, uctcSplitToProdEquiv,
+          uctcInlineProg, uctcLiftSlotProg, Function.update_eq_self] using hRec
+      | inr b₁ =>
+        have hRec := uctc_splitMulti_liftAdv_eq q Sim ℱ lam (k (Sum.inl (Classical.arbitrary (HOut lam)))) st
+          (Function.update stF j (ℱ.nextState lam (stF j) (Sum.inl h) (Sum.inr b₁)))
+        simpa [uctcSplitMultiSession, uctcReindexSystem, uctcMultiSession, uctcSplitToProdEquiv,
+          uctcInlineProg, uctcLiftSlotProg, Function.update_eq_self] using hRec
   | .query (Sum.inr (j, a)) k, st, stF => by
       have hP := uctc_splitMulti_liftAdv_prog_eq q Sim ℱ lam j st (Sim.step lam (st j) a) stF
         (fun y st' => uctcInlineEnv (uctcLiftAdv (HIn := fun l => Fin (q l) × HIn l) (HOut := HOut)
@@ -2278,9 +2438,14 @@ theorem uctc_splitMulti_liftAdv_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ
           show ∑ i : Fin (Fintype.card (Sim.Rand lam)), (pushforward e (Sim.coinDist lam)).w i * _ =
             ∑ i : Fin (Fintype.card (Sim.Rand lam)), (pushforward e (Sim.coinDist lam)).w i * _
           refine Finset.sum_congr rfl fun i _ => ?_
-          rw [ih (e.symm i) stF']
+          congr 1
+          exact ih (e.symm i) stF'
         | call a₁ _ ih =>
           intro stF'
+          rw [uctcLiftAdvProg.eq_def]
+          dsimp only
+          rw [uctcLiftSlotProg.eq_def]
+          dsimp only
           show ∑ y : HOut lam ⊕ AOut₁ lam, (ℱ.outDist lam (stF' j) (Sum.inr a₁)).w y * _ =
             ∑ y : HOut lam ⊕ AOut₁ lam, (ℱ.outDist lam (stF' j) (Sum.inr a₁)).w y * _
           rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
@@ -2293,24 +2458,28 @@ theorem uctc_splitMulti_liftAdv_eq {HIn HOut AIn₂ AOut₂ AIn₁ AOut₁ : ℕ
               (Function.update stF' j (ℱ.nextState lam (stF' j) (Sum.inr a₁) (Sum.inl h)))
             exact h1.symm.trans (uctc_splitMulti_liftAdv_eq q Sim ℱ lam (k (Sum.inl h)) _ _)
           · refine Finset.sum_congr rfl fun b₁ _ => ?_
-            rw [ih b₁ (Function.update stF' j (ℱ.nextState lam (stF' j) (Sum.inr a₁) (Sum.inr b₁)))]
+            congr 1
+            exact ih b₁ (Function.update stF' j (ℱ.nextState lam (stF' j) (Sum.inr a₁) (Sum.inr b₁)))
       exact hGen (Sim.step lam (st j) a) stF
 
 /-- **Flagship Theorem 5b — Polynomial Multi-Session UC Composition (`uctc_poly_session_composition`):**
-Composing outer protocol `ρ` calling `q(lam)` concurrent instances of `Π₁` (`PolyBounded q`),
-where `Π₁` UC-realizes port-respecting `ℱ₁` (`Sim₁`, `ε₁`) and `ρ^{ℱ₁^{q}}` UC-realizes `ℱ₂`
+Composing outer protocol `ρ` calling `q(lam)` concurrent instances of `Proto₁` (`PolyBounded q`),
+where `Proto₁` UC-realizes port-respecting `ℱ₁` (`Sim₁`, `ε₁`) and `ρ^{ℱ₁^{q}}` UC-realizes `ℱ₂`
 (`Sim₂`, `ε₂`), yields UC-realization of `ℱ₂` via `(uctcLiftAdv (uctcMultiWrapper q Sim₁)) ∘ Sim₂`
 with total advantage `≤ ε₂ lam + (q lam : ℝ) * ε₁ lam` (`Negligible`). -/
 theorem uctc_poly_session_composition
     {HIn₂ HOut₂ HIn₁ HOut₁ AIn₂ AOut₂ AIn₁ AOut₁ InF₂ OutF₂ : ℕ → Type}
-    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Fintype (HOut₁ lam)]
-    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Fintype (OutF₂ lam)]
+    [∀ lam, Fintype (HOut₂ lam)] [∀ lam, Nonempty (HOut₂ lam)]
+    [∀ lam, Fintype (HOut₁ lam)] [∀ lam, Nonempty (HOut₁ lam)]
+    [∀ lam, Fintype (AOut₂ lam)] [∀ lam, Nonempty (AOut₂ lam)]
+    [∀ lam, Fintype (AOut₁ lam)] [∀ lam, Nonempty (AOut₁ lam)]
+    [∀ lam, Fintype (OutF₂ lam)]
     (q : ℕ → ℕ) (hq : PolyBounded (fun lam => (q lam : ℝ)))
     {𝒟₁ : ∀ lam, Set (UctcEnvTree (HIn₁ lam ⊕ AIn₂ lam) (HOut₁ lam ⊕ AOut₂ lam))}
     {𝒟_multi : ∀ lam, Set (UctcEnvTree (Fin (q lam) × (HIn₁ lam ⊕ AIn₂ lam)) (HOut₁ lam ⊕ AOut₂ lam))}
     {𝒟₂ : ∀ lam, Set (UctcEnvTree (HIn₂ lam ⊕ (Fin (q lam) × AIn₂ lam)) (HOut₂ lam ⊕ AOut₂ lam))}
     {𝒟₂' : ∀ lam, Set (UctcEnvTree (HIn₂ lam ⊕ (Fin (q lam) × AIn₁ lam)) (HOut₂ lam ⊕ AOut₁ lam))}
-    {Π₁ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₂ lam) (fun lam => HOut₁ lam ⊕ AOut₂ lam)}
+    {Proto₁ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₂ lam) (fun lam => HOut₁ lam ⊕ AOut₂ lam)}
     {ℱ₁ : UctcReactiveSystem (fun lam => HIn₁ lam ⊕ AIn₁ lam) (fun lam => HOut₁ lam ⊕ AOut₁ lam)}
     {ℱ₂ : UctcReactiveSystem InF₂ OutF₂}
     {ρ : UctcWrapper HIn₂ HOut₂ (fun lam => Fin (q lam) × HIn₁ lam) HOut₁}
@@ -2320,7 +2489,7 @@ theorem uctc_poly_session_composition
     (hPort : UctcPortRespecting ℱ₁)
     {ε₁ ε₂ : ℕ → ℝ} (hε₁ : Negligible ε₁) (hε₂ : Negligible ε₂)
     (hReal₁ : ∀ lam, ∀ E ∈ 𝒟₁ lam,
-      uctcAdv Π₁ (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁) lam E ≤ ε₁ lam)
+      uctcAdv Proto₁ (uctcComposeSystem (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) ℱ₁) lam E ≤ ε₁ lam)
     (hReal₂ : ∀ lam, ∀ E ∈ 𝒟₂' lam,
       uctcAdv (uctcComposeSystem (uctcLiftHonest (AIn := fun l => Fin (q l) × AIn₁ l) (AOut := AOut₁) ρ)
           (uctcSplitMultiSession q ℱ₁))
@@ -2329,33 +2498,33 @@ theorem uctc_poly_session_composition
       uctcReindexEnv uctcSplitToProdEquiv
         (uctcInlineEnv (uctcLiftHonest (AIn := fun l => Fin (q l) × AIn₂ l) (AOut := AOut₂) ρ)
           lam (ρ.init lam) E) ∈ 𝒟_multi lam)
-    (hSlot : UctcMultiSlotClosedUnder q Π₁ ℱ₁ (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) 𝒟_multi 𝒟₁)
+    (hSlot : UctcMultiSlotClosedUnder q Proto₁ ℱ₁ (uctcLiftAdv (HIn := HIn₁) (HOut := HOut₁) Sim₁) 𝒟_multi 𝒟₁)
     (hClosedSim₁ : UctcEnvClosedUnder
       (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) (uctcMultiWrapper q Sim₁)) 𝒟₂ 𝒟₂') :
     let SimComp := uctcComposeWrapper
       (uctcLiftAdv (HIn := HIn₂) (HOut := HOut₂) (uctcMultiWrapper q Sim₁)) Sim₂
     UctcUCRealizes 𝒟₂
       (uctcComposeSystem (uctcLiftHonest (AIn := fun l => Fin (q l) × AIn₂ l) (AOut := AOut₂) ρ)
-        (uctcSplitMultiSession q Π₁)) ℱ₂ SimComp ∧
+        (uctcSplitMultiSession q Proto₁)) ℱ₂ SimComp ∧
     ∀ lam, ∀ E ∈ 𝒟₂ lam,
       uctcAdv
         (uctcComposeSystem (uctcLiftHonest (AIn := fun l => Fin (q l) × AIn₂ l) (AOut := AOut₂) ρ)
-          (uctcSplitMultiSession q Π₁))
+          (uctcSplitMultiSession q Proto₁))
         (uctcComposeSystem SimComp ℱ₂) lam E ≤ ε₂ lam + (q lam : ℝ) * ε₁ lam := by
   intro SimComp
   have hMulti := uctc_multiSession_uc_realizes q hq hε₁ hReal₁ hSlot
   have hRealMultiSplit : ∀ lam,
       ∀ E ∈ (fun l => {E' | uctcReindexEnv uctcSplitToProdEquiv E' ∈ 𝒟_multi l}) lam,
-      uctcAdv (uctcSplitMultiSession q Π₁)
+      uctcAdv (uctcSplitMultiSession q Proto₁)
         (uctcComposeSystem
           (uctcLiftAdv (HIn := fun l => Fin (q l) × HIn₁ l) (HOut := HOut₁)
             (uctcMultiWrapper q Sim₁))
           (uctcSplitMultiSession q ℱ₁)) lam E ≤ (q lam : ℝ) * ε₁ lam := by
     intro lam E hE
     unfold uctcAdv
-    have hL : uctcExecProb (uctcSplitMultiSession q Π₁) lam E =
-        uctcExecProb (uctcMultiSession q Π₁) lam (uctcReindexEnv uctcSplitToProdEquiv E) :=
-      uctc_execProbFrom_reindex (fun _ => uctcSplitToProdEquiv) (uctcMultiSession q Π₁) lam E _
+    have hL : uctcExecProb (uctcSplitMultiSession q Proto₁) lam E =
+        uctcExecProb (uctcMultiSession q Proto₁) lam (uctcReindexEnv uctcSplitToProdEquiv E) :=
+      uctc_execProbFrom_reindex (fun _ => uctcSplitToProdEquiv) (uctcMultiSession q Proto₁) lam E _
     have hR : uctcExecProb
         (uctcComposeSystem
           (uctcLiftAdv (HIn := fun l => Fin (q l) × HIn₁ l) (HOut := HOut₁)
@@ -2536,8 +2705,9 @@ theorem uctc_reconstruct_eq_secret {F : Type} [Field F] {n t : ℕ}
   unfold uctcReconstruct
   rw [dif_pos hGe]
   have hSpec := (CryptoClosure.shamir_lagrange_reconstruct ht α hInj Q hGe).choose_spec
+  dsimp only
   congr 1
-  rw [Lagrange.interpolate_eq_of_values_eq_on (fun i hi => hEq i (hSpec.1 hi))]
+  rw [Lagrange.interpolate_eq_of_values_eq_on _ _ (fun i hi => hEq i (hSpec.1 hi))]
   exact hSpec.2.2 s coeffs
 
 /-- Private phase state of the unified `VTR` core wrapper (`0 = init`, `1 = dealt`, `2 = done`). -/
@@ -2601,7 +2771,7 @@ noncomputable def uctcVTRRevokeOut {F : Type} [Field F] {n t : ℕ}
     (C : Finset (Fin n)) (idealRevoke : Bool) (dealSecret idealSecret : F)
     (lam : ℕ) (k : K lam) (coeffs : Fin (t - 1) → F) (com : Fin n → Comm lam)
     (Q : Finset (Fin n)) (sub : C → F × R lam) : Option F :=
-  if hGe : t ≤ Q.card then
+  if t ≤ Q.card then
     if ∀ i : C, i.1 ∈ Q → S.verify lam k (com i.1) (sub i).1 (sub i).2 = true then
       if idealRevoke then
         some idealSecret
@@ -2805,8 +2975,9 @@ theorem uctc_vtrCoreProb_init_deal {F : Type} [Field F] [Fintype F] {n t : ℕ}
           uctcVTRCoreProb ht α hInj S C dFrom iRev sD sI lam
             (.dealt d.1 d.2.1 (uctcVTRComms S α C dFrom sD lam d.1 d.2.1 d.2.2))
             (cont (Sum.inl (some (uctcVTRMakeDealView S α C dFrom sD lam d.1 d.2.1 d.2.2)))) := by
-  unfold uctcVTRCoreProb uctcInlineEnv uctcVTRCoreWrapper
-  dsimp only [uctcInlineProg, uctcExecProbFrom]
+  conv_lhs =>
+    unfold uctcVTRCoreProb uctcInlineEnv uctcVTRCoreWrapper
+    dsimp only [uctcInlineProg, uctcExecProbFrom]
   rw [sum_pushforward_mul (Fintype.equivFin (UctcVTRDealRand F K R n t lam))]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [(Fintype.equivFin (UctcVTRDealRand F K R n t lam)).symm_apply_apply d]
@@ -2825,7 +2996,7 @@ theorem uctc_vtrCoreProb_done_eq {F : Type} [Field F] [Fintype F] {n t : ℕ}
         uctcVTRCoreProb ht α hInj S C d₂ i₂ sD₂ sI₂ lam .done E
   | .decide _ => rfl
   | .rand _ μ f => by
-      unfold uctcVTRCoreProb uctcInlineEnv uctcExecProbFrom
+      rw [uctc_vtrCoreProb_rand, uctc_vtrCoreProb_rand]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [uctc_vtrCoreProb_done_eq ht α hInj S C d₁ d₂ i₁ i₂ sD₁ sD₂ sI₁ sI₂ lam (f i)]
   | .query .deal cont =>
@@ -2847,7 +3018,7 @@ theorem uctc_vtrCoreProb_dealt_ideal_indep_coeffs {F : Type} [Field F] [Fintype 
         uctcVTRCoreProb ht α hInj S C dFrom true sD₂ sI lam (.dealt k c₂ com) E
   | .decide _ => rfl
   | .rand _ μ f => by
-      unfold uctcVTRCoreProb uctcInlineEnv uctcExecProbFrom
+      rw [uctc_vtrCoreProb_rand, uctc_vtrCoreProb_rand]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [uctc_vtrCoreProb_dealt_ideal_indep_coeffs ht α hInj S C dFrom sD₁ sD₂ sI lam k c₁ c₂ com (f i)]
   | .query .deal cont =>
@@ -2856,7 +3027,7 @@ theorem uctc_vtrCoreProb_dealt_ideal_indep_coeffs {F : Type} [Field F] [Fintype 
       have hOut : uctcVTRRevokeOut ht α hInj S C true sD₁ sI lam k c₁ com Q sub =
           uctcVTRRevokeOut ht α hInj S C true sD₂ sI lam k c₂ com Q sub := by
         unfold uctcVTRRevokeOut
-        split_ifs <;> rfl
+        simp only [ite_true]
       show uctcVTRCoreProb ht α hInj S C dFrom true sD₁ sI lam .done
           (cont (Sum.inr (uctcVTRRevokeOut ht α hInj S C true sD₁ sI lam k c₁ com Q sub))) =
         uctcVTRCoreProb ht α hInj S C dFrom true sD₂ sI lam .done
@@ -2879,7 +3050,7 @@ theorem uctc_vtrCoreProb_dealt_nonideal_indep_honest_comm {F : Type} [Field F] [
         uctcVTRCoreProb ht α hInj S C d₂ false s s lam (.dealt k coeffs com₂) E
   | .decide _ => rfl
   | .rand _ μ f => by
-      unfold uctcVTRCoreProb uctcInlineEnv uctcExecProbFrom
+      rw [uctc_vtrCoreProb_rand, uctc_vtrCoreProb_rand]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [uctc_vtrCoreProb_dealt_nonideal_indep_honest_comm ht α hInj S C d₁ d₂ s lam k coeffs com₁ com₂ hAgreeC (f i)]
   | .query .deal cont =>
@@ -2890,7 +3061,7 @@ theorem uctc_vtrCoreProb_dealt_nonideal_indep_honest_comm {F : Type} [Field F] [
           uctcVTRRevokeOut ht α hInj S C false s s lam k coeffs com₂ Q sub := by
         unfold uctcVTRRevokeOut
         by_cases hGe : t ≤ Q.card
-        · rw [dif_pos hGe, dif_pos hGe]
+        · rw [if_pos hGe, if_pos hGe]
           have hIff : (∀ i : C, i.1 ∈ Q → S.verify lam k (com₁ i.1) (sub i).1 (sub i).2 = true) ↔
               (∀ i : C, i.1 ∈ Q → S.verify lam k (com₂ i.1) (sub i).1 (sub i).2 = true) :=
             ⟨fun h i hi => by rw [← hAgreeC i]; exact h i hi,
@@ -2898,7 +3069,7 @@ theorem uctc_vtrCoreProb_dealt_nonideal_indep_honest_comm {F : Type} [Field F] [
           by_cases hV : ∀ i : C, i.1 ∈ Q → S.verify lam k (com₁ i.1) (sub i).1 (sub i).2 = true
           · rw [if_pos hV, if_pos (hIff.mp hV)]
           · rw [if_neg hV, if_neg (fun h2 => hV (hIff.mpr h2))]
-        · rw [dif_neg hGe, dif_neg hGe]
+        · rw [if_neg hGe, if_neg hGe]
       show uctcVTRCoreProb ht α hInj S C d₁ false s s lam .done
           (cont (Sum.inr (uctcVTRRevokeOut ht α hInj S C false s s lam k coeffs com₁ Q sub))) =
         uctcVTRCoreProb ht α hInj S C d₂ false s s lam .done
@@ -2916,11 +3087,12 @@ theorem uctc_vtr_h3_eq_sim_ideal {F : Type} [Field F] [Fintype F] [DecidableEq F
     (S : KeyedCommit K (fun _ => F) R Comm) (C : Finset (Fin n)) (s : F) (lam : ℕ) :
     ∀ E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam),
       uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .init E =
-        uctcExecProb (uctcComposeSystem (uctcVTRSim α S C) (uctcBrakeIdeal n t s)) lam E := by
+        uctcExecProb (uctcComposeSystem (uctcVTRSim (t := t) α S C) (uctcBrakeIdeal n t s)) lam E := by
   have hDone : ∀ (k : K lam) (com : Fin n → Comm lam)
       (E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam)),
       uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .done E =
-        uctcExecProbFrom (uctcBrakeIdeal n t s) lam 2 (uctcInlineEnv (uctcVTRSim α S C) lam (some (k, com)) E) := by
+        uctcExecProbFrom (uctcBrakeIdeal n t s) lam (2 : Fin 3)
+          (uctcInlineEnv (uctcVTRSim (t := t) α S C) lam (some (k, com)) E) := by
     intro k com E
     induction E with
     | decide _ => rfl
@@ -2947,8 +3119,8 @@ theorem uctc_vtr_h3_eq_sim_ideal {F : Type} [Field F] [Fintype F] [DecidableEq F
   have hDealt : ∀ (k : K lam) (coeffs : Fin (t - 1) → F) (com : Fin n → Comm lam)
       (E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam)),
       uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam (.dealt k coeffs com) E =
-        uctcExecProbFrom (uctcBrakeIdeal n t s) lam 1
-          (uctcInlineEnv (uctcVTRSim α S C) lam (some (k, com)) E) := by
+        uctcExecProbFrom (uctcBrakeIdeal n t s) lam (1 : Fin 3)
+          (uctcInlineEnv (uctcVTRSim (t := t) α S C) lam (some (k, com)) E) := by
     intro k coeffs com E
     induction E with
     | decide _ => rfl
@@ -2972,13 +3144,13 @@ theorem uctc_vtr_h3_eq_sim_ideal {F : Type} [Field F] [Fintype F] [DecidableEq F
         · have hOk : ok = true := decide_eq_true hCond.2
           have hRevOut : uctcVTRRevokeOut ht α hInj S C true 0 s lam k coeffs com Q sub = some s := by
             unfold uctcVTRRevokeOut
-            rw [dif_pos hCond.1, if_pos hCond.2]
+            rw [if_pos hCond.1, if_pos hCond.2]
             rfl
           show uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .done
               (cont (Sum.inr (uctcVTRRevokeOut ht α hInj S C true 0 s lam k coeffs com Q sub))) =
             ∑ y : UctcBrakeOut F,
-              ((uctcBrakeIdeal n t s).outDist lam 1 (Sum.inr (Q, ok))).w y * _
-          have hDist : (uctcBrakeIdeal n t s).outDist lam 1 (Sum.inr (Q, ok)) = diracDist (Sum.inr (some s)) := by
+              ((uctcBrakeIdeal n t s).outDist lam (1 : Fin 3) (Sum.inr (Q, ok))).w y * _
+          have hDist : (uctcBrakeIdeal n t s).outDist lam (1 : Fin 3) (Sum.inr (Q, ok)) = diracDist (Sum.inr (some s)) := by
             unfold uctcBrakeIdeal
             dsimp only
             rw [if_pos ⟨hCond.1, hOk⟩]
@@ -2990,16 +3162,16 @@ theorem uctc_vtr_h3_eq_sim_ideal {F : Type} [Field F] [Fintype F] [DecidableEq F
           have hRevOut : uctcVTRRevokeOut ht α hInj S C true 0 s lam k coeffs com Q sub = none := by
             unfold uctcVTRRevokeOut
             by_cases hGe : t ≤ Q.card
-            · rw [dif_pos hGe]
+            · rw [if_pos hGe]
               have hNV : ¬ (∀ i : C, i.1 ∈ Q → S.verify lam k (com i.1) (sub i).1 (sub i).2 = true) :=
                 fun hv => hCond ⟨hGe, hv⟩
               rw [if_neg hNV]
-            · rw [dif_neg hGe]
+            · rw [if_neg hGe]
           show uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .done
               (cont (Sum.inr (uctcVTRRevokeOut ht α hInj S C true 0 s lam k coeffs com Q sub))) =
             ∑ y : UctcBrakeOut F,
-              ((uctcBrakeIdeal n t s).outDist lam 1 (Sum.inr (Q, ok))).w y * _
-          have hDist : (uctcBrakeIdeal n t s).outDist lam 1 (Sum.inr (Q, ok)) = diracDist (Sum.inr none) := by
+              ((uctcBrakeIdeal n t s).outDist lam (1 : Fin 3) (Sum.inr (Q, ok))).w y * _
+          have hDist : (uctcBrakeIdeal n t s).outDist lam (1 : Fin 3) (Sum.inr (Q, ok)) = diracDist (Sum.inr none) := by
             unfold uctcBrakeIdeal
             dsimp only
             rw [if_neg hNotOk]
@@ -3007,7 +3179,7 @@ theorem uctc_vtr_h3_eq_sim_ideal {F : Type} [Field F] [Fintype F] [DecidableEq F
           exact hDone k com (cont (Sum.inr none))
   have hInit : ∀ E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam),
       uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .init E =
-        uctcExecProbFrom (uctcBrakeIdeal n t s) lam 0 (uctcInlineEnv (uctcVTRSim α S C) lam none E) := by
+        uctcExecProbFrom (uctcBrakeIdeal n t s) lam (0 : Fin 3) (uctcInlineEnv (uctcVTRSim (t := t) α S C) lam none E) := by
     intro E
     induction E with
     | decide _ => rfl
@@ -3029,7 +3201,7 @@ theorem uctc_vtr_h3_eq_sim_ideal {F : Type} [Field F] [Fintype F] [DecidableEq F
           · intro y _ hy; simp [hy]
           · intro hm; exact absurd (Finset.mem_univ _) hm
         rw [hSumDirac]
-        dsimp only [uctcInlineProg, uctcExecProbFrom]
+        dsimp only [uctcInlineProg, uctcExecProbFrom, uctcVTRSim, uctcBrakeIdeal]
         rw [sum_pushforward_mul (Fintype.equivFin (UctcVTRDealRand F K R n t lam))]
         refine Finset.sum_congr rfl fun d _ => ?_
         rw [(Fintype.equivFin (UctcVTRDealRand F K R n t lam)).symm_apply_apply d]
@@ -3166,23 +3338,47 @@ theorem uctc_vtr_hybrid_h0_h1 {F : Type} [Field F] [Fintype F] {n t : ℕ}
                 rw [hW k coeffs rand, mul_assoc]
             _ = ∑ kc : K lam × (Fin (t - 1) → F),
                   (unifDist (K lam × (Fin (t - 1) → F))).w kc *
-                    ∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G kc.1 kc.2 rand :=
-                (Fintype.sum_prod_type _).symm
-        rw [hSumSplit (fun k coeffs rand =>
-              uctcVTRCoreProb ht α hInj S C r false s s lam
-                (.dealt k coeffs (uctcVTRComms S α C r s lam k coeffs rand))
-                (cont (Sum.inl (some (uctcVTRMakeDealView S α C r s lam k coeffs rand))))),
-            hSumSplit (fun k coeffs rand =>
-              uctcVTRCoreProb ht α hInj S C (r + 1) false s s lam
-                (.dealt k coeffs (uctcVTRComms S α C (r + 1) s lam k coeffs rand))
-                (cont (Sum.inl (some (uctcVTRMakeDealView S α C (r + 1) s lam k coeffs rand))))),
-            ← Finset.sum_sub_distrib]
-        simp_rw [← mul_sub]
+                    ∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G kc.1 kc.2 rand := by
+                exact (Fintype.sum_prod_type (fun kc : K lam × (Fin (t - 1) → F) =>
+                  (unifDist (K lam × (Fin (t - 1) → F))).w kc *
+                    ∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G kc.1 kc.2 rand)).symm
+        let G₁ : K lam → (Fin (t - 1) → F) → (Fin n → R lam) → ℝ := fun k coeffs rand =>
+          uctcVTRCoreProb ht α hInj S C r false s s lam
+            (.dealt k coeffs (uctcVTRComms S α C r s lam k coeffs rand))
+            (cont (Sum.inl (some (uctcVTRMakeDealView S α C r s lam k coeffs rand))))
+        let G₂ : K lam → (Fin (t - 1) → F) → (Fin n → R lam) → ℝ := fun k coeffs rand =>
+          uctcVTRCoreProb ht α hInj S C (r + 1) false s s lam
+            (.dealt k coeffs (uctcVTRComms S α C (r + 1) s lam k coeffs rand))
+            (cont (Sum.inl (some (uctcVTRMakeDealView S α C (r + 1) s lam k coeffs rand))))
+        change |∑ d : UctcVTRDealRand F K R n t lam,
+              (unifDist (UctcVTRDealRand F K R n t lam)).w d * G₁ d.1 d.2.1 d.2.2 -
+            ∑ d : UctcVTRDealRand F K R n t lam,
+              (unifDist (UctcVTRDealRand F K R n t lam)).w d * G₂ d.1 d.2.1 d.2.2| ≤ _
+        rw [hSumSplit G₁, hSumSplit G₂, ← Finset.sum_sub_distrib]
+        have hSubKc : ∀ kc : K lam × (Fin (t - 1) → F),
+            (unifDist (K lam × (Fin (t - 1) → F))).w kc *
+              (∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G₁ kc.1 kc.2 rand) -
+            (unifDist (K lam × (Fin (t - 1) → F))).w kc *
+              (∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G₂ kc.1 kc.2 rand) =
+            (unifDist (K lam × (Fin (t - 1) → F))).w kc *
+              ((∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G₁ kc.1 kc.2 rand) -
+               (∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand * G₂ kc.1 kc.2 rand)) :=
+          fun kc => (mul_sub _ _ _).symm
+        rw [Finset.sum_congr rfl fun kc _ => hSubKc kc]
         refine abs_weighted_sum_le (unifDist (K lam × (Fin (t - 1) → F))) _ fun kc => ?_
         rcases kc with ⟨k, coeffs⟩
-        rw [uctc_sum_unifDist_splitCoord hIdx, uctc_sum_unifDist_splitCoord hIdx,
-          ← Finset.sum_sub_distrib]
-        simp_rw [← mul_sub]
+        rw [uctc_sum_unifDist_splitCoord hIdx (G₁ k coeffs),
+          uctc_sum_unifDist_splitCoord hIdx (G₂ k coeffs), ← Finset.sum_sub_distrib]
+        have hSubRest : ∀ rest : {j : Fin n // j ≠ hIdx} → R lam,
+            (unifDist ({j : Fin n // j ≠ hIdx} → R lam)).w rest *
+              (∑ rVal : R lam, (unifDist (R lam)).w rVal * G₁ k coeffs ((uctcSplitCoordEquiv hIdx).symm (rVal, rest))) -
+            (unifDist ({j : Fin n // j ≠ hIdx} → R lam)).w rest *
+              (∑ rVal : R lam, (unifDist (R lam)).w rVal * G₂ k coeffs ((uctcSplitCoordEquiv hIdx).symm (rVal, rest))) =
+            (unifDist ({j : Fin n // j ≠ hIdx} → R lam)).w rest *
+              ((∑ rVal : R lam, (unifDist (R lam)).w rVal * G₁ k coeffs ((uctcSplitCoordEquiv hIdx).symm (rVal, rest))) -
+               (∑ rVal : R lam, (unifDist (R lam)).w rVal * G₂ k coeffs ((uctcSplitCoordEquiv hIdx).symm (rVal, rest)))) :=
+          fun rest => (mul_sub _ _ _).symm
+        rw [Finset.sum_congr rfl fun rest _ => hSubRest rest]
         refine abs_weighted_sum_le (unifDist ({j : Fin n // j ≠ hIdx} → R lam)) _ fun rest => ?_
         let r₀ : R lam := Classical.arbitrary (R lam)
         let rand₀ : Fin n → R lam := (uctcSplitCoordEquiv hIdx).symm (r₀, rest)
@@ -3294,8 +3490,8 @@ theorem uctc_vtr_hybrid_h0_h1 {F : Type} [Field F] [Fintype F] {n t : ℕ}
       exact le_trans (abs_sub_le _ _ _) (add_le_add h1 h2)
   have hCardCompl : (Cᶜ : Finset (Fin n)).card = n - C.card := by
     rw [Finset.card_compl, Fintype.card_fin]
-  have hRes := hTele (Cᶜ : Finset (Fin n)).card le_rfl
-  rwa [hCardCompl] at hRes
+  rw [← hCardCompl]
+  exact hTele (Cᶜ : Finset (Fin n)).card le_rfl
 
 /-- Probability that an interactive post-deal subtree triggers a binding equivocation at corrupted
 guardian `i : C`. -/
@@ -3414,26 +3610,26 @@ noncomputable def uctcVTRCollisionFinder {F : Type} [Field F] [DecidableEq F] {n
 /-- Binding-reduction admissibility: every collision finder extracted from a `VTR` environment `E`
 belongs to the commitment scheme's finder class `𝒟_bind lam` (trivially satisfied when
 `𝒟_bind lam = Set.univ`, e.g., for `parityKeyedCommit`). -/
-def UctcVTRBindAdmissible {F : Type} [Field F] [DecidableEq F] {n t : ℕ}
+def UctcVTRBindAdmissible {F : Type} [Field F] [DecidableEq F] {n : ℕ} (t : ℕ)
     {K R Comm : ℕ → Type} [∀ lam, Nonempty (R lam)] (S : KeyedCommit K (fun _ => F) R Comm)
     (α : Fin n → F) (C : Finset (Fin n)) (s : F)
     (𝒟_bind : ∀ lam, Set (K lam → Comm lam × (F × R lam) × (F × R lam))) (lam : ℕ) :
     UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam) → Prop
   | .decide _ => True
-  | .rand _ _ f => ∀ j, UctcVTRBindAdmissible S α C s 𝒟_bind lam (f j)
-  | .query (.revoke _ _) cont => UctcVTRBindAdmissible S α C s 𝒟_bind lam (cont (Sum.inr none))
+  | .rand _ _ f => ∀ j, UctcVTRBindAdmissible t S α C s 𝒟_bind lam (f j)
+  | .query (.revoke _ _) cont => UctcVTRBindAdmissible t S α C s 𝒟_bind lam (cont (Sum.inr none))
   | .query .deal cont =>
       ∀ (coeffs : Fin (t - 1) → F) (rand : Fin n → R lam) (i : C),
         uctcVTRCollisionFinder S α C s lam cont coeffs rand i ∈ 𝒟_bind lam
 
-theorem uctc_vtrBindAdmissible_univ {F : Type} [Field F] [DecidableEq F] {n t : ℕ}
+theorem uctc_vtrBindAdmissible_univ {F : Type} [Field F] [DecidableEq F] {n : ℕ} (t : ℕ)
     {K R Comm : ℕ → Type} [∀ lam, Nonempty (R lam)] (S : KeyedCommit K (fun _ => F) R Comm)
     (α : Fin n → F) (C : Finset (Fin n)) (s : F) (lam : ℕ) :
     ∀ E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam),
-      UctcVTRBindAdmissible S α C s (fun _ => Set.univ) lam E
+      UctcVTRBindAdmissible t S α C s (fun _ => Set.univ) lam E
   | .decide _ => trivial
-  | .rand _ _ f => fun j => uctc_vtrBindAdmissible_univ S α C s lam (f j)
-  | .query (.revoke _ _) cont => uctc_vtrBindAdmissible_univ S α C s lam (cont (Sum.inr none))
+  | .rand _ _ f => fun j => uctc_vtrBindAdmissible_univ t S α C s lam (f j)
+  | .query (.revoke _ _) cont => uctc_vtrBindAdmissible_univ t S α C s lam (cont (Sum.inr none))
   | .query .deal _ => fun _ _ _ => Set.mem_univ _
 
 /-- **Hybrid Step `H₁ → H₂` (`uctc_vtr_hybrid_h1_h2`):**
@@ -3454,7 +3650,7 @@ theorem uctc_vtr_hybrid_h1_h2 {F : Type} [Field F] [Fintype F] [DecidableEq F] {
     (hBind : ∀ lam, ∀ A ∈ 𝒟_bind lam, acceptProb (unifDist (K lam)) (collisionFound S lam A) ≤ ε_bind lam)
     (lam : ℕ)
     (E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam))
-    (hAdm : UctcVTRBindAdmissible S α C s 𝒟_bind lam E) :
+    (hAdm : UctcVTRBindAdmissible t S α C s 𝒟_bind lam E) :
     |uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card false s s lam .init E -
       uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true s s lam .init E| ≤
       (C.card : ℝ) * ε_bind lam := by
@@ -3517,18 +3713,18 @@ theorem uctc_vtr_hybrid_h1_h2 {F : Type} [Field F] [Fintype F] [DecidableEq F] {
               uctcVTRRevokeOut ht α hInj S C true s s lam k coeffs com Q sub := by
             unfold uctcVTRRevokeOut
             by_cases hGe : t ≤ Q.card
-            · rw [dif_pos hGe, dif_pos hGe]
+            · rw [if_pos hGe, if_pos hGe]
               by_cases hV : ∀ i : C, i.1 ∈ Q → S.verify lam k (com i.1) (sub i).1 (sub i).2 = true
               · rw [if_pos hV, if_pos hV]
                 show uctcReconstruct ht α hInj Q _ = some s
-                refine uctc_reconstruct_eq_secret ht α hInj hGe fun j hjQ => ?_
+                refine uctc_reconstruct_eq_secret ht α hInj hGe (coeffs := coeffs) fun j hjQ => ?_
                 by_cases hjC : j ∈ C
                 · rw [dif_pos hjC]
                   by_contra hNe
                   exact hBad ⟨⟨j, hjC⟩, hjQ, hGe, hV ⟨j, hjC⟩ hjQ, hNe⟩
                 · rw [dif_neg hjC]
               · rw [if_neg hV, if_neg hV]
-            · rw [dif_neg hGe, dif_neg hGe]
+            · rw [if_neg hGe, if_neg hGe]
           have hEq : uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card false s s lam
                 (.dealt k coeffs com) (.query (.revoke Q sub) cont) =
               uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true s s lam
@@ -3643,7 +3839,7 @@ theorem uctc_vtr_hybrid_h1_h2 {F : Type} [Field F] [Fintype F] [DecidableEq F] {
                 · have hNeSym : ¬ (shamirShare α s coeffs i.1 = m') := fun h => hNe h.symm
                   simp [hV, hNe, hNeSym]
                 · have hEqM : shamirShare α s coeffs i.1 = m' := (not_not.mp hNe).symm
-                  simp [hV, hNe, hEqM]
+                  simp [hV, hEqM]
               · simp [hV]
             calc (unifDist (K lam)).w k * uctcVTREquivocProb S α C s lam i k coeffs _ _
                 ≤ (unifDist (K lam)).w k *
@@ -3660,6 +3856,56 @@ theorem uctc_vtr_hybrid_h1_h2 {F : Type} [Field F] [Fintype F] [DecidableEq F] {
         _ = (C.card : ℝ) * ε_bind lam := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]
 
+theorem uctc_vtrDealRand_sum_split {F : Type} [Fintype F] [Nonempty F] {n t : ℕ}
+    {K R : ℕ → Type}
+    [∀ lam, Fintype (K lam)] [∀ lam, Nonempty (K lam)]
+    [∀ lam, Fintype (R lam)] [∀ lam, Nonempty (R lam)]
+    (lam : ℕ) (G : (Fin (t - 1) → F) → K lam → (Fin n → R lam) → ℝ) :
+    ∑ d : UctcVTRDealRand F K R n t lam,
+      (unifDist (UctcVTRDealRand F K R n t lam)).w d * G d.2.1 d.1 d.2.2 =
+    ∑ k : K lam, (unifDist (K lam)).w k *
+      ∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand *
+        ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs * G coeffs k rand := by
+  have hc : (Fintype.card (UctcVTRDealRand F K R n t lam) : ℝ) =
+      (Fintype.card (K lam) : ℝ) *
+        ((Fintype.card (Fin (t - 1) → F) : ℝ) * (Fintype.card (Fin n → R lam) : ℝ)) := by
+    have hN : Fintype.card (UctcVTRDealRand F K R n t lam) =
+        Fintype.card (K lam) * (Fintype.card (Fin (t - 1) → F) * Fintype.card (Fin n → R lam)) := by
+      unfold UctcVTRDealRand
+      rw [Fintype.card_prod, Fintype.card_prod]
+    exact_mod_cast hN
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Fintype.sum_prod_type_right, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun rand _ => ?_
+  rw [← mul_assoc, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun coeffs _ => ?_
+  have hW : (unifDist (UctcVTRDealRand F K R n t lam)).w (k, coeffs, rand) =
+      (unifDist (K lam)).w k * ((unifDist (Fin n → R lam)).w rand * (unifDist (Fin (t - 1) → F)).w coeffs) := by
+    show (1 : ℝ) / (Fintype.card (UctcVTRDealRand F K R n t lam) : ℝ) =
+      ((1 : ℝ) / (Fintype.card (K lam) : ℝ)) *
+        (((1 : ℝ) / (Fintype.card (Fin n → R lam) : ℝ)) *
+          ((1 : ℝ) / (Fintype.card (Fin (t - 1) → F) : ℝ)))
+    rw [hc]; ring
+  rw [hW]; ring
+
+theorem uctc_shamir_expect_eq {F : Type} [Field F] [Fintype F] {n t : ℕ}
+    (α : Fin n → F) (hNz : ∀ i, α i ≠ 0) (C : Finset (Fin n)) (hLt : C.card < t)
+    (s : F) (g : (C → F) → ℝ) :
+    ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
+        g (fun i : C => shamirShare α s coeffs i.1) =
+      ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
+        g (fun i : C => shamirShare α 0 coeffs i.1) := by
+  have hPriv := (CryptoClosure.shamir_lt_t_privacy_tv_zero (t := t) α hNz C hLt s 0).1
+  calc ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
+          g (fun i : C => shamirShare α s coeffs i.1)
+      = ∑ v : C → F, (coalitionShareDist (t := t) α C s).w v * g v :=
+        (sum_pushforward_mul _ (unifDist (Fin (t - 1) → F)) g).symm
+    _ = ∑ v : C → F, (coalitionShareDist (t := t) α C 0).w v * g v := by rw [hPriv]
+    _ = ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
+          g (fun i : C => shamirShare α 0 coeffs i.1) :=
+        sum_pushforward_mul _ (unifDist (Fin (t - 1) → F)) g
+
 /-- **Hybrid Step `H₂ → H₃` (`uctc_vtr_hybrid_h2_h3`):**
 For any static corrupted coalition `C` with `C.card < t`, replacing real secret `s` with dummy
 secret `0` inside corrupted Shamir shares produces EXACT `0` distinguishing gap via
@@ -3674,53 +3920,31 @@ theorem uctc_vtr_hybrid_h2_h3 {F : Type} [Field F] [Fintype F] {n t : ℕ}
     (s : F) (lam : ℕ) :
     ∀ E : UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam),
       uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true s s lam .init E =
-        uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .init E
-  | .decide _ => rfl
-  | .rand _ μ f => by
-      rw [uctc_vtrCoreProb_rand, uctc_vtrCoreProb_rand]
-      exact Finset.sum_congr rfl fun i _ =>
-        congrArg (fun z => μ.w i * z) (uctc_vtr_hybrid_h2_h3 ht α hInj hNz S C hLt s lam (f i))
-  | .query (.revoke _ _) cont =>
-      uctc_vtr_hybrid_h2_h3 ht α hInj hNz S C hLt s lam (cont (Sum.inr none))
-  | .query .deal cont => by
+        uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .init E := by
+  intro E
+  induction E with
+  | decide _ => rfl
+  | rand _ μ _ ih =>
+    rw [uctc_vtrCoreProb_rand, uctc_vtrCoreProb_rand]
+    exact Finset.sum_congr rfl fun i _ => congrArg (fun z => μ.w i * z) (ih i)
+  | query x cont ih =>
+    cases x with
+    | revoke _ _ => exact ih (Sum.inr none)
+    | deal =>
       rw [uctc_vtrCoreProb_init_deal, uctc_vtrCoreProb_init_deal]
-      have hSplit : ∀ G : (Fin (t - 1) → F) → K lam → (Fin n → R lam) → ℝ,
+      let H₁ : (Fin (t - 1) → F) → K lam → (Fin n → R lam) → ℝ := fun coeffs k rand =>
+        uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true s s lam
+          (.dealt k coeffs (uctcVTRComms S α C (Cᶜ : Finset (Fin n)).card s lam k coeffs rand))
+          (cont (Sum.inl (some (uctcVTRMakeDealView S α C (Cᶜ : Finset (Fin n)).card s lam k coeffs rand))))
+      let H₂ : (Fin (t - 1) → F) → K lam → (Fin n → R lam) → ℝ := fun coeffs k rand =>
+        uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam
+          (.dealt k coeffs (uctcVTRComms S α C (Cᶜ : Finset (Fin n)).card 0 lam k coeffs rand))
+          (cont (Sum.inl (some (uctcVTRMakeDealView S α C (Cᶜ : Finset (Fin n)).card 0 lam k coeffs rand))))
+      change ∑ d : UctcVTRDealRand F K R n t lam,
+            (unifDist (UctcVTRDealRand F K R n t lam)).w d * H₁ d.2.1 d.1 d.2.2 =
           ∑ d : UctcVTRDealRand F K R n t lam,
-            (unifDist (UctcVTRDealRand F K R n t lam)).w d * G d.2.1 d.1 d.2.2 =
-          ∑ k : K lam, (unifDist (K lam)).w k *
-            ∑ rand : Fin n → R lam, (unifDist (Fin n → R lam)).w rand *
-              ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs * G coeffs k rand := by
-        intro G
-        have hc : (Fintype.card (UctcVTRDealRand F K R n t lam) : ℝ) =
-            (Fintype.card (K lam) : ℝ) *
-              ((Fintype.card (Fin (t - 1) → F) : ℝ) * (Fintype.card (Fin n → R lam) : ℝ)) := by
-          have hN : Fintype.card (UctcVTRDealRand F K R n t lam) =
-              Fintype.card (K lam) * (Fintype.card (Fin (t - 1) → F) * Fintype.card (Fin n → R lam)) := by
-            unfold UctcVTRDealRand
-            rw [Fintype.card_prod, Fintype.card_prod]
-          exact_mod_cast hN
-        rw [Fintype.sum_prod_type]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        rw [Fintype.sum_prod_type_right, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun rand _ => ?_
-        rw [← mul_assoc, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun coeffs _ => ?_
-        have hW : (unifDist (UctcVTRDealRand F K R n t lam)).w (k, coeffs, rand) =
-            (unifDist (K lam)).w k * ((unifDist (Fin n → R lam)).w rand * (unifDist (Fin (t - 1) → F)).w coeffs) := by
-          show (1 : ℝ) / (Fintype.card (UctcVTRDealRand F K R n t lam) : ℝ) =
-            ((1 : ℝ) / (Fintype.card (K lam) : ℝ)) *
-              (((1 : ℝ) / (Fintype.card (Fin n → R lam) : ℝ)) *
-                ((1 : ℝ) / (Fintype.card (Fin (t - 1) → F) : ℝ)))
-          rw [hc]; ring
-        rw [hW]; ring
-      rw [hSplit (fun coeffs k rand =>
-            uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true s s lam
-              (.dealt k coeffs (uctcVTRComms S α C (Cᶜ : Finset (Fin n)).card s lam k coeffs rand))
-              (cont (Sum.inl (some (uctcVTRMakeDealView S α C (Cᶜ : Finset (Fin n)).card s lam k coeffs rand))))),
-          hSplit (fun coeffs k rand =>
-            uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam
-              (.dealt k coeffs (uctcVTRComms S α C (Cᶜ : Finset (Fin n)).card 0 lam k coeffs rand))
-              (cont (Sum.inl (some (uctcVTRMakeDealView S α C (Cᶜ : Finset (Fin n)).card 0 lam k coeffs rand)))))]
+            (unifDist (UctcVTRDealRand F K R n t lam)).w d * H₂ d.2.1 d.1 d.2.2
+      rw [uctc_vtrDealRand_sum_split lam H₁, uctc_vtrDealRand_sum_split lam H₂]
       refine Finset.sum_congr rfl fun k _ => congrArg (fun z => (unifDist (K lam)).w k * z) ?_
       refine Finset.sum_congr rfl fun rand _ => congrArg (fun z => (unifDist (Fin n → R lam)).w rand * z) ?_
       let makeCom : (C → F) → (Fin n → Comm lam) := fun v i =>
@@ -3749,16 +3973,18 @@ theorem uctc_vtr_hybrid_h2_h3 {F : Type} [Field F] [Fintype F] {n t : ℕ}
         unfold uctcVTRMakeDealView
         rw [hComEq sD coeffs]
         exact uctc_vtrCoreProb_dealt_ideal_indep_coeffs ht α hInj S C _ sD 0 s lam k coeffs (fun _ => 0) _ _
-      simp_rw [hTerm]
-      have hPriv := (CryptoClosure.shamir_lt_t_privacy_tv_zero (t := t) α hNz C hLt s 0).1
-      calc ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
-              g (fun i : C => shamirShare α s coeffs i.1)
-          = ∑ v : C → F, (coalitionShareDist (t := t) α C s).w v * g v :=
-            (sum_pushforward_mul _ (unifDist (Fin (t - 1) → F)) g).symm
-        _ = ∑ v : C → F, (coalitionShareDist (t := t) α C 0).w v * g v := by rw [hPriv]
-        _ = ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
-              g (fun i : C => shamirShare α 0 coeffs i.1) :=
-            sum_pushforward_mul _ (unifDist (Fin (t - 1) → F)) g
+      have hSum1 :
+          ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs * H₁ coeffs k rand =
+          ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
+            g (fun i : C => shamirShare α s coeffs i.1) :=
+        Finset.sum_congr rfl fun coeffs _ => congrArg _ (hTerm s coeffs)
+      have hSum2 :
+          ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs * H₂ coeffs k rand =
+          ∑ coeffs : Fin (t - 1) → F, (unifDist (Fin (t - 1) → F)).w coeffs *
+            g (fun i : C => shamirShare α 0 coeffs i.1) :=
+        Finset.sum_congr rfl fun coeffs _ => congrArg _ (hTerm 0 coeffs)
+      rw [hSum1, hSum2]
+      exact uctc_shamir_expect_eq α hNz C hLt s g
 
 /-- **Flagship Theorem 6 — Verifiable Threshold Revocation UC-Realizes Ideal Emergency Brake
 (`uctc_vtr_uc_realizes_brake_ideal`):**
@@ -3780,12 +4006,12 @@ theorem uctc_vtr_uc_realizes_brake_ideal {F : Type} [Field F] [Fintype F] [Decid
     (hBind : AsympCompBinding K (fun _ => F) R Comm S 𝒟_bind)
     (𝒟_env : ∀ lam, Set (UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam)))
     (hHideAdm : ∀ lam, ∀ E ∈ 𝒟_env lam, UctcVTRHideAdmissible ht α hInj S C s 𝒟_hide lam E)
-    (hBindAdm : ∀ lam, ∀ E ∈ 𝒟_env lam, UctcVTRBindAdmissible S α C s 𝒟_bind lam E) :
+    (hBindAdm : ∀ lam, ∀ E ∈ 𝒟_env lam, UctcVTRBindAdmissible t S α C s 𝒟_bind lam E) :
     ∃ ε_bind : ℕ → ℝ, Negligible ε_bind ∧
-      UctcUCRealizes 𝒟_env (uctcVTRReal ht α hInj S C s) (uctcBrakeIdeal n t s) (uctcVTRSim α S C) ∧
+      UctcUCRealizes 𝒟_env (uctcVTRReal ht α hInj S C s) (uctcBrakeIdeal n t s) (uctcVTRSim (t := t) α S C) ∧
       ∀ lam, ∀ E ∈ 𝒟_env lam,
         uctcAdv (uctcVTRReal ht α hInj S C s)
-          (uctcComposeSystem (uctcVTRSim α S C) (uctcBrakeIdeal n t s)) lam E ≤
+          (uctcComposeSystem (uctcVTRSim (t := t) α S C) (uctcBrakeIdeal n t s)) lam E ≤
           ((n - C.card : ℕ) : ℝ) * ε_hide lam + (C.card : ℝ) * ε_bind lam := by
   obtain ⟨ε_raw, hε_raw, hBindRaw⟩ := hBind
   let ε_bind : ℕ → ℝ := fun lam => |ε_raw lam|
@@ -3800,13 +4026,13 @@ theorem uctc_vtr_uc_realizes_brake_ideal {F : Type} [Field F] [Fintype F] [Decid
     fun lam A hA => le_trans (hBindRaw lam A hA) (le_abs_self _)
   have hBound : ∀ lam, ∀ E ∈ 𝒟_env lam,
       uctcAdv (uctcVTRReal ht α hInj S C s)
-        (uctcComposeSystem (uctcVTRSim α S C) (uctcBrakeIdeal n t s)) lam E ≤
+        (uctcComposeSystem (uctcVTRSim (t := t) α S C) (uctcBrakeIdeal n t s)) lam E ≤
         ((n - C.card : ℕ) : ℝ) * ε_hide lam + (C.card : ℝ) * ε_bind lam := by
     intro lam E hE
     have hRealEq : uctcExecProb (uctcVTRReal ht α hInj S C s) lam E =
         uctcVTRCoreProb ht α hInj S C 0 false s s lam .init E :=
       uctc_execProb_compose_eq_inline _ uctcUnitSystem lam E
-    have hSimEq : uctcExecProb (uctcComposeSystem (uctcVTRSim α S C) (uctcBrakeIdeal n t s)) lam E =
+    have hSimEq : uctcExecProb (uctcComposeSystem (uctcVTRSim (t := t) α S C) (uctcBrakeIdeal n t s)) lam E =
         uctcVTRCoreProb ht α hInj S C (Cᶜ : Finset (Fin n)).card true 0 s lam .init E :=
       (uctc_vtr_h3_eq_sim_ideal ht α hInj S C s lam E).symm
     have h01 := uctc_vtr_hybrid_h0_h1 ht α hInj S C s hHide lam E (hHideAdm lam E hE)
@@ -3946,7 +4172,7 @@ theorem uctc_zmod5_keyedCommit_hiding :
       refine Finset.sum_congr rfl fun rVal _ => ?_
       rw [hVecL rVal]
       dsimp only [Function.comp_apply, D₀]
-      cases D (Function.update z b₀ ((parityBoundedCommit lam).commit (uctcEncodeZMod5 m₁ b₀) rVal)) <;> simp
+      split_ifs <;> ring
     have hEqR : (∑ rVal : Fin lam → Bool, (unifDist (Fin lam → Bool)).w rVal *
         (if D (fun b : Fin 3 => (parityBoundedCommit lam).commit
             (if b.val < j + 1 then uctcEncodeZMod5 m₂ b else uctcEncodeZMod5 m₁ b)
@@ -3957,20 +4183,18 @@ theorem uctc_zmod5_keyedCommit_hiding :
       refine Finset.sum_congr rfl fun rVal _ => ?_
       rw [hVecR rVal]
       dsimp only [Function.comp_apply, D₀]
-      cases D (Function.update z b₀ ((parityBoundedCommit lam).commit (uctcEncodeZMod5 m₂ b₀) rVal)) <;> simp
+      split_ifs <;> ring
     rw [hEqL, hEqR]
     exact (bounded_hiding_and_perfect_binding_coexist lam).2.1
       (uctcEncodeZMod5 m₁ b₀) (uctcEncodeZMod5 m₂ b₀) D₀ hD₀
   have hH0 : hybrid 0 = uctcKeyedCommitDist uctcZMod5KeyedCommit lam k m₁ := by
-    unfold hybrid uctcKeyedCommitDist uctcZMod5KeyedCommit parityKeyedCommit
-    congr 1
-    funext r b
-    simp
+    dsimp only [hybrid, uctcKeyedCommitDist, uctcZMod5KeyedCommit, parityKeyedCommit]
+    exact congrArg (fun f => pushforward f (unifDist (Fin 3 → Fin lam → Bool)))
+      (funext fun r => funext fun b => by simp)
   have hH3 : hybrid 3 = uctcKeyedCommitDist uctcZMod5KeyedCommit lam k m₂ := by
-    unfold hybrid uctcKeyedCommitDist uctcZMod5KeyedCommit parityKeyedCommit
-    congr 1
-    funext r b
-    simp [b.isLt]
+    dsimp only [hybrid, uctcKeyedCommitDist, uctcZMod5KeyedCommit, parityKeyedCommit]
+    exact congrArg (fun f => pushforward f (unifDist (Fin 3 → Fin lam → Bool)))
+      (funext fun r => funext fun b => by simp [b.isLt])
   rw [← hH0, ← hH3]
   have h01 := hStep 0 (by decide)
   have h12 := hStep 1 (by decide)
@@ -4103,7 +4327,7 @@ theorem uctc_vtr_inhabited_queryBounded_witness
         uctcZMod5KeyedCommit C false s s lam k coeffs comY Q baseOpen := by
       unfold uctcVTRRevokeOut
       by_cases hGe : 3 ≤ Q.card
-      · rw [dif_pos hGe, dif_pos hGe]
+      · rw [if_pos hGe, if_pos hGe]
         have hIff : (∀ i : C, i.1 ∈ Q → uctcZMod5KeyedCommit.verify lam k (comX i.1) (baseOpen i).1 (baseOpen i).2 = true) ↔
             (∀ i : C, i.1 ∈ Q → uctcZMod5KeyedCommit.verify lam k (comY i.1) (baseOpen i).1 (baseOpen i).2 = true) :=
           ⟨fun h i hi => by rw [← hAgreeC i]; exact h i hi,
@@ -4111,7 +4335,7 @@ theorem uctc_vtr_inhabited_queryBounded_witness
         by_cases hV : ∀ i : C, i.1 ∈ Q → uctcZMod5KeyedCommit.verify lam k (comX i.1) (baseOpen i).1 (baseOpen i).2 = true
         · rw [if_pos hV, if_pos (hIff.mp hV)]
         · rw [if_neg hV, if_neg (fun h2 => hV (hIff.mpr h2))]
-      · rw [dif_neg hGe, dif_neg hGe]
+      · rw [if_neg hGe, if_neg hGe]
     have hPEq :
         uctcVTRCoreProb (t := 3) (by decide) crcgZMod5Points4 crcg_zmod5Points4_inj
           uctcZMod5KeyedCommit C r false s s lam (.dealt k coeffs comX)
@@ -4139,7 +4363,7 @@ theorem uctc_vtr_inhabited_queryBounded_witness
   have hMain := uctc_vtr_uc_realizes_brake_ideal (t := 3) (by decide) crcgZMod5Points4
     crcg_zmod5Points4_inj crcg_zmod5Points4_nz uctcZMod5KeyedCommit C hLt s
     uctc_zmod5_keyedCommit_hiding uctc_zmod5_keyedCommit_binding (uctcVTRQueryBoundedEnvSet C s)
-    (fun _ _ hE => hE) (fun lam E _ => uctc_vtrBindAdmissible_univ uctcZMod5KeyedCommit crcgZMod5Points4 C s lam E)
+    (fun _ _ hE => hE) (fun lam E _ => uctc_vtrBindAdmissible_univ 3 uctcZMod5KeyedCommit crcgZMod5Points4 C s lam E)
   obtain ⟨_, _, hUC, _⟩ := hMain
   refine ⟨hMem, hUC, fun lam E hE => ?_⟩
   have h01 := uctc_vtr_hybrid_h0_h1 (t := 3) (by decide) crcgZMod5Points4 crcg_zmod5Points4_inj
@@ -4163,7 +4387,7 @@ theorem uctc_vtr_inhabited_queryBounded_witness
                 (uctcEncodeZMod5 (A k).2.1.1 b) ((A k).2.1.2 b)
                 (uctcEncodeZMod5 (A k).2.2.1 b) ((A k).2.2.2 b) (hv₁ b) (hv₂ b)
           simp [decide_eq_true (uctc_encodeZMod5_inj hEnc)]))
-    lam E (uctc_vtrBindAdmissible_univ uctcZMod5KeyedCommit crcgZMod5Points4 C s lam E)
+    lam E (uctc_vtrBindAdmissible_univ 3 uctcZMod5KeyedCommit crcgZMod5Points4 C s lam E)
   have h23 := uctc_vtr_hybrid_h2_h3 (t := 3) (by decide) crcgZMod5Points4 crcg_zmod5Points4_inj
     crcg_zmod5Points4_nz uctcZMod5KeyedCommit C hLt s lam E
   have hRealEq : uctcExecProb
@@ -4230,19 +4454,19 @@ theorem uctc_uc_composed_cogov_preserves_viability_and_open_future
     (𝒟_multi : ∀ lam, Set (UctcEnvTree (Fin (q lam) × UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam)))
     (hHideAdm : ∀ lam, ∀ E ∈ 𝒟_single lam,
       UctcVTRHideAdmissible (Nat.le_trans (by decide : 1 ≤ 2) P.brake.thresholdGeTwo) α hInj S C s 𝒟_hide lam E)
-    (hBindAdm : ∀ lam, ∀ E ∈ 𝒟_single lam, UctcVTRBindAdmissible S α C s 𝒟_bind lam E)
+    (hBindAdm : ∀ lam, ∀ E ∈ 𝒟_single lam, UctcVTRBindAdmissible t S α C s 𝒟_bind lam E)
     (hSlot : UctcMultiSlotClosedUnder q
       (uctcVTRReal (Nat.le_trans (by decide : 1 ≤ 2) P.brake.thresholdGeTwo) α hInj S C s)
-      (uctcBrakeIdeal n t s) (uctcVTRSim α S C) 𝒟_multi 𝒟_single) :
+      (uctcBrakeIdeal n t s) (uctcVTRSim (t := t) α S C) 𝒟_multi 𝒟_single) :
     let ht : 1 ≤ t := Nat.le_trans (by decide : 1 ≤ 2) P.brake.thresholdGeTwo
     (∃ ε_round : ℕ → ℝ, Negligible (fun lam => (q lam : ℝ) * ε_round lam) ∧
       UctcUCRealizes 𝒟_multi
         (uctcMultiSession q (uctcVTRReal ht α hInj S C s))
         (uctcMultiSession q (uctcBrakeIdeal n t s))
-        (uctcMultiWrapper q (uctcVTRSim α S C)) ∧
+        (uctcMultiWrapper q (uctcVTRSim (t := t) α S C)) ∧
       ∀ lam, ∀ E ∈ 𝒟_multi lam,
         uctcAdv (uctcMultiSession q (uctcVTRReal ht α hInj S C s))
-          (uctcComposeSystem (uctcMultiWrapper q (uctcVTRSim α S C))
+          (uctcComposeSystem (uctcMultiWrapper q (uctcVTRSim (t := t) α S C))
             (uctcMultiSession q (uctcBrakeIdeal n t s))) lam E ≤ (q lam : ℝ) * ε_round lam) ∧
     (crcgCoopVec P ∈ ConstructiveSynthesis.APS.SelfGenSet (crcgGame P) ⟨c, P.hcPos⟩ ∧
       ∃ (σ : ConstructiveSynthesis.APS.PublicStrategy (crcgGame P))
@@ -4315,7 +4539,7 @@ theorem uctc_vtr_reconstructEnv_exec_real {F : Type} [Field F] [Fintype F] [Deci
     have hOn : ∀ i ∈ (CryptoClosure.shamir_lagrange_reconstruct ht α hInj C hGe).choose,
         (if h : i ∈ C then shamirShare α s d.2.1 i else 0) = shamirShare α s d.2.1 i :=
       fun i hi => dif_pos (hSpec.1 hi)
-    rw [Lagrange.interpolate_eq_of_values_eq_on hOn, hSpec.2.2 s d.2.1]
+    rw [Lagrange.interpolate_eq_of_values_eq_on _ _ hOn, hSpec.2.2 s d.2.1]
     by_cases hst : s = target
     · rw [if_pos hst, decide_eq_true hst, if_pos rfl]
     · rw [if_neg hst, decide_eq_false hst, if_neg (by decide)]
@@ -4351,7 +4575,7 @@ theorem uctc_corrupted_quorum_breaks_uc_sim_wall {F : Type} [Field F] [Fintype F
     (∀ lam, uctcAdv (uctcVTRReal ht α hInj S C s₁) (uctcVTRReal ht α hInj S C s₂) lam (E₁ lam) = 1) ∧
     (∀ s : F, s ≠ 0 → ∀ lam,
       uctcAdv (uctcVTRReal ht α hInj S C s)
-        (uctcComposeSystem (uctcVTRSim α S C) (uctcBrakeIdeal n t s)) lam
+        (uctcComposeSystem (uctcVTRSim (t := t) α S C) (uctcBrakeIdeal n t s)) lam
         (uctcVTRReconstructEnv ht α hInj C hGe s lam) = 1) ∧
     (∀ (Sim : UctcWrapper (UctcVTRIn n F R C) (UctcVTROut n F K R Comm C)
           (fun _ => UctcBrakeIn n) (fun _ => UctcBrakeOut F)),
@@ -4379,7 +4603,7 @@ theorem uctc_corrupted_quorum_breaks_uc_sim_wall {F : Type} [Field F] [Fintype F
   · have hRealS : uctcExecProb (uctcVTRReal ht α hInj S C s) lam
         (uctcVTRReconstructEnv ht α hInj C hGe s lam) = 1 := by
       rw [uctc_vtr_reconstructEnv_exec_real, if_pos rfl]
-    have hSimS : uctcExecProb (uctcComposeSystem (uctcVTRSim α S C) (uctcBrakeIdeal n t s)) lam
+    have hSimS : uctcExecProb (uctcComposeSystem (uctcVTRSim (t := t) α S C) (uctcBrakeIdeal n t s)) lam
         (uctcVTRReconstructEnv ht α hInj C hGe s lam) = 0 := by
       rw [← uctc_vtr_h3_eq_sim_ideal ht α hInj S C s lam]
       rw [uctcVTRReconstructEnv, uctc_vtrCoreProb_init_deal]
@@ -4390,7 +4614,7 @@ theorem uctc_corrupted_quorum_breaks_uc_sim_wall {F : Type} [Field F] [Fintype F
       have hOn : ∀ i ∈ (CryptoClosure.shamir_lagrange_reconstruct ht α hInj C hGe).choose,
           (if h : i ∈ C then shamirShare α 0 d.2.1 i else 0) = shamirShare α 0 d.2.1 i :=
         fun i hi => dif_pos (hSpec.1 hi)
-      rw [Lagrange.interpolate_eq_of_values_eq_on hOn, hSpec.2.2 0 d.2.1,
+      rw [Lagrange.interpolate_eq_of_values_eq_on _ _ hOn, hSpec.2.2 0 d.2.1,
         decide_eq_false hs0.symm, if_neg (by decide), mul_zero]
     unfold uctcAdv
     rw [hRealS, hSimS]

@@ -418,8 +418,8 @@ class TestPMBC1BoundaryFlipAndPremiseDrop(unittest.TestCase):
             "    (hBind : AsympCompBinding K (fun _ => F) R Comm S 𝒟_bind)\n"
             "    (𝒟_env : ∀ lam, Set (UctcEnvTree (UctcVTRIn n F R C lam) (UctcVTROut n F K R Comm C lam)))\n"
             "    (hHideAdm : ∀ lam, ∀ E ∈ 𝒟_env lam, UctcVTRHideAdmissible ht α hInj S C s 𝒟_hide lam E)\n"
-            "    (hBindAdm : ∀ lam, ∀ E ∈ 𝒟_env lam, UctcVTRBindAdmissible S α C s 𝒟_bind lam E) :\n"
-            "    UctcUCRealizes 𝒟_env (uctcVTRReal ht α hInj S C s) (uctcBrakeIdeal n t s) (uctcVTRSim α S C) :=\n"
+            "    (hBindAdm : ∀ lam, ∀ E ∈ 𝒟_env lam, UctcVTRBindAdmissible t S α C s 𝒟_bind lam E) :\n"
+            "    UctcUCRealizes 𝒟_env (uctcVTRReal ht α hInj S C s) (uctcBrakeIdeal n t s) (uctcVTRSim (t := t) α S C) :=\n"
             "  (uctc_vtr_uc_realizes_brake_ideal ht α hInj hNz S C hGe s hHide hBind 𝒟_env hHideAdm hBindAdm).choose_spec.2.1\n"
         )
         with tempfile.TemporaryDirectory(prefix="_adf_pmbc_b3_", dir=str(HERE)) as td:

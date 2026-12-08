@@ -754,15 +754,14 @@ def discover_lake_lean_paths() -> list[Path]:
 
     for base in roots_to_check:
         b = base / ".lake" / "build" / "lib" / "lean"
-        if b.is_dir():
-            if b not in paths:
-                paths.append(b)
-            pkgs_root = base / pkg_dir_rel
+        if b.is_dir() and b not in paths:
+            paths.append(b)
+        pkgs_root = base / pkg_dir_rel
+        if pkgs_root.is_dir():
             for name in pkg_names:
                 pb = pkgs_root / name / ".lake" / "build" / "lib" / "lean"
                 if pb.is_dir() and pb not in paths:
                     paths.append(pb)
-            break
     return paths
 
 
