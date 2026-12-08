@@ -354,8 +354,8 @@ def scan_module(rel_path: str, text: str) -> dict:
             errors.append(f"{rel_path}: forbidden token {tok!r}")
     if AXIOM_DECL_RE.search(code_only):
         errors.append(f"{rel_path}: forbidden axiom declaration")
-        if re.search(r"@\[\s*implemented_by\b|\bextern\b", code_only):
-            errors.append(f"{rel_path}: forbidden runtime attribute")
+    if re.search(r"@\[\s*implemented_by\b|\bextern\b", code_only):
+        errors.append(f"{rel_path}: forbidden runtime attribute")
     all_words = {w.lower() for w in re.findall(r"[A-Za-z]+", text)}
     bad_all_words = sorted(all_words & MARKET_WORDS)
     if bad_all_words:

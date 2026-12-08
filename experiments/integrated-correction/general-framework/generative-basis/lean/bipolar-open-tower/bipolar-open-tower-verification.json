@@ -1,13 +1,13 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_bipolar_open_tower.py": "ff3243fb7729c002202f901f353296446251c1c80997ac6c32dcdda49f58bc0a",
-    "test_bipolar_open_tower_tampers.py": "d207f140468405414f41bc29e64d998961bba975260021929116b88efa83d764"
+    "check_bipolar_open_tower.py": "742689572ef521a7d9e9150fcad983b4679d264e36357ba9b2e126dba2546f8a",
+    "test_bipolar_open_tower_tampers.py": "17ba4ad3845bf607ec41c8955f8bbedd191852223f611af9da475443e72bf069"
   },
   "counts": {
-    "def": 72,
-    "theorem": 88,
-    "total": 175,
+    "def": 83,
+    "theorem": 98,
+    "total": 196,
     "type": 15
   },
   "modules": {
@@ -628,6 +628,10 @@
           "axioms": [],
           "kind": "structure"
         },
+        "BipolarOpenTower.PluralNexus.AmbientUnfolding.reindex": {
+          "axioms": [],
+          "kind": "def"
+        },
         "BipolarOpenTower.PluralNexus.OpenViable": {
           "axioms": [],
           "kind": "def"
@@ -648,6 +652,14 @@
           "axioms": [],
           "kind": "def"
         },
+        "BipolarOpenTower.PluralNexus.PluralLoci.reindex": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.PluralSigmaState": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
         "BipolarOpenTower.PluralNexus.PluralStances": {
           "axioms": [],
           "kind": "abbrev"
@@ -659,6 +671,10 @@
         "BipolarOpenTower.PluralNexus.RegenerativeSubstrate": {
           "axioms": [],
           "kind": "structure"
+        },
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant": {
+          "axioms": [],
+          "kind": "theorem"
         },
         "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus": {
           "axioms": [],
@@ -680,9 +696,21 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phnCanonicalHarmonicSeq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnCanonicalHarmonicStep": {
+          "axioms": [],
+          "kind": "def"
         },
         "BipolarOpenTower.PluralNexus.phnCanonicalStartState": {
           "axioms": [],
@@ -692,9 +720,13 @@
           "axioms": [],
           "kind": "def"
         },
-        "BipolarOpenTower.PluralNexus.phnCollapsedMonisticInvariance": {
+        "BipolarOpenTower.PluralNexus.phnDelayedCollapseSeq": {
           "axioms": [],
-          "kind": "abbrev"
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnHarmonicDraw": {
+          "axioms": [],
+          "kind": "def"
         },
         "BipolarOpenTower.PluralNexus.phnHarmonicProcess": {
           "axioms": [],
@@ -728,9 +760,29 @@
           "axioms": [],
           "kind": "abbrev"
         },
+        "BipolarOpenTower.PluralNexus.phnPrefixList": {
+          "axioms": [],
+          "kind": "def"
+        },
         "BipolarOpenTower.PluralNexus.phnReserveStep": {
           "axioms": [],
           "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaCarrier": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaDissipative": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaOriginCollapsedInvariance": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaPluralInvariance": {
+          "axioms": [],
+          "kind": "abbrev"
         },
         "BipolarOpenTower.PluralNexus.phnSolipsisticProcess": {
           "axioms": [],
@@ -748,11 +800,19 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "BipolarOpenTower.PluralNexus.phn_ble_false_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_ble_true_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "BipolarOpenTower.PluralNexus.phn_ble_two_le_one": {
           "axioms": [],
           "kind": "theorem"
         },
-        "BipolarOpenTower.PluralNexus.phn_ble_two_two": {
+        "BipolarOpenTower.PluralNexus.phn_canonical_harmonic_seq_viable": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -768,6 +828,14 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "BipolarOpenTower.PluralNexus.phn_iter_drain_le": {
           "axioms": [],
           "kind": "theorem"
@@ -776,11 +844,23 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "BipolarOpenTower.PluralNexus.phn_originStorage_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "BipolarOpenTower.PluralNexus.phn_originStorage_self": {
           "axioms": [],
           "kind": "theorem"
         },
+        "BipolarOpenTower.PluralNexus.phn_prefix_agree_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "BipolarOpenTower.PluralNexus.phn_reserve_step_drain_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -789,6 +869,10 @@
           "kind": "theorem"
         },
         "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -805,8 +889,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 20,
-      "authored_theorem_count": 20,
+      "authored_def_count": 31,
+      "authored_theorem_count": 30,
       "authored_type_count": 5,
       "file": "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean",
       "header_imports": [
@@ -817,9 +901,10 @@
         "Becoming.Kernel.DissipativeOpen",
         "Becoming.Kernel.Diagonal",
         "Becoming.Grammar",
+        "Becoming.FinitePrefixFirewall",
         "BipolarOpenTower.Core"
       ],
-      "sha256": "30404ea4e6cbe041bd307a6bf7ff295147f9d076c6a7545d0b8c39aae73d2474",
+      "sha256": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef",
       "union_axioms": []
     }
   },
@@ -841,7 +926,7 @@
     "BipolarOpenTower.Core": "4232a5e057e0c4b01525e4bea253ed37ecb421814a79e25d8ab0a5472fd34cef",
     "BipolarOpenTower.FourWallUnifiedCone": "b86ba67c0c1d0e0302df636925df062523947c89d9a93329184ab3b25634be14",
     "BipolarOpenTower.GroupSliceDegeneration": "eaddb4419d867035a0350aa43b154901f8866ee14025c723e67410f2f7fe0c7c",
-    "BipolarOpenTower.PluralHarmonicNexus": "30404ea4e6cbe041bd307a6bf7ff295147f9d076c6a7545d0b8c39aae73d2474"
+    "BipolarOpenTower.PluralHarmonicNexus": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -852,13 +937,14 @@
     "tamper_broken_proof_rejected": "passed",
     "tamper_custom_axiom_rejected": "passed",
     "tamper_path_leak_rejected": "passed",
+    "tamper_plural_nexus_market_word_rejected": "passed",
     "tamper_plural_nexus_sorry_rejected": "passed",
     "tamper_propext_rejected": "passed",
     "tamper_sorry_rejected": "passed",
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T123748.375796Z",
+  "utc": "20261208T130448.667310Z",
   "zero_axiom_modules": [
     "BipolarOpenTower.Core",
     "BipolarOpenTower.GroupSliceDegeneration",
