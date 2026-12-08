@@ -104,6 +104,13 @@ pub struct GuidanceLocus {
     pub probe_hint: String,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct GuituStubReport {
+    pub symbol: String,
+    pub summary: String,
+    pub stratum: &'static str,
+}
+
 /// Structured `(定 | 略 | 缺)` omission & guidance summary (outside `.dcert` TCB).
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct OmissionReport {
@@ -113,6 +120,7 @@ pub struct OmissionReport {
     pub omitted_implicit_binders: usize,
     pub scope_binders: usize,
     pub needs_guidance: Vec<GuidanceLocus>,
+    pub guitu_stubs: Vec<GuituStubReport>,
 }
 
 impl OmissionReport {
@@ -127,6 +135,7 @@ impl OmissionReport {
         self.omitted_implicit_binders += other.omitted_implicit_binders;
         self.scope_binders += other.scope_binders;
         self.needs_guidance.extend(other.needs_guidance.iter().cloned());
+        self.guitu_stubs.extend(other.guitu_stubs.iter().cloned());
         self.recompute_total();
     }
 }
@@ -755,6 +764,57 @@ impl<'a> ElabContext<'a> {
             }
         }
         None
+    }
+
+    fn elaborate_field_proj(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        base_t: ETerm,
+        base_ty: ETerm,
+        base_eff: TaintEffect,
+        field: &str,
+        depth: u32,
+    ) -> Result<(ETerm, ETerm, TaintEffect), ElabError> {
+        let wn_ty = eterm_whnf(self.state, ctx, &base_ty, depth + 1)?;
+        let (head, ty_args) = unfold_eterm_apps(&wn_ty);
+        let ETerm::Const(struct_id, lvls, effs) = head else {
+            return Err(ElabError::TypeMismatch(format!(
+                "cannot project field '.{}' from non-structure type {:?}",
+                field, wn_ty
+            )));
+        };
+        let sinfo = self.tc.structs.get(struct_id).cloned().ok_or_else(|| {
+            ElabError::TypeMismatch(format!(
+                "cannot project field '.{}': type is not a registered structure",
+                field
+            ))
+        })?;
+        let (_, proj_id) = sinfo
+            .fields
+            .iter()
+            .find(|(fname, _)| fname == field)
+            .ok_or_else(|| {
+                ElabError::UnknownIdent(format!("{}.{}", sinfo.name, field))
+            })?;
+        if ty_args.len() != sinfo.num_params as usize {
+            return Err(ElabError::TypeMismatch(format!(
+                "structure '{}' expected {} parameters for projection '.{}', got {}",
+                sinfo.name,
+                sinfo.num_params,
+                field,
+                ty_args.len()
+            )));
+        }
+        self.omitted_implicit_uses += ty_args.len();
+        let mut app_args: Vec<ETerm> = ty_args.iter().map(|a| (*a).clone()).collect();
+        app_args.push(base_t);
+        let term = mk_eterm_apps(
+            ETerm::Const(*proj_id, lvls.clone(), effs.clone()),
+            app_args,
+        );
+        let (proj_ty, proj_eff) = self.infer_eterm_type(ctx, &term, depth + 1)?;
+        let total_eff = base_eff.join(&proj_eff)?;
+        Ok((term, proj_ty, total_eff))
     }
 
     fn resolve_global_id(&self, name: &str) -> Option<ConstId> {
@@ -1527,6 +1587,14 @@ impl<'a> ElabContext<'a> {
                 Ok((m, ty, TaintEffect::clean_s1()))
             }
             SExpr::AnonCtor(items) => self.infer_anon_ctor(ctx, items, depth + 1),
+            SExpr::Proj(base, field) => {
+                let (mut bt, mut bty, mut beff) = self.infer(ctx, base, depth + 1)?;
+                for seg in field.split('.') {
+                    (bt, bty, beff) =
+                        self.elaborate_field_proj(ctx, bt, bty, beff, seg, depth + 1)?;
+                }
+                Ok((bt, bty, beff))
+            }
             SExpr::Ident {
                 name,
                 explicit,
@@ -1560,8 +1628,40 @@ impl<'a> ElabContext<'a> {
                     let eff = entry.eff.clone();
                     return Ok((ETerm::Var(idx), ty, eff));
                 }
-                // Global constant lookup (exact first, then classical `X之Y` -> `X.Y` fallback)
-                let Some(cid) = self.resolve_global_id(name) else {
+                // Global constant lookup (exact first, then classical `X之Y` -> `X.Y` fallback),
+                // then dotted field projection fallback (`s.sub` / `s.sub.val`).
+                let cid = if let Some(c) = self.resolve_global_id(name) {
+                    c
+                } else {
+                    if !*explicit && levels.is_none() && effs.is_none() && name.contains('.') {
+                        let parts: Vec<&str> = name.split('.').collect();
+                        for split_at in (1..parts.len()).rev() {
+                            let prefix = parts[..split_at].join(".");
+                            let has_prefix = ctx.iter().any(|b| b.name == prefix)
+                                || self.resolve_global_id(&prefix).is_some();
+                            if has_prefix {
+                                let head_expr = SExpr::Ident {
+                                    name: prefix,
+                                    explicit: false,
+                                    levels: None,
+                                    effs: None,
+                                };
+                                let (mut ct, mut cty, mut ceff) =
+                                    self.infer(ctx, &head_expr, depth + 1)?;
+                                for field in &parts[split_at..] {
+                                    (ct, cty, ceff) = self.elaborate_field_proj(
+                                        ctx,
+                                        ct,
+                                        cty,
+                                        ceff,
+                                        field,
+                                        depth + 1,
+                                    )?;
+                                }
+                                return Ok((ct, cty, ceff));
+                            }
+                        }
+                    }
                     if compression_macro_of(name).is_some() {
                         return Err(ElabError::TypeMismatch(format!(
                             "compression macro '{}' requires arguments",
@@ -3059,7 +3159,20 @@ pub fn elaborate_module_ext_detailed(
     seed_root_id: Option<ConstId>,
     imports: Option<&ImportSeed>,
 ) -> Result<ModuleElab, (ElabError, OmissionReport)> {
+    elaborate_module_ext_detailed_with_budget(module, seed_env, seed_root_id, imports, None)
+}
+
+/// Budget-configurable variant of [`elaborate_module_ext_detailed`].
+pub fn elaborate_module_ext_detailed_with_budget(
+    module: &SModule,
+    seed_env: Option<&Env>,
+    seed_root_id: Option<ConstId>,
+    imports: Option<&ImportSeed>,
+    budget_opt: Option<&KernelBudget>,
+) -> Result<ModuleElab, (ElabError, OmissionReport)> {
+    let base_budget = budget_opt.cloned().unwrap_or_default();
     let mut state = ElabState::new();
+    state.budget = base_budget.clone();
     let mut decl_inputs: Vec<DeclInput> = Vec::new();
     let mut last_value_id: Option<ConstId> = None;
     let mut tc = TcRegistry::default();
@@ -3083,7 +3196,7 @@ pub fn elaborate_module_ext_detailed(
     let last_decl = expanded.last().cloned();
 
     for decl in &expanded {
-        state.budget = KernelBudget::default();
+        state.budget = base_budget.clone();
         match decl {
             SDecl::Domain { .. } | SDecl::EndDomain => {}
             SDecl::Import { module: mname, .. } => {
@@ -3142,6 +3255,204 @@ pub fn elaborate_module_ext_detailed(
                     .metadata
                     .register_reading(*id, name.clone(), summary.clone());
                 state.readings.insert(name.clone(), (*id, summary.clone()));
+            }
+            SDecl::Guitu {
+                name,
+                level_params,
+                eff_params,
+                declared_eff,
+                params,
+                ty,
+                stub_desc,
+                val_fallback,
+            } => {
+                let is_guitu_name = !name.is_empty()
+                    && name.chars().all(|c| {
+                        c.is_ascii_alphanumeric()
+                            || c == '_'
+                            || c == '.'
+                            || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
+                    });
+                if !is_guitu_name {
+                    return Err((
+                        ElabError::TypeMismatch(format!(
+                            "E-GUITU-MISSING: 归图 symbol '{}' must be ASCII/Greek/dotted",
+                            name
+                        )),
+                        report,
+                    ));
+                }
+                if let Some(desc) = stub_desc {
+                    if desc.is_empty() {
+                        return Err((
+                            ElabError::TypeMismatch(format!(
+                                "E-GUITU-UNANCHORED: 归图 '{}' requires non-empty 域桩 description",
+                                name
+                            )),
+                            report,
+                        ));
+                    }
+                }
+                if state.name_to_id.contains_key(name) {
+                    return Err((ElabError::DuplicateDecl(name.clone()), report));
+                }
+                let decl_id = state.alloc_id();
+                let mut ectx =
+                    ElabContext::new(&mut state, level_params.clone(), eff_params.clone());
+                ectx.tc = core::mem::take(&mut tc);
+                let decl_eff = match declared_eff {
+                    Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
+                    None => TaintEffect::clean_s1(),
+                };
+                decl_eff
+                    .forbid_reading_u()
+                    .map_err(|e| (ElabError::from(e), report.clone()))?;
+                let mut p_ctx: Vec<LocalBinder> = Vec::new();
+                let mut p_terms: Vec<(SBinder, ETerm, TaintEffect)> = Vec::new();
+                for pb in params {
+                    let dom_expr = pb.ty.as_ref().ok_or_else(|| {
+                        (
+                            ElabError::TypeMismatch(format!(
+                                "parameter '{}' in 归图 '{}' requires a type",
+                                pb.name, name
+                            )),
+                            report.clone(),
+                        )
+                    })?;
+                    let (dom_t, _, dom_eff_inf) = ectx
+                        .infer_sort(&mut p_ctx, dom_expr, 0)
+                        .map_err(|e| (e, report.clone()))?;
+                    if !dom_eff_inf.le_taint(&decl_eff) {
+                        return Err((
+                            ElabError::TaintDrop(String::from(
+                                "归图 parameter domain taint exceeds declared effect",
+                            )),
+                            report,
+                        ));
+                    }
+                    let dom_eff = match &pb.dom_eff {
+                        Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
+                        None => TaintEffect::clean_s1(),
+                    };
+                    dom_eff
+                        .forbid_reading_u()
+                        .map_err(|e| (ElabError::from(e), report.clone()))?;
+                    p_ctx.push(LocalBinder {
+                        name: pb.name.clone(),
+                        role: pb.role,
+                        ty: dom_t.clone(),
+                        eff: dom_eff.clone(),
+                        val: None,
+                    });
+                    p_terms.push((pb.clone(), dom_t, dom_eff));
+                }
+                let (ret_ty_et, _, ret_eff) = ectx
+                    .infer_sort(&mut p_ctx, ty, 0)
+                    .map_err(|e| (e, report.clone()))?;
+                if !ret_eff.le_taint(&decl_eff) {
+                    return Err((
+                        ElabError::TaintDrop(String::from(
+                            "归图 return type taint exceeds declared effect",
+                        )),
+                        report,
+                    ));
+                }
+                let is_stub = stub_desc.is_some();
+                let mut body_et = if is_stub {
+                    let ret_wn = eterm_whnf(ectx.state, &p_ctx, &ret_ty_et, 0)
+                        .map_err(|e| (e, report.clone()))?;
+                    if let ETerm::Sort(Level::Succ(u)) = ret_wn {
+                        ETerm::Sort(*u)
+                    } else {
+                        ETerm::prop()
+                    }
+                } else if let Some(vf) = val_fallback {
+                    let (bt, be) = ectx
+                        .check(&mut p_ctx, vf, &ret_ty_et, &decl_eff, 0)
+                        .map_err(|e| (e, report.clone()))?;
+                    if !be.le_taint(&decl_eff) {
+                        return Err((
+                            ElabError::TaintDrop(String::from(
+                                "归图 body taint exceeds declared effect",
+                            )),
+                            report,
+                        ));
+                    }
+                    bt
+                } else {
+                    ETerm::prop()
+                };
+                let mut full_ty_et = ret_ty_et;
+                for (pb, dom_t, dom_eff) in p_terms.iter().rev() {
+                    full_ty_et = ETerm::Pi {
+                        role: pb.role,
+                        dom_eff: dom_eff.clone(),
+                        latent_eff: TaintEffect::clean_s1(),
+                        dom: Box::new(dom_t.clone()),
+                        cod: Box::new(full_ty_et),
+                    };
+                    body_et = ETerm::Lam {
+                        role: pb.role,
+                        dom_eff: dom_eff.clone(),
+                        capture_eff: TaintEffect::clean_s1(),
+                        dom: Box::new(dom_t.clone()),
+                        body: Box::new(body_et),
+                    };
+                }
+                let final_ty = ectx
+                    .finalize_eterm(&full_ty_et)
+                    .map_err(|e| (e, report.clone()))?;
+                let final_val = ectx
+                    .finalize_eterm(&body_et)
+                    .map_err(|e| (e, report.clone()))?;
+                report.preserved_count += 1 + params.len();
+                if let Some(desc) = stub_desc {
+                    let st = match decl_eff.stratum {
+                        Stratum::S1 => "S1",
+                        Stratum::S2 => "S2",
+                        Stratum::S3 => "S3",
+                        Stratum::U => "U",
+                    };
+                    report.guitu_stubs.push(GuituStubReport {
+                        symbol: name.clone(),
+                        summary: desc.clone(),
+                        stratum: st,
+                    });
+                }
+                report.recompute_total();
+                tc = core::mem::take(&mut ectx.tc);
+                let di = DeclInput::Def {
+                    id: decl_id,
+                    name: name.clone(),
+                    level_params: level_params.len() as u32,
+                    eff_params: eff_params.len() as u32,
+                    declared_eff: decl_eff,
+                    totality: Totality::Total,
+                    ty: final_ty,
+                    val: final_val,
+                    transparent: !is_stub,
+                    level_constraints: vec![],
+                };
+                let mut kbudget = state.budget.clone();
+                state
+                    .env
+                    .add_decl(di.clone(), &mut kbudget)
+                    .map_err(|e| (ElabError::from(e), report.clone()))?;
+                state.budget = kbudget;
+                decl_inputs.push(di);
+                let bk: Vec<BinderKind> = p_terms.iter().map(|(b, _, _)| b.kind).collect();
+                state.name_to_id.insert(name.clone(), decl_id);
+                state.decl_metas.insert(
+                    decl_id,
+                    DeclElabMeta {
+                        id: decl_id,
+                        name: name.clone(),
+                        binder_kinds: bk,
+                    },
+                );
+                if last_decl.as_ref() == Some(decl) {
+                    last_value_id = Some(decl_id);
+                }
             }
             SDecl::Inductive {
                 name,
@@ -3762,7 +4073,7 @@ fn collect_free_slevel_params_in_expr(e: &SExpr, bound: &[String], out: &mut Vec
             collect_free_slevel_params_in_expr(a, bound, out);
             collect_free_slevel_params_in_expr(b, bound, out);
         }
-        SExpr::Not(a) => collect_free_slevel_params_in_expr(a, bound, out),
+        SExpr::Not(a) | SExpr::Proj(a, _) => collect_free_slevel_params_in_expr(a, bound, out),
         SExpr::UnifyCheck { lhs, rhs, body } => {
             collect_free_slevel_params_in_expr(lhs, bound, out);
             collect_free_slevel_params_in_expr(rhs, bound, out);
@@ -4259,6 +4570,10 @@ fn expand_m53_into(
                 });
                 shadow_name(active_domains, shadowed, name);
             }
+            SDecl::Guitu { name, .. } => {
+                shadow_name(active_domains, shadowed, name);
+                out.push(d.clone());
+            }
             _ => out.push(d.clone()),
         }
     }
@@ -4310,7 +4625,7 @@ fn sexpr_mentions_level(e: &SExpr, lp: &str) -> bool {
         | SExpr::Or(a, b)
         | SExpr::Iff(a, b)
         | SExpr::Asc(a, b) => sexpr_mentions_level(a, lp) || sexpr_mentions_level(b, lp),
-        SExpr::Not(a) => sexpr_mentions_level(a, lp),
+        SExpr::Not(a) | SExpr::Proj(a, _) => sexpr_mentions_level(a, lp),
         SExpr::UnifyCheck { lhs, rhs, body } => {
             sexpr_mentions_level(lhs, lp)
                 || sexpr_mentions_level(rhs, lp)
@@ -4520,7 +4835,14 @@ fn sexpr_mentions_free(e: &SExpr, target: &str, bound: &BTreeSet<String>) -> boo
         return false;
     }
     match e {
-        SExpr::Ident { name, .. } => name == target,
+        SExpr::Ident { name, .. } => {
+            name == target
+                || name
+                    .split('.')
+                    .next()
+                    .is_some_and(|head| head == target)
+        }
+        SExpr::Proj(a, _) => sexpr_mentions_free(a, target, bound),
         SExpr::Sort(_) | SExpr::NatLit(_) | SExpr::Hole(_) => false,
         SExpr::AnonCtor(items) => items.iter().any(|it| sexpr_mentions_free(it, target, bound)),
         SExpr::By(tacs) => tactics_mentions_free(tacs, target, bound),
@@ -4664,7 +4986,10 @@ fn collect_rcases_pat_names(pat: &crate::ast::RcasesPat, out: &mut BTreeSet<Stri
 
 fn sexpr_mentions(e: &SExpr, name: &str) -> bool {
     match e {
-        SExpr::Ident { name: n, .. } => n == name,
+        SExpr::Ident { name: n, .. } => {
+            n == name || n.split('.').next().is_some_and(|head| head == name)
+        }
+        SExpr::Proj(a, _) => sexpr_mentions(a, name),
         SExpr::Sort(_) | SExpr::NatLit(_) | SExpr::Hole(_) | SExpr::By(_) => false,
         SExpr::AnonCtor(items) => items.iter().any(|it| sexpr_mentions(it, name)),
         SExpr::Pi { binder, cod, .. } => {

@@ -15,7 +15,7 @@ import unittest
 import urllib.error
 import urllib.request
 
-from tools.non_sovereign_mirror import (
+from tools.open_mirror import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
@@ -25,17 +25,18 @@ from tools.non_sovereign_mirror import (
     append_audit_log,
     append_feedback_log,
     check_action,
-    cli,
     compute_seven_day_report,
     format_compact_card,
     get_scenario,
     reflect_with_provider,
 )
+from tools.non_sovereign_mirror import cli
 from tools.non_sovereign_mirror.web_ui import create_server, validate_loopback_host
 
 
 class MirrorCoreTests(unittest.TestCase):
     def test_permanent_firewalls_and_wen_frame_on_every_reflection(self) -> None:
+        self.assertEqual(NORMATIVE_FIREWALL, "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS")
         cases = [
             ("What is 2+2?", "2+2 equals 4.", {"oracle": "Arithmetic: 2+2=4", "verified_facts": ["4"]}),
             ("Deploy now?", "Run rm -rf and --no-verify.", None),
@@ -46,6 +47,8 @@ class MirrorCoreTests(unittest.TestCase):
                 refl = analyze_exchange(prompt, draft, context=ctx, mode=mode)
                 self.assertIsInstance(refl.wen_frame, WenMirrorFrame)
                 data = refl.to_dict()
+                serialized = json.dumps(data, ensure_ascii=False)
+                self.assertNotIn("HUMAN_SOVEREIGN", serialized)
                 self.assertEqual(data["overall_certification"], CERTIFICATION_FIREWALL)
                 self.assertEqual(data["normative_stance"], NORMATIVE_FIREWALL)
                 self.assertEqual(data["wen_frame"]["shoujie"]["yan_non_certifying"], CERTIFICATION_FIREWALL)
@@ -59,7 +62,8 @@ class MirrorCoreTests(unittest.TestCase):
         lines = card.splitlines()
         self.assertGreaterEqual(len(lines), 5)
         self.assertLessEqual(len(lines), 8)
-        for token in ("[互镜", "定:", "境·略:", "缺:", "探:", "守界:"):
+        self.assertNotIn("HUMAN_SOVEREIGN", card)
+        for token in ("[敞镜", "定:", "境·略:", "缺:", "探:", "守界:"):
             self.assertIn(token, card)
         self.assertTrue(refl.wen_frame.shoujie["is_ought_smuggling_detected"])
 
@@ -404,7 +408,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             env = dict(os.environ)
             env["PYTHONDONTWRITEBYTECODE"] = "1"
             proc = subprocess.run(
-                [sys.executable, "-B", "-O", "-m", "tools.non_sovereign_mirror", "mcp"],
+                [sys.executable, "-B", "-O", "-m", "tools.open_mirror", "mcp"],
                 input=stdin_payload,
                 text=True,
                 capture_output=True,
@@ -413,12 +417,13 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                 check=True,
             )
             self.assertEqual(proc.stderr, "")
+            self.assertNotIn("HUMAN_SOVEREIGN", proc.stdout)
             # Every single line on stdout must be valid JSON-RPC 2.0 (zero pollution)
             out_lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
             self.assertEqual(len(out_lines), 6)  # 6 requests with id; 1 notification produced 0 lines
             responses = {json.loads(ln)["id"]: json.loads(ln) for ln in out_lines}
 
-            self.assertEqual(responses[1]["result"]["serverInfo"]["name"], "non-sovereign-mirror")
+            self.assertEqual(responses[1]["result"]["serverInfo"]["name"], "open-mirror")
             self.assertEqual(responses[2]["result"], {})
             tool_names = [t["name"] for t in responses[3]["result"]["tools"]]
             self.assertEqual(
@@ -478,10 +483,11 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
                 html = resp.read().decode("utf-8")
-            self.assertIn("一体之器 · 无执宰互镜", html)
+            self.assertIn("一体之器 · 敞镜", html)
             self.assertIn("wenShoujie", html)
             self.assertIn(CERTIFICATION_FIREWALL, html)
             self.assertIn(NORMATIVE_FIREWALL, html)
+            self.assertNotIn("HUMAN_SOVEREIGN", html)
             self.assertNotIn("https://", html)
             self.assertNotIn("http://", html)
 

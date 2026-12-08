@@ -1219,10 +1219,131 @@ def _handle_builtin_run(
             print(json.dumps(d, indent=2, ensure_ascii=False))
         else:
             print(t)
-        return 1 if miss else 0
+    return 1 if miss else 0
 
     print(f"Unknown example or missing file {target!r}", file=sys.stderr)
     return 2
+
+
+def _handle_wen_refine(args: argparse.Namespace, repo_root: Path) -> int:
+    from .semantic_compiler.ideal_wen_bridge import (
+        DualKernelVerifier,
+        OpenWenWorkbench,
+        parse_probe_spec,
+    )
+
+    text = str(args.text or "").strip()
+    if not text and getattr(args, "interactive", False):
+        print("输入文言/中文短句 (如: 抓则稳):", file=sys.stderr)
+        text = sys.stdin.readline().strip()
+    if not text:
+        print("wen-refine requires --text <text> (or --interactive stdin)", file=sys.stderr)
+        return 2
+
+    sit_vars: dict[str, list[str]] = {}
+    for item in getattr(args, "situation", ()) or ():
+        if "=" not in item:
+            print(f"Invalid --situation {item!r}; expected KEY=VAL1,VAL2", file=sys.stderr)
+            return 2
+        k, vs = item.split("=", 1)
+        sit_vars[k.strip()] = [v.strip() for v in vs.split(",") if v.strip()]
+
+    guitu_stubs: list[tuple[str, str]] = []
+    for g in getattr(args, "guitu", ()) or ():
+        if ":" in g:
+            sym, desc = g.split(":", 1)
+        else:
+            sym, desc = g, "External domain stub outside Wall 3"
+        guitu_stubs.append((sym.strip(), desc.strip()))
+
+    probes = [parse_probe_spec(p) for p in (getattr(args, "probe", ()) or ())]
+    verifier = None
+    verify = bool(getattr(args, "verify", False))
+    max_alloc = getattr(args, "max_alloc_bytes", None)
+    if verify:
+        verifier = DualKernelVerifier(repo_root=repo_root)
+    try:
+        wb = OpenWenWorkbench(
+            text,
+            situation_vars=sit_vars or None,
+            initial_probes=probes,
+            guitu_stubs=guitu_stubs,
+            verifier=verifier,
+        )
+        if getattr(args, "interactive", False):
+            analysis = wb.build_analysis(verify=False)
+            while analysis.partition.needs_guidance and not analysis.fw2_blocked:
+                missing = [i.slot_or_token for i in analysis.partition.needs_guidance]
+                print(f"[缺] 需要探明: {missing}；请输入 slot=val (空行跳过):", file=sys.stderr)
+                line = sys.stdin.readline()
+                if not line or not line.strip():
+                    break
+                wb.apply_probes([parse_probe_spec(line.strip())])
+                analysis = wb.build_analysis(verify=False)
+        res = wb.build_analysis(verify=verify, max_alloc_bytes=max_alloc)
+    finally:
+        if verifier is not None:
+            verifier.close()
+
+    payload = res.to_dict()
+    if bool(getattr(args, "as_json", False)):
+        print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        print(f"raw: {res.raw_text}")
+        print(f"normalized: {res.normalized_text}")
+        print(f"定(preserved): {[i.slot_or_token for i in res.partition.preserved]}")
+        print(f"略(safely_omitted): {[i.slot_or_token for i in res.partition.safely_omitted]}")
+        print(f"缺(needs_guidance): {[i.slot_or_token for i in res.partition.needs_guidance]}")
+        if res.idiom_drift_hits:
+            print(f"idiom_drift: {list(res.idiom_drift_hits)}")
+        if res.unmapped_yet_hits:
+            print(f"unmapped_yet: {list(res.unmapped_yet_hits)}")
+        if res.fw2_blocked:
+            print(f"FW2(独⊭): {list(res.fw2_hits)} -> lean_anchors=[]")
+        if res.strict_wen_source:
+            print("--- strict .wen ---")
+            print(res.strict_wen_source)
+        if res.dual_kernel_receipt is not None:
+            r = res.dual_kernel_receipt
+            print(
+                f"dual-kernel: ok={r.ok} stratum={r.stratum} origin={r.goal_origin} "
+                f"op={r.budget_op_used} thms={r.lean4_theorem_count} cert={r.certification}"
+            )
+    return 1 if res.fw2_blocked else 0
+
+
+def _handle_guitu(args: argparse.Namespace, repo_root: Path) -> int:
+    from .guitu_registry import inspect_guitu_entry, validate_guitu_registry
+
+    as_json = bool(getattr(args, "as_json", False))
+    inspect_id = getattr(args, "inspect_id", None)
+    if inspect_id:
+        try:
+            entry = inspect_guitu_entry(inspect_id)
+        except KeyError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        if as_json:
+            print(json.dumps(entry, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(json.dumps(entry, indent=2, ensure_ascii=False, allow_nan=False))
+        return 0
+
+    with_wasm = bool(getattr(args, "with_wasm", False))
+    rep = validate_guitu_registry(repo_root=repo_root, with_wasm=with_wasm)
+    if as_json:
+        print(json.dumps(rep, indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        print(
+            f"PASS guitu registry: {rep['entry_count']}/6 domains validated "
+            f"(with_wasm={rep['with_wasm']}, cert={rep['overall_certification']})"
+        )
+        for item in rep["entries"]:
+            print(
+                f"  - {item['id']} [{item['symbol']}] -> {item['lean_file']} "
+                f"({len(item['lean_theorems'])} thms; cm={item['countermodel']['id']} falsified={item['countermodel']['falsified']})"
+            )
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1487,6 +1608,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_wen.add_argument("--no-run", action="store_true", help="Compile executable WASM without running.")
     p_wen.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
 
+    p_refine = sub.add_parser(
+        "wen-refine",
+        help="Open Classical/Chinese -> (定|略|缺) -> 探 -> strict .wen interactive workbench.",
+    )
+    p_refine.add_argument("--text", default="", help="Arbitrary Chinese/classical input text.")
+    p_refine.add_argument("--probe", action="append", default=[], help="探 probe answer (slot=val, idiom:词=val, unmapped:字=note).")
+    p_refine.add_argument("--situation", action="append", default=[], help="Discrete domain dimension values (KEY=V1,V2).")
+    p_refine.add_argument("--guitu", action="append", default=[], help="Attach 归图 stub (SYM:SUMMARY).")
+    p_refine.add_argument("--verify", action="store_true", help="Run live Dual-Kernel verification & 0-ax Lean 4 export.")
+    p_refine.add_argument("--max-alloc-bytes", type=int, default=None, help="Optional op5/op6 kernel budget cap (up to 128 MiB).")
+    p_refine.add_argument("--interactive", action="store_true", help="Interactively prompt for unresolved 缺 slots.")
+    p_refine.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_guitu = sub.add_parser(
+        "guitu",
+        help="Validate and inspect Wall-3-outside 归图 registry, Lean anchors, and countermodels.",
+    )
+    p_guitu.add_argument("--check", action="store_true", help="Validate all 6 Wall-3-outside 归图 domains and countermodels.")
+    p_guitu.add_argument("--inspect", dest="inspect_id", default=None, help="Inspect one 归图 entry by ID or symbol.")
+    p_guitu.add_argument("--with-wasm", action="store_true", help="Also compile each 归图 stub via Dual-Kernel WASM.")
+    p_guitu.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
     sub.add_parser("audit-trajectory", add_help=False, help="Delegate to guarded_alignment audit-trajectory.")
     sub.add_parser("audit-demo", add_help=False, help="Delegate to guarded_alignment audit-demo.")
     sub.add_parser("audit-real", add_help=False, help="Delegate to guarded_alignment audit-real.")
@@ -1544,6 +1687,10 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
     if args.command == "wen":
         from .unified_wen import run_unified_wen_cli
         return run_unified_wen_cli(args, repo_root)
+    if args.command == "wen-refine":
+        return _handle_wen_refine(args, repo_root)
+    if args.command == "guitu":
+        return _handle_guitu(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)
     if args.command == "guard":

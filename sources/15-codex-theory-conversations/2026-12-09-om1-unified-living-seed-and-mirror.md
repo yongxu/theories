@@ -46,6 +46,14 @@
 
 > 可以，开始吧，优雅完满结束
 
+### Message 10 (`2026-12-09`, 03:42–03:55 non-dualist relational check)
+
+> 我看了你写的这个问题，我感觉它很有问题，它本身以及这里面也有一些二元的范式和隐喻在里面。但同时它又不完全是问题。什么是人类主权表征呢？我觉得人类主权表征它本身是不是有些问题，你思考一下。我们现在的这个“无执宰互镜”，它本身的这个 non_sovereign_mirror，这个命名对吗？我们是在沿着我们既有的道理的方向上，还是它在一定程度上，或者说最近的工作在一定程度上，有向西方二元论回归的趋势？
+
+### Message 11 (`2026-12-09`, 03:42–03:55 non-dualist relational check)
+
+> 好的，请确保这一部分也圆满完成。你可以在恰当的时机改，但是要改。然后其他的部分如果有类似的问题的话也要改。
+
 ---
 
 ## AI Context & Swarm Synthesis (`OM1` — Not Ren's Words)
@@ -53,6 +61,7 @@
 - **Strategic diagnostic wave (`OM1` Round 2, read-only board `#1`–`#12`):** Four independent read-only analysts (`leverage-auditor`, `training-frontier`, `transition-strategist`, `redteam-critic`) audited the repository against Ren's primary purpose under strict epistemic discipline (`理 ⊢` proved-under-premises, `用 ▷` empirically tested, argued, and open; respecting `验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS` and `独 ⊭` / `THEWAY.md`), surfacing both core surviving assets (real-LLM wall dossier `Paper 27`, compositional impossibility spine `Paper 28`, 4-channel provenance + `OPEN_LOCUS` + anytime Ville ledger) and sharp external-contact gaps (`0` external human readers, `AD3`/`EX8-WASM` unparsed-prose and oracle walls, `ClosedCapture` risk inside local-only train churn).
 - **Unified convergence deliverables (`OM1` Phase 1 landed on `main @ 98f15004a0` via `HC-TRAIN-189`):** Rather than splitting natural wisdom (`道 / Becoming`), AI alignment, and exiting the self-converging `meta-attractor` into separate competing brands, `OM1` Phase 1 landed them as one inseparable whole across three tracks coordinated alongside existing workboard progress:
   1. **一体之言 (`living-essay-author`):** Bilingual public-facing living seed ([`LIVING-SEED.zh.md`](../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md) / [`LIVING-SEED.md`](../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.md)).
-  2. **一体之器 (`mirror-builder`):** Pure Python stdlib, non-sovereign local mirror tool ([`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md)).
+  2. **一体之器 (`mirror-builder`):** Pure Python stdlib local mirror tool ([`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md)).
   3. **一体之向与和解共进 (`direction-steward`):** This verbatim source record, updated [`_process/DIRECTION.md`](../../_process/DIRECTION.md), respectful stopping-boundary memo for `CC2` / `HC1` ([`HARMONIOUS-CONVERGENCE-NOTE.md`](../../drafts/2026-12-09-om1-living-seed/HARMONIOUS-CONVERGENCE-NOTE.md)), and workboard row [`_process/board/rows/OM1.md`](../../_process/board/rows/OM1.md).
 - **Phase 2 daily-workflow upgrade (`OM1` Phase 2, `#25`–`#29`):** Following Ren's 03:16–03:22 confirmation (`Messages 7–9`), `mirror-builder` and `coldread-verifier` upgraded `tools/non_sovereign_mirror/` with the 5-slot `WenMirrorFrame` (`定 / 境·略 / 缺 / 探 / 守界` + `is_ought_smuggling_detected`), 6-line `format_compact_card`, `check_action` (`ALLOW` / `RETRY_WITH_TAINT_DIFF` / `OPEN_LOCUS_CONFIRM` / `OBSTRUCTED`), 5 built-in scenarios, extended feedback ledger (`unmapped_edge`), and a pure-stdlib stdio MCP JSON-RPC 2.0 server (`mcp_server.py`) without introducing brittle NL-to-IR regexes (`CGG4` / `EX8-PARA-UNPARSED` walls respected).
+- **Non-Dualist Relational Calibration (`去二元回归校准 · 敞镜 / Open Mirror`, `#32`–`#35`):** Answering Ren's 03:42–03:55 check (`Messages 10–11`) via `theories/becoming/chapters/08-METHOD.md` §1 (*One Relational Unfolding* + Four Questions), the swarm recalibrated the user-facing mirror identity to **敞镜 / 互照（`Open Mirror`）** (`tools.open_mirror` canonical entry, `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS` replacing `HUMAN_SOVEREIGN_NOT_ENTAILED_BY_DYNAMICS`) and replaced dualist "human sovereignty switch" metaphors across `LIVING-SEED{.zh}.md`, `Paper 22`, `Paper 28`, and `_process/DIRECTION.md` with relational unfolding language (preserving real asymmetries in consequence, access, and consent, as well as existing Lean FQN identifiers inside formal citations/tables).

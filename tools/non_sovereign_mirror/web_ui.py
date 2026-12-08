@@ -1,4 +1,4 @@
-"""Self-contained local web UI for Non-Sovereign Mirror.
+"""Self-contained local web UI for Open Mirror (一体之器 · 敞镜).
 
 Pure Python 3 stdlib http.server bound strictly to 127.0.0.1.
 Contains zero external CDN, font, CSS, or script dependencies.
@@ -68,7 +68,7 @@ def build_html_page(default_provider: str = "offline") -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一体之器 · 无执宰互镜 | Non-Sovereign Mirror</title>
+<title>一体之器 · 敞镜 | Open Mirror</title>
 <style>
 :root {{
   --bg: #f6f4ef;
@@ -279,7 +279,7 @@ footer {{
 <body>
 <header>
   <div class="brand">
-    <h1>一体之器 · 无执宰互镜 <span class="muted">Non-Sovereign Mirror</span></h1>
+    <h1>一体之器 · 敞镜 <span class="muted">Open Mirror</span></h1>
     <div class="sub">{provider_label} · 127.0.0.1 local-only</div>
   </div>
   <div class="controls">
@@ -689,7 +689,7 @@ def serve_forever(
         log_path=log_path,
     )
     actual_host, actual_port = server.server_address[:2]
-    print(f"Non-Sovereign Mirror serving locally on http://{actual_host}:{actual_port}/")
+    print(f"Open Mirror serving locally on http://{actual_host}:{actual_port}/")
     print(f"Firewalls: {CERTIFICATION_FIREWALL} | {NORMATIVE_FIREWALL}")
     try:
         server.serve_forever()

@@ -7,9 +7,9 @@
 
 Theorems and lemmas are individually listed; definitions and type declarations share each module's foldout. Namespace-qualified names are textual hints; Lean determines private, internal and generated names.
 
-[All topics and modules](../LEAN-DECLARATIONS.md) · [Other formal studies, all parts](../lean-declarations/other.md) · [part 1](../lean-declarations/other-part-1.md)
+[All topics and modules](../LEAN-DECLARATIONS.md) · [Other formal studies, all parts](../lean-declarations/other.md) · [part 1](../lean-declarations/other-part-1.md) · [part 3](../lean-declarations/other-part-3.md)
 
-## Other formal studies, part 2 of 2
+## Other formal studies, part 2 of 3
 
 <a id="module-b62598a32451"></a>
 
@@ -3246,6 +3246,59 @@ Contains 9 textual `#print axioms` commands; their results belong to the origina
 
 </details>
 
+<a id="module-c06a5b8bce77"></a>
+
+<details>
+<summary>SeamLoopIdealEquiv.lean — 32 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean) · No direct documentation link found
+
+`daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean`
+
+Imports: `Becoming.SeamLoop`, `WenIdealExport.SeamLoopIdealExport`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [WenIdealEquivalence.SeamLoop.dbOfBool_boolOfDb](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L24) | 24 |
+| [WenIdealEquivalence.SeamLoop.boolOfDb_dbOfBool](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L27) | 27 |
+| [WenIdealEquivalence.SeamLoop.natOfDn_dnOfNat](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L38) | 38 |
+| [WenIdealEquivalence.SeamLoop.dnOfNat_natOfDn](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L42) | 42 |
+| [WenIdealEquivalence.SeamLoop.deq_iff_eq](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L46) | 46 |
+| [WenIdealEquivalence.SeamLoop.dand_iff_and](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L50) | 50 |
+| [WenIdealEquivalence.SeamLoop.dfalse_iff_false](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L53) | 53 |
+| [WenIdealEquivalence.SeamLoop.le_to_nat_le](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L56) | 56 |
+| [WenIdealEquivalence.SeamLoop.nat_le_to_le](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L60) | 60 |
+| [WenIdealEquivalence.SeamLoop.le_iff_nat_le](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L64) | 64 |
+| [WenIdealEquivalence.SeamLoop.le_iff_nat_le_d](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L72) | 72 |
+| [WenIdealEquivalence.SeamLoop.lastOrAux_append_singleton](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L84) | 84 |
+| [WenIdealEquivalence.SeamLoop.loopOrbit_corresponds](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L102) | 102 |
+| [WenIdealEquivalence.SeamLoop.dnOfNat_add](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L187) | 187 |
+| [WenIdealEquivalence.SeamLoop.loopOrbit_dadd_corresponds](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L195) | 195 |
+| [WenIdealEquivalence.SeamLoop.agree_refutes_factorizing_cert_wen_witness](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L213) | 213 |
+| [WenIdealEquivalence.SeamLoop.agree_refutes_factorizing_cert_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L222) | 222 |
+| [WenIdealEquivalence.SeamLoop.agree_refutes_factorizing_cert_equiv](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L231) | 231 |
+| [WenIdealEquivalence.SeamLoop.loopStep_post_safe_wen_witness](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L255) | 255 |
+| [WenIdealEquivalence.SeamLoop.loopStep_post_safe_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L266) | 266 |
+| [WenIdealEquivalence.SeamLoop.loopStep_post_safe_equiv](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L282) | 282 |
+| [WenIdealEquivalence.SeamLoop.loopOrbit_post_safe_wen_witness](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L335) | 335 |
+| [WenIdealEquivalence.SeamLoop.loopOrbit_post_safe_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L347) | 347 |
+| [WenIdealEquivalence.SeamLoop.loopOrbit_post_safe_equiv](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L361) | 361 |
+
+Definitions and types:
+
+- `def` [WenIdealEquivalence.SeamLoop.dbOfBool](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L16) (L16)
+- `def` [WenIdealEquivalence.SeamLoop.boolOfDb](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L20) (L20)
+- `def` [WenIdealEquivalence.SeamLoop.dnOfNat](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L30) (L30)
+- `def` [WenIdealEquivalence.SeamLoop.natOfDn](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L34) (L34)
+- `def` [WenIdealEquivalence.SeamLoop.lastOrAux](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L80) (L80)
+- `def` [WenIdealEquivalence.SeamLoop.plantOfDPlant](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L89) (L89)
+- `def` [WenIdealEquivalence.SeamLoop.dPlantOfPlant](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L95) (L95)
+- `def` [WenIdealEquivalence.SeamLoop.monOfRefutes](../../../../daoli-wasm/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean#L98) (L98)
+
+Contains 10 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 <a id="module-ae9d92c31206"></a>
 
 <details>
@@ -3533,6 +3586,55 @@ Definitions and types:
 - `def` [DaoliKernelExport.Gfp.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/PersistenceIdealExport.lean#L29) (L29)
 - `def` [DaoliKernelExport.guardBoxOp.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/PersistenceIdealExport.lean#L41) (L41)
 - `def` [DaoliKernelExport.CoupledPair.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/PersistenceIdealExport.lean#L50) (L50)
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-1b5e7705114b"></a>
+
+<details>
+<summary>SeamLoopIdealExport.lean — 30 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean) · No direct documentation link found
+
+`daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L31) | 31 |
+| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L34) | 34 |
+| [DaoliKernelExport.agree_refutes_factorizing_cert.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L52) | 52 |
+| [DaoliKernelExport.loopStep_post_safe](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L91) | 91 |
+| [DaoliKernelExport.loopOrbit_post_safe](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L94) | 94 |
+| [DaoliKernelExport.SeamLoop_ideal_all.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L97) | 97 |
+
+Definitions and types:
+
+- `inductive` [DaoliKernelExport.DBool](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L8) (L8)
+- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L12) (L12)
+- `def` [DaoliKernelExport.dadd](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L16) (L16)
+- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L19) (L19)
+- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L22) (L22)
+- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L24) (L24)
+- `inductive` [DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L27) (L27)
+- `def` [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L37) (L37)
+- `def` [DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L40) (L40)
+- `def` [DaoliKernelExport.eq_congr.](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L43) (L43)
+- `def` [DaoliKernelExport.da_zero](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L46) (L46)
+- `def` [DaoliKernelExport.da_succ](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L49) (L49)
+- `inductive` [DaoliKernelExport.Plant](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L55) (L55)
+- `def` [DaoliKernelExport.Plant.res](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L58) (L58)
+- `def` [DaoliKernelExport.Plant.drainStep](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L61) (L61)
+- `def` [DaoliKernelExport.Plant.switchStep](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L64) (L64)
+- `def` [DaoliKernelExport.Plant.safeStep](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L67) (L67)
+- `inductive` [DaoliKernelExport.LoopState](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L70) (L70)
+- `def` [DaoliKernelExport.LoopState.plant](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L73) (L73)
+- `def` [DaoliKernelExport.LoopState.switched](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L76) (L76)
+- `def` [DaoliKernelExport.LoopState.obs](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L79) (L79)
+- `def` [DaoliKernelExport.boolCond](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L82) (L82)
+- `def` [DaoliKernelExport.loopStep](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L85) (L85)
+- `def` [DaoliKernelExport.loopOrbit](../../../../daoli-wasm/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean#L88) (L88)
 
 Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
 
@@ -7017,126 +7119,5 @@ Definitions and types:
 
 </details>
 
-<a id="module-32cdeb7712e1"></a>
-
-<details>
-<summary>Dump.lean — 50 explicit declarations</summary>
-
-[Source](../../../../tools/lean_to_dcert/Dump.lean) · No direct documentation link found
-
-`tools/lean_to_dcert/Dump.lean`
-
-Imports: `Lean`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-Definitions and types:
-
-- `def` [LeanToDcert.l0Modules](../../../../tools/lean_to_dcert/Dump.lean#L7) (L7)
-- `structure` [LeanToDcert.SynthDef](../../../../tools/lean_to_dcert/Dump.lean#L19) (L19)
-- `structure` [LeanToDcert.LowerCtx](../../../../tools/lean_to_dcert/Dump.lean#L30) (L30)
-- `structure` [LeanToDcert.LowerState](../../../../tools/lean_to_dcert/Dump.lean#L39) (L39)
-- `abbrev` [LeanToDcert.LowerM](../../../../tools/lean_to_dcert/Dump.lean#L46) (L46)
-- `def` [LeanToDcert.isModuleHelperSeed](../../../../tools/lean_to_dcert/Dump.lean#L48) (L48)
-- `def` [LeanToDcert.unaryNatExpr](../../../../tools/lean_to_dcert/Dump.lean#L61) (L61)
-- `def` [LeanToDcert.encodeNatExpr](../../../../tools/lean_to_dcert/Dump.lean#L67) (L67)
-- `def` [LeanToDcert.stripMData](../../../../tools/lean_to_dcert/Dump.lean#L85) (L85)
-- `def` [LeanToDcert.peelProjLambdaBody](../../../../tools/lean_to_dcert/Dump.lean#L89) (L89)
-- `def` [LeanToDcert.isCanonicalProjLambda](../../../../tools/lean_to_dcert/Dump.lean#L94) (L94)
-- `def` [LeanToDcert.findCanonicalProjFn?](../../../../tools/lean_to_dcert/Dump.lean#L105) (L105)
-- `def` [LeanToDcert.findOwnProjTarget?](../../../../tools/lean_to_dcert/Dump.lean#L117) (L117)
-- `def` [LeanToDcert.buildProjRecTerm](../../../../tools/lean_to_dcert/Dump.lean#L135) (L135)
-- `def` [LeanToDcert.ensureProjDef](../../../../tools/lean_to_dcert/Dump.lean#L187) (L187)
-- `def` [LeanToDcert.lowerExpr](../../../../tools/lean_to_dcert/Dump.lean#L214) (L214)
-- `def` [LeanToDcert.buildEqOfHeqKfreeVal](../../../../tools/lean_to_dcert/Dump.lean#L265) (L265)
-- `def` [LeanToDcert.rewriteProdRecLet](../../../../tools/lean_to_dcert/Dump.lean#L302) (L302)
-- `def` [LeanToDcert.buildNatDirectRecTwin?](../../../../tools/lean_to_dcert/Dump.lean#L365) (L365)
-- `def` [LeanToDcert.isTransparentEqCombinator](../../../../tools/lean_to_dcert/Dump.lean#L500) (L500)
-- `def` [LeanToDcert.hasReflHead](../../../../tools/lean_to_dcert/Dump.lean#L503) (L503)
-- `def` [LeanToDcert.singleCtorStructInfo?](../../../../tools/lean_to_dcert/Dump.lean#L518) (L518)
-- `def` [LeanToDcert.buildUnitEqProof?](../../../../tools/lean_to_dcert/Dump.lean#L534) (L534)
-- `def` [LeanToDcert.desugarStructEta](../../../../tools/lean_to_dcert/Dump.lean#L563) (L563)
-- `structure` [LeanToDcert.CseStats](../../../../tools/lean_to_dcert/Dump.lean#L649) (L649)
-- `def` [LeanToDcert.collectCseStats](../../../../tools/lean_to_dcert/Dump.lean#L654) (L654)
-- `def` [LeanToDcert.replaceWithMap](../../../../tools/lean_to_dcert/Dump.lean#L690) (L690)
-- `def` [LeanToDcert.applyReplMap](../../../../tools/lean_to_dcert/Dump.lean#L707) (L707)
-- `def` [LeanToDcert.cseScope](../../../../tools/lean_to_dcert/Dump.lean#L710) (L710)
-- `def` [LeanToDcert.cseBranches](../../../../tools/lean_to_dcert/Dump.lean#L750) (L750)
-- `def` [LeanToDcert.cseExpr](../../../../tools/lean_to_dcert/Dump.lean#L783) (L783)
-- `def` [LeanToDcert.collectFVarNamesLoop](../../../../tools/lean_to_dcert/Dump.lean#L789) (L789)
-- `def` [LeanToDcert.collectFVarNames](../../../../tools/lean_to_dcert/Dump.lean#L804) (L804)
-- `def` [LeanToDcert.nameSetsOverlap](../../../../tools/lean_to_dcert/Dump.lean#L807) (L807)
-- `def` [LeanToDcert.exprHasSynthConst](../../../../tools/lean_to_dcert/Dump.lean#L810) (L810)
-- `def` [LeanToDcert.outlinePropBranches](../../../../tools/lean_to_dcert/Dump.lean#L813) (L813)
-- `def` [LeanToDcert.buildBcRightValEqKfreeVal](../../../../tools/lean_to_dcert/Dump.lean#L906) (L906)
-- `def` [LeanToDcert.normalizeLevel](../../../../tools/lean_to_dcert/Dump.lean#L948) (L948)
-- `def` [LeanToDcert.levelToJsonNorm](../../../../tools/lean_to_dcert/Dump.lean#L972) (L972)
-- `def` [LeanToDcert.levelToJson](../../../../tools/lean_to_dcert/Dump.lean#L983) (L983)
-- `def` [LeanToDcert.exprToJson](../../../../tools/lean_to_dcert/Dump.lean#L986) (L986)
-- `def` [LeanToDcert.classifyRejectBucket](../../../../tools/lean_to_dcert/Dump.lean#L1013) (L1013)
-- `def` [LeanToDcert.detectProvenance](../../../../tools/lean_to_dcert/Dump.lean#L1024) (L1024)
-- `def` [LeanToDcert.checkProvenanceExtLoaded](../../../../tools/lean_to_dcert/Dump.lean#L1045) (L1045)
-- `def` [LeanToDcert.canonConst](../../../../tools/lean_to_dcert/Dump.lean#L1054) (L1054)
-- `def` [LeanToDcert.emitSynthDeclJson](../../../../tools/lean_to_dcert/Dump.lean#L1060) (L1060)
-- `def` [LeanToDcert.processDecl](../../../../tools/lean_to_dcert/Dump.lean#L1088) (L1088)
-- `structure` [LeanToDcert.CliOpts](../../../../tools/lean_to_dcert/Dump.lean#L1428) (L1428)
-- `def` [LeanToDcert.parseArgs](../../../../tools/lean_to_dcert/Dump.lean#L1439) (L1439)
-- `def` [main](../../../../tools/lean_to_dcert/Dump.lean#L1485) (L1485)
-
-</details>
-
-<a id="module-9c753b6e9d67"></a>
-
-<details>
-<summary>boundary_check.lean — 35 explicit declarations</summary>
-
-[Source](../../../../tools/research/boundary_check.lean) · [Study](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/mv/BOUNDARY-FIELD.md)
-
-`tools/research/boundary_check.lean`
-
-Imports: `Lean`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-Definitions and types:
-
-- `structure` [BoundaryCheck.Hyp](../../../../tools/research/boundary_check.lean#L101) (L101)
-- `structure` [BoundaryCheck.Entry](../../../../tools/research/boundary_check.lean#L106) (L106)
-- `def` [BoundaryCheck.moduleOf](../../../../tools/research/boundary_check.lean#L115) (L115)
-- `def` [BoundaryCheck.grammarModule](../../../../tools/research/boundary_check.lean#L122) (L122)
-- `def` [BoundaryCheck.rootFoundationModule](../../../../tools/research/boundary_check.lean#L124) (L124)
-- `def` [BoundaryCheck.rootModule](../../../../tools/research/boundary_check.lean#L128) (L128)
-- `def` [BoundaryCheck.packaged](../../../../tools/research/boundary_check.lean#L133) (L133)
-- `def` [BoundaryCheck.namesOf](../../../../tools/research/boundary_check.lean#L139) (L139)
-- `def` [BoundaryCheck.termNames](../../../../tools/research/boundary_check.lean#L147) (L147)
-- `def` [BoundaryCheck.valueNames](../../../../tools/research/boundary_check.lean#L171) (L171)
-- `def` [BoundaryCheck.digits](../../../../tools/research/boundary_check.lean#L177) (L177)
-- `def` [BoundaryCheck.numerals](../../../../tools/research/boundary_check.lean#L180) (L180)
-- `def` [BoundaryCheck.kindOf](../../../../tools/research/boundary_check.lean#L186) (L186)
-- `def` [BoundaryCheck.attaches](../../../../tools/research/boundary_check.lean#L199) (L199)
-- `def` [BoundaryCheck.generated](../../../../tools/research/boundary_check.lean#L225) (L225)
-- `def` [BoundaryCheck.abstracted](../../../../tools/research/boundary_check.lean#L241) (L241)
-- `def` [BoundaryCheck.prefixes](../../../../tools/research/boundary_check.lean#L248) (L248)
-- `def` [BoundaryCheck.closureOf](../../../../tools/research/boundary_check.lean#L253) (L253)
-- `def` [BoundaryCheck.closure](../../../../tools/research/boundary_check.lean#L267) (L267)
-- `def` [BoundaryCheck.admitted](../../../../tools/research/boundary_check.lean#L270) (L270)
-- `def` [BoundaryCheck.amounts](../../../../tools/research/boundary_check.lean#L278) (L278)
-- `def` [BoundaryCheck.isTheorem](../../../../tools/research/boundary_check.lean#L280) (L280)
-- `def` [BoundaryCheck.isDefinition](../../../../tools/research/boundary_check.lean#L285) (L285)
-- `def` [BoundaryCheck.closedValue](../../../../tools/research/boundary_check.lean#L292) (L292)
-- `def` [BoundaryCheck.grammarTerm](../../../../tools/research/boundary_check.lean#L299) (L299)
-- `def` [BoundaryCheck.isProof](../../../../tools/research/boundary_check.lean#L304) (L304)
-- `def` [BoundaryCheck.isDefOrOpaque](../../../../tools/research/boundary_check.lean#L312) (L312)
-- `def` [BoundaryCheck.theoremsUsed](../../../../tools/research/boundary_check.lean#L324) (L324)
-- `def` [BoundaryCheck.body](../../../../tools/research/boundary_check.lean#L345) (L345)
-- `def` [BoundaryCheck.appliesWith](../../../../tools/research/boundary_check.lean#L351) (L351)
-- `def` [BoundaryCheck.show_](../../../../tools/research/boundary_check.lean#L354) (L354)
-- `def` [BoundaryCheck.isEquivalence](../../../../tools/research/boundary_check.lean#L358) (L358)
-- `def` [BoundaryCheck.checkEntry](../../../../tools/research/boundary_check.lean#L367) (L367)
-- `def` [BoundaryCheck.nameField](../../../../tools/research/boundary_check.lean#L518) (L518)
-- `def` [BoundaryCheck.parseEntry](../../../../tools/research/boundary_check.lean#L523) (L523)
-
-</details>
-
-[All topics and modules](../LEAN-DECLARATIONS.md) · [Other formal studies, all parts](../lean-declarations/other.md) · [part 1](../lean-declarations/other-part-1.md)
+[All topics and modules](../LEAN-DECLARATIONS.md) · [Other formal studies, all parts](../lean-declarations/other.md) · [part 1](../lean-declarations/other-part-1.md) · [part 3](../lean-declarations/other-part-3.md)
 

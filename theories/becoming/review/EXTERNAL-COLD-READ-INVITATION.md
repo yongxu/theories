@@ -30,6 +30,8 @@ Quick start (Python 3.11+ stdlib only for Steps 1, 3, 4, 5):
   git clone https://github.com/yongxu/theories.git
   cd theories
   python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed
+  python3 -B tools/daoli.py guitu --check
+  python3 -B tools/daoli.py wen-refine --text "抓则稳" --probe grasped_object=handrail --probe motion_freedom=blocked --verify
   # Follow the 60-minute checklist in:
   #   theories/becoming/topics/HUMAN-AUDIT-GUIDE.md
   # Or run the automated non-Lean dry-run helper:

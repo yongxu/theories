@@ -149,6 +149,32 @@ impl ElabState {
                 Ok(())
             }
             (Level::Succ(a), Level::Succ(b)) => self.unify_levels(a, b),
+            (Level::Max(a1, a2), Level::Max(b1, b2))
+            | (Level::IMax(a1, a2), Level::IMax(b1, b2)) => {
+                let mut has_meta = false;
+                for m in 0..self.level_metas.len() {
+                    let p = LEVEL_META_BASE + m as u32;
+                    if Self::level_mentions_meta(&zl1, p) || Self::level_mentions_meta(&zl2, p) {
+                        has_meta = true;
+                        break;
+                    }
+                }
+                if has_meta {
+                    let saved = self.level_metas.clone();
+                    if self.unify_levels(a1, b1).is_ok() && self.unify_levels(a2, b2).is_ok() {
+                        return Ok(());
+                    }
+                    self.level_metas = saved;
+                }
+                if level_eq(&zl1, &zl2, &mut self.budget)? {
+                    Ok(())
+                } else {
+                    Err(ElabError::TypeMismatch(format!(
+                        "universe level mismatch: {:?} vs {:?}",
+                        zl1, zl2
+                    )))
+                }
+            }
             _ => {
                 if level_eq(&zl1, &zl2, &mut self.budget)? {
                     Ok(())

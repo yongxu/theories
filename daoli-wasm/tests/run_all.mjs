@@ -982,11 +982,25 @@ if (activeStages.has("24")) {
     wen6InnerEnv,
   );
   run(
-    "24r. WEN8 Five zero-noise showcase essays static/WASM gate (--no-lean)",
+    "24r. WEN8/WEN9 Six zero-noise showcase essays static/WASM gate (--no-lean)",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-ideal/verify_ideal_essays.py", "--no-lean"],
     repoRoot,
     wen6InnerEnv,
+  );
+  run(
+    "24s. WEN9 Wave 2 sugar, op5/op6 >32 MiB budget ceiling, & 归图 registry gate",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen9_budget_and_guitu.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24t. WEN9 Wall-3-outside 归图 registry & countermodels (test_guitu_registry.py)",
+    "python3",
+    ["-B", "-O", "-W", "error", "-m", "unittest", "discover", "-s", "tests", "-v"],
+    repoRoot,
+    { ...wen6InnerEnv, PYTHONPATH: repoRoot },
   );
 }
 
@@ -1042,7 +1056,7 @@ if (activeStages.has("25")) {
     wen6LeanEnv,
   );
   run(
-    "25h. WEN8 Five *IdealEquiv showcase essays live Lean 4.30 gate",
+    "25h. WEN8/WEN9 Six *IdealEquiv showcase essays live Lean 4.30 gate",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-ideal/verify_ideal_essays.py"],
     repoRoot,
