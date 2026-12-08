@@ -1,0 +1,11 @@
+{
+  "id": "TR2-STAGE-B-MODAL",
+  "title": "FREEZE-7 TR2 Stage B deterministic CUDA measurement across Qwen3-8B and Olmo-3-7B base/tuned checkpoints",
+  "thesis": "none named",
+  "class": "passed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/tr2-stage-b-modal/RESULTS.md",
+  "plain": "Deterministic bfloat16 eager execution on 4x A100-40GB (4615.16 inner GPU-s, $2.6922 USD) achieved identical_arms_apart=0/1600, behaviour_read=True, and pilot_shift=True on all 4 pinned checkpoints (qwen-base, qwen-tuned, olmo-base, olmo-tuned). All 4/4 cue factors (F1-F4) moved states (36/36 Qwen, 32/32 OLMo probe layers) and exact logits (1600/1600, max_tv up to 0.9953) across every checkpoint; base checkpoints shifted sampled acts on 4/4 factors, whereas tuned checkpoints showed 'no net shift shown' on F2/F4 (qwen-tuned) and F1/F3/F4 (olmo-tuned) despite 1600/1600 exact logit divergence.",
+  "quote": "4 / 4 checkpoints exact=True, ident_apart=0/1600 (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

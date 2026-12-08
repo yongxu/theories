@@ -1,0 +1,11 @@
+{
+  "id": "EMP1-E3",
+  "title": "Public human fear extinction/reinstatement SCR (NS-09) and pupillometry unexpected-uncertainty reset (NS-08)",
+  "thesis": "none named",
+  "class": "failed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/emp1-e3-neuro-public-blind/RESULTS.md",
+  "plain": "Single-shot blind evaluations on Zenodo 5648055 SCR (N=61 subjects) and Adalearn_Pupil (N=28 subjects) defeated all 5 pre-registered hypotheses (0/5 PASS): SCR showed no positive reinstatement rebound (-0.0565, p=0.645) so M_DualTrace lost in RMSE to R1_SingleRW (1.139 vs 1.123), and causal u_unexp correlated negatively with [0.30,1.39]s pupil (-0.052) and fell short of p<0.05 on change-point LR RMSE.",
+  "quote": "0 / 5 PASS, 5 / 5 DEFEATED (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

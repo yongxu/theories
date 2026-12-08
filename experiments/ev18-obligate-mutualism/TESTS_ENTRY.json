@@ -1,0 +1,11 @@
+{
+  "id": "EV18",
+  "title": "Disjoint-donor obligate cross-feeding wet-lab blind test (Melero-Jimenez et al., Zenodo 14992670)",
+  "thesis": "none named",
+  "class": "passed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/ev18-obligate-mutualism/RESULTS.md",
+  "plain": "Single-shot blind evaluation across 20 transfers (48 lineages/plate) passed all 4 pre-registered checks: isolated auxotroph monocultures collapsed (OD600 0.0244 vs 0.5438 coculture, p=0.0002), coupled bottleneck forecast beat WT additive extrapolation (RMSE 0.238 vs 0.405, p=0.0002), stress collapsed obligate mutualists (52.1% Salinity, 100% PNP vs 0% in WT controls, p=0.0002), and 12 strata showed mean-safe tail-collapse FiberSplit.",
+  "quote": "4 / 4 PASS (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

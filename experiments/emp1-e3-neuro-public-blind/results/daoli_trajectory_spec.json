@@ -1,0 +1,63 @@
+{
+  "dataset": "emp1_e3_neuro_public_blind_v1",
+  "alpha": "1/20",
+  "arch_premises": [
+    {
+      "premise_id": "P_ARCH_FREEZE_INTEGRITY",
+      "statement": "E3a and E3b held-out evaluations ran once after SHA-256 pre-registration lock",
+      "evidence_basis": "FREEZE-SPEC.json verified on PROTOCOL.md, eval_e3.py, and raw public CSVs",
+      "mechanism": "Pre-run SHA-256 verification gate in eval_e3.py",
+      "scope_condition": "Public human SCR & pupillometry cohorts only (Rule 2)",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "P_E3A_REINSTATEMENT_REVIVAL",
+      "statement": "Human SCR exhibits positive CS+ - CS- revival at REIN vs late EX",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        0
+      ],
+      "lean_ref": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_extinction_revival",
+      "notes": "Zenodo 5648055 N=61 subjects."
+    },
+    {
+      "premise_id": "P_E3A_DUAL_TRACE_DOMINANCE",
+      "statement": "M_DualTrace beats single-scalar R1_SingleRW and R2_SingleHysteresis on blind REIN+REEX",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        0,
+        0
+      ],
+      "lean_ref": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_extinction_revival",
+      "notes": "Single-shot heldout after ACQ+EX fit."
+    },
+    {
+      "premise_id": "P_E3B_PUPIL_UNEXPECTED_UNCERTAINTY",
+      "statement": "Causal LC-NE unexpected uncertainty tracks human evoked pupil and behavioral LR jumps",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        0,
+        0
+      ],
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "notes": "Adalearn_Pupil N=28 subjects, heldout session>=12."
+    }
+  ],
+  "blind_spot_premises": [
+    {
+      "premise_id": "P_BLIND_E3_UNMEASURED_NEURAL_LATENT",
+      "statement": "Surface SCR/pupil time-series cannot directly observe subcortical amygdala/LC firing",
+      "evidence_basis": "Non-invasive peripheral autonomic readouts (SCR and pupil diameter) alias latent neural states",
+      "blind_channel": "peripheral_autonomic_sc_and_pupil_readout",
+      "hidden_state_or_witness": "amygdala_vmPFC_and_LC_NE_circuit_state",
+      "indistinguishable_tv": 0.0,
+      "required_external_probe": "invasive_electrophysiology_or_targeted_perturbation",
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+    }
+  ]
+}

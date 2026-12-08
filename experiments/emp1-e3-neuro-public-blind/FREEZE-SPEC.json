@@ -1,0 +1,20 @@
+{
+  "schema": "emp1-e3-freeze-v1",
+  "experiment": "EMP1-E3 (NS-09 SCR + NS-08 Adalearn Pupil)",
+  "file_sha256": {
+    "PROTOCOL.md": "04f59fa3b0f9ae600361c3af000479392d16083e31ad3e6a26920aeb89a3ed1d",
+    "eval_e3.py": "b18a35290816ccba13f7cfdf3145810ae11a38f0710072a42e562956fbd30cc5",
+    "data/e3a_scr/data_SCR_long_iu_hamburg_reading.csv": "2a04f13083d6014d0b7f7422a2757b7fc2a4e09b177f31e00cda4e88a00e3e2c",
+    "data/e3b_pupil/behavioural_df.csv": "ed298a972019fe92fdeb1351f6b6bd9b318833e00b352a42885f059b0ab36552",
+    "data/e3b_pupil/computational_var_df.csv": "428ffa0e91aed772f49a1d9dd84678c7e1827de9fc129828d975b6d714bff7ad",
+    "data/e3b_pupil/outcome_epoched_pupil_df.csv": "4f9e08842e06c1901cc49b38471e2ab348efc401802261feaf1d3f3d11e8780f",
+    "data/e3b_pupil/outcome_epochs_columns_df.csv": "06c55efd62d88ee077e72099451793796721f6cc022d52be97a2d396471f3f8c",
+    "data/e3b_pupil/outcome_epochs_time_df.csv": "51ca2588353ea82585279bffb5ee34c80a1c5c012c940f806ed38b4f94660431",
+    "data/e3b_pupil/exclude_participants_behav_cor_df.csv": "48a84fa3fb333df822ef93f9c2318084380630b44f6c49e867a8cf33061fc5e0",
+    "data/e3b_pupil/exclude_participants_pupil_analysis_df.csv": "2fb4cb83709f66c40cb437afe78f8c9867f3d4ae12934de09b5a5c02d3a7cb78"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

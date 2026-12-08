@@ -1,0 +1,42 @@
+{
+  "dataset": "ev18_obligate_mutualism_v1",
+  "alpha": "1/20",
+  "arch_premises": [
+    {
+      "premise_id": "P_EV18_FREEZE_INTEGRITY",
+      "statement": "EV18 protocol, evaluator, and 165 transfer CSVs verified against SHA-256 lock",
+      "evidence_basis": "FREEZE-SPEC.json verified prior to single-shot T7..T20 evaluation",
+      "mechanism": "Pre-run SHA-256 gate in ev18_evaluator.py",
+      "scope_condition": "E. coli auxotroph M+I coculture vs WT controls (Zenodo 14992670)",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "P_EV18_PLURAL_BOTTLENECK_DYNAMICS",
+      "statement": "Disjoint-donor obligate mutualism passes dependence, bottleneck forecast, stress decoupling, and FiberSplit checks",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "notes": "T7..T20 blind evaluation across 48 lineages/plate."
+    }
+  ],
+  "blind_spot_premises": [
+    {
+      "premise_id": "P_EV18_UNMEASURED_MUTANT_AUTONOMY",
+      "statement": "Bulk OD600 plate reader cannot distinguish obligate mutualist persistence from de novo reversion to metabolic autonomy",
+      "evidence_basis": "Melero-Jimenez et al. note late evolutionary rescue via metabolic autonomy reversion",
+      "blind_channel": "bulk_od600_well_absorbance",
+      "hidden_state_or_witness": "per_cell_auxotroph_vs_prototroph_genotype_ratio",
+      "indistinguishable_tv": 0.0,
+      "required_external_probe": "selective_plating_or_whole_genome_sequencing",
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+    }
+  ]
+}

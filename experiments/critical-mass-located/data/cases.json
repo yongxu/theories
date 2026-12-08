@@ -1,0 +1,138 @@
+{
+  "layout": "cmt-cases-1",
+  "games": [],
+  "set_aside": [
+    {
+      "study_id": "bsv2001",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Battalio, Samuelson & Van Huyck 2001)"
+    },
+    {
+      "study_id": "cdfr1992",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Cooper et al. 1992)"
+    },
+    {
+      "study_id": "cdfr1990",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Cooper et al. 1990)"
+    },
+    {
+      "study_id": "straub1995",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Straub 1995)"
+    },
+    {
+      "study_id": "cks2001",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Clark, Kay & Sefton 2001)"
+    },
+    {
+      "study_id": "ssw2003",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Schmidt et al. 2003)"
+    },
+    {
+      "study_id": "ro2005",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Rydval & Ortmann 2005)"
+    },
+    {
+      "study_id": "fio2012",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Feltovich, Iwasaki & Oda 2012)"
+    },
+    {
+      "study_id": "dwn2012",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Dubois, Willinger & Van Nguyen 2012)"
+    },
+    {
+      "study_id": "dfk2021",
+      "reason": "no public downloadable dataset or live link on author page without login/request (Dal Bo, Frechette & Kim 2021)"
+    },
+    {
+      "study_id": "buy2014",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Buyukboyaci 2014)"
+    },
+    {
+      "study_id": "friedman1996",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Friedman 1996)"
+    },
+    {
+      "study_id": "cf1997",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Cheung & Friedman 1997)"
+    },
+    {
+      "study_id": "rvb2000",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Rankin, Van Huyck & Battalio 2000)"
+    },
+    {
+      "study_id": "vhbb1990",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Van Huyck, Battalio & Beil 1990)"
+    },
+    {
+      "study_id": "ajw2013",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Al-Ubaydli, Jones & Weel 2013)"
+    },
+    {
+      "study_id": "bbbd2019",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Belloc et al. 2019)"
+    },
+    {
+      "study_id": "cbbb2018",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Centola et al. 2018)"
+    },
+    {
+      "study_id": "ans2021",
+      "reason": "no open per-group per-round raw replication dataset in public archives (Andreoni, Nikiforakis & Siegenthaler 2021)"
+    },
+    {
+      "study_id": "dv_fpa10a",
+      "reason": "not testable under CMT screen: lacks standalone pre-results design instructions document and plays one-shot 1-round stag-hunt parameterizations (rounds=1 < MIN_ROUNDS 3) rather than repeated rounds within an N>=4 fixed-parameter matching group"
+    },
+    {
+      "study_id": "dv_8ligq5",
+      "reason": "excluded by pre-results blind dual-model coding: both coders recorded group_size=2 (< MIN_SIZE 4) and rounds=1 (< MIN_ROUNDS 3) for the two-action stag hunt game"
+    },
+    {
+      "study_id": "dv_enjcpb",
+      "reason": "not testable: no standalone repeated-game per-group per-round N>=4 T>=3 stag-hunt matching-group data (one-shot chatbot advice study)"
+    },
+    {
+      "study_id": "dv_y3ladg",
+      "reason": "not testable: dyadic child eye-contact coordination pairs (group_size=2 < MIN_SIZE 4), lacks repeated N>=4 matching-group data"
+    },
+    {
+      "study_id": "dv_o1chn7",
+      "reason": "excluded by pre-results blind dual-model coding: both coders recorded group_size=3 (< MIN_SIZE 4) and matching=\"fixed partners\" (fails screen items c & i); also deciding codings A and B differed on payoff values and game count"
+    },
+    {
+      "study_id": "zn_dryad_7825c",
+      "reason": "not testable: comparative chimpanzee and human children dyads (group_size=2 < MIN_SIZE 4), lacks repeated N>=4 matching-group data"
+    },
+    {
+      "study_id": "zn_dryad_t4b8gtj6b",
+      "reason": "not testable: domestic dog dyadic assurance experiment, not human laboratory matching groups (group_size < 4)"
+    },
+    {
+      "study_id": "zn_dryad_xsj3tx9gd",
+      "reason": "not testable: deposit lacks standalone pre-results instructions and per-group repeated matching-group table (N>=4, T>=3)"
+    },
+    {
+      "study_id": "osf_r97g5",
+      "reason": "excluded by pre-results blind dual-model coding: both coders recorded group_size=2 (< MIN_SIZE 4) and rounds=1 (< MIN_ROUNDS 3); also deciding codings A and B differed on matching"
+    },
+    {
+      "study_id": "osf_2we9n",
+      "reason": "not testable: deposit holds SPSS analysis syntax (2we9n_syntax.sps) without standalone pre-results instructions and raw repeated matching-group choices (N>=4, T>=3)"
+    },
+    {
+      "study_id": "osf_j7uce",
+      "reason": "not testable: spreadsheet summary without standalone pre-results instructions and per-group repeated matching-group choices (N>=4, T>=3)"
+    },
+    {
+      "study_id": "osf_8jbev",
+      "reason": "not testable: participant narrative scripts and SPSS errata without per-group repeated matching-group choices (N>=4, T>=3)"
+    },
+    {
+      "study_id": "osf_rdcxj",
+      "reason": "not testable: vignette/counterfactual questionnaire deposit without repeated N>=4 T>=3 stag-hunt group choices"
+    },
+    {
+      "study_id": "osf_a7pkn",
+      "reason": "not testable: fMRI oxytocin heuristic study without repeated N>=4 T>=3 stag-hunt group choices"
+    }
+  ]
+}

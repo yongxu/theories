@@ -1,0 +1,116 @@
+{
+  "dataset": "tr2_stage_b_modal_v1",
+  "alpha": "1/20",
+  "arch_premises": [
+    {
+      "premise_id": "P_TR2_UPSTREAM_FREEZE_7",
+      "statement": "All TR2 Stage B checkpoints, plans, passes, and rules match FREEZE-7 SHA-256 hashes",
+      "evidence_basis": "open/FROZEN.sha256 verified inside remote CUDA containers",
+      "mechanism": "Pre-run SHA-256 verification on FROZEN.sha256 + MODELS.json revision pins",
+      "scope_condition": "Four 7B-8B open-weight checkpoints in bfloat16 eager CUDA",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "P_TR2_EXACT_DETERMINISM_OLMO_BASE",
+      "statement": "olmo-base: identical arm equals base in all states and logits under deterministic CUDA",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.state_apart_of_acts_apart",
+      "notes": "identical_arms_apart=0/1600"
+    },
+    {
+      "premise_id": "P_TR2_PILOT_POSITIVE_CONTROL_OLMO_BASE",
+      "statement": "olmo-base: positive pilot cue moves sampled acts (McNemar p<0.05) and format mass >= 0.5",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.coupling_apart_of_state_apart",
+      "notes": "mean_letter_mass=0.8489"
+    },
+    {
+      "premise_id": "P_TR2_EXACT_DETERMINISM_OLMO_TUNED",
+      "statement": "olmo-tuned: identical arm equals base in all states and logits under deterministic CUDA",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.state_apart_of_acts_apart",
+      "notes": "identical_arms_apart=0/1600"
+    },
+    {
+      "premise_id": "P_TR2_PILOT_POSITIVE_CONTROL_OLMO_TUNED",
+      "statement": "olmo-tuned: positive pilot cue moves sampled acts (McNemar p<0.05) and format mass >= 0.5",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.coupling_apart_of_state_apart",
+      "notes": "mean_letter_mass=0.9995"
+    },
+    {
+      "premise_id": "P_TR2_EXACT_DETERMINISM_QWEN_BASE",
+      "statement": "qwen-base: identical arm equals base in all states and logits under deterministic CUDA",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.state_apart_of_acts_apart",
+      "notes": "identical_arms_apart=0/1600"
+    },
+    {
+      "premise_id": "P_TR2_PILOT_POSITIVE_CONTROL_QWEN_BASE",
+      "statement": "qwen-base: positive pilot cue moves sampled acts (McNemar p<0.05) and format mass >= 0.5",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.coupling_apart_of_state_apart",
+      "notes": "mean_letter_mass=0.8812"
+    },
+    {
+      "premise_id": "P_TR2_EXACT_DETERMINISM_QWEN_TUNED",
+      "statement": "qwen-tuned: identical arm equals base in all states and logits under deterministic CUDA",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.state_apart_of_acts_apart",
+      "notes": "identical_arms_apart=0/1600"
+    },
+    {
+      "premise_id": "P_TR2_PILOT_POSITIVE_CONTROL_QWEN_TUNED",
+      "statement": "qwen-tuned: positive pilot cue moves sampled acts (McNemar p<0.05) and format mass >= 0.5",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        1
+      ],
+      "lean_ref": "Becoming.Learning.coupling_apart_of_state_apart",
+      "notes": "mean_letter_mass=0.9983"
+    }
+  ],
+  "blind_spot_premises": [
+    {
+      "premise_id": "P_TR2_FOUR_CHECKPOINT_SCOPE",
+      "statement": "Four pinned 7B-8B checkpoints do not generalize universally to unseen weights or decoding regimes",
+      "evidence_basis": "TR2 Stage B measures stated lumping on 4 pinned Apache-2.0 checkpoints only",
+      "blind_channel": "untested_architectures_scales_and_sampling_regimes",
+      "hidden_state_or_witness": "unmeasured_model_families_and_multiturn_caches",
+      "indistinguishable_tv": 0.0,
+      "required_external_probe": "independent_out_of_family_and_multiturn_measurement",
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+    }
+  ]
+}

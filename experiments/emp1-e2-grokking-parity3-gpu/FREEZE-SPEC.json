@@ -1,0 +1,11 @@
+{
+  "schema": "emp1-e2-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "ffdb7746b8016e6b6db9845688bcbf6ce17df8862e0af53b22236c1a180440db",
+    "modal_e2_gpu.py": "627b1f87db74bd54636fb0a7be237cb802d653f9319191c788ff287575844619"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

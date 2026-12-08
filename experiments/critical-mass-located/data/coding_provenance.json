@@ -1,0 +1,226 @@
+{
+  "about": "Pre-results blind dual-model coding provenance for CMT (smoke + real studies with raw API outputs & spend).",
+  "models": {
+    "A": "google/gemini-4-argon",
+    "B": "qwen/qwen3.8-max-0902"
+  },
+  "total_openrouter_usd_all_attempts": 0.370594,
+  "smoke_test": {
+    "google/gemini-4-argon": {
+      "raw": "{\n  \"model\": \"google/gemini-4-argon\",\n  \"games\": [\n    {\n      \"game_id\": \"smoke_syn_g1\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 10,\n        \"SH\": 2,\n        \"HS\": 6,\n        \"HH\": 6\n      },\n      \"status_quo\": \"Action B (safer option yielding guaranteed 6)\",\n      \"matching\": \"random pairs\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 8,\n      \"rounds\": 10,\n      \"shift_of\": null\n    }\n  ]\n}",
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 274,
+        "total_tokens": 693,
+        "cost": 0.007156,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.007156,
+          "upstream_inference_prompt_cost": 0.001676,
+          "upstream_inference_completions_cost": 0.00548
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "qwen/qwen3.8-max-0902": {
+      "raw": "{\n  \"model\": \"qwen/qwen3.8-max-0902\",\n  \"games\": [\n    {\n      \"game_id\": \"smoke_syn_g1\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 10,\n        \"SH\": 2,\n        \"HS\": 6,\n        \"HH\": 6\n      },\n      \"status_quo\": \"B: safe action yielding 6 regardless of partner's choice\",\n      \"matching\": \"random pairs\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 8,\n      \"rounds\": 10,\n      \"shift_of\": null\n    }\n  ]\n}",
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 834,
+        "total_tokens": 1260,
+        "cost": 0.005856,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005856,
+          "upstream_inference_prompt_cost": 0.000852,
+          "upstream_inference_completions_cost": 0.005004
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 620,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "real_codings": {
+    "dv_o1chn7": {
+      "google/gemini-4-argon": {
+        "raw": "{\"model\": \"google/gemini-4-argon\", \"games\": [{\"game_id\": \"dv_o1chn7_g1\", \"two_actions_symmetric\": true, \"payoff\": {\"SS\": 115, \"SH\": 69, \"HS\": 87, \"HH\": 100}, \"status_quo\": \"Brown\", \"matching\": \"fixed partners\", \"independent_groups\": true, \"constant_parameters\": true, \"committed_members\": false, \"communication\": false, \"first_game_of_group\": true, \"feedback_own_payoff\": true, \"group_size\": 3, \"rounds\": 7, \"shift_of\": null}, {\"game_id\": \"dv_o1chn7_g2\", \"two_actions_symmetric\": true, \"payoff\": {\"SS\": 115, \"SH\": 69, \"HS\": 87, \"HH\": 100}, \"status_quo\": \"Brown\", \"matching\": \"fixed partners\", \"independent_groups\": true, \"constant_parameters\": true, \"committed_members\": false, \"communication\": false, \"first_game_of_group\": false, \"feedback_own_payoff\": true, \"group_size\": 3, \"rounds\": 28, \"shift_of\": null}, {\"game_id\": \"dv_o1chn7_g3\", \"two_actions_symmetric\": true, \"payoff\": {\"SS\": 115, \"SH\": 69, \"HS\": 87, \"HH\": 100}, \"status_quo\": \"Dirty\", \"matching\": \"fixed partners\", \"independent_groups\": true, \"constant_parameters\": true, \"committed_members\": false, \"communication\": false, \"first_game_of_group\": true, \"feedback_own_payoff\": true, \"group_size\": 3, \"rounds\": 7, \"shift_of\": null}, {\"game_id\": \"dv_o1chn7_g4\", \"two_actions_symmetric\": true, \"payoff\": {\"SS\": 115, \"SH\": 69, \"HS\": 87, \"HH\": 100}, \"status_quo\": \"Dirty\", \"matching\": \"fixed partners\", \"independent_groups\": true, \"constant_parameters\": true, \"committed_members\": false, \"communication\": false, \"first_game_of_group\": false, \"feedback_own_payoff\": true, \"group_size\": 3, \"rounds\": 28, \"shift_of\": null}]}",
+        "usage": {
+          "prompt_tokens": 4379,
+          "completion_tokens": 589,
+          "total_tokens": 4968,
+          "cost": 0.029296,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.029296,
+            "upstream_inference_prompt_cost": 0.017516,
+            "upstream_inference_completions_cost": 0.01178
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "qwen/qwen3.8-max-0902": {
+        "raw": "{\n  \"model\": \"qwen/qwen3.8-max-0902\",\n  \"games\": [\n    {\n      \"game_id\": \"dv_o1chn7_g1\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 0,\n        \"SH\": 0,\n        \"HS\": 0,\n        \"HH\": 0\n      },\n      \"status_quo\": \"H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.\",\n      \"matching\": \"fixed partners\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 3,\n      \"rounds\": 7,\n      \"shift_of\": null\n    },\n    {\n      \"game_id\": \"dv_o1chn7_g2\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 0,\n        \"SH\": 0,\n        \"HS\": 0,\n        \"HH\": 0\n      },\n      \"status_quo\": \"H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.\",\n      \"matching\": \"fixed partners\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": false,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 3,\n      \"rounds\": 7,\n      \"shift_of\": null\n    },\n    {\n      \"game_id\": \"dv_o1chn7_g3\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 0,\n        \"SH\": 0,\n        \"HS\": 0,\n        \"HH\": 0\n      },\n      \"status_quo\": \"H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.\",\n      \"matching\": \"fixed partners\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": false,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 3,\n      \"rounds\": 7,\n      \"shift_of\": null\n    },\n    {\n      \"game_id\": \"dv_o1chn7_g4\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 0,\n        \"SH\": 0,\n        \"HS\": 0,\n        \"HH\": 0\n      },\n      \"status_quo\": \"H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.\",\n      \"matching\": \"fixed partners\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": false,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 3,\n      \"rounds\": 7,\n      \"shift_of\": null\n    },\n    {\n      \"game_id\": \"dv_o1chn7_g5\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 0,\n        \"SH\": 0,\n        \"HS\": 0,\n        \"HH\": 0\n      },\n      \"status_quo\": \"H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.\",\n      \"matching\": \"fixed partners\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": false,\n      \"feedback_own_payoff\": true,\n      \"group_size\": 3,\n      \"rounds\": 7,\n      \"shift_of\": null\n    }\n  ]\n}",
+        "usage": {
+          "prompt_tokens": 4209,
+          "completion_tokens": 9641,
+          "total_tokens": 13850,
+          "cost": 0.059096,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 4096,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.059096,
+            "upstream_inference_prompt_cost": 0.00125,
+            "upstream_inference_completions_cost": 0.057846
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8666,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    "osf_r97g5": {
+      "google/gemini-4-argon": {
+        "raw": "{\"model\": \"google/gemini-4-argon\", \"games\": [{\"game_id\": \"osf_r97g5_g1\", \"two_actions_symmetric\": true, \"payoff\": {\"SS\": 200.0, \"SH\": 0.0, \"HS\": 100.0, \"HH\": 100.0}, \"status_quo\": \"Option B\", \"matching\": \"fixed partners\", \"independent_groups\": true, \"constant_parameters\": true, \"committed_members\": false, \"communication\": false, \"first_game_of_group\": true, \"feedback_own_payoff\": false, \"group_size\": 2, \"rounds\": 1, \"shift_of\": null}]}",
+        "usage": {
+          "prompt_tokens": 1438,
+          "completion_tokens": 171,
+          "total_tokens": 1609,
+          "cost": 0.009172,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.009172,
+            "upstream_inference_prompt_cost": 0.005752,
+            "upstream_inference_completions_cost": 0.00342
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "qwen/qwen3.8-max-0902": {
+        "raw": "{\n  \"model\": \"qwen/qwen3.8-max-0902\",\n  \"games\": [\n    {\n      \"game_id\": \"osf_r97g5_g1\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\n        \"SS\": 200,\n        \"SH\": 0,\n        \"HS\": 100,\n        \"HH\": 100\n      },\n      \"status_quo\": \"Option B: the safe action that yields 100 points regardless of the partner's choice.\",\n      \"matching\": \"random pairs\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": false,\n      \"group_size\": 2,\n      \"rounds\": 1,\n      \"shift_of\": null\n    }\n  ]\n}",
+        "usage": {
+          "prompt_tokens": 1467,
+          "completion_tokens": 3788,
+          "total_tokens": 5255,
+          "cost": 0.02387,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.02387,
+            "upstream_inference_prompt_cost": 0.001142,
+            "upstream_inference_completions_cost": 0.022728
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3559,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    "dv_8ligq5": {
+      "google/gemini-4-argon": {
+        "raw": "{\"model\": \"google/gemini-4-argon\", \"games\": [{\"game_id\": \"dv_8ligq5_g1\", \"two_actions_symmetric\": true, \"payoff\": {\"SS\": 100, \"SH\": 0, \"HS\": 50, \"HH\": 50}, \"status_quo\": \"Yellow\", \"matching\": \"random pairs\", \"independent_groups\": true, \"constant_parameters\": true, \"committed_members\": false, \"communication\": false, \"first_game_of_group\": true, \"feedback_own_payoff\": false, \"group_size\": 2, \"rounds\": 1, \"shift_of\": null}]}",
+        "usage": {
+          "prompt_tokens": 4660,
+          "completion_tokens": 159,
+          "total_tokens": 4819,
+          "cost": 0.02182,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.02182,
+            "upstream_inference_prompt_cost": 0.01864,
+            "upstream_inference_completions_cost": 0.00318
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      "qwen/qwen3.8-max-0902": {
+        "raw": "```json\n{\n  \"model\": \"qwen/qwen3.8-max-0902\",\n  \"games\": [\n    {\n      \"game_id\": \"dv_8ligq5_g1\",\n      \"two_actions_symmetric\": true,\n      \"payoff\": {\"SS\": 100, \"SH\": 0, \"HS\": 50, \"HH\": 50},\n      \"status_quo\": \"Yellow: guaranteed payoff of 50 tokens regardless of counterpart's choice\",\n      \"matching\": \"random pairs\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": false,\n      \"group_size\": 2,\n      \"rounds\": 1,\n      \"shift_of\": null\n    },\n    {\n      \"game_id\": \"dv_8ligq5_g2\",\n      \"two_actions_symmetric\": false,\n      \"payoff\": {\"SS\": 150, \"SH\": 75, \"HS\": 175, \"HH\": 100},\n      \"status_quo\": \"Contribute 0 tokens to the public fund (keep entire endowment of 100 tokens)\",\n      \"matching\": \"random pairs\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": false,\n      \"group_size\": 2,\n      \"rounds\": 1,\n      \"shift_of\": null\n    },\n    {\n      \"game_id\": \"dv_8ligq5_g3\",\n      \"two_actions_symmetric\": false,\n      \"payoff\": {\"SS\": 50, \"SH\": 50, \"HS\": 100, \"HH\": 100},\n      \"status_quo\": \"Allocate 0 tokens to Role B (keep all 100 tokens as Role A)\",\n      \"matching\": \"random pairs\",\n      \"independent_groups\": true,\n      \"constant_parameters\": true,\n      \"committed_members\": false,\n      \"communication\": false,\n      \"first_game_of_group\": true,\n      \"feedback_own_payoff\": false,\n      \"group_size\": 2,\n      \"rounds\": 1,\n      \"shift_of\": null\n    }\n  ]\n}\n```",
+        "usage": {
+          "prompt_tokens": 4402,
+          "completion_tokens": 3544,
+          "total_tokens": 7946,
+          "cost": 0.030068,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.030068,
+            "upstream_inference_prompt_cost": 0.008804,
+            "upstream_inference_completions_cost": 0.021264
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2964,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  }
+}
