@@ -274,14 +274,14 @@
     ]
   },
   "live_post_m5_state": {
-    "active_periphery_modules": 139,
+    "active_periphery_modules": 140,
     "active_mathlib_modules": 99,
-    "active_non_mathlib_modules": 40,
+    "active_non_mathlib_modules": 41,
     "compat_alias_modules_remaining": 0,
-    "lakefile_lean_libs": 146,
+    "lakefile_lean_libs": 147,
     "active_layers": {
       "L0-universal": 1,
-      "L1-L3-constructive": 84,
+      "L1-L3-constructive": 85,
       "L2-continuous": 15,
       "L3-operator": 4,
       "bridges-domain": 35
@@ -904,8 +904,8 @@
       }
     ],
     "manifest_sync": {
-      "lake_libs_count": 146,
-      "manifest_modules_count": 139,
+      "lake_libs_count": 147,
+      "manifest_modules_count": 140,
       "orphan_shell_libs_in_lakefile": [],
       "orphan_shell_entries_in_architecture": [],
       "missing_from_arch": [],
@@ -913,7 +913,7 @@
       "unregistered_lake_dirs": [],
       "unregistered_manifest_dirs": [],
       "manifest_errors": [],
-      "scanned_active_lean_files": 1491,
+      "scanned_active_lean_files": 1507,
       "leftover_lean_shell_imports": [],
       "reverse_cross_layer_edges": [],
       "package_scc_cycles": []
@@ -928,12 +928,12 @@
     },
     "foundation_freeze_tier_b": {
       "count_mode": "dynamic",
-      "active_total": 139,
+      "active_total": 140,
       "active_mathlib": 99,
-      "active_non_mathlib": 40,
+      "active_non_mathlib": 41,
       "active_layers": {
         "L0-universal": 1,
-        "L1-L3-constructive": 84,
+        "L1-L3-constructive": 85,
         "L2-continuous": 15,
         "L3-operator": 4,
         "bridges-domain": 35

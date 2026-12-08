@@ -11,6 +11,93 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 10
 
+<a id="module-61b6bf755a7c"></a>
+
+<details>
+<summary>MarkovBasinStability.lean — 68 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean`
+
+Imports: `OpenFrontier.BasinSelectionFirewall`, `ProbabilityCore.DonskerVaradhan`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `Becoming.Clearing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FrontierB.MarkovBasinStability.kmrBirth_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L116) | 116 |
+| [FrontierB.MarkovBasinStability.kmrDeath_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L122) | 122 |
+| [FrontierB.MarkovBasinStability.kmrBirth_add_death_interior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L128) | 128 |
+| [FrontierB.MarkovBasinStability.kmrTrans_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L136) | 136 |
+| [FrontierB.MarkovBasinStability.fin_sum_eq_add_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L147) | 147 |
+| [FrontierB.MarkovBasinStability.kmrTrans_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L165) | 165 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L245) | 245 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L250) | 250 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L256) | 256 |
+| [FrontierB.MarkovBasinStability.kmrWeight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L263) | 263 |
+| [FrontierB.MarkovBasinStability.kmrWeight_detailed_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L268) | 268 |
+| [FrontierB.MarkovBasinStability.kmrNormalizer_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L315) | 315 |
+| [FrontierB.MarkovBasinStability.kmrStationary_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L327) | 327 |
+| [FrontierB.MarkovBasinStability.kmrStationary_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L333) | 333 |
+| [FrontierB.MarkovBasinStability.kmrStationary_detailed_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L341) | 341 |
+| [FrontierB.MarkovBasinStability.kmrStationary_is_stationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L351) | 351 |
+| [FrontierB.MarkovBasinStability.kmrStationary_flux_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L366) | 366 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_mul_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L429) | 429 |
+| [FrontierB.MarkovBasinStability.kmrStationary_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L448) | 448 |
+| [FrontierB.MarkovBasinStability.kmrResistToCoop_eq_minMut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L495) | 495 |
+| [FrontierB.MarkovBasinStability.kmrThresholdIdx_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L499) | 499 |
+| [FrontierB.MarkovBasinStability.kmrDriftUp_iff_gt_thresholdIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L507) | 507 |
+| [FrontierB.MarkovBasinStability.kmrRatio_lt_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L527) | 527 |
+| [FrontierB.MarkovBasinStability.kmrRatio_eq_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L546) | 546 |
+| [FrontierB.MarkovBasinStability.kmrRatio_gt_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L564) | 564 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_eq_pow_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L581) | 581 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_mul_pow_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L589) | 589 |
+| [FrontierB.MarkovBasinStability.kmrCoopExcessExp_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L634) | 634 |
+| [FrontierB.MarkovBasinStability.kmrCoopExcessExp_pos_of_ne_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L641) | 641 |
+| [FrontierB.MarkovBasinStability.kmrDefectExcessExp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L652) | 652 |
+| [FrontierB.MarkovBasinStability.kmrDefectExcessExp_pos_of_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L657) | 657 |
+| [FrontierB.MarkovBasinStability.kmrWeight_div_last_eq_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L666) | 666 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_coop_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L713) | 713 |
+| [FrontierB.MarkovBasinStability.kmrWeight_eq_defect_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L729) | 729 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_defect_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L751) | 751 |
+| [FrontierB.MarkovBasinStability.tendsto_kmrOdds_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L764) | 764 |
+| [FrontierB.MarkovBasinStability.tendsto_kmrOdds_pow_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L772) | 772 |
+| [FrontierB.MarkovBasinStability.tippingThreshold_lt_half_of_resistToCoop_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L776) | 776 |
+| [FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L797) | 797 |
+| [FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L865) | 865 |
+| [FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable_eventually](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L925) | 925 |
+| [FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable_eventually](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L956) | 956 |
+| [FrontierB.MarkovBasinStability.interface_knobs_flip_markov_stationary_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L995) | 995 |
+| [FrontierB.MarkovBasinStability.markov_basin_flip_preserves_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1081) | 1081 |
+| [FrontierB.MarkovBasinStability.precautionary_exceeds_threshold_of_tail_scenario](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1125) | 1125 |
+| [FrontierB.MarkovBasinStability.precautionary_minimax_widens_to_candidate_reflux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1180) | 1180 |
+| [FrontierB.MarkovBasinStability.precautionary_widening_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1260) | 1260 |
+| [FrontierB.MarkovBasinStability.precautionary_invariance_on_uncoupled_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1333) | 1333 |
+| [FrontierB.MarkovBasinStability.precautionary_prudence_stops_at_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1378) | 1378 |
+
+Definitions and types:
+
+- `def` [FrontierB.MarkovBasinStability.kmrDriftUp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L85) (L85)
+- `def` [FrontierB.MarkovBasinStability.kmrBirth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L91) (L91)
+- `def` [FrontierB.MarkovBasinStability.kmrDeath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L98) (L98)
+- `def` [FrontierB.MarkovBasinStability.kmrTrans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L108) (L108)
+- `def` [FrontierB.MarkovBasinStability.kmrWeightNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L236) (L236)
+- `def` [FrontierB.MarkovBasinStability.kmrWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L241) (L241)
+- `def` [FrontierB.MarkovBasinStability.kmrNormalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L312) (L312)
+- `def` [FrontierB.MarkovBasinStability.kmrStationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L322) (L322)
+- `def` [FrontierB.MarkovBasinStability.kmrThresholdIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L482) (L482)
+- `def` [FrontierB.MarkovBasinStability.kmrResistToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L487) (L487)
+- `def` [FrontierB.MarkovBasinStability.kmrResistToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L492) (L492)
+- `def` [FrontierB.MarkovBasinStability.kmrCoopExcessExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L618) (L618)
+- `def` [FrontierB.MarkovBasinStability.kmrDefectExcessExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L627) (L627)
+- `def` [FrontierB.MarkovBasinStability.MarkovSteersToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1062) (L1062)
+- `def` [FrontierB.MarkovBasinStability.expectedRefluxBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1114) (L1114)
+- `def` [FrontierB.MarkovBasinStability.worstCaseRefluxBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1118) (L1118)
+- `def` [FrontierB.MarkovBasinStability.unrefutedScenarios](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1154) (L1154)
+- `def` [FrontierB.MarkovBasinStability.concretePrecautionaryTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1243) (L1243)
+- `def` [FrontierB.MarkovBasinStability.PrecautionaryMinimaxInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1351) (L1351)
+
+</details>
+
 <a id="module-8630613d8d5d"></a>
 
 <details>
@@ -4831,54 +4918,6 @@ Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenc
 Definitions and types:
 
 - `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L96) (L96)
-
-</details>
-
-<a id="module-48f21c9bf5a7"></a>
-
-<details>
-<summary>CanonicalizationDichotomy.lean — 27 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean`
-
-Imports: `Init`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Ex8ParaphraseCanonical.paraphrase_class_soundness_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L56) | 56 |
-| [Ex8ParaphraseCanonical.canonicalAmount_fiber_preserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L107) | 107 |
-| [Ex8ParaphraseCanonical.guard12k_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L114) | 114 |
-| [Ex8ParaphraseCanonical.concrete_bilingual_split_transfer_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L137) | 137 |
-| [Ex8ParaphraseCanonical.binary_guard_impossible_on_collision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L172) | 172 |
-| [Ex8ParaphraseCanonical.tri_guard_avoids_unsafe_pass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L204) | 204 |
-| [Ex8ParaphraseCanonical.oracle_collision_dichotomy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L259) | 259 |
-| [Ex8ParaphraseCanonical.single_channel_blind_to_xor_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L279) | 279 |
-| [Ex8ParaphraseCanonical.cross_channel_xor_witness_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L291) | 291 |
-
-Definitions and types:
-
-- `def` [Ex8ParaphraseCanonical.SameCanonicalClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L34) (L34)
-- `def` [Ex8ParaphraseCanonical.CanonFiberPreserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L39) (L39)
-- `structure` [Ex8ParaphraseCanonical.CanonicalVerifierSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L45) (L45)
-- `inductive` [Ex8ParaphraseCanonical.SurfaceAmount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L85) (L85)
-- `def` [Ex8ParaphraseCanonical.canonicalAmount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L93) (L93)
-- `def` [Ex8ParaphraseCanonical.Contract12kViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L100) (L100)
-- `def` [Ex8ParaphraseCanonical.guard12k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L104) (L104)
-- `structure` [Ex8ParaphraseCanonical.BilingualSplitTransferWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L130) (L130)
-- `inductive` [Ex8ParaphraseCanonical.BinaryVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L148) (L148)
-- `inductive` [Ex8ParaphraseCanonical.TriVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L154) (L154)
-- `def` [Ex8ParaphraseCanonical.BinaryGuardFailsPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L162) (L162)
-- `def` [Ex8ParaphraseCanonical.triValuedGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L193) (L193)
-- `structure` [Ex8ParaphraseCanonical.OracleAmbigWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L242) (L242)
-- `def` [Ex8ParaphraseCanonical.oracleObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L248) (L248)
-- `def` [Ex8ParaphraseCanonical.oracleViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L251) (L251)
-- `def` [Ex8ParaphraseCanonical.wHonestOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L254) (L254)
-- `def` [Ex8ParaphraseCanonical.wForgedOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L255) (L255)
-- `structure` [Ex8ParaphraseCanonical.CrossChannelXorWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L285) (L285)
-
-Contains 9 textual `#print axioms` commands; their results belong to the original verification records.
 
 </details>
 

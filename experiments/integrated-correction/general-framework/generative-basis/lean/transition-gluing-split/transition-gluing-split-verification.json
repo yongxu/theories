@@ -1,0 +1,795 @@
+{
+  "allowed_axioms": [],
+  "checker_files": {
+    "check_transition_gluing_split.py": "e11707b9a3a311d8d81b8cf86ee743ceb5ca981b49bed7b4d346307f7588fcba",
+    "test_transition_gluing_split_tampers.py": "59d360fc0fbe0c6a71c423eba822a2601f443d45ea1423abea64e844ae4eed49"
+  },
+  "counts": {
+    "def": 63,
+    "theorem": 76,
+    "total": 161,
+    "type": 22
+  },
+  "layer": "L1-discrete",
+  "modules": {
+    "TransitionGluingSplit": {
+      "authored": {
+        "TransitionGluingSplit.ExternalStance": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "TransitionGluingSplit.fin4_finite_prefix_non_certification_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.fin4_stance_openness_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.gluing_external_stance_unentailed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.gluing_finite_prefix_non_certification": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 0,
+      "authored_theorem_count": 4,
+      "authored_type_count": 1,
+      "file": "transition-gluing-split/TransitionGluingSplit.lean",
+      "header_imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "TransitionGluingSplit.GluingSplit",
+        "TransitionGluingSplit.IrreversibleMonoid",
+        "TransitionGluingSplit.UnattainedOptimum",
+        "TransitionGluingSplit.AntisymmetricProbe"
+      ],
+      "sha256": "0afc9b8863ace0be7924f9fe8430d4b327ee02b9551fe8dc929acff319f295f9",
+      "union_axioms": []
+    },
+    "TransitionGluingSplit.AntisymmetricProbe": {
+      "authored": {
+        "TransitionGluingSplit.AntisymmetricProbe.AbelianTarget": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.CoarseRigid": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.CoarseSensitiveSystem": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.GridStep3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.InvolutionMonoid": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.LinearHom": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.LocallySensitive": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.Locus3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.Mat2Int": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.OffLocusPath3": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.OffLocusPath3.trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.QuadCommInvariant": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.S3": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.SignedWall": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.avoid_sparse_locus_of_card_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.badStepOf": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.badStepOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.box2x2x2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.coarse_rigidity_coexists_with_local_sensitivity": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.codim_one_wall_unavoidable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.codim_three_box_avoidance": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.codim_three_explicit_detour": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.commPair": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.decEqBoolTriple": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.decEqInt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.findAvoidingAlt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.findBadStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterDown": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterDown_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterDown_negSucc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterDown_ofNat_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterDown_ofNat_to_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterUp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterUp_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterUp_negSucc_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterUp_negSucc_to_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intIterUp_ofNat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intStepDown": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intStepDown_add_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intStepUp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.intStepUp_eq_add_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.int_diff_iter": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.mat2Mul": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.mat2TrSq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.not_mem_cons_triple": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.paired_probe_abelian_blind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.paired_probe_commutator_separates": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3CoarseSensitiveWitness": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Inv": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Inv_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Monoid": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Mul": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Mul_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Mul_inv": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Mul_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3One_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3QuadInvariant": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Rep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3Sgn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3SgnHom": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3TrSqDefect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3_coarse_rigid_local_sensitive_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.s3_mat2_paired_probe_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.walkX_off_locus": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.walkY_off_locus": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.walkZ_off_locus": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.z2Abelian": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.AntisymmetricProbe.z2Add": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 28,
+      "authored_theorem_count": 31,
+      "authored_type_count": 9,
+      "file": "transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.FiniteCounting",
+        "TransitionGluingSplit.IrreversibleMonoid"
+      ],
+      "sha256": "651753ac1943a210b1267ea0001d2057d13cfc20ba3b8fffdf6259a58050c03b",
+      "union_axioms": []
+    },
+    "TransitionGluingSplit.GluingSplit": {
+      "authored": {
+        "TransitionGluingSplit.GluingSplit.ChartState": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "TransitionGluingSplit.GluingSplit.GluedOpenSystem": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.GluingSplit.GluedViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.GluingCompatible": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.GluingSplit.HasGluingObstruction": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.GluingSplit.StateBijection": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.GluingSplit.StateBijectivePair": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.GluingSplit.TransitionAtlas": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4CompatNext": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4Compat_diss": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4CompatibleSys": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4InChart": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4ObstructedSys": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4StateBijection": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4Storage": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4Swap13": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4Swap13_invol": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4TwistedNext": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4TwistedSeamDebt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4Twisted_diss": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.fin4_gluing_split_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.gluing_compatible_certifies_gfp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.gluing_obstruction_breaks_gfp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.gluing_obstruction_forces_dissipative_debt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.gluing_obstruction_pooled_debt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.map_length_univ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.stateBijection_preserves_readout": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.stateBijection_zero_point_merging": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.stateLevelProfile": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.GluingSplit.state_bijection_blinds_state_readouts": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.GluingSplit.trace_append": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 12,
+      "authored_theorem_count": 13,
+      "authored_type_count": 6,
+      "file": "transition-gluing-split/TransitionGluingSplit/GluingSplit.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.RelSpan"
+      ],
+      "sha256": "82b24a0bd43cdeff54d324a5beb81c0971c444b2f0160690b6601d12e947c58c",
+      "union_axioms": []
+    },
+    "TransitionGluingSplit.IrreversibleMonoid": {
+      "authored": {
+        "TransitionGluingSplit.IrreversibleMonoid.CommDefectMonoid": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.CommDefectMonoid.Obstructed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.CommDefectMonoid.Reversible": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.EmbodiedClear": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.Fin4Defect": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.Fin4Stabilized": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.PaddedStabEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.PosScale": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.StabilizationExtension": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.StabilizationMasked": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.Z4": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4DefectComp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4DefectMonoid": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4Defect_stabilization_illusion_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4StabComp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4StabDefect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4StabDefect_respects": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4StabEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4StabEq_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.fin4Stabilization": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.natPosScale": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.nat_diff_eq_of_cross": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.obstructed_no_inverse": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.obstructed_persists_under_comp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.reversible_slice_is_group_submonoid": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.reversible_zero_defect": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.stabilization_masks_embodied_obstruction": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.z4Add": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.z4Add_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.z4Add_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.z4Add_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.IrreversibleMonoid.z4Neg": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 16,
+      "authored_theorem_count": 12,
+      "authored_type_count": 4,
+      "file": "transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen"
+      ],
+      "sha256": "9d057973588d48540ea718de55fdfae8f69312d97497f3d62a24cd16db49149e",
+      "union_axioms": []
+    },
+    "TransitionGluingSplit.UnattainedOptimum": {
+      "authored": {
+        "TransitionGluingSplit.UnattainedOptimum.DefectDecomposition": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.ZeroDefect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.totalDefect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.totalDefect_eq_zero_of_zeroDefect": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.totalDefect_zero_iff_zeroDefect": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.TriEdge": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.ZeroSumSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.allTriStates": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.all_zero_of_sum_eq_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.boolEqNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.closed_finite_minimum_positive_residual": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.exists_listMinBy": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.monotone_squeeze_reaches_breach": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.monotone_squeeze_reaches_breach_aux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.natOrderedScale_zeroSumSplit": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.nat_positive_slack_lt_headroom": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.pos_sum_of_exists_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.positive_slack_forces_strict_margin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.squeeze_forces_headroom_breach": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.sum_eq_zero_of_all_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.triDefectDecomp": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.triLocalDefect": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.tri_no_zero_defect": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.triangle_frustrated_gluing_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TransitionGluingSplit.UnattainedOptimum.unattained_optimum_positive_residual": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 16,
+      "authored_type_count": 2,
+      "file": "transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "sha256": "bd994869052ba8e9830edbaef1060f133b7823782c9aa8b827f0b0df432481f5",
+      "union_axioms": []
+    }
+  },
+  "package": "TransitionGluingSplit",
+  "role": "living-lens",
+  "row": "TGS1",
+  "schema_version": 3,
+  "scope": "TransitionGluingSplit (Row TGS1, layer: L1-discrete, role: living-lens, 0-axiom Init-only package): formalizes four open-system transition-gluing mother structures over Becoming.Kernel.{Modal,DissipativeOpen,Enriched,FiniteCounting}, Becoming.FinitePrefixFirewall, and Becoming.RelSpan: (1) TransitionGluingSplit.GluingSplit: StateBijection (zero point-merging via Becoming.OplaxHistory.Bij), state_bijection_blinds_state_readouts folded onto Becoming.Kernel.Modal.{FiberSplit,fiberSplit_refutes_reads_off,fiberSplit_refutes_closed_cert,merged_refutes_judge}, gluing_compatible_certifies_gfp via neutral_pair_gfp_viability, gluing_obstruction_forces_dissipative_debt, gluing_obstruction_breaks_gfp, and the 4-state 2-chart witness fin4_gluing_split_witness; (2) TransitionGluingSplit.IrreversibleMonoid: CommDefectMonoid over PosScale, obstructed_persists_under_comp, obstructed_no_inverse, reversible_slice_is_group_submonoid, stabilization_masks_embodied_obstruction (agree_refutes_closed_cert), and the Z4 x Nat Grothendieck-difference witness fin4Defect_stabilization_illusion_witness; (3) TransitionGluingSplit.UnattainedOptimum: DefectDecomposition, totalDefect_zero_iff_zeroDefect, unattained_optimum_positive_residual, closed_finite_minimum_positive_residual, positive_slack_forces_strict_margin, squeeze_forces_headroom_breach, monotone_squeeze_reaches_breach, and the parity-twisted 3-cycle witness triangle_frustrated_gluing_witness; (4) TransitionGluingSplit.AntisymmetricProbe: paired_probe_abelian_blind, paired_probe_commutator_separates, S3/GL2(Z) Mat2Int squared-trace witness s3_mat2_paired_probe_witness, coarse_rigidity_coexists_with_local_sensitivity over QuasiDist, codim_one_wall_unavoidable, avoid_sparse_locus_of_card_lt via no_injective_into_shorter_list, codim_three_explicit_detour in Int x Int x Int, and codim_three_box_avoidance on box2x2x2; (5) TransitionGluingSplit root barrel enforcing FinitePrefixFirewall (gluing_finite_prefix_non_certification) and ParamIndep.cannot_entail (gluing_external_stance_unentailed). What is not proved and outside this package (AGENTS.md Rule 2 limitations): empirical satisfaction of gluing, monoid, defect-floor, representation, or codimension premises on physical, biological, or neural substrates; eternal viability certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative stances from dynamical laws.",
+  "source_paths": {
+    "TransitionGluingSplit": "transition-gluing-split/TransitionGluingSplit.lean",
+    "TransitionGluingSplit.AntisymmetricProbe": "transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean",
+    "TransitionGluingSplit.GluingSplit": "transition-gluing-split/TransitionGluingSplit/GluingSplit.lean",
+    "TransitionGluingSplit.IrreversibleMonoid": "transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean",
+    "TransitionGluingSplit.UnattainedOptimum": "transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean"
+  },
+  "source_sha256": {
+    "TransitionGluingSplit": "0afc9b8863ace0be7924f9fe8430d4b327ee02b9551fe8dc929acff319f295f9",
+    "TransitionGluingSplit.AntisymmetricProbe": "651753ac1943a210b1267ea0001d2057d13cfc20ba3b8fffdf6259a58050c03b",
+    "TransitionGluingSplit.GluingSplit": "82b24a0bd43cdeff54d324a5beb81c0971c444b2f0160690b6601d12e947c58c",
+    "TransitionGluingSplit.IrreversibleMonoid": "9d057973588d48540ea718de55fdfae8f69312d97497f3d62a24cd16db49149e",
+    "TransitionGluingSplit.UnattainedOptimum": "bd994869052ba8e9830edbaef1060f133b7823782c9aa8b827f0b0df432481f5"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "compile_warning_as_error": "passed",
+    "gate3b_gate3c_static": "passed",
+    "positive_control": "passed",
+    "tamper_broken_proof_rejected": "passed",
+    "tamper_classical_choice_rejected": "passed",
+    "tamper_custom_axiom_rejected": "passed",
+    "tamper_market_word_rejected": "passed",
+    "tamper_native_decide_rejected": "passed",
+    "tamper_path_leak_rejected": "passed",
+    "tamper_propext_rejected": "passed",
+    "tamper_sorry_rejected": "passed",
+    "zero_axiom_audit": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261208T191312.255452Z",
+  "zero_axiom_modules": [
+    "TransitionGluingSplit.GluingSplit",
+    "TransitionGluingSplit.IrreversibleMonoid",
+    "TransitionGluingSplit.UnattainedOptimum",
+    "TransitionGluingSplit.AntisymmetricProbe",
+    "TransitionGluingSplit"
+  ]
+}

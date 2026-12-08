@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
-This group's 107 modules are listed on 2 parts of about equal size, the largest 554,514 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 148 modules are listed on 2 parts of about equal size, the largest 794,829 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/other-part-1.md) | 37, from FiniteWitnessSoundness.lean to DiagonalExport.lean | 2,071 |
-| [Part 2 of 2](../lean-declarations/other-part-2.md) | 70, from DissipativeOpenExport.lean to boundary_check.lean | 2,233 |
+| [Part 1 of 2](../lean-declarations/other-part-1.md) | 58, from FiniteWitnessSoundness.lean to FiniteCountingEquiv.lean | 3,113 |
+| [Part 2 of 2](../lean-declarations/other-part-2.md) | 90, from FiniteCountingLowerEquiv.lean to boundary_check.lean | 3,243 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -46,18 +46,45 @@ This group's 107 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-e6d09b454c8e"></a>[delegated_umegaki.lean](../lean-declarations/other-part-1.md#module-e6d09b454c8e) | part 1 | 1 |
 | <a id="module-4de07b2b44de"></a>[finite_modal_oracle.lean](../lean-declarations/other-part-1.md#module-4de07b2b44de) | part 1 | 1 |
 | <a id="module-adc2d04dd62f"></a>[finite_modal_refutation.lean](../lean-declarations/other-part-1.md#module-adc2d04dd62f) | part 1 | 1 |
+| <a id="module-4966de90443a"></a>[DeriveCountingEquiv.lean](../lean-declarations/other-part-1.md#module-4966de90443a) | part 1 | 135 |
+| <a id="module-6f667d168a35"></a>[DeriveDiagonalEquiv.lean](../lean-declarations/other-part-1.md#module-6f667d168a35) | part 1 | 79 |
+| <a id="module-975bd7511c24"></a>[DeriveDissipativeEquiv.lean](../lean-declarations/other-part-1.md#module-975bd7511c24) | part 1 | 91 |
+| <a id="module-04cbdff2e01a"></a>[DeriveEnrichedEquiv.lean](../lean-declarations/other-part-1.md#module-04cbdff2e01a) | part 1 | 62 |
+| <a id="module-979729a2611a"></a>[DeriveEvalIndepEquiv.lean](../lean-declarations/other-part-1.md#module-979729a2611a) | part 1 | 145 |
+| <a id="module-2f6e3bb59081"></a>[DeriveFirewallEquiv.lean](../lean-declarations/other-part-1.md#module-2f6e3bb59081) | part 1 | 28 |
+| <a id="module-dfd3793bb161"></a>[DerivePredIterEquiv.lean](../lean-declarations/other-part-1.md#module-dfd3793bb161) | part 1 | 100 |
+| <a id="module-a2aab822b597"></a>[DeriveViabilityEquiv.lean](../lean-declarations/other-part-1.md#module-a2aab822b597) | part 1 | 75 |
+| <a id="module-aaea2d978207"></a>[P1ModalEquiv.lean](../lean-declarations/other-part-1.md#module-aaea2d978207) | part 1 | 61 |
+| <a id="module-696ddb9cdb19"></a>[P2PersistenceEquiv.lean](../lean-declarations/other-part-1.md#module-696ddb9cdb19) | part 1 | 126 |
+| <a id="module-b6c2c15743d4"></a>[P3GluingCrtEquiv.lean](../lean-declarations/other-part-1.md#module-b6c2c15743d4) | part 1 | 29 |
+| <a id="module-72e55ebb537d"></a>[P3GluingEquiv.lean](../lean-declarations/other-part-1.md#module-72e55ebb537d) | part 1 | 57 |
+| <a id="module-b1dadf7dbf15"></a>[P4DiagonalEquiv.lean](../lean-declarations/other-part-1.md#module-b1dadf7dbf15) | part 1 | 43 |
+| <a id="module-87f2c61b2ffa"></a>[CoreSpineExport.lean](../lean-declarations/other-part-1.md#module-87f2c61b2ffa) | part 1 | 11 |
+| <a id="module-4cbaa8e0dcd6"></a>[DeriveCountingExport.lean](../lean-declarations/other-part-1.md#module-4cbaa8e0dcd6) | part 1 | 123 |
+| <a id="module-0a3ba1553d9b"></a>[DeriveDiagonalExport.lean](../lean-declarations/other-part-1.md#module-0a3ba1553d9b) | part 1 | 36 |
+| <a id="module-6bc5ea1f7852"></a>[DeriveDissipativeExport.lean](../lean-declarations/other-part-1.md#module-6bc5ea1f7852) | part 1 | 40 |
+| <a id="module-e5ea40e64c03"></a>[DeriveEnrichedExport.lean](../lean-declarations/other-part-1.md#module-e5ea40e64c03) | part 1 | 41 |
+| <a id="module-f990f19b2616"></a>[DeriveEvalIndepExport.lean](../lean-declarations/other-part-1.md#module-f990f19b2616) | part 1 | 57 |
+| <a id="module-0452b85241c5"></a>[DeriveFirewallExport.lean](../lean-declarations/other-part-1.md#module-0452b85241c5) | part 1 | 13 |
+| <a id="module-f4e3acab5d26"></a>[DerivePredIterExport.lean](../lean-declarations/other-part-1.md#module-f4e3acab5d26) | part 1 | 41 |
+| <a id="module-cdebaf15ae15"></a>[DeriveViabilityExport.lean](../lean-declarations/other-part-1.md#module-cdebaf15ae15) | part 1 | 45 |
+| <a id="module-006793cc4a84"></a>[P1ModalExport.lean](../lean-declarations/other-part-1.md#module-006793cc4a84) | part 1 | 25 |
+| <a id="module-a155ce2db315"></a>[P2PersistenceExport.lean](../lean-declarations/other-part-1.md#module-a155ce2db315) | part 1 | 81 |
+| <a id="module-0de690f32bc5"></a>[P3GluingCrtExport.lean](../lean-declarations/other-part-1.md#module-0de690f32bc5) | part 1 | 104 |
+| <a id="module-8245de81b2bd"></a>[P3GluingExport.lean](../lean-declarations/other-part-1.md#module-8245de81b2bd) | part 1 | 97 |
+| <a id="module-c0f4c378228a"></a>[P4DiagonalExport.lean](../lean-declarations/other-part-1.md#module-c0f4c378228a) | part 1 | 24 |
 | <a id="module-fd82e5d06164"></a>[DiagonalEquiv.lean](../lean-declarations/other-part-1.md#module-fd82e5d06164) | part 1 | 79 |
 | <a id="module-f99686d41fc1"></a>[DissipativeOpenEquiv.lean](../lean-declarations/other-part-1.md#module-f99686d41fc1) | part 1 | 152 |
 | <a id="module-e3d04a0c1649"></a>[EnrichedEquiv.lean](../lean-declarations/other-part-1.md#module-e3d04a0c1649) | part 1 | 133 |
 | <a id="module-25fa9eafdd7e"></a>[EvaluativeIndependenceEquiv.lean](../lean-declarations/other-part-1.md#module-25fa9eafdd7e) | part 1 | 279 |
 | <a id="module-d7e43e1e0578"></a>[EvaluativeIndependenceLowerEquiv.lean](../lean-declarations/other-part-1.md#module-d7e43e1e0578) | part 1 | 128 |
 | <a id="module-36194823188b"></a>[FiniteCountingEquiv.lean](../lean-declarations/other-part-1.md#module-36194823188b) | part 1 | 156 |
-| <a id="module-b62598a32451"></a>[FiniteCountingLowerEquiv.lean](../lean-declarations/other-part-1.md#module-b62598a32451) | part 1 | 62 |
-| <a id="module-ea3c42ffdf40"></a>[FirewallEquiv.lean](../lean-declarations/other-part-1.md#module-ea3c42ffdf40) | part 1 | 28 |
-| <a id="module-42baed96ee73"></a>[ModalEquiv.lean](../lean-declarations/other-part-1.md#module-42baed96ee73) | part 1 | 271 |
-| <a id="module-a1dc913ccbc0"></a>[PredicateIterationEquiv.lean](../lean-declarations/other-part-1.md#module-a1dc913ccbc0) | part 1 | 99 |
-| <a id="module-11782e773da6"></a>[ViabilityEquiv.lean](../lean-declarations/other-part-1.md#module-11782e773da6) | part 1 | 230 |
-| <a id="module-032400e4292c"></a>[DiagonalExport.lean](../lean-declarations/other-part-1.md#module-032400e4292c) | part 1 | 37 |
+| <a id="module-b62598a32451"></a>[FiniteCountingLowerEquiv.lean](../lean-declarations/other-part-2.md#module-b62598a32451) | part 2 | 62 |
+| <a id="module-ea3c42ffdf40"></a>[FirewallEquiv.lean](../lean-declarations/other-part-2.md#module-ea3c42ffdf40) | part 2 | 28 |
+| <a id="module-42baed96ee73"></a>[ModalEquiv.lean](../lean-declarations/other-part-2.md#module-42baed96ee73) | part 2 | 271 |
+| <a id="module-a1dc913ccbc0"></a>[PredicateIterationEquiv.lean](../lean-declarations/other-part-2.md#module-a1dc913ccbc0) | part 2 | 99 |
+| <a id="module-11782e773da6"></a>[ViabilityEquiv.lean](../lean-declarations/other-part-2.md#module-11782e773da6) | part 2 | 230 |
+| <a id="module-032400e4292c"></a>[DiagonalExport.lean](../lean-declarations/other-part-2.md#module-032400e4292c) | part 2 | 37 |
 | <a id="module-81446f1eabca"></a>[DissipativeOpenExport.lean](../lean-declarations/other-part-2.md#module-81446f1eabca) | part 2 | 71 |
 | <a id="module-f57ace06eac3"></a>[EnrichedExport.lean](../lean-declarations/other-part-2.md#module-f57ace06eac3) | part 2 | 72 |
 | <a id="module-a994d32092cf"></a>[EvaluativeIndependenceLowerExport.lean](../lean-declarations/other-part-2.md#module-a994d32092cf) | part 2 | 74 |
@@ -68,6 +95,18 @@ This group's 107 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-538c26f5eb21"></a>[ModalExport.lean](../lean-declarations/other-part-2.md#module-538c26f5eb21) | part 2 | 91 |
 | <a id="module-0038dba36163"></a>[PredicateIterationExport.lean](../lean-declarations/other-part-2.md#module-0038dba36163) | part 2 | 43 |
 | <a id="module-889d62fb8fb0"></a>[ViabilityExport.lean](../lean-declarations/other-part-2.md#module-889d62fb8fb0) | part 2 | 142 |
+| <a id="module-046bccd2ec85"></a>[DiagonalIdealEquiv.lean](../lean-declarations/other-part-2.md#module-046bccd2ec85) | part 2 | 14 |
+| <a id="module-09acc13e3cb5"></a>[FirewallIdealEquiv.lean](../lean-declarations/other-part-2.md#module-09acc13e3cb5) | part 2 | 18 |
+| <a id="module-6c05ebd64799"></a>[GluingIdealEquiv.lean](../lean-declarations/other-part-2.md#module-6c05ebd64799) | part 2 | 11 |
+| <a id="module-5fcfe4070ace"></a>[ModalIdealEquiv.lean](../lean-declarations/other-part-2.md#module-5fcfe4070ace) | part 2 | 15 |
+| <a id="module-7f71cd352eff"></a>[OpenGrowthSeamLoopEquiv.lean](../lean-declarations/other-part-2.md#module-7f71cd352eff) | part 2 | 95 |
+| <a id="module-6f2aaffcfed6"></a>[PersistenceIdealEquiv.lean](../lean-declarations/other-part-2.md#module-6f2aaffcfed6) | part 2 | 17 |
+| <a id="module-ae9d92c31206"></a>[DiagonalIdealExport.lean](../lean-declarations/other-part-2.md#module-ae9d92c31206) | part 2 | 7 |
+| <a id="module-72518fe6e6d5"></a>[FirewallIdealExport.lean](../lean-declarations/other-part-2.md#module-72518fe6e6d5) | part 2 | 6 |
+| <a id="module-b3fa1e33bed2"></a>[GluingIdealExport.lean](../lean-declarations/other-part-2.md#module-b3fa1e33bed2) | part 2 | 4 |
+| <a id="module-33d4a24b371d"></a>[ModalIdealExport.lean](../lean-declarations/other-part-2.md#module-33d4a24b371d) | part 2 | 5 |
+| <a id="module-7ef2ec95a1e0"></a>[OpenGrowthSeamLoopExport.lean](../lean-declarations/other-part-2.md#module-7ef2ec95a1e0) | part 2 | 46 |
+| <a id="module-99002693fd4e"></a>[PersistenceIdealExport.lean](../lean-declarations/other-part-2.md#module-99002693fd4e) | part 2 | 10 |
 | <a id="module-9778986eb97a"></a>[BoundedSoundnessExport.lean](../lean-declarations/other-part-2.md#module-9778986eb97a) | part 2 | 32 |
 | <a id="module-783f9acca30f"></a>[CodecReductionSpecExport.lean](../lean-declarations/other-part-2.md#module-783f9acca30f) | part 2 | 85 |
 | <a id="module-189271dbb068"></a>[ErasurePreservationExport.lean](../lean-declarations/other-part-2.md#module-189271dbb068) | part 2 | 29 |
@@ -126,5 +165,7 @@ This group's 107 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-143ecd3aed3c"></a>[TwoRoundGrid.lean](../lean-declarations/other-part-2.md#module-143ecd3aed3c) | part 2 | 3 |
 | <a id="module-3f7ba2898947"></a>[TwoRoundResponse.lean](../lean-declarations/other-part-2.md#module-3f7ba2898947) | part 2 | 2 |
 | <a id="module-89f448de7125"></a>[WholeReading.lean](../lean-declarations/other-part-2.md#module-89f448de7125) | part 2 | 6 |
+| <a id="module-66f965e20ed2"></a>[Challenge.lean](../lean-declarations/other-part-2.md#module-66f965e20ed2) | part 2 | 12 |
+| <a id="module-ae691b1d56a8"></a>[Solution.lean](../lean-declarations/other-part-2.md#module-ae691b1d56a8) | part 2 | 23 |
 | <a id="module-32cdeb7712e1"></a>[Dump.lean](../lean-declarations/other-part-2.md#module-32cdeb7712e1) | part 2 | 0 |
 | <a id="module-9c753b6e9d67"></a>[boundary_check.lean](../lean-declarations/other-part-2.md#module-9c753b6e9d67) | part 2 | 0 |

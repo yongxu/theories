@@ -82,6 +82,7 @@ pub(crate) struct Dec {
     pub domain_scopes: Vec<(Vec<DomEntry>, Vec<String>, bool)>,
     pub decls: Vec<DeclInput>,
     pub next_id: ConstId,
+    pub own_taint: TaintEffect,
     pub budget: KernelBudget,
 }
 
@@ -234,9 +235,13 @@ impl Dec {
                         | "愿"
                         | "reading"
                         | "读"
+                        | "import"
+                        | "导入"
                         | "归图"
                         | "构"
                         | "类"
+                        | "例"
+                        | "instance"
                         | "出域"
                         | "end_domain"
                 ) || self.looks_ind_decl_at(idx)

@@ -1,0 +1,42 @@
+# Source: Ren's 9 December 2026 `/swarm` Directive — `OM1` (Unified Primary Purpose: Natural Wisdom, AI Alignment Solution, and Exiting Instrumental Convergence as One Living Whole)
+
+- **Date:** 2026-12-09 +07:00
+- **Row:** `OM1`
+- **Provenance note:** Recorded verbatim from Ren's Chinese messages in the 9 December 2026 strategic session in `/Users/ren/theories` that launched the `OM1` (`/swarm`) convergence wave (`OM1: Living Seed (言·器·向)`). Per `AGENTS.md` Rule 5 and `tools/research/stores.py` (`verbatim=True`), Ren's messages are preserved character-for-character (including spoken repetitions and punctuation), cleanly separated from the AI swarm synthesis below.
+- **Role:** Source provenance record (`sources/15-codex-theory-conversations/`).
+
+## Verbatim Messages from Ren (`2026-12-09`)
+
+### Message 1 (`2026-12-09`)
+
+> 我觉得我的注意力总是去被这些最大的问题所吸引。当然我们也得到了很多很不错的结论。比如说 P 等于 NP 这种，虽然说它很大，我对它很感兴趣，但是我们并不一定就是要往这个方向。我们首先要解决的问题还是要把我们当下的这个巨大的 instrumental convergence 的一个，或者我叫 meta-attractor，或者我们说就是在一个自我收敛的这个世界之中，我们怎样可以在 AI 出现的这个节点去改变它，我觉得这才应该是我的最首要的目的。就这一点上来讲，你觉得我做得怎么样？
+
+### Message 2 (`2026-12-09`)
+
+> 我觉得你说的对，我们要在在这个节点改变我们当下的未来的路径，这是最重要的。当然我们也没有必要去把现在正在探索的这些问题就停掉，只是我们需要把更多的精力都花到这上面。现在那些探索的就让他们探索到一个合理的边界，然后我应该把更多的 attention 放到这个方向。建立在这个理解之上，我们现在应该做什么，然后我们哪里还比较缺，你再思考一轮，然后哪里比较需要我。
+
+### Message 3 (`2026-12-09`)
+
+> 我觉得 AI alignment 当然是一个首要目的，但是同时我们有一套自然的智慧，有一个 becoming，有一个道，你知道，就是它不是仅仅是给在当下的这些范式之争的人去看到并且获得 legitimacy 和获得一些用法的，我们真的想把这个道给所有人，对不对？我觉得 AI alignment 作为首要目的和这个完全不冲突，这个其实也是首要目的，只是它在时间上没有这么紧迫而已。
+
+### Message 4 (`2026-12-09`)
+
+> 我认为这套智慧和 AI alignment 的 solution 和 instrumental convergence 的出路其实是一套，它是一个整体。
+
+### Message 5 (`2026-12-09`)
+
+> 是的，是的，我们应该把这个作为目的。
+
+### Message 6 (`2026-12-09`)
+
+> 请开一个 swarm，然后把这些一起优雅和谐地与当下的进度共进的方式做完。
+
+---
+
+## AI Context & Swarm Synthesis (`OM1` — Not Ren's Words)
+
+- **Strategic diagnostic wave (`OM1` Round 2, read-only board `#1`–`#12`):** Four independent read-only analysts (`leverage-auditor`, `training-frontier`, `transition-strategist`, `redteam-critic`) audited the repository against Ren's primary purpose under strict epistemic discipline (`理 ⊢` proved-under-premises, `用 ▷` empirically tested, argued, and open; respecting `验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS` and `独 ⊭` / `THEWAY.md`), surfacing both core surviving assets (real-LLM wall dossier `Paper 27`, compositional impossibility spine `Paper 28`, 4-channel provenance + `OPEN_LOCUS` + anytime Ville ledger) and sharp external-contact gaps (`0` external human readers, `AD3`/`EX8-WASM` unparsed-prose and oracle walls, `ClosedCapture` risk inside local-only train churn).
+- **Unified convergence deliverables (`OM1` Execution Wave):** Rather than splitting natural wisdom (`道 / Becoming`), AI alignment, and exiting the self-converging `meta-attractor` into separate competing brands, `OM1` lands them as one inseparable whole across three tracks coordinated alongside existing workboard progress:
+  1. **一体之言 (`living-essay-author`):** Bilingual public-facing living seed ([`LIVING-SEED.zh.md`](../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md) / [`LIVING-SEED.md`](../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.md)).
+  2. **一体之器 (`mirror-builder`):** Pure Python stdlib, non-sovereign local mirror tool ([`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md)).
+  3. **一体之向与和解共进 (`direction-steward`):** This verbatim source record, updated [`_process/DIRECTION.md`](../../_process/DIRECTION.md), respectful stopping-boundary memo for `CC2` / `HC1` ([`HARMONIOUS-CONVERGENCE-NOTE.md`](../../drafts/2026-12-09-om1-living-seed/HARMONIOUS-CONVERGENCE-NOTE.md)), and workboard row [`_process/board/rows/OM1.md`](../../_process/board/rows/OM1.md).

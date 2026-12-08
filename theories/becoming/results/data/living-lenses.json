@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 139,
+  "manifest_total_modules": 140,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 123,
+    "living-lens": 124,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 45,
+  "zero_fan_in_total": 46,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -239,7 +239,7 @@
     {
       "module": "QuantumOperatorLayer",
       "role": "spine-operational",
-      "fan_in": 23,
+      "fan_in": 24,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -458,13 +458,13 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 27,
-      "zero_axiom_count": 2,
+      "module_count": 28,
+      "zero_axiom_count": 3,
       "mathlib_count": 25,
       "verified_pillar_coverage": {
-        "P1": 25,
-        "P2": 25,
-        "P3": 23,
+        "P1": 26,
+        "P2": 26,
+        "P3": 24,
         "P4": 18
       },
       "modules": [
@@ -492,6 +492,7 @@
         "ScaleRenormalization",
         "SlowingDown",
         "Tier1UnifiedSpine",
+        "TransitionGluingSplit",
         "TypeIIIQNEC",
         "UmegakiDPI",
         "Wall2QuantumGravityNoGo"
@@ -1314,7 +1315,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 23,
+      "fan_in": 24,
       "file_count": 20,
       "direct_pillars": [
         "P1",
@@ -1634,7 +1635,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 3,
       "direct_pillars": [
         "P3"
@@ -2268,7 +2269,7 @@
       "role": "transverse-bridge",
       "lens": "T-common-ground",
       "fan_in": 1,
-      "file_count": 29,
+      "file_count": 30,
       "direct_pillars": [
         "P1",
         "P2",
@@ -2752,7 +2753,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 17,
+      "file_count": 23,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2764,6 +2765,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
+        "InfiniteDimOperational",
         "ProbabilisticLearning",
         "ProbabilityCore",
         "RealDynamics",
@@ -2778,7 +2780,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -4121,7 +4123,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4137,7 +4139,9 @@
         "CFP9AnalyticFrontiers",
         "OperationalSpace",
         "QuantumFrontierFoundations",
-        "TypeIIIQNEC"
+        "QuantumOperatorLayer",
+        "TypeIIIQNEC",
+        "UmegakiDPI"
       ]
     },
     {
@@ -4229,6 +4233,28 @@
         "P1",
         "P2",
         "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "TransitionGluingSplit",
+      "source": "transition-gluing-split/TransitionGluingSplit.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
       ],
       "periphery_deps": []
     }

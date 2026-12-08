@@ -138,6 +138,19 @@ impl Dec {
     }
 
     pub(crate) fn compile(&mut self, guitu: &[GuituEntry]) -> Result<Vec<u8>, GoalError> {
+        let root_id = self
+            .compile_module(guitu, false, true)?
+            .ok_or_else(|| GoalError::new("E-CERT-ROOT-MISMATCH", "missing root declaration"))?;
+        Ok(encode_dcert(
+            &CertBundle {
+                root_id,
+                decls: core::mem::take(&mut self.decls),
+            },
+            &mut self.budget,
+        )?)
+    }
+
+    pub(crate) fn check_balanced_brackets(&self) -> Result<(), GoalError> {
         let mut st = Vec::new();
         for (i, t) in self.toks.iter().enumerate() {
             match t {
@@ -155,6 +168,16 @@ impl Dec {
         if !st.is_empty() {
             return Err(syn(self.toks.len(), "unclosed bracket"));
         }
+        Ok(())
+    }
+
+    pub(crate) fn compile_module(
+        &mut self,
+        guitu: &[GuituEntry],
+        is_graph: bool,
+        is_entry: bool,
+    ) -> Result<Option<ConstId>, GoalError> {
+        self.check_balanced_brackets()?;
         let mut root_id = None;
         while *self.peek() != Tok::Eof {
             while self.eat_s(Sym::Semi) || self.eat_s(Sym::Period) {}
@@ -222,8 +245,25 @@ impl Dec {
                         self.shadow_domain(&g.symbol);
                     }
                 }
-            } else if self.eat_id(&["域"]) {
-                let dlps = self.list(Sym::DotLB, |s| s.exp_id())?.unwrap_or_default();
+            } else if self.eat_id(&["引", "import", "导入"]) {
+                let dep = self.exp_id()?;
+                if !is_graph {
+                    return Err(GoalError::new(
+                        "E-MODULE-UNKNOWN",
+                        format!("module '{}' imported outside encode_goal_graph", dep),
+                    ));
+                }
+                if self.eat_s(Sym::LS) {
+                    let _ = self.parse_eff(&[])?;
+                    self.exp_s(Sym::RS)?;
+                }
+            } else if self.eat_id(&["域", "境"]) {
+                let mut dlps = self.list(Sym::DotLB, |s| s.exp_id())?.unwrap_or_default();
+                if dlps.is_empty() {
+                    let dom_end = self.domain_header_end(self.pos);
+                    let auto_dlps = self.scan_free_lps_in_span(self.pos, dom_end, &self.domain_lps, &dlps);
+                    dlps.extend(auto_dlps);
+                }
                 let cand_dom_lps = self.make_cand_lps(&dlps);
                 let entries = self.parse_dom_entries(&cand_dom_lps)?;
                 let scoped = if self.eat_id(&["where", "曰"]) {
@@ -332,6 +372,9 @@ impl Dec {
                     (false, self.expr(&lps, &eps, &mut p_ctx, None)?)
                 };
                 let (fty, fval) = wrap_clean(&p_terms, fty0, fval0);
+                if !decl_eff.is_reading_u() && decl_eff.eff_vars.is_empty() {
+                    self.own_taint = self.own_taint.join(&decl_eff)?;
+                }
                 let id = self.alloc_id();
                 let d = DeclInput::Def {
                     id,
@@ -349,7 +392,7 @@ impl Dec {
                 self.decls.push(d);
                 self.names.insert(name.clone(), id);
                 self.shadow_domain(&name);
-                if !self.has_more_vals() {
+                if is_entry && !self.has_more_vals() {
                     root_id = Some(id);
                 }
             } else {
@@ -385,28 +428,25 @@ impl Dec {
                     if tot == Totality::Partial {
                         return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial decl"));
                     }
-                    if let Some(id) = self.compile_val(is_thm, trans)? {
+                    if let Some(id) = self.compile_val(is_thm, trans, is_entry)? {
                         root_id = Some(id);
                     }
                 }
             }
             while self.eat_s(Sym::Semi) || self.eat_s(Sym::Period) {}
         }
-        let root_id =
-            root_id.ok_or_else(|| GoalError::new("E-CERT-ROOT-MISMATCH", "missing root declaration"))?;
-        Ok(encode_dcert(
-            &CertBundle {
-                root_id,
-                decls: core::mem::take(&mut self.decls),
-            },
-            &mut self.budget,
-        )?)
+        Ok(root_id)
     }
 
     fn compile_ind(&mut self, is_struct: bool) -> Result<(), GoalError> {
-        let (name, own_lps, eps, decl_eff) = self.sig_head()?;
+        let (name, mut own_lps, eps, decl_eff) = self.sig_head()?;
         if self.names.contains_key(&name) {
             return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name));
+        }
+        if own_lps.is_empty() {
+            let ind_end = self.ind_decl_end(self.pos);
+            let auto_lps = self.scan_free_lps_in_span(self.pos, ind_end, &self.domain_lps, &own_lps);
+            own_lps.extend(auto_lps);
         }
         let exp_names = self.peek_binder_names();
         let cand = self.build_cand(&name, true, is_struct, &exp_names);
@@ -531,6 +571,9 @@ impl Dec {
                 name: full,
                 ty: cty,
             });
+        }
+        if !decl_eff.is_reading_u() && decl_eff.eff_vars.is_empty() {
+            self.own_taint = self.own_taint.join(&decl_eff)?;
         }
         let ind_in = DeclInput::Inductive(InductiveInput {
             id: ind_id,
@@ -672,10 +715,20 @@ impl Dec {
         Ok(())
     }
 
-    fn compile_val(&mut self, is_thm: bool, transparent: bool) -> Result<Option<ConstId>, GoalError> {
-        let (name, own_lps, eps, decl_eff) = self.sig_head()?;
+    fn compile_val(
+        &mut self,
+        is_thm: bool,
+        transparent: bool,
+        is_entry: bool,
+    ) -> Result<Option<ConstId>, GoalError> {
+        let (name, mut own_lps, eps, decl_eff) = self.sig_head()?;
         if self.names.contains_key(&name) {
             return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name));
+        }
+        if own_lps.is_empty() {
+            let sig_end = self.val_sig_end(self.pos, is_thm);
+            let auto_lps = self.scan_free_lps_in_span(self.pos, sig_end, &self.domain_lps, &own_lps);
+            own_lps.extend(auto_lps);
         }
         let exp_names = self.peek_binder_names();
         let cand = self.build_cand(&name, false, false, &exp_names);
@@ -683,7 +736,7 @@ impl Dec {
         let id = self.alloc_id();
         let save_pos = self.pos;
         let (mut p_ctx, mut p_terms, mut fty, mut is_root, mut fval, skip_span) =
-            self.parse_val_body(&name, &cand_lps, &eps, is_thm, &cand)?;
+            self.parse_val_body(&name, &cand_lps, &eps, is_thm, is_entry, &cand)?;
         let mut lps = cand_lps.clone();
         if !cand.is_empty() || !self.domain_lps.is_empty() {
             let mut used = vec![false; cand.len()];
@@ -734,7 +787,7 @@ impl Dec {
                 let kept = self.rebuild_kept_cand(kept_raw, &lps)?;
                 self.pos = save_pos;
                 (p_ctx, p_terms, fty, is_root, fval, _) =
-                    self.parse_val_body(&name, &lps, &eps, is_thm, &kept)?;
+                    self.parse_val_body(&name, &lps, &eps, is_thm, is_entry, &kept)?;
             }
         }
         let mut fval_w = fval.clone().unwrap_or_else(Term::prop);
@@ -760,6 +813,9 @@ impl Dec {
                 dom: Box::new(dt.clone()),
                 body: Box::new(fval_w),
             };
+        }
+        if !decl_eff.is_reading_u() && decl_eff.eff_vars.is_empty() {
+            self.own_taint = self.own_taint.join(&decl_eff)?;
         }
         let d = if is_thm {
             DeclInput::Thm {
@@ -800,6 +856,186 @@ impl Dec {
                 .insert(id, p_terms.iter().take_while(|b| b.1).count());
         }
         Ok(None)
+    }
+
+    fn domain_header_end(&self, start: usize) -> usize {
+        let (mut d, mut i) = (0usize, start);
+        while i < self.toks.len() {
+            match &self.toks[i] {
+                Tok::Eof => break,
+                Tok::S(Sym::LP | Sym::LS | Sym::DotLB | Sym::AtLB | Sym::LAngle) => d += 1,
+                Tok::S(Sym::LB) => {
+                    if d == 0 && !self.looks_binder_at(i, true) {
+                        break;
+                    }
+                    d += 1;
+                }
+                Tok::S(Sym::RP | Sym::RS | Sym::RB | Sym::RAngle) => {
+                    if d == 0 {
+                        break;
+                    }
+                    d -= 1;
+                }
+                Tok::S(Sym::Semi | Sym::Period) if d == 0 => break,
+                Tok::Id(w) if d == 0 && matches!(w.as_str(), "where" | "曰") => break,
+                _ if d == 0 && self.is_decl_head_ideal(i) => break,
+                _ => {}
+            }
+            i += 1;
+        }
+        i
+    }
+
+    fn ind_decl_end(&self, start: usize) -> usize {
+        let (mut d, mut i) = (0usize, start);
+        let mut saw_body_brace = false;
+        while i < self.toks.len() {
+            match &self.toks[i] {
+                Tok::Eof => break,
+                Tok::S(Sym::LP | Sym::LS | Sym::DotLB | Sym::AtLB | Sym::LAngle) => d += 1,
+                Tok::S(Sym::LB) => {
+                    if d == 0 && !self.looks_binder_at(i, true) {
+                        saw_body_brace = true;
+                    }
+                    d += 1;
+                }
+                Tok::S(Sym::RP | Sym::RS | Sym::RAngle) => {
+                    if d == 0 {
+                        break;
+                    }
+                    d -= 1;
+                }
+                Tok::S(Sym::RB) => {
+                    if d == 0 {
+                        break;
+                    }
+                    d -= 1;
+                    if d == 0 && saw_body_brace {
+                        return i + 1;
+                    }
+                }
+                Tok::S(Sym::Period) if d == 0 => break,
+                Tok::Id(w) if d == 0 && w == "止" => break,
+                _ if d == 0 && self.is_decl_head_ideal(i) => break,
+                _ => {}
+            }
+            i += 1;
+        }
+        i
+    }
+
+    fn val_sig_end(&self, start: usize, is_thm: bool) -> usize {
+        let (mut d, mut i) = (0usize, start);
+        let mut seen_type_sep = false;
+        while i < self.toks.len() {
+            match &self.toks[i] {
+                Tok::Eof => break,
+                Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB | Sym::LAngle) => {
+                    d += 1
+                }
+                Tok::S(Sym::RP | Sym::RB | Sym::RS | Sym::RAngle) => {
+                    if d == 0 {
+                        break;
+                    }
+                    d -= 1;
+                }
+                Tok::S(Sym::Col) if d == 0 => seen_type_sep = true,
+                Tok::Id(w) if d == 0 && w == "为" => seen_type_sep = true,
+                Tok::Id(w) if d == 0 && matches!(w.as_str(), "where" | "曰") => {
+                    if is_thm && !seen_type_sep {
+                        seen_type_sep = true;
+                    } else {
+                        break;
+                    }
+                }
+                Tok::S(Sym::ColEq | Sym::Semi | Sym::Period) if d == 0 => break,
+                Tok::Id(w) if d == 0 && matches!(w.as_str(), "by" | "证" | "以证") => break,
+                _ => {}
+            }
+            i += 1;
+        }
+        i
+    }
+
+    fn scan_free_lps_in_span(
+        &self,
+        start: usize,
+        end: usize,
+        dom_lps: &[String],
+        own_lps: &[String],
+    ) -> Vec<String> {
+        let mut out = Vec::new();
+        let mut push_lp = |w: &str| {
+            if !matches!(w, "succ" | "max" | "imax")
+                && !dom_lps.iter().any(|x| x == w)
+                && !own_lps.iter().any(|x| x == w)
+                && !out.iter().any(|x| x == w)
+            {
+                out.push(String::from(w));
+            }
+        };
+        let mut i = start;
+        while i < end {
+            match &self.toks[i] {
+                Tok::S(Sym::DotLB) => {
+                    let mut d = 1usize;
+                    i += 1;
+                    while i < end && d > 0 {
+                        match &self.toks[i] {
+                            Tok::S(Sym::LB | Sym::DotLB | Sym::AtLB) => d += 1,
+                            Tok::S(Sym::RB) => d -= 1,
+                            Tok::Id(w) => push_lp(w),
+                            _ => {}
+                        }
+                        i += 1;
+                    }
+                }
+                Tok::Id(w) if w == "Type" || w == "Sort" => {
+                    i += 1;
+                    if i >= end {
+                        break;
+                    }
+                    match &self.toks[i] {
+                        Tok::Id(p)
+                            if !matches!(
+                                p.as_str(),
+                                "in" | "则"
+                                    | "而"
+                                    | "不"
+                                    | "with"
+                                    | "与"
+                                    | "where"
+                                    | "曰"
+                                    | "by"
+                                    | "证"
+                                    | "以证"
+                                    | "为"
+                                    | "至"
+                            ) && !self.is_decl_head_ideal(i) =>
+                        {
+                            push_lp(p);
+                            i += 1;
+                        }
+                        Tok::S(Sym::LP) => {
+                            let mut d = 1usize;
+                            i += 1;
+                            while i < end && d > 0 {
+                                match &self.toks[i] {
+                                    Tok::S(Sym::LP) => d += 1,
+                                    Tok::S(Sym::RP) => d -= 1,
+                                    Tok::Id(p) => push_lp(p),
+                                    _ => {}
+                                }
+                                i += 1;
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                _ => i += 1,
+            }
+        }
+        out
     }
 }
 
@@ -960,24 +1196,80 @@ fn match_lvl(pat: &Level, tgt: &Level, slots: &mut [Option<Level>]) {
     }
 }
 
-pub(crate) fn match_pat(
+fn unshift_term(t: &Term, depth: u32, delta: u32) -> Option<Term> {
+    if delta == 0 {
+        return Some(t.clone());
+    }
+    match t {
+        Term::Sort(_) | Term::Const(..) => Some(t.clone()),
+        Term::Var(v) => {
+            if *v < depth {
+                Some(Term::Var(*v))
+            } else if *v >= depth + delta {
+                Some(Term::Var(*v - delta))
+            } else {
+                None
+            }
+        }
+        Term::App(f, a) => Some(Term::App(
+            Box::new(unshift_term(f, depth, delta)?),
+            Box::new(unshift_term(a, depth, delta)?),
+        )),
+        Term::Pi {
+            role,
+            dom_eff,
+            latent_eff,
+            dom,
+            cod,
+        } => Some(Term::Pi {
+            role: *role,
+            dom_eff: dom_eff.clone(),
+            latent_eff: latent_eff.clone(),
+            dom: Box::new(unshift_term(dom, depth, delta)?),
+            cod: Box::new(unshift_term(cod, depth + 1, delta)?),
+        }),
+        Term::Lam {
+            role,
+            dom_eff,
+            capture_eff,
+            dom,
+            body,
+        } => Some(Term::Lam {
+            role: *role,
+            dom_eff: dom_eff.clone(),
+            capture_eff: capture_eff.clone(),
+            dom: Box::new(unshift_term(dom, depth, delta)?),
+            body: Box::new(unshift_term(body, depth + 1, delta)?),
+        }),
+        Term::Let { dom, val, body } => Some(Term::Let {
+            dom: Box::new(unshift_term(dom, depth, delta)?),
+            val: Box::new(unshift_term(val, depth, delta)?),
+            body: Box::new(unshift_term(body, depth + 1, delta)?),
+        }),
+    }
+}
+
+fn match_pat_inner(
     pat: &Term,
     tgt: &Term,
     depth: usize,
+    pi_depth: usize,
     imps: &mut [Option<Term>],
     lvls: &mut [Option<Level>],
 ) {
     match (pat, tgt) {
-        (Term::Var(v), t) if (*v as usize) < depth => {
+        (Term::Var(v), t) if (*v as usize) >= pi_depth && (*v as usize) < depth => {
             let i = depth - 1 - (*v as usize);
             if i < imps.len() && imps[i].is_none() {
-                imps[i] = Some(t.clone());
+                if let Some(clean) = unshift_term(t, 0, pi_depth as u32) {
+                    imps[i] = Some(clean);
+                }
             }
         }
         (Term::Sort(pl), Term::Sort(tl)) => match_lvl(pl, tl, lvls),
         (Term::App(pf, pa), Term::App(tf, ta)) => {
-            match_pat(pf, tf, depth, imps, lvls);
-            match_pat(pa, ta, depth, imps, lvls);
+            match_pat_inner(pf, tf, depth, pi_depth, imps, lvls);
+            match_pat_inner(pa, ta, depth, pi_depth, imps, lvls);
         }
         (Term::Const(_, pls, _), Term::Const(_, tls, _)) => {
             for (a, b) in pls.iter().zip(tls.iter()) {
@@ -985,9 +1277,19 @@ pub(crate) fn match_pat(
             }
         }
         (Term::Pi { dom: pd, cod: pc, .. }, Term::Pi { dom: td, cod: tc, .. }) => {
-            match_pat(pd, td, depth, imps, lvls);
-            match_pat(pc, tc, depth + 1, imps, lvls);
+            match_pat_inner(pd, td, depth, pi_depth, imps, lvls);
+            match_pat_inner(pc, tc, depth + 1, pi_depth + 1, imps, lvls);
         }
         _ => {}
     }
+}
+
+pub(crate) fn match_pat(
+    pat: &Term,
+    tgt: &Term,
+    depth: usize,
+    imps: &mut [Option<Term>],
+    lvls: &mut [Option<Level>],
+) {
+    match_pat_inner(pat, tgt, depth, 0, imps, lvls);
 }

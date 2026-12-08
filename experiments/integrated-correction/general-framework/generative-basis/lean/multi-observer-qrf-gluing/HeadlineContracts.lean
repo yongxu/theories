@@ -7,13 +7,17 @@ open MultiObserverQRFGluing
 open Becoming
 open Becoming.Kernel.Modal
 open Becoming.Kernel.Enriched
+open Becoming.Kernel.DissipativeOpen
 open Becoming.FinitePrefixFirewall
+open Generative
 open OperationalSpace
 open QuantumFrontierFoundations
 open TypeIIIQNEC
 open CFP9AnalyticFrontiers
 open QuantumOperatorLayer
-open scoped Matrix
+open UmegakiDPI
+open Filter
+open scoped Matrix Kronecker BigOperators Topology
 
 /-! MultiObserverQRFGluing.RelationalGluingCore -/
 
@@ -278,6 +282,280 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F) {Eval : Type} (target : Eval → 
       ¬ ∀ cfg e, NonAbelianSU2Law cfg → target e) :=
   @MultiObserverQRFGluing.nonabelian_qrf_evaluative_non_entails
 
+/-! MultiObserverQRFGluing.RelationalBackreactionDynamics -/
+
+example : ∀ (p : SW2FiniteCapacityParams), 0 < p.newtonG :=
+  @MultiObserverQRFGluing.sw2_newtonG_pos
+
+example : ∀ (p : SW2FiniteCapacityParams), 1 / (4 * p.newtonG) = p.hbar * p.eta_S :=
+  @MultiObserverQRFGluing.sw2_holonomy_stiffness_eq_capacity
+
+example : ∀ (p : SW2FiniteCapacityParams) (s : SW2CoupledQRFState), 0 ≤ sw2GenFreeEnergy p s :=
+  @MultiObserverQRFGluing.sw2_genFreeEnergy_nonneg
+
+example : ∀ {Q M : Matrix (Fin 2) (Fin 2) ℂ},
+    IsHermitian Q → Q * Q = 1 → Q.trace = 0 → M * M = 1 → Q * M = -(M * Q) →
+    ∀ {G flux : ℝ}, |G * flux| ≤ Real.pi / 2 →
+    (sw2HolonomyDefect Q G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) ∧
+    (sw2MatterTransportDeflection Q M G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) ∧
+    (sw2HolonomyDefect Q G flux ≠ 0 ↔ sw2MatterTransportDeflection Q M G flux ≠ 0) :=
+  @MultiObserverQRFGluing.sw2_coupled_backreaction_nonzero_iff
+
+example : ∀ {G flux : ℝ}, |G * flux| ≤ Real.pi / 2 →
+    (sw2HolonomyDefect pauliZ G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) ∧
+    (sw2MatterTransportDeflection pauliZ pauliX G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) :=
+  @MultiObserverQRFGluing.sw2_pauli_coupled_backreaction_witness
+
+example : ∀ (p : SW2FiniteCapacityParams) (s : SW2CoupledQRFState)
+    {Q M : Matrix (Fin 2) (Fin 2) ℂ},
+    IsHermitian Q → Q * Q = 1 → Q * M = -(M * Q) → ∀ (cfg : MultiObserverCLPWConfig),
+    cfg.G = 0 ∨ cfg.triangleFlux = 0 → cfg.sAB + cfg.sBC + cfg.sCA = 0 →
+    cfg.loopResidual = 0 → s.D_hol = 0 →
+    sw2HolonomyDefect Q cfg.G cfg.triangleFlux = 0 ∧
+    sw2MatterTransportDeflection Q M cfg.G cfg.triangleFlux = 0 ∧
+    sw2GenFreeEnergy p s = s.S_rel ∧
+    ((‖qrfDressedTriangleLoop cfg.sAB cfg.sBC cfg.sCA cfg.G cfg.aAB cfg.aBC cfg.aCA -
+        (1 : L2Real →L[ℂ] L2Real)‖ = 0 ∧ cfg.gluingDefect = 0) ∧
+      (CrossedProductDynamicsLaw cfg.crossedData cfg.cShift ∧
+        ParamIndep CrossedProductDynamicsLaw) ∧
+      (∀ {Obs : Type}, Obs → ∀ (cover : QRFPatchCover Obs Int intQRFGroup),
+        cover.CycleHolonomyVanishes → cover.GluesToGlobalFrame)) :=
+  @MultiObserverQRFGluing.sw2_decoupled_flat_limit_recovers_clpw
+
+example : ∀ (p : SW2FiniteCapacityParams) {s s' : SW2CoupledQRFState},
+    sw2CoupledStep s () s' → sw2GenFreeEnergy p s' ≤ sw2GenFreeEnergy p s :=
+  @MultiObserverQRFGluing.sw2_coupledStep_free_energy_le
+
+example : ∀ (p : SW2FiniteCapacityParams) (R : ℝ),
+    (∀ s s', sw2CoupledStep s () s' → sw2GenFreeEnergy p s' ≤ sw2GenFreeEnergy p s) ∧
+    Closed ((sw2CoupledFreeEnergyDissipative p).allowedStepRel (fun _ _ => True))
+      ((sw2CoupledFreeEnergyDissipative p).sublevel R) ∧
+    (∀ s₀, sw2GenFreeEnergy p s₀ ≤ R →
+      Gfp (guardBoxOp ((sw2CoupledFreeEnergyDissipative p).allowedStepRel (fun _ _ => True))
+        ((sw2CoupledFreeEnergyDissipative p).sublevel R)) s₀) ∧
+    (∀ s₀ sₙ us,
+      Trace ((sw2CoupledFreeEnergyDissipative p).toProcess (fun _ _ => True)) s₀ us sₙ →
+      sw2GenFreeEnergy p sₙ ≤ sw2GenFreeEnergy p s₀) ∧
+    (∃ s₀ s₁, sw2CoupledStep s₀ () s₁ ∧ sw2GenFreeEnergy p s₁ < sw2GenFreeEnergy p s₀) :=
+  @MultiObserverQRFGluing.sw2_relational_free_energy_monotone
+
+example : ∀ (p : SW2FiniteCapacityParams) (D₀ : ℝ) (hD₀ : 0 ≤ D₀),
+    let Φ := amplitudeDampingHalf
+    let sInit : SW2CoupledQRFState :=
+      { D_hol := D₀
+        hD := hD₀
+        ρ := DensityState.maxMixed (Fin 2)
+        σ := DensityState.maxMixed (Fin 2)
+        supp := supportLe_self _ }
+    let sCov : SW2CoupledQRFState :=
+      { D_hol := D₀
+        hD := hD₀
+        ρ := Φ.applyDensity sInit.ρ
+        σ := Φ.applyDensity sInit.σ
+        supp := supportLe_kraus_apply Φ sInit.ρ.psd sInit.σ.psd sInit.supp }
+    let sFrozen : SW2CoupledQRFState :=
+      { D_hol := D₀
+        hD := hD₀
+        ρ := Φ.applyDensity sInit.ρ
+        σ := sInit.σ
+        supp := supportLe_of_posDef _ sw2_maxMixed_fin2_isPosDef }
+    sw2GenFreeEnergy p sCov ≤ sw2GenFreeEnergy p sInit ∧
+    sw2GenFreeEnergy p sInit < sw2GenFreeEnergy p sFrozen :=
+  @MultiObserverQRFGluing.sw2_frozen_cut_breaks_backreaction_balance
+
+/-! MultiObserverQRFGluing.SingularityUVPhaseTransition -/
+
+example : ∀ (p : SW2FiniteCapacityParams), 0 < sw2AreaFloor p :=
+  @MultiObserverQRFGluing.sw2_areaFloor_pos
+
+example : ∀ (p : SW2FiniteCapacityParams), sw2AreaFloor p = 4 * p.hbar * p.newtonG :=
+  @MultiObserverQRFGluing.sw2_areaFloor_eq_four_hbar_G
+
+example : ∀ (p : SW2FiniteCapacityParams), 0 < sw2PlanckLength p :=
+  @MultiObserverQRFGluing.sw2_planckLength_pos
+
+example : ∀ (p : SW2FiniteCapacityParams),
+    ∃ dx L_curv : ℝ, SW2MesoscopicWindow p dx L_curv ∧ sw2AreaFloor p < dx ^ 2 :=
+  @MultiObserverQRFGluing.sw2_mesoscopicWindow_inhabited
+
+example : ∀ (p : SW2FiniteCapacityParams) (s : SW2ConjugateAreaState p),
+    (0 < sw2AreaFloor p ∧ sw2AreaFloor p = 4 * p.hbar * p.newtonG) ∧
+    (0 < s.dA ∧ 0 < s.dtheta) ∧
+    (s.dA ≤ s.A_mean → s.dtheta ≤ (1 / 4 : ℝ) →
+      sw2AreaFloor p ≤ s.dA ∧ sw2AreaFloor p ≤ s.A_mean ∧ s.A_mean ≠ 0) ∧
+    (s.dA ≤ s.A_mean → s.dtheta ≤ (1 / 4 : ℝ) → s.A_mean = sw2AreaFloor p →
+      1 ≤ s.dA / s.A_mean) :=
+  @MultiObserverQRFGluing.sw2_uv_capacity_floor_forbids_sharp_caustic
+
+example : ∀ (p : SW2FiniteCapacityParams) (ρ : DensityState (Fin 2)),
+    sw2AreaFloor p ≤ (sw2AreaOp p * ρ.mat).trace.re :=
+  @MultiObserverQRFGluing.sw2_areaOp_expectation_ge_floor
+
+example : ∀ (p : SW2FiniteCapacityParams),
+    (∀ s, ∃ s', sw2MicroCPTPStep s s') ∧
+    Closed sw2MicroCPTPStep (sw2MicroUVFloorLive p) ∧
+    (∀ s, sw2MicroUVFloorLive p s →
+      Gfp (guardBoxOp sw2MicroCPTPStep (sw2MicroUVFloorLive p)) s) ∧
+    (∃ sBounce sNext,
+      ¬ sw2SmoothQuotientValid p sBounce ∧
+      sw2MicroUVFloorLive p sBounce ∧
+      Gfp (guardBoxOp sw2MicroCPTPStep (sw2MicroUVFloorLive p)) sBounce ∧
+      sw2MicroCPTPStep sBounce sNext ∧
+      sw2MicroUVFloorLive p sNext) :=
+  @MultiObserverQRFGluing.sw2_micro_relational_continuation_beyond_quotient_breakdown
+
+example : ∀ (G : ℝ),
+    Tendsto (fun eta : ℝ => 1 / eta) atTop (nhds 0) ∧
+    Tendsto (fun eta : ℝ => Real.sqrt (1 / eta)) atTop (nhds 0) ∧
+    Tendsto (fun h : ℝ => 4 * h * G) (nhds 0) (nhds 0) ∧
+    Tendsto (fun h : ℝ => h * G) (nhds 0) (nhds 0) ∧
+    ((4 * (0 : ℝ) * G = 0) ∧ ((0 : ℝ) * G ≤ (0 : ℝ) * (0 : ℝ))) :=
+  @MultiObserverQRFGluing.sw2_classical_limit_recovers_caustic_floor_zero
+
+example : ∀ (cfg : SW2UVPhaseTransitionConfig), SW2UVPhaseTransitionLaw cfg :=
+  @MultiObserverQRFGluing.sw2_uvPhaseTransitionLaw_holds
+
+example : SW2UVPhaseTransitionLaw sw2CanonicalUVConfig :=
+  @MultiObserverQRFGluing.sw2_uvPhaseTransitionLaw_inhabited
+
+example : SW2FourDBHEvapSpec →
+    ParamIndep SW2UVLawWith4DBHEvap ∧
+    ¬ ∀ cfg s, SW2UVLawWith4DBHEvap cfg s → SW2FourDBHEvapCertified s :=
+  @MultiObserverQRFGluing.sw2_uv_phase_transition_cannot_entail_4d_bh_evaporation
+
+/-! MultiObserverQRFGluing.CausalSuperpositionDynamics -/
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ},
+    IsUnitary U_A → IsUnitary U_B → IsUnitary (sw2QuantumSwitch U_A U_B) :=
+  @MultiObserverQRFGluing.sw2_quantumSwitch_isUnitary
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ},
+    IsUnitary U_A → IsUnitary U_B → ∀ (ψ : Fin 2 × H → ℂ),
+    star (sw2QuantumSwitch U_A U_B *ᵥ ψ) ⬝ᵥ (sw2QuantumSwitch U_A U_B *ᵥ ψ) = star ψ ⬝ᵥ ψ :=
+  @MultiObserverQRFGluing.sw2_quantumSwitch_norm_preserved
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ}
+    (hA : IsUnitary U_A) (hB : IsUnitary U_B),
+    IsUnitary (sw2QuantumSwitch U_A U_B) ∧
+    (∀ ψ : Fin 2 × H → ℂ,
+      star (sw2QuantumSwitch U_A U_B *ᵥ ψ) ⬝ᵥ (sw2QuantumSwitch U_A U_B *ᵥ ψ) = star ψ ⬝ᵥ ψ) ∧
+    (∀ ρ : DensityState (Fin 2 × H),
+      ((sw2SwitchChannel hA hB).applyDensity ρ).mat.trace = 1) ∧
+    ((∀ (P : TotalPreorder CausalOrderBranch), ¬ SafeOrder sw2CausalOrderLive P.le) ∧
+      ¬ NestedProfiles sw2CausalOrderLive) :=
+  @MultiObserverQRFGluing.sw2_quantum_switch_unitary_without_scalar_order
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] (U_A U_B : Matrix H H ℂ) (v : H → ℂ),
+    sw2MinusPostselect (sw2QuantumSwitch U_A U_B *ᵥ sw2PlusPrep v) =
+      ((1 / 2 : ℂ) • sw2OrderSwapCommutator U_A U_B) *ᵥ v :=
+  @MultiObserverQRFGluing.sw2_minus_postselect_eq_half_commutator
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] (U_A U_B : Matrix H H ℂ),
+    ((sw2OrderSwapCommutator U_A U_B ≠ 0 ↔ U_A * U_B ≠ U_B * U_A) ∧
+     (U_A * U_B ≠ U_B * U_A ↔
+       sw2QuantumSwitch U_A U_B ≠ (1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ (U_B * U_A)) ∧
+     (U_A * U_B ≠ U_B * U_A ↔
+       ∃ v : H → ℂ, sw2MinusPostselect (sw2QuantumSwitch U_A U_B *ᵥ sw2PlusPrep v) ≠ 0)) ∧
+    (IsUnitary pauliX ∧ IsUnitary pauliY ∧
+     sw2OrderSwapCommutator pauliX pauliY ≠ 0 ∧
+     pauliX * pauliY ≠ pauliY * pauliX ∧
+     sw2MinusPostselect (sw2QuantumSwitch pauliX pauliY *ᵥ sw2PlusPrep ket0) ≠ 0) :=
+  @MultiObserverQRFGluing.sw2_indefinite_order_distinguishable_iff_noncommuting
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ}
+    (hA : IsUnitary U_A) (hB : IsUnitary U_B)
+    (ρ_ctrl : DensityState (Fin 2)) (ρ_sys : DensityState H),
+    let swOut := (sw2SwitchChannel hA hB).applyDensity (ρ_ctrl.kronecker ρ_sys)
+    let dephOut := (sw2ControlDephaseChannel H).applyDensity swOut
+    let branchAB : DensityState H :=
+      ⟨(U_B * U_A) * ρ_sys.mat * (U_B * U_A)ᴴ,
+       ρ_sys.psd.conj_right (U_B * U_A),
+       by
+         calc ((U_B * U_A) * ρ_sys.mat * (U_B * U_A)ᴴ).trace
+             = ((U_B * U_A) * (ρ_sys.mat * (U_B * U_A)ᴴ)).trace := by rw [Matrix.mul_assoc]
+           _ = ((ρ_sys.mat * (U_B * U_A)ᴴ) * (U_B * U_A)).trace := Matrix.trace_mul_comm _ _
+           _ = (ρ_sys.mat * ((U_B * U_A)ᴴ * (U_B * U_A))).trace := by rw [Matrix.mul_assoc]
+           _ = ρ_sys.mat.trace := by rw [(sw2_isUnitary_mul hB hA).1, Matrix.mul_one]
+           _ = 1 := ρ_sys.trace_one⟩
+    let branchBA : DensityState H :=
+      ⟨(U_A * U_B) * ρ_sys.mat * (U_A * U_B)ᴴ,
+       ρ_sys.psd.conj_right (U_A * U_B),
+       by
+         calc ((U_A * U_B) * ρ_sys.mat * (U_A * U_B)ᴴ).trace
+             = ((U_A * U_B) * (ρ_sys.mat * (U_A * U_B)ᴴ)).trace := by rw [Matrix.mul_assoc]
+           _ = ((ρ_sys.mat * (U_A * U_B)ᴴ) * (U_A * U_B)).trace := Matrix.trace_mul_comm _ _
+           _ = (ρ_sys.mat * ((U_A * U_B)ᴴ * (U_A * U_B))).trace := by rw [Matrix.mul_assoc]
+           _ = ρ_sys.mat.trace := by rw [(sw2_isUnitary_mul hA hB).1, Matrix.mul_one]
+           _ = 1 := ρ_sys.trace_one⟩
+    let w : Fin 2 → ℝ := fun i => if i = 0 then (ρ_ctrl.mat 0 0).re else (ρ_ctrl.mat 1 1).re
+    (∃ hwNonneg : ∀ i, 0 ≤ w i, ∃ hwSum : ∑ i, w i = 1,
+      dephOut = DensityState.mix w hwNonneg hwSum
+        (fun i => if i = 0 then ket0State.kronecker branchAB else ket1State.kronecker branchBA)) ∧
+    sw2PartialControlDephase 1 swOut.mat = dephOut.mat ∧
+    ((pauliX ⊗ₖ (1 : Matrix H H ℂ)) * dephOut.mat).trace = 0 :=
+  @MultiObserverQRFGluing.sw2_corridor_decoherence_recovers_definite_order
+
+/-! MultiObserverQRFGluing.LowDimNonPerturbativeCalibration -/
+
+example : ∀ {Q : Matrix (Fin 2) (Fin 2) ℂ}, Q * Q = 1 → Q.trace = 0 → ∀ (G M : ℝ),
+    (sw2ConicalHolonomy Q G M).trace = (2 * Real.cos (Real.pi * (1 - 4 * G * M)) : ℂ) ∧
+    (sw2ConicalDeficitHolonomy Q G M).trace = (2 * Real.cos (4 * Real.pi * G * M) : ℂ) ∧
+    sw2ConicalDeficitHolonomy Q G M = -sw2ConicalHolonomy Q G M :=
+  @MultiObserverQRFGluing.sw2_conical_holonomy_trace
+
+example : ∀ {Q : Matrix (Fin 2) (Fin 2) ℂ}, Q * Q = 1 → Q.trace = 0 → ∀ {G M : ℝ},
+    0 < G → 0 ≤ M → 4 * G * M < 1 →
+    (M = 0 ↔ (sw2ConicalDeficitHolonomy Q G M).trace = (2 : ℂ)) ∧
+    (M = 0 ↔ (sw2ConicalHolonomy Q G M).trace = (-2 : ℂ)) :=
+  @MultiObserverQRFGluing.sw2_conical_flat_limit_iff
+
+example : ∀ {H_gen : Matrix (Fin 2) (Fin 2) ℂ}, H_gen * H_gen = 1 → ∀ (t : ℝ),
+    sw2SL2HypExp H_gen t =
+      (Real.cosh t : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + (Real.sinh t : ℂ) • H_gen :=
+  @MultiObserverQRFGluing.sw2_sl2_hyp_exp_formula
+
+example : ∀ {r_plus l : ℝ}, 0 < l →
+    (sw2BTZLoopHolonomy r_plus l).trace = (2 * Real.cosh (2 * Real.pi * r_plus / l) : ℂ) ∧
+    (sw2BTZLoopHolonomy r_plus l).det = 1 ∧
+    2 ≤ 2 * Real.cosh (2 * Real.pi * r_plus / l) ∧
+    (r_plus = 0 ↔ 2 * Real.cosh (2 * Real.pi * r_plus / l) = 2) :=
+  @MultiObserverQRFGluing.sw2_btz_holonomy_trace_and_det
+
+example : ∀ {G : ℝ}, 0 < G →
+    (∀ r_plus : ℝ,
+      sw2BTZEntropy G r_plus = sw2AreaEntropyLaw G (sw2BTZHorizonLength r_plus) ∧
+      sw2BTZEntropy G r_plus = sw2CapacityDensity G * sw2BTZHorizonLength r_plus) ∧
+    (∀ r₁ r₂ : ℝ, r₁ < r₂ → sw2BTZEntropy G r₁ < sw2BTZEntropy G r₂) ∧
+    (∀ r_plus : ℝ, 0 < r_plus → 0 < sw2BTZEntropy G r_plus) ∧
+    (∀ G₂ r_plus : ℝ, G < G₂ → 0 < r_plus → sw2BTZEntropy G₂ r_plus < sw2BTZEntropy G r_plus) :=
+  @MultiObserverQRFGluing.sw2_btz_entropy_calibration
+
+example :
+    (∀ S₀ : ℝ, 0 < sw2JTHilbertDim S₀ ∧ (0 ≤ S₀ → 1 ≤ sw2JTHilbertDim S₀)) ∧
+    (∀ D t : ℝ, 0 < D → t ≤ 2 * Real.pi * D → sw2JTSFF D t = t / (2 * Real.pi * D)) ∧
+    (∀ D t₁ t₂ : ℝ, 0 < D → t₁ < t₂ → t₂ ≤ 2 * Real.pi * D →
+      sw2JTSFF D t₁ < sw2JTSFF D t₂) ∧
+    (∀ D t : ℝ, 0 < D → 2 * Real.pi * D ≤ t →
+      sw2JTSFF D t = 1 ∧ sw2JTSFFUnnormalized D t = 1 / D ∧ 0 < 1 / D) ∧
+    (∀ S₀ t : ℝ, 0 ≤ S₀ → 2 * Real.pi ≤ t →
+      0 < 1 / sw2JTHilbertDim S₀ ∧ 1 / sw2JTHilbertDim S₀ ≤ sw2JTSFF (sw2JTHilbertDim S₀) t) ∧
+    (∀ t : ℝ, 0 ≤ t →
+      Filter.Tendsto (fun D : ℝ => sw2JTSFF D t) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun D : ℝ => sw2JTSFFUnnormalized D t) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun S₀ : ℝ => sw2JTSFF (sw2JTHilbertDim S₀) t) Filter.atTop (nhds 0)) :=
+  @MultiObserverQRFGluing.sw2_jt_sff_ramp_plateau_floor_and_semiclassical_decay
+
+example : ∀ (cfg : Sw2LowDimCalibrationConfig), Sw2LowDimCalibrationLaw cfg :=
+  @MultiObserverQRFGluing.sw2_lowDimCalibrationLaw_holds
+
+example : Sw2LowDimCalibrationLaw sw2CanonicalLowDimConfig :=
+  @MultiObserverQRFGluing.sw2_lowDimCalibrationLaw_inhabited
+
+example : Sw2FourDGravitonSpec →
+    ParamIndep Sw2LowDimLawWith4DGraviton ∧
+    ¬ ∀ cfg s, Sw2LowDimLawWith4DGraviton cfg s → Sw2FourDGravitonCertified s :=
+  @MultiObserverQRFGluing.sw2_lowdim_calibration_cannot_entail_4d_graviton_dynamics
+
 /-! MultiObserverQRFGluing -/
 
 example : ∀ (cfg : MultiObserverQRFGluingConfig), MultiObserverQRFGluingLaw cfg :=
@@ -313,3 +591,38 @@ example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval)
       MultiObserverQRFGluingLaw cfg) ∧
     ¬ ∀ cfg e, MultiObserverQRFGluingLaw cfg → target e :=
   @MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_target
+
+example : ∀ (cfg : StrongWall2RelationalDynamicsConfig),
+    StrongWall2RelationalDynamicsLaw cfg :=
+  @MultiObserverQRFGluing.strongWall2RelationalDynamicsLaw_holds
+
+example : StrongWall2RelationalDynamicsLaw strongWall2RelationalDynamicsConfigWitness :=
+  @MultiObserverQRFGluing.strongWall2RelationalDynamicsLaw_inhabited
+
+example : MultiObserverQRFContinuumSpec →
+    ParamIndep StrongWall2LawWith4DContinuum ∧
+    ¬ ∀ cfg s, StrongWall2LawWith4DContinuum cfg s → QRFContinuumCertified s :=
+  @MultiObserverQRFGluing.sw2_cannot_entail_4d_continuum_qft
+
+example : MultiObserverStrongQGSpec →
+    ParamIndep StrongWall2LawWithStrongQG ∧
+    ¬ ∀ cfg s, StrongWall2LawWithStrongQG cfg s → QRFStrongQGCertified s :=
+  @MultiObserverQRFGluing.sw2_cannot_entail_nonperturbative_strong_qg
+
+example : ∀ (N : ℕ) (tol : ℝ) (cert : (ℕ → ℝ) → Prop),
+    Closed (qrfDefectPrefixAgree N) cert →
+    ¬ ((∀ s, boundedQRFDefectForever s tol → cert s) ∧
+       (∀ s, cert s → boundedQRFDefectForever s tol)) :=
+  @MultiObserverQRFGluing.sw2_finite_window_cannot_certify_global_dynamics
+
+example : ∀ {Pos F : Type} (p : Pos) (f : F),
+    let w := sw2BoundaryWitness p f
+    ¬ (∀ cfg' (sig : Pos → Nat → F → Prop), w.Law cfg' → Becoming.Unrestricted sig) ∧
+    ¬ Becoming.Unrestricted w.adverseEval :=
+  @MultiObserverQRFGluing.sw2_evaluative_non_entails
+
+example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval), ¬ target v₀ →
+    ParamIndep (fun (cfg : StrongWall2RelationalDynamicsConfig) (_ : Eval) =>
+      StrongWall2RelationalDynamicsLaw cfg) ∧
+    ¬ ∀ cfg e, StrongWall2RelationalDynamicsLaw cfg → target e :=
+  @MultiObserverQRFGluing.sw2_cannot_entail_target

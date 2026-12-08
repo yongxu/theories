@@ -277,6 +277,11 @@ function computePlan(opts) {
           ["14", "15", "21", "21b", "22"],
         );
       } else if (
+        f === "daoli/semantic_compiler/ideal_wen_bridge.py" ||
+        f === "daoli/semantic_compiler/tests/test_ideal_wen_bridge.py"
+      ) {
+        selectedStages.add("24");
+      } else if (
         f.startsWith("daoli-wasm/cgg/") ||
         f === "experiments/guarded-alignment-runtime/tests/test_cgg.py" ||
         f.startsWith("experiments/guarded-alignment-runtime/guarded_alignment/cgg") ||
@@ -337,8 +342,13 @@ function computePlan(opts) {
         f.startsWith("daoli-wasm/wen-kernel/") ||
         f.startsWith("daoli-wasm/wen-becoming/") ||
         f.startsWith("daoli-wasm/wen-meta/") ||
+        f.startsWith("daoli-wasm/wen-core/") ||
+        f.startsWith("daoli-wasm/wen-ideal/") ||
         f.startsWith("daoli-wasm/wen-equivalence/") ||
-        (f.startsWith("daoli-wasm/tests/test_wen6_") && f.endsWith(".mjs"))
+        ((f.startsWith("daoli-wasm/tests/test_wen6_") ||
+          f.startsWith("daoli-wasm/tests/test_wen7_") ||
+          f.startsWith("daoli-wasm/tests/test_wen8_")) &&
+          f.endsWith(".mjs"))
       ) {
         selectedStages.add("24");
         selectedStages.add("25");
@@ -929,6 +939,55 @@ if (activeStages.has("24")) {
     repoRoot,
     wen6InnerEnv,
   );
+  run(
+    "24l. WEN7 Multi-module daoli-goal & cone pruning gate (test_wen7_module_graph_goal.mjs)",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen7_module_graph_goal.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24m. WEN7 Four-Pillar Generative Core & 220-bridge static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-core/verify_wen_core.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24n. WEN8 Ideal Wen omission, B0 automation, E-OPEN-LOCUS & dual-kernel essays (test_wen8_ideal_omission.mjs)",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen8_ideal_omission.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24o. WEN8 Structural AST/DAG MDL compressor & verified online learner (test_mdl_compressor.py)",
+    "python3",
+    ["-B", "-O", "-W", "error", "-m", "unittest", "discover", "-s", "daoli-wasm/wen-ideal", "-p", "test_*.py", "-v"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24p. WEN8 Natural-to-Strict Ideal Wen bridge & 4 safety gates (test_ideal_wen_bridge.py)",
+    "python3",
+    ["-B", "-O", "-W", "error", "-m", "unittest", "daoli.semantic_compiler.tests.test_ideal_wen_bridge", "-v"],
+    repoRoot,
+    { ...wen6InnerEnv, PYTHONPATH: repoRoot },
+  );
+  run(
+    "24q. WEN8 P4 SeamLoop open-growth & B0 surface mapping static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-ideal/verify_open_growth.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24r. WEN8 Five zero-noise showcase essays static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-ideal/verify_ideal_essays.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
 }
 
 if (activeStages.has("25")) {
@@ -965,6 +1024,27 @@ if (activeStages.has("25")) {
     "25e. WEN6 WenEquivalence standalone live Lean 4.30 gate",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-equivalence/check_wen_equivalence.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25f. WEN7 Four-Pillar Generative Core + 13 WenCoreEquiv live Lean 4.30 gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-core/verify_wen_core.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25g. WEN8 P4 SeamLoop OpenGrowthSeamLoopEquiv live Lean 4.30 gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-ideal/verify_open_growth.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25h. WEN8 Five *IdealEquiv showcase essays live Lean 4.30 gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-ideal/verify_ideal_essays.py"],
     repoRoot,
     wen6LeanEnv,
   );

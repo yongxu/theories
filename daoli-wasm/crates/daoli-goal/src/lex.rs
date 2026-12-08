@@ -284,7 +284,10 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
                 while i < src.len() {
                     let c = src[i..].chars().next().unwrap();
                     if is_han(c) {
-                        if i > s && matches!(c, '即' | '且' | '或' | '非' | '则') {
+                        if i > s
+                            && matches!(c, '即' | '且' | '或' | '非' | '则')
+                            && !(c == '且' && &src[s..i] == "而")
+                        {
                             break;
                         }
                         i += c.len_utf8();

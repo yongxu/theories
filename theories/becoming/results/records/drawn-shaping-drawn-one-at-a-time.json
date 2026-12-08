@@ -272,12 +272,12 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "39f6f0a1e0d4b063dd6debe4f3a0ff3b0b161dd7b98f14d66e29f1c06a4b2a66"
+      "sha256": "b8fe9a7ab9eb9e4b8fc20775589a23355ac8a0050899370243eddd3b6edd023f"
     },
     {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
-      "sha256": "001cfea754ab8500325d69b152e14e08ab366c54d535b315073909df9ed5a787"
+      "sha256": "be553be25f0923f3b30fa84bce23efcb59c4c0533a12e5d8abc75edd34ab72fb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

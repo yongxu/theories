@@ -34,7 +34,7 @@
     },
     "cognitive_grammar_alignment": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "sha256": "980778aa4271cbc52e6227ff4358de026daf9a0ff72ac6f11c3bc5d5722db081"
+      "sha256": "21f0a6ddf0fda72d74081a9b3ba50cd14e78acd44e296bede03c9347e9515b57"
     }
   },
   "empirical_receipts": {

@@ -14,10 +14,12 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_core::json::{self, Value as V};
+use daoli_elab::bundle::compile_and_verify_detailed;
+use daoli_elab::elab::OmissionReport;
+use daoli_elab::module_graph::compile_module_graph_detailed;
 use daoli_elab::{
-    compile_and_verify, compile_module_graph, elaborate_cgg_hook, run_cgg_hooks_suite,
-    run_wall_suite, CacheEntry, CggHookOutcome, CompiledProof, ElabError, GraphProof,
-    CGG_OP8_HOOK_IDS,
+    elaborate_cgg_hook, run_cgg_hooks_suite, run_wall_suite, CacheEntry, CggHookOutcome,
+    CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
 };
 use daoli_kernel::Stratum;
 
@@ -27,7 +29,7 @@ mod wasm_alloc {
     use core::cell::UnsafeCell;
     use core::ptr::null_mut;
 
-    const MAX_HEAP_BYTES: usize = 128 * 1024 * 1024;
+    const MAX_HEAP_BYTES: usize = 256 * 1024 * 1024;
     const PAGE_SIZE: usize = 65_536;
     const CLASSES: usize = MAX_HEAP_BYTES.trailing_zeros() as usize;
 
@@ -181,6 +183,51 @@ fn elab_err_json(e: &ElabError) -> Vec<u8> {
     json::stringify(&err_json_value(e.verdict(), e.code(), &e.detail())).into_bytes()
 }
 
+fn omission_report_json(rep: &OmissionReport) -> V {
+    let ng: Vec<V> = rep
+        .needs_guidance
+        .iter()
+        .map(|g| {
+            V::object(&[
+                ("tag", V::from(g.tag)),
+                ("code", V::from(g.code)),
+                ("locus", V::String(g.locus.clone())),
+                ("expected_type", V::String(g.expected_type.clone())),
+                ("probe_hint", V::String(g.probe_hint.clone())),
+            ])
+        })
+        .collect();
+    V::object(&[
+        ("preserved_count", V::number(rep.preserved_count)),
+        ("safely_omitted_count", V::number(rep.safely_omitted_count)),
+        (
+            "omitted_universe_params",
+            V::number(rep.omitted_universe_params),
+        ),
+        (
+            "omitted_implicit_binders",
+            V::number(rep.omitted_implicit_binders),
+        ),
+        ("scope_binders", V::number(rep.scope_binders)),
+        ("needs_guidance", V::Array(ng)),
+    ])
+}
+
+fn elab_detailed_err_json(e: &ElabError, rep_opt: Option<&OmissionReport>) -> Vec<u8> {
+    let is_open_locus_err = matches!(e, ElabError::UnsolvedMeta(_) | ElabError::UnsolvedGoals(_))
+        || matches!(e, ElabError::TacticFailed(msg) if msg.contains("E-OPEN-LOCUS"));
+    if is_open_locus_err {
+        if let Some(rep) = rep_opt {
+            if !rep.needs_guidance.is_empty() {
+                let mut obj = err_json_value("NEEDS_GUIDANCE", "E-OPEN-LOCUS", &e.detail());
+                obj.insert("omission_report", omission_report_json(rep));
+                return json::stringify(&obj).into_bytes();
+            }
+        }
+    }
+    elab_err_json(e)
+}
+
 fn proof_to_json(p: &CompiledProof) -> V {
     let eff_val = V::object(&[
         ("stratum", V::from(stratum_str(p.root_eff.stratum))),
@@ -216,6 +263,7 @@ fn proof_to_json(p: &CompiledProof) -> V {
         ("sha256", V::String(hex_str(&p.verified.sha256))),
         ("steps", V::number(p.verified.steps_used as usize)),
         ("goal_origin", V::from(p.goal_origin)),
+        ("omission_report", omission_report_json(&p.omission_report)),
     ]);
     if let Some(ref lean) = p.lean4 {
         obj.insert("lean4", V::String(lean.clone()));
@@ -240,6 +288,8 @@ fn graph_to_json(g: &GraphProof) -> V {
         "order",
         V::Array(g.order.iter().map(|n| V::String(n.clone())).collect()),
     );
+    obj.insert("total_decls", V::number(g.total_decls));
+    obj.insert("cone_pruned_decls", V::number(g.cone_pruned_decls));
     let mods: Vec<V> = g
         .modules
         .iter()
@@ -369,10 +419,16 @@ fn invoke_graph(v: &V, raw_dcert: bool) -> Vec<u8> {
         }
     };
     let export_lean = !raw_dcert && v.flag("export_lean4");
-    match compile_module_graph(&req.entry, &req.modules, &req.cache, &req.guitu, export_lean) {
+    match compile_module_graph_detailed(
+        &req.entry,
+        &req.modules,
+        &req.cache,
+        &req.guitu,
+        export_lean,
+    ) {
         Ok(g) if raw_dcert => g.proof.dcert_bytes,
         Ok(g) => json::stringify(&graph_to_json(&g)).into_bytes(),
-        Err(e) => elab_err_json(&e),
+        Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
     }
 }
 
@@ -469,9 +525,9 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 (String::from(text), None, true)
             };
 
-            match compile_and_verify(&source, goal_bytes.as_deref(), export_lean) {
+            match compile_and_verify_detailed(&source, goal_bytes.as_deref(), export_lean) {
                 Ok(proof) => json::stringify(&proof_to_json(&proof)).into_bytes(),
-                Err(e) => elab_err_json(&e),
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
             }
         }
         2 => {
@@ -523,9 +579,9 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
             } else {
                 (String::from(text), None)
             };
-            match compile_and_verify(&source, goal_bytes.as_deref(), false) {
+            match compile_and_verify_detailed(&source, goal_bytes.as_deref(), false) {
                 Ok(proof) => proof.dcert_bytes,
-                Err(e) => elab_err_json(&e),
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
             }
         }
         3 => {
@@ -602,9 +658,9 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 ))
                 .into_bytes();
             };
-            match compile_and_verify(src, Some(goal_bytes), true) {
+            match compile_and_verify_detailed(src, Some(goal_bytes), true) {
                 Ok(proof) => json::stringify(&proof_to_json(&proof)).into_bytes(),
-                Err(e) => elab_err_json(&e),
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
             }
         }
         6 => {
@@ -844,7 +900,9 @@ mod tests {
         let res = run_json(1, &req);
         assert_eq!(res.get("ok"), Some(&V::Bool(true)), "{:?}", res);
         assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"));
-        assert_eq!(res.str("goal_origin"), Some("elaborated-statement"));
+        assert_eq!(res.str("goal_origin"), Some("daoli-goal"));
+        assert!(res.get("total_decls").is_some());
+        assert!(res.get("cone_pruned_decls").is_some());
         assert!(res.str("lean4").unwrap().contains("#print axioms "));
 
         // op 2 returns raw DCERT bytes for the same envelope.

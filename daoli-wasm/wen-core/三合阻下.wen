@@ -1,0 +1,311 @@
+// 《三合阻下》—— Pillar 3 不可约母柱（下：互素相位命中与余数 CRT，母律 7；复用 素序 与 三合阻）
+引 素序;
+引 三合阻;
+
+// 5.2 带余与互素相位命中（母律 7）
+定 dmStep (m:数) (qr:Prod.{0,0} 数 数):Prod.{0,0} 数 数 曰
+  p3_condA.{0} (p3_natEq (继 (@Prod.snd.{0,0} 数 数 qr)) m)
+    (@Prod.mk.{0,0} 数 数 (继 (@Prod.fst.{0,0} 数 数 qr)) 零)
+    (@Prod.mk.{0,0} 数 数 (@Prod.fst.{0,0} 数 数 qr) (继 (@Prod.snd.{0,0} 数 数 qr)))。
+定 ddivMod (a m:数):Prod.{0,0} 数 数 曰
+  数之归 (函 (_:数)=>Prod.{0,0} 数 数) (@Prod.mk.{0,0} 数 数 零 零) (函 (_:数) (ih:Prod.{0,0} 数 数)=>dmStep m ih) a。
+定 ddiv (a m:数):数 曰 @Prod.fst.{0,0} 数 数 (ddivMod a m)。
+定 dmod (a m:数):数 曰 @Prod.snd.{0,0} 数 数 (ddivMod a m)。
+定 crtPhase (p r1 q k:数):数 曰 dmod (加 (p3_mul k p) r1) q。
+
+律 dvd_bezout_cancel (a b k q':数) (hEq:加 (p3_mul a (继 q')) k = p3_mul b (继 q')):
+    @Exists.{1} 数 (函 (c:数)=>k = p3_mul c (继 q')) 证
+  确 (令 hLe := @DOr.rec (p3_Lt b a) (Le a b) (函 _=>Le a b)
+      (函 hlt=>exfalso_thm (lt_irrefl _ (le_trans (mul_lt_mul_of_pos_right hlt (zero_lt_succ q')) (@eq_subst.{0} 数 (函 z=>Le (p3_mul a (继 q')) z) (加 (p3_mul a (继 q')) k) (p3_mul b (继 q')) hEq (p3_le_add_right _ k)))))
+      (函 hge=>hge) (p3_lt_or_ge b a);
+    ⟨p3_sub b a,add_left_cancel (@eq_trans.{0} 数 (加 (p3_mul a (继 q')) k) (p3_mul b (继 q')) (加 (p3_mul a (继 q')) (p3_mul (p3_sub b a) (继 q'))) hEq
+      (@eq_trans.{0} 数 (p3_mul b (继 q')) (p3_mul (加 a (p3_sub b a)) (继 q')) (加 (p3_mul a (继 q')) (p3_mul (p3_sub b a) (继 q')))
+        (@eq_congr.{0,0} 数 数 (函 z=>p3_mul z (继 q')) b (加 a (p3_sub b a)) (@eq_symm.{0} 数 (加 a (p3_sub b a)) b (p3_add_sub_of_le hLe)))
+        (add_mul_split a (p3_sub b a) (继 q'))))⟩)。
+
+律 dvd_of_bezout_eq (A B k q:数) (hEq:加 (p3_mul A q) k = p3_mul B q):@Exists.{1} 数 (函 (c:数)=>k = p3_mul c q) 证
+  确 (数之归 (函 z=>(加 (p3_mul A z) k = p3_mul B z)→@Exists.{1} 数 (函 (c:数)=>k = p3_mul c z))
+    (函 hz=>⟨零,@eq_trans.{0} 数 k (加 (p3_mul A 零) k) 零 (@eq_congr.{0,0} 数 数 (函 w=>加 w k) 零 (p3_mul A 零) (@eq_symm.{0} 数 (p3_mul A 零) 零 (mul_zero A))) (@eq_trans.{0} 数 (加 (p3_mul A 零) k) (p3_mul B 零) 零 hz (mul_zero B))⟩)
+    (函 q' _ hz=>dvd_bezout_cancel A B k q' hz) q hEq)。
+
+律 dvd_of_bezoutCoprime_mul_l {p q k m x y:数} (hm:p3_mul k p = p3_mul m q) (hBez:p3_mul x p = 加 (p3_mul y q) (继 零)):
+    @Exists.{1} 数 (函 (c:数)=>k = p3_mul c q) 证
+  确 (dvd_of_bezout_eq (p3_mul k y) (p3_mul x m) k q
+    (@eq_trans.{0} 数 (加 (p3_mul (p3_mul k y) q) k) (加 (p3_mul k (p3_mul y q)) (p3_mul k (继 零))) (p3_mul (p3_mul x m) q)
+      (@eq_trans.{0} 数 (加 (p3_mul (p3_mul k y) q) k) (加 (p3_mul k (p3_mul y q)) k) (加 (p3_mul k (p3_mul y q)) (p3_mul k (继 零)))
+        (@eq_congr.{0,0} 数 数 (函 z=>加 z k) (p3_mul (p3_mul k y) q) (p3_mul k (p3_mul y q)) (mul_assoc k y q))
+        (@eq_congr.{0,0} 数 数 (加 (p3_mul k (p3_mul y q))) k (p3_mul k (继 零)) (@eq_symm.{0} 数 (p3_mul k (继 零)) k (mul_one k))))
+      (@eq_trans.{0} 数 (加 (p3_mul k (p3_mul y q)) (p3_mul k (继 零))) (p3_mul k (p3_mul x p)) (p3_mul (p3_mul x m) q)
+        (@eq_trans.{0} 数 (加 (p3_mul k (p3_mul y q)) (p3_mul k (继 零))) (p3_mul k (加 (p3_mul y q) (继 零))) (p3_mul k (p3_mul x p))
+          (@eq_symm.{0} 数 (p3_mul k (加 (p3_mul y q) (继 零))) (加 (p3_mul k (p3_mul y q)) (p3_mul k (继 零))) (mul_add k (p3_mul y q) (继 零)))
+          (@eq_congr.{0,0} 数 数 (p3_mul k) (加 (p3_mul y q) (继 零)) (p3_mul x p) (@eq_symm.{0} 数 (p3_mul x p) (加 (p3_mul y q) (继 零)) hBez)))
+        (@eq_trans.{0} 数 (p3_mul k (p3_mul x p)) (p3_mul x (p3_mul m q)) (p3_mul (p3_mul x m) q)
+          (@eq_trans.{0} 数 (p3_mul k (p3_mul x p)) (p3_mul x (p3_mul k p)) (p3_mul x (p3_mul m q))
+            (mul_turn k x p) (@eq_congr.{0,0} 数 数 (p3_mul x) (p3_mul k p) (p3_mul m q) hm))
+          (@eq_symm.{0} 数 (p3_mul (p3_mul x m) q) (p3_mul x (p3_mul m q)) (mul_assoc x m q))))))。
+
+律 dvd_of_bezoutCoprime_mul_r {p q k m x y:数} (hm:p3_mul k p = p3_mul m q) (hBez:p3_mul y q = 加 (p3_mul x p) (继 零)):
+    @Exists.{1} 数 (函 (c:数)=>k = p3_mul c q) 证
+  确 (dvd_of_bezout_eq (p3_mul x m) (p3_mul k y) k q
+    (@eq_trans.{0} 数 (加 (p3_mul (p3_mul x m) q) k) (加 (p3_mul k (p3_mul x p)) (p3_mul k (继 零))) (p3_mul (p3_mul k y) q)
+      (@eq_trans.{0} 数 (加 (p3_mul (p3_mul x m) q) k) (加 (p3_mul k (p3_mul x p)) k) (加 (p3_mul k (p3_mul x p)) (p3_mul k (继 零)))
+        (@eq_trans.{0} 数 (加 (p3_mul (p3_mul x m) q) k) (加 (p3_mul x (p3_mul k p)) k) (加 (p3_mul k (p3_mul x p)) k)
+          (@eq_trans.{0} 数 (加 (p3_mul (p3_mul x m) q) k) (加 (p3_mul x (p3_mul m q)) k) (加 (p3_mul x (p3_mul k p)) k)
+            (@eq_congr.{0,0} 数 数 (函 z=>加 z k) (p3_mul (p3_mul x m) q) (p3_mul x (p3_mul m q)) (mul_assoc x m q))
+            (@eq_congr.{0,0} 数 数 (函 z=>加 (p3_mul x z) k) (p3_mul m q) (p3_mul k p) (@eq_symm.{0} 数 (p3_mul k p) (p3_mul m q) hm)))
+          (@eq_congr.{0,0} 数 数 (函 z=>加 z k) (p3_mul x (p3_mul k p)) (p3_mul k (p3_mul x p)) (mul_turn x k p)))
+        (@eq_congr.{0,0} 数 数 (加 (p3_mul k (p3_mul x p))) k (p3_mul k (继 零)) (@eq_symm.{0} 数 (p3_mul k (继 零)) k (mul_one k))))
+      (@eq_trans.{0} 数 (加 (p3_mul k (p3_mul x p)) (p3_mul k (继 零))) (p3_mul k (加 (p3_mul x p) (继 零))) (p3_mul (p3_mul k y) q)
+        (@eq_symm.{0} 数 (p3_mul k (加 (p3_mul x p) (继 零))) (加 (p3_mul k (p3_mul x p)) (p3_mul k (继 零))) (mul_add k (p3_mul x p) (继 零)))
+        (@eq_trans.{0} 数 (p3_mul k (加 (p3_mul x p) (继 零))) (p3_mul k (p3_mul y q)) (p3_mul (p3_mul k y) q)
+          (@eq_congr.{0,0} 数 数 (p3_mul k) (加 (p3_mul x p) (继 零)) (p3_mul y q) (@eq_symm.{0} 数 (p3_mul y q) (加 (p3_mul x p) (继 零)) hBez))
+          (@eq_symm.{0} 数 (p3_mul (p3_mul k y) q) (p3_mul k (p3_mul y q)) (mul_assoc k y q))))))。
+
+律 dvd_of_bezoutCoprime_mul {p q k:数} (hCop:BezoutCoprime p q) (hDvd:@Exists.{1} 数 (函 (m:数)=>p3_mul k p = p3_mul m q)):
+    @Exists.{1} 数 (函 (c:数)=>k = p3_mul c q) 证
+  确 (@ex_elim.{1} 数 _ _ hDvd (函 m hm=>@ex_elim.{1} 数 _ _ hCop (函 x hx=>@ex_elim.{1} 数 _ _ hx (函 y hy=>
+    @DOr.rec (p3_mul x p = 加 (p3_mul y q) (继 零)) (p3_mul y q = 加 (p3_mul x p) (继 零)) (函 _=>@Exists.{1} 数 (函 (c:数)=>k = p3_mul c q))
+      (dvd_of_bezoutCoprime_mul_l hm) (dvd_of_bezoutCoprime_mul_r hm) hy))))。
+
+律 div_mod_step_eq (m a:数) (hm:p3_Lt 零 m) (hih:a = 加 (p3_mul (ddiv a m) m) (dmod a m)) (hEq:继 (dmod a m) = m):
+    继 a = 加 (p3_mul (@Prod.fst.{0,0} 数 数 (dmStep m (ddivMod a m))) m) (@Prod.snd.{0,0} 数 数 (dmStep m (ddivMod a m))) ∧ p3_Lt (@Prod.snd.{0,0} 数 数 (dmStep m (ddivMod a m))) m 证
+  确 (@eq_subst.{0} (Prod.{0,0} 数 数)
+    (函 z=>继 a = 加 (p3_mul (@Prod.fst.{0,0} 数 数 z) m) (@Prod.snd.{0,0} 数 数 z) ∧ p3_Lt (@Prod.snd.{0,0} 数 数 z) m)
+    (@Prod.mk.{0,0} 数 数 (继 (ddiv a m)) 零) (dmStep m (ddivMod a m))
+    (@eq_symm.{0} (Prod.{0,0} 数 数) (dmStep m (ddivMod a m)) (@Prod.mk.{0,0} 数 数 (继 (ddiv a m)) 零)
+      (condA_pos (natEq_pos hEq) (@Prod.mk.{0,0} 数 数 (继 (ddiv a m)) 零) (@Prod.mk.{0,0} 数 数 (ddiv a m) (继 (dmod a m)))))
+    ⟨@eq_trans.{0} 数 (继 a) (加 (p3_mul (ddiv a m) m) m) (加 (加 (p3_mul (ddiv a m) m) m) 零)
+       (@eq_trans.{0} 数 (继 a) (继 (加 (p3_mul (ddiv a m) m) (dmod a m))) (加 (p3_mul (ddiv a m) m) m)
+         (p3_congrSucc hih)
+         (@eq_trans.{0} 数 (继 (加 (p3_mul (ddiv a m) m) (dmod a m))) (加 (p3_mul (ddiv a m) m) (继 (dmod a m))) (加 (p3_mul (ddiv a m) m) m)
+           (@eq_symm.{0} 数 (加 (p3_mul (ddiv a m) m) (继 (dmod a m))) (继 (加 (p3_mul (ddiv a m) m) (dmod a m))) (da_succ (p3_mul (ddiv a m) m) (dmod a m)))
+           (@eq_congr.{0,0} 数 数 (加 (p3_mul (ddiv a m) m)) (继 (dmod a m)) m hEq)))
+       (@eq_symm.{0} 数 (加 (加 (p3_mul (ddiv a m) m) m) 零) (加 (p3_mul (ddiv a m) m) m) (da_zero (加 (p3_mul (ddiv a m) m) m))),
+     hm⟩)。
+
+律 div_mod_step_ne (m a:数) (hih:a = 加 (p3_mul (ddiv a m) m) (dmod a m) ∧ p3_Lt (dmod a m) m) (hNe:~(继 (dmod a m) = m)):
+    继 a = 加 (p3_mul (@Prod.fst.{0,0} 数 数 (dmStep m (ddivMod a m))) m) (@Prod.snd.{0,0} 数 数 (dmStep m (ddivMod a m))) ∧ p3_Lt (@Prod.snd.{0,0} 数 数 (dmStep m (ddivMod a m))) m 证
+  确 (@eq_subst.{0} (Prod.{0,0} 数 数)
+    (函 z=>继 a = 加 (p3_mul (@Prod.fst.{0,0} 数 数 z) m) (@Prod.snd.{0,0} 数 数 z) ∧ p3_Lt (@Prod.snd.{0,0} 数 数 z) m)
+    (@Prod.mk.{0,0} 数 数 (ddiv a m) (继 (dmod a m))) (dmStep m (ddivMod a m))
+    (@eq_symm.{0} (Prod.{0,0} 数 数) (dmStep m (ddivMod a m)) (@Prod.mk.{0,0} 数 数 (ddiv a m) (继 (dmod a m)))
+      (condA_neg (natEq_neg hNe) (@Prod.mk.{0,0} 数 数 (继 (ddiv a m)) 零) (@Prod.mk.{0,0} 数 数 (ddiv a m) (继 (dmod a m)))))
+    ⟨@eq_trans.{0} 数 (继 a) (继 (加 (p3_mul (ddiv a m) m) (dmod a m))) (加 (p3_mul (ddiv a m) m) (继 (dmod a m)))
+       (p3_congrSucc (fstP hih))
+       (@eq_symm.{0} 数 (加 (p3_mul (ddiv a m) m) (继 (dmod a m))) (继 (加 (p3_mul (ddiv a m) m) (dmod a m))) (da_succ (p3_mul (ddiv a m) m) (dmod a m))),
+     @DOr.rec (继 (dmod a m) = m) (p3_Lt (继 (dmod a m)) m) (函 _=>p3_Lt (继 (dmod a m)) m) (函 e=>exfalso_thm (hNe e)) (函 l=>l) (eq_or_lt_of_le (sndP hih))⟩)。
+
+律 div_mod_decomp (m:数) (hm:p3_Lt 零 m) (a:数):a = 加 (p3_mul (ddiv a m) m) (dmod a m) ∧ p3_Lt (dmod a m) m 证
+  归 a、· 确 ⟨自同 零,hm⟩、
+  · 确 (@DOr.rec (继 (dmod a m) = m) (~(继 (dmod a m) = m))
+      (函 _=>继 a = 加 (p3_mul (@Prod.fst.{0,0} 数 数 (dmStep m (ddivMod a m))) m) (@Prod.snd.{0,0} 数 数 (dmStep m (ddivMod a m))) ∧ p3_Lt (@Prod.snd.{0,0} 数 数 (dmStep m (ddivMod a m))) m)
+      (div_mod_step_eq m a hm (fstP ih)) (div_mod_step_ne m a ih) (nat_eq_dec (继 (dmod a m)) m))。
+
+律 div_mod_unique_aux (m q1 r1 q2 r2:数) (hr1:p3_Lt r1 m) (hLt:p3_Lt q1 q2) (hEq:加 (p3_mul q1 m) r1 = 加 (p3_mul q2 m) r2):悖 证
+  确 (@ex_elim.{1} 数 _ _ (gap_of_lt hLt) (函 d hd=>
+    (函 (hr:r1 = 加 (p3_mul (继 d) m) r2)=>
+      p3_not_lt_of_ge (le_trans (le_add_left m (p3_mul d m)) (le_trans (p3_le_add_right (加 (p3_mul d m) m) r2)
+        (@eq_subst.{0} 数 (Le (加 (加 (p3_mul d m) m) r2)) (加 (加 (p3_mul d m) m) r2) r1 (@eq_symm.{0} 数 r1 (加 (p3_mul (继 d) m) r2) hr) (Le.refl (加 (加 (p3_mul d m) m) r2))))) hr1)
+    (add_left_cancel (@eq_trans.{0} 数 (加 (p3_mul q1 m) r1) (加 (p3_mul q2 m) r2) (加 (p3_mul q1 m) (加 (p3_mul (继 d) m) r2)) hEq
+      (@eq_trans.{0} 数 (加 (p3_mul q2 m) r2) (加 (p3_mul (加 q1 (继 d)) m) r2) (加 (p3_mul q1 m) (加 (p3_mul (继 d) m) r2))
+        (@eq_congr.{0,0} 数 数 (函 z=>加 (p3_mul z m) r2) q2 (加 q1 (继 d)) hd)
+        (@eq_trans.{0} 数 (加 (p3_mul (加 q1 (继 d)) m) r2) (加 (加 (p3_mul q1 m) (p3_mul (继 d) m)) r2) (加 (p3_mul q1 m) (加 (p3_mul (继 d) m) r2))
+          (@eq_congr.{0,0} 数 数 (函 z=>加 z r2) (p3_mul (加 q1 (继 d)) m) (加 (p3_mul q1 m) (p3_mul (继 d) m)) (add_mul_split q1 (继 d) m))
+          (da_assoc (p3_mul q1 m) (p3_mul (继 d) m) r2)))))))。
+
+律 div_mod_unique (m q1 r1 q2 r2:数) (hr1:p3_Lt r1 m) (hr2:p3_Lt r2 m) (hEq:加 (p3_mul q1 m) r1 = 加 (p3_mul q2 m) r2):q1 = q2 ∧ r1 = r2 证
+  确 (@DOr.rec (p3_Lt q1 q2) (Le q2 q1) (函 _=>q1 = q2 ∧ r1 = r2)
+    (函 hlt=>exfalso_thm (div_mod_unique_aux m q1 r1 q2 r2 hr1 hlt hEq))
+    (函 hge=>@DOr.rec (q2 = q1) (p3_Lt q2 q1) (函 _=>q1 = q2 ∧ r1 = r2)
+      (函 heq=>⟨@eq_symm.{0} 数 q2 q1 heq,add_left_cancel (@eq_trans.{0} 数 (加 (p3_mul q1 m) r1) (加 (p3_mul q2 m) r2) (加 (p3_mul q1 m) r2) hEq (@eq_congr.{0,0} 数 数 (函 z=>加 (p3_mul z m) r2) q2 q1 heq))⟩)
+      (函 hgt=>exfalso_thm (div_mod_unique_aux m q2 r2 q1 r1 hr2 hgt (@eq_symm.{0} 数 (加 (p3_mul q1 m) r1) (加 (p3_mul q2 m) r2) hEq)))
+      (eq_or_lt_of_le hge))
+    (p3_lt_or_ge q1 q2))。
+
+律 mod_add_self (m:数) (hm:p3_Lt 零 m) (a:数):dmod (加 a m) m = dmod a m 证
+  确 (sndP (div_mod_unique m (ddiv (加 a m) m) (dmod (加 a m) m) (继 (ddiv a m)) (dmod a m)
+    (sndP (div_mod_decomp m hm (加 a m))) (sndP (div_mod_decomp m hm a))
+    (@eq_trans.{0} 数 (加 (p3_mul (ddiv (加 a m) m) m) (dmod (加 a m) m)) (加 a m) (加 (p3_mul (继 (ddiv a m)) m) (dmod a m))
+      (@eq_symm.{0} 数 (加 a m) (加 (p3_mul (ddiv (加 a m) m) m) (dmod (加 a m) m)) (fstP (div_mod_decomp m hm (加 a m))))
+      (@eq_trans.{0} 数 (加 a m) (加 (加 (p3_mul (ddiv a m) m) (dmod a m)) m) (加 (p3_mul (继 (ddiv a m)) m) (dmod a m))
+        (@eq_congr.{0,0} 数 数 (函 z=>加 z m) a (加 (p3_mul (ddiv a m) m) (dmod a m)) (fstP (div_mod_decomp m hm a)))
+        (add_right_comm (p3_mul (ddiv a m) m) (dmod a m) m)))))。
+
+律 mod_eq_self_of_lt {m r:数} (hm:p3_Lt 零 m) (hr:p3_Lt r m):dmod r m = r 证
+  确 (sndP (div_mod_unique m (ddiv r m) (dmod r m) 零 r (sndP (div_mod_decomp m hm r)) hr
+    (@eq_symm.{0} 数 r (加 (p3_mul (ddiv r m) m) (dmod r m)) (fstP (div_mod_decomp m hm r)))))。
+
+律 mod_mul_add_self {m:数} (hm:p3_Lt 零 m) (r k:数):dmod (加 (p3_mul k m) r) m = dmod r m 证
+  归 k、· 自反、
+  · 确 (@eq_trans.{0} 数 (dmod (加 (加 (p3_mul k m) m) r) m) (dmod (加 (加 (p3_mul k m) r) m) m) (dmod r m)
+      (@eq_congr.{0,0} 数 数 (函 z=>dmod z m) (加 (加 (p3_mul k m) m) r) (加 (加 (p3_mul k m) r) m) (add_right_comm (p3_mul k m) m r))
+      (@eq_trans.{0} 数 (dmod (加 (加 (p3_mul k m) r) m) m) (dmod (加 (p3_mul k m) r) m) (dmod r m)
+        (mod_add_self m hm (加 (p3_mul k m) r)) ih))。
+
+律 diff_eq_mul_hq (m a b:数) (hm:p3_Lt 零 m) (hle:Le a b) (hmod:dmod a m = dmod b m)
+    (da:a = 加 (p3_mul (ddiv a m) m) (dmod a m)) (db:b = 加 (p3_mul (ddiv b m) m) (dmod b m)):Le (ddiv a m) (ddiv b m) 证
+  确 (@DOr.rec (p3_Lt (ddiv b m) (ddiv a m)) (Le (ddiv a m) (ddiv b m)) (函 _=>Le (ddiv a m) (ddiv b m))
+    (函 hlt=>exfalso_thm (p3_not_lt_of_ge hle
+      (@eq_subst.{0} 数 (函 z=>p3_Lt b z) (加 (p3_mul (ddiv a m) m) (dmod a m)) a (@eq_symm.{0} 数 a (加 (p3_mul (ddiv a m) m) (dmod a m)) da)
+        (@eq_subst.{0} 数 (函 z=>p3_Lt z (加 (p3_mul (ddiv a m) m) (dmod a m))) (加 (p3_mul (ddiv b m) m) (dmod b m)) b (@eq_symm.{0} 数 b (加 (p3_mul (ddiv b m) m) (dmod b m)) db)
+          (@eq_subst.{0} 数 (函 z=>p3_Lt (加 (p3_mul (ddiv b m) m) z) (加 (p3_mul (ddiv a m) m) (dmod a m))) (dmod a m) (dmod b m) hmod
+            (add_lt_add_right (mul_lt_mul_of_pos_right hlt hm) (dmod a m)))))))
+    (函 hge=>hge) (p3_lt_or_ge (ddiv b m) (ddiv a m)))。
+
+律 diff_eq_mul_aux (m a b:数) (hm:p3_Lt 零 m) (hle:Le a b) (hmod:dmod a m = dmod b m)
+    (da:a = 加 (p3_mul (ddiv a m) m) (dmod a m)) (db:b = 加 (p3_mul (ddiv b m) m) (dmod b m)):
+    @Exists.{1} 数 (函 (d:数)=>p3_sub b a = p3_mul d m) 证
+  确 ⟨p3_sub (ddiv b m) (ddiv a m),
+    add_right_cancel a (@eq_trans.{0} 数 (加 (p3_sub b a) a) b (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) a) (sub_add_cancel hle)
+      (@eq_trans.{0} 数 b (加 (p3_mul (ddiv b m) m) (dmod a m)) (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) a)
+        (@eq_trans.{0} 数 b (加 (p3_mul (ddiv b m) m) (dmod b m)) (加 (p3_mul (ddiv b m) m) (dmod a m)) db
+          (@eq_congr.{0,0} 数 数 (加 (p3_mul (ddiv b m) m)) (dmod b m) (dmod a m) (@eq_symm.{0} 数 (dmod a m) (dmod b m) hmod)))
+        (@eq_trans.{0} 数 (加 (p3_mul (ddiv b m) m) (dmod a m)) (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) (加 (p3_mul (ddiv a m) m) (dmod a m))) (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) a)
+          (@eq_trans.{0} 数 (加 (p3_mul (ddiv b m) m) (dmod a m)) (加 (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) (p3_mul (ddiv a m) m)) (dmod a m)) (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) (加 (p3_mul (ddiv a m) m) (dmod a m)))
+            (@eq_trans.{0} 数 (加 (p3_mul (ddiv b m) m) (dmod a m)) (加 (p3_mul (加 (p3_sub (ddiv b m) (ddiv a m)) (ddiv a m)) m) (dmod a m)) (加 (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) (p3_mul (ddiv a m) m)) (dmod a m))
+              (@eq_congr.{0,0} 数 数 (函 z=>加 (p3_mul z m) (dmod a m)) (ddiv b m) (加 (p3_sub (ddiv b m) (ddiv a m)) (ddiv a m))
+                (@eq_symm.{0} 数 (加 (p3_sub (ddiv b m) (ddiv a m)) (ddiv a m)) (ddiv b m) (sub_add_cancel (diff_eq_mul_hq m a b hm hle hmod da db))))
+              (@eq_congr.{0,0} 数 数 (函 z=>加 z (dmod a m)) (p3_mul (加 (p3_sub (ddiv b m) (ddiv a m)) (ddiv a m)) m) (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) (p3_mul (ddiv a m) m))
+                (add_mul_split (p3_sub (ddiv b m) (ddiv a m)) (ddiv a m) m)))
+            (da_assoc (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m) (p3_mul (ddiv a m) m) (dmod a m)))
+          (@eq_congr.{0,0} 数 数 (加 (p3_mul (p3_sub (ddiv b m) (ddiv a m)) m)) (加 (p3_mul (ddiv a m) m) (dmod a m)) a (@eq_symm.{0} 数 a (加 (p3_mul (ddiv a m) m) (dmod a m)) da)))))⟩。
+
+律 diff_eq_mul_of_mod_eq {m a b:数} (hm:p3_Lt 零 m) (hle:Le a b) (hmod:dmod a m = dmod b m):@Exists.{1} 数 (函 (d:数)=>p3_sub b a = p3_mul d m) 证
+  确 (diff_eq_mul_aux m a b hm hle hmod (fstP (div_mod_decomp m hm a)) (fstP (div_mod_decomp m hm b)))。
+
+定 shiftRemoving (r v:数):数 曰 p3_condA.{0} (p3_natLe (继 v) r) v (p3_pred v)。
+律 shiftRemoving_of_lt {r v:数} (hlt:p3_Lt v r):shiftRemoving r v = v 证 确 (condA_pos (natLe_of_le hlt) v (p3_pred v))。
+律 shiftRemoving_of_ge {r v:数} (hge:Le r v):shiftRemoving r v = p3_pred v 证 确 (condA_neg (natLe_of_gt (p3_succ_le_succ hge)) v (p3_pred v))。
+
+律 inj_miss_lt_m (q:数) (f:数→数) (hBound:∀ k:数,p3_Lt k (继 q)→p3_Lt (f k) (继 q))
+    (r:数) (hr:p3_Lt r (继 q)) (hMiss:∀ t:数,Le t q→~(f t = r)) (i:数) (hi:Le i q):p3_Lt (shiftRemoving r (f i)) q 证
+  确 (@DOr.rec (p3_Lt (f i) r) (Le r (f i)) (函 _=>p3_Lt (shiftRemoving r (f i)) q)
+    (函 hlt=>@eq_subst.{0} 数 (函 z=>p3_Lt z q) (f i) (shiftRemoving r (f i)) (@eq_symm.{0} 数 (shiftRemoving r (f i)) (f i) (shiftRemoving_of_lt hlt)) (le_trans hlt (pred_le_of_succ_le hr)))
+    (函 hge=>@DOr.rec (r = f i) (p3_Lt r (f i)) (函 _=>p3_Lt (shiftRemoving r (f i)) q)
+      (函 heq=>exfalso_thm (hMiss i hi (@eq_symm.{0} 数 r (f i) heq)))
+      (函 hgt=>@eq_subst.{0} 数 (函 z=>p3_Lt z q) (p3_pred (f i)) (shiftRemoving r (f i)) (@eq_symm.{0} 数 (shiftRemoving r (f i)) (p3_pred (f i)) (shiftRemoving_of_ge hge))
+        (pred_le_of_succ_le (@eq_subst.{0} 数 (函 z=>p3_Lt z (继 q)) (f i) (继 (p3_pred (f i))) (@eq_symm.{0} 数 (继 (p3_pred (f i))) (f i) (succ_pred_of_pos (le_trans (zero_lt_succ r) hgt))) (hBound i (p3_succ_le_succ hi)))))
+      (eq_or_lt_of_le hge))
+    (p3_lt_or_ge (f i) r))。
+
+律 le_pred_of_succ_le {r fj:数} (h:Le (继 r) fj):Le r (p3_pred fj) 证
+  确 (数之归 (函 z=>Le (继 r) z→Le r (p3_pred z)) (函 h0=>exfalso_thm (p3_not_lt_zero h0)) (函 _ _ hk=>pred_le_of_succ_le hk) fj h)。
+
+律 inj_shift_contra (fi fj r:数) (hiR:p3_Lt fi r) (hjGe:Le r fj) (hneJ:~(fj = r))
+    (hEq:shiftRemoving r fi = shiftRemoving r fj):悖 证
+  确 (@DOr.rec (r = fj) (p3_Lt r fj) (函 _=>悖)
+    (函 he=>hneJ (@eq_symm.{0} 数 r fj he))
+    (函 hjGt=>p3_not_lt_of_ge (@eq_subst.{0} 数 (Le r) (p3_pred fj) fi (@eq_symm.{0} 数 fi (p3_pred fj) (@eq_trans.{0} 数 fi (shiftRemoving r fi) (p3_pred fj) (@eq_symm.{0} 数 (shiftRemoving r fi) fi (shiftRemoving_of_lt hiR)) (@eq_trans.{0} 数 (shiftRemoving r fi) (shiftRemoving r fj) (p3_pred fj) hEq (shiftRemoving_of_ge hjGe))))
+      (le_pred_of_succ_le hjGt)) hiR)
+    (eq_or_lt_of_le hjGe))。
+
+律 inj_shift_eq_eq (r fi fj:数) (hneI:~(fi = r)) (hneJ:~(fj = r)) (hEq:shiftRemoving r fi = shiftRemoving r fj):fi = fj 证
+  确 (@DOr.rec (p3_Lt fi r) (Le r fi) (函 _=>fi = fj)
+    (函 hiR=>@DOr.rec (p3_Lt fj r) (Le r fj) (函 _=>fi = fj)
+      (函 hjR=>@eq_trans.{0} 数 fi (shiftRemoving r fi) fj (@eq_symm.{0} 数 (shiftRemoving r fi) fi (shiftRemoving_of_lt hiR)) (@eq_trans.{0} 数 (shiftRemoving r fi) (shiftRemoving r fj) fj hEq (shiftRemoving_of_lt hjR)))
+      (函 hjGe=>exfalso_thm (inj_shift_contra fi fj r hiR hjGe hneJ hEq))
+      (p3_lt_or_ge fj r))
+    (函 hiGe=>@DOr.rec (p3_Lt fj r) (Le r fj) (函 _=>fi = fj)
+      (函 hjR=>exfalso_thm (inj_shift_contra fj fi r hjR hiGe hneI (@eq_symm.{0} 数 (shiftRemoving r fi) (shiftRemoving r fj) hEq)))
+      (函 hjGe=>@DOr.rec (r = fi) (p3_Lt r fi) (函 _=>fi = fj)
+        (函 he=>exfalso_thm (hneI (@eq_symm.{0} 数 r fi he)))
+        (函 hiGt=>@DOr.rec (r = fj) (p3_Lt r fj) (函 _=>fi = fj)
+          (函 he=>exfalso_thm (hneJ (@eq_symm.{0} 数 r fj he)))
+          (函 hjGt=>@eq_trans.{0} 数 fi (继 (p3_pred fi)) fj (@eq_symm.{0} 数 (继 (p3_pred fi)) fi (succ_pred_of_pos (le_trans (zero_lt_succ r) hiGt)))
+            (@eq_trans.{0} 数 (继 (p3_pred fi)) (继 (p3_pred fj)) fj (p3_congrSucc (@eq_trans.{0} 数 (p3_pred fi) (shiftRemoving r fi) (p3_pred fj) (@eq_symm.{0} 数 (shiftRemoving r fi) (p3_pred fi) (shiftRemoving_of_ge hiGe)) (@eq_trans.{0} 数 (shiftRemoving r fi) (shiftRemoving r fj) (p3_pred fj) hEq (shiftRemoving_of_ge hjGe))))
+              (succ_pred_of_pos (le_trans (zero_lt_succ r) hjGt))))
+          (eq_or_lt_of_le hjGe))
+        (eq_or_lt_of_le hiGe))
+      (p3_lt_or_ge fj r))
+    (p3_lt_or_ge fi r))。
+
+律 surjective_of_inj_on_lt_succ (q':数) (f:数→数) (hB:∀ k:数,p3_Lt k (继 q')→p3_Lt (f k) (继 q'))
+    (hI:∀ a b:数,p3_Lt a (继 q')→p3_Lt b (继 q')→f a = f b→a = b) (r:数) (hr':p3_Lt r (继 q')):
+    @Exists.{1} 数 (函 (k:数)=>p3_Lt k (继 q')∧f k = r) 证
+  确 (@DOr.rec (∀ t:数,Le t q'→~(f t = r)) (@Exists.{1} 数 (函 (k:数)=>Le k q'∧f k = r))
+    (函 _=>@Exists.{1} 数 (函 (k:数)=>p3_Lt k (继 q')∧f k = r))
+    (函 hMiss=>@ex_elim.{1} 数 _ _ (nat_pigeonhole_bounded q' (函 k=>shiftRemoving r (f k)) (inj_miss_lt_m q' f hB r hr' hMiss))
+      (函 i hi=>@ex_elim.{1} 数 _ _ hi (函 j hj=>
+        exfalso_thm (p3_not_succ_le_self i (@eq_subst.{0} 数 (函 z=>Le (继 i) z) j i
+          (@eq_symm.{0} 数 i j (hI i j (p3_succ_le_succ (le_trans (le_of_succ_le (fstP hj)) (fstP (sndP hj)))) (p3_succ_le_succ (fstP (sndP hj)))
+            (inj_shift_eq_eq r (f i) (f j) (hMiss i (le_trans (le_of_succ_le (fstP hj)) (fstP (sndP hj)))) (hMiss j (fstP (sndP hj))) (sndP (sndP hj)))))
+          (fstP hj))))))
+    (函 wit=>@ex_elim.{1} 数 _ (@Exists.{1} 数 (函 (k:数)=>p3_Lt k (继 q')∧f k = r)) wit (函 k hk=>⟨k,p3_succ_le_succ (fstP hk),sndP hk⟩))
+    (exists_hit_or_miss (函 t=>f t = r) (函 t=>nat_eq_dec (f t) r) q'))。
+
+律 surjective_of_inj_on_lt (q:数) (f:数→数) (hBound:∀ k:数,p3_Lt k q→p3_Lt (f k) q)
+    (hInj:∀ a b:数,p3_Lt a q→p3_Lt b q→f a = f b→a = b) (r:数) (hr:p3_Lt r q):@Exists.{1} 数 (函 (k:数)=>p3_Lt k q∧f k = r) 证
+  确 (数之归 (函 q'=>(∀ k:数,p3_Lt k q'→p3_Lt (f k) q')→(∀ a b:数,p3_Lt a q'→p3_Lt b q'→f a = f b→a = b)→p3_Lt r q'→@Exists.{1} 数 (函 (k:数)=>p3_Lt k q'∧f k = r))
+    (函 _ _ hr0=>exfalso_thm (p3_not_lt_zero hr0)) (函 q' _ hB hI hr'=>surjective_of_inj_on_lt_succ q' f hB hI r hr') q hBound hInj hr)。
+
+律 crt_diff_pos (x y:数) (hxy:p3_Lt x y):p3_Lt 零 (p3_sub y x) 证
+  确 (@DOr.rec (p3_sub y x = 零) (p3_Lt 零 (p3_sub y x)) (函 _=>p3_Lt 零 (p3_sub y x))
+    (函 hz=>exfalso_thm (p3_not_lt_of_ge (le_of_sub_eq_zero hz) hxy)) (函 hp=>hp)
+    (数之归 (函 z=>z = 零 ∨ p3_Lt 零 z) (左择 (自同 零)) (函 k _=>右择 (zero_lt_succ k)) (p3_sub y x)))。
+
+律 crt_mul_cancel_contra (c bd diff:数) (hpos:p3_Lt 零 diff) (hltB:p3_Lt diff bd) (hc:diff = p3_mul c bd):悖 证
+  确 (数之归 (函 z=>diff = p3_mul z bd→悖)
+    (函 hz=>p3_not_lt_of_ge (Le.refl 零) (@eq_subst.{0} 数 (p3_Lt 零) diff 零 hz hpos))
+    (函 c' _ hcc=>lt_irrefl bd (le_trans (p3_succ_le_succ (p3_le_add_right bd (p3_mul c' bd)))
+      (@eq_subst.{0} 数 (函 z=>p3_Lt z bd) diff (加 bd (p3_mul c' bd)) (@eq_trans.{0} 数 diff (加 (p3_mul c' bd) bd) (加 bd (p3_mul c' bd)) hcc (da_comm (p3_mul c' bd) bd)) hltB))) c hc)。
+
+律 crt_diff_mul_eq (p r1 x y:数) (hleXY:Le x y):p3_mul (p3_sub y x) p = p3_sub (加 (p3_mul y p) r1) (加 (p3_mul x p) r1) 证
+  确 (@eq_symm.{0} 数 (p3_sub (加 (p3_mul y p) r1) (加 (p3_mul x p) r1)) (p3_mul (p3_sub y x) p)
+    (add_right_cancel (加 (p3_mul x p) r1)
+      (@eq_trans.{0} 数 (加 (p3_sub (加 (p3_mul y p) r1) (加 (p3_mul x p) r1)) (加 (p3_mul x p) r1)) (加 (p3_mul y p) r1) (加 (p3_mul (p3_sub y x) p) (加 (p3_mul x p) r1))
+        (sub_add_cancel (add_le_add_right (mul_le_mul_right p hleXY) r1))
+        (@eq_trans.{0} 数 (加 (p3_mul y p) r1) (加 (加 (p3_mul (p3_sub y x) p) (p3_mul x p)) r1) (加 (p3_mul (p3_sub y x) p) (加 (p3_mul x p) r1))
+          (@eq_congr.{0,0} 数 数 (函 z=>加 z r1) (p3_mul y p) (加 (p3_mul (p3_sub y x) p) (p3_mul x p))
+            (@eq_trans.{0} 数 (p3_mul y p) (p3_mul (加 (p3_sub y x) x) p) (加 (p3_mul (p3_sub y x) p) (p3_mul x p))
+              (@eq_congr.{0,0} 数 数 (函 z=>p3_mul z p) y (加 (p3_sub y x) x) (@eq_symm.{0} 数 (加 (p3_sub y x) x) y (sub_add_cancel hleXY)))
+              (add_mul_split (p3_sub y x) x p)))
+          (da_assoc (p3_mul (p3_sub y x) p) (p3_mul x p) r1)))))。
+
+律 crt_inj_aux {p q:数} (hCop:BezoutCoprime p q) (hq:p3_Lt 零 q) (r1 x y:数) (hlt:p3_Lt x y) (hy:p3_Lt y q) (hxy:crtPhase p r1 q x = crtPhase p r1 q y):悖 证
+  确 (@ex_elim.{1} 数 _ _ (diff_eq_mul_of_mod_eq hq (add_le_add_right (mul_le_mul_right p (le_of_succ_le hlt)) r1) hxy) (函 m hm=>
+    @ex_elim.{1} 数 _ _ (dvd_of_bezoutCoprime_mul hCop ⟨m,@eq_trans.{0} 数 (p3_mul (p3_sub y x) p) (p3_sub (加 (p3_mul y p) r1) (加 (p3_mul x p) r1)) (p3_mul m q) (crt_diff_mul_eq p r1 x y (le_of_succ_le hlt)) hm⟩) (函 c hc=>
+      crt_mul_cancel_contra c q (p3_sub y x) (crt_diff_pos x y hlt) (le_trans (p3_succ_le_succ (sub_le y x)) hy) hc)))。
+
+律 crt_inj {p q:数} (hCop:BezoutCoprime p q) (hq:p3_Lt 零 q) (r1 a b:数) (ha:p3_Lt a q) (hb:p3_Lt b q) (hEq:crtPhase p r1 q a = crtPhase p r1 q b):a = b 证
+  确 (@DOr.rec (p3_Lt a b) (Le b a) (函 _=>a = b)
+    (函 hlt=>exfalso_thm (crt_inj_aux hCop hq r1 a b hlt hb hEq))
+    (函 hge=>@DOr.rec (b = a) (p3_Lt b a) (函 _=>a = b)
+      (函 hba=>@eq_symm.{0} 数 b a hba)
+      (函 hgt=>exfalso_thm (crt_inj_aux hCop hq r1 b a hgt ha (@eq_symm.{0} 数 (crtPhase p r1 q a) (crtPhase p r1 q b) hEq)))
+      (eq_or_lt_of_le hge)) (p3_lt_or_ge a b))。
+
+律 crt_uniq_aux {p q:数} (hCop:BezoutCoprime p q) (hp:p3_Lt 零 p) (hq:p3_Lt 零 q) (x y:数) (hlt:p3_Lt x y) (hy:p3_Lt y (p3_mul p q)) (hxp:dmod x p = dmod y p) (hxq:dmod x q = dmod y q):悖 证
+  确 (@ex_elim.{1} 数 _ _ (diff_eq_mul_of_mod_eq hp (le_of_succ_le hlt) hxp) (函 a ha=>
+    @ex_elim.{1} 数 _ _ (diff_eq_mul_of_mod_eq hq (le_of_succ_le hlt) hxq) (函 b hb=>
+      @ex_elim.{1} 数 _ _ (dvd_of_bezoutCoprime_mul hCop ⟨b,@eq_trans.{0} 数 (p3_mul a p) (p3_sub y x) (p3_mul b q) (@eq_symm.{0} 数 (p3_sub y x) (p3_mul a p) ha) hb⟩) (函 c hc=>
+        crt_mul_cancel_contra c (p3_mul p q) (p3_sub y x) (crt_diff_pos x y hlt) (le_trans (p3_succ_le_succ (sub_le y x)) hy)
+          (@eq_trans.{0} 数 (p3_sub y x) (p3_mul a p) (p3_mul c (p3_mul p q)) ha
+            (@eq_trans.{0} 数 (p3_mul a p) (p3_mul (p3_mul c q) p) (p3_mul c (p3_mul p q)) (@eq_congr.{0,0} 数 数 (函 z=>p3_mul z p) a (p3_mul c q) hc)
+              (@eq_trans.{0} 数 (p3_mul (p3_mul c q) p) (p3_mul c (p3_mul q p)) (p3_mul c (p3_mul p q)) (mul_assoc c q p) (@eq_congr.{0,0} 数 数 (p3_mul c) (p3_mul q p) (p3_mul p q) (mul_comm q p)))))))))。
+
+// 母律 7: coprime_phase_hit
+律 coprime_phase_hit {p q:数} (hCop:BezoutCoprime p q) {r1 r2:数} (hr1:p3_Lt r1 p) (hr2:p3_Lt r2 q):
+    @Exists.{1} 数 (函 (t:数)=>p3_Lt t (p3_mul p q) ∧ (dmod t p = r1 ∧ dmod t q = r2)) ∧
+    (∀ t1 t2:数,p3_Lt t1 (p3_mul p q)→p3_Lt t2 (p3_mul p q)→dmod t1 p = dmod t2 p→dmod t1 q = dmod t2 q→t1 = t2) 证
+  确 (令 hp := le_trans (zero_lt_succ r1) hr1;
+    令 hq := le_trans (zero_lt_succ r2) hr2;
+    ⟨@ex_elim.{1} 数 _ (@Exists.{1} 数 (函 (t:数)=>p3_Lt t (p3_mul p q) ∧ (dmod t p = r1 ∧ dmod t q = r2))) (surjective_of_inj_on_lt q (crtPhase p r1 q) (函 k _=>sndP (div_mod_decomp q hq (加 (p3_mul k p) r1)))
+        (crt_inj hCop hq r1) r2 hr2)
+      (函 k hk=>⟨加 (p3_mul k p) r1,
+        le_trans (add_lt_add_left hr1 (p3_mul k p)) (@eq_subst.{0} 数 (函 z=>Le (加 (p3_mul k p) p) z) (p3_mul q p) (p3_mul p q) (mul_comm q p) (mul_le_mul_right p (fstP hk))),
+        @eq_trans.{0} 数 (dmod (加 (p3_mul k p) r1) p) (dmod r1 p) r1 (mod_mul_add_self hp r1 k) (mod_eq_self_of_lt hp hr1),
+        sndP hk⟩),
+     函 t1 t2 ht1 ht2 hmp hmq=>@DOr.rec (p3_Lt t1 t2) (Le t2 t1) (函 _=>t1 = t2)
+      (函 hlt=>exfalso_thm (crt_uniq_aux hCop hp hq t1 t2 hlt ht2 hmp hmq))
+      (函 hge=>@DOr.rec (t2 = t1) (p3_Lt t2 t1) (函 _=>t1 = t2)
+        (函 hEq=>@eq_symm.{0} 数 t2 t1 hEq)
+        (函 hgt=>exfalso_thm (crt_uniq_aux hCop hp hq t2 t1 hgt ht1 (@eq_symm.{0} 数 (dmod t1 p) (dmod t2 p) hmp) (@eq_symm.{0} 数 (dmod t1 q) (dmod t2 q) hmq)))
+        (eq_or_lt_of_le hge)) (p3_lt_or_ge t1 t2)⟩)。
+
+
+// 三合阻下总束（Pillar 3 母律 7 不可约母核锚点）
+律 三合阻下总束 :
+    ∀ (p q:数), BezoutCoprime p q → ∀ (r1 r2:数), p3_Lt r1 p → p3_Lt r2 q →
+      @Exists.{1} 数 (函 (t:数)=>p3_Lt t (p3_mul p q) ∧ (dmod t p = r1 ∧ dmod t q = r2)) ∧
+      (∀ t1 t2:数,p3_Lt t1 (p3_mul p q)→p3_Lt t2 (p3_mul p q)→dmod t1 p = dmod t2 p→dmod t1 q = dmod t2 q→t1 = t2) 证
+  确 (函 p q hC r1 r2 hr1 hr2=>@coprime_phase_hit p q hC r1 r2 hr1 hr2)。
