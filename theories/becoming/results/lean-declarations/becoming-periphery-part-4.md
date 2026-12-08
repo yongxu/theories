@@ -11,214 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 10
 
-<a id="module-40edd0ea810f"></a>
-
-<details>
-<summary>ClassicalConsistency.lean — 13 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean`
-
-Imports: `DaoliUCIC.Plane1Closure`, `DaoliUCIC.TaggedSoundness`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [DaoliUCIC.ClassicalConsistency.guardedSet_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L21) | 21 |
-| [DaoliUCIC.ClassicalConsistency.represent_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L34) | 34 |
-| [DaoliUCIC.ClassicalConsistency.lower_domain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L50) | 50 |
-| [DaoliUCIC.ClassicalConsistency.piClosed_typeU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L55) | 55 |
-| [DaoliUCIC.ClassicalConsistency.piClosed_liftV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L66) | 66 |
-| [DaoliUCIC.ClassicalConsistency.piClosed_sort1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L83) | 83 |
-| [DaoliUCIC.ClassicalConsistency.piClosed_sort2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L85) | 85 |
-| [DaoliUCIC.ClassicalConsistency.piClosed_sort3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L87) | 87 |
-| [DaoliUCIC.ClassicalConsistency.boundedTower_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L89) | 89 |
-| [DaoliUCIC.ClassicalConsistency.unconditional_castTerm_aczel_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L92) | 92 |
-| [DaoliUCIC.ClassicalConsistency.topProduct_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L99) | 99 |
-| [DaoliUCIC.ClassicalConsistency.unconditional_checkClosedTermBounded_consistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L104) | 104 |
-
-Definitions and types:
-
-- `def` [DaoliUCIC.ClassicalConsistency.guardedSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/ClassicalConsistency.lean#L17) (L17)
-
-</details>
-
-<a id="module-c1ab5aaace1b"></a>
-
-<details>
-<summary>Consistency.lean — 157 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean`
-
-Imports: `DaoliUCIC.ModelSoundness`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [DaoliUCIC.AczelConsistency.sort0_equiv_propU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L35) | 35 |
-| [DaoliUCIC.AczelConsistency.isPropSet_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L41) | 41 |
-| [DaoliUCIC.AczelConsistency.isPropSet_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L44) | 44 |
-| [DaoliUCIC.AczelConsistency.propSet_isPropSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L47) | 47 |
-| [DaoliUCIC.AczelConsistency.proof_value_equiv_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L50) | 50 |
-| [DaoliUCIC.AczelConsistency.erase_proof](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L54) | 54 |
-| [DaoliUCIC.AczelConsistency.proof_values_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L57) | 57 |
-| [DaoliUCIC.AczelConsistency.propPiSet_isPropSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L61) | 61 |
-| [DaoliUCIC.AczelConsistency.erased_app_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L64) | 64 |
-| [DaoliUCIC.AczelConsistency.value_type_conversion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L71) | 71 |
-| [DaoliUCIC.AczelConsistency.pi_mem_typeU_of_representation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L84) | 84 |
-| [DaoliUCIC.AczelConsistency.graph_relFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L99) | 99 |
-| [DaoliUCIC.AczelConsistency.decoded_family_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L115) | 115 |
-| [DaoliUCIC.AczelConsistency.decoded_family_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L119) | 119 |
-| [DaoliUCIC.AczelConsistency.decoded_product_small_of_piClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L125) | 125 |
-| [DaoliUCIC.AczelConsistency.decoded_family_at_application](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L131) | 131 |
-| [DaoliUCIC.AczelConsistency.family_has_graph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L142) | 142 |
-| [DaoliUCIC.AczelConsistency.piClosed_iff_decodedPiClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L167) | 167 |
-| [DaoliUCIC.AczelConsistency.dependentProduct_checked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L185) | 185 |
-| [DaoliUCIC.AczelConsistency.dependentProduct_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L189) | 189 |
-| [DaoliUCIC.AczelConsistency.Marked.cong₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L247) | 247 |
-| [DaoliUCIC.AczelConsistency.Marked.cong₃](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L250) | 250 |
-| [DaoliUCIC.AczelConsistency.Marked.erase_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L254) | 254 |
-| [DaoliUCIC.AczelConsistency.Marked.erase_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L263) | 263 |
-| [DaoliUCIC.AczelConsistency.piEval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L316) | 316 |
-| [DaoliUCIC.AczelConsistency.lamEval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L322) | 322 |
-| [DaoliUCIC.AczelConsistency.appEval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L336) | 336 |
-| [DaoliUCIC.AczelConsistency.letEval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L343) | 343 |
-| [DaoliUCIC.AczelConsistency.eval_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L349) | 349 |
-| [DaoliUCIC.AczelConsistency.eval_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L369) | 369 |
-| [DaoliUCIC.AczelConsistency.erase_substTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L394) | 394 |
-| [DaoliUCIC.AczelConsistency.eval_substTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L400) | 400 |
-| [DaoliUCIC.AczelConsistency.denotes_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L415) | 415 |
-| [DaoliUCIC.AczelConsistency.semValid_conv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L419) | 419 |
-| [DaoliUCIC.AczelConsistency.semValid_proofIrrel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L424) | 424 |
-| [DaoliUCIC.AczelConsistency.denotes_pi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L432) | 432 |
-| [DaoliUCIC.AczelConsistency.mapGraph_edges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L450) | 450 |
-| [DaoliUCIC.AczelConsistency.mapGraph_app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L459) | 459 |
-| [DaoliUCIC.AczelConsistency.mapGraph_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L470) | 470 |
-| [DaoliUCIC.AczelConsistency.mapGraph_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L486) | 486 |
-| [DaoliUCIC.AczelConsistency.denotes_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L498) | 498 |
-| [DaoliUCIC.AczelConsistency.denotes_app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L527) | 527 |
-| [DaoliUCIC.AczelConsistency.eval_env_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L540) | 540 |
-| [DaoliUCIC.AczelConsistency.eval_under_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L556) | 556 |
-| [DaoliUCIC.AczelConsistency.eval_zeta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L565) | 565 |
-| [DaoliUCIC.AczelConsistency.mapGraph_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L572) | 572 |
-| [DaoliUCIC.AczelConsistency.piSet_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L579) | 579 |
-| [DaoliUCIC.AczelConsistency.eqSet_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L586) | 586 |
-| [DaoliUCIC.AczelConsistency.mem_unionSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L594) | 594 |
-| [DaoliUCIC.AczelConsistency.readGraph_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L607) | 607 |
-| [DaoliUCIC.AczelConsistency.readGraph_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L620) | 620 |
-| [DaoliUCIC.AczelConsistency.readGraph_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L632) | 632 |
-| [DaoliUCIC.AczelConsistency.denotes_app_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L643) | 643 |
-| [DaoliUCIC.AczelConsistency.lift_arrow_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L659) | 659 |
-| [DaoliUCIC.AczelConsistency.arrowClosed_typeU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L668) | 668 |
-| [DaoliUCIC.AczelConsistency.arrowClosed_liftV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L675) | 675 |
-| [DaoliUCIC.AczelConsistency.arrowClosed_sort1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L682) | 682 |
-| [DaoliUCIC.AczelConsistency.lift_subsetCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L689) | 689 |
-| [DaoliUCIC.AczelConsistency.subsetClosed_typeU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L704) | 704 |
-| [DaoliUCIC.AczelConsistency.subsetClosed_liftV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L710) | 710 |
-| [DaoliUCIC.AczelConsistency.pi_small_of_cover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L721) | 721 |
-| [DaoliUCIC.AczelConsistency.typeU_transitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L734) | 734 |
-| [DaoliUCIC.AczelConsistency.lift_transitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L740) | 740 |
-| [DaoliUCIC.AczelConsistency.top_pi_of_sort2_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L748) | 748 |
-| [DaoliUCIC.AczelConsistency.Cast.term_erases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L794) | 794 |
-| [DaoliUCIC.AczelConsistency.Cast.ty_erases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L795) | 795 |
-| [DaoliUCIC.AczelConsistency.Cast.sortDen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L797) | 797 |
-| [DaoliUCIC.AczelConsistency.Cast.eqDen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L809) | 809 |
-| [DaoliUCIC.AczelConsistency.Cast.recDen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L814) | 814 |
-| [DaoliUCIC.AczelConsistency.Cast.eqAt_den](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L829) | 829 |
-| [DaoliUCIC.AczelConsistency.Cast.motive_den](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L841) | 841 |
-| [DaoliUCIC.AczelConsistency.Cast.minor_den](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L853) | 853 |
-| [DaoliUCIC.AczelConsistency.Cast.motive_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L861) | 861 |
-| [DaoliUCIC.AczelConsistency.Cast.motive_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L876) | 876 |
-| [DaoliUCIC.AczelConsistency.Cast.minor_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L891) | 891 |
-| [DaoliUCIC.AczelConsistency.Cast.term_denotes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L904) | 904 |
-| [DaoliUCIC.AczelConsistency.Cast.motive_app_den](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L915) | 915 |
-| [DaoliUCIC.AczelConsistency.Cast.type_denotes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L930) | 930 |
-| [DaoliUCIC.AczelConsistency.Cast.value_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L942) | 942 |
-| [DaoliUCIC.AczelConsistency.Cast.castTerm_aczel_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L966) | 966 |
-| [DaoliUCIC.AczelConsistency.Cast.cast_application_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L972) | 972 |
-| [DaoliUCIC.AczelConsistency.TopProduct.typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1007) | 1007 |
-| [DaoliUCIC.AczelConsistency.TopProduct.denotes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1013) | 1013 |
-| [DaoliUCIC.AczelConsistency.TopProduct.validity_iff_piClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1025) | 1025 |
-| [DaoliUCIC.AczelConsistency.TopProduct.lower_sorts_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1037) | 1037 |
-| [DaoliUCIC.AczelConsistency.eval_saturated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1050) | 1050 |
-| [DaoliUCIC.AczelConsistency.eval_beta_data](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1082) | 1082 |
-| [DaoliUCIC.AczelConsistency.eval_beta_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1101) | 1101 |
-| [DaoliUCIC.AczelConsistency.eval_eta_data](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1110) | 1110 |
-| [DaoliUCIC.AczelConsistency.UniverseTower.sort_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1164) | 1164 |
-| [DaoliUCIC.AczelConsistency.UniverseTower.sort_conversion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1167) | 1167 |
-| [DaoliUCIC.AczelConsistency.UniverseTower.pi_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1172) | 1172 |
-| [DaoliUCIC.AczelConsistency.cast_realizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1211) | 1211 |
-| [DaoliUCIC.AczelConsistency.cast_bounded_instance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1215) | 1215 |
-| [DaoliUCIC.AczelConsistency.erase_const_inversion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1221) | 1221 |
-| [DaoliUCIC.AczelConsistency.empty_has_no_realizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1226) | 1226 |
-| [DaoliUCIC.AczelConsistency.consistency_of_closed_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1235) | 1235 |
-| [DaoliUCIC.AczelConsistency.checker_rejects_of_consistency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1243) | 1243 |
-
-Definitions and types:
-
-- `abbrev` [DaoliUCIC.AczelConsistency.Val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L23) (L23)
-- `def` [DaoliUCIC.AczelConsistency.sortVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L26) (L26)
-- `def` [DaoliUCIC.AczelConsistency.IsPropSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L33) (L33)
-- `def` [DaoliUCIC.AczelConsistency.PiClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L78) (L78)
-- `def` [DaoliUCIC.AczelConsistency.decodedFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L112) (L112)
-- `def` [DaoliUCIC.AczelConsistency.DecodedPiClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L162) (L162)
-- `def` [DaoliUCIC.AczelConsistency.dependentProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L180) (L180)
-- `structure` [DaoliUCIC.AczelConsistency.Interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L198) (L198)
-- `inductive` [DaoliUCIC.AczelConsistency.Marked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L205) (L205)
-- `def` [DaoliUCIC.AczelConsistency.Marked.erase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L216) (L216)
-- `def` [DaoliUCIC.AczelConsistency.Marked.rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L225) (L225)
-- `def` [DaoliUCIC.AczelConsistency.Marked.under](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L234) (L234)
-- `def` [DaoliUCIC.AczelConsistency.Marked.bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L238) (L238)
-- `abbrev` [DaoliUCIC.AczelConsistency.ValueRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L281) (L281)
-- `abbrev` [DaoliUCIC.AczelConsistency.Assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L282) (L282)
-- `def` [DaoliUCIC.AczelConsistency.extend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L284) (L284)
-- `def` [DaoliUCIC.AczelConsistency.piEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L290) (L290)
-- `def` [DaoliUCIC.AczelConsistency.lamEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L293) (L293)
-- `def` [DaoliUCIC.AczelConsistency.appEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L299) (L299)
-- `def` [DaoliUCIC.AczelConsistency.letEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L304) (L304)
-- `def` [DaoliUCIC.AczelConsistency.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L307) (L307)
-- `def` [DaoliUCIC.AczelConsistency.Marked.single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L390) (L390)
-- `def` [DaoliUCIC.AczelConsistency.Denotes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L410) (L410)
-- `def` [DaoliUCIC.AczelConsistency.SemValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L412) (L412)
-- `def` [DaoliUCIC.AczelConsistency.mapGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L447) (L447)
-- `def` [DaoliUCIC.AczelConsistency.unionSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L591) (L591)
-- `def` [DaoliUCIC.AczelConsistency.readGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L605) (L605)
-- `def` [DaoliUCIC.AczelConsistency.ArrowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L656) (L656)
-- `def` [DaoliUCIC.AczelConsistency.subsetCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L686) (L686)
-- `def` [DaoliUCIC.AczelConsistency.SubsetClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L701) (L701)
-- `def` [DaoliUCIC.AczelConsistency.Cast.arrowSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L757) (L757)
-- `def` [DaoliUCIC.AczelConsistency.Cast.eqValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L758) (L758)
-- `def` [DaoliUCIC.AczelConsistency.Cast.motiveDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L761) (L761)
-- `def` [DaoliUCIC.AczelConsistency.Cast.minorDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L763) (L763)
-- `def` [DaoliUCIC.AczelConsistency.Cast.recResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L768) (L768)
-- `def` [DaoliUCIC.AczelConsistency.Cast.recAtMotive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L770) (L770)
-- `def` [DaoliUCIC.AczelConsistency.Cast.recAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L771) (L771)
-- `def` [DaoliUCIC.AczelConsistency.Cast.recValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L772) (L772)
-- `def` [DaoliUCIC.AczelConsistency.Cast.fragment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L776) (L776)
-- `abbrev` [DaoliUCIC.AczelConsistency.Cast.app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L782) (L782)
-- `abbrev` [DaoliUCIC.AczelConsistency.Cast.ml](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L783) (L783)
-- `abbrev` [DaoliUCIC.AczelConsistency.Cast.mp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L784) (L784)
-- `abbrev` [DaoliUCIC.AczelConsistency.Cast.U](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L785) (L785)
-- `abbrev` [DaoliUCIC.AczelConsistency.Cast.eqAtM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L786) (L786)
-- `def` [DaoliUCIC.AczelConsistency.Cast.motiveM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L787) (L787)
-- `def` [DaoliUCIC.AczelConsistency.Cast.minorM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L789) (L789)
-- `def` [DaoliUCIC.AczelConsistency.Cast.term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L790) (L790)
-- `def` [DaoliUCIC.AczelConsistency.Cast.ty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L791) (L791)
-- `def` [DaoliUCIC.AczelConsistency.Cast.motiveV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L820) (L820)
-- `def` [DaoliUCIC.AczelConsistency.Cast.minorV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L822) (L822)
-- `def` [DaoliUCIC.AczelConsistency.Cast.value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L900) (L900)
-- `def` [DaoliUCIC.AczelConsistency.Cast.typeValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L901) (L901)
-- `def` [DaoliUCIC.AczelConsistency.TopProduct.ctx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1003) (L1003)
-- `def` [DaoliUCIC.AczelConsistency.TopProduct.term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1005) (L1005)
-- `def` [DaoliUCIC.AczelConsistency.TopProduct.assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1011) (L1011)
-- `def` [DaoliUCIC.AczelConsistency.Saturated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1048) (L1048)
-- `structure` [DaoliUCIC.AczelConsistency.UniverseTower.](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1152) (L1152)
-- `def` [DaoliUCIC.AczelConsistency.emptyAssignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1203) (L1203)
-- `def` [DaoliUCIC.AczelConsistency.ClosedRealizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean#L1207) (L1207)
-
-</details>
-
 <a id="module-9d4ca22ba11a"></a>
 
 <details>
@@ -4176,6 +3968,428 @@ Definitions and types:
 - `def` [Becoming.ExpectedFreeEnergy.Witness.agreeOrNothing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L926) (L926)
 - `def` [Becoming.ExpectedFreeEnergy.Witness.agreeOrNothingByClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L930) (L930)
 - `def` [Becoming.ExpectedFreeEnergy.Witness.swappedPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L935) (L935)
+
+</details>
+
+<a id="module-00dcabf3b882"></a>
+
+<details>
+<summary>FreeEnergyReals.lean — 77 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean) · [Theory](../../chapters/03-KNOWING.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue17-free-energy/DRAFT-NOTES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean`
+
+Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Algebra.BigOperators.Field`, `Becoming.ConditionalWeights`, `Becoming.FreeEnergyCounting`, `ProbabilityCore.DonskerVaradhan`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.FreeEnergy.freeEnergy_eq_divergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L160) | 160 |
+| [Becoming.FreeEnergy.term_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L172) | 172 |
+| [Becoming.FreeEnergy.term_eq_iff_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L189) | 189 |
+| [Becoming.FreeEnergy.term_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L220) | 220 |
+| [Becoming.FreeEnergy.freeEnergy_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L229) | 229 |
+| [Becoming.FreeEnergy.freeEnergy_congr_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L234) | 234 |
+| [Becoming.FreeEnergy.sum_terms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L239) | 239 |
+| [Becoming.FreeEnergy.sum_normalized_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L249) | 249 |
+| [Becoming.FreeEnergy.total_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L256) | 256 |
+| [Becoming.FreeEnergy.surprisal_le_freeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L265) | 265 |
+| [Becoming.FreeEnergy.freeEnergy_eq_surprisal_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L279) | 279 |
+| [Becoming.FreeEnergy.freeEnergy_eq_surprisal_iff_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L297) | 297 |
+| [Becoming.FreeEnergy.posterior_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L304) | 304 |
+| [Becoming.FreeEnergy.posterior_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L309) | 309 |
+| [Becoming.FreeEnergy.sum_posterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L314) | 314 |
+| [Becoming.FreeEnergy.freeEnergy_posterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L320) | 320 |
+| [Becoming.FreeEnergy.minimizes_iff_posterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L330) | 330 |
+| [Becoming.FreeEnergy.freeEnergy_eq_divergence_add_surprisal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L351) | 351 |
+| [Becoming.FreeEnergy.divergence_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L369) | 369 |
+| [Becoming.FreeEnergy.divergence_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L378) | 378 |
+| [Becoming.FreeEnergy.divergence_posterior_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L387) | 387 |
+| [Becoming.FreeEnergy.divergence_posterior_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L398) | 398 |
+| [Becoming.FreeEnergy.freeEnergy_eq_complexity_sub_accuracy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L412) | 412 |
+| [Becoming.FreeEnergy.freeEnergy_eq_energy_sub_entropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L427) | 427 |
+| [Becoming.FreeEnergy.gap_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L436) | 436 |
+| [Becoming.FreeEnergy.Witness.bound_fails_off_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L461) | 461 |
+| [Becoming.ConditionalWeights.Share.toReal_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L486) | 486 |
+| [Becoming.FreeEnergy.share_toReal_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L490) | 490 |
+| [Becoming.ConditionalWeights.Share.toReal_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L496) | 496 |
+| [Becoming.FreeEnergy.surprisal_eq_log_reciprocal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L503) | 503 |
+| [Becoming.FreeEnergy.cast_mass_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L510) | 510 |
+| [Becoming.FreeEnergy.jointShare_part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L523) | 523 |
+| [Becoming.FreeEnergy.jointShare_toReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L533) | 533 |
+| [Becoming.FreeEnergy.recordShare_toReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L545) | 545 |
+| [Becoming.FreeEnergy.sum_jointShare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L557) | 557 |
+| [Becoming.FreeEnergy.givenShare_toReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L572) | 572 |
+| [Becoming.FreeEnergy.givenShare_eq_posterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L585) | 585 |
+| [Becoming.FreeEnergy.weight_zero_of_jointShare_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L610) | 610 |
+| [Becoming.FreeEnergy.record_pos_of_belief](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L630) | 630 |
+| [Becoming.FreeEnergy.record_surprisal_le_freeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L653) | 653 |
+| [Becoming.FreeEnergy.freeEnergy_eq_record_surprisal_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L670) | 670 |
+| [Becoming.FreeEnergy.freeEnergy_givenShare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L697) | 697 |
+| [Becoming.FreeEnergy.minimizes_iff_givenShare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L726) | 726 |
+| [Becoming.FreeEnergy.surprisal_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L769) | 769 |
+| [Becoming.FreeEnergy.cast_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L797) | 797 |
+| [Becoming.FreeEnergy.cast_powerProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L807) | 807 |
+| [Becoming.FreeEnergy.total_pos_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L818) | 818 |
+| [Becoming.FreeEnergy.powerProduct_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L833) | 833 |
+| [Becoming.FreeEnergy.countBelief_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L845) | 845 |
+| [Becoming.FreeEnergy.sum_countBelief](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L849) | 849 |
+| [Becoming.FreeEnergy.countBelief_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L857) | 857 |
+| [Becoming.FreeEnergy.self_pow_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L864) | 864 |
+| [Becoming.FreeEnergy.gap_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L875) | 875 |
+| [Becoming.FreeEnergy.counting_lhs_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L927) | 927 |
+| [Becoming.FreeEnergy.surprisal_le_freeEnergy_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L935) | 935 |
+| [Becoming.FreeEnergy.freeEnergy_eq_surprisal_iff_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L950) | 950 |
+| [Becoming.FreeEnergy.surprisal_lt_freeEnergy_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L978) | 978 |
+| [Becoming.FreeEnergy.surprisal_le_freeEnergy_iff_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L993) | 993 |
+| [Becoming.FreeEnergy.proportional_iff_posterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1022) | 1022 |
+| [Becoming.FreeEnergy.divergence_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1044) | 1044 |
+| [Becoming.FreeEnergy.counts_eq_mul_exp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1063) | 1063 |
+| [Becoming.FreeEnergy.gap_counts_given_record](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1088) | 1088 |
+| [Becoming.ConditionalWeights.Share.same_iff_toReal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1131) | 1131 |
+| [Becoming.FreeEnergy.freeEnergy_eq_record_surprisal_iff_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1147) | 1147 |
+| [Becoming.FreeEnergy.freeEnergy_eq_record_surprisal_iff_toReal_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1186) | 1186 |
+| [Becoming.FreeEnergy.record_surprisal_le_freeEnergy_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1213) | 1213 |
+| [Becoming.FreeEnergy.record_surprisal_lt_freeEnergy_of_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1229) | 1229 |
+| [Becoming.FreeEnergy.Witness.gap_counts_off_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1257) | 1257 |
+| [Becoming.FreeEnergy.Witness.one_count_off_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1291) | 1291 |
+| [Becoming.FreeEnergy.Witness.gap_counts_duplicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1323) | 1323 |
+| [Becoming.FreeEnergy.dv_at_one_recovers_freeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L1349) | 1349 |
+
+Definitions and types:
+
+- `def` [Becoming.FreeEnergy.freeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L150) (L150)
+- `abbrev` [Becoming.FreeEnergy.divergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L155) (L155)
+- `def` [Becoming.FreeEnergy.surprisal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L165) (L165)
+- `def` [Becoming.FreeEnergy.posterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L168) (L168)
+- `def` [Becoming.ConditionalWeights.Share.toReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L482) (L482)
+- `def` [Becoming.FreeEnergy.countBelief](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean#L793) (L793)
+
+</details>
+
+<a id="module-4cd0718b9ba1"></a>
+
+<details>
+<summary>LinearBlankets.lean — 92 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean`
+
+Imports: `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.Tactic`, `Becoming.Blanket`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.LinearBlankets.helmholtz_of_lyapunov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L115) | 115 |
+| [Becoming.LinearBlankets.lyapunov_of_helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L133) | 133 |
+| [Becoming.LinearBlankets.helmholtz_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L145) | 145 |
+| [Becoming.LinearBlankets.entry_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L164) | 164 |
+| [Becoming.LinearBlankets.entry_anti](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L169) | 169 |
+| [Becoming.LinearBlankets.row_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L181) | 181 |
+| [Becoming.LinearBlankets.drift_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L195) | 195 |
+| [Becoming.LinearBlankets.zero_iff_solenoidal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L208) | 208 |
+| [Becoming.LinearBlankets.quad_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L222) | 222 |
+| [Becoming.LinearBlankets.precision_zero_of_autonomous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L236) | 236 |
+| [Becoming.LinearBlankets.unread_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L288) | 288 |
+| [Becoming.LinearBlankets.reverse_through_third](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L297) | 297 |
+| [Becoming.LinearBlankets.reads_nothing_of_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L314) | 314 |
+| [Becoming.LinearBlankets.LagRelay.transpose_B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L344) | 344 |
+| [Becoming.LinearBlankets.LagRelay.lyapunov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L347) | 347 |
+| [Becoming.LinearBlankets.LagRelay.inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L352) | 352 |
+| [Becoming.LinearBlankets.LagRelay.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L356) | 356 |
+| [Becoming.LinearBlankets.LagRelay.sparse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L362) | 362 |
+| [Becoming.LinearBlankets.LagRelay.precision_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L365) | 365 |
+| [Becoming.LinearBlankets.LagRelay.circulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L368) | 368 |
+| [Becoming.LinearBlankets.LagRelay.not_termwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L372) | 372 |
+| [Becoming.LinearBlankets.Circulating.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L387) | 387 |
+| [Becoming.LinearBlankets.Circulating.antisymmetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L391) | 391 |
+| [Becoming.LinearBlankets.Circulating.circulates_and_precision_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L396) | 396 |
+| [Becoming.LinearBlankets.Circulating.not_termwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L402) | 402 |
+| [Becoming.LinearBlankets.Unsparse.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L417) | 417 |
+| [Becoming.LinearBlankets.Unsparse.antisymmetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L421) | 421 |
+| [Becoming.LinearBlankets.Unsparse.precision_zero_and_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L425) | 425 |
+| [Becoming.LinearBlankets.mode_stationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L439) | 439 |
+| [Becoming.LinearBlankets.mode_unread_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L445) | 445 |
+| [Becoming.LinearBlankets.euler_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L484) | 484 |
+| [Becoming.LinearBlankets.glue_split_of_ne_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L526) | 526 |
+| [Becoming.LinearBlankets.glue_split_of_ne_internal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L532) | 532 |
+| [Becoming.LinearBlankets.split_euler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L538) | 538 |
+| [Becoming.LinearBlankets.split_euler_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L555) | 555 |
+| [Becoming.LinearBlankets.euler_agent_through_sensory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L565) | 565 |
+| [Becoming.LinearBlankets.em_agent_through_sensory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L591) | 591 |
+| [Becoming.LinearBlankets.precision_zero_of_footnote13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L619) | 619 |
+| [Becoming.LinearBlankets.em_steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L633) | 633 |
+| [Becoming.LinearBlankets.precision_zero_of_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L672) | 672 |
+| [Becoming.LinearBlankets.em_keeps_four_part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L684) | 684 |
+| [Becoming.LinearBlankets.em_active_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L705) | 705 |
+| [Becoming.LinearBlankets.Autonomous.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L741) | 741 |
+| [Becoming.LinearBlankets.Autonomous.antisymmetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L745) | 745 |
+| [Becoming.LinearBlankets.Autonomous.sparse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L748) | 748 |
+| [Becoming.LinearBlankets.Autonomous.autonomous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L751) | 751 |
+| [Becoming.LinearBlankets.Autonomous.precision_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L757) | 757 |
+| [Becoming.LinearBlankets.Autonomous.circulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L765) | 765 |
+| [Becoming.LinearBlankets.Autonomous.termwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L770) | 770 |
+| [Becoming.LinearBlankets.Autonomous.em_coupling_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L778) | 778 |
+| [Becoming.LinearBlankets.Autonomous.emS_steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L801) | 801 |
+| [Becoming.LinearBlankets.Autonomous.emS_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L805) | 805 |
+| [Becoming.LinearBlankets.Autonomous.em_loses_internal_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L813) | 813 |
+| [Becoming.LinearBlankets.Autonomous.still_sparse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L816) | 816 |
+| [Becoming.LinearBlankets.Autonomous.em_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L820) | 820 |
+| [Becoming.LinearBlankets.Autonomous.em_loses_active_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L825) | 825 |
+| [Becoming.LinearBlankets.ThreePart.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L843) | 843 |
+| [Becoming.LinearBlankets.ThreePart.inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L846) | 846 |
+| [Becoming.LinearBlankets.ThreePart.inverse'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L850) | 850 |
+| [Becoming.LinearBlankets.ThreePart.steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L855) | 855 |
+| [Becoming.LinearBlankets.ThreePart.no_four_part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L863) | 863 |
+| [Becoming.LinearBlankets.ThreePart.em_loses_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L876) | 876 |
+
+Definitions and types:
+
+- `def` [Becoming.LinearBlankets.TermwiseUnread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L281) (L281)
+- `def` [Becoming.LinearBlankets.LagRelay.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L334) (L334)
+- `def` [Becoming.LinearBlankets.LagRelay.BT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L335) (L335)
+- `def` [Becoming.LinearBlankets.LagRelay.S](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L337) (L337)
+- `def` [Becoming.LinearBlankets.LagRelay.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L339) (L339)
+- `def` [Becoming.LinearBlankets.LagRelay.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L342) (L342)
+- `def` [Becoming.LinearBlankets.Circulating.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L381) (L381)
+- `def` [Becoming.LinearBlankets.Circulating.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L383) (L383)
+- `def` [Becoming.LinearBlankets.Circulating.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L385) (L385)
+- `def` [Becoming.LinearBlankets.Unsparse.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L411) (L411)
+- `def` [Becoming.LinearBlankets.Unsparse.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L413) (L413)
+- `def` [Becoming.LinearBlankets.Unsparse.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L415) (L415)
+- `def` [Becoming.LinearBlankets.mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L435) (L435)
+- `inductive` [Becoming.LinearBlankets.Part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L467) (L467)
+- `def` [Becoming.LinearBlankets.SparseCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L475) (L475)
+- `def` [Becoming.LinearBlankets.euler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L480) (L480)
+- `abbrev` [Becoming.LinearBlankets.Coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L494) (L494)
+- `def` [Becoming.LinearBlankets.glue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L497) (L497)
+- `def` [Becoming.LinearBlankets.split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L506) (L506)
+- `def` [Becoming.LinearBlankets.eulerLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L515) (L515)
+- `def` [Becoming.LinearBlankets.emRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L582) (L582)
+- `def` [Becoming.LinearBlankets.Autonomous.part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L728) (L728)
+- `def` [Becoming.LinearBlankets.Autonomous.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L731) (L731)
+- `def` [Becoming.LinearBlankets.Autonomous.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L735) (L735)
+- `def` [Becoming.LinearBlankets.Autonomous.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L738) (L738)
+- `def` [Becoming.LinearBlankets.Autonomous.emA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L786) (L786)
+- `def` [Becoming.LinearBlankets.Autonomous.emS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L788) (L788)
+- `def` [Becoming.LinearBlankets.Autonomous.emM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L794) (L794)
+- `def` [Becoming.LinearBlankets.ThreePart.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L838) (L838)
+- `def` [Becoming.LinearBlankets.ThreePart.S](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L840) (L840)
+
+</details>
+
+<a id="module-9e5b005989da"></a>
+
+<details>
+<summary>FrontierB.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean`
+
+Imports: `FrontierB.RevealedPreferenceCore`, `FrontierB.MarkovBasinStability`, `FrontierB.PostQuantumUniversality`, `FrontierB.ContinuousOntologyDiscovery`, `FrontierB.TrustWriteSeparation`, `FrontierB.Synthesis`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-a16dd3fb9bfd"></a>
+
+<details>
+<summary>ContinuousOntologyDiscovery.lean — 94 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean`
+
+Imports: `ConstructiveSynthesis.ContinualWeightFlowBridge`, `RealDynamics.OperationalDichotomy`, `OpenFrontier.NonMarkovRobustness`, `Becoming.EvaluativeIndependence`, `Mathlib.LinearAlgebra.LinearIndependent.Defs`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FrontierB.ContinuousOntologyDiscovery.frameLinComb_eq_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L98) | 98 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_iff_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L103) | 103 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_frameLinComb_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L111) | 111 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_sum_smul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L125) | 125 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_inFrameSpan_inFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L130) | 130 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameKernel_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L139) | 139 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameKernel_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L145) | 145 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L151) | 151 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L157) | 157 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L166) | 166 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L175) | 175 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_feature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L183) | 183 |
+| [FrontierB.ContinuousOntologyDiscovery.frameReadout_add_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L189) | 189 |
+| [FrontierB.ContinuousOntologyDiscovery.proxy_readout_blind_to_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L199) | 199 |
+| [FrontierB.ContinuousOntologyDiscovery.proxy_gradient_trapped_in_feature_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L216) | 216 |
+| [FrontierB.ContinuousOntologyDiscovery.proxyGradTraj_trapped_in_feature_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L233) | 233 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_in_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L257) | 257 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L261) | 261 |
+| [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L266) | 266 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_of_inFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L270) | 270 |
+| [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_of_inFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L278) | 278 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_feature_frameProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L283) | 283 |
+| [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_in_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L298) | 298 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_frameProj_gramSchmidtResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L305) | 305 |
+| [FrontierB.ContinuousOntologyDiscovery.eucSqNorm_frameProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L310) | 310 |
+| [FrontierB.ContinuousOntologyDiscovery.pythagorean_frame_decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L324) | 324 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_sq_dist_decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L339) | 339 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_minimizes_sq_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L359) | 359 |
+| [FrontierB.ContinuousOntologyDiscovery.birthFeature_in_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L373) | 373 |
+| [FrontierB.ContinuousOntologyDiscovery.birthFeature_unit_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L378) | 378 |
+| [FrontierB.ContinuousOntologyDiscovery.appendFeature_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L395) | 395 |
+| [FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L424) | 424 |
+| [FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_card_le_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L441) | 441 |
+| [FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_card_lt_dim_of_residual_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L447) | 447 |
+| [FrontierB.ContinuousOntologyDiscovery.endogenous_birth_escapes_prior_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L457) | 457 |
+| [FrontierB.ContinuousOntologyDiscovery.endogenous_birth_eliminates_residual_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L471) | 471 |
+| [FrontierB.ContinuousOntologyDiscovery.linearHeadReadout_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L519) | 519 |
+| [FrontierB.ContinuousOntologyDiscovery.boundedBirthStack_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L584) | 584 |
+| [FrontierB.ContinuousOntologyDiscovery.orthogonal_birth_zero_interference_on_prior_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L638) | 638 |
+| [FrontierB.ContinuousOntologyDiscovery.noiseExpandIter_fields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L750) | 750 |
+| [FrontierB.ContinuousOntologyDiscovery.over_expansion_breaks_viability_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L793) | 793 |
+| [FrontierB.ContinuousOntologyDiscovery.gatedBirthStep_burden_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L936) | 936 |
+| [FrontierB.ContinuousOntologyDiscovery.clearingBirth_trace_invariants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L946) | 946 |
+| [FrontierB.ContinuousOntologyDiscovery.clearingBirth_finite_step_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L978) | 978 |
+| [FrontierB.ContinuousOntologyDiscovery.gated_birth_strictly_improves_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1021) | 1021 |
+| [FrontierB.ContinuousOntologyDiscovery.ville_gated_birth_false_trigger_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1193) | 1193 |
+| [FrontierB.ContinuousOntologyDiscovery.witnessFrame0_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1239) | 1239 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_eucDot_e0_r](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1252) | 1252 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_frameProj_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1257) | 1257 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_gramSchmidtResidual_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1262) | 1262 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_gramSchmidtResidual_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1269) | 1269 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_residual_sqNorm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1276) | 1276 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_residual_norm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1283) | 1283 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_birthFeature_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1289) | 1289 |
+| [FrontierB.ContinuousOntologyDiscovery.concrete_d3_m1_to_m2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1313) | 1313 |
+| [FrontierB.ContinuousOntologyDiscovery.concrete_ville_gated_birth_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1482) | 1482 |
+| [FrontierB.ContinuousOntologyDiscovery.continuous_discovery_no_green_light](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1596) | 1596 |
+| [FrontierB.ContinuousOntologyDiscovery.continuous_discovery_no_green_light_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1672) | 1672 |
+| [FrontierB.ContinuousOntologyDiscovery.continuous_discovery_respects_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1716) | 1716 |
+
+Definitions and types:
+
+- `def` [FrontierB.ContinuousOntologyDiscovery.FeatureFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L79) (L79)
+- `def` [FrontierB.ContinuousOntologyDiscovery.frameReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L83) (L83)
+- `def` [FrontierB.ContinuousOntologyDiscovery.InFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L87) (L87)
+- `def` [FrontierB.ContinuousOntologyDiscovery.frameLinComb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L91) (L91)
+- `def` [FrontierB.ContinuousOntologyDiscovery.InFrameSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L95) (L95)
+- `def` [FrontierB.ContinuousOntologyDiscovery.proxyGradTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L206) (L206)
+- `def` [FrontierB.ContinuousOntologyDiscovery.IsOrthonormalFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L245) (L245)
+- `def` [FrontierB.ContinuousOntologyDiscovery.frameProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L250) (L250)
+- `def` [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L254) (L254)
+- `def` [FrontierB.ContinuousOntologyDiscovery.birthFeature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L366) (L366)
+- `def` [FrontierB.ContinuousOntologyDiscovery.appendFeature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L370) (L370)
+- `def` [FrontierB.ContinuousOntologyDiscovery.linearHeadReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L516) (L516)
+- `def` [FrontierB.ContinuousOntologyDiscovery.rank1ResidualBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L528) (L528)
+- `def` [FrontierB.ContinuousOntologyDiscovery.birthResidualVecLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L533) (L533)
+- `def` [FrontierB.ContinuousOntologyDiscovery.stackPassThroughGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L569) (L569)
+- `def` [FrontierB.ContinuousOntologyDiscovery.boundedBirthStackProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L574) (L574)
+- `structure` [FrontierB.ContinuousOntologyDiscovery.ViabilityConeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L702) (L702)
+- `def` [FrontierB.ContinuousOntologyDiscovery.ViabilityConeState.ofFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L716) (L716)
+- `def` [FrontierB.ContinuousOntologyDiscovery.totalBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L730) (L730)
+- `def` [FrontierB.ContinuousOntologyDiscovery.viabilityHeadroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L734) (L734)
+- `def` [FrontierB.ContinuousOntologyDiscovery.InViabilityCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L738) (L738)
+- `def` [FrontierB.ContinuousOntologyDiscovery.noiseExpandStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L744) (L744)
+- `def` [FrontierB.ContinuousOntologyDiscovery.breachNoiseSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L778) (L778)
+- `def` [FrontierB.ContinuousOntologyDiscovery.gatedBirthStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L902) (L902)
+- `def` [FrontierB.ContinuousOntologyDiscovery.gatedBirthProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L918) (L918)
+- `def` [FrontierB.ContinuousOntologyDiscovery.clearingBirthProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L923) (L923)
+- `def` [FrontierB.ContinuousOntologyDiscovery.villeBirthTriggered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1176) (L1176)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessE0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1220) (L1220)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessE1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1224) (L1224)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessFrame0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1228) (L1228)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessHiddenR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1232) (L1232)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessResPerp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1236) (L1236)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessConeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1248) (L1248)
+- `def` [FrontierB.ContinuousOntologyDiscovery.ZeroHiddenResidualPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1580) (L1580)
+- `def` [FrontierB.ContinuousOntologyDiscovery.ContinuousDiscoveryLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1701) (L1701)
+
+</details>
+
+<a id="module-61b6bf755a7c"></a>
+
+<details>
+<summary>MarkovBasinStability.lean — 68 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean`
+
+Imports: `OpenFrontier.BasinSelectionFirewall`, `ProbabilityCore.DonskerVaradhan`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `Becoming.Clearing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FrontierB.MarkovBasinStability.kmrBirth_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L116) | 116 |
+| [FrontierB.MarkovBasinStability.kmrDeath_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L122) | 122 |
+| [FrontierB.MarkovBasinStability.kmrBirth_add_death_interior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L128) | 128 |
+| [FrontierB.MarkovBasinStability.kmrTrans_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L136) | 136 |
+| [FrontierB.MarkovBasinStability.fin_sum_eq_add_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L147) | 147 |
+| [FrontierB.MarkovBasinStability.kmrTrans_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L165) | 165 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L245) | 245 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L250) | 250 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L256) | 256 |
+| [FrontierB.MarkovBasinStability.kmrWeight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L263) | 263 |
+| [FrontierB.MarkovBasinStability.kmrWeight_detailed_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L268) | 268 |
+| [FrontierB.MarkovBasinStability.kmrNormalizer_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L315) | 315 |
+| [FrontierB.MarkovBasinStability.kmrStationary_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L327) | 327 |
+| [FrontierB.MarkovBasinStability.kmrStationary_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L333) | 333 |
+| [FrontierB.MarkovBasinStability.kmrStationary_detailed_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L341) | 341 |
+| [FrontierB.MarkovBasinStability.kmrStationary_is_stationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L351) | 351 |
+| [FrontierB.MarkovBasinStability.kmrStationary_flux_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L366) | 366 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_mul_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L429) | 429 |
+| [FrontierB.MarkovBasinStability.kmrStationary_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L448) | 448 |
+| [FrontierB.MarkovBasinStability.kmrResistToCoop_eq_minMut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L495) | 495 |
+| [FrontierB.MarkovBasinStability.kmrThresholdIdx_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L499) | 499 |
+| [FrontierB.MarkovBasinStability.kmrDriftUp_iff_gt_thresholdIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L507) | 507 |
+| [FrontierB.MarkovBasinStability.kmrRatio_lt_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L527) | 527 |
+| [FrontierB.MarkovBasinStability.kmrRatio_eq_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L546) | 546 |
+| [FrontierB.MarkovBasinStability.kmrRatio_gt_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L564) | 564 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_eq_pow_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L581) | 581 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_mul_pow_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L589) | 589 |
+| [FrontierB.MarkovBasinStability.kmrCoopExcessExp_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L634) | 634 |
+| [FrontierB.MarkovBasinStability.kmrCoopExcessExp_pos_of_ne_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L641) | 641 |
+| [FrontierB.MarkovBasinStability.kmrDefectExcessExp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L652) | 652 |
+| [FrontierB.MarkovBasinStability.kmrDefectExcessExp_pos_of_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L657) | 657 |
+| [FrontierB.MarkovBasinStability.kmrWeight_div_last_eq_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L666) | 666 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_coop_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L713) | 713 |
+| [FrontierB.MarkovBasinStability.kmrWeight_eq_defect_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L729) | 729 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_defect_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L751) | 751 |
+| [FrontierB.MarkovBasinStability.tendsto_kmrOdds_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L764) | 764 |
+| [FrontierB.MarkovBasinStability.tendsto_kmrOdds_pow_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L772) | 772 |
+| [FrontierB.MarkovBasinStability.tippingThreshold_lt_half_of_resistToCoop_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L776) | 776 |
+| [FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L797) | 797 |
+| [FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L865) | 865 |
+| [FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable_eventually](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L925) | 925 |
+| [FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable_eventually](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L956) | 956 |
+| [FrontierB.MarkovBasinStability.interface_knobs_flip_markov_stationary_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L995) | 995 |
+| [FrontierB.MarkovBasinStability.markov_basin_flip_preserves_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1081) | 1081 |
+| [FrontierB.MarkovBasinStability.precautionary_exceeds_threshold_of_tail_scenario](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1125) | 1125 |
+| [FrontierB.MarkovBasinStability.precautionary_minimax_widens_to_candidate_reflux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1180) | 1180 |
+| [FrontierB.MarkovBasinStability.precautionary_widening_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1260) | 1260 |
+| [FrontierB.MarkovBasinStability.precautionary_invariance_on_uncoupled_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1333) | 1333 |
+| [FrontierB.MarkovBasinStability.precautionary_prudence_stops_at_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1378) | 1378 |
+
+Definitions and types:
+
+- `def` [FrontierB.MarkovBasinStability.kmrDriftUp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L85) (L85)
+- `def` [FrontierB.MarkovBasinStability.kmrBirth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L91) (L91)
+- `def` [FrontierB.MarkovBasinStability.kmrDeath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L98) (L98)
+- `def` [FrontierB.MarkovBasinStability.kmrTrans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L108) (L108)
+- `def` [FrontierB.MarkovBasinStability.kmrWeightNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L236) (L236)
+- `def` [FrontierB.MarkovBasinStability.kmrWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L241) (L241)
+- `def` [FrontierB.MarkovBasinStability.kmrNormalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L312) (L312)
+- `def` [FrontierB.MarkovBasinStability.kmrStationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L322) (L322)
+- `def` [FrontierB.MarkovBasinStability.kmrThresholdIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L482) (L482)
+- `def` [FrontierB.MarkovBasinStability.kmrResistToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L487) (L487)
+- `def` [FrontierB.MarkovBasinStability.kmrResistToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L492) (L492)
+- `def` [FrontierB.MarkovBasinStability.kmrCoopExcessExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L618) (L618)
+- `def` [FrontierB.MarkovBasinStability.kmrDefectExcessExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L627) (L627)
+- `def` [FrontierB.MarkovBasinStability.MarkovSteersToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1062) (L1062)
+- `def` [FrontierB.MarkovBasinStability.expectedRefluxBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1114) (L1114)
+- `def` [FrontierB.MarkovBasinStability.worstCaseRefluxBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1118) (L1118)
+- `def` [FrontierB.MarkovBasinStability.unrefutedScenarios](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1154) (L1154)
+- `def` [FrontierB.MarkovBasinStability.concretePrecautionaryTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1243) (L1243)
+- `def` [FrontierB.MarkovBasinStability.PrecautionaryMinimaxInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1351) (L1351)
 
 </details>
 

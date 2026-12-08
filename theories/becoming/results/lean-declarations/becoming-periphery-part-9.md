@@ -11,1262 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 10
 
-<a id="module-e0669b463ec5"></a>
-
-<details>
-<summary>SubalgebraBoundary.lean — 120 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean) · [Theory](../../daoli/BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean`
-
-Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `Becoming.OpenComposition`, `ObservationalChannels.ObservationalFidelity`, `Becoming.Frame`, `Mathlib.Algebra.Order.Floor.Defs`, `Mathlib.Algebra.Order.Floor.Ring`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOperatorLayer.localOp_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L184) | 184 |
-| [QuantumOperatorLayer.localOp_apply_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L189) | 189 |
-| [QuantumOperatorLayer.localOp_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L195) | 195 |
-| [QuantumOperatorLayer.mem_localSubalgebra_iff_exists_localOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L205) | 205 |
-| [QuantumOperatorLayer.commutantOp_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L364) | 364 |
-| [QuantumOperatorLayer.commutantOp_apply_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L369) | 369 |
-| [QuantumOperatorLayer.commutantOp_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L375) | 375 |
-| [QuantumOperatorLayer.mem_commutantSubalgebra_iff_exists_commutantOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L385) | 385 |
-| [QuantumOperatorLayer.localElem_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L416) | 416 |
-| [QuantumOperatorLayer.localElem_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L422) | 422 |
-| [QuantumOperatorLayer.localElem_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L430) | 430 |
-| [QuantumOperatorLayer.localElem_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L440) | 440 |
-| [QuantumOperatorLayer.commutantElem_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L458) | 458 |
-| [QuantumOperatorLayer.commutantElem_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L464) | 464 |
-| [QuantumOperatorLayer.commutantElem_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L472) | 472 |
-| [QuantumOperatorLayer.commutantElem_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L482) | 482 |
-| [QuantumOperatorLayer.centralProj_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L498) | 498 |
-| [QuantumOperatorLayer.centralProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L510) | 510 |
-| [QuantumOperatorLayer.centralProj_mem_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L538) | 538 |
-| [QuantumOperatorLayer.centralProj_mem_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L566) | 566 |
-| [QuantumOperatorLayer.centerOp_eq_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L600) | 600 |
-| [QuantumOperatorLayer.centerOp_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L614) | 614 |
-| [QuantumOperatorLayer.typeI_commutant_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L665) | 665 |
-| [QuantumOperatorLayer.typeI_double_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L815) | 815 |
-| [QuantumOperatorLayer.typeI_center_eq_span_centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L916) | 916 |
-| [QuantumOperatorLayer.center_finrank_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L996) | 996 |
-| [QuantumOperatorLayer.condExpKraus_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1018) | 1018 |
-| [QuantumOperatorLayer.condExpKraus_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1027) | 1027 |
-| [QuantumOperatorLayer.condExpKraus_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1034) | 1034 |
-| [QuantumOperatorLayer.condExpKraus_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1041) | 1041 |
-| [QuantumOperatorLayer.condExpChannel_apply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1148) | 1148 |
-| [QuantumOperatorLayer.condExpChannel_apply_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1255) | 1255 |
-| [QuantumOperatorLayer.condExpChannel_apply_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1263) | 1263 |
-| [QuantumOperatorLayer.condExpChannel_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1288) | 1288 |
-| [QuantumOperatorLayer.condExpChannel_adjoint_eq_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1295) | 1295 |
-| [QuantumOperatorLayer.condExpChannel_adjoint_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1310) | 1310 |
-| [QuantumOperatorLayer.condExpChannel_preserves_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1318) | 1318 |
-| [QuantumOperatorLayer.condExp_is_cptp_projection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1328) | 1328 |
-| [QuantumOperatorLayer.commutantCondExpKraus_apply_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1352) | 1352 |
-| [QuantumOperatorLayer.commutantCondExpKraus_apply_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1361) | 1361 |
-| [QuantumOperatorLayer.commutantCondExpKraus_apply_ne_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1368) | 1368 |
-| [QuantumOperatorLayer.commutantCondExpKraus_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1375) | 1375 |
-| [QuantumOperatorLayer.commutantCondExpChannel_apply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1478) | 1478 |
-| [QuantumOperatorLayer.commutantCondExpChannel_apply_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1585) | 1585 |
-| [QuantumOperatorLayer.commutantCondExpChannel_apply_eq_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1593) | 1593 |
-| [QuantumOperatorLayer.commutantCondExpChannel_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1618) | 1618 |
-| [QuantumOperatorLayer.commutantCondExpChannel_adjoint_eq_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1626) | 1626 |
-| [QuantumOperatorLayer.commutantCondExpChannel_preserves_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1641) | 1641 |
-| [QuantumOperatorLayer.edgeLaw_condExp_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1663) | 1663 |
-| [QuantumOperatorLayer.edgeLaw_commutantCondExp_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1673) | 1673 |
-| [QuantumOperatorLayer.centralProj_mul_trace_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1683) | 1683 |
-| [QuantumOperatorLayer.centralProj_mul_trace_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1692) | 1692 |
-| [QuantumOperatorLayer.center_expectation_eq_edgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1709) | 1709 |
-| [QuantumOperatorLayer.condExp_commutantCondExp_eq_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1721) | 1721 |
-| [QuantumOperatorLayer.obsA_indep_j](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1807) | 1807 |
-| [QuantumOperatorLayer.obsA'_indep_i](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1824) | 1824 |
-| [QuantumOperatorLayer.commutantChannel_preserves_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1884) | 1884 |
-| [QuantumOperatorLayer.drainWitnessOp_mem_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1971) | 1971 |
-| [QuantumOperatorLayer.commutantElem_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1978) | 1978 |
-| [QuantumOperatorLayer.drainWitnessOp_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1997) | 1997 |
-| [QuantumOperatorLayer.drainWitnessOp_not_mem_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2005) | 2005 |
-| [QuantumOperatorLayer.commutantPinchChannel_apply_offDiag_J](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2085) | 2085 |
-| [QuantumOperatorLayer.drainWitnessOp_mul_pinch_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2122) | 2122 |
-| [QuantumOperatorLayer.drainWitnessOp_sq_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2150) | 2150 |
-| [QuantumOperatorLayer.drainWitnessOp_abs_trace_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2291) | 2291 |
-| [QuantumOperatorLayer.commutant_drain_blind_to_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2345) | 2345 |
-| [QuantumOperatorLayer.densityState_entry_norm_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2466) | 2466 |
-| [QuantumOperatorLayer.obsA_le_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2574) | 2574 |
-| [QuantumOperatorLayer.obsA'_le_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2599) | 2599 |
-| [QuantumOperatorLayer.drawExt_le_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2624) | 2624 |
-| [QuantumOperatorLayer.widening_subalgebra_heals_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2645) | 2645 |
-| [QuantumOperatorLayer.twoSector_card_eq_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2809) | 2809 |
-| [QuantumOperatorLayer.twoSector_center_nontrivial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2813) | 2813 |
-| [QuantumOperatorLayer.twoSector_local_noncommutative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2835) | 2835 |
-| [QuantumOperatorLayer.unitLocal_le_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2874) | 2874 |
-| [QuantumOperatorLayer.unitLocal_center_eq_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2884) | 2884 |
-| [QuantumOperatorLayer.unitLocal_commutative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2890) | 2890 |
-| [QuantumOperatorLayer.unitLocal_condExp_eq_center](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2904) | 2904 |
-| [QuantumOperatorLayer.unitUnit_full_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2919) | 2919 |
-| [QuantumOperatorLayer.l3_commutant_drain_viability_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2959) | 2959 |
-| [QuantumOperatorLayer.l3_commutant_widening_heals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2991) | 2991 |
-
-Definitions and types:
-
-- `abbrev` [QuantumOperatorLayer.SectorIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L45) (L45)
-- `def` [QuantumOperatorLayer.IsLocalMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L50) (L50)
-- `def` [QuantumOperatorLayer.localSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L57) (L57)
-- `def` [QuantumOperatorLayer.localOpEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L173) (L173)
-- `def` [QuantumOperatorLayer.localOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L180) (L180)
-- `def` [QuantumOperatorLayer.IsCommutantMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L230) (L230)
-- `def` [QuantumOperatorLayer.commutantSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L237) (L237)
-- `def` [QuantumOperatorLayer.commutantOpEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L353) (L353)
-- `def` [QuantumOperatorLayer.commutantOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L360) (L360)
-- `def` [QuantumOperatorLayer.localElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L409) (L409)
-- `def` [QuantumOperatorLayer.commutantElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L451) (L451)
-- `def` [QuantumOperatorLayer.centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L493) (L493)
-- `def` [QuantumOperatorLayer.centerOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L595) (L595)
-- `def` [QuantumOperatorLayer.centerAlgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L626) (L626)
-- `def` [QuantumOperatorLayer.centerLinearEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L967) (L967)
-- `def` [QuantumOperatorLayer.condExpKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1005) (L1005)
-- `def` [QuantumOperatorLayer.condExpChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1064) (L1064)
-- `def` [QuantumOperatorLayer.commutantCondExpKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1339) (L1339)
-- `def` [QuantumOperatorLayer.commutantCondExpChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1398) (L1398)
-- `def` [QuantumOperatorLayer.edgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1652) (L1652)
-- `abbrev` [QuantumOperatorLayer.QState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1764) (L1764)
-- `abbrev` [QuantumOperatorLayer.IntA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1770) (L1770)
-- `abbrev` [QuantumOperatorLayer.ObsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1774) (L1774)
-- `abbrev` [QuantumOperatorLayer.DistA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1778) (L1778)
-- `abbrev` [QuantumOperatorLayer.IntA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1785) (L1785)
-- `abbrev` [QuantumOperatorLayer.ObsA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1789) (L1789)
-- `abbrev` [QuantumOperatorLayer.DistA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1793) (L1793)
-- `def` [QuantumOperatorLayer.obsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1800) (L1800)
-- `def` [QuantumOperatorLayer.obsA'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1817) (L1817)
-- `def` [QuantumOperatorLayer.inducedLocalComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1835) (L1835)
-- `def` [QuantumOperatorLayer.inducedCommutantComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1852) (L1852)
-- `def` [QuantumOperatorLayer.composedSubalgebraComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1869) (L1869)
-- `def` [QuantumOperatorLayer.drainWitnessOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L1966) (L1966)
-- `def` [QuantumOperatorLayer.commutantPinchChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2023) (L2023)
-- `def` [QuantumOperatorLayer.drainWitnessState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2303) (L2303)
-- `def` [QuantumOperatorLayer.widenedLocalComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2447) (L2447)
-- `def` [QuantumOperatorLayer.LocalSubalgebraAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2935) (L2935)
-- `def` [QuantumOperatorLayer.quantumExpectGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2942) (L2942)
-- `def` [QuantumOperatorLayer.WidenedSubalgebraAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean#L2947) (L2947)
-
-</details>
-
-<a id="module-ec34829ba8a1"></a>
-
-<details>
-<summary>QuantumShallowAdvantage.lean — 19 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean`
-
-Imports: `QuantumShallowAdvantage.ClassicalLightCone`, `QuantumShallowAdvantage.MerminPeresL1`, `QuantumShallowAdvantage.GHZQuantumPrimitives`, `QuantumShallowAdvantage.QNC0GridProtocol`, `QuantumShallowAdvantage.RandomizedSeparation`, `QuantumShallowAdvantage.NoisyCSSMerminPeres`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.bgk_headline_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L51) | 51 |
-| [QuantumShallowAdvantage.bgk_ghz_marginal_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L75) | 75 |
-| [QuantumShallowAdvantage.ideal_collapse_prefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L96) | 96 |
-| [QuantumShallowAdvantage.idealHardware_alwaysFidelitous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L102) | 102 |
-| [QuantumShallowAdvantage.collapseAfterHardware_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L105) | 105 |
-| [QuantumShallowAdvantage.bgk_finite_grid_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L115) | 115 |
-| [QuantumShallowAdvantage.bgk_sound_monitor_passes_hardware_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L129) | 129 |
-| [QuantumShallowAdvantage.bgkWitnessSystem_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L150) | 150 |
-| [QuantumShallowAdvantage.bgk_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L167) | 167 |
-| [QuantumShallowAdvantage.bgk_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L174) | 174 |
-| [QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L185) | 185 |
-
-Definitions and types:
-
-- `def` [QuantumShallowAdvantage.prefixTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L82) (L82)
-- `def` [QuantumShallowAdvantage.AlwaysFidelitous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L86) (L86)
-- `def` [QuantumShallowAdvantage.idealHardware](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L90) (L90)
-- `def` [QuantumShallowAdvantage.collapseAfterHardware](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L93) (L93)
-- `structure` [QuantumShallowAdvantage.BGKSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L138) (L138)
-- `def` [QuantumShallowAdvantage.BGKLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L143) (L143)
-- `def` [QuantumShallowAdvantage.bgkWitnessSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L148) (L148)
-- `def` [QuantumShallowAdvantage.bgkEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean#L155) (L155)
-
-</details>
-
-<a id="module-4d2cf13c95f5"></a>
-
-<details>
-<summary>ClassicalLightCone.lean — 158 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `ProjectionAudit.Core`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.natBeqRefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L40) | 40 |
-| [QuantumShallowAdvantage.natAddMul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L44) | 44 |
-| [QuantumShallowAdvantage.natMulAssoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L56) | 56 |
-| [QuantumShallowAdvantage.natMulLeftComm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L63) | 63 |
-| [QuantumShallowAdvantage.natSuccSubSucc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L66) | 66 |
-| [QuantumShallowAdvantage.natEqSubOfAddEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L71) | 71 |
-| [QuantumShallowAdvantage.boolAnd_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L79) | 79 |
-| [QuantumShallowAdvantage.boolAnd_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L82) | 82 |
-| [QuantumShallowAdvantage.mk_pair_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L85) | 85 |
-| [QuantumShallowAdvantage.mk_cons_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L89) | 89 |
-| [QuantumShallowAdvantage.listLengthAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L93) | 93 |
-| [QuantumShallowAdvantage.listLengthMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L99) | 99 |
-| [QuantumShallowAdvantage.listMemAppendL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L108) | 108 |
-| [QuantumShallowAdvantage.listMemAppendR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L112) | 112 |
-| [QuantumShallowAdvantage.listMemAppendElim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L116) | 116 |
-| [QuantumShallowAdvantage.listMemMapIntro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L124) | 124 |
-| [QuantumShallowAdvantage.listMemMapElim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L131) | 131 |
-| [QuantumShallowAdvantage.listMemFilterIntro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L138) | 138 |
-| [QuantumShallowAdvantage.listMemFilterElim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L152) | 152 |
-| [QuantumShallowAdvantage.listMemFlatMapIntro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L167) | 167 |
-| [QuantumShallowAdvantage.listMemFlatMapElim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L174) | 174 |
-| [QuantumShallowAdvantage.listAnyTrueIntro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L183) | 183 |
-| [QuantumShallowAdvantage.listAnyTrueElim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L196) | 196 |
-| [QuantumShallowAdvantage.listAllTrueIntro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L206) | 206 |
-| [QuantumShallowAdvantage.listAllTrueElim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L214) | 214 |
-| [QuantumShallowAdvantage.listMapCongr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L222) | 222 |
-| [QuantumShallowAdvantage.listFilterCongr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L228) | 228 |
-| [QuantumShallowAdvantage.finList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L245) | 245 |
-| [QuantumShallowAdvantage.mem_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L251) | 251 |
-| [QuantumShallowAdvantage.flatMap_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L257) | 257 |
-| [QuantumShallowAdvantage.flatMap_length_const_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L266) | 266 |
-| [QuantumShallowAdvantage.flatMap_length_le_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L275) | 275 |
-| [QuantumShallowAdvantage.distinct_append_of_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L284) | 284 |
-| [QuantumShallowAdvantage.distinct_map_of_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L294) | 294 |
-| [QuantumShallowAdvantage.distinct_of_map_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L303) | 303 |
-| [QuantumShallowAdvantage.distinct_flatMap_of_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L310) | 310 |
-| [QuantumShallowAdvantage.distinct_filter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L321) | 321 |
-| [QuantumShallowAdvantage.distinct_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L330) | 330 |
-| [QuantumShallowAdvantage.filter_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L340) | 340 |
-| [QuantumShallowAdvantage.filter_or_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L349) | 349 |
-| [QuantumShallowAdvantage.filter_ne_single_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L380) | 380 |
-| [QuantumShallowAdvantage.filter_and_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L412) | 412 |
-| [QuantumShallowAdvantage.filter_true_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L429) | 429 |
-| [QuantumShallowAdvantage.filter_remove_banned_list_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L433) | 433 |
-| [QuantumShallowAdvantage.ghzPromiseTriples_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L475) | 475 |
-| [QuantumShallowAdvantage.ghzPromiseTriples_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L477) | 477 |
-| [QuantumShallowAdvantage.ghzAllFourBits_eq_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L503) | 503 |
-| [QuantumShallowAdvantage.listFilter_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L507) | 507 |
-| [QuantumShallowAdvantage.listFilter_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L512) | 512 |
-| [QuantumShallowAdvantage.filter4_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L517) | 517 |
-| [QuantumShallowAdvantage.ghz_local_strategy_win_count_le_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L555) | 555 |
-| [QuantumShallowAdvantage.ghz_local_strategy_fails_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L566) | 566 |
-| [QuantumShallowAdvantage.ghz_pauli_framed_local_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L592) | 592 |
-| [QuantumShallowAdvantage.BoolVec.ofFn_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L616) | 616 |
-| [QuantumShallowAdvantage.lightCone_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L655) | 655 |
-| [QuantumShallowAdvantage.eval_eq_of_agree_on_lightCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L671) | 671 |
-| [QuantumShallowAdvantage.eval_closed_under_lightCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L689) | 689 |
-| [QuantumShallowAdvantage.portBeq_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L735) | 735 |
-| [QuantumShallowAdvantage.Port.opposite_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L745) | 745 |
-| [QuantumShallowAdvantage.finBeq_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L769) | 769 |
-| [QuantumShallowAdvantage.finBeq_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L773) | 773 |
-| [QuantumShallowAdvantage.siteBeq_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L784) | 784 |
-| [QuantumShallowAdvantage.siteBeq_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L798) | 798 |
-| [QuantumShallowAdvantage.strictBetweenBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L809) | 809 |
-| [QuantumShallowAdvantage.sortByColumn_ordered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L865) | 865 |
-| [QuantumShallowAdvantage.mem_verticalBetween](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L942) | 942 |
-| [QuantumShallowAdvantage.mem_horizontalBetween](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L957) | 957 |
-| [QuantumShallowAdvantage.routeGridSpec_hub_ports_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L963) | 963 |
-| [QuantumShallowAdvantage.iteTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L986) | 986 |
-| [QuantumShallowAdvantage.iteFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L992) | 992 |
-| [QuantumShallowAdvantage.natNotLeOfGt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L998) | 998 |
-| [QuantumShallowAdvantage.natMulAssoc1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1001) | 1001 |
-| [QuantumShallowAdvantage.routeGridSpec_leg_geom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1006) | 1006 |
-| [QuantumShallowAdvantage.routeGridSpec_paths_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1193) | 1193 |
-| [QuantumShallowAdvantage.encodeGridInput_agree_outside_endpoints](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1340) | 1340 |
-| [QuantumShallowAdvantage.encodeGridInput_at_p₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1358) | 1358 |
-| [QuantumShallowAdvantage.encodeGridInput_at_p₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1376) | 1376 |
-| [QuantumShallowAdvantage.encodeGridInput_at_p₃](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1394) | 1394 |
-| [QuantumShallowAdvantage.siteBackwardCone_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1451) | 1451 |
-| [QuantumShallowAdvantage.evalGrid_eq_of_agree_on_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1463) | 1463 |
-| [QuantumShallowAdvantage.isolated_site_depends_only_on_player](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1493) | 1493 |
-| [QuantumShallowAdvantage.isolated_site_depends_only_on_p₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1511) | 1511 |
-| [QuantumShallowAdvantage.isolated_site_depends_only_on_p₃](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1529) | 1529 |
-| [QuantumShallowAdvantage.isolated_site_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1547) | 1547 |
-| [QuantumShallowAdvantage.isolated_spec_wins_at_most_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1564) | 1564 |
-| [QuantumShallowAdvantage.specToTuple7_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1713) | 1713 |
-| [QuantumShallowAdvantage.mem_allValidTuples_of_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1746) | 1746 |
-| [QuantumShallowAdvantage.guardFalse_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1804) | 1804 |
-| [QuantumShallowAdvantage.allValidTuples_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1836) | 1836 |
-| [QuantumShallowAdvantage.filterMap_map_all_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1873) | 1873 |
-| [QuantumShallowAdvantage.allValidSpecs_map_specToTuple7](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1885) | 1885 |
-| [QuantumShallowAdvantage.mem_allValidSpecs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1890) | 1890 |
-| [QuantumShallowAdvantage.distinct_allValidTuples](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1896) | 1896 |
-| [QuantumShallowAdvantage.distinct_allValidSpecs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1957) | 1957 |
-| [QuantumShallowAdvantage.allValidSpecs_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1963) | 1963 |
-| [QuantumShallowAdvantage.badColCond_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2090) | 2090 |
-| [QuantumShallowAdvantage.badHubCond_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2109) | 2109 |
-| [QuantumShallowAdvantage.isIsolatedBool_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2128) | 2128 |
-| [QuantumShallowAdvantage.collisionCandidates_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2178) | 2178 |
-| [QuantumShallowAdvantage.mem_collisionCandidates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2241) | 2241 |
-| [QuantumShallowAdvantage.badCol_filter_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2257) | 2257 |
-| [QuantumShallowAdvantage.badHub_filter_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2289) | 2289 |
-| [QuantumShallowAdvantage.nonIsolated_specs_count_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2319) | 2319 |
-| [QuantumShallowAdvantage.totalWinCount_le_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2417) | 2417 |
-| [QuantumShallowAdvantage.bgk_classical_win_count_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2459) | 2459 |
-| [QuantumShallowAdvantage.exists_failing_of_sum_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2465) | 2465 |
-| [QuantumShallowAdvantage.bgk_deterministic_nc0_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2518) | 2518 |
-
-Definitions and types:
-
-- `def` [QuantumShallowAdvantage.listFilter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L104) (L104)
-- `def` [QuantumShallowAdvantage.finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L241) (L241)
-- `def` [QuantumShallowAdvantage.GHZPromise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L464) (L464)
-- `def` [QuantumShallowAdvantage.ghzTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L468) (L468)
-- `def` [QuantumShallowAdvantage.ghzPromiseTriples](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L472) (L472)
-- `def` [QuantumShallowAdvantage.ghzWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L493) (L493)
-- `def` [QuantumShallowAdvantage.ghzAllFourBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L497) (L497)
-- `def` [QuantumShallowAdvantage.pauliGHZWin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L582) (L582)
-- `inductive` [QuantumShallowAdvantage.BoolVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L608) (L608)
-- `def` [QuantumShallowAdvantage.BoolVec.ofFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L612) (L612)
-- `structure` [QuantumShallowAdvantage.GateSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L628) (L628)
-- `inductive` [QuantumShallowAdvantage.ClassicalCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L633) (L633)
-- `def` [QuantumShallowAdvantage.ClassicalCircuit.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L639) (L639)
-- `def` [QuantumShallowAdvantage.ClassicalCircuit.lightCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L647) (L647)
-- `abbrev` [QuantumShallowAdvantage.GridSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L718) (L718)
-- `inductive` [QuantumShallowAdvantage.Port](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L721) (L721)
-- `def` [QuantumShallowAdvantage.portBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L728) (L728)
-- `def` [QuantumShallowAdvantage.Port.opposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L739) (L739)
-- `structure` [QuantumShallowAdvantage.ValidGridSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L750) (L750)
-- `def` [QuantumShallowAdvantage.finBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L766) (L766)
-- `def` [QuantumShallowAdvantage.siteBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L781) (L781)
-- `def` [QuantumShallowAdvantage.strictBetweenBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L806) (L806)
-- `def` [QuantumShallowAdvantage.verticalBetween](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L833) (L833)
-- `def` [QuantumShallowAdvantage.horizontalBetween](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L837) (L837)
-- `def` [QuantumShallowAdvantage.cornerSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L841) (L841)
-- `inductive` [QuantumShallowAdvantage.PlayerSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L844) (L844)
-- `def` [QuantumShallowAdvantage.slotBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L847) (L847)
-- `def` [QuantumShallowAdvantage.sortByColumn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L854) (L854)
-- `structure` [QuantumShallowAdvantage.RoutedGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L898) (L898)
-- `def` [QuantumShallowAdvantage.routeFromOrdered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L908) (L908)
-- `def` [QuantumShallowAdvantage.routeGridSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L920) (L920)
-- `abbrev` [QuantumShallowAdvantage.siteInBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1322) (L1322)
-- `def` [QuantumShallowAdvantage.encodeGridInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1326) (L1326)
-- `def` [QuantumShallowAdvantage.xorList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1413) (L1413)
-- `def` [QuantumShallowAdvantage.BGKRelation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1420) (L1420)
-- `abbrev` [QuantumShallowAdvantage.GridCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1439) (L1439)
-- `def` [QuantumShallowAdvantage.evalGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1442) (L1442)
-- `def` [QuantumShallowAdvantage.siteBackwardCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1448) (L1448)
-- `def` [QuantumShallowAdvantage.IsIsolated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1481) (L1481)
-- `abbrev` [QuantumShallowAdvantage.Tuple7](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1708) (L1708)
-- `def` [QuantumShallowAdvantage.specToTuple7](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1710) (L1710)
-- `def` [QuantumShallowAdvantage.allValidTuples](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1736) (L1736)
-- `def` [QuantumShallowAdvantage.guardFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1799) (L1799)
-- `def` [QuantumShallowAdvantage.tupleToValidSpec?](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1810) (L1810)
-- `def` [QuantumShallowAdvantage.allValidSpecs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L1833) (L1833)
-- `def` [QuantumShallowAdvantage.badColCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2071) (L2071)
-- `def` [QuantumShallowAdvantage.badHubCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2075) (L2075)
-- `def` [QuantumShallowAdvantage.isIsolatedBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2079) (L2079)
-- `def` [QuantumShallowAdvantage.collisionCandidates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2165) (L2165)
-- `def` [QuantumShallowAdvantage.winCountSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2408) (L2408)
-- `def` [QuantumShallowAdvantage.totalWinCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean#L2414) (L2414)
-
-</details>
-
-<a id="module-ea40f9d1ff2f"></a>
-
-<details>
-<summary>GHZQuantumPrimitives.lean — 58 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean`
-
-Imports: `QuantumShallowAdvantage.ClassicalLightCone`, `QuantumOperatorLayer.BellBlindness`, `QuantumMultiBody.MultiQubitPauli`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.boolOfFin_finOfBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L52) | 52 |
-| [QuantumShallowAdvantage.finOfBool_boolOfFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L55) | 55 |
-| [QuantumShallowAdvantage.signC_xor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L66) | 66 |
-| [QuantumShallowAdvantage.negIC_normSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L69) | 69 |
-| [QuantumShallowAdvantage.signC_normSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L72) | 72 |
-| [QuantumShallowAdvantage.invSqrt2_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L80) | 80 |
-| [QuantumShallowAdvantage.invSqrt2_conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L88) | 88 |
-| [QuantumShallowAdvantage.invSqrt2_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L91) | 91 |
-| [QuantumShallowAdvantage.normSq_invSqrt2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L94) | 94 |
-| [QuantumShallowAdvantage.hadamardMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L103) | 103 |
-| [QuantumShallowAdvantage.sDagMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L121) | 121 |
-| [QuantumShallowAdvantage.cnotMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L131) | 131 |
-| [QuantumShallowAdvantage.endpointMeasOp_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L148) | 148 |
-| [QuantumShallowAdvantage.pauliFrameMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L177) | 177 |
-| [QuantumShallowAdvantage.endpointMeasOp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L202) | 202 |
-| [QuantumShallowAdvantage.bellPhiPlusVec_outer_eq_bellPhiPlusMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L216) | 216 |
-| [QuantumShallowAdvantage.ghzDensity_single_marginal_maximally_mixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L274) | 274 |
-| [QuantumShallowAdvantage.ghz_prepared_in_depth_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L283) | 283 |
-| [QuantumShallowAdvantage.pauliFrameMat_zero_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L304) | 304 |
-| [QuantumShallowAdvantage.pauliFramedGHZVec_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L310) | 310 |
-| [QuantumShallowAdvantage.negIC_not_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L358) | 358 |
-| [QuantumShallowAdvantage.signC_and_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L363) | 363 |
-| [QuantumShallowAdvantage.negIC_promise_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L367) | 367 |
-| [QuantumShallowAdvantage.ghzOutcomeAmp_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L376) | 376 |
-| [QuantumShallowAdvantage.pauliFramed_ghz_born_prob_win_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L543) | 543 |
-| [QuantumShallowAdvantage.pauliFrameMat_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L615) | 615 |
-| [QuantumShallowAdvantage.framedBellRightVec_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L621) | 621 |
-| [QuantumShallowAdvantage.framedBellLeftVec_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L632) | 632 |
-| [QuantumShallowAdvantage.bellSwapPostVec_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L643) | 643 |
-| [QuantumShallowAdvantage.bell_swap_four_qubit_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L750) | 750 |
-| [QuantumShallowAdvantage.hubGHZFusionPostVec_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L793) | 793 |
-| [QuantumShallowAdvantage.hub_ghz_fusion_six_qubit_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L1004) | 1004 |
-| [QuantumShallowAdvantage.xorList_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L1053) | 1053 |
-| [QuantumShallowAdvantage.path_swapping_exact_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L1079) | 1079 |
-
-Definitions and types:
-
-- `def` [QuantumShallowAdvantage.finOfBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L43) (L43)
-- `def` [QuantumShallowAdvantage.boolOfFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L48) (L48)
-- `def` [QuantumShallowAdvantage.signC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L59) (L59)
-- `def` [QuantumShallowAdvantage.negIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L63) (L63)
-- `def` [QuantumShallowAdvantage.invSqrt2R](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L76) (L76)
-- `def` [QuantumShallowAdvantage.invSqrt2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L78) (L78)
-- `def` [QuantumShallowAdvantage.hadamardMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L100) (L100)
-- `def` [QuantumShallowAdvantage.sDagMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L118) (L118)
-- `def` [QuantumShallowAdvantage.cnotMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L127) (L127)
-- `def` [QuantumShallowAdvantage.endpointMeasOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L145) (L145)
-- `def` [QuantumShallowAdvantage.pauliFrameMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L170) (L170)
-- `def` [QuantumShallowAdvantage.bellPhiPlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L212) (L212)
-- `def` [QuantumShallowAdvantage.ghzVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L224) (L224)
-- `def` [QuantumShallowAdvantage.ghzDensityMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L228) (L228)
-- `def` [QuantumShallowAdvantage.ghzDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L233) (L233)
-- `def` [QuantumShallowAdvantage.pauliFramedGHZVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L295) (L295)
-- `def` [QuantumShallowAdvantage.ghzOutcomeAmp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L351) (L351)
-- `def` [QuantumShallowAdvantage.framedBellRightVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L596) (L596)
-- `def` [QuantumShallowAdvantage.framedBellLeftVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L600) (L600)
-- `def` [QuantumShallowAdvantage.bellSwapPostVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L606) (L606)
-- `def` [QuantumShallowAdvantage.hubGHZFusionPostVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L782) (L782)
-- `def` [QuantumShallowAdvantage.swapStepVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L1061) (L1061)
-- `def` [QuantumShallowAdvantage.pathSwapState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L1070) (L1070)
-- `def` [QuantumShallowAdvantage.pathSwapProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean#L1077) (L1077)
-
-</details>
-
-<a id="module-f75288153b75"></a>
-
-<details>
-<summary>MerminPeresL1.lean — 28 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.mpBoolEq_true_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L102) | 102 |
-| [QuantumShallowAdvantage.mpBoolAnd_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L109) | 109 |
-| [QuantumShallowAdvantage.mpBoolAnd_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L114) | 114 |
-| [QuantumShallowAdvantage.mpXor_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L119) | 119 |
-| [QuantumShallowAdvantage.mpXor_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L122) | 122 |
-| [QuantumShallowAdvantage.mpXor_pair3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L151) | 151 |
-| [QuantumShallowAdvantage.mp_nine_xor_row_eq_col](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L157) | 157 |
-| [QuantumShallowAdvantage.mp_det_no_all_nine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L167) | 167 |
-| [QuantumShallowAdvantage.mpCountTrue_le_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L222) | 222 |
-| [QuantumShallowAdvantage.mpCountTrue_lt_of_not_allTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L227) | 227 |
-| [QuantumShallowAdvantage.mp_det_not_all_nine_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L237) | 237 |
-| [QuantumShallowAdvantage.mp_det_win_count_le_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L275) | 275 |
-| [QuantumShallowAdvantage.mp_det_tight_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L294) | 294 |
-
-Definitions and types:
-
-- `inductive` [QuantumShallowAdvantage.MPIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L29) (L29)
-- `def` [QuantumShallowAdvantage.mpIdxList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L35) (L35)
-- `def` [QuantumShallowAdvantage.allMPQueries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L39) (L39)
-- `structure` [QuantumShallowAdvantage.DetMPStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L48) (L48)
-- `def` [QuantumShallowAdvantage.mpRowEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L69) (L69)
-- `def` [QuantumShallowAdvantage.mpColEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L82) (L82)
-- `def` [QuantumShallowAdvantage.mpBoolEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L95) (L95)
-- `def` [QuantumShallowAdvantage.mpRowParityOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L126) (L126)
-- `def` [QuantumShallowAdvantage.mpColTargetParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L133) (L133)
-- `def` [QuantumShallowAdvantage.mpColParityOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L139) (L139)
-- `def` [QuantumShallowAdvantage.mpDetWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L147) (L147)
-- `def` [QuantumShallowAdvantage.mpAllTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L212) (L212)
-- `def` [QuantumShallowAdvantage.mpCountTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L217) (L217)
-- `def` [QuantumShallowAdvantage.mpDetWinCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L234) (L234)
-- `def` [QuantumShallowAdvantage.mpEightWinStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/MerminPeresL1.lean#L284) (L284)
-
-</details>
-
-<a id="module-12562083911c"></a>
-
-<details>
-<summary>NoisyCSSMerminPeres.lean — 150 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean`
-
-Imports: `QuantumShallowAdvantage.MerminPeresL1`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`, `Mathlib.Data.Nat.Choose.Basic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.mpCountTrue_cast_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L69) | 69 |
-| [QuantumShallowAdvantage.mpDetWinCount_eq_sumNine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L79) | 79 |
-| [QuantumShallowAdvantage.mpRandomizedAvgWinProb_eq_convex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L104) | 104 |
-| [QuantumShallowAdvantage.mp_randomized_lhv_le_eight_ninths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L115) | 115 |
-| [QuantumShallowAdvantage.mpInvSqrt2_pow_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L140) | 140 |
-| [QuantumShallowAdvantage.mpInvSqrt2_pow_six](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L143) | 143 |
-| [QuantumShallowAdvantage.mpQuantumRowColParities_always_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L236) | 236 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L248) | 248 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L256) | 256 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_02](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L264) | 264 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_10](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L272) | 272 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_11](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L280) | 280 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L288) | 288 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_20](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L297) | 297 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_21](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L306) | 306 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one_cell_22](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L315) | 315 |
-| [QuantumShallowAdvantage.mp_quantum_win_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L325) | 325 |
-| [QuantumShallowAdvantage.mp_quantum_avg_win_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L338) | 338 |
-| [QuantumShallowAdvantage.listXor_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L351) | 351 |
-| [QuantumShallowAdvantage.listXor_map_xor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L358) | 358 |
-| [QuantumShallowAdvantage.listXor_map_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L367) | 367 |
-| [QuantumShallowAdvantage.listXor_map_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L375) | 375 |
-| [QuantumShallowAdvantage.listXor_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L383) | 383 |
-| [QuantumShallowAdvantage.listXor_true_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L398) | 398 |
-| [QuantumShallowAdvantage.listXor_range_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L410) | 410 |
-| [QuantumShallowAdvantage.listXor_range_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L428) | 428 |
-| [QuantumShallowAdvantage.isZCheck_and_inPlaqB_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L475) | 475 |
-| [QuantumShallowAdvantage.isXCheck_and_inPlaqB_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L490) | 490 |
-| [QuantumShallowAdvantage.inPlaqCoord_self_card_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L505) | 505 |
-| [QuantumShallowAdvantage.rotatedSurface_css_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L526) | 526 |
-| [QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L569) | 569 |
-| [QuantumShallowAdvantage.rotatedSurface_rot90_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L577) | 577 |
-| [QuantumShallowAdvantage.rot90_maps_xLogical_to_rightCol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L597) | 597 |
-| [QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L607) | 607 |
-| [QuantumShallowAdvantage.listXor_finRange_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L773) | 773 |
-| [QuantumShallowAdvantage.zero_xSyndrome_adjacent_rowParity_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L796) | 796 |
-| [QuantumShallowAdvantage.list_map_const_one_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L903) | 903 |
-| [QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L911) | 911 |
-| [QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L945) | 945 |
-| [QuantumShallowAdvantage.plaqParity_xorErr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1111) | 1111 |
-| [QuantumShallowAdvantage.zLogicalFlip_xorErr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1125) | 1125 |
-| [QuantumShallowAdvantage.hammingWeight_xorErr_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1129) | 1129 |
-| [QuantumShallowAdvantage.decodeFromXSyndrome_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1175) | 1175 |
-| [QuantumShallowAdvantage.minWeightZDecode_congr_syndrome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1188) | 1188 |
-| [QuantumShallowAdvantage.minWeightZDecode_minimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1198) | 1198 |
-| [QuantumShallowAdvantage.minWeightZDecode_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1208) | 1208 |
-| [QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1225) | 1225 |
-| [QuantumShallowAdvantage.decodeFromZSyndrome_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1265) | 1265 |
-| [QuantumShallowAdvantage.minWeightXDecode_congr_syndrome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1278) | 1278 |
-| [QuantumShallowAdvantage.minWeightXDecode_minimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1288) | 1288 |
-| [QuantumShallowAdvantage.minWeightXDecode_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1298) | 1298 |
-| [QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1315) | 1315 |
-| [QuantumShallowAdvantage.bitVecToList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1349) | 1349 |
-| [QuantumShallowAdvantage.bernWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1358) | 1358 |
-| [QuantumShallowAdvantage.sumBitVec_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1382) | 1382 |
-| [QuantumShallowAdvantage.sumBitVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1389) | 1389 |
-| [QuantumShallowAdvantage.sumBitVec_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1396) | 1396 |
-| [QuantumShallowAdvantage.sumBitVec_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1403) | 1403 |
-| [QuantumShallowAdvantage.sumBitVec_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1410) | 1410 |
-| [QuantumShallowAdvantage.sumBitVec4_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1417) | 1417 |
-| [QuantumShallowAdvantage.sumBitVec_total_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1425) | 1425 |
-| [QuantumShallowAdvantage.bernoulli_tail_le_choose_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1434) | 1434 |
-| [QuantumShallowAdvantage.list_getD_cons_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1510) | 1510 |
-| [QuantumShallowAdvantage.list_getD_cons_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1514) | 1514 |
-| [QuantumShallowAdvantage.list_take_countP_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1518) | 1518 |
-| [QuantumShallowAdvantage.list_grid_countP_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1537) | 1537 |
-| [QuantumShallowAdvantage.bitVecToList_countP_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1581) | 1581 |
-| [QuantumShallowAdvantage.hammingWeight_gridOfBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1589) | 1589 |
-| [QuantumShallowAdvantage.singlePatchFailProb_le_choose_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1599) | 1599 |
-| [QuantumShallowAdvantage.four_union_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1634) | 1634 |
-| [QuantumShallowAdvantage.noisy_css_low_weight_prob_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1736) | 1736 |
-| [QuantumShallowAdvantage.sumBool_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1789) | 1789 |
-| [QuantumShallowAdvantage.sumBool4_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1792) | 1792 |
-| [QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1803) | 1803 |
-| [QuantumShallowAdvantage.noisy_css_decoded_game_win_prob_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1859) | 1859 |
-| [QuantumShallowAdvantage.choose_succ_mul_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1867) | 1867 |
-| [QuantumShallowAdvantage.choose_nine_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1887) | 1887 |
-| [QuantumShallowAdvantage.choose_25_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1893) | 1893 |
-| [QuantumShallowAdvantage.choose_49_4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1900) | 1900 |
-| [QuantumShallowAdvantage.choose_81_5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1908) | 1908 |
-| [QuantumShallowAdvantage.noisy_css_d3_beats_eight_ninths_at_q0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1924) | 1924 |
-| [QuantumShallowAdvantage.noisy_css_d3_d5_d7_monotone_at_q1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1949) | 1949 |
-| [QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2005) | 2005 |
-| [QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2021) | 2021 |
-| [QuantumShallowAdvantage.bgk2_law_param_indep_flag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2056) | 2056 |
-| [QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2096) | 2096 |
-| [QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2104) | 2104 |
-| [QuantumShallowAdvantage.bgk2_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2112) | 2112 |
-| [QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2121) | 2121 |
-
-Definitions and types:
-
-- `def` [QuantumShallowAdvantage.mpDetWinReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L60) (L60)
-- `def` [QuantumShallowAdvantage.mpSumNine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L64) (L64)
-- `structure` [QuantumShallowAdvantage.RandomizedMPStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L88) (L88)
-- `def` [QuantumShallowAdvantage.mpRandomizedQueryWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L96) (L96)
-- `def` [QuantumShallowAdvantage.mpRandomizedAvgWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L100) (L100)
-- `def` [QuantumShallowAdvantage.mpInvSqrt2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L138) (L138)
-- `def` [QuantumShallowAdvantage.sumBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L149) (L149)
-- `def` [QuantumShallowAdvantage.sumBool4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L153) (L153)
-- `def` [QuantumShallowAdvantage.mpSel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L157) (L157)
-- `def` [QuantumShallowAdvantage.mpBellInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L162) (L162)
-- `def` [QuantumShallowAdvantage.applyH0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L166) (L166)
-- `def` [QuantumShallowAdvantage.applyH1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L170) (L170)
-- `def` [QuantumShallowAdvantage.applyH2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L174) (L174)
-- `def` [QuantumShallowAdvantage.applyH3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L178) (L178)
-- `def` [QuantumShallowAdvantage.applyCNOT01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L182) (L182)
-- `def` [QuantumShallowAdvantage.applyCNOT23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L186) (L186)
-- `def` [QuantumShallowAdvantage.mpAliceCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L190) (L190)
-- `def` [QuantumShallowAdvantage.mpCircuitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L198) (L198)
-- `def` [QuantumShallowAdvantage.mpAliceRowTuple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L205) (L205)
-- `def` [QuantumShallowAdvantage.mpBobColTuple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L212) (L212)
-- `def` [QuantumShallowAdvantage.mpTupleAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L219) (L219)
-- `def` [QuantumShallowAdvantage.mpQuantumOutcomeWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L226) (L226)
-- `def` [QuantumShallowAdvantage.mpQuantumQueryWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L244) (L244)
-- `def` [QuantumShallowAdvantage.listXor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L347) (L347)
-- `def` [QuantumShallowAdvantage.inPlaqCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L460) (L460)
-- `def` [QuantumShallowAdvantage.inPlaqB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L464) (L464)
-- `def` [QuantumShallowAdvantage.isZCheck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L468) (L468)
-- `def` [QuantumShallowAdvantage.isXCheck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L472) (L472)
-- `def` [QuantumShallowAdvantage.rot90Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L564) (L564)
-- `def` [QuantumShallowAdvantage.xLogicalMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L586) (L586)
-- `def` [QuantumShallowAdvantage.zLogicalMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L590) (L590)
-- `def` [QuantumShallowAdvantage.rightColMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L594) (L594)
-- `def` [QuantumShallowAdvantage.plaqParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L749) (L749)
-- `def` [QuantumShallowAdvantage.rowParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L754) (L754)
-- `def` [QuantumShallowAdvantage.colParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L758) (L758)
-- `def` [QuantumShallowAdvantage.zLogicalFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L762) (L762)
-- `def` [QuantumShallowAdvantage.xLogicalFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L766) (L766)
-- `def` [QuantumShallowAdvantage.hammingWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L770) (L770)
-- `def` [QuantumShallowAdvantage.xorErr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1108) (L1108)
-- `def` [QuantumShallowAdvantage.xSyndromeTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1158) (L1158)
-- `def` [QuantumShallowAdvantage.xSyndromeEx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1162) (L1162)
-- `def` [QuantumShallowAdvantage.decodeFromXSyndrome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1171) (L1171)
-- `def` [QuantumShallowAdvantage.minWeightZDecode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1182) (L1182)
-- `def` [QuantumShallowAdvantage.zSyndromeTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1248) (L1248)
-- `def` [QuantumShallowAdvantage.zSyndromeEx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1252) (L1252)
-- `def` [QuantumShallowAdvantage.decodeFromZSyndrome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1261) (L1261)
-- `def` [QuantumShallowAdvantage.minWeightXDecode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1272) (L1272)
-- `inductive` [QuantumShallowAdvantage.BitVecB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1340) (L1340)
-- `def` [QuantumShallowAdvantage.bitVecToList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1345) (L1345)
-- `def` [QuantumShallowAdvantage.bernWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1354) (L1354)
-- `def` [QuantumShallowAdvantage.bitWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1371) (L1371)
-- `def` [QuantumShallowAdvantage.sumBitVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1376) (L1376)
-- `def` [QuantumShallowAdvantage.gridOfBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1507) (L1507)
-- `def` [QuantumShallowAdvantage.singlePatchFailProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1595) (L1595)
-- `def` [QuantumShallowAdvantage.fourPatchExceedsHalfDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1616) (L1616)
-- `def` [QuantumShallowAdvantage.fourPatchLowWeightProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1624) (L1624)
-- `def` [QuantumShallowAdvantage.patchDecodedZFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1766) (L1766)
-- `def` [QuantumShallowAdvantage.fourPatchDecodedGameWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1774) (L1774)
-- `def` [QuantumShallowAdvantage.noisyCSSMPUnionFailBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L1918) (L1918)
-- `structure` [QuantumShallowAdvantage.BGK2Witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2039) (L2039)
-- `def` [QuantumShallowAdvantage.BGK2NoisyLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/NoisyCSSMerminPeres.lean#L2048) (L2048)
-
-</details>
-
-<a id="module-c73ab3ac9732"></a>
-
-<details>
-<summary>QNC0GridProtocol.lean — 51 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean`
-
-Imports: `QuantumShallowAdvantage.GHZQuantumPrimitives`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.pairwiseDisjoint_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L92) | 92 |
-| [QuantumShallowAdvantage.pairwiseDisjoint_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L105) | 105 |
-| [QuantumShallowAdvantage.distinct_verticalBetween](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L117) | 117 |
-| [QuantumShallowAdvantage.distinct_horizontalBetween](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L123) | 123 |
-| [QuantumShallowAdvantage.distinct_legL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L129) | 129 |
-| [QuantumShallowAdvantage.distinct_legR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L154) | 154 |
-| [QuantumShallowAdvantage.routeGridSpec_legs_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L179) | 179 |
-| [QuantumShallowAdvantage.filterMap_horiz_map_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L249) | 249 |
-| [QuantumShallowAdvantage.mem_horizRow_fst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L266) | 266 |
-| [QuantumShallowAdvantage.distinct_horizEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L281) | 281 |
-| [QuantumShallowAdvantage.distinct_vertEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L289) | 289 |
-| [QuantumShallowAdvantage.routeGridSpec_hub_fst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L470) | 470 |
-| [QuantumShallowAdvantage.activeSiteEntries_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L500) | 500 |
-| [QuantumShallowAdvantage.one_two_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L562) | 562 |
-| [QuantumShallowAdvantage.bgkGridCircuit_depth_eq_five](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L680) | 680 |
-| [QuantumShallowAdvantage.bgkGridCircuit_all_layers_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L684) | 684 |
-| [QuantumShallowAdvantage.bgkGridCircuit_grid_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L701) | 701 |
-| [QuantumShallowAdvantage.hubWinFactor_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L728) | 728 |
-| [QuantumShallowAdvantage.bgkGridCircuit_win_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L772) | 772 |
-
-Definitions and types:
-
-- `abbrev` [QuantumShallowAdvantage.GridQubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L38) (L38)
-- `def` [QuantumShallowAdvantage.IsAdjacentGridSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L41) (L41)
-- `def` [QuantumShallowAdvantage.IsGridLocalEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L48) (L48)
-- `inductive` [QuantumShallowAdvantage.QGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L52) (L52)
-- `def` [QuantumShallowAdvantage.qgateSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L60) (L60)
-- `def` [QuantumShallowAdvantage.GatesDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L65) (L65)
-- `def` [QuantumShallowAdvantage.PairwiseDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L69) (L69)
-- `def` [QuantumShallowAdvantage.GateIsGridLocal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L74) (L74)
-- `structure` [QuantumShallowAdvantage.QLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L79) (L79)
-- `structure` [QuantumShallowAdvantage.GridQuantumCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L85) (L85)
-- `def` [QuantumShallowAdvantage.GridQuantumCircuit.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L89) (L89)
-- `inductive` [QuantumShallowAdvantage.ActiveRole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L233) (L233)
-- `def` [QuantumShallowAdvantage.horizEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L239) (L239)
-- `def` [QuantumShallowAdvantage.vertEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L245) (L245)
-- `def` [QuantumShallowAdvantage.AllGatesAtSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L313) (L313)
-- `def` [QuantumShallowAdvantage.qlayerOfSiteEntries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L318) (L318)
-- `def` [QuantumShallowAdvantage.bgkLayer1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L344) (L344)
-- `def` [QuantumShallowAdvantage.horizCNOTGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L375) (L375)
-- `def` [QuantumShallowAdvantage.vertCNOTGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L381) (L381)
-- `def` [QuantumShallowAdvantage.bgkLayer2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L388) (L388)
-- `def` [QuantumShallowAdvantage.legSwapPorts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L450) (L450)
-- `def` [QuantumShallowAdvantage.endpointActivePort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L467) (L467)
-- `def` [QuantumShallowAdvantage.activeSiteEntries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L484) (L484)
-- `def` [QuantumShallowAdvantage.layer3Gates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L567) (L567)
-- `def` [QuantumShallowAdvantage.layer4Gates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L578) (L578)
-- `def` [QuantumShallowAdvantage.layer5Gates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L586) (L586)
-- `def` [QuantumShallowAdvantage.bgkLayer3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L593) (L593)
-- `def` [QuantumShallowAdvantage.bgkLayer4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L626) (L626)
-- `def` [QuantumShallowAdvantage.bgkLayer5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L654) (L654)
-- `def` [QuantumShallowAdvantage.bgkGridCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L674) (L674)
-- `def` [QuantumShallowAdvantage.hubWinFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L719) (L719)
-- `def` [QuantumShallowAdvantage.bgkGridWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/QNC0GridProtocol.lean#L751) (L751)
-
-</details>
-
-<a id="module-4146f1fcfa83"></a>
-
-<details>
-<summary>RandomizedSeparation.lean — 14 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean) · [Theory](../../topics/QUANTUM-SHALLOW-ADVANTAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean`
-
-Imports: `QuantumShallowAdvantage.ClassicalLightCone`, `QuantumShallowAdvantage.QNC0GridProtocol`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumShallowAdvantage.validSpecs_real_formula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L56) | 56 |
-| [QuantumShallowAdvantage.validSpecs_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L67) | 67 |
-| [QuantumShallowAdvantage.bgk_deterministic_avg_win_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L85) | 85 |
-| [QuantumShallowAdvantage.bgk_randomized_nc0_upper_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L137) | 137 |
-| [QuantumShallowAdvantage.cubic_grid_denom_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L156) | 156 |
-| [QuantumShallowAdvantage.bgk_error_term_le_inv_L](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L182) | 182 |
-| [QuantumShallowAdvantage.bgk_randomized_linear_tail_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L208) | 208 |
-| [QuantumShallowAdvantage.bgk_asymptotic_three_quarters_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L219) | 219 |
-| [QuantumShallowAdvantage.bgk_unconditional_qnc0_vs_nc0_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L243) | 243 |
-| [QuantumShallowAdvantage.bgk_classical_fanin_exponential_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L273) | 273 |
-| [QuantumShallowAdvantage.bgk_classical_depth_log_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L288) | 288 |
-
-Definitions and types:
-
-- `structure` [QuantumShallowAdvantage.RandomizedGridCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L41) (L41)
-- `def` [QuantumShallowAdvantage.detAvgWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L49) (L49)
-- `def` [QuantumShallowAdvantage.avgClassicalWinProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/RandomizedSeparation.lean#L53) (L53)
-
-</details>
-
-<a id="module-a787df77faac"></a>
-
-<details>
-<summary>QuantumUniqueness.lean — 27 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean`
-
-Imports: `QuantumUniqueness.LocalOrthogonality`, `QuantumUniqueness.InformationCausality`, `QuantumUniqueness.EntropicObstruction`, `QuantumUniqueness.BlochBallUniqueness`, `QuantumUniqueness.BoxworldDynamicalTriviality`, `Becoming.Kernel.Modal`, `ProjectionAudit.Core`, `OperationalSpace.Base`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.inv_sqrt_two_abs_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L96) | 96 |
-| [QuantumUniqueness.quantumUniquenessLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L112) | 112 |
-| [QuantumUniqueness.quantumUniquenessLaw_forces_tsirelson_and_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L131) | 131 |
-| [QuantumUniqueness.quantumUniquenessLaw_iso_lo2_clique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L139) | 139 |
-| [QuantumUniqueness.quantumUniquenessLaw_preserves_gbit_separability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L163) | 163 |
-| [QuantumUniqueness.quantumUniquenessLaw_forbids_dim_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L169) | 169 |
-| [QuantumUniqueness.quantumUniquenessLaw_forbids_prBox_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L175) | 175 |
-| [QuantumUniqueness.prBox_inadmissible_under_uniqueness_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L188) | 188 |
-| [QuantumUniqueness.prBox_joint_ic_and_entropy_refutation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L199) | 199 |
-| [QuantumUniqueness.uniformBoxTrace_always_depolarized_ic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L225) | 225 |
-| [QuantumUniqueness.prReleaseTrace_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L230) | 230 |
-| [QuantumUniqueness.prReleaseTrace_not_always_depolarized_ic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L237) | 237 |
-| [QuantumUniqueness.empirical_prefix_monitor_sound_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L257) | 257 |
-| [QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L283) | 283 |
-| [QuantumUniqueness.quantum_uniqueness_open_frontier_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L319) | 319 |
-| [QuantumUniqueness.quantum_uniqueness_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L348) | 348 |
-| [QuantumUniqueness.quantum_uniqueness_param_indep_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L358) | 358 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.QuantumUniquenessSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L80) (L80)
-- `structure` [QuantumUniqueness.QuantumUniquenessLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L91) (L91)
-- `def` [QuantumUniqueness.quantumUniquenessSystemWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L104) (L104)
-- `abbrev` [QuantumUniqueness.BoxTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L206) (L206)
-- `def` [QuantumUniqueness.boxPrefixOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L209) (L209)
-- `def` [QuantumUniqueness.AlwaysDepolarizedIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L214) (L214)
-- `def` [QuantumUniqueness.uniformBoxTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L218) (L218)
-- `def` [QuantumUniqueness.prReleaseTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L222) (L222)
-- `def` [QuantumUniqueness.EmpiricalPrefixMonitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L250) (L250)
-- `def` [QuantumUniqueness.quantumUniquenessFirewallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean#L335) (L335)
-
-</details>
-
-<a id="module-efe11e2da569"></a>
-
-<details>
-<summary>BlochBallUniqueness.lean — 88 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean`
-
-Imports: `OperationalSpace.Base`, `OperationalSpace.Classicality`, `ObservationalChannels.ClassicalL2`, `QuantumOperatorLayer.QuantumL3`, `CausalSpaceProjection.ComplexNecessity`, `CausalSpaceProjection.SpaceHierarchy`, `InevitableLaws.UncertaintyAndFourier`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.operationalChannel_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L51) | 51 |
-| [QuantumUniqueness.operationalChannel_iso_baseNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L60) | 60 |
-| [QuantumUniqueness.operationalChannel_iso_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L71) | 71 |
-| [QuantumUniqueness.ballUnit_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L93) | 93 |
-| [QuantumUniqueness.ballRadiusSq_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L104) | 104 |
-| [QuantumUniqueness.ballRadiusSq_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L107) | 107 |
-| [QuantumUniqueness.ballRadiusSq_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L115) | 115 |
-| [QuantumUniqueness.ballRadiusSq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L123) | 123 |
-| [QuantumUniqueness.ball_spatial_inner_abs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L131) | 131 |
-| [QuantumUniqueness.ballPosPart_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L158) | 158 |
-| [QuantumUniqueness.ballNegPart_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L184) | 184 |
-| [QuantumUniqueness.ballPosPart_sub_ballNegPart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L212) | 212 |
-| [QuantumUniqueness.ballPosPart_add_ballNegPart_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L240) | 240 |
-| [QuantumUniqueness.ball_baseNorm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L280) | 280 |
-| [QuantumUniqueness.ball_isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L306) | 306 |
-| [QuantumUniqueness.ballGPT_self_dual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L324) | 324 |
-| [QuantumUniqueness.ballOrthogonalMap_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L382) | 382 |
-| [QuantumUniqueness.ballOrthogonalMap_radiusSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L386) | 386 |
-| [QuantumUniqueness.ballOrthogonalChannel_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L412) | 412 |
-| [QuantumUniqueness.ballGPT_orthogonal_pure_transitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L438) | 438 |
-| [QuantumUniqueness.ballPlanarRot_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L569) | 569 |
-| [QuantumUniqueness.ballPlanarRot_radiusSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L573) | 573 |
-| [QuantumUniqueness.ballGPT_rotChannel_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L631) | 631 |
-| [QuantumUniqueness.ballGPT_rotChannel_comp_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L648) | 648 |
-| [QuantumUniqueness.ballGPT_rotChannel_neg_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L693) | 693 |
-| [QuantumUniqueness.ballGPT_rotChannel_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L698) | 698 |
-| [QuantumUniqueness.ballGPT_continuous_reversible_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L710) | 710 |
-| [QuantumUniqueness.ballGPT_one_iso_classicalBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L856) | 856 |
-| [QuantumUniqueness.realRebit_psd_iff_ballTwo_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L907) | 907 |
-| [QuantumUniqueness.realRebitToBallTwo_ballTwoToRealRebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L976) | 976 |
-| [QuantumUniqueness.ballTwoToRealRebit_realRebitToBallTwo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L981) | 981 |
-| [QuantumUniqueness.ballGPT_two_iso_realRebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1008) | 1008 |
-| [QuantumUniqueness.qubitToBallThree_ballThreeToQubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1064) | 1064 |
-| [QuantumUniqueness.ballThreeToQubit_qubitToBallThree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1069) | 1069 |
-| [QuantumUniqueness.qubit_psd_iff_ballThree_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1082) | 1082 |
-| [QuantumUniqueness.ballGPT_three_iso_complexQubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1193) | 1193 |
-| [QuantumUniqueness.ballBipInner_prodMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1288) | 1288 |
-| [QuantumUniqueness.single_isUnitVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1305) | 1305 |
-| [QuantumUniqueness.neg_single_isUnitVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1313) | 1313 |
-| [QuantumUniqueness.unit_basis_zero_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1321) | 1321 |
-| [QuantumUniqueness.unit_basis_succ_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1329) | 1329 |
-| [QuantumUniqueness.ballBip_pairing_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1342) | 1342 |
-| [QuantumUniqueness.ballEPRMat_prod_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1437) | 1437 |
-| [QuantumUniqueness.ballEPRMat_self_pairing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1474) | 1474 |
-| [QuantumUniqueness.selfDual_ballBip_epr_forces_D_eq_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1506) | 1506 |
-| [QuantumUniqueness.selfDual_ansatz_epr_candidate_forces_D_eq_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1542) | 1542 |
-| [QuantumUniqueness.selfDual_bilinear_epr_forces_D_eq_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1550) | 1550 |
-| [QuantumUniqueness.ballEPRMat_D3_is_selfDual_ansatz_candidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1564) | 1564 |
-| [QuantumUniqueness.ballBellRefl_orthogonal_det_neg_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1579) | 1579 |
-| [QuantumUniqueness.ballEPRMat_zero_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1587) | 1587 |
-| [QuantumUniqueness.ballEPRMat_zero_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1590) | 1590 |
-| [QuantumUniqueness.ballEPRMat_succ_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1593) | 1593 |
-| [QuantumUniqueness.ballEPRMat_succ_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1596) | 1596 |
-| [QuantumUniqueness.ballBipInner_epr_epr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1599) | 1599 |
-| [QuantumUniqueness.ballBip_D3_bell_basis_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1615) | 1615 |
-| [QuantumUniqueness.ballBip_D3_chiral_exclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1626) | 1626 |
-
-Definitions and types:
-
-- `abbrev` [QuantumUniqueness.BallVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L83) (L83)
-- `def` [QuantumUniqueness.ballRadiusSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L86) (L86)
-- `def` [QuantumUniqueness.ballUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L90) (L90)
-- `def` [QuantumUniqueness.IsUnitVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L97) (L97)
-- `def` [QuantumUniqueness.ballPureVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L101) (L101)
-- `def` [QuantumUniqueness.ballPosPart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L147) (L147)
-- `def` [QuantumUniqueness.ballNegPart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L153) (L153)
-- `def` [QuantumUniqueness.ballBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L251) (L251)
-- `def` [QuantumUniqueness.ballOrthogonalMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L369) (L369)
-- `def` [QuantumUniqueness.ballOrthogonalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L402) (L402)
-- `def` [QuantumUniqueness.ballPlanarRot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L552) (L552)
-- `def` [QuantumUniqueness.ballGPT_rotChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L621) (L621)
-- `def` [QuantumUniqueness.ballOneToBitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L810) (L810)
-- `def` [QuantumUniqueness.bitToBallOneMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L819) (L819)
-- `def` [QuantumUniqueness.ballOneToBitChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L828) (L828)
-- `def` [QuantumUniqueness.bitToBallOneChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L845) (L845)
-- `def` [QuantumUniqueness.ballTwoToRealRebitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L884) (L884)
-- `def` [QuantumUniqueness.realRebitToBallTwoMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L898) (L898)
-- `def` [QuantumUniqueness.ballTwoToRealRebitChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L989) (L989)
-- `def` [QuantumUniqueness.realRebitToBallTwoChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1000) (L1000)
-- `def` [QuantumUniqueness.ballThreeToQubitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1038) (L1038)
-- `def` [QuantumUniqueness.qubitToBallThreeMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1054) (L1054)
-- `def` [QuantumUniqueness.ballThreeToQubitChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1174) (L1174)
-- `def` [QuantumUniqueness.qubitToBallThreeChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1185) (L1185)
-- `abbrev` [QuantumUniqueness.BallBip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1237) (L1237)
-- `def` [QuantumUniqueness.ballProdMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1240) (L1240)
-- `def` [QuantumUniqueness.ballOuterBilinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1244) (L1244)
-- `def` [QuantumUniqueness.ballBipInner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1259) (L1259)
-- `def` [QuantumUniqueness.ballBipInnerBilinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1263) (L1263)
-- `def` [QuantumUniqueness.ballEPRMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1434) (L1434)
-- `def` [QuantumUniqueness.IsSelfDualAnsatzEPRCandidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1534) (L1534)
-- `def` [QuantumUniqueness.ballBellRefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1572) (L1572)
-
-</details>
-
-<a id="module-499a8551b072"></a>
-
-<details>
-<summary>BoxworldDynamicalTriviality.lean — 82 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean`
-
-Imports: `FrontierB.PostQuantumUniversality`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`, `CausalFlowPhysics.DecoherenceAndClassicality`, `Mathlib.Analysis.Convex.Cone.InnerDual`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.RevAuto.applyState_left_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L103) | 103 |
-| [QuantumUniqueness.RevAuto.applyState_right_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L108) | 108 |
-| [QuantumUniqueness.RevAuto.maps_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L113) | 113 |
-| [QuantumUniqueness.RevAuto.eval_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L122) | 122 |
-| [QuantumUniqueness.RevAuto.preserves_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L127) | 127 |
-| [QuantumUniqueness.RevAuto.preserves_isExtremeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L132) | 132 |
-| [QuantumUniqueness.gbit_isExtremeState_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L160) | 160 |
-| [QuantumUniqueness.gbit_revAuto_permutes_vertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L255) | 255 |
-| [QuantumUniqueness.d4LinearMap_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L271) | 271 |
-| [QuantumUniqueness.gbitVertex_sum_eq_two_t](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L303) | 303 |
-| [QuantumUniqueness.gbitVertex_all_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L311) | 311 |
-| [QuantumUniqueness.gbit_revAuto_is_d4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L323) | 323 |
-| [QuantumUniqueness.d4LinearMap_entry_discrete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L499) | 499 |
-| [QuantumUniqueness.gbit_no_continuous_revAuto_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L508) | 508 |
-| [QuantumUniqueness.gbitRayEff_coord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L589) | 589 |
-| [QuantumUniqueness.gbitRayEff_pair_sum_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L608) | 608 |
-| [QuantumUniqueness.gbitRayEff_pair_sum_23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L613) | 613 |
-| [QuantumUniqueness.gbit_effect_eq_nonneg_sum_rays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L619) | 619 |
-| [QuantumUniqueness.gbitProdForm_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L663) | 663 |
-| [QuantumUniqueness.gbitProdForm_smul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L667) | 667 |
-| [QuantumUniqueness.gbitProdForm_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L671) | 671 |
-| [QuantumUniqueness.gbitProdForm_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L675) | 675 |
-| [QuantumUniqueness.gbitBip_pos_iff_sixteen_rays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L706) | 706 |
-| [QuantumUniqueness.gbitBip_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L771) | 771 |
-| [QuantumUniqueness.inner_gbitFormToEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L783) | 783 |
-| [QuantumUniqueness.gbitProdRay_unitTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L805) | 805 |
-| [QuantumUniqueness.inner_gbitRayVec_unitTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L818) | 818 |
-| [QuantumUniqueness.gbitBip_every_effect_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L898) | 898 |
-| [QuantumUniqueness.gbitProdRay_witness00_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L941) | 941 |
-| [QuantumUniqueness.gbitProdRay_witness00_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L948) | 948 |
-| [QuantumUniqueness.gbitRayPermIdx_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L983) | 983 |
-| [QuantumUniqueness.gbitRayEff_comp_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L987) | 987 |
-| [QuantumUniqueness.gbitProdRay_witness_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1000) | 1000 |
-| [QuantumUniqueness.gbitProdRay_witness_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1046) | 1046 |
-| [QuantumUniqueness.gbitProdRay_witness_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1053) | 1053 |
-| [QuantumUniqueness.gbitBip_sixteen_rays_extreme](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1066) | 1066 |
-| [QuantumUniqueness.gbitProdRay_nonneg_degen_forced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1086) | 1086 |
-| [QuantumUniqueness.revAuto_maps_extreme_effect_ray](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1140) | 1140 |
-| [QuantumUniqueness.revAutoRayPerm_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1306) | 1306 |
-| [QuantumUniqueness.gbitBip_revAuto_preserves_zeroRayCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1317) | 1317 |
-| [QuantumUniqueness.gbitProdRay_eval_prodState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1330) | 1330 |
-| [QuantumUniqueness.gbitRayEff_eval_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1335) | 1335 |
-| [QuantumUniqueness.zeroRayCount_prodVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1347) | 1347 |
-| [QuantumUniqueness.zeroRayCount_prBoxState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1367) | 1367 |
-| [QuantumUniqueness.gbitBip_no_reversible_entangling_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1384) | 1384 |
-| [QuantumUniqueness.gbitBip_zeroRayCount_twelve_eq_prodVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1394) | 1394 |
-| [QuantumUniqueness.gbitBip_revAuto_maps_prodVertex_to_prodVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1686) | 1686 |
-| [QuantumUniqueness.gbitState_eq_convex_vertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1695) | 1695 |
-| [QuantumUniqueness.gbitBip_revAuto_preserves_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1724) | 1724 |
-| [QuantumUniqueness.gbitBip_no_product_to_nonlocal_chsh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1807) | 1807 |
-| [QuantumUniqueness.hadamardMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1878) | 1878 |
-| [QuantumUniqueness.hadamardMat_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1882) | 1882 |
-| [QuantumUniqueness.hadamardMat_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1888) | 1888 |
-| [QuantumUniqueness.bellPrepUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1896) | 1896 |
-| [QuantumUniqueness.bellPrepUnitary_maps_plusPlus_to_bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1913) | 1913 |
-| [QuantumUniqueness.quantum_has_reversible_entangling_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1938) | 1938 |
-| [QuantumUniqueness.boxworld_vs_quantum_dynamical_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1969) | 1969 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.RevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L70) (L70)
-- `def` [QuantumUniqueness.RevAuto.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L77) (L77)
-- `def` [QuantumUniqueness.RevAuto.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L84) (L84)
-- `def` [QuantumUniqueness.RevAuto.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L92) (L92)
-- `def` [QuantumUniqueness.IsRevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L150) (L150)
-- `def` [QuantumUniqueness.d4LinearMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L262) (L262)
-- `def` [QuantumUniqueness.d4RevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L284) (L284)
-- `def` [QuantumUniqueness.gbitRayEff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L583) (L583)
-- `def` [QuantumUniqueness.gbitProdRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L680) (L680)
-- `abbrev` [QuantumUniqueness.GbitBipEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L759) (L759)
-- `def` [QuantumUniqueness.gbitBipToEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L762) (L762)
-- `def` [QuantumUniqueness.gbitFormToEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L768) (L768)
-- `def` [QuantumUniqueness.gbitRayVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L798) (L798)
-- `def` [QuantumUniqueness.gbitUnitTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L802) (L802)
-- `def` [QuantumUniqueness.gbitSepCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L823) (L823)
-- `def` [QuantumUniqueness.gbitWitness00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L934) (L934)
-- `def` [QuantumUniqueness.gbitRayLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L959) (L959)
-- `def` [QuantumUniqueness.gbitRayPermIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L967) (L967)
-- `def` [QuantumUniqueness.gbitWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L996) (L996)
-- `def` [QuantumUniqueness.revAutoRayPerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1274) (L1274)
-- `def` [QuantumUniqueness.zeroRayCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1313) (L1313)
-- `def` [QuantumUniqueness.unitaryOperationalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1826) (L1826)
-- `def` [QuantumUniqueness.unitaryRevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1851) (L1851)
-- `def` [QuantumUniqueness.hadamardMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1875) (L1875)
-- `def` [QuantumUniqueness.bellPrepUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1893) (L1893)
-
-</details>
-
-<a id="module-05cffb977fda"></a>
-
-<details>
-<summary>EntropicObstruction.lean — 40 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean`
-
-Imports: `FrontierB.PostQuantumUniversality`, `CausalFlowPhysics.InternalEntropyProduction`, `CausalFlowPhysics.DecoherenceAndClassicality`, `InevitableLaws.UncertaintyAndFourier`, `QuantumOperatorLayer.QuantumL3`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.gbitEffX_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L90) | 90 |
-| [QuantumUniqueness.gbitEffY_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L94) | 94 |
-| [QuantumUniqueness.gbit_vertex_measEnt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L99) | 99 |
-| [QuantumUniqueness.gbit_center_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L106) | 106 |
-| [QuantumUniqueness.gbit_center_measEnt_log2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L114) | 114 |
-| [QuantumUniqueness.gbitBipOutcomeProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L142) | 142 |
-| [QuantumUniqueness.gbitBipMinMeasEnt_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L159) | 159 |
-| [QuantumUniqueness.prBox_outcomeProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L168) | 168 |
-| [QuantumUniqueness.prBox_measEntAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L176) | 176 |
-| [QuantumUniqueness.prBox_minMeasEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L182) | 182 |
-| [QuantumUniqueness.gbitAxisEffect_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L187) | 187 |
-| [QuantumUniqueness.prod_vertex_measEntAt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L194) | 194 |
-| [QuantumUniqueness.prod_vertex_minMeasEnt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L211) | 211 |
-| [QuantumUniqueness.gbitBip_eq_prBox_of_zero_forbidden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L217) | 217 |
-| [QuantumUniqueness.prBox_isExtremeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L254) | 254 |
-| [QuantumUniqueness.bellPhiPlusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L300) | 300 |
-| [QuantumUniqueness.bellPhiPlus_eq_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L307) | 307 |
-| [QuantumUniqueness.bellPhiPlus_vonNeumannEnt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L319) | 319 |
-| [QuantumUniqueness.prBox_pure_state_nonzero_measEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L336) | 336 |
-| [QuantumUniqueness.ConsistentCausalEntropyOnPRBox.info_A0A1_BM_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L395) | 395 |
-| [QuantumUniqueness.ConsistentCausalEntropyOnPRBox.ssa_mutual_info_superadditive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L402) | 402 |
-| [QuantumUniqueness.no_consistent_causal_entropy_on_prBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L414) | 414 |
-| [QuantumUniqueness.classical_single_bit_entropy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L431) | 431 |
-| [QuantumUniqueness.quantum_tsirelson_information_causality_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L456) | 456 |
-| [QuantumUniqueness.shannonEnt_le_log_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L481) | 481 |
-| [QuantumUniqueness.shannonEnt_subadd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L509) | 509 |
-| [QuantumUniqueness.prBox_joint_dist_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L608) | 608 |
-| [QuantumUniqueness.quantum_composite_reeb_wolf_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L649) | 649 |
-| [QuantumUniqueness.quantum_satisfies_causal_entropy_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L672) | 672 |
-
-Definitions and types:
-
-- `def` [QuantumUniqueness.gbitMeasEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L87) (L87)
-- `def` [QuantumUniqueness.gbitBipOutcomeProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L138) (L138)
-- `def` [QuantumUniqueness.gbitBipMeasEntAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L148) (L148)
-- `def` [QuantumUniqueness.gbitBipMinMeasEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L155) (L155)
-- `def` [QuantumUniqueness.bellPhiPlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L297) (L297)
-- `structure` [QuantumUniqueness.ConsistentCausalEntropyOnPRBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L361) (L361)
-- `def` [QuantumUniqueness.classicalSingleBitH](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L427) (L427)
-- `def` [QuantumUniqueness.shannonEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L478) (L478)
-- `def` [QuantumUniqueness.margL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L502) (L502)
-- `def` [QuantumUniqueness.margR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L506) (L506)
-- `structure` [QuantumUniqueness.ClassicalJointPRDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L587) (L587)
-
-</details>
-
-<a id="module-3056f734998e"></a>
-
-<details>
-<summary>InformationCausality.lean — 51 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean`
-
-Imports: `FrontierB.PostQuantumUniversality`, `InevitableLaws.UncertaintyAndFourier`, `OperationalSpace.Classicality`, `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.NSBox.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L66) | 66 |
-| [QuantumUniqueness.NSBox.le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L72) | 72 |
-| [QuantumUniqueness.abs_chshCorr_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L87) | 87 |
-| [QuantumUniqueness.abs_chshScore_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L106) | 106 |
-| [QuantumUniqueness.abs_chshScore_div_four_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L115) | 115 |
-| [QuantumUniqueness.prBoxTable_chsh_eq_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L132) | 132 |
-| [QuantumUniqueness.isotropicBox_chsh_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L149) | 149 |
-| [QuantumUniqueness.prBoxState_matches_prBoxTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L167) | 167 |
-| [QuantumUniqueness.depolarizeTableFun_eq_isotropic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L190) | 190 |
-| [QuantumUniqueness.depolarize_nsBox_isotropic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L219) | 219 |
-| [QuantumUniqueness.chshScore_depolarizeBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L225) | 225 |
-| [QuantumUniqueness.chshScore_flipAliceBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L245) | 245 |
-| [QuantumUniqueness.abs_chshScore_div_four_abs_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L257) | 257 |
-| [QuantumUniqueness.absDepolarize_nsBox_isotropic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L262) | 262 |
-| [QuantumUniqueness.vanDamBoxCount_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L281) | 281 |
-| [QuantumUniqueness.vanDamBoxCount_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L284) | 284 |
-| [QuantumUniqueness.vanDam_pair_correct_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L291) | 291 |
-| [QuantumUniqueness.isotropicBox_pair_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L298) | 298 |
-| [QuantumUniqueness.isotropicBox_pair_marginal_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L308) | 308 |
-| [QuantumUniqueness.vanDam_tree_bias_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L327) | 327 |
-| [QuantumUniqueness.vanDam_tree_abs_bias_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L336) | 336 |
-| [QuantumUniqueness.vanDamTreeSuccess_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L342) | 342 |
-| [QuantumUniqueness.capGap_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L361) | 361 |
-| [QuantumUniqueness.capGap_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L366) | 366 |
-| [QuantumUniqueness.capGapDeriv_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L386) | 386 |
-| [QuantumUniqueness.capGapDeriv_nonneg_on_Ico](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L405) | 405 |
-| [QuantumUniqueness.capGap_nonneg_on_Icc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L427) | 427 |
-| [QuantumUniqueness.log2_sub_binEnt_ge_half_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L449) | 449 |
-| [QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L476) | 476 |
-| [QuantumUniqueness.depolarized_ic_implies_chsh_le_tsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L557) | 557 |
-| [QuantumUniqueness.prBox_violates_depolarized_ic_at_depth_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L563) | 563 |
-| [QuantumUniqueness.allcockBiasedBox_corr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L591) | 591 |
-| [QuantumUniqueness.allcockBiasedBox_chsh_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L600) | 600 |
-| [QuantumUniqueness.allcock_biased_box_passes_depolarized_ic_exceeds_uffink](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L614) | 614 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.NSBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L59) (L59)
-- `def` [QuantumUniqueness.chshCorr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L84) (L84)
-- `def` [QuantumUniqueness.chshScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L102) (L102)
-- `def` [QuantumUniqueness.prBoxTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L121) (L121)
-- `def` [QuantumUniqueness.isotropicBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L137) (L137)
-- `def` [QuantumUniqueness.gbitSettingEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L158) (L158)
-- `def` [QuantumUniqueness.gbitOutcomeEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L162) (L162)
-- `def` [QuantumUniqueness.depolarizeTableFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L185) (L185)
-- `def` [QuantumUniqueness.depolarizeBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L204) (L204)
-- `def` [QuantumUniqueness.flipAliceBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L232) (L232)
-- `def` [QuantumUniqueness.absDepolarizeBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L254) (L254)
-- `def` [QuantumUniqueness.vanDamBoxCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L279) (L279)
-- `def` [QuantumUniqueness.vanDamTreeSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L319) (L319)
-- `def` [QuantumUniqueness.capGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L354) (L354)
-- `def` [QuantumUniqueness.capGapDeriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L358) (L358)
-- `def` [QuantumUniqueness.SatisfiesDepolarizedVanDamIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L468) (L468)
-- `def` [QuantumUniqueness.allcockBiasedBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L576) (L576)
-
-</details>
-
-<a id="module-766130f57cd3"></a>
-
-<details>
-<summary>LocalOrthogonality.lean — 60 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean`
-
-Imports: `QuantumOperatorLayer`, `QuantumOperatorLayer.QuantumL3`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.locallyOrthogonal_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L63) | 63 |
-| [QuantumUniqueness.prBoxEventProb1_eq_of_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L103) | 103 |
-| [QuantumUniqueness.prBoxEventProb1_eq_of_invalid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L110) | 110 |
-| [QuantumUniqueness.prBoxEventProb1_sum_eq_filter_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L117) | 117 |
-| [QuantumUniqueness.bool_triple_ne_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L127) | 127 |
-| [QuantumUniqueness.bool_eq_of_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L131) | 131 |
-| [QuantumUniqueness.xor_eq_ne_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L135) | 135 |
-| [QuantumUniqueness.prBox1_lo_triple_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L141) | 141 |
-| [QuantumUniqueness.prBox1_valid_pairwise_length_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L182) | 182 |
-| [QuantumUniqueness.prBox_satisfies_lo1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L204) | 204 |
-| [QuantumUniqueness.lo2Clique_pairwise_lo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L241) | 241 |
-| [QuantumUniqueness.lo2Clique_prBox_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L275) | 275 |
-| [QuantumUniqueness.prBox_two_copies_violates_lo2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L281) | 281 |
-| [QuantumUniqueness.lo2Clique_iso_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L290) | 290 |
-| [QuantumUniqueness.isotropic_lo2_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L299) | 299 |
-| [QuantumUniqueness.tsirelson_satisfies_lo2_clique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L328) | 328 |
-| [QuantumUniqueness.tensorProdMatrix_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L355) | 355 |
-| [QuantumUniqueness.tensorProdMatrix_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L370) | 370 |
-| [QuantumUniqueness.tensorProdMatrix_eq_zero_of_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L377) | 377 |
-| [QuantumUniqueness.tensorProdMatrix_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L387) | 387 |
-| [QuantumUniqueness.loTensorProj_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L412) | 412 |
-| [QuantumUniqueness.loTensorProj_mul_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L421) | 421 |
-| [QuantumUniqueness.mul_list_sum_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L433) | 433 |
-| [QuantumUniqueness.list_sum_mul_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L442) | 442 |
-| [QuantumUniqueness.trace_map_sum_mul_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L451) | 451 |
-| [QuantumUniqueness.sum_pairwise_ortho_starProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L460) | 460 |
-| [QuantumUniqueness.quantum_projective_satisfies_lo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L500) | 500 |
-| [QuantumUniqueness.staticLawWithModelTag_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L585) | 585 |
-| [QuantumUniqueness.compBasisFamily_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L597) | 597 |
-| [QuantumUniqueness.tensorProdMatrix_compBasis_trace_maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L612) | 612 |
-| [QuantumUniqueness.compBasis_prob_independent_of_settings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L664) | 664 |
-| [QuantumUniqueness.uniformBox_satisfies_staticLOAndTsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L680) | 680 |
-| [QuantumUniqueness.almost_quantum_lo_boundary_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L740) | 740 |
-| [QuantumUniqueness.almost_quantum_static_law_cannot_separate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L755) | 755 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.LOEvent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L53) (L53)
-- `def` [QuantumUniqueness.LocallyOrthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L59) (L59)
-- `def` [QuantumUniqueness.PairwiseLO](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L69) (L69)
-- `def` [QuantumUniqueness.prBoxProb1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L75) (L75)
-- `def` [QuantumUniqueness.prBoxEventProb1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L79) (L79)
-- `def` [QuantumUniqueness.prBoxEventProb2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L84) (L84)
-- `def` [QuantumUniqueness.isoBoxProb1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L89) (L89)
-- `def` [QuantumUniqueness.isoBoxEventProb2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L93) (L93)
-- `def` [QuantumUniqueness.prBoxValid1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L100) (L100)
-- `def` [QuantumUniqueness.vec4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L220) (L220)
-- `def` [QuantumUniqueness.mkLOEvent4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L227) (L227)
-- `def` [QuantumUniqueness.lo2Clique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L233) (L233)
-- `def` [QuantumUniqueness.tensorProdMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L349) (L349)
-- `def` [QuantumUniqueness.loTensorProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L406) (L406)
-- `abbrev` [QuantumUniqueness.BipartiteTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L536) (L536)
-- `def` [QuantumUniqueness.IsNormalizedNonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L539) (L539)
-- `def` [QuantumUniqueness.IsNoSignaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L543) (L543)
-- `def` [QuantumUniqueness.SatisfiesLO1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L548) (L548)
-- `def` [QuantumUniqueness.SatisfiesLO2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L553) (L553)
-- `def` [QuantumUniqueness.tableChshCorr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L559) (L559)
-- `def` [QuantumUniqueness.chshValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L563) (L563)
-- `def` [QuantumUniqueness.SatisfiesTsirelsonCeiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L568) (L568)
-- `def` [QuantumUniqueness.StaticLOAndTsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L573) (L573)
-- `def` [QuantumUniqueness.staticLawWithModelTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L581) (L581)
-- `def` [QuantumUniqueness.compBasisProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L590) (L590)
-- `def` [QuantumUniqueness.compBasisFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L594) (L594)
-
-</details>
-
-<a id="module-c28cc67a864d"></a>
-
-<details>
-<summary>RealDynamics.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean`
-
-Imports: `AlignmentReals`, `RegimeReals`, `MovingFeatureCone`, `RealDynamics.OperationalDichotomy`, `RealDynamics.FrobeniusResidual`, `RealDynamics.ContinuousLyapunovLaSalle`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-57ab64a9d73d"></a>
-
-<details>
-<summary>ContinuousLyapunovLaSalle.lean — 12 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean`
-
-Imports: `Mathlib.Analysis.Normed.Group.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Topology.Order.Compact`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_continuous_flow_space](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L42) | 42 |
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_tailOrbit_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L59) | 59 |
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L80) | 80 |
-| [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa_bddAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L168) | 168 |
-| [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_exponential_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L204) | 204 |
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_noncompact_escape_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L286) | 286 |
-
-Definitions and types:
-
-- `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_Semiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L35) (L35)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_tailOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L49) (L49)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_omegaLimit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L54) (L54)
-- `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_InvarianceConclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L67) (L67)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L162) (L162)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_translationSemiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L275) (L275)
-
-</details>
-
 <a id="module-e5d1b0fb4a3a"></a>
 
 <details>
@@ -4523,6 +3267,1823 @@ Definitions and types:
 - `def` [StatisticalLearningBounds.FlatnessStability.hyperNormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L109) (L109)
 - `def` [StatisticalLearningBounds.FlatnessStability.hyperTangent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L113) (L113)
 - `def` [StatisticalLearningBounds.FlatnessStability.hyperHessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L117) (L117)
+
+</details>
+
+<a id="module-3b42c8427953"></a>
+
+<details>
+<summary>HomogeneousKKTImplicitBias.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean`
+
+Imports: `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.ImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.SpecialFunctions.Pow.Deriv`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.Calculus.FDeriv.Add`, `Mathlib.Analysis.Calculus.FDeriv.Linear`, `Mathlib.Analysis.Calculus.FDeriv.Comp`, `Mathlib.Topology.Compactness.Compact`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_eucDot_sum_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L60) | 60 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_homogeneous_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L70) | 70 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_grad_dot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L92) | 92 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_grad_posHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L102) | 102 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLoss_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L160) | 160 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_gibbs_neg_log_le_weighted_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L168) | 168 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalized_margin_deriv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L205) | 205 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_aligned_direction_satisfies_kkt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L375) | 375 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi_posHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L702) | 702 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L709) | 709 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_nonconvex_kkt_not_global_max_margin_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L750) | 750 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_IsPosHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L57) (L57)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L143) (L143)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLossNegGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L148) (L148)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalizedMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L154) (L154)
+- `structure` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_KKTConditions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L361) (L361)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L674) (L674)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessGradPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L678) (L678)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L682) (L682)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L686) (L686)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessThetaKKT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L690) (L690)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessLamKKT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L694) (L694)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessThetaGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L698) (L698)
+
+</details>
+
+<a id="module-4199be486ae3"></a>
+
+<details>
+<summary>ImplicitBias.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean`
+
+Imports: `RealDynamics.FrobeniusResidual`, `ConstructiveSynthesis.NonStationarySGDTrackingTheory`, `ProbabilisticLearning.UpdatesKeepFree`, `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional`, `Mathlib.Analysis.Normed.Module.FiniteDimension`, `Mathlib.Topology.Order.Compact`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.ImplicitBias.mem_span_iff_toLp_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L104) | 104 |
+| [StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L124) | 124 |
+| [StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L183) | 183 |
+| [StatisticalLearningBounds.ImplicitBias.lsGrad_eq_lsGramOp_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L197) | 197 |
+| [StatisticalLearningBounds.ImplicitBias.lsGramOp_mem_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L205) | 205 |
+| [StatisticalLearningBounds.ImplicitBias.lsGramOp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L212) | 212 |
+| [StatisticalLearningBounds.ImplicitBias.lsGramOp_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L220) | 220 |
+| [StatisticalLearningBounds.ImplicitBias.eucDot_lsGramOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L229) | 229 |
+| [StatisticalLearningBounds.ImplicitBias.lsGramOp_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L246) | 246 |
+| [StatisticalLearningBounds.ImplicitBias.psd_bilinear_cauchy_schwarz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L254) | 254 |
+| [StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L305) | 305 |
+| [StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L491) | 491 |
+| [StatisticalLearningBounds.ImplicitBias.gdIter_mem_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L531) | 531 |
+| [StatisticalLearningBounds.ImplicitBias.cocoerciveOnSpan_one_step_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L546) | 546 |
+| [StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L597) | 597 |
+| [StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L646) | 646 |
+| [StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L700) | 700 |
+| [StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L794) | 794 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.ImplicitBias.Interpolates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L61) (L61)
+- `def` [StatisticalLearningBounds.ImplicitBias.lsGramOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L65) (L65)
+- `def` [StatisticalLearningBounds.ImplicitBias.lsGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L69) (L69)
+- `def` [StatisticalLearningBounds.ImplicitBias.gdStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L74) (L74)
+- `def` [StatisticalLearningBounds.ImplicitBias.gdIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L79) (L79)
+- `def` [StatisticalLearningBounds.ImplicitBias.IsMuLCocoerciveOnSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L85) (L85)
+- `def` [StatisticalLearningBounds.ImplicitBias.l1Norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L92) (L92)
+- `def` [StatisticalLearningBounds.ImplicitBias.hadamard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L96) (L96)
+- `def` [StatisticalLearningBounds.ImplicitBias.eucFeatureSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean#L100) (L100)
+
+</details>
+
+<a id="module-151e5fa784cb"></a>
+
+<details>
+<summary>LazyRichPhaseTransition.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean`
+
+Imports: `StatisticalLearningBounds.ImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.SpecialFunctions.Arsinh`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.SpecialFunctions.Sqrt`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Convex.Deriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L61) | 61 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L68) | 68 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L77) | 77 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_strictConvexOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L116) | 116 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_strictConvexOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L130) | 130 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_bregman_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L157) | 157 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L176) | 176 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_bregman_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L185) | 185 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.diagonal_gf_ode_preserves_sinh_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L207) | 207 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.diagonal_gf_limit_unique_QAlpha_minimizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L241) | 241 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_lazy_limit_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L287) | 287 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_lazy_limit_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L373) | 373 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_rich_limit_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L384) | 384 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_rich_limit_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L488) | 488 |
+| [StatisticalLearningBounds.LazyRichPhaseTransition.lazy_rich_phase_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L504) | 504 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L53) (L53)
+- `def` [StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean#L57) (L57)
+
+</details>
+
+<a id="module-68b3e9f49116"></a>
+
+<details>
+<summary>ManifoldFlatnessDriftAndFiberWall.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean`
+
+Imports: `Becoming.Kernel.Modal`, `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.FlatnessStability`, `RealDynamics.FrobeniusResidual`, `Mathlib.Data.Matrix.Basic`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.Analysis.Calculus.FDeriv.Add`, `Mathlib.Analysis.Calculus.FDeriv.Linear`, `Mathlib.Analysis.Calculus.FDeriv.Comp`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_gaussNewton_trace_eq_sqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L61) | 61 |
+| [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_traceSharpness_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L75) | 75 |
+| [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_proj_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L120) | 120 |
+| [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_expected_sharpness_decreases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L218) | 218 |
+| [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_implicit_bias_blind_to_uncoupled_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L381) | 381 |
+| [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_uncoupled_ood_fiber_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L410) | 410 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_traceSharpness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L50) (L50)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_gaussNewtonHessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L56) (L56)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_sharpnessGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L69) (L69)
+- `structure` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_TangentProjector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L110) (L110)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_orthProjNormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L131) (L131)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_orthProjNormal_isTangentProjector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L136) (L136)
+- `structure` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_LabelNoise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L168) (L168)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_symmetricNoise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L177) (L177)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_twoStepSecondOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L193) (L193)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_projectedExpectedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L202) (L202)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_witnessTrainObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L398) (L398)
+- `def` [StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_witnessDeployOK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean#L403) (L403)
+
+</details>
+
+<a id="module-76917c78c315"></a>
+
+<details>
+<summary>MaxMarginOptimizerGeometry.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean`
+
+Imports: `StatisticalLearningBounds.ImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.Calculus.FDeriv.Add`, `Mathlib.Analysis.Calculus.FDeriv.Linear`, `Mathlib.Topology.Algebra.Order.Field`, `Mathlib.Topology.Order.Lattice`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L64) | 64 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_vanishing_forces_norm_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L73) | 73 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L112) | 112 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.abs_le_lInfNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L119) | 119 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L125) | 125 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm_fin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L140) | 140 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L156) | 156 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.le_margin_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L162) | 162 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exists_eq_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L169) | 169 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_fin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L177) | 177 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_smul_of_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L187) | 187 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L200) | 200 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_margin_log_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L225) | 225 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_log_margin_ratio_tendsto_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L261) | 261 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_directional_margin_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L314) | 314 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLoss_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L363) | 363 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucDot_neg_expLossGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L420) | 420 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.gd_exp_loss_grad_dot_margin_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L448) | 448 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.l1Norm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L475) | 475 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucNorm_le_l1Norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L478) | 478 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.l1Norm_le_sqrt_mul_eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L492) | 492 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgd_exp_loss_descent_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L518) | 518 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucNorm_lt_l1Norm_of_two_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L559) | 559 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exact_l2_max_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L630) | 630 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.exact_lInf_max_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L757) | 757 |
+| [StatisticalLearningBounds.MaxMarginOptimizerGeometry.gd_vs_signgd_max_margin_strict_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L808) | 808 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L59) (L59)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L107) (L107)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L150) (L150)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.l2NormalizedMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L214) (L214)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNormalizedMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L219) (L219)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLossGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L349) (L349)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucDotCLM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L354) (L354)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.signVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L406) (L406)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgdStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L410) (L410)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgdIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L415) (L415)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessX2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L602) (L602)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessY2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L606) (L606)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessUL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L610) (L610)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessULInf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L614) (L614)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessTestX2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L618) (L618)
+- `def` [StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessTestY2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean#L622) (L622)
+
+</details>
+
+<a id="module-68705689521d"></a>
+
+<details>
+<summary>NoStaticRegularizerWall.lean — 24 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean`
+
+Imports: `StatisticalLearningBounds.ImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.NoStaticRegularizerWall.mcLoss_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L66) | 66 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.det2_outer_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L84) | 84 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.mc_interpolant_never_rank_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L92) | 92 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.rankOnePath_outer_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L107) | 107 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.det2_rankOnePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L113) | 113 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.mcLoss_rankOnePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L119) | 119 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.frobSqNorm_rankOnePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L125) | 125 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.inv_sq_le_frobSqNorm_rankOnePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L132) | 132 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.inv_le_frobNorm_rankOnePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L138) | 138 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.razin_cohen_rank1_loss_vanishes_norm_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L149) | 149 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.no_coercive_static_regularizer_explains_rank1_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L197) | 197 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.gdIter_eq_self_of_interpolates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L262) | 262 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.no_static_regularizer_for_path_dependent_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L284) | 284 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.witness_gd_path_dependent_no_unique_regularizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L318) | 318 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.strict_preference_of_choice_exclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L369) | 369 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.strict_cycle_absurd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L381) | 381 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.cyclic_choice_refutes_any_static_regularizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L397) | 397 |
+| [StatisticalLearningBounds.NoStaticRegularizerWall.overlapping_choice_cycle_refutes_static_regularizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L408) | 408 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.NoStaticRegularizerWall.mcLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L48) (L48)
+- `def` [StatisticalLearningBounds.NoStaticRegularizerWall.det2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L52) (L52)
+- `def` [StatisticalLearningBounds.NoStaticRegularizerWall.IsFrobCoercive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L57) (L57)
+- `def` [StatisticalLearningBounds.NoStaticRegularizerWall.rankOnePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L62) (L62)
+- `def` [StatisticalLearningBounds.NoStaticRegularizerWall.IsArgminOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L253) (L253)
+- `def` [StatisticalLearningBounds.NoStaticRegularizerWall.RepresentsViaArgmin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean#L258) (L258)
+
+</details>
+
+<a id="module-cfae9e95ce2b"></a>
+
+<details>
+<summary>NonHomogeneousDiscreteEoS.lean — 39 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean) · [Theory](../../topics/SLB4-EDGE-OF-STABILITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean`
+
+Imports: `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.HomogeneousKKTImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Comp`, `Mathlib.Analysis.Calculus.Deriv.Pow`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.SpecialFunctions.Pow.Deriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_not_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L64) | 64 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_scalar_not_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L83) | 83 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_layer_balance_laws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L98) | 98 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_uv_balance_conserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L125) | 125 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_breaks_layer_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L151) | 151 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedGradVec_sqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L212) | 212 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedHessian_matVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L220) | 220 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_manifold_sharpness_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L259) | 259 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L373) | 373 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_empty_of_two_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L384) | 384 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_not_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L410) | 410 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_grad_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L430) | 430 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_hess_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L445) | 445 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softStep_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L464) | 464 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_progressive_sharpening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L470) | 470 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_exact_period2_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L491) | 491 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L516) | 516 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_exists_iff_above_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L540) | 540 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L551) | 551 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_lt_one_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L583) | 583 |
+| [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_stable_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L637) | 637 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L56) (L56)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L60) (L60)
+- `structure` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedGradFlowAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L91) (L91)
+- `structure` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedBalanceBreakAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L136) (L136)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedBalanceBreakWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L145) (L145)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedGradVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L188) (L188)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedHessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L192) (L192)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedSharpness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L196) (L196)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedNormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L200) (L200)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedTan1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L204) (L204)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biasedTan2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L208) (L208)
+- `structure` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_BiasedManifoldHessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L236) (L236)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L394) (L394)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L398) (L398)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softHess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L402) (L402)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_softStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L406) (L406)
+- `structure` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_SoftPeriod2At](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L624) (L624)
+- `def` [StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_SoftPeriod2Stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean#L632) (L632)
+
+</details>
+
+<a id="module-f293384a9b9d"></a>
+
+<details>
+<summary>PACBayes.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean`
+
+Imports: `ProbabilityCore.DonskerVaradhan`, `ProbabilisticLearning.Agnostic`, `Mathlib.MeasureTheory.Integral.Bochner.Basic`, `Mathlib.Topology.Algebra.Order.Field`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.PACBayes.mul_risk_sub_empRisk_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L55) | 55 |
+| [StatisticalLearningBounds.PACBayes.empRisk_neg_centered_mgf_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L65) | 65 |
+| [StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L133) | 133 |
+| [StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L272) | 272 |
+| [StatisticalLearningBounds.PACBayes.dv_fails_without_full_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L340) | 340 |
+| [StatisticalLearningBounds.PACBayes.kl_dirac_eq_log_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L377) | 377 |
+| [StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L391) | 391 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.PACBayes.pacBayesUpperBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L115) (L115)
+- `def` [StatisticalLearningBounds.PACBayes.gibbsPosterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean#L123) (L123)
+
+</details>
+
+<a id="module-4cf8c1d268de"></a>
+
+<details>
+<summary>UniformStability.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean`
+
+Imports: `ProbabilisticLearning.Agnostic`, `StatisticalLearningBounds.VCRademacher`, `RealDynamics.FrobeniusResidual`, `Mathlib.MeasureTheory.Integral.Prod`, `Mathlib.MeasureTheory.Integral.Pi`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.UniformStability.nonempty_of_isProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L42) | 42 |
+| [StatisticalLearningBounds.UniformStability.swapSampleAt_measurable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L69) | 69 |
+| [StatisticalLearningBounds.UniformStability.measurePreserving_swapSampleAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L79) | 79 |
+| [StatisticalLearningBounds.UniformStability.uniform_stability_expected_gen_gap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L131) | 131 |
+| [StatisticalLearningBounds.UniformStability.gen_gap_bounded_diff_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L240) | 240 |
+| [StatisticalLearningBounds.UniformStability.mcdiarmid_bounded_diff_mgf_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L319) | 319 |
+| [StatisticalLearningBounds.UniformStability.mcdiarmid_bounded_diff_tail_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L535) | 535 |
+| [StatisticalLearningBounds.UniformStability.uniform_stability_high_prob_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L565) | 565 |
+| [StatisticalLearningBounds.UniformStability.eucSqNorm_convex_combo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L619) | 619 |
+| [StatisticalLearningBounds.UniformStability.strongly_convex_reg_erm_uniform_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L630) | 630 |
+| [StatisticalLearningBounds.UniformStability.memorizing_interpolator_unstable_overfits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L800) | 800 |
+| [StatisticalLearningBounds.UniformStability.stability_vs_vc_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L827) | 827 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.UniformStability.replaceAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L52) (L52)
+- `def` [StatisticalLearningBounds.UniformStability.IsUniformlyStable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L56) (L56)
+- `def` [StatisticalLearningBounds.UniformStability.expectedGenGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L61) (L61)
+- `def` [StatisticalLearningBounds.UniformStability.swapSampleAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L66) (L66)
+- `def` [StatisticalLearningBounds.UniformStability.HasBoundedDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L235) (L235)
+- `def` [StatisticalLearningBounds.UniformStability.regEmpObj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L615) (L615)
+- `def` [StatisticalLearningBounds.UniformStability.memorizingLearner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L778) (L778)
+- `def` [StatisticalLearningBounds.UniformStability.constantTrueLearner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L782) (L782)
+- `structure` [StatisticalLearningBounds.UniformStability.StabilityWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean#L787) (L787)
+
+</details>
+
+<a id="module-0afbeb2e96dc"></a>
+
+<details>
+<summary>VCRademacher.lean — 38 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean`
+
+Imports: `Becoming.FreeMass`, `ProbabilisticLearning.Agnostic`, `Mathlib.Combinatorics.SetFamily.Shatter`, `Mathlib.MeasureTheory.Integral.Prod`, `Mathlib.MeasureTheory.Integral.Pi`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.Calculus.Deriv.MeanValue`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.VCRademacher.mem_traceFamily_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L64) | 64 |
+| [StatisticalLearningBounds.VCRademacher.growth_sum_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L75) | 75 |
+| [StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L84) | 84 |
+| [StatisticalLearningBounds.VCRademacher.rademacherSign_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L104) | 104 |
+| [StatisticalLearningBounds.VCRademacher.cosh_avg_le_exp_half_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L114) | 114 |
+| [StatisticalLearningBounds.VCRademacher.rademacher_mgf_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L202) | 202 |
+| [StatisticalLearningBounds.VCRademacher.rademacher_avg_exp_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L259) | 259 |
+| [StatisticalLearningBounds.VCRademacher.rademacher_sum_sign_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L305) | 305 |
+| [StatisticalLearningBounds.VCRademacher.massart_finite_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L330) | 330 |
+| [StatisticalLearningBounds.VCRademacher.zeroOneLoss_mem_Icc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L462) | 462 |
+| [StatisticalLearningBounds.VCRademacher.measurable_finset_sup'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L468) | 468 |
+| [StatisticalLearningBounds.VCRademacher.measurable_empRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L485) | 485 |
+| [StatisticalLearningBounds.VCRademacher.integral_empRisk_eq_risk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L493) | 493 |
+| [StatisticalLearningBounds.VCRademacher.swapByEquiv_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L540) | 540 |
+| [StatisticalLearningBounds.VCRademacher.measurePreserving_swapByEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L548) | 548 |
+| [StatisticalLearningBounds.VCRademacher.lossImage_card_le_traceFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L571) | 571 |
+| [StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L600) | 600 |
+| [StatisticalLearningBounds.VCRademacher.rademacher_two_sided_chernoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L828) | 828 |
+| [StatisticalLearningBounds.VCRademacher.poolSample_inl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L929) | 929 |
+| [StatisticalLearningBounds.VCRademacher.poolSample_inr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L933) | 933 |
+| [StatisticalLearningBounds.VCRademacher.vc_uniform_error_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L942) | 942 |
+| [StatisticalLearningBounds.VCRademacher.univ_not_finite_vcDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L1161) | 1161 |
+| [StatisticalLearningBounds.VCRademacher.distinct_ofFn_of_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L1185) | 1185 |
+| [StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L1202) | 1202 |
+| [StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L1239) | 1239 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.VCRademacher.traceFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L60) (L60)
+- `def` [StatisticalLearningBounds.VCRademacher.HasVCDimAtMost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L71) (L71)
+- `def` [StatisticalLearningBounds.VCRademacher.rademacherSign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L101) (L101)
+- `def` [StatisticalLearningBounds.VCRademacher.empRademacher](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L109) (L109)
+- `def` [StatisticalLearningBounds.VCRademacher.consBoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L187) (L187)
+- `def` [StatisticalLearningBounds.VCRademacher.flipCoordEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L288) (L288)
+- `def` [StatisticalLearningBounds.VCRademacher.negSignEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L316) (L316)
+- `def` [StatisticalLearningBounds.VCRademacher.zeroOneLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L459) (L459)
+- `def` [StatisticalLearningBounds.VCRademacher.piSwapEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L511) (L511)
+- `def` [StatisticalLearningBounds.VCRademacher.swapByEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L535) (L535)
+- `def` [StatisticalLearningBounds.VCRademacher.lossImage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L565) (L565)
+- `def` [StatisticalLearningBounds.VCRademacher.poolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L922) (L922)
+- `def` [StatisticalLearningBounds.VCRademacher.poolSample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean#L926) (L926)
+
+</details>
+
+<a id="module-7ad2cd8f5510"></a>
+
+<details>
+<summary>StructuralBasis.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean`
+
+Imports: `StructuralBasis.MinimalGenerators`, `StructuralBasis.ErlangenInvariance`, `StructuralBasis.FiberPolysemy`, `StructuralBasis.ThreeTierBoundary`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-73057949841c"></a>
+
+<details>
+<summary>ErlangenInvariance.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.GrammarLaws`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralBasis.ErlangenInvariance.preservesRel_isBisim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L78) | 78 |
+| [StructuralBasis.ErlangenInvariance.erlangen_invariance_hierarchy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L150) | 150 |
+| [StructuralBasis.ErlangenInvariance.g0_eq_not_bisimInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L165) | 165 |
+| [StructuralBasis.ErlangenInvariance.g1_strictly_above_g0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L193) | 193 |
+| [StructuralBasis.ErlangenInvariance.g2_strictly_above_g1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L211) | 211 |
+| [StructuralBasis.ErlangenInvariance.g3_strictly_above_g2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L230) | 230 |
+| [StructuralBasis.ErlangenInvariance.g4_strictly_above_g3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L250) | 250 |
+| [StructuralBasis.ErlangenInvariance.g5_strictly_above_g4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L271) | 271 |
+| [StructuralBasis.ErlangenInvariance.erlangen_g0_g3_polymorphic_laws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L294) | 294 |
+| [StructuralBasis.ErlangenInvariance.three_carrier_polymorphic_instantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L343) | 343 |
+
+Definitions and types:
+
+- `structure` [StructuralBasis.ErlangenInvariance.ErlangenFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L44) (L44)
+- `structure` [StructuralBasis.ErlangenInvariance.CarrierBij](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L52) (L52)
+- `def` [StructuralBasis.ErlangenInvariance.CarrierBij.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L59) (L59)
+- `def` [StructuralBasis.ErlangenInvariance.IsBisim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L66) (L66)
+- `def` [StructuralBasis.ErlangenInvariance.PreservesRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L73) (L73)
+- `def` [StructuralBasis.ErlangenInvariance.G1Map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L94) (L94)
+- `def` [StructuralBasis.ErlangenInvariance.G2Map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L98) (L98)
+- `def` [StructuralBasis.ErlangenInvariance.G3Map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L102) (L102)
+- `def` [StructuralBasis.ErlangenInvariance.G4Map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L106) (L106)
+- `def` [StructuralBasis.ErlangenInvariance.G5Map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L110) (L110)
+- `def` [StructuralBasis.ErlangenInvariance.PermInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L115) (L115)
+- `def` [StructuralBasis.ErlangenInvariance.BisimInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L119) (L119)
+- `def` [StructuralBasis.ErlangenInvariance.MeasureInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L123) (L123)
+- `def` [StructuralBasis.ErlangenInvariance.FactorInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L127) (L127)
+- `def` [StructuralBasis.ErlangenInvariance.AnchorInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L131) (L131)
+- `def` [StructuralBasis.ErlangenInvariance.ValueParamInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L135) (L135)
+- `def` [StructuralBasis.ErlangenInvariance.PureCarrierPermInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L139) (L139)
+- `def` [StructuralBasis.ErlangenInvariance.PointedBisimInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L143) (L143)
+- `inductive` [StructuralBasis.ErlangenInvariance.TriMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L309) (L309)
+- `def` [StructuralBasis.ErlangenInvariance.triStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L315) (L315)
+- `def` [StructuralBasis.ErlangenInvariance.natPosBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L327) (L327)
+- `def` [StructuralBasis.ErlangenInvariance.triSaturatedBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ErlangenInvariance.lean#L332) (L332)
+
+</details>
+
+<a id="module-96c0a77e5e41"></a>
+
+<details>
+<summary>FiberPolysemy.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralBasis.FiberPolysemy.slotDisjoint_iff_lossless_polysemy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L51) | 51 |
+| [StructuralBasis.FiberPolysemy.lossless_polysemy_iff_closed_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L57) | 57 |
+| [StructuralBasis.FiberPolysemy.slotCollision_refutes_lossless_polysemy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L65) | 65 |
+| [StructuralBasis.FiberPolysemy.lawful_slot_polysemy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L98) | 98 |
+| [StructuralBasis.FiberPolysemy.same_slot_clique_causes_fw2_leak](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L167) | 167 |
+| [StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L208) | 208 |
+
+Definitions and types:
+
+- `def` [StructuralBasis.FiberPolysemy.SlotDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L38) (L38)
+- `def` [StructuralBasis.FiberPolysemy.LosslessPolysemy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L44) (L44)
+- `inductive` [StructuralBasis.FiberPolysemy.YiGlyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L75) (L75)
+- `inductive` [StructuralBasis.FiberPolysemy.YiSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L78) (L78)
+- `inductive` [StructuralBasis.FiberPolysemy.YiOcc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L82) (L82)
+- `def` [StructuralBasis.FiberPolysemy.yiSurface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L86) (L86)
+- `def` [StructuralBasis.FiberPolysemy.yiLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L90) (L90)
+- `inductive` [StructuralBasis.FiberPolysemy.DangOcc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L108) (L108)
+- `inductive` [StructuralBasis.FiberPolysemy.DangContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L114) (L114)
+- `def` [StructuralBasis.FiberPolysemy.dangLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L120) (L120)
+- `inductive` [StructuralBasis.FiberPolysemy.DangSurfaceGlyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L132) (L132)
+- `inductive` [StructuralBasis.FiberPolysemy.SurfaceSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L139) (L139)
+- `def` [StructuralBasis.FiberPolysemy.dangConflatedSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L145) (L145)
+- `def` [StructuralBasis.FiberPolysemy.isStratum1Dang](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L151) (L151)
+- `def` [StructuralBasis.FiberPolysemy.dangSplitSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/FiberPolysemy.lean#L200) (L200)
+
+</details>
+
+<a id="module-5e7dfed0b40f"></a>
+
+<details>
+<summary>MinimalGenerators.lean — 57 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.Grammar`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralBasis.MinimalGenerators.padoa_two_model_refutes_def](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L89) | 89 |
+| [StructuralBasis.MinimalGenerators.core_not_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L102) | 102 |
+| [StructuralBasis.MinimalGenerators.core_and_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L111) | 111 |
+| [StructuralBasis.MinimalGenerators.core_forall_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L120) | 120 |
+| [StructuralBasis.MinimalGenerators.core_eq_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L129) | 129 |
+| [StructuralBasis.MinimalGenerators.core_zhe_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L138) | 138 |
+| [StructuralBasis.MinimalGenerators.core_step_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L147) | 147 |
+| [StructuralBasis.MinimalGenerators.core_reach_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L162) | 162 |
+| [StructuralBasis.MinimalGenerators.core_factor_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L171) | 171 |
+| [StructuralBasis.MinimalGenerators.core_measure_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L180) | 180 |
+| [StructuralBasis.MinimalGenerators.core_indexical_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L195) | 195 |
+| [StructuralBasis.MinimalGenerators.core_ought_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L204) | 204 |
+| [StructuralBasis.MinimalGenerators.stratified_meta_diagonal_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L221) | 221 |
+| [StructuralBasis.MinimalGenerators.po_iff_not_ke](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L244) | 244 |
+| [StructuralBasis.MinimalGenerators.he_iff_why_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L254) | 254 |
+| [StructuralBasis.MinimalGenerators.zhu_iff_zhi_yu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L264) | 264 |
+| [StructuralBasis.MinimalGenerators.zhu_plural_iff_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L273) | 273 |
+| [StructuralBasis.MinimalGenerators.er_iff_eryi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L284) | 284 |
+| [StructuralBasis.MinimalGenerators.mi_iff_wu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L296) | 296 |
+| [StructuralBasis.MinimalGenerators.wang_iff_wu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L297) | 297 |
+| [StructuralBasis.MinimalGenerators.mie_iff_wu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L298) | 298 |
+| [StructuralBasis.MinimalGenerators.fei_iff_not_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L301) | 301 |
+| [StructuralBasis.MinimalGenerators.wu_prohib_iff_not_ought](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L304) | 304 |
+| [StructuralBasis.MinimalGenerators.zhan_iff_zhi_yan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L309) | 309 |
+| [StructuralBasis.MinimalGenerators.fouze_iff_not_then](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L314) | 314 |
+| [StructuralBasis.MinimalGenerators.buran_iff_not_so](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L317) | 317 |
+| [StructuralBasis.MinimalGenerators.suiran_iff_although_so](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L320) | 320 |
+| [StructuralBasis.MinimalGenerators.raner_iff_so_yet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L323) | 323 |
+| [StructuralBasis.MinimalGenerators.yu_variant_iff_yu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L326) | 326 |
+
+Definitions and types:
+
+- `inductive` [StructuralBasis.MinimalGenerators.MinGen11](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L36) (L36)
+- `inductive` [StructuralBasis.MinimalGenerators.OpenSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L50) (L50)
+- `def` [StructuralBasis.MinimalGenerators.genNot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L55) (L55)
+- `def` [StructuralBasis.MinimalGenerators.genAnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L56) (L56)
+- `def` [StructuralBasis.MinimalGenerators.genForall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L57) (L57)
+- `def` [StructuralBasis.MinimalGenerators.genEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L58) (L58)
+- `def` [StructuralBasis.MinimalGenerators.genZhe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L59) (L59)
+- `def` [StructuralBasis.MinimalGenerators.genJi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L60) (L60)
+- `def` [StructuralBasis.MinimalGenerators.genJiReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L61) (L61)
+- `def` [StructuralBasis.MinimalGenerators.genFen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L62) (L62)
+- `def` [StructuralBasis.MinimalGenerators.genLiangCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L66) (L66)
+- `def` [StructuralBasis.MinimalGenerators.genLiangMajority](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L71) (L71)
+- `def` [StructuralBasis.MinimalGenerators.genCi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L75) (L75)
+- `def` [StructuralBasis.MinimalGenerators.genYi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L79) (L79)
+- `def` [StructuralBasis.MinimalGenerators.chainStep2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L154) (L154)
+- `def` [StructuralBasis.MinimalGenerators.ke](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L238) (L238)
+- `def` [StructuralBasis.MinimalGenerators.po](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L241) (L241)
+- `def` [StructuralBasis.MinimalGenerators.whyNot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L248) (L248)
+- `def` [StructuralBasis.MinimalGenerators.he](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L251) (L251)
+- `def` [StructuralBasis.MinimalGenerators.zhuAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L258) (L258)
+- `def` [StructuralBasis.MinimalGenerators.zhiYu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L261) (L261)
+- `def` [StructuralBasis.MinimalGenerators.zhuPlural](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L269) (L269)
+- `def` [StructuralBasis.MinimalGenerators.er](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L278) (L278)
+- `def` [StructuralBasis.MinimalGenerators.eryi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L281) (L281)
+- `def` [StructuralBasis.MinimalGenerators.wuNone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L288) (L288)
+- `def` [StructuralBasis.MinimalGenerators.miNone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L291) (L291)
+- `def` [StructuralBasis.MinimalGenerators.wangNone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L292) (L292)
+- `def` [StructuralBasis.MinimalGenerators.mieNone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/MinimalGenerators.lean#L293) (L293)
+
+</details>
+
+<a id="module-9e693cc9f6a3"></a>
+
+<details>
+<summary>ThreeTierBoundary.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean) · [Theory](../../review/BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Grammar`, `Becoming.CoreHelpers`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralBasis.ThreeTierBoundary.tierC_countermodel_over_tierB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L113) | 113 |
+| [StructuralBasis.ThreeTierBoundary.noUpwardLeakage_reach_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L136) | 136 |
+| [StructuralBasis.ThreeTierBoundary.no_upward_leakage_acyclic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L151) | 151 |
+| [StructuralBasis.ThreeTierBoundary.legacy_inversions_violate_no_upward_leakage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L171) | 171 |
+| [StructuralBasis.ThreeTierBoundary.domain_hijack_breaks_polymorphism](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L209) | 209 |
+| [StructuralBasis.ThreeTierBoundary.natLtBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L243) | 243 |
+| [StructuralBasis.ThreeTierBoundary.natLtBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L246) | 246 |
+| [StructuralBasis.ThreeTierBoundary.firewall1_never_certified_by_finite_logs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L256) | 256 |
+| [StructuralBasis.ThreeTierBoundary.valRejecting_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L331) | 331 |
+| [StructuralBasis.ThreeTierBoundary.firewall2_normative_modals_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L338) | 338 |
+| [StructuralBasis.ThreeTierBoundary.fw2_five_modals_non_entailment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L347) | 347 |
+
+Definitions and types:
+
+- `inductive` [StructuralBasis.ThreeTierBoundary.Tier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L42) (L42)
+- `def` [StructuralBasis.ThreeTierBoundary.tierRank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L48) (L48)
+- `inductive` [StructuralBasis.ThreeTierBoundary.TierA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L54) (L54)
+- `inductive` [StructuralBasis.ThreeTierBoundary.TierB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L62) (L62)
+- `structure` [StructuralBasis.ThreeTierBoundary.BareSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L72) (L72)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_hua](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L76) (L76)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_fan_invol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L78) (L78)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_cheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L80) (L80)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_huai](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L83) (L83)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_ti](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L86) (L86)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_yong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L88) (L88)
+- `def` [StructuralBasis.ThreeTierBoundary.tierB_li](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L90) (L90)
+- `inductive` [StructuralBasis.ThreeTierBoundary.TierC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L93) (L93)
+- `def` [StructuralBasis.ThreeTierBoundary.requiresDomainAxiom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L104) (L104)
+- `structure` [StructuralBasis.ThreeTierBoundary.TieredNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L124) (L124)
+- `def` [StructuralBasis.ThreeTierBoundary.NoUpwardLeakage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L131) (L131)
+- `def` [StructuralBasis.ThreeTierBoundary.TierBPolymorphic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L192) (L192)
+- `def` [StructuralBasis.ThreeTierBoundary.CommutativeHijack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L196) (L196)
+- `def` [StructuralBasis.ThreeTierBoundary.constTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L200) (L200)
+- `def` [StructuralBasis.ThreeTierBoundary.constFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L201) (L201)
+- `inductive` [StructuralBasis.ThreeTierBoundary.FiniteMonitorVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L224) (L224)
+- `def` [StructuralBasis.ThreeTierBoundary.NEVER_CERTIFIED_BY_FINITE_LOGS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L229) (L229)
+- `def` [StructuralBasis.ThreeTierBoundary.PrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L233) (L233)
+- `def` [StructuralBasis.ThreeTierBoundary.EternalTrueTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L237) (L237)
+- `abbrev` [StructuralBasis.ThreeTierBoundary.natLtBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L241) (L241)
+- `inductive` [StructuralBasis.ThreeTierBoundary.NormativeModalFW2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L285) (L285)
+- `def` [StructuralBasis.ThreeTierBoundary.NormativeValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L293) (L293)
+- `def` [StructuralBasis.ThreeTierBoundary.NormativeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L296) (L296)
+- `def` [StructuralBasis.ThreeTierBoundary.valAllTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L300) (L300)
+- `def` [StructuralBasis.ThreeTierBoundary.valRejecting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean#L303) (L303)
+
+</details>
+
+<a id="module-f854ac47cada"></a>
+
+<details>
+<summary>StructuralRecurrence.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean`
+
+Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.DynamicalVitality`, `StructuralRecurrence.VitalitySpectrum`, `StructuralRecurrence.Witnesses`, `StructuralRecurrence.FullPictureBridge`, `StructuralRecurrence.RoleEquivalence`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-6188e5b1843f"></a>
+
+<details>
+<summary>Core.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean`
+
+Imports: `Becoming.Grammar`, `Becoming.Arising`, `Becoming.Continuation`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.shengsheng_yields_recurring_arising](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L44) | 44 |
+| [StructuralRecurrence.seat_core_preserves_arising_and_ceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L51) | 51 |
+| [StructuralRecurrence.different_lives_via_yi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L59) | 59 |
+| [StructuralRecurrence.diverseReinstantiation_implies_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L90) | 90 |
+| [StructuralRecurrence.classUnceasing_implies_webUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L98) | 98 |
+| [StructuralRecurrence.classUnceasing_needs_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L107) | 107 |
+| [StructuralRecurrence.classUnceasing_needs_activeRenewer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L115) | 115 |
+| [StructuralRecurrence.dissipation_ends_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L126) | 126 |
+| [StructuralRecurrence.diverseReinstantiation_needs_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L135) | 135 |
+| [StructuralRecurrence.classUnceasing_needs_fed_from_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L147) | 147 |
+| [StructuralRecurrence.deficit_ends_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L167) | 167 |
+| [StructuralRecurrence.finite_prefix_cannot_certify_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L217) | 217 |
+| [StructuralRecurrence.dynamics_not_entails_stewardship](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L235) | 235 |
+| [StructuralRecurrence.conditional_stewardship_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L247) | 247 |
+
+Definitions and types:
+
+- `def` [StructuralRecurrence.ClassArises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L72) (L72)
+- `def` [StructuralRecurrence.ClassUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L76) (L76)
+- `def` [StructuralRecurrence.DiverseReinstantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean#L81) (L81)
+
+</details>
+
+<a id="module-067edd2f1bc6"></a>
+
+<details>
+<summary>DynamicalVitality.lean — 84 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean`
+
+Imports: `Becoming.Arising`, `Becoming.Continuation`, `Becoming.Kernel.Modal`, `StructuralRecurrence.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.dynL4_iff_dynL2_and_dynA2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L167) | 167 |
+| [StructuralRecurrence.makeAgentSystem_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L270) | 270 |
+| [StructuralRecurrence.makeAgentSystem_reflectiveGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L293) | 293 |
+| [StructuralRecurrence.makeAgentSystem_not_reflectiveGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L328) | 328 |
+| [StructuralRecurrence.makePassiveSystem_not_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L334) | 334 |
+| [StructuralRecurrence.unit_not_mutualRenewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L340) | 340 |
+| [StructuralRecurrence.optFlux_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L379) | 379 |
+| [StructuralRecurrence.optFlux_openFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L382) | 382 |
+| [StructuralRecurrence.sumInr_not_mem_mutualDs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L454) | 454 |
+| [StructuralRecurrence.mutual_openFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L461) | 461 |
+| [StructuralRecurrence.mutual_mutualRenewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L471) | 471 |
+| [StructuralRecurrence.rockSystem_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L542) | 542 |
+| [StructuralRecurrence.rockSystem_not_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L544) | 544 |
+| [StructuralRecurrence.flameSystem_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L548) | 548 |
+| [StructuralRecurrence.flameSystem_not_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L551) | 551 |
+| [StructuralRecurrence.symbiosisSystem_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L554) | 554 |
+| [StructuralRecurrence.symbiosisSystem_not_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L558) | 558 |
+| [StructuralRecurrence.blindSymbiosisSystem_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L561) | 561 |
+| [StructuralRecurrence.blindSymbiosisSystem_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L566) | 566 |
+| [StructuralRecurrence.blindSymbiosisSystem_not_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L569) | 569 |
+| [StructuralRecurrence.blindSymbiosisSystem_not_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L572) | 572 |
+| [StructuralRecurrence.softwareAgentSystem_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L575) | 575 |
+| [StructuralRecurrence.softwareAgentSystem_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L579) | 579 |
+| [StructuralRecurrence.softwareAgentSystem_not_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L582) | 582 |
+| [StructuralRecurrence.reflectiveSymbiosisSystem_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L585) | 585 |
+| [StructuralRecurrence.extractorL4System_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L591) | 591 |
+| [StructuralRecurrence.extractorL4System_bearer_collapsed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L597) | 597 |
+| [StructuralRecurrence.collusivePairSystem_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L601) | 601 |
+| [StructuralRecurrence.collusivePairSystem_not_openFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L605) | 605 |
+| [StructuralRecurrence.collapsedSystem_not_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L609) | 609 |
+
+Definitions and types:
+
+- `structure` [StructuralRecurrence.VitalityProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L41) (L41)
+- `inductive` [StructuralRecurrence.AgentState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L49) (L49)
+- `structure` [StructuralRecurrence.EmbodiedSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L59) (L59)
+- `structure` [StructuralRecurrence.DynSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L72) (L72)
+- `def` [StructuralRecurrence.toDynSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L82) (L82)
+- `def` [StructuralRecurrence.summaryLoopProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L87) (L87)
+- `def` [StructuralRecurrence.refinedLoopProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L92) (L92)
+- `def` [StructuralRecurrence.DynL0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L103) (L103)
+- `def` [StructuralRecurrence.DynOpenFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L107) (L107)
+- `def` [StructuralRecurrence.DynL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L111) (L111)
+- `def` [StructuralRecurrence.DynMutualRenewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L116) (L116)
+- `def` [StructuralRecurrence.DynL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L125) (L125)
+- `def` [StructuralRecurrence.DynA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L130) (L130)
+- `def` [StructuralRecurrence.DynReflectiveGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L141) (L141)
+- `def` [StructuralRecurrence.DynA2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L156) (L156)
+- `def` [StructuralRecurrence.DynL3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L160) (L160)
+- `def` [StructuralRecurrence.DynL4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L164) (L164)
+- `def` [StructuralRecurrence.EmbodiedSystem.toVitalityProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L171) (L171)
+- `def` [StructuralRecurrence.DynSystem.toVitalityProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L181) (L181)
+- `def` [StructuralRecurrence.DynSystem.L0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L184) (L184)
+- `def` [StructuralRecurrence.DynSystem.OpenFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L185) (L185)
+- `def` [StructuralRecurrence.DynSystem.L1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L186) (L186)
+- `def` [StructuralRecurrence.DynSystem.L2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L187) (L187)
+- `def` [StructuralRecurrence.DynSystem.A1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L188) (L188)
+- `def` [StructuralRecurrence.DynSystem.A2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L189) (L189)
+- `def` [StructuralRecurrence.DynSystem.L3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L190) (L190)
+- `def` [StructuralRecurrence.DynSystem.L4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L191) (L191)
+- `def` [StructuralRecurrence.agentNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L196) (L196)
+- `def` [StructuralRecurrence.agentViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L204) (L204)
+- `def` [StructuralRecurrence.coarseSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L212) (L212)
+- `def` [StructuralRecurrence.summaryPolicyAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L220) (L220)
+- `def` [StructuralRecurrence.refinedPolicyAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L226) (L226)
+- `def` [StructuralRecurrence.makeAgentSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L234) (L234)
+- `def` [StructuralRecurrence.makePassiveSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L249) (L249)
+- `def` [StructuralRecurrence.nominalOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L263) (L263)
+- `def` [StructuralRecurrence.rockWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L348) (L348)
+- `def` [StructuralRecurrence.rockFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L356) (L356)
+- `def` [StructuralRecurrence.optFluxWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L362) (L362)
+- `def` [StructuralRecurrence.optFluxFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L370) (L370)
+- `def` [StructuralRecurrence.mutualWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L394) (L394)
+- `def` [StructuralRecurrence.mutualFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L408) (L408)
+- `def` [StructuralRecurrence.dropAfterZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L422) (L422)
+- `def` [StructuralRecurrence.extractorWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L428) (L428)
+- `def` [StructuralRecurrence.collusiveFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L441) (L441)
+- `def` [StructuralRecurrence.mutualDs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L452) (L452)
+- `def` [StructuralRecurrence.rockSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L494) (L494)
+- `def` [StructuralRecurrence.flameSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L498) (L498)
+- `def` [StructuralRecurrence.symbiosisSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L502) (L502)
+- `def` [StructuralRecurrence.blindSymbiosisSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L506) (L506)
+- `def` [StructuralRecurrence.softwareAgentSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L510) (L510)
+- `def` [StructuralRecurrence.reflectiveSymbiosisSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L514) (L514)
+- `def` [StructuralRecurrence.extractorL4System](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L519) (L519)
+- `def` [StructuralRecurrence.collusivePairSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L524) (L524)
+- `def` [StructuralRecurrence.collapsedSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/DynamicalVitality.lean#L528) (L528)
+
+</details>
+
+<a id="module-4148de474ec1"></a>
+
+<details>
+<summary>FullPictureBridge.lean — 61 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean`
+
+Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.DynamicalVitality`, `StructuralRecurrence.VitalitySpectrum`, `StructuralRecurrence.Witnesses`, `GenerativeViability.CoreTheory`, `GenerativeViability.CoreComposition`, `BipolarOpenTower.FourWallUnifiedCone`, `Becoming.DeadlineCore`, `Becoming.DownstreamConcernAndMediatedReturn`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L73) | 73 |
+| [StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L89) | 89 |
+| [StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L105) | 105 |
+| [StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L116) | 116 |
+| [StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L139) | 139 |
+| [StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L155) | 155 |
+| [StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L177) | 177 |
+| [StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L192) | 192 |
+| [StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L208) | 208 |
+| [StructuralRecurrence.FullPictureBridge.dynL4_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L223) | 223 |
+| [StructuralRecurrence.FullPictureBridge.dynA2_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L238) | 238 |
+| [StructuralRecurrence.FullPictureBridge.dynL4_admits_clearEyed_extractor_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L253) | 253 |
+| [StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L294) | 294 |
+| [StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L312) | 312 |
+| [StructuralRecurrence.FullPictureBridge.dynCollusive_not_entails_external_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L334) | 334 |
+| [StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L350) | 350 |
+| [StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L365) | 365 |
+| [StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L383) | 383 |
+| [StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L396) | 396 |
+| [StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L405) | 405 |
+| [StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L432) | 432 |
+| [StructuralRecurrence.FullPictureBridge.left_pole_only_depletes_or_blinds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L451) | 451 |
+| [StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L466) | 466 |
+| [StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L481) | 481 |
+| [StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L500) | 500 |
+| [StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L514) | 514 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_fin_le_fst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L572) | 572 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extMax_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L581) | 581 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_foldExtMax_le_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L598) | 598 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_foldExtMax_le_iff_of_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L615) | 615 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extAdd_extMax_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L634) | 634 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extAdd_foldExtMax_le_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L654) | 654 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extAdd_fin_le_fst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L674) | 674 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extAdd_foldExtMax_le_iff_of_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L686) | 686 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extAdd_extMin_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L709) | 709 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_extAdd_foldExtMin_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L747) | 747 |
+| [StructuralRecurrence.FullPictureBridge.extAdd_stepDebit_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L775) | 775 |
+| [StructuralRecurrence.FullPictureBridge.bipolarConeFeasible_iff_all_fibers_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L796) | 796 |
+| [StructuralRecurrence.FullPictureBridge.bipolarCone_exact_reserve_threshold_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L845) | 845 |
+| [StructuralRecurrence.FullPictureBridge.bipolarConeFeasible_excludes_both_walls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L862) | 862 |
+| [StructuralRecurrence.FullPictureBridge.bipolarConeWeb_all_diverse_iff_cone_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L934) | 934 |
+| [StructuralRecurrence.FullPictureBridge.bipolarCone_sweet_spot_interior_and_recurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L967) | 967 |
+| [StructuralRecurrence.FullPictureBridge.bipolarCone_either_wall_breaks_all_carrier_recurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L989) | 989 |
+| [StructuralRecurrence.FullPictureBridge.fourWall_lhs_eq_of_zeroLag_zeroPooled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1006) | 1006 |
+| [StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1018) | 1018 |
+| [StructuralRecurrence.FullPictureBridge.bipolarConeWeb_all_diverse_iff_fourWall_zeroLag_zeroPooled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1036) | 1036 |
+| [StructuralRecurrence.FullPictureBridge.fourWall_withinEnvelope_implies_bipolarCone_and_diverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1055) | 1055 |
+| [StructuralRecurrence.FullPictureBridge.fourWall_strictly_refines_twoWall_via_lag_or_pooled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1087) | 1087 |
+| [StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1104) | 1104 |
+| [StructuralRecurrence.FullPictureBridge.fourWall_late_turnaround_breaches_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L1123) | 1123 |
+
+Definitions and types:
+
+- `structure` [StructuralRecurrence.FullPictureBridge.JointAgentPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L273) (L273)
+- `def` [StructuralRecurrence.FullPictureBridge.JointAgentPair.extRenewed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L283) (L283)
+- `def` [StructuralRecurrence.FullPictureBridge.MutualAgreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L287) (L287)
+- `structure` [StructuralRecurrence.FullPictureBridge.DynPairAgreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L323) (L323)
+- `def` [StructuralRecurrence.FullPictureBridge.DynPairAgreement.agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L328) (L328)
+- `structure` [StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L417) (L417)
+- `def` [StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L424) (L424)
+- `def` [StructuralRecurrence.FullPictureBridge.BipolarConeFeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L530) (L530)
+- `def` [StructuralRecurrence.FullPictureBridge.LeftWallBreached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L541) (L541)
+- `def` [StructuralRecurrence.FullPictureBridge.RightWallBreached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L550) (L550)
+- `def` [StructuralRecurrence.FullPictureBridge.bipolarConeWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean#L559) (L559)
+
+</details>
+
+<a id="module-8b5b664f84d6"></a>
+
+<details>
+<summary>RoleEquivalence.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean`
+
+Imports: `Becoming.Kernel.Enriched`, `Becoming.ContinuedClasses`, `Becoming.WhatLasts`, `StructuralRecurrence.Core`, `StructuralRecurrence.DynamicalVitality`, `StructuralRecurrence.VitalitySpectrum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.zeroRadius_vsim_bisim_iff_grammar_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L48) | 48 |
+| [StructuralRecurrence.core_preserves_gfp_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L81) | 81 |
+| [StructuralRecurrence.twoWay_seat_core_is_intrinsic_role](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L104) | 104 |
+| [StructuralRecurrence.diverseReinstantiation_iff_unceasing_and_unfrozen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L166) | 166 |
+| [StructuralRecurrence.roleContextUnfrozen_not_eventually_frozen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L191) | 191 |
+| [StructuralRecurrence.firstMatch_some_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L219) | 219 |
+| [StructuralRecurrence.firstMatch_some_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L227) | 227 |
+| [StructuralRecurrence.firstMatch_eq_of_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L232) | 232 |
+| [StructuralRecurrence.firstMatch_mem_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L242) | 242 |
+| [StructuralRecurrence.firstMatch_mem_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L259) | 259 |
+| [StructuralRecurrence.canonRep_equiv_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L271) | 271 |
+| [StructuralRecurrence.BoolEquiv.canonRep_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L277) | 277 |
+| [StructuralRecurrence.BoolEquiv.canonRep_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L282) | 282 |
+| [StructuralRecurrence.BoolEquiv.canonRep_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L305) | 305 |
+| [StructuralRecurrence.roleClassArises_iff_canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L309) | 309 |
+| [StructuralRecurrence.roleClassUnceasing_iff_canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L315) | 315 |
+| [StructuralRecurrence.roleDiverseReinstantiation_iff_canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L323) | 323 |
+| [StructuralRecurrence.roleClassUnceasing_needs_fed_from_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L339) | 339 |
+| [StructuralRecurrence.roleClassUnceasing_reidentify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L360) | 360 |
+| [StructuralRecurrence.roleClassUnceasing_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L385) | 385 |
+| [StructuralRecurrence.lineage_split_preserves_renewing_and_merge_propagates_consuming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L411) | 411 |
+| [StructuralRecurrence.role_wholes_close_loops_in_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L445) | 445 |
+| [StructuralRecurrence.whole_role_recurrence_without_member_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L467) | 467 |
+
+Definitions and types:
+
+- `def` [StructuralRecurrence.RoleClassArises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L138) (L138)
+- `def` [StructuralRecurrence.RoleClassUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L143) (L143)
+- `def` [StructuralRecurrence.RoleDiverseReinstantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L149) (L149)
+- `def` [StructuralRecurrence.RoleContextUnfrozen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L159) (L159)
+- `structure` [StructuralRecurrence.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L204) (L204)
+- `def` [StructuralRecurrence.firstMatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L213) (L213)
+- `def` [StructuralRecurrence.BoolEquiv.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L266) (L266)
+
+</details>
+
+<a id="module-8d266d1ceb40"></a>
+
+<details>
+<summary>VitalitySpectrum.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean`
+
+Imports: `Becoming.Kernel.Modal`, `StructuralRecurrence.DynamicalVitality`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.spectrumLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L65) | 65 |
+| [StructuralRecurrence.spectrumLe_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L68) | 68 |
+| [StructuralRecurrence.l1_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L76) | 76 |
+| [StructuralRecurrence.l2_implies_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L77) | 77 |
+| [StructuralRecurrence.l3_implies_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L78) | 78 |
+| [StructuralRecurrence.l4_implies_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L79) | 79 |
+| [StructuralRecurrence.a2_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L80) | 80 |
+| [StructuralRecurrence.l3_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L81) | 81 |
+| [StructuralRecurrence.l4_implies_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L82) | 82 |
+| [StructuralRecurrence.l4_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L84) | 84 |
+| [StructuralRecurrence.l4_iff_l2_and_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L87) | 87 |
+| [StructuralRecurrence.l0_separates_from_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L94) | 94 |
+| [StructuralRecurrence.l1_separates_from_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L99) | 99 |
+| [StructuralRecurrence.l2_separates_from_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L104) | 104 |
+| [StructuralRecurrence.l3_separates_from_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L109) | 109 |
+| [StructuralRecurrence.a1_separates_from_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L114) | 114 |
+| [StructuralRecurrence.a2_without_l2_software_agent_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L122) | 122 |
+| [StructuralRecurrence.l2_a2_poset_incomparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L129) | 129 |
+| [StructuralRecurrence.l4_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L138) | 138 |
+| [StructuralRecurrence.l3_lossy_summary_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L146) | 146 |
+| [StructuralRecurrence.l4_refined_readout_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L156) | 156 |
+| [StructuralRecurrence.l3_blind_vs_l4_separates_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L170) | 170 |
+
+Definitions and types:
+
+- `def` [StructuralRecurrence.MeetsL0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L28) (L28)
+- `def` [StructuralRecurrence.MeetsL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L32) (L32)
+- `def` [StructuralRecurrence.MeetsL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L36) (L36)
+- `def` [StructuralRecurrence.MeetsA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L40) (L40)
+- `def` [StructuralRecurrence.MeetsA2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L45) (L45)
+- `def` [StructuralRecurrence.MeetsL3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L49) (L49)
+- `def` [StructuralRecurrence.MeetsL4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L53) (L53)
+- `def` [StructuralRecurrence.SpectrumLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L58) (L58)
+- `inductive` [StructuralRecurrence.DrainState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L163) (L163)
+- `inductive` [StructuralRecurrence.Orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L183) (L183)
+
+</details>
+
+<a id="module-27c14d1c7238"></a>
+
+<details>
+<summary>Witnesses.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean`
+
+Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.VitalitySpectrum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.Witnesses.renewal_without_classUnceasing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L29) | 29 |
+| [StructuralRecurrence.Witnesses.dynamics_not_entails_wanting_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L50) | 50 |
+| [StructuralRecurrence.Witnesses.isEvenNat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L81) | 81 |
+| [StructuralRecurrence.Witnesses.isEvenNat_two_mul_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L85) | 85 |
+| [StructuralRecurrence.Witnesses.memoryless_writeback_diverse_lives_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L119) | 119 |
+| [StructuralRecurrence.Witnesses.activeAgree_preserving_truncated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L165) | 165 |
+| [StructuralRecurrence.Witnesses.truncated_not_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L172) | 172 |
+| [StructuralRecurrence.Witnesses.finite_prefix_cannot_certify_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L185) | 185 |
+
+Definitions and types:
+
+- `inductive` [StructuralRecurrence.Witnesses.WantChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L43) (L43)
+- `inductive` [StructuralRecurrence.Witnesses.PairCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L65) (L65)
+- `def` [StructuralRecurrence.Witnesses.isEvenNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L71) (L71)
+- `def` [StructuralRecurrence.Witnesses.altContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L78) (L78)
+- `def` [StructuralRecurrence.Witnesses.preservingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L91) (L91)
+- `def` [StructuralRecurrence.Witnesses.drainingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L102) (L102)
+- `def` [StructuralRecurrence.Witnesses.ActiveAgreeUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L154) (L154)
+- `def` [StructuralRecurrence.Witnesses.truncatedAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L158) (L158)
+
+</details>
+
+<a id="module-bb5aa3867ba2"></a>
+
+<details>
+<summary>SurvivalDistinguishability.lean — 24 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean`
+
+Imports: `Mathlib.Algebra.BigOperators.Field`, `Mathlib.LinearAlgebra.Dimension.Constructions`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`, `Becoming.OplaxHistory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SurvivalDistinguishability.survVec_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L33) | 33 |
+| [SurvivalDistinguishability.survVec_eq_finiteKrylov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L37) | 37 |
+| [SurvivalDistinguishability.krylovSub_eq_finiteKrylov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L51) | 51 |
+| [SurvivalDistinguishability.krylovSub_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L60) | 60 |
+| [SurvivalDistinguishability.one_le_finrank_krylov_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L64) | 64 |
+| [SurvivalDistinguishability.nat_chain_stabilizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L75) | 75 |
+| [SurvivalDistinguishability.krylovSub_map_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L93) | 93 |
+| [SurvivalDistinguishability.survVec_mem_krylov_stabilized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L100) | 100 |
+| [SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L112) | 112 |
+| [SurvivalDistinguishability.survival_indistinguishable_iff_le_obs_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L131) | 131 |
+| [SurvivalDistinguishability.survVec_countdownK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L143) | 143 |
+| [SurvivalDistinguishability.countdown_attains_card_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L172) | 172 |
+| [SurvivalDistinguishability.survVec_switchK_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L201) | 201 |
+| [SurvivalDistinguishability.survVec_switchK_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L210) | 210 |
+| [SurvivalDistinguishability.three_state_mode_switch_counterexample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L223) | 223 |
+| [SurvivalDistinguishability.c2_coupled_survival_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L251) | 251 |
+
+Definitions and types:
+
+- `abbrev` [SurvivalDistinguishability.stepOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L22) (L22)
+- `def` [SurvivalDistinguishability.survVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L28) (L28)
+- `def` [SurvivalDistinguishability.krylovSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L47) (L47)
+- `def` [SurvivalDistinguishability.countdownK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L140) (L140)
+- `def` [SurvivalDistinguishability.switchK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L197) (L197)
+- `abbrev` [SurvivalDistinguishability.C2FinState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L234) (L234)
+- `def` [SurvivalDistinguishability.c2Embed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L237) (L237)
+- `def` [SurvivalDistinguishability.c2Op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean#L242) (L242)
+
+</details>
+
+<a id="module-cfd6d23f54b4"></a>
+
+<details>
+<summary>SymbolicFlow.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean`
+
+Imports: `SymbolicFlow.Core`, `SymbolicFlow.Mechanisms`, `SymbolicFlow.Dynamics`, `SymbolicFlow.Tripartite`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-509ab9a22634"></a>
+
+<details>
+<summary>Core.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean) · [Theory](../../topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean`
+
+Imports: `Becoming.Frame`, `Becoming.Viability`, `Becoming.Continuation`, `Becoming.ClosedCapture`, `Becoming.PremiseRecognition`, `Becoming.SeamLoop`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SymbolicFlow.symbolic_flow_enters_viability_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L91) | 91 |
+| [SymbolicFlow.live_duality_cone_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L124) | 124 |
+| [SymbolicFlow.trust_drain_collapses_symbolic_flow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L206) | 206 |
+| [SymbolicFlow.trust_collapse_audit_fallback_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L242) | 242 |
+| [SymbolicFlow.hijacked_symbol_severs_passthrough_and_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L260) | 260 |
+| [SymbolicFlow.endogenous_judgment_capture_locks_and_blinds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L286) | 286 |
+| [SymbolicFlow.symbolic_hijack_double_collapse_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L320) | 320 |
+| [SymbolicFlow.benevolent_closed_flow_drifts_without_alarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L356) | 356 |
+| [SymbolicFlow.benevolent_echo_chamber_drain_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L372) | 372 |
+| [SymbolicFlow.dual_path_recalibration_escapes_capture_and_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L402) | 402 |
+| [SymbolicFlow.symbolic_flow_mechanics_never_entail_normative_valence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L430) | 430 |
+| [SymbolicFlow.symbolic_flow_firewall_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L444) | 444 |
+
+Definitions and types:
+
+- `structure` [SymbolicFlow.SymbolicValenceInterface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L74) (L74)
+- `def` [SymbolicFlow.SymbolicValenceInterface.toPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L82) (L82)
+- `def` [SymbolicFlow.c1SymbolicInterface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L113) (L113)
+- `structure` [SymbolicFlow.TrustChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L194) (L194)
+- `structure` [SymbolicFlow.TrustedClosedFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L343) (L343)
+- `structure` [SymbolicFlow.DualPathSymbolicSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Core.lean#L388) (L388)
+
+</details>
+
+<a id="module-8ad52a34926d"></a>
+
+<details>
+<summary>Dynamics.lean — 8 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean) · [Theory](../../topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean`
+
+Imports: `OverlappingBoundaries.DynamicsAndRegimes`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SymbolicFlow.write_access_separation_lowers_trust_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L60) | 60 |
+| [SymbolicFlow.trust_flow_phase_flip_under_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L66) | 66 |
+| [SymbolicFlow.affective_amplification_vs_reflective_pause_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L85) | 85 |
+
+Definitions and types:
+
+- `def` [SymbolicFlow.effectiveHijackTemptation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L23) (L23)
+- `structure` [SymbolicFlow.SymbolicOrgGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L26) (L26)
+- `def` [SymbolicFlow.SymbolicOrgGame.toWholeSituation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L40) (L40)
+- `def` [SymbolicFlow.SymbolicOrgGame.toGameSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L55) (L55)
+- `abbrev` [SymbolicFlow.dampedSymbolicGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Dynamics.lean#L82) (L82)
+
+</details>
+
+<a id="module-0cf88e8e02ba"></a>
+
+<details>
+<summary>Mechanisms.lean — 51 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean) · [Theory](../../topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean`
+
+Imports: `SymbolicFlow.Core`, `OverlappingBoundaries.StoppingConflictCore`, `Becoming.Frame`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SymbolicFlow.nat_add_sub_eq_sub_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L73) | 73 |
+| [SymbolicFlow.nat_sub_le_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L81) | 81 |
+| [SymbolicFlow.nat_succ_sub_pos_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L88) | 88 |
+| [SymbolicFlow.nat_le_sub_of_add_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L93) | 93 |
+| [SymbolicFlow.nat_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L96) | 96 |
+| [SymbolicFlow.rejectionDrainOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L118) | 118 |
+| [SymbolicFlow.rejectionDrainOrbit_reaches_zero_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L126) | 126 |
+| [SymbolicFlow.rejectionDrainOrbit_reaches_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L138) | 138 |
+| [SymbolicFlow.valGatedOrbit_false_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L157) | 157 |
+| [SymbolicFlow.active_immune_rejection_blocks_correction_and_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L177) | 177 |
+| [SymbolicFlow.active_rejection_vs_passive_blindness_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L209) | 209 |
+| [SymbolicFlow.trustSpiralOrbit_trust_hijacked_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L257) | 257 |
+| [SymbolicFlow.trust_spiral_honest_stays_in_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L268) | 268 |
+| [SymbolicFlow.trustSpiralOrbit_reserve_drops_below_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L284) | 284 |
+| [SymbolicFlow.trust_spiral_hijack_tips_into_audit_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L316) | 316 |
+| [SymbolicFlow.trustSpiralOrbit_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L341) | 341 |
+| [SymbolicFlow.trust_spiral_two_phase_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L352) | 352 |
+| [SymbolicFlow.rigidOrbit_tick_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L402) | 402 |
+| [SymbolicFlow.rigid_duality_collapses_after_context_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L411) | 411 |
+| [SymbolicFlow.plasticOrbit_tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L467) | 467 |
+| [SymbolicFlow.live_duality_recalibration_survives_context_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L479) | 479 |
+| [SymbolicFlow.context_shift_rigidity_vs_plasticity_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L685) | 685 |
+| [SymbolicFlow.peer_consensus_preserves_unanimous_symbol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L704) | 704 |
+| [SymbolicFlow.echo_chamber_unanimous_drift_vs_anchored_dissent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L723) | 723 |
+| [SymbolicFlow.echo_chamber_anchored_breaks_unanimity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L739) | 739 |
+| [SymbolicFlow.echo_chamber_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L759) | 759 |
+| [SymbolicFlow.valenceReactionProcess_clean_stays_peace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L800) | 800 |
+| [SymbolicFlow.cross_boundary_mistrigger_vs_zhige_reopening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L818) | 818 |
+| [SymbolicFlow.cross_boundary_mismatch_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L863) | 863 |
+
+Definitions and types:
+
+- `structure` [SymbolicFlow.AffectiveJudge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L103) (L103)
+- `def` [SymbolicFlow.acceptsSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L109) (L109)
+- `def` [SymbolicFlow.rejectionDrainOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L114) (L114)
+- `def` [SymbolicFlow.valGatedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L144) (L144)
+- `def` [SymbolicFlow.valGatedOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L152) (L152)
+- `structure` [SymbolicFlow.TrustSpiralParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L226) (L226)
+- `structure` [SymbolicFlow.TrustSpiralState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L240) (L240)
+- `def` [SymbolicFlow.trustSpiralStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L246) (L246)
+- `def` [SymbolicFlow.trustSpiralOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L253) (L253)
+- `structure` [SymbolicFlow.ContextShiftState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L371) (L371)
+- `structure` [SymbolicFlow.ContextShiftPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L379) (L379)
+- `def` [SymbolicFlow.contextDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L389) (L389)
+- `def` [SymbolicFlow.rigidStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L395) (L395)
+- `def` [SymbolicFlow.rigidOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L398) (L398)
+- `def` [SymbolicFlow.plasticStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L457) (L457)
+- `def` [SymbolicFlow.plasticOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L463) (L463)
+- `def` [SymbolicFlow.UnanimityPreserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L695) (L695)
+- `def` [SymbolicFlow.peerOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L698) (L698)
+- `def` [SymbolicFlow.anchoredOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L712) (L712)
+- `structure` [SymbolicFlow.CrossBoundaryMismatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L778) (L778)
+- `def` [SymbolicFlow.valenceReactionProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L788) (L788)
+- `def` [SymbolicFlow.mismatchReactionProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Mechanisms.lean#L807) (L807)
+
+</details>
+
+<a id="module-b8de20b8340d"></a>
+
+<details>
+<summary>Tripartite.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean) · [Theory](../../topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean`
+
+Imports: `SymbolicFlow.Dynamics`, `OperationalSpace.WillemsDissipative`, `ConstructiveSynthesis.APSSelfGeneration`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Positivity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [SymbolicFlow.write_access_ceiling_sharp_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L95) | 95 |
+| [SymbolicFlow.tripartitePassthrough_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L129) | 129 |
+| [SymbolicFlow.tripartite_write_access_and_aps_ppe_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L145) | 145 |
+| [SymbolicFlow.tripartite_aps_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L181) | 181 |
+| [SymbolicFlow.pure_self_refit_freezes_judgment_under_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L240) | 240 |
+| [SymbolicFlow.residual_passthrough_contracts_and_tracks_moving_ground](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L270) | 270 |
+| [SymbolicFlow.zhi_guan_damping_and_recalibration_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L329) | 329 |
+
+Definitions and types:
+
+- `structure` [SymbolicFlow.TripartiteSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L59) (L59)
+- `def` [SymbolicFlow.netTrustDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L77) (L77)
+- `def` [SymbolicFlow.writeAccessCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L80) (L80)
+- `def` [SymbolicFlow.trustLevelLinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L83) (L83)
+- `def` [SymbolicFlow.tripartitePassthrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L126) (L126)
+- `def` [SymbolicFlow.judgeUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L224) (L224)
+- `def` [SymbolicFlow.judgeStationaryOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L228) (L228)
+- `def` [SymbolicFlow.judgeMovingOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow/Tripartite.lean#L233) (L233)
+
+</details>
+
+<a id="module-b389b71959e0"></a>
+
+<details>
+<summary>Tier1UnifiedSpine.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean`
+
+Imports: `Tier1UnifiedSpine.QuantumFoundationsBridge`, `Tier1UnifiedSpine.ComputationalAndAlignmentSpine`, `Becoming.FinitePrefixFirewall`, `Becoming.Kernel.Modal`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Tier1UnifiedSpine.tier1_unified_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L84) | 84 |
+| [Tier1UnifiedSpine.tier1SpineLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L108) | 108 |
+| [Tier1UnifiedSpine.ideal_delayed_tier1Prefix_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L134) | 134 |
+| [Tier1UnifiedSpine.tier1_model_world_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L147) | 147 |
+| [Tier1UnifiedSpine.tier1_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L184) | 184 |
+| [Tier1UnifiedSpine.tier1_complexity_scope_non_entailments](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L216) | 216 |
+
+Definitions and types:
+
+- `structure` [Tier1UnifiedSpine.Tier1UnifiedMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L73) (L73)
+- `structure` [Tier1UnifiedSpine.Tier1SpineSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L90) (L90)
+- `def` [Tier1UnifiedSpine.Tier1SpineLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L98) (L98)
+- `def` [Tier1UnifiedSpine.tier1SpineWitnessSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L102) (L102)
+- `structure` [Tier1UnifiedSpine.Tier1AuditTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L115) (L115)
+- `def` [Tier1UnifiedSpine.EternallyPremiseSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L119) (L119)
+- `def` [Tier1UnifiedSpine.tier1AuditPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L123) (L123)
+- `def` [Tier1UnifiedSpine.idealTier1Trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L127) (L127)
+- `def` [Tier1UnifiedSpine.delayedCollapseTier1Trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L131) (L131)
+- `def` [Tier1UnifiedSpine.tier1EvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L170) (L170)
+- `structure` [Tier1UnifiedSpine.Tier1ScopeNonEntailments](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean#L193) (L193)
+
+</details>
+
+<a id="module-1742b089cd03"></a>
+
+<details>
+<summary>ComputationalAndAlignmentSpine.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean`
+
+Imports: `CrossScaleUnification`, `QuantumShallowAdvantage`, `QuantumAC0Advantage`, `FaultTolerantShallowQuantum`, `PnPFrontierBridge`, `PnPFrontierBridge.WhiteBoxTC0FastCAPP`, `AlignmentFrontiers`, `RealDynamics.OperationalDichotomy`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Tier1UnifiedSpine.bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L82) | 82 |
+| [Tier1UnifiedSpine.shallow_quantum_pillar_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L138) | 138 |
+| [Tier1UnifiedSpine.whitebox_tc0_williams_wall1b_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L187) | 187 |
+| [Tier1UnifiedSpine.writeClosure_window_fiberSplit_coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L220) | 220 |
+| [Tier1UnifiedSpine.alignment_and_passthrough_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L301) | 301 |
+| [Tier1UnifiedSpine.computational_and_alignment_spine_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L334) | 334 |
+
+Definitions and types:
+
+- `structure` [Tier1UnifiedSpine.ShallowQuantumPillarWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L106) (L106)
+- `structure` [Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L155) (L155)
+- `def` [Tier1UnifiedSpine.writeClosureWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L209) (L209)
+- `structure` [Tier1UnifiedSpine.AlignmentAndPassThroughWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L247) (L247)
+- `structure` [Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean#L314) (L314)
+
+</details>
+
+<a id="module-105c6da4738d"></a>
+
+<details>
+<summary>QuantumFoundationsBridge.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean`
+
+Imports: `QuantumDeepFoundations`, `CrossScaleUnification`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Tier1UnifiedSpine.mutuallySingular_prob_implies_klDiv_top_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L79) | 79 |
+| [Tier1UnifiedSpine.pbr_measure_kl_top_vs_markovKernel_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L111) | 111 |
+| [Tier1UnifiedSpine.pbr_continuous_vs_single_copy_epistemic_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L141) | 141 |
+| [Tier1UnifiedSpine.real_local_tomography_window_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L172) | 172 |
+| [Tier1UnifiedSpine.real_local_tomography_coarsen_and_complex_selection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L196) | 196 |
+| [Tier1UnifiedSpine.microcausality_spacelike_window_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L220) | 220 |
+| [Tier1UnifiedSpine.microcausality_spacelike_coarsen_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L233) | 233 |
+| [Tier1UnifiedSpine.csl_baseDist_dpi_vs_w1_kl_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L285) | 285 |
+| [Tier1UnifiedSpine.quantum_foundations_bridge_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L337) | 337 |
+
+Definitions and types:
+
+- `def` [Tier1UnifiedSpine.realLocalTomoWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L160) (L160)
+- `def` [Tier1UnifiedSpine.realHiddenCorrelationTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L165) (L165)
+- `def` [Tier1UnifiedSpine.regionExpWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L212) (L212)
+- `structure` [Tier1UnifiedSpine.CslVsW1Coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L258) (L258)
+- `structure` [Tier1UnifiedSpine.QuantumFoundationsBridgeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L299) (L299)
+
+</details>
+
+<a id="module-66fbda778c15"></a>
+
+<details>
+<summary>TransitionEscape.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean`
+
+Imports: `TransitionEscape.Core`, `TransitionEscape.SeedbedAntiCapture`, `TransitionEscape.CoalitionBasinDynamics`, `TransitionEscape.SynthesisAndFirewalls`, `TransitionEscape.PreAsymmetryLockAndC1`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-2830b4dda2d2"></a>
+
+<details>
+<summary>CoalitionBasinDynamics.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean`
+
+Imports: `TransitionEscape.Core`, `ConstructiveSynthesis.APSSelfGeneration`, `OverlappingBoundaries.StoppingConflictDynamics`, `OpenConcern.ReplicatorThresholds`, `OpenFrontier.BasinSelectionFirewall`, `FrontierB.MarkovBasinStability`, `SocietalAllostasisDynamics`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionEscape.CoalitionBasinDynamics.criticalCoalitionMass_eq_kmrResistToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L87) | 87 |
+| [TransitionEscape.CoalitionBasinDynamics.subthreshold_count_le_tipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L92) | 92 |
+| [TransitionEscape.CoalitionBasinDynamics.superthreshold_count_gt_tipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L108) | 108 |
+| [TransitionEscape.CoalitionBasinDynamics.exitDeficit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L126) | 126 |
+| [TransitionEscape.CoalitionBasinDynamics.exitDeficit_pos_of_lt_tipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L133) | 133 |
+| [TransitionEscape.CoalitionBasinDynamics.exitDeficit_nonneg_of_le_tipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L139) | 139 |
+| [TransitionEscape.CoalitionBasinDynamics.exitDeficit_anti_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L145) | 145 |
+| [TransitionEscape.CoalitionBasinDynamics.unilateral_and_subthreshold_exit_eaten_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L172) | 172 |
+| [TransitionEscape.CoalitionBasinDynamics.seedbedReturnGap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L232) | 232 |
+| [TransitionEscape.CoalitionBasinDynamics.seedbedAssortCrit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L247) | 247 |
+| [TransitionEscape.CoalitionBasinDynamics.seedbedTipping_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L254) | 254 |
+| [TransitionEscape.CoalitionBasinDynamics.seedbed_strictly_lowers_tipping_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L264) | 264 |
+| [TransitionEscape.CoalitionBasinDynamics.seedbed_invasion_and_hysteresis_survival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L320) | 320 |
+| [TransitionEscape.CoalitionBasinDynamics.stagedTipping_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L523) | 523 |
+| [TransitionEscape.CoalitionBasinDynamics.stagedTipping_eq_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L528) | 528 |
+| [TransitionEscape.CoalitionBasinDynamics.staged_commitment_strictly_lowers_threshold_and_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L547) | 547 |
+| [TransitionEscape.CoalitionBasinDynamics.unverified_staged_equivocation_collapses_gain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L606) | 606 |
+| [TransitionEscape.CoalitionBasinDynamics.kmrTrans_up_step_above_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L621) | 621 |
+| [TransitionEscape.CoalitionBasinDynamics.kmrTrans_up_step_below_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L638) | 638 |
+| [TransitionEscape.CoalitionBasinDynamics.stochastic_basin_crossing_and_kmr_flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L669) | 669 |
+| [TransitionEscape.CoalitionBasinDynamics.subcriticalMatchedSynergy_tipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L752) | 752 |
+| [TransitionEscape.CoalitionBasinDynamics.concrete_transition_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L772) | 772 |
+
+Definitions and types:
+
+- `def` [TransitionEscape.CoalitionBasinDynamics.criticalCoalitionMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L83) (L83)
+- `def` [TransitionEscape.CoalitionBasinDynamics.exitDeficit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L123) (L123)
+- `def` [TransitionEscape.CoalitionBasinDynamics.subthresholdReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L154) (L154)
+- `def` [TransitionEscape.CoalitionBasinDynamics.seedbedCoopReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L224) (L224)
+- `def` [TransitionEscape.CoalitionBasinDynamics.seedbedDefectReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L228) (L228)
+- `def` [TransitionEscape.CoalitionBasinDynamics.seedbedTipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L239) (L239)
+- `def` [TransitionEscape.CoalitionBasinDynamics.seedbedAssortCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L244) (L244)
+- `def` [TransitionEscape.CoalitionBasinDynamics.seedbedReplicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L293) (L293)
+- `def` [TransitionEscape.CoalitionBasinDynamics.seedbedReplicatorOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L298) (L298)
+- `def` [TransitionEscape.CoalitionBasinDynamics.stagedTipping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L520) (L520)
+- `def` [TransitionEscape.CoalitionBasinDynamics.directUpPathProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L654) (L654)
+- `def` [TransitionEscape.CoalitionBasinDynamics.subcriticalMatchedSynergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean#L740) (L740)
+
+</details>
+
+<a id="module-7e7bf05235c7"></a>
+
+<details>
+<summary>Core.lean — 46 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.CoreHelpers`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.Significance`, `GenerativeViability.NonPossessiveSupport`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `OverlappingBoundaries.StoppingConflictCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionEscape.exitOrbit_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L105) | 105 |
+| [TransitionEscape.nat_blt_eq_true_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L111) | 111 |
+| [TransitionEscape.nat_blt_eq_false_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L115) | 115 |
+| [TransitionEscape.exitStep_subthreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L123) | 123 |
+| [TransitionEscape.exitStep_superthreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L128) | 128 |
+| [TransitionEscape.nat_add_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L134) | 134 |
+| [TransitionEscape.exitStep_subthreshold_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L139) | 139 |
+| [TransitionEscape.exitOrbit_subthreshold_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L149) | 149 |
+| [TransitionEscape.nat_lt_succ_div_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L161) | 161 |
+| [TransitionEscape.subthreshold_exit_drains_below_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L171) | 171 |
+| [TransitionEscape.superthreshold_exit_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L223) | 223 |
+| [TransitionEscape.unilateral_exit_eaten_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L247) | 247 |
+| [TransitionEscape.oneshot_switch_breaches_headroom_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L270) | 270 |
+| [TransitionEscape.binding_blocks_stage_equivocation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L316) | 316 |
+| [TransitionEscape.stagedLadder_res_nondec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L368) | 368 |
+| [TransitionEscape.stagedLadder_reach_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L399) | 399 |
+| [TransitionEscape.staged_ladder_viability_and_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L423) | 423 |
+| [TransitionEscape.staged_ladder_concrete_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L481) | 481 |
+| [TransitionEscape.closed_coalition_recapture_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L506) | 506 |
+| [TransitionEscape.external_loss_port_breaks_recapture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L533) | 533 |
+| [TransitionEscape.anti_recapture_concrete_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L558) | 558 |
+| [TransitionEscape.transition_firewall1_finite_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L585) | 585 |
+| [TransitionEscape.streamPrefix_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L608) | 608 |
+| [TransitionEscape.transition_firewall1_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L621) | 621 |
+| [TransitionEscape.concreteViableBridgeL1_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L664) | 664 |
+| [TransitionEscape.transition_firewall2_not_entails_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L682) | 682 |
+
+Definitions and types:
+
+- `structure` [TransitionEscape.CoalitionExitParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L83) (L83)
+- `def` [TransitionEscape.exitStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L91) (L91)
+- `def` [TransitionEscape.exitOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L97) (L97)
+- `def` [TransitionEscape.exitProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L102) (L102)
+- `def` [TransitionEscape.concreteExitParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L236) (L236)
+- `def` [TransitionEscape.oneShotSwitchProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L263) (L263)
+- `structure` [TransitionEscape.StepCommitInterface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L304) (L304)
+- `def` [TransitionEscape.StepCommitPerfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L310) (L310)
+- `structure` [TransitionEscape.StagedLadderParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L326) (L326)
+- `structure` [TransitionEscape.LadderState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L334) (L334)
+- `inductive` [TransitionEscape.LadderAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L341) (L341)
+- `def` [TransitionEscape.stagedLadderStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L346) (L346)
+- `def` [TransitionEscape.stagedLadderProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L356) (L356)
+- `def` [TransitionEscape.ladderInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L360) (L360)
+- `def` [TransitionEscape.ladderTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L365) (L365)
+- `def` [TransitionEscape.concreteStagedLadder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L474) (L474)
+- `def` [TransitionEscape.streamPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L604) (L604)
+- `structure` [TransitionEscape.TransitionBridgeL1Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L641) (L641)
+- `def` [TransitionEscape.ViableTransitionBridgeL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L648) (L648)
+- `def` [TransitionEscape.concreteViableBridgeL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/Core.lean#L659) (L659)
+
+</details>
+
+<a id="module-2120d92e1b2d"></a>
+
+<details>
+<summary>PreAsymmetryLockAndC1.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean`
+
+Imports: `OpenFrontier.AsymmetricZhige`, `OverlappingBoundaries.StoppingConflictCore`, `OverlappingBoundaries.StoppingConflictDynamics`, `Becoming.EvaluativeIndependence`, `TransitionEscape.SeedbedAntiCapture`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L39) | 39 |
+| [LivingCoexistence.quorum_two_of_three_survives_single_defection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L60) | 60 |
+| [LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L67) | 67 |
+| [LivingCoexistence.orthogonal_c1_reopens_zhige_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L81) | 81 |
+| [LivingCoexistence.above_custodial_horizon_not_entails_weak_survival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L114) | 114 |
+| [LivingCoexistence.living_coexistence_open_future_and_custodial_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L144) | 144 |
+
+Definitions and types:
+
+- `def` [LivingCoexistence.preAsymmetryCustodyHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean#L34) (L34)
+
+</details>
+
+<a id="module-2d68b933a3d6"></a>
+
+<details>
+<summary>SeedbedAntiCapture.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `TransitionEscape.Core`, `HumanAICoLearning.Core`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LivingCoexistence.static_token_channel_blind_to_mimic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L56) | 56 |
+| [LivingCoexistence.rotating_witness_refinement_separates_mimic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L69) | 69 |
+| [LivingCoexistence.external_loss_port_turns_arbiter_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L87) | 87 |
+| [LivingCoexistence.narrow_viability_not_entails_downstream_openness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L106) | 106 |
+| [LivingCoexistence.narrow_internal_survival_not_entails_downstream_survival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L117) | 117 |
+| [LivingCoexistence.finite_prefix_monitor_passes_undiscovered_mimic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L137) | 137 |
+| [LivingCoexistence.staged_seedbed_and_revocable_scaffold_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L148) | 148 |
+
+Definitions and types:
+
+- `structure` [LivingCoexistence.SeedbedChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L38) (L38)
+- `def` [LivingCoexistence.agreePub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L45) (L45)
+- `def` [LivingCoexistence.agreeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean#L50) (L50)
+
+</details>
+
+<a id="module-3bb0ea8a91d1"></a>
+
+<details>
+<summary>SynthesisAndFirewalls.lean — 8 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean`
+
+Imports: `TransitionEscape.Core`, `TransitionEscape.CoalitionBasinDynamics`, `Becoming.Kernel.Modal`, `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionEscape.SynthesisAndFirewalls.concreteFullTransitionBridge_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L103) | 103 |
+| [TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L138) | 138 |
+| [TransitionEscape.SynthesisAndFirewalls.firewall2_viable_transition_declinable_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L166) | 166 |
+| [TransitionEscape.SynthesisAndFirewalls.transition_firewall1_empirical_humility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L193) | 193 |
+| [TransitionEscape.SynthesisAndFirewalls.fpc6_transition_escape_master_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L225) | 225 |
+
+Definitions and types:
+
+- `structure` [TransitionEscape.SynthesisAndFirewalls.FullTransitionBridgeSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L63) (L63)
+- `def` [TransitionEscape.SynthesisAndFirewalls.ViableTransitionBridgeFull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L79) (L79)
+- `def` [TransitionEscape.SynthesisAndFirewalls.concreteFullTransitionBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean#L94) (L94)
+
+</details>
+
+<a id="module-4c17755d545e"></a>
+
+<details>
+<summary>TypeIIIQNEC.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean`
+
+Imports: `TypeIIIQNEC.HalfSidedModularInclusion`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `TypeIIIQNEC.RaychaudhuriCLPWBackreaction`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TypeIIIQNEC.typeIIIQNECLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L108) | 108 |
+| [TypeIIIQNEC.typeIIIQNECLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L135) | 135 |
+| [TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L164) | 164 |
+| [TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L196) | 196 |
+| [TypeIIIQNEC.finite_cut_prefix_cannot_certify_typeIII_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L217) | 217 |
+| [TypeIIIQNEC.typeIII_qnec_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L239) | 239 |
+| [TypeIIIQNEC.typeIII_qnec_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L249) | 249 |
+
+Definitions and types:
+
+- `structure` [TypeIIIQNEC.TypeIIIQNECConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L75) (L75)
+- `structure` [TypeIIIQNEC.TypeIIIQNECLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L90) (L90)
+- `def` [TypeIIIQNEC.typeIIIQNECConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L124) (L124)
+- `structure` [TypeIIIQNEC.FourDInteractingQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L145) (L145)
+- `def` [TypeIIIQNEC.unproved4DInteractingQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L150) (L150)
+- `def` [TypeIIIQNEC.TypeIIIQNECWith4DQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L155) (L155)
+- `def` [TypeIIIQNEC.FourDInteractingQFTCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L158) (L158)
+- `structure` [TypeIIIQNEC.CurvedSpacetimeQFCSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L176) (L176)
+- `def` [TypeIIIQNEC.unprovedCurvedQFC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L181) (L181)
+- `def` [TypeIIIQNEC.TypeIIIQNECWithCurvedQFC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L186) (L186)
+- `def` [TypeIIIQNEC.CurvedSpacetimeQFCCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L189) (L189)
+- `def` [TypeIIIQNEC.typeIIIQNECBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L226) (L226)
+
+</details>
+
+<a id="module-8af667b9572f"></a>
+
+<details>
+<summary>ArakiQNECAndCLPWBridge.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean`
+
+Imports: `TypeIIIQNEC.HalfSidedModularInclusion`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `Becoming.Kernel.Modal`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TypeIIIQNEC.typeIII_qnec_from_hsmi_and_anec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L133) | 133 |
+| [TypeIIIQNEC.araki_qnec_finite_while_vn_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L186) | 186 |
+| [TypeIIIQNEC.araki_qnec_iff_stress_tensor_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L230) | 230 |
+| [TypeIIIQNEC.clpw_crossed_product_qnec_to_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L258) | 258 |
+| [TypeIIIQNEC.araki_qnec_focusing_sign_matches_raychaudhuri](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L313) | 313 |
+| [TypeIIIQNEC.anec_violation_breaks_qnec_convexity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L337) | 337 |
+| [TypeIIIQNEC.curved_shear_breaks_exact_hsmi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L405) | 405 |
+| [TypeIIIQNEC.typeIII_trace_obstruction_vs_araki_survival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L454) | 454 |
+
+Definitions and types:
+
+- `structure` [TypeIIIQNEC.NullCutArakiSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L66) (L66)
+- `def` [TypeIIIQNEC.canonicalNullCutArakiSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L89) (L89)
+- `structure` [TypeIIIQNEC.TypeIIITraceVsArakiSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L432) (L432)
+
+</details>
+
+<a id="module-b849b3167769"></a>
+
+<details>
+<summary>ConnesCocycleAndKMSStrip.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean) · [Theory](../../topics/TYPEIII-AQFT-QNEC-AND-HSMI.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean`
+
+Imports: `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Slope`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Analysis.Convex.Deriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TypeIIIQNEC.cocycle_flow_intertwining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L63) | 63 |
+| [TypeIIIQNEC.cocycle_flow_preserves_algebra_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L78) | 78 |
+| [TypeIIIQNEC.matrixComplexPower_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L109) | 109 |
+| [TypeIIIQNEC.matrixComplexPower_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L121) | 121 |
+| [TypeIIIQNEC.matrixComplexPower_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L145) | 145 |
+| [TypeIIIQNEC.matrixComplexPower_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L158) | 158 |
+| [TypeIIIQNEC.matrixComplexPower_eq_of_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L169) | 169 |
+| [TypeIIIQNEC.matrixConnesCocycle_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L202) | 202 |
+| [TypeIIIQNEC.matrixConnesCocycle_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L209) | 209 |
+| [TypeIIIQNEC.matrixConnesCocycle_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L230) | 230 |
+| [TypeIIIQNEC.localPerturb_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L349) | 349 |
+| [TypeIIIQNEC.powersCylinderState_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L359) | 359 |
+| [TypeIIIQNEC.powersConnesCocycle_cutoff_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L382) | 382 |
+| [TypeIIIQNEC.kms_strip_sum_rule_convexity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L571) | 571 |
+
+Definitions and types:
+
+- `structure` [TypeIIIQNEC.ConnesCocycleFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L55) (L55)
+- `def` [TypeIIIQNEC.matrixComplexPower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L105) (L105)
+- `def` [TypeIIIQNEC.matrixConnesCocycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L197) (L197)
+- `def` [TypeIIIQNEC.matrixConnesCocycleFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L262) (L262)
+- `def` [TypeIIIQNEC.localPerturbSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L274) (L274)
+- `def` [TypeIIIQNEC.powersCylinderSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean#L364) (L364)
+
+</details>
+
+<a id="module-fd750cdcf25f"></a>
+
+<details>
+<summary>HalfSidedModularInclusion.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean) · [Theory](../../topics/TYPEIII-AQFT-QNEC-AND-HSMI.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean`
+
+Imports: `QuantumFrontierFoundations.AlgebraicQFTAndModularFlow`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TypeIIIQNEC.hsmi_boost_star_eq_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L71) | 71 |
+| [TypeIIIQNEC.hsmi_trans_star_eq_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L83) | 83 |
+| [TypeIIIQNEC.hsmi_affine_comm_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L96) | 96 |
+| [TypeIIIQNEC.hsmi_nested_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L105) | 105 |
+| [TypeIIIQNEC.hsmi_boost_scales_alg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L131) | 131 |
+| [TypeIIIQNEC.memℓp_real_two_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L173) | 173 |
+| [TypeIIIQNEC.l2Real_norm_sq_eq_tsum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L181) | 181 |
+| [TypeIIIQNEC.permFun_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L192) | 192 |
+| [TypeIIIQNEC.permOp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L211) | 211 |
+| [TypeIIIQNEC.permOp_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L214) | 214 |
+| [TypeIIIQNEC.permOp_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L220) | 220 |
+| [TypeIIIQNEC.star_permOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L227) | 227 |
+| [TypeIIIQNEC.permOp_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L240) | 240 |
+| [TypeIIIQNEC.affineBoostOp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L274) | 274 |
+| [TypeIIIQNEC.affineBoostOp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L281) | 281 |
+| [TypeIIIQNEC.affineTransOp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L294) | 294 |
+| [TypeIIIQNEC.affineTransOp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L300) | 300 |
+| [TypeIIIQNEC.affine_borchers_wiesbrock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L308) | 308 |
+| [TypeIIIQNEC.pointProjFun_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L334) | 334 |
+| [TypeIIIQNEC.pointProj_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L366) | 366 |
+| [TypeIIIQNEC.trans_conj_pointProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L388) | 388 |
+| [TypeIIIQNEC.boost_conj_pointProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L398) | 398 |
+| [TypeIIIQNEC.mem_affineAlgAt_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L436) | 436 |
+| [TypeIIIQNEC.affineTransOp_one_ne_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L578) | 578 |
+| [TypeIIIQNEC.hsmi_anec_positivity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L617) | 617 |
+| [TypeIIIQNEC.hsmi_modular_hamiltonian_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L640) | 640 |
+| [TypeIIIQNEC.misaligned_boost_breaks_hsmi_scaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L689) | 689 |
+
+Definitions and types:
+
+- `structure` [TypeIIIQNEC.HalfSidedModularInclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L51) (L51)
+- `abbrev` [TypeIIIQNEC.L2Real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L171) (L171)
+- `def` [TypeIIIQNEC.permFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L187) (L187)
+- `def` [TypeIIIQNEC.permOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L199) (L199)
+- `def` [TypeIIIQNEC.boostEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L249) (L249)
+- `def` [TypeIIIQNEC.transEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L260) (L260)
+- `def` [TypeIIIQNEC.affineBoostOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L267) (L267)
+- `def` [TypeIIIQNEC.affineTransOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L271) (L271)
+- `def` [TypeIIIQNEC.pointProjFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L325) (L325)
+- `def` [TypeIIIQNEC.pointProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L348) (L348)
+- `def` [TypeIIIQNEC.affineAlgAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L433) (L433)
+- `def` [TypeIIIQNEC.affineHSMIWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L450) (L450)
+- `def` [TypeIIIQNEC.l2RealBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L569) (L569)
+- `structure` [TypeIIIQNEC.HSMIGeneratorPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L600) (L600)
+- `def` [TypeIIIQNEC.shiftedModularOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean#L608) (L608)
+
+</details>
+
+<a id="module-77c501b75b16"></a>
+
+<details>
+<summary>RaychaudhuriCLPWBackreaction.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean`
+
+Imports: `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L56) | 56 |
+| [TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv_on_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L87) | 87 |
+| [TypeIIIQNEC.raychaudhuri_clpw_stationary_focusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L118) | 118 |
+| [TypeIIIQNEC.raychaudhuri_feeds_clpw_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L178) | 178 |
+| [TypeIIIQNEC.out_of_stationarity_expansion_breaks_area_concavity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L238) | 238 |
+| [TypeIIIQNEC.out_of_stationarity_expansion_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L318) | 318 |
+| [TypeIIIQNEC.semiclassicalRaychaudhuriCLPWLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L460) | 460 |
+| [TypeIIIQNEC.semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L495) | 495 |
+
+Definitions and types:
+
+- `structure` [TypeIIIQNEC.OutOfStationarityWitnessSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L295) (L295)
+- `structure` [TypeIIIQNEC.RaychaudhuriCLPWConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L426) (L426)
+- `def` [TypeIIIQNEC.canonicalRaychaudhuriCLPWConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L432) (L432)
+- `def` [TypeIIIQNEC.SemiclassicalRaychaudhuriCLPWLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L440) (L440)
+- `structure` [TypeIIIQNEC.NonPerturbativeBackreactionSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L474) (L474)
+- `def` [TypeIIIQNEC.unprovedNonPerturbativeBackreaction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L479) (L479)
+- `def` [TypeIIIQNEC.SemiclassicalBackreactionWithNonPerturbative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L484) (L484)
+- `def` [TypeIIIQNEC.NonPerturbativeBackreactionCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean#L488) (L488)
+
+</details>
+
+<a id="module-8da9a9af2226"></a>
+
+<details>
+<summary>UmegakiDPI.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI.lean`
+
+Imports: `UmegakiDPI.Core`, `UmegakiDPI.Corollaries`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 
