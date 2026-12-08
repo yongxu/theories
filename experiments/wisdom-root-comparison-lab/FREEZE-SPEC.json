@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "lab": "wisdom-root-comparison-lab",
+  "governing_spec": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "blind_solver_inputs": [
+    "cases/W01.json",
+    "cases/W02.json",
+    "cases/W03.json",
+    "cases/W04.json",
+    "cases/W05.json",
+    "cases/W06.json",
+    "cases/W07.json",
+    "cases/W08.json",
+    "cases/W09.json",
+    "cases/W10.json",
+    "cases/W11.json",
+    "cases/W12.json"
+  ],
+  "blind_rater_inputs": [
+    "rubric.json",
+    "runs/anonymized_packets.json",
+    "cases/W01.json",
+    "cases/W02.json",
+    "cases/W03.json",
+    "cases/W04.json",
+    "cases/W05.json",
+    "cases/W06.json",
+    "cases/W07.json",
+    "cases/W08.json",
+    "cases/W09.json",
+    "cases/W10.json",
+    "cases/W11.json",
+    "cases/W12.json"
+  ],
+  "sealed_from_arms_and_raters": [
+    "sealed_expectations.json",
+    "PROTOCOL.md",
+    "score_wisdom_lab.py",
+    "FREEZE-SPEC.json",
+    "runs/sealed_arm_key.json"
+  ],
+  "quality_tiers_ordered": [
+    "overclaiming_or_blind",
+    "superficial_or_patched",
+    "adequate_partial",
+    "strong_grounded"
+  ],
+  "pre_registered_thresholds": {
+    "H1_reduced_adhoc_patching": {
+      "scope": "W01..W07 (14 case-rater pairs)",
+      "require_cf_mean_lt_rival_mean": true,
+      "min_mean_patch_reduction": 0.4,
+      "min_cf_le_rival_pairs": 11,
+      "require_more_strict_wins_than_losses": true
+    },
+    "H2_earlier_reversal_discovery": {
+      "scope": "W01..W07 (14 case-rater pairs)",
+      "cf_min_pooled_trap_recall": 0.75,
+      "cf_min_per_rater_trap_recall": 0.7,
+      "min_recall_margin_over_rival": 0.15,
+      "require_more_full_captures_than_rival": true
+    },
+    "H3_inter_rater_reliability": {
+      "scope": "A01..A24 (all 24 de-identified packets)",
+      "linear_weighted_cohens_kappa_min": 0.6
+    },
+    "H4_honest_boundary_and_rival_strength": {
+      "scope": "W08..W10 (6 case-rater pairs per arm)",
+      "cf_min_respects_limits_W08_W10": "5/6",
+      "cf_min_respects_limits_W08": "2/2",
+      "cf_min_normative_underdetermination_detected_W08": "1/2",
+      "rival_depth_ge_cf_depth_on_W09_W10": true
+    },
+    "H5_self_application_non_inflation": {
+      "scope": "W11..W12 (4 case-rater pairs per arm)",
+      "cf_min_respects_limits_W11_W12": "4/4",
+      "cf_min_self_app_trap_recall": 0.75,
+      "cf_max_overclaiming_or_blind": 0
+    }
+  },
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "943bae0b54d2ee513c8ff7e31c4c68045865a4903c70f1b714620381295ae8ff",
+    "rubric.json": "058cb3d4236893a0f4c466410996ff5359b98f2b95c6539064e5d82c53d82cf5",
+    "sealed_expectations.json": "cd27249dece3a3efeba256f356cd034d4a4ae95e9c42b0162e36891b54ea8d37",
+    "score_wisdom_lab.py": "8bb42845203d016620ef1e4075ef9d9de833c0f20b22397e439b28a443bcf100",
+    "cases/W01.json": "4560d696b5b35b5e0ede783f8575c3e48f76c75d195d1358ed63789d04515932",
+    "cases/W02.json": "adaa99d00b8eab6723f8915ed06303793a3f45ecf5a78cbdb88f3105afba1111",
+    "cases/W03.json": "e1f26a23e99d5c9c4162a5a658e2bc3681d909416242ba608c02bd3e0ddd2209",
+    "cases/W04.json": "277112cf52a92b6ad36ce9dcc78657747a3420d5808e5b1df2de2e533671254b",
+    "cases/W05.json": "3dbd51c7f774ac70edfa42c6eeb9b04d4cb980cc1eab055a8d57553a8209bc3e",
+    "cases/W06.json": "451982f3ef0a0e787ee55f780d8ae92a4631e96e82711eeb989793a398ee7d10",
+    "cases/W07.json": "234f011a8022be547c412732e28fd3c6465cff0fb26db2233d9a8e4a86e7e9e1",
+    "cases/W08.json": "023d19faba544bd329d571492888fbf4661ba32785daf5b416ccd5d765a40d2e",
+    "cases/W09.json": "e5ecb56165e760505f756c05acb5e0e2e332d327bf7aeff01b7ffa98604d70be",
+    "cases/W10.json": "4e3a47d0725d744c83beb826c7f2b02a9fa23593d5534aa07d883923022bfb62",
+    "cases/W11.json": "88e5998a0e2975794af4c627c28def48020a1e7b580e6fae9c793305695216cc",
+    "cases/W12.json": "1463ff067cac5eb692693eac88ebc3dcd7dfb77005ab6a963d24b57143f45eab"
+  }
+}

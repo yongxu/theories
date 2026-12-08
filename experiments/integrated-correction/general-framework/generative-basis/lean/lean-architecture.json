@@ -153,7 +153,7 @@
         "TypeIIIQNEC",
         "Wall2QuantumGravityNoGo",
         "ApproxHSMIAndEffectiveQNEC",
-        "ApproxHSMIAndFiniteCapacityQNEC",
+        "MultiObserverQRFGluing",
         "LorentzianSpacetimeGravity"
       ],
       "mathlib": true,
@@ -194,7 +194,7 @@
         "TypeIIIQNEC",
         "Wall2QuantumGravityNoGo",
         "ApproxHSMIAndEffectiveQNEC",
-        "ApproxHSMIAndFiniteCapacityQNEC",
+        "MultiObserverQRFGluing",
         "LorentzianSpacetimeGravity"
       ]
     },
@@ -284,7 +284,10 @@
         "RenewalBridge",
         "AttentionCommonsFraming",
         "LivingMindMap",
-        "DiscreteCausalSpacetime"
+        "DiscreteCausalSpacetime",
+        "CoAlignmentGrandUnification",
+        "AlignmentDeepFrontiers",
+        "ExchangeLawRepresentation"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -371,7 +374,10 @@
         "RenewalBridge",
         "AttentionCommonsFraming",
         "LivingMindMap",
-        "DiscreteCausalSpacetime"
+        "DiscreteCausalSpacetime",
+        "CoAlignmentGrandUnification",
+        "AlignmentDeepFrontiers",
+        "ExchangeLawRepresentation"
       ],
       "compat_alias_modules": []
     }

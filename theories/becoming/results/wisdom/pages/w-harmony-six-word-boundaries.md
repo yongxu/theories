@@ -17,4 +17,4 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
-| [Musical incommensurability, dissipative aesthetic persistence, and the six-word boundary cuts](../../records/harmony-aesthetics-and-six-word-boundaries.md) | `case` | `` | formal record_ids |
+| [Musical incommensurability, dissipative aesthetic persistence, and the six-word boundary cuts](../../records/harmony-aesthetics-and-six-word-boundaries.md) ([sayings](harmony-aesthetics-and-six-word-boundaries.md)) | `case` | `` | formal record_ids |

@@ -136,6 +136,8 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.Kernel.Modal",
         "Becoming.Viability",
         "Becoming.Growth",
+        "OpenCarrierEmergence.CarrierDynamics",
+        "OpenCarrierEmergence.RenewalRichness",
     }),
     "OpenCarrierIdentity.MixedTradeoffScale": frozenset({
         "Becoming.Prelude",
@@ -246,6 +248,7 @@ FROZEN_OR_HOTSPOT_PATHS = (
 L1_SEARCH_DIRS: tuple[Path, ...] = (
     LEAN_ROOT,
     LEAN_ROOT / "becoming",
+    LEAN_ROOT / "open-carrier-emergence",
     LEAN_ROOT / "deeper",
     LEAN_ROOT / "inquiry-root" / "sufficiency",
     LEAN_ROOT / "inquiry-root",

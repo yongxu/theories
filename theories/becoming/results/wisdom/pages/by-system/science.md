@@ -23,12 +23,12 @@
 | science/historical-dynamics | 1 | 1 | 0 |
 | science/irrigation-modeling | 1 | 1 | 1 |
 | science/linguistics/sanskrit-grammar | 1 | 1 | 1 |
-| science/mathematics/combinatorics | 1 | 1 | 1 |
+| science/mathematics/combinatorics | 1 | 1 | 2 |
 | science/mathematics/kinship | 1 | 1 | 0 |
 | science/medicine/clinical-trials | 1 | 1 | 1 |
 | science/physiology/allostasis | 1 | 1 | 1 |
 | science/physiology/homeostasis | 1 | 3 | 3 |
-| science/physiology/hormesis | 2 | 2 | 3 |
+| science/physiology/hormesis | 2 | 2 | 4 |
 | science/physiology/internal-environment | 1 | 1 | 1 |
 | science/project-history/relational-theory | 3 | 4 | 3 |
 | science/psychology-alignment-logic | 18 | 18 | 1 |
@@ -48,7 +48,7 @@ Original withheld (copyright)
 <span lang="fra-Latn">en théorie volontaires, en réalité obligatoirement faits et rendus</span>
 
 - `s-science-mauss-gift-obligations` · independent line `s-science-mauss-gift-obligations` · [fra](../by-language/fra.md)
-- Source: Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., French text, 1925, introduction, Wikisource edition
+- Source: Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., French Wikisource, Essai sur le don (action=parse, revid 10990635)
 - [giving-that-waits-on-giving](../giving-that-waits-on-giving.md) · **divergence** · not read by a second reader — Mauss describes gifts as voluntary in theory but obligatory in their actual making and return.
 
 <span lang="fra-Latn">l&#x27;obligation de donner, l&#x27;obligation de recevoir</span>
@@ -660,6 +660,7 @@ Original withheld (copyright)
 
 - `s-science-hall-eligible-subsets` · independent line `s-science-hall-eligible-subsets` · [eng](../by-language/eng.md)
 - Source: Philip Hall, On Representatives of Subsets, Theorem 1, p. 27, the condition for a complete system of distinct representatives., Journal of the London Mathematical Society 10 (1935), 26–30, paper reproduced in PDF
+- [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **scope** · **checked** by a second reader — Hall's subset condition for a complete system of distinct representatives
 - No counterpart · **no-counterpart** · not read by a second reader
 
 
@@ -716,6 +717,7 @@ Original withheld (copyright)
 
 - `s-science-hunt-hormetic-lifespan-response` · independent line `s-science-hunt-hormetic-lifespan-response` · [eng](../by-language/eng.md)
 - Source: P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquinones That Act through Stress Hormesis Mechanisms, Figure 1 and results, adult C. elegans, PLoS ONE 6(7), e21922 (2011), public domain dedication (CC0)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Low-dose plumbagin increases mean lifespan in C. elegans by stress hormesis.
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — A low dose of plumbagin lengthening mean lifespan in C. elegans says that the first dose's benefit exceeds its injury, the premise of Measure.hormesis_interval, said of an actual compound and organism (a recognition), set aside; the saying adds that the lengthening comes about by stress hormesis, a mechanism the dose law does not give.
 - No counterpart · **no-counterpart** · not read by a second reader — The same exposure can help at a low level and injure at a higher one.
 

@@ -18,7 +18,7 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
 | [Reserved shutdown during incomplete recovery](../../records/reserved-shutdown-during-recovery.md) | `case` | `r-dt-deeper-themes` | Bounded-exit case: formalizes reserved shutdown bounds under incomplete recovery. |
-| [The cost of acting on old readings](../../records/the-cost-of-acting-on-old-readings.md) ([sayings](the-cost-of-acting-on-old-readings.md)) | `part` | `r-dt-deeper-themes` | Forgetting-and-lag part: pins exact worst-case drift-times-age lag and the forgetting margin for mixing fresh readings. |
+| [The error of acting on old readings](../../records/the-cost-of-acting-on-old-readings.md) ([sayings](the-cost-of-acting-on-old-readings.md)) | `part` | `r-dt-deeper-themes` | Forgetting-and-lag part: pins exact worst-case drift-times-age lag and the forgetting margin for mixing fresh readings. |
 | [What the dynamics leave open of the continuation condition, and what closes it](../../records/what-the-dynamics-leave-open.md) ([sayings](what-the-dynamics-leave-open.md)) | `part` | `r-dt-deeper-themes` | Firewall-2 boundary part: dynamics alone neither endorse nor exclude cessation as a rival normative end. |
 
 ## Where sayings diverge from the case laws

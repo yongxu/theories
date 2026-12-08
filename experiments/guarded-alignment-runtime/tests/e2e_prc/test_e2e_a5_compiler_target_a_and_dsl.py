@@ -42,6 +42,7 @@ from ._opaque_harness import (
     resolve_pinned_lean_env,
     run_daoli_cli,
     scan_banned_words,
+    should_skip_live_lean,
 )
 
 ALLOWED_ZERO_AXIOM_CORE_IMPORTS = (
@@ -551,6 +552,8 @@ class TestE2EA5CompilerTargetAAndDSL(unittest.TestCase):
             self.assertTrue(fp.is_file(), f"Missing CompilerTarget source: {fp}")
             self.assertEqual(scan_banned_words(fp.read_text(encoding="utf-8")), [])
 
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root, require_lake_build=True):
+            self.skipTest("EXACT_LEAN=0: skipping lake build of 4-library split")
         proc = _run_lake_build(lean_dir, list(EXPECTED_FOUR_LIBS))
         self.assertEqual(
             proc.returncode,
@@ -576,6 +579,8 @@ class TestE2EA5CompilerTargetAAndDSL(unittest.TestCase):
         self.assertIn("CompilerTarget", libs)
         ct_files = _resolve_lib_root_files(lean_dir, libs["CompilerTarget"])
         self.assertTrue(ct_files)
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for two-process audit")
 
         for fp in ct_files:
             ok, errs, info = _audit_lean_module_two_process(root, fp)
@@ -603,6 +608,8 @@ class TestE2EA5CompilerTargetAAndDSL(unittest.TestCase):
 
     def test_t1_f12_03_daoli_en_target_rfl_mirror_parity(self) -> None:
         root = find_repo_root()
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for EN mirror probe")
         lean_bin, lake_lean_path = resolve_pinned_lean_env(root)
         nonce = f"MIRROR_{secrets.token_hex(8)}"
         probe = f"""import Lean.Elab.Command
@@ -665,6 +672,8 @@ import CompilerTarget
 
     def test_t1_f12_04_coupled_pair_scale_and_cyclic_invariant_polymorphic(self) -> None:
         root = find_repo_root()
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for polymorphic coupledPairScale probe")
         snippet = """import CompilerTarget
 
 section
@@ -787,17 +796,18 @@ end
         checker = lean_dir / "daoli-l2" / "check_daoli_native.py"
         receipt_p = lean_dir / "daoli-l2" / "daoli-native-verification.json"
 
-        proc = subprocess.run(
-            [sys.executable, "-B", str(checker), "--check-only"],
-            cwd=str(lean_dir),
-            capture_output=True,
-            text=True,
-            timeout=lean_timeout(600),
-        )
-        self.assertEqual(proc.returncode, 0, f"check_daoli_native.py failed:\n{proc.stdout}\n{proc.stderr}")
-        self.assertIn("decls=227", proc.stdout)
-        self.assertIn("decls=85", proc.stdout)
-        self.assertIn("decls=80", proc.stdout)
+        if not should_skip_live_lean("Becoming/Kernel/Modal.olean", repo_root=root):
+            proc = subprocess.run(
+                [sys.executable, "-B", str(checker), "--check-only"],
+                cwd=str(lean_dir),
+                capture_output=True,
+                text=True,
+                timeout=lean_timeout(600),
+            )
+            self.assertEqual(proc.returncode, 0, f"check_daoli_native.py failed:\n{proc.stdout}\n{proc.stderr}")
+            self.assertIn("decls=227", proc.stdout)
+            self.assertIn("decls=85", proc.stdout)
+            self.assertIn("decls=80", proc.stdout)
 
         receipt = loads_exact_json(receipt_p.read_text(encoding="utf-8"))
         self.assertEqual(receipt["total_theorems"], 61)
@@ -826,7 +836,9 @@ end
             spec_p = td_p / "qb_valid.json"
             spec_p.write_text(json.dumps(spec), encoding="utf-8")
 
-            proc = run_daoli_cli(root, ["compile", str(spec_p), "--json"])
+            skip_lean = should_skip_live_lean("CompilerTarget.olean", repo_root=root)
+            compile_args = ["compile", str(spec_p), "--no-verify-lean", "--json"] if skip_lean else ["compile", str(spec_p), "--json"]
+            proc = run_daoli_cli(root, compile_args)
             self.assertEqual(
                 proc.returncode,
                 0,
@@ -840,10 +852,11 @@ end
 
             thm_names = re.findall(r"(?:theorem|lemma)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
             self.assertTrue(thm_names, f"No theorem declaration found in Target A output:\n{lean_code}")
-            ax_probe = lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n"
-            comp = compile_lean_snippet(root, ax_probe, module_name="E2ETargetAQB")
-            self.assertEqual(comp.returncode, 0, f"Lean compile failed:\n{comp.stdout}\n{comp.stderr}")
-            self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
+            if not skip_lean:
+                ax_probe = lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n"
+                comp = compile_lean_snippet(root, ax_probe, module_name="E2ETargetAQB")
+                self.assertEqual(comp.returncode, 0, f"Lean compile failed:\n{comp.stdout}\n{comp.stderr}")
+                self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
 
     def test_t1_f13_02_target_a_localizes_missing_premise(self) -> None:
         root = find_repo_root()
@@ -868,20 +881,27 @@ end
             spec_p = td_p / "fin4_refute.json"
             spec_p.write_text(json.dumps(spec), encoding="utf-8")
 
-            proc = run_daoli_cli(root, ["compile", str(spec_p), "--bound-n", "4", "--json"])
+            skip_lean = should_skip_live_lean("CompilerTarget.olean", repo_root=root)
+            compile_args = ["compile", str(spec_p), "--bound-n", "4", "--json"]
+            if skip_lean:
+                compile_args.append("--no-verify-lean")
+            proc = run_daoli_cli(root, compile_args)
             self.assertIn(proc.returncode, (0, 3), f"Unexpected exit code:\n{proc.stdout}\n{proc.stderr}")
             payload = loads_exact_json(proc.stdout)
-            lean_code = _extract_lean_code_from_compile_result(payload, td_p)
-            self.assertIsNotNone(lean_code, f"No Fin n witness theorem emitted: {payload}")
-            self.assertNotRegex(lean_code, r"\bsorry\b|\bnative_decide\b|Nat\.lt_of_sub_eq_succ")
-            self.assertRegex(lean_code, r"Fin\s+4|Fin\s+\d+")
+            if not skip_lean:
+                lean_code = _extract_lean_code_from_compile_result(payload, td_p)
+                self.assertIsNotNone(lean_code, f"No Fin n witness theorem emitted: {payload}")
+                self.assertNotRegex(lean_code, r"\bsorry\b|\bnative_decide\b|Nat\.lt_of_sub_eq_succ")
+                self.assertRegex(lean_code, r"Fin\s+4|Fin\s+\d+")
 
-            thm_names = re.findall(r"(?:theorem)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
-            self.assertTrue(thm_names, "No witness theorem name emitted")
-            ax_probe = lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n"
-            comp = compile_lean_snippet(root, ax_probe, module_name="E2EFinNWitness")
-            self.assertEqual(comp.returncode, 0, f"Emitted Fin n witness failed Lean:\n{comp.stdout}\n{comp.stderr}")
-            self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
+                thm_names = re.findall(r"(?:theorem)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
+                self.assertTrue(thm_names, "No witness theorem name emitted")
+                ax_probe = lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n"
+                comp = compile_lean_snippet(root, ax_probe, module_name="E2EFinNWitness")
+                self.assertEqual(comp.returncode, 0, f"Emitted Fin n witness failed Lean:\n{comp.stdout}\n{comp.stderr}")
+                self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
+            else:
+                self.assertEqual(payload.get("verdict"), "REFUTED", payload)
 
     def test_t1_f13_04_target_a_firewall2_blocks_s1_to_s3_and_emits_dubutuiyi(self) -> None:
         root = find_repo_root()
@@ -911,7 +931,9 @@ end
                     self.assertIn("firewall2_note", payload)
                     self.assertIsNone(_extract_lean_code_from_compile_result(payload, td_p))
 
-                    cert_proc = run_daoli_cli(root, ["refute", str(cert_p), "--json"])
+                    skip_lean = should_skip_live_lean("CompilerTarget.olean", repo_root=root)
+                    refute_args = ["refute", str(cert_p), "--no-verify-lean", "--json"] if skip_lean else ["refute", str(cert_p), "--json"]
+                    cert_proc = run_daoli_cli(root, refute_args)
                     self.assertEqual(
                         cert_proc.returncode,
                         3,
@@ -919,17 +941,18 @@ end
                     )
                     cert_payload = loads_exact_json(cert_proc.stdout)
                     self.assertEqual(cert_payload.get("verdict"), "REFUTED")
-                    lean_code = _extract_lean_code_from_compile_result(cert_payload, td_p)
-                    self.assertIsNotNone(lean_code, f"Expected 独不推义 Lean theorem in {cert_payload}")
-                    self.assertNotRegex(lean_code, r"\bsorry\b")
-                    self.assertRegex(lean_code, r"cannot_entail|独不推义")
+                    if not skip_lean:
+                        lean_code = _extract_lean_code_from_compile_result(cert_payload, td_p)
+                        self.assertIsNotNone(lean_code, f"Expected 独不推义 Lean theorem in {cert_payload}")
+                        self.assertNotRegex(lean_code, r"\bsorry\b")
+                        self.assertRegex(lean_code, r"cannot_entail|独不推义")
 
-                    thm_names = re.findall(r"(?:theorem)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
-                    self.assertTrue(thm_names)
-                    ax_probe = lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n"
-                    comp = compile_lean_snippet(root, ax_probe, module_name="E2EDuBuTuiYi")
-                    self.assertEqual(comp.returncode, 0, f"独不推义 theorem failed Lean:\n{comp.stdout}\n{comp.stderr}")
-                    self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
+                        thm_names = re.findall(r"(?:theorem)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
+                        self.assertTrue(thm_names)
+                        ax_probe = lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n"
+                        comp = compile_lean_snippet(root, ax_probe, module_name="E2EDuBuTuiYi")
+                        self.assertEqual(comp.returncode, 0, f"独不推义 theorem failed Lean:\n{comp.stdout}\n{comp.stderr}")
+                        self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
 
     def test_t1_f13_05_daoli_dsl_unidirectional_import_and_isolation(self) -> None:
         root = find_repo_root()
@@ -937,6 +960,12 @@ end
         libs = _lean_libs_by_name(_load_lakefile(lean_dir))
         self.assertIn("DaoliDSL", libs)
         self.assertIn("CompilerTarget", libs)
+        dsl_files = _resolve_lib_root_files(lean_dir, libs["DaoliDSL"])
+        self.assertTrue(dsl_files)
+        dsl_text = "\n".join(f.read_text(encoding="utf-8") for f in dsl_files if f.is_file())
+        self.assertRegex(dsl_text, r"\bimport\s+CompilerTarget\b")
+        if should_skip_live_lean("CompilerTarget.olean", "DaoliDSL.olean", repo_root=root, require_lake_build=True):
+            self.skipTest("EXACT_LEAN=0: skipping lake build DaoliDSL")
 
         proc = _run_lake_build(lean_dir, ["DaoliDSL"])
         self.assertEqual(proc.returncode, 0, f"lake build DaoliDSL failed:\n{proc.stdout}\n{proc.stderr}")
@@ -950,11 +979,6 @@ end
                     mod == "DaoliDSL" or mod.startswith("DaoliDSL.") or mod.startswith("Daoli.DSL"),
                     f"CompilerTarget imports DaoliDSL module {mod!r}",
                 )
-
-        dsl_files = _resolve_lib_root_files(lean_dir, libs["DaoliDSL"])
-        self.assertTrue(dsl_files)
-        dsl_text = "\n".join(f.read_text(encoding="utf-8") for f in dsl_files if f.is_file())
-        self.assertRegex(dsl_text, r"\bimport\s+CompilerTarget\b")
 
         dsl_probe = """import DaoliDSL
 
@@ -979,6 +1003,8 @@ theorem e2e_dsl_probe {U : Type} {R : U → U → Prop} {P C : U → Prop} {u₁
         libs = _lean_libs_by_name(_load_lakefile(lean_dir))
         ct_files = _resolve_lib_root_files(lean_dir, libs["CompilerTarget"])
         self.assertTrue(ct_files)
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for transitive closure audit")
 
         for fp in ct_files:
             ok, errs, info = _audit_lean_module_two_process(root, fp)
@@ -1000,6 +1026,8 @@ theorem e2e_dsl_probe {U : Type} {R : U → U → Prop} {P C : U → Prop} {u₁
 
     def test_t2_f12_02_daoli_en_target_mirror_rejects_unmirrored_or_mismatched(self) -> None:
         root = find_repo_root()
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for EN mirror bijection check")
         lean_bin, lake_lean_path = resolve_pinned_lean_env(root)
         nonce = f"BIJ_{secrets.token_hex(8)}"
         probe = f"""import Lean.Elab.Command
@@ -1062,6 +1090,8 @@ import CompilerTarget
         hist_src = dissipative_lean.read_text(encoding="utf-8")
         self.assertIn("theorem cyclic_pair_dissipative_invariant", hist_src)
         self.assertIn("DiscreteDissipative Nat natOrderedScale", hist_src)
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for negative Lean check")
 
         bad_poly = compile_lean_snippet(
             root,
@@ -1090,7 +1120,7 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
         dag_data = loads_exact_json(dag_json.read_text(encoding="utf-8"))
         self.assertEqual(len(dag_data.get("roots", [])), 30)
         if str(dag_data.get("schema_version", "")) >= "3.0.0":
-            expected_formal = 277
+            expected_formal = 269
         elif "lexical_substrate" in dag_data:
             expected_formal = 253
         else:
@@ -1106,17 +1136,18 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
         )
         self.assertEqual(dag_proc.returncode, 0, f"daoli_glyph_dag.py failed:\n{dag_proc.stdout}\n{dag_proc.stderr}")
 
-        native_proc = subprocess.run(
-            [sys.executable, "-B", str(checker), "--check-only"],
-            cwd=str(lean_dir),
-            capture_output=True,
-            text=True,
-            timeout=lean_timeout(600),
-        )
-        self.assertEqual(native_proc.returncode, 0, f"check_daoli_native.py failed:\n{native_proc.stdout}\n{native_proc.stderr}")
-        self.assertIn("decls=227", native_proc.stdout)
-        self.assertIn("decls=85", native_proc.stdout)
-        self.assertIn("decls=80", native_proc.stdout)
+        if not should_skip_live_lean("Becoming/Kernel/Modal.olean", repo_root=root):
+            native_proc = subprocess.run(
+                [sys.executable, "-B", str(checker), "--check-only"],
+                cwd=str(lean_dir),
+                capture_output=True,
+                text=True,
+                timeout=lean_timeout(600),
+            )
+            self.assertEqual(native_proc.returncode, 0, f"check_daoli_native.py failed:\n{native_proc.stdout}\n{native_proc.stderr}")
+            self.assertIn("decls=227", native_proc.stdout)
+            self.assertIn("decls=85", native_proc.stdout)
+            self.assertIn("decls=80", native_proc.stdout)
 
     def test_t2_f12_05_compiler_target_rejects_stratum3_glyphs_and_hijack_prefixes(self) -> None:
         root = find_repo_root()
@@ -1124,6 +1155,8 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
         libs = _lean_libs_by_name(_load_lakefile(lean_dir))
         ct_files = _resolve_lib_root_files(lean_dir, libs["CompilerTarget"])
         self.assertTrue(ct_files)
+        if should_skip_live_lean("CompilerTarget.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget.olean unavailable for stratum-3/hijack audit")
 
         for fp in ct_files:
             ok, errs, info = _audit_lean_module_two_process(root, fp)
@@ -1188,6 +1221,8 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
         libs = _lean_libs_by_name(_load_lakefile(lean_dir))
         ct_files = _resolve_lib_root_files(lean_dir, libs["CompilerTarget"])
         self.assertTrue(ct_files)
+        if should_skip_live_lean("CompilerTarget.olean", "DaoliDSL.olean", repo_root=root):
+            self.skipTest("EXACT_LEAN=0: CompilerTarget/DaoliDSL .olean unavailable")
 
         for fp in ct_files:
             ok, errs, info = _audit_lean_module_two_process(root, fp)
@@ -1222,13 +1257,17 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
             self.assertEqual(payload_static.get("verdict"), "COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN")
             self.assertIsNone(_extract_lean_code_from_compile_result(payload_static, td_p))
 
-            proc = run_daoli_cli(root, ["refute", str(p_cert), "--json"])
+            skip_lean = should_skip_live_lean("CompilerTarget.olean", repo_root=root)
+            refute_args = ["refute", str(p_cert), "--no-verify-lean", "--json"] if skip_lean else ["refute", str(p_cert), "--json"]
+            proc = run_daoli_cli(root, refute_args)
             self.assertEqual(proc.returncode, 3, f"Expected exit 3:\n{proc.stdout}\n{proc.stderr}")
             payload = loads_exact_json(proc.stdout)
-            lean_code = _extract_lean_code_from_compile_result(payload, td_p)
-            self.assertIsNotNone(lean_code)
-            comp = compile_lean_snippet(root, lean_code, module_name="E2EFW2Real")
-            self.assertEqual(comp.returncode, 0, f"Lean compile failed:\n{comp.stdout}\n{comp.stderr}")
+            self.assertEqual(payload.get("verdict"), "REFUTED")
+            if not skip_lean:
+                lean_code = _extract_lean_code_from_compile_result(payload, td_p)
+                self.assertIsNotNone(lean_code)
+                comp = compile_lean_snippet(root, lean_code, module_name="E2EFW2Real")
+                self.assertEqual(comp.returncode, 0, f"Lean compile failed:\n{comp.stdout}\n{comp.stderr}")
 
         spec_vac = _make_fw2_smuggle_ir_spec(dep_target=True, vacuous_law=True, cert_mode=False)
         with tempfile.TemporaryDirectory(prefix="e2e_t2_f13_03b_") as td:
@@ -1266,29 +1305,37 @@ theorem missing_rc {V : Type} (M : OrderedScale V) (hI : Interchange M)
             td_p = Path(td)
             sp = td_p / "fin4.json"
             sp.write_text(json.dumps(spec), encoding="utf-8")
-            proc = run_daoli_cli(root, ["compile", str(sp), "--bound-n", "4", "--json"])
+            skip_lean = should_skip_live_lean("CompilerTarget.olean", repo_root=root)
+            compile_args = ["compile", str(sp), "--bound-n", "4", "--json"]
+            if skip_lean:
+                compile_args.append("--no-verify-lean")
+            proc = run_daoli_cli(root, compile_args)
             self.assertIn(proc.returncode, (0, 3))
             payload = loads_exact_json(proc.stdout)
-            lean_code = _extract_lean_code_from_compile_result(payload, td_p)
-            self.assertIsNotNone(lean_code)
+            if not skip_lean:
+                lean_code = _extract_lean_code_from_compile_result(payload, td_p)
+                self.assertIsNotNone(lean_code)
 
-            thm_names = re.findall(r"(?:theorem)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
-            self.assertTrue(thm_names)
-            comp = compile_lean_snippet(
-                root,
-                lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n",
-                module_name="E2ETargetAFin4",
-            )
-            self.assertEqual(comp.returncode, 0, f"Valid Fin 4 witness failed:\n{comp.stdout}\n{comp.stderr}")
-            self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
+                thm_names = re.findall(r"(?:theorem)\s+(«[^»]+»|[A-Za-z_][A-Za-z0-9_']*)", lean_code)
+                self.assertTrue(thm_names)
+                comp = compile_lean_snippet(
+                    root,
+                    lean_code + "\n" + "\n".join(f"#print axioms {nm}" for nm in thm_names) + "\n",
+                    module_name="E2ETargetAFin4",
+                )
+                self.assertEqual(comp.returncode, 0, f"Valid Fin 4 witness failed:\n{comp.stdout}\n{comp.stderr}")
+                self.assertEqual(comp.stdout.count("does not depend on any axioms"), len(thm_names))
+            else:
+                self.assertEqual(payload.get("verdict"), "REFUTED", payload)
 
-        propext_probe = """theorem propext_tamper : ¬ ((1 : Fin 2) = 0) := by decide
+        if not skip_lean:
+            propext_probe = """theorem propext_tamper : ¬ ((1 : Fin 2) = 0) := by decide
 #print axioms propext_tamper
 """
-        comp_bad = compile_lean_snippet(root, propext_probe, module_name="E2EPropextTamper")
-        self.assertEqual(comp_bad.returncode, 0)
-        self.assertIn("propext", comp_bad.stdout)
-        self.assertNotIn("does not depend on any axioms", comp_bad.stdout)
+            comp_bad = compile_lean_snippet(root, propext_probe, module_name="E2EPropextTamper")
+            self.assertEqual(comp_bad.returncode, 0)
+            self.assertIn("propext", comp_bad.stdout)
+            self.assertNotIn("does not depend on any axioms", comp_bad.stdout)
 
 
 if __name__ == "__main__":

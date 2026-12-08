@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "row": "UF2",
+  "package": "UnificationFrontiers",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "lean_receipt": {
+    "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+    "sha256": "d3667e33994b315190d243f595d078badd0bd70824645805a7baf81222341a70",
+    "counts": {
+      "theorem": 275,
+      "def": 200,
+      "type": 62,
+      "total": 537
+    }
+  },
+  "preregistered_json_path": "experiments/dynamic-cut-full-picture-lab/preregistered_predictions.json",
+  "results_json_path": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+  "empirical_receipts": {
+    "experiments/dynamic-cut-full-picture-lab/preregistered_predictions.json": "ff880f418c5374f5e32a41fee45a0072e498d5a55dce19f251e443e350dbad90",
+    "experiments/dynamic-cut-full-picture-lab/RESULTS.json": "8e2b56bedfa9b4ef34cfddfcef2aeced52df2b38927cf28e6124f346b2ccd4cb"
+  },
+  "anchors": [
+    {
+      "id": "C01",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_movingCut_projects_all_four_pillars",
+      "line": 424,
+      "axioms": []
+    },
+    {
+      "id": "C02",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_canonicalMovingCut_projects_all_four_pillars",
+      "line": 596,
+      "axioms": []
+    },
+    {
+      "id": "C03",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_narrowing_domain_locks_self_sealing",
+      "line": 258,
+      "axioms": []
+    },
+    {
+      "id": "C04",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_cut_viability_iff_headroom_and_cutAt",
+      "line": 307,
+      "axioms": []
+    },
+    {
+      "id": "C05",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_overlapping_cuts_refute_scalar_order",
+      "line": 360,
+      "axioms": []
+    },
+    {
+      "id": "C06",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_cut_cannot_contain_own_recut_space",
+      "line": 384,
+      "axioms": []
+    },
+    {
+      "id": "C07",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_cross_cut_tension_synthesizes_new_feature",
+      "line": 477,
+      "axioms": []
+    },
+    {
+      "id": "C08",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_cross_cut_synthesis_witness",
+      "line": 518,
+      "axioms": []
+    },
+    {
+      "id": "C09",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_frictionless_soil_erodes_loss_sensitivity",
+      "line": 142,
+      "axioms": []
+    },
+    {
+      "id": "C10",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_soil_not_entails_orientation",
+      "line": 639,
+      "axioms": []
+    },
+    {
+      "id": "C11",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_finite_cut_log_not_certifies_viability",
+      "line": 700,
+      "axioms": []
+    },
+    {
+      "id": "C12",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_grounded_soil_preserves_sensitivity_gfp",
+      "line": 170,
+      "axioms": []
+    },
+    {
+      "id": "C13",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "structure",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_MovingCut",
+      "line": 199,
+      "axioms": []
+    },
+    {
+      "id": "D1_01",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_bandwidth_corridor_iff",
+      "line": 143,
+      "axioms": []
+    },
+    {
+      "id": "D1_02",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_rate_mismatch_destabilizes_overlap",
+      "line": 177,
+      "axioms": []
+    },
+    {
+      "id": "D1_03",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_local_annealing_relaxes_even_holonomy",
+      "line": 250,
+      "axioms": []
+    },
+    {
+      "id": "D1_04",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_odd_frustrated_chase_oscillates_forever",
+      "line": 317,
+      "axioms": []
+    },
+    {
+      "id": "D1_05",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_mutual_frictionless_narrowing_atrophies_recut",
+      "line": 416,
+      "axioms": []
+    },
+    {
+      "id": "D1_06",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_mutual_narrowing_fails_post_shift",
+      "line": 452,
+      "axioms": []
+    },
+    {
+      "id": "D1_07",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_finite_prefix_not_certifies_coupled_viability",
+      "line": 549,
+      "axioms": []
+    },
+    {
+      "id": "D1_08",
+      "module": "UnificationFrontiers.CoupledCutReconfiguration",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.CoupledCutReconfiguration.dc1_coupled_dynamics_not_entails_orientation",
+      "line": 612,
+      "axioms": []
+    },
+    {
+      "id": "D2_01",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_irreversible_scar_splits_same_state_future",
+      "line": 134,
+      "axioms": []
+    },
+    {
+      "id": "D2_02",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_immortal_shell_blocks_new_lineage",
+      "line": 200,
+      "axioms": []
+    },
+    {
+      "id": "D2_03",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_graceful_retirement_restores_macro_sheng",
+      "line": 254,
+      "axioms": []
+    },
+    {
+      "id": "D2_04",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_apoptosis_handoff_beats_immortal_lock_witness",
+      "line": 333,
+      "axioms": []
+    },
+    {
+      "id": "D2_05",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_bounded_forgetting_rescues_capacity_wall",
+      "line": 430,
+      "axioms": []
+    },
+    {
+      "id": "D2_06",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_finite_prefix_not_certifies_renewal",
+      "line": 533,
+      "axioms": []
+    },
+    {
+      "id": "D2_07",
+      "module": "UnificationFrontiers.MetabolicHistoricityAndRenewal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.MetabolicHistoricityAndRenewal.dc2_metabolic_dynamics_not_entails_orientation",
+      "line": 579,
+      "axioms": []
+    },
+    {
+      "id": "D3_01",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_locality_bounds_capture_spread_cone",
+      "line": 130,
+      "axioms": []
+    },
+    {
+      "id": "D3_02",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_spatial_compartment_preserves_refugia",
+      "line": 158,
+      "axioms": []
+    },
+    {
+      "id": "D3_03",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_zero_distance_collapses_global_commons_wall",
+      "line": 192,
+      "axioms": []
+    },
+    {
+      "id": "D3_04",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_semipermeable_corridor_iff",
+      "line": 492,
+      "axioms": []
+    },
+    {
+      "id": "D3_05",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_zero_permeability_starves_dissipative_patch",
+      "line": 545,
+      "axioms": []
+    },
+    {
+      "id": "D3_06",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_finite_prefix_cannot_certify_spatial_refugia",
+      "line": 675,
+      "axioms": []
+    },
+    {
+      "id": "D3_07",
+      "module": "UnificationFrontiers.SpatialDampingAndLocality",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.SpatialDampingAndLocality.dc3_spatial_locality_not_entails_orientation",
+      "line": 726,
+      "axioms": []
+    },
+    {
+      "id": "D4_01",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_hostile_counter_coalition_blocks_naive_ladder",
+      "line": 180,
+      "axioms": []
+    },
+    {
+      "id": "D4_02",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_defensive_deterrence_restores_transition_window",
+      "line": 256,
+      "axioms": []
+    },
+    {
+      "id": "D4_03",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_bribed_threshold_custodians_capture_brake",
+      "line": 362,
+      "axioms": []
+    },
+    {
+      "id": "D4_04",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_rotated_disjoint_custodians_block_static_capture",
+      "line": 466,
+      "axioms": []
+    },
+    {
+      "id": "D4_05",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_non_sovereign_enforcement_corridor_iff",
+      "line": 585,
+      "axioms": []
+    },
+    {
+      "id": "D4_06",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_finite_prefix_cannot_certify_power_corridor",
+      "line": 729,
+      "axioms": []
+    },
+    {
+      "id": "D4_07",
+      "module": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.PowerAsymmetryAndTransitionBarriers.dc4_power_corridor_not_entails_orientation",
+      "line": 759,
+      "axioms": []
+    },
+    {
+      "id": "D5_01",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_structured_residual_witnesses_hidden_fiber",
+      "line": 132,
+      "axioms": []
+    },
+    {
+      "id": "D5_02",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_residual_split_strictly_shrinks_blind_spot",
+      "line": 226,
+      "axioms": []
+    },
+    {
+      "id": "D5_03",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_stealth_zero_residual_evades_passive_discovery",
+      "line": 325,
+      "axioms": []
+    },
+    {
+      "id": "D5_04",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_noise_oversplitting_exhausts_upkeep_cap",
+      "line": 406,
+      "axioms": []
+    },
+    {
+      "id": "D5_05",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_fast_regime_drift_outruns_discovery_lag",
+      "line": 446,
+      "axioms": []
+    },
+    {
+      "id": "D5_06",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_finite_prefix_cannot_certify_seam_discovery",
+      "line": 528,
+      "axioms": []
+    },
+    {
+      "id": "D5_07",
+      "module": "UnificationFrontiers.EmpiricalSeamDiscovery",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.EmpiricalSeamDiscovery.dc5_seam_discovery_not_entails_orientation",
+      "line": 576,
+      "axioms": []
+    },
+    {
+      "id": "S01",
+      "module": "UnificationFrontiers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "kind": "structure",
+      "full_name": "UnificationFrontiers.uf2_FullPictureSynthesis",
+      "line": 281,
+      "axioms": []
+    },
+    {
+      "id": "S02",
+      "module": "UnificationFrontiers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.uf2_moving_cut_full_picture_grand_synthesis",
+      "line": 314,
+      "axioms": []
+    },
+    {
+      "id": "S03",
+      "module": "UnificationFrontiers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.uf2_canonicalFullPictureWitness_holds",
+      "line": 445,
+      "axioms": []
+    },
+    {
+      "id": "S04",
+      "module": "UnificationFrontiers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.uf2_full_picture_not_entails_orientation",
+      "line": 534,
+      "axioms": []
+    },
+    {
+      "id": "S05",
+      "module": "UnificationFrontiers",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.uf2_finite_logs_not_certify_full_picture",
+      "line": 599,
+      "axioms": []
+    }
+  ],
+  "empirical_checks": [
+    {
+      "id": "total_predictions",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["summary", "total_predictions"],
+      "expected": 16,
+      "display": "`16`"
+    },
+    {
+      "id": "supported_count",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["summary", "supported"],
+      "expected": 13,
+      "display": "`13`"
+    },
+    {
+      "id": "defeated_count",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["summary", "defeated"],
+      "expected": 3,
+      "display": "`3`"
+    },
+    {
+      "id": "core_novelty_gain",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "DynamicCutCore", "novelty_gain"],
+      "expected": 0.455248,
+      "display": "`0.455248`",
+      "table_row_key": "P0_core_four_pillars"
+    },
+    {
+      "id": "core_soil_erosion",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "DynamicCutCore", "soil_erosion"],
+      "expected": 0.918034,
+      "display": "`0.918034`",
+      "table_row_key": "P0_core_four_pillars"
+    },
+    {
+      "id": "s1_even_vel_rms",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite1_Domain1", "three_agent_holonomy", "even_mean_late_vel_rms"],
+      "expected": 3e-06,
+      "display": "`3e-06`",
+      "table_row_key": "P1_b_frustrated_chase_vs_annealing"
+    },
+    {
+      "id": "s1_odd_vel_rms",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite1_Domain1", "three_agent_holonomy", "odd_mean_late_vel_rms"],
+      "expected": 1.077905,
+      "display": "`1.077905`",
+      "table_row_key": "P1_b_frustrated_chase_vs_annealing"
+    },
+    {
+      "id": "s1_frictionless_post_err",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite1_Domain1", "human_ai_narrowing", "frictionless", "mean_post_shift_error"],
+      "expected": 1.2633,
+      "display": "`1.2633`",
+      "table_row_key": "P1_c_frictionless_narrowing_post_shift"
+    },
+    {
+      "id": "s1_defeat_alarm_rate",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["verdicts", 4, "observed", "naive_pre_shift_alarm_rate"],
+      "expected": 0.0,
+      "display": "`0.0`",
+      "table_row_key": "P1_d_defeat_naive_satisfaction_monitor"
+    },
+    {
+      "id": "s2_renewal_takeovers",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite2_Domain2", "ecology", "graceful_apoptosis_handoff", "mean_takeovers"],
+      "expected": 29.83,
+      "display": "`29.83`",
+      "table_row_key": "P2_a_apoptosis_handoff_beats_immortal_lock"
+    },
+    {
+      "id": "s2_future_divergence",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite2_Domain2", "hysteresis_and_forgetting", "mean_future_divergence"],
+      "expected": 0.5338,
+      "display": "`0.5338`",
+      "table_row_key": "P2_b_hysteresis_and_selective_forgetting"
+    },
+    {
+      "id": "s3_zero_dist_collapse_step",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite3_Domain3", "zero_distance_global_collapse", "mean_collapse_step"],
+      "expected": 9,
+      "display": "`9`",
+      "table_row_key": "P3_a_spatial_corridor_and_zero_distance_collapse"
+    },
+    {
+      "id": "s4_rotated_capture_rate",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite4_Domain4", "coercion_and_custodians", "rotated_custodian", "capture_rate"],
+      "expected": 0.05,
+      "display": "`0.05`",
+      "table_row_key": "P4_a_coercion_and_custodian_rotation"
+    },
+    {
+      "id": "s5_16d_oos_mse_reduction",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite5_Domain5_Synthetic", "discovery_16d", "mean_oos_mse_reduction"],
+      "expected": 0.991,
+      "display": "`0.991`",
+      "table_row_key": "P5_a_16d_residual_seam_discovery"
+    },
+    {
+      "id": "s5_16d_diam_shrink",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite5_Domain5_Synthetic", "discovery_16d", "mean_blind_spot_diameter_shrink"],
+      "expected": 0.9087,
+      "display": "`0.9087`",
+      "table_row_key": "P5_a_16d_residual_seam_discovery"
+    },
+    {
+      "id": "s5_fisheries_separation",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite5_Domain5_RealData", "ram_legacy_fisheries", "held_out_primary", "evaluations", "fr_falls", "separation"],
+      "expected": 0.4003,
+      "display": "`0.4003`",
+      "table_row_key": "P5_c_real_fisheries_seam_discovery"
+    },
+    {
+      "id": "s5_fisheries_brier_red",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite5_Domain5_RealData", "ram_legacy_fisheries", "held_out_primary", "evaluations", "fr_falls", "relative_brier_reduction"],
+      "expected": 0.1592,
+      "display": "`0.1592`",
+      "table_row_key": "P5_c_real_fisheries_seam_discovery"
+    },
+    {
+      "id": "s5_fisheries_defeat_p_fell",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["verdicts", 13, "observed", "primary_p_fell_given_fr_falls"],
+      "expected": 0.7775,
+      "display": "`0.7775`",
+      "table_row_key": "P5_d_defeat_fisheries_sufficiency"
+    },
+    {
+      "id": "s5_tribolium_median_xw",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite5_Domain5_RealData", "tribolium_desharnais", "median_x_W"],
+      "expected": 0.7979,
+      "display": "`0.7979`",
+      "table_row_key": "P5_e_real_tribolium_seam_discovery"
+    },
+    {
+      "id": "s5_tribolium_mse_ratio",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["suites", "Suite5_Domain5_RealData", "tribolium_desharnais", "oos_mse_median_ratio"],
+      "expected": 0.0581,
+      "display": "`0.0581`",
+      "table_row_key": "P5_e_real_tribolium_seam_discovery"
+    },
+    {
+      "id": "s5_tribolium_defeat_sign",
+      "file": "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+      "path": ["verdicts", 15, "observed", "sign_rules_differ_cells"],
+      "expected": 4,
+      "display": "`4`",
+      "table_row_key": "P5_f_defeat_tribolium_t2_sign"
+    }
+  ]
+}

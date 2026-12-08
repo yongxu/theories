@@ -2,9 +2,10 @@
 
 # 跨基底破缺周期表（`BREAKAGE-ATLAS` · 唯一权威编译版）
 
-[首页](../../../README.zh.md) · [English](BREAKAGE-ATLAS.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [`WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md)
+[首页](../../../README.zh.md) · [English](BREAKAGE-ATLAS.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [道理地图（总入口）](THE-MAP-OF-WISDOM.zh.md) · [`WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [文之全图 `Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.zh.md)
 
 > 同一条规律在经典概率和量子模型中分别怎样成立？各行对照两种情形。点击 Lean 声明可查看精确前提，旁注列出证明使用的公理。
+> **桥面层级（第二层跨基底破缺参考）：** 人类叙事总入口见 [`THE-MAP-OF-WISDOM.zh.md`](THE-MAP-OF-WISDOM.zh.md)；同层精要与跨范式对照见 [`WISDOM-KERNEL.zh.md`](WISDOM-KERNEL.zh.md) 与 [`DAOLI-ROSETTA.zh.md`](DAOLI-ROSETTA.zh.md)；第三层 `Daoli-Wen 2.0` 编译器与 431 字表规范见 [`DAOLI-WEN-FULL-MAP.zh.md`](DAOLI-WEN-FULL-MAP.zh.md) 与 [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)。
 
 | 象限 / 层级 | 结构定律或破缺 | 经典 `L2` 表现 | 量子非对易 `L3` 表现 | 已核验 Lean 锚点（公理与源码行） |
 |---|---|---|---|---|

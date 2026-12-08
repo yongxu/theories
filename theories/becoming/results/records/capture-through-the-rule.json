@@ -406,7 +406,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
+      "sha256": "8b634dc0362b9c0ecaf0a2cb618658eb9961d92bcbe300bca6449523dbcd3f63"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
@@ -426,7 +426,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ro-relational-sources/passages.json",
       "role": "integration",
-      "sha256": "84effd535676769d4d970aa06377ac6cad74c764af23eb54cb20bb77988f4061"
+      "sha256": "c9483b1557a85383770dd0542467447a69c04da0f11c4f1063aebd1472a93963"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PaceCore.lean",

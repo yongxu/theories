@@ -23,7 +23,7 @@ Original material and its provenance: Ren's writings and directions, exported co
 | 10 | `10-context-runtime-ember/` | — | 71 | 2026-03-28 to 2026-08-30 |
 | 11 | `11-human-solutions-museum/` | — | 6 |  |
 | 14 | `14-claude-code-prompts/` | — | 17 |  |
-| 15a | `15-codex-theory-conversations/` | — | 673 | 2026-09-05 to 2026-12-08 |
+| 15a | `15-codex-theory-conversations/` | — | 680 | 2026-09-05 to 2026-12-08 |
 | 15b | `15-user-provided-2026-09-06/` | — | 4 |  |
 | 16 | `16-claude-code-directions/` | — | 15 | 2026-09-25 to 2026-10-04 |
 | 17 | `17-user-provided-2026-10-02/` | — | 1 |  |
@@ -78,7 +78,7 @@ Original material and its provenance: Ren's writings and directions, exported co
 | [wang-yangming/](wang-yangming/README.md) | 王陽明: 《傳習錄》 and 《大學問》, Chinese Wikisource revisions | 6 |  |
 | [wenhehua-v9.0/](wenhehua-v9.0/README.md) | 文·合·化｜严格高阶生成框架 v9.0 | 233 |  |
 | `wenli-shengsheng-v0.4/` | — | 99 |  |
-| [world-traditions-texts/](world-traditions-texts/README.md) | Original-language texts quoted by row WT's tradition readings | 188 |  |
+| [world-traditions-texts/](world-traditions-texts/README.md) | Original-language texts quoted by row WT's tradition readings | 195 |  |
 | [zhou-texts/](zhou-texts/README.md) | The Zhou books: Chinese Wikisource revisions | 21 |  |
 | [zhouyi-yizhuan/](zhouyi-yizhuan/README.md) | The 周易 and the 易传: Chinese Wikisource revisions | 81 |  |
 

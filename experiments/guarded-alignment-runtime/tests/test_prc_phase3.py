@@ -22,6 +22,11 @@ from pathlib import Path
 from guarded_alignment import prc_ir as ir
 from guarded_alignment import prc_surface, target_a
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 RUNTIME_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = RUNTIME_ROOT.parents[1]
@@ -1288,6 +1293,11 @@ class ZeroParserEditManifestTests(unittest.TestCase):
                 lowered = prc_surface.build_manifest_bundle_from_surface(surface_src, stage="compile")
                 self.assertEqual(lowered["verdict"], "LOWERED_OK")
                 bundle = ir.parse_prc_bundle(lowered["bundle_dict"])
+                if should_skip_live_lean("CompilerTarget/Periphery.olean", repo_root=REPO_ROOT):
+                    ta_off = target_a.compile_target_a(bundle, verify_lean=False, repo_root=REPO_ROOT)
+                    self.assertEqual(ta_off["verdict"], ir.VERDICT_OBLIGATION_EMITTED, ta_off)
+                    self.assertEqual(ta_off["target_lib"], target_a.PERIPHERY_LIBRARY)
+                    continue
                 raw_to = os.environ.get("PRC_LEAN_TIMEOUT", "900").strip()
                 to_val = max(600, int(raw_to)) if raw_to.isdigit() and int(raw_to) > 0 else 900
                 ta_res = target_a.compile_target_a(
@@ -1374,6 +1384,10 @@ class ZeroParserEditManifestTests(unittest.TestCase):
         self.assertEqual((dv_loc["verdict"], dv_loc["exit_code"]), (ir.COMPILE_ERR_MISSING_PREMISE, 4))
         self.assertEqual(dv_loc["missing_premises"][0]["expected_type"], "0 < θ")
 
+    @unittest.skipIf(
+        should_skip_live_lean("CompilerTarget.olean"),
+        "EXACT_LEAN=0: CompilerTarget.olean unavailable for live core verification",
+    )
     def test_dynamic_handoff_live_core_verification(self) -> None:
         manifest = prc_surface.load_import_manifest(extra_entries=_dynamic_manifest_entries())
         core_low = prc_surface.build_manifest_bundle_from_surface(
@@ -1391,6 +1405,10 @@ class ZeroParserEditManifestTests(unittest.TestCase):
         self.assertTrue(core_ta["lean_verification"]["verified"])
         self.assertEqual(core_ta["lean_verification"]["axioms"], [])
 
+    @unittest.skipIf(
+        should_skip_live_lean("CompilerTarget.olean"),
+        "EXACT_LEAN=0: CompilerTarget.olean unavailable for live core verification",
+    )
     def test_dynamic_false_conclusion_fails_live_core_verification(self) -> None:
         entry = _dynamic_manifest_entries()[2]
         entry["conclusion_template"] = "False"
@@ -1403,6 +1421,10 @@ class ZeroParserEditManifestTests(unittest.TestCase):
         self.assertFalse(result["lean_verification"]["verified"])
         self.assertNotIn("type_of%", result.get("lean_source", ""))
 
+    @unittest.skipIf(
+        should_skip_live_lean("CompilerTarget.olean"),
+        "EXACT_LEAN=0: CompilerTarget.olean unavailable for live core verification",
+    )
     def test_forged_builtin_manifest_false_conclusion_fails_live_core(self) -> None:
         entry = _forged_builtin_clock_entry()
         result = target_a.compile_target_a(_dynamic_shorthand_bundle(entry), manifest=[entry],

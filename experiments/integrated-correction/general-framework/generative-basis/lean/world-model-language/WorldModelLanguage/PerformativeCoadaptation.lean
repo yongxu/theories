@@ -81,16 +81,6 @@ theorem nat_lt_of_mul_lt_mul_left {g a b : Nat} (hMul : g * a < g * b) :
     have hBad : g * b ≤ g * a := Nat.mul_le_mul_left g hGe
     exact False.elim (Nat.not_le_of_gt hMul hBad)
 
-theorem nat_le_of_mul_le_mul_left {g a b : Nat} (hg : 0 < g) (hMul : g * a ≤ g * b) :
-    a ≤ b := by
-  cases Nat.lt_or_ge b a with
-  | inr h => exact h
-  | inl hLt =>
-    have hMulLt : g * b < g * a := by
-      rw [nat_mul_comm g b, nat_mul_comm g a]
-      exact nat_mul_lt_mul_of_pos_right hLt hg
-    exact False.elim (Nat.not_le_of_gt hMulLt hMul)
-
 def natDivAux : Nat → Nat → Nat → Nat
   | 0, _, _ => 0
   | fuel + 1, n, g => if Nat.ble g n then 1 + natDivAux fuel (n - g) g else 0
@@ -180,22 +170,14 @@ theorem natDivAux_le_of_mul_le (g : Nat) (hg : 1 ≤ g) :
 theorem nat_eq_zero_of_le_zero : ∀ {n : Nat}, n ≤ 0 → n = 0
   | 0, _ => rfl
 
-theorem nat_le_sub_of_add_le {a b c : Nat} (h : a + c ≤ b) : a ≤ b - c := by
-  have hSub := Nat.sub_le_sub_right h c
-  rw [nat_add_sub_cancel_right] at hSub
-  exact hSub
-
 theorem nat_sub_sub_self {a b : Nat} (h : b ≤ a) : a - (a - b) = b := by
   have hSum : (a - b) + b = a := sub_add_cancel_nat h
   have hEq : a - (a - b) = ((a - b) + b) - (a - b) := congrArg (· - (a - b)) hSum.symm
   rw [nat_add_sub_cancel_left] at hEq
   exact hEq
 
-theorem nat_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a := by
-  have h1 : 1 + a ≤ b := by
-    rw [Nat.add_comm]
-    exact h
-  exact nat_le_sub_of_add_le h1
+theorem nat_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a :=
+  Becoming.Naturals.le_sub_of_add_le h
 
 def natMax (a b : Nat) : Nat :=
   if Nat.ble a b then b else a
@@ -314,7 +296,8 @@ theorem rrm_orbit_dist_bound (p : RrmParams) (hC : p.IsContractive) (r : Nat →
       have hPre : distNat (r (Becoming.Law.orbit r theta0 k')) thetaPS + 1 ≤
           distNat theta0 thetaPS - k' := Nat.le_trans hSuccLe ih
       have hSub1 : distNat (r (Becoming.Law.orbit r theta0 k')) thetaPS ≤
-          (distNat theta0 thetaPS - k') - 1 := nat_le_sub_of_add_le hPre
+          (distNat theta0 thetaPS - k') - 1 :=
+        Becoming.Naturals.le_sub_of_add_le (Nat.add_comm _ 1 ▸ hPre)
       rw [nat_sub_sub] at hSub1
       exact hSub1
 
@@ -378,9 +361,12 @@ theorem concreteRrmStep_contracts_to_ps (thetaStar : Nat) (p : RrmParams)
       have hNot : ¬ (thetaStar ≤ theta) := Nat.not_le_of_gt hLt
       rw [if_neg hNot, distNat_of_le hGe]
       have hStepBound : natDiv (p.eps * p.beta * (thetaStar - theta)) p.gamma ≤ thetaStar - theta := by
-        apply nat_le_of_mul_le_mul_left p.gamma_pos
-        exact Nat.le_trans (natDiv_mul_le_self _ p.gamma)
-          (Nat.mul_le_mul_right (thetaStar - theta) (Nat.le_of_lt hC))
+        cases Nat.lt_or_ge (thetaStar - theta) (natDiv (p.eps * p.beta * (thetaStar - theta)) p.gamma) with
+        | inr hGe => exact hGe
+        | inl hLt =>
+          exact False.elim (Nat.not_le_of_gt (Becoming.Naturals.mul_lt_mul_of_pos p.gamma_pos hLt)
+            (Nat.le_trans (natDiv_mul_le_self _ p.gamma)
+              (Nat.mul_le_mul_right (thetaStar - theta) (Nat.le_of_lt hC))))
       have hSubLe : thetaStar - natDiv (p.eps * p.beta * (thetaStar - theta)) p.gamma ≤ thetaStar :=
         Nat.sub_le _ _
       rw [distNat_of_le hSubLe]
@@ -418,7 +404,7 @@ theorem concrete_rrm_reaches_anchor (thetaStar : Nat) (p : RrmParams) (hC : p.Is
           nat_lt_of_mul_lt_mul_left (Nat.lt_of_le_of_lt hMul hStrict)
         have hPre : distNat (concreteRrmStep thetaStar p (Becoming.Law.orbit _ theta0 k')) thetaStar + 1 ≤
             distNat theta0 thetaStar - k' := Nat.le_trans hShrink ih
-        have hSub1 := nat_le_sub_of_add_le hPre
+        have hSub1 := Becoming.Naturals.le_sub_of_add_le (Nat.add_comm _ 1 ▸ hPre)
         rw [nat_sub_sub] at hSub1
         exact hSub1
   intro t ht
@@ -748,9 +734,9 @@ theorem isolated_stable_coupled_explodes (p : CoupledParams)
               congr 1
               calc
                 (p.gammaA - p.epsAA) * (p.gammaA * p.epsAB)
-                    = ((p.gammaA - p.epsAA) * p.gammaA) * p.epsAB := (nat_mul_assoc _ _ _).symm
-                _ = (p.gammaA * (p.gammaA - p.epsAA)) * p.epsAB := by rw [nat_mul_comm (p.gammaA - p.epsAA) p.gammaA]
-                _ = p.epsAB * (p.gammaA * (p.gammaA - p.epsAA)) := nat_mul_comm _ p.epsAB
+                    = ((p.gammaA - p.epsAA) * p.gammaA) * p.epsAB := (Becoming.mul_assoc_nat _ _ _).symm
+                _ = (p.gammaA * (p.gammaA - p.epsAA)) * p.epsAB := by rw [Nat.mul_comm (p.gammaA - p.epsAA) p.gammaA]
+                _ = p.epsAB * (p.gammaA * (p.gammaA - p.epsAA)) := Nat.mul_comm _ p.epsAB
       exact Nat.le_trans (Nat.le_of_eq hBase)
         (Nat.add_le_add (Nat.mul_le_mul_left p.epsAA ha) (Nat.mul_le_mul_left p.epsAB hb))
     have hB_mul : p.gammaB * b0 ≤ p.epsBA * a + p.epsBB * b := by
@@ -767,11 +753,11 @@ theorem isolated_stable_coupled_explodes (p : CoupledParams)
           calc
             (p.gammaB - p.epsBB) * (p.gammaA * (p.gammaA - p.epsAA))
                 = p.gammaA * ((p.gammaA - p.epsAA) * (p.gammaB - p.epsBB)) := by
-                  rw [nat_mul_comm (p.gammaB - p.epsBB), nat_mul_assoc p.gammaA,
-                    nat_mul_comm (p.gammaA - p.epsAA) (p.gammaB - p.epsBB)]
+                  rw [Nat.mul_comm (p.gammaB - p.epsBB), Becoming.mul_assoc_nat p.gammaA,
+                    Nat.mul_comm (p.gammaA - p.epsAA) (p.gammaB - p.epsBB)]
             _ ≤ p.gammaA * (p.epsAB * p.epsBA) := Nat.mul_le_mul_left p.gammaA hCross
             _ = p.epsBA * (p.gammaA * p.epsAB) := by
-                  rw [← nat_mul_assoc p.gammaA p.epsAB p.epsBA, nat_mul_comm (p.gammaA * p.epsAB) p.epsBA]
+                  rw [← Becoming.mul_assoc_nat p.gammaA p.epsAB p.epsBA, Nat.mul_comm (p.gammaA * p.epsAB) p.epsBA]
         exact Nat.le_trans (Nat.le_of_eq hEqL) (Nat.add_le_add_right hCrossMul (p.epsBB * b0))
       exact Nat.le_trans hBaseB
         (Nat.add_le_add (Nat.mul_le_mul_left p.epsBA ha) (Nat.mul_le_mul_left p.epsBB hb))
@@ -803,7 +789,7 @@ theorem isolated_stable_coupled_explodes (p : CoupledParams)
             rw [Nat.add_comm (4 * t') 4, ← Nat.add_assoc 16 4 (4 * t')]
           have h2 : (4 + t') + (16 + 4 * t') = 20 + 5 * t' := by
             calc
-              (4 + t') + (16 + 4 * t') = (4 + 16) + (t' + 4 * t') := nat_add4_swap 4 t' 16 (4 * t')
+              (4 + t') + (16 + 4 * t') = (4 + 16) + (t' + 4 * t') := Nat.add_add_add_comm 4 t' 16 (4 * t')
               _ = 20 + 5 * t' := by
                 congr 1
                 rw [Nat.succ_mul 4 t', Nat.add_comm (4 * t') t']
@@ -827,7 +813,7 @@ theorem isolated_stable_coupled_explodes (p : CoupledParams)
                 20 + 5 * t' = (4 + 16) + (t' + 4 * t') := by
                   congr 1
                   rw [Nat.succ_mul 4 t', Nat.add_comm (4 * t') t']
-                _ = (4 + t') + (16 + 4 * t') := (nat_add4_swap 4 t' 16 (4 * t')).symm
+                _ = (4 + t') + (16 + 4 * t') := (Nat.add_add_add_comm 4 t' 16 (4 * t')).symm
         exact Nat.le_trans hStep (Nat.add_le_add (Nat.mul_le_mul_left 4 ih.1) (Nat.mul_le_mul_left 1 ih.2))
       exact ⟨natDiv_le_of_mul_le (Nat.zero_lt_succ 3) hMulA,
         natDiv_le_of_mul_le (Nat.zero_lt_succ 3) hMulB⟩
@@ -900,7 +886,7 @@ theorem grounded_residual_damping_restores_joint_stability (p : CoupledParams) (
         have hLt := hShrink st hPos
         have hPre : natMax (anchoredCoupledStep p wA wB st).1 (anchoredCoupledStep p wA wB st).2 + 1 ≤
             natMax a0 b0 - k' := Nat.le_trans hLt ih
-        have hSub1 := nat_le_sub_of_add_le hPre
+        have hSub1 := Becoming.Naturals.le_sub_of_add_le (Nat.add_comm _ 1 ▸ hPre)
         rw [nat_sub_sub] at hSub1
         exact hSub1
   have hAt : Becoming.Law.orbit (anchoredCoupledStep p wA wB) (a0, b0) (natMax a0 b0) = (0, 0) := by

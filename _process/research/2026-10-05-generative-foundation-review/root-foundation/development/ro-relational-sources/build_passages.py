@@ -684,6 +684,10 @@ ND_RENAMES = {'Becoming.Pool.difference_belongs_to_the_joint': 'Becoming.Pool.di
 ND_RENAMED_WHY = ('names follow the declaration ND renamed in OU7 (e5951932b; development/nd-nondual-names/part2/'
                   'nd_rename.py), statement unchanged')
 
+# LI100 Wave 2 hygiene rename (55ca76e489): cleared market word `paid` -> `drawn`.
+LI100_RENAMES = {'Becoming.Flow.Balances.rise_paid_from_beyond': 'Becoming.Flow.Balances.rise_drawn_from_beyond'}
+LI100_RENAMED_WHY = 'names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged'
+
 # Renamed records (R35, E4): a passage's records, and record ids named in its readings, follow the record renames
 # (receipts in _process/architecture/renames/), claims unchanged. Applied after FIXES, so a FIXES entry may still
 # name a former id.
@@ -830,6 +834,14 @@ def main():
             p['reading_en'] = rename_text(p['reading_en'], ND_RENAMES)
             if (p['declarations'], p['reading'], p['reading_en'], nearest()) != before:
                 p['corrected'] = (p['corrected'] + '; ' if p.get('corrected') else '') + ND_RENAMED_WHY
+            before = (p['declarations'], p['reading'], p['reading_en'], nearest())
+            p['declarations'] = [LI100_RENAMES.get(d, d) for d in p['declarations']]
+            if nearest():
+                p['gap'] = dict(p['gap'], nearest=[LI100_RENAMES.get(d, d) for d in nearest()])
+            p['reading'] = rename_text(p['reading'], LI100_RENAMES)
+            p['reading_en'] = rename_text(p['reading_en'], LI100_RENAMES)
+            if (p['declarations'], p['reading'], p['reading_en'], nearest()) != before:
+                p['corrected'] = (p['corrected'] + '; ' if p.get('corrected') else '') + LI100_RENAMED_WHY
             before = (p['records'], p['reading'], p['reading_en'])
             used = {RECORD_BATCH[o] for o in RECORD_RENAMES if o in p['records']
                     or rename_records_text(p['reading'] + p['reading_en'], {o: RECORD_RENAMES[o]}) != p['reading'] + p['reading_en']}

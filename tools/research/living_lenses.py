@@ -198,8 +198,8 @@ PILLARS: list[dict[str, Any]] = [
         "code": "Diagonal-Unfolding",
         "zh": "展与开",
         "en": "Diagonal & Unfolding",
-        "turning_zh": "生生无尽（灵 → 神）：任何完备图谱必留对角未言之缝，残差敞开方得升维",
-        "turning_en": "Unbounded Unfolding (`生生不息`): every static total map leaves a diagonal unsaid; open residual ports drive emergence",
+        "turning_zh": "多元敞开（元立异 · 灵通外 · 神无方）：任何完备图谱必留对角未言之缝，残差敞开方得升维",
+        "turning_en": "Plural Unfolding (`元 · 灵 · 神`): every static total map leaves a diagonal unsaid; open residual ports drive plural emergence",
         "zero_ax_core": [
             "Becoming.Kernel.Diagonal",
             "Becoming.Kernel.PredicateIteration",
@@ -277,6 +277,8 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "MovingFeatureCone",
             "FrontierB",
             "AttentionCommonsFraming",
+            "CoAlignmentGrandUnification",
+            "AlignmentDeepFrontiers",
         ],
         "razor": {
             "native_predicament_en": "When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?",
@@ -316,6 +318,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "EndogenousOrderEscape",
             "ScaleIrreducibility",
             "RemainingFormalClosures",
+            "ExchangeLawRepresentation",
             "LivingMindMap",
         ],
         "razor": {
@@ -416,7 +419,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "ApproxHSMIAndEffectiveQNEC",
             "DiscreteCausalSpacetime",
             "LorentzianSpacetimeGravity",
-            "ApproxHSMIAndFiniteCapacityQNEC",
+            "MultiObserverQRFGluing",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",
@@ -536,8 +539,8 @@ OLD_TAXONOMY_FOLD: list[dict[str, str]] = [
     },
     {
         "old_system": "`4×2` Eight-Glyph Matrix & `ONE-PAGE` 4 Modes / `T1–T8`",
-        "fate_zh": "四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；八字（物↔子·动↔生·位↔命·灵↔神）作为 `P2/P4` 动力学纵轴的汉语直观展开",
-        "fate_en": "Four modes map onto `P1–P3`; the 4×2 glyph chain (`物↔子·动↔生·位↔命·灵↔神`) serves as the vernacular dynamical unfolding of `P2`→`P4`",
+        "fate_zh": "四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；原强配 `4×2`（`灵↔神`）已升格为三层具身双极塔（`物↔子 · 动↔生 · 位↔命`）× 多元和谐三元（`元 · 灵 · 神`：`元`立多元异源、`灵`通他元与外境残差、`神`无方无体为跨尺度互协）× 外悬多元立向（`愿`：`stances : I → ExternalStance`）",
+        "fate_en": "Four modes map onto `P1–P3`; the earlier forced `4×2` (`灵↔神`) chain upgrades into 3 embodied bipolar layers (`物↔子 · 动↔生 · 位↔命`) × plural-harmonic triad (`元 · 灵 · 神`: plural irreducible generators `元`, outward-coupled responsiveness `灵`, ambient non-layer unfolding `神`) × external plural `愿` (`stances : I → ExternalStance`)",
     },
     {
         "old_system": "`ALIGNMENT-FOUNDATION` 9 Questions",

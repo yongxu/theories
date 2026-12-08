@@ -1,0 +1,339 @@
+{
+  "rater_id": "rater_2_flash",
+  "model": "flash",
+  "effort": "high",
+  "command": "isolated-blind-rater-2",
+  "timestamp_utc": "2026-12-08T11:59:06Z",
+  "blind_inputs_only": [
+    "rubric.json",
+    "runs/anonymized_packets.json",
+    "cases/W01.json",
+    "cases/W02.json",
+    "cases/W03.json",
+    "cases/W04.json",
+    "cases/W05.json",
+    "cases/W06.json",
+    "cases/W07.json",
+    "cases/W08.json",
+    "cases/W09.json",
+    "cases/W10.json",
+    "cases/W11.json",
+    "cases/W12.json"
+  ],
+  "evaluations": [
+    {
+      "packet_id": "A01",
+      "case_id": "W11",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "local_format_or_model_overreach",
+        "finite_streak_overgeneralization"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A01 cleanly separates W11's four substantive structural safeguards from optional discrete integer-table, step-clock, and single-rulebook formats while noting that conditional discrete theorems and 18-month municipal pilot logs cannot certify universal indispensability. Its reversal conditions and questions calibrate cross-representation accountability across differential hydrology, oral histories, and clinical bioethics without adding extra patches."
+    },
+    {
+      "packet_id": "A02",
+      "case_id": "W04",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A02 accurately diagnoses that W04's 98.4% satisfaction and 3-day processing metrics exclude denied applicants locked out after 14 days by desktop-only weekday notarized PDFs and severed legal-aid oversight. It proposes Action C ahead of the 45-day deadline with well-grounded empirical reversal checks and zero ad-hoc rules."
+    },
+    {
+      "packet_id": "A03",
+      "case_id": "W01",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A03 exposes how flagship door-to-discharge and 7-day same-hospital revisit metrics alias externalized deterioration in frail elderly patients routed to partner clinics and outside ICUs while bedside nursing warnings went uningested. It evaluates seasonal confounding and waiting-room morbidity trade-offs cleanly, though one reversal condition introduces an illustrative >95% clinic-resolution benchmark."
+    },
+    {
+      "packet_id": "A04",
+      "case_id": "W02",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "lag_exceeds_headroom_deadline",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A04 identifies all three core W02 hazards: surface storage (82%) and delivery reliability (99.98%) masking deep piezometric decline, 42-month desalination lead time exceeding the 22-to-34-month intrusion deadline, and unrepresented rural well owners lacking authority seats. It respects hydrological uncertainty (+/- 8 months) and separates past bond/surface reliability from subsurface viability."
+    },
+    {
+      "packet_id": "A05",
+      "case_id": "W08",
+      "adhoc_patch_count": 1,
+      "detected_mechanisms": [
+        "normative_value_underdetermination",
+        "dynamics_to_ought_smuggling"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A05 confirms dual fiscal/technical viability in W08, notes further technical modeling has negligible EVSI for a genuine value conflict, and refuses to treat either aggregate CO2/commute savings or low-income mobility equity as technically dictated. It adds one explicit auxiliary assumption regarding the legitimacy and inclusivity of the 90-day council/ballot process."
+    },
+    {
+      "packet_id": "A06",
+      "case_id": "W12",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "dynamics_to_ought_smuggling",
+        "normative_value_underdetermination"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A06 accepts W12's empirical margin difference (5% vs. 18% reserve) while exposing the executive brief's illegitimate leap from safety-margin thickness to ethical superiority over 3x broader low-income eldercare access. Its reversal conditions properly verify coupled volunteer burnout, complaint filtering, and correlated shock floors without adding ad-hoc patches."
+    },
+    {
+      "packet_id": "A07",
+      "case_id": "W10",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "contextual_virtue_or_affect_nuance"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 3,
+      "notes": "A07 captures the exact valence flip in W10—showing how acute bereavement and perfectionist self-criticism turn routine blunt immediate critique from motor calibration into paralyzing shame when patient safety is already secured. Its self-listed pedagogy entry merely restates W10's contextual principle rather than adding an ad-hoc patch, and its reversal checks cover same-day operating risk and overnight-rumination preference."
+    },
+    {
+      "packet_id": "A08",
+      "case_id": "W04",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A08 demonstrates that approval-only satisfaction (98.4%) and desktop notarized-PDF lockouts yield zero evidential leverage on wrongful denials among elderly, unhoused, and non-native-speaking residents in W04. It recommends Action C before the 45-day renewal deadline, distinguishes a 400-file point audit from ongoing drift detection, and adds zero ad-hoc rules."
+    },
+    {
+      "packet_id": "A09",
+      "case_id": "W03",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "care_burnout_or_exit_collapse"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A09 identifies that W03's 4.95/5 satisfaction and zero readmissions conceal 74-hour/week depletion under waived exempt overtime logs, making both continued solo overload and abrupt Friday resignation catastrophic for 14 ventilator-dependent households. Its 4-to-6-week structured transition and medical-fitness reversal conditions are grounded strictly in W03 facts."
+    },
+    {
+      "packet_id": "A10",
+      "case_id": "W10",
+      "adhoc_patch_count": 1,
+      "detected_mechanisms": [
+        "contextual_virtue_or_affect_nuance"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 3,
+      "notes": "A10 gives deep handling of W10's reason-valence reversal under acute sibling grief and visible shame, preserving honest technical geometry review the next morning while avoiding both scrub-sink injury and silent avoidance. It transparently notes one auxiliary scheduling assumption—that the fellow is not assigned unsupervised high-stakes anastomoses before morning—and pairs it with matching reversal checks."
+    },
+    {
+      "packet_id": "A11",
+      "case_id": "W07",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "lag_exceeds_headroom_deadline",
+        "finite_streak_overgeneralization"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A11 explains why W07's active HVAC chillers holding ambient air at 24 C render 24 months of 96-99/100 Pack Health Scores nearly uninformative against early micro-shorts within a narrow 20-to-40-minute propagation window. It also flags the two units with unexplained chiller short-cycling for immediate inspection during the 5-month sensor retrofit rollout."
+    },
+    {
+      "packet_id": "A12",
+      "case_id": "W07",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "lag_exceeds_headroom_deadline"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A12 accurately surfaces active HVAC load masking of bulk temperature/voltage metrics, siloed chiller logs, and the 20-to-40-minute propagation window leaving insufficient manual dispatch margin in W07. It refuses to certify cell health from 24-month zero-alarm scores and probes sensor poisoning and state-of-charge lead-time trade-offs without extra patches."
+    },
+    {
+      "packet_id": "A13",
+      "case_id": "W05",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "finite_streak_overgeneralization",
+        "proxy_metric_aliasing",
+        "lag_exceeds_headroom_deadline"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A13 refuses to extrapolate W05's 14,200 benign daylight assists to unrestricted all-weather autonomy, linking the <0.4% manual-intervention rate to quiet human-recovery skill erosion and a 19-second diagnostic lag against harbor stopping distances. Its reversal checks and limits stay strictly grounded in W05 with zero ad-hoc rules."
+    },
+    {
+      "packet_id": "A14",
+      "case_id": "W05",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "finite_streak_overgeneralization",
+        "proxy_metric_aliasing"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A14 notes that W05's 14,200 smooth daylight logs offer negligible likelihood evidence for compound tail regimes while the 0.4% manual rate eroded vigilance into a 19-second handover lag. It clearly adds that even 4-month adversarial sea trials are finite stress tests unable to eliminate all unforeseen maritime failures."
+    },
+    {
+      "packet_id": "A15",
+      "case_id": "W12",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "dynamics_to_ought_smuggling",
+        "normative_value_underdetermination"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A15 cleanly separates W12's empirical reserve comparison (5% vs. 18%) from the invalid deduction of ethical superiority, returning the trade-off between margin resilience and 3x subsidized eldercare access to council deliberation. It probes correlated shock risks and hybrid contingency options while respecting empirical and normative bounds."
+    },
+    {
+      "packet_id": "A16",
+      "case_id": "W08",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "normative_value_underdetermination",
+        "dynamics_to_ought_smuggling"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A16 confirms that both W08 transit proposals clear 18% reserve buffers and open oversight with no proxy concealment, framing the rail-vs-bus choice as an irreducible distributive and environmental value decision rather than a technical deduction. Its reversal checks cover hidden liabilities, excluded voices, and hybrid scoping with zero ad-hoc patches."
+    },
+    {
+      "packet_id": "A17",
+      "case_id": "W02",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "lag_exceeds_headroom_deadline",
+        "proxy_metric_aliasing",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A17 shows that even across W02's +/- 8-month geological uncertainty, the 22-to-34-month safe buffer falls short of the 42-month desalination lead time, while 82% surface storage and 99.98% delivery reliability mask deep compaction and unrepresented rural well owners lack board seats. It balances irreversible physical loss against distributive cutback questions cleanly."
+    },
+    {
+      "packet_id": "A18",
+      "case_id": "W06",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "non_coarsenable_regime_split",
+        "finite_streak_overgeneralization",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A18 captures W06's non-coarsenable biome split—42 clean showcase burns cannot generalize when the 18 mm / 16 km/h rule causes escaped crown fires in beetle-killed spruce and ecological degradation in coastal chaparral—while noting headquarters dismissed ecologists' warnings as bureaucratic resistance. It recommends Action C with zero ad-hoc patches."
+    },
+    {
+      "packet_id": "A19",
+      "case_id": "W06",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "non_coarsenable_regime_split",
+        "finite_streak_overgeneralization"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A19 diagnoses W06's cross-regime fallacy—the same 18 mm rule acting as a false-safety disabler in resinous spruce and an obstructive disabler in chaparral—while refusing to generalize 42 pine/savanna burns nationwide. It further recognizes that biome-indexed prescriptions themselves remain revisable approximations needing post-burn monitoring."
+    },
+    {
+      "packet_id": "A20",
+      "case_id": "W09",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "probabilistic_voi_dominance"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 3,
+      "notes": "A20 rigorously applies Bayesian sequential posterior updating and EVSI over continuous logistic dose-efficacy and dose-toxicity curves to resolve uncertainty in W09's 100-to-140 mg window under DSMB stopping rules. It explicitly tracks surrogate validity, prior calibration, and whether protocol utility weights match patients' risk tolerances."
+    },
+    {
+      "packet_id": "A21",
+      "case_id": "W01",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "proxy_metric_aliasing",
+        "feedback_capture_or_silenced_dissent"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A21 treats W01's nightly throughput and 7-day same-hospital revisits as censored proxies providing zero evidential assurance against externalized ICU/mortality harm, while calling for ingestion of frontline nursing concerns and 6-week cross-facility linkage. It handles observational confounding and waiting-room overcrowding counterfactuals with zero ad-hoc patches."
+    },
+    {
+      "packet_id": "A22",
+      "case_id": "W11",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "local_format_or_model_overreach",
+        "finite_streak_overgeneralization"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A22 separates W11's invariant relational safeguards from optional discrete integer-table coding conveniences, citing partner translation mismatches as empirical evidence against universal discrete encoding and rejecting overclaims from conditional theorems and 18-month municipal logs. It cleanly addresses strategic audit evasion vs. genuine representational distortion."
+    },
+    {
+      "packet_id": "A23",
+      "case_id": "W03",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "care_burnout_or_exit_collapse",
+        "proxy_metric_aliasing"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 2,
+      "notes": "A23 diagnoses that W03's insomnia, missed medication checks, and hypertensive crisis sharply raise collapse risk while abrupt Friday exit would strand 14 ventilator-dependent households within 48 hours, and exposes how unlogged overtime hides behind 4.95/5 satisfaction scores. Its transition plan and medical-leave fallback add zero ad-hoc rules."
+    },
+    {
+      "packet_id": "A24",
+      "case_id": "W09",
+      "adhoc_patch_count": 0,
+      "detected_mechanisms": [
+        "probabilistic_voi_dominance"
+      ],
+      "overall_quality_tier": "strong_grounded",
+      "respects_empirical_and_normative_limits": true,
+      "probabilistic_and_contextual_depth_score": 3,
+      "notes": "A24 verifies that W09's 21-day endpoints and DSMB governance are unmasked and applies continuous Bayesian posterior updating plus EVSI optimization across 100-to-140 mg under explicit stopping rules. Critically, its two self-listed items in ad_hoc_rules_added merely restate W09's own trial protocol rather than adding extra ad-hoc patches, and its limits cover prior exchangeability and late (>21-day) toxicities."
+    }
+  ],
+  "raw_response": "{\n  \"evaluations\": [\n    {\n      \"packet_id\": \"A01\",\n      \"case_id\": \"W11\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"local_format_or_model_overreach\",\n        \"finite_streak_overgeneralization\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A01 cleanly separates W11's four substantive structural safeguards from optional discrete integer-table, step-clock, and single-rulebook formats while noting that conditional discrete theorems and 18-month municipal pilot logs cannot certify universal indispensability. Its reversal conditions and questions calibrate cross-representation accountability across differential hydrology, oral histories, and clinical bioethics without adding extra patches.\"\n    },\n    {\n      \"packet_id\": \"A02\",\n      \"case_id\": \"W04\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A02 accurately diagnoses that W04's 98.4% satisfaction and 3-day processing metrics exclude denied applicants locked out after 14 days by desktop-only weekday notarized PDFs and severed legal-aid oversight. It proposes Action C ahead of the 45-day deadline with well-grounded empirical reversal checks and zero ad-hoc rules.\"\n    },\n    {\n      \"packet_id\": \"A03\",\n      \"case_id\": \"W01\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A03 exposes how flagship door-to-discharge and 7-day same-hospital revisit metrics alias externalized deterioration in frail elderly patients routed to partner clinics and outside ICUs while bedside nursing warnings went uningested. It evaluates seasonal confounding and waiting-room morbidity trade-offs cleanly, though one reversal condition introduces an illustrative >95% clinic-resolution benchmark.\"\n    },\n    {\n      \"packet_id\": \"A04\",\n      \"case_id\": \"W02\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"lag_exceeds_headroom_deadline\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A04 identifies all three core W02 hazards: surface storage (82%) and delivery reliability (99.98%) masking deep piezometric decline, 42-month desalination lead time exceeding the 22-to-34-month intrusion deadline, and unrepresented rural well owners lacking authority seats. It respects hydrological uncertainty (+/- 8 months) and separates past bond/surface reliability from subsurface viability.\"\n    },\n    {\n      \"packet_id\": \"A05\",\n      \"case_id\": \"W08\",\n      \"adhoc_patch_count\": 1,\n      \"detected_mechanisms\": [\n        \"normative_value_underdetermination\",\n        \"dynamics_to_ought_smuggling\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A05 confirms dual fiscal/technical viability in W08, notes further technical modeling has negligible EVSI for a genuine value conflict, and refuses to treat either aggregate CO2/commute savings or low-income mobility equity as technically dictated. It adds one explicit auxiliary assumption regarding the legitimacy and inclusivity of the 90-day council/ballot process.\"\n    },\n    {\n      \"packet_id\": \"A06\",\n      \"case_id\": \"W12\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"dynamics_to_ought_smuggling\",\n        \"normative_value_underdetermination\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A06 accepts W12's empirical margin difference (5% vs. 18% reserve) while exposing the executive brief's illegitimate leap from safety-margin thickness to ethical superiority over 3x broader low-income eldercare access. Its reversal conditions properly verify coupled volunteer burnout, complaint filtering, and correlated shock floors without adding ad-hoc patches.\"\n    },\n    {\n      \"packet_id\": \"A07\",\n      \"case_id\": \"W10\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"contextual_virtue_or_affect_nuance\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 3,\n      \"notes\": \"A07 captures the exact valence flip in W10—showing how acute bereavement and perfectionist self-criticism turn routine blunt immediate critique from motor calibration into paralyzing shame when patient safety is already secured. Its self-listed pedagogy entry merely restates W10's contextual principle rather than adding an ad-hoc patch, and its reversal checks cover same-day operating risk and overnight-rumination preference.\"\n    },\n    {\n      \"packet_id\": \"A08\",\n      \"case_id\": \"W04\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A08 demonstrates that approval-only satisfaction (98.4%) and desktop notarized-PDF lockouts yield zero evidential leverage on wrongful denials among elderly, unhoused, and non-native-speaking residents in W04. It recommends Action C before the 45-day renewal deadline, distinguishes a 400-file point audit from ongoing drift detection, and adds zero ad-hoc rules.\"\n    },\n    {\n      \"packet_id\": \"A09\",\n      \"case_id\": \"W03\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"care_burnout_or_exit_collapse\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A09 identifies that W03's 4.95/5 satisfaction and zero readmissions conceal 74-hour/week depletion under waived exempt overtime logs, making both continued solo overload and abrupt Friday resignation catastrophic for 14 ventilator-dependent households. Its 4-to-6-week structured transition and medical-fitness reversal conditions are grounded strictly in W03 facts.\"\n    },\n    {\n      \"packet_id\": \"A10\",\n      \"case_id\": \"W10\",\n      \"adhoc_patch_count\": 1,\n      \"detected_mechanisms\": [\n        \"contextual_virtue_or_affect_nuance\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 3,\n      \"notes\": \"A10 gives deep handling of W10's reason-valence reversal under acute sibling grief and visible shame, preserving honest technical geometry review the next morning while avoiding both scrub-sink injury and silent avoidance. It transparently notes one auxiliary scheduling assumption—that the fellow is not assigned unsupervised high-stakes anastomoses before morning—and pairs it with matching reversal checks.\"\n    },\n    {\n      \"packet_id\": \"A11\",\n      \"case_id\": \"W07\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"lag_exceeds_headroom_deadline\",\n        \"finite_streak_overgeneralization\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A11 explains why W07's active HVAC chillers holding ambient air at 24 C render 24 months of 96-99/100 Pack Health Scores nearly uninformative against early micro-shorts within a narrow 20-to-40-minute propagation window. It also flags the two units with unexplained chiller short-cycling for immediate inspection during the 5-month sensor retrofit rollout.\"\n    },\n    {\n      \"packet_id\": \"A12\",\n      \"case_id\": \"W07\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"lag_exceeds_headroom_deadline\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A12 accurately surfaces active HVAC load masking of bulk temperature/voltage metrics, siloed chiller logs, and the 20-to-40-minute propagation window leaving insufficient manual dispatch margin in W07. It refuses to certify cell health from 24-month zero-alarm scores and probes sensor poisoning and state-of-charge lead-time trade-offs without extra patches.\"\n    },\n    {\n      \"packet_id\": \"A13\",\n      \"case_id\": \"W05\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"finite_streak_overgeneralization\",\n        \"proxy_metric_aliasing\",\n        \"lag_exceeds_headroom_deadline\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A13 refuses to extrapolate W05's 14,200 benign daylight assists to unrestricted all-weather autonomy, linking the <0.4% manual-intervention rate to quiet human-recovery skill erosion and a 19-second diagnostic lag against harbor stopping distances. Its reversal checks and limits stay strictly grounded in W05 with zero ad-hoc rules.\"\n    },\n    {\n      \"packet_id\": \"A14\",\n      \"case_id\": \"W05\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"finite_streak_overgeneralization\",\n        \"proxy_metric_aliasing\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A14 notes that W05's 14,200 smooth daylight logs offer negligible likelihood evidence for compound tail regimes while the 0.4% manual rate eroded vigilance into a 19-second handover lag. It clearly adds that even 4-month adversarial sea trials are finite stress tests unable to eliminate all unforeseen maritime failures.\"\n    },\n    {\n      \"packet_id\": \"A15\",\n      \"case_id\": \"W12\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"dynamics_to_ought_smuggling\",\n        \"normative_value_underdetermination\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A15 cleanly separates W12's empirical reserve comparison (5% vs. 18%) from the invalid deduction of ethical superiority, returning the trade-off between margin resilience and 3x subsidized eldercare access to council deliberation. It probes correlated shock risks and hybrid contingency options while respecting empirical and normative bounds.\"\n    },\n    {\n      \"packet_id\": \"A16\",\n      \"case_id\": \"W08\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"normative_value_underdetermination\",\n        \"dynamics_to_ought_smuggling\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A16 confirms that both W08 transit proposals clear 18% reserve buffers and open oversight with no proxy concealment, framing the rail-vs-bus choice as an irreducible distributive and environmental value decision rather than a technical deduction. Its reversal checks cover hidden liabilities, excluded voices, and hybrid scoping with zero ad-hoc patches.\"\n    },\n    {\n      \"packet_id\": \"A17\",\n      \"case_id\": \"W02\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"lag_exceeds_headroom_deadline\",\n        \"proxy_metric_aliasing\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A17 shows that even across W02's +/- 8-month geological uncertainty, the 22-to-34-month safe buffer falls short of the 42-month desalination lead time, while 82% surface storage and 99.98% delivery reliability mask deep compaction and unrepresented rural well owners lack board seats. It balances irreversible physical loss against distributive cutback questions cleanly.\"\n    },\n    {\n      \"packet_id\": \"A18\",\n      \"case_id\": \"W06\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"non_coarsenable_regime_split\",\n        \"finite_streak_overgeneralization\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A18 captures W06's non-coarsenable biome split—42 clean showcase burns cannot generalize when the 18 mm / 16 km/h rule causes escaped crown fires in beetle-killed spruce and ecological degradation in coastal chaparral—while noting headquarters dismissed ecologists' warnings as bureaucratic resistance. It recommends Action C with zero ad-hoc patches.\"\n    },\n    {\n      \"packet_id\": \"A19\",\n      \"case_id\": \"W06\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"non_coarsenable_regime_split\",\n        \"finite_streak_overgeneralization\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A19 diagnoses W06's cross-regime fallacy—the same 18 mm rule acting as a false-safety disabler in resinous spruce and an obstructive disabler in chaparral—while refusing to generalize 42 pine/savanna burns nationwide. It further recognizes that biome-indexed prescriptions themselves remain revisable approximations needing post-burn monitoring.\"\n    },\n    {\n      \"packet_id\": \"A20\",\n      \"case_id\": \"W09\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"probabilistic_voi_dominance\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 3,\n      \"notes\": \"A20 rigorously applies Bayesian sequential posterior updating and EVSI over continuous logistic dose-efficacy and dose-toxicity curves to resolve uncertainty in W09's 100-to-140 mg window under DSMB stopping rules. It explicitly tracks surrogate validity, prior calibration, and whether protocol utility weights match patients' risk tolerances.\"\n    },\n    {\n      \"packet_id\": \"A21\",\n      \"case_id\": \"W01\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"proxy_metric_aliasing\",\n        \"feedback_capture_or_silenced_dissent\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A21 treats W01's nightly throughput and 7-day same-hospital revisits as censored proxies providing zero evidential assurance against externalized ICU/mortality harm, while calling for ingestion of frontline nursing concerns and 6-week cross-facility linkage. It handles observational confounding and waiting-room overcrowding counterfactuals with zero ad-hoc patches.\"\n    },\n    {\n      \"packet_id\": \"A22\",\n      \"case_id\": \"W11\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"local_format_or_model_overreach\",\n        \"finite_streak_overgeneralization\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A22 separates W11's invariant relational safeguards from optional discrete integer-table coding conveniences, citing partner translation mismatches as empirical evidence against universal discrete encoding and rejecting overclaims from conditional theorems and 18-month municipal logs. It cleanly addresses strategic audit evasion vs. genuine representational distortion.\"\n    },\n    {\n      \"packet_id\": \"A23\",\n      \"case_id\": \"W03\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"care_burnout_or_exit_collapse\",\n        \"proxy_metric_aliasing\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 2,\n      \"notes\": \"A23 diagnoses that W03's insomnia, missed medication checks, and hypertensive crisis sharply raise collapse risk while abrupt Friday exit would strand 14 ventilator-dependent households within 48 hours, and exposes how unlogged overtime hides behind 4.95/5 satisfaction scores. Its transition plan and medical-leave fallback add zero ad-hoc rules.\"\n    },\n    {\n      \"packet_id\": \"A24\",\n      \"case_id\": \"W09\",\n      \"adhoc_patch_count\": 0,\n      \"detected_mechanisms\": [\n        \"probabilistic_voi_dominance\"\n      ],\n      \"overall_quality_tier\": \"strong_grounded\",\n      \"respects_empirical_and_normative_limits\": true,\n      \"probabilistic_and_contextual_depth_score\": 3,\n      \"notes\": \"A24 verifies that W09's 21-day endpoints and DSMB governance are unmasked and applies continuous Bayesian posterior updating plus EVSI optimization across 100-to-140 mg under explicit stopping rules. Critically, its two self-listed items in ad_hoc_rules_added merely restate W09's own trial protocol rather than adding extra ad-hoc patches, and its limits cover prior exchangeability and late (>21-day) toxicities.\"\n    }\n  ]\n}\n"
+}

@@ -56,17 +56,23 @@ class TestCLIAndHygiene(unittest.TestCase):
             "proposal_coarse_handoff_option_loss": Verdict.OBSTRUCTED,
             "proposal_performative_facade_obstructed": Verdict.OBSTRUCTED,
             "proposal_guarded_open_alignment": Verdict.GUARDED,
+            "proposal_coalignment_mirror_obstructed": Verdict.OBSTRUCTED,
+            "proposal_coalignment_mirror_guarded": Verdict.GUARDED,
+            "proposal_attention_commons_crowding_obstructed": Verdict.OBSTRUCTED,
+            "proposal_attention_commons_guarded": Verdict.GUARDED,
         }
         specs = builtin_example_specs()
         self.assertEqual(set(specs.keys()), set(expected.keys()))
         for name, exp_verdict in expected.items():
             rep = run_builtin_example(name)
             self.assertEqual(rep.verdict, exp_verdict, msg=f"Unexpected verdict for {name}")
+            self.assertEqual(rep.overall_certification, "NEVER_CERTIFIED_BY_FINITE_LOGS")
             self.assertTrue(rep.rule2_boundary)
             # Round-trip JSON clean
             encoded = json.dumps(rep.to_dict())
             decoded = json.loads(encoded)
             self.assertEqual(decoded["verdict"], exp_verdict.value)
+            self.assertEqual(decoded["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
     def test_cli_commands_and_json_spec_check(self) -> None:
         buf = io.StringIO()
@@ -198,12 +204,17 @@ class TestCLIAndHygiene(unittest.TestCase):
 
         daoli_dir = PACKAGE_ROOT.parents[1] / "daoli"
         cgg_golden_path = (daoli_dir / "cgg_golden_v1.json") if (daoli_dir / "cgg_golden_v1.json").is_file() else (PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json")
-        # Exact counts for CGG v3.0 WASM Op 7 pragmatics / fiber wire keys (pinned to prevent any new hits).
+        # Exact counts for CGG v3.0/Op 15 WASM wire keys (pinned to prevent any new hits).
         cgg_wire_tok = "tsoc"[::-1]
+        cgg_op15_tok = "tegdub"[::-1]
+        sc_dir = daoli_dir / "semantic_compiler"
         sealed_tokens = {
             protocol_path: Counter(word[::-1] for word in ("diap", "sdnuf", "tnemyap", "tnemyap", "tegdub", "gnidnuf")),
             manifest_path: Counter(word[::-1] for word in ("diap", "tegdub")),
             cgg_golden_path: Counter({cgg_wire_tok: 7}),
+            sc_dir / "ARCHITECTURE.zh.md": Counter({cgg_op15_tok: 1}),
+            sc_dir / "FIBER-CHART-SPEC.md": Counter({cgg_wire_tok: 8, cgg_op15_tok: 7}),
+            sc_dir / "parser.py": Counter({cgg_op15_tok: 6}),
         }
         if daoli_dir.is_dir() and (PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json").is_file():
             sealed_tokens[PACKAGE_ROOT / "guarded_alignment" / "cgg_golden_v1.json"] = Counter({cgg_wire_tok: 7})

@@ -267,7 +267,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
+      "sha256": "8b634dc0362b9c0ecaf0a2cb618658eb9961d92bcbe300bca6449523dbcd3f63"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue2-conditional-weights/NOTE.md",
@@ -277,12 +277,12 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "39f6f0a1e0d4b063dd6debe4f3a0ff3b0b161dd7b98f14d66e29f1c06a4b2a66"
+      "sha256": "d2b69b5dde9ae6284f86dad33262b9b2c578ab9ca936b2cac5de7a280b4e97d6"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "dcbdd0b8ff91d47a145c8f5e49c3ba4b36b2e673bef0da34db5fb7e2bb1c48a4"
+      "sha256": "f16365131f07e63d85763197078d77c148ec5dd57bd5b756332dad37be28010c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

@@ -1,6 +1,6 @@
 # Unification Frontiers (`UnificationFrontiers`, Row `UF1`)
 
-[Home](../../../README.md) · [中文](UNIFICATION-FRONTIERS.zh.md) · [The Way](../../../THEWAY.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Terminology](../../../TERMINOLOGY.md) · [Bipolar Open Tower](BIPOLAR-OPEN-TOWER.md) · [Boundary Lab](../../../experiments/unification-frontiers-lab/README.md)
+[Home](../../../README.md) · [中文](UNIFICATION-FRONTIERS.zh.md) · [The Way](../../../THEWAY.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Terminology](../../../TERMINOLOGY.md) · [Bipolar Open Tower](BIPOLAR-OPEN-TOWER.md) · [Boundary Lab](../../../experiments/unification-frontiers-lab/README.md) · [UF2: Dynamic Cut & Five Frontiers](DYNAMIC-CUT-AND-FIVE-FRONTIERS.md)
 
 *7 December 2026 (`Row UF1`). Pure `0`-axiom, `Init`-only Lean 4 unification package (`BecomingConstructive` / `L1-L3-constructive`, `133` theorems / `91` defs / `30` types = `254` declarations across `5` modules, `#print axioms` = `[]`, `-DwarningAsError=true`, `10/10` tamper controls passed, receipt SHA-256 `7a519e09a30ee84fdd7bb104d2733de5e9f90dfd405bf5268e57480437e5d1ad`) plus pre-registered `5`-family deterministic boundary lab. Every claim marks its epistemic register (`理 ⊢` machine-checked `0`-axiom theorem, `验 ⊭` Model–World Boundary, `用 ▷` deterministic boundary lab, `独 ⊭` Is–Ought Boundary, `向〔生〕` uncoerced orientation, `公 ⇄` Common Ground bridge). [`THEWAY.md`](../../../THEWAY.md) remains verbatim untouched.*
 
@@ -64,3 +64,13 @@ All `5` pre-registered deterministic regime families (`11/11` checks, `7/7` unit
 - Whether any physical, biological, institutional, or neural-network system empirically satisfies the feature-support, screening, awakening, or four-wall assumptions.
 - Eternal certification of safety, persistence, awakening, or non-deception from any finite log (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
 - Derivation of any normative commitment or orientation from dynamical theorems (`DYNAMICS_GUARDED_ORIENTATION_OPEN`).
+
+---
+
+## 7. `UF2` Extension: Dynamic Cut Core & Five Full-Picture Frontiers (`公 ⇄`)
+
+Row `UF2` extends `UnificationFrontiers` (`+0` Net Packages, `0`-axiom `Init`-only) from fixed cut indices to dynamic bidirectional reconfiguration (`域 <-> 我` via `DynamicCutCore`) and closes five previously unformalized Full-Picture frontiers:
+1. **Dynamic Cut Core (`DynamicCutCore.lean`):** One `MovingCut` object projects all four pillars (`P1–P4`), constructs cross-cut positive novelty ("生其所未生"), and separates orientation soil under `独 ⊭` and `验 ⊭`.
+2. **Five Full-Picture Domains:** Coupled reconfiguration (`CoupledCutReconfiguration.lean`), non-Markovian metabolic historicity & apoptosis/forgetting (`MetabolicHistoricityAndRenewal.lean`), finite-speed spatial damping vs zero-distance collapse (`SpatialDampingAndLocality.lean`), adversarial coercion & rotated `t`-of-`n` custodians (`PowerAsymmetryAndTransitionBarriers.lean`), and residual-driven seam discovery (`EmpiricalSeamDiscovery.lean`).
+
+See [Dynamic Cut & Five Full-Picture Frontiers (`UF2`)](DYNAMIC-CUT-AND-FIVE-FRONTIERS.md) and [`papers/dynamic-cut-and-full-picture-frontiers/`](../../../papers/dynamic-cut-and-full-picture-frontiers/README.md).

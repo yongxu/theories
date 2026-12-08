@@ -297,7 +297,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "693027e82bb76a2c2cfa4e9ca5aaa644acc44b2c99de965fc56671b5c7d30706"
+      "sha256": "fb2613cf29aeb37dfb8910088fa4a34d58c5ff6370c66ffdaa164e465cc0475f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/check_intersubjective_scope_widening.py",

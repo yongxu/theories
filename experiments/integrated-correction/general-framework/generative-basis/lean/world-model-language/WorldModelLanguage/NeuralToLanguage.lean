@@ -42,51 +42,8 @@ open WorldModelLanguage.MetaPolarity
 
 /-! ## Part 0: Zero-Axiom `Int` Order & Algebra Bridge Helpers -/
 
-theorem nat_le_antisymm : ∀ {a b : Nat}, a ≤ b → b ≤ a → a = b
-  | 0, 0, _, _ => rfl
-  | _ + 1, 0, h, _ => absurd h (Nat.not_succ_le_zero _)
-  | 0, _ + 1, _, h => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, h1, h2 =>
-    congrArg Nat.succ (nat_le_antisymm (Nat.le_of_succ_le_succ h1) (Nat.le_of_succ_le_succ h2))
-
-theorem int_nonneg_add : ∀ {x y : Int}, x.NonNeg → y.NonNeg → (x + y).NonNeg
-  | Int.ofNat m, Int.ofNat n, _, _ => Int.NonNeg.mk (m + n)
-
 theorem int_nonneg_ofNat_mul (k : Nat) : ∀ {x : Int}, x.NonNeg → (Int.ofNat k * x).NonNeg
   | Int.ofNat m, _ => Int.NonNeg.mk (k * m)
-
-theorem int_le_refl (x : Int) : x ≤ x := by
-  change (x + -x).NonNeg
-  rw [int_add_right_neg]
-  exact Int.NonNeg.mk 0
-
-theorem int_le_trans {a b c : Int} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
-  change (b - a).NonNeg at hab
-  change (c - b).NonNeg at hbc
-  change (c - a).NonNeg
-  have hAdd : (b - a) + (c - b) = c - a := by
-    change (b + -a) + (c + -b) = c + -a
-    rw [int_add_comm b (-a), int_add_assoc (-a) b (c + -b), int_add_comm c (-b),
-      ← int_add_assoc b (-b) c, int_add_right_neg, int_zero_add, int_add_comm (-a) c]
-  rw [← hAdd]
-  exact int_nonneg_add hab hbc
-
-theorem int_le_antisymm {a b : Int} (h1 : a ≤ b) (h2 : b ≤ a) : a = b := by
-  change (b - a).NonNeg at h1
-  change (a - b).NonNeg at h2
-  rw [int_sub_eq_subNatNat] at h1 h2
-  have hL1 := subNatNat_nonneg_to_le h1
-  have hL2 := subNatNat_nonneg_to_le h2
-  have hSumEq : intNeg b + intPos a = intPos b + intNeg a :=
-    nat_le_antisymm hL1 (by rw [Nat.add_comm (intPos b) (intNeg a), Nat.add_comm (intNeg b) (intPos a)]; exact hL2)
-  have h0 : b - a = 0 := by
-    rw [int_sub_eq_subNatNat, hSumEq, subNatNat_of_ge (Nat.le_refl _), Nat.sub_self]
-    rfl
-  have hEq : a + (b - a) = b := by
-    change a + (b + -a) = b
-    rw [int_add_comm b (-a), ← int_add_assoc a (-a) b, int_add_right_neg, int_zero_add]
-  rw [h0, int_add_zero] at hEq
-  exact hEq
 
 theorem int_lt_irrefl (a : Int) : ¬ a < a := by
   intro h
@@ -126,7 +83,7 @@ theorem int_le_of_lt {a b : Int} (h : a < b) : a ≤ b := by
     change ((a + 1) - a).NonNeg
     have hEq : (a + 1) - a = 1 := by
       change (a + 1) + -a = 1
-      rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, int_add_zero]
+      rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, Int.add_zero]
     rw [hEq]
     exact Int.NonNeg.mk 1
   exact int_le_trans h1 h
@@ -158,11 +115,11 @@ theorem int_neg_le_neg {a b : Int} (h : a ≤ b) : -b ≤ -a := by
 
 theorem int_sub_add_cancel (a b : Int) : a - b + b = a := by
   change a + -b + b = a
-  rw [int_add_assoc, int_add_comm (-b) b, int_add_right_neg, int_add_zero]
+  rw [int_add_assoc, int_add_comm (-b) b, int_add_right_neg, Int.add_zero]
 
 theorem int_add_sub_cancel (a b : Int) : a + b - b = a := by
   change a + b + -b = a
-  rw [int_add_assoc, int_add_right_neg, int_add_zero]
+  rw [int_add_assoc, int_add_right_neg, Int.add_zero]
 
 theorem int_sub_le_sub_right {a b : Int} (h : a ≤ b) (c : Int) : a - c ≤ b - c :=
   int_add_le_add_right h (-c)
@@ -171,7 +128,7 @@ theorem int_sub_nonneg_of_le {a b : Int} (h : a ≤ b) : 0 ≤ b - a := by
   have h0 : b - a - 0 = b - a := by
     change b + -a + -(0 : Int) = b + -a
     have hNeg0 : -(0 : Int) = 0 := rfl
-    rw [hNeg0, int_add_zero]
+    rw [hNeg0, Int.add_zero]
   change (b - a - 0).NonNeg
   rw [h0]
   exact h
@@ -198,7 +155,7 @@ theorem int_mul_assoc (x y z : Int) : (x * y) * z = x * (y * z) := by
     intro k m w
     have hProd : Int.ofNat k * Int.ofNat m = Int.ofNat (k * m) := rfl
     rw [hProd, ← subNatNat_pos_neg w, int_ofNat_mul_subNatNat, int_ofNat_mul_subNatNat,
-      int_ofNat_mul_subNatNat, nat_mul_assoc k m _, nat_mul_assoc k m _]
+      int_ofNat_mul_subNatNat, Becoming.mul_assoc_nat k m _, Becoming.mul_assoc_nat k m _]
   cases x with
   | ofNat k =>
     cases y with
@@ -220,7 +177,7 @@ theorem int_mul_le_mul_of_nonneg_left {a b c : Int} (h : a ≤ b) (hc : 0 ≤ c)
   change (b - a).NonNeg at h
   change (c - 0).NonNeg at hc
   have hNeg0 : -(0 : Int) = 0 := rfl
-  have hc0 : c - 0 = c := by change c + -(0 : Int) = c; rw [hNeg0, int_add_zero]
+  have hc0 : c - 0 = c := by change c + -(0 : Int) = c; rw [hNeg0, Int.add_zero]
   rw [hc0] at hc
   cases c with
   | negSucc _ => cases hc
@@ -389,9 +346,8 @@ structure IsCoherentDict {M d : Nat} (D : Fin M → Vec d) (S μ : Int) : Prop w
 def offTargetMass {M : Nat} (a : Fin M → Int) (i : Fin M) : Int :=
   sumIdx M (offDiagTerm i (fun j => absZ (a j)))
 
-theorem nat_beq_refl : ∀ n : Nat, Nat.beq n n = true
-  | 0 => rfl
-  | n + 1 => nat_beq_refl n
+/-- Backward-compatible alias for downstream bridges (`NeuralCognitiveDynamics.WorldModelBridge`). -/
+abbrev nat_beq_refl : ∀ n : Nat, Nat.beq n n = true := Becoming.beq_self
 
 theorem interference_bound {M d : Nat} {D : Fin M → Vec d} {S μ : Int}
     (hCoh : IsCoherentDict D S μ) (a : Fin M → Int) (i : Fin M) :
@@ -411,7 +367,7 @@ theorem interference_bound {M d : Nat} {D : Fin M → Vec d} {S μ : Int}
     · have hNe : i.val ≠ j.val := fun h => by
         have hTrue : Nat.beq j.val i.val = true := by
           rw [h]
-          exact nat_beq_refl j.val
+          exact Becoming.beq_self j.val
         exact Bool.noConfusion (hEq.symm.trans hTrue)
       dsimp only [cond]
       have hB := (mul_abs_bound (hCoh.off_bound i j hNe) (a := a j)).1
@@ -429,7 +385,7 @@ theorem interference_bound {M d : Nat} {D : Fin M → Vec d} {S μ : Int}
     · have hNe : i.val ≠ j.val := fun h => by
         have hTrue : Nat.beq j.val i.val = true := by
           rw [h]
-          exact nat_beq_refl j.val
+          exact Becoming.beq_self j.val
         exact Bool.noConfusion (hEq.symm.trans hTrue)
       dsimp only [cond]
       have hB := (mul_abs_bound (hCoh.off_bound i j hNe) (a := a j)).2
@@ -497,7 +453,7 @@ theorem coherent_sparse_recovers_masks {M d : Nat} {D : Fin M → Vec d} {S μ t
       rw [hEq]
       have hPos : 0 ≤ S * tau - 2 * δ := int_sub_nonneg_of_le (int_le_of_lt hMargin)
       have hAdd := int_add_le_add_left hPos (S * tau)
-      rw [int_add_zero] at hAdd
+      rw [Int.add_zero] at hAdd
       exact hAdd
     exact int_le_trans hGap hTwo
 
@@ -610,11 +566,11 @@ theorem coherent_sparse_nonvacuous_witness (a : Fin 2 → Int)
     match i with
     | 0 =>
       show 0 + (absZ (a ⟨1, Nat.lt_succ_self 1⟩) + 0) ≤ 2
-      rw [int_zero_add, int_add_zero]
+      rw [int_zero_add, Int.add_zero]
       exact hAbsLe ⟨1, Nat.lt_succ_self 1⟩
     | 1 =>
       show absZ (a ⟨0, Nat.zero_lt_succ 1⟩) + (0 + 0) ≤ 2
-      rw [int_add_zero, int_add_zero]
+      rw [Int.add_zero, Int.add_zero]
       exact hAbsLe ⟨0, Nat.zero_lt_succ 1⟩
     | k + 2 => exact absurd hi (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k))))
   exact int_mul_le_mul_of_nonneg_left hMass (Int.NonNeg.mk 65)
@@ -652,11 +608,11 @@ theorem intersubjective_alignment_witness
       match i with
       | 0 =>
         show 0 + (absZ (feat w ⟨1, Nat.lt_succ_self 1⟩) + 0) ≤ 2
-        rw [int_zero_add, int_add_zero]
+        rw [int_zero_add, Int.add_zero]
         exact hAbsLe ⟨1, Nat.lt_succ_self 1⟩
       | 1 =>
         show absZ (feat w ⟨0, Nat.zero_lt_succ 1⟩) + (0 + 0) ≤ 2
-        rw [int_add_zero, int_add_zero]
+        rw [Int.add_zero, Int.add_zero]
         exact hAbsLe ⟨0, Nat.zero_lt_succ 1⟩
       | k + 2 => exact absurd hi (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k))))
     exact int_mul_le_mul_of_nonneg_left hMass (Int.NonNeg.mk 65)

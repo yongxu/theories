@@ -1,0 +1,2459 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "anti_drift_gates": {
+    "declarations_scanned": 95,
+    "findings": {
+      "gate2_underscore_premises": [],
+      "gate3a_empty_firewall2": [],
+      "gate3b_tuple_conjunctions": [],
+      "gate3c_firewall_boilerplate": [],
+      "gate4_admission_card": []
+    },
+    "theorems_scanned": 44
+  },
+  "bridge_module": "MultiObserverQRFGluing",
+  "checker_files": {
+    "HeadlineContracts.lean": "a31c3af24cf79b4b0c4aaacb2803a9e641f926e08033bd621c4f0b25838420f5",
+    "check_multi_observer_qrf_gluing.py": "0bbaaad6f99cd254505955ba40cfa56ed0a8d5b9a648a984561e44001e2048d9",
+    "test_multi_observer_qrf_gluing_tampers.py": "c8d5267fc31ad8e46eb77a332eb9f71cebce50c4f70c84eab21fd493a5c89df5"
+  },
+  "counts": {
+    "def": 37,
+    "theorem": 44,
+    "type": 14
+  },
+  "frozen": {
+    "diff_main_tip": [
+      "papers/CATALOG.json",
+      "papers/README.md"
+    ],
+    "diff_merge_base": [],
+    "frozen_lean_paths": [
+      "GenerativeCore.lean",
+      "lean-toolchain",
+      "becoming/Becoming/Kernel",
+      "operational-space/OperationalSpace",
+      "infinite-dim-operational/InfiniteDimOperational",
+      "infinite-dim-operational/InfiniteDimOperational.lean",
+      "quantum-ontic-foundations/QuantumOnticFoundations",
+      "quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "quantum-uniqueness/QuantumUniqueness",
+      "quantum-uniqueness/QuantumUniqueness.lean",
+      "quantum-deep-foundations/QuantumDeepFoundations",
+      "quantum-deep-foundations/QuantumDeepFoundations.lean",
+      "quantum-frontier-foundations/QuantumFrontierFoundations",
+      "quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+      "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers",
+      "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+      "typeiii-qnec/TypeIIIQNEC",
+      "typeiii-qnec/TypeIIIQNEC.lean",
+      "wall2-qg-nogo/Wall2QuantumGravityNoGo",
+      "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean"
+    ],
+    "frozen_repo_paths": [
+      "papers/CATALOG.json",
+      "papers/README.md",
+      "_process/FOUNDATION-FREEZE-v1.json"
+    ],
+    "head": "21b11af5a77e6e3dee76f915c5c24c86afefc9e7",
+    "main": "f626bc090759f733e93e0b04e36b34f322aef3e3",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contract_count": 27,
+  "headline_contracts_verified": true,
+  "modules": {
+    "MultiObserverQRFGluing": {
+      "authored": {
+        "MultiObserverQRFGluing.MultiObserverLawWith4DContinuum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 136
+        },
+        "MultiObserverQRFGluing.MultiObserverLawWithStrongQG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 168
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 128
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 74
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 81
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 160
+        },
+        "MultiObserverQRFGluing.QRFContinuumCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 140
+        },
+        "MultiObserverQRFGluing.QRFStrongQGCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 172
+        },
+        "MultiObserverQRFGluing.boundedQRFDefectForever": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 196
+        },
+        "MultiObserverQRFGluing.finite_qrf_window_cannot_certify_global_gluing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 206
+        },
+        "MultiObserverQRFGluing.multiObserverBoundaryWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 225
+        },
+        "MultiObserverQRFGluing.multiObserverQRFGluingConfigWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 99
+        },
+        "MultiObserverQRFGluing.multiObserverQRFGluingLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 90
+        },
+        "MultiObserverQRFGluing.multiObserverQRFGluingLaw_inhabited": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 118
+        },
+        "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_4d_continuum_qft": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 146
+        },
+        "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_nonperturbative_strong_qg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 178
+        },
+        "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 248
+        },
+        "MultiObserverQRFGluing.multi_observer_qrf_evaluative_non_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 238
+        },
+        "MultiObserverQRFGluing.qrfDefectPrefixAgree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 199
+        },
+        "MultiObserverQRFGluing.unprovedQRFContinuumQFT": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 132
+        },
+        "MultiObserverQRFGluing.unprovedQRFStrongQG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 164
+        }
+      },
+      "authored_def_count": 10,
+      "authored_theorem_count": 7,
+      "authored_type_count": 4,
+      "expected_theorems": [
+        "MultiObserverQRFGluing.multiObserverQRFGluingLaw_holds",
+        "MultiObserverQRFGluing.multiObserverQRFGluingLaw_inhabited",
+        "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_4d_continuum_qft",
+        "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_nonperturbative_strong_qg",
+        "MultiObserverQRFGluing.finite_qrf_window_cannot_certify_global_gluing",
+        "MultiObserverQRFGluing.multi_observer_qrf_evaluative_non_entails",
+        "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_target"
+      ],
+      "file": "MultiObserverQRFGluing.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "MultiObserverQRFGluing.RelationalGluingCore",
+        "MultiObserverQRFGluing.CLPWMultiObserverBridge",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.continuumLimitExists": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.coupling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFContinuumSpec.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.bareShift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.clpw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.clpwParamIndep": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.coreBundle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.crossedLawHolds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.holonomyDefectBound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.motherSummary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.MultiObserverQRFGluingLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.nonperturbativeScale": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverStrongQGSpec.strongQGCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.multiObserverBoundaryWitness._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.multiObserverQRFGluingConfigWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "53bde40c873e4b005a1842c4e10eba76df3080da249bdf583a8f746b0ec7b2e7",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "MultiObserverQRFGluing.CLPWMultiObserverBridge": {
+      "authored": {
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 198
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.dressedTriangleHolonomy": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 218
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.dressedTriangleHolonomy_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 224
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.gluingDefect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 221
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.gluingDefect_ge_holonomy_of_bare_flat": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 230
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.triangleFlux": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 215
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 352
+        },
+        "MultiObserverQRFGluing.affineBoost_trans_commutator_ne_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 156
+        },
+        "MultiObserverQRFGluing.affineTransOp_sub_one_norm_ge_sqrt_two": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 119
+        },
+        "MultiObserverQRFGluing.curved_gravitational_dressing_gluing_nogo": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 278
+        },
+        "MultiObserverQRFGluing.flat_holonomy_recovers_exact_clpw_gluing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 243
+        },
+        "MultiObserverQRFGluing.gravHolonomyGenerator": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 95
+        },
+        "MultiObserverQRFGluing.gravHolonomyGenerator_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 108
+        },
+        "MultiObserverQRFGluing.l2RealBasis_zero_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 98
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 313
+        },
+        "MultiObserverQRFGluing.qrfDressedTriangleLoop": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 83
+        },
+        "MultiObserverQRFGluing.qrfDressedTriangleLoop_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 86
+        },
+        "MultiObserverQRFGluing.qrfShiftUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 62
+        },
+        "MultiObserverQRFGluing.qrfShiftUnitary_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 65
+        },
+        "MultiObserverQRFGluing.qrfTriangleLoopOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 71
+        },
+        "MultiObserverQRFGluing.qrfTriangleLoopOp_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 74
+        },
+        "MultiObserverQRFGluing.qrf_mother_system_corridor_and_fiber_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 368
+        }
+      },
+      "authored_def_count": 8,
+      "authored_theorem_count": 12,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "MultiObserverQRFGluing.qrfShiftUnitary_isUnitary",
+        "MultiObserverQRFGluing.qrfTriangleLoopOp_eq",
+        "MultiObserverQRFGluing.qrfDressedTriangleLoop_eq",
+        "MultiObserverQRFGluing.gravHolonomyGenerator_norm",
+        "MultiObserverQRFGluing.affineTransOp_sub_one_norm_ge_sqrt_two",
+        "MultiObserverQRFGluing.affineBoost_trans_commutator_ne_zero",
+        "MultiObserverQRFGluing.flat_holonomy_recovers_exact_clpw_gluing",
+        "MultiObserverQRFGluing.curved_gravitational_dressing_gluing_nogo",
+        "MultiObserverQRFGluing.qrf_mother_system_corridor_and_fiber_split"
+      ],
+      "file": "MultiObserverQRFGluing/CLPWMultiObserverBridge.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "MultiObserverQRFGluing.RelationalGluingCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.aAB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.aBC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.aCA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.alg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.cShift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.crossedData": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.eps_QRF": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.hG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.hRes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.heps": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.loopResidual": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.sAB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.sBC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.MultiObserverCLPWConfig.sCA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.anchorNonEntails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.corridorBound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.motherHolds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.noClosedCert": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFMotherCorridorSummary.singleObserverFiberSplit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.gravHolonomyGenerator._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.gravHolonomyGenerator._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.qrfCorridorMotherSystem.match_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.qrfTriangleLoopOp._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "ee497e2da3f08fa8505df4ea6768d466e631a193e18eb9a8927cd44299509f14",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "MultiObserverQRFGluing.RelationalGluingCore": {
+      "authored": {
+        "MultiObserverQRFGluing.CausalOrderBranch": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 514
+        },
+        "MultiObserverQRFGluing.ObserverBranch": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 509
+        },
+        "MultiObserverQRFGluing.QRFGroup": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 57
+        },
+        "MultiObserverQRFGluing.QRFGroup.add_neg_cancel": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 75
+        },
+        "MultiObserverQRFGluing.QRFGroup.add_zero": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 71
+        },
+        "MultiObserverQRFGluing.QRFGroup.eq_neg_of_add_eq_zero": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 137
+        },
+        "MultiObserverQRFGluing.QRFGroup.eq_sub_of_add_eq": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 128
+        },
+        "MultiObserverQRFGluing.QRFGroup.neg_add": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 89
+        },
+        "MultiObserverQRFGluing.QRFGroup.neg_neg": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 79
+        },
+        "MultiObserverQRFGluing.QRFGroup.sub": {
+          "axioms": [],
+          "kind": "def",
+          "line": 67
+        },
+        "MultiObserverQRFGluing.QRFGroup.sub_add_sub": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 114
+        },
+        "MultiObserverQRFGluing.QRFGroup.toAmounts": {
+          "axioms": [],
+          "kind": "def",
+          "line": 146
+        },
+        "MultiObserverQRFGluing.QRFPatchCover": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 162
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.CycleHolonomyVanishes": {
+          "axioms": [],
+          "kind": "def",
+          "line": 188
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.GluesToGlobalFrame": {
+          "axioms": [],
+          "kind": "def",
+          "line": 167
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.TriangleCocycleZero": {
+          "axioms": [],
+          "kind": "def",
+          "line": 172
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_cech_cocycle_gluing_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 282
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_gluing_iff_triangle_cocycle": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 232
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_triangle_cocycle_iff_cycle_holonomy": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 247
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy": {
+          "axioms": [],
+          "kind": "def",
+          "line": 177
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_append": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 193
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_coboundary": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 210
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast": {
+          "axioms": [],
+          "kind": "def",
+          "line": 183
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast_append_singleton": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 226
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 659
+        },
+        "MultiObserverQRFGluing.TriEdge": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 297
+        },
+        "MultiObserverQRFGluing.TriObs": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 291
+        },
+        "MultiObserverQRFGluing.TrianglePatchState": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 551
+        },
+        "MultiObserverQRFGluing.causalBranchLive": {
+          "axioms": [],
+          "kind": "def",
+          "line": 519
+        },
+        "MultiObserverQRFGluing.crossed_observer_branches_refute_scalar_preorder": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 529
+        },
+        "MultiObserverQRFGluing.finite_holonomy_log_cannot_certify_global_gluing": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 633
+        },
+        "MultiObserverQRFGluing.flatTrianglePatch": {
+          "axioms": [],
+          "kind": "def",
+          "line": 565
+        },
+        "MultiObserverQRFGluing.frustratedTrianglePatch": {
+          "axioms": [],
+          "kind": "def",
+          "line": 571
+        },
+        "MultiObserverQRFGluing.globallyFlatHolonomy": {
+          "axioms": [],
+          "kind": "def",
+          "line": 598
+        },
+        "MultiObserverQRFGluing.holonomyPrefixAgree": {
+          "axioms": [],
+          "kind": "def",
+          "line": 594
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList": {
+          "axioms": [],
+          "kind": "def",
+          "line": 606
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList_late_eq": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 611
+        },
+        "MultiObserverQRFGluing.intQRFGroup": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def",
+          "line": 150
+        },
+        "MultiObserverQRFGluing.lateHolonomyObstructionTrace": {
+          "axioms": [],
+          "kind": "def",
+          "line": 602
+        },
+        "MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 430
+        },
+        "MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_contradicts_linear_gluing": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 412
+        },
+        "MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_met_le_two": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 498
+        },
+        "MultiObserverQRFGluing.relationalGluingCoreBundle_holds": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 673
+        },
+        "MultiObserverQRFGluing.singleObserverProj": {
+          "axioms": [],
+          "kind": "def",
+          "line": 557
+        },
+        "MultiObserverQRFGluing.single_observer_blind_to_holonomy": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 582
+        },
+        "MultiObserverQRFGluing.superposed_causal_branches_anti_scalarity": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 541
+        },
+        "MultiObserverQRFGluing.triangleCycleWitness": {
+          "axioms": [],
+          "kind": "def",
+          "line": 346
+        },
+        "MultiObserverQRFGluing.triangleCycleWitness_annihilates": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 377
+        },
+        "MultiObserverQRFGluing.triangleCycleWitness_target_eq_holonomy": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 400
+        },
+        "MultiObserverQRFGluing.triangleGlues": {
+          "axioms": [],
+          "kind": "def",
+          "line": 561
+        },
+        "MultiObserverQRFGluing.triangleLinearSystem": {
+          "axioms": [],
+          "kind": "def",
+          "line": 305
+        },
+        "MultiObserverQRFGluing.triangleLinearSystem_value": {
+          "axioms": [],
+          "kind": "theorem",
+          "line": 353
+        }
+      },
+      "authored_def_count": 19,
+      "authored_theorem_count": 25,
+      "authored_type_count": 8,
+      "expected_theorems": [
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_gluing_iff_triangle_cocycle",
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_triangle_cocycle_iff_cycle_holonomy",
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_cech_cocycle_gluing_iff",
+        "MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_contradicts_linear_gluing",
+        "MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff",
+        "MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_met_le_two",
+        "MultiObserverQRFGluing.crossed_observer_branches_refute_scalar_preorder",
+        "MultiObserverQRFGluing.superposed_causal_branches_anti_scalarity",
+        "MultiObserverQRFGluing.single_observer_blind_to_holonomy",
+        "MultiObserverQRFGluing.finite_holonomy_log_cannot_certify_global_gluing",
+        "MultiObserverQRFGluing.relationalGluingCoreBundle_holds"
+      ],
+      "file": "MultiObserverQRFGluing/RelationalGluingCore.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.LinearGluing",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "other_constants": {
+        "MultiObserverQRFGluing.CausalOrderBranch._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.orderAB": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.orderAB.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.orderAB.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.orderBA": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.orderBA.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.orderBA.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.CausalOrderBranch.toCtorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.obsA": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.obsA.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.obsA.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.obsB": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.obsB.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.obsB.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.ObserverBranch.toCtorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.add": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.add_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFGroup.add_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFGroup.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.QRFGroup.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFGroup.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFGroup.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.neg": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.neg_add_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFGroup.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.QRFGroup.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.zero": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFGroup.zero_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_gluing_iff_triangle_cocycle.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.qrf_triangle_cocycle_iff_cycle_holonomy.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.transition": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_append._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_append.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_coboundary._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_coboundary.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast_append_singleton._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.QRFPatchCover.walkLast_append_singleton.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.cechGluingIff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.crossedBranchAntiScalar": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.singleObserverFiberBlind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.RelationalGluingCoreBundle.triangleLinearNoGlobal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriEdge._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.ab": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TriEdge.ab.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.ab.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriEdge.bc": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TriEdge.bc.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.bc.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriEdge.ca": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TriEdge.ca.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.ca.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriEdge.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.TriEdge.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriEdge.toCtorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.a": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TriObs.a.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.a.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriObs.b": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TriObs.b.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.b.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriObs.c": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TriObs.c.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.c.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TriObs.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.TriObs.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TriObs.toCtorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.gAB": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.gBC": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.gCA": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.mk.inj": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.mk.injEq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.mk.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.mk.sizeOf_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "MultiObserverQRFGluing.TrianglePatchState.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.causalBranchLive.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.crossed_observer_branches_refute_scalar_preorder.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.finite_holonomy_log_cannot_certify_global_gluing.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList_late_eq._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList_late_eq.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.holonomyPrefixList_late_eq.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff.match_1_5": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.triangleCycleWitness_annihilates.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.triangleLinearSystem._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "MultiObserverQRFGluing.triangleLinearSystem.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.triangleLinearSystem.match_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "MultiObserverQRFGluing.triangleLinearSystem.match_5": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "sha256": "81986482189c3d6d46ee5e20b440649ee73ac701dc3c975cc3d4e1b012d8ae16",
+      "union_axioms": [
+        "propext"
+      ]
+    }
+  },
+  "package": "MultiObserverQRFGluing",
+  "python_optimize": true,
+  "row": "PF1-3A",
+  "scope": "Multi-Observer QRF & Gravitational Dressing Gluing Obstruction (Route 3A): (1) RelationalGluingCore (0-axiom Init-only): Cech 1-cocycle / cycle-holonomy gluing iff (qrf_cech_cocycle_gluing_iff), Becoming.LinearGluing 3-observer triangle obstruction (qrf_triangle_nonzero_holonomy_contradicts_linear_gluing, qrf_triangle_linear_gluing_iff, qrf_triangle_nonzero_holonomy_met_le_two), crossed-branch anti-scalarity via Becoming.Kernel.Enriched.total_refutes_crossed_relations, single-observer FiberSplit blindness, and FinitePrefixFirewall empirical boundary; (2) CLPWMultiObserverBridge (Mathlib Std 3): concrete CLPW crossed-product dressing on L2Real, G = 0 flat recovery, G > 0 gravitational commutator & gluingDefect >= |G * Phi_ABC| no-go, and approximate eps_QRF corridor folded into CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem; (3) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw and ParamIndep locks for Wall 1, Strong Wall 2, Boundary 1 (FinitePrefixFirewall), and Boundary 2 (MetaethicalFirewallWitness). Explicit limitations and non-overclaim boundaries (Not proved): existence of a = 0 4D continuum interacting QFT (Wall 1), general strong non-perturbative quantum gravity beyond semiclassical CLPW dressing (Strong Wall 2), finite-window certification of global zero holonomy, and evaluative orientation.",
+  "source_paths": {
+    "MultiObserverQRFGluing": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+    "MultiObserverQRFGluing.CLPWMultiObserverBridge": "multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean",
+    "MultiObserverQRFGluing.RelationalGluingCore": "multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean"
+  },
+  "source_sha256": {
+    "MultiObserverQRFGluing": "53bde40c873e4b005a1842c4e10eba76df3080da249bdf583a8f746b0ec7b2e7",
+    "MultiObserverQRFGluing.CLPWMultiObserverBridge": "ee497e2da3f08fa8505df4ea6768d466e631a193e18eb9a8927cd44299509f14",
+    "MultiObserverQRFGluing.RelationalGluingCore": "81986482189c3d6d46ee5e20b440649ee73ac701dc3c975cc3d4e1b012d8ae16"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "absolute_path_leak": "passed",
+    "anti_drift_gate_positive_controls": "passed",
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "crossed_branch_scalar_order_wall": "passed",
+    "curved_holonomy_gluing_wall": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence_wall": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "positive_control": "passed",
+    "source_hygiene": "passed",
+    "strong_wall2_qg_non_entailment_wall": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed",
+    "wall1_continuum_qft_non_entailment_wall": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "upstream_cache": {
+    "direct_upstream_digests": {
+      "Becoming.FinitePrefixFirewall": {
+        "lake_uint64_hash": "0020c54dcf8dfed9",
+        "lean_sha256": "ceab58a28038aafce1fa47b619716c1c7fb27f7f5fbd04649983893fa9fb1783",
+        "olean_sha256": "2560420bfc18d55fb6f10bcc6cb5379b5a9a0e0d5a97da754571e42ec2526350"
+      },
+      "Becoming.Kernel.Enriched": {
+        "lake_uint64_hash": "2976acb1060b7d9c",
+        "lean_sha256": "bb16326e013dca17a831161470394b2a2a6987ac8ae5f9644fce8a8a7f1731d7",
+        "olean_sha256": "7124e747e7e7499099fc334ff411ae0db9fc52f786234c6ec2ec2a2b5f5c9d4f"
+      },
+      "Becoming.Kernel.Modal": {
+        "lake_uint64_hash": "d59810ababcd28ad",
+        "lean_sha256": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
+        "olean_sha256": "a48c7efdf3b8347b71ddae78778ebfa513fc282205668cf83cbb9f71819f7559"
+      },
+      "Becoming.LinearGluing": {
+        "lake_uint64_hash": "44a7ee00789fe6b6",
+        "lean_sha256": "fd3c5a85fc79f79ad13e5494ea17c12f11e5ba0a53a8c32a3eda9964f7e0063a",
+        "olean_sha256": "dea655ca98c873cfcb48c22d47360fca91e3119fd05d76c9384dbe24f626d2b5"
+      },
+      "CFP9AnalyticFrontiers.UnifiedMotherLaw": {
+        "lake_uint64_hash": "c55909f21ef1948a",
+        "lean_sha256": "9b342746868d1da656390573c191b197a0ce60cf89438f15ffb530774ea208ff",
+        "olean_sha256": "56f7e784e569e9eec9e36ef80c261f79dab72176fc37254a96af0dece932d258"
+      },
+      "OperationalSpace.Base": {
+        "lake_uint64_hash": "0cf38f6a5e6b1905",
+        "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+        "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
+      },
+      "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets": {
+        "lake_uint64_hash": "9547e1f870789dc1",
+        "lean_sha256": "7893f99648b88943e3b6ae5c12baf2e11055c8da57f04746778b5bfa1401ca5a",
+        "olean_sha256": "a6d2a087975c56d390671a81d2c3ee3de7d9886e0f973b6aa9b02b9949d78644"
+      },
+      "TypeIIIQNEC.ArakiQNECAndCLPWBridge": {
+        "lake_uint64_hash": "4d9251b65c769add",
+        "lean_sha256": "9c0778cd495dbf666f2557d374394025c07319ab4b02871c000eac53409a77e1",
+        "olean_sha256": "b0b52520e0e3f81c626136350cc745a8ecb55579ec945147e0a92eab0cbae48f"
+      },
+      "TypeIIIQNEC.HalfSidedModularInclusion": {
+        "lake_uint64_hash": "452c59e46dbd8922",
+        "lean_sha256": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a",
+        "olean_sha256": "cb3fb8ae9248489cc94c03fd683c9c069420f9144760c0c4b494fa1317610a61"
+      }
+    },
+    "direct_upstream_targets": [
+      "Becoming.FinitePrefixFirewall",
+      "Becoming.Kernel.Enriched",
+      "Becoming.Kernel.Modal",
+      "Becoming.LinearGluing",
+      "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+      "OperationalSpace.Base",
+      "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+      "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "TypeIIIQNEC.HalfSidedModularInclusion"
+    ],
+    "leaf_olean_bytes_matched_trace": true,
+    "mode": "verified_lake_cache",
+    "rehash_enabled": true
+  },
+  "utc": "20261208T113219Z",
+  "zero_axiom_expected": [
+    "MultiObserverQRFGluing.QRFPatchCover.qrf_cech_cocycle_gluing_iff",
+    "MultiObserverQRFGluing.QRFPatchCover.qrf_gluing_iff_triangle_cocycle",
+    "MultiObserverQRFGluing.QRFPatchCover.qrf_triangle_cocycle_iff_cycle_holonomy",
+    "MultiObserverQRFGluing.crossed_observer_branches_refute_scalar_preorder",
+    "MultiObserverQRFGluing.finite_holonomy_log_cannot_certify_global_gluing",
+    "MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff",
+    "MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_contradicts_linear_gluing",
+    "MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_met_le_two",
+    "MultiObserverQRFGluing.relationalGluingCoreBundle_holds",
+    "MultiObserverQRFGluing.single_observer_blind_to_holonomy",
+    "MultiObserverQRFGluing.superposed_causal_branches_anti_scalarity"
+  ]
+}
