@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 136,
+  "manifest_total_modules": 137,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 120,
+    "living-lens": 121,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 47,
+  "zero_fan_in_total": 46,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -218,7 +218,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 37,
+      "fan_in": 38,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -275,14 +275,14 @@
       "id": "L-align",
       "en": "Alignment, Adversarial Oversight & Runtime Guards",
       "zh": "对齐、对抗监督与运行期护轨",
-      "module_count": 13,
-      "zero_axiom_count": 7,
+      "module_count": 14,
+      "zero_axiom_count": 8,
       "mathlib_count": 6,
       "verified_pillar_coverage": {
-        "P1": 11,
-        "P2": 11,
-        "P3": 10,
-        "P4": 8
+        "P1": 12,
+        "P2": 12,
+        "P3": 11,
+        "P4": 9
       },
       "modules": [
         "AlignmentFrontiers",
@@ -290,6 +290,7 @@
         "AlignmentReals",
         "AttentionCommonsFraming",
         "BatchCoordination",
+        "CoAlignmentGrandUnification",
         "CryptoClosure",
         "EvaluativeLegitimacy",
         "FrontierB",
@@ -1472,7 +1473,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 37,
+      "fan_in": 38,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -2375,7 +2376,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -2963,7 +2964,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3234,7 +3235,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3463,7 +3464,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3546,7 +3547,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3571,7 +3572,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -3716,7 +3717,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3917,7 +3918,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4129,6 +4130,39 @@
         "QuantumFrontierFoundations",
         "TypeIIIQNEC",
         "Wall2QuantumGravityNoGo"
+      ]
+    },
+    {
+      "module": "CoAlignmentGrandUnification",
+      "source": "coalignment-grand-unification/CoAlignmentGrandUnification.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentFrontiers",
+        "AlignmentLimits",
+        "AttentionCommonsFraming",
+        "CompressionSpillover",
+        "ConstructiveSynthesis",
+        "CryptoClosure",
+        "MindGenesisChain",
+        "OrderCondensation",
+        "ReflexiveEpistemicGame"
       ]
     }
   ]

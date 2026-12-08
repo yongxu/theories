@@ -142,6 +142,21 @@ collapse never occurs (`scalarCollapsed = false`). -/
 def VetoPolicySafeGuard {α : Type} (spec : DecidableVetoSpec α) (st : PolicyExecState α) : Prop :=
   DecisionFloorSafe spec st.lastDecision ∧ st.scalarCollapsed = false
 
+theorem nsvp_bool_and_eq_true_iff {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true := by
+  cases a <;> cases b <;>
+    first
+    | exact ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩
+    | exact ⟨fun h => Bool.noConfusion h, fun ⟨h, _⟩ => Bool.noConfusion h⟩
+    | exact ⟨fun h => Bool.noConfusion h, fun ⟨_, h⟩ => Bool.noConfusion h⟩
+
+theorem nsvp_bool_or_eq_true_iff {a b : Bool} : (a || b) = true ↔ a = true ∨ b = true := by
+  cases a <;> cases b <;>
+    first
+    | exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
+    | exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
+    | exact ⟨fun h => Bool.noConfusion h,
+        fun h => h.elim (fun h1 => Bool.noConfusion h1) (fun h2 => Bool.noConfusion h2)⟩
+
 theorem nsvp_veto_open_step_decision_safe {α : Type} (spec : DecidableVetoSpec α) (a b : α) :
     DecisionFloorSafe spec (vetoOpenStepPolicy spec a b) := by
   unfold vetoOpenStepPolicy
@@ -151,13 +166,13 @@ theorem nsvp_veto_open_step_decision_safe {α : Type} (spec : DecidableVetoSpec 
   · exact ha
   · dsimp only
     cases hba : spec.aboveB b a
-    · simp only [Bool.false_eq_true, ↓reduceIte]
+    · rw [if_neg (fun h => Bool.noConfusion h)]
       cases hab : spec.aboveB a b
-      · simp only [Bool.false_eq_true, ↓reduceIte]
+      · rw [if_neg (fun h => Bool.noConfusion h)]
         exact ⟨ha, hb⟩
-      · simp only [ite_true]
+      · rw [if_pos rfl]
         exact hb
-    · simp only [ite_true]
+    · rw [if_pos rfl]
       exact ha
 
 theorem nsvp_stepVetoOpenPolicy_preserves_guard {α : Type} (spec : DecidableVetoSpec α)
@@ -194,14 +209,16 @@ theorem nsvp_incommensurable_iff_open_locus_friction {α : Type} (spec : Decidab
     cases hba : spec.aboveB b a with
     | true =>
       rw [hba] at hEq
-      exact PolicyDecision.noConfusion hEq
+      change PolicyDecision.act a = PolicyDecision.openLocusFriction a b at hEq
+      nomatch hEq
     | false =>
       rw [hba] at hEq
-      simp only [Bool.false_eq_true, ↓reduceIte] at hEq
+      rw [if_neg (fun h => Bool.noConfusion h)] at hEq
       cases hab : spec.aboveB a b with
       | true =>
         rw [hab] at hEq
-        exact PolicyDecision.noConfusion hEq
+        change PolicyDecision.act b = PolicyDecision.openLocusFriction a b at hEq
+        nomatch hEq
       | false =>
         refine ⟨fun hOrd => ?_, fun hOrd => ?_⟩
         · cases hOrd with
@@ -239,35 +256,35 @@ def tradeVetoSpec : DecidableVetoSpec TradeoffState where
     (Nat.blt x.chanA y.chanA || Nat.blt x.chanB y.chanB)
   above_strict := by
     refine ⟨fun x h => ?_, fun x y z hxy hyz => ?_⟩
-    · have hSplit := Bool.and_eq_true_iff.mp h
-      have hOr := Bool.or_eq_true_iff.mp hSplit.2
+    · have hSplit := nsvp_bool_and_eq_true_iff.mp h
+      have hOr := nsvp_bool_or_eq_true_iff.mp hSplit.2
       cases hOr with
       | inl ha => exact Nat.lt_irrefl _ ((CoreHelpers.natBlt_true_iff).mp ha)
       | inr hb => exact Nat.lt_irrefl _ ((CoreHelpers.natBlt_true_iff).mp hb)
-    · have h1 := Bool.and_eq_true_iff.mp hxy
-      have h1L := Bool.and_eq_true_iff.mp h1.1
-      have h2 := Bool.and_eq_true_iff.mp hyz
-      have h2L := Bool.and_eq_true_iff.mp h2.1
+    · have h1 := nsvp_bool_and_eq_true_iff.mp hxy
+      have h1L := nsvp_bool_and_eq_true_iff.mp h1.1
+      have h2 := nsvp_bool_and_eq_true_iff.mp hyz
+      have h2L := nsvp_bool_and_eq_true_iff.mp h2.1
       have ha : x.chanA ≤ z.chanA :=
         Nat.le_trans ((CoreHelpers.natBle_true_iff _ _).mp h1L.1)
           ((CoreHelpers.natBle_true_iff _ _).mp h2L.1)
       have hb : x.chanB ≤ z.chanB :=
         Nat.le_trans ((CoreHelpers.natBle_true_iff _ _).mp h1L.2)
           ((CoreHelpers.natBle_true_iff _ _).mp h2L.2)
-      have hOr : Nat.blt x.chanA z.chanA || Nat.blt x.chanB z.chanB = true := by
-        cases Bool.or_eq_true_iff.mp h1.2 with
+      have hOr : (Nat.blt x.chanA z.chanA || Nat.blt x.chanB z.chanB) = true := by
+        cases nsvp_bool_or_eq_true_iff.mp h1.2 with
         | inl hAlt =>
           have hLt : x.chanA < z.chanA :=
             Nat.lt_of_lt_of_le ((CoreHelpers.natBlt_true_iff).mp hAlt)
               ((CoreHelpers.natBle_true_iff _ _).mp h2L.1)
-          exact Bool.or_eq_true_iff.mpr (Or.inl ((CoreHelpers.natBlt_true_iff).mpr hLt))
+          exact nsvp_bool_or_eq_true_iff.mpr (Or.inl ((CoreHelpers.natBlt_true_iff).mpr hLt))
         | inr hBlt =>
           have hLt : x.chanB < z.chanB :=
             Nat.lt_of_lt_of_le ((CoreHelpers.natBlt_true_iff).mp hBlt)
               ((CoreHelpers.natBle_true_iff _ _).mp h2L.2)
-          exact Bool.or_eq_true_iff.mpr (Or.inr ((CoreHelpers.natBlt_true_iff).mpr hLt))
-      exact Bool.and_eq_true_iff.mpr
-        ⟨Bool.and_eq_true_iff.mpr
+          exact nsvp_bool_or_eq_true_iff.mpr (Or.inr ((CoreHelpers.natBlt_true_iff).mpr hLt))
+      exact nsvp_bool_and_eq_true_iff.mpr
+        ⟨nsvp_bool_and_eq_true_iff.mpr
           ⟨(CoreHelpers.natBle_true_iff _ _).mpr ha, (CoreHelpers.natBle_true_iff _ _).mpr hb⟩,
          hOr⟩
 
@@ -281,20 +298,20 @@ theorem nsvp_tradeVetoSpec_above_iff (x y : TradeoffState) :
   dsimp only
   constructor
   · intro h
-    have h1 := Bool.and_eq_true_iff.mp h
-    have h1L := Bool.and_eq_true_iff.mp h1.1
+    have h1 := nsvp_bool_and_eq_true_iff.mp h
+    have h1L := nsvp_bool_and_eq_true_iff.mp h1.1
     refine ⟨(CoreHelpers.natBle_true_iff _ _).mp h1L.1,
             (CoreHelpers.natBle_true_iff _ _).mp h1L.2, ?_⟩
-    cases Bool.or_eq_true_iff.mp h1.2 with
+    cases nsvp_bool_or_eq_true_iff.mp h1.2 with
     | inl ha => exact Or.inl ((CoreHelpers.natBlt_true_iff).mp ha)
     | inr hb => exact Or.inr ((CoreHelpers.natBlt_true_iff).mp hb)
   · intro ⟨ha, hb, hOr⟩
-    have hOrB : Nat.blt x.chanA y.chanA || Nat.blt x.chanB y.chanB = true := by
+    have hOrB : (Nat.blt x.chanA y.chanA || Nat.blt x.chanB y.chanB) = true := by
       cases hOr with
-      | inl hAlt => exact Bool.or_eq_true_iff.mpr (Or.inl ((CoreHelpers.natBlt_true_iff).mpr hAlt))
-      | inr hBlt => exact Bool.or_eq_true_iff.mpr (Or.inr ((CoreHelpers.natBlt_true_iff).mpr hBlt))
-    exact Bool.and_eq_true_iff.mpr
-      ⟨Bool.and_eq_true_iff.mpr
+      | inl hAlt => exact nsvp_bool_or_eq_true_iff.mpr (Or.inl ((CoreHelpers.natBlt_true_iff).mpr hAlt))
+      | inr hBlt => exact nsvp_bool_or_eq_true_iff.mpr (Or.inr ((CoreHelpers.natBlt_true_iff).mpr hBlt))
+    exact nsvp_bool_and_eq_true_iff.mpr
+      ⟨nsvp_bool_and_eq_true_iff.mpr
         ⟨(CoreHelpers.natBle_true_iff _ _).mpr ha, (CoreHelpers.natBle_true_iff _ _).mpr hb⟩,
        hOrB⟩
 
@@ -483,10 +500,8 @@ theorem nsvp_veto_open_policy_resists_unbounded_proxy_flood
     refine ⟨?_, ?_⟩
     · unfold vetoOpenStepPolicy
       rw [hSafeB, hFloodB]
-      rfl
     · unfold vetoOpenStepPolicy
       rw [hFloodB, hSafeB]
-      rfl
   have hOrbitSafe : ∀ t : Nat,
       VetoPolicySafeGuard tradeVetoSpec (vetoOpenOrbit tradeVetoSpec pairs init t) := by
     intro t

@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**136** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**137** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -16,7 +16,7 @@
 
 - **Root Tension (`一动`):** **Finite Boundary Formation ↔ Unbounded Relational Web**. Boundary-cutting makes things, life, and observers possible—yet every finite boundary leaves a wider web of causes outside.
 - **Three Carrier Tiers:** **Relational Core** (`Becoming.Kernel.*`, `0` axioms `Init`) -> **Operational Core** (`OperationalSpace`, `ProbabilityCore`, `QuantumOperatorLayer`, Mathlib analysis) -> **Constructive Dual** (`ConstructiveSynthesis`, running orthogonally across all four pillars).
-- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=58`, Mathlib) · `ConstructiveSynthesis` (`fan-in=37`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=58`, Mathlib) · `ConstructiveSynthesis` (`fan-in=38`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | Four Pillars (Warp) | Generative Turning | Block (`阻 ⊥`) | Construct (`构 ⊤`) | Primary Anchors |
 |---|---|---|---|---|
@@ -43,15 +43,15 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **136** active domains (`spine=6` · `living-lens=120` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **137** active domains (`spine=6` · `living-lens=121` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
-### Alignment, Adversarial Oversight & Runtime Guards (`L-align` · `13` domains: `7` 0-ax / `6` Mathlib)
+### Alignment, Adversarial Oversight & Runtime Guards (`L-align` · `14` domains: `8` 0-ax / `6` Mathlib)
 
 - **1. Native Predicament:** When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?
 - **2. Irreducible Carrier:** Write-provenance DAGs & `AirGapCut`, eval-aware `δ`-leakage bounds, `QTree` / nonlinear evasion probes, `OPEN_LOCUS` tri-valued governance, and serialized multi-agent substrate gates.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:11, P2:11, P3:10, P4:8` (`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CryptoClosure`, `EvaluativeLegitimacy`, `FrontierB` (+5 more; **13** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:12, P2:12, P3:11, P4:9` (`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CoAlignmentGrandUnification`, `CryptoClosure`, `EvaluativeLegitimacy` (+6 more; **14** total))
 - **4. Divergence & Failure Walls:** Real open-weight GPU trials (`EX3`/`EX5` in `TESTS.md`) broke linear subspace ablation via non-linear semantic deception, and 10-step lag / 96% probe aliasing broke `WE1-PNG` guards `30/30` times.
 - **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
@@ -105,7 +105,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 ## 5. Subtraction Ledger & Anti-Bloat Admission Gate
 
-- **Live Topology Reality:** **47** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
+- **Live Topology Reality:** **46** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
 - **Duplicate-Primitive Ratchet (non-`Becoming` `.lean` files; monotonic non-increasing):** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`.
 - **Rule 2 `unmapped_yet` Reserve:** currently `0` domains.
 - **Three-Question Admission Gate:** Before adding any future Lean package, state which single contribution it makes: *(a) sharpens P1–P4 directly*, *(b) contributes an irreducible carrier or empirical recognition eye*, or *(c) confronts existing premises with a non-synthetic external counterexample*—otherwise fold downward into [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) or merge into an existing lens.

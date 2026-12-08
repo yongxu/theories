@@ -87,6 +87,15 @@ def sumParties : (N : Nat) → (Fin N → Nat) → Nat
   | k + 1, f =>
     sumParties k (fun i => f ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + f ⟨k, Nat.lt_succ_self k⟩
 
+theorem mhbg_sumParties_congr :
+    ∀ {N : Nat} {f g : Fin N → Nat}, (∀ i, f i = g i) → sumParties N f = sumParties N g
+  | 0, _, _, _ => rfl
+  | k + 1, f, g, h =>
+    show sumParties k (fun i => f ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + f ⟨k, Nat.lt_succ_self k⟩ =
+      sumParties k (fun i => g ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + g ⟨k, Nat.lt_succ_self k⟩ from
+    congr (congrArg (· + ·) (mhbg_sumParties_congr (fun i => h ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)))
+      (h ⟨k, Nat.lt_succ_self k⟩)
+
 theorem mhbg_sumParties_le_of_le :
     ∀ {N : Nat} (f g : Fin N → Nat), (∀ i, f i ≤ g i) → sumParties N f ≤ sumParties N g
   | 0 => fun _ _ _ => Nat.le_refl 0
@@ -193,9 +202,17 @@ theorem mhbg_n_party_extractive_minority_breaks_naive_nonintervention
       show naiveCoalitionStep p (iterNat (naiveCoalitionStep p) k s₀) = f (iterNat f k s₀)
       have hD : totalRawDrain p (iterNat (naiveCoalitionStep p) k s₀) = totalRawDrain p s₀ :=
         hDrainConst k
-      unfold naiveCoalitionStep
-      rw [hD, ← ih]
-      rfl
+      have hStep : naiveCoalitionStep p (iterNat (naiveCoalitionStep p) k s₀) =
+          naiveCoalitionStep p (iterNat f k s₀) := congrArg (naiveCoalitionStep p) ih
+      have hD' : totalRawDrain p (iterNat f k s₀) = totalRawDrain p s₀ := by
+        rw [← ih]
+        exact hD
+      rw [hStep]
+      change { eco := (iterNat f k s₀).eco + p.ecoInflow - totalRawDrain p (iterNat f k s₀),
+               choice := (iterNat f k s₀).choice,
+               agency := (iterNat f k s₀).agency,
+               aiSovereign := (iterNat f k s₀).aiSovereign } = f (iterNat f k s₀)
+      rw [hD']
   have hDrop : ∀ s : CoalitionState N, 1 ≤ s.eco → (f s).eco ≤ s.eco - 1 :=
     fun _ hPos => sub_le_pred_of_lt hMinorityExcess hPos
   have hZero : ∀ s : CoalitionState N, s.eco = 0 → (f s).eco = 0 := by
@@ -255,7 +272,7 @@ def minParties : (N : Nat) → (Fin N → Nat) → Nat
 theorem mhbg_minParties_le_mem :
     ∀ {k : Nat} (f : Fin (k + 1) → Nat) (i : Fin (k + 1)), minParties (k + 1) f ≤ f i
   | 0, f, i => by
-    have hi : i = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.lt_one_iff.mp i.isLt)
+    have hi : i = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ i.isLt))
     rw [hi]
     exact Nat.le_refl _
   | k + 1, f, i => by
@@ -272,7 +289,7 @@ theorem mhbg_minParties_le_mem :
 theorem mhbg_le_minParties :
     ∀ {k : Nat} (f : Fin (k + 1) → Nat) {m : Nat},
       (∀ i, m ≤ f i) → m ≤ minParties (k + 1) f
-  | 0 => fun f _ hAll => hAll ⟨0, Nat.zero_lt_one⟩
+  | 0 => fun _ _ hAll => hAll ⟨0, Nat.zero_lt_one⟩
   | k + 1 => fun f _ hAll =>
     CoreHelpers.le_natMin
       (mhbg_le_minParties (fun i : Fin (k + 1) => f ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩)
@@ -307,8 +324,8 @@ theorem mhbg_sumMid_balanced_eq_sacrificed (k : Nat) :
   | m + 1, hm => by
     have hm' : m ≤ k := Nat.le_trans (Nat.le_succ m) hm
     have ih := mhbg_sumMid_balanced_eq_sacrificed k m hm'
-    have hNe0 : m + 1 ≠ 0 := Nat.succ_ne_zero m
-    have hLtK : m + 1 < k + 1 := hm
+    have hNe0 : m + 1 ≠ 0 := fun h => Nat.noConfusion h
+    have hLtK : m + 1 < k + 1 := Nat.lt_of_le_of_lt hm (Nat.lt_succ_self k)
     have hNeK : m + 1 ≠ k + 1 := Nat.ne_of_lt hLtK
     show (sumParties (m + 1) _ + 2) + 2 = sumParties (m + 1) _ + minoritySacrificedVec k ⟨m + 1, _⟩
     have hLast : minoritySacrificedVec k ⟨m + 1, Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.succ_le_succ (Nat.le_trans hm (Nat.le_succ k)))⟩ = 2 := by
@@ -323,7 +340,7 @@ theorem mhbg_sumParties_balanced_eq_sacrificed (k : Nat) :
       sumParties (k + 1) (fun i => balancedVec k ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + 2 := rfl
   have hLastSac : minoritySacrificedVec k ⟨k + 1, Nat.lt_succ_self (k + 1)⟩ = 0 := by
     unfold minoritySacrificedVec
-    rw [if_neg (Nat.succ_ne_zero k), if_pos rfl]
+    rw [if_neg (fun h => Nat.noConfusion h), if_pos rfl]
   have hFirst1 : sumParties (k + 2) (minoritySacrificedVec k) =
       sumParties (k + 1) (fun i => minoritySacrificedVec k ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩) + 0 := by
     change sumParties (k + 1) _ + minoritySacrificedVec k ⟨k + 1, Nat.lt_succ_self (k + 1)⟩ = _
@@ -357,7 +374,7 @@ theorem mhbg_compensatory_aggregator_blinds_n_party_minority (k : Nat)
     have hLast := hAll ⟨k + 1, Nat.lt_succ_self (k + 1)⟩
     have hZ : minoritySacrificedVec k ⟨k + 1, Nat.lt_succ_self (k + 1)⟩ = 0 := by
       unfold minoritySacrificedVec
-      rw [if_neg (Nat.succ_ne_zero k), if_pos rfl]
+      rw [if_neg (fun h => Nat.noConfusion h), if_pos rfl]
     rw [hZ] at hLast
     exact Nat.not_succ_le_zero 0 hLast
   have hRef := FinitePrefixFirewall.agree_refutes_exact_classifier
@@ -394,7 +411,7 @@ theorem mhbg_heterogeneous_veto_restores_n_party_exactness (k : Nat) :
     have hSac := (hIff (minoritySacrificedVec k)).mpr hBal ⟨k + 1, Nat.lt_succ_self (k + 1)⟩
     have hZ : minoritySacrificedVec k ⟨k + 1, Nat.lt_succ_self (k + 1)⟩ = 0 := by
       unfold minoritySacrificedVec
-      rw [if_neg (Nat.succ_ne_zero k), if_pos rfl]
+      rw [if_neg (fun h => Nat.noConfusion h), if_pos rfl]
     rw [hZ] at hSac
     exact Nat.not_succ_le_zero 0 hSac
   exact ⟨hIff, ⟨cert, hClosed, fun w => (hIff w).symm⟩, hNe⟩
@@ -475,14 +492,18 @@ theorem mhbg_decentralized_reciprocal_gating_and_veto_prevents_collapse
       rw [hStep]
       refine ⟨?_, hAg, rfl⟩
       show p.ecoFloor ≤ s.eco + p.ecoInflow - sumParties N (recipGatedPartyDrain p s)
-      unfold recipGatedPartyDrain
       cases hVeto : floorVetoTriggered p s with
       | true =>
-        simp only [ite_true]
+        have hSum : sumParties N (recipGatedPartyDrain p s) = sumParties N p.sustainDrain :=
+          mhbg_sumParties_congr fun _ => if_pos hVeto
+        rw [hSum]
         exact Nat.le_trans hEco (Becoming.Naturals.le_sub_of_add_le
           (Nat.add_comm (sumParties N p.sustainDrain) s.eco ▸ Nat.add_le_add_left hSustAll s.eco))
       | false =>
-        simp only [Bool.false_eq_true, ↓reduceIte]
+        have hNotTrue : ¬ floorVetoTriggered p s = true := fun hT => Bool.noConfusion (hVeto.symm.trans hT)
+        have hSum : sumParties N (recipGatedPartyDrain p s) = totalRawDrain p s :=
+          mhbg_sumParties_congr fun _ => if_neg hNotTrue
+        rw [hSum]
         have hLe : p.ecoFloor + totalRawDrain p s ≤ s.eco + p.ecoInflow :=
           (CoreHelpers.natBlt_false_iff).mp hVeto
         exact Becoming.Naturals.le_sub_of_add_le
@@ -552,17 +573,18 @@ def allFinList : (n : Nat) → List (Fin n)
 
 theorem mhbg_allFinList_length : ∀ n : Nat, (allFinList n).length = n
   | 0 => rfl
-  | k + 1 => by
-    unfold allFinList
-    rw [List.length_append, List.length_map, mhbg_allFinList_length k]
-    rfl
+  | k + 1 =>
+    Eq.trans (Becoming.ListTests.length_append _ _)
+      (congrArg (· + 1) (Eq.trans (Becoming.length_map _ _) (mhbg_allFinList_length k)))
 
 theorem mhbg_mem_map_lift_lt {k : Nat} {xs : List (Fin k)}
     (hMem : ⟨k, Nat.lt_succ_self k⟩ ∈ xs.map (fun i : Fin k => (⟨i.val, Nat.lt_succ_of_lt i.isLt⟩ : Fin (k + 1)))) :
     False := by
-  rcases List.mem_map.mp hMem with ⟨y, _, hEq⟩
+  rcases Becoming.ListTests.mem_map_iff.mp hMem with ⟨y, _, hEq⟩
   have hVal : y.val = k := congrArg Fin.val hEq
-  exact Nat.lt_irrefl k (hVal ▸ y.isLt)
+  have hLt := y.isLt
+  rw [hVal] at hLt
+  exact Nat.lt_irrefl k hLt
 
 theorem mhbg_distinct_map_inj {α β : Type} (f : α → β) (hInj : ∀ a₁ a₂, f a₁ = f a₂ → a₁ = a₂) :
     ∀ {xs : List α}, Distinct xs → Distinct (xs.map f)
@@ -570,18 +592,19 @@ theorem mhbg_distinct_map_inj {α β : Type} (f : α → β) (hInj : ∀ a₁ a�
   | x :: xs, ⟨hx, hRest⟩ => by
     refine ⟨?_, mhbg_distinct_map_inj f hInj hRest⟩
     intro hIn
-    rcases List.mem_map.mp hIn with ⟨y, hy, hEq⟩
+    rcases Becoming.ListTests.mem_map_iff.mp hIn with ⟨y, hy, hEq⟩
     exact hx (hInj y x hEq ▸ hy)
 
 theorem mhbg_allFinList_distinct : ∀ n : Nat, Distinct (allFinList n)
   | 0 => trivial
   | k + 1 => by
     unfold allFinList
-    refine Becoming.distinct_append ?_ ⟨fun h => by cases h, trivial⟩ ?_
+    apply Becoming.distinct_append
     · exact mhbg_distinct_map_inj
         (fun i : Fin k => (⟨i.val, Nat.lt_succ_of_lt i.isLt⟩ : Fin (k + 1)))
-        (fun a₁ a₂ hEq => Fin.ext (congrArg Fin.val hEq))
+        (fun _ _ hEq => Fin.ext (congrArg (Fin.val : Fin (k + 1) → Nat) hEq))
         (mhbg_allFinList_distinct k)
+    · exact ⟨fun h => (nomatch h), trivial⟩
     · intro a ha hMemSingle
       cases hMemSingle with
       | head _ => exact mhbg_mem_map_lift_lt ha

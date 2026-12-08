@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](LIVING-LENSES.md) · [形式数学核](KERNEL.zh.md) · [快速入门](topics/START-HERE.zh.md) · [现行术语](../../TERMINOLOGY.md) · [智慧内核](daoli/WISDOM-KERNEL.md) · [实验检验](../../TESTS.zh.md) · [研究方向](../../_process/DIRECTION.md)
 
-> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **136** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `137` 个包装包，不触碰核心哈希，只把真实结构照亮。
+> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **137** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `138` 个包装包，不触碰核心哈希，只把真实结构照亮。
 
 ## 1. 三扇门入口（按你的来意走进来）
 
@@ -16,7 +16,7 @@
 
 - **根本一动（`一动`）：** **有限立界（成物·成类·成象·成我） ↔ 无尽因果缘网（流·续·外缘·他者）**。立界（成物·成类·成象·成我）是生命与认知得以成立的前提；但任何有限之界，必把更大的因果网留在界外。
 - **数学核三阶载体：** **素核**（`Becoming.Kernel.*`，`0` 公理 `Init`）→ **算核**（`OperationalSpace`、`ProbabilityCore`、`QuantumOperatorLayer`，Mathlib 连续/非对易分析）→ **构策**（`ConstructiveSynthesis` 7 支柱，正交横贯四柱的构造面）。
-- **高扇入脊梁扩展域（静态实扫扇入）：** `OperationalSpace` (`fan-in=58`, Mathlib) · `ConstructiveSynthesis` (`fan-in=37`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **高扇入脊梁扩展域（静态实扫扇入）：** `OperationalSpace` (`fan-in=58`, Mathlib) · `ConstructiveSynthesis` (`fan-in=38`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | 四母理（经柱） | 生成一转 | 阻 ⊥（不可逾越之墙） | 构 ⊤（可执行的协同与保续） | 素核/算核锚点 |
 |---|---|---|---|---|
@@ -43,15 +43,15 @@
 
 ## 4. 纬轴：开放情境棱镜（独见四底牌 + 公共桥面 `公 ⇄`）
 
-当前活跃 `periphery-manifest.json` 共 **136** 域：`spine=6` · `living-lens=120`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
+当前活跃 `periphery-manifest.json` 共 **137** 域：`spine=6` · `living-lens=121`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
 
 每一面活棱镜必须交出**四张底牌（独见剃刀）**：*(1) 本域真问 · (2) 不可约载体独见 · (3) 静态 `import` 实证所映母柱 · (4) 与主干相分及 `TESTS.md` 失败墙*。
 
-### 对齐、对抗监督与运行期护轨（`L-align` · `13` 域：`7` 零公理 / `6` Mathlib）
+### 对齐、对抗监督与运行期护轨（`L-align` · `14` 域：`8` 零公理 / `6` Mathlib）
 
 - **① 本域真问：** 当强智能读懂评估器并多主体并发运行在共享底座上时，监督如何既不做帮凶、也不代人执宰，还不被表面高分欺骗？
 - **② 不可约载体独见：** 写回因果图与 `AirGapCut`、评估感知泄漏上界、非线性规避探针、`OPEN_LOCUS` 三值监督与多主体共享底座序列化闸门。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:11, P2:11, P3:10, P4:8`（覆盖域：`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CryptoClosure`, `EvaluativeLegitimacy`, `FrontierB` 等共 **13** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:12, P2:12, P3:11, P4:9`（覆盖域：`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CoAlignmentGrandUnification`, `CryptoClosure`, `EvaluativeLegitimacy` 等共 **14** 域）
 - **④ 相分与失败墙：** 开源大模型真实 GPU 试验（`EX3`/`EX5`）以非线性语义欺骗击穿了线性子空间消融；10 步滞后与 96% 探针混叠各自以 `30/30` 击穿 `WE1-PNG` 护轨（`TESTS.md`）。
 - **直接入口：** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
@@ -105,7 +105,7 @@
 
 ## 5. 净减法账本与反膨胀准入门槛
 
-- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **47** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
+- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **46** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
 - **重复原语棘轮基线（非 Becoming 核心 `.lean` 声明数，只许降不许升）：** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`。由 `test_living_lenses.py` 强制锁定，随 `WM7`/`KD1`/后续折叠逐步消零。
 - **Rule 2 未知保留区（`unmapped_yet`）：** 当前 `0` 域。未来未归类探索先诚实静置在此，不乱并、不静默删除。
 - **新建工作“三问准入门槛”（新增包前必须先答一问）：** *(a) 把四柱中某一柱削得更尖？* *(b) 带来现有棱镜没有的不可约载体与真实辨认眼？* *(c) 拿非自造的外部真实反例撞破现有假设？* —— 三者皆非，直接并入既有棱镜或向下折叠进 [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)。

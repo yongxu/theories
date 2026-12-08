@@ -774,3 +774,8 @@ roots = ["LorentzianSpacetimeGravity"]
 name = "ApproxHSMIAndFiniteCapacityQNEC"
 srcDir = "approx-hsmi-finite-capacity"
 roots = ["ApproxHSMIAndFiniteCapacityQNEC"]
+
+[[lean_lib]]
+name = "CoAlignmentGrandUnification"
+srcDir = "coalignment-grand-unification"
+roots = ["CoAlignmentGrandUnification"]
