@@ -250,7 +250,7 @@
     {
       "module": "ObservationalChannels",
       "role": "spine-operational",
-      "fan_in": 17,
+      "fan_in": 18,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -2015,7 +2015,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 17,
+      "fan_in": 18,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -2856,7 +2856,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4106,7 +4106,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 12,
+      "file_count": 15,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4126,9 +4126,11 @@
         "ConstructiveSynthesis",
         "CryptoClosure",
         "Item12ScopePhaseBoundary",
+        "ObservationalChannels",
         "OperationalSpace",
         "OverlapGapGluing",
         "PnPFrontierBridge",
+        "PolyTimeOversight",
         "ProbabilityClosure",
         "ProbabilityCore"
       ]

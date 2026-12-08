@@ -16,7 +16,7 @@
 
 - **Root Tension (`一动`):** **Finite Boundary Formation ↔ Unbounded Relational Web**. Boundary-cutting makes things, life, and observers possible—yet every finite boundary leaves a wider web of causes outside.
 - **Three Carrier Tiers:** **Relational Core** (`Becoming.Kernel.*`, `0` axioms `Init`) -> **Operational Core** (`OperationalSpace`, `ProbabilityCore`, `QuantumOperatorLayer`, Mathlib analysis) -> **Constructive Dual** (`ConstructiveSynthesis`, running orthogonally across all four pillars).
-- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=60`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=60`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=18`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | Four Pillars (Warp) | Generative Turning | Block (`阻 ⊥`) | Construct (`构 ⊤`) | Primary Anchors |
 |---|---|---|---|---|
