@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Negative tamper tests for `check_reflexive_epistemic_game.py` (`-B -O`-safe, zero bare `assert`).
 
-Verifies 12 distinct negative controls (both static lexical/anti-drift scanners and live Lean
-kernel environment audits) with 0 skipped tests under normal execution.
+Verifies 14 distinct negative/tamper controls (both static lexical/anti-drift scanners and live Lean
+kernel environment audits, including coverage for all 4 SD1 submodules) with 0 skipped tests under normal execution.
 """
 from __future__ import annotations
 
@@ -252,6 +252,73 @@ class TestReflexiveEpistemicGameTampers(unittest.TestCase):
                     forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
                     expected_theorems=frozenset({"sneakyUnused"}),
                 )
+
+    def test_13_sd1_submodules_registered_and_tamper_rejected(self) -> None:
+        sd1_mods = {
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split",
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp",
+        }
+        specs_by_mod = {s["mod"]: s for s in checker.MODULE_SPECS}
+        for mod, key_thm in sd1_mods.items():
+            self.assertIn(mod, specs_by_mod)
+            spec = specs_by_mod[mod]
+            self.assertIn(key_thm, spec["expected"])
+            src_path = checker.LEAN_ROOT / spec["rel"]
+            self.assertTrue(src_path.is_file())
+            checker.scan_source(src_path, checker.CORE_FORBIDDEN_IMPORTS)
+
+        # Static tamper: renaming the expected theorem in a copy triggers anti-drift expected-missing failure.
+        lean_files = []
+        for spec in checker.MODULE_SPECS:
+            src_path = checker.LEAN_ROOT / spec["rel"]
+            text = src_path.read_text(encoding="utf-8")
+            if spec["mod"] == "ReflexiveEpistemicGame.CoalitionAndUnitedFront":
+                text = text.replace("hezong_blocks_hegemon_iff", "tampered_hezong_thm")
+            lean_files.append((spec["rel"], text))
+        with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*hezong_blocks_hegemon_iff"):
+            checker.check_anti_drift_on_package(lean_files)
+
+        # Static tamper: injecting MARKET_WORDS or forbidden import into any SD1 module copy fails scan_source.
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for mod, short_thm in (
+                ("ReflexiveEpistemicGame.AsymmetricAttritionAndReversal", "local_concentration_beats_uniform_defense"),
+                ("ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence", "feint_exploits_fiber_split"),
+                ("ReflexiveEpistemicGame.VictoryWithoutSelfCapture", "totalizing_victory_locks_victor_into_closed_gfp"),
+            ):
+                src_text = (checker.LEAN_ROOT / specs_by_mod[mod]["rel"]).read_text(encoding="utf-8")
+                bad_p = Path(td) / (mod.split(".")[-1] + "Tamper.lean")
+                bad_p.write_text(src_text + f"\ndef {short_thm}_budget : Nat := 0\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
+                    checker.scan_source(bad_p, checker.CORE_FORBIDDEN_IMPORTS)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0" or "--static-only" in sys.argv,
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_14_sd1_live_kernel_rejects_missing_expected_per_submodule(self) -> None:
+        if os.environ.get("EXACT_LEAN") == "0":
+            self.skipTest("Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2")
+        sd1_expected_missing = (
+            ("Coalition", "hezong_blocks_hegemon_iff"),
+            ("Attrition", "local_concentration_beats_uniform_defense"),
+            ("Deception", "feint_exploits_fiber_split"),
+            ("Victory", "totalizing_victory_locks_victor_into_closed_gfp"),
+        )
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for tag, missing_thm in sd1_expected_missing:
+                p = Path(td) / f"Missing{tag}.lean"
+                p.write_text("theorem stubOk : True := trivial\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, rf"Expected theorems missing.*{missing_thm}"):
+                    checker.compile_and_audit_module(
+                        p,
+                        f"Missing{tag}",
+                        allowed_authored=frozenset(),
+                        allowed_compiler=frozenset({"propext"}),
+                        forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                        expected_theorems=frozenset({"stubOk", missing_thm}),
+                    )
 
 
 if __name__ == "__main__":

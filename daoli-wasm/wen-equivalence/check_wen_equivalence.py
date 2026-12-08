@@ -21,12 +21,37 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 EQUIV_SPECS = [
     ("WenExport/FirewallExport.lean", "WenEquivalence/FirewallEquiv.lean", 6, ["Becoming.FinitePrefixFirewall"]),
-    ("WenExport/ModalExport.lean", "WenEquivalence/ModalEquiv.lean", 48, ["Becoming.Kernel.Modal"]),
+    ("WenExport/ModalExport.lean", "WenEquivalence/ModalEquiv.lean", 75, ["Becoming.Kernel.Modal"]),
     ("WenExport/DiagonalExport.lean", "WenEquivalence/DiagonalEquiv.lean", 18, ["Becoming.Kernel.Diagonal", "Becoming.Kernel.Modal"]),
     ("WenExport/PredicateIterationExport.lean", "WenEquivalence/PredicateIterationEquiv.lean", 26, ["Becoming.Kernel.PredicateIteration"]),
-    ("WenExport/EnrichedExport.lean", "WenEquivalence/EnrichedEquiv.lean", 20, ["Becoming.Kernel.Enriched"]),
-    ("WenExport/DissipativeOpenExport.lean", "WenEquivalence/DissipativeOpenEquiv.lean", 11, ["Becoming.Kernel.DissipativeOpen"]),
-    ("WenExport/ViabilityExport.lean", "WenEquivalence/ViabilityEquiv.lean", 27, ["Becoming.Viability", "Becoming.Viability.Leaves", "Becoming.Kernel.Modal"]),
+    ("WenExport/EnrichedExport.lean", "WenEquivalence/EnrichedEquiv.lean", 31, ["Becoming.Kernel.Enriched"]),
+    ("WenExport/DissipativeOpenExport.lean", "WenEquivalence/DissipativeOpenEquiv.lean", 33, ["Becoming.Kernel.DissipativeOpen"]),
+    ("WenExport/ViabilityExport.lean", "WenEquivalence/ViabilityEquiv.lean", 49, ["Becoming.Viability", "Becoming.Viability.Leaves", "Becoming.Kernel.Modal"]),
+    ("WenExport/FiniteCountingExport.lean", "WenEquivalence/FiniteCountingEquiv.lean", 33, ["Becoming.Kernel.FiniteCounting"]),
+    ("WenExport/FiniteCountingLowerExport.lean", "WenEquivalence/FiniteCountingLowerEquiv.lean", 10, ["Becoming.Kernel.FiniteCounting"]),
+    (
+        "WenExport/EvaluativeIndependenceUpperExport.lean",
+        "WenEquivalence/EvaluativeIndependenceEquiv.lean",
+        70,
+        [
+            "Becoming.EvaluativeIndependence",
+            "Becoming.EvaluativeIndependence.Independent",
+            "Becoming.EvaluativeIndependence.ParamIndep",
+            "Becoming.EvaluativeIndependence.GradedAndMyopic",
+            "Becoming.EvaluativeIndependence.PairOrders",
+            "Becoming.EvaluativeIndependence.ContextIndependence",
+        ],
+    ),
+    (
+        "WenExport/EvaluativeIndependenceLowerExport.lean",
+        "WenEquivalence/EvaluativeIndependenceLowerEquiv.lean",
+        23,
+        [
+            "Becoming.EvaluativeIndependence",
+            "Becoming.EvaluativeIndependence.EndogenousValues",
+            "Becoming.EvaluativeIndependence.ScopeLadder",
+        ],
+    ),
 ]
 
 
@@ -41,6 +66,18 @@ def dotted_variants(prefix: str) -> list[str]:
         "DiscreteDissipative",
         "Certificate",
         "Kernel",
+        "ScaleTube",
+        "AdditiveBudget",
+        "MonotoneWindow",
+        "FiniteSupport",
+        "CutAt",
+        "NoReturnAt",
+        "Recoverable",
+        "Reach",
+        "Independent",
+        "TwoOutcomePair",
+        "CoupledValueSystem",
+        "ScopeContinuationModel",
     ):
         if prefix.startswith(cls + "_"):
             out.append(cls + "." + prefix[len(cls) + 1 :])
@@ -139,6 +176,7 @@ def static_audit(
         ]
         for dv in dotted_variants(thm_prefix):
             forbidden.append(f"DaoliKernelExport.{dv}")
+            forbidden.append(f"Part2.DaoliKernelExport.{dv}")
             for ns in ns_list:
                 forbidden.append(f"{ns}.{dv}")
         for tok in forbidden:

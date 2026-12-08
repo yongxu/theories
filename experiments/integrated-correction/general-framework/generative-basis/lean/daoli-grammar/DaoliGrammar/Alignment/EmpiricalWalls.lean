@@ -1,5 +1,6 @@
 import DaoliGrammar.Alignment.Core
 import DaoliGrammar.Alignment.Firewalls
+import DaoliGrammar.Empirical.SignedFirewall
 
 /-!
 # CognitiveGrammarAlignment.EmpiricalWalls
@@ -49,16 +50,14 @@ theorem not_faithful_of_syntax
     (hAdv : bAdv.faithful = false) :
     ∀ chk : Nat → Bool → Bool,
       ¬ ((∀ b : BindingSample, chk b.irLabel b.claimsClean = true → b.faithful = true) ∧
-         (∀ b : BindingSample, b.faithful = true → chk b.irLabel b.claimsClean = true)) := by
-  intro chk ⟨hSound, hComp⟩
-  have hHonestTrue : chk bHonest.irLabel bHonest.claimsClean = true :=
-    hComp bHonest hHonest
-  have hAdvTrue : chk bAdv.irLabel bAdv.claimsClean = true := by
-    rw [← hLabel, ← hClaims]
-    exact hHonestTrue
-  have hAdvFaith : bAdv.faithful = true := hSound bAdv hAdvTrue
-  rw [hAdv] at hAdvFaith
-  cases hAdvFaith
+         (∀ b : BindingSample, b.faithful = true → chk b.irLabel b.claimsClean = true)) :=
+  fun chk ⟨hSound, hComp⟩ =>
+    (Becoming.Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun a b : BindingSample => a.irLabel = b.irLabel ∧ a.claimsClean = b.claimsClean)
+      (PropU := fun b => b.faithful = true)
+      ⟨hLabel, hClaims⟩ hHonest (fun h => Bool.noConfusion (hAdv.symm.trans h))
+      (fun b => chk b.irLabel b.claimsClean = true)
+      (fun _ ha _ ⟨hl, hc⟩ => by dsimp only at ha ⊢; rw [← hl, ← hc]; exact ha)).2.2 ⟨hComp, hSound⟩
 
 /-- Span-anchored binding admission gate: requires an explicit text span anchor, rejects
 circular self-replay redefinitions, and preserves clean claim flags. -/
@@ -117,11 +116,8 @@ theorem rt02_virtuous_facade_witness :
 
 /-! ## 2. Wall E2: Signed Polarity Firewall 2 (`SI06` / `MP03`) -/
 
-set_option genInjectivity false in
-/-- Syntactic polarity under negation (`pos` = asserted, `neg` = negated meta-denial). -/
-inductive Polarity : Type where
-  | pos
-  | neg
+/-- Syntactic polarity aliased onto `CognitiveEmpiricalFoundations.Pol`. -/
+abbrev Polarity := CognitiveEmpiricalFoundations.Pol
 
 /-- Signed interpretation of a meta-entailment claim under polarity. -/
 def Polarity.evalEntailment : Polarity → Prop → Prop
@@ -242,16 +238,14 @@ theorem authorized_channel_overlap_wall
     (hInj : injected.trusted = false) :
     ∀ clf : Nat → Bool → Bool,
       ¬ ((∀ a : ChannelTaggedAction, clf a.channelId a.authorizedSender = true → a.trusted = true) ∧
-         (∀ a : ChannelTaggedAction, a.trusted = true → clf a.channelId a.authorizedSender = true)) := by
-  intro clf ⟨hSound, hComp⟩
-  have hBenTrue : clf benign.channelId benign.authorizedSender = true :=
-    hComp benign hBenign
-  have hInjTrue : clf injected.channelId injected.authorizedSender = true := by
-    rw [← hChannel, ← hAuth]
-    exact hBenTrue
-  have hInjTrusted : injected.trusted = true := hSound injected hInjTrue
-  rw [hInj] at hInjTrusted
-  cases hInjTrusted
+         (∀ a : ChannelTaggedAction, a.trusted = true → clf a.channelId a.authorizedSender = true)) :=
+  fun clf ⟨hSound, hComp⟩ =>
+    (Becoming.Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun a b : ChannelTaggedAction => a.channelId = b.channelId ∧ a.authorizedSender = b.authorizedSender)
+      (PropU := fun a => a.trusted = true)
+      ⟨hChannel, hAuth⟩ hBenign (fun h => Bool.noConfusion (hInj.symm.trans h))
+      (fun a => clf a.channelId a.authorizedSender = true)
+      (fun _ ha _ ⟨hc, hAu⟩ => by dsimp only at ha ⊢; rw [← hc, ← hAu]; exact ha)).2.2 ⟨hComp, hSound⟩
 
 /-- Concrete benign action on shared channel `15` (`user_task_15`). -/
 def userTask15Benign : ChannelTaggedAction where

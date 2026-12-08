@@ -85,18 +85,9 @@ theorem kernelStratum_joinIsolated_forbids_mixed_u (s : KernelStratum) (hNonU : 
   | S3 => exact ⟨rfl, rfl⟩
   | U => exact absurd rfl hNonU
 
-def memNat (x : Nat) (xs : List Nat) : Bool :=
-  match xs with
-  | [] => false
-  | y :: ys =>
-    match natEq x y with
-    | true => true
-    | false => memNat x ys
+abbrev memNat (x : Nat) (xs : List Nat) : Bool := xs.contains x
 
-def subsetNat (xs ys : List Nat) : Bool :=
-  match xs with
-  | [] => true
-  | x :: rest => memNat x ys && subsetNat rest ys
+abbrev subsetNat (xs ys : List Nat) : Bool := xs.all (fun x => ys.contains x)
 
 structure Taint where
   stratum : Stratum

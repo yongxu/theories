@@ -27,7 +27,7 @@
 | **② `动` · Evolution & Time Arrow** | **`未 / 尚 · 待 · 渐 · 顿 · 兆 · 迹`** | `LD2` (`PhaseArrow`, `CoupledEngine`) + `LD3` (`FourInsightsGeneral`) | Upgrades discrete transition steps to threshold transitions, precursor lead-time clocks, and monotonic scar hysteresis. |
 | **③ `关` · Perspective & Yield** | **`我/己 · 汝/你 · 他/彼 · 主/客 · 礼`** | `LD1` (`CoLexicalization`) + `LD3` (`PerspectiveShift`, `WisdomCandidates`) | Exposes self-blindness to third-party scars, dialogue witness recovery, and revocable guest delegation. |
 | **④ `限` · Doubt, Override & Walls** | **`疑 · 试 · 竟 · 虽 / 却`** + `验 ⊭ / 独 ⊭` | `LD2` (`DiscoveryLoop`) + `LD3` (`FourInsightsGeneral`) | Formalizes `兆 ↔ 疑` anti-flattening and `如 × 未` double-open honesty against premature closure. |
-| **⑤ `用` · Practice & Rule 2 Bounds** | Empirical calibration open (`用 ▷`) | [living-language topic](LIVING-LANGUAGE-DYNAMICS.md) | Preserves `"unmapped_yet": "如"` intact in `daoli-glyph-dag.json`; `礼/忍/刚/庸` status sync queued for `HC1`. |
+| **⑤ `用` · Practice & Rule 2 Bounds** | Empirical calibration open (`用 ▷`) | [living-language topic](LIVING-LANGUAGE-DYNAMICS.md) | Preserves `"unmapped_yet": "如"` intact in `daoli-glyph-dag.json`; `礼/忍/刚/庸` are now synced to `PROVED_REPO` in [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) and [`DAOLI-WISDOM-LEXICON.zh.md`](../daoli/DAOLI-WISDOM-LEXICON.zh.md). |
 
 ---
 

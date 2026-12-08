@@ -3,16 +3,21 @@ import Becoming.FinitePrefixFirewall
 import ReflexiveEpistemicGame.EvalAwareAdversary
 import ReflexiveEpistemicGame.MirrorSteeringCapture
 import ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium
+import ReflexiveEpistemicGame.CoalitionAndUnitedFront
+import ReflexiveEpistemicGame.AsymmetricAttritionAndReversal
+import ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence
+import ReflexiveEpistemicGame.VictoryWithoutSelfCapture
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Row `RB1`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1` + `SD1`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites three `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
-epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48) and extending them to
-bilateral adaptive co-evolution:
+Unites seven `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
+bilateral adaptive co-evolution (`RB1`) and strategic struggle / coalition / asymmetric game
+dynamics (`SD1`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -33,6 +38,31 @@ bilateral adaptive co-evolution:
    grounded open channel (`open_channel_escapes_capture`) and contrasted with finite-step reserve collapse
    under counter-probing escalation (`arms_race_escalation_drains_reserve`,
    `open_channel_escapes_capture_vs_arms_race_drains_reserve`, `concrete_bilateral_contrast_witness`).
+4. **`ReflexiveEpistemicGame.CoalitionAndUnitedFront` (`SD1`):**
+   *Zhanguoce* 合纵连横 coalition blocking and bribe defection (`hezong_blocks_hegemon_iff`,
+   `lianheng_bribe_breaks_coalition_iff`), 3-party cooperative core & empty-core cyclic betrayal witness
+   (`coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao's United Front
+   principal-enemy isolation and swing-force neutralization (`principal_enemy_isolation_dominates_multi_front`,
+   `swing_neutralization_strictly_improves_margin`), and `独 ⊭` (`coalition_dominance_not_entails_orientation`).
+5. **`ReflexiveEpistemicGame.AsymmetricAttritionAndReversal` (`SD1`):**
+   Discrete Colonel Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`,
+   `uniform_defense_thin_everywhere_wall`), Mao's 3-stage Protracted War & principal-aspect flip
+   (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`,
+   `premature_decisive_clash_loses_wall`), antagonistic ↔ non-antagonistic contradiction transition
+   (`contradiction_antagonism_transition_iff`), and five positional endgames
+   (`positional_conflict_five_endgames_witness`).
+6. **`ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence` (`SD1`):**
+   Incomplete-information feints exploiting `FiberSplit` (`feint_exploits_fiber_split`) vs. burdened
+   separating signals (`deception_blocked_by_burdened_separating_signal`), Schelling self-binding option
+   removal (`schelling_option_removal_strictly_improves_equilibrium`) vs. bilateral brinkmanship mutual-ruin
+   wall (`overcommitment_brinkmanship_mutual_ruin_wall`), and OODA tempo preemption via `DeadlineCore.CutAt`
+   (`tempo_asymmetry_preempts_slow_responder`).
+7. **`ReflexiveEpistemicGame.VictoryWithoutSelfCapture` (`SD1`):**
+   Totalizing victory & permanent emergency exceptions trapping the victor in `Modal.Closed`/`Gfp` self-blind
+   capture (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`) vs.
+   bounded struggle with sunsettable powers and independent error channel (`bounded_victory_preserves_viability_and_open_correction`,
+   `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and
+   `独 ⊭` (`strategic_win_rate_not_entails_normative_good`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels

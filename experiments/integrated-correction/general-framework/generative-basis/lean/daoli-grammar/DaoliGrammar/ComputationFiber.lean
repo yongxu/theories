@@ -1,29 +1,21 @@
 import DaoliGrammar.Substrate
-import DaoliGrammar.PhaseSplits
-import DaoliGrammar.SemiringFieldFiber
-import Becoming.Kernel.FiniteCounting
-import Becoming.Kernel.Modal
+import DaoliGrammar.UniversalCombinators
 
 /-!
 # CognitiveSubstrate.ComputationFiber
 
-Cracks `W_OTHER` universal computability (`#088` core), finite list distinctness (`#072`,
-`#092`), constructive Newman's lemma confluence (`#007`), and `T`-step catalytic exponential
-branching (`#018`) inside the strictly `0`-axiom `Init`-only microkernel:
-1. Fuelled partial evaluators (`FuelFamily`, `UniversalEval`, `PairingOverhead`,
-   `universal_invariance`, `SoundComplexityCertifier`, `chaitin_sound_certifier_wall`).
-2. Finite list membership & distinctness combinatorics (`InList`, `ListDistinct`, `dedupNat`,
-   `distinct_dedupNat`, `distinct_append`, `distinct_append_flatMap`).
-3. Constructive well-founded confluence (`RStar`, `Joinable`, `LocallyConfluent`,
-   `newman_confluence`).
-4. Multi-step catalytic exponential branching (`natPow`, `catalytic_branching_power_le`).
+Strictly `0`-axiom `Init`-only computability, confluence, and headroom fiber:
+1. Fuelled partial evaluators (`FuelFamily`, `FuelMonotone`, `UniversalEval`,
+   `universal_invariance`, `chaitin_sound_certifier_wall`, bridged by `DaoliL2HostBridge`).
+2. Constructive well-founded Newman's lemma (`newman_confluence`) over unified `VReach`.
+3. Non-monotone anchor headroom downgrade (`HeadroomSpec`, `openEnded_upgrade_down_witness`).
 -/
 
 set_option genInjectivity false
 
 namespace CognitiveSubstrate
 
-universe u v w
+universe u
 
 /-! ## 1. Fuelled Partial Evaluators, Universality & Chaitin Wall (`#088` Core) -/
 
@@ -41,7 +33,7 @@ theorem fuelMonotone_add (run : FuelFamily) (hm : FuelMonotone run) (e w x : Nat
 def Computes (run : FuelFamily) (e w x : Nat) : Prop :=
   ∃ f : Nat, run e w f = some x
 
-theorem computes_unique (run : FuelFamily) (hm : FuelMonotone run) {e w x y : Nat}
+private theorem computes_unique_aux (run : FuelFamily) (hm : FuelMonotone run) {e w x y : Nat}
     (hx : Computes run e w x) (hy : Computes run e w y) : x = y := by
   rcases hx with ⟨f₁, hf₁⟩
   rcases hy with ⟨f₂, hf₂⟩
@@ -70,8 +62,7 @@ theorem universal_invariance (run : FuelFamily) (size o : Nat → Nat) (U : Nat)
     (hDesc : DescribedWithin run size e k x) :
     DescribedWithin run size U (k + o e) x := by
   rcases hDesc with ⟨w, hsz, hcomp⟩
-  refine ⟨pair e w, Nat.le_trans (hOvh e w) (Nat.add_le_add_right hsz (o e)), ?_⟩
-  exact (hU e w x).mp hcomp
+  exact ⟨pair e w, Nat.le_trans (hOvh e w) (Nat.add_le_add_right hsz (o e)), (hU e w x).mp hcomp⟩
 
 /-- A sound certifier `s` outputs on `n` only values having NO description within `n` under `U`. -/
 def SoundComplexityCertifier (run : FuelFamily) (size : Nat → Nat) (U s : Nat) : Prop :=
@@ -86,138 +77,38 @@ theorem chaitin_sound_certifier_wall (run : FuelFamily) (size o : Nat → Nat) (
     {n : Nat} (hRoom : size n + o s ≤ n) :
     ∀ x, ¬ Computes run s n x := by
   intro x hComp
-  have hSelf : DescribedWithin run size s (size n) x :=
-    ⟨n, Nat.le_refl (size n), hComp⟩
-  have hUniv : DescribedWithin run size U (size n + o s) x :=
-    universal_invariance run size o U pair hU hOvh hSelf
-  rcases hUniv with ⟨d, hd, hUc⟩
+  rcases universal_invariance run size o U pair hU hOvh ⟨n, Nat.le_refl (size n), hComp⟩ with
+    ⟨d, hd, hUc⟩
   exact hSound n x hComp ⟨d, Nat.le_trans hd hRoom, hUc⟩
 
 /-! ## 2. Finite List Membership, Deduplication & FlatMap Distinctness (`#072`, `#092`) -/
 
-inductive InList {α : Type u} (x : α) : List α → Prop where
-  | head (xs : List α) : InList x (x :: xs)
-  | tail {y : α} {xs : List α} : InList x xs → InList x (y :: xs)
+abbrev InList {α : Type u} (x : α) (xs : List α) : Prop := x ∈ xs
 
-theorem inList_nil {α : Type u} (x : α) : ¬ InList x [] := by
-  intro h
-  cases h
+abbrev ListDistinct {α : Type u} (xs : List α) : Prop := Becoming.Distinct xs
 
-theorem inList_append_iff {α : Type u} (x : α) : ∀ (l₁ l₂ : List α),
-    InList x (l₁ ++ l₂) ↔ InList x l₁ ∨ InList x l₂
-  | [], l₂ => ⟨fun h => Or.inr h, fun h => match h with | Or.inl hn => False.elim (inList_nil x hn) | Or.inr hr => hr⟩
-  | y :: ys, l₂ => by
-    constructor
-    · intro h
-      cases h with
-      | head => exact Or.inl (InList.head ys)
-      | tail ht =>
-        cases (inList_append_iff x ys l₂).mp ht with
-        | inl hl => exact Or.inl (InList.tail hl)
-        | inr hr => exact Or.inr hr
-    · intro h
-      cases h with
-      | inl hl =>
-        cases hl with
-        | head => exact InList.head (ys ++ l₂)
-        | tail ht => exact InList.tail ((inList_append_iff x ys l₂).mpr (Or.inl ht))
-      | inr hr =>
-        exact InList.tail ((inList_append_iff x ys l₂).mpr (Or.inr hr))
-
-inductive ListDistinct {α : Type u} : List α → Prop where
-  | nil : ListDistinct []
-  | cons {x : α} {xs : List α} : (¬ InList x xs) → ListDistinct xs → ListDistinct (x :: xs)
-
-abbrev natEqb : Nat → Nat → Bool := CognitiveSubstrate.natEq
-
-abbrev natEqb_true_iff : ∀ a b : Nat, natEqb a b = true ↔ a = b :=
-  CognitiveSubstrate.natEq_true_iff
-
-abbrev natEqb_false_iff {a b : Nat} : natEqb a b = false ↔ a ≠ b :=
-  CognitiveSubstrate.natEq_false_iff
-
-def memNat (x : Nat) : List Nat → Bool
-  | [] => false
-  | y :: ys => if natEqb x y then true else memNat x ys
-
-theorem memNat_true_iff (x : Nat) : ∀ l : List Nat, memNat x l = true ↔ InList x l
-  | [] => ⟨fun h => Bool.noConfusion h, fun h => False.elim (inList_nil x h)⟩
-  | y :: ys => by
-    dsimp [memNat]
-    cases hxy : natEqb x y with
-    | true =>
-      exact ⟨fun _ => by rw [(natEqb_true_iff x y).mp hxy]; exact InList.head ys, fun _ => rfl⟩
-    | false =>
-      constructor
-      · intro hm
-        exact InList.tail ((memNat_true_iff x ys).mp hm)
-      · intro hin
-        cases hin with
-        | head => exact False.elim ((natEqb_false_iff.mp hxy) rfl)
-        | tail ht => exact (memNat_true_iff x ys).mpr ht
-
-theorem memNat_false_iff {x : Nat} {l : List Nat} : memNat x l = false ↔ ¬ InList x l := by
-  cases h : memNat x l with
-  | false =>
-    refine ⟨fun _ hin => ?_, fun _ => rfl⟩
-    exact Bool.noConfusion (h.symm.trans ((memNat_true_iff x l).mpr hin))
-  | true =>
-    refine ⟨fun hf => Bool.noConfusion hf, fun hn => False.elim (hn ((memNat_true_iff x l).mp h))⟩
+abbrev memNat (x : Nat) (xs : List Nat) : Bool := xs.contains x
 
 def dedupNat : List Nat → List Nat
   | [] => []
   | x :: xs =>
     let rest := dedupNat xs
-    if memNat x rest then rest else x :: rest
+    match memNat x rest with | true => rest | false => x :: rest
 
 /-- Deduplication always yields a duplicate-free list (`#092`: `GenerativeViability.Core.distinct_dedupNat`). -/
 theorem distinct_dedupNat : ∀ l : List Nat, ListDistinct (dedupNat l)
-  | [] => ListDistinct.nil
+  | [] => trivial
   | x :: xs => by
     dsimp [dedupNat]
     cases hm : memNat x (dedupNat xs) with
     | true => exact distinct_dedupNat xs
-    | false => exact ListDistinct.cons (memNat_false_iff.mp hm) (distinct_dedupNat xs)
+    | false => exact ⟨Becoming.ListTests.contains_false_iff.mp hm, distinct_dedupNat xs⟩
 
 def DisjointLists {α : Type u} (l₁ l₂ : List α) : Prop :=
   ∀ x, InList x l₁ → InList x l₂ → False
 
-theorem distinct_append {α : Type u} : ∀ {l₁ l₂ : List α},
-    ListDistinct l₁ → ListDistinct l₂ → DisjointLists l₁ l₂ → ListDistinct (l₁ ++ l₂)
-  | [], _, _, h₂, _ => h₂
-  | x :: xs, l₂, ListDistinct.cons hnin hxs, h₂, hdisj => by
-    have hdisj' : DisjointLists xs l₂ := fun z hzx hzl => hdisj z (InList.tail hzx) hzl
-    have hrec := distinct_append hxs h₂ hdisj'
-    refine ListDistinct.cons ?_ hrec
-    intro hin
-    cases (inList_append_iff x xs l₂).mp hin with
-    | inl hx => exact hnin hx
-    | inr hl => exact hdisj x (InList.head xs) hl
-
-def listFlatMap {α : Type u} {β : Type v} (f : α → List β) : List α → List β
-  | [] => []
-  | x :: xs => f x ++ listFlatMap f xs
-
-theorem inList_listFlatMap_iff {α : Type u} {β : Type v} (f : α → List β) (y : β) :
-    ∀ xs : List α, InList y (listFlatMap f xs) ↔ ∃ x, InList x xs ∧ InList y (f x)
-  | [] =>
-    ⟨fun h => False.elim (inList_nil y h),
-     fun ⟨x, hx, _⟩ => False.elim (inList_nil x hx)⟩
-  | x :: xs => by
-    dsimp [listFlatMap]
-    constructor
-    · intro hin
-      cases (inList_append_iff y (f x) (listFlatMap f xs)).mp hin with
-      | inl hf => exact ⟨x, InList.head xs, hf⟩
-      | inr hr =>
-        rcases (inList_listFlatMap_iff f y xs).mp hr with ⟨x', hx', hy⟩
-        exact ⟨x', InList.tail hx', hy⟩
-    · rintro ⟨x', hx', hy⟩
-      cases hx' with
-      | head => exact (inList_append_iff y (f x) (listFlatMap f xs)).mpr (Or.inl hy)
-      | tail htail =>
-        exact (inList_append_iff y (f x) (listFlatMap f xs)).mpr
-          (Or.inr ((inList_listFlatMap_iff f y xs).mpr ⟨x', htail, hy⟩))
+abbrev listFlatMap {α : Type u} {β : Type v} (f : α → List β) (xs : List α) : List β :=
+  xs.flatMap f
 
 /-- Pairwise-disjoint `flatMap` distinctness (`#072`: `ScaleIrreducibility.Core.distinct_append_flatMap`). -/
 theorem distinct_append_flatMap {α : Type u} {β : Type v} (f : α → List β) :
@@ -226,34 +117,28 @@ theorem distinct_append_flatMap {α : Type u} {β : Type v} (f : α → List β)
       (∀ x, InList x xs → ListDistinct (f x)) →
       (∀ x₁ x₂, InList x₁ xs → InList x₂ xs → x₁ ≠ x₂ → DisjointLists (f x₁) (f x₂)) →
       ListDistinct (listFlatMap f xs)
-  | [], _, _, _ => ListDistinct.nil
-  | x :: xs, ListDistinct.cons hnin hdx, hdistF, hpair => by
-    dsimp [listFlatMap]
-    have hfx : ListDistinct (f x) := hdistF x (InList.head xs)
+  | [], _, _, _ => trivial
+  | x :: xs, ⟨hnin, hdx⟩, hdistF, hpair => by
+    have hfx : ListDistinct (f x) := hdistF x (.head xs)
     have hrec : ListDistinct (listFlatMap f xs) :=
       distinct_append_flatMap f xs hdx
-        (fun z hz => hdistF z (InList.tail hz))
-        (fun a b ha hb hne => hpair a b (InList.tail ha) (InList.tail hb) hne)
-    refine distinct_append hfx hrec ?_
+        (fun z hz => hdistF z (.tail x hz))
+        (fun a b ha hb hne => hpair a b (.tail x ha) (.tail x hb) hne)
+    refine Becoming.distinct_append hfx hrec ?_
     intro y hyx hyrest
-    rcases (inList_listFlatMap_iff f y xs).mp hyrest with ⟨x', hx', hyx'⟩
-    have hne : x ≠ x' := fun heq => hnin (heq ▸ hx')
-    exact hpair x x' (InList.head xs) (InList.tail hx') hne y hyx hyx'
+    rcases Becoming.ListTests.mem_flatMap_iff.mp hyrest with ⟨x', hx', hyx'⟩
+    exact hpair x x' (.head xs) (.tail x hx') (fun heq => hnin (heq ▸ hx')) y hyx hyx'
 
-/-! ## 3. Constructive `0`-Axiom Newman's Lemma (`#007`) -/
+/-! ## 3. Constructive `0`-Axiom Newman's Lemma (`#007`, Folded onto `VReach`) -/
 
-inductive RStar {α : Type u} (R : α → α → Prop) : α → α → Prop where
-  | refl (x : α) : RStar R x x
-  | step {x y z : α} : R x y → RStar R y z → RStar R x z
+abbrev RStar {α : Type u} (R : α → α → Prop) : α → α → Prop := VReach R
 
 theorem rstar_trans {α : Type u} {R : α → α → Prop} {x y z : α}
-    (h1 : RStar R x y) (h2 : RStar R y z) : RStar R x z := by
-  induction h1 with
-  | refl _ => exact h2
-  | step hstep _ ih => exact RStar.step hstep (ih h2)
+    (h1 : RStar R x y) (h2 : RStar R y z) : RStar R x z :=
+  VReach.trans h1 h2
 
 theorem rstar_single {α : Type u} {R : α → α → Prop} {x y : α} (h : R x y) : RStar R x y :=
-  RStar.step h (RStar.refl y)
+  VReach.single h
 
 def Joinable {α : Type u} (R : α → α → Prop) (y z : α) : Prop :=
   ∃ w, RStar R y w ∧ RStar R z w
@@ -264,7 +149,7 @@ def LocallyConfluent {α : Type u} (R : α → α → Prop) : Prop :=
 def ConfluentAt {α : Type u} (R : α → α → Prop) (x : α) : Prop :=
   ∀ y z, RStar R x y → RStar R x z → Joinable R y z
 
-/-- Constructive well-founded Newman's lemma (`#007`: `OneEndWhateverOrder.paths_join_of_joinable_forks`, `0` axioms). -/
+/-- Constructive well-founded Newman's lemma (`#007`, `0` axioms). -/
 theorem newman_confluence {α : Type u} (R : α → α → Prop)
     (hwf : WellFounded (fun y x => R x y)) (hloc : LocallyConfluent R) :
     ∀ x, ConfluentAt R x := by
@@ -272,36 +157,37 @@ theorem newman_confluence {α : Type u} (R : α → α → Prop)
   refine hwf.induction x ?_
   intro a ih y z hay haz
   cases hay with
-  | refl => exact ⟨z, haz, RStar.refl z⟩
-  | step hab hby =>
+  | inl hEq => exact ⟨z, hEq ▸ haz, VReach.refl z⟩
+  | inr hRy =>
     cases haz with
-    | refl => exact ⟨y, RStar.refl y, RStar.step hab hby⟩
-    | step hac hcz =>
-      rcases hloc a _ _ hab hac with ⟨u, hbu, hcu⟩
-      rcases ih _ hab y u hby hbu with ⟨v, hyv, huv⟩
-      have hcv : RStar R _ v := rstar_trans hcu huv
-      rcases ih _ hac v z hcv hcz with ⟨w, hvw, hzw⟩
-      exact ⟨w, rstar_trans hyv hvw, hzw⟩
+    | inl hEq => exact ⟨y, VReach.refl y, hEq ▸ Or.inr hRy⟩
+    | inr hRz =>
+      have step_cases : ∀ {u v : α}, Becoming.Kernel.FiniteCounting.Reach R u v →
+          ∃ b, R u b ∧ VReach R b v := fun h => match h with
+        | .one hab => ⟨_, hab, VReach.refl _⟩
+        | .more hab hbv => ⟨_, hab, Or.inr hbv⟩
+      rcases step_cases hRy with ⟨b, hab, hby⟩
+      rcases step_cases hRz with ⟨c, hac, hcz⟩
+      rcases hloc a b c hab hac with ⟨u, hbu, hcu⟩
+      rcases ih b hab y u hby hbu with ⟨v, hyv, huv⟩
+      have hcv : VReach R c v := VReach.trans hcu huv
+      rcases ih c hac v z hcv hcz with ⟨w, hvw, hzw⟩
+      exact ⟨w, VReach.trans hyv hvw, hzw⟩
 
 /-! ## 4. Multi-Step Catalytic Exponential Branching (`#018`) -/
 
-def natPow : Nat → Nat → Nat
-  | _, 0 => 1
-  | k, t + 1 => natPow k t * k
+abbrev natPow (k t : Nat) : Nat := k ^ t
 
 /-- Multi-step exponential branching bound along homogeneous catalytic growth (`#018`, `0` axioms). -/
 theorem catalytic_branching_power_le (sz : Nat → Nat) (S k : Nat)
     (hstep : ∀ j, sz (S + j) * k ≤ sz (S + j + 1)) :
     ∀ T : Nat, sz S * natPow k T ≤ sz (S + T)
-  | 0 => by
-    change sz S * 1 ≤ sz S
-    rw [Nat.mul_one]
-    exact Nat.le_refl _
+  | 0 => by change sz S * 1 ≤ sz S; rw [Nat.mul_one]; exact Nat.le_refl _
   | t + 1 => by
-    dsimp [natPow]
-    have ih : sz S * natPow k t ≤ sz (S + t) := catalytic_branching_power_le sz S k hstep t
-    have hmul : (sz S * natPow k t) * k ≤ sz (S + t) * k := Nat.mul_le_mul_right k ih
-    rw [← nat_mul_assoc]
+    change sz S * (natPow k t * k) ≤ sz (S + t + 1)
+    have hmul : (sz S * natPow k t) * k ≤ sz (S + t) * k :=
+      Nat.mul_le_mul_right k (catalytic_branching_power_le sz S k hstep t)
+    rw [← Becoming.mul_assoc_nat]
     exact Nat.le_trans hmul (hstep t)
 
 /-! ## 5. Unified Combinators & Resolving the `8/125` Ring-1 Items -/
@@ -361,66 +247,34 @@ theorem FinDAG.third_ordered_cor {α : Type u} (G : FinDAG α)
 
 /-! ### 5.2 `#005`: Downward-Closed Stable Partition Linear Extension (`frontPos`) -/
 
-def countTruePrefix (p : Nat → Bool) : Nat → Nat
+private def countPrefix (p : Nat → Bool) : Nat → Nat
   | 0 => 0
-  | n + 1 => countTruePrefix p n + match p n with | true => 1 | false => 0
+  | n + 1 => countPrefix p n + match p n with | true => 1 | false => 0
 
-def countFalsePrefix (p : Nat → Bool) : Nat → Nat
-  | 0 => 0
-  | n + 1 => countFalsePrefix p n + match p n with | true => 0 | false => 1
+abbrev countTruePrefix (p : Nat → Bool) : Nat → Nat := countPrefix p
+
+abbrev countFalsePrefix (p : Nat → Bool) : Nat → Nat := countPrefix (fun i => !p i)
 
 def frontPos (p : Nat → Bool) (n x : Nat) : Nat :=
   match p x with
   | true => countTruePrefix p x
   | false => countTruePrefix p n + countFalsePrefix p x
 
-theorem countTruePrefix_mono (p : Nat → Bool) :
-    ∀ {a b : Nat}, a ≤ b → countTruePrefix p a ≤ countTruePrefix p b
-  | a, 0, h => by
-    cases Nat.le_zero.mp h
-    exact Nat.le_refl _
-  | a, b + 1, h =>
-    match Nat.eq_or_lt_of_le h with
+private theorem countPrefix_mono (p : Nat → Bool) :
+    ∀ {a b : Nat}, a ≤ b → countPrefix p a ≤ countPrefix p b
+  | _, 0, h => Nat.le_zero.mp h ▸ Nat.le_refl _
+  | _, _ + 1, h => match Nat.eq_or_lt_of_le h with
     | .inl hEq => hEq ▸ Nat.le_refl _
-    | .inr hLt =>
-      Nat.le_trans (countTruePrefix_mono p (Nat.le_of_lt_succ hLt))
-        (Nat.le_add_right _ _)
+    | .inr hLt => Nat.le_trans (countPrefix_mono p (Nat.le_of_lt_succ hLt)) (Nat.le_add_right _ _)
 
-theorem countTruePrefix_lt_of_true (p : Nat → Bool) {a b : Nat}
-    (hLt : a < b) (hTrue : p a = true) :
-    countTruePrefix p a < countTruePrefix p b := by
-  have hStep : countTruePrefix p a + 1 ≤ countTruePrefix p (a + 1) := by
-    change countTruePrefix p a + 1 ≤
-      countTruePrefix p a + match p a with | true => 1 | false => 0
-    rw [hTrue]
-    exact Nat.le_refl _
-  exact Nat.lt_of_lt_of_le (Nat.lt_of_succ_le hStep) (countTruePrefix_mono p hLt)
+private theorem countPrefix_lt_of_true (p : Nat → Bool) {a b : Nat}
+    (hLt : a < b) (hTrue : p a = true) : countPrefix p a < countPrefix p b := by
+  have hStep : countPrefix p a + 1 ≤ countPrefix p (a + 1) := by
+    change countPrefix p a + 1 ≤ countPrefix p a + match p a with | true => 1 | false => 0
+    rw [hTrue]; exact Nat.le_refl _
+  exact Nat.lt_of_lt_of_le (Nat.lt_of_succ_le hStep) (countPrefix_mono p hLt)
 
-theorem countFalsePrefix_mono (p : Nat → Bool) :
-    ∀ {a b : Nat}, a ≤ b → countFalsePrefix p a ≤ countFalsePrefix p b
-  | a, 0, h => by
-    cases Nat.le_zero.mp h
-    exact Nat.le_refl _
-  | a, b + 1, h =>
-    match Nat.eq_or_lt_of_le h with
-    | .inl hEq => hEq ▸ Nat.le_refl _
-    | .inr hLt =>
-      Nat.le_trans (countFalsePrefix_mono p (Nat.le_of_lt_succ hLt))
-        (Nat.le_add_right _ _)
-
-theorem countFalsePrefix_lt_of_false (p : Nat → Bool) {a b : Nat}
-    (hLt : a < b) (hFalse : p a = false) :
-    countFalsePrefix p a < countFalsePrefix p b := by
-  have hStep : countFalsePrefix p a + 1 ≤ countFalsePrefix p (a + 1) := by
-    change countFalsePrefix p a + 1 ≤
-      countFalsePrefix p a + match p a with | true => 0 | false => 1
-    rw [hFalse]
-    exact Nat.le_refl _
-  exact Nat.lt_of_lt_of_le (Nat.lt_of_succ_le hStep) (countFalsePrefix_mono p hLt)
-
-/-- Downward-closed stable-partition linear extension (`#005`, `0` axioms):
-all `p`-true nodes `< n` strictly precede all `p`-false nodes, and any downward-closed
-strict order `lt ⊆ (<)` is strictly preserved by `frontPos p n`. -/
+/-- Downward-closed stable-partition linear extension (`#005`, `0` axioms). -/
 theorem stable_partition_front_extension (p : Nat → Bool) (n : Nat)
     (lt : Nat → Nat → Prop)
     (hSub : ∀ a b, lt a b → a < b)
@@ -429,28 +283,21 @@ theorem stable_partition_front_extension (p : Nat → Bool) (n : Nat)
       (∀ x y, x < n → lt x y → frontPos p n x < frontPos p n y) := by
   refine ⟨?_, ?_⟩
   · intro j x hj hTrue hFalse
-    unfold frontPos
-    rw [hTrue, hFalse]
-    exact Nat.lt_of_lt_of_le
-      (countTruePrefix_lt_of_true p hj hTrue)
-      (Nat.le_add_right _ _)
+    unfold frontPos; rw [hTrue, hFalse]
+    exact Nat.lt_of_lt_of_le (countPrefix_lt_of_true p hj hTrue) (Nat.le_add_right _ _)
   · intro x y hxLtN hxy
     have hLt : x < y := hSub x y hxy
     unfold frontPos
     cases hx : p x with
-    | true =>
-      cases hy : p y with
-      | true => exact countTruePrefix_lt_of_true p hLt hx
+    | true => cases hy : p y with
+      | true => exact countPrefix_lt_of_true p hLt hx
+      | false => exact Nat.lt_of_lt_of_le (countPrefix_lt_of_true p hxLtN hx) (Nat.le_add_right _ _)
+    | false => cases hy : p y with
+      | true => exact absurd (hx.symm.trans (hDownClosed x y hxy hy)) Bool.false_ne_true
       | false =>
-        exact Nat.lt_of_lt_of_le
-          (countTruePrefix_lt_of_true p hxLtN hx)
-          (Nat.le_add_right _ _)
-    | false =>
-      cases hy : p y with
-      | true =>
-        exact absurd (hx.symm.trans (hDownClosed x y hxy hy)) Bool.false_ne_true
-      | false =>
-        exact Nat.add_lt_add_left (countFalsePrefix_lt_of_false p hLt hx) (countTruePrefix p n)
+        exact Nat.add_lt_add_left
+          (countPrefix_lt_of_true (fun i => !p i) hLt (by dsimp only; rw [hx]; rfl))
+          (countTruePrefix p n)
 
 /-! ### 5.3 `#014`: Sparse GF(2) Inner Product (`sparseF2Dot` + pair bridge) -/
 
@@ -481,12 +328,8 @@ theorem sparseF2Dot_zero_of_outside (supp : List Nat) (v : Nat → Bool)
   induction supp with
   | nil => rfl
   | cons i rest ih =>
-    have hi : v i = false := hZero i (InList.head rest)
-    have hrest : sparseF2Dot rest v = false :=
-      ih (fun j hj => hZero j (InList.tail hj))
     change Bool.xor (v i) (sparseF2Dot rest v) = false
-    rw [hi, hrest]
-    rfl
+    rw [hZero i (.head rest), ih (fun j hj => hZero j (.tail i hj))]; rfl
 
 /-! ### 5.4 `#024`: Trajectory Blanket Readout Equivalence (`SensorTrajectoryBridge`) -/
 
@@ -497,16 +340,7 @@ structure SensorTrajectoryBridge (State : Type u) where
   read_spec : ∀ s, specQ s ↔ probe s = true
   succ_read : ∀ (ext : Nat → State) (t : Nat), sensory ext (t + 1) = probe (ext t)
 
-private theorem bool_eq_iff_true_eq {a b : Bool} :
-    a = b ↔ (a = true ↔ b = true) := by
-  cases a <;> cases b <;> constructor <;> intro h
-  all_goals first | rfl | exact ⟨fun _ => rfl, fun _ => rfl⟩ | exact Bool.noConfusion h |
-    exact Bool.noConfusion (h.mp rfl) | exact Bool.noConfusion (h.mpr rfl) |
-    exact ⟨fun f => Bool.noConfusion f, fun f => Bool.noConfusion f⟩
-
-/-- Genuine trajectory readout equivalence (`#024`, `0` axioms):
-horizon `n + 2` sensory agreement holds iff external trajectories satisfy `Becoming.Kernel.Modal.ContextEq`
-across all `t ≤ n` threshold readouts. -/
+/-- Genuine trajectory readout equivalence (`#024`, `0` axioms). -/
 theorem SensorTrajectoryBridge.blanket_iff_through {State : Type u}
     (B : SensorTrajectoryBridge State) (ext₁ ext₂ : Nat → State) (n : Nat)
     (hInit : B.sensory ext₁ 0 = B.sensory ext₂ 0) :
@@ -515,21 +349,11 @@ theorem SensorTrajectoryBridge.blanket_iff_through {State : Type u}
         (fun t (ext : Nat → State) => t ≤ n ∧ B.specQ (ext t)) ext₁ ext₂ := by
   constructor
   · intro hAgree t
-    constructor
-    · intro ⟨ht, hq₁⟩
-      have hk : t + 1 < n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le ht)
-      have hSens : B.sensory ext₁ (t + 1) = B.sensory ext₂ (t + 1) := hAgree (t + 1) hk
-      have hProbe : B.probe (ext₁ t) = B.probe (ext₂ t) :=
-        (B.succ_read ext₁ t).symm.trans (hSens.trans (B.succ_read ext₂ t))
-      have hp₁ : B.probe (ext₁ t) = true := (B.read_spec (ext₁ t)).mp hq₁
-      exact ⟨ht, (B.read_spec (ext₂ t)).mpr (hProbe.symm.trans hp₁)⟩
-    · intro ⟨ht, hq₂⟩
-      have hk : t + 1 < n + 2 := Nat.succ_lt_succ (Nat.lt_succ_of_le ht)
-      have hSens : B.sensory ext₁ (t + 1) = B.sensory ext₂ (t + 1) := hAgree (t + 1) hk
-      have hProbe : B.probe (ext₁ t) = B.probe (ext₂ t) :=
-        (B.succ_read ext₁ t).symm.trans (hSens.trans (B.succ_read ext₂ t))
-      have hp₂ : B.probe (ext₂ t) = true := (B.read_spec (ext₂ t)).mp hq₂
-      exact ⟨ht, (B.read_spec (ext₁ t)).mpr (hProbe.trans hp₂)⟩
+    have hProbe : ∀ ht : t ≤ n, B.probe (ext₁ t) = B.probe (ext₂ t) := fun ht =>
+      (B.succ_read ext₁ t).symm.trans
+        ((hAgree (t + 1) (Nat.succ_lt_succ (Nat.lt_succ_of_le ht))).trans (B.succ_read ext₂ t))
+    exact ⟨fun ⟨ht, hq₁⟩ => ⟨ht, (B.read_spec (ext₂ t)).mpr ((hProbe ht).symm.trans ((B.read_spec (ext₁ t)).mp hq₁))⟩,
+           fun ⟨ht, hq₂⟩ => ⟨ht, (B.read_spec (ext₁ t)).mpr ((hProbe ht).trans ((B.read_spec (ext₂ t)).mp hq₂))⟩⟩
   · intro hCtx k hk
     cases k with
     | zero => exact hInit
@@ -539,7 +363,7 @@ theorem SensorTrajectoryBridge.blanket_iff_through {State : Type u}
         ⟨fun h => ((hCtx t).mp ⟨ht, h⟩).2, fun h => ((hCtx t).mpr ⟨ht, h⟩).2⟩
       have hEqP : B.probe (ext₁ t) = true ↔ B.probe (ext₂ t) = true :=
         (B.read_spec (ext₁ t)).symm.trans (hEqQ.trans (B.read_spec (ext₂ t)))
-      exact (B.succ_read ext₁ t).trans ((bool_eq_iff_true_eq.mpr hEqP).trans (B.succ_read ext₂ t).symm)
+      exact (B.succ_read ext₁ t).trans ((Becoming.bool_eq_of_iff hEqP).trans (B.succ_read ext₂ t).symm)
 
 /-! ### 5.5 `#003`: Coproduct Range Widening (`RangeIncludes`, `RangeWidens`, `rangeWidens_coproduct`) -/
 
@@ -558,14 +382,9 @@ theorem rangeWidens_coproduct {Run : Type u} {State : Type v}
     {r₁ r₂ : Run}
     (hWid : RangeWidens eval A r₁ r₂)
     (hInc : RangeIncludes eval B r₁ r₂) :
-    RangeWidens eval (fun s => Sum.elim (A s) (B s)) r₁ r₂ := by
-  refine ⟨?_, ?_⟩
-  · intro t x hx
-    cases x with
-    | inl a => exact hWid.1 t a hx
-    | inr b => exact hInc t b hx
-  · rcases hWid.2 with ⟨t, a, ha₁, hna₂⟩
-    exact ⟨t, Sum.inl a, ha₁, hna₂⟩
+    RangeWidens eval (fun s => Sum.elim (A s) (B s)) r₁ r₂ :=
+  ⟨fun t x hx => match x with | .inl a => hWid.1 t a hx | .inr b => hInc t b hx,
+   match hWid.2 with | ⟨t, a, ha₁, hna₂⟩ => ⟨t, .inl a, ha₁, hna₂⟩⟩
 
 /-- Honest 1-node `fromOne` vs `antichain` coproduct widening witness (`#003`, `0` axioms). -/
 theorem fromOne_coproduct_widening_witness :
@@ -586,10 +405,8 @@ def IsStrictCover {α : Type u} (lt : α → α → Prop) (x y : α) : Prop :=
 /-- Local dense-below non-cover at a fixed target `top` (`#035`, `0` axioms). -/
 theorem DenseBelowNoCover {α : Type u} (lt : α → α → Prop) (top : α)
     (hDenseBelow : ∀ x, lt x top → ∃ z, lt x z ∧ lt z top) :
-    ∀ x : α, ¬ IsStrictCover lt x top := by
-  intro x ⟨hxTop, hNoBetween⟩
-  rcases hDenseBelow x hxTop with ⟨z, hxz, hzTop⟩
-  exact hNoBetween z hxz hzTop
+    ∀ x : α, ¬ IsStrictCover lt x top := fun x ⟨hxTop, hNoBetween⟩ =>
+  match hDenseBelow x hxTop with | ⟨z, hxz, hzTop⟩ => hNoBetween z hxz hzTop
 
 def omegaPrec : Option Nat → Option Nat → Prop
   | some a, some b => a < b
@@ -599,14 +416,11 @@ def omegaPrec : Option Nat → Option Nat → Prop
 
 /-- Concrete `ω + 1` (`Option Nat`) verification: no element covers the top `none` (`#035`). -/
 theorem omegaPlusOne_no_link_into_top (x : Option Nat) :
-    ¬ IsStrictCover omegaPrec x none := by
-  apply DenseBelowNoCover omegaPrec none
-  intro y hy
-  cases y with
-  | none => cases hy
-  | some a => exact ⟨some (a + 1), Nat.lt_succ_self a, trivial⟩
+    ¬ IsStrictCover omegaPrec x none :=
+  DenseBelowNoCover omegaPrec none
+    (fun y hy => match y with | none => nomatch hy | some a => ⟨some (a + 1), Nat.lt_succ_self a, trivial⟩) x
 
-/-! ### 5.7 `#008`: Honest Finite Cayley Witness (Reusing `memNat`, Zero Duplicate Helpers) -/
+/-! ### 5.7 `#008`: Honest Finite Cayley Witness -/
 
 inductive Fin3Word : Type where
   | w012 | w021 | w102 | w120 | w201 | w210
@@ -629,32 +443,19 @@ def ValidSwaps3 (swaps : List Nat) : Prop :=
 theorem decide_in_swap_block (blk : List Nat) (k : Nat) :
     InList k blk ∨ ¬ InList k blk :=
   match h : memNat k blk with
-  | true => Or.inl ((memNat_true_iff k blk).mp h)
-  | false => Or.inr (memNat_false_iff.mp h)
+  | true => Or.inl (Becoming.ListTests.contains_true_iff.mp h)
+  | false => Or.inr (Becoming.ListTests.contains_false_iff.mp h)
 
-/-- Honest finite Cayley rearrangement witness (`#008`, `0` axioms):
-verifies explicit adjacent-swap blocks realizing `w021 → w012`, `w102 → w012`, and `w201 → w120`
-while reusing `memNat` without duplicate membership helpers. -/
+/-- Honest finite Cayley rearrangement witness (`#008`, `0` axioms). -/
 theorem cayley_block_rearranges_witness :
     (applySwaps3 [1] .w021 = .w012 ∧ ValidSwaps3 [1]) ∧
     (applySwaps3 [0] .w102 = .w012 ∧ ValidSwaps3 [0]) ∧
     (applySwaps3 [1, 0] .w201 = .w120 ∧ ValidSwaps3 [1, 0]) := by
   refine ⟨⟨rfl, ?_⟩, ⟨rfl, ?_⟩, ⟨rfl, ?_⟩⟩
-  · intro k hk
-    cases hk with
-    | head => exact Nat.lt_succ_self 1
-    | tail ht => exact False.elim (inList_nil k ht)
-  · intro k hk
-    cases hk with
-    | head => exact Nat.zero_lt_succ 1
-    | tail ht => exact False.elim (inList_nil k ht)
-  · intro k hk
-    cases hk with
-    | head => exact Nat.lt_succ_self 1
-    | tail ht =>
-      cases ht with
-      | head => exact Nat.zero_lt_succ 1
-      | tail ht2 => exact False.elim (inList_nil k ht2)
+  · intro _ hk; cases hk with | head => exact Nat.lt_succ_self 1 | tail _ ht => nomatch ht
+  · intro _ hk; cases hk with | head => exact Nat.zero_lt_succ 1 | tail _ ht => nomatch ht
+  · intro _ hk; cases hk with | head => exact Nat.lt_succ_self 1 | tail _ ht =>
+      cases ht with | head => exact Nat.zero_lt_succ 1 | tail _ ht2 => nomatch ht2
 
 /-! ### 5.8 `#020`: Anchor-Headroom Non-Monotone Downgrade (`HeadroomSpec`) -/
 
@@ -667,9 +468,7 @@ def HeadroomSpec.hasHeadroom {Epoch : Type u} (H : HeadroomSpec Epoch)
     (e : Epoch) (reserve : Nat) : Prop :=
   H.anchorFloor + H.siteMargin e ≤ reserve ∧ H.anchorPreserved reserve e
 
-/-- Anchor-headroom non-monotone downgrade (`#020`, `0` axioms):
-whenever target epoch `e'` has no larger margin than `e` and preserves the anchor at `reserve`,
-a valid epoch state downgrades directly to `e'` without requiring monotone epoch ordering. -/
+/-- Anchor-headroom non-monotone downgrade (`#020`, `0` axioms). -/
 theorem HeadroomSpec.nonmonotone_downgrade {Epoch : Type u} (H : HeadroomSpec Epoch)
     {e e' : Epoch} {reserve : Nat}
     (hDown : H.siteMargin e' ≤ H.siteMargin e)
@@ -685,8 +484,7 @@ def unboundedEpochSpec : HeadroomSpec Nat where
 
 theorem openEnded_upgrade_down_witness (e r : Nat) (hr : 4 ≤ r) :
     unboundedEpochSpec.hasHeadroom 0 r ∧
-    (3 + (e + 1) ≤ r → unboundedEpochSpec.hasHeadroom e r) := by
-  refine ⟨⟨hr, Nat.le_trans (Nat.le_succ 3) hr⟩, fun hHigh => ?_⟩
-  exact ⟨hHigh, Nat.le_trans (Nat.le_succ 3) hr⟩
+    (3 + (e + 1) ≤ r → unboundedEpochSpec.hasHeadroom e r) :=
+  ⟨⟨hr, Nat.le_trans (Nat.le_succ 3) hr⟩, fun hHigh => ⟨hHigh, Nat.le_trans (Nat.le_succ 3) hr⟩⟩
 
 end CognitiveSubstrate

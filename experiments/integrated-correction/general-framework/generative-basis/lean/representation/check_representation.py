@@ -34,10 +34,12 @@ SCOPE = (
     "(and block contraction (1 - n delta)^floor(t/k)), common ratio convergence (w . x)/(w . v), strict eigenvalue "
     "modulus gap, generalized eigenspace simplicity at rho, Doeblin total-variation contraction, and 2x2 countermodels "
     "(identity, swap, upper-triangular). PerronIrreducible: irreducibility, return period h via Frobenius gcd, "
-    "peripheral spectrum {rho omega : omega^h = 1}, cyclic vertex labeling, and equivalence of primitivity with "
-    "irreducibility and period one (or rho as sole peripheral eigenvalue). Limitations: open here are characteristic-"
-    "polynomial simplicity, cyclic block permutation form, general reducible matrices, and Gelfand's formula without "
-    "a positive eigenvector; correspondence to actual physical/biological systems is not checked."
+    "peripheral spectrum {rho omega : omega^h = 1}, cyclic vertex labeling, equivalence of primitivity with "
+    "irreducibility and period one (or rho as sole peripheral eigenvalue), characteristic-polynomial simplicity "
+    "of the Perron root (`perron_charpoly_simple_root`), and reducible `2x2` identity double-root wall "
+    "(`perron_reducible_double_root_wall`). Limitations: open here are cyclic block permutation form, "
+    "general reducible matrices, and Gelfand's formula without a positive eigenvector; correspondence to actual "
+    "physical/biological systems is not checked."
 )
 
 

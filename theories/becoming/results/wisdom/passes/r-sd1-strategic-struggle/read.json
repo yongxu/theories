@@ -1,0 +1,23 @@
+{
+  "id": "r-sd1-strategic-struggle",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "Antigravity (Row SD1, 8 Dec 2026)",
+  "date": "2026-12-08",
+  "scope": "Strategic struggle, Mao Zedong Thought (On Contradiction, On Practice, On Protracted War, United Front), Zhanguoce/Guiguzi (Hezong-Lianheng, Baihe), classical strategic realism (Sunzi, Wuzi, Simafa, Han Feizi, Arthashastra, Thucydides, Machiavelli, Clausewitz, Schmitt), and modern game theory (coalition core, Blotto, Bayesian signaling, Schelling commitment, OODA tempo, victor self-capture).",
+  "method": "16 stored verbatim passages checked exact-match against git-tracked BI1-S-SZ.txt, BI1-S-WZ.txt, BI1-S-SM.txt, FA1-S-H07.txt, FA1-S-H49.txt, FA1-S-H50.txt; 11 recalled summaries explicitly flagged basis='recalled', source_basis='ai-knowledge', quote_present=false for works not stored in git; 8 existing store sayings cited strictly by ID without duplication; all 35 links checked under registry.json v7 criteria preserving Firewall 1 (验 ⊭) and Firewall 2 (独 ⊭). Pending independent blind second-reader sampling (PROCESS.md Step 6).",
+  "absent": [
+    "Stored public-domain or licensed Chinese editions of Zhanguoce (《战国策》), Guiguzi (《鬼谷子》), Mao Zedong works (《矛盾论》《实践论》《论持久战》—copyright-restricted locally in sources/materialist-dialectics/PROVENANCE.json outside git), Clausewitz (On War), and Machiavelli (The Prince / Discourses) — all kept strictly as basis='recalled', quote_present=false.",
+    "wisdom.py find queries searched before linking: 'Sunzi' (0 records, 0 sayings), 'Han Feizi' (0 sayings), 'Clausewitz' (0 records, 0 sayings), 'Mao' (0 sayings), '合纵' (0 records), '持久战' (0 records), '统一战线' (0 records), 'Blotto' (0 records), 'coalition' (6 records), 'commitment' (44 records, 2 sayings), 'deception' (1 record), 'attrition' (4 records), '矛盾' (5 records)."
+  ],
+  "summary": {
+    "en": "27 new sayings (16 stored verbatim from Sunzi/Wuzi/Simafa/Han Feizi, 11 recalled from Mao/Zhanguoce/Guiguzi/Clausewitz/Machiavelli), 12 key terms, and 35 v7 links (including 8 existing store sayings cited by ID): 11 scope and 24 divergence (4 normative, 13 unproved-dynamics, 7 mixed) targeting strategic-struggle-coalition-and-asymmetric-games, reflexive-epistemic-game-eval-aware-mirror-steering, timely-response-necessity, what-a-finite-history-refutes, and what-the-dynamics-leave-open.",
+    "zh": "新增 27 条说法（16 条存本直引《孙子》《吴子》《司马法》《韩非子》，11 条显式标为 recalled 复述涵盖毛泽东思想、《战国策》《鬼谷子》、克劳塞维茨与马基雅维利）、12 条核心术语与 35 条 v7 链接（含 8 条按 ID 引用库存说法）：11 条 scope 与 24 条 divergence（4 条 normative、13 条 unproved-dynamics、7 条 mixed），对接至 strategic-struggle-coalition-and-asymmetric-games 及既有核心记录。"
+  },
+  "recheck": [],
+  "notes": [
+    "checked is false on all 35 links pending independent blind second-reader sampling (PROCESS.md Step 6).",
+    "Never fabricated basis='stored' or fake SHA-256 hashes for unstored works; sources/materialist-dialectics/mao-maodunlun-zh.htm is untracked outside git and therefore excluded from stored citations."
+  ]
+}

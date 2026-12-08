@@ -78,17 +78,38 @@ def VReach.step {α : Type u} {R : α → α → Prop} {x y z : α} :
   | hStep, .inl hEq => Or.inr (Becoming.Kernel.FiniteCounting.Reach.one (hEq ▸ hStep))
   | hStep, .inr hReach => Or.inr (Becoming.Kernel.FiniteCounting.Reach.more hStep hReach)
 
-private theorem closed_along_fcReach {α : Type u} {R : α → α → Prop} {P : α → Prop}
-    (hClosed : VClosed R P) : ∀ {x y : α},
-      Becoming.Kernel.FiniteCounting.Reach R x y → P x → P y
-  | _, _, .one hStep, hx => hClosed _ hx _ hStep
-  | _, _, .more hStep rest, hx => closed_along_fcReach hClosed rest (hClosed _ hx _ hStep)
+def VReach.single {α : Type u} {R : α → α → Prop} {x y : α} (h : R x y) : VReach R x y :=
+  Or.inr (Becoming.Kernel.FiniteCounting.Reach.one h)
+
+def VReach.trans {α : Type u} {R : α → α → Prop} {x y z : α} :
+    VReach R x y → VReach R y z → VReach R x z
+  | .inl hEq, h2 => hEq ▸ h2
+  | h1, .inl hEq => hEq ▸ h1
+  | .inr h1, .inr h2 => Or.inr (Becoming.Kernel.FiniteCounting.Reach.trans h1 h2)
+
+theorem VReach.recOn {α : Type u} {R : α → α → Prop} {motive : α → α → Prop}
+    {x y : α} (h : VReach R x y)
+    (hrefl : ∀ z, motive z z)
+    (hstep : ∀ {a b c : α}, R a b → VReach R b c → motive b c → motive a c) :
+    motive x y := by
+  cases h with
+  | inl hEq => exact hEq ▸ hrefl x
+  | inr hr =>
+    induction hr with
+    | one rab => exact hstep rab (VReach.refl _) (hrefl _)
+    | more rab rbc ih => exact hstep rab (Or.inr rbc) ih
+
+theorem VReach.map {α : Type u} {β : Type v} {R : α → α → Prop} {S : β → β → Prop}
+    (f : α → β) (hf : ∀ x y, R x y → S (f x) (f y)) {x y : α} (h : VReach R x y) :
+    VReach S (f x) (f y) :=
+  VReach.recOn (motive := fun a c => VReach S (f a) (f c)) h
+    (fun z => VReach.refl (f z))
+    (fun hab _ ih => VReach.step (hf _ _ hab) ih)
 
 theorem vclosed_along_reach {α : Type u} (R : α → α → Prop) (P : α → Prop)
     (hClosed : VClosed R P) {x y : α} (hReach : VReach R x y) (hx : P x) : P y :=
-  match hReach with
-  | .inl hEq => hEq ▸ hx
-  | .inr hR => closed_along_fcReach hClosed hR hx
+  VReach.recOn (motive := fun a b => P a → P b) hReach (fun _ h => h)
+    (fun hab _ ih ha => ih (hClosed _ ha _ hab)) hx
 
 abbrev VGuardOp {α : Type u} (R : α → α → Prop) (G : α → Prop)
     (K : α → Prop) (x : α) : Prop :=
@@ -167,14 +188,30 @@ structure VSim {V : Type u} (M : ValueBase V) (S : Type v) (Q : Type w) where
   gain_mono : ∀ {a b}, M.le a b → M.le (gain a) (gain b)
   sim_step : ∀ s s' q r, stepS s s' → near s q r → ∃ q', stepQ q q' ∧ near s' q' (gain r)
 
+def VSim.toKernel {V : Type u} {M : ValueBase V} {S : Type v} {Q : Type w}
+    (sim : VSim M S Q)
+    (near_mono : ∀ {s q r₁ r₂}, M.le r₁ r₂ → sim.near s q r₁ → sim.near s q r₂) :
+    Becoming.Kernel.Enriched.VSimulation M
+      (⟨fun s (_ : Unit) s' => sim.stepS s s'⟩ : Generative.Process S Unit)
+      (⟨fun q (_ : Unit) q' => sim.stepQ q q'⟩ : Generative.Process Q Unit) where
+  near := sim.near
+  gain := sim.gain
+  near_mono := near_mono
+  gain_mono := sim.gain_mono
+  step_sim hStep hNear :=
+    match sim.sim_step _ _ _ _ hStep hNear with
+    | ⟨q', hQStep, hNear'⟩ => ⟨(), q', hQStep, hNear'⟩
+
 theorem vsim_transfers_closed {V : Type u} {M : ValueBase V} {S : Type v} {Q : Type w}
     (sim : VSim M S Q) (radius : V) (hAbsorb : M.le (sim.gain radius) radius)
     (near_mono : ∀ {s q r₁ r₂}, M.le r₁ r₂ → sim.near s q r₁ → sim.near s q r₂)
     (SafeQ : Q → Prop) (hSafeClosed : VClosed sim.stepQ SafeQ) :
-    VClosed sim.stepS (fun s => ∃ q, SafeQ q ∧ sim.near s q radius) := by
-  rintro s ⟨q, hSafeQ, hNear⟩ s' hStep
-  rcases sim.sim_step s s' q radius hStep hNear with ⟨q', hQStep, hNear'⟩
-  exact ⟨q', hSafeClosed q hSafeQ q' hQStep, near_mono hAbsorb hNear'⟩
+    VClosed sim.stepS (fun s => ∃ q, SafeQ q ∧ sim.near s q radius) :=
+  fun s hs s' hStep =>
+    (sim.toKernel near_mono).absorbing_closed
+      (fun hr => M.le_trans (sim.gain_mono hr) hAbsorb)
+      (fun q hq q' ⟨_, hQ⟩ => hSafeClosed q hq q' hQ)
+      s hs s' ⟨(), hStep⟩
 
 /-! ## 5. Unification Corollaries: One `VDPI` Instantiating Across `𝒜₀, 𝒜₁, 𝒜₂, 𝒜₄` -/
 

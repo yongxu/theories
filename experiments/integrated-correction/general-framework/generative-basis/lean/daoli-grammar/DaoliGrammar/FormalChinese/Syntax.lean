@@ -39,20 +39,6 @@ def nthElem {α : Type} : Nat → List α → Option α
   | 0, x :: _ => some x
   | n + 1, _ :: xs => nthElem n xs
 
-abbrev natZeroAdd (n : Nat) : 0 + n = n :=
-  CognitiveSubstrate.nat_zero_add n
-
-abbrev natSuccAdd (a b : Nat) : (a + 1) + b = (a + b) + 1 :=
-  CognitiveSubstrate.nat_add_succ_left a b
-
-abbrev listLengthAppend {α : Type} (xs ys : List α) :
-    (xs ++ ys).length = xs.length + ys.length :=
-  CognitiveSubstrate.listLengthAppend xs ys
-
-abbrev listAppendAssoc {α : Type} (xs ys zs : List α) :
-    (xs ++ ys) ++ zs = xs ++ (ys ++ zs) :=
-  CognitiveSubstrate.listAppendAssoc xs ys zs
-
 /-! ## 2. FormalTerm AST (Core + BF1 Class-1 + Firewall/Contract) -/
 
 set_option genInjectivity false in
@@ -183,39 +169,6 @@ def decodeTag (n : Nat) : Option TermTag :=
 
 theorem decodeTag_code (tg : TermTag) : decodeTag tg.code = some tg := by
   cases tg <;> rfl
-
-/-- Head tag of a `FormalTerm`. -/
-def FormalTerm.tag : FormalTerm → TermTag
-  | .carrier _ => .carrier
-  | .dyn _ _ => .dyn
-  | .seq _ _ => .seq
-  | .meet _ _ => .meet
-  | .quot _ _ => .quot
-  | .fixpoint _ => .fixpoint
-  | .modalBox _ => .modalBox
-  | .modalOpenFuture _ => .modalOpenFuture
-  | .metaLift _ _ => .metaLift
-  | .contextIndex _ _ => .contextIndex
-  | .senseTagged _ _ => .senseTagged
-  | .rolePred _ _ => .rolePred
-  | .putative _ _ => .putative
-  | .causative _ _ => .causative
-  | .distCross _ _ => .distCross
-  | .defSchema _ _ => .defSchema
-  | .exemplar _ _ => .exemplar
-  | .quotedSpeech _ _ => .quotedSpeech
-  | .temporalContrast _ _ => .temporalContrast
-  | .rhetoricalFlip _ => .rhetoricalFlip
-  | .lexRank _ _ => .lexRank
-  | .perspective _ _ => .perspective
-  | .ratioCmp _ _ => .ratioCmp
-  | .gradedEvidence _ _ => .gradedEvidence
-  | .scopeExtend _ _ => .scopeExtend
-  | .firewall1Guard _ _ => .firewall1Guard
-  | .firewall2MetaDenial _ _ => .firewall2MetaDenial
-  | .firewall2PositiveEntail _ _ => .firewall2PositiveEntail
-  | .selfReplayRule _ => .selfReplayRule
-  | .anchoredRenewalRule _ _ => .anchoredRenewalRule
 
 /-! ## 4. Prefix-Free Encoder and Fuel-Guided Decoder -/
 
@@ -351,364 +304,61 @@ def decodeTokens (tokens : List Nat) : Option (FormalTerm × List Nat) :=
 
 /-! ## 5. Lossless Round-Trip and Injectivity Proofs -/
 
+private theorem decode_unary_step {f : FormalTerm → FormalTerm} {body : FormalTerm}
+    {m : Nat} {rest : List Nat}
+    (ih : ∀ k r, (encodeTokens body).length ≤ k → decodeAux k (encodeTokens body ++ r) = some (body, r))
+    (hFuel : (encodeTokens body).length ≤ m) :
+    mapDecoded f (decodeAux m (encodeTokens body ++ rest)) = some (f body, rest) := by
+  rw [ih m rest hFuel]; rfl
+
+private theorem decode_bin_step {f : FormalTerm → FormalTerm → FormalTerm} {lhs rhs : FormalTerm}
+    {m : Nat} {rest : List Nat}
+    (ihL : ∀ k r, (encodeTokens lhs).length ≤ k → decodeAux k (encodeTokens lhs ++ r) = some (lhs, r))
+    (ihR : ∀ k r, (encodeTokens rhs).length ≤ k → decodeAux k (encodeTokens rhs ++ r) = some (rhs, r))
+    (hFuel : (encodeTokens lhs ++ encodeTokens rhs).length + 1 ≤ m + 1) :
+    decodeBinSub (decodeAux m) f ((encodeTokens lhs ++ encodeTokens rhs) ++ rest) = some (f lhs rhs, rest) := by
+  rw [Becoming.ListTests.length_append] at hFuel
+  have hSum := Nat.le_of_succ_le_succ hFuel
+  unfold decodeBinSub
+  rw [Becoming.ListTests.append_assoc,
+      ihL m (encodeTokens rhs ++ rest) (Nat.le_trans (Nat.le_add_right _ _) hSum)]
+  exact decode_unary_step ihR (Nat.le_trans (Nat.le_add_left _ _) hSum)
+
 theorem decodeAux_encode_fuel (t : FormalTerm) :
     ∀ (fuel : Nat) (rest : List Nat),
       (encodeTokens t).length ≤ fuel →
       decodeAux fuel (encodeTokens t ++ rest) = some (t, rest) := by
   induction t with
-  | carrier id =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m => rfl
-  | dyn id body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.dyn id) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.dyn id body, rest)
-      rw [ih m rest hm]
-      rfl
-  | seq lhs rhs ihL ihR =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hSum : (encodeTokens lhs).length + (encodeTokens rhs).length ≤ m := by
-        change (encodeTokens lhs ++ encodeTokens rhs).length + 1 ≤ m + 1 at hFuel
-        rw [listLengthAppend] at hFuel
-        exact Nat.le_of_succ_le_succ hFuel
-      have hL : (encodeTokens lhs).length ≤ m :=
-        Nat.le_trans (Nat.le_add_right _ _) hSum
-      have hR : (encodeTokens rhs).length ≤ m :=
-        Nat.le_trans (Nat.le_add_left _ _) hSum
-      change decodeBinSub (decodeAux m) .seq ((encodeTokens lhs ++ encodeTokens rhs) ++ rest) =
-        some (.seq lhs rhs, rest)
-      unfold decodeBinSub
-      rw [listAppendAssoc, ihL m (encodeTokens rhs ++ rest) hL]
-      change mapDecoded (.seq lhs) (decodeAux m (encodeTokens rhs ++ rest)) =
-        some (.seq lhs rhs, rest)
-      rw [ihR m rest hR]
-      rfl
-  | meet lhs rhs ihL ihR =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hSum : (encodeTokens lhs).length + (encodeTokens rhs).length ≤ m := by
-        change (encodeTokens lhs ++ encodeTokens rhs).length + 1 ≤ m + 1 at hFuel
-        rw [listLengthAppend] at hFuel
-        exact Nat.le_of_succ_le_succ hFuel
-      have hL : (encodeTokens lhs).length ≤ m :=
-        Nat.le_trans (Nat.le_add_right _ _) hSum
-      have hR : (encodeTokens rhs).length ≤ m :=
-        Nat.le_trans (Nat.le_add_left _ _) hSum
-      change decodeBinSub (decodeAux m) .meet ((encodeTokens lhs ++ encodeTokens rhs) ++ rest) =
-        some (.meet lhs rhs, rest)
-      unfold decodeBinSub
-      rw [listAppendAssoc, ihL m (encodeTokens rhs ++ rest) hL]
-      change mapDecoded (.meet lhs) (decodeAux m (encodeTokens rhs ++ rest)) =
-        some (.meet lhs rhs, rest)
-      rw [ihR m rest hR]
-      rfl
-  | quot projId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.quot projId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.quot projId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | fixpoint body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m := Nat.le_of_succ_le_succ hFuel
-      change mapDecoded .fixpoint (decodeAux m (encodeTokens body ++ rest)) =
-        some (.fixpoint body, rest)
-      rw [ih m rest hm]
-      rfl
-  | modalBox body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m := Nat.le_of_succ_le_succ hFuel
-      change mapDecoded .modalBox (decodeAux m (encodeTokens body ++ rest)) =
-        some (.modalBox body, rest)
-      rw [ih m rest hm]
-      rfl
-  | modalOpenFuture body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m := Nat.le_of_succ_le_succ hFuel
-      change mapDecoded .modalOpenFuture (decodeAux m (encodeTokens body ++ rest)) =
-        some (.modalOpenFuture body, rest)
-      rw [ih m rest hm]
-      rfl
-  | metaLift level body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.metaLift level) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.metaLift level body, rest)
-      rw [ih m rest hm]
-      rfl
-  | contextIndex ctx body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.contextIndex ctx) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.contextIndex ctx body, rest)
-      rw [ih m rest hm]
-      rfl
-  | senseTagged senseId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.senseTagged senseId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.senseTagged senseId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | rolePred roleId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.rolePred roleId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.rolePred roleId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | putative claimId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.putative claimId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.putative claimId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | causative cause effect ihL ihR =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hSum : (encodeTokens cause).length + (encodeTokens effect).length ≤ m := by
-        change (encodeTokens cause ++ encodeTokens effect).length + 1 ≤ m + 1 at hFuel
-        rw [listLengthAppend] at hFuel
-        exact Nat.le_of_succ_le_succ hFuel
-      have hL : (encodeTokens cause).length ≤ m :=
-        Nat.le_trans (Nat.le_add_right _ _) hSum
-      have hR : (encodeTokens effect).length ≤ m :=
-        Nat.le_trans (Nat.le_add_left _ _) hSum
-      change decodeBinSub (decodeAux m) .causative ((encodeTokens cause ++ encodeTokens effect) ++ rest) =
-        some (.causative cause effect, rest)
-      unfold decodeBinSub
-      rw [listAppendAssoc, ihL m (encodeTokens effect ++ rest) hL]
-      change mapDecoded (.causative cause) (decodeAux m (encodeTokens effect ++ rest)) =
-        some (.causative cause effect, rest)
-      rw [ihR m rest hR]
-      rfl
-  | distCross lhs rhs ihL ihR =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hSum : (encodeTokens lhs).length + (encodeTokens rhs).length ≤ m := by
-        change (encodeTokens lhs ++ encodeTokens rhs).length + 1 ≤ m + 1 at hFuel
-        rw [listLengthAppend] at hFuel
-        exact Nat.le_of_succ_le_succ hFuel
-      have hL : (encodeTokens lhs).length ≤ m :=
-        Nat.le_trans (Nat.le_add_right _ _) hSum
-      have hR : (encodeTokens rhs).length ≤ m :=
-        Nat.le_trans (Nat.le_add_left _ _) hSum
-      change decodeBinSub (decodeAux m) .distCross ((encodeTokens lhs ++ encodeTokens rhs) ++ rest) =
-        some (.distCross lhs rhs, rest)
-      unfold decodeBinSub
-      rw [listAppendAssoc, ihL m (encodeTokens rhs ++ rest) hL]
-      change mapDecoded (.distCross lhs) (decodeAux m (encodeTokens rhs ++ rest)) =
-        some (.distCross lhs rhs, rest)
-      rw [ihR m rest hR]
-      rfl
-  | defSchema defId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.defSchema defId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.defSchema defId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | exemplar exId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.exemplar exId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.exemplar exId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | quotedSpeech speakerId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.quotedSpeech speakerId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.quotedSpeech speakerId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | temporalContrast before after ihL ihR =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hSum : (encodeTokens before).length + (encodeTokens after).length ≤ m := by
-        change (encodeTokens before ++ encodeTokens after).length + 1 ≤ m + 1 at hFuel
-        rw [listLengthAppend] at hFuel
-        exact Nat.le_of_succ_le_succ hFuel
-      have hL : (encodeTokens before).length ≤ m :=
-        Nat.le_trans (Nat.le_add_right _ _) hSum
-      have hR : (encodeTokens after).length ≤ m :=
-        Nat.le_trans (Nat.le_add_left _ _) hSum
-      change decodeBinSub (decodeAux m) .temporalContrast ((encodeTokens before ++ encodeTokens after) ++ rest) =
-        some (.temporalContrast before after, rest)
-      unfold decodeBinSub
-      rw [listAppendAssoc, ihL m (encodeTokens after ++ rest) hL]
-      change mapDecoded (.temporalContrast before) (decodeAux m (encodeTokens after ++ rest)) =
-        some (.temporalContrast before after, rest)
-      rw [ihR m rest hR]
-      rfl
-  | rhetoricalFlip body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m := Nat.le_of_succ_le_succ hFuel
-      change mapDecoded .rhetoricalFlip (decodeAux m (encodeTokens body ++ rest)) =
-        some (.rhetoricalFlip body, rest)
-      rw [ih m rest hm]
-      rfl
-  | lexRank rank body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.lexRank rank) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.lexRank rank body, rest)
-      rw [ih m rest hm]
-      rfl
-  | perspective viewId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.perspective viewId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.perspective viewId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | ratioCmp num den =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m => rfl
-  | gradedEvidence grade body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.gradedEvidence grade) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.gradedEvidence grade body, rest)
-      rw [ih m rest hm]
-      rfl
-  | scopeExtend scopeId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.scopeExtend scopeId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.scopeExtend scopeId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | firewall1Guard horizon body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.firewall1Guard horizon) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.firewall1Guard horizon body, rest)
-      rw [ih m rest hm]
-      rfl
-  | firewall2MetaDenial lawId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.firewall2MetaDenial lawId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.firewall2MetaDenial lawId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | firewall2PositiveEntail lawId body ih =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      have hm : (encodeTokens body).length ≤ m :=
-        Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel)
-      change mapDecoded (.firewall2PositiveEntail lawId) (decodeAux m (encodeTokens body ++ rest)) =
-        some (.firewall2PositiveEntail lawId body, rest)
-      rw [ih m rest hm]
-      rfl
-  | selfReplayRule ruleId =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m => rfl
-  | anchoredRenewalRule anchorId grounded =>
-    intro fuel rest hFuel
-    cases fuel with
-    | zero => cases hFuel
-    | succ m =>
-      cases grounded <;> rfl
+  | carrier _ => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => rfl
+  | dyn _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | seq _ _ ihL ihR => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_bin_step ihL ihR hFuel
+  | meet _ _ ihL ihR => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_bin_step ihL ihR hFuel
+  | quot _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | fixpoint _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ hFuel)
+  | modalBox _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ hFuel)
+  | modalOpenFuture _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ hFuel)
+  | metaLift _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | contextIndex _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | senseTagged _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | rolePred _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | putative _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | causative _ _ ihL ihR => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_bin_step ihL ihR hFuel
+  | distCross _ _ ihL ihR => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_bin_step ihL ihR hFuel
+  | defSchema _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | exemplar _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | quotedSpeech _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | temporalContrast _ _ ihL ihR => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_bin_step ihL ihR hFuel
+  | rhetoricalFlip _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ hFuel)
+  | lexRank _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | perspective _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | ratioCmp _ _ => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => rfl
+  | gradedEvidence _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | scopeExtend _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | firewall1Guard _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | firewall2MetaDenial _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | firewall2PositiveEntail _ _ ih => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => exact decode_unary_step ih (Nat.le_of_succ_le_succ (Nat.le_trans (Nat.le_succ _) hFuel))
+  | selfReplayRule _ => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => rfl
+  | anchoredRenewalRule _ grounded => intro fuel _ hFuel; cases fuel with | zero => cases hFuel | succ _ => cases grounded <;> rfl
 
 /-- **Prefix-free Round-Trip Theorem (`decode_encode_roundtrip`):**
 For every `FormalTerm` `t` and arbitrary trailing token stream `rest`, decoding
@@ -717,7 +367,7 @@ theorem decode_encode_roundtrip (t : FormalTerm) (rest : List Nat) :
     decodeTokens (encodeTokens t ++ rest) = some (t, rest) := by
   unfold decodeTokens
   apply decodeAux_encode_fuel
-  rw [listLengthAppend]
+  rw [Becoming.ListTests.length_append]
   exact Nat.le_add_right _ _
 
 /-- **Encoder Injectivity (`encodeTokens_injective`):**

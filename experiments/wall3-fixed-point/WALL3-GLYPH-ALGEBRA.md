@@ -77,7 +77,7 @@ This section unifies four repository layers into a single acyclic hierarchy:
 2. **`BoundaryCalculusCore` (`6` Layers × `12` Ops):** All `6` layers (`reserve, observation, concern, autonomy, overlap, metaHorizon`) and `12` operations (`widenNonPossessive` .. `acknowledgeInflow`) compile as **derived `Tier C` domain macros** over `K_1..K_5 + K_6a/b/c` with **zero new primitive glyphs**.
 3. **`DaoliGrammar` (`CGGExpr` / `FormalTerm`):** Lowered via canonical named combinator table (`ConstId 1..23`, eliminating magic `.const 1..25`).
 4. **`daoli-glyph-dag` Three-Tier Lattice:**
-   - **Tier A (`虚`):** Zero-dynamics pure-logic operators (`∀ {α : Type u}`, 0 time steps, 0 measures, 0 value axioms; `G0–G4` + isolated `G5` FW2 slot).
+   - **Tier A (`域无关结构算子`):** Zero-dynamics pure-logic operators (`∀ {α : Type u}`, 0 time steps, 0 measures, 0 value axioms; `G0–G4` + isolated `G5` FW2 slot).
    - **Tier B0 (`不可约动基`, 7 glyphs):** `化 反 成 坏 体 用 立` (`StructuralBasis.ThreeTierBoundary.TierB`).
    - **Tier B1 (`通用过程`, 41 unique glyphs):** `动静存亡变定往来进退升降聚散离隔越跨起止续断顺逆返环流显隐虚实行作取舍观遇承通闭开` (`动` deduplicated).
    - **Tier C (`分域公理根`, 20 roots):** `C1` (`量 限 储 耗 补 失`, 6) + `C2` (`率 距 熵 正`, 4) + `C3` (`读 选 内 指 言 代 害`, 7) + `C4` (`验 义 生`, 3).
@@ -89,7 +89,7 @@ This section unifies four repository layers into a single acyclic hierarchy:
 
 Full machine-readable resolution tables live in `wall3_glyph_algebra.json#task_a_10_defects_resolution`:
 
-1. **Live unsplit `当`:** Remove `当` from `lexical_substrate.pure_grammar`; split `benchmark_50` (`B-03`: `解若无遗，即界同而必同`; `B-15`, `B-45`: `当且仅当 → 即`; `B-29`: `当为 → 应为`); lock `当 → 即(↔) / 今(now) / 应(FW2 O)` via `FiberPolysemy.dang_split_restores_lossless_and_fw2`.
+1. **Live unsplit `当`:** Remove `当` from `lexical_substrate.structural_relators`; split `benchmark_50` (`B-03`: `解若无遗，即界同而必同`; `B-15`, `B-45`: `当且仅当 → 即`; `B-29`: `当为 → 应为`); lock `当 → 即(↔) / 今(now) / 应(FW2 O)` via `FiberPolysemy.dang_split_restores_lossless_and_fw2`.
 2. **Tier B0/B1 ghost roster + `动` dedup:** Deduplicate `动` in `b1_process_duals` (`42 → 41` unique); promote all **`24`** glyphs missing from `v2.6.0` `408` closed vocab (`4` Tier B0 `化, 成, 坏, 立` + `17` Tier B1 `作, 动, 取, 变, 存, 定, 往, 散, 断, 来, 舍, 虚, 观, 起, 越, 进, 降` + `3` `non_cwm \ (B0∪B1)` `利, 寡, 损`) into `derived` with strictly acyclic `0`-OOV `def_expr`s (zero upward tier leaks).
 3. **9 hijacked glyphs freed + 2/3-char aliases:** Liberate `退, 聚, 破, 显, 隐, 实, 源, 开, 易` to universal `0`-OOV, cycle-free Tier B senses and bind narrow domain theorems to `退相, 鞅聚, 扰破, 共显, 界隐, 有限实, 外源, 补开, 对易`; migrate `native_kernel_bindings[]` `易` (`码易律不异 → Daoli.Native.«码换律不异»`, `非易实证 → Daoli.NativePeriphery.«非对易实证»`, using `Daoli.NativePeriphery.«对易»`).
 4. **Tier B → Tier C upward leaks & 34-way `更` split:** Remove all direct and transitive Tier C refs from `开` (`界不闭而仍有步际可入`), `及` (`从一态由一步至二以上步际而至其态`, breaking `及→多→量`), `升` (`由步而序从下至上`), `降` (`由步而序从上至下`), `增` (`后步于序大于先步`), `减` (`后步于序小于先步`), reclassify `借` into `Tier C1`, and split all **34** `更` occurrences in `derived[].def_expr` into verb `变`/`换` vs iterative/degree `再`/`愈`/`迭` (noting `聚` → `鞅聚`), eliminating the `Tier B → 更 → 律` leak.

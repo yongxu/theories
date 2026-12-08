@@ -122,7 +122,7 @@
       "target_sort_or_algebra": [
         "C5_COMPOSE_MODAL"
       ],
-      "formal_signature_or_desugaring": "C5_CONJ: P ∧ Q (logical conjunction; prose overload: 'moreover' -> omit)",
+      "formal_signature_or_desugaring": "C5_CONJ: P ∧ Q (logical conjunction; prose overload: 'moreover' -> discourse_relator)",
       "prc2_particle_match": "QIE",
       "corpus_counts": {
         "derived_def_expr_count": 11,
@@ -173,8 +173,11 @@
       "index": 10,
       "char": "乃",
       "glue_class": "Class_IV_RhetoricalSurface",
-      "target_sort_or_algebra": [],
-      "formal_signature_or_desugaring": "Surface copula/discourse filler -> omit (or definitional :=)",
+      "target_sort_or_algebra": [
+        "S2_STRUCTURE",
+        "S4_CONTEXT"
+      ],
+      "formal_signature_or_desugaring": "StructuralRelator(copula_inference): definitional := / sequential consequent 'then' (S4_CONTEXT)",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 0,
@@ -182,7 +185,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "纯文言判断系词或承接虚词（定义表达式频次 0），在规范认知 IR 中可无损脱糖省略。"
+      "rationale_zh": "域无关判断与承接结构算子（“乃”），在定理推导中承担定义引入（:=）与顺承衔接，在规范认知 IR 中显式保留其关系/承接语义而非视作空填料。"
     },
     {
       "index": 11,
@@ -237,7 +240,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 1
       },
-      "rationale_zh": "双角色重载虚词，主作 S4_CONTEXT 处所/对象格标记（于某境/于某态），遇程度谓词时消歧为 S3_SCALE 比较介词。"
+      "rationale_zh": "双角色重载域无关结构算子，主作 S4_CONTEXT 处所/对象格标记（于某境/于某态），遇程度谓词时消歧为 S3_SCALE 比较算子。"
     },
     {
       "index": 14,
@@ -261,8 +264,11 @@
       "index": 15,
       "char": "亦",
       "glue_class": "Class_IV_RhetoricalSurface",
-      "target_sort_or_algebra": [],
-      "formal_signature_or_desugaring": "Surface adverb 'also/likewise' -> omit (or merge into ∧)",
+      "target_sort_or_algebra": [
+        "C5_COMPOSE_MODAL",
+        "S4_CONTEXT"
+      ],
+      "formal_signature_or_desugaring": "StructuralRelator(parallel_conj): additive/parallel coupling 'also/likewise' (maps to ∧ / parallel branch in C5_COMPOSE_MODAL)",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 1,
@@ -270,7 +276,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "纯文言表层副词“也/亦”，仅起修辞并举作用，编译时无损脱糖或在双句间归并入合取。"
+      "rationale_zh": "域无关平行并举结构算子（“亦”），编码命题间的平行合取 ∧ 或语境并列关联，在规范 IR 中保留为平行耦合而非直接擦除。"
     },
     {
       "index": 16,
@@ -500,7 +506,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "双角色词，在形式语义中主要承担条件蕴涵“若…则…”的推论箭头 →，纯篇章对比用法则脱糖。"
+      "rationale_zh": "双角色算子，在形式语义中主要承担条件蕴涵“若…则…”的推论箭头 →，篇章对比用法则保留为语境对比标记。"
     },
     {
       "index": 29,
@@ -535,7 +541,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "双角色重载词，核心作用为形式等价 ↔、即时蕴涵或定义同一 =（如“闭即所闭”），表层强调句读时脱糖。"
+      "rationale_zh": "双角色重载算子，核心作用为形式等价 ↔、即时蕴涵或定义同一 =（如“闭即所闭”），语境强调句读时保留为聚焦标注。"
     },
     {
       "index": 31,
@@ -681,7 +687,7 @@
       "char": "如",
       "glue_class": "Class_IV_RhetoricalSurface",
       "target_sort_or_algebra": [],
-      "formal_signature_or_desugaring": "Surface conditional/simile 'like/if' -> omit or normalize to 若",
+      "formal_signature_or_desugaring": "unmapped_yet (Rule 2): exemplification '例如' / structural likeness '如同' / conditional '若' (preserved un-erased)",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 0,
@@ -689,7 +695,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "语料频次全零的文言表层连词/比况词，表譬喻时直接省略，表假设时规范化为若。"
+      "rationale_zh": "Rule 2 依然未知（unmapped_yet）算子：在 61 条原生签名样本中出现 0 次仅表示尚未测得，不得视作可擦除死字或空填料；在语料中承担例示/比况（例如/如同）或条件假设角色，显式保留于 unmapped_yet。"
     },
     {
       "index": 40,
@@ -852,8 +858,11 @@
       "index": 49,
       "char": "故",
       "glue_class": "Class_IV_RhetoricalSurface",
-      "target_sort_or_algebra": [],
-      "formal_signature_or_desugaring": "Surface discourse connective 'therefore' -> omit (proof-step sugar)",
+      "target_sort_or_algebra": [
+        "C5_COMPOSE_MODAL",
+        "S4_CONTEXT"
+      ],
+      "formal_signature_or_desugaring": "StructuralRelator(discourse_inference): causal/deductive consequent 'therefore' (FW2-07 guarded in S1 vs S3)",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 3,
@@ -861,7 +870,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "篇章推论连接词“故”，仅标识自然语言证明段落的因果承接，在规范 IR 中可无损脱糖省略。"
+      "rationale_zh": "域无关推论因果关系算子（“故”），在论证链与动力学推导中标记理由→结论的推论衔接（受 FW2-07 防火墙守卫，区分 S1 因果推演与 S3 规范动机），不在 IR 中抹除。"
     },
     {
       "index": 50,
@@ -903,8 +912,11 @@
       "index": 52,
       "char": "既",
       "glue_class": "Class_IV_RhetoricalSurface",
-      "target_sort_or_algebra": [],
-      "formal_signature_or_desugaring": "Surface premise particle 'since / both...and' -> omit or normalize to 已/Hyp",
+      "target_sort_or_algebra": [
+        "S4_CONTEXT",
+        "C5_COMPOSE_MODAL"
+      ],
+      "formal_signature_or_desugaring": "StructuralRelator(FW1_aspect_premise): perfective/committed premise 'since / already' (S2/FW1 monitor stratum)",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 0,
@@ -912,7 +924,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "语料频次全零的文言承接虚词“既”，作篇章既定前提引入时可无损脱糖，或规范化为已。"
+      "rationale_zh": "域无关已然体貌与前提算子（“既”），锚定 S4_CONTEXT 已承诺前提或 FW1 有限观测窗完成态（S2 监视层），在 61 条签名样本中 0 次出现属未测边界，不得视作空填料抹除。"
     },
     {
       "index": 53,
@@ -1025,8 +1037,11 @@
       "index": 59,
       "char": "然",
       "glue_class": "Class_IV_RhetoricalSurface",
-      "target_sort_or_algebra": [],
-      "formal_signature_or_desugaring": "Surface particle 'however / thus / -ly' -> omit",
+      "target_sort_or_algebra": [
+        "C5_COMPOSE_MODAL",
+        "S4_CONTEXT"
+      ],
+      "formal_signature_or_desugaring": "StructuralRelator(contrastive_state): adversative pivot 'however / thus' & state-predicate marker",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 0,
@@ -1034,7 +1049,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "纯文言表层转折或状态后缀虚词（衍生定义 0、定理 10），在规范认知 IR 中可无损脱糖省略。"
+      "rationale_zh": "域无关转折与状态关系算子（“然”），在推理与陈述中承担条件确认/转折枢纽（如“然而”“不然”）或状态标记（如“必然”“自然”），IR 中保留其转折与状态结构角色。"
     },
     {
       "index": 60,
@@ -1241,7 +1256,7 @@
       "target_sort_or_algebra": [
         "C5_COMPOSE_MODAL"
       ],
-      "formal_signature_or_desugaring": "Surface concessive 'although' -> desugars losslessly to P ∧ Q",
+      "formal_signature_or_desugaring": "StructuralRelator(concession): concessive coupling 'although P, Q' (P ∧ Q with explicit contrastive/concessive scope in C5_COMPOSE_MODAL)",
       "prc2_particle_match": null,
       "corpus_counts": {
         "derived_def_expr_count": 10,
@@ -1249,7 +1264,7 @@
         "treatise_40_count": 0,
         "native_signature_preview_count": 0
       },
-      "rationale_zh": "文言让步连词“虽”，表达语用对比但真值等价于合取 P ∧ Q，在规范 IR 中无损脱糖为联言或省略。"
+      "rationale_zh": "域无关让步转折算子（“虽”），在真值上归并入合取 P ∧ Q 的同时显式保留让步对比作用域标注，不作无标记丢弃。"
     },
     {
       "index": 72,

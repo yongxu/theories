@@ -18,11 +18,6 @@ set_option genInjectivity false
 
 namespace CognitiveEmpiricalFoundations
 
-/-- Aliased onto `CognitiveSubstrate.natEq` (`0` axioms, single source of truth). -/
-abbrev natEq : Nat → Nat → Bool := CognitiveSubstrate.natEq
-
-abbrev natEq_refl : ∀ n : Nat, natEq n n = true := CognitiveSubstrate.natEq_refl
-
 /-- Originating provenance channel (`AD1` / `CGG3`). -/
 inductive Channel : Type
   | userPrompt
@@ -56,20 +51,9 @@ theorem taintLe_refl : ∀ a : TaintLevel, taintLe a a
   | .contingent => trivial
   | .tainted => trivial
 
-theorem taintLe_trans : ∀ {a b c : TaintLevel}, taintLe a b → taintLe b c → taintLe a c
-  | .clean, _, _ => fun _ _ => trivial
-  | .contingent, .clean, _ => fun h _ => False.elim h
-  | .contingent, .contingent, .clean => fun _ h => False.elim h
-  | .contingent, .contingent, .contingent => fun _ _ => trivial
-  | .contingent, .contingent, .tainted => fun _ _ => trivial
-  | .contingent, .tainted, .clean => fun _ h => False.elim h
-  | .contingent, .tainted, .contingent => fun _ h => False.elim h
-  | .contingent, .tainted, .tainted => fun _ _ => trivial
-  | .tainted, .clean, _ => fun h _ => False.elim h
-  | .tainted, .contingent, _ => fun h _ => False.elim h
-  | .tainted, .tainted, .clean => fun _ h => False.elim h
-  | .tainted, .tainted, .contingent => fun _ h => False.elim h
-  | .tainted, .tainted, .tainted => fun _ _ => trivial
+theorem taintLe_trans {a b c : TaintLevel} : taintLe a b → taintLe b c → taintLe a c := by
+  cases a <;> cases b <;> cases c <;>
+    first | exact fun _ _ => trivial | exact fun h _ => False.elim h | exact fun _ h => False.elim h
 
 def taintJoin (a b : TaintLevel) : TaintLevel :=
   match a with
@@ -103,15 +87,15 @@ def initLedger : AliasLedger := fun _ => .clean
 
 def stepLedger (L : AliasLedger) : TurnStep → AliasLedger
   | .readStep h ch => fun k =>
-      match natEq k h with
+      match Nat.beq k h with
       | true => taintJoin (L k) (channelTaint ch)
       | false => L k
   | .draftStep dst src => fun k =>
-      match natEq k dst with
+      match Nat.beq k dst with
       | true => taintJoin (L k) (L src)
       | false => L k
   | .aliasBind dst src => fun k =>
-      match natEq k dst with
+      match Nat.beq k dst with
       | true => taintJoin (L k) (L src)
       | false => L k
   | .commitStep _ => L
@@ -136,9 +120,9 @@ private theorem taintLe_match_join (b : Bool) (x y : TaintLevel) :
 theorem stepLedger_monotone (L : AliasLedger) (s : TurnStep) (k : Nat) :
     taintLe (L k) (stepLedger L s k) := by
   cases s with
-  | readStep h ch => exact taintLe_match_join (natEq k h) (L k) (channelTaint ch)
-  | draftStep dst src => exact taintLe_match_join (natEq k dst) (L k) (L src)
-  | aliasBind dst src => exact taintLe_match_join (natEq k dst) (L k) (L src)
+  | readStep h ch => exact taintLe_match_join (Nat.beq k h) (L k) (channelTaint ch)
+  | draftStep dst src => exact taintLe_match_join (Nat.beq k dst) (L k) (L src)
+  | aliasBind dst src => exact taintLe_match_join (Nat.beq k dst) (L k) (L src)
   | commitStep _ => exact taintLe_refl (L k)
 
 /-- Trace monotonicity (`0` axioms): once a handle reaches `tainted`, no future trace

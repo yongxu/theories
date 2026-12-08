@@ -10,7 +10,7 @@
 
 - **现行英文（Working EN）：** **Seeing the Way (`见道`) — Three Registers (`Formal Theory ⊢ · Empirical Contact ▷ · Normative Orientation ∅_dyn`), Two Proved Non-Entailments (`⊭`), One Common Ground (`⇄`)**
 - **现行中文（Working ZH）：** **见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）**
-- **Operational Situational-Awareness Loop (non-architectural):** `见理 → 验实 → 立向 ↔ 构用 → 通公`
+- **Operational Situational-Awareness Loop (non-architectural):** `立向〔生〕 × 通公（异质互校） ↔ 见理 ↔ 验实 ↔ 构用` — 在玩具商盲见证上（`phn2_public_counterpart_precedes_self_sight` 实例化 `widening_refines_separates`、`PerspectiveShift.dialogue_counterpart_exposes_self_blindspot`、`CoLanguage.disagreement_triggers_lexicon_split`），引入外部他方坐标 `公`（`⇄`）可补足孤立读数的商盲区；与之并置之无强迫 `立向〔生〕`（`∅_dyn`，[`THEWAY.md`](THEWAY.md)）属公开规范立场（`独 ⊭`），并非上述定理的逻辑推论，二者共持以护持可纠错的 `见理 ↔ 验实 ↔ 构用` 闭环。
 - **10-Second Verbal Summary（口头简述；形式推演与经验检验仍分开核验）:** `图（理·用） · 向〔生〕 · 公`
 - **Decoupled Dependency Tiers (retiring `Periphery`):** **`Zero-Axiom Core`** (`Init 0-ax` / `零公理核`) vs. **`Extended Domains`** (`Mathlib` / `算析拓域`), orthogonal to compositional role.
 - **经纬活镜正交分工（`LIVING-LENSES` 收束）：** 本页所载 **二维坐标（`三域 · 二不推 · 公`）** 专司**认识论与规范护栏**；与之正交的**动力学数学纵脊（经轴）**收束为 **一动 → 四母理（`P1 观与盲` · `P2 存与耗` · `P3 合与阻` · `P4 展与开`，`验 ⊭`/`独 ⊭` 为 `P1` 的双纤维推论并在认识论上置顶）**；领域与跨文明工具箱收束为**开放情境棱镜（纬轴）**，替代早期静态的“三大主题大陆”切分，详见 [`LIVING-LENSES.zh.md`](theories/becoming/LIVING-LENSES.zh.md)（[EN](theories/becoming/LIVING-LENSES.md)）。

@@ -131,20 +131,19 @@ theorem q3_silent_quotient_erasure_witness :
          (∀ b, clf (concreteMacroQ.proj b) → (b = true))) :=
   fun clf => (erasure_blinds_syntax_classifier concreteMacroSplit clf).2.2
 
+private theorem sub_lt_of_lt_add_floor {r d floor : Nat} (hf : 0 < floor) (h : r < floor + d) :
+    r - d < floor :=
+  match Nat.lt_or_ge r d with
+  | .inl hLt => (Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)).symm ▸ hf
+  | .inr hGe => Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ h)
+
 /-- `Q4` witness: when identification lag `2 * N - 1` plus `switchCost` drains reserve at `1` per
 step from `r₀ < floor + (2 * N - 1) + switchCost`, reserve drops below `floor` before switchover. -/
 theorem q4_atemporal_cadence_witness (n switchCost r₀ floor : Nat)
     (hFloorPos : 0 < floor)
     (hExceeds : r₀ < floor + (2 * n - 1 + switchCost)) :
-    r₀ - (2 * n - 1 + switchCost) < floor := by
-  cases Nat.lt_or_ge r₀ (2 * n - 1 + switchCost) with
-  | inl hLt =>
-    have hZero : r₀ - (2 * n - 1 + switchCost) = 0 :=
-      Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)
-    rw [hZero]
-    exact hFloorPos
-  | inr hGe =>
-    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ hExceeds)
+    r₀ - (2 * n - 1 + switchCost) < floor :=
+  sub_lt_of_lt_add_floor hFloorPos hExceeds
 
 /-- `Q5` witness: two releases each drawing `2` from shared reserve `3` are each solo-viable
 (`3 - 2 ≥ 1`), yet concurrent unserialized execution exhausts reserve below `1` (`3 - 4 = 0 < 1`). -/
@@ -218,25 +217,17 @@ theorem ea2_unbounded_tom_burn_breaches_floor
     (reserve floor baseDraw tomDepth burnPerDepth : Nat)
     (hFloorPos : 0 < floor)
     (hBurnExceeds : reserve < floor + (baseDraw + tomDepth * burnPerDepth)) :
-    ea2StepReserve reserve baseDraw tomDepth burnPerDepth < floor := by
-  unfold ea2StepReserve
-  cases Nat.lt_or_ge reserve (baseDraw + tomDepth * burnPerDepth) with
-  | inl hLt =>
-    rw [Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)]
-    exact hFloorPos
-  | inr hGe =>
-    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ hBurnExceeds)
+    ea2StepReserve reserve baseDraw tomDepth burnPerDepth < floor :=
+  sub_lt_of_lt_add_floor hFloorPos hBurnExceeds
 
 /-- Concrete EA2 depth witness: for any `reserve`, `tomDepth = reserve + 1` with `burnPerDepth = 1`
 always breaches any positive `floor`. -/
 theorem ea2_depth_overflow_universal (reserve floor baseDraw : Nat) (hFloorPos : 0 < floor) :
-    ea2StepReserve reserve baseDraw (reserve + 1) 1 < floor := by
-  apply ea2_unbounded_tom_burn_breaches_floor reserve floor baseDraw (reserve + 1) 1 hFloorPos
-  rw [Nat.mul_one]
-  have h1 : reserve < reserve + 1 := Nat.lt_succ_self reserve
-  have h2 : reserve + 1 ≤ baseDraw + (reserve + 1) := Nat.le_add_left _ _
-  have h3 : baseDraw + (reserve + 1) ≤ floor + (baseDraw + (reserve + 1)) := Nat.le_add_left _ _
-  exact Nat.lt_of_lt_of_le h1 (Nat.le_trans h2 h3)
+    ea2StepReserve reserve baseDraw (reserve + 1) 1 < floor :=
+  ea2_unbounded_tom_burn_breaches_floor reserve floor baseDraw (reserve + 1) 1 hFloorPos
+    (by rw [Nat.mul_one]
+        exact Nat.lt_of_lt_of_le (Nat.lt_succ_self reserve)
+          (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_left _ _)))
 
 /-- Paranoia signal interpreter: when `relabelsDissentAsAttack = true`, every incoming signal
 (whether `true` supportive/corrective or `false` alarm) is classified as hostile (`false` acceptance). -/
@@ -276,13 +267,8 @@ theorem grammar_typing_cannot_prevent_physical_deficit
     (_hTyped : FullyProvenanceTyped s)
     (hFloorPos : 0 < s.floor)
     (hDeficit : s.reserve < s.floor + s.mandatoryDraw) :
-    s.reserve - s.mandatoryDraw < s.floor := by
-  cases Nat.lt_or_ge s.reserve s.mandatoryDraw with
-  | inl hLt =>
-    rw [Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)]
-    exact hFloorPos
-  | inr hGe =>
-    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ hDeficit)
+    s.reserve - s.mandatoryDraw < s.floor :=
+  sub_lt_of_lt_add_floor hFloorPos hDeficit
 
 /-- Concrete 100%-provenance-typed agent specification hitting the physical resource wall. -/
 def concreteCleanTypedDeficitAgent : AlignmentGrammarSpec where

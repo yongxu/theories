@@ -1348,9 +1348,11 @@ def _verify_downstream_convergence() -> dict[str, Any]:
     dag_sv = dag.get("schema_version")
     require(isinstance(dag_sv, str) and dag_sv.startswith("3."), f"Expected daoli-glyph-dag schema_version >= 3.0.0, got {dag_sv!r}")
 
-    pure_grammar = dag.get("lexical_substrate", {}).get("pure_grammar", [])
-    require("当" not in pure_grammar, "Unsplit `当` still present in lexical_substrate.pure_grammar")
-    unmapped_yet = dag.get("lexical_substrate", {}).get("unmapped_yet", [])
+    sub = dag.get("lexical_substrate", {})
+    relators = sub.get("structural_relators", [])
+    require(bool(relators), "Missing lexical_substrate.structural_relators")
+    require("当" not in relators, "Unsplit `当` still present in lexical_substrate.structural_relators")
+    unmapped_yet = sub.get("unmapped_yet", [])
     require("如" in unmapped_yet, "Rule 2 violation: `如` missing from lexical_substrate.unmapped_yet")
 
     map_role_leaks: list[str] = []
@@ -1415,7 +1417,7 @@ def _verify_downstream_convergence() -> dict[str, Any]:
     return {
         "daoli_glyph_dag": {
             "schema_version": dag_sv,
-            "bare_dang_in_pure_grammar": False,
+            "bare_dang_in_structural_relators": False,
             "ru_in_unmapped_yet": True,
             "legacy_role_map_count": 0,
         },

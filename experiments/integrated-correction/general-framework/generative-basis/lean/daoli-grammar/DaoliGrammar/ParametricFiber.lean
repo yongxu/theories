@@ -4,6 +4,7 @@ Init-only, 0 axioms ([]).
 -/
 import DaoliGrammar.Metatheory
 import DaoliGrammar.Substrate
+import DaoliGrammar.Alignment.Core
 
 set_option genInjectivity false
 
@@ -33,47 +34,7 @@ abbrev Commutative {V : Type u} (M : ValueBase V) : Prop := CognitiveSubstrate.C
 
 abbrev TotalOrder {V : Type u} (M : ValueBase V) : Prop := CognitiveSubstrate.TotalOrder M
 
-/-! ## 2. Elementary `Nat` Order / `natMax` / `natMin` Helpers (Aliases onto `CognitiveSubstrate`) -/
-
-abbrev natLe_true_iff_le : ∀ (m n : Nat), natLe m n = true ↔ m ≤ n :=
-  CognitiveSubstrate.natLe_true_iff_le
-
-abbrev natLe_false_le : ∀ (m n : Nat), natLe m n = false → n ≤ m :=
-  CognitiveSubstrate.natLe_false_le
-
-abbrev natLe_trans {a b c : Nat} (h1 : natLe a b = true) (h2 : natLe b c = true) :
-    natLe a c = true :=
-  CognitiveSubstrate.natLe_trans h1 h2
-
-theorem natMax_zero_left (b : Nat) : natMax 0 b = b := rfl
-
-abbrev natMax_zero_right : ∀ (a : Nat), natMax a 0 = a :=
-  CognitiveSubstrate.nmax_zero_right
-
-abbrev natMax_le_left (a b : Nat) : a ≤ natMax a b :=
-  CognitiveSubstrate.nmax_le_left a b
-
-abbrev natMax_le_right (a b : Nat) : b ≤ natMax a b :=
-  CognitiveSubstrate.nmax_le_right a b
-
-abbrev natMax_le_of {a b c : Nat} (ha : a ≤ c) (hb : b ≤ c) : natMax a b ≤ c :=
-  CognitiveSubstrate.nmax_le_of ha hb
-
-theorem natMax_mono {a b c d : Nat} (hab : a ≤ b) (hcd : c ≤ d) :
-    natMax a c ≤ natMax b d :=
-  natMax_le_of (Nat.le_trans hab (natMax_le_left b d)) (Nat.le_trans hcd (natMax_le_right b d))
-
-abbrev natMax_comm (a b : Nat) : natMax a b = natMax b a :=
-  CognitiveSubstrate.nmax_comm a b
-
-abbrev natMax_assoc (a b c : Nat) : natMax (natMax a b) c = natMax a (natMax b c) :=
-  CognitiveSubstrate.nmax_assoc a b c
-
-abbrev natMin_mono {a b c d : Nat} (hab : natLe a b = true) (hcd : natLe c d = true) :
-    natLe (natMin a c) (natMin b d) = true :=
-  CognitiveSubstrate.natMin_mono hab hcd
-
-/-! ## 3. Core `ValueBase` Fibers (Aliases onto `CognitiveSubstrate`) -/
+/-! ## 2. Core `ValueBase` Fibers (Aliases onto `CognitiveSubstrate`) -/
 
 abbrev boolAndBase : ValueBase Bool := CognitiveSubstrate.boolAndBase
 
@@ -85,7 +46,7 @@ abbrev prodBase {V₁ : Type u} {V₂ : Type v} (M₁ : ValueBase V₁) (M₂ : 
     ValueBase (V₁ × V₂) :=
   CognitiveSubstrate.prodBase M₁ M₂
 
-/-! ## 4. New Fiber 1 (`CB1–4` Complexity): `WorkDepthFiber` (Additive Work × Max Depth) -/
+/-! ## 3. New Fiber 1 (`CB1–4` Complexity): `WorkDepthFiber` (Additive Work × Max Depth) -/
 
 /-- Complexity / computational resource point `(work, depth)` for `CB1–4`. -/
 structure WorkDepthPoint where
@@ -101,11 +62,14 @@ def WorkDepthFiber : ValueBase WorkDepthPoint where
   le_trans h1 h2 := ⟨Nat.le_trans h1.1 h2.1, Nat.le_trans h1.2 h2.2⟩
   zero_add a := by
     cases a
-    exact congr (congrArg WorkDepthPoint.mk (Nat.zero_add _)) (natMax_zero_left _)
+    exact congr (congrArg WorkDepthPoint.mk (Nat.zero_add _)) (CognitiveSubstrate.nmax_zero_left _)
   add_zero a := by
     cases a
-    exact congr (congrArg WorkDepthPoint.mk (Nat.add_zero _)) (natMax_zero_right _)
-  add_le_add h1 h2 := ⟨Nat.add_le_add h1.1 h2.1, natMax_mono h1.2 h2.2⟩
+    exact congr (congrArg WorkDepthPoint.mk (Nat.add_zero _)) (CognitiveSubstrate.nmax_zero_right _)
+  add_le_add h1 h2 :=
+    ⟨Nat.add_le_add h1.1 h2.1,
+     CognitiveSubstrate.nmax_le_of (Nat.le_trans h1.2 (CognitiveSubstrate.nmax_le_left _ _))
+       (Nat.le_trans h2.2 (CognitiveSubstrate.nmax_le_right _ _))⟩
 
 theorem workDepthFiber_valid :
     Associative WorkDepthFiber ∧ Commutative WorkDepthFiber ∧ Interchange WorkDepthFiber := by
@@ -113,16 +77,15 @@ theorem workDepthFiber_valid :
   · intro a b c
     cases a; cases b; cases c
     dsimp [WorkDepthFiber]
-    exact congr (congrArg WorkDepthPoint.mk (Nat.add_assoc _ _ _)) (natMax_assoc _ _ _)
+    exact congr (congrArg WorkDepthPoint.mk (Nat.add_assoc _ _ _)) (CognitiveSubstrate.nmax_assoc _ _ _)
   · intro a b
     cases a; cases b
     dsimp [WorkDepthFiber]
-    exact congr (congrArg WorkDepthPoint.mk (Nat.add_comm _ _)) (natMax_comm _ _)
+    exact congr (congrArg WorkDepthPoint.mk (Nat.add_comm _ _)) (CognitiveSubstrate.nmax_comm _ _)
   · rintro ⟨wa, da⟩ ⟨wb, db⟩ ⟨wc, dc⟩ ⟨wd, dd⟩
     dsimp [WorkDepthFiber]
     refine congr (congrArg WorkDepthPoint.mk (Nat.add_add_add_comm wa wb wc wd)) ?_
-    rw [natMax_assoc da db (natMax dc dd), ← natMax_assoc db dc dd,
-        natMax_comm db dc, natMax_assoc dc db dd, ← natMax_assoc da dc (natMax db dd)]
+    exact CognitiveSubstrate.natMaxBase_interchange da db dc dd
 
 theorem workDepthFiber_not_idempotent : ¬ Idempotent WorkDepthFiber := by
   intro hIdem
@@ -192,89 +155,19 @@ theorem orderTower_unfold_dpi {V : Type u} {M : ValueBase V} {n : Nat} {α : Typ
 theorem lossTag_le_trans {a b c : LossTag}
     (h1 : LossTag.le a b = true) (h2 : LossTag.le b c = true) :
     LossTag.le a c = true := by
-  cases a with
-  | exact => rfl
-  | coarsened =>
-    cases b with
-    | exact => cases h1
-    | coarsened => exact h2
-    | finiteWindow _ =>
-      cases c with
-      | exact => cases h2
-      | coarsened => cases h2
-      | finiteWindow _ => rfl
-  | finiteWindow m =>
-    cases b with
-    | exact => cases h1
-    | coarsened => cases h1
-    | finiteWindow n =>
-      cases c with
-      | exact => cases h2
-      | coarsened => cases h2
-      | finiteWindow k => exact natLe_trans h2 h1
+  cases a <;> cases b <;> cases c <;>
+    first | rfl | exact h2 | cases h1 | cases h2 | exact CognitiveSubstrate.natLe_trans h2 h1
 
 theorem lossTag_join_mono {a b c d : LossTag}
     (hab : LossTag.le a b = true) (hcd : LossTag.le c d = true) :
     LossTag.le (LossTag.join a c) (LossTag.join b d) = true := by
-  cases a with
-  | exact =>
-    cases b with
-    | exact =>
-      cases c <;> cases d <;> first | exact hcd | cases hcd
-    | coarsened =>
-      cases c <;> cases d <;> first | rfl | exact hcd | cases hcd
-    | finiteWindow hb =>
-      cases c with
-      | exact => cases d <;> rfl
-      | coarsened =>
-        cases d with
-        | exact => cases hcd
-        | coarsened => rfl
-        | finiteWindow _ => rfl
-      | finiteWindow hc =>
-        cases d with
-        | exact => cases hcd
-        | coarsened => cases hcd
-        | finiteWindow hd => exact natLe_trans (natLe_min_right hb hd) hcd
-  | coarsened =>
-    cases b with
-    | exact => cases hab
-    | coarsened =>
-      cases c <;> cases d <;> first | rfl | exact hcd | cases hcd
-    | finiteWindow hb =>
-      cases c with
-      | exact => cases d <;> rfl
-      | coarsened =>
-        cases d with
-        | exact => cases hcd
-        | coarsened => rfl
-        | finiteWindow _ => rfl
-      | finiteWindow hc =>
-        cases d with
-        | exact => cases hcd
-        | coarsened => cases hcd
-        | finiteWindow hd => exact natLe_trans (natLe_min_right hb hd) hcd
-  | finiteWindow ha =>
-    cases b with
-    | exact => cases hab
-    | coarsened => cases hab
-    | finiteWindow hb =>
-      cases c with
-      | exact =>
-        cases d with
-        | exact => exact hab
-        | coarsened => exact hab
-        | finiteWindow hd => exact natLe_trans (natLe_min_left hb hd) hab
-      | coarsened =>
-        cases d with
-        | exact => cases hcd
-        | coarsened => exact hab
-        | finiteWindow hd => exact natLe_trans (natLe_min_left hb hd) hab
-      | finiteWindow hc =>
-        cases d with
-        | exact => cases hcd
-        | coarsened => cases hcd
-        | finiteWindow hd => exact natMin_mono hab hcd
+  cases a <;> cases b <;> cases c <;> cases d <;>
+    first | rfl | exact hab | exact hcd | exact Bool.noConfusion hab | exact Bool.noConfusion hcd
+          | exact CognitiveSubstrate.natLe_min_right _ _
+          | exact CognitiveSubstrate.natLe_min_left _ _
+          | exact CognitiveSubstrate.natLe_trans (CognitiveSubstrate.natLe_min_right _ _) hcd
+          | exact CognitiveSubstrate.natLe_trans (CognitiveSubstrate.natLe_min_left _ _) hab
+          | exact CognitiveSubstrate.natMin_mono hab hcd
 
 /-- Bridge `CGG1`'s `LossTag` onto `ValueBase LossTag` (`0` axioms). -/
 def lossTagBase : ValueBase LossTag where
@@ -304,78 +197,44 @@ def stratumBase : ValueBase Stratum where
   add_zero a := by cases a <;> rfl
   add_le_add := stratum_join_mono
 
-/-- `CGG3`'s 5-stage projection taxonomy aligned 1:1 with `CognitiveGrammarAlignment.ProjectionStage`. -/
-inductive ProjectionStage : Type where
-  | coordinate
-  | subsystem
-  | decoherence
-  | conditioning
-  | macroSummary
+/-- Unified 5-stage projection taxonomy aliased onto `CognitiveGrammarAlignment.ProjectionStage`. -/
+abbrev ProjectionStage := CognitiveGrammarAlignment.ProjectionStage
 
-def ProjectionStage.rank : ProjectionStage → Nat
-  | .coordinate => 0
-  | .subsystem => 1
-  | .decoherence => 2
-  | .conditioning => 3
-  | .macroSummary => 4
+def projectionStageJoin (a b : ProjectionStage) : ProjectionStage :=
+  match natLe a.rank b.rank with
+  | true => b
+  | false => a
 
-def ProjectionStage.isLosslessBase : ProjectionStage → Bool
-  | .coordinate => true
-  | .subsystem => false
-  | .decoherence => false
-  | .conditioning => false
-  | .macroSummary => false
-
-def ProjectionStage.join (a b : ProjectionStage) : ProjectionStage :=
-  if natLe a.rank b.rank then b else a
-
-def ProjectionStage.toLossTag : ProjectionStage → LossTag
+def projectionStageToLossTag : ProjectionStage → LossTag
   | .coordinate => .exact
   | .subsystem => .coarsened
   | .decoherence => .coarsened
   | .conditioning => .coarsened
   | .macroSummary => .coarsened
 
-private theorem projectionStage_zero_join (a : ProjectionStage) :
-    ProjectionStage.join .coordinate a = a := by
-  cases a <;> rfl
-
-private theorem projectionStage_join_zero (a : ProjectionStage) :
-    ProjectionStage.join a .coordinate = a := by
-  cases a <;> rfl
-
 private theorem projectionStage_join_mono {a b c d : ProjectionStage}
     (hab : a.rank ≤ b.rank) (hcd : c.rank ≤ d.rank) :
-    (ProjectionStage.join a c).rank ≤ (ProjectionStage.join b d).rank := by
-  cases a <;> cases b <;> cases c <;> cases d <;>
-    first
-    | exact Nat.le_refl _
-    | exact Nat.zero_le _
-    | exact Nat.le_succ _
-    | exact Nat.le_trans (Nat.le_succ _) (Nat.le_succ _)
-    | exact Nat.le_trans (Nat.le_succ _) (Nat.le_trans (Nat.le_succ _) (Nat.le_succ _))
-    | exact absurd hab (Nat.not_succ_le_zero _)
-    | exact absurd hcd (Nat.not_succ_le_zero _)
-    | exact absurd (Nat.le_of_succ_le_succ hab) (Nat.not_succ_le_zero _)
-    | exact absurd (Nat.le_of_succ_le_succ hcd) (Nat.not_succ_le_zero _)
-    | exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hab)) (Nat.not_succ_le_zero _)
-    | exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hcd)) (Nat.not_succ_le_zero _)
-    | exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hab))) (Nat.not_succ_le_zero _)
-    | exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hcd))) (Nat.not_succ_le_zero _)
+    (projectionStageJoin a c).rank ≤ (projectionStageJoin b d).rank := by
+  unfold projectionStageJoin
+  cases hac : natLe a.rank c.rank <;> cases hbd : natLe b.rank d.rank <;> dsimp only
+  · exact hab
+  · exact Nat.le_trans hab ((CognitiveSubstrate.natLe_true_iff_le b.rank d.rank).mp hbd)
+  · exact Nat.le_trans hcd (CognitiveSubstrate.natLe_false_le b.rank d.rank hbd)
+  · exact hcd
 
 /-- Bridge `CGG3`'s 5-stage `ProjectionStage` onto `ValueBase ProjectionStage` (`0` axioms). -/
 def projectionStageBase : ValueBase ProjectionStage where
   zero := .coordinate
-  add := ProjectionStage.join
+  add := projectionStageJoin
   le a b := a.rank ≤ b.rank
   le_refl _ := Nat.le_refl _
   le_trans := fun h1 h2 => Nat.le_trans h1 h2
-  zero_add := projectionStage_zero_join
-  add_zero := projectionStage_join_zero
+  zero_add a := by cases a <;> rfl
+  add_zero a := by cases a <;> rfl
   add_le_add := projectionStage_join_mono
 
 theorem projectionStage_toLossTag_mono {a b : ProjectionStage} (h : projectionStageBase.le a b) :
-    lossTagBase.le a.toLossTag b.toLossTag := by
+    lossTagBase.le (projectionStageToLossTag a) (projectionStageToLossTag b) := by
   cases a <;> cases b <;> first | rfl | exact absurd h (Nat.not_succ_le_zero _)
 
 /-! ## 7. Parametric Coarsening Blindness & Stage-1 Unitary vs. Lossy Stages -/
@@ -395,31 +254,9 @@ theorem parametric_coarsening_blindness {X : Type u} {S : Type v} {V : Type w}
     rw [hq x, hq y, hmerge]
   exact ⟨hEq, M.le_of_eq hEq, M.le_of_eq hEq.symm⟩
 
-/-- Stage-1 coordinate unitary / lossless bijection (`ProjectionStage.coordinate`). -/
-structure Stage1Unitary (X : Type u) (Y : Type v) where
-  fwd : X → Y
-  inv : Y → X
-  leftInv : ∀ x, inv (fwd x) = x
-  rightInv : ∀ y, fwd (inv y) = y
-  stage : ProjectionStage := .coordinate
-
-private theorem stage1_fwd_reach {X : Type u} {Y : Type v}
-    (b : Stage1Unitary X Y) {relX : Rel X} {relY : Rel Y}
-    (hStep : ∀ x₁ x₂, relX x₁ x₂ → relY (b.fwd x₁) (b.fwd x₂))
-    {x₁ x₂ : X} (hReach : Reach relX x₁ x₂) :
-    Reach relY (b.fwd x₁) (b.fwd x₂) :=
-  Reach.recOn (motive := fun a c => Reach relY (b.fwd a) (b.fwd c)) hReach
-    (fun z => Reach.refl (b.fwd z))
-    (fun hxy _ ih => Reach.step (hStep _ _ hxy) ih)
-
-private theorem stage1_inv_reach {X : Type u} {Y : Type v}
-    (b : Stage1Unitary X Y) {relX : Rel X} {relY : Rel Y}
-    (hStepRev : ∀ y₁ y₂, relY y₁ y₂ → relX (b.inv y₁) (b.inv y₂))
-    {y₁ y₂ : Y} (hReach : Reach relY y₁ y₂) :
-    Reach relX (b.inv y₁) (b.inv y₂) :=
-  Reach.recOn (motive := fun a c => Reach relX (b.inv a) (b.inv c)) hReach
-    (fun z => Reach.refl (b.inv z))
-    (fun hyz _ ih => Reach.step (hStepRev _ _ hyz) ih)
+/-- Stage-1 coordinate unitary / lossless bijection aliased onto `CognitiveGrammarAlignment.Stage1Bijection`. -/
+abbrev Stage1Unitary (X : Type u) (Y : Type v) :=
+  CognitiveGrammarAlignment.Stage1Bijection X Y
 
 /-- Stage-1 lossless unitary bijections preserve reachability in both directions. -/
 theorem stage1_unitary_preserves_reach {X : Type u} {Y : Type v}
@@ -427,16 +264,7 @@ theorem stage1_unitary_preserves_reach {X : Type u} {Y : Type v}
     (hConj : ∀ x₁ x₂, relX x₁ x₂ ↔ relY (b.fwd x₁) (b.fwd x₂))
     (x₁ x₂ : X) :
     Reach relX x₁ x₂ ↔ Reach relY (b.fwd x₁) (b.fwd x₂) :=
-  ⟨fun h => stage1_fwd_reach b (fun a c hac => (hConj a c).mp hac) h,
-   fun h => by
-     have hInv : ∀ y₁ y₂, relY y₁ y₂ → relX (b.inv y₁) (b.inv y₂) := by
-       intro y₁ y₂ hy
-       have hConjInv := (hConj (b.inv y₁) (b.inv y₂)).mpr
-       rw [b.rightInv y₁, b.rightInv y₂] at hConjInv
-       exact hConjInv hy
-     have hr := stage1_inv_reach b hInv h
-     rw [b.leftInv x₁, b.leftInv x₂] at hr
-     exact hr⟩
+  CognitiveGrammarAlignment.stage1_bijection_preserves_reach b hConj x₁ x₂
 
 /-- Lossy projection stage (`stage.isLosslessBase = false`) with section witnessing its quotient. -/
 structure LossyStageProj (X : Type u) (S : Type v) where

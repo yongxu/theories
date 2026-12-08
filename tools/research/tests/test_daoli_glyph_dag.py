@@ -68,7 +68,8 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(metrics["roots"], 30)
         self.assertEqual(metrics["derived"], 239)
         self.assertEqual(metrics["total_formal"], 269)
-        self.assertEqual(metrics["pure_grammar"], 15)
+        self.assertEqual(metrics["structural_relators"], 15)
+        self.assertEqual(metrics["structural_operator_registry_count"], 16)
         self.assertEqual(metrics["logic_combinators"], 27)
         self.assertEqual(metrics["order_polarity"], 4)
         self.assertEqual(metrics["finite_numerals"], 6)
@@ -104,7 +105,8 @@ class DaoliGlyphDagTests(unittest.TestCase):
             269,
         )
         self.assertEqual(data.get("schema_version"), "3.1.0")
-        self.assertNotIn("当", data["lexical_substrate"]["pure_grammar"])
+        self.assertNotIn("当", data["lexical_substrate"]["structural_relators"])
+        self.assertNotIn("pure_grammar", data["lexical_substrate"])
         self.assertEqual(len(data["cp1_fiber_table"]), 4)
         self.assertEqual(len(data["syntactic_fibers"]["heads"]), 18)
         self.assertEqual(data["slot_matrix_189"]["slot_accounting"]["total_189_slots"], 189)
@@ -367,18 +369,18 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertTrue(any("slot-anchor pin mismatch (Check 19)" in e for e in errs_swap), errs_swap)
 
     def test_rejects_stratified_lexical_substrate_tampers(self):
-        """Check 1 tamper tests: cross-stratum overlap, unobserved char allowed in unmapped_yet, pure_grammar > 20, missing key."""
+        """Check 1 tamper tests: cross-stratum overlap, unobserved char allowed in unmapped_yet, structural_relators > 20, missing key, legacy pure_grammar."""
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
         decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
 
-        # 1. Cross-stratum duplicate between pure_grammar and logic_combinators, and between pure_grammar and unmapped_yet
+        # 1. Cross-stratum duplicate between structural_relators and logic_combinators, and between structural_relators and unmapped_yet
         dup = copy.deepcopy(data)
-        dup["lexical_substrate"]["pure_grammar"] += "且"
+        dup["lexical_substrate"]["structural_relators"] += "且"
         errs_dup, _, _ = dgd.verify_data(dup, dgd.ROOT, decl_map)
         self.assertTrue(any("Overlap across lexical_substrate strata" in e for e in errs_dup), errs_dup)
 
         dup_unmapped = copy.deepcopy(data)
-        dup_unmapped["lexical_substrate"]["pure_grammar"] += "如"
+        dup_unmapped["lexical_substrate"]["structural_relators"] += "如"
         errs_dup_u, _, _ = dgd.verify_data(dup_unmapped, dgd.ROOT, decl_map)
         self.assertTrue(any("Overlap across lexical_substrate strata" in e for e in errs_dup_u), errs_dup_u)
 
@@ -389,11 +391,17 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertEqual(errs_unobs, [], errs_unobs)
         self.assertIn("哉", metrics_unobs["substrate_unobserved"])
 
-        # 3. pure_grammar exceeding 20 chars
+        # 3. structural_relators exceeding 20 chars
         over = copy.deepcopy(data)
-        over["lexical_substrate"]["pure_grammar"] += "甲乙丙丁戊己"
+        over["lexical_substrate"]["structural_relators"] += "甲乙丙丁戊己"
         errs_over, _, _ = dgd.verify_data(over, dgd.ROOT, decl_map)
-        self.assertTrue(any("lexical_substrate.pure_grammar length" in e and "> 20" in e for e in errs_over), errs_over)
+        self.assertTrue(any("lexical_substrate.structural_relators length" in e and "> 20" in e for e in errs_over), errs_over)
+
+        # 3b. Legacy pure_grammar key must be rejected by Check 1
+        legacy_pg = copy.deepcopy(data)
+        legacy_pg["lexical_substrate"]["pure_grammar"] = legacy_pg["lexical_substrate"].pop("structural_relators")
+        errs_pg, _, _ = dgd.verify_data(legacy_pg, dgd.ROOT, decl_map)
+        self.assertTrue(any("Legacy 'pure_grammar'" in e for e in errs_pg), errs_pg)
 
         # 4. Missing required keys in lexical_substrate (including unmapped_yet)
         for missing_key in ("finite_numerals", "unmapped_yet", "normative_modals_fw2"):
@@ -764,6 +772,66 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertIn("文法 Lean 标识符", atlas)
         self.assertNotIn("旧 Lean 标识符", atlas)
         self.assertIn("25. 语义核审台账", atlas)
+        self.assertIn("26. 域无关结构算子显式定型", atlas)
+        self.assertNotIn("纯语法虚词集", atlas)
+        self.assertNotIn("Tier A 虚", atlas)
+        self.assertNotIn("Tier A（虚", atlas)
+
+    def test_rejects_structural_operator_registry_tampers(self):
+        """Check 26 tamper tests: coverage, preserve_in_compiler, filler slots, FW2 consistency, Lean anchors, Tier A framing."""
+        data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
+        decl_map = dgd.build_live_lean_decl_map(dgd.ROOT)
+
+        # 1. Dropped entry from structural_operator_registry
+        drop_reg = copy.deepcopy(data)
+        drop_reg["structural_operator_registry"] = drop_reg["structural_operator_registry"][1:]
+        errs_drop, _, _ = dgd.verify_data(drop_reg, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 26" in e and "coverage mismatch" in e for e in errs_drop), errs_drop)
+
+        # 2. preserve_in_compiler = False
+        no_pres = copy.deepcopy(data)
+        no_pres["structural_operator_registry"][0]["preserve_in_compiler"] = False
+        errs_pres, _, _ = dgd.verify_data(no_pres, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 26" in e and "preserve_in_compiler" in e for e in errs_pres), errs_pres)
+
+        # 3. Forbidden empty_filler slot_role
+        filler = copy.deepcopy(data)
+        filler["structural_operator_registry"][0]["slots"][0]["slot_role"] = "empty_filler"
+        errs_fill, _, _ = dgd.verify_data(filler, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 26" in e and "forbidden filler slot_role" in e for e in errs_fill), errs_fill)
+
+        # 4. FW2 mismatch on 为
+        bad_fw2 = copy.deepcopy(data)
+        wei_entry = next(e for e in bad_fw2["structural_operator_registry"] if e["char"] == "为")
+        wei_entry["fw2_slot_id"] = None
+        errs_fw2, _, _ = dgd.verify_data(bad_fw2, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 26" in e and "fw2_slot_id" in e for e in errs_fw2), errs_fw2)
+
+        # 5. S3-only sense with non-empty lean_anchors
+        bad_s3 = copy.deepcopy(data)
+        bad_s3["structural_operator_registry"][0]["stratum"] = "S3"
+        errs_s3, _, _ = dgd.verify_data(bad_s3, dgd.ROOT, decl_map)
+        self.assertTrue(any("Check 26" in e and "S3-only entry" in e for e in errs_s3), errs_s3)
+
+        # 6. Non-existent Lean anchor
+        bad_anc = copy.deepcopy(data)
+        bad_anc["structural_operator_registry"][0]["lean_anchors"] = ["becoming/Becoming/Grammar.lean:NonExistentRelator999"]
+        errs_anc, _, _ = dgd.verify_data(bad_anc, dgd.ROOT, decl_map)
+        self.assertTrue(any("NonExistentRelator999" in e for e in errs_anc), errs_anc)
+
+        # 7. Legacy Tier A (虚 / pure_grammar anywhere inside three_tier_boundary_law
+        bad_ttbl = copy.deepcopy(data)
+        bad_ttbl["three_tier_boundary_law"]["dependency_rule"] = "Tier A (虚 / Zero-Dynamics Pure-Logic) -> Tier B0"
+        errs_ttbl, _, _ = dgd.verify_data(bad_ttbl, dgd.ROOT, decl_map)
+        self.assertTrue(any("three_tier_boundary_law.dependency_rule" in e for e in errs_ttbl), errs_ttbl)
+
+        bad_ttbl_crit = copy.deepcopy(data)
+        bad_ttbl_crit["three_tier_boundary_law"]["tier_a_structural_operators"]["criterion"] += " (Tier A (虚)"
+        errs_ttbl_crit, _, _ = dgd.verify_data(bad_ttbl_crit, dgd.ROOT, decl_map)
+        self.assertTrue(
+            any("three_tier_boundary_law.tier_a_structural_operators.criterion" in e for e in errs_ttbl_crit),
+            errs_ttbl_crit,
+        )
 
     def test_dump_semantic_smoke(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))

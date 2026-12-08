@@ -4,7 +4,7 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Glyph Atlas](DAOLI-GLYPH-ATLAS.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成并经 **25 重结构、词表、DAG 与 Lean 声明名对齐校验**（不以语法检查替代 Lean 语义证明，逐字核审台账见 Check 25）。以 **`431` 闭集**（`30` 核心极核 + `239` 衍生字 + `162` 分层非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 正交扩展，含 `1` 依然未知 `如`）四篇 **`40` 节**、全篇 **`715` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `195/269` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图算析拓域模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节均在 `87` 模块中匹配 `165` 条 Lean 4 声明标识符**。
+> **Scope / 生成说明**：本卷由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 从 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成并经 **26 重结构、词表、DAG 与 Lean 声明名对齐校验**（不以语法检查替代 Lean 语义证明，逐字核审台账见 Check 25）。以 **`431` 闭集**（`30` 核心极核 + `239` 衍生字 + `162` 分层非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 正交扩展，含 `1` 依然未知 `如`）四篇 **`40` 节**、全篇 **`715` 汉字（`0 OOV`，动用 `30/30` 全部极核与 `195/269` 形式字）** 贯通 [`KERNEL.md`](../KERNEL.md)、[`ALIGNMENT-FOUNDATION.md`](../ALIGNMENT-FOUNDATION.md)、[`THEWAY.md`](../../../THEWAY.md) 与 `L2-continuous / L3-operator / OverlappingBoundaries` 全图算析拓域模块。除 Normative（`C28–C30` 刻意零动力学锚点 `∅_dyn`）外，其余 **`37` 节均在 `87` 模块中匹配 `165` 条 Lean 4 声明标识符**。
 
 ---
 

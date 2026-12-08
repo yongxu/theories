@@ -1,337 +1,526 @@
-// 《耗散篇》—— Becoming.Kernel.DissipativeOpen 核心母定理（纯古典文，跨宇宙多态，daoli-goal 独立校验，双核零公理导出）
+// 《耗散篇》—— Becoming.Kernel.DissipativeOpen 尺度、求和、网络与单系统迹耗散（律 1–22, 26–28，compress-v2 古典文）
 序。
-// 0. 核底构造
-型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
-  mk (w 为 α) (h 为 P w)。
-型 Prod.{u, v} (α 为 Type u) (β 为 Type v) 为 Type (max u v) 曰
-  mk (fst 为 α) (snd 为 β)。
-定 pfst.{u, v} (α 为 Type u) (β 为 Type v) (p 为 Prod.{u, v} α β) 为 α 曰
-  Prod.rec.{u, v, succ u} α β (函 (_ 为 Prod.{u, v} α β) => α) (函 (a 为 α) (_ 为 β) => a) p。
-定 psnd.{u, v} (α 为 Type u) (β 为 Type v) (p 为 Prod.{u, v} α β) 为 β 曰
-  Prod.rec.{u, v, succ v} α β (函 (_ 为 Prod.{u, v} α β) => β) (函 (_ 为 α) (b 为 β) => b) p。
 
-型 List.{u} (α 为 Type u) 为 Type u 曰
-  nil、 cons (hd 为 α) (tl 为 List.{u} α)。
+// ============================================================================
+// 0. 核底构造与极简自然数定式
+// ============================================================================
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+型 List.{u} (α:Type u):Type u 曰 nil:List α、 cons (hd:α) (tl:List α):List α。
+型 Mem.{u} (α:Type u) (a:α):List.{u} α→命 曰
+  head (tl:List.{u} α):Mem.{u} α a (List.cons.{u} α a tl)、
+  tail (hd:α) (tl:List.{u} α) (h:Mem.{u} α a tl):Mem.{u} α a (List.cons.{u} α hd tl)。
+型 Perm.{u} (α:Type u):List.{u} α→List.{u} α→命 曰
+  nil:Perm.{u} α (List.nil.{u} α) (List.nil.{u} α)、
+  cons (x:α) {l1 l2:List.{u} α} (h:Perm.{u} α l1 l2):Perm.{u} α (List.cons.{u} α x l1) (List.cons.{u} α x l2)、
+  swap (x y:α) (l:List.{u} α):Perm.{u} α (List.cons.{u} α y (List.cons.{u} α x l)) (List.cons.{u} α x (List.cons.{u} α y l))、
+  trans {l1 l2 l3:List.{u} α} (h1:Perm.{u} α l1 l2) (h2:Perm.{u} α l2 l3):Perm.{u} α l1 l3。
+型 Le (n:数):数→命 曰 refl:Le n n、 step (m:数) (h:Le n m):Le n (继 m)。
 
-构 Process.{u, v} (S 为 Type u) (A 为 Type v) 为 Type (max u v) 曰
-  step 为 由 S 至 由 A 至 由 S 至 命。
-型 Trace.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) 为 由 S 至 由 List.{v} A 至 由 S 至 命 曰
-  nil (s 为 S) 为 Trace.{u, v} S A P s (List.nil.{v} A) s、
-  cons (s 为 S) (m 为 S) (t 为 S) (a 为 A) (as 为 List.{v} A) (hs 为 @Process.step.{u, v} S A P s a m) (ht 为 Trace.{u, v} S A P m as t) 为 Trace.{u, v} S A P s (List.cons.{v} A a as) t。
+律 exfalso_thm (P:命) (h:悖):P 证 反 h。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:∀ w:α,P w→G):G 证 拆 e 曰 ⟨w,h⟩、确 (k w h)。
+定 listMap.{u,v} (A:Type u) (B:Type v) (f:A→B) (l:List.{u} A):List.{v} B 曰
+  List.rec.{u,succ v} A (函 (_:List.{u} A)=>List.{v} B) (List.nil.{v} B) (函 (a:A) (_:List.{u} A) (r:List.{v} B)=>List.cons.{v} B (f a) r) l。
+定 total.{q} (α:Type q) (l:List.{q} α) (f:α→数):数 曰
+  List.rec.{q,1} α (函 (_:List.{q} α)=>数) 零 (函 (hd:α) (_:List.{q} α) (ih:数)=>加 (f hd) ih) l。
 
-律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
-  确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
-律 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
-  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x))。
-律 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
-  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
-律 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 证
-  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
-律 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 证
-  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
-律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
-  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+定 eq_s.{u} (A:Type u) (P:A→命) (x y:A) (q:x=y) (hx:P x):P y 曰 @同之归.{succ u,0} A x (函 (z:A) (_:x=z)=>P z) hx y q。
+定 eq_sy.{u} (A:Type u) (x y:A) (q:x=y):y=x 曰 eq_s.{u} A (函 (z:A)=>z=x) x y q (@自同.{succ u} A x)。
+定 eq_tr.{u} (A:Type u) (x y z:A) (h1:x=y) (h2:y=z):x=z 曰 eq_s.{u} A (函 (w:A)=>x=w) y z h2 h1。
+定 eq_cg.{u,v} (A:Type u) (B:Type v) (f:A→B) (x y:A) (h:x=y):f x=f y 曰 eq_s.{u} A (函 (z:A)=>f x=f z) x y h (@自同.{succ v} B (f x))。
 
-律 nat_add_zero (n 为 数) 为 加 n 零 同于 n 证
-  确 (数之归 (函 (k 为 数) => 加 k 零 同于 k) (@自同.{1} 数 零)
-    (函 (k 为 数) (ih 为 加 k 零 同于 k) => eq_subst.{0} 数 (函 (z 为 数) => 继 (加 k 零) 同于 继 z) (加 k 零) k ih (@自同.{1} 数 (继 (加 k 零)))) n)。
-律 nat_add_succ (n 为 数) (m 为 数) 为 加 n (继 m) 同于 继 (加 n m) 证
-  确 (数之归 (函 (k 为 数) => 加 k (继 m) 同于 继 (加 k m)) (@自同.{1} 数 (继 m))
-    (函 (k 为 数) (ih 为 加 k (继 m) 同于 继 (加 k m)) => eq_subst.{0} 数 (函 (z 为 数) => 继 (加 k (继 m)) 同于 继 z) (加 k (继 m)) (继 (加 k m)) ih (@自同.{1} 数 (继 (加 k (继 m))))) n)。
+定 da_zero (n:数):加 n 零=n 曰 数之归 (函 (x:数)=>加 x 零=x) (@自同.{1} 数 零) (函 (k:数) (ih:加 k 零=k)=>eq_cg 数 数 (函 (m:数)=>继 m) (加 k 零) k ih) n。
+定 da_succ (n m:数):加 n (继 m)=继 (加 n m) 曰 数之归 (函 (x:数)=>加 x (继 m)=继 (加 x m)) (@自同.{1} 数 (继 m)) (函 (k:数) (ih:加 k (继 m)=继 (加 k m))=>eq_cg 数 数 (函 (u:数)=>继 u) (加 k (继 m)) (继 (加 k m)) ih) n。
+定 da_assoc (a b c:数):加 (加 a b) c=加 a (加 b c) 曰 数之归 (函 (x:数)=>加 (加 x b) c=加 x (加 b c)) (@自同.{1} 数 (加 b c)) (函 (k:数) (ih:加 (加 k b) c=加 k (加 b c))=>eq_cg 数 数 (函 (u:数)=>继 u) (加 (加 k b) c) (加 k (加 b c)) ih) a。
+定 da_comm (a b:数):加 a b=加 b a 曰 数之归 (函 (x:数)=>加 x b=加 b x) (eq_sy 数 (加 b 零) b (da_zero b)) (函 (k:数) (ih:加 k b=加 b k)=>eq_tr 数 (继 (加 k b)) (继 (加 b k)) (加 b (继 k)) (eq_cg 数 数 (函 (u:数)=>继 u) (加 k b) (加 b k) ih) (eq_sy 数 (加 b (继 k)) (继 (加 b k)) (da_succ b k))) a。
+定 da_congr (a b c d:数) (h1:a=b) (h2:c=d):加 a c=加 b d 曰 eq_tr 数 (加 a c) (加 b c) (加 b d) (eq_cg 数 数 (函 (x:数)=>加 x c) a b h1) (eq_cg 数 数 (函 (y:数)=>加 b y) c d h2)。
+定 da_4comm (a b c d:数):加 (加 a b) (加 c d)=加 (加 a c) (加 b d) 曰
+  eq_tr 数 (加 (加 a b) (加 c d)) (加 a (加 b (加 c d))) (加 (加 a c) (加 b d)) (da_assoc a b (加 c d))
+    (eq_tr 数 (加 a (加 b (加 c d))) (加 a (加 c (加 b d))) (加 (加 a c) (加 b d))
+      (eq_cg 数 数 (函 (x:数)=>加 a x) (加 b (加 c d)) (加 c (加 b d))
+        (eq_tr 数 (加 b (加 c d)) (加 (加 b c) d) (加 c (加 b d)) (eq_sy 数 (加 (加 b c) d) (加 b (加 c d)) (da_assoc b c d))
+          (eq_tr 数 (加 (加 b c) d) (加 (加 c b) d) (加 c (加 b d)) (eq_cg 数 数 (函 (y:数)=>加 y d) (加 b c) (加 c b) (da_comm b c)) (da_assoc c b d))))
+      (eq_sy 数 (加 (加 a c) (加 b d)) (加 a (加 c (加 b d))) (da_assoc a c (加 b d))))。
+定 le_tr (a b c:数) (h1:Le a b) (h2:Le b c):Le a c 曰 Le.rec b (函 (z:数) (_:Le b z)=>Le a z) h1 (函 (m:数) (_:Le b m) (ih:Le a m)=>Le.step a m ih) c h2。
+定 da_le_add (a b c d:数) (h1:Le a b) (h2:Le c d):Le (加 a c) (加 b d) 曰
+  le_tr (加 a c) (加 b c) (加 b d)
+    (Le.rec a (函 (x:数) (_:Le a x)=>Le (加 a c) (加 x c)) (Le.refl (加 a c)) (函 (m:数) (_:Le a m) (ih:Le (加 a c) (加 m c))=>Le.step (加 a c) (加 m c) ih) b h1)
+    (Le.rec c (函 (y:数) (_:Le c y)=>Le (加 b c) (加 b y)) (Le.refl (加 b c)) (函 (m:数) (_:Le c m) (ih:Le (加 b c) (加 b m))=>eq_s 数 (函 (z:数)=>Le (加 b c) z) (继 (加 b m)) (加 b (继 m)) (eq_sy 数 (加 b (继 m)) (继 (加 b m)) (da_succ b m)) (Le.step (加 b c) (加 b m) ih)) d h2)。
 
-定 Box.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) 为 命 曰 凡 (y 为 S)，R x y 即 P y。
-定 Closed.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) 为 命 曰 凡 (x 为 S)，P x 即 Box.{u} S R P x。
-定 procStepRel.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (s 为 S) (t 为 S) 为 命 曰
-  Exists.{succ v} A (函 (a 为 A) => @Process.step.{u, v} S A P s a t)。
+律 pred_le_of_succ_le {a b:数} (h:Le (继 a) (继 b)):Le a b 证
+  确 (Le.rec (继 a) (函 k _=>Le a (数之归 (函 (_:数)=>数) 零 (函 (p _:数)=>p) k))
+    (Le.refl a) (函 k hk _=>Le.rec (继 a) (函 z _=>Le a z) (Le.step a a (Le.refl a)) (函 w _ ihw=>Le.step a w ihw) k hk) (继 b) h)。
+律 le_of_add_le_add_left (k:数) {a b:数} (h:Le (加 k a) (加 k b)):Le a b 证
+  确 (数之归 (函 n=>Le (加 n a) (加 n b)→Le a b) (函 h0=>h0) (函 _ ih hs=>ih (pred_le_of_succ_le hs)) k h)。
+律 le_of_add_le_add_right (c:数) {a b:数} (h:Le (加 a c) (加 b c)):Le a b 证
+  确 (le_of_add_le_add_left c (eq_s 数 (函 x=>Le x (加 c b)) (加 a c) (加 c a) (da_comm a c) (eq_s 数 (函 y=>Le (加 a c) y) (加 b c) (加 c b) (da_comm b c) h)))。
 
-// 1. OrderedScale 与 Interchange
-型 OrderedScale.{u} (V 为 Type u) 为 Type u 曰
-  mk (zero 为 V) (add 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命)
-     (le_refl 为 凡 (a 为 V)，le a a)
-     (le_trans 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c)
-     (zero_add 为 凡 (a 为 V)，add zero a 同于 a)
-     (add_zero 为 凡 (a 为 V)，add a zero 同于 a)
-     (add_le_add 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (add a c) (add b d))。
+// ============================================================================
+// 0b. 过程、迹与模态不动点算子
+// ============================================================================
+型 Process.{u,v} (S:Type u) (A:Type v):Type (max u v) 曰 mk (step:S→A→S→命)。
+定 Process.step.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A):S→A→S→命 曰
+  Process.rec.{u,v,max (succ u) (succ v)} S A (函 (_:Process S A)=>S→A→S→命) (函 (st:S→A→S→命)=>st) P。
+定 procStepRel.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (s t:S):命 曰
+  Exists.{succ v} (函 (a:A)=>Process.step S A P s a t)。
+型 Trace.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A):S→List.{v} A→S→命 曰
+  nil (s:S):Trace.{u,v} S A P s (List.nil.{v} A) s、
+  cons (s m t:S) (a:A) (as:List.{v} A) (hStep:Process.step.{u,v} S A P s a m) (hRest:Trace.{u,v} S A P m as t):Trace.{u,v} S A P s (List.cons.{v} A a as) t。
 
-定 OS_zero.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 V 曰
-  OrderedScale.rec.{u, succ u} V (函 (_ 为 OrderedScale.{u} V) => V) (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (hr 为 凡 (a 为 V)，le a a) (ht 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c) (hza 为 凡 (a 为 V)，ad z a 同于 a) (haz 为 凡 (a 为 V)，ad a z 同于 a) (ha 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (ad a c) (ad b d)) => z) M。
-定 OS_add.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 由 V 至 由 V 至 V 曰
-  OrderedScale.rec.{u, succ u} V (函 (_ 为 OrderedScale.{u} V) => 由 V 至 由 V 至 V) (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (hr 为 凡 (a 为 V)，le a a) (ht 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c) (hza 为 凡 (a 为 V)，ad z a 同于 a) (haz 为 凡 (a 为 V)，ad a z 同于 a) (ha 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (ad a c) (ad b d)) => ad) M。
-定 OS_le.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 由 V 至 由 V 至 命 曰
-  OrderedScale.rec.{u, succ u} V (函 (_ 为 OrderedScale.{u} V) => 由 V 至 由 V 至 命) (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (hr 为 凡 (a 为 V)，le a a) (ht 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c) (hza 为 凡 (a 为 V)，ad z a 同于 a) (haz 为 凡 (a 为 V)，ad a z 同于 a) (ha 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (ad a c) (ad b d)) => le) M。
+定 Box.{u} (S:Type u) (R:S→S→命) (P:S→命) (s:S):命 曰 ∀ s':S,R s s'→P s'。
+定 Closed.{u} (S:Type u) (R:S→S→命) (P:S→命):命 曰 ∀ x:S,P x→Box S R P x。
+定 PreFixed.{u} (S:Type u) (F:(S→命)→(S→命)) (K:S→命):命 曰 ∀ s:S,F K s→K s。
+定 Lfp.{u} (S:Type u) (F:(S→命)→(S→命)) (s:S):命 曰 ∀ K:S→命,PreFixed S F K→K s。
+定 PostFixed.{u} (S:Type u) (F:(S→命)→(S→命)) (P:S→命):命 曰 ∀ s:S,P s→F P s。
+定 Gfp.{u} (S:Type u) (F:(S→命)→(S→命)) (s:S):命 曰 Exists.{succ u} (函 (P:S→命)=>PostFixed S F P ∧ P s)。
+定 guardBoxOp.{u} (S:Type u) (R:S→S→命) (guard:S→命) (P:S→命) (s:S):命 曰 guard s ∧ Box S R P s。
+定 relClosure.{u} (S:Type u) (R:S→S→命) (x y:S):命 曰 ∀ P:S→命,Closed S R P→P x→P y。
+定 seqRel.{u} (S:Type u) (R1 R2:S→S→命) (x y:S):命 曰 Exists.{succ u} (函 (m:S)=>R1 x m ∧ R2 m y)。
 
-律 OS_le_refl.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) 为 OS_le.{u} V M a a 证
-  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_le.{u} V m a a) (函 z ad le hr ht hza haz ha => hr a) M)。
-律 OS_le_trans.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) (b 为 V) (c 为 V) (h1 为 OS_le.{u} V M a b) (h2 为 OS_le.{u} V M b c) 为 OS_le.{u} V M a c 证
-  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_le.{u} V m a b 即 OS_le.{u} V m b c 即 OS_le.{u} V m a c) (函 z ad le hr ht hza haz ha => ht a b c) M h1 h2)。
-律 OS_zero_add.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) 为 OS_add.{u} V M (OS_zero.{u} V M) a 同于 a 证
-  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_add.{u} V m (OS_zero.{u} V m) a 同于 a) (函 z ad le hr ht hza haz ha => hza a) M)。
-律 OS_add_zero.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) 为 OS_add.{u} V M a (OS_zero.{u} V M) 同于 a 证
-  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_add.{u} V m a (OS_zero.{u} V m) 同于 a) (函 z ad le hr ht hza haz ha => haz a) M)。
-律 OS_add_le_add.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) (b 为 V) (c 为 V) (d 为 V) (h1 为 OS_le.{u} V M a b) (h2 为 OS_le.{u} V M c d) 为 OS_le.{u} V M (OS_add.{u} V M a c) (OS_add.{u} V M b d) 证
-  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_le.{u} V m a b 即 OS_le.{u} V m c d 即 OS_le.{u} V m (OS_add.{u} V m a c) (OS_add.{u} V m b d)) (函 z ad le hr ht hza haz ha => ha a b c d) M h1 h2)。
+律 gfp_greatest.{u} (S:Type u) (F:(S→命)→(S→命)) (P:S→命) (hPF:PostFixed S F P) (s:S) (hPs:P s):Gfp S F s 证
+  确 ⟨P,⟨hPF,hPs⟩⟩。
+律 gfp_trace_invariant.{u,v} (S:Type u) (A:Type v) (P:Process S A) (guard:S→命) (x:S)
+  (hG:Gfp S (guardBoxOp S (procStepRel S A P) guard) x)
+  (x':S) (us:List A) (hTr:Trace S A P x us x'):guard x' 证
+  拆 hG 曰 ⟨K,⟨hPF,hKx⟩⟩、
+  确 (fstP (hPF x' (Trace.rec S A P (函 u _ v _=>K u→K v) (函 _ hk=>hk)
+    (函 u m _ a _ hSt _ ih hKu=>ih ((sndP (hPF u hKu)) m ⟨a,hSt⟩))
+    x us x' hTr hKx)))。
 
-定 Interchange.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 命 曰
-  凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，OS_add.{u} V M (OS_add.{u} V M a b) (OS_add.{u} V M c d) 同于 OS_add.{u} V M (OS_add.{u} V M a c) (OS_add.{u} V M b d)。
-定 RightCancellative.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 命 曰
-  凡 (a 为 V) (b 为 V) (c 为 V)，OS_le.{u} V M (OS_add.{u} V M a c) (OS_add.{u} V M b c) 即 OS_le.{u} V M a b。
+// ============================================================================
+// 1. 有序加法尺度 (OrderedScale) 与尺度池化 (OS_sum)
+// ============================================================================
+型 OrderedScale.{u} (V:Type u):Type u 曰
+  mk (zero:V) (add:V→V→V) (le:V→V→命)
+    (le_refl:∀ a:V,le a a)
+    (le_trans:∀ a b c:V,le a b→le b c→le a c)
+    (zero_add:∀ a:V,add zero a=a)
+    (add_zero:∀ a:V,add a zero=a)
+    (add_le_add:∀ a b c d:V,le a b→le c d→le (add a c) (add b d))。
 
-律 OrderedScale.le_of_eq.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) (b 为 V) (h 为 a 同于 b) 为 OS_le.{u} V M a b 证
-  确 (eq_subst.{u} V (函 (z 为 V) => OS_le.{u} V M a z) a b h (OS_le_refl.{u} V M a))。
+定 OS_zero.{u} (V:Type u) (M:OrderedScale.{u} V):V 曰 OrderedScale.rec.{u,succ u} V (函 (_:OrderedScale.{u} V)=>V)
+  (函 (z:V) (ad:V→V→V) (le:V→V→命) (_:∀ a:V,le a a) (_:∀ a b c:V,le a b→le b c→le a c) (_:∀ a:V,ad z a=a) (_:∀ a:V,ad a z=a) (_:∀ a b c d:V,le a b→le c d→le (ad a c) (ad b d))=>z) M。
+定 OS_add.{u} (V:Type u) (M:OrderedScale.{u} V):V→V→V 曰 OrderedScale.rec.{u,succ u} V (函 (_:OrderedScale.{u} V)=>V→V→V)
+  (函 (z:V) (ad:V→V→V) (le:V→V→命) (_:∀ a:V,le a a) (_:∀ a b c:V,le a b→le b c→le a c) (_:∀ a:V,ad z a=a) (_:∀ a:V,ad a z=a) (_:∀ a b c d:V,le a b→le c d→le (ad a c) (ad b d))=>ad) M。
+定 OS_le.{u} (V:Type u) (M:OrderedScale.{u} V):V→V→命 曰 OrderedScale.rec.{u,succ u} V (函 (_:OrderedScale.{u} V)=>V→V→命)
+  (函 (z:V) (ad:V→V→V) (le:V→V→命) (_:∀ a:V,le a a) (_:∀ a b c:V,le a b→le b c→le a c) (_:∀ a:V,ad z a=a) (_:∀ a:V,ad a z=a) (_:∀ a b c d:V,le a b→le c d→le (ad a c) (ad b d))=>le) M。
+定 OS_le_refl.{u} (V:Type u) (M:OrderedScale.{u} V) (a:V):OS_le V M a a 曰 OrderedScale.rec.{u,0} V (函 (m:OrderedScale.{u} V)=>OS_le V m a a)
+  (函 (z:V) (ad:V→V→V) (le:V→V→命) (hr:∀ x:V,le x x) (ht:∀ x y w:V,le x y→le y w→le x w) (hza:∀ x:V,ad z x=x) (haz:∀ x:V,ad x z=x) (ha:∀ w x y z0:V,le w x→le y z0→le (ad w y) (ad x z0))=>hr a) M。
+律 OS_le_trans.{u} (V:Type u) (M:OrderedScale.{u} V) {a b c:V} (h1:OS_le V M a b) (h2:OS_le V M b c):OS_le V M a c 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>OS_le V m a b→OS_le V m b c→OS_le V m a c) (函 _ _ _ _ ht _ _ _=>ht a b c) M h1 h2)。
+定 OS_le_t.{u}:∀ (V:Type u) (M:OrderedScale.{u} V) (a b c:V),OS_le V M a b→OS_le V M b c→OS_le V M a c 曰 函 V M a b c h1 h2=>
+  OrderedScale.rec.{u,0} V (函 (m:OrderedScale.{u} V)=>OS_le V m a b→OS_le V m b c→OS_le V m a c)
+    (函 (z:V) (ad:V→V→V) (le:V→V→命) (hr:∀ x:V,le x x) (ht:∀ x y w:V,le x y→le y w→le x w) (hza:∀ x:V,ad z x=x) (haz:∀ x:V,ad x z=x) (ha:∀ w x y z0:V,le w x→le y z0→le (ad w y) (ad x z0))=>ht a b c) M h1 h2。
+定 OS_add_le.{u}:∀ (V:Type u) (M:OrderedScale.{u} V) (a b c d:V),OS_le V M a b→OS_le V M c d→OS_le V M (OS_add V M a c) (OS_add V M b d) 曰 函 V M a b c d h1 h2=>
+  OrderedScale.rec.{u,0} V (函 (m:OrderedScale.{u} V)=>OS_le V m a b→OS_le V m c d→OS_le V m (OS_add V m a c) (OS_add V m b d))
+    (函 (z:V) (ad:V→V→V) (le:V→V→命) (hr:∀ x:V,le x x) (ht:∀ x y w:V,le x y→le y w→le x w) (hza:∀ x:V,ad z x=x) (haz:∀ x:V,ad x z=x) (ha:∀ w x y z0:V,le w x→le y z0→le (ad w y) (ad x z0))=>ha a b c d) M h1 h2。
+定 RightCancellative.{u} (V:Type u) (M:OrderedScale.{u} V):命 曰 ∀ a b c:V,OS_le V M (OS_add V M a c) (OS_add V M b c)→OS_le V M a b。
+定 Interchange.{u} (V:Type u) (M:OrderedScale.{u} V):命 曰 ∀ a b c d:V,OS_add V M (OS_add V M a b) (OS_add V M c d)=OS_add V M (OS_add V M a c) (OS_add V M b d)。
+定 OS_times.{u} (V:Type u) (M:OrderedScale.{u} V) (n:数) (a:V):V 曰 数之归.{succ u} (函 (_:数)=>V) (OS_zero V M) (函 (_:数) (r:V)=>OS_add V M r a) n。
+定 OS_sum.{u,q} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (l:List.{q} ι) (f:ι→V):V 曰
+  List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) (OS_zero V M) (函 (j:ι) (_:List.{q} ι) (ih:V)=>OS_add V M (f j) ih) l。
 
-律 OrderedScale.add_assoc_of_interchange.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (a 为 V) (b 为 V) (c 为 V) 为
-    OS_add.{u} V M (OS_add.{u} V M a b) c 同于 OS_add.{u} V M a (OS_add.{u} V M b c) 证
-  确 (令 ad := OS_add.{u} V M、
-    令 z := OS_zero.{u} V M、
-    eq_trans.{u} V (ad (ad a b) c) (ad (ad a b) (ad z c)) (ad a (ad b c))
-      (eq_subst.{u} V (函 (w 为 V) => ad (ad a b) c 同于 ad (ad a b) w) c (ad z c) (eq_symm.{u} V (ad z c) c (OS_zero_add.{u} V M c)) (@自同.{succ u} V (ad (ad a b) c)))
-      (eq_trans.{u} V (ad (ad a b) (ad z c)) (ad (ad a z) (ad b c)) (ad a (ad b c))
-        (hI a b z c)
-        (eq_subst.{u} V (函 (w 为 V) => ad (ad a z) (ad b c) 同于 ad w (ad b c)) (ad a z) a (OS_add_zero.{u} V M a) (@自同.{succ u} V (ad (ad a z) (ad b c))))))。
+定 natOrderedScale:OrderedScale.{0} 数 曰
+  OrderedScale.mk.{0} 数 零 (函 (a b:数)=>加 a b) Le (函 (a:数)=>Le.refl a)
+    (函 (a b c:数) (h1:Le a b) (h2:Le b c)=>le_tr a b c h1 h2)
+    (函 (a:数)=>@自同.{1} 数 a) da_zero
+    (函 (a b c d:数) (h1:Le a b) (h2:Le c d)=>da_le_add a b c d h1 h2)。
 
-律 OrderedScale.add_left_comm_of_interchange.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (a 为 V) (b 为 V) (c 为 V) 为
-    OS_add.{u} V M a (OS_add.{u} V M b c) 同于 OS_add.{u} V M b (OS_add.{u} V M a c) 证
-  确 (令 ad := OS_add.{u} V M、
-    令 z := OS_zero.{u} V M、
-    eq_trans.{u} V (ad a (ad b c)) (ad (ad z a) (ad b c)) (ad b (ad a c))
-      (eq_subst.{u} V (函 (w 为 V) => ad a (ad b c) 同于 ad w (ad b c)) a (ad z a) (eq_symm.{u} V (ad z a) a (OS_zero_add.{u} V M a)) (@自同.{succ u} V (ad a (ad b c))))
-      (eq_trans.{u} V (ad (ad z a) (ad b c)) (ad (ad z b) (ad a c)) (ad b (ad a c))
-        (hI z a b c)
-        (eq_subst.{u} V (函 (w 为 V) => ad (ad z b) (ad a c) 同于 ad w (ad a c)) (ad z b) b (OS_zero_add.{u} V M b) (@自同.{succ u} V (ad (ad z b) (ad a c))))))。
+// 律 1: natOrderedScale_rightCancellative
+律 natOrderedScale_rightCancellative:RightCancellative.{0} 数 natOrderedScale 证
+  入 a b c h、确 (le_of_add_le_add_right c h)。
 
-律 OrderedScale.add_comm_of_interchange.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (a 为 V) (b 为 V) 为
-    OS_add.{u} V M a b 同于 OS_add.{u} V M b a 证
-  确 (令 ad := OS_add.{u} V M、
-    令 z := OS_zero.{u} V M、
-    eq_trans.{u} V (ad a b) (ad a (ad b z)) (ad b a)
-      (eq_subst.{u} V (函 (w 为 V) => ad a b 同于 ad a w) b (ad b z) (eq_symm.{u} V (ad b z) b (OS_add_zero.{u} V M b)) (@自同.{succ u} V (ad a b)))
-      (eq_trans.{u} V (ad a (ad b z)) (ad b (ad a z)) (ad b a)
-        (OrderedScale.add_left_comm_of_interchange.{u} V M hI a b z)
-        (eq_subst.{u} V (函 (w 为 V) => ad b (ad a z) 同于 ad b w) (ad a z) a (OS_add_zero.{u} V M a) (@自同.{succ u} V (ad b (ad a z))))))。
+// 律 2: natOrderedScale_interchange
+律 natOrderedScale_interchange:Interchange.{0} 数 natOrderedScale 证
+  入 a b c d、确 (da_4comm a b c d)。
 
-// 2. DiscreteDissipative、OrderedScale.sum 与耗散余额守恒
-定 OS_sum.{u, q} (V 为 Type u) (M 为 OrderedScale.{u} V) (ι 为 Type q) (l 为 List.{q} ι) (f 为 由 ι 至 V) 为 V 曰
-  List.rec.{q, succ u} ι (函 (_ 为 List.{q} ι) => V) (OS_zero.{u} V M) (函 (j 为 ι) (_ 为 List.{q} ι) (ih 为 V) => OS_add.{u} V M (f j) ih) l。
-定 steps (S 为 数) (n 为 数) 为 List.{0} 数 曰
-  数之归 (函 (_ 为 数) => 由 数 至 List.{0} 数) (函 (_ 为 数) => List.nil.{0} 数) (函 (_ 为 数) (ih 为 由 数 至 List.{0} 数) (T 为 数) => List.cons.{0} 数 T (ih (继 T))) n S。
+// 律 3: OrderedScale.le_of_eq
+律 OrderedScale.le_of_eq.{u} (V:Type u) (M:OrderedScale.{u} V) (a b:V) (h:a=b):OS_le V M a b 证
+  确 (@同之归.{succ u,0} V a (函 (z:V) (_:a=z)=>OS_le V M a z) (OS_le_refl V M a) b h)。
 
-型 DiscreteDissipative.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) 为 Type (max u (max v (max w z))) 曰
-  mk (step 为 由 X 至 由 U 至 由 X 至 命)
-     (out 为 由 X 至 由 U 至 Y)
-     (storage 为 由 X 至 V)
-     (inRate 为 由 U 至 由 Y 至 V)
-     (outRate 为 由 U 至 由 Y 至 V)
-     (dissipative 为 凡 (x 为 X) (u 为 U) (x' 为 X)，step x u x' 即 OS_le.{u} V M (OS_add.{u} V M (storage x') (outRate u (out x u))) (OS_add.{u} V M (storage x) (inRate u (out x u))))。
+// 律 4-5, 26-28: Interchange / Assoc / LeftComm / Comm
+律 os_assoc_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x)
+  (hI:∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d)) (a b c:V):ad (ad a b) c=ad a (ad b c) 证
+  确 (eq_tr.{u} V _ _ _ (eq_cg.{u,u} V V (ad (ad a b)) _ _ (eq_sy.{u} V _ _ (hza c)))
+    (eq_tr.{u} V _ _ _ (hI a b z0 c) (eq_cg.{u,u} V V (函 t=>ad t (ad b c)) _ _ (haz a))))。
 
-定 DD_step.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) 为 由 X 至 由 U 至 由 X 至 命 曰
-  DiscreteDissipative.rec.{u, v, w, z, succ (max v w)} V M X U Y (函 (_ 为 DiscreteDissipative.{u, v, w, z} V M X U Y) => 由 X 至 由 U 至 由 X 至 命) (函 (st 为 由 X 至 由 U 至 由 X 至 命) (ot 为 由 X 至 由 U 至 Y) (sg 为 由 X 至 V) (ir 为 由 U 至 由 Y 至 V) (orr 为 由 U 至 由 Y 至 V) (ds 为 凡 (x 为 X) (u 为 U) (x' 为 X)，st x u x' 即 OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u)))) => st) D。
-定 DD_out.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) 为 由 X 至 由 U 至 Y 曰
-  DiscreteDissipative.rec.{u, v, w, z, succ (max v (max w z))} V M X U Y (函 (_ 为 DiscreteDissipative.{u, v, w, z} V M X U Y) => 由 X 至 由 U 至 Y) (函 (st 为 由 X 至 由 U 至 由 X 至 命) (ot 为 由 X 至 由 U 至 Y) (sg 为 由 X 至 V) (ir 为 由 U 至 由 Y 至 V) (orr 为 由 U 至 由 Y 至 V) (ds 为 凡 (x 为 X) (u 为 U) (x' 为 X)，st x u x' 即 OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u)))) => ot) D。
-定 DD_storage.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) 为 由 X 至 V 曰
-  DiscreteDissipative.rec.{u, v, w, z, succ (max u v)} V M X U Y (函 (_ 为 DiscreteDissipative.{u, v, w, z} V M X U Y) => 由 X 至 V) (函 (st 为 由 X 至 由 U 至 由 X 至 命) (ot 为 由 X 至 由 U 至 Y) (sg 为 由 X 至 V) (ir 为 由 U 至 由 Y 至 V) (orr 为 由 U 至 由 Y 至 V) (ds 为 凡 (x 为 X) (u 为 U) (x' 为 X)，st x u x' 即 OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u)))) => sg) D。
-定 DD_inRate.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) 为 由 U 至 由 Y 至 V 曰
-  DiscreteDissipative.rec.{u, v, w, z, succ (max u (max w z))} V M X U Y (函 (_ 为 DiscreteDissipative.{u, v, w, z} V M X U Y) => 由 U 至 由 Y 至 V) (函 (st 为 由 X 至 由 U 至 由 X 至 命) (ot 为 由 X 至 由 U 至 Y) (sg 为 由 X 至 V) (ir 为 由 U 至 由 Y 至 V) (orr 为 由 U 至 由 Y 至 V) (ds 为 凡 (x 为 X) (u 为 U) (x' 为 X)，st x u x' 即 OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u)))) => ir) D。
-定 DD_outRate.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) 为 由 U 至 由 Y 至 V 曰
-  DiscreteDissipative.rec.{u, v, w, z, succ (max u (max w z))} V M X U Y (函 (_ 为 DiscreteDissipative.{u, v, w, z} V M X U Y) => 由 U 至 由 Y 至 V) (函 (st 为 由 X 至 由 U 至 由 X 至 命) (ot 为 由 X 至 由 U 至 Y) (sg 为 由 X 至 V) (ir 为 由 U 至 由 Y 至 V) (orr 为 由 U 至 由 Y 至 V) (ds 为 凡 (x 为 X) (u 为 U) (x' 为 X)，st x u x' 即 OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u)))) => orr) D。
-律 DD_dissipative.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (x 为 X) (u 为 U) (x' 为 X) (hSt 为 DD_step.{u, v, w, z} V M X U Y D x u x') 为
-    OS_le.{u} V M (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x') (DD_outRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u))) (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x) (DD_inRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u))) 证
-  确 (DiscreteDissipative.rec.{u, v, w, z, 0} V M X U Y (函 (d 为 DiscreteDissipative.{u, v, w, z} V M X U Y) => DD_step.{u, v, w, z} V M X U Y d x u x' 即 OS_le.{u} V M (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y d x') (DD_outRate.{u, v, w, z} V M X U Y d u (DD_out.{u, v, w, z} V M X U Y d x u))) (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y d x) (DD_inRate.{u, v, w, z} V M X U Y d u (DD_out.{u, v, w, z} V M X U Y d x u))))
-    (函 st ot sg ir orr ds => ds x u x') D hSt)。
+律 os_lcomm_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x)
+  (hI:∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d)) (a b c:V):ad a (ad b c)=ad b (ad a c) 证
+  确 (eq_tr.{u} V _ _ _ (eq_cg.{u,u} V V (函 t=>ad t (ad b c)) _ _ (eq_sy.{u} V _ _ (hza a)))
+    (eq_tr.{u} V _ _ _ (hI z0 a b c) (eq_cg.{u,u} V V (函 t=>ad t (ad a c)) _ _ (hza b))))。
 
-定 DD_toProcess.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (Allowed 为 由 X 至 由 U 至 命) 为 Process.{v, w} X U 曰
-  @Process.mk.{v, w} X U (函 (x 为 X) (u 为 U) (x' 为 X) => 并 (Allowed x u) (DD_step.{u, v, w, z} V M X U Y D x u x'))。
-定 DD_allowedStepRel.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (Allowed 为 由 X 至 由 U 至 命) 为 由 X 至 由 X 至 命 曰
-  procStepRel.{v, w} X U (DD_toProcess.{u, v, w, z} V M X U Y D Allowed)。
-定 DD_sublevel.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (R 为 V) (x 为 X) 为 命 曰
-  OS_le.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x) R。
+律 os_comm_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x)
+  (hI:∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d)) (a b:V):ad a b=ad b a 证
+  确 (eq_tr.{u} V _ _ _
+    (eq_tr.{u} V _ _ _ (eq_cg.{u,u} V V (函 t=>ad t b) _ _ (eq_sy.{u} V _ _ (hza a))) (eq_cg.{u,u} V V (ad (ad z0 a)) _ _ (eq_sy.{u} V _ _ (haz b))))
+    (eq_tr.{u} V _ _ _ (hI z0 a b z0) (eq_tr.{u} V _ _ _ (eq_cg.{u,u} V V (函 t=>ad t (ad a z0)) _ _ (hza b)) (eq_cg.{u,u} V V (ad b) _ _ (haz a)))))。
 
-律 DiscreteDissipative.storage_step_le.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (Allowed 为 由 X 至 由 U 至 命) (hCancel 为 RightCancellative.{u} V M) (hNeutral 为 凡 (x 为 X) (u 为 U)，Allowed x u 即 OS_le.{u} V M (DD_inRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u)) (DD_outRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u))) (x 为 X) (x' 为 X) (u 为 U) (hStep 为 @Process.step.{v, w} X U (DD_toProcess.{u, v, w, z} V M X U Y D Allowed) x u x') 为
-    OS_le.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x') (DD_storage.{u, v, w, z} V M X U Y D x) 证
-  确 (令 stg := DD_storage.{u, v, w, z} V M X U Y D、
-    令 sx := stg x、
-    令 sx' := stg x'、
-    令 y := DD_out.{u, v, w, z} V M X U Y D x u、
-    令 dr := DD_outRate.{u, v, w, z} V M X U Y D u y、
-    令 ir := DD_inRate.{u, v, w, z} V M X U Y D u y、
-    令 ad := OS_add.{u} V M、
-    hCancel sx' sx dr
-      (OS_le_trans.{u} V M (ad sx' dr) (ad sx ir) (ad sx dr)
-        (DD_dissipative.{u, v, w, z} V M X U Y D x u x' (sndP _ _ hStep))
-        (OS_add_le_add.{u} V M sx sx ir dr (OS_le_refl.{u} V M sx) (hNeutral x u (fstP _ _ hStep)))))。
+律 OrderedScale.add_assoc_of_interchange.{u} (V:Type u) (M:OrderedScale.{u} V) (hI:Interchange V M) (a b c:V):
+  OS_add V M (OS_add V M a b) c=OS_add V M a (OS_add V M b c) 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>Interchange V m→OS_add V m (OS_add V m a b) c=OS_add V m a (OS_add V m b c))
+    (函 z0 ad _ _ _ hza haz _ hi=>os_assoc_aux z0 ad hza haz hi a b c) M hI)。
 
-律 DiscreteDissipative.storage_trace_le.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (Allowed 为 由 X 至 由 U 至 命) (hCancel 为 RightCancellative.{u} V M) (hNeutral 为 凡 (x 为 X) (u 为 U)，Allowed x u 即 OS_le.{u} V M (DD_inRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u)) (DD_outRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u))) (x 为 X) (x' 为 X) (us 为 List.{w} U) (hTr 为 Trace.{v, w} X U (DD_toProcess.{u, v, w, z} V M X U Y D Allowed) x us x') 为
-    OS_le.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x') (DD_storage.{u, v, w, z} V M X U Y D x) 证
-  确 (令 stg := DD_storage.{u, v, w, z} V M X U Y D、
-    令 pr := DD_toProcess.{u, v, w, z} V M X U Y D Allowed、
-    @Trace.rec.{v, w} X U pr
-      (函 s0 us0 t0 _ => OS_le.{u} V M (stg t0) (stg s0))
-      (函 s0 => OS_le_refl.{u} V M (stg s0))
-      (函 s0 m0 t0 u0 _ hSt _ ih =>
-        OS_le_trans.{u} V M (stg t0) (stg m0) (stg s0)
-          ih (DiscreteDissipative.storage_step_le.{u, v, w, z} V M X U Y D Allowed hCancel hNeutral s0 m0 u0 hSt))
-      x us x' hTr)。
+律 OrderedScale.add_left_comm_of_interchange.{u} (V:Type u) (M:OrderedScale.{u} V) (hI:Interchange V M) (a b c:V):
+  OS_add V M a (OS_add V M b c)=OS_add V M b (OS_add V M a c) 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>Interchange V m→OS_add V m a (OS_add V m b c)=OS_add V m b (OS_add V m a c))
+    (函 z0 ad _ _ _ hza _ _ hi=>os_lcomm_aux z0 ad hza hi a b c) M hI)。
 
-律 os_trace_step.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (s0 为 V) (s1 为 V) (s2 为 V) (d1 为 V) (d0 为 V) (p1 为 V) (p0 为 V) (h1 为 OS_le.{u} V M (OS_add.{u} V M s1 d1) (OS_add.{u} V M s0 p1)) (h2 为 OS_le.{u} V M (OS_add.{u} V M s2 d0) (OS_add.{u} V M s1 p0)) 为
-    OS_le.{u} V M (OS_add.{u} V M s2 (OS_add.{u} V M d1 d0)) (OS_add.{u} V M s0 (OS_add.{u} V M p1 p0)) 证
-  确 (令 ad := OS_add.{u} V M、
-    令 tr := OS_le_trans.{u} V M、
-    令 lof := OrderedScale.le_of_eq.{u} V M、
-    令 lcm := OrderedScale.add_left_comm_of_interchange.{u} V M hI、
-    令 cmm := OrderedScale.add_comm_of_interchange.{u} V M hI、
-    tr (ad s2 (ad d1 d0)) (ad d1 (ad s1 p0)) (ad s0 (ad p1 p0))
-      (tr (ad s2 (ad d1 d0)) (ad d1 (ad s2 d0)) (ad d1 (ad s1 p0))
-        (lof (ad s2 (ad d1 d0)) (ad d1 (ad s2 d0)) (lcm s2 d1 d0))
-        (OS_add_le_add.{u} V M d1 d1 (ad s2 d0) (ad s1 p0) (OS_le_refl.{u} V M d1) h2))
-      (tr (ad d1 (ad s1 p0)) (ad p0 (ad s1 d1)) (ad s0 (ad p1 p0))
-        (lof (ad d1 (ad s1 p0)) (ad p0 (ad s1 d1))
-          (eq_trans.{u} V (ad d1 (ad s1 p0)) (ad s1 (ad d1 p0)) (ad p0 (ad s1 d1))
-            (lcm d1 s1 p0)
-            (eq_trans.{u} V (ad s1 (ad d1 p0)) (ad s1 (ad p0 d1)) (ad p0 (ad s1 d1))
-              (eq_subst.{u} V (函 (w 为 V) => ad s1 (ad d1 p0) 同于 ad s1 w) (ad d1 p0) (ad p0 d1) (cmm d1 p0) (@自同.{succ u} V (ad s1 (ad d1 p0))))
-              (lcm s1 p0 d1))))
-        (tr (ad p0 (ad s1 d1)) (ad p0 (ad s0 p1)) (ad s0 (ad p1 p0))
-          (OS_add_le_add.{u} V M p0 p0 (ad s1 d1) (ad s0 p1) (OS_le_refl.{u} V M p0) h1)
-          (lof (ad p0 (ad s0 p1)) (ad s0 (ad p1 p0))
-            (eq_trans.{u} V (ad p0 (ad s0 p1)) (ad s0 (ad p0 p1)) (ad s0 (ad p1 p0))
-              (lcm p0 s0 p1)
-              (eq_subst.{u} V (函 (w 为 V) => ad s0 (ad p0 p1) 同于 ad s0 w) (ad p0 p1) (ad p1 p0) (cmm p0 p1) (@自同.{succ u} V (ad s0 (ad p0 p1)))))))))。
+律 OrderedScale.add_comm_of_interchange.{u} (V:Type u) (M:OrderedScale.{u} V) (hI:Interchange V M) (a b:V):
+  OS_add V M a b=OS_add V M b a 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>Interchange V m→OS_add V m a b=OS_add V m b a)
+    (函 z0 ad _ _ _ hza haz _ hi=>os_comm_aux z0 ad hza haz hi a b) M hI)。
 
-律 DiscreteDissipative.trace_paired_le.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (hI 为 Interchange.{u} V M) (P 为 Process.{v, w} X U) (s 为 由 U 至 V) (d 为 由 U 至 V) (hStep 为 凡 (x 为 X) (u 为 U) (x' 为 X)，@Process.step.{v, w} X U P x u x' 即 DD_step.{u, v, w, z} V M X U Y D x u x') (hs 为 凡 (x 为 X) (u 为 U) (x' 为 X)，@Process.step.{v, w} X U P x u x' 即 OS_le.{u} V M (s u) (DD_outRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u))) (hd 为 凡 (x 为 X) (u 为 U) (x' 为 X)，@Process.step.{v, w} X U P x u x' 即 OS_le.{u} V M (DD_inRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u)) (d u)) (x 为 X) (x' 为 X) (us 为 List.{w} U) (hTr 为 Trace.{v, w} X U P x us x') 为
-    OS_le.{u} V M (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x') (OS_sum.{u, w} V M U us s)) (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x) (OS_sum.{u, w} V M U us d)) 证
-  确 (令 stg := DD_storage.{u, v, w, z} V M X U Y D、
-    令 ot := DD_out.{u, v, w, z} V M X U Y D、
-    令 ir := DD_inRate.{u, v, w, z} V M X U Y D、
-    令 orr := DD_outRate.{u, v, w, z} V M X U Y D、
-    @Trace.rec.{v, w} X U P
-      (函 (s0 为 X) (us0 为 List.{w} U) (t0 为 X) (_ 为 Trace.{v, w} X U P s0 us0 t0) =>
-        OS_le.{u} V M (OS_add.{u} V M (stg t0) (OS_sum.{u, w} V M U us0 s)) (OS_add.{u} V M (stg s0) (OS_sum.{u, w} V M U us0 d)))
-      (函 (s0 为 X) => OS_le_refl.{u} V M (OS_add.{u} V M (stg s0) (OS_zero.{u} V M)))
-      (函 (s0 为 X) (m0 为 X) (t0 为 X) (u0 为 U) (us0 为 List.{w} U) (hSt 为 @Process.step.{v, w} X U P s0 u0 m0) (_ 为 Trace.{v, w} X U P m0 us0 t0) (ih 为 OS_le.{u} V M (OS_add.{u} V M (stg t0) (OS_sum.{u, w} V M U us0 s)) (OS_add.{u} V M (stg m0) (OS_sum.{u, w} V M U us0 d))) =>
-        令 y0 := ot s0 u0、
-        令 e1 := OS_le_trans.{u} V M (OS_add.{u} V M (stg m0) (s u0)) (OS_add.{u} V M (stg m0) (orr u0 y0)) (OS_add.{u} V M (stg s0) (d u0))
-          (OS_add_le_add.{u} V M (stg m0) (stg m0) (s u0) (orr u0 y0) (OS_le_refl.{u} V M (stg m0)) (hs s0 u0 m0 hSt))
-          (OS_le_trans.{u} V M (OS_add.{u} V M (stg m0) (orr u0 y0)) (OS_add.{u} V M (stg s0) (ir u0 y0)) (OS_add.{u} V M (stg s0) (d u0))
-            (DD_dissipative.{u, v, w, z} V M X U Y D s0 u0 m0 (hStep s0 u0 m0 hSt))
-            (OS_add_le_add.{u} V M (stg s0) (stg s0) (ir u0 y0) (d u0) (OS_le_refl.{u} V M (stg s0)) (hd s0 u0 m0 hSt)))、
-        os_trace_step.{u} V M hI (stg s0) (stg m0) (stg t0) (s u0) (OS_sum.{u, w} V M U us0 s) (d u0) (OS_sum.{u, w} V M U us0 d) e1 ih)
-      x us x' hTr)。
+律 interchange_ca_aux.{u} {V:Type u} (ad:V→V→V)
+  (hComm:∀ a b:V,ad a b=ad b a) (hAssoc:∀ a b c:V,ad (ad a b) c=ad a (ad b c)) (a b c d:V):
+  ad (ad a b) (ad c d)=ad (ad a c) (ad b d) 证
+  确 (令 s1:ad (ad b c) d=ad b (ad c d):=hAssoc b c d;
+  令 s2:ad (ad b c) d=ad (ad c b) d:=eq_cg.{u,u} V V (函 t=>ad t d) (ad b c) (ad c b) (hComm b c);
+  令 s3:ad (ad c b) d=ad c (ad b d):=hAssoc c b d;
+  令 s4:ad b (ad c d)=ad c (ad b d):=eq_tr.{u} V (ad b (ad c d)) (ad (ad b c) d) (ad c (ad b d)) (eq_sy.{u} V (ad (ad b c) d) (ad b (ad c d)) s1) (eq_tr.{u} V (ad (ad b c) d) (ad (ad c b) d) (ad c (ad b d)) s2 s3);
+  eq_tr.{u} V (ad (ad a b) (ad c d)) (ad a (ad b (ad c d))) (ad (ad a c) (ad b d)) (hAssoc a b (ad c d))
+    (eq_tr.{u} V (ad a (ad b (ad c d))) (ad a (ad c (ad b d))) (ad (ad a c) (ad b d)) (eq_cg.{u,u} V V (ad a) (ad b (ad c d)) (ad c (ad b d)) s4)
+      (eq_sy.{u} V (ad (ad a c) (ad b d)) (ad a (ad c (ad b d))) (hAssoc a c (ad b d)))))。
 
-律 neutral_pair_invariant.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (Allowed 为 由 X 至 由 U 至 命) (R 为 V) (hCancel 为 RightCancellative.{u} V M) (hNeutral 为 凡 (x 为 X) (u 为 U)，Allowed x u 即 OS_le.{u} V M (DD_inRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u)) (DD_outRate.{u, v, w, z} V M X U Y D u (DD_out.{u, v, w, z} V M X U Y D x u))) 为
-    Closed.{v} X (DD_allowedStepRel.{u, v, w, z} V M X U Y D Allowed) (DD_sublevel.{u, v, w, z} V M X U Y D R) 证
-  入 x hx x' hStep、
-  施 (ex_elim.{succ w} U (函 (u 为 U) => @Process.step.{v, w} X U (DD_toProcess.{u, v, w, z} V M X U Y D Allowed) x u x') (DD_sublevel.{u, v, w, z} V M X U Y D R x') hStep)、
-  入 u hu、
-  确 (OS_le_trans.{u} V M (DD_storage.{u, v, w, z} V M X U Y D x') (DD_storage.{u, v, w, z} V M X U Y D x) R
-    (DiscreteDissipative.storage_step_le.{u, v, w, z} V M X U Y D Allowed hCancel hNeutral x x' u hu) hx)。
+律 OrderedScale.interchange_of_comm_assoc.{u} (V:Type u) (M:OrderedScale.{u} V)
+  (hComm:∀ a b:V,OS_add V M a b=OS_add V M b a)
+  (hAssoc:∀ a b c:V,OS_add V M (OS_add V M a b) c=OS_add V M a (OS_add V M b c)):
+  Interchange V M 证
+  确 (interchange_ca_aux (OS_add V M) hComm hAssoc)。
 
-// 3. 循环耦合系统守恒 (coupledScalePair_le & cyclic_scale_pair_invariant)
-律 coupledScalePair_le.{u, v1, w1, z1, v2, w2, z2} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (X1 为 Type v1) (U1 为 Type w1) (Y1 为 Type z1) (X2 为 Type v2) (U2 为 Type w2) (Y2 为 Type z2) (D1 为 DiscreteDissipative.{u, v1, w1, z1} V M X1 U1 Y1) (D2 为 DiscreteDissipative.{u, v2, w2, z2} V M X2 U2 Y2) (x1 为 X1) (x1' 为 X1) (x2 为 X2) (x2' 为 X2) (u1 为 U1) (u2 为 U2) (h1 为 DD_step.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1 u1 x1') (h2 为 DD_step.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2 u2 x2') 为
-    OS_le.{u} V M
-      (OS_add.{u} V M (OS_add.{u} V M (DD_storage.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1') (DD_storage.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2'))
-        (OS_add.{u} V M (DD_outRate.{u, v1, w1, z1} V M X1 U1 Y1 D1 u1 (DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1 u1))
-                        (DD_outRate.{u, v2, w2, z2} V M X2 U2 Y2 D2 u2 (DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2 u2))))
-      (OS_add.{u} V M (OS_add.{u} V M (DD_storage.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1) (DD_storage.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2))
-        (OS_add.{u} V M (DD_inRate.{u, v1, w1, z1} V M X1 U1 Y1 D1 u1 (DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1 u1))
-                        (DD_inRate.{u, v2, w2, z2} V M X2 U2 Y2 D2 u2 (DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2 u2)))) 证
-  确 (令 s1' := DD_storage.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1'、
-    令 s2' := DD_storage.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2'、
-    令 s1 := DD_storage.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1、
-    令 s2 := DD_storage.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2、
-    令 d1 := DD_outRate.{u, v1, w1, z1} V M X1 U1 Y1 D1 u1 (DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1 u1)、
-    令 d2 := DD_outRate.{u, v2, w2, z2} V M X2 U2 Y2 D2 u2 (DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2 u2)、
-    令 p1 := DD_inRate.{u, v1, w1, z1} V M X1 U1 Y1 D1 u1 (DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1 u1)、
-    令 p2 := DD_inRate.{u, v2, w2, z2} V M X2 U2 Y2 D2 u2 (DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2 u2)、
-    令 ad := OS_add.{u} V M、
-    令 hLe := OS_add_le_add.{u} V M (ad s1' d1) (ad s1 p1) (ad s2' d2) (ad s2 p2) (DD_dissipative.{u, v1, w1, z1} V M X1 U1 Y1 D1 x1 u1 x1' h1) (DD_dissipative.{u, v2, w2, z2} V M X2 U2 Y2 D2 x2 u2 x2' h2)、
-    OS_le_trans.{u} V M (ad (ad s1' s2') (ad d1 d2)) (ad (ad s1 p1) (ad s2 p2)) (ad (ad s1 s2) (ad p1 p2))
-      (OS_le_trans.{u} V M (ad (ad s1' s2') (ad d1 d2)) (ad (ad s1' d1) (ad s2' d2)) (ad (ad s1 p1) (ad s2 p2))
-        (OrderedScale.le_of_eq.{u} V M (ad (ad s1' s2') (ad d1 d2)) (ad (ad s1' d1) (ad s2' d2)) (eq_symm.{u} V (ad (ad s1' d1) (ad s2' d2)) (ad (ad s1' s2') (ad d1 d2)) (hI s1' d1 s2' d2)))
-        hLe)
-      (OrderedScale.le_of_eq.{u} V M (ad (ad s1 p1) (ad s2 p2)) (ad (ad s1 s2) (ad p1 p2)) (hI s1 p1 s2 p2)))。
+律 OrderedScale.interchange_iff_comm_assoc.{u} (V:Type u) (M:OrderedScale.{u} V):
+  Interchange V M ↔ ((∀ a b:V,OS_add V M a b=OS_add V M b a) ∧ (∀ a b c:V,OS_add V M (OS_add V M a b) c=OS_add V M a (OS_add V M b c))) 证
+  确 ⟨函 hI=>⟨OrderedScale.add_comm_of_interchange V M hI,OrderedScale.add_assoc_of_interchange V M hI⟩,
+     函 h=>OrderedScale.interchange_of_comm_assoc V M (fstP h) (sndP h)⟩。
 
-定 coupled_proc.{u, v1, w1, z1, v2, w2, z2} (V 为 Type u) (M 为 OrderedScale.{u} V) (X1 为 Type v1) (U1 为 Type w1) (Y1 为 Type z1) (X2 为 Type v2) (U2 为 Type w2) (Y2 为 Type z2) (D1 为 DiscreteDissipative.{u, v1, w1, z1} V M X1 U1 Y1) (D2 为 DiscreteDissipative.{u, v2, w2, z2} V M X2 U2 Y2) (Allowed 为 由 Prod.{v1, v2} X1 X2 至 由 Prod.{w1, w2} U1 U2 至 命) 为 Process.{max v1 v2, max w1 w2} (Prod.{v1, v2} X1 X2) (Prod.{w1, w2} U1 U2) 曰
-  @Process.mk.{max v1 v2, max w1 w2} (Prod.{v1, v2} X1 X2) (Prod.{w1, w2} U1 U2)
-    (函 (p 为 Prod.{v1, v2} X1 X2) (u 为 Prod.{w1, w2} U1 U2) (p' 为 Prod.{v1, v2} X1 X2) =>
-      并 (Allowed p u)
-         (并 (DD_step.{u, v1, w1, z1} V M X1 U1 Y1 D1 (pfst.{v1, v2} X1 X2 p) (pfst.{w1, w2} U1 U2 u) (pfst.{v1, v2} X1 X2 p'))
-             (DD_step.{u, v2, w2, z2} V M X2 U2 Y2 D2 (psnd.{v1, v2} X1 X2 p) (psnd.{w1, w2} U1 U2 u) (psnd.{v1, v2} X1 X2 p'))))。
-定 coupled_rel.{u, v1, w1, z1, v2, w2, z2} (V 为 Type u) (M 为 OrderedScale.{u} V) (X1 为 Type v1) (U1 为 Type w1) (Y1 为 Type z1) (X2 为 Type v2) (U2 为 Type w2) (Y2 为 Type z2) (D1 为 DiscreteDissipative.{u, v1, w1, z1} V M X1 U1 Y1) (D2 为 DiscreteDissipative.{u, v2, w2, z2} V M X2 U2 Y2) (Allowed 为 由 Prod.{v1, v2} X1 X2 至 由 Prod.{w1, w2} U1 U2 至 命) 为 由 Prod.{v1, v2} X1 X2 至 由 Prod.{v1, v2} X1 X2 至 命 曰
-  procStepRel.{max v1 v2, max w1 w2} (Prod.{v1, v2} X1 X2) (Prod.{w1, w2} U1 U2) (coupled_proc.{u, v1, w1, z1, v2, w2, z2} V M X1 U1 Y1 X2 U2 Y2 D1 D2 Allowed)。
-定 coupled_sublevel.{u, v1, v2} (V 为 Type u) (M 为 OrderedScale.{u} V) (X1 为 Type v1) (X2 为 Type v2) (sg1 为 由 X1 至 V) (sg2 为 由 X2 至 V) (R 为 V) (p 为 Prod.{v1, v2} X1 X2) 为 命 曰
-  OS_le.{u} V M (OS_add.{u} V M (sg1 (pfst.{v1, v2} X1 X2 p)) (sg2 (psnd.{v1, v2} X1 X2 p))) R。
+// 律 6: natEqScale & natEqScale_interchange
+定 natEqScale:OrderedScale.{0} 数 曰
+  OrderedScale.mk.{0} 数 零 (函 (a b:数)=>加 a b) (函 (a b:数)=>a=b) (函 (a:数)=>@自同.{1} 数 a)
+    (函 (a b c:数) (h1:a=b) (h2:b=c)=>eq_tr 数 a b c h1 h2) (函 (a:数)=>@自同.{1} 数 a) da_zero
+    (函 (a b c d:数) (h1:a=b) (h2:c=d)=>da_congr a b c d h1 h2)。
 
-律 cyclic_scale_pair_invariant.{u, v1, w1, z1, v2, w2, z2} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (hCancel 为 RightCancellative.{u} V M) (X1 为 Type v1) (U1 为 Type w1) (Y1 为 Type z1) (X2 为 Type v2) (U2 为 Type w2) (Y2 为 Type z2) (D1 为 DiscreteDissipative.{u, v1, w1, z1} V M X1 U1 Y1) (D2 为 DiscreteDissipative.{u, v2, w2, z2} V M X2 U2 Y2) (Allowed 为 由 Prod.{v1, v2} X1 X2 至 由 Prod.{w1, w2} U1 U2 至 命) (R 为 V)
-    (hNeu 为 凡 (p 为 Prod.{v1, v2} X1 X2) (u 为 Prod.{w1, w2} U1 U2)，Allowed p u 即 OS_le.{u} V M (OS_add.{u} V M (DD_inRate.{u, v1, w1, z1} V M X1 U1 Y1 D1 (pfst.{w1, w2} U1 U2 u) (DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1 (pfst.{v1, v2} X1 X2 p) (pfst.{w1, w2} U1 U2 u))) (DD_inRate.{u, v2, w2, z2} V M X2 U2 Y2 D2 (psnd.{w1, w2} U1 U2 u) (DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2 (psnd.{v1, v2} X1 X2 p) (psnd.{w1, w2} U1 U2 u)))) (OS_add.{u} V M (DD_outRate.{u, v1, w1, z1} V M X1 U1 Y1 D1 (pfst.{w1, w2} U1 U2 u) (DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1 (pfst.{v1, v2} X1 X2 p) (pfst.{w1, w2} U1 U2 u))) (DD_outRate.{u, v2, w2, z2} V M X2 U2 Y2 D2 (psnd.{w1, w2} U1 U2 u) (DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2 (psnd.{v1, v2} X1 X2 p) (psnd.{w1, w2} U1 U2 u))))) 为
-    Closed.{max v1 v2} (Prod.{v1, v2} X1 X2) (coupled_rel.{u, v1, w1, z1, v2, w2, z2} V M X1 U1 Y1 X2 U2 Y2 D1 D2 Allowed) (coupled_sublevel.{u, v1, v2} V M X1 X2 (DD_storage.{u, v1, w1, z1} V M X1 U1 Y1 D1) (DD_storage.{u, v2, w2, z2} V M X2 U2 Y2 D2) R) 证
-  确 (令 P1 := Prod.{v1, v2} X1 X2、
-    令 P2 := Prod.{w1, w2} U1 U2、
-    令 fx := pfst.{v1, v2} X1 X2、
-    令 sx := psnd.{v1, v2} X1 X2、
-    令 fu := pfst.{w1, w2} U1 U2、
-    令 su := psnd.{w1, w2} U1 U2、
-    令 ad := OS_add.{u} V M、
-    令 sg1 := DD_storage.{u, v1, w1, z1} V M X1 U1 Y1 D1、
-    令 sg2 := DD_storage.{u, v2, w2, z2} V M X2 U2 Y2 D2、
-    令 ot1 := DD_out.{u, v1, w1, z1} V M X1 U1 Y1 D1、
-    令 ot2 := DD_out.{u, v2, w2, z2} V M X2 U2 Y2 D2、
-    令 ir1 := DD_inRate.{u, v1, w1, z1} V M X1 U1 Y1 D1、
-    令 ir2 := DD_inRate.{u, v2, w2, z2} V M X2 U2 Y2 D2、
-    令 or1 := DD_outRate.{u, v1, w1, z1} V M X1 U1 Y1 D1、
-    令 or2 := DD_outRate.{u, v2, w2, z2} V M X2 U2 Y2 D2、
-    令 CS := coupled_sublevel.{u, v1, v2} V M X1 X2 sg1 sg2 R、
-    令 rel := coupled_rel.{u, v1, w1, z1, v2, w2, z2} V M X1 U1 Y1 X2 U2 Y2 D1 D2 Allowed、
-    令 pr := coupled_proc.{u, v1, w1, z1, v2, w2, z2} V M X1 U1 Y1 X2 U2 Y2 D1 D2 Allowed、
-    函 (p 为 P1) (hp 为 CS p) (p' 为 P1) (hRel 为 rel p p') =>
-      ex_elim.{succ (max w1 w2)} P2 (函 (u 为 P2) => @Process.step.{max v1 v2, max w1 w2} P1 P2 pr p u p') (CS p') hRel
-        (函 u hSt =>
-          令 A1 := DD_step.{u, v1, w1, z1} V M X1 U1 Y1 D1 (fx p) (fu u) (fx p')、
-          令 A2 := DD_step.{u, v2, w2, z2} V M X2 U2 Y2 D2 (sx p) (su u) (sx p')、
-          令 sSum := ad (sg1 (fx p)) (sg2 (sx p))、
-          令 sSum' := ad (sg1 (fx p')) (sg2 (sx p'))、
-          令 dSum := ad (or1 (fu u) (ot1 (fx p) (fu u))) (or2 (su u) (ot2 (sx p) (su u)))、
-          令 iSum := ad (ir1 (fu u) (ot1 (fx p) (fu u))) (ir2 (su u) (ot2 (sx p) (su u)))、
-          令 hA := fstP (Allowed p u) (并 A1 A2) hSt、
-          令 hB := sndP (Allowed p u) (并 A1 A2) hSt、
-          令 hC := coupledScalePair_le.{u, v1, w1, z1, v2, w2, z2} V M hI X1 U1 Y1 X2 U2 Y2 D1 D2 (fx p) (fx p') (sx p) (sx p') (fu u) (su u) (fstP A1 A2 hB) (sndP A1 A2 hB)、
-          OS_le_trans.{u} V M sSum' sSum R
-            (hCancel sSum' sSum dSum
-              (OS_le_trans.{u} V M (ad sSum' dSum) (ad sSum iSum) (ad sSum dSum)
-                hC (OS_add_le_add.{u} V M sSum sSum iSum dSum (OS_le_refl.{u} V M sSum) (hNeu p u hA))))
-            hp))。
+律 natEqScale_interchange:Interchange.{0} 数 natEqScale 证
+  入 a b c d、确 (da_4comm a b c d)。
 
-// 4. 伸张耗散平衡 (stretch_paired_le)
-律 DiscreteDissipative.stretch_paired_le.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (hI 为 Interchange.{u} V M) (X 为 Type v) (U 为 Type w) (Y 为 Type z) (D 为 DiscreteDissipative.{u, v, w, z} V M X U Y) (x 为 由 数 至 X) (u 为 由 数 至 U) (hRun 为 凡 (t 为 数)，DD_step.{u, v, w, z} V M X U Y D (x t) (u t) (x (继 t))) (n 为 数) (S 为 数) 为
-    OS_le.{u} V M
-      (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y D (x (加 S n))) (OS_sum.{u, 0} V M 数 (steps S n) (函 (t 为 数) => DD_outRate.{u, v, w, z} V M X U Y D (u t) (DD_out.{u, v, w, z} V M X U Y D (x t) (u t)))))
-      (OS_add.{u} V M (DD_storage.{u, v, w, z} V M X U Y D (x S)) (OS_sum.{u, 0} V M 数 (steps S n) (函 (t 为 数) => DD_inRate.{u, v, w, z} V M X U Y D (u t) (DD_out.{u, v, w, z} V M X U Y D (x t) (u t))))) 证
-  确 (令 stg := DD_storage.{u, v, w, z} V M X U Y D、
-    令 ot := DD_out.{u, v, w, z} V M X U Y D、
-    令 orr := DD_outRate.{u, v, w, z} V M X U Y D、
-    令 ir := DD_inRate.{u, v, w, z} V M X U Y D、
-    令 ad := OS_add.{u} V M、
-    令 fo := (函 (t 为 数) => orr (u t) (ot (x t) (u t)))、
-    令 fi := (函 (t 为 数) => ir (u t) (ot (x t) (u t)))、
-    数之归 (函 (m 为 数) => 凡 (T 为 数)，OS_le.{u} V M (ad (stg (x (加 T m))) (OS_sum.{u, 0} V M 数 (steps T m) fo)) (ad (stg (x T)) (OS_sum.{u, 0} V M 数 (steps T m) fi)))
-      (函 T =>
-        eq_subst.{u} V (函 z0 => OS_le.{u} V M (ad z0 (OS_zero.{u} V M)) (ad (stg (x T)) (OS_zero.{u} V M)))
-          (stg (x T)) (stg (x (加 T 零)))
-          (eq_symm.{u} V _ _ (eq_subst.{0} 数 (函 k => stg (x (加 T 零)) 同于 stg (x k)) (加 T 零) T (nat_add_zero T) (@自同.{succ u} V (stg (x (加 T 零))))))
-          (OS_le_refl.{u} V M (ad (stg (x T)) (OS_zero.{u} V M))))
-      (函 m ih T =>
-        令 hEqIdx := eq_subst.{0} 数 (函 k => stg (x (加 T (继 m))) 同于 stg (x k)) (加 T (继 m)) (加 (继 T) m) (nat_add_succ T m) (@自同.{succ u} V (stg (x (加 T (继 m)))))、
-        令 hStep := DD_dissipative.{u, v, w, z} V M X U Y D (x T) (u T) (x (继 T)) (hRun T)、
-        eq_subst.{u} V (函 z0 => OS_le.{u} V M (ad z0 (OS_sum.{u, 0} V M 数 (steps T (继 m)) fo)) (ad (stg (x T)) (OS_sum.{u, 0} V M 数 (steps T (继 m)) fi)))
-          (stg (x (加 (继 T) m))) (stg (x (加 T (继 m)))) (eq_symm.{u} V _ _ hEqIdx)
-          (os_trace_step.{u} V M hI (stg (x T)) (stg (x (继 T))) (stg (x (加 (继 T) m)))
-            (fo T) (OS_sum.{u, 0} V M 数 (steps (继 T) m) fo) (fi T) (OS_sum.{u, 0} V M 数 (steps (继 T) m) fi) hStep (ih (继 T))))
-      n S)。
+// 律 7: orderedScale_times_lfp
+律 os_times_lfp_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命) (hr:∀ a:V,le0 a a)
+  (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+  (hz:∀ x:V,le0 z0 x) (ε:V) (m:数):
+  ∀ a:V,~le0 (数之归.{succ u} (函 (_:数)=>V) z0 (函 (_:数) (r:V)=>ad r ε) m) a→
+    Lfp V (Box V (seqRel V (relClosure V (函 (x y:V)=>le0 y x)) (函 (x y:V)=>le0 (ad y ε) x))) a 证
+  归 m、入 a hw、确 (exfalso_thm _ (hw (hz a)))、
+  入 a hw K hPre、确 (hPre a (函 y hSeq=>ex_elim hSeq (函 m0 hm=>
+    ih y (函 hLe=>hw (ht _ _ _ (ha _ _ _ _ hLe (hr ε))
+      (ht _ _ _ (sndP hm) ((fstP hm) (函 w=>le0 w a) (函 _ hIn _ hSt=>ht _ _ _ hSt hIn) (hr a))))) K hPre)))。
 
-// 5. 总束律
-律 DissipativeOpen_all (P 为 命) (h 为 P) 为 P 证
-  确 (令 a1 := @OrderedScale.add_assoc_of_interchange.{0}、
-    令 a2 := @DiscreteDissipative.storage_trace_le.{0, 0, 0, 0}、
-    令 a3 := @DiscreteDissipative.trace_paired_le.{0, 0, 0, 0}、
-    令 a4 := @neutral_pair_invariant.{0, 0, 0, 0}、
-    令 a5 := @cyclic_scale_pair_invariant.{0, 0, 0, 0, 0, 0, 0}、
-    令 a6 := @DiscreteDissipative.stretch_paired_le.{0, 0, 0, 0}、
-    h)。
+律 orderedScale_times_lfp.{u} (V:Type u) (M:OrderedScale.{u} V) (hZeroLe:∀ x:V,OS_le V M (OS_zero V M) x)
+  (ε:V) (m:数) (a:V) (h:~OS_le V M (OS_times V M m ε) a):
+  Lfp V (Box V (seqRel V (relClosure V (函 (x y:V)=>OS_le V M y x)) (函 (x y:V)=>OS_le V M (OS_add V M y ε) x))) a 证
+  确 (OrderedScale.rec.{u,0} V (函 m'=>(∀ x:V,OS_le V m' (OS_zero V m') x)→~OS_le V m' (OS_times V m' m ε) a→
+    Lfp V (Box V (seqRel V (relClosure V (函 (x y:V)=>OS_le V m' y x)) (函 (x y:V)=>OS_le V m' (OS_add V m' y ε) x))) a)
+    (函 z0 ad le0 hr ht _ _ ha hz hw=>os_times_lfp_aux z0 ad le0 hr ht ha hz ε m a hw) M hZeroLe h)。
+
+// 律 8-13: OrderedScale.sum_*
+律 sum_le_aux.{u,q} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命) (hr:∀ x:V,le0 x x) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+  {ι:Type q} (a b:ι→V) (l:List.{q} ι) (h:∀ j:ι,Mem.{q} ι j l→le0 (a j) (b j)):
+  le0 (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (a j) r) l)
+      (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (b j) r) l) 证
+  确 (List.rec.{q,0} ι (函 (xs:List.{q} ι)=>(∀ j:ι,Mem.{q} ι j xs→le0 (a j) (b j))→
+    le0 (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (a j) r) xs)
+        (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (b j) r) xs))
+    (函 _=>hr z0)
+    (函 hd tl ih hMem=>ha _ _ _ _ (hMem hd (Mem.head.{q} ι hd tl)) (ih (函 k hk=>hMem k (Mem.tail.{q} ι k hd tl hk))))
+    l h)。
+
+律 OrderedScale.sum_le.{u,q} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (a b:ι→V) (l:List.{q} ι)
+  (h:∀ j:ι,Mem.{q} ι j l→OS_le V M (a j) (b j)):OS_le V M (OS_sum V M ι l a) (OS_sum V M ι l b) 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>(∀ j:ι,Mem.{q} ι j l→OS_le V m (a j) (b j))→OS_le V m (OS_sum V m ι l a) (OS_sum V m ι l b))
+    (函 z0 ad le0 hr _ _ _ ha hm=>sum_le_aux z0 ad le0 hr ha a b l hm) M h)。
+
+律 sum_add_aux.{u,q} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x)
+  (hI:∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d)) {ι:Type q} (a b:ι→V) (l:List.{q} ι):
+  List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (ad (a j) (b j)) r) l=
+  ad (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (a j) r) l)
+     (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (b j) r) l) 证
+  确 (List.rec.{q,0} ι (函 (xs:List.{q} ι)=>
+    List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (ad (a j) (b j)) r) xs=
+    ad (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (a j) r) xs)
+       (List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (b j) r) xs))
+    (eq_sy.{u} V _ _ (hza z0))
+    (函 j tl ih=>eq_tr.{u} V _ _ _ (eq_cg.{u,u} V V (ad (ad (a j) (b j))) _ _ ih) (hI (a j) (b j) _ _))
+    l)。
+
+律 OrderedScale.sum_add.{u,q} (V:Type u) (M:OrderedScale.{u} V) (hI:Interchange V M) (ι:Type q) (a b:ι→V) (l:List.{q} ι):
+  OS_sum V M ι l (函 (j:ι)=>OS_add V M (a j) (b j))=OS_add V M (OS_sum V M ι l a) (OS_sum V M ι l b) 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>Interchange V m→OS_sum V m ι l (函 (j:ι)=>OS_add V m (a j) (b j))=OS_add V m (OS_sum V m ι l a) (OS_sum V m ι l b))
+    (函 z0 ad _ _ _ hza _ _ hi=>sum_add_aux z0 ad hza hi a b l) M hI)。
+
+律 OrderedScale.sum_paired_le.{u,q} (V:Type u) (M:OrderedScale.{u} V) (hI:Interchange V M) (ι:Type q)
+  (a b c d:ι→V) (l:List.{q} ι) (h:∀ j:ι,Mem.{q} ι j l→OS_le V M (OS_add V M (a j) (b j)) (OS_add V M (c j) (d j))):
+  OS_le V M (OS_add V M (OS_sum V M ι l a) (OS_sum V M ι l b)) (OS_add V M (OS_sum V M ι l c) (OS_sum V M ι l d)) 证
+  确 (OS_le_trans V M
+    (OrderedScale.le_of_eq V M _ _ (eq_sy.{u} V _ _ (OrderedScale.sum_add V M hI ι a b l)))
+    (OS_le_trans V M
+      (OrderedScale.sum_le V M ι (函 j=>OS_add V M (a j) (b j)) (函 j=>OS_add V M (c j) (d j)) l h)
+      (OrderedScale.le_of_eq V M _ _ (OrderedScale.sum_add V M hI ι c d l))))。
+
+律 OrderedScale.sum_eq_total (M:OrderedScale.{0} 数) (hz:OS_zero 数 M=零)
+  (ha:∀ a b:数,OS_add 数 M a b=加 a b) (α:Type 0) (q:α→数) (l:List.{0} α):
+  OS_sum 数 M α l q=total α l q 证
+  确 (List.rec.{0,0} α (函 (xs:List.{0} α)=>OS_sum 数 M α xs q=total α xs q)
+    hz (函 j tl ih=>eq_tr.{0} 数 _ _ _ (ha (q j) (OS_sum 数 M α tl q)) (eq_cg.{0,0} 数 数 (加 (q j)) _ _ ih)) l)。
+
+律 OrderedScale.sum_map.{u,q} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (σ:ι→ι) (f:ι→V) (l:List.{q} ι):
+  OS_sum V M ι (listMap ι ι σ l) f=OS_sum V M ι l (函 (j:ι)=>f (σ j)) 证
+  确 (List.rec.{q,0} ι (函 (xs:List.{q} ι)=>OS_sum V M ι (listMap ι ι σ xs) f=OS_sum V M ι xs (函 j=>f (σ j)))
+    (自同 (OS_zero V M)) (函 j tl ih=>eq_cg.{u,u} V V (OS_add V M (f (σ j))) _ _ ih) l)。
+
+律 sum_perm_aux.{u,q} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x)
+  (hI:∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d)) {ι:Type q} (f:ι→V) {l1 l2:List.{q} ι} (hp:Perm.{q} ι l1 l2):
+  List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (f j) r) l1=
+  List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (f j) r) l2 证
+  确 (Perm.rec.{q} ι (函 xs ys _=>
+    List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (f j) r) xs=
+    List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (r:V)=>ad (f j) r) ys)
+    (自同 z0)
+    (函 x _ _ _ ih=>eq_cg.{u,u} V V (ad (f x)) _ _ ih)
+    (函 x y xs=>os_lcomm_aux z0 ad hza hI (f y) (f x) _)
+    (函 _ _ _ _ _ ih1 ih2=>eq_tr.{u} V _ _ _ ih1 ih2)
+    l1 l2 hp)。
+
+律 OrderedScale.sum_perm.{u,q} (V:Type u) (M:OrderedScale.{u} V) (hI:Interchange V M) (ι:Type q)
+  (f:ι→V) (l1 l2:List.{q} ι) (hp:Perm.{q} ι l1 l2):OS_sum V M ι l1 f=OS_sum V M ι l2 f 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>Interchange V m→OS_sum V m ι l1 f=OS_sum V m ι l2 f)
+    (函 z0 ad _ _ _ hza _ _ hi=>sum_perm_aux z0 ad hza hi f hp) M hI)。
+
+// ============================================================================
+// 2. 多节点网络 (Network，律 21–22)
+// ============================================================================
+型 Network.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w):Type (max u (max q (max v w))) 曰
+  mk (nodes:List.{q} ι) (step:X→U→X→命) (storage:ι→X→V) (inRate:ι→X→U→V) (outRate:ι→X→U→V)
+     (dissipative:∀ j:ι,Mem.{q} ι j nodes→∀ x:X,∀ u:U,∀ x':X,step x u x'→
+       OS_le.{u} V M (OS_add.{u} V M (storage j x') (outRate j x u)) (OS_add.{u} V M (storage j x) (inRate j x u)))。
+
+定 Net_nodes.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w) (N:Network.{u,q,v,w} V M ι X U):List.{q} ι 曰
+  Network.rec.{u,q,v,w,max (succ q) 1} V M ι X U (函 (_:Network.{u,q,v,w} V M ι X U)=>List.{q} ι)
+    (函 (nd:List.{q} ι) (st:X→U→X→命) (sg:ι→X→V) (ir:ι→X→U→V) (orr:ι→X→U→V) (_:∀ j:ι,Mem.{q} ι j nd→∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg j x') (orr j x u)) (OS_add.{u} V M (sg j x) (ir j x u)))=>nd) N。
+定 Net_step.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w) (N:Network.{u,q,v,w} V M ι X U):X→U→X→命 曰
+  Network.rec.{u,q,v,w,max (succ v) (succ w)} V M ι X U (函 (_:Network.{u,q,v,w} V M ι X U)=>X→U→X→命)
+    (函 (nd:List.{q} ι) (st:X→U→X→命) (sg:ι→X→V) (ir:ι→X→U→V) (orr:ι→X→U→V) (_:∀ j:ι,Mem.{q} ι j nd→∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg j x') (orr j x u)) (OS_add.{u} V M (sg j x) (ir j x u)))=>st) N。
+定 Net_storage.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w) (N:Network.{u,q,v,w} V M ι X U):ι→X→V 曰
+  Network.rec.{u,q,v,w,max (succ q) (max (succ v) (succ u))} V M ι X U (函 (_:Network.{u,q,v,w} V M ι X U)=>ι→X→V)
+    (函 (nd:List.{q} ι) (st:X→U→X→命) (sg:ι→X→V) (ir:ι→X→U→V) (orr:ι→X→U→V) (_:∀ j:ι,Mem.{q} ι j nd→∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg j x') (orr j x u)) (OS_add.{u} V M (sg j x) (ir j x u)))=>sg) N。
+定 Net_inRate.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w) (N:Network.{u,q,v,w} V M ι X U):ι→X→U→V 曰
+  Network.rec.{u,q,v,w,max (succ q) (max (succ v) (max (succ w) (succ u)))} V M ι X U (函 (_:Network.{u,q,v,w} V M ι X U)=>ι→X→U→V)
+    (函 (nd:List.{q} ι) (st:X→U→X→命) (sg:ι→X→V) (ir:ι→X→U→V) (orr:ι→X→U→V) (_:∀ j:ι,Mem.{q} ι j nd→∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg j x') (orr j x u)) (OS_add.{u} V M (sg j x) (ir j x u)))=>ir) N。
+定 Net_outRate.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w) (N:Network.{u,q,v,w} V M ι X U):ι→X→U→V 曰
+  Network.rec.{u,q,v,w,max (succ q) (max (succ v) (max (succ w) (succ u)))} V M ι X U (函 (_:Network.{u,q,v,w} V M ι X U)=>ι→X→U→V)
+    (函 (nd:List.{q} ι) (st:X→U→X→命) (sg:ι→X→V) (ir:ι→X→U→V) (orr:ι→X→U→V) (_:∀ j:ι,Mem.{q} ι j nd→∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg j x') (orr j x u)) (OS_add.{u} V M (sg j x) (ir j x u)))=>orr) N。
+律 Net_dissipative.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w) (N:Network.{u,q,v,w} V M ι X U)
+  (j:ι) (hm:Mem.{q} ι j (Net_nodes V M ι X U N)) (x:X) (u:U) (x':X) (h:Net_step V M ι X U N x u x'):
+  OS_le V M (OS_add V M (Net_storage V M ι X U N j x') (Net_outRate V M ι X U N j x u))
+            (OS_add V M (Net_storage V M ι X U N j x) (Net_inRate V M ι X U N j x u)) 证
+  确 (Network.rec.{u,q,v,w,0} V M ι X U
+    (函 n=>Mem.{q} ι j (Net_nodes V M ι X U n)→Net_step V M ι X U n x u x'→OS_le V M (OS_add V M (Net_storage V M ι X U n j x') (Net_outRate V M ι X U n j x u)) (OS_add V M (Net_storage V M ι X U n j x) (Net_inRate V M ι X U n j x u)))
+    (函 _ _ _ _ _ ds hm0 h0=>ds j hm0 x u x' h0) N hm h)。
+
+律 Network.pooled_le.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w)
+  (N:Network.{u,q,v,w} V M ι X U) (hI:Interchange V M) (x x':X) (u:U) (h:Net_step V M ι X U N x u x'):
+  OS_le V M
+    (OS_add V M (OS_sum V M ι (Net_nodes V M ι X U N) (函 (j:ι)=>Net_storage V M ι X U N j x'))
+                (OS_sum V M ι (Net_nodes V M ι X U N) (函 (j:ι)=>Net_outRate V M ι X U N j x u)))
+    (OS_add V M (OS_sum V M ι (Net_nodes V M ι X U N) (函 (j:ι)=>Net_storage V M ι X U N j x))
+                (OS_sum V M ι (Net_nodes V M ι X U N) (函 (j:ι)=>Net_inRate V M ι X U N j x u))) 证
+  确 (OrderedScale.sum_paired_le V M hI ι
+    (函 j=>Net_storage V M ι X U N j x') (函 j=>Net_outRate V M ι X U N j x u)
+    (函 j=>Net_storage V M ι X U N j x) (函 j=>Net_inRate V M ι X U N j x u)
+    (Net_nodes V M ι X U N) (函 j hm=>Net_dissipative V M ι X U N j hm x u x' h))。
+
+律 Network.neutral_of_links.{u,q,v,w} (V:Type u) (M:OrderedScale.{u} V) (ι:Type q) (X:Type v) (U:Type w)
+  (N:Network.{u,q,v,w} V M ι X U) (hI:Interchange V M) (σ:ι→ι)
+  (hσ:Perm.{q} ι (listMap ι ι σ (Net_nodes V M ι X U N)) (Net_nodes V M ι X U N))
+  (Allowed:X→U→命)
+  (hLink:∀ x:X,∀ u:U,Allowed x u→∀ j:ι,Mem.{q} ι j (Net_nodes V M ι X U N)→
+    OS_le V M (Net_inRate V M ι X U N j x u) (Net_outRate V M ι X U N (σ j) x u))
+  (x:X) (u:U) (hA:Allowed x u):
+  OS_le V M (OS_sum V M ι (Net_nodes V M ι X U N) (函 (j:ι)=>Net_inRate V M ι X U N j x u))
+            (OS_sum V M ι (Net_nodes V M ι X U N) (函 (j:ι)=>Net_outRate V M ι X U N j x u)) 证
+  确 (OS_le_trans V M
+    (OrderedScale.sum_le V M ι (函 j=>Net_inRate V M ι X U N j x u) (函 j=>Net_outRate V M ι X U N (σ j) x u)
+      (Net_nodes V M ι X U N) (hLink x u hA))
+    (OrderedScale.le_of_eq V M _ _
+      (eq_tr.{u} V _ _ _ (eq_sy.{u} V _ _ (OrderedScale.sum_map V M ι σ (函 j=>Net_outRate V M ι X U N j x u) (Net_nodes V M ι X U N)))
+        (OrderedScale.sum_perm V M hI ι (函 j=>Net_outRate V M ι X U N j x u) _ _ hσ))))。
+
+// ============================================================================
+// 3. 离散耗散开放系统与中性闭集/迹平衡 (律 14–20)
+// ============================================================================
+律 le_of_eq_aux.{u} {V:Type u} (le0:V→V→命) (hr:∀ a:V,le0 a a) {a b:V} (h:a=b):le0 a b 证
+  确 (eq_s.{u} V (函 z=>le0 a z) a b h (hr a))。
+
+型 DiscreteDissipative.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z):Type (max u (max v (max w z))) 曰
+  mk (step:X→U→X→命) (out:X→U→Y) (storage:X→V) (inRate:U→Y→V) (outRate:U→Y→V)
+    (dissipative:∀ x:X,∀ u:U,∀ x':X,step x u x'→OS_le.{u} V M (OS_add.{u} V M (storage x') (outRate u (out x u))) (OS_add.{u} V M (storage x) (inRate u (out x u))))。
+
+定 DD_step.{u,v,w,z}:∀ (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y),X→U→X→命 曰
+  函 V M X U Y D=>DiscreteDissipative.rec.{u,v,w,z,max (succ v) (succ w)} V M X U Y (函 (_:DiscreteDissipative.{u,v,w,z} V M X U Y)=>X→U→X→命)
+    (函 (st:X→U→X→命) (_:X→U→Y) (_:X→V) (_:U→Y→V) (_:U→Y→V) (_:∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M _ _) (OS_add.{u} V M _ _))=>st) D。
+定 DD_out.{u,v,w,z}:∀ (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y),X→U→Y 曰
+  函 V M X U Y D=>DiscreteDissipative.rec.{u,v,w,z,max (succ v) (max (succ w) (succ z))} V M X U Y (函 (_:DiscreteDissipative.{u,v,w,z} V M X U Y)=>X→U→Y)
+    (函 (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir:U→Y→V) (orr:U→Y→V) (_:∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u))))=>ot) D。
+定 DD_storage.{u,v,w,z}:∀ (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y),X→V 曰
+  函 V M X U Y D=>DiscreteDissipative.rec.{u,v,w,z,max (succ v) (succ u)} V M X U Y (函 (_:DiscreteDissipative.{u,v,w,z} V M X U Y)=>X→V)
+    (函 (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir:U→Y→V) (orr:U→Y→V) (_:∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u))))=>sg) D。
+定 DD_inRate.{u,v,w,z}:∀ (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y),U→Y→V 曰
+  函 V M X U Y D=>DiscreteDissipative.rec.{u,v,w,z,max (succ w) (max (succ z) (succ u))} V M X U Y (函 (_:DiscreteDissipative.{u,v,w,z} V M X U Y)=>U→Y→V)
+    (函 (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir:U→Y→V) (orr:U→Y→V) (_:∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u))))=>ir) D。
+定 DD_outRate.{u,v,w,z}:∀ (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y),U→Y→V 曰
+  函 V M X U Y D=>DiscreteDissipative.rec.{u,v,w,z,max (succ w) (max (succ z) (succ u))} V M X U Y (函 (_:DiscreteDissipative.{u,v,w,z} V M X U Y)=>U→Y→V)
+    (函 (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir:U→Y→V) (orr:U→Y→V) (_:∀ x:X,∀ u:U,∀ x':X,st x u x'→OS_le.{u} V M (OS_add.{u} V M (sg x') (orr u (ot x u))) (OS_add.{u} V M (sg x) (ir u (ot x u))))=>orr) D。
+定 DD_dissipative.{u,v,w,z}:∀ (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (x:X) (u:U) (x':X),
+  DD_step V M X U Y D x u x'→
+  OS_le V M (OS_add V M (DD_storage V M X U Y D x') (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+            (OS_add V M (DD_storage V M X U Y D x) (DD_inRate V M X U Y D u (DD_out V M X U Y D x u))) 曰
+  函 V M X U Y D x u x' h=>DiscreteDissipative.rec.{u,v,w,z,0} V M X U Y
+    (函 (d:DiscreteDissipative.{u,v,w,z} V M X U Y)=>DD_step V M X U Y d x u x'→OS_le V M (OS_add V M (DD_storage V M X U Y d x') (DD_outRate V M X U Y d u (DD_out V M X U Y d x u))) (OS_add V M (DD_storage V M X U Y d x) (DD_inRate V M X U Y d u (DD_out V M X U Y d x u))))
+    (函 (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir:U→Y→V) (orr:U→Y→V) (ds:∀ a:X,∀ b:U,∀ c:X,st a b c→OS_le.{u} V M (OS_add.{u} V M (sg c) (orr b (ot a b))) (OS_add.{u} V M (sg a) (ir b (ot a b))))=>ds x u x') D h。
+定 DD_toProcess.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命):Process.{v,w} X U 曰
+  Process.mk.{v,w} X U (函 (x:X) (u:U) (x':X)=>Allowed x u ∧ DD_step V M X U Y D x u x')。
+定 DD_allowedStepRel.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命):X→X→命 曰
+  procStepRel.{v,w} X U (DD_toProcess V M X U Y D Allowed)。
+定 DD_sublevel.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z) (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (R:V) (x:X):命 曰
+  OS_le V M (DD_storage V M X U Y D x) R。
+
+// 律 14: DiscreteDissipative.storage_step_le
+律 DiscreteDissipative.storage_step_le.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命) (hCancel:RightCancellative V M)
+  (hNeutral:∀ x:X,∀ u:U,Allowed x u→OS_le V M (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+  (x x':X) (u:U) (hStep:Process.step.{v,w} X U (DD_toProcess V M X U Y D Allowed) x u x'):
+  OS_le V M (DD_storage V M X U Y D x') (DD_storage V M X U Y D x) 证
+  拆 hStep 曰 ⟨ha,hs⟩、
+  确 (hCancel (DD_storage V M X U Y D x') (DD_storage V M X U Y D x) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u))
+    (OS_le_t V M
+      (OS_add V M (DD_storage V M X U Y D x') (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+      (OS_add V M (DD_storage V M X U Y D x) (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)))
+      (OS_add V M (DD_storage V M X U Y D x) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+      (DD_dissipative V M X U Y D x u x' hs)
+      (OS_add_le V M (DD_storage V M X U Y D x) (DD_storage V M X U Y D x)
+        (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u))
+        (OS_le_refl V M (DD_storage V M X U Y D x)) (hNeutral x u ha))))。
+
+// 律 15: DiscreteDissipative.storage_trace_le
+律 DiscreteDissipative.storage_trace_le.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命) (hCancel:RightCancellative V M)
+  (hNeutral:∀ x:X,∀ u:U,Allowed x u→OS_le V M (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+  (x x':X) (us:List.{w} U) (hTr:Trace.{v,w} X U (DD_toProcess V M X U Y D Allowed) x us x'):
+  OS_le V M (DD_storage V M X U Y D x') (DD_storage V M X U Y D x) 证
+  确 (Trace.rec X U (DD_toProcess V M X U Y D Allowed)
+    (函 s0 _ t0 _=>OS_le V M (DD_storage V M X U Y D t0) (DD_storage V M X U Y D s0))
+    (函 s0=>OS_le_refl V M (DD_storage V M X U Y D s0))
+    (函 s0 m0 t0 u0 _ hSt _ ih=>OS_le_t V M (DD_storage V M X U Y D t0) (DD_storage V M X U Y D m0) (DD_storage V M X U Y D s0)
+      ih (DiscreteDissipative.storage_step_le V M X U Y D Allowed hCancel hNeutral s0 m0 u0 hSt))
+    x us x' hTr)。
+
+// 律 16: DiscreteDissipative.trace_paired_le
+律 trace_paired_aux.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+  (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+  (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+  (hI:∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d))
+  {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+  (ds:∀ x:X,∀ u:U,∀ x':X,st x u x'→le0 (ad (sg x') (orr u (ot x u))) (ad (sg x) (ir u (ot x u))))
+  (P:Process.{v,w} X U) (s d:U→V)
+  (hStep:∀ x:X,∀ u:U,∀ x':X,Process.step X U P x u x'→st x u x')
+  (hs:∀ x:X,∀ u:U,∀ x':X,Process.step X U P x u x'→le0 (s u) (orr u (ot x u)))
+  (hd:∀ x:X,∀ u:U,∀ x':X,Process.step X U P x u x'→le0 (ir u (ot x u)) (d u))
+  (x x':X) (us:List.{w} U) (hTr:Trace.{v,w} X U P x us x'):
+  le0 (ad (sg x') (List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (s j) r) us))
+      (ad (sg x) (List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (d j) r) us)) 证
+  确 (Trace.rec X U P (函 x0 us0 x1 _=>
+    le0 (ad (sg x1) (List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (s j) r) us0))
+        (ad (sg x0) (List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (d j) r) us0)))
+    (函 s0=>hr (ad (sg s0) z0))
+    (函 x0 m0 x1 u0 us0 pst _ ih=>
+      令 sumS:=List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (s j) r) us0;
+      令 sumD:=List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (d j) r) us0;
+      令 e1:le0 (ad (sg m0) (s u0)) (ad (sg x0) (d u0)):=
+        ht _ _ _ (ha _ _ _ _ (hr (sg m0)) (hs x0 u0 m0 pst))
+          (ht _ _ _ (ds x0 u0 m0 (hStep x0 u0 m0 pst)) (ha _ _ _ _ (hr (sg x0)) (hd x0 u0 m0 pst)));
+      ht _ _ _ (le_of_eq_aux le0 hr (os_lcomm_aux z0 ad hza hI (sg x1) (s u0) sumS))
+        (ht _ _ _ (ha _ _ _ _ (hr (s u0)) ih)
+          (ht _ _ _ (le_of_eq_aux le0 hr
+              (eq_tr.{u} V _ _ _ (os_lcomm_aux z0 ad hza hI (s u0) (sg m0) sumD) (eq_sy.{u} V _ _ (os_assoc_aux z0 ad hza haz hI (sg m0) (s u0) sumD))))
+            (ht _ _ _ (ha _ _ _ _ e1 (hr sumD))
+              (le_of_eq_aux le0 hr (os_assoc_aux z0 ad hza haz hI (sg x0) (d u0) sumD))))))
+    x us x' hTr)。
+
+律 DiscreteDissipative.trace_paired_le.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (hI:Interchange V M) (P:Process.{v,w} X U) (s d:U→V)
+  (hStep:∀ x:X,∀ u:U,∀ x':X,Process.step.{v,w} X U P x u x'→DD_step V M X U Y D x u x')
+  (hs:∀ x:X,∀ u:U,∀ x':X,Process.step.{v,w} X U P x u x'→OS_le V M (s u) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+  (hd:∀ x:X,∀ u:U,∀ x':X,Process.step.{v,w} X U P x u x'→OS_le V M (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (d u))
+  (x x':X) (us:List.{w} U) (hTr:Trace.{v,w} X U P x us x'):
+  OS_le V M (OS_add V M (DD_storage V M X U Y D x') (OS_sum V M U us s))
+            (OS_add V M (DD_storage V M X U Y D x) (OS_sum V M U us d)) 证
+  确 (OrderedScale.rec.{u,0} V
+    (函 m=>Interchange V m→∀ D0:DiscreteDissipative.{u,v,w,z} V m X U Y,
+      (∀ x0:X,∀ u0:U,∀ x1:X,Process.step.{v,w} X U P x0 u0 x1→DD_step V m X U Y D0 x0 u0 x1)→
+      (∀ x0:X,∀ u0:U,∀ x1:X,Process.step.{v,w} X U P x0 u0 x1→OS_le V m (s u0) (DD_outRate V m X U Y D0 u0 (DD_out V m X U Y D0 x0 u0)))→
+      (∀ x0:X,∀ u0:U,∀ x1:X,Process.step.{v,w} X U P x0 u0 x1→OS_le V m (DD_inRate V m X U Y D0 u0 (DD_out V m X U Y D0 x0 u0)) (d u0))→
+      OS_le V m (OS_add V m (DD_storage V m X U Y D0 x') (OS_sum V m U us s))
+                (OS_add V m (DD_storage V m X U Y D0 x) (OS_sum V m U us d)))
+    (函 z0 ad le0 hr ht hza haz ha hi D0=>
+      令 M0:=OrderedScale.mk.{u} V z0 ad le0 hr ht hza haz ha;
+      DiscreteDissipative.rec.{u,v,w,z,0} V M0 X U Y
+        (函 d0=>(∀ x0:X,∀ u0:U,∀ x1:X,Process.step.{v,w} X U P x0 u0 x1→DD_step V M0 X U Y d0 x0 u0 x1)→
+          (∀ x0:X,∀ u0:U,∀ x1:X,Process.step.{v,w} X U P x0 u0 x1→le0 (s u0) (DD_outRate V M0 X U Y d0 u0 (DD_out V M0 X U Y d0 x0 u0)))→
+          (∀ x0:X,∀ u0:U,∀ x1:X,Process.step.{v,w} X U P x0 u0 x1→le0 (DD_inRate V M0 X U Y d0 u0 (DD_out V M0 X U Y d0 x0 u0)) (d u0))→
+          le0 (ad (DD_storage V M0 X U Y d0 x') (List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (s j) r) us))
+              (ad (DD_storage V M0 X U Y d0 x) (List.rec.{w,succ u} U (函 (_:List.{w} U)=>V) z0 (函 (j:U) (_:List.{w} U) (r:V)=>ad (d j) r) us)))
+        (函 st ot sg ir orr ds hSt hs0 hd0=>trace_paired_aux z0 ad le0 hr ht hza haz ha hi st ot sg ir orr ds P s d hSt hs0 hd0 x x' us hTr) D0)
+    M hI D hStep hs hd)。
+
+// 律 17-20: neutral_pair_*
+律 neutral_pair_invariant.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命) (R:V) (hCancel:RightCancellative V M)
+  (hNeutral:∀ x:X,∀ u:U,Allowed x u→OS_le V M (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u))):
+  Closed.{v} X (DD_allowedStepRel V M X U Y D Allowed) (DD_sublevel V M X U Y D R) 证
+  入 x hx y hRel、拆 hRel 曰 ⟨u,hSt⟩、
+  确 (OS_le_t V M (DD_storage V M X U Y D y) (DD_storage V M X U Y D x) R
+    (DiscreteDissipative.storage_step_le V M X U Y D Allowed hCancel hNeutral x y u hSt) hx)。
+
+律 neutral_pair_postFixed.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命) (guard:X→命) (R:V) (hCancel:RightCancellative V M)
+  (hNeutral:∀ x:X,∀ u:U,Allowed x u→OS_le V M (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+  (hSound:∀ x:X,DD_sublevel V M X U Y D R x→guard x):
+  PostFixed.{v} X (guardBoxOp.{v} X (DD_allowedStepRel V M X U Y D Allowed) guard) (DD_sublevel V M X U Y D R) 证
+  入 x hx、确 ⟨hSound x hx,neutral_pair_invariant V M X U Y D Allowed R hCancel hNeutral x hx⟩。
+
+律 neutral_pair_gfp_viability.{u,v,w,z} (V:Type u) (M:OrderedScale.{u} V) (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{u,v,w,z} V M X U Y) (Allowed:X→U→命) (guard:X→命) (R:V) (hCancel:RightCancellative V M)
+  (hNeutral:∀ x:X,∀ u:U,Allowed x u→OS_le V M (DD_inRate V M X U Y D u (DD_out V M X U Y D x u)) (DD_outRate V M X U Y D u (DD_out V M X U Y D x u)))
+  (hSound:∀ x:X,DD_sublevel V M X U Y D R x→guard x) (x:X) (hx:DD_sublevel V M X U Y D R x):
+  Gfp.{v} X (guardBoxOp.{v} X (DD_allowedStepRel V M X U Y D Allowed) guard) x ∧
+  (∀ x':X,Exists.{succ w} (函 (us:List.{w} U)=>Trace.{v,w} X U (DD_toProcess V M X U Y D Allowed) x us x')→guard x') 证
+  确 (令 hPF:=neutral_pair_postFixed V M X U Y D Allowed guard R hCancel hNeutral hSound;
+  令 hG:=gfp_greatest X (guardBoxOp X (DD_allowedStepRel V M X U Y D Allowed) guard) (DD_sublevel V M X U Y D R) hPF x hx;
+  ⟨hG,函 x' hEx=>ex_elim hEx (函 us hTr=>gfp_trace_invariant X U (DD_toProcess V M X U Y D Allowed) guard x hG x' us hTr)⟩)。
+
+律 nat_neutral_pair_invariant.{v,w,z} (X:Type v) (U:Type w) (Y:Type z)
+  (D:DiscreteDissipative.{0,v,w,z} 数 natOrderedScale X U Y) (Allowed:X→U→命) (R:数)
+  (hNeutral:∀ x:X,∀ u:U,Allowed x u→Le (DD_inRate 数 natOrderedScale X U Y D u (DD_out 数 natOrderedScale X U Y D x u)) (DD_outRate 数 natOrderedScale X U Y D u (DD_out 数 natOrderedScale X U Y D x u))):
+  Closed.{v} X (DD_allowedStepRel 数 natOrderedScale X U Y D Allowed) (DD_sublevel 数 natOrderedScale X U Y D R) 证
+  确 (neutral_pair_invariant 数 natOrderedScale X U Y D Allowed R natOrderedScale_rightCancellative hNeutral)。
+
+律 DissipativeOpen_all (P:命) (h:P):P 证
+  确 (令 t2:=natOrderedScale_interchange;
+      令 t5:=@OrderedScale.add_left_comm_of_interchange.{0};
+      令 t6:=natEqScale_interchange;
+      令 t7:=@orderedScale_times_lfp.{0};
+      令 t11:=OrderedScale.sum_eq_total;
+      令 t15:=@DiscreteDissipative.storage_trace_le.{0,0,0,0};
+      令 t16:=@DiscreteDissipative.trace_paired_le.{0,0,0,0};
+      令 t19:=@neutral_pair_gfp_viability.{0,0,0,0};
+      令 t20:=@nat_neutral_pair_invariant.{0,0,0};
+      令 t21:=@Network.pooled_le.{0,0,0,0};
+      令 t22:=@Network.neutral_of_links.{0,0,0,0};
+      令 t28:=@OrderedScale.interchange_iff_comm_assoc.{0}; h)。

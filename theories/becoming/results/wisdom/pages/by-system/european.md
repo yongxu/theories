@@ -9,7 +9,9 @@
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
 | european/english-proverb | 1 | 1 | 1 |
+| european/military/clausewitz | 2 | 2 | 2 |
 | european/norwegian-drama/ibsen | 3 | 3 | 3 |
+| european/political/machiavelli | 1 | 1 | 1 |
 
 ## european/english-proverb
 
@@ -18,6 +20,21 @@
 - `s-european-time-heals-quarrel` · independent line `s-european-time-heals-quarrel` · [eng](../by-language/eng.md)
 - Source: Morning Star, Chapter II, The Promise of the God, Pharaoh welcomes his estranged brother Abi, H. Rider Haggard, Morning Star, Project Gutenberg eBook 2722
 - [w-repair](../w-repair.md) · **situational** · **checked** by a second reader — Judged on the claim both sides judge: every breach between partners heals, that is, the pair returns to mutual giving, on every course that carries weight. It holds where error and refusal carry no weight and clean delivery and pardon do, after one round (PairForgiveness.clean_pardons_restore, one_round). It fails where pardon carries no weight (PairForgiveness.strict_joint: zero weight at mutual giving at every horizon from mutual withholding), where clean delivery carries none (zero_clean), and where error or refusal carries weight. There a course that carries weight misses at every horizon (all_error_misses, clean_strict), while the healed share tends to one (miss_return).
+
+
+## european/military/clausewitz
+
+Original text owed
+
+- `s-sd1-clausewitz-culminating-point` · independent line `s-sd1-clausewitz-culminating-point` · [und](../by-language/und.md)
+- Source: Carl von Clausewitz, On War (Vom Kriege, 1832), Book VII ch. 5 and ch. 22 (Culminating Point of Victory), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — relative strength reversing beyond the culminating point of attack and victory
+
+Original text owed
+
+- `s-sd1-clausewitz-politics-friction` · independent line `s-sd1-clausewitz-politics-friction` · [und](../by-language/und.md)
+- Source: Carl von Clausewitz, On War (Vom Kriege, 1832), Book I ch. 1 §24 (politics) and ch. 7 (friction), recalled
+- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — war as continuation of politics, and execution friction / fog of war
 
 
 ## european/norwegian-drama/ibsen
@@ -39,3 +56,12 @@
 - `s-european-ibsen-majority-never` · independent line `s-european-ibsen-majority-never` · [eng](../by-language/eng.md)
 - Source: An Enemy of the People, Act IV, public meeting, Dr. Stockmann’s immediate reply to Billing, Henrik Ibsen, translated by R. Farquharson Sharp, Project Gutenberg eBook 2446
 - [w-judging-together](../w-judging-together.md) · **contrary-reading** · second reader reads it as **divergence** (near): Dr Stockmann's reply: 'The majority never has right on its side.' Right has the same sense as in the line it answers: the majority's standing to be followed, a value. His speech goes on to ground it partly in the competence of the many. Step 1: odd-jury-error speaks to it. Step 3: the record proves no claim about a majority's right, nor its negation: divergence. Read as 'is never correct', it would be contrary-reading: for 0 < q < p the record proves that the majority's error share falls toward zero (jury_vanishes, in the full record), which gives cases where the majority is right. — On the factual reading of “right”, Stockmann says the majority is never correct. For every p > 0 the all-correct course has positive weight pⁿ at every odd size (unanimous_course, jury_correct_pos_iff), even when p < q makes the error share tend to one. At p = 0 < q each judge alone is already always wrong. These verdicts concern accuracy alone.
+
+
+## european/political/machiavelli
+
+Original text owed
+
+- `s-sd1-machiavelli-virtu-fortuna` · independent line `s-sd1-machiavelli-virtu-fortuna` · [und](../by-language/und.md)
+- Source: Niccolò Machiavelli, The Prince (1513/1532) & Discourses on Livy, The Prince ch. 15, 18, 25; Discourses I.2, recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — virtu dikes against fortuna, fox-and-lion, and mixed institutional checks

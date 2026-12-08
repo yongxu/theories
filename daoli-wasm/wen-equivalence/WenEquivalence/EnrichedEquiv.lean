@@ -2,9 +2,10 @@
   EnrichedEquiv.lean — Structural equivalence proof between
   `DaoliKernelExport` (compiled from `daoli-wasm/wen-becoming/合阻.wen` via
   `daoli-elab` + `daoli-goal` and verified on both frozen `daoli_kernel_wasm.wasm`
-  and Wave 1 `wen-kernel.wasm`) and `Becoming.Kernel.Enriched` (20/20 exported
-  core theorems across `QuasiDist`/`iterMap`/`DPI`, anti-ranking impossibility,
-  and `BoundedRankChain` stabilization).
+  and Wave 1 `wen-kernel.wasm`) and `Becoming.Kernel.Enriched` (31/31 exported
+  core theorems across `QuasiDist`/`iterMap`/`DPI`, `ContractiveSublevel`/
+  `ScaleTube`/`VSimulation`, anti-ranking impossibility, and `BoundedRankChain`
+  stabilization).
 
   Pure `Init`-only (axiom-free, hole-free, zero propositional/functional extensionality) structural
   `↔` bridges: zero theorem cross-citations in `_equiv` proofs (`bad_refs = 0`).
@@ -18,7 +19,7 @@ namespace WenEquivalence.Enriched
 
 open DaoliKernelExport
 
-universe u v w z
+universe u v w z q
 
 -- ============================================================================
 -- 1. Core Data & Arithmetic Bridges (DNat ↔ Nat, Le ↔ Nat.le, dadd/sub)
@@ -149,6 +150,11 @@ theorem iterMap_dn_eq {S : Type _} (g : S → S) (n : Nat) (x : S) :
   | zero => rfl
   | succ n ih => exact ih (g x)
 
+theorem iterMap_congr {S : Type _} {g₁ g₂ : S → S} (hg : ∀ x, g₁ x = g₂ x) :
+    ∀ (n : Nat) (x : S), Becoming.Kernel.Enriched.iterMap g₁ n x = Becoming.Kernel.Enriched.iterMap g₂ n x
+  | 0, _ => rfl
+  | n + 1, x => (iterMap_congr hg n (g₁ x)).trans (congrArg (Becoming.Kernel.Enriched.iterMap g₂ n) (hg x))
+
 theorem iterMap_nat_eq {S : Type _} (g : S → S) (n : DNat) (x : S) :
     DaoliKernelExport.iterMap S g n x = Becoming.Kernel.Enriched.iterMap g (natOfDn n) x := by
   have h := iterMap_dn_eq g (natOfDn n) x
@@ -200,8 +206,256 @@ theorem nestedProfiles_iff {C S : Type _} (live : C → S → Prop) :
   ⟨fun h s t => dor_iff_or.mp (h s t),
    fun h s t => dor_iff_or.mpr (h s t)⟩
 
+theorem dexists_iff_exists {α : Sort u} (P : α → Prop) :
+    DaoliKernelExport.Exists.{u} α P ↔ ∃ y : α, P y :=
+  ⟨fun h => @DaoliKernelExport.Exists.rec.{u} α P (fun _ => ∃ y : α, P y) (fun y hy => ⟨y, hy⟩) h,
+   fun ⟨y, hy⟩ => DaoliKernelExport.Exists.mk y hy⟩
+
+noncomputable def listToLean {A : Type u} : DaoliKernelExport.List.{u} A → _root_.List A
+  | DaoliKernelExport.List.nil => []
+  | DaoliKernelExport.List.cons hd tl => hd :: listToLean tl
+
+noncomputable def leanToList {A : Type u} : _root_.List A → DaoliKernelExport.List.{u} A
+  | [] => DaoliKernelExport.List.nil
+  | hd :: tl => DaoliKernelExport.List.cons hd (leanToList tl)
+
+theorem listToLean_leanToList {A : Type u} :
+    ∀ xs : _root_.List A, listToLean (leanToList xs) = xs
+  | [] => rfl
+  | _ :: tl => congrArg _ (listToLean_leanToList tl)
+
+theorem leanToList_listToLean {A : Type u} :
+    ∀ xs : DaoliKernelExport.List.{u} A, leanToList (listToLean xs) = xs
+  | DaoliKernelExport.List.nil => rfl
+  | DaoliKernelExport.List.cons _ tl => congrArg _ (leanToList_listToLean tl)
+
+theorem dlength_leanToList {A : Type u} :
+    ∀ xs : _root_.List A, DaoliKernelExport.length.{u} A (leanToList xs) = dnOfNat xs.length
+  | [] => rfl
+  | _ :: tl => congrArg DNat.succ (dlength_leanToList tl)
+
+theorem length_listToLean {A : Type u} :
+    ∀ xs : DaoliKernelExport.List.{u} A, (listToLean xs).length = natOfDn (DaoliKernelExport.length.{u} A xs)
+  | DaoliKernelExport.List.nil => rfl
+  | DaoliKernelExport.List.cons _ tl => congrArg Nat.succ (length_listToLean tl)
+
+noncomputable def procToLean {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) :
+    Generative.Process S A :=
+  ⟨fun s a t => DaoliKernelExport.Process.step.{u, v} S A P s a t⟩
+
+def leanToProc {S : Type u} {A : Type v} (P : Generative.Process S A) :
+    DaoliKernelExport.Process.{u, v} S A :=
+  DaoliKernelExport.Process.mk P.step
+
+theorem trace_of_dtrace {S : Type u} {A : Type v} {P : DaoliKernelExport.Process.{u, v} S A}
+    {s t : S} {as : DaoliKernelExport.List.{v} A}
+    (h : DaoliKernelExport.Trace.{u, v} S A P s as t) :
+    Generative.Trace (procToLean P) s (listToLean as) t :=
+  @DaoliKernelExport.Trace.rec.{u, v} S A P
+    (fun s' as' t' _ => Generative.Trace (procToLean P) s' (listToLean as') t')
+    (fun s' => Generative.Trace.nil s')
+    (fun _ _ _ _ _ hs _ ih => Generative.Trace.cons hs ih)
+    s as t h
+
+theorem dtrace_of_trace {S : Type u} {A : Type v} {P : Generative.Process S A}
+    {s t : S} {as : _root_.List A} (h : Generative.Trace P s as t) :
+    DaoliKernelExport.Trace.{u, v} S A (leanToProc P) s (leanToList as) t := by
+  induction h with
+  | nil s' => exact DaoliKernelExport.Trace.nil s'
+  | @cons s' m' t' a' as' hStep _ ih =>
+    exact DaoliKernelExport.Trace.cons s' m' t' a' (leanToList as') hStep ih
+
+theorem dtrace_of_trace_to {S : Type u} {A : Type v} {P : DaoliKernelExport.Process.{u, v} S A}
+    {s t : S} {as : _root_.List A} (h : Generative.Trace (procToLean P) s as t) :
+    DaoliKernelExport.Trace.{u, v} S A P s (leanToList as) t := by
+  induction h with
+  | nil s' => exact DaoliKernelExport.Trace.nil s'
+  | @cons s' m' t' a' as' hStep _ ih =>
+    exact DaoliKernelExport.Trace.cons s' m' t' a' (leanToList as') hStep ih
+
+theorem procStepRel_iff_to {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) (s t : S) :
+    DaoliKernelExport.procStepRel.{u, v} S A P s t ↔
+    Becoming.Kernel.Modal.procStepRel (procToLean P) s t :=
+  dexists_iff_exists _
+
+theorem procStepRel_iff_from {S : Type u} {A : Type v} (P : Generative.Process S A) (s t : S) :
+    DaoliKernelExport.procStepRel.{u, v} S A (leanToProc P) s t ↔
+    Becoming.Kernel.Modal.procStepRel P s t :=
+  dexists_iff_exists _
+
+theorem postFixed_guardBox_iff {S : Type u} {R₁ R₂ : S → S → Prop}
+    (hR : ∀ s t, R₁ s t ↔ R₂ s t) (guard K : S → Prop) :
+    DaoliKernelExport.PostFixed.{u} S (DaoliKernelExport.guardBoxOp.{u} S R₁ guard) K ↔
+    Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp R₂ guard) K := by
+  constructor
+  · intro h x hx
+    have ⟨hg, hb⟩ := dand_iff_and.mp (h x hx)
+    exact ⟨hg, fun y hy => hb y ((hR x y).mpr hy)⟩
+  · intro h x hx
+    have ⟨hg, hb⟩ := h x hx
+    exact dand_iff_and.mpr ⟨hg, fun y hy => hb y ((hR x y).mp hy)⟩
+
+theorem gfp_guardBox_iff {S : Type u} {R₁ R₂ : S → S → Prop}
+    (hR : ∀ s t, R₁ s t ↔ R₂ s t) (guard : S → Prop) (s : S) :
+    DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S R₁ guard) s ↔
+    Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R₂ guard) s := by
+  constructor
+  · intro h
+    rcases (dexists_iff_exists _).mp h with ⟨K, hK⟩
+    have ⟨hPost, hKs⟩ := dand_iff_and.mp hK
+    exact ⟨K, (postFixed_guardBox_iff hR guard K).mp hPost, hKs⟩
+  · intro ⟨K, hPost, hKs⟩
+    exact DaoliKernelExport.Exists.mk K
+      (dand_iff_and.mpr ⟨(postFixed_guardBox_iff hR guard K).mpr hPost, hKs⟩)
+
+noncomputable def csToLean {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} (B : DaoliKernelExport.ContractiveSublevel V M S A) :
+    Becoming.Kernel.Enriched.ContractiveSublevel (scaleToLean M) S A :=
+  match B with
+  | DaoliKernelExport.ContractiveSublevel.mk pr d qr qt rf vb gn ep rd gm rc sc cs =>
+    { proc := procToLean pr
+      metric := ⟨d, fun x => deq_iff_eq.mp (qr x), qt⟩
+      ref := rf
+      viable := vb
+      gain := gn
+      ε := ep
+      radius := rd
+      gain_mono := fun {r₁ r₂} h => gm r₁ r₂ h
+      radius_closed := rc
+      step_contract := sc
+      cone_sound := cs }
+
+def csToWen {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} {A : Type w} (B : Becoming.Kernel.Enriched.ContractiveSublevel M S A) :
+    DaoliKernelExport.ContractiveSublevel V (scaleToWen M) S A :=
+  DaoliKernelExport.ContractiveSublevel.mk
+    (leanToProc B.proc) B.metric.d (fun x => deq_iff_eq.mpr (B.metric.refl x)) B.metric.tri
+    B.ref B.viable B.gain B.ε B.radius
+    (fun _ _ h => B.gain_mono h) B.radius_closed B.step_contract B.cone_sound
+
+theorem csToLean_coneSet_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} (B : DaoliKernelExport.ContractiveSublevel V M S A) (s : S) :
+    DaoliKernelExport.ContractiveSublevel.coneSet V M S A B s ↔ (csToLean B).coneSet s := by
+  cases B; exact Iff.rfl
+
+theorem csToLean_viable_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} (B : DaoliKernelExport.ContractiveSublevel V M S A) (s : S) :
+    DaoliKernelExport.CS_viable V M S A B s ↔ (csToLean B).viable s := by
+  cases B; exact Iff.rfl
+
+theorem csToLean_procStepRel_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} (B : DaoliKernelExport.ContractiveSublevel V M S A) (s t : S) :
+    DaoliKernelExport.procStepRel S A (DaoliKernelExport.CS_proc V M S A B) s t ↔
+    Becoming.Kernel.Modal.procStepRel (csToLean B).proc s t := by
+  cases B; exact procStepRel_iff_to _ s t
+
+noncomputable def stToLean {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} (T : DaoliKernelExport.ScaleTube V M S) :
+    Becoming.Kernel.Enriched.ScaleTube (scaleToLean M) S :=
+  match T with
+  | DaoliKernelExport.ScaleTube.mk d qr qt st rf vb gn ep rd gm rc sc ts =>
+    { metric := ⟨d, fun x => deq_iff_eq.mp (qr x), qt⟩
+      step := st
+      ref := rf
+      viable := vb
+      gain := gn
+      ε := ep
+      radius := rd
+      gain_mono := fun {r₁ r₂} h => gm r₁ r₂ h
+      radius_closed := rc
+      step_contract := sc
+      tube_sound := ts }
+
+def stToWen {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} (T : Becoming.Kernel.Enriched.ScaleTube M S) :
+    DaoliKernelExport.ScaleTube V (scaleToWen M) S :=
+  DaoliKernelExport.ScaleTube.mk
+    T.metric.d (fun x => deq_iff_eq.mpr (T.metric.refl x)) T.metric.tri
+    T.step T.ref T.viable T.gain T.ε T.radius
+    (fun _ _ h => T.gain_mono h) T.radius_closed T.step_contract T.tube_sound
+
+theorem stToLean_tubeSet_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} (T : DaoliKernelExport.ScaleTube V M S) (s : S) :
+    DaoliKernelExport.ScaleTube.tubeSet V M S T s ↔ (stToLean T).tubeSet s := by
+  cases T; exact Iff.rfl
+
+theorem stToLean_viable_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} (T : DaoliKernelExport.ScaleTube V M S) (s : S) :
+    DaoliKernelExport.ST_viable V M S T s ↔ (stToLean T).viable s := by
+  cases T; exact Iff.rfl
+
+theorem stToLean_step_eq {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} (T : DaoliKernelExport.ScaleTube V M S) (s : S) :
+    DaoliKernelExport.ST_step V M S T s = (stToLean T).step s := by
+  cases T; rfl
+
+theorem stDetProcStep_to_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} (T : DaoliKernelExport.ScaleTube V M S) (s t : S) :
+    DaoliKernelExport.procStepRel.{v, 0} S DaoliKernelExport.Unit (DaoliKernelExport.ScaleTube.detProc V M S T) s t ↔
+    Becoming.Kernel.Modal.procStepRel (stToLean T).detProc s t := by
+  cases T
+  constructor
+  · intro h
+    rcases (dexists_iff_exists _).mp h with ⟨_, hEq⟩
+    exact ⟨(), deq_iff_eq.mp hEq⟩
+  · intro ⟨_, hEq⟩
+    exact DaoliKernelExport.Exists.mk DaoliKernelExport.Unit.star (deq_iff_eq.mpr hEq)
+
+theorem stDetProcStep_from_iff {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} (T : Becoming.Kernel.Enriched.ScaleTube M S) (s t : S) :
+    DaoliKernelExport.procStepRel.{v, 0} S DaoliKernelExport.Unit (DaoliKernelExport.ScaleTube.detProc V (scaleToWen M) S (stToWen T)) s t ↔
+    Becoming.Kernel.Modal.procStepRel T.detProc s t := by
+  constructor
+  · intro h
+    rcases (dexists_iff_exists _).mp h with ⟨_, hEq⟩
+    exact ⟨(), deq_iff_eq.mp hEq⟩
+  · intro ⟨_, hEq⟩
+    exact DaoliKernelExport.Exists.mk DaoliKernelExport.Unit.star (deq_iff_eq.mpr hEq)
+
+noncomputable def vsToLean {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R) :
+    Becoming.Kernel.Enriched.VSimulation (scaleToLean M) (procToLean P) (procToLean R) :=
+  match sim with
+  | DaoliKernelExport.VSimulation.mk nr gn nm gm ss =>
+    { near := nr
+      gain := gn
+      near_mono := fun {s q' r₁ r₂} h hn => nm s q' r₁ r₂ h hn
+      gain_mono := fun {r₁ r₂} h => gm r₁ r₂ h
+      step_sim := fun {s a s' q' r} hSt hn => by
+        rcases (dexists_iff_exists _).mp (ss s a s' q' r hSt hn) with ⟨b, hb⟩
+        rcases (dexists_iff_exists _).mp hb with ⟨q'', hq⟩
+        exact ⟨b, q'', dand_iff_and.mp hq⟩ }
+
+def vsToWen {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : Generative.Process S A} {R : Generative.Process Q B}
+    (sim : Becoming.Kernel.Enriched.VSimulation M P R) :
+    DaoliKernelExport.VSimulation V (scaleToWen M) S A Q B (leanToProc P) (leanToProc R) :=
+  DaoliKernelExport.VSimulation.mk sim.near sim.gain
+    (fun _ _ _ _ h hn => sim.near_mono h hn)
+    (fun _ _ h => sim.gain_mono h)
+    (fun _ _ _ _ _ hSt hn => by
+      rcases sim.step_sim hSt hn with ⟨b, q'', hR, hN⟩
+      exact DaoliKernelExport.Exists.mk b (DaoliKernelExport.Exists.mk q'' (dand_iff_and.mpr ⟨hR, hN⟩)))
+
+theorem vsToLean_near_iff {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R) (s : S) (q' : Q) (r : V) :
+    DaoliKernelExport.VS_near V M S A Q B P R sim s q' r ↔ (vsToLean sim).near s q' r := by
+  cases sim; exact Iff.rfl
+
+theorem vsToLean_gain_eq {V : Type u} {M : DaoliKernelExport.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R) :
+    DaoliKernelExport.VS_gain V M S A Q B P R sim = (vsToLean sim).gain := by
+  cases sim; rfl
+
 -- ============================================================================
--- 3. All 20 Enriched Equivalence Theorems (20/20 = 100%)
+-- 3. All 31 Enriched Equivalence Theorems (31/31 = 100%)
 -- ============================================================================
 
 -- 1. iterMap_succ_apply
@@ -1067,5 +1321,477 @@ theorem antitone_chain_stabilizes_equiv :
 #print axioms brc_strict_ascent_length_le_equiv
 #print axioms antitone_le_zero_equiv
 #print axioms antitone_chain_stabilizes_equiv
+
+-- 21. ContractiveSublevel.closed
+def contractiveSublevel_closed_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v} {A : Type w}
+    (B : DaoliKernelExport.ContractiveSublevel V M S A),
+    DaoliKernelExport.Closed S (DaoliKernelExport.procStepRel S A (DaoliKernelExport.CS_proc V M S A B))
+      (DaoliKernelExport.ContractiveSublevel.coneSet V M S A B)
+
+def contractiveSublevel_closed_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v} {A : Type w}
+    (B : Becoming.Kernel.Enriched.ContractiveSublevel M S A),
+    Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel B.proc) B.coneSet
+
+theorem contractiveSublevel_closed_wen_witness : contractiveSublevel_closed_wen_stmt.{u, v, w} :=
+  @DaoliKernelExport.ContractiveSublevel.closed.{u, v, w}
+
+theorem contractiveSublevel_closed_becoming_witness : contractiveSublevel_closed_becoming_stmt.{u, v, w} :=
+  fun {_ _ _ _} B => Becoming.Kernel.Enriched.ContractiveSublevel.closed B
+
+theorem contractiveSublevel_closed_equiv :
+    contractiveSublevel_closed_wen_stmt.{u, v, w} ↔ contractiveSublevel_closed_becoming_stmt.{u, v, w} := by
+  constructor
+  · intro h V M S A B s hs t hst
+    exact h (scaleToWen M) (csToWen B) s hs t ((procStepRel_iff_from B.proc s t).mpr hst)
+  · intro h V M S A B s hs t hst
+    exact (csToLean_coneSet_iff B t).mpr
+      (h (csToLean B) s ((csToLean_coneSet_iff B s).mp hs) t ((csToLean_procStepRel_iff B s t).mp hst))
+
+-- 22. ContractiveSublevel.postFixed
+def contractiveSublevel_postFixed_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v} {A : Type w}
+    (B : DaoliKernelExport.ContractiveSublevel V M S A),
+    DaoliKernelExport.PostFixed S
+      (DaoliKernelExport.guardBoxOp S
+        (DaoliKernelExport.procStepRel S A (DaoliKernelExport.CS_proc V M S A B))
+        (DaoliKernelExport.CS_viable V M S A B))
+      (DaoliKernelExport.ContractiveSublevel.coneSet V M S A B)
+
+def contractiveSublevel_postFixed_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v} {A : Type w}
+    (B : Becoming.Kernel.Enriched.ContractiveSublevel M S A),
+    Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel B.proc) B.viable) B.coneSet
+
+theorem contractiveSublevel_postFixed_wen_witness : contractiveSublevel_postFixed_wen_stmt.{u, v, w} :=
+  @DaoliKernelExport.ContractiveSublevel.postFixed.{u, v, w}
+
+theorem contractiveSublevel_postFixed_becoming_witness : contractiveSublevel_postFixed_becoming_stmt.{u, v, w} :=
+  fun {_ _ _ _} B => Becoming.Kernel.Enriched.ContractiveSublevel.postFixed B
+
+theorem contractiveSublevel_postFixed_equiv :
+    contractiveSublevel_postFixed_wen_stmt.{u, v, w} ↔ contractiveSublevel_postFixed_becoming_stmt.{u, v, w} := by
+  constructor
+  · intro h V M S A B
+    exact (postFixed_guardBox_iff (procStepRel_iff_from B.proc) B.viable B.coneSet).mp (h (scaleToWen M) (csToWen B))
+  · intro h V M S A B s hs
+    have hL := h (csToLean B) s ((csToLean_coneSet_iff B s).mp hs)
+    exact dand_iff_and.mpr
+      ⟨(csToLean_viable_iff B s).mpr hL.1,
+       fun t hst => (csToLean_coneSet_iff B t).mpr (hL.2 t ((csToLean_procStepRel_iff B s t).mp hst))⟩
+
+-- 23. ContractiveSublevel.certifies_gfp
+def contractiveSublevel_certifies_gfp_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v} {A : Type w}
+    (B : DaoliKernelExport.ContractiveSublevel V M S A) {s : S},
+    DaoliKernelExport.ContractiveSublevel.coneSet V M S A B s →
+    DaoliKernelExport.Gfp S
+      (DaoliKernelExport.guardBoxOp S
+        (DaoliKernelExport.procStepRel S A (DaoliKernelExport.CS_proc V M S A B))
+        (DaoliKernelExport.CS_viable V M S A B)) s
+
+def contractiveSublevel_certifies_gfp_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v} {A : Type w}
+    (B : Becoming.Kernel.Enriched.ContractiveSublevel M S A) {s : S},
+    B.coneSet s →
+    Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel B.proc) B.viable) s
+
+theorem contractiveSublevel_certifies_gfp_wen_witness : contractiveSublevel_certifies_gfp_wen_stmt.{u, v, w} :=
+  @DaoliKernelExport.ContractiveSublevel.certifies_gfp.{u, v, w}
+
+theorem contractiveSublevel_certifies_gfp_becoming_witness : contractiveSublevel_certifies_gfp_becoming_stmt.{u, v, w} :=
+  fun {_ _ _ _} B {_} hs => Becoming.Kernel.Enriched.ContractiveSublevel.certifies_gfp B hs
+
+theorem contractiveSublevel_certifies_gfp_equiv :
+    contractiveSublevel_certifies_gfp_wen_stmt.{u, v, w} ↔ contractiveSublevel_certifies_gfp_becoming_stmt.{u, v, w} := by
+  constructor
+  · intro h V M S A B s hs
+    exact (gfp_guardBox_iff (procStepRel_iff_from B.proc) B.viable s).mp (h (scaleToWen M) (csToWen B) hs)
+  · intro h V M S A B s hs
+    rcases h (csToLean B) ((csToLean_coneSet_iff B s).mp hs) with ⟨K, hPost, hKs⟩
+    refine DaoliKernelExport.Exists.mk K (dand_iff_and.mpr ⟨fun x hx => ?_, hKs⟩)
+    have hL := hPost x hx
+    exact dand_iff_and.mpr
+      ⟨(csToLean_viable_iff B x).mpr hL.1,
+       fun y hxy => hL.2 y ((csToLean_procStepRel_iff B x y).mp hxy)⟩
+
+-- 24. ScaleTube.closed
+def scaleTube_closed_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v}
+    (T : DaoliKernelExport.ScaleTube V M S),
+    DaoliKernelExport.Closed S (DaoliKernelExport.procStepRel.{v, 0} S DaoliKernelExport.Unit (DaoliKernelExport.ScaleTube.detProc V M S T))
+      (DaoliKernelExport.ScaleTube.tubeSet V M S T)
+
+def scaleTube_closed_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v}
+    (T : Becoming.Kernel.Enriched.ScaleTube M S),
+    Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel T.detProc) T.tubeSet
+
+theorem scaleTube_closed_wen_witness : scaleTube_closed_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ScaleTube.closed.{u, v}
+
+theorem scaleTube_closed_becoming_witness : scaleTube_closed_becoming_stmt.{u, v} :=
+  fun {_ _ _} T => Becoming.Kernel.Enriched.ScaleTube.closed T
+
+theorem scaleTube_closed_equiv :
+    scaleTube_closed_wen_stmt.{u, v} ↔ scaleTube_closed_becoming_stmt.{u, v} := by
+  constructor
+  · intro h V M S T s hs t hst
+    exact h (scaleToWen M) (stToWen T) s hs t ((stDetProcStep_from_iff T s t).mpr hst)
+  · intro h V M S T s hs t hst
+    exact (stToLean_tubeSet_iff T t).mpr
+      (h (stToLean T) s ((stToLean_tubeSet_iff T s).mp hs) t ((stDetProcStep_to_iff T s t).mp hst))
+
+-- 25. ScaleTube.certifies_gfp
+def scaleTube_certifies_gfp_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v}
+    (T : DaoliKernelExport.ScaleTube V M S) {s : S},
+    DaoliKernelExport.ScaleTube.tubeSet V M S T s →
+    DaoliKernelExport.Gfp S
+      (DaoliKernelExport.guardBoxOp S
+        (DaoliKernelExport.procStepRel.{v, 0} S DaoliKernelExport.Unit (DaoliKernelExport.ScaleTube.detProc V M S T))
+        (DaoliKernelExport.ST_viable V M S T)) s
+
+def scaleTube_certifies_gfp_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v}
+    (T : Becoming.Kernel.Enriched.ScaleTube M S) {s : S},
+    T.tubeSet s →
+    Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel T.detProc) T.viable) s
+
+theorem scaleTube_certifies_gfp_wen_witness : scaleTube_certifies_gfp_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ScaleTube.certifies_gfp.{u, v}
+
+theorem scaleTube_certifies_gfp_becoming_witness : scaleTube_certifies_gfp_becoming_stmt.{u, v} :=
+  fun {_ _ _} T {_} hs => Becoming.Kernel.Enriched.ScaleTube.certifies_gfp T hs
+
+theorem scaleTube_certifies_gfp_equiv :
+    scaleTube_certifies_gfp_wen_stmt.{u, v} ↔ scaleTube_certifies_gfp_becoming_stmt.{u, v} := by
+  constructor
+  · intro h V M S T s hs
+    exact (gfp_guardBox_iff (stDetProcStep_from_iff T) T.viable s).mp (h (scaleToWen M) (stToWen T) hs)
+  · intro h V M S T s hs
+    rcases h (stToLean T) ((stToLean_tubeSet_iff T s).mp hs) with ⟨K, hPost, hKs⟩
+    refine DaoliKernelExport.Exists.mk K (dand_iff_and.mpr ⟨fun x hx => ?_, hKs⟩)
+    have hL := hPost x hx
+    exact dand_iff_and.mpr
+      ⟨(stToLean_viable_iff T x).mpr hL.1,
+       fun y hxy => hL.2 y ((stDetProcStep_to_iff T x y).mp hxy)⟩
+
+-- 26. ScaleTube.iter_stays_in_tube
+def scaleTube_iter_stays_in_tube_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v}
+    (T : DaoliKernelExport.ScaleTube V M S) (n : DNat) {s : S},
+    DaoliKernelExport.ScaleTube.tubeSet V M S T s →
+    DaoliKernelExport.ScaleTube.tubeSet V M S T
+      (DaoliKernelExport.iterMap S (DaoliKernelExport.ST_step V M S T) n s)
+
+def scaleTube_iter_stays_in_tube_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v}
+    (T : Becoming.Kernel.Enriched.ScaleTube M S) (n : Nat) {s : S},
+    T.tubeSet s → T.tubeSet (Becoming.Kernel.Enriched.iterMap T.step n s)
+
+theorem scaleTube_iter_stays_in_tube_wen_witness : scaleTube_iter_stays_in_tube_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ScaleTube.iter_stays_in_tube.{u, v}
+
+theorem scaleTube_iter_stays_in_tube_becoming_witness : scaleTube_iter_stays_in_tube_becoming_stmt.{u, v} :=
+  fun {_ _ _} T n {_} hs => Becoming.Kernel.Enriched.ScaleTube.iter_stays_in_tube T n hs
+
+theorem scaleTube_iter_stays_in_tube_equiv :
+    scaleTube_iter_stays_in_tube_wen_stmt.{u, v} ↔ scaleTube_iter_stays_in_tube_becoming_stmt.{u, v} := by
+  constructor
+  · intro h V M S T n s hs
+    have hR := h (scaleToWen M) (stToWen T) (dnOfNat n) hs
+    rw [iterMap_dn_eq] at hR
+    exact hR
+  · intro h V M S T n s hs
+    have hR := h (stToLean T) (natOfDn n) ((stToLean_tubeSet_iff T s).mp hs)
+    rw [← iterMap_congr (stToLean_step_eq T), ← iterMap_nat_eq] at hR
+    exact (stToLean_tubeSet_iff T _).mpr hR
+
+-- 27. ScaleTube.iter_viable
+def scaleTube_iter_viable_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V) {S : Type v}
+    (T : DaoliKernelExport.ScaleTube V M S) (n : DNat) {s : S},
+    DaoliKernelExport.ScaleTube.tubeSet V M S T s →
+    DaoliKernelExport.ST_viable V M S T
+      (DaoliKernelExport.iterMap S (DaoliKernelExport.ST_step V M S T) n s)
+
+def scaleTube_iter_viable_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type v}
+    (T : Becoming.Kernel.Enriched.ScaleTube M S) (n : Nat) {s : S},
+    T.tubeSet s → T.viable (Becoming.Kernel.Enriched.iterMap T.step n s)
+
+theorem scaleTube_iter_viable_wen_witness : scaleTube_iter_viable_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ScaleTube.iter_viable.{u, v}
+
+theorem scaleTube_iter_viable_becoming_witness : scaleTube_iter_viable_becoming_stmt.{u, v} :=
+  fun {_ _ _} T n {_} hs => Becoming.Kernel.Enriched.ScaleTube.iter_viable T n hs
+
+theorem scaleTube_iter_viable_equiv :
+    scaleTube_iter_viable_wen_stmt.{u, v} ↔ scaleTube_iter_viable_becoming_stmt.{u, v} := by
+  constructor
+  · intro h V M S T n s hs
+    have hR := h (scaleToWen M) (stToWen T) (dnOfNat n) hs
+    rw [iterMap_dn_eq] at hR
+    exact hR
+  · intro h V M S T n s hs
+    have hR := h (stToLean T) (natOfDn n) ((stToLean_tubeSet_iff T s).mp hs)
+    rw [← iterMap_congr (stToLean_step_eq T), ← iterMap_nat_eq] at hR
+    exact (stToLean_viable_iff T _).mpr hR
+
+-- 28. VSimulation.trace_sim
+def vSimulation_trace_sim_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V)
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R)
+    {s s' : S} {as : DaoliKernelExport.List A} {q' : Q} {r : V},
+    DaoliKernelExport.Trace S A P s as s' →
+    DaoliKernelExport.VS_near V M S A Q B P R sim s q' r →
+    DaoliKernelExport.Exists (DaoliKernelExport.List B) (fun bs =>
+      DaoliKernelExport.Exists Q (fun q'' =>
+        DAnd (DEq DNat (DaoliKernelExport.length B bs) (DaoliKernelExport.length A as))
+          (DAnd (DaoliKernelExport.Trace Q B R q' bs q'')
+            (DaoliKernelExport.VS_near V M S A Q B P R sim s' q''
+              (DaoliKernelExport.iterMap V (DaoliKernelExport.VS_gain V M S A Q B P R sim)
+                (DaoliKernelExport.length A as) r)))))
+
+def vSimulation_trace_sim_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : Generative.Process S A} {R : Generative.Process Q B}
+    (sim : Becoming.Kernel.Enriched.VSimulation M P R)
+    {s s' : S} {as : _root_.List A} {q : Q} {r : V},
+    Generative.Trace P s as s' → sim.near s q r →
+    ∃ (bs : _root_.List B) (q' : Q), bs.length = as.length ∧ Generative.Trace R q bs q' ∧
+      sim.near s' q' (Becoming.Kernel.Enriched.iterMap sim.gain as.length r)
+
+theorem vSimulation_trace_sim_wen_witness : vSimulation_trace_sim_wen_stmt.{u, v, w, z, q} :=
+  @DaoliKernelExport.VSimulation.trace_sim.{u, v, w, z, q}
+
+theorem vSimulation_trace_sim_becoming_witness : vSimulation_trace_sim_becoming_stmt.{u, v, w, z, q} :=
+  fun {_ _ _ _ _ _ _ _} sim {_ _ _ _ _} hTr hNear =>
+    Becoming.Kernel.Enriched.VSimulation.trace_sim sim hTr hNear
+
+theorem vSimulation_trace_sim_equiv :
+    vSimulation_trace_sim_wen_stmt.{u, v, w, z, q} ↔ vSimulation_trace_sim_becoming_stmt.{u, v, w, z, q} := by
+  constructor
+  · intro h V M S A Q B P R sim s s' as q' r hTr hNear
+    have hW := h (scaleToWen M) (vsToWen sim) (dtrace_of_trace hTr) hNear
+    rcases (dexists_iff_exists _).mp hW with ⟨bs, hbs⟩
+    rcases (dexists_iff_exists _).mp hbs with ⟨q'', hq⟩
+    have ⟨hLen, hRest⟩ := dand_iff_and.mp hq
+    have ⟨hTrR, hNear'⟩ := dand_iff_and.mp hRest
+    refine ⟨listToLean bs, q'', ?_, trace_of_dtrace hTrR, ?_⟩
+    · have hEq := (length_listToLean bs).trans
+        ((congrArg natOfDn (deq_iff_eq.mp hLen)).trans
+          ((congrArg natOfDn (dlength_leanToList as)).trans (nat_roundtrip as.length)))
+      exact hEq
+    · rw [dlength_leanToList, iterMap_dn_eq] at hNear'
+      exact hNear'
+  · intro h V M S A Q B P R sim s s' as q' r hTr hNear
+    have hL := h (vsToLean sim) (trace_of_dtrace hTr) ((vsToLean_near_iff sim s q' r).mp hNear)
+    rcases hL with ⟨bs, q'', hLen, hTrR, hNear'⟩
+    refine DaoliKernelExport.Exists.mk (leanToList bs) (DaoliKernelExport.Exists.mk q'' (dand_iff_and.mpr ⟨?_, dand_iff_and.mpr ⟨dtrace_of_trace_to hTrR, ?_⟩⟩))
+    · refine deq_iff_eq.mpr ?_
+      rw [dlength_leanToList, hLen, length_listToLean, dnat_roundtrip]
+    · rw [length_listToLean, ← vsToLean_gain_eq sim, ← iterMap_nat_eq] at hNear'
+      exact (vsToLean_near_iff sim s' q'' _).mpr hNear'
+
+-- 29. VSimulation.absorb_step
+def vSimulation_absorb_step_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V)
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R) {radius : V},
+    (∀ r : V, OS_le V M r radius → OS_le V M (DaoliKernelExport.VS_gain V M S A Q B P R sim r) radius) →
+    ∀ {s : S} {a : A} {s' : S} {q' : Q},
+      DaoliKernelExport.Process.step S A P s a s' →
+      DaoliKernelExport.VS_near V M S A Q B P R sim s q' radius →
+      DaoliKernelExport.Exists B (fun b =>
+        DaoliKernelExport.Exists Q (fun q'' =>
+          DAnd (DaoliKernelExport.Process.step Q B R q' b q'')
+            (DaoliKernelExport.VS_near V M S A Q B P R sim s' q'' radius)))
+
+def vSimulation_absorb_step_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : Generative.Process S A} {R : Generative.Process Q B}
+    (sim : Becoming.Kernel.Enriched.VSimulation M P R) {radius : V},
+    (∀ {r : V}, M.le r radius → M.le (sim.gain r) radius) →
+    ∀ {s a s' q}, P.step s a s' → sim.near s q radius →
+      ∃ b q', R.step q b q' ∧ sim.near s' q' radius
+
+theorem vSimulation_absorb_step_wen_witness : vSimulation_absorb_step_wen_stmt.{u, v, w, z, q} :=
+  @DaoliKernelExport.VSimulation.absorb_step.{u, v, w, z, q}
+
+theorem vSimulation_absorb_step_becoming_witness : vSimulation_absorb_step_becoming_stmt.{u, v, w, z, q} :=
+  fun {_ _ _ _ _ _ _ _} sim {_} hAbs {_ _ _ _} hStep hNear =>
+    Becoming.Kernel.Enriched.VSimulation.absorb_step sim hAbs hStep hNear
+
+theorem vSimulation_absorb_step_equiv :
+    vSimulation_absorb_step_wen_stmt.{u, v, w, z, q} ↔ vSimulation_absorb_step_becoming_stmt.{u, v, w, z, q} := by
+  constructor
+  · intro h V M S A Q B P R sim radius hAbs s a s' q' hStep hNear
+    have hW := h (scaleToWen M) (vsToWen sim) (fun r => hAbs) hStep hNear
+    rcases (dexists_iff_exists _).mp hW with ⟨b, hb⟩
+    rcases (dexists_iff_exists _).mp hb with ⟨q'', hq⟩
+    exact ⟨b, q'', dand_iff_and.mp hq⟩
+  · intro h V M S A Q B P R sim radius hAbs s a s' q' hStep hNear
+    have hAbsL : ∀ {r : V}, (scaleToLean M).le r radius → (scaleToLean M).le ((vsToLean sim).gain r) radius :=
+      fun {r} hr => by rw [← vsToLean_gain_eq sim]; exact hAbs r hr
+    have hL := h (vsToLean sim) hAbsL hStep ((vsToLean_near_iff sim s q' radius).mp hNear)
+    rcases hL with ⟨b, q'', hStR, hNr'⟩
+    exact DaoliKernelExport.Exists.mk b (DaoliKernelExport.Exists.mk q''
+      (dand_iff_and.mpr ⟨hStR, (vsToLean_near_iff sim s' q'' radius).mpr hNr'⟩))
+
+-- 30. VSimulation.absorbing_closed
+def vSimulation_absorbing_closed_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V)
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R) {radius : V},
+    (∀ r : V, OS_le V M r radius → OS_le V M (DaoliKernelExport.VS_gain V M S A Q B P R sim r) radius) →
+    ∀ {K : Q → Prop},
+      DaoliKernelExport.Closed Q (DaoliKernelExport.procStepRel Q B R) K →
+      DaoliKernelExport.Closed S (DaoliKernelExport.procStepRel S A P)
+        (fun s => DaoliKernelExport.Exists Q (fun q' => DAnd (K q') (DaoliKernelExport.VS_near V M S A Q B P R sim s q' radius)))
+
+def vSimulation_absorbing_closed_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : Generative.Process S A} {R : Generative.Process Q B}
+    (sim : Becoming.Kernel.Enriched.VSimulation M P R) {radius : V},
+    (∀ {r : V}, M.le r radius → M.le (sim.gain r) radius) →
+    ∀ {K : Q → Prop}, Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel R) K →
+      Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel P) (fun s => ∃ q, K q ∧ sim.near s q radius)
+
+theorem vSimulation_absorbing_closed_wen_witness : vSimulation_absorbing_closed_wen_stmt.{u, v, w, z, q} :=
+  @DaoliKernelExport.VSimulation.absorbing_closed.{u, v, w, z, q}
+
+theorem vSimulation_absorbing_closed_becoming_witness : vSimulation_absorbing_closed_becoming_stmt.{u, v, w, z, q} :=
+  fun {_ _ _ _ _ _ _ _} sim {_} hAbs {_} hCR =>
+    Becoming.Kernel.Enriched.VSimulation.absorbing_closed sim hAbs hCR
+
+theorem vSimulation_absorbing_closed_equiv :
+    vSimulation_absorbing_closed_wen_stmt.{u, v, w, z, q} ↔ vSimulation_absorbing_closed_becoming_stmt.{u, v, w, z, q} := by
+  constructor
+  · intro h V M S A Q B P R sim radius hAbs K hCR s hs t hst
+    rcases hs with ⟨q', hKq, hNr⟩
+    have hW := h (scaleToWen M) (vsToWen sim) (fun r => hAbs)
+      (fun u hu v huv => hCR u hu v ((procStepRel_iff_from R u v).mp huv))
+      s (DaoliKernelExport.Exists.mk q' (dand_iff_and.mpr ⟨hKq, hNr⟩)) t ((procStepRel_iff_from P s t).mpr hst)
+    rcases (dexists_iff_exists _).mp hW with ⟨q'', hq⟩
+    exact ⟨q'', dand_iff_and.mp hq⟩
+  · intro h V M S A Q B P R sim radius hAbs K hCR s hs t hst
+    rcases (dexists_iff_exists _).mp hs with ⟨q', hq⟩
+    have ⟨hKq, hNr⟩ := dand_iff_and.mp hq
+    have hAbsL : ∀ {r : V}, (scaleToLean M).le r radius → (scaleToLean M).le ((vsToLean sim).gain r) radius :=
+      fun {r} hr => by rw [← vsToLean_gain_eq sim]; exact hAbs r hr
+    have hL := h (vsToLean sim) hAbsL
+      (fun u hu v huv => hCR u hu v ((procStepRel_iff_to R u v).mpr huv))
+      s ⟨q', hKq, (vsToLean_near_iff sim s q' radius).mp hNr⟩ t ((procStepRel_iff_to P s t).mp hst)
+    rcases hL with ⟨q'', hKq'', hNr'⟩
+    exact DaoliKernelExport.Exists.mk q'' (dand_iff_and.mpr ⟨hKq'', (vsToLean_near_iff sim t q'' radius).mpr hNr'⟩)
+
+-- 31. VSimulation.absorbing_radius_transfer
+def vSimulation_absorbing_radius_transfer_wen_stmt : Prop :=
+  ∀ {V : Type u} (M : DaoliKernelExport.OrderedScale V)
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : DaoliKernelExport.Process S A} {R : DaoliKernelExport.Process Q B}
+    (sim : DaoliKernelExport.VSimulation V M S A Q B P R) {radius : V},
+    (∀ r : V, OS_le V M r radius → OS_le V M (DaoliKernelExport.VS_gain V M S A Q B P R sim r) radius) →
+    ∀ {guardS : S → Prop} {guardQ : Q → Prop},
+      (∀ (s : S) (q' : Q), guardQ q' → DaoliKernelExport.VS_near V M S A Q B P R sim s q' radius → guardS s) →
+      ∀ {s : S} {q' : Q} {r₀ : V},
+        DaoliKernelExport.Gfp Q (DaoliKernelExport.guardBoxOp Q (DaoliKernelExport.procStepRel Q B R) guardQ) q' →
+        DaoliKernelExport.VS_near V M S A Q B P R sim s q' r₀ →
+        OS_le V M r₀ radius →
+        DAnd (DaoliKernelExport.Gfp S (DaoliKernelExport.guardBoxOp S (DaoliKernelExport.procStepRel S A P) guardS) s)
+          (∀ s' : S, DaoliKernelExport.Exists (DaoliKernelExport.List A) (fun as => DaoliKernelExport.Trace S A P s as s') → guardS s')
+
+def vSimulation_absorbing_radius_transfer_becoming_stmt : Prop :=
+  ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S : Type v} {A : Type w} {Q : Type z} {B : Type q}
+    {P : Generative.Process S A} {R : Generative.Process Q B}
+    (sim : Becoming.Kernel.Enriched.VSimulation M P R) {radius : V},
+    (∀ {r : V}, M.le r radius → M.le (sim.gain r) radius) →
+    ∀ {guardS : S → Prop} {guardQ : Q → Prop},
+      (∀ s q, guardQ q → sim.near s q radius → guardS s) →
+      ∀ {s : S} {q : Q} {r₀ : V},
+        Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel R) guardQ) q →
+        sim.near s q r₀ → M.le r₀ radius →
+        Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guardS) s ∧
+        (∀ s', (∃ as, Generative.Trace P s as s') → guardS s')
+
+theorem vSimulation_absorbing_radius_transfer_wen_witness :
+    vSimulation_absorbing_radius_transfer_wen_stmt.{u, v, w, z, q} :=
+  @DaoliKernelExport.VSimulation.absorbing_radius_transfer.{u, v, w, z, q}
+
+theorem vSimulation_absorbing_radius_transfer_becoming_witness :
+    vSimulation_absorbing_radius_transfer_becoming_stmt.{u, v, w, z, q} :=
+  fun {_ _ _ _ _ _ _ _} sim {_} hAbs {_ _} hGT {_ _ _} hq hNear hr₀ =>
+    Becoming.Kernel.Enriched.VSimulation.absorbing_radius_transfer sim hAbs hGT hq hNear hr₀
+
+theorem vSimulation_absorbing_radius_transfer_equiv :
+    vSimulation_absorbing_radius_transfer_wen_stmt.{u, v, w, z, q} ↔
+    vSimulation_absorbing_radius_transfer_becoming_stmt.{u, v, w, z, q} := by
+  constructor
+  · intro h V M S A Q B P R sim radius hAbs guardS guardQ hGT s q' r₀ hq hNear hr₀
+    have hW := h (scaleToWen M) (vsToWen sim) (fun r => hAbs) hGT
+      ((gfp_guardBox_iff (procStepRel_iff_from R) guardQ q').mpr hq) hNear hr₀
+    have ⟨hGfp, hAll⟩ := dand_iff_and.mp hW
+    refine ⟨(gfp_guardBox_iff (procStepRel_iff_from P) guardS s).mp hGfp, ?_⟩
+    intro s' ⟨as, hTr⟩
+    exact hAll s' (DaoliKernelExport.Exists.mk (leanToList as) (dtrace_of_trace hTr))
+  · intro h V M S A Q B P R sim radius hAbs guardS guardQ hGT s q' r₀ hq hNear hr₀
+    have hAbsL : ∀ {r : V}, (scaleToLean M).le r radius → (scaleToLean M).le ((vsToLean sim).gain r) radius :=
+      fun {r} hr => by rw [← vsToLean_gain_eq sim]; exact hAbs r hr
+    have hGTL : ∀ s0 q0, guardQ q0 → (vsToLean sim).near s0 q0 radius → guardS s0 :=
+      fun s0 q0 hq0 hn0 => hGT s0 q0 hq0 ((vsToLean_near_iff sim s0 q0 radius).mpr hn0)
+    have hL := h (vsToLean sim) hAbsL hGTL
+      ((gfp_guardBox_iff (procStepRel_iff_to R) guardQ q').mp hq)
+      ((vsToLean_near_iff sim s q' r₀).mp hNear) hr₀
+    refine dand_iff_and.mpr ⟨(gfp_guardBox_iff (procStepRel_iff_to P) guardS s).mpr hL.1, ?_⟩
+    intro s' hR
+    rcases (dexists_iff_exists _).mp hR with ⟨as, hTr⟩
+    exact hL.2 s' ⟨listToLean as, trace_of_dtrace hTr⟩
+
+-- ============================================================================
+-- 4. Axiom Hygiene Audit Checks
+-- ============================================================================
+
+#print axioms iterMap_succ_apply_equiv
+#print axioms iterMap_mono_equiv
+#print axioms iterMap_le_of_absorb_equiv
+#print axioms dpi_scale_id_equiv
+#print axioms dpi_scale_comp_equiv
+#print axioms dpi_scale_iter_equiv
+#print axioms total_refutes_crossed_relations_equiv
+#print axioms total_safe_iff_nested_equiv
+#print axioms monotone_scalar_collapse_equiv
+#print axioms monotone_aggregator_clone_dominates_equiv
+#print axioms witnessed_rank_steady_or_grown_equiv
+#print axioms witnessed_rank_stabilizes_equiv
+#print axioms monotone_chain_stabilizes_within_equiv
+#print axioms brc_stabilizes_within_slack_equiv
+#print axioms brc_stabilizes_equiv
+#print axioms brc_stabilizes_pred_equiv
+#print axioms brc_strict_ascent_lower_bound_equiv
+#print axioms brc_strict_ascent_length_le_equiv
+#print axioms antitone_le_zero_equiv
+#print axioms antitone_chain_stabilizes_equiv
+#print axioms contractiveSublevel_closed_equiv
+#print axioms contractiveSublevel_postFixed_equiv
+#print axioms contractiveSublevel_certifies_gfp_equiv
+#print axioms scaleTube_closed_equiv
+#print axioms scaleTube_certifies_gfp_equiv
+#print axioms scaleTube_iter_stays_in_tube_equiv
+#print axioms scaleTube_iter_viable_equiv
+#print axioms vSimulation_trace_sim_equiv
+#print axioms vSimulation_absorb_step_equiv
+#print axioms vSimulation_absorbing_closed_equiv
+#print axioms vSimulation_absorbing_radius_transfer_equiv
 
 end WenEquivalence.Enriched
