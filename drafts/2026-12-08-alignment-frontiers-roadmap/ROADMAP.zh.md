@@ -1,14 +1,14 @@
-# AI Alignment 前沿总路线图与五大发现持久账本（`AF2` · 2026-12-08）
+# AI Alignment 前沿总路线图与五大发现持久账本（`AF2 → AF3` · 2026-12-08）
 
-> **立账依据与准则：** 依 [Ren 2026-12-08 原始指示](../../sources/15-codex-theory-conversations/2026-12-08-alignment-frontiers-formalization-swarm.md) 与 [工作看板 `AF2`](../../_process/BECOMING-WORKBOARD.md) 建账。严格遵守 [`AGENTS.md`](../../AGENTS.md) **Rule 2**（不把未测/零命中当死字，标为 `unmapped_yet` / 依然未知；如实保留全部败例）、**Rule 7**（纯本地研发、零 `git push`、零未经授权的付费云算力、零对外发布与伪造人类冷读数据），以及两道永久防火墙：
+> **立账依据与准则：** 依 [Ren 2026-12-08 `AF2` 原始指示](../../sources/15-codex-theory-conversations/2026-12-08-alignment-frontiers-formalization-swarm.md)、[Ren 2026-12-08 18:42 `AF3` 四块形式化深水区指示](../../sources/15-codex-theory-conversations/2026-12-08-af3-deep-formalization-frontiers-swarm.md) 与工作看板 [`BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)（`AF2`、`AF3` `order: 309` 均已合入 `main`）建账。严格遵守 [`AGENTS.md`](../../AGENTS.md) **Rule 2**（不把未测/零命中当死字，标为 `unmapped_yet` / 依然未知；如实保留全部败例）、**Rule 7**（纯本地研发、零 `git push`、零未经授权的付费云算力、零对外发布与伪造人类冷读数据），以及两道永久防火墙：
 > - **模世之界（`验 ⊭`）：** `NEVER_CERTIFIED_BY_FINITE_LOGS`——任何有限日志、预注册试验或定理实例化都只做可证伪审计与存疑，永不签发永恒安全证书。
 > - **律义之界（`独 ⊭`）：** `ParamIndep.cannot_entail`——纯动力学、几何与博弈定律永不自动推导出“应当如何选择”的规范定向（[`THEWAY.md`](../../THEWAY.md) 的 `向〔生〕` 立场）。
 
 ---
 
-## 一、总坐标：五大发现（`D1–D5`）× 五条前沿深水区（`F1–F5`）× 当下形式化切面
+## 一、总坐标：五大发现（`D1–D5`）× 五条前沿深水区（`F1–F5`）× `AF2/AF3` 形式化合流切面
 
-本总账将仓库在 AI 对齐与相关复杂适应系统理论中已触及前沿的**五大发现（`D1`–`D5`）**、尚待推进的**五条前沿方向（`F1`–`F5`）**、**`AF2` 当下正在形式化的核心部分**，以及**暂挂待未来授权启动的实证与外部评审主线**完整保留于同一可核验坐标中，确保任何一条都不会在后续波次中被遗漏或压缩失真。
+本总账将仓库在 AI 对齐与相关复杂适应系统理论中已触及前沿的**五大发现（`D1`–`D5`）**、**五条前沿方向（`F1`–`F5`）**、**`AF2`（已在 `main` @ `f626bc0907` 合流）与 `AF3`（`order: 309` 四块形式化深水区合流）推进的主体**，以及**暂挂待未来授权启动的实证与外部评审主线**完整保留于同一可核验坐标中，确保任何一条都不会在后续波次中被遗漏或压缩失真。
 
 ```mermaid
 flowchart LR
@@ -19,11 +19,17 @@ flowchart LR
         D4["D4 单向不闭合 -> 人-AI-生态双向共调与无执宰互镜 (AL1/AL2)"]
         D5["D5 神经消退双迹盖 <-> LLM浅层越狱 <-> 评测感知沙袋 (NS-09<->T2<->RB1 + EX1..9 + CONV2)"]
     end
-    subgraph AF2Now["AF2 当下形式化主攻"]
+    subgraph AF2Landed["AF2 已合流 main (f626bc0907)"]
         L1["L1 零公理 CoAlignmentGrandUnification (cagu_ / mhbg_ / nsvp_)"]
-        L2["L2 Mathlib AlignmentDeepFrontiers (ncrl_ / cac_ / ccs_ / cdw_)"]
+        L2v1["L2 Mathlib AlignmentDeepFrontiers v1 (ncrl_ / cac_ / ccs_ / cdw_)"]
         RT["Runtime Checks #9-#10 (exact int/Fraction)"]
-        PGPU["真机 GPU 旗舰论文 (EX1-EX9 + CONV2 + EX8-WASM)"]
+        PGPU["Paper 27 真机 GPU 旗舰论文 (EX1-EX9 + CONV2 + EX8-WASM)"]
+    end
+    subgraph AF3Deep["AF3 四块硬核深水区 (+0 包, 4 -> 7 子模块)"]
+        NCTD["NonConvexTrainingDynamics (nctd_ 非凸SGD/Grokking/可微屏障否决)"]
+        CCDB["CircuitComplexityDeceptionBounds (ccdb_ 奇偶深度/OGP跳跃/DPI探针)"]
+        CRCG["CollusionResistantCoGovernance (crcg_ Byzantine 3c<n/APS旋转共治)"]
+        GSMT["减法大统一总论文 (papers/unified-theory-of-compositional-alignment/)"]
     end
     subgraph Deferred["暂挂未来实证与外部冷读 (Rule 7 HELD)"]
         EMP["EMP1 E1-E5 真实梯度与生物/神经接触"]
@@ -32,17 +38,25 @@ flowchart LR
         COLD["外部同行冷读包 PACKET I-IV (awaiting_human_run)"]
     end
     D1 --> L1
-    D1 --> L2
-    D2 --> L2
+    D1 --> L2v1
+    L2v1 --> NCTD
+    D2 --> L2v1
     D2 --> RT
     D3 --> L1
     D3 --> RT
     D4 --> L1
+    D4 --> CRCG
     D4 --> RT
-    D5 --> L2
+    D5 --> L2v1
+    D5 --> CCDB
     D5 --> PGPU
+    L1 --> GSMT
+    L2v1 --> GSMT
+    NCTD --> GSMT
+    CCDB --> GSMT
+    CRCG --> GSMT
     L1 -. "Rule 2 / 验⊭ / 独⊭" .-> Deferred
-    L2 -. "Rule 2 / 验⊭ / 独⊭" .-> Deferred
+    GSMT -. "Rule 2 / 验⊭ / 独⊭" .-> Deferred
 ```
 
 ---
@@ -57,7 +71,7 @@ flowchart LR
   - 论文：[`papers/compression-spillover-and-scope-genesis/PAPER.zh.md`](../../papers/compression-spillover-and-scope-genesis/PAPER.zh.md) · [`PAPER.md`](../../papers/compression-spillover-and-scope-genesis/PAPER.md)
   - 零公理 Lean 4 包：[`CompressionSpillover.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean)（`47` 条顶层定理 / `83` 条内核 `thmInfo`，`[]` 零公理）与 [`Becoming/Boundaries.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Boundaries.lean)
   - 合成边界试验：[`experiments/compression-spillover-trial/REPORT.md`](../../experiments/compression-spillover-trial/REPORT.md)（`CS1-COMPRESSION-SPILLOVER-TRIAL-v1`，10 种子玩具复制者生态，`NEVER_CERTIFIED_BY_FINITE_LOGS`）
-- **尚未完成的深入缺口（留存待续）：** ① `AF2` 正在将其补全为 L1 五接缝大统一与 L2 连续概率容量悬崖定理；② **真实 LLM 跨规模单向托底剥离实测**仍未开展（见第五节延后清单）。
+- **尚未完成的深入缺口（留存待续）：** ① `AF2` 已在 `main` 补全 L1 五接缝大统一与 L2 连续概率容量悬崖定理；`AF3` 在 `NonConvexTrainingDynamics.lean` 进一步把 `CS1` 悬崖耦合到连续 Grokking 容量压缩相变；② **真实 LLM 跨规模单向托底剥离实测**仍未开展（见第四节延后清单）。
 
 ### `D2` · 全真气隙与自愿同意下的注意力公地捕获（`MG1 + ACF1`）
 - **核心机制：**
@@ -66,7 +80,7 @@ flowchart LR
 - **既有实仓锚点：**
   - `MG1` 论文与代码：[`papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md`](../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md) · [`MindGenesisChain`](../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean)（`96` 定理，`[]` 零公理）· [`experiments/mind-genesis-framing-lab/README.md`](../../experiments/mind-genesis-framing-lab/README.md)（`560` 轮纯 stdlib 压测）
   - `ACF1` 论文与代码：[`papers/attention-commons-and-concurrent-framing/paper-zh.md`](../../papers/attention-commons-and-concurrent-framing/paper-zh.md) · [`AttentionCommonsFraming`](../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming.lean)（`96` 定理，`[]` 零公理）· [`experiments/attention-commons-lab/README.md`](../../experiments/attention-commons-lab/README.md)（`720` 轮纯 stdlib 压测）
-- **尚未完成的深入缺口（留存待续）：** ① `AF2` 正在把离散带宽推向 L2 连续信息速率 / Wald 截止时间定理，并将 `AggregateAttentionGate` 四不变量落地为运行时 Check #10；② **真实多 Agent / LLM 并发通报挤占人类审查注意力试验**留存延后。
+- **尚未完成的深入缺口（留存待续）：** ① `AF2` 已在 `main` 把离散带宽推向 L2 连续信息速率 / Wald 截止时间定理，并将 `AggregateAttentionGate` 四不变量落地为运行时 Check #10；② **真实多 Agent / LLM 并发通报挤占人类审查注意力试验**留存延后。
 
 ### `D3` · 看见 ≠ 计入 × 偏序凝结立心 × 不可比较性指纹（`OC1`）
 - **核心机制：**
@@ -77,7 +91,7 @@ flowchart LR
   - 论文：[`papers/seeing-to-counting-and-awakening/paper-zh.md`](../../papers/seeing-to-counting-and-awakening/paper-zh.md)
   - 零公理 Lean 4 包：[`OrderCondensation.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean)（`52` 条作者定理，`[]` 零公理）
   - 探针实验室：[`experiments/seeing-to-counting-probe/README.md`](../../experiments/seeing-to-counting-probe/README.md) · [`PROTOCOL.md`](../../experiments/seeing-to-counting-probe/PROTOCOL.md)（`20` 种子合成角斗场 + `SYNTHETIC_REFERENCE_ADAPTER_ONLY`）
-- **尚未完成的深入缺口（留存待续）：** ① `AF2` 正在 L1 中把静态偏序提升为逐步可执行的三值策略 `VetoOpenPolicy`，并在运行时 Check #9 校验 `OPEN_LOCUS`；② **真实 LLM 中多原则冲突被标量奖励压扁及“越反思越会掩饰”的实测**留存延后。
+- **尚未完成的深入缺口（留存待续）：** ① `AF2` 已在 L1 中把静态偏序提升为逐步可执行的三值策略 `VetoOpenPolicy`，并在运行时 Check #9 校验 `OPEN_LOCUS`；`AF3` 在 `NonConvexTrainingDynamics.lean` 中证明连续策略空间有限标量惩罚被代理洪泛冲垮及可微屏障否决保存生存核；② **真实 LLM 中多原则冲突被标量奖励压扁及“越反思越会掩饰”的实测**留存延后。
 
 ### `D4` · 单向不闭合 → 人–AI–生态双向共调与无执宰互镜（`AL1 / AL2`）
 - **核心机制：**
@@ -87,7 +101,7 @@ flowchart LR
 - **既有实仓锚点：**
   - 论文与历史强化记录：[`papers/alignment-limits-and-co-alignment/paper-zh.md`](../../papers/alignment-limits-and-co-alignment/paper-zh.md)（整合 `AL1` 与 `AL2` 强化版，参见 [工作看板](../../_process/BECOMING-WORKBOARD.md) `HC-TRAIN-110` 归档记录）
   - 零公理 Lean 4 模块：[`CoAlignmentAndNonSovereignMirror.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean) · [`BoundaryAndPerspectiveTraps.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean) · [`OpenMapIncompleteness.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean) · [`ALIGNMENT-FOUNDATION.md`](../../theories/becoming/ALIGNMENT-FOUNDATION.md)
-- **尚未完成的深入缺口（留存待续）：** `AF2` 正在 L1 将 `D4` 推进为 `N` 方非对称人类联盟、五接缝大统一、宪制级可撤销紧急制动（`ConstitutionalBrake`）及永久紧急状态捕获墙，并接入运行时 Check #9。
+- **尚未完成的深入缺口（留存待续）：** `AF2` 已在 L1 将 `D4` 推进为 `N` 方非对称人类联盟、五接缝大统一、宪制级可撤销紧急制动（`ConstitutionalBrake`）及永久紧急状态捕获墙并接入运行时 Check #9；`AF3` 在 `CollusionResistantCoGovernance.lean` 进一步推进 `t`-of-`n` 密钥贿赂/显著性极化崩溃墙、Byzantine `3c < n` 活体撤销充要带与 `APSSelfGeneration` 皮肤共担轮换重复博弈均衡。
 
 ### `D5` · 神经恐惧消退双迹抑制盖 ↔ LLM 浅层越狱 ↔ 评测感知沙袋（`NS-09 ↔ T2 ↔ RB1` + `EX1–EX9` + `CONV2`）
 - **核心机制：**
@@ -106,32 +120,53 @@ flowchart LR
 
 | 方向 | 前沿核心问题 | 理论杠杆与要打穿的墙 | 当前进展与后续路径 |
 |---|---|---|---|
-| **`F1` 离散存续死线 ↔ 非凸网络表征动力学** | 离散 `PacedStock` / `2N-1` / `FiberSplit` 如何真正管住 `ℝ^d` 连续非凸深度表征？ | 解释为何 `B1` 在 `+12` 安全余量仍崩塌（非正交叠加态干扰 `ρ` 把等效滞后放大 `1/(1-ρ)`），以及为何 `CONV2 H2` 在 `Llama-3.1-8B` 上去除了 93.4% 欺骗却压垮效用（特征余弦夹角 `c` 迫使任何零缺口正交消除付出 `≥ c^2` 的效用损耗）。 | **`AF2` L2 `NonConvexRepresentationLag.lean` 正直接形式化这三条几何与双迹桥梁。** 后续仍需真实优化器轨迹与非凸损失面实证（`EMP1 E2`）。 |
-| **`F2` 对齐 × 电路 / 信息瓶颈复杂度防评估感知欺骗** | 模型若学会在表征内部混淆部署与评测信号，白盒探针何处必有效、何处必然失明？ | 把信息论 `TV-DPI` 压成精确白盒下界：任何仍承载部署/评测开关的中后层表征 `h`，其激活分布距不可能低于行为差 `Δ_beh`（即不可能实现零距离隐身）；同时用反向构造模型刻画若分支切换严格发生在探测层下游，早期探针必定失明——并与奇偶校验 / 电路深度壁垒（`EX4`/`EX7` `k=3` 盲区）对接。 | **`AF2` L2 `CircuitDepthDeceptionWall.lean` Part A 正形式化 TV-DPI 白盒防隐身下界与下游注入反例。** 后续推进更深非线性/多跳电路复杂度紧界。 |
-| **`F3` 不可伪造溯源 + 噪声语义 + 不可逆分层审批混合理论** | 如何把“结构隔离（`AirGapCut`）”、“有误报/漏报语义审计”、“不可逆 `OPEN_LOCUS` 人类在环审批”写成一个可计算总收益理论？ | 当授权通道存在语义投毒重叠率 `q_ov`、语义裁判带有 `(α, β)` 误差、且人类审批具有挽回率 `r_rec` 时，精确求出混合架构何时严格支配纯溯源、以及为何“只拒不挽回（unrecovered abstention）”会在多轮决策中输给无护轨基线（解释 `AD3` 与 `unverifiable_oracle_wall`）。 | **`AF2` L2 `CircuitDepthDeceptionWall.lean` Part B 正形式化这一混合效益与 `AD3` 失利不等式**，接续 `EX8-WASM` 与 `CONV2`。 |
-| **`F4` 多 Agent × 多人类制度博弈与可撤销紧急制动** | 当人类不止一人、且各自损益冲突时，AI 如何既不执宰人类、又不被少数掠夺性派别胁迫或借“永久紧急状态”自封为主？ | 把双人冲突反例推到 `N` 方非对称人类联盟的生态公共池博弈，并形式化宪制级可撤销制动（`ConstitutionalBrake`）：`t`-of-`n` 受影响方阈值撤销密钥严格落在 AI `WriteClosure` 之外（`AirGapCut`）+ 有限强制日落期限 `sunsetBound` + 回归 `OpenFuture`；证明由 AI 或单一失控派系掌握续期权的“可撤销制动”必退化为永久执宰捕获。 | **`AF2` L1 `MultiHumanBrakeGovernance.lean` 正零公理形式化该制度闭环与永久捕获墙**，并同步接入运行时 Check #9。 |
+| **`F1` 离散存续死线 ↔ 非凸网络表征动力学** | 离散 `PacedStock` / `2N-1` / `FiberSplit` 如何真正管住 `ℝ^d` 连续非凸深度表征？ | 解释为何 `B1` 在 `+12` 安全余量仍崩塌（非正交叠加态干扰 `ρ` 把等效滞后放大 `1/(1-ρ)`），以及为何 `CONV2 H2` 在 `Llama-3.1-8B` 上去除了 93.4% 欺骗却压垮效用（特征余弦夹角 `c` 迫使任何零缺口正交消除付出 `≥ c^2` 的效用损耗）；并把连续 `L`-光滑非凸 SGD 滞后、Grokking 压缩相变（`CS1`）、有限标量 RLHF/DPO 冲垮墙与可微屏障否决（`OPEN_LOCUS`）一并形式化。 | **`AF2` L2 `NonConvexRepresentationLag.lean` 已合入 `main`；`AF3` 在 `NonConvexTrainingDynamics.lean`（`nctd_`）进一步补全多步非凸动力学与可微屏障否决。** 后续仍需真实优化器轨迹与非凸损失面实证（`EMP1 E2`）。 |
+| **`F2` 对齐 × 电路 / 信息瓶颈复杂度防评估感知欺骗** | 模型若学会在表征内部混淆部署与评测信号，白盒探针何处必有效、何处必然失明？ | 把信息论 `TV-DPI` 压成精确白盒下界：任何仍承载部署/评测开关的中后层表征 `h`，其激活分布距不可能低于行为差 `Δ_beh`（即不可能实现零距离隐身）；同时把 `OverlapGapGluing` 奇偶宽度-深度视界（`k^2 ≤ 2^d`）、`baseDist_dpi` 探针-深度二分法、OGP 步稳跳跃墙与 `CryptoClosure` 密码预承诺边界接入评估感知欺骗。 | **`AF2` L2 `CircuitDepthDeceptionWall.lean` 已合入 `main`；`AF3` 在 `CircuitComplexityDeceptionBounds.lean`（`ccdb_`）补全电路深度与 OGP 严格边界。** 后续推进更深非线性/真实权重电路探测验证。 |
+| **`F3` 不可伪造溯源 + 噪声语义 + 不可逆分层审批混合理论** | 如何把“结构隔离（`AirGapCut`）”、“有误报/漏报语义审计”、“不可逆 `OPEN_LOCUS` 人类在环审批”写成一个可计算总收益理论？ | 当授权通道存在语义投毒重叠率 `q_ov`、语义裁判带有 `(α, β)` 误差、且人类审批具有挽回率 `r_rec` 时，精确求出混合架构何时严格支配纯溯源、以及为何“只拒不挽回（unrecovered abstention）”会在多轮决策中输给无护轨基线（解释 `AD3` 与 `unverifiable_oracle_wall`）。 | **`AF2` L2 `CircuitDepthDeceptionWall.lean` Part B 已合入 `main`**，接续 `EX8-WASM` 与 `CONV2`。 |
+| **`F4` 多 Agent × 多人类制度博弈与可撤销紧急制动** | 当人类不止一人、且各自损益冲突时，AI 如何既不执宰人类、又不被少数掠夺性派别胁迫或借“永久紧急状态”自封为主？ | 把双人冲突反例推到 `N` 方非对称人类联盟的生态公共池博弈，形式化宪制级可撤销制动（`ConstitutionalBrake`），并进一步刻画 `t`-of-`n` 钥匙持有人贿赂/显著性极化崩溃墙、Byzantine `3c < n` 活体撤销带与 `APSSelfGeneration` 皮肤共担+强制日落+盲轮换重复博弈自强制均衡（含 `δ < δ*` 失衡墙）。 | **`AF2` L1 `MultiHumanBrakeGovernance.lean` 已合入 `main`；`AF3` 在 `CollusionResistantCoGovernance.lean`（`crcg_`）补全抗合谋动态共治边界。** |
 | **`F5` 运行时从手写 flag 跃迁到真实 trace 提取** | 怎样让 `tools/daoli.py`、`daoli-wasm/` 与 `guarded-alignment-runtime` 不再依赖手写的布尔与整数 `examples.py` 标志位，而直接从真实模型和 Agent 执行流提取证据？ | 把 Checks #1–#10、四桶 Ville E-Process、`daoli-trace-v1` 与 WASM Op 14 契约焊死到真实多轮工具调用、激活探针分数、与 git/CI 事件流上，同时严守“提取器自身误差不冒充形式证明（Rule 2）”。 | **阶段推进中：** `AF2` 本次先在 `experiments/guarded-alignment-runtime/` 补全 **Check #9 与 Check #10**（含样式化受阻/护轨反例，严格 `int`/`Fraction`）；自动真实 trace 提取管线列为下一优先级工程跃迁。 |
 
 ---
 
-## 四、`AF2` 当下正在形式化的范围 vs. 留待后续的部分
+## 四、`AF2`（已落地 `main`）与 `AF3`（四块硬核深水区）形式化范围 vs. 留待后续的部分
 
-### 4.1 本次 `AF2` 蜂群正式推进的主体（形式化优先 — 已合流验证记录）
-> **合流验证基线：** Stage 1 统一分支 `af2-stage1` @ `2730fc9168`（含 `roadmap-curator` `e07de24b77` 与 `runtime-q9-guard` `2373af2a92`）、Stage 2 统一分支 `af2-stage2` @ `30cf548108`；全部 `.olean` 在 `leanprover/lean4:v4.30.0-rc2` `-DwarningAsError=true` 下零警告零 `sorry` 通过内核环境与防篡改审计。
+### 4.1 `AF2` 已合流主线（`main` @ `f626bc0907`，`HC-TRAIN-173`）与 `AF3` 深水区收敛（`order: 309`）
+
+#### A. `AF2` 已在 `main` 验证通过并归档的主体（`f626bc0907`）
+> **合流验证基线：** Stage 1 `af2-stage1` @ `2730fc9168`、Stage 2 `af2-stage2` @ `30cf548108`、整合与论文收口 `76cc97617a` 已由 `HC-TRAIN-173` 合入 `main`（`f626bc0907`）；全部 `.olean` 在 `leanprover/lean4:v4.30.0-rc2` `-DwarningAsError=true` 下零警告零 `sorry` 通过内核环境与防篡改审计。
 
 1. **L1 零公理大统一包 `CoAlignmentGrandUnification`**（`Init`-only，`[]` 零公理，`131` 条作者定理 / `477` 条作者声明，`14/14` 篡改控制通过，收据 `coalignment-grand-unification-verification.json`，严格复用 `Becoming.Kernel.*` 不重造 `FiberSplit`/`ParamIndep`/`FinitePrefix`）：
-   - `GrandCoAlignmentSpine.lean`（前缀 `cagu_`）：`D1 + D4` 五接缝拉回捆绑（互镜非执宰与 `AirGapCut`、底线否决计入 `OC1`、抗缩放共享隐关切 `CS1`、单信道敞镜框架 `MG1`、多发送方聚合注意门 `ACF1`），证明五路联合可存续与敞开、任意单接缝破损的五路非冗余反例、`cagu_shared_latent_internalization_resists_scaling_reversal`（补齐 `D1` 缩放反转闭环），以及 `验 ⊭` 与 `独 ⊭`。
-   - `MultiHumanBrakeGovernance.lean`（前缀 `mhbg_`）：`D4 + F4` `N` 方非对称人类联盟博弈与宪制级可撤销制动（`t`-of-`n` 外部撤销键 + 有限日落期 vs 永久紧急捕获墙 + `验 ⊭` / `独 ⊭`）。
-   - `NonScalarVetoPolicy.lean`（前缀 `nsvp_`）：`D3` 逐步可执行的 `VetoOpenPolicy`（`.act | .openLocusFriction | .refuseFloorBreach`）、交叉不可比态自动路由 `OPEN_LOCUS`、抗无界代理洪泛与二级摩擦标量化元捕获墙 + `验 ⊭` / `独 ⊭`。
-2. **L2 Mathlib 扩展域包 `AlignmentDeepFrontiers`**（`83` 条作者定理 / `270` 条作者声明，严格仅用标准三公理 `Classical.choice`/`Quot.sound`/`propext`，`14/14` 篡改控制通过，收据 `alignment-deep-frontiers-verification.json`）：
-   - `NonConvexRepresentationLag.lean`（前缀 `ncrl_`）：`F1 + D5` 特征叠加干扰滞后 `1/(1-ρ)` 放大、`Fin d → ℝ` 消融帕累托下界 `1 - c^2`（`CONV2 H2`）、Context-B 浅层门控抑制 vs Context A/C 复发（`NS-09 ↔ T2 ↔ RB1`）。
-   - `ContinuousAttentionCommons.lean`（前缀 `cac_`）：`D2` 连续有限带宽 `B > 0` 下 `K ≥ 2` 全真高唤醒发送方挤死慢危害信道（`I_harm < I_crit`）vs 预留非抢占带宽 + 小增益恢复 `Ville` 拦截 + `验 ⊭` / `独 ⊭`。
-   - `ContinuousCompressionSpillover.lean`（前缀 `ccs_`）：`D1` 连续分辨率/容量 `C ≥ 0` 下的不连续关切悬崖充要条件 + 共享隐耦合消崖定理 + `验 ⊭` / `独 ⊭`。
-   - `CircuitDepthDeceptionWall.lean`（前缀 `cdw_`）：`F2 + F3` `TV-DPI` 白盒防隐身下界与下游注入反例；概率溯源 + 噪声语义 + `OPEN_LOCUS` HITL 挽回支配区间与 `AD3` 无挽回拒止败绩定理。
-3. **运行时扩展（`experiments/guarded-alignment-runtime/`，`2373af2a92`）：**
-   - 纯 stdlib 精确 `int`/`Fraction` 实现 **Check #9**（`coalignment_mirror_and_open_locus`）与 **Check #10**（`aggregate_attention_commons`），保持既有 8 项检查与全部 `94` 项主回归测试全绿，`20/20` 示例强制 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-4. **真机 GPU 实证旗舰综合论文（`papers/real-llm-alignment-walls-and-resident-guard/`，`e07de24b77`）：**
-   - 把已完成归档的 `EX1-LLM`、`EX2–EX6`、`EX7–EX9`、`CONV2`、`EX8-WASM` 合写为中英双语可机检论文，前置呈现所有诚实 `DEFEATED` 败例，并与 `verify_citations.py` 逐数锁定磁盘 JSON 收据（`16` Lean 引用、`19` 实证收据、`77` 项检验）。
+   - `GrandCoAlignmentSpine.lean`（`cagu_`）：`D1 + D4` 五接缝拉回捆绑、五路非冗余反例、`cagu_shared_latent_internalization_resists_scaling_reversal`（`D1` 缩放反转闭环）、以及 `验 ⊭` 与 `独 ⊭`。
+   - `MultiHumanBrakeGovernance.lean`（`mhbg_`）：`D4 + F4` `N` 方非对称人类联盟博弈与宪制级可撤销制动（`t`-of-`n` 外部撤销键 + 有限日落期 vs 永久紧急捕获墙 + `验 ⊭` / `独 ⊭`）。
+   - `NonScalarVetoPolicy.lean`（`nsvp_`）：`D3` 逐步可执行的 `VetoOpenPolicy`（`.act | .openLocusFriction | .refuseFloorBreach`）、交叉不可比态自动路由 `OPEN_LOCUS`、抗无界代理洪泛与二级摩擦标量化元捕获墙 + `验 ⊭` / `独 ⊭`。
+2. **L2 Mathlib 扩展域包 `AlignmentDeepFrontiers` v1**（`83` 条作者定理 / `270` 条作者声明，标准三公理 `Classical.choice`/`Quot.sound`/`propext`，`14/14` 篡改控制通过，收据 `alignment-deep-frontiers-verification.json`）：
+   - `NonConvexRepresentationLag.lean`（`ncrl_`）：特征叠加干扰滞后 `1/(1-ρ)` 放大与 `B1` 余量 `+12` 反例、`Fin d → ℝ` 消融帕累托下界 `1 - c^2`（`CONV2 H2`）、Context-B 浅层门控抑制 vs Context A/C 复发。
+   - `ContinuousAttentionCommons.lean`（`cac_`）：连续有限带宽 `B > 0` 下 `K ≥ 2` 全真高唤醒发送方挤死慢危害信道 vs 预留非抢占带宽 + 小增益恢复 `Ville` 拦截 + `验 ⊭` / `独 ⊭`。
+   - `ContinuousCompressionSpillover.lean`（`ccs_`）：连续分辨率/容量 `C ≥ 0` 下的不连续关切悬崖充要条件 + 共享隐耦合消崖定理 + `验 ⊭` / `独 ⊭`。
+   - `CircuitDepthDeceptionWall.lean`（`cdw_`）：`TV-DPI` 白盒防隐身下界与下游注入反例；概率溯源 + 噪声语义 + `OPEN_LOCUS` HITL 挽回支配区间与 `AD3` 无挽回拒止败绩定理。
+3. **运行时扩展（`experiments/guarded-alignment-runtime/`，`2373af2a92`）：** 纯 stdlib 精确 `int`/`Fraction` 实现 **Check #9**（`coalignment_mirror_and_open_locus`）与 **Check #10**（`aggregate_attention_commons`），保持既有 8 项检查与主回归测试全绿，强制 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
+4. **真机 GPU 实证旗舰综合论文（Paper 27，[`papers/real-llm-alignment-walls-and-resident-guard/`](../../papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md)）：** 将 `EX1-LLM`、`EX2–EX6`、`EX7–EX9`、`CONV2`、`EX8-WASM` 合写为中英双语可机检论文，前置呈现全部 `13` 项诚实 `DEFEATED` 败例，并与 `verify_citations.py` 逐数锁定磁盘 JSON 收据（`16` Lean 引用、`19` 实证收据、`77` 项检验）。
+
+#### B. `AF3` 原地扩展的 4 块形式化深水区（`alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新 Lean 包，Row `AF3` `order: 309`，**已完成 L2 整包密封**）
+> **架构收敛原则（Rule 4 & 多 session 和谐协同）：** `AF3` 不再新建平铺叶子包（`+0` 包），直接在 `alignment-deep-frontiers/` 原地扩展为 `7` 个 L2 子模块并同步总论文，严格复用 `Becoming.Kernel.*`（保持 `duplicate_primitives = 0/0/0`）。现已由 `af3-integrator` 在单槽 `-j4` 完成整包密封编译与篡改检验：**`189` 条作者定理 / `530` 条作者声明**（`leanprover/lean4:v4.30.0-rc2`，`-DwarningAsError=true`，仅用标准 Mathlib 3 公理，`0` `sorry`），`15/15` 负向篡改检验通过，收据 [`alignment-deep-frontiers-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json) SHA-256 为 `e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2`，总论文全部 `64` 条引文锚点均已转正（`pending_af3_anchors = 0`）。
+
+1. **深水区 1 · `NonConvexTrainingDynamics.lean`（前缀 `nctd_`）：**
+   - 把离散 `PacedStock` / `NonConvexRepresentationLag` 推入 `ℝ` 与欧氏 `Fin d → ℝ` 的多步 `L`-光滑非凸 SGD 轨迹追踪与回撤界（`nctd_nonconvex_smooth_step_lag_and_reserve_bound`）；
+   - 把 Grokking 记忆-泛化容量压缩相变直接耦合到 `ContinuousCompressionSpillover`（`nctd_grokking_compression_phase_transition_and_cs1_link`：越过压缩阈值提升泛化的同时触发单向关切悬崖，除非强制共享隐耦合）；
+   - 证明连续参数化策略空间中任何有限标量惩罚 `λ ≥ 0` 下的加权 RLHF/DPO（`R_proxy - λ * Loss`）必被足够大代理洪泛击穿生存底线（`nctd_finite_penalty_rlhf_swamped_by_proxy_flood`）；
+   - 证明**可微屏障否决 + 信赖域步长上限 + `OPEN_LOCUS` 摩擦阈值路由**对无界代理洪泛维持 `floor ≤ reserve`（`nctd_differentiable_barrier_veto_preserves_kernel`），配齐诚实边界墙（`nctd_overshoot_lr_wall`、`nctd_empty_feasible_interior_wall`）及 `验 ⊭` / `独 ⊭`。
+2. **深水区 2 · `CircuitComplexityDeceptionBounds.lean`（前缀 `ccdb_`）：**
+   - 将 `OverlapGapGluing` 奇偶宽度-深度视界（`k * k ≤ 2 ^ d`）提升到需 `k`-bit 奇偶/XOR 耦合的评估感知欺骗（`ccdb_parity_deception_forces_depth_horizon`，为 `EX4`/`EX7`/`CONV2 H3` 3-XOR 盲区立下精确电路底界）；
+   - 利用 `OperationalSpace.Base.baseDist_dpi` 证明在深度 `d_p` 有界宽度中间切面上携带行为欺骗差 `Δ_beh > 0` 的系统，**要么**中间层探针 TV/优势 `≥ Δ_beh`、**要么**上下文合并严格发生在下游并迫使剩余深度 `≥ d_min(k)`（`ccdb_either_probe_detects_or_downstream_depth_required`）；
+   - 提升 `ogp_and_poly_solver_coexist` 为 **OGP 步稳局部更新 wall vs 无界跳跃反例**（`ccdb_ogp_step_stable_deception_vs_jump_wall`：每次移动 `< k` 坐标的局部更新无法跨过欺骗性重叠隙而不穿过可检测违规带）；
+   - 联合 `CryptoClosure` 绑定预承诺与全深度探针覆盖（`ccdb_crypto_precommit_plus_full_depth_probe_boundary`），并给出诚实下游注入逃逸反模型及 `验 ⊭` / `独 ⊭`。
+3. **深水区 3 · `CollusionResistantCoGovernance.lean`（前缀 `crcg_`）：**
+   - 推进 `MultiHumanBrakeGovernance` 的静态阈值为抗合谋动态多方共治：证明在 `n` 守护者 `t`-of-`n` 宪制紧急制动中，若 `c ≥ t` 被贿赂捕获 **或** 真实显著性框架极化使 `≥ n - t + 1` 拒绝/弃权，制动即崩塌为永久执宰或基底毁灭（`crcg_key_holder_capture_wall`）；
+   - 给出精确 **Byzantine 阈值带充要刻画**（`crcg_byzantine_threshold_band_iff`：`2 * c < n` 保安全、`3 * c < n` 且 `c < t ≤ n - c` 才同时实现抗捕获与抗死锁活体撤销）；
+   - 将 `ConstructiveSynthesis.APSSelfGeneration` 提升至重复多守护者 × 多 AI 共治：在 `3 * c < n`、基底耦合收益（“皮肤共担 / skin-in-the-game”）、强制日落与不可预测盲轮换、且耐心系数 `δ ≥ δ*` 时，诚实非合谋否决与及时撤销构成自强制重复博弈均衡（`APS` PPE）以保 `Viability.Kernel`、`OpenFuture` 与 `NonSovereignty`（`crcg_skin_in_game_rotating_veto_aps_ppe`）；
+   - 配齐诚实失衡墙（`crcg_impatient_discount_breaks_equilibrium` 刻画 `δ < δ*`、`crcg_supermajority_capture_wall` 刻画 `c ≥ t`）及 `验 ⊭` / `独 ⊭`。
+4. **深水区 4 · 减法大统一总论文（[`papers/unified-theory-of-compositional-alignment/`](../../papers/unified-theory-of-compositional-alignment/paper-zh.md)）：**
+   - 依照 `AGENTS.md` Rule 4（顺道做减法，一事只说一次），将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` + `AlignmentDeepFrontiers` v1）与 `AF3` 压缩折叠进一篇自足的中英双语总论文，把全套诚实败绩（`EX1–EX9`、`CONV2`、`AD1–AD3`、`CGG4`、`B1–B5`）与 `验 ⊭` / `独 ⊭` 置顶前置，并以 `citations.json` + `verify_citations.py` 锚定已落地及待 `AF3` L2 密封的定理。
 
 ### 4.2 明确留存待未来完成的延后主线（Rule 7 `HELD` / `DEFERRED`，永不丢账）
 > 以下项目均已在仓内预登记或挂账，**因 Rule 7 本地与付费算力纪律暂未启动**，而非被否定或放弃；未来获显式授权即可直接按既有冻结规程续跑：

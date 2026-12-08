@@ -34,193 +34,49 @@ open CognitiveGrammar (Rel ClassRel contRel domProjSem memNat)
 
 universe u
 
-/-! ## Shared `0`-Axiom `Bool` / `Nat` / `List Nat` Helpers -/
+/-! ## Shared `0`-Axiom `Bool` / `Nat` / `List Nat` Helpers (Delegated to `Init` + `Becoming.ListTests`) -/
 
-theorem clf1_bool_and_iff (a b : Bool) : (a && b) = true ↔ a = true ∧ b = true := by
-  cases a with
-  | false =>
-    constructor
-    · intro h
-      exact Bool.noConfusion h
-    · intro h
-      exact Bool.noConfusion h.1
-  | true =>
-    cases b with
-    | false =>
-      constructor
-      · intro h
-        exact Bool.noConfusion h
-      · intro h
-        exact Bool.noConfusion h.2
-    | true =>
-      constructor
-      · intro _
-        exact ⟨rfl, rfl⟩
-      · intro _
-        rfl
+theorem clf1_bool_and_iff (a b : Bool) : (a && b) = true ↔ a = true ∧ b = true :=
+  Becoming.ListTests.and_true_iff
 
-theorem clf1_bool_or_iff (a b : Bool) : (a || b) = true ↔ a = true ∨ b = true := by
-  cases a with
-  | true =>
-    constructor
-    · intro _
-      exact Or.inl rfl
-    · intro _
-      rfl
-  | false =>
-    cases b with
-    | true =>
-      constructor
-      · intro _
-        exact Or.inr rfl
-      · intro _
-        rfl
-    | false =>
-      constructor
-      · intro h
-        exact Bool.noConfusion h
-      · intro h
-        cases h with
-        | inl h1 => exact Bool.noConfusion h1
-        | inr h2 => exact Bool.noConfusion h2
+theorem clf1_bool_or_iff (a b : Bool) : (a || b) = true ↔ a = true ∨ b = true :=
+  Becoming.ListTests.or_true_iff
 
-theorem clf1_bool_not_iff (a : Bool) : (!a) = true ↔ ¬ (a = true) := by
-  cases a with
-  | false =>
-    constructor
-    · intro _ h
-      exact Bool.noConfusion h
-    · intro _
-      rfl
-  | true =>
-    constructor
-    · intro h _
-      exact Bool.noConfusion h
-    · intro h
-      exact absurd rfl h
+theorem clf1_bool_not_iff (a : Bool) : (!a) = true ↔ ¬ (a = true) :=
+  Becoming.ListTests.not_true_iff.trans Becoming.ListTests.false_iff_not
 
-theorem clf1_nat_le_total (a b : Nat) : a ≤ b ∨ b ≤ a := by
-  cases h : natLe a b with
-  | true => exact Or.inl ((natLe_true_iff_le a b).mp h)
-  | false => exact Or.inr (natLe_false_le a b h)
+theorem clf1_nat_le_total (a b : Nat) : a ≤ b ∨ b ≤ a :=
+  Nat.le_total a b
 
-theorem clf1_memNat_iff (x : Nat) : ∀ xs : List Nat, memNat x xs = true ↔ x ∈ xs
-  | [] =>
-    ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
-  | y :: ys => by
-    change (match natEq x y with | true => true | false => memNat x ys) = true ↔ x ∈ y :: ys
-    cases hy : natEq x y with
-    | true =>
-      have hEq : x = y := (natEq_true_iff x y).mp hy
-      exact Iff.intro (fun _ => hEq ▸ List.Mem.head ys) (fun _ => rfl)
-    | false =>
-      have hNe : x ≠ y := natEq_false_iff.mp hy
-      have ih := clf1_memNat_iff x ys
-      exact Iff.intro (fun h => List.Mem.tail y (ih.mp h)) (fun h =>
-        match Becoming.mem_cons_cases h with
-        | .inl hEq => absurd hEq hNe
-        | .inr hMem => ih.mpr hMem)
+theorem clf1_memNat_iff (x : Nat) (xs : List Nat) : memNat x xs = true ↔ x ∈ xs :=
+  Becoming.ListTests.contains_true_iff
 
-theorem clf1_memNat_false_iff (x : Nat) (xs : List Nat) :
-    memNat x xs = false ↔ ¬ (x ∈ xs) := by
-  cases h : memNat x xs with
-  | false =>
-    constructor
-    · intro _ hm
-      exact Bool.noConfusion (h.symm.trans ((clf1_memNat_iff x xs).mpr hm))
-    · intro _
-      rfl
-  | true =>
-    constructor
-    · intro hf
-      exact Bool.noConfusion hf
-    · intro hNot
-      exact absurd ((clf1_memNat_iff x xs).mp h) hNot
+theorem clf1_memNat_false_iff (x : Nat) (xs : List Nat) : memNat x xs = false ↔ ¬ (x ∈ xs) :=
+  Becoming.ListTests.contains_false_iff
 
-def anyNat (f : Nat → Bool) : List Nat → Bool
-  | [] => false
-  | x :: xs => f x || anyNat f xs
+abbrev anyNat (f : Nat → Bool) (xs : List Nat) : Bool := xs.any f
 
-def allNat (f : Nat → Bool) : List Nat → Bool
-  | [] => true
-  | x :: xs => f x && allNat f xs
+abbrev allNat (f : Nat → Bool) (xs : List Nat) : Bool := xs.all f
 
-theorem clf1_anyNat_iff (f : Nat → Bool) :
-    ∀ xs : List Nat, anyNat f xs = true ↔ ∃ x, x ∈ xs ∧ f x = true
-  | [] => Iff.intro (fun h => Bool.noConfusion h) (fun h => match h with | ⟨_, hm, _⟩ => nomatch hm)
-  | x :: xs => by
-    unfold anyNat
-    have ih := clf1_anyNat_iff f xs
-    constructor
-    · intro h
-      cases (clf1_bool_or_iff (f x) (anyNat f xs)).mp h with
-      | inl hx => exact ⟨x, List.Mem.head xs, hx⟩
-      | inr hxs =>
-        match ih.mp hxs with
-        | ⟨y, hy, hfy⟩ => exact ⟨y, List.Mem.tail x hy, hfy⟩
-    · intro ⟨y, hy, hfy⟩
-      apply (clf1_bool_or_iff (f x) (anyNat f xs)).mpr
-      cases Becoming.mem_cons_cases hy with
-      | inl hEq => exact Or.inl (hEq ▸ hfy)
-      | inr hMem => exact Or.inr (ih.mpr ⟨y, hMem, hfy⟩)
+theorem clf1_anyNat_iff (f : Nat → Bool) (xs : List Nat) :
+    anyNat f xs = true ↔ ∃ x, x ∈ xs ∧ f x = true :=
+  Becoming.ListTests.any_true_iff
 
-theorem clf1_allNat_iff (f : Nat → Bool) :
-    ∀ xs : List Nat, allNat f xs = true ↔ ∀ x, x ∈ xs → f x = true
-  | [] => Iff.intro (fun _ _ hm => nomatch hm) (fun _ => rfl)
-  | x :: xs => by
-    unfold allNat
-    have ih := clf1_allNat_iff f xs
-    constructor
-    · intro h y hy
-      have hPair := (clf1_bool_and_iff (f x) (allNat f xs)).mp h
-      cases Becoming.mem_cons_cases hy with
-      | inl hEq => exact hEq ▸ hPair.1
-      | inr hMem => exact ih.mp hPair.2 y hMem
-    · intro h
-      exact (clf1_bool_and_iff (f x) (allNat f xs)).mpr
-        ⟨h x (List.Mem.head xs), ih.mpr fun y hy => h y (List.Mem.tail x hy)⟩
+theorem clf1_allNat_iff (f : Nat → Bool) (xs : List Nat) :
+    allNat f xs = true ↔ ∀ x, x ∈ xs → f x = true :=
+  Becoming.ListTests.all_true_iff
 
-def filterNat (p : Nat → Bool) : List Nat → List Nat
-  | [] => []
-  | x :: xs =>
-    match p x with
-    | true => x :: filterNat p xs
-    | false => filterNat p xs
+abbrev filterNat (p : Nat → Bool) (xs : List Nat) : List Nat := xs.filter p
 
-theorem clf1_mem_filterNat (p : Nat → Bool) (x : Nat) :
-    ∀ xs : List Nat, x ∈ filterNat p xs ↔ x ∈ xs ∧ p x = true
-  | [] => Iff.intro (fun hm => nomatch hm) (fun h => nomatch h.1)
-  | y :: ys => by
-    unfold filterNat
-    have ih := clf1_mem_filterNat p x ys
-    cases hp : p y with
-    | true =>
-      constructor
-      · intro hm
-        cases Becoming.mem_cons_cases hm with
-        | inl hEq => exact ⟨hEq ▸ List.Mem.head ys, hEq ▸ hp⟩
-        | inr hRest =>
-          have r := ih.mp hRest
-          exact ⟨List.Mem.tail y r.1, r.2⟩
-      · intro ⟨hm, hpx⟩
-        cases Becoming.mem_cons_cases hm with
-        | inl hEq => exact hEq ▸ List.Mem.head (filterNat p ys)
-        | inr hRest => exact List.Mem.tail y (ih.mpr ⟨hRest, hpx⟩)
-    | false =>
-      constructor
-      · intro hm
-        have r := ih.mp hm
-        exact ⟨List.Mem.tail y r.1, r.2⟩
-      · intro ⟨hm, hpx⟩
-        cases Becoming.mem_cons_cases hm with
-        | inl hEq => exact absurd (hEq ▸ hpx) (fun h => Bool.noConfusion (hp.symm.trans h))
-        | inr hRest => exact ih.mpr ⟨hRest, hpx⟩
+theorem clf1_mem_filterNat (p : Nat → Bool) (x : Nat) (xs : List Nat) :
+    x ∈ filterNat p xs ↔ x ∈ xs ∧ p x = true :=
+  Becoming.ListTests.mem_filter_iff
 
 theorem clf1_distinct_filterNat (p : Nat → Bool) :
     ∀ {xs : List Nat}, Becoming.Distinct xs → Becoming.Distinct (filterNat p xs)
   | [], _ => trivial
   | y :: ys, ⟨hFresh, hDist⟩ => by
-    unfold filterNat
+    show Becoming.Distinct (match p y with | true => y :: filterNat p ys | false => filterNat p ys)
     cases p y with
     | true =>
       refine ⟨fun hm => hFresh ((clf1_mem_filterNat p y ys).mp hm).1,
@@ -232,7 +88,7 @@ theorem clf1_filterNat_length_le (p : Nat → Bool) :
     ∀ xs : List Nat, (filterNat p xs).length ≤ xs.length
   | [] => Nat.zero_le 0
   | y :: ys => by
-    unfold filterNat
+    show (match p y with | true => y :: filterNat p ys | false => filterNat p ys).length ≤ ys.length + 1
     have ih := clf1_filterNat_length_le p ys
     cases p y with
     | true => exact Nat.succ_le_succ ih
@@ -242,7 +98,7 @@ theorem clf1_filterNat_length_lt_of_witness (p : Nat → Bool) {x : Nat} :
     ∀ {xs : List Nat}, x ∈ xs → p x = false → (filterNat p xs).length < xs.length
   | [], hm, _ => nomatch hm
   | y :: ys, hm, hpx => by
-    unfold filterNat
+    show (match p y with | true => y :: filterNat p ys | false => filterNat p ys).length < ys.length + 1
     cases Becoming.mem_cons_cases hm with
     | inl hEq =>
       have hpy : p y = false := hEq ▸ hpx
@@ -259,7 +115,8 @@ theorem clf1_filterNat_congr {p q : Nat → Bool} :
     ∀ {xs : List Nat}, (∀ x, x ∈ xs → p x = q x) → filterNat p xs = filterNat q xs
   | [], _ => rfl
   | y :: ys, h => by
-    unfold filterNat
+    show (match p y with | true => y :: filterNat p ys | false => filterNat p ys) =
+         (match q y with | true => y :: filterNat q ys | false => filterNat q ys)
     have hy : p y = q y := h y (List.Mem.head ys)
     have ih := clf1_filterNat_congr (p := p) (q := q) (xs := ys) fun z hz => h z (List.Mem.tail y hz)
     cases hpy : p y with
@@ -876,39 +733,28 @@ theorem clf1_hall_split_necessity {conds agents : List Nat} {canServe : Nat → 
       ⟨assign c, (clf1_mem_neighborhood agents canServe sub (assign c)).mpr ⟨hInfo.1, c, hc, hInfo.2⟩, rfl⟩)
     (fun c1 c2 _ hc1 hc2 h1 h2 => hValid.2 c1 c2 (hSub c1 hc1) (hSub c2 hc2) (h1.trans h2.symm))
 
-def mapCons (x : Nat) : List (List Nat) → List (List Nat)
-  | [] => []
-  | ys :: yss => (x :: ys) :: mapCons x yss
+abbrev mapCons (x : Nat) (yss : List (List Nat)) : List (List Nat) :=
+  yss.map (fun ys => x :: ys)
 
 def sublists : List Nat → List (List Nat)
   | [] => [[]]
   | x :: xs => sublists xs ++ mapCons x (sublists xs)
 
-theorem clf1_mem_mapCons (x : Nat) (ys : List Nat) :
-    ∀ yss : List (List Nat), ys ∈ yss → (x :: ys) ∈ mapCons x yss
-  | [], hm => nomatch hm
-  | z :: zs, hm => by
-    unfold mapCons
-    cases Becoming.mem_cons_cases hm with
-    | inl hEq => exact hEq ▸ List.Mem.head (mapCons x zs)
-    | inr hRest => exact List.Mem.tail (x :: z) (clf1_mem_mapCons x ys zs hRest)
+theorem clf1_mem_mapCons (x : Nat) (ys : List Nat) (yss : List (List Nat)) (hm : ys ∈ yss) :
+    (x :: ys) ∈ mapCons x yss :=
+  Becoming.ListTests.mem_map_of hm
 
-theorem clf1_mem_mapCons_cases {x : Nat} {sub : List Nat} :
-    ∀ {yss : List (List Nat)}, sub ∈ mapCons x yss → ∃ ys, ys ∈ yss ∧ sub = x :: ys
-  | [], hm => nomatch hm
-  | z :: zs, hm => by
-    unfold mapCons at hm
-    cases Becoming.mem_cons_cases hm with
-    | inl hEq => exact ⟨z, List.Mem.head zs, hEq⟩
-    | inr hRest =>
-      match clf1_mem_mapCons_cases hRest with
-      | ⟨ys, hMem, hEq⟩ => exact ⟨ys, List.Mem.tail z hMem, hEq⟩
+theorem clf1_mem_mapCons_cases {x : Nat} {sub : List Nat} {yss : List (List Nat)}
+    (hm : sub ∈ mapCons x yss) : ∃ ys, ys ∈ yss ∧ sub = x :: ys :=
+  match Becoming.ListTests.mem_map_iff.mp hm with
+  | ⟨ys, hys, heq⟩ => ⟨ys, hys, heq.symm⟩
 
 theorem clf1_filterNat_mem_sublists (p : Nat → Bool) :
     ∀ xs : List Nat, filterNat p xs ∈ sublists xs
   | [] => List.Mem.head []
   | x :: xs => by
-    unfold filterNat sublists
+    show (match p x with | true => x :: filterNat p xs | false => filterNat p xs) ∈
+      sublists xs ++ mapCons x (sublists xs)
     cases p x with
     | true =>
       exact Becoming.ListTests.mem_append_iff.mpr

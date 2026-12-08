@@ -11,21 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 10
 
-<a id="module-9e5b005989da"></a>
-
-<details>
-<summary>FrontierB.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean`
-
-Imports: `FrontierB.RevealedPreferenceCore`, `FrontierB.MarkovBasinStability`, `FrontierB.PostQuantumUniversality`, `FrontierB.ContinuousOntologyDiscovery`, `FrontierB.TrustWriteSeparation`, `FrontierB.Synthesis`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-a16dd3fb9bfd"></a>
 
 <details>
@@ -2546,7 +2531,7 @@ Definitions and types:
 <details>
 <summary>InfiniteDimOperational.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean`
 
@@ -2676,7 +2661,7 @@ Definitions and types:
 <details>
 <summary>FiniteTimeDissipationAndLandauer.lean — 18 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/FiniteTimeDissipationAndLandauer.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/FiniteTimeDissipationAndLandauer.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/FiniteTimeDissipationAndLandauer.lean`
 
@@ -2975,7 +2960,7 @@ Definitions and types:
 <details>
 <summary>PoincareKacAndUltrafilterTail.lean — 23 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/PoincareKacAndUltrafilterTail.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/PoincareKacAndUltrafilterTail.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/PoincareKacAndUltrafilterTail.lean`
 
@@ -4494,6 +4479,109 @@ Definitions and types:
 - `def` [Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean#L577) (L577)
 - `def` [Item12ScopePhaseBoundary.CruxAndInvarianceDissection.DiscretePureNash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean#L581) (L581)
 - `def` [Item12ScopePhaseBoundary.CruxAndInvarianceDissection.gatedDiscretePoolVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean#L587) (L587)
+
+</details>
+
+<a id="module-c26aa290fdfb"></a>
+
+<details>
+<summary>EndogenousCouplingEvolution.lean — 84 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean) · [Theory](../../topics/WISDOM-ROOT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.Weightings`, `Becoming.EvaluativeIndependence`, `Becoming.FinitePrefixFirewall`, `FrontierB.RevealedPreferenceCore`, `ScopeOrderFormation.EndogenousOrder`, `ScopeOrderFormation.WideningAndFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.lt_sub_of_add_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L77) | 77 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.cond_false_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L80) | 80 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.cond_true_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L82) | 82 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L116) | 116 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCoreScope_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L155) | 155 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoWideScope_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L183) | 183 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoice_sever_beats_keep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L297) | 297 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupledTrapFormation_recip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L344) | 344 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation_recip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L440) | 440 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation_ext_zero_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L508) | 508 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation_oneWay_zero_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L523) | 523 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.endogenous_decoupling_wall_building_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L548) | 548 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wall_building_trap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L638) | 638 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.net_threshold_sustain_beats_sever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L714) | 714 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.net_wide_lock_modal_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L721) | 721 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.net_reciprocation_spread_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L744) | 744 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wideLockedFormation_recip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L786) | 786 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coreOnlyFormation_recip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L881) | 881 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.endogenous_reciprocation_spread_and_lock_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L957) | 957 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoRecipNetwork_assortativeClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1004) | 1004 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.reciprocation_spread_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1019) | 1019 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hyst_wide_equilibrium_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1089) | 1089 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hyst_contracted_step_stays_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1101) | 1101 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hysteresis_irreversible_contraction_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1132) | 1132 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hysteresis_lock_in_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1191) | 1191 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoTracePrefix_agree_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1218) | 1218 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_prefix_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1243) | 1243 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropOneWay_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1288) | 1288 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCareOneWay_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1340) | 1340 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evo_oneWay_identical_survivors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1352) | 1352 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_parametric_independence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1421) | 1421 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_unrestricted_unentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1443) | 1443 |
+| [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_boundary_separations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1458) | 1458 |
+
+Definitions and types:
+
+- `inductive` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.EvoNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L90) (L90)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoItems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L96) (L96)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L98) (L98)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCoreScope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L134) (L134)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoWideScope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L140) (L140)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoAll](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L146) (L146)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCoreRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L149) (L149)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoWideRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L152) (L152)
+- `structure` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.CouplingTrapModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L217) (L217)
+- `structure` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.CouplingGraphState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L233) (L233)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoiceRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L237) (L237)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoiceDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L241) (L241)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoiceFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L250) (L250)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupledTrapRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L259) (L259)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupledTrapFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L263) (L263)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L273) (L273)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L277) (L277)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coEvolveTrapStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L288) (L288)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wallTrapWitnessModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L583) (L583)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.concreteDelayedTrapStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L599) (L599)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.concreteDelayedTrapFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L625) (L625)
+- `structure` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.RecipNetworkModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L669) (L669)
+- `structure` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.NetState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L681) (L681)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.AssortativeClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L687) (L687)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.ModalLocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L692) (L692)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.WideLockInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L695) (L695)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.netNextCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L698) (L698)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.netStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L705) (L705)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.netStepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L711) (L711)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wideLockedRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L762) (L762)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wideLockedFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L766) (L766)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coreOnlyRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L774) (L774)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coreOnlyFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L778) (L778)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoRecipNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L989) (L989)
+- `structure` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.HysteresisModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1047) (L1047)
+- `structure` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.HystState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1062) (L1062)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.WideEquilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1066) (L1066)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hystStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1069) (L1069)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hystOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1085) (L1085)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hystWitnessModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1173) (L1173)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1207) (L1207)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.eternalWideCoupledTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1211) (L1211)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.delayedDecoupleTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1213) (L1213)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.EternallyWideCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1215) (L1215)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.PrefixCertImpossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1232) (L1232)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropPosW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1262) (L1262)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropNegW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1268) (L1268)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCareW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1274) (L1274)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropOneWay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1281) (L1281)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCareOneWay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1285) (L1285)
+- `def` [Item12ScopePhaseBoundary.EndogenousCouplingEvolution.PolicyCareUnentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean#L1408) (L1408)
 
 </details>
 

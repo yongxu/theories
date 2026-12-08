@@ -8,11 +8,11 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [lineage](by-system/lineage.md) | 17 | 2 | 857 | 857 | 17 | 24 |
 | [tradition](by-system/tradition.md) | 7 | 1 | 205 | 205 | 1 | 2 |
-| [science](by-system/science.md) | 25 | 4 | 172 | 179 | 22 | 37 |
-| [greek](by-system/greek.md) | 20 | 1 | 143 | 148 | 64 | 159 |
+| [science](by-system/science.md) | 25 | 4 | 172 | 179 | 23 | 39 |
+| [greek](by-system/greek.md) | 20 | 1 | 143 | 148 | 64 | 160 |
+| [chinese](by-system/chinese.md) | 64 | 4 | 131 | 150 | 56 | 193 |
 | [abrahamic](by-system/abrahamic.md) | 35 | 9 | 130 | 171 | 65 | 178 |
-| [chinese](by-system/chinese.md) | 56 | 4 | 108 | 126 | 52 | 166 |
-| [indian](by-system/indian.md) | 26 | 5 | 97 | 162 | 33 | 172 |
+| [indian](by-system/indian.md) | 26 | 5 | 97 | 162 | 34 | 174 |
 | [buddhist](by-system/buddhist.md) | 16 | 5 | 51 | 75 | 28 | 79 |
 | [rosetta](by-system/rosetta.md) | 4 | 2 | 48 | 202 | 12 | 202 |
 | [indigenous](by-system/indigenous.md) | 19 | 4 | 39 | 40 | 21 | 38 |
@@ -25,8 +25,8 @@
 | [japanese](by-system/japanese.md) | 8 | 4 | 12 | 13 | 7 | 14 |
 | [southeast-asian](by-system/southeast-asian.md) | 7 | 2 | 10 | 10 | 5 | 6 |
 | [near-eastern](by-system/near-eastern.md) | 4 | 3 | 8 | 8 | 2 | 5 |
+| [european](by-system/european.md) | 4 | 2 | 7 | 7 | 4 | 7 |
 | [mesoamerican](by-system/mesoamerican.md) | 4 | 3 | 5 | 6 | 4 | 6 |
-| [european](by-system/european.md) | 2 | 1 | 4 | 4 | 2 | 4 |
 | [korean](by-system/korean.md) | 5 | 1 | 4 | 6 | 2 | 6 |
 | [persian](by-system/persian.md) | 2 | 2 | 4 | 4 | 2 | 4 |
 | [tibetan](by-system/tibetan.md) | 1 | 2 | 3 | 4 | 1 | 3 |

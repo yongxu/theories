@@ -240,7 +240,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
       "role": "proof",
-      "sha256": "551284d2e64261fc49eef32a7f696fe91e36d406e3a7ccc90c17f1d534b6ebd3",
+      "sha256": "ac4be3f2551f121f5e58dbc0cd18356f431fc578b592c9363248fcd4a3faf9b3",
       "declarations": [
         "Becoming.Representation.PerronIrreducible.weighted_sum_phase",
         "Becoming.Representation.PerronIrreducible.irreducible_iff_walks",
@@ -328,7 +328,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "12b1531053c54fea4d6d14e4eff8b0c3e620484c42073b5dabe7f1e564f442c6",
+      "sha256": "adc29bfc78ec372dcacb59b92faa9469fe5e3f1a05c5198dbe26ac032ed69896",
       "declarations": []
     }
   ],

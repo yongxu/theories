@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "track": "WFB1-Phase0",
+  "lab": "wen-finite-basis-lab",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "frozen_file_sha256": {
+    "refinement_engine.py": "bdc9878a573c6223f93bd95d9d8ed4296261e7f41c6f305363efc3900ca84249",
+    "scenarios.py": "dd155ab547d4a4ecc05fa90aa10caccb5bf8edf21a8db9399364a4728582e97f",
+    "test_wen_finite_basis_lab.py": "f401e11ef39fd1eb3a4ca459d4b4ee8cce7d4741c6d85528240311463caff8c5",
+    "freeze_and_verify.py": "b7d23ea4b00739247af2e00639c06bf25c40c4d18d8e17d0b69b828c7d26835f"
+  },
+  "readonly_upstream_sha256": {
+    "experiments/strong-character-blind-trial/results/blind_trial_receipt.json": "f7f7272a0eb54b6cf07215bca6da9ba5906f43ddbb1f4542a44a00a45810456c"
+  },
+  "pre_registered_scenarios": [
+    {
+      "scenario_id": "S01",
+      "category": "a_structural_underspecification",
+      "title": "`抓则稳` known-glyph structural underspecification",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S02",
+      "category": "a_framed_control",
+      "title": "Fully framed `抓` (handrail + blocked) -> INTACT within window",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S03",
+      "category": "b_situation_shift_fishery",
+      "title": "Two-Lakes / fishery `σ_1 -> σ_2` safe-omission invalidation",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S04",
+      "category": "b_situation_shift_rail_chick",
+      "title": "Rail-only `σ_1` -> rail-vs-chick `σ_2` invalidation",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S05",
+      "category": "c_emergent_split",
+      "title": "Emergent compositional split across individually fiber-exact clauses",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S06",
+      "category": "d_conflict_bottom",
+      "title": "False specificity / over-specification conflict (`⊥` algebraic & semantic)",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S07",
+      "category": "e_monotone_guidance",
+      "title": "Monotone live-guidance resolution (`NeedsGuidance -> Preserved | SafelyOmitted`)",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S08",
+      "category": "f_unmapped_yet_ru",
+      "title": "Rule 2 atomic protection for `如` (`unmapped_yet` -> OPEN_LOCUS)",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S09",
+      "category": "f_idiom_drift",
+      "title": "Atomic `idiom_drift` protection (`东西`/`所以`) without char-splitting",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S10",
+      "category": "g_blind_trial_failure_wall",
+      "title": "Blind-trial failure wall `ZL-10-001` (`如` + `燃可燃`/`五阴` + FW2 `应`)",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S11",
+      "category": "g_blind_trial_failure_wall",
+      "title": "Blind-trial failure walls `WZ5-0459` & `ZL-10-008` (idiom_drift + OOV/如)",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "scenario_id": "S12",
+      "category": "g_blind_trial_failure_wall",
+      "title": "Blind-trial failure walls `ZL-10-012` & `ZL-10-032` (FW2 `当`/`应` + OOV)",
+      "passed": true,
+      "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    }
+  ]
+}

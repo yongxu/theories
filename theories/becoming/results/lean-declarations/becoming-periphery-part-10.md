@@ -11,6 +11,48 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 10 of 10
 
+<a id="module-3b42c8427953"></a>
+
+<details>
+<summary>HomogeneousKKTImplicitBias.lean — 23 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean`
+
+Imports: `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.ImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.SpecialFunctions.Pow.Deriv`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.Calculus.FDeriv.Add`, `Mathlib.Analysis.Calculus.FDeriv.Linear`, `Mathlib.Analysis.Calculus.FDeriv.Comp`, `Mathlib.Topology.Compactness.Compact`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_eucDot_sum_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L60) | 60 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_homogeneous_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L70) | 70 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_grad_dot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L92) | 92 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_grad_posHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L102) | 102 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLoss_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L160) | 160 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_gibbs_neg_log_le_weighted_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L168) | 168 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalized_margin_deriv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L205) | 205 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_aligned_direction_satisfies_kkt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L375) | 375 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi_posHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L702) | 702 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L709) | 709 |
+| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_nonconvex_kkt_not_global_max_margin_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L750) | 750 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_IsPosHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L57) (L57)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L143) (L143)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLossNegGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L148) (L148)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalizedMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L154) (L154)
+- `structure` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_KKTConditions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L361) (L361)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L674) (L674)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessGradPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L678) (L678)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L682) (L682)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L686) (L686)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessThetaKKT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L690) (L690)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessLamKKT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L694) (L694)
+- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessThetaGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L698) (L698)
+
+</details>
+
 <a id="module-4199be486ae3"></a>
 
 <details>
@@ -98,7 +140,7 @@ Definitions and types:
 <details>
 <summary>ManifoldFlatnessDriftAndFiberWall.lean — 18 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean`
 

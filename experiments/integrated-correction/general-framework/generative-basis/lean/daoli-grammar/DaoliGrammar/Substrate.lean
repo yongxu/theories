@@ -63,212 +63,59 @@ theorem boolAndBase_interchange : Interchange boolAndBase := by
   intro a b c d
   cases a <;> cases b <;> cases c <;> cases d <;> rfl
 
-/-! ## Shared `0`-Axiom `Nat` / `Bool` / `List` Helpers (Consolidated Single Source) -/
+/-! ## Shared `0`-Axiom `Nat` / `Bool` / `List` Helpers (Folded onto `Init` + `Becoming.{Prelude,CoreHelpers}`) -/
 
 theorem bool_and_true {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true :=
   Becoming.ListTests.and_true_iff
 
-def natEq : Nat → Nat → Bool
-  | 0, 0 => true
-  | 0, _ + 1 => false
-  | _ + 1, 0 => false
-  | m + 1, n + 1 => natEq m n
+abbrev natEq : Nat → Nat → Bool := Nat.beq
 
-theorem natEq_refl : ∀ n : Nat, natEq n n = true
-  | 0 => rfl
-  | n + 1 => natEq_refl n
+theorem natEq_refl (n : Nat) : natEq n n = true := Becoming.beq_self n
 
-theorem eq_of_natEq : ∀ {m n : Nat}, natEq m n = true → m = n
-  | 0, 0, _ => rfl
-  | 0, _ + 1, h => Bool.noConfusion h
-  | _ + 1, 0, h => Bool.noConfusion h
-  | _ + 1, _ + 1, h => congrArg Nat.succ (eq_of_natEq h)
+theorem eq_of_natEq {m n : Nat} : natEq m n = true → m = n := Nat.eq_of_beq_eq_true
 
-theorem natEq_true_iff : ∀ a b : Nat, natEq a b = true ↔ a = b
-  | 0, 0 => ⟨fun _ => rfl, fun _ => rfl⟩
-  | 0, _ + 1 => ⟨fun h => Bool.noConfusion h, fun h => Nat.noConfusion h⟩
-  | _ + 1, 0 => ⟨fun h => Bool.noConfusion h, fun h => Nat.noConfusion h⟩
-  | a + 1, b + 1 =>
-    ⟨fun h => congrArg Nat.succ ((natEq_true_iff a b).mp h),
-     fun h => (natEq_true_iff a b).mpr (Nat.succ.inj h)⟩
+theorem natEq_true_iff (a b : Nat) : natEq a b = true ↔ a = b :=
+  Becoming.CoreHelpers.natBeq_true_iff
 
-theorem natEq_false_iff {a b : Nat} : natEq a b = false ↔ a ≠ b := by
-  cases h : natEq a b with
-  | false =>
-    refine ⟨fun _ heq => ?_, fun _ => rfl⟩
-    exact Bool.noConfusion (h.symm.trans ((natEq_true_iff a b).mpr heq))
-  | true =>
-    refine ⟨fun hf => Bool.noConfusion hf, fun hne => False.elim (hne ((natEq_true_iff a b).mp h))⟩
+theorem natEq_false_iff {a b : Nat} : natEq a b = false ↔ a ≠ b :=
+  Becoming.ListTests.false_iff_not.trans
+    ⟨fun h e => h (e ▸ Becoming.beq_self a), fun h e => h (Nat.eq_of_beq_eq_true e)⟩
 
-def natLe : Nat → Nat → Bool
-  | 0, _ => true
-  | _ + 1, 0 => false
-  | m + 1, n + 1 => natLe m n
+abbrev natLe : Nat → Nat → Bool := Nat.ble
 
-theorem natLe_refl : ∀ n : Nat, natLe n n = true
-  | 0 => rfl
-  | n + 1 => natLe_refl n
+theorem natLe_refl (n : Nat) : natLe n n = true := Nat.ble_eq_true_of_le (Nat.le_refl n)
 
-theorem natLe_true_iff_le : ∀ (m n : Nat), natLe m n = true ↔ m ≤ n
-  | 0, _ => ⟨fun _ => Nat.zero_le _, fun _ => rfl⟩
-  | m + 1, 0 => ⟨fun h => Bool.noConfusion h, fun h => absurd h (Nat.not_succ_le_zero m)⟩
-  | m + 1, n + 1 =>
-    ⟨fun h => Nat.succ_le_succ ((natLe_true_iff_le m n).mp h),
-     fun h => (natLe_true_iff_le m n).mpr (Nat.le_of_succ_le_succ h)⟩
+theorem natLe_true_iff_le (m n : Nat) : natLe m n = true ↔ m ≤ n :=
+  Becoming.CoreHelpers.natBle_true_iff m n
 
-theorem natLe_false_le : ∀ (m n : Nat), natLe m n = false → n ≤ m
-  | 0, _, h => Bool.noConfusion h
-  | _ + 1, 0, _ => Nat.zero_le _
-  | m + 1, n + 1, h => Nat.succ_le_succ (natLe_false_le m n h)
+theorem natLe_false_le (m n : Nat) (h : natLe m n = false) : n ≤ m :=
+  Nat.le_of_lt ((Becoming.CoreHelpers.natBle_false_iff m n).mp h)
 
 theorem natLe_trans {a b c : Nat} (h1 : natLe a b = true) (h2 : natLe b c = true) :
     natLe a c = true :=
-  (natLe_true_iff_le a c).mpr
-    (Nat.le_trans ((natLe_true_iff_le a b).mp h1) ((natLe_true_iff_le b c).mp h2))
+  Nat.ble_eq_true_of_le (Nat.le_trans (Nat.le_of_ble_eq_true h1) (Nat.le_of_ble_eq_true h2))
 
-def natMin (a b : Nat) : Nat :=
-  match natLe a b with
-  | true => a
-  | false => b
+abbrev natMin : Nat → Nat → Nat := Becoming.CoreHelpers.natMin
 
-theorem natLe_min_left (a b : Nat) : natLe (natMin a b) a = true := by
-  unfold natMin
-  cases h : natLe a b with
-  | true => exact natLe_refl a
-  | false => exact (natLe_true_iff_le b a).mpr (natLe_false_le a b h)
+theorem natLe_min_left (a b : Nat) : natLe (natMin a b) a = true :=
+  Nat.ble_eq_true_of_le (Becoming.CoreHelpers.natMin_le_left a b)
 
-theorem natLe_min_right (a b : Nat) : natLe (natMin a b) b = true := by
-  unfold natMin
-  cases h : natLe a b with
-  | true => exact h
-  | false => exact natLe_refl b
+theorem natLe_min_right (a b : Nat) : natLe (natMin a b) b = true :=
+  Nat.ble_eq_true_of_le (Becoming.CoreHelpers.natMin_le_right a b)
 
-theorem natMin_comm (a b : Nat) : natMin a b = natMin b a := by
-  apply Nat.le_antisymm
-  · have h1 := (natLe_true_iff_le _ _).mp (natLe_min_left a b)
-    have h2 := (natLe_true_iff_le _ _).mp (natLe_min_right a b)
-    unfold natMin
-    cases natLe b a with
-    | true => exact h2
-    | false => exact h1
-  · have h1 := (natLe_true_iff_le _ _).mp (natLe_min_left b a)
-    have h2 := (natLe_true_iff_le _ _).mp (natLe_min_right b a)
-    unfold natMin
-    cases natLe a b with
-    | true => exact h2
-    | false => exact h1
+theorem natMin_comm (a b : Nat) : natMin a b = natMin b a :=
+  Nat.le_antisymm
+    (Becoming.CoreHelpers.le_natMin (Becoming.CoreHelpers.natMin_le_right a b)
+      (Becoming.CoreHelpers.natMin_le_left a b))
+    (Becoming.CoreHelpers.le_natMin (Becoming.CoreHelpers.natMin_le_right b a)
+      (Becoming.CoreHelpers.natMin_le_left b a))
 
 theorem natMin_mono {a b c d : Nat} (hab : natLe a b = true) (hcd : natLe c d = true) :
-    natLe (natMin a c) (natMin b d) = true := by
-  have hab' : a ≤ b := (natLe_true_iff_le a b).mp hab
-  have hcd' : c ≤ d := (natLe_true_iff_le c d).mp hcd
-  have h1 : natMin a c ≤ a := (natLe_true_iff_le _ _).mp (natLe_min_left a c)
-  have h2 : natMin a c ≤ c := (natLe_true_iff_le _ _).mp (natLe_min_right a c)
-  unfold natMin
-  cases natLe b d with
-  | true => exact (natLe_true_iff_le _ _).mpr (Nat.le_trans h1 hab')
-  | false => exact (natLe_true_iff_le _ _).mpr (Nat.le_trans h2 hcd')
-
-theorem nat_zero_add : ∀ a : Nat, 0 + a = a
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (nat_zero_add n)
-
-theorem nat_add_succ_left (a : Nat) : ∀ b : Nat, (a + 1) + b = (a + b) + 1
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (nat_add_succ_left a n)
-
-theorem nat_add_comm (a : Nat) : ∀ b : Nat, a + b = b + a
-  | 0 => (nat_zero_add a).symm
-  | n + 1 => (congrArg Nat.succ (nat_add_comm a n)).trans (nat_add_succ_left n a).symm
-
-theorem nat_le_of_add_right {a b c : Nat} (h : a + c ≤ b + c) : a ≤ b :=
-  Becoming.le_of_add_le_add_right c h
-
-theorem nat_add_right_cancel {a b c : Nat} (h : a + c = b + c) : a = b :=
-  Becoming.add_right_cancel c h
-
-theorem nat_add_left_cancel {a b c : Nat} (h : a + b = a + c) : b = c :=
-  Becoming.Naturals.add_left_cancel h
-
-theorem nat_zero_mul : ∀ a : Nat, 0 * a = 0
-  | 0 => rfl
-  | n + 1 => nat_zero_mul n
-
-theorem nat_succ_mul (a : Nat) : ∀ b : Nat, (a + 1) * b = a * b + b
-  | 0 => rfl
-  | n + 1 => by
-    change (a + 1) * n + (a + 1) = (a * n + a) + (n + 1)
-    rw [nat_succ_mul a n, Nat.add_assoc (a * n) n (a + 1),
-        nat_add_comm n (a + 1), ← Nat.add_assoc (a * n) (a + 1) n,
-        ← Nat.add_assoc (a * n) a 1, Nat.add_assoc (a * n + a) 1 n, nat_add_comm 1 n]
-
-theorem nat_mul_comm (a : Nat) : ∀ b : Nat, a * b = b * a
-  | 0 => (nat_zero_mul a).symm
-  | n + 1 => (congrArg (· + a) (nat_mul_comm a n)).trans (nat_succ_mul n a).symm
-
-theorem nat_one_mul (a : Nat) : 1 * a = a :=
-  (nat_mul_comm 1 a).trans (nat_zero_add a)
-
-theorem nat_right_distrib (a b : Nat) : ∀ c : Nat, (a + b) * c = a * c + b * c
-  | 0 => rfl
-  | n + 1 => by
-    change (a + b) * n + (a + b) = (a * n + a) + (b * n + b)
-    rw [nat_right_distrib a b n, Nat.add_assoc (a * n) (b * n) (a + b),
-        ← Nat.add_assoc (b * n) a b, nat_add_comm (b * n) a,
-        Nat.add_assoc a (b * n) b, ← Nat.add_assoc (a * n) a (b * n + b)]
-
-theorem nat_left_distrib (a b c : Nat) : a * (b + c) = a * b + a * c :=
-  (nat_mul_comm a (b + c)).trans
-    ((nat_right_distrib b c a).trans
-      (congr (congrArg Nat.add (nat_mul_comm b a)) (nat_mul_comm c a)))
-
-theorem nat_mul_assoc (a b : Nat) : ∀ c : Nat, (a * b) * c = a * (b * c)
-  | 0 => rfl
-  | n + 1 => by
-    change (a * b) * n + a * b = a * (b * n + b)
-    rw [nat_mul_assoc a b n, nat_left_distrib]
-
-theorem nat_trichotomy : ∀ a b : Nat, a < b ∨ a = b ∨ b < a
-  | 0, 0 => Or.inr (Or.inl rfl)
-  | 0, _ + 1 => Or.inl (Nat.zero_lt_succ _)
-  | _ + 1, 0 => Or.inr (Or.inr (Nat.zero_lt_succ _))
-  | a + 1, b + 1 =>
-    match nat_trichotomy a b with
-    | Or.inl h => Or.inl (Nat.succ_lt_succ h)
-    | Or.inr (Or.inl h) => Or.inr (Or.inl (congrArg Nat.succ h))
-    | Or.inr (Or.inr h) => Or.inr (Or.inr (Nat.succ_lt_succ h))
-
-theorem nat_le_of_mul_le_mul_right : ∀ {a b c : Nat}, 0 < c → a * c ≤ b * c → a ≤ b
-  | a, b, c, hc, hmul =>
-    match nat_trichotomy a b with
-    | Or.inl hlt => Nat.le_of_lt hlt
-    | Or.inr (Or.inl heq) => Nat.le_of_eq heq
-    | Or.inr (Or.inr hba) =>
-      let hlt : b * c < a * c := Nat.mul_lt_mul_of_pos_right hba hc
-      False.elim (Nat.not_lt_of_le hmul hlt)
-
-theorem nat_eq_of_mul_eq_mul_right {a b c : Nat} (hc : 0 < c) (h : a * c = b * c) : a = b :=
-  Nat.le_antisymm
-    (nat_le_of_mul_le_mul_right hc (Nat.le_of_eq h))
-    (nat_le_of_mul_le_mul_right hc (Nat.le_of_eq h.symm))
-
-theorem listLengthAppend {α : Type u} (xs ys : List α) :
-    (xs ++ ys).length = xs.length + ys.length := by
-  induction xs with
-  | nil =>
-    change ys.length = 0 + ys.length
-    rw [nat_zero_add]
-  | cons _ xs ih =>
-    change (xs ++ ys).length + 1 = (xs.length + 1) + ys.length
-    rw [ih, nat_add_succ_left]
-
-theorem listAppendAssoc {α : Type u} (xs ys zs : List α) :
-    (xs ++ ys) ++ zs = xs ++ (ys ++ zs) := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih =>
-    change x :: ((xs ++ ys) ++ zs) = x :: (xs ++ (ys ++ zs))
-    rw [ih]
+    natLe (natMin a c) (natMin b d) = true :=
+  Nat.ble_eq_true_of_le
+    (Becoming.CoreHelpers.le_natMin
+      (Nat.le_trans (Becoming.CoreHelpers.natMin_le_left a c) (Nat.le_of_ble_eq_true hab))
+      (Nat.le_trans (Becoming.CoreHelpers.natMin_le_right a c) (Nat.le_of_ble_eq_true hcd)))
 
 /-! ## Instances 2 & 3 (`𝒜₁`): Additive Drawdown & Exact Balance (`natAddBase`, `natEqBase`) -/
 
@@ -284,56 +131,35 @@ abbrev natAddBase_interchange : Interchange natAddBase :=
 abbrev natEqBase : ValueBase Nat :=
   Becoming.Kernel.DissipativeOpen.natEqScale
 
-theorem natEqBase_rightCancellative : RightCancellative natEqBase := by
-  intro a b c h
-  exact nat_add_right_cancel h
+theorem natEqBase_rightCancellative : RightCancellative natEqBase :=
+  fun h => Becoming.add_right_cancel _ h
 
 theorem natEqBase_interchange : Interchange natEqBase :=
   Nat.add_add_add_comm
 
 /-! ## Instance 4 (`𝒜₄`): Worst-Case Clocks & Circuit Depth (`natMaxBase`) -/
 
-def nmax : Nat → Nat → Nat
-  | 0, b => b
-  | a + 1, 0 => a + 1
-  | a + 1, b + 1 => (nmax a b) + 1
+abbrev nmax : Nat → Nat → Nat := Becoming.CoreHelpers.natMax
 
-theorem nmax_le_left : ∀ a b : Nat, a ≤ nmax a b
-  | 0, _ => Nat.zero_le _
-  | _ + 1, 0 => Nat.le_refl _
-  | a + 1, b + 1 => Nat.succ_le_succ (nmax_le_left a b)
+theorem nmax_le_left : ∀ a b : Nat, a ≤ nmax a b := Becoming.CoreHelpers.le_natMax_left
 
-theorem nmax_le_right : ∀ a b : Nat, b ≤ nmax a b
-  | _, 0 => Nat.zero_le _
-  | 0, _ + 1 => Nat.le_refl _
-  | a + 1, b + 1 => Nat.succ_le_succ (nmax_le_right a b)
+theorem nmax_le_right : ∀ a b : Nat, b ≤ nmax a b := Becoming.CoreHelpers.le_natMax_right
 
-theorem nmax_le_of : ∀ {a b c : Nat}, a ≤ c → b ≤ c → nmax a b ≤ c
-  | 0, _, _, _, hbc => hbc
-  | _ + 1, 0, _, hac, _ => hac
-  | a + 1, _ + 1, 0, hac, _ => absurd hac (Nat.not_succ_le_zero a)
-  | _ + 1, _ + 1, _ + 1, hac, hbc =>
-    Nat.succ_le_succ (nmax_le_of (Nat.le_of_succ_le_succ hac) (Nat.le_of_succ_le_succ hbc))
+theorem nmax_le_of : ∀ {a b c : Nat}, a ≤ c → b ≤ c → nmax a b ≤ c :=
+  @Becoming.CoreHelpers.natMax_le
 
-theorem nmax_zero_right : ∀ a : Nat, nmax a 0 = a
-  | 0 => rfl
-  | _ + 1 => rfl
+theorem nmax_zero_left (b : Nat) : nmax 0 b = b := if_pos (Nat.zero_le b)
 
-theorem nmax_idem : ∀ a : Nat, nmax a a = a
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (nmax_idem n)
+theorem nmax_zero_right (a : Nat) : nmax a 0 = a :=
+  Nat.le_antisymm (Becoming.CoreHelpers.natMax_le (Nat.le_refl a) (Nat.zero_le a))
+    (Becoming.CoreHelpers.le_natMax_left a 0)
 
-theorem nmax_comm : ∀ a b : Nat, nmax a b = nmax b a
-  | 0, 0 => rfl
-  | 0, _ + 1 => rfl
-  | _ + 1, 0 => rfl
-  | a + 1, b + 1 => congrArg Nat.succ (nmax_comm a b)
+theorem nmax_idem (a : Nat) : nmax a a = a := if_pos (Nat.le_refl a)
 
-theorem nmax_assoc : ∀ a b c : Nat, nmax (nmax a b) c = nmax a (nmax b c)
-  | 0, _, _ => rfl
-  | _ + 1, 0, _ => rfl
-  | _ + 1, _ + 1, 0 => rfl
-  | a + 1, b + 1, c + 1 => congrArg Nat.succ (nmax_assoc a b c)
+theorem nmax_comm : ∀ a b : Nat, nmax a b = nmax b a := Becoming.CoreHelpers.natMax_comm
+
+theorem nmax_assoc : ∀ a b c : Nat, nmax (nmax a b) c = nmax a (nmax b c) :=
+  Becoming.CoreHelpers.natMax_assoc
 
 def natMaxBase : ValueBase Nat where
   zero := 0
@@ -341,7 +167,7 @@ def natMaxBase : ValueBase Nat where
   le := Nat.le
   le_refl := Nat.le_refl
   le_trans := @Nat.le_trans
-  zero_add _ := rfl
+  zero_add := nmax_zero_left
   add_zero := nmax_zero_right
   add_le_add hab hcd :=
     nmax_le_of (Nat.le_trans hab (nmax_le_left _ _)) (Nat.le_trans hcd (nmax_le_right _ _))
@@ -356,41 +182,14 @@ theorem natMaxBase_interchange : Interchange natMaxBase := by
 
 /-! ## Instance 5 (`𝒜₃`): Non-Commutative 2×2 Operator Monoid (`mat2Base`) -/
 
-def bor_comm : ∀ a b : Bool, (a || b) = (b || a)
-  | false, false => rfl | false, true => rfl | true, false => rfl | true, true => rfl
-
-def bor_assoc : ∀ a b c : Bool, ((a || b) || c) = (a || (b || c))
-  | false, _, _ => rfl | true, _, _ => rfl
-
-def band_assoc : ∀ a b c : Bool, ((a && b) && c) = (a && (b && c))
-  | false, _, _ => rfl | true, _, _ => rfl
-
-def band_bor_left : ∀ a b c : Bool, (a && (b || c)) = ((a && b) || (a && c))
-  | false, _, _ => rfl | true, false, _ => rfl | true, true, false => rfl | true, true, true => rfl
-
-def bor_band_right (a b c : Bool) : ((a || b) && c) = ((a && c) || (b && c)) := by
+private theorem band_bor_left (a b c : Bool) : (a && (b || c)) = ((a && b) || (a && c)) := by
   cases a <;> cases b <;> cases c <;> rfl
 
-def bor_quad (a b c d : Bool) : ((a || b) || (c || d)) = ((a || c) || (b || d)) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> rfl
+private theorem bor_band_right (a b c : Bool) : ((a || b) && c) = ((a && c) || (b && c)) := by
+  cases a <;> cases b <;> cases c <;> rfl
 
-def true_band : ∀ a : Bool, (true && a) = a
-  | false => rfl | true => rfl
-
-def band_true : ∀ a : Bool, (a && true) = a
-  | false => rfl | true => rfl
-
-def false_band : ∀ a : Bool, (false && a) = false
-  | false => rfl | true => rfl
-
-def band_false : ∀ a : Bool, (a && false) = false
-  | false => rfl | true => rfl
-
-def false_bor : ∀ a : Bool, (false || a) = a
-  | false => rfl | true => rfl
-
-def bor_false : ∀ a : Bool, (a || false) = a
-  | false => rfl | true => rfl
+private theorem bor_quad (a b c d : Bool) : ((a || b) || (c || d)) = ((a || c) || (b || d)) := by
+  rw [Bool.or_assoc, ← Bool.or_assoc b, Bool.or_comm b c, Bool.or_assoc c, ← Bool.or_assoc]
 
 structure Mat2 where
   a11 : Bool
@@ -417,7 +216,7 @@ theorem mul_mat2Id (x : Mat2) : mat2Mul x mat2Id = x := by
 private theorem mat_entry_assoc (x₁ x₂ y₁₁ y₁₂ y₂₁ y₂₂ z₁ z₂ : Bool) :
     ((((x₁ && y₁₁) || (x₂ && y₂₁)) && z₁) || (((x₁ && y₁₂) || (x₂ && y₂₂)) && z₂)) =
       ((x₁ && ((y₁₁ && z₁) || (y₁₂ && z₂))) || (x₂ && ((y₂₁ && z₁) || (y₂₂ && z₂)))) := by
-  rw [bor_band_right, bor_band_right, band_assoc, band_assoc, band_assoc, band_assoc,
+  rw [bor_band_right, bor_band_right, Bool.and_assoc, Bool.and_assoc, Bool.and_assoc, Bool.and_assoc,
       band_bor_left, band_bor_left, bor_quad]
 
 theorem mat2Mul_assoc (x y z : Mat2) : mat2Mul (mat2Mul x y) z = mat2Mul x (mat2Mul y z) := by

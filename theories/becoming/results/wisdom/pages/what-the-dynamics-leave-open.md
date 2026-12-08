@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 19 | 15 | 5 | 13 | 0 | 0 | 0 | 20 | 0 | 7 of 20 |
+| 20 | 16 | 5 | 14 | 0 | 0 | 0 | 21 | 0 | 7 of 21 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -59,6 +59,14 @@ An independent line counts sayings that come from one another (translation, comm
   - **checked** by a second reader
 
 ### Ancient Greek (to 1453) (`grc`)
+
+#### greek/historiography/thucydidean
+
+- <span lang="grc-Grek">ἡγούμεθα γὰρ τό τε θεῖον δόξῃ τὸ ἀνθρώπειόν τε σαφῶς διὰ παντὸς ὑπὸ φύσεως ἀναγκαίας, οὗ ἂν κρατῇ, ἄρχειν·</span>  
+  Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, late 5th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-thucydides-melos-power`, independent line s-greek-thucydides-melos-power
+  - rendering (eng, Richard Crawley): <span lang="eng">rule wherever they can</span>
+  - **divergence**: δίκαια μὲν... οὗ ἂν κρατῇ, ἄρχειν (power necessity as universal rule). — Step 1: speaks to EvaluativeIndependence (ParamIndep) and strategic asymmetry. Step 2-3: the Athenian envoys claim universally that both gods and humans rule wherever they hold power by necessity of nature, asserting an unproved universal behavioral law beyond discrete models while conflating power with entitlement across 独 ⊭: divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
+  - not read by a second reader
 
 #### greek/peripatetic
 

@@ -1,0 +1,730 @@
+// 《限计上篇》—— Becoming.Kernel.FiniteCounting Sec 1 / 2 / 3 (33/43 律，compress-v2 古典文，双核零公理导出)
+序。
+
+// 0. 核底构造与算术/列表基础
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+型 List.{u} (α:Type u):Type u 曰 nil、cons (hd:α) (tl:List.{u} α)。
+型 Mem.{u} (α:Type u) (a:α):List.{u} α→命 曰
+  head (tl:List.{u} α):Mem.{u} α a (List.cons.{u} α a tl)、
+  tail (hd:α) (tl:List.{u} α) (h:Mem.{u} α a tl):Mem.{u} α a (List.cons.{u} α hd tl)。
+型 Le (n:数):数→命 曰 refl:Le n n、step (m:数) (h:Le n m):Le n (继 m)。
+定 Lt (a b:数):命 曰 Le (继 a) b。
+
+定 length.{u} {α:Type u} (l:List.{u} α):数 曰
+  List.rec.{u,1} α (函 (_:List.{u} α)=>数) 0 (函 (_:α) (_:List.{u} α) (ih:数)=>继 ih) l。
+定 map.{u,v} {α:Type u} {β:Type v} (f:α→β) (l:List.{u} α):List.{v} β 曰
+  List.rec.{u,succ v} α (函 (_:List.{u} α)=>List.{v} β) (List.nil.{v} β) (函 (a:α) (_:List.{u} α) (ih:List.{v} β)=>List.cons.{v} β (f a) ih) l。
+定 append.{u} {α:Type u} (l m:List.{u} α):List.{u} α 曰
+  List.rec.{u,succ u} α (函 (_:List.{u} α)=>List.{u} α) m (函 (a:α) (_:List.{u} α) (ih:List.{u} α)=>List.cons.{u} α a ih) l。
+定 upto (n:数):List.{0} 数 曰
+  数之归 (函 (_:数)=>List.{0} 数) (List.nil.{0} 数) (函 (k:数) (ih:List.{0} 数)=>List.cons.{0} 数 k ih) n。
+
+定 pred (n:数):数 曰 数之归 (函 (_:数)=>数) 0 (函 (k:数) (_:数)=>k) n。
+定 sub (a b:数):数 曰 数之归 (函 (_:数)=>数) a (函 (_:数) (ih:数)=>pred ih) b。
+定 isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 isCons.{u} {α:Type u} (l:List.{u} α):命 曰
+  List.rec.{u,1} α (函 (_:List.{u} α)=>命) 悖 (函 (_:α) (_:List.{u} α) (_:命)=>固) l。
+定 condA.{u} {α:Type u} (c:然否) (t e:α):α 曰 然否之归 (函 (_:然否)=>α) e t c。
+定 natEq (a b:数):然否 曰
+  数之归 (函 (_:数)=>数→然否) (函 (y:数)=>数之归 (函 (_:数)=>然否) 然 (函 (_:数) (_:然否)=>否) y)
+    (函 (_:数) (ih:数→然否) (y:数)=>数之归 (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+
+律 exfalso_thm {P:命} (h:悖):P 证 反 h。
+律 eq_subst.{u} {A:Type u} (P:A→命) {x y:A} (q:x = y) (hx:P x):P y 证
+  确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+律 eq_symm.{u} {A:Type u} {x y:A} (q:x = y):y = x 证
+  确 (eq_subst (函 z=>z = x) q (自同 x))。
+律 eq_trans.{u} {A:Type u} {x y z:A} (h1:x = y) (h2:y = z):x = z 证
+  确 (eq_subst (函 w=>x = w) h2 h1)。
+律 congrArg.{u,v} {A:Type u} {B:Type v} (f:A→B) {x y:A} (h:x = y):f x = f y 证
+  确 (eq_subst (函 z=>f x = f z) h (自同 (f x)))。
+律 congrSucc {a b:数} (h:a = b):继 a = 继 b 证 确 (eq_subst (函 z=>继 a = 继 z) h (自同 (继 a)))。
+律 succ_inj {a b:数} (h:继 a = 继 b):a = b 证 确 (eq_subst (函 z=>a = pred z) h (自同 a))。
+律 succ_ne_zero {n:数} (h:继 n = 0):悖 证 确 (eq_subst isZero (eq_symm h) 固然)。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:凡 w:α,P w→G):G 证 确 (Exists.rec.{u} _ P (函 _=>G) k e)。
+
+律 add_zero (n:数):加 n 0 = n 证
+  归 n、· 自反、· 确 (congrSucc ih)。
+律 add_succ (n m:数):加 n (继 m) = 继 (加 n m) 证
+  归 n、· 自反、· 确 (congrSucc ih)。
+律 add_comm (a b:数):加 a b = 加 b a 证
+  归 a、· 确 (eq_symm (add_zero b))、· 确 (eq_trans (congrSucc ih) (eq_symm (add_succ b a)))。
+
+律 congrAddL {a b:数} (c:数) (h:a = b):加 a c = 加 b c 证 确 (eq_subst (函 z=>加 a c = 加 z c) h (自同 _))。
+
+律 zero_le (n:数):Le 0 n 证
+  归 n、· 立、· 确 (Le.step 0 n ih)。
+律 le_refl (n:数):Le n n 证 确 (Le.refl n)。
+律 le_trans {a b c:数} (h1:Le a b) (h2:Le b c):Le a c 证
+  确 (Le.rec b (函 z _=>Le a z) h1 (函 z _ ih=>Le.step a z ih) c h2)。
+律 succ_le_succ {a b:数} (h:Le a b):Le (继 a) (继 b) 证
+  确 (Le.rec a (函 z _=>Le (继 a) (继 z)) (Le.refl (继 a)) (函 z _ ih=>Le.step (继 a) (继 z) ih) b h)。
+律 le_of_succ_le {a b:数} (h:Le (继 a) b):Le a b 证
+  确 (Le.rec (继 a) (函 z _=>Le a z) (Le.step a a (Le.refl a)) (函 z _ ih=>Le.step a z ih) b h)。
+律 le_of_succ_le_succ {a b:数} (h:Le (继 a) (继 b)):Le a b 证
+  确 (Le.rec (继 a) (函 z _=>Le a (pred z)) (Le.refl a) (函 z hz _=>le_of_succ_le hz) (继 b) h)。
+律 not_lt_zero {n:数} (h:Lt n 0):悖 证
+  确 (Le.rec (继 n) (函 z _=>isZero z→悖) (函 hz=>hz) (函 _ _ _ hz=>hz) 0 h 固然)。
+律 not_succ_le_self (n:数) (h:Le (继 n) n):悖 证
+  确 (数之归 (函 k=>Le (继 k) k→悖) (not_lt_zero) (函 k ih hs=>ih (le_of_succ_le_succ hs)) n h)。
+律 lt_succ_self (n:数):Lt n (继 n) 证 确 (Le.refl (继 n))。
+律 zero_lt_succ (n:数):Lt 0 (继 n) 证 确 (succ_le_succ (zero_le n))。
+律 le_antisymm_aux (a:数):凡 b:数,Le a b→Le b a→a = b 证
+  归 a、
+  · 入 b、归 b、· 入 _ _、自反、· 入 _ h2、反 (not_lt_zero h2)、
+  · 得 ihA : (凡 b:数,Le a b→Le b a→a = b) := ih、入 b、归 b、· 入 h1 _、反 (not_lt_zero h1)、· 入 h1 h2、确 (congrSucc (ihA _ (le_of_succ_le_succ h1) (le_of_succ_le_succ h2)))。
+律 le_antisymm {a b:数} (h1:Le a b) (h2:Le b a):a = b 证 确 (le_antisymm_aux a b h1 h2)。
+律 eq_zero_of_le_zero {n:数} (h:Le n 0):n = 0 证 确 (le_antisymm h (zero_le n))。
+律 lt_or_ge_aux (a:数):凡 b:数,Lt a b∨Le b a 证
+  归 a、
+  · 入 b、归 b、· 确 (右择 (Le.refl 0))、· 确 (左择 (zero_lt_succ b))、
+  · 得 ihA : (凡 b:数,Lt a b∨Le b a) := ih、入 b、归 b、· 确 (右择 (zero_le (继 a)))、· 拆 (ihA b) 曰 hl | hr、确 (左择 (succ_le_succ hl))、确 (右择 (succ_le_succ hr))。
+律 lt_or_ge (a b:数):Lt a b∨Le b a 证 确 (lt_or_ge_aux a b)。
+律 eq_or_lt_of_le {a b:数} (h:Le a b):a = b∨Lt a b 证
+  拆 (lt_or_ge a b) 曰 hl | hr、确 (右择 hl)、确 (左择 (le_antisymm h hr))。
+律 lt_or_gt_of_ne {a b:数} (h:~(a = b)):Lt a b∨Lt b a 证
+  拆 (lt_or_ge a b) 曰 hl | hr、确 (左择 hl)、
+  拆 (eq_or_lt_of_le hr) 曰 heq | hgt、反 (h (eq_symm heq))、确 (右择 hgt)。
+律 not_lt_of_ge {a b:数} (h:Le b a):~Lt a b 证
+  入 hlt、确 (not_succ_le_self a (le_trans hlt h))。
+
+律 le_add_right (a b:数):Le a (加 a b) 证
+  归 a、· 确 (zero_le b)、· 确 (succ_le_succ ih)。
+律 add_le_add {a b c d:数} (h1:Le a b) (h2:Le c d):Le (加 a c) (加 b d) 证
+  确 (le_trans
+    (数之归 (函 k=>Le (加 k c) (加 k d)) h2 (函 k ih=>succ_le_succ ih) a)
+    (eq_subst (函 z=>Le (加 a d) z) (add_comm d b)
+      (eq_subst (函 z=>Le z (加 d b)) (add_comm d a)
+        (数之归 (函 k=>Le (加 k a) (加 k b)) h1 (函 k ih=>succ_le_succ ih) d))))。
+律 add_le_add_left {a b:数} (h:Le a b) (c:数):Le (加 c a) (加 c b) 证
+  确 (add_le_add (le_refl c) h)。
+律 add_lt_add {a b c d:数} (h1:Lt a b) (h2:Lt c d):Lt (加 a c) (加 b d) 证
+  确 (le_trans (succ_le_succ (le_refl (加 a c))) (add_le_add h1 (le_of_succ_le h2)))。
+律 le_of_add_le_add_right {a b:数} (k:数) (h:Le (加 a k) (加 b k)):Le a b 证
+  确 (数之归 (函 m=>Le (加 m a) (加 m b)→Le a b) (函 x=>x) (函 m ih hs=>ih (le_of_succ_le_succ hs)) k
+    (eq_subst (函 z=>Le z (加 k b)) (add_comm a k) (eq_subst (函 z=>Le (加 a k) z) (add_comm b k) h)))。
+律 le_of_add_le_add_left {a b k:数} (h:Le (加 k a) (加 k b)):Le a b 证
+  确 (le_of_add_le_add_right k (eq_subst (函 z=>Le z (加 b k)) (add_comm k a) (eq_subst (函 z=>Le (加 k a) z) (add_comm k b) h)))。
+律 le_of_add_le_right {a b c:数} (h:Le (加 a b) c):Le a c 证
+  确 (le_trans (le_add_right a b) h)。
+
+律 sub_succ_succ (n m:数):sub (继 n) (继 m) = sub n m 证
+  确 (数之归 (函 k=>凡 x:数,sub (继 x) (继 k) = sub x k)
+    (函 x=>自同 x)
+    (函 k ih x=>eq_subst (函 z=>pred (sub (继 x) (继 k)) = pred z) (ih x) (自同 (pred (sub (继 x) (继 k)))))
+    m n)。
+律 sub_zero_left (b:数):sub 0 b = 0 证
+  归 b、· 自反、· 确 (eq_subst (函 z=>pred z = 0) (eq_symm ih) (自同 0))。
+律 sub_eq_zero_of_le_aux (n:数):凡 m:数,Le n m→sub n m = 0 证
+  归 n、
+  · 入 m _、确 (sub_zero_left m)、
+  · 得 ihN : (凡 m:数,Le n m→sub n m = 0) := ih、入 m、归 m、· 入 h0、反 (not_lt_zero h0)、· 入 hle、确 (eq_trans (sub_succ_succ n m) (ihN m (le_of_succ_le_succ hle)))。
+律 sub_eq_zero_of_le {n m:数} (h:Le n m):sub n m = 0 证 确 (sub_eq_zero_of_le_aux n m h)。
+律 sub_add_cancel_aux (c:数):凡 a:数,Le c a→加 (sub a c) c = a 证
+  归 c、
+  · 入 a _、确 (add_zero a)、
+  · 得 ihC : (凡 a:数,Le c a→加 (sub a c) c = a) := ih、入 a、归 a、· 入 h0、反 (not_lt_zero h0)、
+    · 入 hle、确 (eq_trans (add_succ (sub (继 a) (继 c)) c) (congrSucc (eq_trans (congrAddL c (sub_succ_succ a c)) (ihC a (le_of_succ_le_succ hle)))))。
+律 sub_add_cancel {a c:数} (h:Le c a):加 (sub a c) c = a 证 确 (sub_add_cancel_aux c a h)。
+律 add_sub_of_le {a c:数} (h:Le c a):加 c (sub a c) = a 证
+  确 (eq_trans (add_comm c (sub a c)) (sub_add_cancel h))。
+律 le_sub_of_add_le {a b n:数} (h:Le (加 a b) n):Le b (sub n a) 证
+  确 (@le_of_add_le_add_left b (sub n a) a (le_trans h (eq_subst (函 z=>Le n z) (eq_symm (add_sub_of_le (le_of_add_le_right h))) (le_refl n))))。
+律 add_le_of_le_sub {a b n:数} (w:Le a n) (h:Le b (sub n a)):Le (加 a b) n 证
+  确 (le_trans (add_le_add_left h a) (eq_subst (函 z=>Le (加 a (sub n a)) z) (add_sub_of_le w) (le_refl _)))。
+
+// 列表与鸽巢引理
+律 mem_nil_absurd.{u} {α:Type u} {x:α} (h:Mem.{u} α x (List.nil.{u} α)):悖 证
+  确 (Mem.rec.{u} α x (函 l _=>isCons.{u} l) (函 _=>固然) (函 _ _ _ _=>固然) (List.nil.{u} α) h)。
+律 mem_cons_cases.{u} {α:Type u} {x b:α} {l:List.{u} α} (h:Mem.{u} α x (List.cons.{u} α b l)):x = b∨Mem.{u} α x l 证
+  确 (Mem.rec.{u} α x (函 xs _=>List.rec.{u,1} α (函 (_:List.{u} α)=>命) 固 (函 (hd:α) (tl:List.{u} α) (_:命)=>x = hd∨Mem.{u} α x tl) xs)
+    (函 _=>左择 (自同 x)) (函 _ _ hm _=>右择 hm) (List.cons.{u} α b l) h)。
+律 mem_map_of.{u,v} {α:Type u} {β:Type v} {g:α→β} {a:α} {l:List.{u} α} (h:Mem.{u} α a l):Mem.{v} β (g a) (map.{u,v} g l) 证
+  确 (Mem.rec.{u} α a (函 xs _=>Mem.{v} β (g a) (map.{u,v} g xs))
+    (函 tl=>Mem.head.{v} β (g a) (map.{u,v} g tl))
+    (函 hd tl _ ih=>Mem.tail.{v} β (g a) (g hd) (map.{u,v} g tl) ih) l h)。
+律 mem_upto_aux (n:数):凡 i:数,Lt i n→Mem.{0} 数 i (upto n) 证
+  归 n、
+  · 入 i hlt、反 (not_lt_zero hlt)、
+  · 得 ihN : (凡 i:数,Lt i n→Mem.{0} 数 i (upto n)) := ih、入 i hlt、
+    拆 (lt_or_ge i n) 曰 hl | hg、
+    · 确 (Mem.tail.{0} 数 i n (upto n) (ihN i hl))、
+    · 确 (eq_subst (函 z=>Mem.{0} 数 z (List.cons.{0} 数 n (upto n))) (eq_symm (le_antisymm (le_of_succ_le_succ hlt) hg)) (Mem.head.{0} 数 n (upto n)))。
+律 mem_upto {n i:数} (h:Lt i n):Mem.{0} 数 i (upto n) 证 确 (mem_upto_aux n i h)。
+律 length_append.{u} {α:Type u} (l m:List.{u} α):length.{u} (append.{u} l m) = 加 (length.{u} l) (length.{u} m) 证
+  归 l、· 自反、· 确 (congrSucc ih)。
+律 append_of_mem.{u} {α:Type u} {a:α} {l:List.{u} α} (h:Mem.{u} α a l):Exists (函 (p:List.{u} α)=>Exists (函 (q:List.{u} α)=>l = append.{u} p (List.cons.{u} α a q))) 证
+  确 (Mem.rec.{u} α a (函 xs _=>Exists (函 (p:List.{u} α)=>Exists (函 (q:List.{u} α)=>xs = append.{u} p (List.cons.{u} α a q))))
+    (函 tl=>⟨List.nil.{u} α,⟨tl,自同 _⟩⟩)
+    (函 hd tl _ ih=>ex_elim ih (函 p hp=>ex_elim hp (函 q heq=>⟨List.cons.{u} α hd p,⟨q,eq_subst (函 z=>List.cons.{u} α hd tl = List.cons.{u} α hd z) heq (自同 _)⟩⟩)))
+    l h)。
+律 mem_remove.{u} {α:Type u} {a b:α} (hne:~(b = a)) (p:List.{u} α) {q:List.{u} α}:
+    Mem.{u} α b (append.{u} p (List.cons.{u} α a q))→Mem.{u} α b (append.{u} p q) 证
+  确 (List.rec.{u,0} α (函 xs=>Mem.{u} α b (append.{u} xs (List.cons.{u} α a q))→Mem.{u} α b (append.{u} xs q))
+    (函 hm=>择之归 (b = a) (Mem.{u} α b q) (函 _=>Mem.{u} α b q) (函 heq=>悖之归 (函 _=>Mem.{u} α b q) (hne heq)) (函 hq=>hq) (mem_cons_cases.{u} hm))
+    (函 hd tl ih hm=>择之归 (b = hd) (Mem.{u} α b (append.{u} tl (List.cons.{u} α a q))) (函 _=>Mem.{u} α b (List.cons.{u} α hd (append.{u} tl q)))
+      (函 heq=>eq_subst (函 z=>Mem.{u} α z (List.cons.{u} α hd (append.{u} tl q))) (eq_symm heq) (Mem.head.{u} α hd (append.{u} tl q)))
+      (函 htl=>Mem.tail.{u} α b hd (append.{u} tl q) (ih htl))
+      (mem_cons_cases.{u} hm))
+    p)。
+
+定 Distinct.{u} {α:Type u} (l:List.{u} α):命 曰
+  List.rec.{u,1} α (函 (_:List.{u} α)=>命) 固 (函 (a:α) (as:List.{u} α) (ih:命)=>~(Mem.{u} α a as)∧ih) l。
+定 DistinctUnder.{u} {α:Type u} (R:α→α→命) (l:List.{u} α):命 曰
+  List.rec.{u,1} α (函 (_:List.{u} α)=>命) 固 (函 (x:α) (s:List.{u} α) (ih:命)=>(凡 y:α,Mem.{u} α y s→~R x y)∧ih) l。
+
+律 length_le_sub.{u,v} {α:Type u} {β:Type v} {S:α→β→命} (hd:α) (tl:List.{u} α)
+    (m:List.{v} β) (hFresh:~(Mem.{u} α hd tl))
+    (hMat:凡 a:α,Mem.{u} α a (List.cons.{u} α hd tl)→Exists (函 (b:β)=>Mem.{v} β b m∧S a b))
+    (hOnce:凡 a a':α,凡 b:β,Mem.{u} α a (List.cons.{u} α hd tl)→Mem.{u} α a' (List.cons.{u} α hd tl)→S a b→S a' b→a = a')
+    (b:β) (hSab:S hd b) (p q:List.{v} β) (hSplit:m = append.{v} p (List.cons.{v} β b q))
+    (a':α) (ha':Mem.{u} α a' tl):Exists (函 (b':β)=>Mem.{v} β b' (append.{v} p q)∧S a' b') 证
+  拆 (hMat a' (Mem.tail.{u} α a' hd tl ha')) 曰 ⟨b',hbm,hs⟩、
+  确 ⟨b',@mem_remove.{v} β b b' (函 heq=>hFresh (@eq_subst.{u} α (函 z=>Mem.{u} α z tl) a' hd (hOnce a' hd b' (Mem.tail.{u} α a' hd tl ha') (Mem.head.{u} α hd tl) hs (@eq_subst.{v} β (函 z=>S hd z) b b' (eq_symm.{v} heq) hSab)) ha')) p q (@eq_subst.{v} (List.{v} β) (函 z=>Mem.{v} β b' z) m (append.{v} p (List.cons.{v} β b q)) hSplit hbm),hs⟩。
+
+律 length_le_step.{u,v} {α:Type u} {β:Type v} {S:α→β→命} (hd:α) (tl:List.{u} α)
+    (ihL:凡 m:List.{v} β,Distinct.{u} tl→(凡 a:α,Mem.{u} α a tl→Exists (函 (b:β)=>Mem.{v} β b m∧S a b))→
+      (凡 a a':α,凡 b:β,Mem.{u} α a tl→Mem.{u} α a' tl→S a b→S a' b→a = a')→Le (length.{u} tl) (length.{v} m))
+    (m:List.{v} β) (hDist:Distinct.{u} (List.cons.{u} α hd tl))
+    (hMat:凡 a:α,Mem.{u} α a (List.cons.{u} α hd tl)→Exists (函 (b:β)=>Mem.{v} β b m∧S a b))
+    (hOnce:凡 a a':α,凡 b:β,Mem.{u} α a (List.cons.{u} α hd tl)→Mem.{u} α a' (List.cons.{u} α hd tl)→S a b→S a' b→a = a'):
+    Le (继 (length.{u} tl)) (length.{v} m) 证
+  确 (ex_elim.{succ v} (hMat hd (Mem.head.{u} α hd tl)) (函 b hb=>
+    ex_elim.{succ v} (append_of_mem.{v} (fstP hb)) (函 p hp=>ex_elim.{succ v} hp (函 q hSplit=>
+      @eq_subst.{0} 数 (函 z=>Le (继 (length.{u} tl)) z) (继 (length.{v} (append.{v} p q))) (length.{v} m)
+        (eq_symm (eq_trans (@eq_subst.{v} (List.{v} β) (函 z=>length.{v} m = length.{v} z) m (append.{v} p (List.cons.{v} β b q)) hSplit (@自同.{1} 数 (length.{v} m)))
+          (eq_trans (length_append.{v} p (List.cons.{v} β b q)) (eq_trans (add_succ (length.{v} p) (length.{v} q)) (congrSucc (eq_symm (length_append.{v} p q)))))))
+        (succ_le_succ (ihL (append.{v} p q) (sndP hDist)
+          (length_le_sub.{u,v} hd tl m (fstP hDist) hMat hOnce b (sndP hb) p q hSplit)
+          (函 x y b' hx hy=>hOnce x y b' (Mem.tail.{u} α x hd tl hx) (Mem.tail.{u} α y hd tl hy))))))))。
+
+律 length_le_of_matched.{u,v} {α:Type u} {β:Type v} {S:α→β→命} (l:List.{u} α):
+    凡 {m:List.{v} β},Distinct.{u} l→(凡 a:α,Mem.{u} α a l→Exists (函 (b:β)=>Mem.{v} β b m∧S a b))→
+    (凡 a a':α,凡 b:β,Mem.{u} α a l→Mem.{u} α a' l→S a b→S a' b→a = a')→Le (length.{u} l) (length.{v} m) 证
+  确 (List.rec.{u,0} α (函 xs=>凡 m:List.{v} β,Distinct.{u} xs→(凡 a:α,Mem.{u} α a xs→Exists (函 (b:β)=>Mem.{v} β b m∧S a b))→(凡 a a':α,凡 b:β,Mem.{u} α a xs→Mem.{u} α a' xs→S a b→S a' b→a = a')→Le (length.{u} xs) (length.{v} m))
+    (函 m _ _ _=>zero_le (length.{v} m))
+    (函 hd tl ihL m hDist hMat hOnce=>length_le_step.{u,v} hd tl ihL m hDist hMat hOnce)
+    l)。
+
+定 skipAt (m n:数):数 曰
+  数之归 (函 (_:数)=>数→数) 继
+    (函 (m':数) (ih:数→数) (k:数)=>数之归 (函 (_:数)=>数) 0 (函 (k':数) (_:数)=>继 (ih k')) k) m n。
+律 skipAt_ne (m:数):凡 n:数,~(skipAt m n = m) 证
+  归 m、
+  · 入 n heq、确 (succ_ne_zero heq)、
+  · 得 ihM : (凡 n:数,~(skipAt m n = m)) := ih、入 n、归 n、
+    · 入 heq、确 (succ_ne_zero (eq_symm heq))、
+    · 入 heq、确 (ihM n (succ_inj heq))。
+律 skipAt_le (m:数):凡 n:数,Le (skipAt m n) (继 n) 证
+  归 m、
+  · 入 n、确 (le_refl (继 n))、
+  · 得 ihM : (凡 n:数,Le (skipAt m n) (继 n)) := ih、入 n、归 n、
+    · 确 (zero_le 1)、
+    · 确 (succ_le_succ (ihM n))。
+律 skipAt_lt_aux (m:数):凡 i j:数,Lt i j→Lt (skipAt m i) (skipAt m j) 证
+  归 m、
+  · 入 i j h、确 (succ_le_succ h)、
+  · 得 ihM : (凡 i j:数,Lt i j→Lt (skipAt m i) (skipAt m j)) := ih、
+    入 i、归 i、
+    · 入 j、归 j、· 入 h、反 (not_lt_zero h)、· 入 _、确 (zero_lt_succ _)、
+    · 入 j、归 j、· 入 h、反 (not_lt_zero h)、· 入 h、确 (succ_le_succ (ihM i j (le_of_succ_le_succ h)))。
+律 skipAt_lt (m:数) {i j:数} (h:Lt i j):Lt (skipAt m i) (skipAt m j) 证 确 (skipAt_lt_aux m i j h)。
+
+律 le_succ_cases {n K:数} (h:Le n (继 K)):Le n K∨n = 继 K 证
+  拆 (lt_or_ge n (继 K)) 曰 hl | hg、确 (左择 (le_of_succ_le_succ hl))、确 (右择 (le_antisymm h hg))。
+
+定 Revisits.{u} {α:Type u} (g:数→α) (K:数):命 曰
+  Exists (函 (i:数)=>Exists (函 (j:数)=>Lt i j∧(Le j K∧g i = g j)))。
+定 AllIn.{u} {α:Type u} (g:数→α) (l:List.{u} α) (K:数):命 曰
+  凡 n:数,Le n K→Mem.{u} α (g n) l。
+定 HitOnce.{u} {α:Type u} (g:数→α) (a:α) (l:List.{u} α) (K:数):命 曰
+  Exists (函 (m:数)=>Le m K∧(g m = a∧(凡 n:数,Le n K→~(n = m)→Mem.{u} α (g n) l)))。
+
+律 split_at_head_step.{u} {α:Type u} (g:数→α) (a:α) (l:List.{u} α) (K:数)
+    (held:凡 n:数,Le n (继 K)→g n = a∨Mem.{u} α (g n) l)
+    (ihK:Revisits.{u} g K∨(AllIn.{u} g l K∨HitOnce.{u} g a l K)):
+    Revisits.{u} g (继 K)∨(AllIn.{u} g l (继 K)∨HitOnce.{u} g a l (继 K)) 证
+  拆 ihK 曰 r1 | r23、
+  · 拆 r1 曰 ⟨i,r1'⟩、拆 r1' 曰 ⟨j,hlt,hle,hEq⟩、施 左择、确 ⟨i,⟨j,hlt,Le.step j K hle,hEq⟩⟩、
+  · 拆 r23 曰 all | wit、
+    · 拆 (held (继 K) (le_refl (继 K))) 曰 ha | hm、
+      · 施 右择、施 右择、确 ⟨继 K,le_refl (继 K),ha,函 n le ne=>择之归 (Le n K) (n = 继 K) (函 _=>Mem.{u} α (g n) l) (all n) (函 heq=>悖之归 (函 _=>Mem.{u} α (g n) l) (ne heq)) (le_succ_cases le)⟩、
+      · 施 右择、施 左择、入 n le、确 (择之归 (Le n K) (n = 继 K) (函 _=>Mem.{u} α (g n) l) (all n) (函 heq=>@eq_subst.{0} 数 (函 z=>Mem.{u} α (g z) l) (继 K) n (eq_symm.{0} heq) hm) (le_succ_cases le))、
+    · 拆 wit 曰 ⟨m,hm,hat,hrest⟩、
+      拆 (held (继 K) (le_refl (继 K))) 曰 ha | hm'、
+      · 施 左择、确 ⟨m,⟨继 K,succ_le_succ hm,le_refl (继 K),eq_trans.{u} hat (eq_symm.{u} ha)⟩⟩、
+      · 施 右择、施 右择、确 ⟨m,Le.step m K hm,hat,函 n le ne=>择之归 (Le n K) (n = 继 K) (函 _=>Mem.{u} α (g n) l) (函 ln=>hrest n ln ne) (函 heq=>@eq_subst.{0} 数 (函 z=>Mem.{u} α (g z) l) (继 K) n (eq_symm.{0} heq) hm') (le_succ_cases le)⟩。
+
+律 split_at_head_zero.{u} {α:Type u} (g:数→α) (a:α) (l:List.{u} α)
+    (held:凡 n:数,Le n 0→g n = a∨Mem.{u} α (g n) l):
+    Revisits.{u} g 0∨(AllIn.{u} g l 0∨HitOnce.{u} g a l 0) 证
+  拆 (held 0 (le_refl 0)) 曰 ha | hm、
+  · 施 右择、施 右择、确 ⟨0,le_refl 0,ha,函 n le ne=>悖之归 (函 _=>Mem.{u} α (g n) l) (ne (eq_zero_of_le_zero le))⟩、
+  · 施 右择、施 左择、入 n le、确 (@eq_subst.{0} 数 (函 z=>Mem.{u} α (g z) l) 0 n (eq_symm.{0} (eq_zero_of_le_zero le)) hm)。
+
+律 split_at_head.{u} {α:Type u} (g:数→α) (a:α) (l:List.{u} α) (K:数):
+    (凡 n:数,Le n K→g n = a∨Mem.{u} α (g n) l)→
+    Revisits.{u} g K∨(AllIn.{u} g l K∨HitOnce.{u} g a l K) 证
+  确 (数之归 (函 k=>(凡 n:数,Le n k→g n = a∨Mem.{u} α (g n) l)→Revisits.{u} g k∨(AllIn.{u} g l k∨HitOnce.{u} g a l k))
+    (split_at_head_zero.{u} g a l)
+    (函 k ih held=>split_at_head_step.{u} g a l k held (ih (函 n le=>held n (Le.step n k le))))
+    K)。
+
+律 revisits_within.{u} {α:Type u} (l:List.{u} α):
+    凡 (g:数→α),(凡 n:数,Le n (length.{u} l)→Mem.{u} α (g n) l)→
+    Revisits.{u} g (length.{u} l) 证
+  确 (List.rec.{u,0} α (函 xs=>凡 (g:数→α),(凡 n:数,Le n (length.{u} xs)→Mem.{u} α (g n) xs)→Revisits.{u} g (length.{u} xs))
+    (函 g held=>exfalso_thm (mem_nil_absurd.{u} (held 0 (le_refl 0))))
+    (函 hd tl ihL g held=>
+      择之归 (Revisits.{u} g (继 (length.{u} tl))) (AllIn.{u} g tl (继 (length.{u} tl))∨HitOnce.{u} g hd tl (继 (length.{u} tl)))
+        (函 _=>Revisits.{u} g (继 (length.{u} tl)))
+        (函 fnd=>fnd)
+        (函 rest=>择之归 (AllIn.{u} g tl (继 (length.{u} tl))) (HitOnce.{u} g hd tl (继 (length.{u} tl)))
+          (函 _=>Revisits.{u} g (继 (length.{u} tl)))
+          (函 all=>ex_elim (ihL g (函 n le=>all n (Le.step n (length.{u} tl) le))) (函 i hi=>ex_elim hi (函 j hj=>
+            ⟨i,⟨j,fstP hj,Le.step j (length.{u} tl) (fstP (sndP hj)),sndP (sndP hj)⟩⟩)))
+          (函 wit=>ex_elim wit (函 m hm=>
+            ex_elim (ihL (函 n=>g (skipAt m n)) (函 n le=>(sndP (sndP hm)) (skipAt m n) (le_trans (skipAt_le m n) (succ_le_succ le)) (skipAt_ne m n))) (函 i hi=>ex_elim hi (函 j hj=>
+              ⟨skipAt m i,⟨skipAt m j,skipAt_lt m (fstP hj),le_trans (skipAt_le m j) (succ_le_succ (fstP (sndP hj))),sndP (sndP hj)⟩⟩))))
+          rest)
+        (split_at_head.{u} g hd tl (继 (length.{u} tl)) (函 n le=>mem_cons_cases.{u} (held n le))))
+    l)。
+
+// ============================================================================
+// 一、Atom B7：有限库存耗尽与鸽巢原理 (律 1–9)
+// ============================================================================
+
+// 律 1: two_ne_odd
+律 two_ne_odd (a:数):凡 b:数,~(加 a a = 继 (加 b b)) 证
+  归 a、
+  · 入 b heq、确 (succ_ne_zero (eq_symm heq))、
+  · 得 ihA : (凡 b:数,~(加 a a = 继 (加 b b))) := ih、入 b、归 b、
+    · 入 heq、确 (succ_ne_zero (succ_inj (eq_trans (congrSucc (eq_symm (add_succ a a))) heq)))、
+    · 入 heq、确 (ihA b (succ_inj (succ_inj (eq_trans (congrSucc (eq_symm (add_succ a a))) (eq_trans heq (congrSucc (congrSucc (add_succ b b))))))))。
+
+律 stock_unheld_step.{u} {B:Type u} {same:B→B→命}
+    (hS:凡 b b':B,same b b'→same b' b)
+    (hT:凡 b b' b'':B,same b b'→same b' b''→same b b'')
+    (hd:B) (tl:List.{u} B)
+    (ihS:凡 (d:数→B),(凡 m n:数,Lt m n→~same (d m) (d n))→~(凡 n:数,Exists (函 (b:B)=>Mem.{u} B b tl∧same b (d n))))
+    (d:数→B) (hDiff:凡 m n:数,Lt m n→~same (d m) (d n))
+    (hCov:凡 n:数,Exists (函 (b:B)=>Mem.{u} B b (List.cons.{u} B hd tl)∧same b (d n))):悖 证
+  得 evens : ~(Exists (函 (k:数)=>same hd (d (加 k k))))→悖 :=
+    (函 hNone=>ihS (函 n=>d (加 n n)) (函 _ _ hlt=>hDiff _ _ (add_lt_add hlt hlt))
+      (函 n=>ex_elim.{succ u} (hCov (加 n n)) (函 b hb=>择之归 (b = hd) (Mem.{u} B b tl)
+        (函 _=>Exists (函 (b':B)=>Mem.{u} B b' tl∧same b' (d (加 n n))))
+        (函 hEq=>悖之归 (函 _=>Exists (函 (b':B)=>Mem.{u} B b' tl∧same b' (d (加 n n)))) (hNone ⟨n,@eq_subst.{u} B (函 z=>same z (d (加 n n))) b hd hEq (sndP hb)⟩))
+        (函 hMem=>⟨b,hMem,sndP hb⟩)
+        (mem_cons_cases.{u} (fstP hb)))))、
+  得 odds : ~(Exists (函 (m:数)=>same hd (d (继 (加 m m)))))→悖 :=
+    (函 hNone=>ihS (函 n=>d (继 (加 n n))) (函 _ _ hlt=>hDiff _ _ (succ_le_succ (add_lt_add hlt hlt)))
+      (函 n=>ex_elim.{succ u} (hCov (继 (加 n n))) (函 b hb=>择之归 (b = hd) (Mem.{u} B b tl)
+        (函 _=>Exists (函 (b':B)=>Mem.{u} B b' tl∧same b' (d (继 (加 n n)))))
+        (函 hEq=>悖之归 (函 _=>Exists (函 (b':B)=>Mem.{u} B b' tl∧same b' (d (继 (加 n n))))) (hNone ⟨n,@eq_subst.{u} B (函 z=>same z (d (继 (加 n n)))) b hd hEq (sndP hb)⟩))
+        (函 hMem=>⟨b,hMem,sndP hb⟩)
+        (mem_cons_cases.{u} (fstP hb)))))、
+  确 (evens (函 e=>odds (函 o=>ex_elim e (函 k hk=>ex_elim o (函 m hm=>
+    (函 hAlike=>择之归 (Lt (加 k k) (继 (加 m m))) (Lt (继 (加 m m)) (加 k k)) (函 _=>悖)
+      (函 hlt=>hDiff _ _ hlt hAlike) (函 hgt=>hDiff _ _ hgt (hS _ _ hAlike)) (lt_or_gt_of_ne (two_ne_odd k m)))
+    (hT _ _ _ (hS _ _ hk) hm))))))。
+
+// 律 2: stock_unheld
+律 stock_unheld.{u} {B:Type u} {same:B→B→命}
+    (hS:凡 b b':B,same b b'→same b' b)
+    (hT:凡 b b' b'':B,same b b'→same b' b''→same b b'')
+    (stock:List.{u} B):
+    凡 (d:数→B),(凡 m n:数,Lt m n→~same (d m) (d n))→~(凡 n:数,Exists (函 (b:B)=>Mem.{u} B b stock∧same b (d n))) 证
+  确 (List.rec.{u,0} B (函 xs=>凡 (d:数→B),(凡 m n:数,Lt m n→~same (d m) (d n))→~(凡 n:数,Exists (函 (b:B)=>Mem.{u} B b xs∧same b (d n))))
+    (函 d _ hCov=>ex_elim.{succ u} (hCov 0) (函 _ hb=>mem_nil_absurd.{u} (fstP hb)))
+    (函 hd tl ihS d hDiff hCov=>stock_unheld_step.{u} hS hT hd tl ihS d hDiff hCov)
+    stock)。
+
+// 律 3: indexed_stock_unheld
+律 indexed_stock_unheld.{u,v} {A:Type u} {B:Type v} {same:B→B→命}
+    (hS:凡 b b':B,same b b'→same b' b)
+    (hT:凡 b b' b'':B,same b b'→same b' b''→same b b'')
+    (L:数) (r d:数→A→B)
+    (hDiff:凡 m n:数,Lt m n→~(凡 x:A,same (d m x) (d n x))):
+    ~(凡 n:数,Exists (函 (i:数)=>Lt i L∧(凡 x:A,same (r i x) (d n x)))) 证
+  入 hCov、
+  确 (@stock_unheld.{max u v} (A→B) (函 g h=>凡 x:A,same (g x) (h x))
+    (函 _ _ h x=>hS _ _ (h x)) (函 _ _ _ h1 h2 x=>hT _ _ _ (h1 x) (h2 x))
+    (map.{0,max u v} r (upto L)) d hDiff
+    (函 n=>ex_elim (hCov n) (函 i hi=>@Exists.mk.{succ (max u v)} (A→B)
+      (函 b=>Mem.{max u v} (A→B) b (map.{0,max u v} r (upto L))∧(凡 x:A,same (b x) (d n x)))
+      (r i) ⟨@mem_map_of.{0,max u v} 数 (A→B) r i (upto L) (mem_upto (fstP hi)),sndP hi⟩)))。
+
+// 律 4: no_injective_into_shorter_list
+律 no_injective_into_shorter_list.{u,v} {α:Type u} {β:Type v} {xs:List.{u} α} {ys:List.{v} β}
+    (hDist:Distinct.{u} xs) (f:α→β) (hCov:凡 x:α,Mem.{u} α x xs→Mem.{v} β (f x) ys)
+    (hInj:凡 x y:α,Mem.{u} α x xs→Mem.{u} α y xs→f x = f y→x = y)
+    (hShort:Lt (length.{v} ys) (length.{u} xs)):悖 证
+  确 (not_lt_of_ge
+    (@length_le_of_matched.{u,v} α β (函 x b=>f x = b) xs ys hDist
+      (函 x hx=>⟨f x,hCov x hx,自同 (f x)⟩)
+      (函 x y _ hx hy hfx hfy=>hInj x y hx hy (eq_trans hfx (eq_symm hfy))))
+    hShort)。
+
+// 律 5: distinct_of_distinctUnder
+律 distinct_of_distinctUnder.{u} {α:Type u} {R:α→α→命} (hRefl:凡 x:α,R x x) (xs:List.{u} α):
+    DistinctUnder.{u} R xs→Distinct.{u} xs 证
+  确 (List.rec.{u,0} α (函 l=>DistinctUnder.{u} R l→Distinct.{u} l) (函 _=>固然)
+    (函 hd tl ih h=>⟨函 hMem=>(fstP h) hd hMem (hRefl hd),ih (sndP h)⟩) xs)。
+
+// 律 6: eq_of_rel_of_distinctUnder
+律 eq_of_rel_of_distinctUnder.{u} {α:Type u} {R:α→α→命} (hS:凡 x y:α,R x y→R y x) (xs:List.{u} α):
+    DistinctUnder.{u} R xs→凡 a b:α,Mem.{u} α a xs→Mem.{u} α b xs→R a b→a = b 证
+  确 (List.rec.{u,0} α (函 l=>DistinctUnder.{u} R l→凡 a b:α,Mem.{u} α a l→Mem.{u} α b l→R a b→a = b)
+    (函 _ _ _ ha _ _=>exfalso_thm (mem_nil_absurd.{u} ha))
+    (函 hd tl ih h a b ha hb hRel=>
+      @DOr.rec (a = hd) (Mem.{u} α a tl) (函 _=>a = b)
+        (函 ha1=>@DOr.rec (b = hd) (Mem.{u} α b tl) (函 _=>a = b)
+          (函 hb1=>eq_trans.{u} ha1 (eq_symm.{u} hb1))
+          (函 hb2=>exfalso_thm (fstP h b hb2 (@eq_subst.{u} α (函 z=>R z b) a hd ha1 hRel)))
+          (mem_cons_cases.{u} hb))
+        (函 ha2=>@DOr.rec (b = hd) (Mem.{u} α b tl) (函 _=>a = b)
+          (函 hb1=>exfalso_thm (fstP h a ha2 (hS _ _ (@eq_subst.{u} α (函 z=>R a z) b hd hb1 hRel))))
+          (函 hb2=>ih (sndP h) a b ha2 hb2 hRel)
+          (mem_cons_cases.{u} hb))
+        (mem_cons_cases.{u} ha))
+    xs)。
+
+// 律 7: card_lower_bound_of_pairwise_sep
+律 card_lower_bound_of_pairwise_sep.{u,v} {α:Type u} {β:Type v} {R:α→α→命}
+    (hR:凡 x:α,R x x) (hS:凡 x y:α,R x y→R y x)
+    {xs:List.{u} α} {ys:List.{v} β} (hSep:DistinctUnder.{u} R xs) (q:α→β)
+    (hCov:凡 x:α,Mem.{u} α x xs→Mem.{v} β (q x) ys)
+    (hSound:凡 x y:α,Mem.{u} α x xs→Mem.{u} α y xs→q x = q y→R x y):
+    Le (length.{u} xs) (length.{v} ys) 证
+  确 (@length_le_of_matched.{u,v} α β (函 x b=>q x = b) xs ys
+    (@distinct_of_distinctUnder.{u} α R hR xs hSep)
+    (函 x hx=>@Exists.mk.{succ v} β (函 b=>Mem.{v} β b ys∧q x = b) (q x) ⟨hCov x hx,自同 (q x)⟩)
+    (函 x y _ hx hy hqx hqy=>@eq_of_rel_of_distinctUnder.{u} α R hS xs hSep x y hx hy (hSound x y hx hy (eq_trans.{v} hqx (eq_symm.{v} hqy)))))。
+
+// 律 8: upto_length
+律 upto_length (M:数):length.{0} (upto M) = M 证
+  归 M、· 自反、· 确 (congrSucc ih)。
+
+// 律 9: nat_pigeonhole_bounded
+律 nat_pigeonhole_bounded (M:数) (J:数→数) (hBound:凡 i:数,Le i M→Lt (J i) M):
+    Exists (函 (i:数)=>Exists (函 (j:数)=>Lt i j∧(Le j M∧J i = J j))) 证
+  确 (ex_elim (revisits_within.{0} (upto M) J (函 n hn=>mem_upto (hBound n (eq_subst (函 z=>Le n z) (upto_length M) hn))))
+    (函 i hi=>ex_elim hi (函 j hj=>⟨i,⟨j,fstP hj,eq_subst (函 z=>Le j z) (upto_length M) (fstP (sndP hj)),sndP (sndP hj)⟩⟩)))。
+
+// ============================================================================
+// 二、截止切口、不可逆点与余量条件 (律 10–24)
+// ============================================================================
+
+定 AgreeUpTo.{v} {C:Type v} (l l':数→C→数) (t:数):命 曰 凡 s:数,Le s t→凡 c:C,l s c = l' s c。
+
+律 first_of_decided_step (P Q:数→命) (n:数)
+    (ih:(凡 t:数,Le t n→P t) ∨ Exists.{1} (函 (m:数)=>Le m n∧(Q m∧(凡 t:数,Lt t m→P t))))
+    (dn:P (继 n)∨Q (继 n)):
+    (凡 t:数,Le t (继 n)→P t) ∨ Exists.{1} (函 (m:数)=>Le m (继 n)∧(Q m∧(凡 t:数,Lt t m→P t))) 证
+  拆 ih 曰 all | wit、
+  · 拆 dn 曰 holds | fails、
+    · 施 左择、入 t le、拆 (le_succ_cases le) 曰 lt | same、
+      · 确 (all t lt)、
+      · 确 (@eq_subst.{0} 数 P (继 n) t (eq_symm same) holds)、
+    · 施 右择、确 ⟨继 n,Le.refl (继 n),fails,函 t hlt=>all t (le_of_succ_le_succ hlt)⟩、
+  · 拆 wit 曰 ⟨m,hle,fails,before⟩、施 右择、确 ⟨m,Le.step m n hle,fails,before⟩。
+
+律 first_of_decided (P Q:数→命) (dec:凡 t:数,P t∨Q t) (n:数):
+    (凡 t:数,Le t n→P t) ∨ Exists.{1} (函 (m:数)=>Le m n∧(Q m∧(凡 t:数,Lt t m→P t))) 证
+  归 n、
+  · 拆 (dec 0) 曰 holds | fails、
+    · 施 左择、入 t le、确 (@eq_subst.{0} 数 P 0 t (eq_symm (eq_zero_of_le_zero le)) holds)、
+    · 施 右择、确 ⟨0,Le.refl 0,fails,函 _ hlt=>exfalso_thm (not_lt_zero hlt)⟩、
+  · 确 (first_of_decided_step P Q n ih (dec (继 n)))。
+
+定 AntitoneNat (Rec:数→命):命 曰 凡 (m n:数),Le m n→Rec n→Rec m。
+定 MonotoneNat (f:数→数):命 曰 凡 (m n:数),Le m n→Le (f m) (f n)。
+定 CutAt (Rec:数→命) (N:数):命 曰 ~Rec N ∧ (凡 n:数,Lt n N→Rec n)。
+
+律 CutAt.iff_lt {Rec:数→命} (hAnti:AntitoneNat Rec) {N:数} (cut:CutAt Rec N) {n:数}:
+    Rec n ↔ Lt n N 证
+  确 ⟨函 rec=>@DOr.rec (Lt n N) (Le N n) (函 _=>Lt n N) (函 hl=>hl) (函 hg=>exfalso_thm (fstP cut (hAnti _ _ hg rec))) (lt_or_ge n N),
+      sndP cut n⟩。
+
+律 CutAt.unique {Rec:数→命} {N N':数} (cut:CutAt Rec N) (cut':CutAt Rec N'):N = N' 证
+  确 (@DOr.rec (Lt N N') (Le N' N) (函 _=>N = N')
+    (函 hl=>exfalso_thm (fstP cut (sndP cut' N hl)))
+    (函 hg=>@DOr.rec (N' = N) (Lt N' N) (函 _=>N = N') (函 heq=>eq_symm heq) (函 hl'=>exfalso_thm (fstP cut' (sndP cut N' hl'))) (eq_or_lt_of_le hg))
+    (lt_or_ge N N'))。
+
+律 cutAt_of_past {Rec:数→命} (dec:凡 n:数,Rec n∨~Rec n) {n:数} (past:~Rec n):
+    Exists (函 (N:数)=>Le N n∧CutAt Rec N) 证
+  确 (@DOr.rec (凡 t:数,Le t n→Rec t) (Exists (函 (m:数)=>Le m n∧(~Rec m∧(凡 t:数,Lt t m→Rec t))))
+    (函 _=>Exists (函 (N:数)=>Le N n∧CutAt Rec N))
+    (函 all=>exfalso_thm (past (all n (Le.refl n))))
+    (函 wit=>ex_elim wit (函 m hm=>⟨m,fstP hm,fstP (sndP hm),sndP (sndP hm)⟩))
+    (first_of_decided Rec (函 k=>~Rec k) dec n))。
+
+律 CutAt.turn_in_time_iff {Rec:数→命} (hAnti:AntitoneNat Rec) {N:数} (cut:CutAt Rec N) (t δ:数):
+    Rec (加 t δ) ↔ Lt (加 t δ) N 证
+  确 (CutAt.iff_lt hAnti cut)。
+
+律 CutAt.late_turn_fails {Rec:数→命} (hAnti:AntitoneNat Rec) {N:数} (cut:CutAt Rec N) {t δ:数}
+    (hLate:Le N (加 t δ)):~Rec (加 t δ) 证
+  入 rec、确 (not_lt_of_ge hLate (fstP (CutAt.iff_lt hAnti cut) rec))。
+
+律 reserve_margin_viable_iff {floor reserve d:数} (hPos:Lt 0 floor) (hInit:Le floor reserve):
+    Le floor (sub reserve d) ↔ Le d (sub reserve floor) 证
+  确 ⟨函 hPost=>le_sub_of_add_le (eq_subst (函 z=>Le z reserve) (add_comm d floor)
+        (add_le_of_le_sub (@DOr.rec (Lt reserve d) (Le d reserve) (函 _=>Le d reserve)
+          (函 hLt=>exfalso_thm (not_lt_zero (le_trans hPos (eq_subst (函 z=>Le floor z) (sub_eq_zero_of_le (le_of_succ_le hLt)) hPost))))
+          (函 hGe=>hGe) (lt_or_ge reserve d)) hPost)),
+      函 hMargin=>le_sub_of_add_le (eq_subst (函 z=>Le z reserve) (add_comm floor d) (add_le_of_le_sub hInit hMargin))⟩。
+
+律 late_margin_breach {floor reserve d:数} (hPos:Lt 0 floor) (hInit:Le floor reserve)
+    (hTooLate:Lt (sub reserve floor) d):Lt (sub reserve d) floor 证
+  确 (@DOr.rec (Lt (sub reserve d) floor) (Le floor (sub reserve d)) (函 _=>Lt (sub reserve d) floor)
+    (函 hLt=>hLt)
+    (函 hGe=>exfalso_thm (not_lt_of_ge (fstP (reserve_margin_viable_iff hPos hInit) hGe) hTooLate))
+    (lt_or_ge (sub reserve d) floor))。
+
+律 monotone_drain_antitone {drain:数→数} (hMono:MonotoneNat drain) (headroom:数):
+    AntitoneNat (函 (t:数)=>Le (drain t) headroom) 证
+  入 _ _ hLe hHold、确 (le_trans (hMono _ _ hLe) hHold)。
+
+律 monotone_reserve_antitone {floor reserve:数} {drain:数→数}
+    (hPos:Lt 0 floor) (hInit:Le floor reserve) (hMono:MonotoneNat drain):
+    AntitoneNat (函 (t:数)=>Le floor (sub reserve (drain t))) 证
+  入 _ _ hLe hHold、
+  确 (sndP (reserve_margin_viable_iff hPos hInit)
+    (le_trans (hMono _ _ hLe) (fstP (reserve_margin_viable_iff hPos hInit) hHold)))。
+
+定 Recoverable.{v} {C:Type v} (feasible keeps:(数→C→数)→命) (l:数→C→数) (N:数):命 曰
+  Exists.{succ v} (函 (l':数→C→数)=>feasible l' ∧ (@AgreeUpTo.{v} C l' l N ∧ keeps l'))。
+
+定 NoReturnAt.{v} {C:Type v} (feasible keeps:(数→C→数)→命) (l:数→C→数) (N:数):命 曰
+  CutAt (@Recoverable.{v} C feasible keeps l) N。
+
+律 Recoverable.earlier.{v} {C:Type v} {feasible keeps:(数→C→数)→命} {l:数→C→数} {N:数}
+    (rec:@Recoverable.{v} C feasible keeps l N) {n:数} (le:Le n N):
+    @Recoverable.{v} C feasible keeps l n 证
+  确 (@ex_elim.{succ v} (数→C→数) (函 z=>feasible z ∧ (@AgreeUpTo.{v} C z l N ∧ keeps z))
+    (@Recoverable.{v} C feasible keeps l n) rec
+    (函 l' h=>@Exists.mk.{succ v} (数→C→数)
+      (函 z=>feasible z ∧ (@AgreeUpTo.{v} C z l n ∧ keeps z)) l'
+      ⟨fstP h,(函 s le'=>fstP (sndP h) s (le_trans le' le)),sndP (sndP h)⟩))。
+
+律 NoReturnAt.recoverable_iff.{v} {C:Type v} {feasible keeps:(数→C→数)→命} {l:数→C→数} {N:数}
+    (point:@NoReturnAt.{v} C feasible keeps l N) {n:数}:
+    @Recoverable.{v} C feasible keeps l n ↔ Lt n N 证
+  确 (@CutAt.iff_lt (@Recoverable.{v} C feasible keeps l)
+    (函 (m k:数) (le:Le m k) (rec:@Recoverable.{v} C feasible keeps l k)=>@Recoverable.earlier.{v} C feasible keeps l k rec m le)
+    N point n)。
+
+律 NoReturnAt.unique.{v} {C:Type v} {feasible keeps:(数→C→数)→命} {l:数→C→数} {N N':数}
+    (point:@NoReturnAt.{v} C feasible keeps l N) (point':@NoReturnAt.{v} C feasible keeps l N'):N = N' 证
+  确 (@CutAt.unique (@Recoverable.{v} C feasible keeps l) N N' point point')。
+
+律 NoReturnAt.parts.{v} {C:Type v} {feasible keeps:(数→C→数)→命} {l:数→C→数} {N:数}
+    (point:@NoReturnAt.{v} C feasible keeps l (继 N)):
+    Exists.{succ v} (函 (l':数→C→数)=>feasible l' ∧ (@AgreeUpTo.{v} C l' l N ∧ keeps l')) ∧
+    (凡 l':数→C→数,feasible l'→@AgreeUpTo.{v} C l' l (继 N)→~keeps l') 证
+  确 ⟨sndP point N (lt_succ_self N),
+      函 l' fe agree keep=>fstP point (@Exists.mk.{succ v} (数→C→数)
+        (函 z=>feasible z ∧ (@AgreeUpTo.{v} C z l (继 N) ∧ keeps z)) l' ⟨fe,agree,keep⟩)⟩。
+
+律 noReturnAt_of_past.{v} {C:Type v} {feasible keeps:(数→C→数)→命} {l:数→C→数}
+    (dec:凡 n:数,@Recoverable.{v} C feasible keeps l n∨~@Recoverable.{v} C feasible keeps l n)
+    {n:数} (past:~@Recoverable.{v} C feasible keeps l n):
+    Exists (函 (N:数)=>Le N n∧@NoReturnAt.{v} C feasible keeps l N) 证
+  确 (@cutAt_of_past (@Recoverable.{v} C feasible keeps l) dec n past)。
+
+// ============================================================================
+// 三、有限环与前驱链 (律 25–33)
+// ============================================================================
+
+律 natEq_refl (n:数):natEq n n = 然 证 归 n、· 自反、· 确 ih。
+律 natEq_pos {x y:数} (h:x = y):natEq x y = 然 证 确 (eq_subst (函 z=>natEq x z = 然) h (natEq_refl x))。
+律 natEq_ne_aux (a:数):凡 b:数,~(a = b)→natEq a b = 否 证
+  归 a、
+  · 入 b、归 b、· 入 h、反 (h (自同 0))、· 入 _、自反、
+  · 得 ihA : (凡 b:数,~(a = b)→natEq a b = 否) := ih、入 b、归 b、· 入 _、自反、· 入 h、确 (ihA b (函 he=>h (congrSucc he)))。
+律 natEq_neg {x y:数} (h:~(x = y)):natEq x y = 否 证 确 (natEq_ne_aux x y h)。
+律 condA_pos.{u} {α:Type u} {c:然否} (hc:c = 然) (t e:α):condA.{u} c t e = t 证
+  确 (@eq_subst.{0} 然否 (函 z=>condA.{u} z t e = t) 然 c (eq_symm hc) (@自同.{succ u} α t))。
+律 condA_neg.{u} {α:Type u} {c:然否} (hc:c = 否) (t e:α):condA.{u} c t e = e 证
+  确 (@eq_subst.{0} 然否 (函 z=>condA.{u} z t e = e) 否 c (eq_symm hc) (@自同.{succ u} α e))。
+律 le_dest {a b:数} (h:Le a b):Exists (函 (m:数)=>b = 加 a m) 证
+  确 (Le.rec a (函 z _=>Exists (函 (m:数)=>z = 加 a m)) ⟨0,eq_symm (add_zero a)⟩
+    (函 z _ ih=>ex_elim ih (函 m hm=>⟨继 m,eq_trans (congrSucc hm) (eq_symm (add_succ a m))⟩)) b h)。
+律 gap_of_lt {i j:数} (h:Lt i j):Exists (函 (d:数)=>j = 加 i (继 d)) 证
+  确 (ex_elim (le_dest h) (函 d heq=>⟨d,eq_trans heq (eq_symm (add_succ i d))⟩))。
+律 le_of_eq_rev {a b:数} (h:a = b):Le b a 证 确 (eq_subst (Le b) (eq_symm h) (Le.refl b))。
+
+型 Reach.{u} (α:Type u) (R:α→α→命):α→α→命 曰
+  one {a b:α} (h:R a b):Reach.{u} α R a b、
+  more {a b c:α} (h1:R a b) (h2:Reach.{u} α R b c):Reach.{u} α R a c。
+
+律 Reach.trans.{u} {α:Type u} {R:α→α→命} {a b c:α} (p:Reach.{u} α R a b) (q:Reach.{u} α R b c):Reach.{u} α R a c 证
+  确 (@Reach.rec.{u} α R (函 x y _=>凡 z:α,Reach.{u} α R y z→Reach.{u} α R x z)
+    (函 _ _ r _ q'=>Reach.more.{u} α R r q')
+    (函 _ _ _ r _ ih z q'=>Reach.more.{u} α R r (ih z q'))
+    a b p c q)。
+
+律 Reach.head_step.{u} {α:Type u} {R:α→α→命} {a b:α} (p:Reach.{u} α R a b):Exists.{succ u} (函 (y:α)=>R a y) 证
+  确 (@Reach.rec.{u} α R (函 x _ _=>Exists.{succ u} (函 (y:α)=>R x y))
+    (函 _ y r=>⟨y,r⟩) (函 _ y _ r _ _=>⟨y,r⟩) a b p)。
+
+律 Reach.last_step.{u} {α:Type u} {R:α→α→命} {a b:α} (p:Reach.{u} α R a b):
+    R a b ∨ Exists.{succ u} (函 (y:α)=>Reach.{u} α R a y ∧ R y b) 证
+  确 (@Reach.rec.{u} α R (函 x z _=>R x z ∨ Exists.{succ u} (函 (y:α)=>Reach.{u} α R x y ∧ R y z))
+    (函 x z r=>@DOr.inl (R x z) (Exists.{succ u} (函 (y:α)=>Reach.{u} α R x y ∧ R y z)) r)
+    (函 x y z r _ ih=>@DOr.rec (R y z) (Exists.{succ u} (函 (w:α)=>Reach.{u} α R y w ∧ R w z))
+      (函 _=>R x z ∨ Exists.{succ u} (函 (w:α)=>Reach.{u} α R x w ∧ R w z))
+      (函 r'=>@DOr.inr (R x z) (Exists.{succ u} (函 (w:α)=>Reach.{u} α R x w ∧ R w z))
+        (@Exists.mk.{succ u} α (函 (w:α)=>Reach.{u} α R x w ∧ R w z) y ⟨Reach.one.{u} α R r,r'⟩))
+      (函 ex=>ex_elim.{succ u} ex (函 w hw=>@DOr.inr (R x z) (Exists.{succ u} (函 (w':α)=>Reach.{u} α R x w' ∧ R w' z))
+        (@Exists.mk.{succ u} α (函 (w':α)=>Reach.{u} α R x w' ∧ R w' z) w ⟨Reach.more.{u} α R r (fstP hw),sndP hw⟩)))
+      ih)
+    a b p)。
+
+定 StepIn.{u} (α:Type u) (xs:List.{u} α) (R:α→α→命) (a b:α):命 曰
+  Mem.{u} α a xs ∧ (Mem.{u} α b xs ∧ R a b)。
+定 PathIn.{u} (α:Type u) (xs:List.{u} α) (R:α→α→命):α→α→命 曰
+  Reach.{u} α (StepIn.{u} α xs R)。
+定 HasPredecessors.{u} (α:Type u) (xs:List.{u} α) (R:α→α→命):命 曰
+  凡 x:α,Mem.{u} α x xs→Exists.{succ u} (函 (y:α)=>Mem.{u} α y xs ∧ R y x)。
+定 predStepFn.{u} {α:Type u} (N:数) (y:α) (g:数→α) (k:数):α 曰 condA.{u} (natEq k (继 N)) y (g k)。
+
+律 exists_pred_chain_step.{u} {α:Type u} (xs:List.{u} α) (R:α→α→命)
+    (x:α) (N:数) (g:数→α) (hg0:g 0 = x) (hgMem:凡 n:数,Le n N→Mem.{u} α (g n) xs)
+    (hgStep:凡 n:数,Lt n N→StepIn.{u} α xs R (g (继 n)) (g n))
+    (y:α) (hyMem:Mem.{u} α y xs) (hyR:R y (g N)):
+    Exists.{succ u} (函 (g':数→α)=>g' 0 = x ∧ ((凡 n:数,Le n (继 N)→Mem.{u} α (g' n) xs) ∧ (凡 n:数,Lt n (继 N)→StepIn.{u} α xs R (g' (继 n)) (g' n)))) 证
+  确 (@Exists.mk.{succ u} (数→α)
+    (函 (g':数→α)=>g' 0 = x ∧ ((凡 n:数,Le n (继 N)→Mem.{u} α (g' n) xs) ∧ (凡 n:数,Lt n (继 N)→StepIn.{u} α xs R (g' (继 n)) (g' n))))
+    (@predStepFn.{u} α N y g)
+    ⟨eq_trans.{u} (@condA_neg.{u} α (natEq 0 (继 N)) (@natEq_neg 0 (继 N) (函 h=>succ_ne_zero (eq_symm h))) y (g 0)) hg0,
+     (函 n hn=>@DOr.rec (n = 继 N) (Lt n (继 N)) (函 _=>Mem.{u} α (@predStepFn.{u} α N y g n) xs)
+       (函 hEq=>@eq_subst.{u} α (函 z=>Mem.{u} α z xs) y (@predStepFn.{u} α N y g n) (eq_symm.{u} (@condA_pos.{u} α (natEq n (继 N)) (@natEq_pos n (继 N) hEq) y (g n))) hyMem)
+       (函 hLt=>@eq_subst.{u} α (函 z=>Mem.{u} α z xs) (g n) (@predStepFn.{u} α N y g n) (eq_symm.{u} (@condA_neg.{u} α (natEq n (继 N)) (@natEq_neg n (继 N) (函 hEq=>not_lt_of_ge (le_of_eq_rev hEq) hLt)) y (g n))) (hgMem n (le_of_succ_le_succ hLt)))
+       (eq_or_lt_of_le hn)),
+     (函 n hn=>@DOr.rec (n = N) (Lt n N) (函 _=>StepIn.{u} α xs R (@predStepFn.{u} α N y g (继 n)) (@predStepFn.{u} α N y g n))
+       (函 hEq=>@eq_subst.{u} α (函 z=>StepIn.{u} α xs R z (@predStepFn.{u} α N y g n)) y (@predStepFn.{u} α N y g (继 n))
+         (eq_symm.{u} (@condA_pos.{u} α (natEq (继 n) (继 N)) (@natEq_pos (继 n) (继 N) (congrSucc hEq)) y (g (继 n))))
+         (@eq_subst.{u} α (函 z=>StepIn.{u} α xs R y z) (g N) (@predStepFn.{u} α N y g n)
+           (eq_symm.{u} (eq_trans.{u} (@condA_neg.{u} α (natEq n (继 N)) (@natEq_neg n (继 N) (函 h=>not_lt_of_ge (le_of_eq_rev h) hn)) y (g n)) (congrArg.{0,u} g hEq)))
+           ⟨hyMem,hgMem N (Le.refl N),hyR⟩))
+       (函 hLt=>@eq_subst.{u} α (函 z=>StepIn.{u} α xs R z (@predStepFn.{u} α N y g n)) (g (继 n)) (@predStepFn.{u} α N y g (继 n))
+         (eq_symm.{u} (@condA_neg.{u} α (natEq (继 n) (继 N)) (@natEq_neg (继 n) (继 N) (函 h=>not_lt_of_ge (le_of_eq_rev h) (succ_le_succ hLt))) y (g (继 n))))
+         (@eq_subst.{u} α (函 z=>StepIn.{u} α xs R (g (继 n)) z) (g n) (@predStepFn.{u} α N y g n)
+           (eq_symm.{u} (@condA_neg.{u} α (natEq n (继 N)) (@natEq_neg n (继 N) (函 h=>not_lt_of_ge (le_of_eq_rev h) hn)) y (g n)))
+           (hgStep n hLt)))
+       (eq_or_lt_of_le (le_of_succ_le_succ hn)))⟩)。
+
+律 exists_pred_chain.{u} {α:Type u} {xs:List.{u} α} {R:α→α→命}
+    (hPred:HasPredecessors.{u} α xs R) (x:α) (hx:Mem.{u} α x xs) (N:数):
+    Exists.{succ u} (函 (g:数→α)=>g 0 = x ∧ ((凡 n:数,Le n N→Mem.{u} α (g n) xs) ∧ (凡 n:数,Lt n N→StepIn.{u} α xs R (g (继 n)) (g n)))) 证
+  归 N、
+  · 确 (@Exists.mk.{succ u} (数→α)
+      (函 (g:数→α)=>g 0 = x ∧ ((凡 n:数,Le n 0→Mem.{u} α (g n) xs) ∧ (凡 n:数,Lt n 0→StepIn.{u} α xs R (g (继 n)) (g n))))
+      (函 (_:数)=>x) ⟨@自同.{succ u} α x,(函 _ _=>hx),(函 _ hlt=>exfalso_thm (not_lt_zero hlt))⟩)、
+  · 确 (ex_elim.{succ u} ih (函 g hg=>ex_elim.{succ u} (hPred (g N) (fstP (sndP hg) N (Le.refl N))) (函 y hy=>
+      exists_pred_chain_step.{u} xs R x N g (fstP hg) (fstP (sndP hg)) (sndP (sndP hg)) y (fstP hy) (sndP hy))))。
+
+律 reach_of_back_chain.{u} {α:Type u} {xs:List.{u} α} {R:α→α→命}
+    {g:数→α} {N:数} (hgStep:凡 n:数,Lt n N→StepIn.{u} α xs R (g (继 n)) (g n)) (d:数):
+    凡 k:数,Le (加 k (继 d)) N→PathIn.{u} α xs R (g (加 k (继 d))) (g k) 证
+  归 d、
+  · 入 k hle、
+    确 (@eq_subst.{0} 数 (函 z=>PathIn.{u} α xs R (g z) (g k)) (继 k) (加 k 1)
+      (eq_symm (eq_trans (add_succ k 0) (congrSucc (add_zero k))))
+      (Reach.one.{u} α (StepIn.{u} α xs R)
+        (hgStep k (eq_subst (函 z=>Le z N) (eq_trans (add_succ k 0) (congrSucc (add_zero k))) hle))))、
+  · 入 k hle、
+    得 hlt : Lt (加 k (继 d)) N := eq_subst (函 z=>Le z N) (add_succ k (继 d)) hle、
+    确 (Reach.more.{u} α (StepIn.{u} α xs R)
+      (@eq_subst.{0} 数 (函 z=>StepIn.{u} α xs R (g z) (g (加 k (继 d)))) (继 (加 k (继 d))) (加 k (继 (继 d)))
+        (eq_symm (add_succ k (继 d))) (hgStep (加 k (继 d)) hlt))
+      (ih k (le_of_succ_le hlt)))。
+
+律 hasPredecessors_iff_reached_from_cycle.{u} {α:Type u} {xs:List.{u} α} {R:α→α→命}:
+    HasPredecessors.{u} α xs R ↔ (凡 x:α,Mem.{u} α x xs→Exists.{succ u} (函 (c:α)=>PathIn.{u} α xs R c c ∧ PathIn.{u} α xs R c x)) 证
+  确 ⟨函 hPred x hx=>ex_elim.{succ u} (@exists_pred_chain.{u} α xs R hPred x hx (length.{u} xs)) (函 g hg=>
+        ex_elim (@revisits_within.{u} α xs g (fstP (sndP hg))) (函 i hi=>ex_elim hi (函 j hj=>
+          ex_elim (gap_of_lt (fstP hj)) (函 d hd=>
+            (函 (hLoop:PathIn.{u} α xs R (g i) (g i))=>
+              数之归 (函 k=>k = i→Exists.{succ u} (函 (c:α)=>PathIn.{u} α xs R c c ∧ PathIn.{u} α xs R c x))
+                (函 hi0=>@Exists.mk.{succ u} α (函 (c:α)=>PathIn.{u} α xs R c c ∧ PathIn.{u} α xs R c x) (g 0)
+                  ⟨@eq_subst.{u} α (函 z=>PathIn.{u} α xs R z z) (g i) (g 0) (congrArg.{0,u} g (eq_symm hi0)) hLoop,
+                   @eq_subst.{u} α (函 z=>PathIn.{u} α xs R (g 0) z) (g 0) x (fstP hg) (@eq_subst.{u} α (函 z=>PathIn.{u} α xs R z z) (g i) (g 0) (congrArg.{0,u} g (eq_symm hi0)) hLoop)⟩)
+                (函 i' _ his=>@Exists.mk.{succ u} α (函 (c:α)=>PathIn.{u} α xs R c c ∧ PathIn.{u} α xs R c x) (g (继 i'))
+                  ⟨@eq_subst.{u} α (函 z=>PathIn.{u} α xs R z z) (g i) (g (继 i')) (congrArg.{0,u} g (eq_symm his)) hLoop,
+                   @eq_subst.{u} α (函 z=>PathIn.{u} α xs R (g (继 i')) z) (g 0) x (fstP hg)
+                     (@reach_of_back_chain.{u} α xs R g (length.{u} xs) (sndP (sndP hg)) i' 0
+                       (le_trans (@eq_subst.{0} 数 (函 z=>Le z j) i (继 i') (eq_symm his) (le_of_succ_le (fstP hj))) (fstP (sndP hj))))⟩)
+                i (自同 i))
+            (@eq_subst.{u} α (函 z=>PathIn.{u} α xs R z (g i)) (g (加 i (继 d))) (g i)
+              (eq_trans.{u} (congrArg.{0,u} g (eq_symm hd)) (eq_symm.{u} (sndP (sndP hj))))
+              (@reach_of_back_chain.{u} α xs R g (length.{u} xs) (sndP (sndP hg)) d i (eq_subst (函 z=>Le z (length.{u} xs)) hd (fstP (sndP hj))))))))),
+      函 hReached x hx=>ex_elim.{succ u} (hReached x hx) (函 c hc=>
+        @DOr.rec (StepIn.{u} α xs R c x) (Exists.{succ u} (函 (y:α)=>PathIn.{u} α xs R c y ∧ StepIn.{u} α xs R y x))
+          (函 _=>Exists.{succ u} (函 (y:α)=>Mem.{u} α y xs ∧ R y x))
+          (函 edge=>@Exists.mk.{succ u} α (函 (y:α)=>Mem.{u} α y xs ∧ R y x) c ⟨fstP edge,sndP (sndP edge)⟩)
+          (函 ex=>ex_elim.{succ u} ex (函 y hy=>@Exists.mk.{succ u} α (函 (y':α)=>Mem.{u} α y' xs ∧ R y' x) y ⟨fstP (sndP hy),sndP (sndP (sndP hy))⟩))
+          (@Reach.last_step.{u} α (StepIn.{u} α xs R) c x (sndP hc)))⟩。
+
+律 exists_cycle_iff_nonempty.{u} {α:Type u} {xs:List.{u} α} {R:α→α→命} (predecessors:HasPredecessors.{u} α xs R):
+    Exists.{succ u} (函 (c:α)=>PathIn.{u} α xs R c c) ↔ ~(xs = List.nil.{u} α) 证
+  确 ⟨函 e empty=>ex_elim.{succ u} e (函 c loop=>ex_elim.{succ u} (@Reach.head_step.{u} α (StepIn.{u} α xs R) c c loop)
+        (函 _ edge=>mem_nil_absurd.{u} (@eq_subst.{u} (List.{u} α) (函 l=>Mem.{u} α c l) xs (List.nil.{u} α) empty (fstP edge)))),
+      函 nonempty=>List.rec.{u,0} α (函 l=>HasPredecessors.{u} α l R→~(l = List.nil.{u} α)→Exists.{succ u} (函 (c:α)=>PathIn.{u} α l R c c))
+        (函 _ ne=>exfalso_thm (ne (@自同.{succ u} (List.{u} α) (List.nil.{u} α))))
+        (函 hd tl _ pred _=>ex_elim.{succ u} (fstP (@hasPredecessors_iff_reached_from_cycle.{u} α (List.cons.{u} α hd tl) R) pred hd (Mem.head.{u} α hd tl))
+          (函 c hc=>@Exists.mk.{succ u} α (函 z=>PathIn.{u} α (List.cons.{u} α hd tl) R z z) c (fstP hc)))
+        xs predecessors nonempty⟩。
+
+律 cycle_has_distinct_predecessor.{u} {α:Type u} {xs:List.{u} α} {R:α→α→命}
+    {x:α} (noSelf:~R x x) (loop:PathIn.{u} α xs R x x):
+    Exists.{succ u} (函 (y:α)=>Mem.{u} α y xs ∧ (~(y = x) ∧ (R y x ∧ PathIn.{u} α xs R x y))) 证
+  确 (@DOr.rec (StepIn.{u} α xs R x x) (Exists.{succ u} (函 (y:α)=>PathIn.{u} α xs R x y ∧ StepIn.{u} α xs R y x))
+    (函 _=>Exists.{succ u} (函 (y:α)=>Mem.{u} α y xs ∧ (~(y = x) ∧ (R y x ∧ PathIn.{u} α xs R x y))))
+    (函 edge=>exfalso_thm (noSelf (sndP (sndP edge))))
+    (函 ex=>ex_elim.{succ u} ex (函 y hy=>@Exists.mk.{succ u} α (函 z=>Mem.{u} α z xs ∧ (~(z = x) ∧ (R z x ∧ PathIn.{u} α xs R x z)))
+      y ⟨fstP (sndP hy),(函 same=>noSelf (@eq_subst.{u} α (函 z=>R z x) y x same (sndP (sndP (sndP hy))))),sndP (sndP (sndP hy)),fstP hy⟩))
+    (@Reach.last_step.{u} α (StepIn.{u} α xs R) x x loop))。
+
+律 singleton_hasPredecessors_iff.{u} {α:Type u} {R:α→α→命} (x:α):
+    HasPredecessors.{u} α (List.cons.{u} α x (List.nil.{u} α)) R ↔ R x x 证
+  确 ⟨函 preds=>ex_elim.{succ u} (preds x (Mem.head.{u} α x (List.nil.{u} α)))
+        (函 y hy=>@DOr.rec (y = x) (Mem.{u} α y (List.nil.{u} α)) (函 _=>R x x)
+          (函 heq=>@eq_subst.{u} α (函 z=>R z x) y x heq (sndP hy))
+          (函 hm=>exfalso_thm (mem_nil_absurd.{u} hm))
+          (mem_cons_cases.{u} (fstP hy))),
+      函 self y listed=>@DOr.rec (y = x) (Mem.{u} α y (List.nil.{u} α))
+        (函 _=>Exists.{succ u} (函 (z:α)=>Mem.{u} α z (List.cons.{u} α x (List.nil.{u} α)) ∧ R z y))
+        (函 heq=>@Exists.mk.{succ u} α (函 (z:α)=>Mem.{u} α z (List.cons.{u} α x (List.nil.{u} α)) ∧ R z y) x
+          ⟨Mem.head.{u} α x (List.nil.{u} α),@eq_subst.{u} α (函 z=>R x z) x y (eq_symm.{u} heq) self⟩)
+        (函 hm=>exfalso_thm (mem_nil_absurd.{u} hm))
+        (mem_cons_cases.{u} listed)⟩。
+
+// 总束律
+律 FiniteCountingUpper_all (P:命) (h:P):P 证
+  确 (令 s1 := @indexed_stock_unheld.{0,0};
+      令 s2 := @no_injective_into_shorter_list.{0,0};
+      令 s3 := @card_lower_bound_of_pairwise_sep.{0,0};
+      令 s4 := @nat_pigeonhole_bounded;
+      令 s5 := @CutAt.turn_in_time_iff;
+      令 s6 := @CutAt.late_turn_fails;
+      令 s7 := @late_margin_breach;
+      令 s8 := @monotone_drain_antitone;
+      令 s9 := @monotone_reserve_antitone;
+      令 s10 := @NoReturnAt.recoverable_iff.{0};
+      令 s11 := @NoReturnAt.unique.{0};
+      令 s12 := @NoReturnAt.parts.{0};
+      令 s13 := @noReturnAt_of_past.{0};
+      令 s14 := @Reach.trans.{0};
+      令 s15 := @exists_cycle_iff_nonempty.{0};
+      令 s16 := @cycle_has_distinct_predecessor.{0};
+      令 s17 := @singleton_hasPredecessors_iff.{0};
+      h)。
+
+
+

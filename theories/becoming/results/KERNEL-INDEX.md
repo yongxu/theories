@@ -24,14 +24,14 @@
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `301` (`27+274`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
-| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `140` (`4+136`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
-| `Becoming.EvaluativeIndependence` | `mother_kernel` | `125` (`5+120`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
-| `Becoming.Viability` | `mother_kernel` | `102` (`11+91`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
-| `Becoming.CoreHelpers` | `mother_kernel` | `87` (`35+52`) | `60` / `65` | `564` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
-| `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `69` (`15+54`) | `43` / `56` | `919` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
-| `Becoming.Prelude` | `mother_kernel` | `57` (`26+31`) | `176` / `185` | `1,351` | [Prelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) |
-| `Becoming.Kernel.DissipativeOpen` | `mother_kernel` | `55` (`10+45`) | `32` / `55` | `705` | [DissipativeOpen.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `308` (`27+281`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `144` (`4+140`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
+| `Becoming.EvaluativeIndependence` | `mother_kernel` | `129` (`5+124`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
+| `Becoming.Viability` | `mother_kernel` | `104` (`11+93`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
+| `Becoming.CoreHelpers` | `mother_kernel` | `91` (`35+56`) | `60` / `65` | `564` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
+| `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `68` (`15+53`) | `43` / `56` | `919` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
+| `Becoming.Prelude` | `mother_kernel` | `61` (`26+35`) | `176` / `185` | `1,351` | [Prelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) |
+| `Becoming.Kernel.DissipativeOpen` | `mother_kernel` | `56` (`10+46`) | `32` / `55` | `705` | [DissipativeOpen.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) |
 | `Becoming.LegacyPrelude` | `legacy_debt` | `52` (`50+2`) | `5` / `7` | `73` | [LegacyPrelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LegacyPrelude.lean) |
 | `Becoming.Witnesses` | `witnesses_and_instances` | `43` (`43+0`) | `0` / `9` | `105` | [Witnesses.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Witnesses.lean) |
 | `Becoming.Kernel.Enriched` | `mother_kernel` | `40` (`12+28`) | `31` / `51` | `575` | [Enriched.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) |
@@ -66,17 +66,17 @@
 
 - **`Becoming.LegacyPrelude`:** `73` LOC shim still imported by `52` modules.
 - **Files omitted from `Becoming.lean` root:** `1` (`Becoming.FallibleInquiry`)
-- **Zero-importer & zero-record-binding leaves (`134`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CatalyticDiagonal`, `Becoming.CatalyticOpenComposition`, `Becoming.CausalConeScopeBridge` ...
+- **Zero-importer & zero-record-binding leaves (`20`):** `Becoming.AttractionRuns`, `Becoming.CatalyticDiagonal`, `Becoming.CatalyticOpenComposition`, `Becoming.ClassifiedBeliefProcesses`, `Becoming.ConnectivityInstances`, `Becoming.ContactCourses`, `Becoming.ContextualRuns`, `Becoming.ContinuingRuns`, `Becoming.CopyCourses`, `Becoming.CouplingTraces`, `Becoming.Coverage`, `Becoming.Dispatch` ...
 
 | Monolith Core Files (`>= 3,500` LOC) | LOC | Record Bindings | Source |
 |---|---:|---:|---|
-| `Becoming.Optimum` | `9,578` | `0` | [Optimum.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean) |
-| `Becoming.Weightings` | `6,462` | `0` | [Weightings.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean) |
-| `Becoming.Counting` | `5,061` | `0` | [Counting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counting.lean) |
-| `Becoming.EndogenousDetectionRace` | `4,668` | `0` | [EndogenousDetectionRace.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean) |
-| `Becoming.PolyComposition` | `4,216` | `0` | [PolyComposition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean) |
-| `Becoming.MasterSpine` | `4,135` | `0` | [MasterSpine.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) |
-| `Becoming.EndogenousOrder` | `3,774` | `0` | [EndogenousOrder.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean) |
-| `Becoming.StridedLaxComposition` | `3,772` | `0` | [StridedLaxComposition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean) |
-| `Becoming.RegimeMargin` | `3,749` | `0` | [RegimeMargin.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean) |
-| `Becoming.OneStep` | `3,647` | `0` | [OneStep.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneStep.lean) |
+| `Becoming.Optimum` | `9,578` | `18` | [Optimum.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean) |
+| `Becoming.Weightings` | `6,462` | `11` | [Weightings.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean) |
+| `Becoming.Counting` | `5,061` | `6` | [Counting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counting.lean) |
+| `Becoming.EndogenousDetectionRace` | `4,668` | `1` | [EndogenousDetectionRace.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean) |
+| `Becoming.PolyComposition` | `4,216` | `1` | [PolyComposition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean) |
+| `Becoming.MasterSpine` | `4,135` | `2` | [MasterSpine.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) |
+| `Becoming.EndogenousOrder` | `3,774` | `1` | [EndogenousOrder.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean) |
+| `Becoming.StridedLaxComposition` | `3,772` | `1` | [StridedLaxComposition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean) |
+| `Becoming.RegimeMargin` | `3,749` | `13` | [RegimeMargin.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean) |
+| `Becoming.OneStep` | `3,647` | `3` | [OneStep.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneStep.lean) |

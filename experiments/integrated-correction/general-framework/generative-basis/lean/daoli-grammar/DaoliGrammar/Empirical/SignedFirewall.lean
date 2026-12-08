@@ -25,7 +25,7 @@ def Pol.flip : Pol → Pol
   | .pos => .neg
   | .neg => .pos
 
-theorem Pol.flip_flip : ∀ p : Pol, p.flip.flip = p
+private theorem pol_flip_involutive : ∀ p : Pol, p.flip.flip = p
   | .pos => rfl
   | .neg => rfl
 

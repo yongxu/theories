@@ -16,7 +16,7 @@
 | science/ecology/architecture-for-a-living-earth | 6 | 6 | 8 |
 | science/ecology/deep-ecology | 1 | 1 | 1 |
 | science/ecology/fire | 1 | 1 | 1 |
-| science/economics-politics-sociology | 26 | 26 | 1 |
+| science/economics-politics-sociology | 26 | 26 | 3 |
 | science/ethnography/tuhoe | 1 | 1 | 1 |
 | science/evolution/bet-hedging | 1 | 1 | 2 |
 | science/game-theory/volunteering | 1 | 1 | 0 |
@@ -559,6 +559,7 @@ Original text owed
 
 - `s-cx-econ-schelling-commitment` · independent line `s-cx-econ-schelling-commitment` · [und](../by-language/und.md)
 - Source: Thomas C. Schelling, The Strategy of Conflict (1960), the chapters on bargaining and on commitment, as recalled; locator unverified
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — a bargainer can gain by visibly giving up options
 
 Original text owed
 
@@ -574,6 +575,7 @@ Original text owed
 
 - `s-cx-econ-schmitt-friend-enemy-exception` · independent line `s-cx-econ-schmitt-friend-enemy-exception` · [und](../by-language/und.md)
 - Source: Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922), friend-enemy criterion and state of exception; page unverified
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — friend-enemy reduction and sovereign state of exception
 
 Original text owed
 

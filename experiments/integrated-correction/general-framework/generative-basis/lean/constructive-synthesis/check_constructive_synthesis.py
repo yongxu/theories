@@ -19,7 +19,8 @@ import module_checker as mc  # noqa: E402
 
 SCOPE = (
     "ConstructiveSynthesis (7-module flagship constructive synthesis package, 3 kernel-join modules + root umbrella): "
-    "PartialObsSynthesis, APSSelfGeneration, ReflectiveCaptureAndOpenFuture (0-axiom Init + Becoming.* L1), "
+    "PartialObsSynthesis, APSSelfGeneration, GeneralFolkTheorem (Fudenberg-Maskin n-player Folk theorem), "
+    "ReflectiveCaptureAndOpenFuture (0-axiom Init + Becoming.* L1), "
     "VilleSupermartingale, ExponentialBarrierCrossing, WaldChernoffDetection, NonStationarySGDTracking, "
     "StochasticDissipativity, ControlBridge, GfpBridge, and import-only root. Outside the proof: empirical correspondence, "
     "unmodeled non-convex/adaptive settings, and normative commitments (Firewall 2 not_entails & sharpness walls)."
@@ -33,6 +34,7 @@ SUBMODULES = [
     "ConstructiveSynthesis.APSSelfGenerationTheory",
     "ConstructiveSynthesis.APSSelfGenerationWitnesses",
     "ConstructiveSynthesis.APSSelfGeneration",
+    "ConstructiveSynthesis.GeneralFolkTheorem",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",

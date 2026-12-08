@@ -165,8 +165,8 @@ FROZEN_LEAN = (
     'quantum-frontier-foundations/QuantumFrontierFoundations.lean',
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers',
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean',
-    'typeiii-qnec/TypeIIIQNEC',
-    'typeiii-qnec/TypeIIIQNEC.lean',
+    'typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean',
+    'typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean',
     'wall2-qg-nogo/Wall2QuantumGravityNoGo',
     'wall2-qg-nogo/Wall2QuantumGravityNoGo.lean',
 )

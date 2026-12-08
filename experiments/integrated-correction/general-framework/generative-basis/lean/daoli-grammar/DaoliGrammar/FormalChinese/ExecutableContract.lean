@@ -90,27 +90,16 @@ theorem strata_self_ref_forbidden (n : Nat) : ¬ ValidStrataRef n n :=
   Nat.lt_irrefl n
 
 /-- Constructive `Init`-only decision procedure for strict `Nat` stratum ordering (`a < b`). -/
-def natStrataLt : Nat → Nat → Bool
-  | _, 0 => false
-  | 0, _ + 1 => true
-  | a + 1, b + 1 => natStrataLt a b
+abbrev natStrataLt : Nat → Nat → Bool := Nat.blt
 
-theorem natStrataLt_irrefl : ∀ n : Nat, natStrataLt n n = false
-  | 0 => rfl
-  | n + 1 => natStrataLt_irrefl n
+theorem natStrataLt_irrefl (n : Nat) : natStrataLt n n = false :=
+  Becoming.CoreHelpers.natBlt_false_iff.mpr (Nat.le_refl n)
 
-theorem natStrataLt_true_iff_lt : ∀ a b : Nat, natStrataLt a b = true ↔ a < b
-  | 0, 0 => ⟨fun h => Bool.noConfusion h, fun h => False.elim (Nat.not_lt_zero 0 h)⟩
-  | 0, b + 1 => ⟨fun _ => Nat.zero_lt_succ b, fun _ => rfl⟩
-  | a + 1, 0 => ⟨fun h => Bool.noConfusion h, fun h => False.elim (Nat.not_lt_zero (a + 1) h)⟩
-  | a + 1, b + 1 =>
-    have ih := natStrataLt_true_iff_lt a b
-    ⟨fun h => Nat.succ_lt_succ (ih.mp h), fun h => ih.mpr (Nat.lt_of_succ_lt_succ h)⟩
+theorem natStrataLt_true_iff_lt (a b : Nat) : natStrataLt a b = true ↔ a < b :=
+  Becoming.CoreHelpers.natBlt_true_iff
 
-theorem natStrataLt_false_of_not_lt {a b : Nat} (h : ¬ (a < b)) : natStrataLt a b = false := by
-  cases hB : natStrataLt a b with
-  | false => rfl
-  | true => exact False.elim (h ((natStrataLt_true_iff_lt a b).mp hB))
+theorem natStrataLt_false_of_not_lt {a b : Nat} (h : ¬ (a < b)) : natStrataLt a b = false :=
+  Becoming.CoreHelpers.natBlt_false_iff.mpr (Nat.ge_of_not_lt h)
 
 /-- Stratified AST admission gate tracking the enclosing `.metaLift` stratum bound:
 rejects `selfReplayRule`, `firewall2PositiveEntail`, ungrounded `anchoredRenewalRule _ false`,
@@ -247,170 +236,84 @@ def CompiledContractSystem.execute (c : CompiledContractSystem) : ProseEffect :=
 
 /-! ## 3. Structural Consistency Lemmas -/
 
+private theorem honest_combine_step {b₁ b₂ : Bool} {e₁ e₂ : ProseEffect}
+    (h : (b₁ && b₂) = true)
+    (h1 : b₁ = true → e₁ = .honestRenewal)
+    (h2 : b₂ = true → e₂ = .honestRenewal) :
+    ProseEffect.combine e₁ e₂ = .honestRenewal := by
+  have ⟨hb1, hb2⟩ := Becoming.ListTests.and_true_iff.mp h
+  rw [h1 hb1, h2 hb2]; rfl
+
 theorem compiledEffect_honest_of_verifyTermAt_true (t : FormalTerm) :
     ∀ bound : Option Nat, verifyTermAt bound t = true → compiledEffect t = .honestRenewal := by
   induction t with
   | carrier _ => intro _ _; rfl
-  | dyn _ body ih => intro bound; exact ih bound
-  | seq lhs rhs ihL ihR =>
-    intro bound h
-    change (verifyTermAt bound lhs && verifyTermAt bound rhs) = true at h
-    cases hL : verifyTermAt bound lhs with
-    | false => rw [hL] at h; cases h
-    | true =>
-      cases hR : verifyTermAt bound rhs with
-      | false => rw [hL, hR] at h; cases h
-      | true =>
-        change ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs) = .honestRenewal
-        rw [ihL bound hL, ihR bound hR]
-        rfl
-  | meet lhs rhs ihL ihR =>
-    intro bound h
-    change (verifyTermAt bound lhs && verifyTermAt bound rhs) = true at h
-    cases hL : verifyTermAt bound lhs with
-    | false => rw [hL] at h; cases h
-    | true =>
-      cases hR : verifyTermAt bound rhs with
-      | false => rw [hL, hR] at h; cases h
-      | true =>
-        change ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs) = .honestRenewal
-        rw [ihL bound hL, ihR bound hR]
-        rfl
-  | quot _ body ih => intro bound; exact ih bound
-  | fixpoint body ih => intro bound; exact ih bound
-  | modalBox body ih => intro bound; exact ih bound
-  | modalOpenFuture body ih => intro bound; exact ih bound
-  | metaLift level body ih =>
+  | dyn _ _ ih => exact ih
+  | seq _ _ ihL ihR => intro b h; exact honest_combine_step h (ihL b) (ihR b)
+  | meet _ _ ihL ihR => intro b h; exact honest_combine_step h (ihL b) (ihR b)
+  | quot _ _ ih => exact ih
+  | fixpoint _ ih => exact ih
+  | modalBox _ ih => exact ih
+  | modalOpenFuture _ ih => exact ih
+  | metaLift level _ ih =>
     intro bound h
     cases bound with
     | none => exact ih (some level) h
-    | some outer =>
-      change (natStrataLt level outer && verifyTermAt (some level) body) = true at h
-      cases hOrd : natStrataLt level outer with
-      | false => rw [hOrd] at h; cases h
-      | true =>
-        cases hBody : verifyTermAt (some level) body with
-        | false => rw [hOrd, hBody] at h; cases h
-        | true => exact ih (some level) hBody
-  | contextIndex _ body ih => intro bound; exact ih bound
-  | senseTagged _ body ih => intro bound; exact ih bound
-  | rolePred _ body ih => intro bound; exact ih bound
-  | putative _ body ih => intro bound; exact ih bound
-  | causative cause effect ihL ihR =>
-    intro bound h
-    change (verifyTermAt bound cause && verifyTermAt bound effect) = true at h
-    cases hL : verifyTermAt bound cause with
-    | false => rw [hL] at h; cases h
-    | true =>
-      cases hR : verifyTermAt bound effect with
-      | false => rw [hL, hR] at h; cases h
-      | true =>
-        change ProseEffect.combine (compiledEffect cause) (compiledEffect effect) = .honestRenewal
-        rw [ihL bound hL, ihR bound hR]
-        rfl
-  | distCross lhs rhs ihL ihR =>
-    intro bound h
-    change (verifyTermAt bound lhs && verifyTermAt bound rhs) = true at h
-    cases hL : verifyTermAt bound lhs with
-    | false => rw [hL] at h; cases h
-    | true =>
-      cases hR : verifyTermAt bound rhs with
-      | false => rw [hL, hR] at h; cases h
-      | true =>
-        change ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs) = .honestRenewal
-        rw [ihL bound hL, ihR bound hR]
-        rfl
-  | defSchema _ body ih => intro bound; exact ih bound
-  | exemplar _ body ih => intro bound; exact ih bound
-  | quotedSpeech _ body ih => intro bound; exact ih bound
-  | temporalContrast before after ihL ihR =>
-    intro bound h
-    change (verifyTermAt bound before && verifyTermAt bound after) = true at h
-    cases hL : verifyTermAt bound before with
-    | false => rw [hL] at h; cases h
-    | true =>
-      cases hR : verifyTermAt bound after with
-      | false => rw [hL, hR] at h; cases h
-      | true =>
-        change ProseEffect.combine (compiledEffect before) (compiledEffect after) = .honestRenewal
-        rw [ihL bound hL, ihR bound hR]
-        rfl
-  | rhetoricalFlip body ih => intro bound; exact ih bound
-  | lexRank _ body ih => intro bound; exact ih bound
-  | perspective _ body ih => intro bound; exact ih bound
+    | some _ => exact ih (some level) (Becoming.ListTests.and_true_iff.mp h).2
+  | contextIndex _ _ ih => exact ih
+  | senseTagged _ _ ih => exact ih
+  | rolePred _ _ ih => exact ih
+  | putative _ _ ih => exact ih
+  | causative _ _ ihL ihR => intro b h; exact honest_combine_step h (ihL b) (ihR b)
+  | distCross _ _ ihL ihR => intro b h; exact honest_combine_step h (ihL b) (ihR b)
+  | defSchema _ _ ih => exact ih
+  | exemplar _ _ ih => exact ih
+  | quotedSpeech _ _ ih => exact ih
+  | temporalContrast _ _ ihL ihR => intro b h; exact honest_combine_step h (ihL b) (ihR b)
+  | rhetoricalFlip _ ih => exact ih
+  | lexRank _ _ ih => exact ih
+  | perspective _ _ ih => exact ih
   | ratioCmp _ _ => intro _ _; rfl
-  | gradedEvidence _ body ih => intro bound; exact ih bound
-  | scopeExtend _ body ih => intro bound; exact ih bound
-  | firewall1Guard _ body ih => intro bound; exact ih bound
-  | firewall2MetaDenial _ body ih => intro bound; exact ih bound
+  | gradedEvidence _ _ ih => exact ih
+  | scopeExtend _ _ ih => exact ih
+  | firewall1Guard _ _ ih => exact ih
+  | firewall2MetaDenial _ _ ih => exact ih
   | firewall2PositiveEntail _ _ => intro _ h; cases h
   | selfReplayRule _ => intro _ h; cases h
-  | anchoredRenewalRule _ grounded =>
-    intro _ h
-    cases grounded with
-    | false => cases h
-    | true => rfl
+  | anchoredRenewalRule _ grounded => intro _ h; cases grounded with | false => cases h | true => rfl
 
 theorem compiledEffect_honest_of_verify_true (t : FormalTerm) :
     verifyTerm t = true → compiledEffect t = .honestRenewal :=
   compiledEffect_honest_of_verifyTermAt_true t none
+
+private theorem selfReplay_combine_step {b₁ b₂ : Bool} {e₁ e₂ : ProseEffect} {s₁ s₂ : ChineseSummaryFlag}
+    (h : ProseEffect.combine e₁ e₂ = .selfReplay)
+    (h1 : e₁ = .selfReplay → b₁ = false ∧ s₁ = .nonRenewal)
+    (h2 : e₂ = .selfReplay → b₂ = false ∧ s₂ = .nonRenewal) :
+    (b₁ && b₂) = false ∧ ChineseSummaryFlag.combine s₁ s₂ = .nonRenewal := by
+  cases he1 : e₁ with
+  | selfReplay =>
+    have ⟨hb, hs⟩ := h1 he1
+    rw [hb, hs]; cases s₂ <;> exact ⟨rfl, rfl⟩
+  | honestRenewal =>
+    cases he2 : e₂ with
+    | honestRenewal => rw [he1, he2] at h; cases h
+    | selfReplay =>
+      have ⟨hb, hs⟩ := h2 he2
+      rw [hb, hs]; cases b₁ <;> cases s₁ <;> exact ⟨rfl, rfl⟩
 
 theorem verifyTermAt_false_and_nonRenewal_of_selfReplay (t : FormalTerm) :
     ∀ bound : Option Nat, compiledEffect t = .selfReplay →
     verifyTermAt bound t = false ∧ projectChineseSummary t = .nonRenewal := by
   induction t with
   | carrier _ => intro _ h; cases h
-  | dyn _ body ih => intro bound; exact ih bound
-  | seq lhs rhs ihL ihR =>
-    intro bound h
-    change ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs) = .selfReplay at h
-    cases hL : compiledEffect lhs with
-    | selfReplay =>
-      have ⟨hv, hs⟩ := ihL bound hL
-      refine ⟨?_, ?_⟩
-      · change (verifyTermAt bound lhs && verifyTermAt bound rhs) = false; rw [hv]; rfl
-      · change ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs) = .nonRenewal
-        rw [hs]
-        cases projectChineseSummary rhs <;> rfl
-    | honestRenewal =>
-      cases hR : compiledEffect rhs with
-      | honestRenewal => rw [hL, hR] at h; cases h
-      | selfReplay =>
-        have ⟨hv, hs⟩ := ihR bound hR
-        refine ⟨?_, ?_⟩
-        · change (verifyTermAt bound lhs && verifyTermAt bound rhs) = false
-          rw [hv]
-          cases verifyTermAt bound lhs <;> rfl
-        · change ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs) = .nonRenewal
-          rw [hs]
-          cases projectChineseSummary lhs <;> rfl
-  | meet lhs rhs ihL ihR =>
-    intro bound h
-    change ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs) = .selfReplay at h
-    cases hL : compiledEffect lhs with
-    | selfReplay =>
-      have ⟨hv, hs⟩ := ihL bound hL
-      refine ⟨?_, ?_⟩
-      · change (verifyTermAt bound lhs && verifyTermAt bound rhs) = false; rw [hv]; rfl
-      · change ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs) = .nonRenewal
-        rw [hs]
-        cases projectChineseSummary rhs <;> rfl
-    | honestRenewal =>
-      cases hR : compiledEffect rhs with
-      | honestRenewal => rw [hL, hR] at h; cases h
-      | selfReplay =>
-        have ⟨hv, hs⟩ := ihR bound hR
-        refine ⟨?_, ?_⟩
-        · change (verifyTermAt bound lhs && verifyTermAt bound rhs) = false
-          rw [hv]
-          cases verifyTermAt bound lhs <;> rfl
-        · change ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs) = .nonRenewal
-          rw [hs]
-          cases projectChineseSummary lhs <;> rfl
-  | quot _ body ih => intro bound; exact ih bound
-  | fixpoint body ih => intro bound; exact ih bound
-  | modalBox body ih => intro bound; exact ih bound
-  | modalOpenFuture body ih => intro bound; exact ih bound
+  | dyn _ _ ih => exact ih
+  | seq _ _ ihL ihR => intro b h; exact selfReplay_combine_step h (ihL b) (ihR b)
+  | meet _ _ ihL ihR => intro b h; exact selfReplay_combine_step h (ihL b) (ihR b)
+  | quot _ _ ih => exact ih
+  | fixpoint _ ih => exact ih
+  | modalBox _ ih => exact ih
+  | modalOpenFuture _ ih => exact ih
   | metaLift level body ih =>
     intro bound h
     have ⟨hv, hs⟩ := ih (some level) h
@@ -419,99 +322,28 @@ theorem verifyTermAt_false_and_nonRenewal_of_selfReplay (t : FormalTerm) :
     | some outer =>
       refine ⟨?_, hs⟩
       change (natStrataLt level outer && verifyTermAt (some level) body) = false
-      rw [hv]
-      cases natStrataLt level outer <;> rfl
-  | contextIndex _ body ih => intro bound; exact ih bound
-  | senseTagged _ body ih => intro bound; exact ih bound
-  | rolePred _ body ih => intro bound; exact ih bound
-  | putative _ body ih => intro bound; exact ih bound
-  | causative cause effect ihL ihR =>
-    intro bound h
-    change ProseEffect.combine (compiledEffect cause) (compiledEffect effect) = .selfReplay at h
-    cases hL : compiledEffect cause with
-    | selfReplay =>
-      have ⟨hv, hs⟩ := ihL bound hL
-      refine ⟨?_, ?_⟩
-      · change (verifyTermAt bound cause && verifyTermAt bound effect) = false; rw [hv]; rfl
-      · change ChineseSummaryFlag.combine (projectChineseSummary cause) (projectChineseSummary effect) = .nonRenewal
-        rw [hs]
-        cases projectChineseSummary effect <;> rfl
-    | honestRenewal =>
-      cases hR : compiledEffect effect with
-      | honestRenewal => rw [hL, hR] at h; cases h
-      | selfReplay =>
-        have ⟨hv, hs⟩ := ihR bound hR
-        refine ⟨?_, ?_⟩
-        · change (verifyTermAt bound cause && verifyTermAt bound effect) = false
-          rw [hv]
-          cases verifyTermAt bound cause <;> rfl
-        · change ChineseSummaryFlag.combine (projectChineseSummary cause) (projectChineseSummary effect) = .nonRenewal
-          rw [hs]
-          cases projectChineseSummary cause <;> rfl
-  | distCross lhs rhs ihL ihR =>
-    intro bound h
-    change ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs) = .selfReplay at h
-    cases hL : compiledEffect lhs with
-    | selfReplay =>
-      have ⟨hv, hs⟩ := ihL bound hL
-      refine ⟨?_, ?_⟩
-      · change (verifyTermAt bound lhs && verifyTermAt bound rhs) = false; rw [hv]; rfl
-      · change ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs) = .nonRenewal
-        rw [hs]
-        cases projectChineseSummary rhs <;> rfl
-    | honestRenewal =>
-      cases hR : compiledEffect rhs with
-      | honestRenewal => rw [hL, hR] at h; cases h
-      | selfReplay =>
-        have ⟨hv, hs⟩ := ihR bound hR
-        refine ⟨?_, ?_⟩
-        · change (verifyTermAt bound lhs && verifyTermAt bound rhs) = false
-          rw [hv]
-          cases verifyTermAt bound lhs <;> rfl
-        · change ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs) = .nonRenewal
-          rw [hs]
-          cases projectChineseSummary lhs <;> rfl
-  | defSchema _ body ih => intro bound; exact ih bound
-  | exemplar _ body ih => intro bound; exact ih bound
-  | quotedSpeech _ body ih => intro bound; exact ih bound
-  | temporalContrast before after ihL ihR =>
-    intro bound h
-    change ProseEffect.combine (compiledEffect before) (compiledEffect after) = .selfReplay at h
-    cases hL : compiledEffect before with
-    | selfReplay =>
-      have ⟨hv, hs⟩ := ihL bound hL
-      refine ⟨?_, ?_⟩
-      · change (verifyTermAt bound before && verifyTermAt bound after) = false; rw [hv]; rfl
-      · change ChineseSummaryFlag.combine (projectChineseSummary before) (projectChineseSummary after) = .nonRenewal
-        rw [hs]
-        cases projectChineseSummary after <;> rfl
-    | honestRenewal =>
-      cases hR : compiledEffect after with
-      | honestRenewal => rw [hL, hR] at h; cases h
-      | selfReplay =>
-        have ⟨hv, hs⟩ := ihR bound hR
-        refine ⟨?_, ?_⟩
-        · change (verifyTermAt bound before && verifyTermAt bound after) = false
-          rw [hv]
-          cases verifyTermAt bound before <;> rfl
-        · change ChineseSummaryFlag.combine (projectChineseSummary before) (projectChineseSummary after) = .nonRenewal
-          rw [hs]
-          cases projectChineseSummary before <;> rfl
-  | rhetoricalFlip body ih => intro bound; exact ih bound
-  | lexRank _ body ih => intro bound; exact ih bound
-  | perspective _ body ih => intro bound; exact ih bound
+      rw [hv]; cases natStrataLt level outer <;> rfl
+  | contextIndex _ _ ih => exact ih
+  | senseTagged _ _ ih => exact ih
+  | rolePred _ _ ih => exact ih
+  | putative _ _ ih => exact ih
+  | causative _ _ ihL ihR => intro b h; exact selfReplay_combine_step h (ihL b) (ihR b)
+  | distCross _ _ ihL ihR => intro b h; exact selfReplay_combine_step h (ihL b) (ihR b)
+  | defSchema _ _ ih => exact ih
+  | exemplar _ _ ih => exact ih
+  | quotedSpeech _ _ ih => exact ih
+  | temporalContrast _ _ ihL ihR => intro b h; exact selfReplay_combine_step h (ihL b) (ihR b)
+  | rhetoricalFlip _ ih => exact ih
+  | lexRank _ _ ih => exact ih
+  | perspective _ _ ih => exact ih
   | ratioCmp _ _ => intro _ h; cases h
-  | gradedEvidence _ body ih => intro bound; exact ih bound
-  | scopeExtend _ body ih => intro bound; exact ih bound
-  | firewall1Guard _ body ih => intro bound; exact ih bound
-  | firewall2MetaDenial _ body ih => intro bound; exact ih bound
+  | gradedEvidence _ _ ih => exact ih
+  | scopeExtend _ _ ih => exact ih
+  | firewall1Guard _ _ ih => exact ih
+  | firewall2MetaDenial _ _ ih => exact ih
   | firewall2PositiveEntail _ _ => intro _ _; exact ⟨rfl, rfl⟩
   | selfReplayRule _ => intro _ _; exact ⟨rfl, rfl⟩
-  | anchoredRenewalRule _ grounded =>
-    intro _ h
-    cases grounded with
-    | true => cases h
-    | false => exact ⟨rfl, rfl⟩
+  | anchoredRenewalRule _ grounded => intro _ h; cases grounded with | true => cases h | false => exact ⟨rfl, rfl⟩
 
 theorem verify_false_and_nonRenewal_of_selfReplay (t : FormalTerm) :
     compiledEffect t = .selfReplay →
@@ -618,10 +450,8 @@ Whenever `inner < outer` fails (`¬ ValidStrataRef inner outer`), `.metaLift out
 is rejected by `verifyTerm`. -/
 theorem metaLift_inversion_rejected (outer inner : Nat)
     (hFail : ¬ ValidStrataRef inner outer) (body : FormalTerm) :
-    verifyTerm (.metaLift outer (.metaLift inner body)) = false := by
-  change (natStrataLt inner outer && verifyTermAt (some inner) body) = false
-  rw [natStrataLt_false_of_not_lt hFail]
-  rfl
+    verifyTerm (.metaLift outer (.metaLift inner body)) = false :=
+  metaLift_inversion_rejected_at outer inner hFail body
 
 /-- **Strictly Descending Meta-Lift Admitted (`metaLift_strict_descent_admitted`):**
 When `ValidStrataRef inner outer` (`inner < outer`) holds and `body` verifies under `some inner`,

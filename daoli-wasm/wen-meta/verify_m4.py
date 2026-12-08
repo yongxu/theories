@@ -9,8 +9,8 @@ Triangle verification across 3 independent artifacts/engines:
        - frozen Rust `daoli_kernel_wasm.wasm` (`op 1`, SHA-256 pinned)
   3) Export 0-axiom Lean 4 via `op 2` from BOTH kernels, assert 100% byte-identical agreement,
      and write into `WenMetaExport/`.
-  4) Run negative tamper controls (swapped goal, bad checksum, injected FW2 S2 offer, S3 offer, U taint)
-     confirming BOTH kernels reject every tamper.
+  4) Run negative tamper controls (swapped goal, bad checksum, injected FW2 S2 offer, S3 offer, U taint,
+     and non-canonical unsorted/duplicate taint offer-set) confirming BOTH kernels reject every tamper.
 
 Usage:
   EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-meta/verify_m4.py --no-lean
@@ -45,6 +45,7 @@ MODULES: list[tuple[str, str]] = [
     ("受限可靠.wen", "BoundedSoundnessExport.lean"),
     ("擦除保义.wen", "ErasurePreservationExport.lean"),
     ("文核规约.wen", "WenKernelSpecExport.lean"),
+    ("解码归约规约.wen", "CodecReductionSpecExport.lean"),
 ]
 
 
@@ -421,14 +422,16 @@ def main() -> int:
     elab_wasm, rust_kern, stage2_wasm = resolve_artifacts()
     node_bin = find_node()
 
-    # Build FW2 taint-injection tamper probes (checksum-valid DCERTs violating S1 purity)
+    # Build FW2 taint-injection & non-canonical codec tamper probes (checksum-valid DCERTs)
     s2_cert, s2_goal = build_synthetic_dcert(decl_eff=_taint(1), lam_dom_eff=_taint(2, offers=[777]))
     s3_cert, s3_goal = build_synthetic_dcert(decl_eff=_taint(1), lam_dom_eff=_taint(3, offers=[888]))
     u_cert, u_goal = build_synthetic_dcert(decl_eff=_taint(4), lam_dom_eff=_taint(4))
+    nc_cert, nc_goal = build_synthetic_dcert(decl_eff=_taint(1), lam_dom_eff=_taint(2, offers=[9, 5]))
     tamper_probes = [
         {"name": "injected_fw2_s2_offer", "cert_hex": s2_cert.hex(), "goal_hex": s2_goal.hex()},
         {"name": "injected_fw2_s3_offer", "cert_hex": s3_cert.hex(), "goal_hex": s3_goal.hex()},
         {"name": "injected_fw2_u_taint", "cert_hex": u_cert.hex(), "goal_hex": u_goal.hex()},
+        {"name": "non_canonical_taint_set", "cert_hex": nc_cert.hex(), "goal_hex": nc_goal.hex()},
     ]
 
     result = run_node_triangle_and_tamper(node_bin, elab_wasm, rust_kern, stage2_wasm, tamper_probes)

@@ -4,19 +4,19 @@
 
 [English README](../../../README.md) · [Canonical Map](../topics/CANONICAL-MAP.md) · [Formal Kernel](../KERNEL.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec](DAOLI-L2-LOSSLESS-SPEC.zh.md) · [《道理经》三层对照总典](DAOLI-JING-TRILAYER.zh.md) · [SA 随身态势感知包](DAOLI-SA-CONTEXT.zh.md) · [古典智慧正交总谱](DAOLI-WISDOM-LEXICON.zh.md)
 
-> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `239` 个递归衍生字 = **`269` 形式字**（配 `162` 非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 零碰撞正交扩展，含 `5` 隔离 `FW2` 模态与 `1` 依然未知 `如` = **`431` 闭集**），配套 **`17`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 虚 / Tier B 动 化反成坏体用立 / Tier C 20 纯域根`）、**`8`** 领域劫持别名表与 **`8`** 常用词回归基底、以及 **`57` A 级 + `2` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`203` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。**校验边界**：Checks 1–24 为结构、词表闭集、DAG 无环性、防火墙隔离与 Lean 声明标识符存在性校验，不单独声称释义语义等价已证；Check 25 另行统计逐字语义核审台账（`verified_against_lean=64` · `name_checked_only=202` · `normative_zero_anchor=3`）。
+> **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `239` 个递归衍生字 = **`269` 形式字**（配 `162` 非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 零碰撞正交扩展，含 `5` 隔离 `FW2` 模态与 `1` 依然未知 `如` = **`431` 闭集**），配套 **`16`** 个显式定型的域无关结构算子、**`17`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 域无关结构算子 / Tier B 动 化反成坏体用立 / Tier C 20 纯域根`）、**`8`** 领域劫持别名表与 **`8`** 常用词回归基底、以及 **`57` A 级 + `2` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`203` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。**校验边界**：Checks 1–24 与 26 为结构、词表闭集、DAG 无环性、防火墙隔离、结构算子定型与 Lean 声明标识符存在性校验，不单独声称释义语义等价已证；Check 25 另行统计逐字语义核审台账（`verified_against_lean=64` · `name_checked_only=202` · `normative_zero_anchor=3`）。
 
-## 一、25 重结构、词表与声明名校验 Scorecard（Checks 1–24 仅核结构/词表/DAG/声明名；Check 25 为语义核审台账）
+## 一、26 重结构、词表与声明名校验 Scorecard（Checks 1–24 与 26 仅核结构/词表/DAG/结构算子/声明名；Check 25 为语义核审台账）
 
 | 校验项目 | 实测指标 | 约束要求 | 状态 |
 | :--- | :--- | :--- | :---: |
-| 1. 分层词汇基底与纯语法极限 | v2.5 `53`（`15` 纯语法 + `27` 逻辑 + `4` 序阶 + `6` 数词 + `1` 依然未知）+ v2.6 `109` = **`162`** 字 | 纯语法 `≤ 20`、12 子桶两两互斥、零实词/禁用字碰撞、不假设死字（`如` 保留于 `unmapped_yet`） | PASS |
+| 1. 分层词汇基底与结构算子极限 | v2.5 `53`（`15` 域无关结构算子 + `27` 逻辑 + `4` 序阶 + `6` 数词 + `1` 依然未知）+ v2.6 `109` = **`162`** 字 | 结构算子 `≤ 20`、12 子桶两两互斥、零实词/禁用字碰撞、不假设死字（`如` 保留于 `unmapped_yet`） | PASS |
 | 2. 核心极核定数与引用全覆 | **`30`** 固定基字（`Δ\|ROOTS\| = 0`；全集去重互异、且均被衍生图与经文引用） | 结构基字定数、去重与引用覆检（非极小性语义证明） | PASS |
 | 3. 全图形式字闭集 | `30` 极核 + `239` 衍生 = **`269`** 形式字（闭集 **`431`** 字） | 单字唯一、零借音昵称 | PASS |
 | 4. 递归定义 `0 OOV` | `239/239` 定义式零未定义字 | 严格落于下层形式字与非领域词汇基底 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..10`（`{0: 30, 1: 38, 2: 33, 3: 37, 4: 51, 5: 38, 6: 17, 7: 11, 8: 9, 9: 3, 10: 2}`） | 严格偏序展开 | PASS |
 | 6. 极核全活跃 + 不推二（独） | `30/30` 极核后代 `> 0`；规范立向 `向〔生〕` (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
-| 7. 实仓 Lean 4 声明名存在性校验 | **`193`** 模块 / **`629`** 声明标识符命中 | 扫描 `.lean` 源码匹配模块与声明名（语义核审见 Check 25） | PASS |
+| 7. 实仓 Lean 4 声明名存在性校验 | **`199`** 模块 / **`650`** 声明标识符命中 | 扫描 `.lean` 源码匹配模块与声明名（语义核审见 Check 25） | PASS |
 | 8. 定理 + 支柱 + 《道理经》 | **`88/88`** 定理、`12/12` 支柱、`40/40` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |
 | 9. 四重操作角色分类 | `Invariant=176` · `Projection=49` · `Construction=41` · `Orientation=3` | 严格区分不变纹理、切面、解法与立向 | PASS |
 | 10. 叠词/复合词代数层 | `AA` 叠词 **`7`** 项 · `AB` 复合词 **`22`** 项（`0 OOV`） | `Δ\|GLYPHS\|=0` 合词不造新字 | PASS |
@@ -30,11 +30,12 @@
 | 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`58`** 汉字原语与 **`61`** 定理全落 `431` 闭集（`0 OOV`）；**`52`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；删任一反展开器即失败 | PASS |
 | 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`14/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |
 | 20. FW2 双面字护栏与规范模态隔离 | `17` 字（16 槽，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`5` 字 `勿应宜欲敢`） | Stratum-1 `def_expr` / 经文 / 原生核 / CWM-MECH 零越界出现 | PASS |
-| 21. 三层边界律（虚 · 动 · 域） | `Tier A` 虚 + `Tier B0`（`化反成坏体用立`）+ `Tier C`（**`20`** 纯域根，余 `10` 入 Tier A/B） | `30/30` 极核全覆互斥；CWM 过程字外引零碰撞 | PASS |
+| 21. 三层边界律（域无关结构算子 · 动 · 域） | `Tier A` 域无关结构算子 + `Tier B0`（`化反成坏体用立`）+ `Tier C`（**`20`** 纯域根，余 `10` 入 Tier A/B） | `30/30` 极核全覆互斥；CWM 过程字外引零碰撞 | PASS |
 | 22. 领域劫持登记、常用词回归与 CWM 同形清污 | **`8`** 劫持字标准别名（`退相/鞅聚/扰破/共显/界隐/外源/补开/对易`）+ **`8`** 常用词回归基底（`间/中/实/随/共/未/先/后`） | 释出常用字免误建依赖边；CWM `变` 等 10 字清零误引量子「易」，`盈` 清零「折/退」 | PASS |
 | 23. 古典汉语显式归约表 | **`57`** 条 A 级共识方程 + **`2`** 条 B 级假说（含 `counterexample_watch`） | `≥ 35` A 级等价；`弗:=不之` / `勿:=毋之` 显式挂反例守望 | PASS |
 | 24. 运行时文法与 Wire 契约 | 5 种构词读法 / 306+321+329+407+430 闭集映射 / `zh_grammar` 原语角色双向一致 | 与 `prc_v3_adt_schema.json` 及 `zh_grammar_golden_v1.json` 零漂移 | PASS |
 | 25. 语义核审台账（Semantic Audit Ledger） | `verified_against_lean=64` · `name_checked_only=202` · `normative_zero_anchor=3` | 明确区分「已逐条对照 Lean 核审」「仅声明名存在性校验」「向〔生〕刻意零锚」 | PASS |
+| 26. 域无关结构算子显式定型（`structural_operator_registry`） | **`16`** 字（15 `structural_relators` + `而`）全覆 `G0–G3` 与 `FW2` 槽位 | 零丢弃/零空填料、编译器全保、实仓 Lean 锚点全检 | PASS |
 
 ## 二、全图拓扑结构（`30` 极核 → `12` 大支柱 → `269` 形式字）
 
@@ -115,7 +116,7 @@ flowchart TD
 
 ## 五、递归衍生字谱（Tier 1 – Tier 10，共 `239` 字）
 
-> 每一层的 `X := 公式` 仅使用非领域词汇基底（纯语法虚词 / 逻辑组合子 / 序阶极性 / 有限数词）与**严格更低层**汉字，零循环定义、零生字；并标明所属操作角色（`Invariant` / `Projection` / `Construction` / `Orientation`）。
+> 每一层的 `X := 公式` 仅使用非领域词汇基底（域无关结构算子 / 逻辑组合子 / 序阶极性 / 有限数词）与**严格更低层**汉字，零循环定义、零生字；并标明所属操作角色（`Invariant` / `Projection` / `Construction` / `Orientation`）。
 
 ### Tier 1（本层 `38` 字）
 
@@ -467,9 +468,28 @@ flowchart TD
 
 > `schema_version: 3.1.0` 保留 v2.5 既有 5 桶基核（`53` 字，原 `当` 已三拆为 `即/今/应`）并将非西方 `(字, 位)` 正交功能家族（`109` 字，与 `30 roots ∪ 239 derived ∪ 14 banned_nicknames` 绝对零碰撞）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。
 
-### 8.1 纯语法虚词集（`15` 字 `≤ 20`，零领域与零逻辑语义）
+### 8.1 域无关结构算子集（`15` 字 `≤ 20`，`structural_relators` + `而` 共 `16` 项显式定型）
 
 `为 乃 之 于 亦 从 以 其 在 故 既 然 由 至 虽`
+
+| 算子 | 基底桶 | Erlangen 层级 | 算子族（`operator_family`） | 层级 / FW2 | 编译保留 | 槽位角色摘要 |
+| :---: | :--- | :--- | :--- | :---: | :---: | :--- |
+| **乃** | `structural_relators` | `G0, G1` | `sequential_assessment_copula` | `S1` / `—` | `True` | `then_assess`：承接推演算子（「乃/于是」连接前提与归结）；`copula_affirm`：确认系词判别（「乃」标定同一或成立） |
+| **之** | `structural_relators` | `G0, G1` | `dependency_genitive_relator` | `S1` / `—` | `True` | `genitive_edge`：领属/依赖限定边（A 之 B）；`object_anaphor`：前置宾语回指（V 之）；`nominal_clause_relator`：主谓间名物化关联算子（道之动） |
+| **以** | `structural_relators` | `G1, G2, G3` | `instrumental_causal_quotient_mediator` | `S1/S3_FW2_DUAL` / `FW2-10` | `True` | `instrumental_means`：工具/凭据/方式媒介（以 X 测 Y / 止，以久也）；`causal_reason`：因果/依据引导（以是 / 不以物喜）；`quotient_projection`：G1 商投影触发算子（以表概全 / 以为）；`fw2_s3_purpose`：S3 规范目的隔离位（用以 / 以期，受 FW2-10 守卫） |
+| **为** | `structural_relators` | `G0, G3` | `constitutive_copula_action_fw2` | `S1/S3_FW2_DUAL` / `FW2-03` | `True` | `constitutive_copula`：S1 结构系词/构成映射（止戈为武 / A 为 B，为@作）；`agentive_action`：S1 施为/行为动作（是不为也，为@作）；`normative_purpose_s3`：S3 规范目的/应然义务（为了 / 当为，为@愿，受 FW2-03 隔离且禁动力学锚） |
+| **于** | `structural_relators` | `G1, G2` | `locus_domain_comparison_anchor` | `S1` / `—` | `True` | `locus_domain`：处所/语境域锚定（游于溟 / 于某境）；`comparison_anchor`：G2 偏序比较基准（高于 / 低于 / 同于） |
+| **从** | `structural_relators` | `G0, G1` | `source_origin_derivation_relator` | `S1` / `—` | `True` | `source_origin`：起点/来源引导（从 X 至 Y）；`structural_following`：顺从/依从前件展开（从而） |
+| **其** | `structural_relators` | `G0` | `context_indexed_anaphor_possessive` | `S1` / `—` | `True` | `anaphoric_possessive`：语境索引领属回指（其表 / 其值，编译期严禁剥除）；`modal_epistemic_marker`：语境焦点/探询提示算子（其然乎） |
+| **亦** | `structural_relators` | `G0` | `additive_conjunctive_echo` | `S1` / `—` | `True` | `additive_echo`：平行加合/共真呼应（亦步亦趋 / 亦然） |
+| **在** | `structural_relators` | `G0, G1` | `locative_containment_relator` | `S1` / `—` | `True` | `locative_state`：处境/域内所在（在于某界 / 在粗细之间） |
+| **故** | `structural_relators` | `G0, G3` | `causal_consequence_relator_fw2` | `S1/S3_FW2_DUAL` / `FW2-07` | `True` | `inferential_therefore`：S1 因果/推论连结（故 = 因此 / ⊢）；`agentive_intent_s3`：S3 主体意图/问责理由（故意 / 无故，受 FW2-07 隔离） |
+| **既** | `structural_relators` | `G1` | `antecedent_phase_aspect_monitor` | `S2` / `—` | `True` | `completed_antecedent`：S2 既成前件/有限前缀监视条件（既然 / 已经，对应 FW1 有限监控前置态） |
+| **由** | `structural_relators` | `G0, G1, G3` | `causal_pathway_mediation_relator` | `S1` / `—` | `True` | `pathway_source`：途径/由来起点（由之 / 由此及彼） |
+| **然** | `structural_relators` | `G0` | `anaphoric_affirmation_concessive_pivot` | `S1` / `—` | `True` | `anaphoric_so`：指代前件如是成立（不然 / 否则 / 然）；`contrastive_pivot`：承转枢轴（然而 / 虽然） |
+| **虽** | `structural_relators` | `G0` | `concessive_presupposition_relator` | `S1` / `—` | `True` | `concessive_although`：让步前提保留算子（虽 X 亦 Y，保留 X 真值而不被擦除） |
+| **至** | `structural_relators` | `G1, G2` | `destination_limit_endpoint_relator` | `S1` / `—` | `True` | `destination_endpoint`：到达终点/极限界标（从 X 至 Y / 至于极） |
+| **而** | `logic_combinators` | `G0, G3` | `sequential_relational_bridge_fw2` | `S1/S3_FW2_DUAL` / `FW2-09` | `True` | `sequential_compose`：S1 有向顺承关系复合（«而» / K4OpSeq，异于可交换「与」）；`adversative_contrast`：S1 对照转折连接（然而 / 非…而…）；`fw2_normative_rebuke`：S3 隐含道义责备隔离位（然而不应如此，受 FW2-09 守卫） |
 
 ### 8.2 逻辑、量词、模态与关系组合子（`27` 字，对应 Lean `Init` `Prop`/`Rel` 基底）
 
@@ -524,7 +544,7 @@ flowchart TD
 | `FW2-07` | **故** | 是 | 逻辑因果推论连接词（「故」= 因此 / ⊢） | 有意/故意（agentive intent）或规范正当理由（「无故 / 故意」） | Stratum-1 限作推论连词「故」；涉及主体动机或规范问责时显式拆出主体意图位。 |
 | `FW2-08` | **上** | 是 | 序阶位置与方向算子（「上界 / 上升 / 上层」，order_polarity） | 价值崇尚（「尚 / 上贤 / 上善」的规范推崇序） | Stratum-1 限作偏序上界与空间/层级方位；严禁将偏序「上」偷渡为伦理「更善/更优」。 |
 | `FW2-09` | **而** | 是 | 纯合取/顺承/转折关系连接算子（logic_combinators） | 道义转折或规范责备（「然而不应如此」的隐含应然评判） | Stratum-1 仅作中性逻辑连接与顺序转承；不得在「而」后夹带未声明的规范前提。 |
-| `FW2-10` | **以** | 是 | 工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，pure_grammar） | 规范目的（「用以 / 以期」所指价值目标） | Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。 |
+| `FW2-10` | **以** | 是 | 工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，structural_relators） | 规范目的（「用以 / 以期」所指价值目标） | Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。 |
 | `FW2-11` | **可** | 是 | 动力学或逻辑可能性模态（「可达 / 可以 / ◇」，logic_combinators） | 规范许可（「可以 / 允许」，deontic P = ¬O¬） | Stratum-1 限作可达/可能模态 ◇；严禁将「技术上可行」偷渡为「规范上允许」。 |
 | `FW2-12` | **必** | 是 | 动力学或逻辑必然性模态（「必然 / □」，logic_combinators） | 规范绝对义务（「必须 / 必定应当」，deontic O） | Stratum-1 限作必然成立算子 □；严禁将「演化必然」偷渡为「规范必须」。 |
 | `FW2-13` | **宁** | 否 | 外显实然选择对比（极罕用于 Stratum-1；探询反诘用「岂」） | 规范权衡取舍（「与其…宁…」的 Stratum-3 价值抉择） | 留在 CWM 与 S3 取舍位型；不得在无参量声明下用于 Stratum-1 机制优选。 |
@@ -533,10 +553,10 @@ flowchart TD
 | `FW2-15b` | **信** | 否 | 信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字） | 人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL） | 在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度；伦理「守信」显式双分并受 FW2 隔离。 |
 | `FW2-16` | **常** | 否 | 动力学不变量 / 稳态常律（「常稳 / 静有常」，derived 形式字） | 伦理常道 / 纲常规范（「常德 / 恒道」S3 规范执守） | 在 `derived` 锁定为步序/时间不变性；禁止将规律之「常」直接推为应当遵循的「常道」。 |
 
-## 十、三层边界律（Tier A 虚 · Tier B 动 · Tier C 域）与 `8` 领域劫持 + `8` 回归基底登记表
+## 十、三层边界律（Tier A 域无关结构算子 · Tier B 动 · Tier C 域）与 `8` 领域劫持 + `8` 回归基底登记表
 
-- **依赖铁律**：`Tier A (虚 / Zero-Dynamics Pure-Logic) -> Tier B0 (不可约动基) -> Tier B1 (通用过程衍生) -> Tier C (分域公理根) -> Composite Theorems`
-- **Tier A（虚 · 非领域结构算子）**：涵盖 `lexical_substrate` 12 子桶及旧 30 根中 `10` 枚结构/过程根（`际 合 同 分 界 入 步 态 序 律`）。
+- **依赖铁律**：`Tier A (域无关结构算子 / Zero-Dynamics Pure-Logic) -> Tier B0 (不可约动基) -> Tier B1 (通用过程衍生) -> Tier C (分域公理根) -> Composite Theorems`
+- **Tier A（域无关结构算子）**：涵盖 `lexical_substrate` 12 子桶及旧 30 根中 `10` 枚结构/过程根（`际 合 同 分 界 入 步 态 序 律`）。
 - **Tier B（动 · 通用过程层）**：不可约 7 基 `b0_irreducible = 化反成坏体用立`；通用衍生/对偶 `b1_process_duals = 动静存亡变定往来进退升降聚散离隔越跨起止续断顺逆返环流显隐虚行作取舍观遇承通闭开`；CWM 共享过程字（`化定进虚取舍观变断盈盛衰治乱`）在此交连引用而不撞入 `lexical_substrate`。
 - **Tier C（域 · `20` 纯分域公理根）**：
   - `C1` 量度与耗散储耗（6）：`量 限 储 耗 补 失`
@@ -601,12 +621,12 @@ flowchart TD
 | **它** | `他` | `graphic_variant` | 第三人称/他者异体 |
 | **恶** | `乌` | `interrogative` | 疑问读 wū 归于「乌/何」 |
 | **没** | `无` | `negation_existential` | 存无否定异体 |
-| **休** | `勿` | `normative_prohibitive` | 禁戒助词归一于 FW2「勿」 |
+| **休** | `勿` | `normative_prohibitive` | 禁戒模态算子归一于 FW2「勿」 |
 | **暨** | `与` | `conjunction` | 并列连词「与/及」 |
 | **迨** | `及` | `temporal_reach` | 时间/步序可达「及/至」 |
 | **迄** | `至` | `temporal_reach` | 终极到达「至」 |
 | **惟** | `唯` | `restrictive_focus` | 限止聚焦词「唯」 |
-| **维** | `唯` | `restrictive_focus` | 发语/限止虚词归「唯」 |
+| **维** | `唯` | `restrictive_focus` | 发语/限止聚焦算子归「唯」 |
 | **党** | `倘` | `counterfactual` | 古反事实假设 tǎng 归「倘」 |
 | **佥** | `皆` | `quantifier` | 全称量词「皆」 |
 | **啻** | `仅` | `restrictive_focus` | 限止副词「仅」 |
@@ -615,7 +635,7 @@ flowchart TD
 | **逮** | `及` | `temporal_reach` | 可达「及/至」 |
 | **邪** | `乎` | `modal_particle` | 句末疑问语力 yé 归「乎」 |
 | **耶** | `乎` | `modal_particle` | 句末疑问语力归「乎」 |
-| **渠** | `岂` | `interrogative` | 反诘语气虚词归「岂」 |
+| **渠** | `岂` | `interrogative` | 反诘算子归「岂」 |
 | **俩** | `两` | `numeral_fusion` | 二数合音「两」 |
 | **而已** | `耳` | `compound_fusion` | 句末紧上界限止「耳」 |
 | **是以** | `以是` | `compound_fusion` | 介宾倒装「以+是」 |

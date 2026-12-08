@@ -2679,7 +2679,7 @@
       "category": "PARTICLE_ASSESS",
       "fiber": "GrammarParticle",
       "erlangen": "G0_LOGIC",
-      "stratum": "S1",
+      "stratum": "S2",
       "forbid_lean_anchors": false,
       "unfolding_mode": "halting_closing",
       "supported_shifts": [
@@ -2832,7 +2832,36 @@
       "senses": [
         {
           "sense": "copula_act",
-          "gloss": "为/作/成为 (be/act-as/deem)"
+          "gloss": "为/作/成为 (be/act-as/deem)",
+          "school": "act",
+          "sense_tag": "为@作",
+          "category": "VERB_COPULA",
+          "erlangen": "G0_LOGIC",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "hint_glyphs": [
+            "戈",
+            "武",
+            "以",
+            "作"
+          ]
+        },
+        {
+          "sense": "normative_purpose",
+          "gloss": "为了/当为/规范目的 (for the sake of / normative purpose, FW2 S3)",
+          "school": "purpose",
+          "sense_tag": "为@愿",
+          "category": "MODAL_DEONTIC",
+          "erlangen": "G5_FW2",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "hint_glyphs": [
+            "为了",
+            "应为",
+            "当为",
+            "愿"
+          ]
         }
       ]
     },

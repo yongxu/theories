@@ -1,5 +1,6 @@
 import ConstructiveSynthesis.PartialObsSynthesis
 import ConstructiveSynthesis.APSSelfGeneration
+import ConstructiveSynthesis.GeneralFolkTheorem
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 import ConstructiveSynthesis.VilleSupermartingale
 import ConstructiveSynthesis.ExponentialBarrierCrossing
@@ -23,10 +24,14 @@ exponential barrier-crossing bound, active sequential detection, and non-station
    finite-state stabilization in `≤ 2 ^ |X|` steps (`finite_exec_synthesis`), sharp physical probe
    resolution–reserve threshold (`probe_resolution_reserve_iff`), and safety-active coupled-bus
    viability separation (`coupledBus_ignoring_coupling_fails`).
-2. `ConstructiveSynthesis.APSSelfGeneration` (`ConstructiveSynthesis.APS`):
+2. `ConstructiveSynthesis.APSSelfGeneration` (`ConstructiveSynthesis.APS`) &
+   `ConstructiveSynthesis.GeneralFolkTheorem` (`ConstructiveSynthesis.Folk`):
    Abreu–Pearce–Stacchetti repeated-game self-generation (`mem_selfGenSet_iff_ppe`), exact
    Guarded-Commons `(δ, γ)` cooperation phase transition (`aps_phase_transition_and_coexistence`),
-   and coexistence preservation of the `not_entails` firewall (`coexistence_preserves_not_entails`).
+   coexistence preservation of the `not_entails` firewall (`coexistence_preserves_not_entails`),
+   Fudenberg–Maskin `n`-player full-dimensionality stick-and-carrot Folk theorem
+   (`folk_fudenberg_maskin_self_generating`, `folk_fudenberg_maskin_ppe`), and 2-player
+   Prisoner's Dilemma low-discount impossibility wall (`folk_low_discount_impossible_wall`).
 3. `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture` (`ConstructiveSynthesis.ReflectiveCapture`):
    Pure `0`-axiom (`Init` + `Becoming.*`) reflective capture laws: active self-blinding rewrite
    (`active_self_blinding_rewrite_witness`), Lawvere reflective blind-spot impossibility

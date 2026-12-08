@@ -107,13 +107,9 @@ private theorem taint_le_join_right {a x y : Taint}
 
 private theorem subsetNat_append_both {a b c : List Nat}
     (h1 : subsetNat a c = true) (h2 : subsetNat b c = true) :
-    subsetNat (a ++ b) c = true := by
-  induction a with
-  | nil => exact h2
-  | cons x xs ih =>
-    have hp := bool_and_true.mp h1
-    apply bool_and_true.mpr
-    exact ⟨hp.1, ih hp.2⟩
+    subsetNat (a ++ b) c = true :=
+  Becoming.ListTests.all_true_iff.mpr fun _ hx =>
+    (Becoming.ListTests.mem_append_iff.mp hx).elim (Becoming.ListTests.all_mem h1) (Becoming.ListTests.all_mem h2)
 
 private theorem taint_join_mono {a1 a2 b1 b2 : Taint}
     (h1 : Taint.le a1 b1 = true) (h2 : Taint.le a2 b2 = true) :
@@ -122,13 +118,13 @@ private theorem taint_join_mono {a1 a2 b1 b2 : Taint}
   cases a2 with | mk sa2 oa2 ea2 =>
   cases b1 with | mk sb1 ob1 eb1 =>
   cases b2 with | mk sb2 ob2 eb2 =>
-  have p1 := bool_and_true.mp h1
-  have q1 := bool_and_true.mp p1.1
-  have p2 := bool_and_true.mp h2
-  have q2 := bool_and_true.mp p2.1
-  apply bool_and_true.mpr
+  have p1 := Becoming.ListTests.and_true_iff.mp h1
+  have q1 := Becoming.ListTests.and_true_iff.mp p1.1
+  have p2 := Becoming.ListTests.and_true_iff.mp h2
+  have q2 := Becoming.ListTests.and_true_iff.mp p2.1
+  apply Becoming.ListTests.and_true_iff.mpr
   constructor
-  · apply bool_and_true.mpr
+  · apply Becoming.ListTests.and_true_iff.mpr
     constructor
     · have hs1 := q1.1
       have hs2 := q2.1

@@ -109,10 +109,7 @@ theorem sweet_spot_witness :
     mid.totalBurden ≤ budget ∧
       budget + 1 ≤ coarse.totalBurden ∧
       budget + 1 ≤ fine.totalBurden := by
-  refine ⟨?_, ?_, ?_⟩
-  · exact Nat.le_trans (Nat.le_refl 9) (Nat.le_succ 9)
-  · exact Nat.le_trans (Nat.le_refl 11) (Nat.le_succ 11 |> fun h => Nat.le_trans h (Nat.le_succ _ |> fun h2 => Nat.le_trans h2 (Nat.le_trans (Nat.le_succ _) (Nat.le_trans (Nat.le_succ _) (Nat.le_succ _)))))
-  · exact Nat.le_trans (Nat.le_refl 11) (Nat.le_trans (Nat.le_succ 11) (Nat.le_trans (Nat.le_succ 12) (Nat.le_trans (Nat.le_succ 13) (Nat.le_succ 14))))
+  decide
 
 /-- 5. Frozen stale ontology drains reserve `3 → 1 → 0`, whereas live revocable
 revision via `VStorage natAddBase` certifies eternal `VGfp` viability. -/

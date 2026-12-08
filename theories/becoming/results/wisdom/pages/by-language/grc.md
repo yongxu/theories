@@ -17,7 +17,7 @@
 | [greek/epicurean](../by-system/greek.md) | 11 | 11 | 12 |
 | [greek/epicurean/scholia](../by-system/greek.md) | 1 | 1 | 1 |
 | [greek/historiography/polybian](../by-system/greek.md) | 8 | 8 | 9 |
-| [greek/historiography/thucydidean](../by-system/greek.md) | 9 | 9 | 9 |
+| [greek/historiography/thucydidean](../by-system/greek.md) | 9 | 9 | 10 |
 | [greek/medicine/galenic](../by-system/greek.md) | 2 | 2 | 2 |
 | [greek/medicine/hippocratic](../by-system/greek.md) | 8 | 8 | 8 |
 | [greek/neoplatonic](../by-system/greek.md) | 2 | 2 | 2 |
@@ -1005,6 +1005,12 @@ Original text owed
 - `s-greek-plato-good` · independent line `s-greek-plato-good` · [greek/platonic](../by-system/greek.md)
 - Source: Plato, Republic, VI 508e–509b, John Burnet, Platonis Opera, Perseus Greek text
 - [what-the-dynamics-leave-open](../what-the-dynamics-leave-open.md) · **divergence** · **checked** by a second reader — The Good has priority over what is known and grounds knowledge.
+
+<span lang="grc-Grek">ἡγούμεθα γὰρ τό τε θεῖον δόξῃ τὸ ἀνθρώπειόν τε σαφῶς διὰ παντὸς ὑπὸ φύσεως ἀναγκαίας, οὗ ἂν κρατῇ, ἄρχειν·</span>
+
+- `s-greek-thucydides-melos-power` · independent line `s-greek-thucydides-melos-power` · [greek/historiography/thucydidean](../by-system/greek.md)
+- Source: Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, Thucydides, Historiae, PerseusDL canonical-greekLit TEI (CC BY-SA 4.0)
+- [what-the-dynamics-leave-open](../what-the-dynamics-leave-open.md) · **divergence** · not read by a second reader — δίκαια μὲν... οὗ ἂν κρατῇ, ἄρχειν (power necessity as universal rule)
 
 
 ## [what-the-step-across-standpoints-reaches](../what-the-step-across-standpoints-reaches.md)

@@ -68,28 +68,23 @@ def valGatedOrbit (wa : WriteAccess) (restoreGain recalCost drainStep : Nat)
   | t + 1 => valGatedStep wa restoreGain recalCost drainStep (sigStream t)
       (valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ t)
 
+private theorem sub_drain_step {x k d r₀ : Nat} (hd : 0 < d) (ih : x ≤ r₀ - k) :
+    x - d ≤ r₀ - (k + 1) :=
+  Nat.le_trans (Becoming.Naturals.sub_antitone x hd)
+    (Becoming.Naturals.sub_sub r₀ k 1 ▸ Nat.sub_le_sub_right ih 1)
+
 /-- Auxiliary: under constant rejection (`valMap sig = false`) and `0 < drainStep`, the orbit
 drops by at least `t` steps (bounded above by `r₀ - t`) and hits `0` by `t = r₀`. -/
 theorem valGatedOrbit_hijack_bound (wa : WriteAccess) (restoreGain recalCost drainStep : Nat)
     (sigStream : Nat → Bool) (r₀ : Nat)
     (hHijack : ∀ t, wa.valMap (sigStream t) = false)
     (hDrain : 0 < drainStep) :
-    ∀ t, valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ t ≤ r₀ - t := by
-  intro t
-  induction t with
-  | zero => exact Nat.le_refl r₀
-  | succ k ih =>
-    change valGatedStep wa restoreGain recalCost drainStep (sigStream k)
-        (valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k) ≤ r₀ - (k + 1)
-    unfold valGatedStep
-    rw [hHijack k]
-    have hStep1 : valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k - drainStep ≤
-        valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k - 1 :=
-      Becoming.Naturals.sub_antitone _ hDrain
-    have hStep2 : valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k - 1 ≤ (r₀ - k) - 1 :=
-      Nat.sub_le_sub_right ih 1
-    have hFinal : (r₀ - k) - 1 = r₀ - (k + 1) := Becoming.Naturals.sub_sub r₀ k 1
-    exact Nat.le_trans hStep1 (hFinal ▸ hStep2)
+    ∀ t, valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ t ≤ r₀ - t
+  | 0 => Nat.le_refl r₀
+  | k + 1 => by
+    change valGatedStep wa restoreGain recalCost drainStep (sigStream k) _ ≤ r₀ - (k + 1)
+    unfold valGatedStep; rw [hHijack k]
+    exact sub_drain_step hDrain (valGatedOrbit_hijack_bound wa restoreGain recalCost drainStep sigStream r₀ hHijack hDrain k)
 
 /-- **Active Immune Rejection from Type/Valence Hijack:**
 Even when the corrective signal `corrSig` is syntactically distinct from the nominal signal
@@ -165,124 +160,83 @@ def frozenSymbolShiftOrbit (tShift shiftDrain r₀ : Nat) : Nat → Nat
   | t + 1 => frozenSymbolShiftStep tShift shiftDrain t (frozenSymbolShiftOrbit tShift shiftDrain r₀ t)
 
 theorem liveHandleShiftOrbit_before (h : LiveHandle) (tShift shiftDrain r₀ : Nat) :
-    ∀ t, t ≤ tShift → liveHandleShiftOrbit h tShift shiftDrain r₀ t = r₀ := by
-  intro t ht
-  induction t with
-  | zero => rfl
-  | succ k ih =>
-    have hkLt : k < tShift := ht
-    have hkLe : k ≤ tShift := Nat.le_of_lt hkLt
-    change liveHandleShiftStep h tShift shiftDrain k (liveHandleShiftOrbit h tShift shiftDrain r₀ k) = r₀
-    unfold liveHandleShiftStep
-    rw [if_pos hkLt]
-    exact ih hkLe
+    ∀ t, t ≤ tShift → liveHandleShiftOrbit h tShift shiftDrain r₀ t = r₀
+  | 0, _ => rfl
+  | k + 1, ht => by
+    change liveHandleShiftStep h tShift shiftDrain k _ = r₀
+    have hLt : k < tShift := ht
+    unfold liveHandleShiftStep; rw [if_pos hLt]
+    exact liveHandleShiftOrbit_before h tShift shiftDrain r₀ k (Nat.le_of_lt ht)
 
 theorem liveHandleShiftOrbit_during (h : LiveHandle) (tShift shiftDrain r₀ : Nat)
     (hPass : 0 < h.passthrough) :
     ∀ k, k ≤ h.recalBound →
-      liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + k) = r₀ - k * shiftDrain := by
-  intro k hk
-  induction k with
-  | zero =>
+      liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + k) = r₀ - k * shiftDrain
+  | 0, _ => by
     rw [Nat.add_zero, Nat.zero_mul, Nat.sub_zero]
     exact liveHandleShiftOrbit_before h tShift shiftDrain r₀ tShift (Nat.le_refl tShift)
-  | succ m ih =>
-    have hmLe : m ≤ h.recalBound := Nat.le_of_lt hk
-    have hAdd : tShift + (m + 1) = (tShift + m) + 1 := Nat.add_assoc tShift m 1
-    have hNotLt : ¬ (tShift + m < tShift) := Nat.not_lt.mpr (Nat.le_add_right tShift m)
-    have hInWin : tShift + m < tShift + h.recalBound := Nat.add_lt_add_left hk tShift
-    rw [hAdd]
-    change liveHandleShiftStep h tShift shiftDrain (tShift + m)
-        (liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + m)) = r₀ - (m + 1) * shiftDrain
+  | m + 1, hk => by
+    rw [← Nat.add_assoc tShift m 1]
+    change liveHandleShiftStep h tShift shiftDrain (tShift + m) _ = r₀ - (m + 1) * shiftDrain
     unfold liveHandleShiftStep
-    rw [if_neg hNotLt, if_pos hPass, if_pos hInWin]
-    rw [ih hmLe, Becoming.Naturals.sub_sub, Nat.succ_mul]
+    rw [if_neg (Nat.not_lt.mpr (Nat.le_add_right tShift m)), if_pos hPass,
+        if_pos (Nat.add_lt_add_left hk tShift),
+        liveHandleShiftOrbit_during h tShift shiftDrain r₀ hPass m (Nat.le_of_lt hk),
+        Becoming.Naturals.sub_sub, Nat.succ_mul]
 
 theorem liveHandleShiftOrbit_after (h : LiveHandle) (tShift shiftDrain r₀ : Nat)
     (hPass : 0 < h.passthrough) :
     ∀ m, liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + h.recalBound + m) =
-      liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + h.recalBound) := by
-  intro m
-  induction m with
-  | zero => rfl
-  | succ j ih =>
-    have hAdd : tShift + h.recalBound + (j + 1) = (tShift + h.recalBound + j) + 1 :=
-      Nat.add_assoc (tShift + h.recalBound) j 1
-    have hGeShift : tShift ≤ tShift + h.recalBound + j :=
-      Nat.le_trans (Nat.le_add_right tShift h.recalBound) (Nat.le_add_right _ j)
-    have hNotLtShift : ¬ (tShift + h.recalBound + j < tShift) := Nat.not_lt.mpr hGeShift
-    have hGeWin : tShift + h.recalBound ≤ tShift + h.recalBound + j := Nat.le_add_right _ j
-    have hNotLtWin : ¬ (tShift + h.recalBound + j < tShift + h.recalBound) := Nat.not_lt.mpr hGeWin
-    rw [hAdd]
-    change liveHandleShiftStep h tShift shiftDrain (tShift + h.recalBound + j)
-        (liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + h.recalBound + j)) =
       liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + h.recalBound)
+  | 0 => rfl
+  | j + 1 => by
+    rw [← Nat.add_assoc (tShift + h.recalBound) j 1]
+    change liveHandleShiftStep h tShift shiftDrain (tShift + h.recalBound + j) _ = _
     unfold liveHandleShiftStep
-    rw [if_neg hNotLtShift, if_pos hPass, if_neg hNotLtWin]
-    exact ih
+    rw [if_neg (Nat.not_lt.mpr (Nat.le_trans (Nat.le_add_right tShift h.recalBound) (Nat.le_add_right _ j))),
+        if_pos hPass, if_neg (Nat.not_lt.mpr (Nat.le_add_right _ j))]
+    exact liveHandleShiftOrbit_after h tShift shiftDrain r₀ hPass j
 
 theorem liveHandleShiftOrbit_lower_bound (h : LiveHandle) (tShift shiftDrain r₀ : Nat)
-    (hPass : 0 < h.passthrough) :
-    ∀ t, r₀ - shiftDrain * h.recalBound ≤ liveHandleShiftOrbit h tShift shiftDrain r₀ t := by
-  intro t
+    (hPass : 0 < h.passthrough) (t : Nat) :
+    r₀ - shiftDrain * h.recalBound ≤ liveHandleShiftOrbit h tShift shiftDrain r₀ t := by
   cases Nat.lt_or_ge t tShift with
   | inl hLt =>
     rw [liveHandleShiftOrbit_before h tShift shiftDrain r₀ t (Nat.le_of_lt hLt)]
     exact Nat.sub_le r₀ _
   | inr hGe =>
-    have hDecomp : t = tShift + (t - tShift) := (Becoming.add_sub_of_le hGe).symm
-    rw [hDecomp]
+    rw [← Becoming.add_sub_of_le hGe]
     cases Nat.lt_or_ge (t - tShift) h.recalBound with
     | inl hIn =>
-      have hkLe : t - tShift ≤ h.recalBound := Nat.le_of_lt hIn
-      rw [liveHandleShiftOrbit_during h tShift shiftDrain r₀ hPass (t - tShift) hkLe]
-      have hMulLe : (t - tShift) * shiftDrain ≤ shiftDrain * h.recalBound := by
-        rw [Nat.mul_comm shiftDrain h.recalBound]
-        exact Nat.mul_le_mul_right shiftDrain hkLe
-      exact Becoming.Naturals.sub_antitone r₀ hMulLe
+      rw [liveHandleShiftOrbit_during h tShift shiftDrain r₀ hPass (t - tShift) (Nat.le_of_lt hIn),
+          Nat.mul_comm shiftDrain h.recalBound]
+      exact Becoming.Naturals.sub_antitone r₀ (Nat.mul_le_mul_right shiftDrain (Nat.le_of_lt hIn))
     | inr hOut =>
-      have hKDecomp : t - tShift = h.recalBound + ((t - tShift) - h.recalBound) :=
-        (Becoming.add_sub_of_le hOut).symm
-      rw [hKDecomp, ← Nat.add_assoc tShift h.recalBound ((t - tShift) - h.recalBound)]
-      rw [liveHandleShiftOrbit_after h tShift shiftDrain r₀ hPass]
-      rw [liveHandleShiftOrbit_during h tShift shiftDrain r₀ hPass h.recalBound (Nat.le_refl _)]
-      rw [Nat.mul_comm shiftDrain h.recalBound]
+      rw [← Becoming.add_sub_of_le hOut, ← Nat.add_assoc,
+          liveHandleShiftOrbit_after h tShift shiftDrain r₀ hPass,
+          liveHandleShiftOrbit_during h tShift shiftDrain r₀ hPass h.recalBound (Nat.le_refl _),
+          Nat.mul_comm shiftDrain h.recalBound]
       exact Nat.le_refl _
 
 theorem frozenSymbolShiftOrbit_before (tShift shiftDrain r₀ : Nat) :
-    ∀ t, t ≤ tShift → frozenSymbolShiftOrbit tShift shiftDrain r₀ t = r₀ := by
-  intro t ht
-  induction t with
-  | zero => rfl
-  | succ k ih =>
-    have hkLt : k < tShift := ht
-    change frozenSymbolShiftStep tShift shiftDrain k (frozenSymbolShiftOrbit tShift shiftDrain r₀ k) = r₀
-    unfold frozenSymbolShiftStep
-    rw [if_pos hkLt]
-    exact ih (Nat.le_of_lt hkLt)
+    ∀ t, t ≤ tShift → frozenSymbolShiftOrbit tShift shiftDrain r₀ t = r₀
+  | 0, _ => rfl
+  | k + 1, ht => by
+    change frozenSymbolShiftStep tShift shiftDrain k _ = r₀
+    have hLt : k < tShift := ht
+    unfold frozenSymbolShiftStep; rw [if_pos hLt]
+    exact frozenSymbolShiftOrbit_before tShift shiftDrain r₀ k (Nat.le_of_lt ht)
 
 theorem frozenSymbolShiftOrbit_upper_bound (tShift shiftDrain r₀ : Nat) (hDrain : 0 < shiftDrain) :
-    ∀ k, frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + k) ≤ r₀ - k := by
-  intro k
-  induction k with
-  | zero =>
+    ∀ k, frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + k) ≤ r₀ - k
+  | 0 => by
     rw [Nat.add_zero, Nat.sub_zero, frozenSymbolShiftOrbit_before tShift shiftDrain r₀ tShift (Nat.le_refl _)]
     exact Nat.le_refl r₀
-  | succ m ih =>
-    have hAdd : tShift + (m + 1) = (tShift + m) + 1 := Nat.add_assoc tShift m 1
-    have hNotLt : ¬ (tShift + m < tShift) := Nat.not_lt.mpr (Nat.le_add_right tShift m)
-    rw [hAdd]
-    change frozenSymbolShiftStep tShift shiftDrain (tShift + m)
-        (frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m)) ≤ r₀ - (m + 1)
-    unfold frozenSymbolShiftStep
-    rw [if_neg hNotLt]
-    have h1 : frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m) - shiftDrain ≤
-        frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m) - 1 :=
-      Becoming.Naturals.sub_antitone _ hDrain
-    have h2 : frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m) - 1 ≤ (r₀ - m) - 1 :=
-      Nat.sub_le_sub_right ih 1
-    have h3 : (r₀ - m) - 1 = r₀ - (m + 1) := Becoming.Naturals.sub_sub r₀ m 1
-    exact Nat.le_trans h1 (h3 ▸ h2)
+  | m + 1 => by
+    rw [← Nat.add_assoc tShift m 1]
+    change frozenSymbolShiftStep tShift shiftDrain (tShift + m) _ ≤ r₀ - (m + 1)
+    unfold frozenSymbolShiftStep; rw [if_neg (Nat.not_lt.mpr (Nat.le_add_right tShift m))]
+    exact sub_drain_step hDrain (frozenSymbolShiftOrbit_upper_bound tShift shiftDrain r₀ hDrain m)
 
 /-- **LiveHandle Recalibration Survives Context Shift (vs. FrozenSymbol Collapse):**
 Given a `LiveHandle` with nonzero pass-through (`0 < h.passthrough`) and initial headroom

@@ -236,23 +236,23 @@
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
       ],
-      "sha256": "32657ea2d263a5a0f342c373db84569a53c83707f9467ab1d519d67befc50746"
+      "sha256": "c65f197bca8514aca3d12ffea1691bbdace4cac169977b184e72d080887feb87"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "51e021a461cd73f4c45648d6fd0e8bba34e1dde11f0aa5403fb0d8623f23cd19"
+      "sha256": "74b8a467bd014cef4ee8a453383f4d5fdca38b78c32831c2ba5175ed92b8bf0f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
       "role": "integration",
-      "sha256": "1bd457400ec6d3458a347f1f71d62a8ab98fab64c99418c8d5f8183e68e2c6d9"
+      "sha256": "fc3b8c158f3da2ad5cc973fff928e1355ed2935dd5a0a53daf877190a944470f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
       "role": "provenance",
-      "sha256": "db23cf4ddcfb9764b48a2629f4685b6a32242058e08a6f232512a8389269fa40"
+      "sha256": "83940bf5033add6b37e518f7ca992c5e64a658efec2a6591f3ddf696912bc274"
     },
     {
       "path": "experiments/live-gpu-resident-guard/RESULTS.md",
