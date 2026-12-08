@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "id": "wisdom-root-necessity-and-rival-assessment",
+  "title": {
+    "en": "Wisdom root: layered necessity adjudication, five-rival confrontation, and blind comparison lab",
+    "zh": "智慧之根：分层必要性裁定、五路竞争框架交锋与盲化对照实验"
+  },
+  "kind": "assessment",
+  "status": "reviewed-scoped",
+  "family": "F08",
+  "reviewed_at_utc": "2026-12-08T12:03:00+00:00",
+  "statement": {
+    "en": "Auditing October foundational studies alongside November–December Lean modules and the 611-link cross-civilizational ledger rejects full-core universal indispensability (narrowing strict whole-number balance, finite lists, global Nat clocks, Prop/Bool indicators, a single coarsest rulebook, and context-free dictionaries to Tier 2 choices alongside explicit exclusions for normative orientation, contemplation, concrete histories, and 237 unproved dynamical links) while substantiating Tier 1 cross-representation relational necessities (observation separability, timely reach, dissipative/four-wall headroom, non-possessive coupling and handoff, anti-capture legitimacy, and finite-prefix/is-ought/context bounds) scoped to six theory-neutral wisdom capacities; in a pre-registered 12-dilemma blind comparison lab under NEVER_CERTIFIED_BY_FINITE_LOGS, 3/5 hypotheses passed (H3 kappa = 1.0, H4 limits 6/6 and W08 underdetermination 2/2, H5 self-application 4/4) while H1 and H2 were DEFEATED (0.0 vs 0.0 ad-hoc patches and 1.0 vs 1.0 trap recall on W01..W07) against a steelmanned plural rival.",
+    "zh": "综合审计 10 月基础研究与 11–12 月 Lean 模块及 611 条跨文明分歧账本后，全核心普遍不可替代性被否决（将严格自然数平衡、有限列表、单一全局 Nat 时钟、Prop/Bool 指示器、单一最粗规则表与无语境字典收窄为 Tier 2 模型局部选择，并明确排除规范立向、观照静默、具体历史路径与 237 条未证动力学连接），同时围绕六项理论中立智慧能力证实了 Tier 1 跨表示关系必要性（观测可分性、及时可达、耗散余量与四面墙相律、非占有扶助与代际交接、反捕获评价合法性及有限前缀/律义独立/语境索引边界）；在保持 NEVER_CERTIFIED_BY_FINITE_LOGS 的预注册 12 困境盲测实验中，3/5 假说通过（H3 kappa = 1.0，H4 边界遵守 6/6 与 W08 不决检出 2/2，H5 自我应用 4/4），而 H1 与 H2 在迎战钢人化多元竞争框架时被证伪 DEFEATED（W01..W07 特设补丁均值 0.0 vs 0.0，陷阱召回 1.0 vs 1.0）。"
+  },
+  "hypotheses": [
+    {
+      "en": "Three-branch layered adjudication anchored to six theory-neutral wisdom capacities (prudent discrimination, timely turnaround, anti-capture deliberation, non-possessive support, self-effacing handoff, finite-prefix humility): Tier 1 cross-representation invariants are substantiated via theory-neutral AbstractDynamics converse theorems and multi-agent/legitimacy modules, Tier 2 coding scaffolds are non-universal, and ultimate normative orientation, contemplation, concrete history, and open empirical frontiers stay explicitly excluded.",
+      "zh": "以六项理论中立智慧能力（审慎辨别、知止转向、防捕获共议、非占有扶助、有序退场交接、有限前缀谦逊）锚定三分支分层裁定：Tier 1 跨表示不变量由理论中立的 AbstractDynamics 逆定理及多主体/合法性模块证实，Tier 2 编码脚手架非普遍必要，规范终极立向、观照体验、具体历史与开放经验前沿明示排除。"
+    },
+    {
+      "en": "Five-rival head-to-head comparison against Aristotle (phronesis, NE VI), Dewey (ends-in-view inquiry, HNC III.VI), Dancy (moral particularism and holism of reasons), Buddhist Dependent Origination and Madhyamaka, and Modern Decision Theory / Bayesian Rationality (Savage/Jeffrey/vNM, Blackwell, Wald/SPRT): each rival is audited for implicit Tier 1 structural commitments under rival notation, genuinely unneeded Becoming/Tier 2/Unrestricted commitments, and substantive domains where the rival exceeds our framework.",
+      "zh": "与五路竞争框架正面交锋——Aristotle（实践智慧 phronesis）、Dewey（实用主义探究与行动中目的）、Dancy（道德特殊主义与理由整体论）、佛教缘起/中观与现代决策论/贝叶斯理性（Blackwell 充分性与 Wald/SPRT）：逐一裁定其保留同等智慧成就时隐含的 Tier 1 结构承诺、真不需要的 Becoming/Tier 2/Unrestricted 承诺，以及对方实质强于本框架之处。"
+    },
+    {
+      "en": "Pre-registered cold-start blind comparison lab (FREEZE-SPEC.json sha256 f40c28f9f5dd2d2c92eabefce3ffb4ed3ced93eb06bafa1d424b6c85c4b0913e, 16 locked artifacts, 12 aphorism-free practical dilemmas W01..W12): tests whether a jargon-free Tier 1 relational-constraint card reduces ad-hoc per-case patching (H1) and improves trap recall (H2) on W01..W07 relative to a steelmanned plural rival, achieves inter-rater agreement kappa >= 0.60 across 24 de-identified packets A01..A24 (H3), respects normative underdetermination and rival strengths on W08..W10 (H4), and detects self-application limits on W11..W12 (H5) under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+      "zh": "预注册冷启动盲测实验（FREEZE-SPEC.json sha256 f40c28f9f5dd2d2c92eabefce3ffb4ed3ced93eb06bafa1d424b6c85c4b0913e，锁定 16 份文件，12 个无古典格言实践困境 W01..W12）：检验去术语化 Tier 1 关系约束卡相对钢人化多元竞争框架是否在 W01..W07 上减少特设补丁（H1）、提高陷阱召回（H2），在 24 份去标识化包 A01..A24 上达到 kappa >= 0.60（H3），在 W08..W10 上严守规范不决并如实记录竞争框架优势（H4），在 W11..W12 上检测自我应用边界（H5），全程受 NEVER_CERTIFIED_BY_FINITE_LOGS 约束。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Universal or eternal certification of wisdom rules: 12 practical dilemmas and finite evaluation logs establish NEVER_CERTIFIED_BY_FINITE_LOGS (验 ⊭) and settle neither unseen domains nor adversarial edge cases.",
+      "zh": "不认证普遍或永恒的智慧准则：12 份实践困境与有限盲测日志仅给出 NEVER_CERTIFIED_BY_FINITE_LOGS（验 ⊭），不能替未见领域或对抗性边缘情境签发保证。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "Empirical monopoly over strong plural rivals: both H1 (0.0 vs 0.0 ad-hoc patches, sign-test p = 1.0) and H2 (1.0 vs 1.0 trap recall, margin 0.0) were DEFEATED on W01..W07, confirming that a steelmanned plural rival (Bayesian/EU + Dewey + Dancy + Aristotle + non-clinging) already captures Tier 1 structural distinctions implicitly on rich dilemmas.",
+      "zh": "不表明本框架对强大多元竞争框架拥有独占的经验优势：H1（特设补丁 0.0 vs 0.0，符号检验 p = 1.0）与 H2（陷阱召回 1.0 vs 1.0，差值 0.0）在 W01..W07 上均被证伪 DEFEATED，印证足够成熟的钢人化多元竞争框架在信息丰富的困境上已隐含触及 Tier 1 结构区分。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "Cross-vendor CLI or human panel independence: per PROTOCOL-AMENDMENT-v1.1.md, local CLI probes failed post-freeze on authentication and quota limits, so de-identified packets A01..A24 were scored by intra-family pro and flash capacity profiles where H3 kappa = 1.0 reflects a uniform strong_grounded ceiling (pe = 1.0).",
+      "zh": "不替代跨厂商独立 CLI 或人类专家盲审：依 PROTOCOL-AMENDMENT-v1.1.md，冻结后本地 CLI 因登录与额度受限而改由同家族 pro 与 flash 两档能力盲评 A01..A24，H3 的 kappa = 1.0 同时伴随全体 24 份回应均获 strong_grounded 的天花板效应（pe = 1.0）。",
+      "kind": "scope"
+    },
+    {
+      "en": "Derivation of normative orientation, contemplation, or concrete history: dynamical viability, reserve margins, and empirical arm comparisons never entail ultimate ethical commitments (独 ⊭), nor replace first-person contemplative practice or biographical paths.",
+      "zh": "不推导规范立向、观照实修或具体历史路径：动力学存续、储备余量与经验双臂对照永不蕴含终极伦理立向（独 ⊭），也不替代第一人称止观体验或具体生命形成史。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "Empirical satisfaction of formal premises in real institutions: whether any actual organization or policy satisfies Tier 1 separability, deadline, headroom, or exit-openness hypotheses is a continuing empirical correspondence obligation.",
+      "zh": "不自动担保现实制度满足形式前件：任何真实组织或政策是否满足 Tier 1 可分性、死线、余量或可退出契约，始终属于持续的经验对应责任。",
+      "kind": "correspondence"
+    }
+  ],
+  "not_required": [
+    {
+      "en": "Full-core uniqueness or Tier 2 machinery: strict integer Flow.Balances, finite List/Fin carriers, global discrete Nat clocks, Prop/Bool indicators, a single coarsest rulebook, and context-free glyph dictionaries are not required across valid wisdom accounts.",
+      "zh": "不要求全核心唯一性或 Tier 2 编码装置：严格整数 Flow.Balances、有限 List/Fin 载体、单一全局离散 Nat 时钟、Prop/Bool 指示器、单一最粗规则表与无语境字义字典均非有效智慧说明的普遍前提。"
+    },
+    {
+      "en": "Adoption of Becoming vocabulary or Unrestricted scope axioms: rival frameworks can satisfy Tier 1 structural constraints implicitly under their own notation (virtue habituation, ends-in-view, contextual reason holism, dependent origination, or measure-theoretic sequential rationality).",
+      "zh": "不要求采用 Becoming 术语或 Unrestricted 公理：竞争框架完全可以在自身记法（美德习惯养成、行动中目的、语境理由整体论、缘起无自性或可测序贯理性）下隐含满足 Tier 1 结构约束。"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WISDOM-RESPONSE-NECESSITY.md",
+      "detail": {
+        "en": "no_coarsest_adequate_description and pairwise_common_response / no_response_common_to_all refute equating a shared wisdom root with a single canonical minimal rulebook.",
+        "zh": "no_coarsest_adequate_description 与 pairwise_common_response / no_response_common_to_all 否决把共同慧根等同于单一规范极小规则表。"
+      }
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WISDOM-FALLIBLE-JUDGMENT.md",
+      "detail": {
+        "en": "bounded_risk_without_uniform_completion and no_endpoint_only_prior_certificate prove true ex-ante risk bounds can coexist with actual failure.",
+        "zh": "bounded_risk_without_uniform_completion 与 no_endpoint_only_prior_certificate 证明正确的事前风险界可以与实际行动失败并存。"
+      }
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/RESULTS.md",
+      "detail": {
+        "en": "Pre-registered hypotheses H1 (0.0 vs 0.0 ad-hoc patches, p = 1.0) and H2 (1.0 vs 1.0 trap recall, margin 0.0) were DEFEATED on W01..W07 against a steelmanned plural rival, refuting exclusive empirical monopoly.",
+        "zh": "预注册假说 H1（特设补丁 0.0 vs 0.0，p = 1.0）与 H2（陷阱召回 1.0 vs 1.0，差值 0.0）在 W01..W07 上迎战钢人化多元竞争框架被证伪 DEFEATED，否决了独占性经验垄断宣称。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "conditional-not-universal",
+    "omission-not-refutation",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Read-only audit (EXACT_LEAN=0, zero .lean edits or Lean compilations) of October 2026 foundational studies (CORE-CONSTRAINT-AND-WISDOM.md §§1–31, WISDOM-RESPONSE-NECESSITY.md, WISDOM-FALLIBLE-JUDGMENT.md), November–December Lean modules (UnificationFrontiers.RelationalNecessity, EvaluativeLegitimacy, GenerativeViability.NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, Becoming.EvaluativeIndependence, Becoming.RegroupingSelection, Generative.ExplanatoryHistoryInterfaces), and the 611-link frontier.md ledger (373 normative, 183 unproved-dynamics, 54 mixed, 1 unclassified); plus frozen pre-registered blind comparison lab (FREEZE-SPEC.json sha256 f40c28f9f5dd2d2c92eabefce3ffb4ed3ced93eb06bafa1d424b6c85c4b0913e, 16 locked files, PROTOCOL-AMENDMENT-v1.1.md after 2026-12-08 claude/cx blockers, 24 de-identified packets A01..A24 scored by pro and flash blind raters, 3/5 hypotheses passed, H1/H2 DEFEATED verbatim, NEVER_CERTIFIED_BY_FINITE_LOGS).",
+    "zh": "只读审计（EXACT_LEAN=0，零 .lean 修改与编译）2026 年 10 月基础研究文稿（CORE-CONSTRAINT-AND-WISDOM.md §§1–31、WISDOM-RESPONSE-NECESSITY.md、WISDOM-FALLIBLE-JUDGMENT.md）、11–12 月 Lean 模块（UnificationFrontiers.RelationalNecessity、EvaluativeLegitimacy、GenerativeViability.NonPossessiveSupport、Item12ScopePhaseBoundary、DaoliGrammar/PluralClassicalGrammar、Becoming.EvaluativeIndependence、Becoming.RegroupingSelection、Generative.ExplanatoryHistoryInterfaces）及 611 条 frontier.md 账本（373 normative、183 unproved-dynamics、54 mixed、1 unclassified）；外加冻结预注册盲测对比实验（FREEZE-SPEC.json sha256 f40c28f9f5dd2d2c92eabefce3ffb4ed3ced93eb06bafa1d424b6c85c4b0913e，锁定 16 文件，2026-12-08 记录 claude/cx 阻断的 PROTOCOL-AMENDMENT-v1.1.md，pro 与 flash 盲评 24 份去标识化包 A01..A24，3/5 假说通过，H1/H2 逐字记为 DEFEATED，NEVER_CERTIFIED_BY_FINITE_LOGS）。"
+  },
+  "next_delta": {
+    "en": "Independent cross-vendor CLI and human-philosopher blind review on A01..A24 to break the intra-family ceiling effect (pe = 1.0), plus formal investigation of the 237 open dynamical links across 35 languages in the cross-civilizational ledger.",
+    "zh": "在独立跨厂商 CLI 与人类哲学/伦理学专家盲审下重测 A01..A24 以打破同家族天花板效应（pe = 1.0），并推进跨文明账本中横跨 35 种语言的 237 条开放动力学连接之形式化研究。"
+  },
+  "correspondence": {
+    "en": "Consolidates the December 2026 WR1 layered necessity adjudication, 5-rival confrontation, and pre-registered blind comparison lab for the open wisdom-root target while keeping wisdom-root at status open.",
+    "zh": "汇总 2026-12-08 WR1 对开放目标 wisdom-root 所作的分层必要性裁定、五路竞争框架正面交锋与预注册盲测对比实验结果，同时保持 wisdom-root 为 open 状态。"
+  },
+  "canonical_source": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md",
+  "aliases": [
+    "WR1",
+    "wisdom root necessity and rival assessment",
+    "智慧之根分层必要性与竞争框架评估"
+  ],
+  "dependencies": [
+    {
+      "id": "wisdom-root",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Narrows and adjudicates the open wisdom-root target into Tier 1 cross-representation invariants, Tier 2 coding choices, explicit exclusions, and empirical rival comparison.",
+        "zh": "将开放目标 wisdom-root 收窄并裁定为 Tier 1 跨表示不变量、Tier 2 编码选择、明示排除域与竞争框架实证对照。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md",
+      "role": "statement",
+      "sha256": "59afdae57885ea4ca9bea8ebcdd3939b9bc94c64168318f872eccca838fb45de",
+      "declarations": []
+    },
+    {
+      "path": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.zh.md",
+      "role": "integration",
+      "sha256": "20404a401d0e4434f53aa3196b84ad843329e78f51de377203268e0361ba6ae5",
+      "declarations": []
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "4146b724967a98daa0c006c47333a60de5dc1a7cefd83cce0bc36c99ba45d91d",
+      "declarations": []
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/PROTOCOL-AMENDMENT-v1.1.md",
+      "role": "integration",
+      "sha256": "39007c90915cd365b7d7e82e37b84391d06b8d979842717fa4a786ab5207b3bd",
+      "declarations": []
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/runs/rater_1_blind.json",
+      "role": "review",
+      "sha256": "07f691367f828792870d7ece7c26914fa6f7195d6bd8145e4cb464a3e9f321c1",
+      "declarations": []
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/runs/rater_2_blind.json",
+      "role": "review",
+      "sha256": "7b54f798a0c0cb7a80ad2bd3539689262f544fb3ba05e737e9cd7d665537760e",
+      "declarations": []
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-12-08-wr1-wisdom-root-closure.md",
+      "role": "provenance",
+      "sha256": "fdf411c27fcafd772f3c70afbef688eca58873648dcdaa91559a610088f72f30",
+      "declarations": []
+    },
+    {
+      "path": "theories/becoming/results/wisdom/pages/frontier.md",
+      "role": "integration",
+      "sha256": "42f1e24d324765ee8a3eaf1ebaa419c46408cba9dfd828dccb0d67a455e25d62",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md",
+      "role": "review",
+      "sha256": "de879a78f84363040da7e8e5a83f11d8a260a8e46240ee494c780e73c3f4b2e1",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WISDOM-RESPONSE-NECESSITY.md",
+      "role": "counterexample",
+      "sha256": "bf9db8d7581967f4cb6ce641ef1cf6e8a1a3e44dac9597d8a7fa673b35598e63",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WISDOM-FALLIBLE-JUDGMENT.md",
+      "role": "counterexample",
+      "sha256": "f5c69c32f6bcf032dae8149ea877ab136c8fc821c3572570a430d2e26ca68bf6",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [],
+  "progress": [
+    {
+      "en": "Layered necessity matrix anchoring six theory-neutral wisdom capacities to Tier 1 cross-representation invariants while narrowing Tier 2 coding choices and preserving four explicit exclusion domains.",
+      "zh": "建立分层必要性矩阵，将六项理论中立智慧能力锚定到 Tier 1 跨表示不变量，同时将 Tier 2 编码选择收窄并保留四类明示排除域。",
+      "source": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md"
+    },
+    {
+      "en": "Head-to-head confrontation with Aristotle (phronesis), Dewey (ends-in-view inquiry), Dancy (particularism and reason holism), Buddhist Dependent Origination and Madhyamaka, and Modern Decision Theory / Bayesian Rationality, detailing implicit Tier 1 commitments, genuinely unneeded assumptions, and rival strengths.",
+      "zh": "与 Aristotle（实践智慧）、Dewey（行动中目的探究）、Dancy（特殊主义与理由整体论）、佛教缘起/中观与现代决策论/贝叶斯理性完成正面交锋，逐路列明隐含 Tier 1 承诺、真不需要的假设及竞争框架更强之处。",
+      "source": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md"
+    },
+    {
+      "en": "Empirical sync of the 611-link cross-civilizational divergence ledger separating 373 normative (Firewall 2), 183 unproved-dynamics, 54 mixed, and 1 unclassified link (237 open dynamical links across 35 languages).",
+      "zh": "同步 611 条跨文明分歧实证账本，精确拆分为 373 条 normative（防火墙二）、183 条 unproved-dynamics、54 条 mixed 与 1 条 unclassified（合计横跨 35 种语言的 237 条开放动力学连接）。",
+      "source": "theories/becoming/results/wisdom/pages/frontier.md"
+    },
+    {
+      "en": "Pre-registered 12-dilemma cold-start blind comparison lab executed across pro and flash raters on A01..A24: 3/5 hypotheses passed (H3 kappa = 1.0, H4 limits 6/6 and W08 underdetermination 2/2, H5 self-application 4/4) and H1/H2 DEFEATED verbatim (0.0 vs 0.0 ad-hoc patches, 1.0 vs 1.0 trap recall on W01..W07) under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+      "zh": "完成预注册 12 困境冷启动盲测实验（pro 与 flash 盲评 A01..A24）：3/5 假说通过（H3 kappa = 1.0、H4 边界 6/6 与 W08 不决 2/2、H5 自我应用 4/4），H1 与 H2 在 W01..W07 上逐字记为 DEFEATED（特设补丁 0.0 vs 0.0、陷阱召回 1.0 vs 1.0），全程保持 NEVER_CERTIFIED_BY_FINITE_LOGS。",
+      "source": "experiments/wisdom-root-comparison-lab/RESULTS.md"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-08 (WR1): Created scoped assessment record consolidating the December 2026 layered necessity adjudication, 5-rival comparison, 611-link empirical ledger sync, and pre-registered cold-start blind lab (3/5 passed, H1/H2 DEFEATED, PROTOCOL-AMENDMENT-v1.1.md intra-family pro/flash disclosure, NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "zh": "2026-12-08（WR1）：新建限定范围评估记录，汇总 2026 年 12 月分层必要性裁定、五路竞争框架交锋、611 条跨文明分歧账本同步与预注册冷启动盲测实验（3/5 通过，H1/H2 证伪 DEFEATED，PROTOCOL-AMENDMENT-v1.1.md 披露同家族 pro/flash 传输局限，NEVER_CERTIFIED_BY_FINITE_LOGS）。"
+    }
+  ]
+}

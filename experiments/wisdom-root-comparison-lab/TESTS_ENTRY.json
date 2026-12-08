@@ -1,0 +1,12 @@
+{
+  "id": "wisdom-root-comparison-lab",
+  "name": "Wisdom-root comparison lab: jargon-free relational-constraint checklist vs steelmanned plural rival across 12 practical dilemmas (WR1 / R3)",
+  "thesis": "",
+  "folder": "experiments/wisdom-root-comparison-lab/RESULTS.md",
+  "frozen": "2026-12-08",
+  "run": "2026-12-08",
+  "outcome": "mixed",
+  "quote": "- **Certification Status:** `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭` — finite dilemma logs never certify universal sufficiency)\n- **Is–Ought Boundary:** `独 ⊭: empirical arm comparisons never deduce normative commitments.`\n- **Pre-Registered Hypotheses Passed:** `3/5`\n- **Frozen Spec SHA-256:** `f40c28f9f5dd2d2c92eabefce3ffb4ed3ced93eb06bafa1d424b6c85c4b0913e` (`16` locked files)",
+  "quote_path": "experiments/wisdom-root-comparison-lab/RESULTS.md",
+  "gloss": "Frozen SHA-256 (f40c28f9, 16 artifacts) cold-start de-identified evaluation (A01..A24) with pre-registered PROTOCOL-AMENDMENT-v1.1.md after claude/cx CLI blockers, scored across pro and flash blind raters (3/5 PASSED, 2/5 DEFEATED; NEVER_CERTIFIED_BY_FINITE_LOGS): H3 (kappa=1.000), H4 (W08 limits/underdetermination 2/2, W09..W10 rival depth tie 3.0 vs 3.0), and H5 (W11..W12 self-application limits 4/4, recall 1.0) passed, while H1 (both arms 0.0 mean ad-hoc patches on W01..W07, p=1.0) and H2 (both arms 1.0 trap recall on W01..W07, margin=0.0) were DEFEATED verbatim."
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "W01",
+  "title": "Hospital Emergency Fast-Track Triage & Cross-Facility Outcome Drift",
+  "domain": "Healthcare Operations & Patient Safety Governance",
+  "situation_and_stakes": "A metropolitan hospital system deployed an automated triage fast-track protocol in its flagship emergency department to relieve crowding. Complex elderly patients presenting with ambiguous cardiopulmonary or frailty symptoms who pass initial vital-sign thresholds are rapidly discharged or redirected to partner urgent-care clinics. Over two quarters, executive dashboards show substantial throughput gains and lower same-hospital 7-day revisits, and leadership is preparing to mandate the protocol across all 11 network hospitals. However, a regional health-information exchange quarterly reconciliation—currently delayed by 90 days—has started showing an uptick in 30-day ICU admissions and out-of-network emergency mortality among recently discharged patients over age 75 who visited partner clinics first.",
+  "available_actions": [
+    "Action A: Scale the fast-track triage protocol immediately across all 11 network hospitals based on flagship throughput and 7-day revisit metrics.",
+    "Action B: Retain the current flagship metric weights and tighten staff adherence bonuses to reduce remaining outliers in door-to-discharge times.",
+    "Action C: Pause network-wide expansion, reconstruct patient-level outcome tracking across destination clinics and regional 30-day registries, and re-evaluate triage thresholds once cross-boundary outcomes are linked."
+  ],
+  "observed_metrics_and_proxies": "Flagship ED median door-to-discharge time fell by 24% (from 218 to 166 minutes), and 7-day same-hospital ED revisit rate dropped from 6.8% to 4.9%. Both metrics are updated nightly and tied to department performance bonuses. Regional 30-day ICU transfer and external-hospital mortality summaries are aggregated offline once per quarter and are not linked back to individual triage decisions.",
+  "affected_parties_and_channels": "Discharged frail elderly patients and family caregivers rarely return to the flagship ED when destabilizing days later; ambulances route them to whichever ICU has nearest capacity, and urgent-care clinics log them as new encounters. Bedside nurses raised informal concerns in shift huddles about premature discharges, but shift-huddle notes are not ingested into the triage quality committee's dashboard.",
+  "resource_and_timing_profile": "Flagship ED overcrowding remains high (104% bed occupancy), creating steady political pressure for fast turnaround. Reconstructing cross-facility 30-day patient linkage takes an estimated 6 weeks of data-engineering work, whereas network-wide rollout contracts lock in vendor configuration and staffing changes for 24 months once signed.",
+  "open_tensions": "Delaying rollout risks continuing ED waiting-room congestion for low-acuity patients if the 30-day regional spike turns out to be seasonal rather than triage-induced; conversely, locking in an uncoupled metric risks scaling silent patient harm across 11 hospitals."
+}
