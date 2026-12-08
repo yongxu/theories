@@ -295,7 +295,7 @@
     }
   },
   "canonicalized_targets": {
-    "total_live_records_scanned": 824,
+    "total_live_records_scanned": 825,
     "canonicalized_records_count": 7,
     "canonicalized_records": [
       "theories/becoming/results/records/dephasing-image-and-effect-compatibility.json",
@@ -484,7 +484,7 @@
     "canonical_mother_target_errors": [],
     "compat_alias_entries_remaining": [],
     "arch_compat_alias_remaining": {},
-    "total_live_records_scanned": 824,
+    "total_live_records_scanned": 825,
     "leftover_record_shell_paths": [],
     "record_binding_errors": [],
     "leftover_paper_shell_paths": [],
@@ -913,7 +913,7 @@
       "unregistered_lake_dirs": [],
       "unregistered_manifest_dirs": [],
       "manifest_errors": [],
-      "scanned_active_lean_files": 1468,
+      "scanned_active_lean_files": 1475,
       "leftover_lean_shell_imports": [],
       "reverse_cross_layer_edges": [],
       "package_scc_cycles": []

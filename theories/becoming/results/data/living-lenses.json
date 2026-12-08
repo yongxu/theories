@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 47,
+  "zero_fan_in_total": 46,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -2378,7 +2378,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -2802,7 +2802,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 8,
       "direct_pillars": [
         "P1",
@@ -2914,7 +2914,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -3576,7 +3576,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 4,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4148,7 +4148,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -4182,11 +4182,12 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2",
-        "P3"
+        "P3",
+        "P4"
       ],
       "transitive_pillars": [
         "P1",
@@ -4196,8 +4197,12 @@
       ],
       "periphery_deps": [
         "AlignmentReals",
+        "CoAlignmentGrandUnification",
         "ConstructiveSynthesis",
+        "CryptoClosure",
         "OperationalSpace",
+        "OverlapGapGluing",
+        "PnPFrontierBridge",
         "ProbabilityCore"
       ]
     },
