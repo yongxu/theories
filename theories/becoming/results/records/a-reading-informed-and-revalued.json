@@ -790,12 +790,12 @@
         "Becoming.ListingValuation.worth_split_released",
         "Becoming.ListingValuation.worth_split_stopped"
       ],
-      "sha256": "a7e6781067e95f4c60d0b7284fb6a62d89f3f1874f511628bf98e7813514cb61"
+      "sha256": "0cb2b4e367dbadf9ee1988cd14e701869bbde1d0fee6e915957f33d6716d2d25"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
       "role": "proof",
-      "sha256": "16f8cc592f31a0c50a005138553d770d02c00e4548394de4406decec39873955"
+      "sha256": "c55ac4b997007ed65856775ecc0ebe3da7561ac4ff0ad5f8b923cdc9383004b9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
@@ -825,7 +825,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
       "role": "proof",
-      "sha256": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f"
+      "sha256": "b036d090739124f3be6c3841eeb3c66f8042d0912fd27893dd1f3b671fd35ab8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dissipation.lean",
@@ -879,7 +879,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

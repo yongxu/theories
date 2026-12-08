@@ -36,7 +36,7 @@ namespace Becoming
 
 open FiniteCycles
 
-local instance [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
+local instance instDecidableMemFoundedWholes [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
 
 variable {F C D : Type} {L : Flow F C} {W : Web F C} {q : F → D}
 
@@ -242,7 +242,7 @@ private theorem partBalance [DecidableEq D] {d : D} {cs : List C} {T n : Nat}
 /-- Over balanced steps, the final stock and outside withdrawals fit the initial stock, outside
 gifts and credit after charging cost exactly when resident gifts and cost fit resident takes and
 credit. -/
-theorem FoundedWholes.boundary_budget_iff [DecidableEq D] {d : D} {cs : List C} {T n : Nat}
+theorem FoundedWholes.boundary_margin_iff [DecidableEq D] {d : D} {cs : List C} {T n : Nat}
     (bal : ∀ t, t ∈ steps T n → L.BalancesOn W cs t) (cost credit : Nat) :
     (W.stock cs (T + n) + (cost + total (steps T n) (L.takenAcross q d cs)) ≤
       W.stock cs T + total (steps T n) (L.givenAcross q d cs) + credit) ↔

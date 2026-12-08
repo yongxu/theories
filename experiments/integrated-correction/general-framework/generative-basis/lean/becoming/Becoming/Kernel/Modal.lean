@@ -734,4 +734,138 @@ theorem lfp_box_closure_nonrecurrent {S : Type u} {Q F : S → S → Prop} {g : 
         not_not_relClosure_of_le (fun u hu => hStill u (Nat.le_trans hTN hu)) hNt fun hClos =>
           hNo ⟨t, hNt, g t, hClos, hFall⟩
 
+/-! ## 6. Quotient Fiber Splitting (`FiberSplit`, `0` axioms) -/
+
+/-- A predicate `P` splits a fiber of `proj` when two states with identical projection differ on `P`. -/
+def FiberSplit {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop) : Prop :=
+  ∃ x y, proj x = proj y ∧ P x ∧ ¬ P y
+
+/-- **Constructive fiber-split refutation (`not_closed_of_fiberSplit`, `0` axioms):**
+Any `FiberSplit` along `proj` refutes modal closure under `fun x y => proj x = proj y`. -/
+theorem not_closed_of_fiberSplit {S₁ : Type u} {S₂ : Type v}
+    {proj : S₁ → S₂} {P : S₁ → Prop} (hSplit : FiberSplit proj P) :
+    ¬ Closed (fun x y => proj x = proj y) P :=
+  fun hClosed => match hSplit with
+    | ⟨x, y, hEq, hx, hy⟩ => hy (hClosed x hx y hEq)
+
+/-- Modal closure under `proj`-fibers forbids any `FiberSplit` along `proj`. -/
+theorem closed_not_fiberSplit {S₁ : Type u} {S₂ : Type v}
+    {proj : S₁ → S₂} {P : S₁ → Prop} (hClosed : Closed (fun x y => proj x = proj y) P) :
+    ¬ FiberSplit proj P :=
+  fun hSplit => not_closed_of_fiberSplit hSplit hClosed
+
+/-- Under decidable `P`, modal closure under `proj`-fibers holds iff `P` admits no `FiberSplit` (`0` axioms). -/
+theorem closed_iff_not_fiberSplit {S₁ : Type u} {S₂ : Type v}
+    (proj : S₁ → S₂) (P : S₁ → Prop) [decP : ∀ s, Decidable (P s)] :
+    Closed (fun x y => proj x = proj y) P ↔ ¬ FiberSplit proj P :=
+  ⟨closed_not_fiberSplit,
+   fun hNo x hx y hEq => match decP y with
+     | isTrue hy => hy
+     | isFalse hny => False.elim (hNo ⟨x, y, hEq, hx, hny⟩)⟩
+
+/-- Double-negation equivalence for decidable `P` on arbitrary carriers (`0` axioms). -/
+theorem not_closed_iff_not_not_fiberSplit {S₁ : Type u} {S₂ : Type v}
+    (proj : S₁ → S₂) (P : S₁ → Prop) [∀ s, Decidable (P s)] :
+    ¬ Closed (fun x y => proj x = proj y) P ↔ ¬¬ FiberSplit proj P :=
+  not_congr (closed_iff_not_fiberSplit proj P)
+
+/-- Constructive search for a fiber-split partner of `x` across a list `ys`. -/
+def findFiberWitnessFor {S₁ : Type u} {S₂ : Type v}
+    (proj : S₁ → S₂) (P : S₁ → Prop)
+    (decP : ∀ s, Decidable (P s)) (decEq : ∀ x y : S₁, Decidable (proj x = proj y))
+    (x : S₁) :
+    ∀ ys : List S₁,
+      Sum { y : S₁ // proj x = proj y ∧ ¬ P y }
+          (PLift (∀ y, y ∈ ys → proj x = proj y → P y))
+  | [] => .inr ⟨fun _ hy => nomatch hy⟩
+  | y :: ys =>
+    match decEq x y with
+    | isTrue hEq =>
+      match decP y with
+      | isFalse hny => .inl ⟨y, hEq, hny⟩
+      | isTrue hy =>
+        match findFiberWitnessFor proj P decP decEq x ys with
+        | .inl w => .inl w
+        | .inr ⟨hRest⟩ => .inr ⟨fun z hz hzx => by
+            cases hz with
+            | head => exact hy
+            | tail _ hmem => exact hRest z hmem hzx⟩
+    | isFalse hne =>
+      match findFiberWitnessFor proj P decP decEq x ys with
+      | .inl w => .inl w
+      | .inr ⟨hRest⟩ => .inr ⟨fun z hz hzx => by
+          cases hz with
+          | head => exact absurd hzx hne
+          | tail _ hmem => exact hRest z hmem hzx⟩
+
+/-- Constructive search for a `FiberSplit` pair across listed states `xs` and `ys`. -/
+def findFiberWitness {S₁ : Type u} {S₂ : Type v}
+    (proj : S₁ → S₂) (P : S₁ → Prop)
+    (decP : ∀ s, Decidable (P s)) (decEq : ∀ x y : S₁, Decidable (proj x = proj y))
+    (ys : List S₁) :
+    ∀ xs : List S₁,
+      Sum { p : S₁ × S₁ // proj p.1 = proj p.2 ∧ P p.1 ∧ ¬ P p.2 }
+          (PLift (∀ x, x ∈ xs → P x → ∀ y, y ∈ ys → proj x = proj y → P y))
+  | [] => .inr ⟨fun _ hx => nomatch hx⟩
+  | x :: xs =>
+    match decP x with
+    | isFalse hnx =>
+      match findFiberWitness proj P decP decEq ys xs with
+      | .inl w => .inl w
+      | .inr ⟨hRest⟩ => .inr ⟨fun z hz hzx => by
+          cases hz with
+          | head => exact absurd hzx hnx
+          | tail _ hmem => exact hRest z hmem hzx⟩
+    | isTrue hx =>
+      match findFiberWitnessFor proj P decP decEq x ys with
+      | .inl ⟨y, hEq, hny⟩ => .inl ⟨(x, y), hEq, hx, hny⟩
+      | .inr ⟨hForX⟩ =>
+        match findFiberWitness proj P decP decEq ys xs with
+        | .inl w => .inl w
+        | .inr ⟨hRest⟩ => .inr ⟨fun z hz hzz => by
+            cases hz with
+            | head => exact fun y hy hEq => hForX y hy hEq
+            | tail _ hmem => exact hRest z hmem hzz⟩
+
+/-- **Exact constructive characterization (`fiberSplit_iff_not_closed`, `0` axioms):**
+On a listed finite carrier `all` with decidable `P` and decidable projection equality, `FiberSplit proj P`
+holds iff `P` is not closed under `proj`-fibers. -/
+theorem fiberSplit_iff_not_closed {S₁ : Type u} {S₂ : Type v}
+    (proj : S₁ → S₂) (P : S₁ → Prop)
+    [decP : ∀ s, Decidable (P s)] [decEq : DecidableEq S₂]
+    {all : List S₁} (hAll : ∀ s, s ∈ all) :
+    FiberSplit proj P ↔ ¬ Closed (fun x y => proj x = proj y) P :=
+  ⟨not_closed_of_fiberSplit,
+   fun hNotClosed =>
+     match findFiberWitness proj P decP (fun x y => decEq (proj x) (proj y)) all all with
+     | .inl ⟨⟨x, y⟩, hEq, hx, hny⟩ => ⟨x, y, hEq, hx, hny⟩
+     | .inr ⟨hOk⟩ =>
+       False.elim (hNotClosed fun x hx y hEq => hOk x (hAll x) hx y (hAll y) hEq)⟩
+
+/-- **Monotonicity along window coarsening (`fiberSplit_map_coarsen`, `0` axioms):**
+Any `FiberSplit` along `q₁` persists to every coarser projection `q₂` factoring `q₁`. -/
+theorem fiberSplit_map_coarsen {S₁ : Type u} {Q₁ : Type v} {Q₂ : Type w}
+    {q₁ : S₁ → Q₁} {q₂ : S₁ → Q₂} {P : S₁ → Prop}
+    (hFactor : ∀ s t, q₁ s = q₁ t → q₂ s = q₂ t) (hSplit : FiberSplit q₁ P) :
+    FiberSplit q₂ P :=
+  match hSplit with
+  | ⟨x, y, hEq, hx, hy⟩ => ⟨x, y, hFactor x y hEq, hx, hy⟩
+
+/-- Any `FiberSplit` of `P` along `proj` refutes every exact decoder `d : S₂ → Prop` (`reads_off_iff_fibers`). -/
+theorem fiberSplit_refutes_reads_off {S₁ : Type u} {S₂ : Type v}
+    {proj : S₁ → S₂} {P : S₁ → Prop} (hSplit : FiberSplit proj P) :
+    ¬ ∃ d : S₂ → Prop, ∀ s, P s ↔ d (proj s) :=
+  match hSplit with
+  | ⟨x, y, hEq, hx, hy⟩ => fun hRead =>
+    hy (((reads_off_iff_fibers proj P).mp hRead x y hEq).mp hx)
+
+/-- Any `FiberSplit` of `P` along `proj` refutes every `proj`-fiber-closed certificate (`agree_refutes_closed_cert`). -/
+theorem fiberSplit_refutes_closed_cert {S₁ : Type u} {S₂ : Type v}
+    {proj : S₁ → S₂} {P : S₁ → Prop} (hSplit : FiberSplit proj P)
+    (cert : S₁ → Prop) (hClosed : Closed (fun x y => proj x = proj y) cert) :
+    ¬ ((∀ s, P s → cert s) ∧ (∀ s, cert s → P s)) :=
+  match hSplit with
+  | ⟨_, _, hEq, hx, hy⟩ =>
+    (@agree_refutes_closed_cert S₁ (fun x y => proj x = proj y) P _ _ hEq hx hy cert hClosed).2.2
+
 end Becoming.Kernel.Modal

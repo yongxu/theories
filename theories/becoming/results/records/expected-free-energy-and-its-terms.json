@@ -406,7 +406,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpedSeeking.lean",
       "role": "proof",
-      "sha256": "2dd8f4c21db56595f934b8939bc58cd2921e08bcce54cdceae9d6e31dcb3aced"
+      "sha256": "5ac1aa09b59f482e7d20843dfe41c3e63e507c83b00cf5516a37bd00574b0c2c"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue23-seeking-by-expected-free-energy/NOTE.md",
@@ -426,19 +426,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "639618f1fecae74d4a726e3b8ca6afd444ee517460dbc8a85088a9846fab9bc8",
+      "sha256": "fc90b63cf963293dfcaab1e49f2b6f8d3df1dc672e61a059b8b71fc88862a710",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "751cdb42624739d33f1708b8120e7fc983f16d890a4fa99e0b3e8b831698a8e1",
+      "sha256": "11851e34a1bcb7b5218bc9b2c901e388f1820f882344ebc2e2be50df80332260",
       "declarations": []
     }
   ],

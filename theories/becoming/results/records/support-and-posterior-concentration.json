@@ -147,12 +147,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35"
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/posterior-concentration-verification.json",
       "role": "receipt",
-      "sha256": "7f8f47ae6ef18bf585162a18994d106dacb73204629ec07ec3c2f79fd9ad9c18"
+      "sha256": "c9210100ee8c41b7f2a1e09fec564ab5b65f2e6c088d6e61b1611dd6ead89bd7"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",

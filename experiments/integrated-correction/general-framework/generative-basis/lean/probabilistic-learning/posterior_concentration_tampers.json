@@ -17,7 +17,7 @@
       "kind": "lean_negative",
       "mode": "snippet",
       "control": "import ProbabilisticLearning.PosteriorConcentration\n#check @ProbabilisticLearning.PosteriorConcentration.ratio_excursion_le\n",
-      "body": "import ProbabilisticLearning.PosteriorConcentration\nexample {X : Type*} [Fintype X] (K R : List X → ProbabilityCore.FiniteProb.FinDist X) (n : ℕ) :\n    ProbabilisticLearning.PosteriorConcentration.treeProb K\n      (ProbabilisticLearning.PosteriorConcentration.crossed (ProbabilisticLearning.PosteriorConcentration.pathRatio K R) (1 / 0)) [] n ≤ 0 :=\n  ProbabilisticLearning.PosteriorConcentration.ratio_excursion_le K R (α := 0) (by norm_num) n\n"
+      "body": "import ProbabilisticLearning.PosteriorConcentration\nexample {X : Type*} [Fintype X] (K R : List X → FiniteProb.FinDist X) (n : ℕ) :\n    ConstructiveSynthesis.Ville.treeProb K\n      (ConstructiveSynthesis.Ville.crossed (ProbabilisticLearning.PosteriorConcentration.pathRatio K R) (1 / 0)) [] n ≤ 0 :=\n  ProbabilisticLearning.PosteriorConcentration.ratio_excursion_le K R (α := 0) (by norm_num) n\n"
     }
   ]
 }

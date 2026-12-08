@@ -190,13 +190,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "bc3bef1b8971ba772baab989572cd822c506c3d1bc0938a5863082f5a1dba308"
+      "sha256": "7522bc4680a29071e05c17672d402c834092201de12b2e7a3dc4ee0d26842e02"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/test_symbolic_flow_tampers.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "74c55a4894e933276639d128d0c4ba59f1fe87d6c4c03608be24021c66323582"
+      "sha256": "ad44248eb6cbc056f2d0bab7de037f4ea00cc87e451b3d125f327a5dfc19b931"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean",
@@ -210,7 +210,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/overlapping-boundaries-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "03de11fb3b4ef3e13148da9a799592de8942af424e470ab83fc63e33dd59b478"
+      "sha256": "833c7800ef0e9a4c79845cbfbb2cc4366464569759bbed316b9427c872bc8535"
     }
   ],
   "related": [],

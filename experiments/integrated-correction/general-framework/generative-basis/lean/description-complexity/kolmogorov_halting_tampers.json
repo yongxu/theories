@@ -17,7 +17,7 @@
       "kind": "lean_negative",
       "mode": "snippet",
       "control": "import KolmogorovHalting\n#check @KolmogorovHalting.halts_iff_dom\n",
-      "body": "import KolmogorovHalting\nexample (e x : ℕ) : Becoming.DescriptionComplexity.Halts KolmogorovCodes.codeRun e x :=\n  (KolmogorovHalting.halts_iff_dom e x).mpr (by decide)\n"
+      "body": "import KolmogorovHalting\nexample (e x : ℕ) : Becoming.HaltingGap.Halts KolmogorovCodes.codeRun e x :=\n  (KolmogorovHalting.halts_iff_dom e x).mpr (by decide)\n"
     }
   ]
 }

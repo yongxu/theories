@@ -3505,7 +3505,7 @@ Imports: `Becoming.ShortDescriptions`
 | [Becoming.DescriptionComplexity.wallRun_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean#L539) | 539 |
 | [Becoming.DescriptionComplexity.wall_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean#L549) | 549 |
 | [Becoming.DescriptionComplexity.wall_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean#L565) | 565 |
-| [Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean#L585) | 585 |
+| [Becoming.DescriptionComplexity.invariance_fails_when_input_counted_by_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean#L585) | 585 |
 
 Definitions and types:
 

@@ -34,7 +34,7 @@
 
 - The accumulating two-stock law the row hoped for: the conserving model's level is the take, not Reversal's accumulated success, and the accumulating two-stock model is not tested.
 - Any law of the conserving model beyond its balance and the period-three witness; the witness does not separate the reserve from reading the level as the take, so its period three is not attributed to the reserve (min(d x, R x) with d = succ and R = 4, 2, 0 has period three with no reserve; searched, not built).
-- A join with Reversal.funded_turn: the module does not use Reversal.
+- A join with Reversal.capped_turn: the module does not use Reversal.
 - That a rest exists: renewal one against demand equal to the level has none. Witness: `Becoming.LeftOfRenewal.NoRest.no_rest`.
 - How the amplitude changes before step 2·R(0): it can grow (R = 6 − x, d = x, from one: 4, 0, 6, 0, …; computed, not built).
 - Periods beyond the witnesses', and Polybius's six phases; Plato's five ordered regimes and Ibn Khaldūn's group feeling as a reserve are outside this model. A one-step memory of what is left, added to the next step's renewal, also gives period three (searched, not built).

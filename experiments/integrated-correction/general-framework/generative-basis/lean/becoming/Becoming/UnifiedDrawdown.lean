@@ -2170,7 +2170,7 @@ theorem fleet_postCapExt_eq_sum :
     ∀ (tail : List RestraintAgentSpec) (head : RestraintAgentSpec) (warnLevel : Nat),
       (fleetContract head tail warnLevel).postBudgetExt () = specSum (fun s => s.postCap) head tail
   | tail, head, warnLevel =>
-    OpenComposition.composeList_postBudgetExt_eq_sum (fun s => restraintContract s warnLevel) () tail head
+    OpenComposition.composeList_postAllowanceExt_eq_sum (fun s => restraintContract s warnLevel) () tail head
 
 theorem fleet_maxSilence_eq_sum :
     ∀ (tail : List RestraintAgentSpec) (head : RestraintAgentSpec) (warnLevel : Nat),

@@ -63,7 +63,7 @@ renewal does not (`RenewalNotRising`).
 is the take, not `Reversal`'s accumulated success, and the accumulating two-stock model is not tested;
 in the conserving model there is no rest-or-period-two law (`ConservedPeriodThree`), no law of it is
 proved beyond its balance and that witness, and the witness does not separate the reserve from reading
-the level as the take. No join with `Reversal.funded_turn`: this module does not use `Reversal`. That a
+the level as the take. No join with `Reversal.capped_turn`: this module does not use `Reversal`. That a
 rest exists. How the amplitude changes before step `2·R 0` (it can grow: `R = 6 - x`, `d = x`, from
 one: 4, 0, 6, 0, …). Periods beyond the witnesses', and Polybius's six phases; Plato's five ordered
 regimes and Ibn Khaldūn's group feeling as a reserve are outside this model. `ClimbsToExhaustion` stays

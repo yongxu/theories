@@ -442,12 +442,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Presence.lean",
       "role": "proof",
-      "sha256": "eeb8408c26c071c616b4d916793247d27e732c48bd4e8de2092b5455f61047fb"
+      "sha256": "76f67c226e0493d25e3826a76b7e663b6c488fbe7ccbaa29ceafece1fbeae566"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalGrowth.lean",
       "role": "proof",
-      "sha256": "e47c7723ce68c678049f5645899adad7350e261b334768818bf2f56774960827"
+      "sha256": "98e295fc9f602440f512a260f8afe396f9a87b32da792b8b6fa66aa69d6bbaf4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean",
@@ -487,7 +487,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

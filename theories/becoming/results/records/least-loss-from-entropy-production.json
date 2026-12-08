@@ -295,7 +295,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Entropy.lean",
       "role": "statement",
-      "sha256": "9810b77792507396e7b036666e2bd0edbefb3502a25229687ab73d5c025e95da",
+      "sha256": "567e9dd865230db915d6eb45f4c41cfcf5d65d65d97d516726584c8c05d5723e",
       "declarations": [
         "Becoming.Flow.residue",
         "Becoming.Flow.Gainless",
@@ -317,7 +317,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Resolution.lean",
       "role": "statement",
-      "sha256": "683fc3406a4803da63e87011909d012a301a48918d877dca3ae685cc1bee3fde",
+      "sha256": "6d4207fdcbe5f08682e21e7703ec39b7ce637648d2fbd59f4347adc29fbb9a38",
       "declarations": [
         "Becoming.Flow.DissipativeBy",
         "Becoming.Flow.DissipatesBy.of_each"
@@ -326,7 +326,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/physics/entropy-production-verification.json",
       "role": "receipt",
-      "sha256": "010f9a406dd7a7feac81f462440fcfed4e58a40686364f229f07e9e17a35a592",
+      "sha256": "8afb26e0871938e52c5ea62206e08c483a581402d181afc171ab5cffbb188df5",
       "declarations": []
     }
   ],

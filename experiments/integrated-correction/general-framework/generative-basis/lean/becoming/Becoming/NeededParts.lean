@@ -25,7 +25,7 @@ bound each present formation's summed family gift. The giving class member may v
 
 namespace Becoming.NeededParts
 
-local instance [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
+local instance instDecidableMemNeededParts [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
 
 variable {F C : Type}
 

@@ -193,13 +193,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/plane-fixed-point-verification.json",
       "role": "receipt",
-      "sha256": "2c92ec59c8c30d889cd3f4e7ac9cd18c1f765b939e21d90e5ee85539d8c32689",
+      "sha256": "d3d889c6b469a31abc990c501dd01beb06ae46915417474ad59324738d4713c7",
       "declarations": []
     }
   ],

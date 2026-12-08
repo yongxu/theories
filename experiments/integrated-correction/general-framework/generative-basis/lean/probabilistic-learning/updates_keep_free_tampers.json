@@ -17,7 +17,7 @@
       "kind": "lean_negative",
       "mode": "snippet",
       "control": "import ProbabilisticLearning.UpdatesKeepFree\n#check @ProbabilisticLearning.UpdatesKeepFree.dot_zero_on_span\n",
-      "body": "import ProbabilisticLearning.UpdatesKeepFree\nexample {d n : ℕ} (x : Fin n → Fin d → ℝ) {k u : Fin d → ℝ}\n    (hk : ProbabilisticLearning.UpdatesKeepFree.IsOrthogonalTo (Set.range x) k)\n    (hu : u ∈ Submodule.span ℝ (Set.range x)) :\n    PassThrough.eucDot k u = 1 := by\n  rw [ProbabilisticLearning.UpdatesKeepFree.dot_zero_on_span x hk hu]\n  norm_num\n"
+      "body": "import ProbabilisticLearning.UpdatesKeepFree\nexample {d n : ℕ} (x : Fin n → Fin d → ℝ) {k u : Fin d → ℝ}\n    (hk : ConstructiveSynthesis.SGDTracking.IsOrthogonalTo (Set.range x) k)\n    (hu : u ∈ Submodule.span ℝ (Set.range x)) :\n    PassThrough.eucDot k u = 1 := by\n  rw [ProbabilisticLearning.UpdatesKeepFree.dot_zero_on_span x hk hu]\n  norm_num\n"
     }
   ]
 }

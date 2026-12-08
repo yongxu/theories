@@ -139,7 +139,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/human-ai-colearning-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "3781201ce8a83176e9993e1c205bc5bb7289b616a08a0b8175fa68501211ca9a"
+      "sha256": "45ab3221ab5d68ddb8dbec4a559846a9c6c5db736bec07853f91772fd1e6b67a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/test_human_ai_colearning_tampers.py",

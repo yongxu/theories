@@ -3,22 +3,22 @@
 
 > 中文历史拆分快照见 [`DECIDABILITY-INVENTORY.zh.md`](DECIDABILITY-INVENTORY.zh.md)；本页为 `v4.30.0-rc2` 自动重跑生成的最新现行清点。
 
-生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `20261207T055349.198632Z`（`leanprover/lean4:v4.30.0-rc2`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。
+生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `20261208T000344.430853Z`（`leanprover/lean4:v4.30.0-rc2`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。
 
-Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated receipt `20261207T055349.198632Z` (`leanprover/lean4:v4.30.0-rc2`, resolved via `elan which lean`), its source bytes matching the receipt (a periphery tool importing Lean's own library, which the core never does). Lean reads each row: whether a binder's type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core's `Decided p`) or an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.
+Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated receipt `20261208T000344.430853Z` (`leanprover/lean4:v4.30.0-rc2`, resolved via `elan which lean`), its source bytes matching the receipt (a periphery tool importing Lean's own library, which the core never does). Lean reads each row: whether a binder's type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core's `Decided p`) or an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.
 
 <a id="总数--totals"></a>
 ## 总数 / Totals
 
 | 类 / Class | 数 / Count |
 |---|---:|
-| 陈述依赖它（计数或构造），可判定是该陈述自己的条件 / statements depending on it (counting or construction): decidedness is that statement's own condition (legacy curated: 477, auto-classified: 801) | 1278 |
-| 只在证明中用到 / used only in proofs (legacy curated: 246, auto-classified: 484; refactored/folded legacy keys: 17) | 730 |
+| 陈述依赖它（计数或构造），可判定是该陈述自己的条件 / statements depending on it (counting or construction): decidedness is that statement's own condition (legacy curated: 477, auto-classified: 807) | 1284 |
+| 只在证明中用到 / used only in proofs (legacy curated: 246, auto-classified: 489; refactored/folded legacy keys: 17) | 735 |
 | 不用到 / unused | 0 |
 | 排中律或其受限形式作为假设（边界定理）/ excluded middle, in full or restricted form, as a hypothesis (boundary theorems) | 51 |
-| 计数而可判定被证明，不是假设 / counting with decidedness proved, not assumed | 297 |
+| 计数而可判定被证明，不是假设 / counting with decidedness proved, not assumed | 298 |
 | 证明可判定的定义与实例 / definitions and instances proving decidedness | 399 |
-| 取可判定族的定义（计数的原语）/ definitions taking a decidability family (counting primitives) | 349 |
+| 取可判定族的定义（计数的原语）/ definitions taking a decidability family (counting primitives) | 351 |
 
 <a id="理由--reasons"></a>
 ## 理由 / Reasons
@@ -27,25 +27,25 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 
 | 理由 / Reason | 说明 / Meaning | 定理数 / Theorems |
 |---|---|---:|
-| 计数 / counts | 计数：计数存在恰当所计数者已定（`counts_iff_decided`）/ counts: a count exists exactly where what it counts is decided (`counts_iff_decided`) | 80 |
+| 计数 / counts | 计数：计数存在恰当所计数者已定（`counts_iff_decided`）/ counts: a count exists exactly where what it counts is decided (`counts_iff_decided`) | 91 |
 | 较粗的读法 / coarser reading | 较粗的读法：粗步内每个关系项只列一次，需分辨关系项的相同 / a coarser reading: each relatum listed once within a coarse step, which tells relata apart | 104 |
 | 抬高一个条件 / one condition raised | 抬高一个条件：需分辨条件的相同 / one condition raised: tells conditions apart | 8 |
 | 移开依存 / dependence moved | 在不被支持之步移开依存：支持已定 / dependence moved at unsupported steps: support decided | 3 |
-| 保留的列表 / a kept list | 按规定保留的列表：对其成员已定 / a list kept by a determination: decided of its members | 9 |
+| 保留的列表 / a kept list | 按规定保留的列表：对其成员已定 / a list kept by a determination: decided of its members | 18 |
 | 按否证学习 / learning by refutation | 按否证学习：判定主张是否被否证，以保留假设或选出记录所支持的假设，需分辨值的相同 / learning by refutation: decides whether claims are refuted, to retain a hypothesis or select one borne out by the record, which tells values apart | 17 |
-| 首个符合者 / first fitting member | 选出首个符合者：依次判定列表成员是否满足规定 / first fitting member: decides the condition on each listed member in order | 25 |
+| 首个符合者 / first fitting member | 选出首个符合者：依次判定列表成员是否满足规定 / first fitting member: decides the condition on each listed member in order | 30 |
 | 另一个值 / another value | 另一个值：取与给定值不同的值，需分辨值的相同 / another value: a value other than a given one, which tells values apart | 2 |
 | 不重复的列表 / a list without repetition | 不重复的列表：成员关系已定 / a list without repetition: membership decided | 7 |
 | 逐个条件换入 / mixed in condition by condition | 逐个条件换入另一段历史：需分辨条件的相同 / another history mixed in condition by condition: tells conditions apart | 8 |
 | 交换两个值 / exchanging two values | 交换两个值：需分辨输入是否为其中任一值 / exchanging two values: decides whether the input is either of the exchanged values | 44 |
 | 列表成员判定 / list membership | 列表成员的布尔判定：需逐项分辨值的相同 / boolean list membership: tells values apart at each listed member | 1 |
-| 分辨相同 / tells same from different | 分辨相同：证明按两个条件、关系项、值或输入是否相同、或条件是否在家族中分情形 / tells same from different: the proof splits on whether two conditions, relata, values or inputs are the same, or a condition is in a family | 1184 |
-| 造出指示 / builds an indicator | 造出指示：证明以已定命题的标记（成立为一、不成立为零）作为一个数，例如一个分数 / builds an indicator: the proof uses the mark of a decided proposition (one where it holds, zero where it fails) as a number, such as a score | 59 |
-| 分情形 / splits on a case | 按规定分情形：证明分别用规定成立与不成立的情形 / splits on a determination: the proof uses both its holding and failing cases | 184 |
+| 分辨相同 / tells same from different | 分辨相同：证明按两个条件、关系项、值或输入是否相同、或条件是否在家族中分情形 / tells same from different: the proof splits on whether two conditions, relata, values or inputs are the same, or a condition is in a family | 1196 |
+| 造出指示 / builds an indicator | 造出指示：证明以已定命题的标记（成立为一、不成立为零）作为一个数，例如一个分数 / builds an indicator: the proof uses the mark of a decided proposition (one where it holds, zero where it fails) as a number, such as a score | 73 |
+| 分情形 / splits on a case | 按规定分情形：证明分别用规定成立与不成立的情形 / splits on a determination: the proof uses both its holding and failing cases | 239 |
 | 守护之步 / a guarded step | 守护之步：每步判定守护是否成立，不成立处停止 / a guarded step: decides the guard at each step and stops where it fails | 13 |
 | 可达 / reached | 可达：证明以已定的步与所识的值造出被给予世界的学习者 / reached: the proof builds the learner given the world from decided steps and registered values | 9 |
-| 依然未知 / unmapped_yet | 依然未知：新核心定理仅在证明中用到可判定性，尚未手工归类（Rule 2）/ unmapped_yet: proof uses decidability in newer core modules, not yet manually categorized (Rule 2) | 130 |
-| 找出 / finds | 找出一步或一个成员：陈述断言其存在，不给已定时它只是不能被否证 / finds a step or a member: the statement asserts one exists, which without decidedness is only not refuted | 117 |
+| 依然未知 / unmapped_yet | 依然未知：新核心定理仅在证明中用到可判定性，尚未手工归类（Rule 2）/ unmapped_yet: proof uses decidability in newer core modules, not yet manually categorized (Rule 2) | 0 |
+| 找出 / finds | 找出一步或一个成员：陈述断言其存在，不给已定时它只是不能被否证 / finds a step or a member: the statement asserts one exists, which without decidedness is only not refuted | 151 |
 | 造出列表 / builds a list | 造出列表：普查或不重复的列表由已定的成员造出 / builds a list: a census or a list without repetition, from decided members | 21 |
 
 <a id="陈述依赖可判定性的定理计数或构造--theorems-whose-statements-depend-on-decidedness-counting-or-construction"></a>
@@ -75,9 +75,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | BalanceRegions | `Continuity.reachedListed_grows_or_stays` | `DecidableEq R` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | BalanceRegions | `Continuity.reachedListed_stays` | `DecidableEq R` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | BalanceRegions | `Continuity.reachedListed_within` | `DecidableEq R` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| BalancedRuin | `BalancedRuin.dec_and` | `Decidable P`；`Decidable Q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| BalancedRuin | `BalancedRuin.dec_iff` | `Decidable P`；`Decidable Q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| BalancedRuin | `BalancedRuin.dec_not` | `Decidable P` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| BalancedRuin | `BalancedRuin.dec_and` | `Decidable P`；`Decidable Q` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| BalancedRuin | `BalancedRuin.dec_iff` | `Decidable P`；`Decidable Q` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| BalancedRuin | `BalancedRuin.dec_not` | `Decidable P` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | Blanket | `Blanket.forbids_iff` | `DecidableEq Ω` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Blanket | `Blanket.least_surprisal` | `DecidableEq Ω` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Blanket | `Blanket.point_forbids_rest` | `DecidableEq Ω` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -116,9 +116,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ConleyListed | `ConleyListed.strictEdge_decides` | `DecidableRel M.le` | 造出列表 / builds a list | 可判定是它自己的条件 / its own condition |
 | ConleyListed | `ConleyListed.strict_code_eq_law` | `DecidableEq S`；`DecidableRel M.le` | 造出列表 / builds a list；分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleyResolution | `ConleyResolution.chain_separate` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| ConleyResolution | `ConleyResolution.classCode_separates` | `(x y : S) → Decidable (R x y)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ConleyResolution | `ConleyResolution.classCode_separates` | `(x y : S) → Decidable (R x y)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | ConleyResolution | `ConleyResolution.code_falls_iff_count_falls` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| ConleyResolution | `ConleyResolution.decide_congr'` | `Decidable p`；`Decidable q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ConleyResolution | `ConleyResolution.decide_congr'` | `Decidable p`；`Decidable q` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | ConleyResolution | `ConleyResolution.exact_law_separate` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleyResolution | `ConleyResolution.exact_law_split` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleyResolution | `ConleyResolution.quasi_exact_law_separate` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -129,17 +129,17 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ConleyResolution | `ConleyResolution.reachCode_lt_pow` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleyResolution | `ConleyResolution.reach_separate` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.branchReturnsB_iff` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| ConleySplit | `ConleySplit.entryAt_first` | `DecidablePred target` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ConleySplit | `ConleySplit.entryAt_off` | `DecidablePred target` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ConleySplit | `ConleySplit.entryAt_zero_iff` | `DecidablePred target` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ConleySplit | `ConleySplit.entry_accessible` | `DecidablePred target` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ConleySplit | `ConleySplit.entryAt_first` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
+| ConleySplit | `ConleySplit.entryAt_off` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
+| ConleySplit | `ConleySplit.entryAt_zero_iff` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
+| ConleySplit | `ConleySplit.entry_accessible` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.entry_at_target` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.entry_descends` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.entry_off_target` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.entry_split` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.entry_time` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.entry_zero_iff` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
-| ConleySplit | `ConleySplit.first_entry_split` | `DecidablePred target` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ConleySplit | `ConleySplit.first_entry_split` | `DecidablePred target` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.lawEdge_decides` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.law_split` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.rank_le_unreturned` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -154,6 +154,12 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ConleySplit | `ConleySplit.returnsB_iff` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.self_stray` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.stray_mono` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.noFreeSearch_same_performance` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.readingLoop_fitting_closed` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.sharedCodes_coined_returns` | `DecidableEq I`；`DecidableEq M` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.sharedCodes_majority_held` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.unitsOfSelection_composes_iff_respects` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.unitsOfSelection_wholesOf_kids_le_one` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Contacts | `Contacts.agree_spot` | `DecidableEq I` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | Contacts | `Contacts.spot_other` | `DecidableEq I` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | Contacts | `Contacts.spot_self` | `DecidableEq I` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
@@ -229,10 +235,10 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Copying | `Copying.use_midpoint` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Copying | `Copying.use_pair` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Copying | `Copying.use_word` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| CoreHelpers | `CoreHelpers.dite_neg'` | `Decidable c` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| CoreHelpers | `CoreHelpers.dite_pos'` | `Decidable c` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| CoreHelpers | `CoreHelpers.ite_neg'` | `Decidable c` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| CoreHelpers | `CoreHelpers.ite_pos'` | `Decidable c` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| CoreHelpers | `CoreHelpers.dite_neg'` | `Decidable c` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| CoreHelpers | `CoreHelpers.dite_pos'` | `Decidable c` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| CoreHelpers | `CoreHelpers.ite_neg'` | `Decidable c` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| CoreHelpers | `CoreHelpers.ite_pos'` | `Decidable c` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | Counterfactual | `mixIn_alike` | `DecidableEq C` | 逐个条件换入 / mixed in condition by condition | 可判定是它自己的条件 / its own condition |
 | Counterfactual | `mixIn_either` | `DecidableEq C` | 逐个条件换入 / mixed in condition by condition | 可判定是它自己的条件 / its own condition |
 | Counterfactual | `mixIn_listed` | `DecidableEq C` | 逐个条件换入 / mixed in condition by condition | 可判定是它自己的条件 / its own condition |
@@ -274,7 +280,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | DescriptionComplexity | `DescriptionComplexity.runSwapped_mono` | `Decidable (Becoming.DescriptionComplexity.word p.fst p.snd = v)` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | DescriptionComplexity | `DescriptionComplexity.runSwapped_of` | `Decidable (Becoming.DescriptionComplexity.word p.fst p.snd = v)` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | DescriptionComplexity | `DescriptionComplexity.runSwapped_some` | `Decidable (Becoming.DescriptionComplexity.word p.fst p.snd = v)` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| DescriptionComplexity | `DescriptionComplexity.sizeStep_cases` | `Decidable (w < 2 ^ s)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| DescriptionComplexity | `DescriptionComplexity.sizeStep_cases` | `Decidable (w < 2 ^ s)` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | Dissipation | `adjoin_spec` | `DecidableEq α` | 不重复的列表 / a list without repetition | 可判定是它自己的条件 / its own condition |
 | Dissipation | `insertNew_spec` | `Decidable (a ∈ l)` | 不重复的列表 / a list without repetition | 可判定是它自己的条件 / its own condition |
 | DivisionAcrossConditions | `DivisionAcrossConditions.mem_drawsAt` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -303,7 +309,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | FoundedWholes | `FoundedWholes.across_predecessorsWithin` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.across_predecessorsWithin_wholes` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.amounts_by_part` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| FoundedWholes | `FoundedWholes.boundary_budget_iff` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| FoundedWholes | `FoundedWholes.boundary_margin_iff` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.dependsAcross_of_export` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.feedsBefore_wholes_iff` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.given_across_of_short` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -342,8 +348,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | HeldForReading | `HeldForReading.through_threshold_iff` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | HeldForReading | `HeldForReading.total_by_cells` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | HeldForReading | `HeldForReading.total_single` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Hysteresis | `Hysteresis.all_of_check` | `DecidablePred Pr` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Hysteresis | `Hysteresis.iff_of_check` | `DecidablePred Pr`；`DecidablePred Q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| Hysteresis | `Hysteresis.all_of_check` | `DecidablePred Pr` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| Hysteresis | `Hysteresis.iff_of_check` | `DecidablePred Pr`；`DecidablePred Q` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | Identification | `Identification.answer_exceeds_bound` | `DecidableEq O` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
 | Identification | `Identification.byElimination_rests` | `DecidableEq O` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Identification | `Identification.firstFit_found` | `(a : α) → Decidable (p a)` | 首个符合者 / first fitting member | 可判定是它自己的条件 / its own condition |
@@ -478,17 +484,17 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | LearningRuns | `LearningRuns.held_byElimination_bounded` | `DecidableEq R` | 分辨相同 / tells same from different；按否证学习 / learning by refutation | 可判定是它自己的条件 / its own condition |
 | LearningRuns | `LearningRuns.held_rest_unrefuted` | `DecidableEq R` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LearningRuns | `LearningRuns.merged_unrested` | `DecidableEq O` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| LevelAlone | `LevelAlone.Twelve.none_unending` | `DecidablePred marked` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LevelAlone | `LevelAlone.readBy_kept` | `DecidablePred marked` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LevelAlone | `LevelAlone.readBy_outside` | `DecidablePred marked` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LevelAlone | `LevelAlone.readBy_turns` | `DecidablePred marked` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| LevelAlone | `LevelAlone.Twelve.none_unending` | `DecidablePred marked` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| LevelAlone | `LevelAlone.readBy_kept` | `DecidablePred marked` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| LevelAlone | `LevelAlone.readBy_outside` | `DecidablePred marked` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| LevelAlone | `LevelAlone.readBy_turns` | `DecidablePred marked` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `Complement.admits_iff` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `Complement.dependsOn` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `Complement.law_needsSupport` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `Complement.law_through` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `admissionLaw_respondsByCrossing` | `(l : C → Nat) → Decidable (W.Admits l T g)`；`DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `admissionLaw_through` | `(l : C → Nat) → Decidable (W.Admits l T g)`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| LevelCoupling | `decide_eq_of_iff` | `Decidable p`；`Decidable q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| LevelCoupling | `decide_eq_of_iff` | `Decidable p`；`Decidable q` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `onlyAt_noLower` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `onlyAt_self` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LevelCoupling | `supply_carried_by_complement` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -497,27 +503,27 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | LimitVerification | `Limit.says_byRecord` | `DecidableEq V` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LimitVerification | `Limit.still_byRecord` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LimitVerification | `Limit.still_verifies` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.draw_holds` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.draw_rises` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.ends_all` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.ends_high` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.fall` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.fall_from` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.ite_le` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.draw_holds` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.draw_rises` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.ends_all` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.ends_high` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.fall` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.fall_from` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.ite_le` | `DecidablePred S` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | LineOnAStock | `LineOnAStock.lineCount_pos` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.lineTake_append` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.lineTake_le_taken` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.line_ends` | `DecidablePred S` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.rise` | `DecidablePred S` | 计数 / counts；依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_after` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_all` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_append` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_course` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_neg` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_pos` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.strip_strip` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.taken_strip` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| LineOnAStock | `LineOnAStock.takes_nothing` | `DecidablePred Z` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.lineTake_append` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.lineTake_le_taken` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.line_ends` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.rise` | `DecidablePred S` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_after` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_all` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_append` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_course` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_neg` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_pos` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.strip_strip` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.taken_strip` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
+| LineOnAStock | `LineOnAStock.takes_nothing` | `DecidablePred Z` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
 | LinearGluing | `LinearSystem.met_le` | `DecidableEq A` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | LinearGluing | `LinearSystem.mixture_le` | `DecidableEq A` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Listing | `Flow.BalancesOn.sample_byOccurrence` | `DecidableEq F` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
@@ -547,10 +553,10 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ListingValuation | `ListingValuation.inputs_alike` | `DecidableEq O` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ListingValuation | `ListingValuation.inputs_alike_before` | `DecidableEq O` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ListingValuation | `ListingValuation.internal_step` | `DecidableEq O` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| ListingValuation | `ListingValuation.ite_cond_split` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ListingValuation | `ListingValuation.ite_mul_add` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ListingValuation | `ListingValuation.ite_mul_left` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ListingValuation | `ListingValuation.ite_split_rule` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ListingValuation | `ListingValuation.ite_cond_split` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| ListingValuation | `ListingValuation.ite_mul_add` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| ListingValuation | `ListingValuation.ite_mul_left` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| ListingValuation | `ListingValuation.ite_split_rule` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | ListingValuation | `ListingValuation.least_falls` | `DecidableEq K`；`DecidableEq L` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ListingValuation | `ListingValuation.offExcessWithin_eq` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ListingValuation | `ListingValuation.outcome_least` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -721,8 +727,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Persistence | `transpose_other` | `DecidableEq X` | 交换两个值 / exchanging two values | 可判定是它自己的条件 / its own condition |
 | Persistence | `transpose_right` | `DecidableEq X` | 交换两个值 / exchanging two values | 可判定是它自己的条件 / its own condition |
 | Persistence | `transpose_transpose` | `DecidableEq X` | 交换两个值 / exchanging two values | 可判定是它自己的条件 / its own condition |
-| PoolResponse | `ExchangeLaw.ofClass_take_iff` | `(h : F) → (t : Nat) → (m : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs h l m t)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| PoolResponse | `ExchangeLaw.ofClass_through` | `(h : F) → (t : Nat) → (m : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs h l m t)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| PoolResponse | `ExchangeLaw.ofClass_take_iff` | `(h : F) → (t : Nat) → (m : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs h l m t)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| PoolResponse | `ExchangeLaw.ofClass_through` | `(h : F) → (t : Nat) → (m : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs h l m t)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | PooledShares | `PooledShares.bump_pos` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | PooledShares | `PooledShares.extra_at` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | PooledShares | `PooledShares.listed_pos` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -762,18 +768,18 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Prelude | `ListTests.beq_false_iff` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Prelude | `ListTests.contains_false_iff` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Prelude | `ListTests.contains_true_iff` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Prelude | `ListTests.decide_true_iff` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Prelude | `not_decide_iff` | `Decidable q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| Prelude | `ListTests.decide_true_iff` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| Prelude | `not_decide_iff` | `Decidable q` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | Premises | `World.keep_lists` | `(x : w.Relatum) → Decidable (w.web.active t x)` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
 | Premises | `keep_distinct` | `(a : α) → Decidable (p a)` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
 | Premises | `listed_of_ever` | `(a : α) → (t : Nat) → Decidable (p a t)` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
 | Premises | `mem_keep` | `(a : α) → Decidable (p a)` | 保留的列表 / a kept list | 可判定是它自己的条件 / its own condition |
-| Presence | `Presence.downTo_before` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Presence | `Presence.downTo_closed` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Presence | `Presence.downTo_other` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Presence | `Presence.downTo_self` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Presence | `Presence.stem_born_first` | `(x : Nat) → Decidable (D x)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Presence | `Presence.stem_born_first_course` | `(x : Nat) → Decidable (D x)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| Presence | `Presence.downTo_before` | `(a b : Nat) → Decidable (c.prec a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| Presence | `Presence.downTo_closed` | `(a b : Nat) → Decidable (c.prec a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| Presence | `Presence.downTo_other` | `(a b : Nat) → Decidable (c.prec a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| Presence | `Presence.downTo_self` | `(a b : Nat) → Decidable (c.prec a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| Presence | `Presence.stem_born_first` | `(x : Nat) → Decidable (D x)` | 计数 / counts | 可判定是它自己的条件 / its own condition |
+| Presence | `Presence.stem_born_first_course` | `(x : Nat) → Decidable (D x)` | 计数 / counts | 可判定是它自己的条件 / its own condition |
 | Propagation | `ExchangeLaw.exchangeGap_le_mixCells` | `DecidableEq C` | 逐个条件换入 / mixed in condition by condition | 可判定是它自己的条件 / its own condition |
 | Propagation | `mixCells_either` | `DecidableEq C` | 逐个条件换入 / mixed in condition by condition | 可判定是它自己的条件 / its own condition |
 | Propagation | `mixCells_listed` | `DecidableEq C` | 逐个条件换入 / mixed in condition by condition | 可判定是它自己的条件 / its own condition |
@@ -791,7 +797,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ReadingSchedule | `ReadingSchedule.Drawer.take_total_end` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ReadingSchedule | `ReadingSchedule.Drawer.withheld` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ReadingSchedule | `ReadingSchedule.PoolWithin.count` | `DecidableEq X` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| ReadingSchedule | `ReadingSchedule.ite_le` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ReadingSchedule | `ReadingSchedule.ite_le` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | ReadingSchedule | `ReadingSchedule.one_le_times` | `DecidableEq X` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ReadingSchedule | `ReadingSchedule.total_is_le_one` | `DecidableEq X` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ReadingsPersist | `Flow.carried_keeping_above_ending` | `DecidableEq X` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -866,8 +872,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | RightsAndUnanimity | `RightsAndUnanimity.duo_i` | `DecidableEq V` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | RightsAndUnanimity | `RightsAndUnanimity.duo_j` | `DecidableEq V` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | RouteFormation | `RouteFormation.not_mem_of_all` | `DecidableEq α` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| RuleHandoff | `RuleHandoff.cond_of_ite` | `Decidable c` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| RuleHandoff | `RuleHandoff.some_of_ite` | `Decidable c` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| RuleHandoff | `RuleHandoff.cond_of_ite` | `Decidable c` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| RuleHandoff | `RuleHandoff.some_of_ite` | `Decidable c` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | Runaway | `Flow.BalancesOn.raise` | `DecidableEq C` | 抬高一个条件 / one condition raised | 可判定是它自己的条件 / its own condition |
 | Runaway | `Web.Dependent.raise` | `DecidableEq C` | 抬高一个条件 / one condition raised | 可判定是它自己的条件 / its own condition |
 | Runaway | `Web.Supported.raise` | `DecidableEq C` | 抬高一个条件 / one condition raised | 可判定是它自己的条件 / its own condition |
@@ -928,10 +934,10 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Sampling | `mem_of_gate_pos` | `DecidableEq α` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
 | Sampling | `total_gate` | `DecidableEq α` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
 | Sampling | `total_gateBy` | `Decidable p` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
-| ScaleTypes | `ScaleTypes.below_lt` | `(a b : A) → Decidable (le a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ScaleTypes | `ScaleTypes.below_mono` | `(a b : A) → Decidable (le a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ScaleTypes | `ScaleTypes.indicator_le` | `Decidable p`；`Decidable q` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| ScaleTypes | `ScaleTypes.listed_represented` | `(a b : A) → Decidable (P.le a b)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| ScaleTypes | `ScaleTypes.below_lt` | `(a b : A) → Decidable (le a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| ScaleTypes | `ScaleTypes.below_mono` | `(a b : A) → Decidable (le a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| ScaleTypes | `ScaleTypes.indicator_le` | `Decidable p`；`Decidable q` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
+| ScaleTypes | `ScaleTypes.listed_represented` | `(a b : A) → Decidable (P.le a b)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | SeekingOffSupport | `SeekingOffSupport.one_step_separates` | `DecidableEq Y` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | SeekingOffSupport | `SeekingOffSupport.posterior_of_separating_step` | `DecidableEq H`；`DecidableEq X`；`DecidableEq Y` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | SeekingOffSupport | `SeekingOffSupport.posterior_part_pos` | `DecidableEq H`；`DecidableEq Y` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -1144,10 +1150,10 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Tower | `Tower.strict` | `DecidableEq F` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
 | Tower | `Tower.web_sample` | `DecidableEq F` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
 | Tower | `Tower.web_zero` | `DecidableEq F` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
-| Training | `Training.setOn_lumped` | `(h : F) → (l : Nat → C → Nat) → Decidable (ρ.alike h t₀ m l)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Training | `Training.setOn_respects` | `(h : F) → (l : Nat → C → Nat) → Decidable (P h l)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Training | `Training.setOn_take_at` | `(h : F) → (l : Nat → C → Nat) → Decidable (P h l)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
-| Training | `Training.setOn_take_off` | `(h : F) → (l : Nat → C → Nat) → Decidable (P h l)` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| Training | `Training.setOn_lumped` | `(h : F) → (l : Nat → C → Nat) → Decidable (ρ.alike h t₀ m l)` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| Training | `Training.setOn_respects` | `(h : F) → (l : Nat → C → Nat) → Decidable (P h l)` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| Training | `Training.setOn_take_at` | `(h : F) → (l : Nat → C → Nat) → Decidable (P h l)` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
+| Training | `Training.setOn_take_off` | `(h : F) → (l : Nat → C → Nat) → Decidable (P h l)` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | UnifiedDrawdownBridges | `UnifiedDrawdown.holdersOf_mem` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | UnifiedDrawdownBridges | `UnifiedDrawdown.holdersOf_true_iff` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | UnifiedDrawdownBridges | `UnifiedDrawdown.lookupBy_eq_of_mem` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -1271,7 +1277,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Weightings | `Web.otherCapacity_le` | `(t : Nat) → (x : F) → Decidable (W.active t x)`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Weightings | `Web.total_demandAt` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Weightings | `Web.total_drawnUnit` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Weightings | `split_by` | `Decidable p` | 依然未知 / unmapped_yet | 可判定是它自己的条件 / its own condition |
+| Weightings | `split_by` | `Decidable p` | 分情形 / splits on a case | 可判定是它自己的条件 / its own condition |
 | WhatLasts | `WhatLasts.DrawGate.DrainedBy.wholes` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | WhatLasts | `WhatLasts.GivesOnlyNeeded.wholes` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | WhatLasts | `WhatLasts.SharesNeed.wholes` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -1355,18 +1361,18 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | BalanceRegions | `Continuity.balancing_iff_notGoingOut` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | BalanceRegions | `Continuity.balancing_iff_units_paired` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | BalanceRegions | `Continuity.conservedOn_iff_units_paired` | `DecidableEq R` | 分辨相同 / tells same from different | — |
-| BeyondCoupling | `Flow.returning_pool_covers` | `(a b : F) → Decidable (L.WithinReach W a b)` | 依然未知 / unmapped_yet | — |
-| BeyondCoupling | `Flow.returning_pool_covers_either` | `(a b : F) → Decidable (L.WithinReach W a b)` | 依然未知 / unmapped_yet | — |
+| BeyondCoupling | `Flow.returning_pool_covers` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
+| BeyondCoupling | `Flow.returning_pool_covers_either` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
 | BlanketWeights | `BlanketWeights.crossFormOn_of_independentGiven` | `DecidableEq E`；`DecidableEq I` | 分辨相同 / tells same from different | — |
 | BlanketWeights | `BlanketWeights.factorsGiven_of_independentGiven` | `DecidableEq E`；`DecidableEq I` | 分辨相同 / tells same from different | — |
 | Bundles | `Regimes.joint_enrichment_classified` | `Becoming.Decided (∀ (bundle : Becoming.Activation.Claim → Prop), Becoming.Regimes.freshJoint Becoming.Regimes.Regime.retained bundle → q bundle → Becoming.Regimes.freshJoint Becoming.Regimes.Regime.released bundle)` | 分情形 / splits on a case | — |
 | CausalAbstraction | `exactCausal_of_exchange_sensitive_in` | `DecidableEq C` | 分辨相同 / tells same from different | — |
 | CausalAbstraction | `exchange_givesAlike_iff_sensitive_in` | `DecidableEq C` | 分辨相同 / tells same from different | — |
-| CausalGrowth | `CausalGrowth.continuation_links_one_iff` | `(i j : Nat) → Decidable (c.prec i j)` | 依然未知 / unmapped_yet | — |
-| CausalGrowth | `CausalGrowth.continuation_links_one_of_rangeIncludes` | `(t i j : Nat) → Decidable ((r'.state t).prec i j)`；`(t i j : Nat) → Decidable ((r.state t).prec i j)` | 依然未知 / unmapped_yet | — |
+| CausalGrowth | `CausalGrowth.continuation_links_one_iff` | `(i j : Nat) → Decidable (c.prec i j)` | 找出 / finds | — |
+| CausalGrowth | `CausalGrowth.continuation_links_one_of_rangeIncludes` | `(t i j : Nat) → Decidable ((r'.state t).prec i j)`；`(t i j : Nat) → Decidable ((r.state t).prec i j)` | 找出 / finds | — |
 | CausalGrowth | `CausalGrowth.ordered_reach_links_iff` | `(i j : Nat) → Decidable (c.prec i j)` | 找出 / finds | — |
-| CausalGrowth | `CausalGrowth.pair_of_not_included` | `(i j : Nat) → Decidable ((r'.state t).prec i j)`；`(i j : Nat) → Decidable ((r.state t).prec i j)` | 依然未知 / unmapped_yet | — |
-| CausalGrowth | `CausalGrowth.rangeExceeds_iff_pair` | `(t i j : Nat) → Decidable ((r'.state t).prec i j)`；`(t i j : Nat) → Decidable ((r.state t).prec i j)` | 依然未知 / unmapped_yet | — |
+| CausalGrowth | `CausalGrowth.pair_of_not_included` | `(i j : Nat) → Decidable ((r'.state t).prec i j)`；`(i j : Nat) → Decidable ((r.state t).prec i j)` | 找出 / finds | — |
+| CausalGrowth | `CausalGrowth.rangeExceeds_iff_pair` | `(t i j : Nat) → Decidable ((r'.state t).prec i j)`；`(t i j : Nat) → Decidable ((r.state t).prec i j)` | 找出 / finds | — |
 | CausalGrowth | `CausalGrowth.reach_links` | `(i j : Nat) → Decidable (O i j)` | 找出 / finds | — |
 | CausalGrowth | `CausalGrowth.reach_links_iff` | `(i j : Nat) → Decidable (O i j)` | 找出 / finds | — |
 | CausalGrowth | `CausalGrowth.reach_links_of_decided` | `∀ (i z j : Nat), O i z ∧ O z j ∨ ¬(O i z ∧ O z j)` | 分情形 / splits on a case | — |
@@ -1375,17 +1381,17 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | CausalGrowth | `CausalGrowth.searchBelow_or` | `∀ (z : Nat), p z ∨ ¬p z` | 分情形 / splits on a case | — |
 | Centers | `Flow.exists_reachReturns` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
 | Change | `Web.arising_recurs_iff` | `(t : Nat) → (f : F) → Decidable (W.active t f)` | 找出 / finds | 同上 / as for `coming_recurs_iff` |
-| Change | `Web.sheng_iff_arises_or_ceases` | `(s : Nat) → (g : F) → Decidable (W.active s g)` | 依然未知 / unmapped_yet | — |
+| Change | `Web.sheng_iff_arises_or_ceases` | `(s : Nat) → (g : F) → Decidable (W.active s g)` | 分情形 / splits on a case | — |
 | Change | `Web.unceasing_iff` | `(t : Nat) → (f : F) → Decidable (W.active t f)` | 找出 / finds | `Web.unceasing_iff_decided`（从某步起已定 / decided from some step on） |
 | Change | `Web.unceasing_iff_covering` | `(t : Nat) → (f : F) → Decidable (W.active t f)` | 找出 / finds | — |
 | Change | `coming_recurs_iff` | `(a : α) → (t : Nat) → Decidable (p a t)` | 找出 / finds | `Recurs.ceasing_not_stopping`、`Recurs.coming_not_stopping`（无前提 / no premise）；`coming_recurs_iff_decided`（从某步起已定 / decided from some step on） |
 | Change | `persists` | `(t : Nat) → Decidable (p t)` | 分情形 / splits on a case | `stays_failing`（不成立的持续，不判定 / failing persists, no decision）；`persists_of_em` 示其需要 / shows the need |
-| Change | `persists_by_grammar` | `(s : Nat) → Decidable (p s)` | 依然未知 / unmapped_yet | — |
+| Change | `persists_by_grammar` | `(s : Nat) → Decidable (p s)` | 分情形 / splits on a case | — |
 | Change | `positions_of_decided` | `(s : Nat) → Decidable (p s)` | 分情形 / splits on a case | — |
-| Change | `sheng_iff_change` | `(s : Nat) → Decidable (p s)` | 依然未知 / unmapped_yet | — |
-| ClassifiedBeliefProcesses | `ClassifiedBeliefProcesses.after_empty_or_inhabited` | `Decidable (Generative.InquirySufficiency.InhabitedBelief (Generative.InquirySufficiency.After P sense B a o))` | 依然未知 / unmapped_yet | — |
-| ClassifiedBeliefProcesses | `ClassifiedBeliefProcesses.classified_of_decidable` | `(B : S → Prop) → (a : A) → (o : Fin k) → Decidable (Generative.InquirySufficiency.InhabitedBelief (Generative.InquirySufficiency.After P sense B a o))` | 依然未知 / unmapped_yet | — |
-| ClassifiedBeliefProcesses | `ClassifiedBeliefProcesses.sufficiency_iff_implication_of_decidable` | `(B : S → Prop) → (a : A) → (o : Fin k) → Decidable (Generative.InquirySufficiency.InhabitedBelief (Generative.InquirySufficiency.After P sense B a o))` | 依然未知 / unmapped_yet | — |
+| Change | `sheng_iff_change` | `(s : Nat) → Decidable (p s)` | 分情形 / splits on a case | — |
+| ClassifiedBeliefProcesses | `ClassifiedBeliefProcesses.after_empty_or_inhabited` | `Decidable (Generative.InquirySufficiency.InhabitedBelief (Generative.InquirySufficiency.After P sense B a o))` | 分情形 / splits on a case | — |
+| ClassifiedBeliefProcesses | `ClassifiedBeliefProcesses.classified_of_decidable` | `(B : S → Prop) → (a : A) → (o : Fin k) → Decidable (Generative.InquirySufficiency.InhabitedBelief (Generative.InquirySufficiency.After P sense B a o))` | 分情形 / splits on a case | — |
+| ClassifiedBeliefProcesses | `ClassifiedBeliefProcesses.sufficiency_iff_implication_of_decidable` | `(B : S → Prop) → (a : A) → (o : Fin k) → Decidable (Generative.InquirySufficiency.InhabitedBelief (Generative.InquirySufficiency.After P sense B a o))` | 分情形 / splits on a case | — |
 | ConleyListed | `ConleyListed.isolating_iff_positive` | `DecidableRel M.le` | 造出列表 / builds a list | — |
 | ConleyListed | `ConleyListed.listed_resolution_preorder` | `DecidableRel M.le` | 造出列表 / builds a list | — |
 | ConleySplit | `ConleySplit.entry_split_iff` | `DecidablePred target` | 分情形 / splits on a case | — |
@@ -1394,7 +1400,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ConleySplit | `ConleySplit.meets_iff_falls` | `DecidablePred target` | 分情形 / splits on a case | — |
 | ConleySplit | `ConleySplit.reach_decided` | `DecidableEq S` | 分辨相同 / tells same from different | — |
 | ConleySplit | `ConleySplit.split_iff_enters` | `DecidablePred (Becoming.Law.Returns T)` | 分情形 / splits on a case | — |
-| ConleySplit | `ConleySplit.split_of_apartness` | `(a b : S) → Decidable ¬a = b` | 分情形 / splits on a case | — |
+| ConleySplit | `ConleySplit.split_of_apartness` | `(a b : S) → Decidable ¬a = b` | 分辨相同 / tells same from different | — |
 | ConleySplit | `ConleySplit.zero_split_iff_no_juncture` | `DecidableEq S` | 分辨相同 / tells same from different | — |
 | Contacts | `Contacts.answers_iff` | `DecidableEq I` | 分辨相同 / tells same from different | — |
 | Contacts | `Contacts.blind_misses` | `DecidableEq I` | 分辨相同 / tells same from different | — |
@@ -1502,7 +1508,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | DivisionAcrossConditions | `DivisionAcrossConditions.division_iff_reachable_provision` | `DecidableEq A`；`DecidableEq B` | 分辨相同 / tells same from different | — |
 | DivisionAcrossConditions | `DivisionAcrossConditions.feasible_flow_iff_reachable_provision` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | DivisionAcrossConditions | `DivisionAcrossConditions.hall_iff_indexed_hall` | `DecidableEq A`；`DecidableEq B` | 分辨相同 / tells same from different | — |
-| EndogenousTurning | `EndogenousTurning.cascade_twin_free` | `(i : Nat) → Decidable (π i = π x_low)` | 依然未知 / unmapped_yet | — |
+| EndogenousTurning | `EndogenousTurning.cascade_twin_free` | `(i : Nat) → Decidable (π i = π x_low)` | 分辨相同 / tells same from different | — |
 | EndogenousTurning | `EndogenousTurning.flow_proxy_optimum_collapse` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Equilibria | `Equilibria.equilibrium_of_no_path` | `∀ (p q : P), Becoming.WeaklyDecided (Becoming.Equilibria.Improves dev better p q)` | 分情形 / splits on a case | — |
 | Equilibria | `Equilibria.exists_equilibrium_of_acyclic` | `∀ (p q : P), Becoming.WeaklyDecided (Becoming.Equilibria.Improves dev better p q)` | 分情形 / splits on a case | — |
@@ -1510,15 +1516,15 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Equilibria | `Equilibria.settle_on_list` | `∀ (q : P), Becoming.WeaklyDecided (Becoming.Equilibria.Improves dev better p q)` | 分情形 / splits on a case | — |
 | EvaluativeIndependence | `EvaluativeIndependence.all_iff_not_rivalPredicate_of_decidable` | `∀ (i : I), P i ∨ ¬P i` | 分情形 / splits on a case | — |
 | ExchangePremises | `listed_of_em` | `∀ (a : α), a ∈ ps → q a ∨ ¬q a` | 分情形 / splits on a case | — |
-| ExchangePremises | `of_not_not` | `Decidable p` | 依然未知 / unmapped_yet | — |
+| ExchangePremises | `of_not_not` | `Decidable p` | 分情形 / splits on a case | — |
 | Feedback | `Flow.Balances.adds_iff_exceeds_of_decidable` | `(t : Nat) → (g : F) → Decidable (sig p t g)` | 分情形 / splits on a case | — |
 | FieldElimination | `DiscreteField.met_or_contradicts` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | FiniteCycles | `FiniteCycles.exists_returnsAlong` | `(a b : V) → Decidable (Becoming.WithinClosure rel a b)` | 找出 / finds | — |
-| FiniteCycles | `Flow.search` | `(x : F) → Decidable (p x)` | 依然未知 / unmapped_yet | — |
-| FlowCenters | `Flow.covered_by_returning` | `(a b : F) → Decidable (L.WithinReach W a b)` | 依然未知 / unmapped_yet | — |
-| FlowCenters | `Flow.returning_influence_unrestricted_iff` | `(a b : F) → Decidable (L.WithinReach W a b)` | 依然未知 / unmapped_yet | — |
-| FlowCenters | `Flow.returning_influence_unrestricted_iff_invariant` | `(a b : F) → Decidable (L.WithinReach W a b)` | 依然未知 / unmapped_yet | — |
-| FlowCenters | `Flow.unrestricted_of_returning_standpointInvariant` | `(a b : F) → Decidable (L.WithinReach W a b)` | 依然未知 / unmapped_yet | — |
+| FiniteCycles | `Flow.search` | `(x : F) → Decidable (p x)` | 找出 / finds | — |
+| FlowCenters | `Flow.covered_by_returning` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
+| FlowCenters | `Flow.returning_influence_unrestricted_iff` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
+| FlowCenters | `Flow.returning_influence_unrestricted_iff_invariant` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
+| FlowCenters | `Flow.unrestricted_of_returning_standpointInvariant` | `(a b : F) → Decidable (L.WithinReach W a b)` | 找出 / finds | — |
 | FormedKinds | `Law.break_by_separating_reading` | `∀ (n : Nat), n ≤ h → Becoming.Decided (E (Becoming.Law.orbit after x n) (Becoming.Law.orbit after y n))` | 分情形 / splits on a case | — |
 | FormedKinds | `Law.firstOfKind_arises_iff_read_or_step` | `(n x y : Nat) → Decidable (Becoming.Law.SameFuture (next n) (read n) x y)` | 找出 / finds | — |
 | FormedKinds | `Law.firstOfKind_exists` | `(x y : Nat) → Decidable (Becoming.Law.SameFuture step read x y)` | 找出 / finds | — |
@@ -1576,19 +1582,19 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Granularity | `Recipe.outcomes` | `Becoming.TestsDecided F` | 造出列表 / builds a list | — |
 | GuardHorizon | `GuardHorizon.lost_iff_lose` | `∀ (s : S) (a : A), Generative.Enabled P s a ∨ ¬Generative.Enabled P s a` | 分情形 / splits on a case | — |
 | GuardedStep | `Law.stepWhile_toEnd_iff` | `∀ (s : S), can s ∨ ¬can s` | 分情形 / splits on a case | — |
-| Handoff | `Handoff.Run.novel_by_handoff` | `(n : Nat) → Decidable (completed n)` | 依然未知 / unmapped_yet | — |
-| Handoff | `Handoff.Run.relevance_by_handoff_of_unrestricted` | `(n : Nat) → Decidable (completed n)` | 依然未知 / unmapped_yet | — |
-| Handoff | `Handoff.newContent_by_bound` | `(h : H) → (n : Nat) → Decidable (completed h n)` | 依然未知 / unmapped_yet | — |
-| Handoff | `Handoff.newContent_by_bound_on_runs` | `(h : H) → (n : Nat) → Decidable (completed h n)` | 依然未知 / unmapped_yet | — |
-| Handoff | `Handoff.revised_newContent_by_bound_of_unrestricted` | `(h : H) → (n : Nat) → Decidable (completed h n)` | 依然未知 / unmapped_yet | — |
+| Handoff | `Handoff.Run.novel_by_handoff` | `(n : Nat) → Decidable (completed n)` | 找出 / finds | — |
+| Handoff | `Handoff.Run.relevance_by_handoff_of_unrestricted` | `(n : Nat) → Decidable (completed n)` | 找出 / finds | — |
+| Handoff | `Handoff.newContent_by_bound` | `(h : H) → (n : Nat) → Decidable (completed h n)` | 找出 / finds | — |
+| Handoff | `Handoff.newContent_by_bound_on_runs` | `(h : H) → (n : Nat) → Decidable (completed h n)` | 找出 / finds | — |
+| Handoff | `Handoff.revised_newContent_by_bound_of_unrestricted` | `(h : H) → (n : Nat) → Decidable (completed h n)` | 找出 / finds | — |
 | HeldPossible | `Run.adaptive_rule_change_recurs_of_keepsWidening` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | HeldPossible | `Run.begins_of_heldKeepsWidening` | `∀ (n : Nat), Same (r.state n) (r.state (n + 1)) ∨ ¬Same (r.state n) (r.state (n + 1))` | 分情形 / splits on a case | — |
 | HeldPossible | `Run.generation_of_heldKeepsWidening` | `∀ (n : Nat), Same (r.state n) (r.state (n + 1)) ∨ ¬Same (r.state n) (r.state (n + 1))` | 分情形 / splits on a case | — |
 | HeldPossible | `Run.held_change_located` | `∀ (n : Nat), Same (r.state n) (r.state (n + 1)) ∨ ¬Same (r.state n) (r.state (n + 1))` | 分情形 / splits on a case | — |
 | HeldPossible | `Run.held_change_recurs_of_keepsWidening` | `∀ (n : Nat), Same (r.state n) (r.state (n + 1)) ∨ ¬Same (r.state n) (r.state (n + 1))` | 分情形 / splits on a case | — |
-| HistoryLanguages | `HistoryLanguages.Feasible.obstruction_locates_changed_profile` | `DecidablePred (Generative.Feasible P s)` | 依然未知 / unmapped_yet | — |
+| HistoryLanguages | `HistoryLanguages.Feasible.obstruction_locates_changed_profile` | `DecidablePred (Generative.Feasible P s)` | 找出 / finds | — |
 | HistoryLanguages | `HistoryLanguages.locate_first_obstruction` | `DecidablePred L` | 找出 / finds | — |
-| HistoryLanguages | `HistoryLanguages.obstruction_locates_changed_profile` | `DecidablePred L` | 依然未知 / unmapped_yet | — |
+| HistoryLanguages | `HistoryLanguages.obstruction_locates_changed_profile` | `DecidablePred L` | 找出 / finds | — |
 | Identification | `Identification.bounded_induction` | `DecidableEq O` | 分辨相同 / tells same from different | — |
 | Identification | `Identification.fits_of_no_miss` | `DecidableEq O` | 分辨相同 / tells same from different | — |
 | Identification | `Identification.no_miss_persists` | `DecidableEq O` | 分辨相同 / tells same from different | — |
@@ -1620,6 +1626,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Kernel.Diagonal | `Kernel.Diagonal.complete_iff_alike` | `DecidableEq B` | 分辨相同 / tells same from different | — |
 | Kernel.FiniteCounting | `Kernel.FiniteCounting.cutAt_of_past` | `∀ (n : Nat), Rec n ∨ ¬Rec n` | 分情形 / splits on a case | — |
 | Kernel.FiniteCounting | `Kernel.FiniteCounting.noReturnAt_of_past` | `∀ (n : Nat), Becoming.Kernel.FiniteCounting.Recoverable feasible keeps l n ∨ ¬Becoming.Kernel.FiniteCounting.Recoverable feasible keeps l n` | 分情形 / splits on a case | — |
+| Kernel.Modal | `Kernel.Modal.closed_iff_not_fiberSplit` | `(s : S₁) → Decidable (P s)` | 分情形 / splits on a case | — |
+| Kernel.Modal | `Kernel.Modal.fiberSplit_iff_not_closed` | `(s : S₁) → Decidable (P s)`；`DecidableEq S₂` | 分辨相同 / tells same from different | — |
+| Kernel.Modal | `Kernel.Modal.not_closed_iff_not_not_fiberSplit` | `(s : S₁) → Decidable (P s)` | 分情形 / splits on a case | — |
 | LastChange | `LastChange.assured_iff_of_lpo` | `DecidableEq S` | 分辨相同 / tells same from different | — |
 | LastChange | `LastChange.decided_of_lpo` | `DecidableEq S` | 分辨相同 / tells same from different | — |
 | LastChange | `LastChange.decided_within` | `DecidableEq S` | 分辨相同 / tells same from different | — |
@@ -1640,7 +1649,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Lasting | `Lasting.reaches_of_not_lasts` | `DecidablePred target` | 找出 / finds | — |
 | LastingRuns | `LastingRuns.reaches_iff_not_lasts_courses` | `DecidablePred target` | 找出 / finds | — |
 | LastingRuns | `LastingRuns.reaches_iff_runs` | `DecidablePred target` | 找出 / finds | — |
-| LastingRuns | `LastingRuns.runs_iff_of_exact` | `DecidablePred target` | 依然未知 / unmapped_yet | — |
+| LastingRuns | `LastingRuns.runs_iff_of_exact` | `DecidablePred target` | 找出 / finds | — |
 | Learnable | `Learnable.learnable_iff` | `DecidableEq R` | 找出 / finds | `Learnable.agree_of_rests_both`（必要一侧，对每个学习者，不判定 / the necessary side, of every learner, no decision） |
 | Learnable | `Learnable.learnable_of_lumped` | `DecidableEq R` | 找出 / finds | — |
 | Learnable | `Learnable.missed_on_one` | `DecidableEq V` | 分辨相同 / tells same from different | — |
@@ -1692,7 +1701,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Likeness | `forth_decided` | `∀ (t : S) (t' : S'), Becoming.Decided (R t t')` | 分情形 / splits on a case | — |
 | Likeness | `stops_decreasing` | `∀ (k : Nat) (x : X), Becoming.Decided (P k x)` | 找出 / finds | — |
 | Likeness | `unmatched_of_not_forth` | `∀ (t : S) (t' : S'), Becoming.Decided (R t t')` | 找出 / finds | — |
-| LineOnAStock | `LineOnAStock.line_or_none` | `DecidablePred S` | 依然未知 / unmapped_yet | — |
+| LineOnAStock | `LineOnAStock.line_or_none` | `DecidablePred S` | 找出 / finds | — |
 | LinearGluing | `LinearSystem.unmet_of_contradicts` | `DecidableEq A` | 分辨相同 / tells same from different | — |
 | ListedWebs | `ListedWebs.forces_iff_noSplit` | `DecidableEq F` | 分辨相同 / tells same from different | — |
 | Listing | `Flow.standing_lowers_decided` | `Becoming.IdentityDecided ds` | 造出列表 / builds a list | — |
@@ -1727,8 +1736,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | MoveFormation | `throughout_or_fails` | `(n : Nat) → Decidable (p n)` | 找出 / finds | — |
 | NeededParts | `NeededParts.needs_part_iff_alone` | `(t : Nat) → (x : F) → Decidable (W.active t x)`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Novelty | `upto_or_fails` | `(n : Nat) → Decidable (p n)` | 找出 / finds | — |
-| OneEndWhateverOrder | `OneEndWhateverOrder.joinable_iff_common_end` | `DecidableRel R` | 依然未知 / unmapped_yet | — |
-| OneEndWhateverOrder | `OneEndWhateverOrder.one_end_of_joinable_forks` | `DecidableRel R` | 依然未知 / unmapped_yet | — |
+| OneEndWhateverOrder | `OneEndWhateverOrder.joinable_iff_common_end` | `DecidableRel R` | 找出 / finds | — |
+| OneEndWhateverOrder | `OneEndWhateverOrder.one_end_of_joinable_forks` | `DecidableRel R` | 找出 / finds | — |
 | OneEndWhateverOrder | `OneEndWhateverOrder.reaches_irreducible` | `DecidableRel R` | 找出 / finds | — |
 | OneEndWhateverOrder | `OneEndWhateverOrder.schedules_agree_by_rank` | `DecidableRel R` | 分辨相同 / tells same from different | — |
 | Openness | `Flow.Enclosed.aroundStanding` | `DecidableEq C` | 造出列表 / builds a list | `Flow.Enclosed.aroundStanding_not_not`（不判定 / no decision） |
@@ -1742,7 +1751,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Optimum | `Optimum.Above.full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Optimum | `Optimum.Above.room` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Optimum | `Optimum.course_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.last_before` | `DecidablePred P` | 依然未知 / unmapped_yet | — |
+| Optimum | `Optimum.last_before` | `DecidablePred P` | 找出 / finds | — |
 | Optimum | `Optimum.optimum_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Optimum | `Optimum.optimum_lowers_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Optimum | `Optimum.optimum_untouched` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
@@ -1808,20 +1817,20 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Presence | `Presence.before_some_iff` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.either_order` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.either_order_course` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
-| Presence | `Presence.future_of_together_every` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
+| Presence | `Presence.future_of_together_every` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.least_iff_only_link` | `(a b : Nat) → Decidable (c.prec a b)` | 找出 / finds | — |
-| Presence | `Presence.past_every_course` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.past_every_iff` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.past_largest` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.past_largest_course` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.prec_iff_every` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.prec_iff_every_course` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.present_every_iff` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
+| Presence | `Presence.past_every_course` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.past_every_iff` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.past_largest` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.past_largest_course` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.prec_iff_every` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.prec_iff_every_course` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.present_every_iff` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.present_some_course` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.present_some_iff_link` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.table_of` | `∀ (x : Nat), Becoming.Decided (Q x)` | 分情形 / splits on a case | — |
-| Presence | `Presence.together_every_course` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
-| Presence | `Presence.together_every_iff` | `(a b : Nat) → Decidable (c.prec a b)` | 依然未知 / unmapped_yet | — |
+| Presence | `Presence.together_every_course` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
+| Presence | `Presence.together_every_iff` | `(a b : Nat) → Decidable (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.together_some_course` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.together_some_iff` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
 | Presence | `Presence.weakly_above` | `∀ (a b : Nat), Becoming.WeaklyDecided (c.prec a b)` | 分情形 / splits on a case | — |
@@ -1864,12 +1873,12 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | RelationalIdentity | `fixed_no_twin` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | RelationalIdentity | `twin_continues` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | Remainder | `gap_within_order_iff` | `DecidableEq C` | 分辨相同 / tells same from different | — |
-| RenewalBound | `RenewalBound.rank_renewal_arbitrarily_late` | `(n : Nat) → Decidable (renewal n)` | 依然未知 / unmapped_yet | — |
-| RenewalBound | `RenewalBound.renewal_arbitrarily_late_of_decidable` | `(n : Nat) → Decidable (renewal n)` | 依然未知 / unmapped_yet | — |
-| RenewalBound | `RenewalBound.renewal_within_rank_bound` | `(n : Nat) → Decidable (renewal n)` | 依然未知 / unmapped_yet | — |
-| RenewalBound | `RenewalBound.renewal_within_rank_plus_one_steps` | `(n : Nat) → Decidable (renewal n)` | 依然未知 / unmapped_yet | — |
-| RenewalBound | `RenewalBound.run_renewal_arbitrarily_late` | `(s : S) → (a : A) → (t : S) → Decidable (renews s a t)` | 依然未知 / unmapped_yet | — |
-| RenewalBound | `RenewalBound.run_renewal_within_rank` | `(s : S) → (a : A) → (t : S) → Decidable (renews s a t)` | 依然未知 / unmapped_yet | — |
+| RenewalBound | `RenewalBound.rank_renewal_arbitrarily_late` | `(n : Nat) → Decidable (renewal n)` | 找出 / finds | — |
+| RenewalBound | `RenewalBound.renewal_arbitrarily_late_of_decidable` | `(n : Nat) → Decidable (renewal n)` | 找出 / finds | — |
+| RenewalBound | `RenewalBound.renewal_within_rank_bound` | `(n : Nat) → Decidable (renewal n)` | 找出 / finds | — |
+| RenewalBound | `RenewalBound.renewal_within_rank_plus_one_steps` | `(n : Nat) → Decidable (renewal n)` | 找出 / finds | — |
+| RenewalBound | `RenewalBound.run_renewal_arbitrarily_late` | `(s : S) → (a : A) → (t : S) → Decidable (renews s a t)` | 找出 / finds | — |
+| RenewalBound | `RenewalBound.run_renewal_within_rank` | `(s : S) → (a : A) → (t : S) → Decidable (renews s a t)` | 找出 / finds | — |
 | RenewalOpening | `KindProfiles.arising_outside_of_kind_profile` | `(a : F) → (t : Nat) → Decidable (p a t)`；`DecidableEq K` | 分辨相同 / tells same from different | — |
 | RenewalOpening | `Reaching.KeepsWidening.opens_outside` | `DecidableEq K` | 分辨相同 / tells same from different | — |
 | RenewalOpening | `Reaching.keepsWidening_iff_kindsAriseOutside` | `(a : F) → (t : Nat) → Decidable (p a t)`；`DecidableEq K` | 分辨相同 / tells same from different | — |
@@ -1887,7 +1896,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ReorderingGrowth | `ReorderingGrowth.precedes_weakly_below` | `∀ (a b : Nat), a < b → b < m → Becoming.WeaklyDecided (r.Joined a b)` | 分情形 / splits on a case | — |
 | ReorderingGrowth | `ReorderingGrowth.present_some_reordering` | `∀ (a b : Nat), a < m → b < m → Becoming.WeaklyDecided (r.Precedes a b)` | 分情形 / splits on a case | — |
 | ReorderingGrowth | `ReorderingGrowth.together_some_reordering` | `∀ (a b : Nat), a < m → b < m → Becoming.WeaklyDecided (r.Precedes a b)` | 分情形 / splits on a case | — |
-| Reproduction | `Reproduction.search` | `(t : Nat) → Decidable (P t)` | 依然未知 / unmapped_yet | — |
+| Reproduction | `Reproduction.search` | `(t : Nat) → Decidable (P t)` | 找出 / finds | — |
 | Response | `Flow.Balances.comparison_within_response_of_decidable` | `(g : F) → Decidable (L.WithinResponse L' W obs part g)` | 分辨相同 / tells same from different | `Flow.Balances.comparison_within_response`（覆盖不被否证在回应所及之内者，不判定 / covering what is not refuted to be within the reach, no decision, P65） |
 | Retrodiction | `Retrodiction.fits_or_separated` | `DecidableEq O` | 分辨相同 / tells same from different | — |
 | Retrodiction | `Retrodiction.look_right_iff` | `DecidableEq O`；`DecidableEq V` | 分辨相同 / tells same from different | — |
@@ -1901,10 +1910,12 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | RightsAndUnanimity | `RightsAndUnanimity.scores_chains` | `DecidableEq A` | 分辨相同 / tells same from different | — |
 | RightsAndUnanimity | `RightsAndUnanimity.sen_profile` | `DecidableEq A`；`DecidableEq V` | 分辨相同 / tells same from different | — |
 | RightsAndUnanimity | `RightsAndUnanimity.shared` | `DecidableEq V` | 分辨相同 / tells same from different | — |
+| RootForms.Connected | `RootForms.Connected.learnable_iff_at_model` | `DecidableEq R` | 分辨相同 / tells same from different | — |
+| RootForms.Connected | `RootForms.Connected.learnable_iff_tracks_at_model` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | RoutesToC | `Weighting.gains_every_widening_iff` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | RoutesToC | `Weighting.increasing_iff_one_step` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | RoutesToC | `Weighting.pareto_increasing_iff_covers` | `DecidableEq X` | 分辨相同 / tells same from different | — |
-| RunTurns | `RunTurns.turns_where_order_breaks` | `(a b : V) → Decidable (rel a b)` | 依然未知 / unmapped_yet | — |
+| RunTurns | `RunTurns.turns_where_order_breaks` | `(a b : V) → Decidable (rel a b)` | 找出 / finds | — |
 | Runaway | `Flow.exchangeFollows_of_policy` | `DecidableEq F` | 分辨相同 / tells same from different | — |
 | Runaway | `Flow.policy_keeps_difference` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Runaway | `Flow.policy_uses_after_failure` | `DecidableEq F` | 分辨相同 / tells same from different | — |
@@ -1918,7 +1929,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Sampling | `arises_within` | `(n : Nat) → Decidable (p n)` | 找出 / finds | — |
 | Sampling | `ceases_within` | `(n : Nat) → Decidable (p n)` | 找出 / finds | — |
 | ScaleTypes | `ScaleTypes.nat_score_safe_iff_nested` | `(s t : S) → Decidable (Becoming.Kernel.Modal.ContextDominates live s t)` | 造出指示 / builds an indicator | — |
-| ScaleTypes | `ScaleTypes.represented_iff_total_preorder` | `(a b : A) → Decidable (le a b)` | 依然未知 / unmapped_yet | — |
+| ScaleTypes | `ScaleTypes.represented_iff_total_preorder` | `(a b : A) → Decidable (le a b)` | 造出指示 / builds an indicator | — |
 | SeedReach | `SeedReachProcesses.fromSeed_iff_not_separated_of_decidable` | `Decidable (Becoming.SeedReachProcesses.FromSeed P seed x)` | 找出 / finds | — |
 | Selection | `Relabel.alone_single` | `DecidableEq K` | 分辨相同 / tells same from different | — |
 | Selection | `Web.scores_alike_iff` | `(m : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs g l m t)` | 造出指示 / builds an indicator | `Web.selects_alike_iff`（选择而非分数，不判定 / selections rather than scores, no decision, P64） |
@@ -1998,20 +2009,20 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Tolerance | `Tolerance.restores_from` | `∀ (a : α), src a ∨ ¬src a` | 分情形 / splits on a case | — |
 | Tolerance | `Tolerance.restores_iff` | `∀ (a : α), src a ∨ ¬src a` | 分情形 / splits on a case | — |
 | Training | `Training.free_where_unlumped` | `(h : F) → (l : Nat → C → Nat) → Decidable (ρ.alike h t₀ m l)` | 分辨相同 / tells same from different | — |
-| Training | `Training.response_free_off_courses` | `(l : Nat → C → Nat) → Decidable (Becoming.AgreeUpTo m l t₀)` | 依然未知 / unmapped_yet | — |
+| Training | `Training.response_free_off_courses` | `(l : Nat → C → Nat) → Decidable (Becoming.AgreeUpTo m l t₀)` | 分情形 / splits on a case | — |
 | Training | `Training.response_free_where_apart` | `(h : F) → (l : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs h m l t₀)` | 分辨相同 / tells same from different | — |
 | Training | `Training.response_free_where_unlumped` | `(h : F) → (l : Nat → C → Nat) → Decidable (ρ.alike h t₀ m l)` | 分辨相同 / tells same from different | — |
 | Training | `Training.settles_apart` | `(l : Nat → C → Nat) → Decidable (W.AlikeThroughUpTo obs r (Becoming.Training.levels law part present start (cand θ) e₀) l T)` | 分辨相同 / tells same from different | — |
 | Transmission | `Flow.dependsOnDrawn_iff_split` | `(t : Nat) → (g : X) → Decidable (W.requires t g c)` | 分情形 / splits on a case | — |
 | Transmission | `Flow.transmitsWithin_iff_split` | `(t : Nat) → (x : X) → Decidable (W.requires t x c)` | 分情形 / splits on a case | — |
 | Transmission | `Web.dependsOnDrawnAt_iff` | `Decidable (W.requires t g c)` | 找出 / finds | — |
-| Transmission | `Web.formsAnew_iff_drawn_or_neither` | `Decidable (W.draws t g c)` | 依然未知 / unmapped_yet | — |
-| Transmission | `Web.four_cases` | `Decidable (W.draws t g c)`；`Decidable (W.requires t g c)` | 依然未知 / unmapped_yet | — |
+| Transmission | `Web.formsAnew_iff_drawn_or_neither` | `Decidable (W.draws t g c)` | 分情形 / splits on a case | — |
+| Transmission | `Web.four_cases` | `Decidable (W.draws t g c)`；`Decidable (W.requires t g c)` | 分情形 / splits on a case | — |
 | Transmission | `Web.inheritsAt_of_split` | `Decidable (W.requires t x c)` | 分情形 / splits on a case | `Web.inheritsAt_not_not`（不判定时继承不能被否证 / inheritance is unrefuted without the decision, P84） |
 | TurningInTime | `TurningInTime.kept_or_marked` | `DecidablePred marked` | 造出指示 / builds an indicator | — |
-| TurningInTime | `TurningInTime.turns_in_time_iff` | `DecidablePred marked` | 依然未知 / unmapped_yet | — |
-| TurningInTime | `TurningInTime.turns_in_time_iff_before` | `DecidablePred marked` | 依然未知 / unmapped_yet | — |
-| TurningInTime | `TurningInTime.turns_in_time_iff_kept_below` | `DecidablePred marked` | 依然未知 / unmapped_yet | — |
+| TurningInTime | `TurningInTime.turns_in_time_iff` | `DecidablePred marked` | 找出 / finds | — |
+| TurningInTime | `TurningInTime.turns_in_time_iff_before` | `DecidablePred marked` | 找出 / finds | — |
+| TurningInTime | `TurningInTime.turns_in_time_iff_kept_below` | `DecidablePred marked` | 找出 / finds | — |
 | TurningInTime | `TurningInTime.unending_iff_first_marked` | `DecidablePred marked` | 找出 / finds | — |
 | TurningInTime | `TurningInTime.unending_iff_first_marked_wide` | `DecidablePred marked` | 找出 / finds | — |
 | Unfolding | `Frame.claims_recur_iff` | `(c : C) → (t : Nat) → Decidable (F.realized (r.state t) c)` | 找出 / finds | — |
@@ -2022,7 +2033,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | UnifiedDrawdownBridges | `UnifiedDrawdown.total_map_le` | `DecidableEq F` | 分辨相同 / tells same from different | — |
 | UnifiedDrawdownBridges | `UnifiedDrawdown.total_only_eq` | `DecidableEq α` | 分辨相同 / tells same from different | — |
 | Unread | `Learning.free_lumped` | `(i : I) → Decidable (π i = π x)` | 分辨相同 / tells same from different | — |
-| Unread | `Learning.twin_selected` | `(i : I) → Decidable (π i = π x)` | 依然未知 / unmapped_yet | — |
+| Unread | `Learning.twin_selected` | `(i : I) → Decidable (π i = π x)` | 分辨相同 / tells same from different | — |
 | Unrolling | `Learnable.learnable_iff_reading` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | Unrolling | `LearnableRuns.learnable_iff_reading` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | Verification | `Ideals.orNotAdheresBy_meets_of_decided` | `(∃ y, K y ∧ (ι y).mem p) ∨ ¬∃ y, K y ∧ (ι y).mem p` | 分情形 / splits on a case | — |
@@ -2032,12 +2043,12 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | WayUnderARule | `WayUnderARule.ends_iff_unmet` | `DecidablePred favours` | 找出 / finds | — |
 | WayUnderARule | `WayUnderARule.first_tested` | `DecidablePred favours` | 找出 / finds | — |
 | WayUnderARule | `WayUnderARule.first_tested_or_ends` | `DecidablePred favours` | 找出 / finds | — |
-| WayUnderARule | `WayUnderARule.or_all` | `DecidablePred favours` | 依然未知 / unmapped_yet | — |
-| WayUnderARule | `WayUnderARule.or_from_level` | `DecidablePred favours` | 依然未知 / unmapped_yet | — |
-| WayUnderARule | `WayUnderARule.or_from_room` | `DecidablePred favours` | 依然未知 / unmapped_yet | — |
+| WayUnderARule | `WayUnderARule.or_all` | `DecidablePred favours` | 分情形 / splits on a case | — |
+| WayUnderARule | `WayUnderARule.or_from_level` | `DecidablePred favours` | 分情形 / splits on a case | — |
+| WayUnderARule | `WayUnderARule.or_from_room` | `DecidablePred favours` | 分情形 / splits on a case | — |
 | WayUnderARule | `WayUnderARule.tested_or_ends` | `DecidablePred favours` | 找出 / finds | — |
-| WayUnderARule | `WayUnderARule.tested_or_not` | `DecidablePred favours` | 依然未知 / unmapped_yet | — |
-| WayUnderARule | `WayUnderARule.unending_iff_tested` | `DecidablePred favours` | 依然未知 / unmapped_yet | — |
+| WayUnderARule | `WayUnderARule.tested_or_not` | `DecidablePred favours` | 分情形 / splits on a case | — |
+| WayUnderARule | `WayUnderARule.unending_iff_tested` | `DecidablePred favours` | 分情形 / splits on a case | — |
 | Weighted | `every_weighting_iff` | `DecidableEq Ω` | 造出指示 / builds an indicator | — |
 | Weightings | `Flow.feedsAlone_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | Weightings | `Flow.needs_giver_iff_alone` | `(t : Nat) → (x : F) → Decidable (W.active t x)`；`DecidableEq F` | 分辨相同 / tells same from different | — |
@@ -2135,6 +2146,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 - CensusTable: 6
 - ConleyResolution: 3
 - ConleySplit: 11
+- ConnectivityInstances: 1
 - Continuity: 1
 - Counting: 36
 - DeliveryThroughBranches: 3
@@ -2202,7 +2214,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 
 | 模块 / Module | 定义 / Definition | 可判定 / Decidability |
 |---|---|---|
-| AnsweredBreach | `AnsweredBreach.instDecidablePredNatPairWithholdsOfDecidable` | `(x : F) → (t : Nat) → Decidable (g x t)` |
+| AnsweredBreach | `AnsweredBreach.instDecidablePairWithholds` | `(x : F) → (t : Nat) → Decidable (g x t)` |
 | ArrowAggregation | `ArrowAggregation.chart` | `DecidableEq A` |
 | ArrowAggregation | `ArrowAggregation.insertAt` | `DecidableEq A` |
 | ArrowAggregation | `ArrowAggregation.pick` | `DecidableEq B` |
@@ -2290,9 +2302,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | FoundedWholes | `Flow.givenBy` | `DecidableEq D` |
 | FoundedWholes | `Flow.takenAcross` | `DecidableEq D` |
 | FoundedWholes | `Flow.takenOwn` | `DecidableEq D` |
-| FoundedWholes | `instDecidableMemListOfDecidableEq_becoming` | `DecidableEq α` |
-| FoundedWholesCases | `FoundedWholes.instDecidableMemListOfDecidableEq_becoming` | `DecidableEq α` |
-| FoundedWholesLimits | `FoundedWholes.instDecidableMemListOfDecidableEq_becoming_1` | `DecidableEq α` |
+| FoundedWholes | `instDecidableMemFoundedWholes` | `DecidableEq α` |
+| FoundedWholesCases | `FoundedWholes.instDecidableMemFoundedWholesCases` | `DecidableEq α` |
+| FoundedWholesLimits | `FoundedWholes.instDecidableMemFoundedWholesLimits` | `DecidableEq α` |
 | FreeMass | `FreeMass.freeAt` | `DecidableEq K` |
 | FreeMass | `FreeMass.freeTwin` | `DecidableEq K` |
 | FreeMass | `FreeMass.labelTables` | `DecidableEq K` |
@@ -2338,6 +2350,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | InternalModelSufficiency | `InternalModelSufficiency.OrbitBlanket.law` | `DecidableEq T` |
 | InternalModelSufficiency | `InternalModelSufficiency.membershipOfDecoder` | `DecidableEq T` |
 | InternalModelSufficiency | `InternalModelSufficiency.orbitDecoder` | `(t : T) → Decidable (∃ k, Becoming.Law.orbit F r k = t)`；`DecidableEq T` |
+| Kernel.Modal | `Kernel.Modal.findFiberWitness` | `(s : S₁) → Decidable (P s)`；`(x y : S₁) → Decidable (proj x = proj y)` |
+| Kernel.Modal | `Kernel.Modal.findFiberWitnessFor` | `(s : S₁) → Decidable (P s)`；`(x y : S₁) → Decidable (proj x = proj y)` |
 | Kernel.PredicateIteration | `Iteration.gfpDecidable` | `(X : S → Prop) → ((y : S) → Decidable (X y)) → (y : S) → Decidable (Φ X y)`；`(y : S) → Decidable (V₀ y)` |
 | Kernel.PredicateIteration | `Iteration.iterDecidable` | `(X : S → Prop) → ((y : S) → Decidable (X y)) → (y : S) → Decidable (Φ X y)`；`(y : S) → Decidable (V₀ y)` |
 | Labels | `Learnable.byTable` | `DecidableEq R` |
@@ -2395,7 +2409,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | NamesLostInATotal | `NamesLostInATotal.receiptMembership` | `DecidableEq α` |
 | NamesLostInATotal | `NamesLostInATotal.run` | `DecidableEq α` |
 | NamesLostInATotal | `NamesLostInATotal.standing` | `DecidableEq α` |
-| NeededParts | `NeededParts.instDecidableMemListOfDecidableEq_becoming` | `DecidableEq α` |
+| NeededParts | `NeededParts.instDecidableMemNeededParts` | `DecidableEq α` |
 | NoFreeSearch | `NoFreeSearch.askedB` | `DecidableEq K` |
 | NoFreeSearch | `NoFreeSearch.firstNotIn` | `DecidableEq K` |
 | NoFreeSearch | `NoFreeSearch.ordered` | `DecidableEq K` |

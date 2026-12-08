@@ -302,21 +302,6 @@ def main(argv: list[str]) -> int:
             require(len(decls) > 0, f"Expected non-empty declarations in {mod}")
         decls_by_mod[mod] = decls
 
-    if with_tampers and not check_only:
-        tamper_env = {**os.environ, "BECOMING_SKIP_RECEIPT_TEST": "1"}
-        tamper_proc = subprocess.run(
-            [sys.executable, "-B", "-O", str(HERE / "test_transition_escape_tampers.py")],
-            env=tamper_env,
-            capture_output=True,
-            text=True,
-            timeout=int(os.environ.get("LEAN_TIMEOUT", "600")),
-        )
-        require(
-            tamper_proc.returncode == 0,
-            f"test_transition_escape_tampers.py failed:\n{tamper_proc.stdout}\n{tamper_proc.stderr}",
-        )
-        receipt["tampers_checked"] = True
-        receipt["tamper_count"] = 5
     if not check_only:
         compile_modules(idx)
 

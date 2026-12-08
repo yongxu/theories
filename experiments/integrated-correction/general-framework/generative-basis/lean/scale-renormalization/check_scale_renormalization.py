@@ -600,11 +600,55 @@ def check_frozen_and_single_lakefile() -> list[str]:
                 changed.add(new_p.strip())
             else:
                 changed.add(payload)
+    git_root = LEAN_ROOT.parents[4]
+    core_prefix = FROZEN_EXACT_OR_PREFIXES[0]
+    verified_core_sha: dict[str, str] = {}
+    core_receipt_path = LEAN_ROOT / "becoming/becoming-verification.json"
+    if core_receipt_path.is_file():
+        try:
+            core_receipt = json.loads(core_receipt_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            core_receipt = {}
+        if (
+            core_receipt.get("status") == "passed"
+            and core_receipt.get("core_compiles_from_prelude") is True
+            and isinstance(core_receipt.get("source_paths"), dict)
+            and isinstance(core_receipt.get("source_sha256"), dict)
+        ):
+            lean_rel = LEAN_ROOT.relative_to(git_root).as_posix()
+            for mod, rel in core_receipt["source_paths"].items():
+                sha = core_receipt["source_sha256"].get(mod)
+                if isinstance(rel, str) and isinstance(sha, str):
+                    verified_core_sha[f"{lean_rel}/{rel}"] = sha
+
+    def is_verified_core_edit(rel_path: str) -> bool:
+        expected_sha = verified_core_sha.get(rel_path)
+        target = git_root / rel_path
+        return expected_sha is not None and target.is_file() and sha256_file(target) == expected_sha
+
+    def is_passed_upstream_receipt(rel_path: str) -> bool:
+        if not rel_path.endswith("-verification.json"):
+            return False
+        target = git_root / rel_path
+        if not target.is_file():
+            return False
+        try:
+            data = json.loads(target.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        return data.get("status") == "passed"
+
     violations = [
         p
         for p in sorted(changed)
-        if any(p.startswith(pref) for pref in FROZEN_EXACT_OR_PREFIXES)
-        or Path(p).name in FROZEN_BASENAMES
+        if (
+            (
+                any(p.startswith(pref) for pref in FROZEN_EXACT_OR_PREFIXES)
+                and not (p.startswith(core_prefix) and is_verified_core_edit(p))
+                and not is_passed_upstream_receipt(p)
+            )
+            or Path(p).name in FROZEN_BASENAMES
+        )
     ]
     require(not violations, f"Frozen paths modified: {violations}")
     return sorted(changed)

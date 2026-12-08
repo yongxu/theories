@@ -741,24 +741,9 @@ srcDir = "remaining-formal-closures"
 roots = ["RemainingFormalClosures"]
 
 [[lean_lib]]
-name = "CausalMetricEquivalence"
-srcDir = "causal-metric-equivalence"
-roots = ["CausalMetricEquivalence"]
-
-[[lean_lib]]
 name = "GravityAttractionBridge"
 srcDir = "gravity-attraction-bridge"
 roots = ["GravityAttractionBridge"]
-
-[[lean_lib]]
-name = "CausalContinuumPreGeometry"
-srcDir = "causal-continuum-pregeometry"
-roots = ["CausalContinuumPreGeometry"]
-
-[[lean_lib]]
-name = "LorentzianContinuumEmergence"
-srcDir = "lorentzian-continuum-emergence"
-roots = ["LorentzianContinuumEmergence"]
 
 [[lean_lib]]
 name = "AttentionCommonsFraming"
@@ -771,19 +756,9 @@ srcDir = "typeiii-qnec"
 roots = ["TypeIIIQNEC"]
 
 [[lean_lib]]
-name = "DiscreteLorentzianSplitting"
-srcDir = "discrete-lorentzian-splitting"
-roots = ["DiscreteLorentzianSplitting"]
-
-[[lean_lib]]
 name = "LivingMindMap"
 srcDir = "living-mind-map"
 roots = ["LivingMindMap"]
-
-[[lean_lib]]
-name = "NonlinearNullConeGravity"
-srcDir = "nonlinear-nullcone-gravity"
-roots = ["NonlinearNullConeGravity"]
 
 [[lean_lib]]
 name = "Wall2QuantumGravityNoGo"
@@ -791,14 +766,19 @@ srcDir = "wall2-qg-nogo"
 roots = ["Wall2QuantumGravityNoGo"]
 
 [[lean_lib]]
-name = "LorentzianSplittingTheorem"
-srcDir = "lorentzian-splitting-theorem"
-roots = ["LorentzianSplittingTheorem"]
-
-[[lean_lib]]
 name = "ApproxHSMIAndEffectiveQNEC"
 srcDir = "approx-hsmi-effective-qnec"
 roots = ["ApproxHSMIAndEffectiveQNEC"]
+
+[[lean_lib]]
+name = "DiscreteCausalSpacetime"
+srcDir = "discrete-causal-spacetime"
+roots = ["DiscreteCausalSpacetime"]
+
+[[lean_lib]]
+name = "LorentzianSpacetimeGravity"
+srcDir = "lorentzian-spacetime-gravity"
+roots = ["LorentzianSpacetimeGravity"]
 
 [[lean_lib]]
 name = "ApproxHSMIAndFiniteCapacityQNEC"

@@ -5,7 +5,9 @@
   "scope": "FPC2 Probability Minimal Closure (ProbabilityClosure, L1 0-axiom CausalCore + L2 Mathlib SequentialDetection, DriftCoupling, CausalSCM): proves relational SCM do-intervention vs. passive observation separation, sequential detection & drift-coupling bounds. Limitations: finite/discrete probability spaces and stated Markov/bounded-drift premises only; empirical correspondence (Rule 2) and normative selection remain outside Lean.",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "python_optimize": true,
-  "utc": "20261206T135921.289188Z",
+  "tampers_checked": true,
+  "tamper_count": 9,
+  "utc": "20261208T033051.189597Z",
   "source_paths": {
     "ProbabilityClosure.CausalCore": "probability-closure/ProbabilityClosure/CausalCore.lean",
     "ProbabilityClosure.SequentialDetection": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
@@ -39,7 +41,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 669,
+      "transitive_import_count": 670,
       "authored_theorem_count": 15,
       "authored_def_count": 25,
       "compiler_helper_count": 10,

@@ -129,7 +129,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnitsOfSelection.lean",
       "role": "proof",
-      "sha256": "3f4747711d07516013392e48330a6939b9cdfbdd6e486d5eefd6f47ffb7ba6d0",
+      "sha256": "ad3af5ce01a380301719c9f6586454557c31e3af203b96a7f568a8d86b6200ad",
       "declarations": [
         "Becoming.UnitsOfSelection.composes_iff_respects",
         "Becoming.UnitsOfSelection.Merging.not_composed",
@@ -148,7 +148,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

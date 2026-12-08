@@ -175,12 +175,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/transition-escape-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "90f29a5b2b86e2a5e38b587d40e7c473c5e3fd1574c0ae26a489dd36daea9ccf"
+      "sha256": "5122f06aaa8cbe9708fa4caecc7377e3cb4f3004dd11e22d913d129df36b03ac"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
       "role": "integration",
-      "sha256": "7ed0f0ee1f53381bc1b4eb1e85c6ad2ba61fa02e6b467db59b4984038936207c"
+      "sha256": "a19829d48b144d9bab76fcbf9ec56293a7a3bfc4987ba479079aaf76eb33fef6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/test_transition_escape_tampers.py",

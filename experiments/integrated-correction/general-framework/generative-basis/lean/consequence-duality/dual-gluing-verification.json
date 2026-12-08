@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261207T024547.416417Z",
+  "utc": "20261208T021442.067211Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/dual-gluing-checks/20261207T024547.416417Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/dual-gluing-checks/20261208T021442.067211Z",
   "bridge_module": "DualGluing",
   "compile_order": [
     "Becoming.Prelude",
@@ -23,19 +23,21 @@
     "DualGluing": "6ce72a9de5de2343f68547fe0bbd14d3d2a71a1b8fe34e3939ef9a398f6852a6"
   },
   "checker_sha256": {
-    "check_dual_gluing.py": "710f9ea0dd2415cd22e94919775713c412c804a0338d163c7944d3b6b99d66b2",
-    "module_checker.py": "f11af36e61c93a95cc11ad2f230e9b19668e99dbb66feb5360c02e7713139081",
-    "check_becoming.py": "e1d6b15188bbdb0fc0ea3064f90b6f621afa7bd3c1b4c9e5725f00a71ec16348",
+    "check_dual_gluing.py": "83ba4988e17501cb6a6b56cafdf627ebaf2cb60d78a30358edd36b0f06c6f95e",
+    "module_checker.py": "63db61db638aadbc84863a4cf67fef1117149ff284554216b2a75d586d745f76",
+    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "5e5091c91d35bdb29e9fe612ba1de3c71b8c35e0ad1f5fd3a6a2586c2dbebeeb",
+  "runner_sha256": "24397831862f23d491ea583570dfe2e63e999f61a17da31699e1a7599bff3f56",
   "source_commit": {
-    "main": "d15a3439f0eedd09b2757381d8d40342d29bb972",
+    "main": "c39b7444dfdff4ccbb6de1e6f000f6f938fecd55",
     "copied": [
-      "Becoming.Context.lean"
+      "check_becoming.py"
     ]
   },
   "scope": "For finitely many contexts and claims with values in a module, each context's contributions additive in the claims' values: a witness (contexts each read through an additive map, the readings of every claim's contributions totalling nothing while those of the required totals do not) excludes every context-free reading, over commutative monoids read into any commutative monoid; over a field, linear functionals into the field suffice, and where the contributions are coefficients times values the witnesses are weights (the Fredholm alternative); over modules over ZMod p with p prime, additive readings into ZMod p suffice, and at p = 2 into ZMod 2; over every abelian group, no context-free reading exists exactly where additive readings into some abelian group form a witness, a restatement through the cokernel of the reading-to-totals map. Not stated: one witness group fixed in advance for every abelian group (characters into Q/Z), and the bridge to the core's LinearSystem. That a body of claims read in contexts has such separable constraints is a correspondence, not checked.",
+  "tampers_checked": true,
+  "tamper_count": 2,
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -47,12 +49,12 @@
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261207T023930.442961Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261207T024013.215414Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
+        "utc": "20261208T013952.427583Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
       }
     },
     "keys": {
@@ -63,12 +65,12 @@
       "DualGluingSignatures.log": "fef705cd467d222f10342b155f5f3187d890942fdf34a110df837a6c570cfbf1"
     },
     "seconds": {
-      "version.log": 0.045,
-      "DualGluing.log": 2.343,
-      "DualGluingAxiomAudit.log": 1.813,
-      "DualGluingSignatures.log": 1.819
+      "version.log": 0.047,
+      "DualGluing.log": 2.394,
+      "DualGluingAxiomAudit.log": 1.839,
+      "DualGluingSignatures.log": 1.78
     },
-    "wall_seconds": 6.029
+    "wall_seconds": 6.074
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -115,17 +117,31 @@
     ],
     "Becoming.Context": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ]
   },
   "not_audited_by_name": {
@@ -135,6 +151,24 @@
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "tamper_suite": {
+    "tamper_count": 2,
+    "passed": 2,
+    "cases": [
+      {
+        "name": "reject_sorry_in_dual_gluing",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('DualGluing', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "reject_noglobal_with_zero_witness_map",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      }
+    ]
+  },
   "source_unchanged_during_check": true,
   "modules": [
     {
@@ -235,7 +269,6 @@
     }
   ],
   "artifact_sha256": {
-    "Becoming.Context.lean": "a5bbf6e9d65affa7b4fb254b6621fee7694f17e6bd143461a6070409f5f40c22",
     "Becoming.Context.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DualGluing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -243,6 +276,7 @@
     "DualGluingAxiomAudit.log": "27b6edffddab0b17116be5ae51713a842b3a80668dc54aebbf818d9aa4213155",
     "DualGluingSignatures.lean": "98ea2aa95e9fe0cb2f7724a88fdcc59b5130a030b837112d4162299cb8d00014",
     "DualGluingSignatures.log": "5f77d0bfc8575b4af65f0b948c5cde87e057ff87f1a0bb4e729a9ea9beb115a6",
+    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

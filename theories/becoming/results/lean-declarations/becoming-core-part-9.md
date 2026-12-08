@@ -1338,7 +1338,7 @@ Imports: `Becoming.RuleShaping`, `Becoming.ReadInTime`, `Becoming.GroupEnding`, 
 | [Becoming.SelectionHorizon.refuted_gap_bounds_leave_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L680) | 680 |
 | [Becoming.SelectionHorizon.markov_of_locating_band_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L699) | 699 |
 | [Becoming.SelectionHorizon.threshold_locating_band_failure_iff_markov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L741) | 741 |
-| [Becoming.SelectionHorizon.deadline_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L770) | 770 |
+| [Becoming.SelectionHorizon.deadline_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L770) | 770 |
 | [Becoming.SelectionHorizon.drawDeadline_cutAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L785) | 785 |
 | [Becoming.SelectionHorizon.drawDeadline_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L804) | 804 |
 | [Becoming.SelectionHorizon.met_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean#L817) | 817 |
@@ -1937,7 +1937,7 @@ Imports: `Becoming.Selection`, `Becoming.Entropy`
 | [Becoming.Flow.Balances.rise_draws_beyond_inflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L109) | 109 |
 | [Becoming.Flow.Balances.rise_draws_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L132) | 132 |
 | [Becoming.Flow.Balances.rise_le_inflow_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L146) | 146 |
-| [Becoming.Flow.Balances.rise_paid_from_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L184) | 184 |
+| [Becoming.Flow.Balances.rise_drawn_from_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L184) | 184 |
 | [Becoming.Flow.Balances.rise_takes_beyond_inflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L196) | 196 |
 | [Becoming.Flow.Balances.rise_takes_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L207) | 207 |
 | [Becoming.Flow.Gainless.rise_takes_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean#L219) | 219 |
@@ -2414,7 +2414,7 @@ Definitions and types:
 - `def` [Becoming.Optimum.Spread.lopsided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1078) (L1078)
 - `def` [Becoming.Optimum.Spread.even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1084) (L1084)
 - `def` [Becoming.Optimum.Spread.Eligible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1090) (L1090)
-- `def` [Becoming.Optimum.Skew.cost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1113) (L1113)
+- `def` [Becoming.Optimum.Skew.penalty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1113) (L1113)
 - `def` [Becoming.Optimum.Skew.order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1116) (L1116)
 - `def` [Becoming.Optimum.Skew.two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1119) (L1119)
 - `inductive` [Becoming.Optimum.TwoStores.Place](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean#L1163) (L1163)
@@ -3471,47 +3471,47 @@ Imports: `Becoming.Gluing`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.StandpointReports.conflict_irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L38) | 38 |
-| [Becoming.StandpointReports.conflict_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L42) | 42 |
-| [Becoming.StandpointReports.colourReport_fits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L57) | 57 |
-| [Becoming.StandpointReports.reporting_iff_colourable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L69) | 69 |
-| [Becoming.StandpointReports.reporting_by_context](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L81) | 81 |
-| [Becoming.StandpointReports.conflict_iff_contextual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L92) | 92 |
-| [Becoming.StandpointReports.proper_iff_contextual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L116) | 116 |
-| [Becoming.StandpointReports.reporting_iff_contextual_reports](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L123) | 123 |
+| [Becoming.StandpointReports.conflict_iff_contextual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L50) | 50 |
+| [Becoming.StandpointReports.conflict_irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L75) | 75 |
+| [Becoming.StandpointReports.conflict_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L80) | 80 |
+| [Becoming.StandpointReports.proper_iff_contextual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L85) | 85 |
+| [Becoming.StandpointReports.colourReport_fits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L95) | 95 |
+| [Becoming.StandpointReports.reporting_iff_contextual_reports](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L108) | 108 |
+| [Becoming.StandpointReports.reporting_iff_colourable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L130) | 130 |
+| [Becoming.StandpointReports.reporting_by_context](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L138) | 138 |
 | [Becoming.StandpointReports.reports_fin1_iff_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L143) | 143 |
 | [Becoming.StandpointReports.one_reporting_iff_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L155) | 155 |
-| [Becoming.StandpointReports.one_reporting_iff_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L162) | 162 |
-| [Becoming.StandpointReports.glues_iff_agree_of_answers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L177) | 177 |
-| [Becoming.StandpointReports.edgeAnswers_conflict_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L191) | 191 |
-| [Becoming.StandpointReports.two_reporting_iff_differ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L218) | 218 |
-| [Becoming.StandpointReports.conflictParity_support_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L242) | 242 |
-| [Becoming.StandpointReports.two_reporting_iff_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L251) | 251 |
-| [Becoming.StandpointReports.no_two_reports_iff_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L266) | 266 |
-| [Becoming.StandpointReports.closed_conflict_walk_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L276) | 276 |
-| [Becoming.StandpointReports.cycle_conflict_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L305) | 305 |
-| [Becoming.StandpointReports.cycle_two_reports_of_omission](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L311) | 311 |
-| [Becoming.StandpointReports.cycle_needs_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L323) | 323 |
-| [Becoming.StandpointReports.cycle_has_parity_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L346) | 346 |
-| [Becoming.StandpointReports.pot_needs_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L368) | 368 |
-| [Becoming.StandpointReports.distinguished_predicates_share_report](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L380) | 380 |
-| [Becoming.StandpointReports.pairwise_possible_without_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L393) | 393 |
+| [Becoming.StandpointReports.glues_iff_agree_of_answers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L163) | 163 |
+| [Becoming.StandpointReports.one_reporting_iff_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L174) | 174 |
+| [Becoming.StandpointReports.edgeAnswers_conflict_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L188) | 188 |
+| [Becoming.StandpointReports.two_reporting_iff_differ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L215) | 215 |
+| [Becoming.StandpointReports.conflictParity_support_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L239) | 239 |
+| [Becoming.StandpointReports.two_reporting_iff_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L248) | 248 |
+| [Becoming.StandpointReports.no_two_reports_iff_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L263) | 263 |
+| [Becoming.StandpointReports.closed_conflict_walk_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L273) | 273 |
+| [Becoming.StandpointReports.cycle_conflict_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L302) | 302 |
+| [Becoming.StandpointReports.cycle_two_reports_of_omission](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L308) | 308 |
+| [Becoming.StandpointReports.cycle_needs_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L320) | 320 |
+| [Becoming.StandpointReports.cycle_has_parity_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L343) | 343 |
+| [Becoming.StandpointReports.pot_needs_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L365) | 365 |
+| [Becoming.StandpointReports.distinguished_predicates_share_report](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L377) | 377 |
+| [Becoming.StandpointReports.pairwise_possible_without_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L390) | 390 |
 
 Definitions and types:
 
 - `abbrev` [Becoming.StandpointReports.Answers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L32) (L32)
 - `def` [Becoming.StandpointReports.Conflict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L34) (L34)
-- `def` [Becoming.StandpointReports.Proper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L45) (L45)
-- `def` [Becoming.StandpointReports.Reporting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L48) (L48)
-- `def` [Becoming.StandpointReports.colourReport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L53) (L53)
-- `def` [Becoming.StandpointReports.contextual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L87) (L87)
-- `abbrev` [Becoming.StandpointReports.Edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L184) (L184)
-- `def` [Becoming.StandpointReports.edgeAnswers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L187) (L187)
-- `abbrev` [Becoming.StandpointReports.ConflictPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L234) (L234)
-- `def` [Becoming.StandpointReports.conflictParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L237) (L237)
-- `abbrev` [Becoming.StandpointReports.CycleEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L300) (L300)
-- `def` [Becoming.StandpointReports.potAnswers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L364) (L364)
-- `def` [Becoming.StandpointReports.beingAnswers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L375) (L375)
+- `def` [Becoming.StandpointReports.Proper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L37) (L37)
+- `def` [Becoming.StandpointReports.Reporting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L40) (L40)
+- `def` [Becoming.StandpointReports.contextual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L45) (L45)
+- `def` [Becoming.StandpointReports.colourReport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L91) (L91)
+- `abbrev` [Becoming.StandpointReports.Edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L181) (L181)
+- `def` [Becoming.StandpointReports.edgeAnswers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L184) (L184)
+- `abbrev` [Becoming.StandpointReports.ConflictPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L231) (L231)
+- `def` [Becoming.StandpointReports.conflictParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L234) (L234)
+- `abbrev` [Becoming.StandpointReports.CycleEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L297) (L297)
+- `def` [Becoming.StandpointReports.potAnswers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L361) (L361)
+- `def` [Becoming.StandpointReports.beingAnswers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean#L372) (L372)
 
 </details>
 

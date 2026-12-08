@@ -244,7 +244,7 @@ inductive Cond where
   | bay
   | site
 
-instance : DecidableEq Cond := fun a b =>
+instance instDecidableEqCond : DecidableEq Cond := fun a b =>
   match a, b with
   | .catch, .catch => isTrue rfl
   | .ground, .ground => isTrue rfl

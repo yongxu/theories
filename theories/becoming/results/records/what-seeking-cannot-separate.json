@@ -222,7 +222,7 @@
         "Becoming.LumpedSeeking.single_le_evidence",
         "Becoming.LumpedSeeking.tied_mass"
       ],
-      "sha256": "2dd8f4c21db56595f934b8939bc58cd2921e08bcce54cdceae9d6e31dcb3aced"
+      "sha256": "5ac1aa09b59f482e7d20843dfe41c3e63e507c83b00cf5516a37bd00574b0c2c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
@@ -262,7 +262,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

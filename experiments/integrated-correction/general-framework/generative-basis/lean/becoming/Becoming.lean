@@ -612,6 +612,7 @@ import Becoming.SchemeFamily
 import Becoming.SchemeUniversal
 import Becoming.WebSubcritical
 import Becoming.TreeWeb
+import Becoming.ConnectivityInstances
 
 /-!
 # The Theory of Becoming: the formal core

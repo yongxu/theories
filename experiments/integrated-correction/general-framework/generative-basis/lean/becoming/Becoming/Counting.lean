@@ -1818,7 +1818,7 @@ def seated (t : Nat) : List (Fin (size M)) :=
 def holds (i : Fin (size M)) (t : Nat) : Prop :=
   i ∈ seated n c M t
 
-instance (i : Fin (size M)) (t : Nat) : Decidable (holds n c M i t) :=
+instance instDecidableHolds (i : Fin (size M)) (t : Nat) : Decidable (holds n c M i t) :=
   decideMem i _
 
 /-- The queue seated round the ring, each place standing at `level` and active while
@@ -3269,7 +3269,7 @@ theorem binding_counting_under (S : Premise → Bool)
       law w meets binds) n c a tally ⟨quiet, acts, arises, joint⟩⟩
 
 
-instance (S : Premise → Bool) : Decidable (BindsCounting S) :=
+instance instDecidableBindsCounting (S : Premise → Bool) : Decidable (BindsCounting S) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- So binding adds that something is active exactly where activity needing support, only
@@ -3977,7 +3977,7 @@ theorem exchangingRing_binding (tally : Tally n c a) (bounded : ∀ t, n t ≤ M
     | .counted, selected => nomatch uncounted.symm.trans selected
     | .transmitting, _ => ⟨⟨1, Flow.transmits_saturated (W := (Ring.web n c M (Ring.stands n c M))) _ fun _ _ => mark_le_one _⟩, binds⟩
 
-instance (S : Premise → Bool) : Decidable (BoundsChange S) :=
+instance instDecidableBoundsChange (S : Premise → Bool) : Decidable (BoundsChange S) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- No finite world binds the census, so under each selection with the census every property

@@ -1192,7 +1192,7 @@
         "Becoming.Weighting.mixedOn_iff",
         "Becoming.Weighting.widensOn_iff"
       ],
-      "sha256": "7a21edceb309751dd605b8e9377385ef2930b2d228a77f6cf17af42eeaadc578"
+      "sha256": "b9ec4d62fb397899ac34b2e978d68fc679c216b4e7190e714e39066bee62df31"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean",
@@ -1323,7 +1323,7 @@
         "Becoming.Web.Lineage.line",
         "Becoming.Web.line_lineage"
       ],
-      "sha256": "49869703e523b506b003dcb3acd9c426af8c370719b329415c492f7c11517c95"
+      "sha256": "6e9ef222818af31df2ee227dbf60c48dd7360dbe2d6f270cceed9694700b4f71"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Response.lean",
@@ -1528,7 +1528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

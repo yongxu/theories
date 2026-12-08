@@ -7,7 +7,7 @@
   "scope": "Machine-checks ScaleRenormalization across L1 Init-only zero-axiom core, L2 continuous scaling, and L3 quantum decoherence RG; bounded by Rule 2 empirical premise identification, finite-horizon cutoff walls (验 ⊭), is-ought non-entailment (独 ⊭), sub-ballistic H<1 smoothness breaking, and omission of pathwise stochastic calculus and infinite-dimensional Type II/III algebras.",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T204332.608842Z",
+  "utc": "20261208T020539.230540Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {
@@ -22,7 +22,7 @@
     "ScaleRenormalization": "scale-renormalization/ScaleRenormalization.lean"
   },
   "source_sha256": {
-    "ScaleRenormalization.RenormalizationCore": "2456c8414f1ce957fb52f23085f4e79f72d54447c1939ddc5d7881e841c6c777",
+    "ScaleRenormalization.RenormalizationCore": "48f8c073c2067c311557373a1827a273421d928e1019b4166800b7eab3cb8292",
     "ScaleRenormalization.AxisRotationAndDuality": "977b46f67e65140fe4ca7dcb86cfb599f9771a0e2d38a4233f6dcae2f35f1e70",
     "ScaleRenormalization.AxisIndependence": "81384b97e96189fd22ffdafc5e760a3b866d394f9972235d34f059129f893519",
     "ScaleRenormalization.StrideDivisibilityBoundary": "faf80f91072e9d4365bf4238e94b08c82b58f00795faf1c08ea28a068a2cfc78",
@@ -36,7 +36,7 @@
     "ScaleRenormalization.RenormalizationCore": {
       "file": "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
       "layer": "L1",
-      "sha256": "2456c8414f1ce957fb52f23085f4e79f72d54447c1939ddc5d7881e841c6c777",
+      "sha256": "48f8c073c2067c311557373a1827a273421d928e1019b4166800b7eab3cb8292",
       "axiom_policy": "strict-zero-axiom (Init-only, axioms: [], zero Mathlib)",
       "header_imports": [
         "Becoming.GrammarLaws",
@@ -46,10 +46,10 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 600,
-      "total_env_constants": 98,
+      "transitive_import_count": 601,
+      "total_env_constants": 97,
       "authored_theorem_count": 19,
-      "authored_def_and_type_count": 47,
+      "authored_def_and_type_count": 46,
       "compiler_helper_count": 32,
       "authored_theorems": {
         "ScaleRenormalization.RenormalizationCore.RGMorphism.forward_sound": [],
@@ -75,7 +75,6 @@
       "authored_defs": {
         "ScaleRenormalization.RenormalizationCore.ExactLifting": [],
         "ScaleRenormalization.RenormalizationCore.FiberRel": [],
-        "ScaleRenormalization.RenormalizationCore.FiberSplit": [],
         "ScaleRenormalization.RenormalizationCore.OpenFuture": [],
         "ScaleRenormalization.RenormalizationCore.RGMorphism": [],
         "ScaleRenormalization.RenormalizationCore.RGMorphism._sizeOf_1": [],
@@ -254,7 +253,7 @@
         "Init",
         "ScaleRenormalization.RenormalizationCore"
       ],
-      "transitive_import_count": 629,
+      "transitive_import_count": 630,
       "total_env_constants": 66,
       "authored_theorem_count": 24,
       "authored_def_and_type_count": 21,
@@ -322,7 +321,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 622,
+      "transitive_import_count": 624,
       "total_env_constants": 111,
       "authored_theorem_count": 44,
       "authored_def_and_type_count": 35,
@@ -1033,7 +1032,7 @@
   },
   "authored_theorems": 160,
   "l1_authored_theorems": 110,
-  "authored_declarations": 322,
+  "authored_declarations": 321,
   "l1_authored_axioms": [],
   "authored_axioms": [
     "Classical.choice",

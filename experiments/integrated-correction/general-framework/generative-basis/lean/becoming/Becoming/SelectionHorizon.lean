@@ -767,7 +767,7 @@ def drawDeadline (level m loss : Nat) : Nat :=
 /-- **The initial level and the per-step shortfall give an explicit deadline.** A level
 already below the gate needs zero further steps. Otherwise the deadline is one more than
 the whole number of shortfalls in the surplus above the gate. -/
-theorem deadline_budget (level m : Nat) {loss : Nat} (strict : 0 < loss) :
+theorem deadline_bound (level m : Nat) {loss : Nat} (strict : 0 < loss) :
     level < drawDeadline level m loss * loss + m := by
   unfold drawDeadline
   cases Nat.lt_or_ge level m with
@@ -784,7 +784,7 @@ theorem deadline_budget (level m : Nat) {loss : Nat} (strict : 0 < loss) :
 above threshold `m` (`Kernel.FiniteCounting.CutAt`). -/
 theorem drawDeadline_cutAt (level m : Nat) {loss : Nat} (strict : 0 < loss) :
     Kernel.FiniteCounting.CutAt (fun j => m + j * loss ≤ level) (drawDeadline level m loss) :=
-  ⟨Nat.not_le_of_gt ((Nat.add_comm _ m) ▸ deadline_budget level m strict), fun j hj => by
+  ⟨Nat.not_le_of_gt ((Nat.add_comm _ m) ▸ deadline_bound level m strict), fun j hj => by
     unfold drawDeadline at hj
     match Nat.lt_or_ge level m with
     | .inl low =>
@@ -835,7 +835,7 @@ theorem deficit_while_met_ends (balances : L.Balances W) (acting : L.Acting W)
   fun k => Flow.family_deficit_while_met_below (ds := [c]) (T := S) (k := k)
     (fun j _ => balances.on [c] (S + j))
     (fun j f _ present => Flow.gate_single (gated (S + j) f present))
-    (fun j _ d _ => acting.giversSupported dependent (S + j) d) deficit (deadline_budget _ _ strict)
+    (fun j _ d _ => acting.giversSupported dependent (S + j) d) deficit (deadline_bound _ _ strict)
 
 /-- **Deficit cut (`CutAt`) before the draw deadline:** whenever the gated level meets `m` under a
 shortfall `loss > 0` up to `drawDeadline (W.level S c) m loss`, a `CutAt` point `D ≤

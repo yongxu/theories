@@ -193,7 +193,7 @@ step `t + 1`, `q` times the loss is at least `R (t + 1)`. -/
 def LosesQuantum (r R s : Nat → Nat) (q t : Nat) : Prop :=
   R (t + 1) + q * s (t + 1) ≤ q * (r t * s t)
 
-instance (r R s : Nat → Nat) (q t : Nat) : Decidable (LosesQuantum r R s q t) :=
+instance instDecidableLosesQuantum (r R s : Nat → Nat) (q t : Nat) : Decidable (LosesQuantum r R s q t) :=
   Nat.decLe _ _
 
 /-- Units of each step from `T` on are positive where the unit only splits. -/
@@ -791,7 +791,7 @@ in the unit of step `t + 1`, `p` times its gain is at least `R (t + 1)`. -/
 def Web.Gains (W : Web F C) (r R : Nat → Nat) (p t : Nat) (c : C) : Prop :=
   R (t + 1) + p * (r t * W.level t c) ≤ p * W.level (t + 1) c
 
-instance (W : Web F C) (r R : Nat → Nat) (p t : Nat) (c : C) : Decidable (W.Gains r R p t c) :=
+instance instDecidableWebGains (W : Web F C) (r R : Nat → Nat) (p t : Nat) (c : C) : Decidable (W.Gains r R p t c) :=
   Nat.decLe _ _
 
 /-- The members of a list gaining at least `1/p` of the unit across the step from `t`. -/
@@ -803,7 +803,7 @@ in the unit of step `t + 1`, `p` times its fall is at least `R (t + 1)`. -/
 def Web.Loses (W : Web F C) (r R : Nat → Nat) (p t : Nat) (c : C) : Prop :=
   R (t + 1) + p * W.level (t + 1) c ≤ p * (r t * W.level t c)
 
-instance (W : Web F C) (r R : Nat → Nat) (p t : Nat) (c : C) : Decidable (W.Loses r R p t c) :=
+instance instDecidableWebLoses (W : Web F C) (r R : Nat → Nat) (p t : Nat) (c : C) : Decidable (W.Loses r R p t c) :=
   Nat.decLe _ _
 
 /-- The members of a list losing at least `1/p` of the unit across the step from `t`. -/
@@ -2038,7 +2038,7 @@ theorem carriesIn : web.CarriesIn (fun _ => 2) reserve :=
       Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_of_eq (Nat.left_distrib 2 (halving t) 1).symm)
     ⟨Nat.le_of_lt falls, fun _ => falls⟩
 
-instance (t : Nat) : Decidable (web.active t ()) :=
+instance instDecidableActive (t : Nat) : Decidable (web.active t ()) :=
   isTrue trivial
 
 /-- So no least fall of the reserve per active step holds at any `p`: by `Web.CarriesAt.lasts`, the

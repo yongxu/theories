@@ -37,10 +37,10 @@ class PGA1SuiteTests(unittest.TestCase):
     def test_premise_peeling_audit_zero_broken_anchors(self) -> None:
         ledger = audit_mod.run_audit(write_ledger=False)
         self.assertTrue(ledger["NEVER_CERTIFIED_BY_FINITE_LOGS"])
-        self.assertEqual(ledger["verified_receipts"], 8)
+        self.assertEqual(ledger["verified_receipts"], 5)
         self.assertEqual(ledger["missing_receipts"], [])
         self.assertEqual(ledger["broken_anchors"], [])
-        self.assertEqual(ledger["total_authored_theorems_cfp10_to_cfp14"], 522)
+        self.assertEqual(ledger["total_authored_theorems_cfp10_to_cfp14"], 534)
         self.assertGreaterEqual(ledger["tier_counts"]["C_premise_loaded_effective_model"], 4)
 
     def test_myrheim_meyer_exact_dimensions(self) -> None:

@@ -180,7 +180,7 @@
       ]
     },
     {
-      "en": "A cluster with its own hidden substrate, sealed by OpenComponent.hide, is one open component of an outer substrate: from an open lax simulation of the cluster with its boundary read in halves (splitProj, splitEpoch, splitEpochQ) and a lax simulation of the hidden substrate, OpenSubLaxSim.hide gives an open lax simulation of the sealed component onto sealedMacroProcess, with one-step excursion hideOneStepGain, block gain the max of the cluster gain at outer radius max rY rExc and the hidden-substrate gain at the cluster draw modulus, ε the max of theirs, and the kept-site draw modulus as its draw modulus (hide_excursion_bound). hide_gain_le bounds the closing condition at one level in the moduli of the level inside it, and hide_closed_absorb and hide_closed_lax_kernel close the sealed cluster beside any open part over the outer substrate at depth 2 under one absorption condition and two excursion bounds, through closed_lax_kernel_with; the hidden floor comes from the margin. InterfaceContract.hide gives the sealed component a contract with the inner invariant and the caps of hide_caps_within (hidePreCapInt, hidePostBudgetInt), the same cap lift hideContract now calls. The sealing is new beside the closing: no earlier sealing result is a case of it.",
+      "en": "A cluster with its own hidden substrate, sealed by OpenComponent.hide, is one open component of an outer substrate: from an open lax simulation of the cluster with its boundary read in halves (splitProj, splitEpoch, splitEpochQ) and a lax simulation of the hidden substrate, OpenSubLaxSim.hide gives an open lax simulation of the sealed component onto sealedMacroProcess, with one-step excursion hideOneStepGain, block gain the max of the cluster gain at outer radius max rY rExc and the hidden-substrate gain at the cluster draw modulus, ε the max of theirs, and the kept-site draw modulus as its draw modulus (hide_excursion_bound). hide_gain_le bounds the closing condition at one level in the moduli of the level inside it, and hide_closed_absorb and hide_closed_lax_kernel close the sealed cluster beside any open part over the outer substrate at depth 2 under one absorption condition and two excursion bounds, through closed_lax_kernel_with; the hidden floor comes from the margin. InterfaceContract.hide gives the sealed component a contract with the inner invariant and the caps of hide_caps_within (hidePreCapInt, hidePostAllowanceInt), the same cap lift hideContract now calls. The sealing is new beside the closing: no earlier sealing result is a case of it.",
       "declarations": [
         "Becoming.PolyComposition.splitProj",
         "Becoming.PolyComposition.splitEpoch",
@@ -196,7 +196,7 @@
         "Becoming.PolyComposition.hide_closed_absorb",
         "Becoming.PolyComposition.hide_closed_lax_kernel",
         "Becoming.OpenComposition.hidePreCapInt",
-        "Becoming.OpenComposition.hidePostBudgetInt",
+        "Becoming.OpenComposition.hidePostAllowanceInt",
         "Becoming.OpenComposition.hide_caps_within",
         "Becoming.OpenComposition.hide_silent_warn_forces_zero",
         "Becoming.OpenComposition.InterfaceContract.hide"
@@ -882,14 +882,14 @@
       "role": "proof",
       "declarations": [
         "Becoming.OpenComposition.hidePreCapInt",
-        "Becoming.OpenComposition.hidePostBudgetInt",
+        "Becoming.OpenComposition.hidePostAllowanceInt",
         "Becoming.OpenComposition.hide_caps_within",
         "Becoming.OpenComposition.hide_silent_warn_forces_zero",
         "Becoming.OpenComposition.InterfaceContract.hide",
         "Becoming.OpenComposition.OpenComponent.hideEnv",
         "Becoming.OpenComposition.InterfaceContract.hideEnv"
       ],
-      "sha256": "567fda0e078d2e973993f7cdb22c118f1151041f0d2336e597ca5b0cf0427132"
+      "sha256": "1910066ff8c268ce2e1f48024ece03ce7b67101e62df5be17e7686b73f2dbf9b"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
@@ -1046,7 +1046,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

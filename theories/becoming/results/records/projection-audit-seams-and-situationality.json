@@ -190,7 +190,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/projection-audit-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b2a68a16bd57be2bc3a893fb43feb07b45aa1edf8ec115daea790c66693994a0"
+      "sha256": "aacb4716155dfb864c7b95557bcc97961594d97d84fbed84d83e4bd84769fca5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/check_projection_audit.py",

@@ -18,13 +18,13 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.capped_turn",
     "Becoming.Reversal.TurnAt",
     "Becoming.Reversal.PositiveThrough"
    ],
    "witness": {
     "kind": "argued",
-    "detail": "The course model Reversal.course q M with q = n ↦ n + 1 and M = 5, read as a flow and a web by Reversal.flow and Reversal.web. The flow balances (Reversal.course_balances); q rises strictly; b = q(0) = 1 > 0; r(0) = r(1) = 5 > 0 (Reversal.frozen_run); at zero reserve the course is released and takes nothing; while every reserve so far is positive the course is drawing, its inflow to both stocks is at most b, the take is min(q(s), r + b), and success rises by the take (Reversal.drawing_accounts). These checks are made inside the proof of Reversal.cycle, which applies funded_turn to this course for every strictly rising q with q(0) > 0 and M > 0; its statement gives only the conclusion. Here the takes are 1, 2, 4, 2, 0 and the reserves 5, 5, 4, 1, 0, so n = 4 ≤ 6 and k = 1. Argued, not stated in Lean."
+    "detail": "The course model Reversal.course q M with q = n ↦ n + 1 and M = 5, read as a flow and a web by Reversal.flow and Reversal.web. The flow balances (Reversal.course_balances); q rises strictly; b = q(0) = 1 > 0; r(0) = r(1) = 5 > 0 (Reversal.frozen_run); at zero reserve the course is released and takes nothing; while every reserve so far is positive the course is drawing, its inflow to both stocks is at most b, the take is min(q(s), r + b), and success rises by the take (Reversal.drawing_accounts). These checks are made inside the proof of Reversal.cycle, which applies capped_turn to this course for every strictly rising q with q(0) > 0 and M > 0; its statement gives only the conclusion. Here the takes are 1, 2, 4, 2, 0 and the reserves 5, 5, 4, 1, 0, so n = 4 ≤ 6 and k = 1. Argued, not stated in Lean."
    }
   },
   {
@@ -66,11 +66,11 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.take_fall_iff",
     "Becoming.Reversal.drawing_accounts",
     "Becoming.Reversal.course",
     "Becoming.Reversal.refill",
-    "Becoming.Reversal.paidTake"
+    "Becoming.Reversal.activeTake"
    ],
    "witness": {
     "kind": "lean",
@@ -91,11 +91,11 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.take_fall_iff",
     "Becoming.Reversal.drawing_accounts",
     "Becoming.Reversal.course",
     "Becoming.Reversal.refill",
-    "Becoming.Reversal.paidTake"
+    "Becoming.Reversal.activeTake"
    ],
    "witness": {
     "kind": "lean",
@@ -116,10 +116,10 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.take_fall_iff",
     "Becoming.Reversal.course",
     "Becoming.Reversal.refill",
-    "Becoming.Reversal.paidTake"
+    "Becoming.Reversal.activeTake"
    ],
    "witness": {
     "kind": "lean",
@@ -142,7 +142,7 @@
    "declarations": [
     "Becoming.Reversal.cycle",
     "Becoming.Reversal.course_balances",
-    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.capped_turn",
     "Becoming.Reversal.TurnAt",
     "Becoming.Reversal.course",
     "Becoming.Reversal.refill",
@@ -168,7 +168,7 @@
    "basis": "example",
    "declarations": [
     "Becoming.Reversal.frozen_run",
-    "Becoming.Reversal.paid_fall_iff"
+    "Becoming.Reversal.take_fall_iff"
    ],
    "witness": {
     "kind": "lean",
@@ -274,7 +274,7 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.two_rest_pushes",
     "Becoming.Reversal.threshold",
     "Becoming.Reversal.TwoRests",
     "Becoming.Reversal.two_rest_stays"
@@ -298,7 +298,7 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.two_rest_pushes",
     "Becoming.Reversal.threshold",
     "Becoming.Reversal.TwoRests",
     "Becoming.Reversal.two_rest_stays"
@@ -322,7 +322,7 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.two_rest_pushes",
     "Becoming.Reversal.threshold",
     "Becoming.Reversal.TwoRests"
    ],
@@ -339,13 +339,13 @@
     "zh": "如 two-rests-low 中 H > 0 以下自然数水平上的步 g 及其阈值 θ，既非 H + 1 < 2θ，亦非 2θ ≤ H，即 2θ = H + 1。"
    },
    "proves": {
-    "en": "The least downward push H − θ + 1 and the least upward push θ are equal. This is argued from the two exactly-where clauses of two_rest_cost: neither push is the smaller.",
-    "zh": "最小向下推动 H − θ + 1 与最小向上推动 θ 相等。这是由 two_rest_cost 的两条“恰当”条款论证所得：两种推动都不较小。"
+    "en": "The least downward push H − θ + 1 and the least upward push θ are equal. This is argued from the two exactly-where clauses of two_rest_pushes: neither push is the smaller.",
+    "zh": "最小向下推动 H − θ + 1 与最小向上推动 θ 相等。这是由 two_rest_pushes 的两条“恰当”条款论证所得：两种推动都不较小。"
    },
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.two_rest_pushes",
     "Becoming.Reversal.threshold",
     "Becoming.Reversal.TwoRests"
    ],
@@ -368,7 +368,7 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.two_rest_pushes",
     "Becoming.Reversal.threshold",
     "Becoming.Reversal.TwoRests"
    ],
@@ -390,7 +390,7 @@
     "matching-inflow-keeps"
    ],
    "declarations": [
-    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.capped_turn",
     "Becoming.Reversal.matching_inflow"
    ]
   },
@@ -407,7 +407,7 @@
     "drawing-take-holds"
    ],
    "declarations": [
-    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.take_fall_iff",
     "Becoming.Reversal.drawing_accounts"
    ]
   },
@@ -475,7 +475,7 @@
     "two-rests-high"
    ],
    "declarations": [
-    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.two_rest_pushes",
     "Becoming.Reversal.threshold",
     "Becoming.Reversal.two_rest_stays"
    ]
@@ -493,7 +493,7 @@
     "pushes-tie"
    ],
    "declarations": [
-    "Becoming.Reversal.two_rest_cost"
+    "Becoming.Reversal.two_rest_pushes"
    ]
   },
   {
@@ -509,7 +509,7 @@
     "pushes-tie"
    ],
    "declarations": [
-    "Becoming.Reversal.two_rest_cost"
+    "Becoming.Reversal.two_rest_pushes"
    ]
   }
  ]

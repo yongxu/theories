@@ -22,7 +22,7 @@
         "op": "append",
         "text": "\ndef _tamper_extra : Nat := 0\n"
       },
-      "expect_error": "expected import-only"
+      "expect_error": "Root umbrella must hold imports only"
     },
     {
       "name": "reject_noncontractive_alpha_one_tube",

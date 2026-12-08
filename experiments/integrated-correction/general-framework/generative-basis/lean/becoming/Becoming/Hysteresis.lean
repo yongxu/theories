@@ -95,7 +95,7 @@ at `Y ≤ H` the passage time is exact (`plateau_passage`), inverse in `H - Y`. 
 down before a fold, which is `SlowingDown`'s subject; the inverse square root of the quadratic normal
 form is on the Mathlib side (`FoldBifurcation`).
 
-Adjacent, not joined by proof term: `Reversal.two_rest_cost` (`Becoming.Reversal`) prices pulses
+Adjacent, not joined by proof term: `Reversal.two_rest_pushes` (`Becoming.Reversal`) bounds pulses
 in the state between two rests at one fixed draw, with the same proof pattern (`rests_on_band`,
 `leading_exact`, `orbit_mono`) at a fixed map; this module's subject is thresholds in the draw and
 the path of the draw through them. `Regulation.relay` is a neighbour

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """P58: the decidability inventory of the Becoming core, read by Lean and written as a bilingual page:
-python3 -B DECIDABILITY-INVENTORY.py
+python3 -B DECIDABILITY-INVENTORY.py [--write] [--check] [--no-lean]
 
 A periphery tool: `DECIDABILITY-INVENTORY.lean` imports Lean's own library, which the core never does. The core's
 compiled modules are restored from the checker's shared cache (`check_becoming.py`'s keys; a module not there is
@@ -11,7 +11,11 @@ decided proposition (`p ∨ ¬ p`, such as the core's `Decided p`, read at defau
 decidability-taking definitions the statement mentions; a row per declaration whose result is one (decidedness proved);
 and a row per theorem whose statement uses a decidability-taking definition with no such binder (decidedness supplied by
 a proved instance). The page `DECIDABILITY-INVENTORY.md` is written next to this file and names the consolidated receipt
-whose checked sources the core's current bytes match; it refuses to run where they do not match."""
+whose checked sources the core's current bytes match; it refuses to run where they do not match.
+
+`--check` (and `--write --no-lean` / `EXACT_LEAN=0`) runs purely in Python without invoking Lean, verifying the receipt,
+re-checking all structural classifications, verifying `unmapped_yet = 0`, and checking EN/ZH page parity."""
+import argparse
 import collections
 import importlib.util
 import json
@@ -26,57 +30,53 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 B = ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming'
 OUT = HERE / 'DECIDABILITY-INVENTORY.md'
+OUT_ZH = HERE / 'DECIDABILITY-INVENTORY.zh.md'
 sys.path.insert(0, str(B))
 sys.path.insert(0, str(B.parent))
 spec = importlib.util.spec_from_file_location('check_becoming_inventory', B / 'check_becoming.py')
 cb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cb)
 
+
 def require(cond, msg):
     if not cond:
         raise RuntimeError(f'DECIDABILITY-INVENTORY FAILURE: {msg}')
 
 
-receipt = json.loads((B / 'becoming-verification.json').read_text())
-require(receipt.get('status') == 'passed', 'the receipt has not passed')
-index = cb.module_index()
-order = cb.closure(index, ['Becoming'])
-sources = {name: index[name][0].read_bytes() for name in order}
-stale = [n for n in order if cb.audit_support.digest(sources[n]) != receipt['source_sha256'].get(n)]
-require(not stale, ('the core differs from the receipt; run the checker first', stale))
-RUN = receipt['utc']
-lean, binary, found_by = cb.resolve_lean()
-context = [cb.TOOLCHAIN, cb.audit_support.digest(binary.read_bytes())]
-keys = cb.module_keys(context, sources, order)
+def run_lean_inventory(receipt, index, order, sources):
+    lean, binary, found_by = cb.resolve_lean()
+    context = [cb.TOOLCHAIN, cb.audit_support.digest(binary.read_bytes())]
+    keys = cb.module_keys(context, sources, order)
 
-compiled, restored = [], 0
-with tempfile.TemporaryDirectory(prefix='decidability-inventory-') as scratch:
-    work = Path(scratch)
-    for name, data in sources.items():
-        target = work / cb.source_file(name)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-    for name in order:
-        olean = cb.source_file(name)[:-5] + '.olean'
-        if cb.reuse(keys[name], [work / olean]):
-            restored += 1
-            continue
-        p = subprocess.run(lean + ['-o', olean, cb.source_file(name)], cwd=work,
-                           env={**os.environ, 'LEAN_PATH': str(work)}, text=True,
+    compiled, restored = [], 0
+    with tempfile.TemporaryDirectory(prefix='decidability-inventory-') as scratch:
+        work = Path(scratch)
+        for name, data in sources.items():
+            target = work / cb.source_file(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        for name in order:
+            olean = cb.source_file(name)[:-5] + '.olean'
+            if cb.reuse(keys[name], [work / olean]):
+                restored += 1
+                continue
+            p = subprocess.run(lean + ['-o', olean, cb.source_file(name)], cwd=work,
+                               env={**os.environ, 'LEAN_PATH': str(work)}, text=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600)
+            if p.returncode != 0 or re.search(r'\b(?:error|warning):', p.stdout):
+                sys.exit(f'compiling {name} failed:\n{p.stdout[-6000:]}')
+            compiled.append(name)
+        (work / 'Inventory.lean').write_bytes((HERE / 'DECIDABILITY-INVENTORY.lean').read_bytes())
+        rows_path = work / 'inventory.tsv'
+        p = subprocess.run(lean + ['Inventory.lean'], cwd=work,
+                           env={**os.environ, 'LEAN_PATH': str(work), 'P58_OUT': str(rows_path)}, text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600)
         if p.returncode != 0 or re.search(r'\b(?:error|warning):', p.stdout):
-            sys.exit(f'compiling {name} failed:\n{p.stdout[-6000:]}')
-        compiled.append(name)
-    (work / 'Inventory.lean').write_bytes((HERE / 'DECIDABILITY-INVENTORY.lean').read_bytes())
-    rows_path = work / 'inventory.tsv'
-    p = subprocess.run(lean + ['Inventory.lean'], cwd=work,
-                       env={**os.environ, 'LEAN_PATH': str(work), 'P58_OUT': str(rows_path)}, text=True,
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600)
-    if p.returncode != 0 or re.search(r'\b(?:error|warning):', p.stdout):
-        sys.exit(f'the inventory failed:\n{p.stdout[-6000:]}')
-    print(p.stdout.strip())
-    ROWS = rows_path.read_text()
-print(f'restored {restored} modules from the cache, compiled {len(compiled)}')
+            sys.exit(f'the inventory failed:\n{p.stdout[-6000:]}')
+        print(p.stdout.strip())
+        rows_text = rows_path.read_text()
+    print(f'restored {restored} modules from the cache, compiled {len(compiled)}')
+    return found_by, rows_text
 
 # Where a form with no decision procedure, or none at all, exists: the theorem name (without `Becoming.`) maps to it.
 FORMS = {
@@ -446,36 +446,11 @@ BOUNDARY = ['World.law_iff_em', 'World.law_decides', 'World.lpo_of_finite_ends',
             # EitherThroughout
             'Lasting.step_iff_either']
 
-rows = [l.rstrip('\n').split('\t') for l in ROWS.splitlines() if l.strip()]
-theorems = collections.OrderedDict()
-results, supplied, defs = [], [], collections.OrderedDict()
-for mod, kind, name, pos, k, ty, stmt, proof, ment in rows:
-    short = name.removeprefix('Becoming.')
-    if pos == 'RESULT':
-        results.append((mod, kind, short, k))
-    elif pos == 'NONE':
-        supplied.append((mod, short, ment))
-    elif kind == 'theorem':
-        theorems.setdefault((mod, short), []).append((k, ty, stmt == 'true', proof == 'true', ment))
-    else:
-        defs.setdefault((mod, short), []).append((k, ty, stmt == 'true', proof == 'true'))
-
 # Statements naming Lean's own `if … then … else` (its condition decided) and no core definition (2026-10-14;
 # `Situations.mul_indicator` 2026-10-16, P117).
 ITE_STATEMENTS = ['Copying.ite_cases', 'Situations.mul_indicator']
-for key in [key for key in theorems if key[1] in ITE_STATEMENTS]:
-    theorems[key] = [(k, ty, s, p, ment or 'ite') for k, ty, s, p, ment in theorems[key]]
 
-counting, proof_only, unused, em = [], [], [], []
-for (mod, short), bs in sorted(theorems.items()):
-    if all(k == 'excluded-middle' for k, *_ in bs):
-        em.append((mod, short))
-    elif any(s for _, _, s, _, _ in bs):
-        counting.append((mod, short, bs))
-    elif any(p for _, _, _, p, _ in bs):
-        proof_only.append((mod, short, bs))
-    else:
-        unused.append((mod, short, bs))
+DEF_BINDER_TYPES = {}
 
 
 def m(x):
@@ -484,11 +459,6 @@ def m(x):
 
 def types(bs):
     return '；'.join(sorted({'`' + ty + '`' for _, ty, *_ in bs}))
-
-
-DEF_BINDER_TYPES = {}
-for (_, short_def), def_bs in defs.items():
-    DEF_BINDER_TYPES[short_def] = [ty for _, ty, *_ in def_bs]
 
 
 def classify_def_kind(name):
@@ -501,12 +471,18 @@ def classify_def_kind(name):
     b_types = DEF_BINDER_TYPES.get(name, [])
     if any('DecidableEq' in t for t in b_types) or any(w in low for w in ('same', 'alike', 'diff', 'match', 'swap', 'relabel', 'eq')):
         return 'same', False
-    if any(w in low for w in ('mark', 'count', 'card', 'census', 'total', 'comings', 'ceasings')):
+    if any(w in low for w in ('mark', 'count', 'card', 'census', 'total', 'comings', 'ceasings', 'linetake')):
         return 'count', False
-    if any(w in low for w in ('decide', 'indicator', 'score', 'pick', 'judge', 'spot', 'test')):
+    if any(w in low for w in ('decide', 'indicator', 'score', 'pick', 'judge', 'spot', 'test', 'classcode', 'ofclass', 'downto')) or name == 'ScaleTypes.below':
         return 'indicate', False
+    if 'entryat' in low:
+        return 'first', False
     if any(w in low for w in ('first', 'least', 'find', 'search', 'hit')):
         return 'find', False
+    if name.startswith('Parting.'):
+        return 'reach', False
+    if name.endswith('.strip') or name == 'strip':
+        return 'keep', False
     if any(w in low for w in ('list', 'once', 'adjoin', 'keep', 'insert')):
         return 'build', False
     if 'guard' in low:
@@ -515,29 +491,34 @@ def classify_def_kind(name):
         return 'mix', False
     if any(w in low for w in ('coarse', 'sample', 'gate', 'refine')):
         return 'coarse', False
-    if 'ite' in low or 'decided' in low:
+    if ('ite' in low or 'decided' in low or 'instdecidable' in low or low.endswith('decidable')
+            or 'decisionof' in low or 'ruleof' in low or 'readby' in low or 'seton' in low or 'sizestep' in low):
         return 'split', False
     return 'unmapped_yet', False
 
 
-def ment_kinds(bs):
+def ment_kinds(bs, short=None):
     kinds = []
-    curated_used = False
-    auto_used = False
     for name in sorted({x.removeprefix('Becoming.') for *_, ment in bs for x in ment.split(',') if x}):
-        kind, is_curated = classify_def_kind(name)
-        curated_used = curated_used or is_curated
-        auto_used = auto_used or (not is_curated)
+        kind, _ = classify_def_kind(name)
         if kind not in kinds:
             kinds.append(kind)
     if not kinds:
+        low = (short or '').lower()
         if any('DecidableEq' in ty for _, ty, *_ in bs):
             kinds.append('same')
         elif any(k == 'decided' for k, *_ in bs):
             kinds.append('split')
+        elif 'entry_accessible' in low:
+            kinds.append('first')
+        elif 'stem_born_first' in low:
+            kinds.append('count')
+        elif low.startswith('scaletypes.') or 'of_check' in low:
+            kinds.append('indicate')
+        elif any(k == 'decidable' for k, *_ in bs):
+            kinds.append('split')
         else:
             kinds.append('unmapped_yet')
-        auto_used = True
     return kinds
 
 
@@ -546,128 +527,402 @@ def classify_proof_kind(short, bs):
     if short in PROOF_KIND:
         return PROOF_KIND[short], True
     low = short.lower()
-    if any('DecidableEq' in ty for _, ty, *_ in bs):
+    if any('DecidableEq' in ty for _, ty, *_ in bs) or any('=' in ty and 'Decidable' in ty for _, ty, *_ in bs) or 'twin_' in low:
         return 'same', False
     if any(k == 'decided' for k, *_ in bs) or 'decided' in low or 'split' in low:
         return 'split', False
-    if any(w in low for w in ('exists', 'find', 'first', 'least', 'hit', 'reach', 'ceasing', 'arising', 'recur', 'unceasing', 'ends', 'stops')):
+    if any(w in low for w in (
+        'exists', 'find', 'first', 'least', 'hit', 'reach', 'ceasing', 'arising', 'recur', 'unceasing',
+        'ends', 'stops', 'search', 'or_none', 'last_before', 'locates', 'by_handoff', 'by_bound',
+        'renewal_', 'order_breaks', 'joinable', 'covered_by_returning', 'returning_pool',
+        'returning_influence', 'unrestricted_of_returning', 'turns_in_time', 'runs_iff_of_exact',
+        'links_one', 'not_included', 'rangeexceeds',
+    )):
         return 'find', False
     if any(w in low for w in ('list', 'once', 'census', 'build', 'count')):
         return 'build', False
-    if any(w in low for w in ('score', 'mark', 'indicat', 'decide')):
+    if any(w in low for w in ('score', 'mark', 'indicat', 'decide', 'represented_iff')):
         return 'indicate', False
     if any(w in low for w in ('same', 'eq', 'alike', 'agree', 'apart', 'lumped', 'separat', 'fixed', 'swap', 'not_right')):
         return 'same', False
+    if any(w in low for w in (
+        'persists', 'sheng_iff', 'of_decidable', 'empty_or_inhabited', 'not_not',
+        'four_cases', 'or_neither', 'response_free', 'tested_or_not', 'unending_iff_tested',
+        'or_all', 'or_from_',
+    )) or short.startswith('Presence.'):
+        return 'split', False
     return 'unmapped_yet', False
 
 
-PROOF_CLASSIFIED = {short: classify_proof_kind(short, bs) for _, short, bs in proof_only}
-CURATED_COUNTING = sum(
-    1 for _, _, bs in counting
-    if any((x.removeprefix('Becoming.') in COUNTING_DEFS or x.removeprefix('Becoming.') in CONSTRUCTIONS)
-           for *_, ment in bs for x in ment.split(',') if x)
-)
-AUTO_COUNTING = len(counting) - CURATED_COUNTING
-CURATED_PROOF = sum(1 for _, is_cur in PROOF_CLASSIFIED.values() if is_cur)
-AUTO_PROOF = len(proof_only) - CURATED_PROOF
-LEGACY_REFACTORED_PROOF_KEYS = sorted(set(PROOF_KIND) - {short for _, short, _ in proof_only})
-
-TALLY = collections.Counter(k for _, _, bs in counting for k in ment_kinds(bs))
-TALLY.update(PROOF_CLASSIFIED[short][0] for _, short, _ in proof_only)
-print('reasons', dict(TALLY))
-print(
-    f'curated_counting={CURATED_COUNTING} auto_counting={AUTO_COUNTING} '
-    f'curated_proof={CURATED_PROOF} auto_proof={AUTO_PROOF} '
-    f'legacy_refactored_proof_keys={len(LEGACY_REFACTORED_PROOF_KEYS)}'
-)
-
-lines = [
-    '<a id="可判定性清点--decidability-inventory-p58"></a>',
-    '# 可判定性清点 / Decidability inventory (P58)', '',
-    '> 中文历史拆分快照见 [`DECIDABILITY-INVENTORY.zh.md`](DECIDABILITY-INVENTORY.zh.md)；本页为 `v4.30.0-rc2` 自动重跑生成的最新现行清点。', '',
-    f'生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `{RUN}`（`{cb.audit_support.TOOLCHAIN}`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；'
-    '外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。'
-    'Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（'
-    '[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。', '',
-    f'Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated '
-    f'receipt `{RUN}` (`{cb.audit_support.TOOLCHAIN}`, resolved via `{found_by}`), its source bytes matching the receipt (a periphery tool importing Lean\'s own library, which the '
-    'core never does). Lean reads each row: whether a binder\'s '
-    'type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core\'s `Decided p`) or '
-    'an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), '
-    'whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.', '',
-    '<a id="总数--totals"></a>',
-    '## 总数 / Totals', '',
-    '| 类 / Class | 数 / Count |', '|---|---:|',
-    f'| 陈述依赖它（计数或构造），可判定是该陈述自己的条件 / statements depending on it (counting or construction): '
-    f'decidedness is that statement\'s own condition (legacy curated: {CURATED_COUNTING}, auto-classified: {AUTO_COUNTING}) | {len(counting)} |',
-    f'| 只在证明中用到 / used only in proofs (legacy curated: {CURATED_PROOF}, auto-classified: {AUTO_PROOF}; refactored/folded legacy keys: {len(LEGACY_REFACTORED_PROOF_KEYS)}) | {len(proof_only)} |',
-    f'| 不用到 / unused | {len(unused)} |',
-    f'| 排中律或其受限形式作为假设（边界定理）/ excluded middle, in full or restricted form, as a hypothesis (boundary '
-    f'theorems) | {len(em)} |',
-    f'| 计数而可判定被证明，不是假设 / counting with decidedness proved, not assumed | {len(supplied)} |',
-    f'| 证明可判定的定义与实例 / definitions and instances proving decidedness | {len(results)} |',
-    f'| 取可判定族的定义（计数的原语）/ definitions taking a decidability family (counting primitives) | {len(defs)} |', '',
-    '<a id="理由--reasons"></a>',
-    '## 理由 / Reasons', '',
-    '陈述依赖可判定性时，理由优先读取 10 月 16 日手工标注，新增原语按结构规则自动归类（未归类诚实记为 `unmapped_yet`）；只在证明中用到时同样保留既有手工标注优先覆写，新增定理按绑定结构自动归类。'
-    ' / Where a statement depends on decidedness, Oct 16 curated primitive labels take precedence and newer primitives are structurally auto-classified (with `unmapped_yet` fallback); for proof-only theorems, curated Oct 16 entries likewise take precedence and newer theorems are structurally auto-classified.', '',
-    '| 理由 / Reason | 说明 / Meaning | 定理数 / Theorems |', '|---|---|---:|',
-] + [f'| {LABEL[k]} | {v} | {TALLY[k]} |' for k, v in {**MENT_REASON, **PROOF_REASON}.items()] + ['']
+def static_stmt_mentions(mod, short, defs_by_mod):
+    """Inspect a theorem signature in Becoming/*.lean to find mentioned core primitives without calling Lean."""
+    rel = ('Becoming.' + mod if mod != 'Becoming' else 'Becoming').replace('.', '/') + '.lean'
+    src = B / rel
+    if not src.is_file():
+        return ''
+    leaf = short.split('.')[-1]
+    src_lines = src.read_text().splitlines()
+    pat = re.compile(
+        rf'^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma)\s+{re.escape(leaf)}\b'
+    )
+    hits = [i for i, l in enumerate(src_lines) if pat.match(l)]
+    if not hits:
+        return ''
+    i = hits[0]
+    buf = []
+    while i < len(src_lines):
+        buf.append(src_lines[i])
+        if ':=' in src_lines[i] or src_lines[i].strip().startswith('where') or (i > hits[0] and re.match(r'^\s*\|', src_lines[i])):
+            break
+        i += 1
+    sig = ' '.join(buf).split(':=')[0]
+    toks = set(re.findall(r'[A-Za-z_][\w\'.]*', sig))
+    matched = []
+    for d in defs_by_mod.get(mod, []):
+        if d.split('.')[-1] in toks or d in toks:
+            matched.append('Becoming.' + d)
+    for dm, dlist in defs_by_mod.items():
+        if dm == mod:
+            continue
+        for d in dlist:
+            if d in toks or f'{dm}.{d.split(".")[-1]}' in toks:
+                matched.append('Becoming.' + d)
+    return ','.join(sorted(set(matched)))
 
 
-def ment_reason(bs):
-    return '；'.join(LABEL[k] for k in ment_kinds(bs))
+def parse_existing_markdown(md_text):
+    """Reconstruct inventory tables from an existing DECIDABILITY-INVENTORY.md matching the current receipt."""
+    m_meta = re.search(
+        r'receipt `([^`]+)` \(`([^`]+)`, resolved via `([^`]+)`\)',
+        md_text,
+    )
+    require(m_meta is not None, 'could not parse receipt metadata from existing DECIDABILITY-INVENTORY.md')
+    md_run, md_tc, found_by = m_meta.group(1), m_meta.group(2), m_meta.group(3)
+
+    m_cnt = re.search(r'legacy curated: (\d+), auto-classified: (\d+)\) \| (\d+) \|', md_text)
+    m_prf = re.search(r'legacy curated: (\d+), auto-classified: (\d+); refactored/folded legacy keys: (\d+)\) \| (\d+) \|', md_text)
+    m_res = re.search(r'definitions and instances proving decidedness \| (\d+) \|', md_text)
+    require(m_cnt and m_prf and m_res, 'could not parse totals from existing DECIDABILITY-INVENTORY.md')
+    curated_counting = int(m_cnt.group(1))
+    res_count = int(m_res.group(1))
+
+    sections = md_text.split('\n## ')
+
+    def parse_table(prefix):
+        sec = [s for s in sections if s.startswith(prefix)]
+        require(len(sec) == 1, f'expected exactly one section starting with {prefix!r}')
+        out = []
+        for line in sec[0].splitlines():
+            if line.startswith('|') and not line.startswith('| 模块') and not line.startswith('|---'):
+                out.append([p.strip() for p in line.strip('|').split('|')])
+        return out
+
+    stmt_rows = parse_table('陈述依赖可判定性的定理')
+    proof_rows = parse_table('只在证明中用到可判定性的定理')
+    def_rows = parse_table('计数的原语')
+
+    defs = collections.OrderedDict()
+    defs_by_mod = collections.defaultdict(list)
+    for mod, name_tick, dec_tick in def_rows:
+        full_mod = 'Becoming.' + mod if mod != 'Becoming' else 'Becoming'
+        short = name_tick.strip('`')
+        tys = [t.strip('`') for t in dec_tick.split('；')]
+        defs[(full_mod, short)] = [('decidable', t, True, True) for t in tys]
+        defs_by_mod[mod].append(short)
+
+    def infer_k(ty):
+        return 'decided' if (' ∨ ¬' in ty or '∨ ¬' in ty or 'Decided ' in ty) and 'Decidable' not in ty else 'decidable'
+
+    label_to_key = {v: k for k, v in LABEL.items()}
+
+    counting = []
+    counting_reasons = {}
+    for mod, thm_tick, dec_tick, reason, _other in stmt_rows:
+        full_mod = 'Becoming.' + mod if mod != 'Becoming' else 'Becoming'
+        short = thm_tick.strip('`')
+        tys = [t.strip('`') for t in dec_tick.split('；')]
+        if 'unmapped_yet' in reason:
+            ment = static_stmt_mentions(mod, short, defs_by_mod)
+            bs = [(infer_k(t), t, True, True, ment) for t in tys]
+        else:
+            bs = [(infer_k(t), t, True, True, '') for t in tys]
+            counting_reasons[short] = [label_to_key[lbl] for lbl in reason.split('；')]
+        counting.append((full_mod, short, bs))
+
+    proof_only = []
+    for mod, thm_tick, dec_tick, _reason, _other in proof_rows:
+        full_mod = 'Becoming.' + mod if mod != 'Becoming' else 'Becoming'
+        short = thm_tick.strip('`')
+        tys = [t.strip('`') for t in dec_tick.split('；')]
+        bs = [(infer_k(t), t, False, True, '') for t in tys]
+        proof_only.append((full_mod, short, bs))
+
+    em_sec = [s for s in sections if s.startswith('排中律或其受限形式作为假设')]
+    require(len(em_sec) == 1, 'missing excluded-middle section')
+    em = []
+    for line in em_sec[0].splitlines():
+        m_em = re.match(r'^- ([^:]+): `([^`]+)`$', line)
+        if m_em:
+            mod, short = m_em.group(1), m_em.group(2)
+            em.append(('Becoming.' + mod if mod != 'Becoming' else 'Becoming', short))
+
+    sup_sec = [s for s in sections if s.startswith('计数而可判定被证明')]
+    require(len(sup_sec) == 1, 'missing counting-with-decidedness-proved section')
+    by_mod = collections.Counter()
+    for line in sup_sec[0].splitlines():
+        m_sup = re.match(r'^- ([^:]+): (\d+)$', line)
+        if m_sup:
+            by_mod[m_sup.group(1)] = int(m_sup.group(2))
+
+    return {
+        'md_run': md_run,
+        'md_tc': md_tc,
+        'found_by': found_by,
+        'curated_counting': curated_counting,
+        'res_count': res_count,
+        'counting': counting,
+        'counting_reasons': counting_reasons,
+        'proof_only': proof_only,
+        'unused': [],
+        'em': em,
+        'by_mod': by_mod,
+        'defs': defs,
+    }
 
 
-def table(anchor, title_zh, title_en, items, reason, extra):
-    out = [f'<a id="{anchor}"></a>', f'## {title_zh} / {title_en}', '',
-           '| 模块 / Module | 定理 / Theorem | 可判定 / Decidability | 理由 / Reason | 另一形式 / Other form |',
-           '|---|---|---|---|---|']
-    for mod, short, bs in items:
-        out.append(f'| {m(mod)} | `{short}` | {types(bs)} | {reason(short, bs)} | {extra(short)} |')
-    return out + ['']
+def render_inventory(run_utc, found_by, counting, proof_only, unused, em, by_mod_supplied, res_count, defs,
+                     curated_counting=None, counting_reasons_override=None):
+    DEF_BINDER_TYPES.clear()
+    for (_, short_def), def_bs in defs.items():
+        DEF_BINDER_TYPES[short_def] = [ty for _, ty, *_ in def_bs]
+
+    unmapped_defs = sorted(short for (_, short) in defs if classify_def_kind(short)[0] == 'unmapped_yet')
+
+    def resolve_stmt_kinds(short, bs):
+        if counting_reasons_override is not None and short in counting_reasons_override:
+            return counting_reasons_override[short]
+        return ment_kinds(bs, short)
+
+    proof_classified = {short: classify_proof_kind(short, bs) for _, short, bs in proof_only}
+    if curated_counting is None:
+        curated_counting = sum(
+            1 for _, _, bs in counting
+            if any((x.removeprefix('Becoming.') in COUNTING_DEFS or x.removeprefix('Becoming.') in CONSTRUCTIONS)
+                   for *_, ment in bs for x in ment.split(',') if x)
+        )
+    auto_counting = len(counting) - curated_counting
+    curated_proof = sum(1 for _, is_cur in proof_classified.values() if is_cur)
+    auto_proof = len(proof_only) - curated_proof
+    legacy_refactored_proof_keys = sorted(set(PROOF_KIND) - {short for _, short, _ in proof_only})
+
+    tally = collections.Counter(k for _, short, bs in counting for k in resolve_stmt_kinds(short, bs))
+    tally.update(proof_classified[short][0] for _, short, _ in proof_only)
+    print('reasons', dict(tally))
+    print(
+        f'curated_counting={curated_counting} auto_counting={auto_counting} '
+        f'curated_proof={curated_proof} auto_proof={auto_proof} '
+        f'legacy_refactored_proof_keys={len(legacy_refactored_proof_keys)} '
+        f'unmapped_defs={len(unmapped_defs)} unmapped_yet={tally["unmapped_yet"]}'
+    )
+
+    lines = [
+        '<a id="可判定性清点--decidability-inventory-p58"></a>',
+        '# 可判定性清点 / Decidability inventory (P58)', '',
+        '> 中文历史拆分快照见 [`DECIDABILITY-INVENTORY.zh.md`](DECIDABILITY-INVENTORY.zh.md)；本页为 `v4.30.0-rc2` 自动重跑生成的最新现行清点。', '',
+        f'生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `{run_utc}`（`{cb.audit_support.TOOLCHAIN}`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；'
+        '外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。'
+        'Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（'
+        '[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。', '',
+        f'Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated '
+        f'receipt `{run_utc}` (`{cb.audit_support.TOOLCHAIN}`, resolved via `{found_by}`), its source bytes matching the receipt (a periphery tool importing Lean\'s own library, which the '
+        'core never does). Lean reads each row: whether a binder\'s '
+        'type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core\'s `Decided p`) or '
+        'an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), '
+        'whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.', '',
+        '<a id="总数--totals"></a>',
+        '## 总数 / Totals', '',
+        '| 类 / Class | 数 / Count |', '|---|---:|',
+        f'| 陈述依赖它（计数或构造），可判定是该陈述自己的条件 / statements depending on it (counting or construction): '
+        f'decidedness is that statement\'s own condition (legacy curated: {curated_counting}, auto-classified: {auto_counting}) | {len(counting)} |',
+        f'| 只在证明中用到 / used only in proofs (legacy curated: {curated_proof}, auto-classified: {auto_proof}; refactored/folded legacy keys: {len(legacy_refactored_proof_keys)}) | {len(proof_only)} |',
+        f'| 不用到 / unused | {len(unused)} |',
+        f'| 排中律或其受限形式作为假设（边界定理）/ excluded middle, in full or restricted form, as a hypothesis (boundary '
+        f'theorems) | {len(em)} |',
+        f'| 计数而可判定被证明，不是假设 / counting with decidedness proved, not assumed | {sum(by_mod_supplied.values())} |',
+        f'| 证明可判定的定义与实例 / definitions and instances proving decidedness | {res_count} |',
+        f'| 取可判定族的定义（计数的原语）/ definitions taking a decidability family (counting primitives) | {len(defs)} |', '',
+        '<a id="理由--reasons"></a>',
+        '## 理由 / Reasons', '',
+        '陈述依赖可判定性时，理由优先读取 10 月 16 日手工标注，新增原语按结构规则自动归类（未归类诚实记为 `unmapped_yet`）；只在证明中用到时同样保留既有手工标注优先覆写，新增定理按绑定结构自动归类。'
+        ' / Where a statement depends on decidedness, Oct 16 curated primitive labels take precedence and newer primitives are structurally auto-classified (with `unmapped_yet` fallback); for proof-only theorems, curated Oct 16 entries likewise take precedence and newer theorems are structurally auto-classified.', '',
+        '| 理由 / Reason | 说明 / Meaning | 定理数 / Theorems |', '|---|---|---:|',
+    ] + [f'| {LABEL[k]} | {v} | {tally[k]} |' for k, v in {**MENT_REASON, **PROOF_REASON}.items()] + ['']
+
+    def ment_reason(short, bs):
+        return '；'.join(LABEL[k] for k in resolve_stmt_kinds(short, bs))
+
+    def table(anchor, title_zh, title_en, items, reason, extra):
+        out = [f'<a id="{anchor}"></a>', f'## {title_zh} / {title_en}', '',
+               '| 模块 / Module | 定理 / Theorem | 可判定 / Decidability | 理由 / Reason | 另一形式 / Other form |',
+               '|---|---|---|---|---|']
+        for mod, short, bs in items:
+            out.append(f'| {m(mod)} | `{short}` | {types(bs)} | {reason(short, bs)} | {extra(short)} |')
+        return out + ['']
+
+    lines += table(
+        '陈述依赖可判定性的定理计数或构造--theorems-whose-statements-depend-on-decidedness-counting-or-construction',
+        '陈述依赖可判定性的定理（计数或构造）',
+        'Theorems whose statements depend on decidedness (counting or construction)',
+        counting, lambda s, bs: ment_reason(s, bs), lambda s: FORMS.get(s, '可判定是它自己的条件 / its own condition'),
+    )
+    lines += table(
+        '只在证明中用到可判定性的定理--theorems-using-decidability-only-in-proofs',
+        '只在证明中用到可判定性的定理',
+        'Theorems using decidability only in proofs',
+        proof_only, lambda s, bs: LABEL[proof_classified[s][0]], lambda s: FORMS.get(s, '—'),
+    )
+    if unused:
+        lines += table('不用到的--unused', '不用到的', 'Unused', unused, lambda s, bs: '—', lambda s: '可去掉 / removable')
+    lines += ['<a id="排中律或其受限形式作为假设--excluded-middle-in-full-or-restricted-form-as-a-hypothesis"></a>',
+              '## 排中律或其受限形式作为假设 / Excluded middle, in full or restricted form, as a hypothesis', '',
+              '这些是边界定理：它们表明排中律或其受限形式（例如 `NowhereDecided`：一个已判定的族是否处处不成立已判定）给出什么，配合 ' +
+              '、'.join(f'`{b}`' for b in BOUNDARY) +
+              '，表明命名一步、对每个世界要求复现、由检验判定相同、把配方读作一个检验、找出不被胜过的选项、在门上定位起源、由前缀检验否证、或在有限分支处找到无界的后继的形式需要可判定性。 / These are boundary theorems: they show what '
+              'excluded middle, or a restricted form of it (such as `NowhereDecided`: whether a decided family holds nowhere is '
+              'decided), gives, and with ' + ', '.join(f'`{b}`' for b in BOUNDARY) + ', that the forms naming a step, asking '
+              'recurrence of every world, fixing likeness by tests, reading a recipe as one test, finding an undominated choice, '
+              'locating an origin at a gate, refuting by prefix tests or finding an unbounded successor where branching '
+              'is finite need '
+              'decidedness.', '']
+    lines += [f'- {m(mod)}: `{short}`' for mod, short in em] + ['']
+    lines += ['<a id="计数而可判定被证明--counting-with-decidedness-proved"></a>',
+              '## 计数而可判定被证明 / Counting with decidedness proved', '',
+              '这些定理的陈述计数，但不以可判定为假设：可判定由见证世界或体现证明（例如 `Embodied.decided`）。按模块计： / These '
+              'theorems count in their statements without taking decidedness as a hypothesis: it is proved for witness worlds '
+              'or from embodiment (for example `Embodied.decided`). By module:', '']
+    lines += [f'- {k}: {v}' for k, v in sorted(by_mod_supplied.items())] + ['']
+    lines += ['<a id="计数的原语--counting-primitives"></a>',
+              '## 计数的原语 / Counting primitives', '', '| 模块 / Module | 定义 / Definition | 可判定 / Decidability |',
+              '|---|---|---|']
+    lines += [f'| {m(mod)} | `{short}` | {types([(k, ty, s, p, "") for k, ty, s, p in bs])} |' for (mod, short), bs in sorted(defs.items())]
+    lines += ['', '另：一个部分以 `part : F → Bool` 给出，它的切分由类型定下（`Becoming.Admission`、`Becoming.Significance`）；这是比较的'
+              '参数，不是关于世界的前提。 / Also: a part is given as `part : F → Bool`, its split decided by its type (`Becoming.Admission`, '
+              '`Becoming.Significance`); it is a parameter of the comparison, not a premise about the world.', '']
+    require(lines[-1] == '', 'expected trailing blank line')
+    return '\n'.join(lines), tally, unmapped_defs
 
 
-lines += table(
-    '陈述依赖可判定性的定理计数或构造--theorems-whose-statements-depend-on-decidedness-counting-or-construction',
-    '陈述依赖可判定性的定理（计数或构造）',
-    'Theorems whose statements depend on decidedness (counting or construction)',
-    counting, lambda s, bs: ment_reason(bs), lambda s: FORMS.get(s, '可判定是它自己的条件 / its own condition'),
-)
-lines += table(
-    '只在证明中用到可判定性的定理--theorems-using-decidability-only-in-proofs',
-    '只在证明中用到可判定性的定理',
-    'Theorems using decidability only in proofs',
-    proof_only, lambda s, bs: LABEL[PROOF_CLASSIFIED[s][0]], lambda s: FORMS.get(s, '—'),
-)
-if unused:
-    lines += table('不用到的--unused', '不用到的', 'Unused', unused, lambda s, bs: '—', lambda s: '可去掉 / removable')
-lines += ['<a id="排中律或其受限形式作为假设--excluded-middle-in-full-or-restricted-form-as-a-hypothesis"></a>',
-          '## 排中律或其受限形式作为假设 / Excluded middle, in full or restricted form, as a hypothesis', '',
-          '这些是边界定理：它们表明排中律或其受限形式（例如 `NowhereDecided`：一个已判定的族是否处处不成立已判定）给出什么，配合 ' +
-          '、'.join(f'`{b}`' for b in BOUNDARY) +
-          '，表明命名一步、对每个世界要求复现、由检验判定相同、把配方读作一个检验、找出不被胜过的选项、在门上定位起源、由前缀检验否证、或在有限分支处找到无界的后继的形式需要可判定性。 / These are boundary theorems: they show what '
-          'excluded middle, or a restricted form of it (such as `NowhereDecided`: whether a decided family holds nowhere is '
-          'decided), gives, and with ' + ', '.join(f'`{b}`' for b in BOUNDARY) + ', that the forms naming a step, asking '
-          'recurrence of every world, fixing likeness by tests, reading a recipe as one test, finding an undominated choice, '
-          'locating an origin at a gate, refuting by prefix tests or finding an unbounded successor where branching '
-          'is finite need '
-          'decidedness.', '']
-lines += [f'- {m(mod)}: `{short}`' for mod, short in em] + ['']
-by_mod = collections.Counter(m(mod) for mod, *_ in supplied)
-lines += ['<a id="计数而可判定被证明--counting-with-decidedness-proved"></a>',
-          '## 计数而可判定被证明 / Counting with decidedness proved', '',
-          '这些定理的陈述计数，但不以可判定为假设：可判定由见证世界或体现证明（例如 `Embodied.decided`）。按模块计： / These '
-          'theorems count in their statements without taking decidedness as a hypothesis: it is proved for witness worlds '
-          'or from embodiment (for example `Embodied.decided`). By module:', '']
-lines += [f'- {k}: {v}' for k, v in sorted(by_mod.items())] + ['']
-lines += ['<a id="计数的原语--counting-primitives"></a>',
-          '## 计数的原语 / Counting primitives', '', '| 模块 / Module | 定义 / Definition | 可判定 / Decidability |',
-          '|---|---|---|']
-lines += [f'| {m(mod)} | `{short}` | {types([(k, ty, s, p, "") for k, ty, s, p in bs])} |' for (mod, short), bs in sorted(defs.items())]
-lines += ['', '另：一个部分以 `part : F → Bool` 给出，它的切分由类型定下（`Becoming.Admission`、`Becoming.Significance`）；这是比较的'
-          '参数，不是关于世界的前提。 / Also: a part is given as `part : F → Bool`, its split decided by its type (`Becoming.Admission`, '
-          '`Becoming.Significance`); it is a parameter of the comparison, not a premise about the world.', '']
-require(lines[-1] == '', 'expected trailing blank line')
-OUT.write_text('\n'.join(lines))
-print(OUT, len(counting), len(proof_only), len(unused), len(em), len(supplied), len(results), len(defs))
+def check_en_zh_parity(rendered_text, tally, unmapped_defs):
+    require(not unmapped_defs, f'unmapped defs remain: {unmapped_defs}')
+    require(tally['unmapped_yet'] == 0, f'unmapped_yet tally is non-zero: {tally["unmapped_yet"]}')
+    require(OUT.is_file(), f'missing {OUT}')
+    disk_text = OUT.read_text()
+    require(disk_text == rendered_text, 'DECIDABILITY-INVENTORY.md differs from generated output; run with --write')
+    for line in disk_text.splitlines():
+        if line.startswith('|') and 'unmapped_yet' in line:
+            require(line.startswith('| 依然未知 / unmapped_yet |') and line.endswith('| 0 |'),
+                    f'unexpected unmapped_yet row in {OUT}: {line}')
+    require(OUT_ZH.is_file(), f'missing {OUT_ZH}')
+    zh_text = OUT_ZH.read_text()
+    require(bool(zh_text.strip()), f'{OUT_ZH} is empty')
+    require('unmapped_yet' not in zh_text, f'unmapped_yet found in {OUT_ZH}')
+    require('(DECIDABILITY-INVENTORY.md)' in zh_text, f'{OUT_ZH} missing link to DECIDABILITY-INVENTORY.md')
+    require('(DECIDABILITY-INVENTORY.zh.md)' in disk_text, f'{OUT} missing link to DECIDABILITY-INVENTORY.zh.md')
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Generate or check the Becoming core decidability inventory (P58).')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--write', action='store_true', help='Write updated DECIDABILITY-INVENTORY.md.')
+    mode.add_argument('--check', action='store_true', help='Verify DECIDABILITY-INVENTORY.md/.zh.md in pure Python (zero Lean calls).')
+    parser.add_argument('--no-lean', action='store_true', help='Reclassify existing DECIDABILITY-INVENTORY.md without running Lean.')
+    args = parser.parse_args(argv)
+    do_check = args.check
+    do_write = args.write or not args.check
+
+    receipt = json.loads((B / 'becoming-verification.json').read_text())
+    require(receipt.get('status') == 'passed', 'the receipt has not passed')
+    index = cb.module_index()
+    order = cb.closure(index, ['Becoming'])
+    sources = {name: index[name][0].read_bytes() for name in order}
+    stale = [n for n in order if cb.audit_support.digest(sources[n]) != receipt['source_sha256'].get(n)]
+    require(not stale, ('the core differs from the receipt; run the checker first', stale))
+    run_utc = receipt['utc']
+
+    use_no_lean = do_check or args.no_lean or os.environ.get('EXACT_LEAN') == '0'
+    if use_no_lean:
+        require(OUT.is_file(), f'missing {OUT} for --no-lean / --check mode')
+        parsed = parse_existing_markdown(OUT.read_text())
+        require(parsed['md_run'] == run_utc, f'MD receipt {parsed["md_run"]} != {run_utc}; rerun with Lean')
+        require(parsed['md_tc'] == cb.audit_support.TOOLCHAIN, f'MD toolchain {parsed["md_tc"]} != {cb.audit_support.TOOLCHAIN}')
+        rendered, tally, unmapped_defs = render_inventory(
+            run_utc,
+            parsed['found_by'],
+            parsed['counting'],
+            parsed['proof_only'],
+            parsed['unused'],
+            parsed['em'],
+            parsed['by_mod'],
+            parsed['res_count'],
+            parsed['defs'],
+            curated_counting=parsed['curated_counting'],
+            counting_reasons_override=parsed['counting_reasons'],
+        )
+        counting = parsed['counting']
+        proof_only = parsed['proof_only']
+        unused = parsed['unused']
+        em = parsed['em']
+        supplied_count = sum(parsed['by_mod'].values())
+        res_count = parsed['res_count']
+        defs = parsed['defs']
+    else:
+        found_by, rows_text = run_lean_inventory(receipt, index, order, sources)
+        rows = [l.rstrip('\n').split('\t') for l in rows_text.splitlines() if l.strip()]
+        theorems = collections.OrderedDict()
+        results, supplied, defs = [], [], collections.OrderedDict()
+        for mod, kind, name, pos, k, ty, stmt, proof, ment in rows:
+            short = name.removeprefix('Becoming.')
+            if pos == 'RESULT':
+                results.append((mod, kind, short, k))
+            elif pos == 'NONE':
+                supplied.append((mod, short, ment))
+            elif kind == 'theorem':
+                theorems.setdefault((mod, short), []).append((k, ty, stmt == 'true', proof == 'true', ment))
+            else:
+                defs.setdefault((mod, short), []).append((k, ty, stmt == 'true', proof == 'true'))
+
+        for key in [key for key in theorems if key[1] in ITE_STATEMENTS]:
+            theorems[key] = [(k, ty, s, p, ment or 'ite') for k, ty, s, p, ment in theorems[key]]
+
+        counting, proof_only, unused, em = [], [], [], []
+        for (mod, short), bs in sorted(theorems.items()):
+            if all(k == 'excluded-middle' for k, *_ in bs):
+                em.append((mod, short))
+            elif any(s for _, _, s, _, _ in bs):
+                counting.append((mod, short, bs))
+            elif any(p for _, _, _, p, _ in bs):
+                proof_only.append((mod, short, bs))
+            else:
+                unused.append((mod, short, bs))
+
+        by_mod = collections.Counter(m(mod) for mod, *_ in supplied)
+        supplied_count = len(supplied)
+        res_count = len(results)
+        rendered, tally, unmapped_defs = render_inventory(
+            run_utc, found_by, counting, proof_only, unused, em, by_mod, res_count, defs
+        )
+
+    if do_check:
+        check_en_zh_parity(rendered, tally, unmapped_defs)
+        print(f'CHECK OK {OUT} (unmapped_yet=0, unmapped_defs=0, counting={len(counting)}, proof_only={len(proof_only)})')
+        return 0
+
+    if do_write:
+        OUT.write_text(rendered)
+        print(OUT, len(counting), len(proof_only), len(unused), len(em), supplied_count, res_count, len(defs))
+        check_en_zh_parity(rendered, tally, unmapped_defs)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -795,9 +795,9 @@ section Counting
 variable [∀ t f, Decidable (W.active t f)] [∀ t f, Decidable (W.Continues R t f)]
   [∀ t g, Decidable (W.Continued R t g)]
 
-instance (t : Nat) (f : F) : Decidable (W.ArisesFrom R t f) := instDecidableAnd
+instance instDecidableArisesFrom (t : Nat) (f : F) : Decidable (W.ArisesFrom R t f) := instDecidableAnd
 
-instance (t : Nat) (g : F) : Decidable (W.CeasesFrom R t g) := instDecidableAnd
+instance instDecidableCeasesFrom (t : Nat) (g : F) : Decidable (W.CeasesFrom R t g) := instDecidableAnd
 
 variable {W R}
 

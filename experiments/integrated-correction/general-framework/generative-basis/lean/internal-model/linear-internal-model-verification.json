@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261206T205328.064285Z",
+  "utc": "20261208T021543.927043Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261206T205328.064285Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261208T021543.927043Z",
   "bridge_module": "LinearInternalModel",
   "compile_order": [
     "GenerativeCore",
@@ -19,56 +19,65 @@
   },
   "source_sha256": {
     "GenerativeCore": "d5f0bc032e3933d80911fec46fc26c4a38f99d68b0f46cb13f99f05d64ac7046",
-    "Becoming.Kernel.Modal": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
+    "Becoming.Kernel.Modal": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
     "LinearInternalModel": "1ec296f4939337695b1e5e0ba10124f6a4fad9acbd7fefa45f68781a8e698fb3"
   },
   "checker_sha256": {
-    "check_linear_internal_model.py": "c5a3b8b6a3fe98479b77b69869324223732ca4b16eb117c6ed128dda34a345ac",
-    "module_checker.py": "f11af36e61c93a95cc11ad2f230e9b19668e99dbb66feb5360c02e7713139081",
-    "check_becoming.py": "e1d6b15188bbdb0fc0ea3064f90b6f621afa7bd3c1b4c9e5725f00a71ec16348",
+    "check_linear_internal_model.py": "ff9c82e4abf863163977d865e1daeff3baedcbd902a9b4591e4d669d678c568e",
+    "module_checker.py": "63db61db638aadbc84863a4cf67fef1117149ff284554216b2a75d586d745f76",
+    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "5e5091c91d35bdb29e9fe612ba1de3c71b8c35e0ad1f5fd3a6a2586c2dbebeeb",
+  "runner_sha256": "24397831862f23d491ea583570dfe2e63e999f61a17da31699e1a7599bff3f56",
   "source_commit": {
-    "main": "1313d99a06635506c9727fd02c321a9a44a2e568",
+    "main": "c39b7444dfdff4ccbb6de1e6f000f6f938fecd55",
     "copied": [
-      "Becoming.Kernel.Modal.lean"
+      "Becoming.Kernel.Modal.lean",
+      "check_becoming.py"
     ]
   },
   "scope": "Over a field let F and S be linear steps, K and Gamma linear output maps, and z and w the respective starts. Generation means K(F^t z) = Gamma(S^t w) at every natural time t including zero. Under generation the outputs agree for every polynomial in the step maps, and p(F)z = 0 implies Gamma(p(S) S^t w) = 0 for all t. Let M be the span of the S^t w. It consists of the p(S)w and is invariant under S. If the only u in M with Gamma(S^t u) = 0 for all t is zero, then under generation each p with p(F)z = 0 kills w under S and is divisible by the minimal polynomial of S restricted to M. Under the same generation and observability premises, the minimal polynomial of a finite-dimensional controller kills w under S and is divisible by that restricted minimal polynomial. The shift on output sequences started at t -> Gamma(S^t w) and read at index j generates the exosystem signal with readout Gamma composed with S^j. Observability on M fails exactly when some polynomial p kills the initial sequence under this shift and leaves p(S)w nonzero. Under generation, if S w = mu * w and Gamma w != 0, every polynomial killing z under F has root mu, and for a finite-dimensional controller mu is an eigenvalue of F. For the update c(t+1) = F(c(t)) + G(e(t)) with linear G and zero error at all times, c(t) = F^t c(0). With v(t) = S^t w, linear plant and error maps, x(t+1) = A(x(t)) + B(K(c(t))) + E(v(t)), e(t) = C(x(t)) + D(v(t)), x(t) = P(v(t)) for a linear P, B injective, and P(S v) = A(P v) + B(Gamma v) + E(v) at each v = v(t), this zero-error controller generates the signal. Witnesses exhibit failed state transfer on a hidden second coordinate, an unobserved scalar mode absent from both the roots of a start annihilator and the controller eigenvalues, and failure of generation under all the other closed-loop premises when B = 0. If Gamma = 0 or w = 0, generation holds exactly when the controller output vanishes at every step. For either silent signal every controller works from zero, while the scalar identity step and readout started at one fail for S = 1 with (Gamma,w) = (0,1) or (1,0). For the real quarter-turn read at its first coordinate, the first two samples detect any state. No one-dimensional real linear controller generates that signal from a nonzero exosystem start, and the rotation on the real plane with that readout generates it from every start. For any linear step T and start v, the span of the T^t v is finite-dimensional exactly when some nonzero polynomial p has p(T)v = 0, and then its dimension is at most the degree of p; the minimal polynomial of T restricted to that span is zero exactly when the span is not finite-dimensional, and otherwise its degree is the span's dimension. The shift restricted to the span of the shifts of the output sequence, read at index zero and started at that sequence, generates the signal for any S, Gamma and w. When observability on M fails, that span is finite-dimensional, some polynomial p kills the restricted shift's start while p(S)w is nonzero, the degree of any such p bounds the span's dimension, and the restricted shift's minimal polynomial does not kill w under S. A linear equivalence e of controller spaces carries (F, K, z) to (e F e^-1, K e^-1, e z), which generates exactly when (F, K, z) does, and p(e F e^-1)(e z) = e(p(F)z). Hence observability on M holds exactly when p(F)z = 0 implies p(S)w = 0 for every generating controller on a space in the universe of the output space, exactly when the same holds for every finite-dimensional such controller, exactly when it holds for every generating controller on coordinates Fin n -> k for every n, k the field, and exactly when the minimal polynomial of every finite-dimensional generating controller kills w under S, for controllers on finite-dimensional spaces in that universe and likewise for controllers on coordinates. The three general-space equivalences hold as well for controllers on spaces in every universe in which the field is small, and so in every universe at least the field's. Over a field that is not small in a universe, every vector space in that universe is a single point, no controller there generates the signal of the unobservable two-coordinate exosystem, and the three transfer tests hold on it; for that exosystem the first equivalence holds in a universe exactly when the field is small there, and a field not small in a universe exists one universe up. For a nontrivial output space the space of all output sequences is not finite-dimensional. Core Kernel I bridge: ObservableOnOrbit S Gamma w is equivalent to Becoming.Kernel.Modal.Closed (outputAgreeOnSpan S Gamma w) (· = 0) and to existence of an exact closed zero-state certificate via factorizing_cert_iff_closed, while non-observability refutes every output-agreement-closed sound-and-complete certificate via agree_refutes_closed_cert. Existence of tracking or regulation, stability, regulation under plant perturbations, and internal-model multiplicity per output channel are outside the proof.",
+  "tampers_checked": true,
+  "tamper_count": 2,
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "LinearInternalModel.log",
-      "LinearInternalModelAxiomAudit.log",
-      "LinearInternalModelSignatures.log"
+      "version.log"
     ],
     "reused": {
       "GenerativeCore.log": {
-        "utc": "20261206T203710.997388Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261206T203710.997388Z"
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261206T203710.997388Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261206T203710.997388Z"
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "LinearInternalModel.log": {
+        "utc": "20261208T002725.799470Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261208T002725.799470Z"
+      },
+      "LinearInternalModelAxiomAudit.log": {
+        "utc": "20261208T002725.799470Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261208T002725.799470Z"
+      },
+      "LinearInternalModelSignatures.log": {
+        "utc": "20261208T002725.799470Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261208T002725.799470Z"
       }
     },
     "keys": {
       "GenerativeCore.log": "8d339df80bcf887d15836fe7c256c4ffcaae9ba6af215d936d0015a09272a0f6",
-      "Becoming.Kernel.Modal.log": "ee1de8cd52e377dbbc6f56f85352148ab112dca1b1e63e35ee13bc4f32b7556f",
-      "LinearInternalModel.log": "77b2550eec3411a220d5b1e43b8da79ddbca342a40f902f4332aabebb1456755",
-      "LinearInternalModelAxiomAudit.log": "9229478337f5ea0e35a96a6961bb70e2f6491c90882fb804351984c203d04620",
-      "LinearInternalModelSignatures.log": "f77db29ad2d879f1ea1cb974646fb7527b2ea7f623c49c55764eb90781da083b"
+      "Becoming.Kernel.Modal.log": "b2cbecdecb4f927171b4efbbfcd9afe603cf6cd99414b7bf3811588530aa30cc",
+      "LinearInternalModel.log": "b042982470146c894204d9f7be5e6c33e7d840343e488e62198c289692304110",
+      "LinearInternalModelAxiomAudit.log": "2401c37602351a67f94dd1af69d1c28efb0d03a4e8bdf1161d02c10f84df1d48",
+      "LinearInternalModelSignatures.log": "b0ac069d3da51817c45034820685352788e76f9e70e820de26735bed59f5a156"
     },
     "seconds": {
-      "version.log": 0.052,
-      "LinearInternalModel.log": 19.444,
-      "LinearInternalModelAxiomAudit.log": 8.957,
-      "LinearInternalModelSignatures.log": 2.675
+      "version.log": 0.046
     },
-    "wall_seconds": 31.151
+    "wall_seconds": 0.057
   },
   "inherited_receipts": {
     "GenerativeCore": [
@@ -115,6 +124,7 @@
     ],
     "Becoming.Kernel.Modal": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
@@ -123,13 +133,24 @@
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
@@ -137,6 +158,8 @@
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ]
@@ -148,6 +171,24 @@
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "tamper_suite": {
+    "tamper_count": 2,
+    "passed": 2,
+    "cases": [
+      {
+        "name": "reject_sorry_in_linear_internal_model",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('LinearInternalModel', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "reject_aeval_apply_pow_offset",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      }
+    ]
+  },
   "source_unchanged_during_check": true,
   "modules": [
     {
@@ -856,7 +897,7 @@
     }
   ],
   "artifact_sha256": {
-    "Becoming.Kernel.Modal.lean": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
+    "Becoming.Kernel.Modal.lean": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "LinearInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -864,6 +905,7 @@
     "LinearInternalModelAxiomAudit.log": "38646483c1aedf43de97d90fce11c7bde7d5276cc9162b7a575795e2ecabd0af",
     "LinearInternalModelSignatures.lean": "9e2f168791013c035888e174bf6dc179a7da13769691eb3fa55be74b41023e23",
     "LinearInternalModelSignatures.log": "f5c9a28c1c22e5b63741bb0e145b8a041a2a23da89335098e8442070dca4470a",
+    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

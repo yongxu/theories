@@ -1046,6 +1046,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [04-LIFE.md#r-fixation-by-drift](../../../chapters/04-LIFE.md#r-fixation-by-drift), [04-LIFE.md#r-fixation-with-selection](../../../chapters/04-LIFE.md#r-fixation-with-selection), [04-LIFE.md#r-drift-offspring-sampled](../../../chapters/04-LIFE.md#r-drift-offspring-sampled)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Drift`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.GroupEnding.Flow.raises_of_inactive`, in `Becoming.Drift.Flow.ended_falls_back`, listed under [Groups with less leave nothing; groups on one family end together](#selection-among-groups-by-ending).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
@@ -1208,6 +1209,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [04-LIFE.md#r-selection-among-groups-by-ending](../../../chapters/04-LIFE.md#r-selection-among-groups-by-ending), [04-LIFE.md#r-groups-whose-conditions-are-coupled](../../../chapters/04-LIFE.md#r-groups-whose-conditions-are-coupled)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Drift`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.GroupEnding.Flow.raises_of_inactive`: in `Becoming.Drift.Flow.ended_falls_back`, listed under [The ends of drift absorb; fixation, with and without selection in the draw](#fixation-by-drift).

@@ -2815,7 +2815,7 @@ Imports: `Becoming.WhatLasts`, `Becoming.RevisionPlans`
 | [Becoming.FoundedWholes.closure_reflects_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L177) | 177 |
 | [Becoming.FoundedWholes.oneOn_iff_crosses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L192) | 192 |
 | [Becoming.partBalance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L232) | 232 |
-| [Becoming.FoundedWholes.boundary_budget_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L245) | 245 |
+| [Becoming.FoundedWholes.boundary_margin_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L245) | 245 |
 | [Becoming.FoundedWholes.net_import_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L262) | 262 |
 | [Becoming.coverStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L274) | 274 |
 | [Becoming.outsider](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean#L287) | 287 |

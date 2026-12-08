@@ -5,11 +5,11 @@
   "receipts": {
     "becoming": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "receipt_sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35"
+      "receipt_sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da"
     },
-    "CFP10A": {
-      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/causal-metric-equivalence-verification.json",
-      "receipt_sha256": "d905016bbf2dd77299c2e1dc30bf1a2b582f95cadb470f7c9b5e5faadb93b740"
+    "DiscreteCausalSpacetime": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
+      "receipt_sha256": "e0329bc3b2f3a6bc3df9786b620ca21bcb9bc93e3f243ea06e70fd1c61a1eb48"
     },
     "CFP10B": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
@@ -25,7 +25,7 @@
     },
     "DaoliGrammar": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "receipt_sha256": "d294f3a6bfb141379dfb692c1930f66d1b3ce79c9191ef1ff1f5f550d1752496"
+      "receipt_sha256": "b5a3fc3d73db2984cb7ddaa7379c5b589826aecaf828a7cda7948c1b8c9af93c"
     },
     "AlignmentFrontiers": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
@@ -105,44 +105,44 @@
     },
     {
       "id": "B7",
-      "receipt_key": "CFP10A",
-      "module": "CausalMetricEquivalence.CausalOrderToConformalMetric",
-      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean",
-      "full_name": "CausalMetricEquivalence.order_alone_misses_conformal_volume",
-      "line": 618,
+      "receipt_key": "DiscreteCausalSpacetime",
+      "module": "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
+      "full_name": "DiscreteCausalSpacetime.order_alone_misses_conformal_volume",
+      "line": 621,
       "kind": "theorem",
       "axioms": [],
       "claim": "Physics P1: Causal order alone collapses conformal-volume fibers (0 axioms)"
     },
     {
       "id": "B8",
-      "receipt_key": "CFP10A",
-      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
-      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
-      "full_name": "CausalMetricEquivalence.weak_equivalence_principle_from_carrier_blindness",
-      "line": 102,
+      "receipt_key": "DiscreteCausalSpacetime",
+      "module": "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
+      "full_name": "DiscreteCausalSpacetime.weak_equivalence_principle_from_carrier_blindness",
+      "line": 726,
       "kind": "theorem",
       "axioms": [],
       "claim": "Physics P1/P2: Carrier-blindness induces universal free-fall equivalence (0 axioms)"
     },
     {
       "id": "B9",
-      "receipt_key": "CFP10A",
-      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
-      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
-      "full_name": "CausalMetricEquivalence.local_flatness_vs_global_tidal_deviation",
-      "line": 383,
+      "receipt_key": "DiscreteCausalSpacetime",
+      "module": "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
+      "full_name": "DiscreteCausalSpacetime.local_flatness_vs_global_tidal_deviation",
+      "line": 1007,
       "kind": "theorem",
       "axioms": [],
       "claim": "Physics P1/P3: Single-worldline flatness blinds curvature; paired geodesics reveal tidal deviation (0 axioms)"
     },
     {
       "id": "B10",
-      "receipt_key": "CFP10A",
-      "module": "CausalMetricEquivalence.CausalDimensionAndNoSignaling",
-      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean",
-      "full_name": "CausalMetricEquivalence.spacelike_cannot_influence",
-      "line": 95,
+      "receipt_key": "DiscreteCausalSpacetime",
+      "module": "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
+      "full_name": "DiscreteCausalSpacetime.spacelike_cannot_influence",
+      "line": 1089,
       "kind": "theorem",
       "axioms": [],
       "claim": "Physics P3: Spacelike separation enforces no causal path and local update commutation (0 axioms)"

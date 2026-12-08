@@ -13242,7 +13242,7 @@
     "kind": "hypothesis of a law",
     "lean": [
       "Becoming.Flow.Balances.rise_draws_beyond",
-      "Becoming.Flow.Balances.rise_paid_from_beyond",
+      "Becoming.Flow.Balances.rise_drawn_from_beyond",
       "Becoming.Flow.favours_reaching_beyond",
       "Becoming.Flow.Balances.rise_draws_beyond_inflow",
       "Becoming.Flow.favours_reaching_beyond_inflow",

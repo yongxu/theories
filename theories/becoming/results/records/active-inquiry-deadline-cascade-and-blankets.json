@@ -264,7 +264,7 @@
         "Becoming.ActiveInquiryLoop.SparseRelayBreachWitness.breach_not_blanketDetermined",
         "Becoming.ActiveInquiryLoop.SparseRelayBreachWitness.breach_crashes_at_four"
       ],
-      "sha256": "47b8d0d5d172fb908a3a5a3a4bdfc086792e9705162166184bbb106213ebf975"
+      "sha256": "e5522ef6b451e459868bcba9ade211a4cb204bdcfd6cdd6d9c2965a931cb56ba"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u4-2026-11-24/NOTE.md",
@@ -274,7 +274,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

@@ -10,13 +10,13 @@
 <a id="laws--规律"></a>
 ## Laws
 
-1. Demand rises with success and each unit taken adds one to success. Balance bounds first depletion n by 2 ≤ n ≤ r(0) + 1. Take rises on the first step, and the stop rule sets it to zero at n. Comparing successive takes finds a weak rise followed immediately by a strict fall by n. (`Becoming.Reversal.funded_turn`)
+1. Demand rises with success and each unit taken adds one to success. Balance bounds first depletion n by 2 ≤ n ≤ r(0) + 1. Take rises on the first step, and the stop rule sets it to zero at n. Comparing successive takes finds a weak rise followed immediately by a strict fall by n. (`Becoming.Reversal.capped_turn`)
    - *Shared laws, by Lean dependency:* balance; its declarations do not reach the grammar, which represents balance and cannot state it without amounts.
-2. With exactly b supplied, consecutive drawing steps satisfy r(t+1) + a(t) = r(t) + b. Take falls from t to t+1 exactly when 2a(t) > r(t) + 2b. At the first request above the available amount r(k) + b, the formation takes that amount and the next reserve is zero. (`Becoming.Reversal.drawing_accounts`, `Becoming.Reversal.paid_fall_iff`)
+2. With exactly b supplied, consecutive drawing steps satisfy r(t+1) + a(t) = r(t) + b. Take falls from t to t+1 exactly when 2a(t) > r(t) + 2b. At the first request above the available amount r(k) + b, the formation takes that amount and the next reserve is zero. (`Becoming.Reversal.drawing_accounts`, `Becoming.Reversal.take_fall_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. Both stocks balance on the course with unit refill. Under its release, refill and restart rules, if first depletion is at step n and initial capacity is M, the full starting state returns at every multiple of n + M. (`Becoming.Reversal.course_balances`, `Becoming.Reversal.cycle`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
-4. On the band 0 through H with H > 0, suppose the step is monotone and fixes exactly 0 and H. Let θ be the least start in the band that reaches H. From any start x in the band, at every time n ≥ H the state is 0 if x < θ and H otherwise. The least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero. (`Becoming.Reversal.two_rest_cost`, `Becoming.Reversal.two_rest_stays`)
+4. On the band 0 through H with H > 0, suppose the step is monotone and fixes exactly 0 and H. Let θ be the least start in the band that reaches H. From any start x in the band, at every time n ≥ H the state is 0 if x < θ and H otherwise. The least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero. (`Becoming.Reversal.two_rest_pushes`, `Becoming.Reversal.two_rest_stays`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
@@ -78,10 +78,10 @@ Read 物极必反 (“things at their extreme reverse”) here as a formation’
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [Reversal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean) | `Becoming.Reversal.funded_turn`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.drawing_accounts`, `Becoming.Reversal.paid_fall_iff`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_cost`, `Becoming.Reversal.frozen_run`, `Becoming.Reversal.rises_until_empty`, `Becoming.Reversal.matching_inflow`, `Becoming.Reversal.empty_absorbs`, `Becoming.Reversal.refilled_absorbs`, `Becoming.Reversal.uncleared_restart`, `Becoming.Reversal.three_orders`, `Becoming.Reversal.two_rest_stays` |
+| proof | [Reversal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean) | `Becoming.Reversal.capped_turn`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.drawing_accounts`, `Becoming.Reversal.take_fall_iff`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_pushes`, `Becoming.Reversal.frozen_run`, `Becoming.Reversal.rises_until_empty`, `Becoming.Reversal.matching_inflow`, `Becoming.Reversal.empty_absorbs`, `Becoming.Reversal.refilled_absorbs`, `Becoming.Reversal.uncleared_restart`, `Becoming.Reversal.three_orders`, `Becoming.Reversal.two_rest_stays` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
-Aliases: `Becoming.Reversal.funded_turn`, `Becoming.Reversal.paid_fall_iff`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_cost`
+Aliases: `Becoming.Reversal.capped_turn`, `Becoming.Reversal.take_fall_iff`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_pushes`
 
 <a id="history--沿革"></a>
 ### History

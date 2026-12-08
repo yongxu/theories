@@ -472,7 +472,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-continued-change-needs-openness](../../../chapters/02-MAP.md#r-continued-change-needs-openness), [01-ROOT.md#r-laws-of-one-step](../../../chapters/01-ROOT.md#r-laws-of-one-step), [01-ROOT.md#r-counting-under-enclosure](../../../chapters/01-ROOT.md#r-counting-under-enclosure)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
-  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Flow`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Counting`, and their lines were printed before that module last changed. Lines here are read from the rows of theorems declared in `Becoming.Flow` and `Becoming.Resolution`, printed before those modules last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Cycle.closed_more`, in `Becoming.World.exchange_needs`, listed under [No finite part bears taking](b.md#no-finite-part-bears-taking).
     - `Becoming.World.InAmounts.rests_unrefuted_of_stops`, in `Becoming.World.rests_unrefuted` (told above as a case), listed under [Rest exactly where the total stops falling](#rest-exactly-where-falls-stop).
@@ -527,6 +527,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-entropy-history-and-record](../../../chapters/02-MAP.md#r-entropy-history-and-record)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Entropy`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.World.arising_revisits`, in `Becoming.World.no_arrow`, listed under [Lossless exchange can continue and return](f.md#lossless-exchange-continues-and-returns).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
@@ -591,6 +592,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-rest-at-every-resolution](../../../chapters/02-MAP.md#r-rest-at-every-resolution), [02-MAP.md#r-rest-with-refinement-counted](../../../chapters/02-MAP.md#r-rest-with-refinement-counted)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Resolution`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.World.rests_unrefuted_enclosed`, in `Becoming.World.rests_unrefuted_refinement_counted` and `Becoming.World.rests_unrefuted_without_refinement`, listed under [The rest theorem](#continued-change-needs-openness).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here. None found.
@@ -868,7 +870,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-unceasing-generation-needs-renewal](../../../chapters/02-MAP.md#r-unceasing-generation-needs-renewal), [02-MAP.md#r-arising-needs-change](../../../chapters/02-MAP.md#r-arising-needs-change)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
-  - *Printed before a change.* Theorems listed here are declared in `Becoming.Flow`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Flow`, `Becoming.Identity` and `Becoming.Population`, and their lines were printed before those modules last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.falls_not_recurring`, in `Becoming.Flow.uptake_needs_replenishment_from` and `Becoming.Web.dissipation_arising_not_recurring`, listed under [Renewal and consumption classify runs](h.md#becoming-renewal-reading).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
@@ -931,6 +933,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [01-ROOT.md#r-ceasing-needs-arising](../../../chapters/01-ROOT.md#r-ceasing-needs-arising), [01-ROOT.md#r-bounded-census-keeps-pace](../../../chapters/01-ROOT.md#r-bounded-census-keeps-pace), [01-ROOT.md#r-space-and-its-parts](../../../chapters/01-ROOT.md#r-space-and-its-parts)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Population`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.World.census_one_way`: in `Becoming.World.rest_needs_census`, listed under [The rest theorem](#continued-change-needs-openness).
