@@ -2,3 +2,5 @@ import InfiniteDimOperational.MeasureAndCStarBase
 import InfiniteDimOperational.MeasureDonskerVaradhan
 import InfiniteDimOperational.InfiniteDimNoBroadcasting
 import InfiniteDimOperational.ExergyWillemsBridge
+import InfiniteDimOperational.HighDimProbAndSmoothing
+import InfiniteDimOperational.CompactGroupHaarAndPolar
