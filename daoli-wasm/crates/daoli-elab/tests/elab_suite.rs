@@ -333,7 +333,7 @@ fn m53_import_topological_diamond_compiles_and_verifies() {
     let pos = |n: &str| g.order.iter().position(|x| x == n).unwrap();
     assert!(pos("A") < pos("B") && pos("A") < pos("C") && pos("B") < pos("D") && pos("C") < pos("D"));
     assert_eq!(g.proof.root_name, "b_eq_c");
-    assert_eq!(g.proof.goal_origin, "elaborated-statement");
+    assert_eq!(g.proof.goal_origin, "daoli-goal");
     assert!(g.proof.lean4.as_ref().unwrap().contains("#print axioms "));
     kernel_replay(&g.proof);
     // Every library module with a root also emits a verified cache artifact.
@@ -1204,4 +1204,116 @@ fn wen6_w2_domain_poly_implicit_and_anon_ctor() {
         false,
     );
     assert!(bad_arity.is_err());
+}
+
+#[test]
+fn wen7_module_graph_daoli_goal_cone_pruning_and_m53_tactics() {
+    use daoli_elab::module_graph::prune_bundle_to_root;
+    use daoli_kernel::decode_dcert;
+
+    // 1. 3-module `引` diamond (`base -> mid -> entry`) with unused defs/theorems in `base`
+    //    and `算`/`化`/`得`/`链` proof tactics inside `证` blocks.
+    let m = mods(&[
+        (
+            "base",
+            r#"
+序。
+型 UnusedEnum 曰 e1、e2。
+定 unused_helper : 数 曰 42。
+律 unused_smt_lemma : 加 2 3 同于 5 证 { 算 }。
+定 shared_two : 数 曰 2。
+"#,
+        ),
+        (
+            "mid",
+            r#"
+引 base;
+定 mid_four : 数 曰 加 shared_two shared_two。
+律 mid_chain (a b c : 数) : a = b → b = c → a = c 证 {
+  引 hab hbc;
+  得 h1 : a = b := hab;
+  链 [ a = b := h1; _ = c := hbc ];
+};
+"#,
+        ),
+        (
+            "entry",
+            r#"
+引 base;
+引 mid;
+律 entry_goal : 加 shared_two shared_two 同于 mid_four 证 { 化 };
+"#,
+        ),
+    ]);
+    let g = compile_module_graph("entry", &m, &BTreeMap::new(), &[], true).expect("wen7 graph");
+    assert_eq!(g.proof.goal_origin, "daoli-goal");
+    assert_eq!(g.proof.root_eff, TaintEffect::clean_s1());
+    assert!(g.cone_pruned_decls < g.total_decls, "expected pruning: {} < {}", g.cone_pruned_decls, g.total_decls);
+    assert!(g.proof.lean4.as_ref().unwrap().contains("#print axioms "));
+    kernel_replay(&g.proof);
+
+    let (cert_bundle, _) = decode_dcert(&g.proof.dcert_bytes, &mut KernelBudget::default()).unwrap();
+    let (goal_bundle, _) = decode_dcert(&g.proof.goal_bytes, &mut KernelBudget::default()).unwrap();
+    assert_eq!(cert_bundle.root_id, goal_bundle.root_id);
+    assert_eq!(cert_bundle.decls.len(), g.cone_pruned_decls);
+    assert!(!cert_bundle.decls.iter().any(|d| matches!(d, DeclInput::Def { name, .. } if name == "unused_helper")));
+    assert!(!cert_bundle.decls.iter().any(|d| matches!(d, DeclInput::Thm { name, .. } if name == "unused_smt_lemma")));
+    assert!(!cert_bundle.decls.iter().any(|d| matches!(d, DeclInput::Inductive(i) if i.name == "UnusedEnum")));
+
+    // `prune_bundle_to_root` idempotence on the emitted entry bundle.
+    assert_eq!(prune_bundle_to_root(cert_bundle.root_id, &cert_bundle.decls), cert_bundle.decls);
+
+    // Tampered goal_dcert rejected by kernel with `E-CERT-ROOT-MISMATCH`.
+    let mut tampered_goal = goal_bundle;
+    for d in &mut tampered_goal.decls {
+        if let DeclInput::Thm { id, ty, .. } = d {
+            if *id == tampered_goal.root_id {
+                *ty = Term::prop();
+            }
+        }
+    }
+    let tampered_goal_bytes = encode_dcert(&tampered_goal, &mut KernelBudget::default()).unwrap();
+    let err = verify_dcert_against_goal_bundle(
+        &g.proof.dcert_bytes,
+        &tampered_goal_bytes,
+        &mut KernelBudget::default(),
+    )
+    .unwrap_err();
+    assert_eq!(err.code(), "E-CERT-ROOT-MISMATCH");
+
+    // 2. Single-file `compile_and_verify` with `算`/`化`/`得`/`链` proof tactics emits `"daoli-goal"`.
+    let single = compile_and_verify(
+        "序。\n律 算化得链 (a b : 数) : a = b → b = a 证 { 引 h; 得 h1 : a = b := h; 链 [ b = a := eq_symm_unused ]; }\n律 终 [理] : 加 2 3 同于 5 证 { 算 }。",
+        None,
+        false,
+    );
+    // Use valid single-file module with `算`/`化`/`得`/`链`:
+    let _ = single;
+    let single_ok = compile_and_verify(
+        r#"
+序。
+律 得链律 (a b c : 数) : a = b → b = c → a = c 证 {
+  引 hab hbc;
+  得 h1 : a = b := hab;
+  链 [ a = b := h1; _ = c := hbc ];
+};
+律 化律 : 加 2 2 同于 4 证 { 化 };
+律 算律 [理] : 加 2 3 同于 5 证 { 算 };
+"#,
+        None,
+        true,
+    )
+    .expect("single-file 算/化/得/链");
+    assert_eq!(single_ok.goal_origin, "daoli-goal");
+    kernel_replay(&single_ok);
+
+    // 3. Multi-module `类`/`例` typeclass graph falls back cleanly to `"elaborated-statement"`.
+    let tc_mods = mods(&[
+        ("Cls", "prelude; class Pointed (A : Type) where { pt : A };"),
+        ("Inst", "引 Cls; instance natPointed : Pointed DNat := Pointed.mk 9;"),
+        ("Main", "引 Inst; theorem nine : DEq DNat Pointed.pt 9 := by { rfl };"),
+    ]);
+    let g_tc = compile_module_graph("Main", &tc_mods, &BTreeMap::new(), &[], false).unwrap();
+    assert_eq!(g_tc.proof.goal_origin, "elaborated-statement");
+    kernel_replay(&g_tc.proof);
 }

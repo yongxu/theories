@@ -1,0 +1,252 @@
+// 《一观盲》—— Pillar 1 不可约母柱（观与盲：Box / Closed / Respecting / ExactSummary / ParamIndep / FiberSplit / BestSound）
+引 素序;
+
+// 1. 模态盒与闭包核心定义
+定 Box.{u} {S:Type u} (R:S→S→命) (P:S→命) (x:S):命 曰 ∀ y:S, R x y → P y。
+定 Closed.{u} {S:Type u} (R:S→S→命) (P:S→命):命 曰 ∀ x:S, P x → Box R P x。
+定 Respecting.{u} {S:Type u} (R:S→S→命) (P:S→命):命 曰 ∀ x y:S, R x y → P x → P y。
+定 StepRel.{u,v} {S:Type u} {A:Type v} (P:Process.{u,v} S A) (s t:S):命 曰
+  @Exists.{succ v} A (函 (a:A)=>@Process.step.{u,v} S A P s a t)。
+定 FiberDecode.{u,v} {S:Type u} {Q:Type v} (q:S→Q) (P:S→命) (z:Q):命 曰
+  @Exists.{succ u} S (函 (s:S)=>q s = z ∧ P s)。
+定 ContextEq.{u,v} {C:Type u} {S:Type v} (live:C→S→命) (s t:S):命 曰
+  ∀ c:C, live c s ↔ live c t。
+定 ExactSummary.{u,v,w} {C:Type u} {S:Type v} {Q:Type w} (live:C→S→命) (q:S→Q):命 曰
+  @Exists.{succ (max u w)} (C→Q→命) (函 (dec:C→Q→命)=>∀ (c:C) (s:S), dec c (q s) ↔ live c s)。
+定 QuotRel.{u,v} {S:Type u} {Q:Type v} (q:S→Q) (R:S→S→命) (k k':Q):命 曰
+  @Exists.{succ u} S (函 (s:S)=>@Exists.{succ u} S (函 (t:S)=>q s = k ∧ R s t ∧ q t = k'))。
+定 ParamIndep.{u,v} {D:Type u} {V:Type v} (law:D→V→命):命 曰
+  ∀ (d:D) (v v':V), law d v → law d v'。
+定 FiberSplit.{u,v} {S1:Type u} {S2:Type v} (proj:S1→S2) (P:S1→命):命 曰
+  @Exists.{succ u} S1 (函 (x:S1)=>@Exists.{succ u} S1 (函 (y:S1)=>proj x = proj y ∧ (P x ∧ ~P y)))。
+定 BestSound.{u} {U:Type u} (Agree:U→U→命) (T:U→命) (u:U):命 曰
+  @Exists.{succ u} (U→命) (函 (S:U→命)=>Closed Agree S ∧ ((∀ x:U, S x → T x) ∧ S u))。
+
+// 2. 不可约母定律（15 律）
+律 box_mono.{u} {S:Type u} {R:S→S→命} {P Q:S→命}
+    (hSub:∀ x:S, P x → Q x) {x:S} (hBox:Box R P x):Box R Q x 证
+  入 y hxy、确 (hSub y (hBox y hxy))。
+
+律 closed_antitone_rel.{u} {S:Type u} {R R':S→S→命}
+    (hRefines:∀ x y:S, R' x y → R x y) {P:S→命} (hClosed:Closed R P):Closed R' P 证
+  入 x hx y hxy、确 (hClosed x hx y (hRefines x y hxy))。
+
+律 closed_iff_respects.{u} {S:Type u} (R:S→S→命) (P:S→命):Closed R P ↔ Respecting R P 证
+  确 ⟨(函 h x y hr hx=>h x hx y hr),(函 h x hx y hr=>h x y hr hx)⟩。
+
+律 closed_iff_process_invariant.{u,v} {S:Type u} {A:Type v}
+    (P:Process.{u,v} S A) (I:S→命):
+    Closed (StepRel.{u,v} P) I ↔ (∀ (s:S) (a:A) (t:S), @Process.step.{u,v} S A P s a t → I s → I t) 证
+  施 并证、
+  入 hC s a t hStep hs、确 (hC s hs t ⟨a,hStep⟩)、
+  入 hInv s hs t hEx、拆 hEx 曰 ⟨a,hStep⟩、确 (hInv s a t hStep hs)。
+
+律 respecting_reads_alike.{u,v,w} {U:Type u} {W:Type v} {V:Type w}
+    {R:U→U→命} {reads:W→V→命} {same:V→V→命}
+    (hOne:∀ (w:W) (a b:V), reads w a → reads w b → same a b)
+    {j:U→W} {u1 u2:U} (hR:R u1 u2) {a b:V}
+    (hPass:R u1 u2 → reads (j u1) a → reads (j u2) a)
+    (ha:reads (j u1) a) (hb:reads (j u2) b):same a b 证
+  确 (hOne (j u2) a b (hPass hR ha) hb)。
+
+律 Closed.not_entails.{u} {U:Type u} {R:U→U→命} {P Target:U→命}
+    (hClosed:Closed R P) (hEntails:∀ u:U, P u → Target u)
+    {u u0:U} (hRel:R u u0) (hFails:~Target u0):~P u 证
+  入 hu、确 (hFails (hEntails u0 (hClosed u hu u0 hRel)))。
+
+律 Closed.cannot_entail.{u} {U:Type u} {R:U→U→命} {P Target:U→命}
+    (hClosed:Closed R P) {u u0:U} (hHolds:P u) (hRel:R u u0) (hFails:~Target u0):
+    ~(∀ x:U, P x → Target x) 证
+  入 hEntails、确 (Closed.not_entails hClosed hEntails hRel hFails hHolds)。
+
+律 factorizing_cert_iff_closed.{u} {U:Type u} (Agree:U→U→命) (PropU:U→命):
+    @Exists.{succ u} (U→命) (函 (cert:U→命)=>Closed Agree cert ∧ (∀ u:U, cert u ↔ PropU u)) ↔
+    Closed Agree PropU 证
+  施 并证、
+  入 hEx、拆 hEx 曰 ⟨cert,hC,hEq⟩、入 x hx y hAg、
+  确 (fstP (hEq y) (hC x (sndP (hEq x) hx) y hAg))、
+  入 hC、确 ⟨PropU,hC,(函 _=>⟨(函 p=>p),(函 p=>p)⟩)⟩。
+
+律 agree_refutes_closed_cert.{u} {U:Type u} {Agree:U→U→命} {PropU:U→命}
+    {u1 u2:U} (hAgree:Agree u1 u2) (hYes:PropU u1) (hNo:~PropU u2)
+    (cert:U→命) (hClosed:Closed Agree cert):
+    ((∀ u:U, cert u → PropU u) → ~cert u1) ∧
+    (((∀ u:U, PropU u → cert u) → cert u2) ∧
+    ~((∀ u:U, PropU u → cert u) ∧ (∀ u:U, cert u → PropU u))) 证
+  施 并证、入 hS、确 (Closed.not_entails hClosed hS hAgree hNo)、
+  施 并证、入 hC、确 (hClosed u1 (hC u1 hYes) u2 hAgree)、
+  入 hB、拆 hB 曰 ⟨hC,hS⟩、确 (Closed.not_entails hClosed hS hAgree hNo (hC u1 hYes))。
+
+律 fiberDecode_exact_iff.{u,v} {S:Type u} {Q:Type v} (q:S→Q) (P:S→命):
+    (∀ s:S, @FiberDecode.{u,v} S Q q P (q s) ↔ P s) ↔ (∀ s t:S, q s = q t → P s → P t) 证
+  施 并证、
+  入 hEx s t hq hs、确 (fstP (hEx t) (@eq_subst.{v} Q (@FiberDecode.{u,v} S Q q P) (q s) (q t) hq (sndP (hEx s) hs)))、
+  入 hFib s、施 并证、
+  入 hDec、确 (ex_elim hDec (函 s' hp=>hFib s' s (fstP hp) (sndP hp)))、
+  入 hs、确 (@Exists.mk.{succ u} S (函 (s':S)=>q s' = q s ∧ P s') s ⟨@自同.{succ v} Q (q s),hs⟩)。
+
+律 exactSummary_iff_closed_fibers.{u,v,w} {C:Type u} {S:Type v} {Q:Type w}
+    (live:C→S→命) (q:S→Q):
+    @ExactSummary.{u,v,w} C S Q live q ↔ (∀ c:C, Closed (函 (s t:S)=>q s = q t) (live c)) 证
+  施 并证、
+  入 hEx c s hs t hEq、拆 hEx 曰 ⟨dec,hDec⟩、
+  确 (fstP (hDec c t) (@eq_subst.{w} Q (dec c) (q s) (q t) hEq (sndP (hDec c s) hs)))、
+  入 hCl、施 (@Exists.mk.{succ (max u w)} (C→Q→命) (函 (dec:C→Q→命)=>∀ (c:C) (s:S), dec c (q s) ↔ live c s) (函 (c:C)=>@FiberDecode.{v,w} S Q q (live c)))、
+  入 c s、确 (sndP (@fiberDecode_exact_iff.{v,w} S Q q (live c)) (函 s0 t0 hEq0 hs0=>hCl c s0 hs0 t0 hEq0) s)。
+
+律 realized_quotient_exists_iff.{u,v,w} {S:Type u} {Q:Type v} {A:Type w}
+    (next:S→A→S) (q:S→Q) (sectionMap:Q→S) (hBack:∀ k:Q, q (sectionMap k) = k):
+    @Exists.{succ (max v w)} (Q→A→Q) (函 (red:Q→A→Q)=>∀ (s:S) (a:A), q (next s a) = red (q s) a) ↔
+    (∀ s t:S, q s = q t → ∀ a:A, q (next s a) = q (next t a)) 证
+  施 并证、
+  入 hEx s t hq a、拆 hEx 曰 ⟨red,hComm⟩、
+  确 (@eq_trans.{v} Q (q (next s a)) (red (q s) a) (q (next t a)) (hComm s a)
+    (@eq_trans.{v} Q (red (q s) a) (red (q t) a) (q (next t a)) (@eq_congr.{v,v} Q Q (函 (k:Q)=>red k a) (q s) (q t) hq) (@eq_symm.{v} Q (q (next t a)) (red (q t) a) (hComm t a))))、
+  入 hFib、确 (@Exists.mk.{succ (max v w)} (Q→A→Q) (函 (red:Q→A→Q)=>∀ (s:S) (a:A), q (next s a) = red (q s) a)
+    (函 (k:Q) (a:A)=>q (next (sectionMap k) a)) (函 s a=>hFib s (sectionMap (q s)) (@eq_symm.{v} Q (q (sectionMap (q s))) (q s) (hBack (q s))) a))。
+
+律 paramIndep_iff_closed.{u,v} {D:Type u} {V:Type v} (law:D→V→命):
+    @ParamIndep.{u,v} D V law ↔ @Closed.{max u v} (Prod.{u,v} D V) (函 (p q:Prod.{u,v} D V)=>@Prod.fst.{u,v} D V p = @Prod.fst.{u,v} D V q)
+      (函 (p:Prod.{u,v} D V)=>law (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p)) 证
+  施 并证、
+  入 hInd p hp q hEq、
+  确 (@eq_subst.{u} D (函 (z:D)=>law z (@Prod.snd.{u,v} D V q)) (@Prod.fst.{u,v} D V p) (@Prod.fst.{u,v} D V q) hEq
+    (hInd (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p) (@Prod.snd.{u,v} D V q) hp))、
+  入 hCl d v v' hv、
+  确 (hCl (@Prod.mk.{u,v} D V d v) hv (@Prod.mk.{u,v} D V d v') (@自同.{succ u} D d))。
+
+律 ParamIndep.cannot_entail.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@ParamIndep.{u,v} D V law) {Target:V→命} {d:D} {v:V} (holds:law d v) {v0:V} (fails:~Target v0):
+    ~(∀ (d':D) (v':V), law d' v' → Target v') 证
+  入 entails、确 (@Closed.cannot_entail.{max u v} (Prod.{u,v} D V)
+    (函 (p q:Prod.{u,v} D V)=>@Prod.fst.{u,v} D V p = @Prod.fst.{u,v} D V q)
+    (函 (p:Prod.{u,v} D V)=>law (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p))
+    (函 (p:Prod.{u,v} D V)=>Target (@Prod.snd.{u,v} D V p))
+    (fstP (@paramIndep_iff_closed.{u,v} D V law) ind)
+    (@Prod.mk.{u,v} D V d v) (@Prod.mk.{u,v} D V d v0) holds (@自同.{succ u} D d) fails
+    (函 p hp=>entails (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p) hp))。
+
+定 RowOk.{u,v} {S1:Type u} {S2:Type v} (proj:S1→S2) (P:S1→命) (x:S1) (ys:List.{u} S1):命 曰
+  ∀ y:S1, Mem.{u} S1 y ys → P x → proj x = proj y → P y。
+定 RowSplit.{u,v} {S1:Type u} {S2:Type v} (proj:S1→S2) (P:S1→命) (x:S1):命 曰
+  @Exists.{succ u} S1 (函 (y:S1)=>proj x = proj y ∧ ~P y)。
+定 GridOk.{u,v} {S1:Type u} {S2:Type v} (proj:S1→S2) (P:S1→命) (ys xs:List.{u} S1):命 曰
+  ∀ x:S1, Mem.{u} S1 x xs → P x → @RowOk.{u,v} S1 S2 proj P x ys。
+
+律 fiberSplit_row_dec.{u,v} {S1:Type u} {S2:Type v}
+    (proj:S1→S2) (P:S1→命) (decP:∀ s:S1, Dec (P s)) (decEq:∀ a b:S2, Dec (a = b))
+    (x:S1) (ys:List.{u} S1):
+    @RowOk.{u,v} S1 S2 proj P x ys ∨ @RowSplit.{u,v} S1 S2 proj P x 证
+  确 (List.rec.{u,0} S1
+    (函 (zs:List.{u} S1)=>@RowOk.{u,v} S1 S2 proj P x zs ∨ @RowSplit.{u,v} S1 S2 proj P x)
+    (@DOr.inl (@RowOk.{u,v} S1 S2 proj P x (List.nil.{u} S1)) (@RowSplit.{u,v} S1 S2 proj P x)
+      (函 y hy=>@exfalso_thm (P x → proj x = proj y → P y) (@mem_nil_absurd.{u} S1 y hy)))
+    (函 y zs ih=>
+      @Dec.rec.{0} (proj x = proj y)
+        (函 (_:Dec (proj x = proj y))=>@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs) ∨ @RowSplit.{u,v} S1 S2 proj P x)
+        (函 hne=>@DOr.rec (@RowOk.{u,v} S1 S2 proj P x zs) (@RowSplit.{u,v} S1 S2 proj P x)
+          (函 (_:@RowOk.{u,v} S1 S2 proj P x zs ∨ @RowSplit.{u,v} S1 S2 proj P x)=>@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs) ∨ @RowSplit.{u,v} S1 S2 proj P x)
+          (函 hRest=>@DOr.inl (@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs)) (@RowSplit.{u,v} S1 S2 proj P x)
+            (函 z hz hx hzx=>@DOr.rec (z = y) (Mem.{u} S1 z zs) (函 (_:z = y ∨ Mem.{u} S1 z zs)=>P z)
+              (函 heq=>@exfalso_thm (P z) (hne (@eq_trans.{v} S2 (proj x) (proj z) (proj y) hzx (@eq_congr.{u,v} S1 S2 proj z y heq))))
+              (函 hm=>hRest z hm hx hzx)
+              (@mem_cons_cases.{u} S1 z y zs hz)))
+          (函 hW=>@DOr.inr (@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs)) (@RowSplit.{u,v} S1 S2 proj P x) hW)
+          ih)
+        (函 hEq=>@Dec.rec.{0} (P y)
+          (函 (_:Dec (P y))=>@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs) ∨ @RowSplit.{u,v} S1 S2 proj P x)
+          (函 hny=>@DOr.inr (@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs)) (@RowSplit.{u,v} S1 S2 proj P x)
+            (@Exists.mk.{succ u} S1 (函 (w:S1)=>proj x = proj w ∧ ~P w) y ⟨hEq,hny⟩))
+          (函 hy=>@DOr.rec (@RowOk.{u,v} S1 S2 proj P x zs) (@RowSplit.{u,v} S1 S2 proj P x)
+            (函 (_:@RowOk.{u,v} S1 S2 proj P x zs ∨ @RowSplit.{u,v} S1 S2 proj P x)=>@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs) ∨ @RowSplit.{u,v} S1 S2 proj P x)
+            (函 hRest=>@DOr.inl (@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs)) (@RowSplit.{u,v} S1 S2 proj P x)
+              (函 z hz hx hzx=>@DOr.rec (z = y) (Mem.{u} S1 z zs) (函 (_:z = y ∨ Mem.{u} S1 z zs)=>P z)
+                (函 heq=>@eq_subst.{u} S1 P y z (@eq_symm.{u} S1 z y heq) hy)
+                (函 hm=>hRest z hm hx hzx)
+                (@mem_cons_cases.{u} S1 z y zs hz)))
+            (函 hW=>@DOr.inr (@RowOk.{u,v} S1 S2 proj P x (List.cons.{u} S1 y zs)) (@RowSplit.{u,v} S1 S2 proj P x) hW)
+            ih)
+          (decP y))
+        (decEq (proj x) (proj y)))
+    ys)。
+
+律 fiberSplit_grid_dec.{u,v} {S1:Type u} {S2:Type v}
+    (proj:S1→S2) (P:S1→命) (decP:∀ s:S1, Dec (P s)) (decEq:∀ a b:S2, Dec (a = b))
+    (ys xs:List.{u} S1):
+    @GridOk.{u,v} S1 S2 proj P ys xs ∨ @FiberSplit.{u,v} S1 S2 proj P 证
+  确 (List.rec.{u,0} S1
+    (函 (zs:List.{u} S1)=>@GridOk.{u,v} S1 S2 proj P ys zs ∨ @FiberSplit.{u,v} S1 S2 proj P)
+    (@DOr.inl (@GridOk.{u,v} S1 S2 proj P ys (List.nil.{u} S1)) (@FiberSplit.{u,v} S1 S2 proj P)
+      (函 x hx=>@exfalso_thm (P x → @RowOk.{u,v} S1 S2 proj P x ys) (@mem_nil_absurd.{u} S1 x hx)))
+    (函 x zs ih=>
+      @Dec.rec.{0} (P x)
+        (函 (_:Dec (P x))=>@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs) ∨ @FiberSplit.{u,v} S1 S2 proj P)
+        (函 hnx=>@DOr.rec (@GridOk.{u,v} S1 S2 proj P ys zs) (@FiberSplit.{u,v} S1 S2 proj P)
+          (函 (_:@GridOk.{u,v} S1 S2 proj P ys zs ∨ @FiberSplit.{u,v} S1 S2 proj P)=>@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs) ∨ @FiberSplit.{u,v} S1 S2 proj P)
+          (函 hRest=>@DOr.inl (@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs)) (@FiberSplit.{u,v} S1 S2 proj P)
+            (函 w hw hpw=>@DOr.rec (w = x) (Mem.{u} S1 w zs) (函 (_:w = x ∨ Mem.{u} S1 w zs)=>@RowOk.{u,v} S1 S2 proj P w ys)
+              (函 heq=>@exfalso_thm (@RowOk.{u,v} S1 S2 proj P w ys) (hnx (@eq_subst.{u} S1 P w x heq hpw)))
+              (函 hm=>hRest w hm hpw)
+              (@mem_cons_cases.{u} S1 w x zs hw)))
+          (函 hW=>@DOr.inr (@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs)) (@FiberSplit.{u,v} S1 S2 proj P) hW)
+          ih)
+        (函 hx=>@DOr.rec (@RowOk.{u,v} S1 S2 proj P x ys) (@RowSplit.{u,v} S1 S2 proj P x)
+          (函 (_:@RowOk.{u,v} S1 S2 proj P x ys ∨ @RowSplit.{u,v} S1 S2 proj P x)=>@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs) ∨ @FiberSplit.{u,v} S1 S2 proj P)
+          (函 hRow=>@DOr.rec (@GridOk.{u,v} S1 S2 proj P ys zs) (@FiberSplit.{u,v} S1 S2 proj P)
+            (函 (_:@GridOk.{u,v} S1 S2 proj P ys zs ∨ @FiberSplit.{u,v} S1 S2 proj P)=>@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs) ∨ @FiberSplit.{u,v} S1 S2 proj P)
+            (函 hRest=>@DOr.inl (@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs)) (@FiberSplit.{u,v} S1 S2 proj P)
+              (函 w hw hpw=>@DOr.rec (w = x) (Mem.{u} S1 w zs) (函 (_:w = x ∨ Mem.{u} S1 w zs)=>@RowOk.{u,v} S1 S2 proj P w ys)
+                (函 heq y hy _ hwy=>hRow y hy hx (@eq_trans.{v} S2 (proj x) (proj w) (proj y) (@eq_congr.{u,v} S1 S2 proj x w (@eq_symm.{u} S1 w x heq)) hwy))
+                (函 hm=>hRest w hm hpw)
+                (@mem_cons_cases.{u} S1 w x zs hw)))
+            (函 hW=>@DOr.inr (@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs)) (@FiberSplit.{u,v} S1 S2 proj P) hW)
+            ih)
+          (函 hEx=>@DOr.inr (@GridOk.{u,v} S1 S2 proj P ys (List.cons.{u} S1 x zs)) (@FiberSplit.{u,v} S1 S2 proj P)
+            (ex_elim hEx (函 y hy=>@Exists.mk.{succ u} S1 (函 (a:S1)=>@Exists.{succ u} S1 (函 (b:S1)=>proj a = proj b ∧ (P a ∧ ~P b))) x
+              (@Exists.mk.{succ u} S1 (函 (b:S1)=>proj x = proj b ∧ (P x ∧ ~P b)) y ⟨fstP hy,⟨hx,sndP hy⟩⟩))))
+          (@fiberSplit_row_dec.{u,v} S1 S2 proj P decP decEq x ys))
+        (decP x))
+    xs)。
+
+律 fiberSplit_iff_not_closed.{u,v} {S1:Type u} {S2:Type v}
+    (proj:S1→S2) (P:S1→命) (decP:∀ s:S1, Dec (P s)) (decEq:∀ a b:S2, Dec (a = b))
+    {all:List.{u} S1} (hAll:∀ s:S1, Mem.{u} S1 s all):
+    @FiberSplit.{u,v} S1 S2 proj P ↔ ~Closed (函 (x y:S1)=>proj x = proj y) P 证
+  施 并证、
+  入 hSplit hC、
+  确 (ex_elim hSplit (函 x hEx=>ex_elim hEx (函 y hp=>sndP (sndP hp) (hC x (fstP (sndP hp)) y (fstP hp)))))、
+  入 hNC、确 (@DOr.rec (@GridOk.{u,v} S1 S2 proj P all all) (@FiberSplit.{u,v} S1 S2 proj P)
+    (函 (_:@GridOk.{u,v} S1 S2 proj P all all ∨ @FiberSplit.{u,v} S1 S2 proj P)=>@FiberSplit.{u,v} S1 S2 proj P)
+    (函 hOk=>@exfalso_thm (@FiberSplit.{u,v} S1 S2 proj P) (hNC (函 x hx y hEq=>hOk x (hAll x) hx y (hAll y) hx hEq)))
+    (函 hS=>hS)
+    (@fiberSplit_grid_dec.{u,v} S1 S2 proj P decP decEq all all))。
+
+律 bestSound_sound.{u} {U:Type u} (Agree:U→U→命) (T:U→命):
+    Closed Agree (BestSound Agree T) ∧ (∀ u:U, BestSound Agree T u → T u) 证
+  施 并证、
+  入 x hx y hAg、确 (ex_elim hx (函 S hp=>⟨S,⟨fstP hp,⟨fstP (sndP hp),fstP hp x (sndP (sndP hp)) y hAg⟩⟩⟩))、
+  入 u hu、确 (ex_elim hu (函 S hp=>fstP (sndP hp) u (sndP (sndP hp))))。
+
+// 3. 一观盲总束（Pillar 1 不可约母核锚点：语句直连核心母律 + let 锁定全 15 母律）
+律 一观盲总束 :
+    (∀ (U:Type 0) (R:U→U→命) (P Target:U→命),
+      Closed.{0} R P → ∀ (u u0:U), P u → R u u0 → ~Target u0 → ~(∀ x:U, P x → Target x)) ∧
+    ((∀ (D:Type 0) (V:Type 0) (law:D→V→命),
+      @ParamIndep.{0,0} D V law → ∀ (Target:V→命) (d:D) (v:V), law d v → ∀ (v0:V), ~Target v0 → ~(∀ (d':D) (v':V), law d' v' → Target v')) ∧
+     (∀ (U:Type 0) (Agree:U→U→命) (T:U→命), Closed.{0} Agree (BestSound.{0} Agree T) ∧ (∀ u:U, BestSound.{0} Agree T u → T u))) 证
+  施 并证、
+  入 U R P Target hC u u0 hH hR hF、
+  确 (令 _:=@StepRel.{0,0}、令 _:=@ContextEq.{0,0}、令 _:=@QuotRel.{0,0}、
+      令 _:=@box_mono.{0}、令 _:=@closed_antitone_rel.{0}、令 _:=@closed_iff_respects.{0}、
+      令 _:=@closed_iff_process_invariant.{0,0}、令 _:=@respecting_reads_alike.{0,0,0}、
+      令 _:=@Closed.not_entails.{0}、
+      令 _:=@factorizing_cert_iff_closed.{0}、令 _:=@agree_refutes_closed_cert.{0}、
+      令 _:=@fiberDecode_exact_iff.{0,0}、令 _:=@exactSummary_iff_closed_fibers.{0,0,0}、
+      令 _:=@realized_quotient_exists_iff.{0,0,0}、令 _:=@paramIndep_iff_closed.{0,0}、
+      令 _:=@fiberSplit_iff_not_closed.{0,0}、
+      @Closed.cannot_entail.{0} U R P Target hC u u0 hH hR hF)、
+  施 并证、
+  入 D V law ind Target d v holds v0 fails、
+  确 (@ParamIndep.cannot_entail.{0,0} D V law ind Target d v holds v0 fails)、
+  入 U Agree T、
+  确 (@bestSound_sound.{0} U Agree T)。

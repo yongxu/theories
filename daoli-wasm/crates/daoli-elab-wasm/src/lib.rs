@@ -27,7 +27,7 @@ mod wasm_alloc {
     use core::cell::UnsafeCell;
     use core::ptr::null_mut;
 
-    const MAX_HEAP_BYTES: usize = 128 * 1024 * 1024;
+    const MAX_HEAP_BYTES: usize = 256 * 1024 * 1024;
     const PAGE_SIZE: usize = 65_536;
     const CLASSES: usize = MAX_HEAP_BYTES.trailing_zeros() as usize;
 
@@ -240,6 +240,8 @@ fn graph_to_json(g: &GraphProof) -> V {
         "order",
         V::Array(g.order.iter().map(|n| V::String(n.clone())).collect()),
     );
+    obj.insert("total_decls", V::number(g.total_decls));
+    obj.insert("cone_pruned_decls", V::number(g.cone_pruned_decls));
     let mods: Vec<V> = g
         .modules
         .iter()
@@ -844,7 +846,9 @@ mod tests {
         let res = run_json(1, &req);
         assert_eq!(res.get("ok"), Some(&V::Bool(true)), "{:?}", res);
         assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"));
-        assert_eq!(res.str("goal_origin"), Some("elaborated-statement"));
+        assert_eq!(res.str("goal_origin"), Some("daoli-goal"));
+        assert!(res.get("total_decls").is_some());
+        assert!(res.get("cone_pruned_decls").is_some());
         assert!(res.str("lean4").unwrap().contains("#print axioms "));
 
         // op 2 returns raw DCERT bytes for the same envelope.

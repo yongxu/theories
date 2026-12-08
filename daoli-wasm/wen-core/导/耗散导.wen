@@ -1,0 +1,160 @@
+// 《耗散导》—— Becoming.Kernel.DissipativeOpen 核心脊柱（引 素序 / 一观盲 / 二存耗，折叠自 二存耗 母律）
+引 素序;
+引 一观盲;
+引 二存耗;
+
+// 1. NatOrderedScale 与 Interchange / Eckmann-Hilton 推论（折叠自 二存耗::OrderedScale.interchange_iff_comm_assoc）
+律 natOrderedScale_rightCancellative (a b c:数) (h:Le (加 a c) (加 b c)):Le a b 证
+  确 (le_of_add_le_add_right c h)。
+
+律 natOrderedScale_interchange:@Interchange.{0} 数 加 证
+  入 a b c d、
+  确 (@eq_trans.{0} 数 (加 (加 a b) (加 c d)) (加 a (加 b (加 c d))) (加 (加 a c) (加 b d)) (da_assoc a b (加 c d))
+    (@eq_trans.{0} 数 (加 a (加 b (加 c d))) (加 a (加 c (加 b d))) (加 (加 a c) (加 b d))
+      (@eq_congr.{0,0} 数 数 (加 a) (加 b (加 c d)) (加 c (加 b d))
+        (@eq_trans.{0} 数 (加 b (加 c d)) (加 (加 b c) d) (加 c (加 b d))
+          (@eq_symm.{0} 数 (加 (加 b c) d) (加 b (加 c d)) (da_assoc b c d))
+          (@eq_trans.{0} 数 (加 (加 b c) d) (加 (加 c b) d) (加 c (加 b d))
+            (@eq_congr.{0,0} 数 数 (函 (z:数)=>加 z d) (加 b c) (加 c b) (da_comm b c))
+            (da_assoc c b d))))
+      (@eq_symm.{0} 数 (加 (加 a c) (加 b d)) (加 a (加 c (加 b d))) (da_assoc a c (加 b d)))))。
+
+律 OrderedScale_le_of_eq.{u} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命) (hr:∀ x:V,le0 x x)
+    (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c) (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d)) {a b:V} (h:a=b):le0 a b 证
+  确 (@eq_subst.{u} V (函 (z:V)=>le0 a z) a b h (hr a))。
+
+律 OrderedScale_add_comm_of_interchange.{u} {V:Type u} (z0:V) (ad:V→V→V)
+    (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x) (hI:@Interchange.{u} V ad) (a b:V):ad a b=ad b a 证
+  确 (os_comm_aux.{u} z0 ad hza haz hI a b)。
+
+律 OrderedScale_add_assoc_of_interchange.{u} {V:Type u} (z0:V) (ad:V→V→V)
+    (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x) (hI:@Interchange.{u} V ad) (a b c:V):ad (ad a b) c=ad a (ad b c) 证
+  确 (os_assoc_aux.{u} z0 ad hza haz hI a b c)。
+
+律 OrderedScale_add_left_comm_of_interchange.{u} {V:Type u} (z0:V) (ad:V→V→V)
+    (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x) (hI:@Interchange.{u} V ad) (a b c:V):ad a (ad b c)=ad b (ad a c) 证
+  确 (os_lcomm_aux.{u} z0 ad hza hI a b c)。
+
+律 OrderedScale_interchange_of_comm_assoc.{u} {V:Type u} (z0:V) (ad:V→V→V)
+    (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x)
+    (hComm:∀ a b:V,ad a b=ad b a) (hAssoc:∀ a b c:V,ad (ad a b) c=ad a (ad b c)):@Interchange.{u} V ad 证
+  确 (interchange_ca_aux.{u} ad hComm hAssoc)。
+
+// 2. Neutral-Pair Gfp 证书与 Nat 耗散特化（折叠自 二存耗::neutral_pair_invariant）
+律 neutral_pair_postFixed.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hCancel:@RightCancellative.{u} V ad le0)
+    {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+    (hD:@IsDissipative.{u,v,w,z} V ad le0 X U Y st ot sg ir orr) (Allowed:X→U→命) (guard:X→命) (R:V)
+    (hNeutral:∀ x:X,∀ u:U,Allowed x u→le0 (ir u (ot x u)) (orr u (ot x u)))
+    (hSound:∀ x:X,le0 (sg x) R→guard x):
+    PostFixed.{v} X (guardBoxOp.{v} X (@StepRel.{v,w} X U (@dd_proc.{v,w} X U st Allowed)) guard) (函 (x:X)=>le0 (sg x) R) 证
+  确 (函 (x:X) (hx:le0 (sg x) R)=>⟨hSound x hx,(@neutral_pair_invariant.{u,v,w,z} V z0 ad le0 hr ht hza haz ha hCancel X U Y st ot sg ir orr hD Allowed R hNeutral) x hx⟩)。
+
+律 neutral_pair_gfp_viability.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hCancel:@RightCancellative.{u} V ad le0)
+    {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+    (hD:@IsDissipative.{u,v,w,z} V ad le0 X U Y st ot sg ir orr) (Allowed:X→U→命) (guard:X→命) (R:V)
+    (hNeutral:∀ x:X,∀ u:U,Allowed x u→le0 (ir u (ot x u)) (orr u (ot x u)))
+    (hSound:∀ x:X,le0 (sg x) R→guard x) {x:X} (hx:le0 (sg x) R):
+    Gfp.{v} X (guardBoxOp.{v} X (@StepRel.{v,w} X U (@dd_proc.{v,w} X U st Allowed)) guard) x ∧
+    (∀ x':X,@Exists.{succ w} (List.{w} U) (函 (us:List.{w} U)=>Trace.{v,w} X U (@dd_proc.{v,w} X U st Allowed) x us x')→guard x') 证
+  确 (令 hPF:PostFixed.{v} X (guardBoxOp.{v} X (@StepRel.{v,w} X U (@dd_proc.{v,w} X U st Allowed)) guard) (函 (x0:X)=>le0 (sg x0) R):=
+      @neutral_pair_postFixed.{u,v,w,z} V z0 ad le0 hr ht hza haz ha hCancel X U Y st ot sg ir orr hD Allowed guard R hNeutral hSound;
+    令 hGfp:=@gfp_greatest.{v} X (guardBoxOp.{v} X (@StepRel.{v,w} X U (@dd_proc.{v,w} X U st Allowed)) guard) (函 (x0:X)=>le0 (sg x0) R) hPF x hx;
+    ⟨hGfp,fstP (@gfp_step_viability.{v,w} X U (@dd_proc.{v,w} X U st Allowed) guard x) hGfp⟩)。
+
+律 nat_neutral_pair_invariant.{v,w,z} {X:Type v} {U:Type w} {Y:Type z}
+    (st:X→U→X→命) (ot:X→U→Y) (sg:X→数) (ir orr:U→Y→数)
+    (hD:@IsDissipative.{0,v,w,z} 数 加 Le X U Y st ot sg ir orr) (Allowed:X→U→命) (R:数)
+    (hNeutral:∀ x:X,∀ u:U,Allowed x u→Le (ir u (ot x u)) (orr u (ot x u))):
+    @Closed.{v} X (@StepRel.{v,w} X U (@dd_proc.{v,w} X U st Allowed)) (函 (x:X)=>Le (sg x) R) 证
+  确 (@neutral_pair_invariant.{0,v,w,z} 数 零 加 Le Le.refl (函 a b c hab hbc=>@le_trans a b c hab hbc) (函 (a:数)=>@自同.{1} 数 a) da_zero (函 a b c d hab hcd=>@da_le_add a b c d hab hcd) natOrderedScale_rightCancellative X U Y st ot sg ir orr hD Allowed R hNeutral)。
+
+// 3. 网络与双节点循环耦合平衡（折叠自 二存耗::Network.pooled_le / stretch_paired_le / cyclic_scale_pair_dissipative_invariant）
+律 coupledScalePair_le.{u,v1,w1,z1,v2,w2,z2} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hI:@Interchange.{u} V ad)
+    {X1:Type v1} {U1:Type w1} {Y1:Type z1} {X2:Type v2} {U2:Type w2} {Y2:Type z2}
+    (st1:X1→U1→X1→命) (ot1:X1→U1→Y1) (sg1:X1→V) (ir1 orr1:U1→Y1→V)
+    (st2:X2→U2→X2→命) (ot2:X2→U2→Y2) (sg2:X2→V) (ir2 orr2:U2→Y2→V)
+    (hD1:@IsDissipative.{u,v1,w1,z1} V ad le0 X1 U1 Y1 st1 ot1 sg1 ir1 orr1)
+    (hD2:@IsDissipative.{u,v2,w2,z2} V ad le0 X2 U2 Y2 st2 ot2 sg2 ir2 orr2)
+    {x1 x1':X1} {u1:U1} {x2 x2':X2} {u2:U2} (hs1:st1 x1 u1 x1') (hs2:st2 x2 u2 x2'):
+    le0 (ad (ad (sg1 x1') (sg2 x2')) (ad (orr1 u1 (ot1 x1 u1)) (orr2 u2 (ot2 x2 u2))))
+        (ad (ad (sg1 x1) (sg2 x2)) (ad (ir1 u1 (ot1 x1 u1)) (ir2 u2 (ot2 x2 u2)))) 证
+  确 (csp_le_aux ad le0 hr ht ha hI (sg1 x1) (sg1 x1') (sg2 x2) (sg2 x2') (ir1 u1 (ot1 x1 u1)) (orr1 u1 (ot1 x1 u1)) (ir2 u2 (ot2 x2 u2)) (orr2 u2 (ot2 x2 u2)) (hD1 x1 u1 x1' hs1) (hD2 x2 u2 x2' hs2))。
+
+律 cyclic_pair_dissipative_invariant.{v1,w1,z1,v2,w2,z2}
+    {X1:Type v1} {U1:Type w1} {Y1:Type z1} {X2:Type v2} {U2:Type w2} {Y2:Type z2}
+    (st1:X1→U1→X1→命) (ot1:X1→U1→Y1) (sg1:X1→数) (ir1 orr1:U1→Y1→数)
+    (st2:X2→U2→X2→命) (ot2:X2→U2→Y2) (sg2:X2→数) (ir2 orr2:U2→Y2→数)
+    (hD1:@IsDissipative.{0,v1,w1,z1} 数 加 Le X1 U1 Y1 st1 ot1 sg1 ir1 orr1)
+    (hD2:@IsDissipative.{0,v2,w2,z2} 数 加 Le X2 U2 Y2 st2 ot2 sg2 ir2 orr2)
+    (Allowed:Prod.{v1,v2} X1 X2→Prod.{w1,w2} U1 U2→命) (R:数)
+    (hCyclicNeutral:∀ x1:X1,∀ x2:X2,∀ u1:U1,∀ u2:U2,Allowed (@Prod.mk.{v1,v2} X1 X2 x1 x2) (@Prod.mk.{w1,w2} U1 U2 u1 u2)→
+      Le (加 (ir1 u1 (ot1 x1 u1)) (ir2 u2 (ot2 x2 u2))) (加 (orr1 u1 (ot1 x1 u1)) (orr2 u2 (ot2 x2 u2)))):
+    (∀ p:Prod.{v1,v2} X1 X2,Le (加 (sg1 (@Prod.fst.{v1,v2} X1 X2 p)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p))) R→
+      @Box.{max v1 v2} (Prod.{v1,v2} X1 X2) (@StepRel.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2)
+        (@dd_proc.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2) (函 (p0:Prod.{v1,v2} X1 X2) (u0:Prod.{w1,w2} U1 U2) (p1:Prod.{v1,v2} X1 X2)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                          st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1)) Allowed))
+        (函 (p0:Prod.{v1,v2} X1 X2)=>Le (加 (sg1 (@Prod.fst.{v1,v2} X1 X2 p0)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p0))) R) p) ∧
+    ((∀ x1:X1,∀ x2:X2,Le (加 (sg1 x1) (sg2 x2)) R→
+      Gfp.{max v1 v2} (Prod.{v1,v2} X1 X2)
+        (guardBoxOp.{max v1 v2} (Prod.{v1,v2} X1 X2)
+          (@StepRel.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2)
+            (@dd_proc.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2) (函 (p0:Prod.{v1,v2} X1 X2) (u0:Prod.{w1,w2} U1 U2) (p1:Prod.{v1,v2} X1 X2)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                              st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1)) Allowed))
+          (函 (p0:Prod.{v1,v2} X1 X2)=>Le (加 (sg1 (@Prod.fst.{v1,v2} X1 X2 p0)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p0))) R))
+        (@Prod.mk.{v1,v2} X1 X2 x1 x2)) ∧
+    (∀ x1:X1,∀ x2:X2,∀ x1':X1,∀ x2':X2,∀ us:List.{max w1 w2} (Prod.{w1,w2} U1 U2),
+      Le (加 (sg1 x1) (sg2 x2)) R→
+      Trace.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2)
+        (@dd_proc.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2) (函 (p0:Prod.{v1,v2} X1 X2) (u0:Prod.{w1,w2} U1 U2) (p1:Prod.{v1,v2} X1 X2)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                          st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1)) Allowed)
+        (@Prod.mk.{v1,v2} X1 X2 x1 x2) us (@Prod.mk.{v1,v2} X1 X2 x1' x2')→
+      Le (加 (sg1 x1') (sg2 x2')) R)) 证
+  确 (@cyclic_scale_pair_dissipative_invariant.{0,v1,w1,z1,v2,w2,z2} 数 零 加 Le Le.refl (函 a b c hab hbc=>@le_trans a b c hab hbc) (函 (a:数)=>@自同.{1} 数 a) da_zero (函 a b c d hab hcd=>@da_le_add a b c d hab hcd) natOrderedScale_interchange natOrderedScale_rightCancellative
+    X1 U1 Y1 X2 U2 Y2 st1 ot1 sg1 ir1 orr1 st2 ot2 sg2 ir2 orr2 hD1 hD2 Allowed R hCyclicNeutral)。
+
+律 nat_stretch_balance.{v,w,z} {X:Type v} {U:Type w} {Y:Type z}
+    (st:X→U→X→命) (ot:X→U→Y) (sg:X→数) (ir orr:U→Y→数)
+    (hD:@IsDissipative.{0,v,w,z} 数 加 Le X U Y st ot sg ir orr)
+    (xSeq:数→X) (uSeq:数→U) (hRun:∀ t:数,st (xSeq t) (uSeq t) (xSeq (继 t))) (n S:数):
+    Le (加 (sg (xSeq (加 S n))) (@scaleSum.{0,0} 数 零 加 数 (p2_steps S n) (函 (k:数)=>orr (uSeq k) (ot (xSeq k) (uSeq k)))))
+       (加 (sg (xSeq S)) (@scaleSum.{0,0} 数 零 加 数 (p2_steps S n) (函 (k:数)=>ir (uSeq k) (ot (xSeq k) (uSeq k))))) 证
+  确 (@DiscreteDissipative.stretch_paired_le.{0,v,w,z} 数 零 加 Le Le.refl (函 a b c hab hbc=>@le_trans a b c hab hbc)
+    (函 (a:数)=>@自同.{1} 数 a) da_zero (函 a b c d hab hcd=>@da_le_add a b c d hab hcd) natOrderedScale_interchange
+    X U Y st ot sg ir orr hD xSeq uSeq hRun n S)。
+
+// 4. 耗散导总束（DissipativeOpen 核心脊柱统一出口锚点）
+律 耗散导总束 :
+    (@Interchange.{0} 数 加) ∧
+    ((∀ (X:Type 0) (U:Type 0) (Y:Type 0) (st:X→U→X→命) (ot:X→U→Y) (sg:X→数) (ir orr:U→Y→数)
+      (hD:@IsDissipative.{0,0,0,0} 数 加 Le X U Y st ot sg ir orr) (Allowed:X→U→命) (R:数)
+      (hNeutral:∀ x:X,∀ u:U,Allowed x u→Le (ir u (ot x u)) (orr u (ot x u))),
+      @Closed.{0} X (@StepRel.{0,0} X U (@dd_proc.{0,0} X U st Allowed)) (函 (x:X)=>Le (sg x) R)) ∧
+     (∀ (X:Type 0) (U:Type 0) (Y:Type 0) (st:X→U→X→命) (ot:X→U→Y) (sg:X→数) (ir orr:U→Y→数)
+      (hD:@IsDissipative.{0,0,0,0} 数 加 Le X U Y st ot sg ir orr) (xSeq:数→X) (uSeq:数→U)
+      (hRun:∀ t:数,st (xSeq t) (uSeq t) (xSeq (继 t))) (n S:数),
+      Le (加 (sg (xSeq (加 S n))) (@scaleSum.{0,0} 数 零 加 数 (p2_steps S n) (函 (k:数)=>orr (uSeq k) (ot (xSeq k) (uSeq k)))))
+         (加 (sg (xSeq S)) (@scaleSum.{0,0} 数 零 加 数 (p2_steps S n) (函 (k:数)=>ir (uSeq k) (ot (xSeq k) (uSeq k))))))) 证
+  确 (令 _:=@OrderedScale_le_of_eq.{0}、令 _:=@OrderedScale_add_comm_of_interchange.{0}、
+      令 _:=@OrderedScale_add_assoc_of_interchange.{0}、令 _:=@OrderedScale_add_left_comm_of_interchange.{0}、
+      令 _:=@OrderedScale_interchange_of_comm_assoc.{0}、令 _:=@OrderedScale.interchange_iff_comm_assoc.{0}、
+      令 _:=@scale_sum_le.{0,0}、令 _:=@scale_sum_add.{0,0}、令 _:=@scale_sum_paired_le.{0,0}、
+      令 _:=@storage_step_le.{0,0,0,0}、令 _:=@DiscreteDissipative.storage_trace_le.{0,0,0,0}、
+      令 _:=@neutral_pair_postFixed.{0,0,0,0}、令 _:=@neutral_pair_gfp_viability.{0,0,0,0}、
+      令 _:=@Network.pooled_le.{0,0,0,0}、令 _:=@coupledScalePair_le.{0,0,0,0,0,0,0}、
+      令 _:=@cyclic_pair_dissipative_invariant.{0,0,0,0,0,0}、
+      并证 natOrderedScale_interchange
+           (并证 (函 X U Y st ot sg ir orr hD Allowed R hN=>@nat_neutral_pair_invariant.{0,0,0} X U Y st ot sg ir orr hD Allowed R hN)
+                (函 X U Y st ot sg ir orr hD xS uS hR n S=>@nat_stretch_balance.{0,0,0} X U Y st ot sg ir orr hD xS uS hR n S)))。
