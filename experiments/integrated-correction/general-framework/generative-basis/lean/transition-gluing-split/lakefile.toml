@@ -1,0 +1,30 @@
+name = "transition-gluing-split"
+version = "0.1.0"
+defaultTargets = ["TransitionGluingSplit"]
+
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "GenerativeCore"
+srcDir = ".."
+roots = ["GenerativeCore"]
+
+[[lean_lib]]
+name = "BecomingKernel"
+srcDir = "../becoming"
+roots = [
+  "Becoming.Prelude",
+  "Becoming.CoreHelpers",
+  "Becoming.Kernel.Modal",
+  "Becoming.Kernel.DissipativeOpen",
+  "Becoming.Kernel.Enriched",
+  "Becoming.Kernel.FiniteCounting",
+  "Becoming.FinitePrefixFirewall",
+  "Becoming.RelSpan",
+]
+
+[[lean_lib]]
+name = "TransitionGluingSplit"
+srcDir = "."
+roots = ["TransitionGluingSplit"]
+globs = ["TransitionGluingSplit", "TransitionGluingSplit.+"]
