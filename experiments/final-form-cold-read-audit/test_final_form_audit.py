@@ -190,7 +190,7 @@ class FinalFormAuditTests(unittest.TestCase):
                 "`what the goal cannot see`\n"
                 "Optimization drains what the goal cannot see.\n"
                 "What lies outside its view is dropped.\n"
-                "A self-resetting rule can stay locked.\n",
+                "Under three conditions, a self-resetting rule can stay locked.\n",
                 encoding="utf-8",
             )
             zh.write_text(
