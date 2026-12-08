@@ -124,6 +124,21 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         f"{PACKAGE}.UnboundedSettlingAndFilters",
         f"{PACKAGE}.InfiniteSentenceRevision",
         f"{PACKAGE}.ExpressiveMinimalityAndFragment",
+        f"{PACKAGE}.GoldAngluinIdentification",
+        f"{PACKAGE}.FreeChoicePetriLiveness",
+    }),
+    f"{PACKAGE}.GoldAngluinIdentification": frozenset({
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+        f"{PACKAGE}.ConstructiveSeparationModels",
+    }),
+    f"{PACKAGE}.FreeChoicePetriLiveness": frozenset({
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
     }),
 }
 
@@ -178,10 +193,10 @@ CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-F
 
 SCOPE = (
     "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2, I67 & MMB3` (`MetamathematicalMinimalBasis`) "
-    "across eight strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
-    "`ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, "
-    "`ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`, `InfiniteSentenceRevision`, "
-    "`ExpressiveMinimalityAndFragment`) plus root barrel "
+    "(`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `DenseRestCalibration`, "
+    "`RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`, "
+    "`InfiniteSentenceRevision`, `ExpressiveMinimalityAndFragment`, `GoldAngluinIdentification`, "
+    "`FreeChoicePetriLiveness`) plus root barrel "
     "(`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core "
     "modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). "
     "Establishes strict pairwise logical independence of the seven mother-basis pillars inside "
@@ -382,6 +397,36 @@ MODULE_SPECS = [
             f"{PACKAGE}.ExpressiveMinimalityAndFragment.fixed_seven_pillar_benchmark_minimality",
             f"{PACKAGE}.ExpressiveMinimalityAndFragment.no_benchmark_free_absolute_minimality",
             f"{PACKAGE}.ExpressiveMinimalityAndFragment.expressive_minimality_and_fragment_synthesis",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.GoldAngluinIdentification",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.GoldAngluinIdentification.decodePrefix_encodePrefix",
+            f"{PACKAGE}.GoldAngluinIdentification.gold_locking_sequence_impossible",
+            f"{PACKAGE}.GoldAngluinIdentification.gold_superfinite_not_identifiable_under_mp",
+            f"{PACKAGE}.GoldAngluinIdentification.angluin_tell_tale_of_locking_sequence",
+            f"{PACKAGE}.GoldAngluinIdentification.angluin_tell_tale_sufficient",
+            f"{PACKAGE}.GoldAngluinIdentification.gold_prefix_twin_cannot_certify_limit",
+            f"{PACKAGE}.GoldAngluinIdentification.gold_evaluative_non_entails",
+            f"{PACKAGE}.GoldAngluinIdentification.gold_angluin_synthesis",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.FreeChoicePetriLiveness",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_empty_siphon_stays_empty",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_marked_trap_stays_marked",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_siphon_trap_deadlock_free",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_free_choice_no_dead_at_maximal",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_free_choice_live",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_non_free_choice_deadlock_wall",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_untrapped_siphon_deadlock_wall",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_prefix_twin_cannot_certify_liveness",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_evaluative_non_entails",
+            f"{PACKAGE}.FreeChoicePetriLiveness.commoner_liveness_synthesis",
         }),
     },
     {

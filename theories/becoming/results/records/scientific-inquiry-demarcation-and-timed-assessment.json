@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "id": "scientific-inquiry-demarcation-and-timed-assessment",
+  "title": {
+    "en": "Scientific inquiry: layered necessity adjudication, blinded demarcation trial, and timed-calibration lab",
+    "zh": "科学探究：分层必要性裁决、盲化划界对照与逐时校准实验"
+  },
+  "kind": "assessment",
+  "status": "reviewed-scoped",
+  "family": "F11",
+  "reviewed_at_utc": "2026-12-08T11:05:00+00:00",
+  "statement": {
+    "en": "Integrating October and December 2026 Lean modules rejects full current representation uniqueness (narrowing strict whole-number balance, finite lists, global Nat clocks, and Prop-valued activity to Tier 2 choices) while substantiating Tier 1 cross-representation relational necessities; in pre-registered bounded trials, the six declared demarcation questions separated 12 blinded historical episodes (24/24, Fisher p = 0.0021645, kappa = 1.0) and classified an anonymized Theory of Becoming dossier without awarding unearned empirical authority, while paired co-shift calibration and 3-stage SQLite deadlines passed 8/8 criteria under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+    "zh": "整合 2026 年 10 月与 12 月 Lean 模块后，完整当前表示唯一性被否决（将严格自然数平衡、有限列表、单一全局 Nat 时钟与 Prop 活跃度收窄为 Tier 2 模型局部选择），同时证实了 Tier 1 跨表示关系必要性；在预注册有界试界场中，既定六问划界准则以 24/24 分离 12 份盲化历史案例（Fisher p = 0.0021645，kappa = 1.0）并将匿名化的生成论档案判为不授予未挣得经验权威，成对共移校准与三阶段 SQLite 死线实验 8/8 通过，全程保持 NEVER_CERTIFIED_BY_FINITE_LOGS。"
+  },
+  "hypotheses": [
+    {
+      "en": "Demarcation Lab (FREEZE-SPEC.json sha256 305887e2…): six declared assessment questions operationalized in rubric.json separate warranted empirical claims, honest failures, boundary cases, and systematically insulated practices across 13 blinded dossiers (H1–H5 pre-registered, kappa >= 0.65); per PROTOCOL-AMENDMENT-v1.1.md, local CLI auth/quota failures were disclosed and replaced pre-scoring by two mutually blind cold-start Swarm raters (claude-opus-5-5-high and gemini-4-neon-high) with zero rubric/case/threshold edits.",
+      "zh": "划界实验（FREEZE-SPEC.json sha256 305887e2…）：将六项既定评估问题落地为 rubric.json，跨 13 份盲化档案检验有根据科学主张、诚实失败、边界案例与系统性免疫实践之分界（预注册 H1–H5，kappa >= 0.65）；依 PROTOCOL-AMENDMENT-v1.1.md，本地 CLI 认证/额度受阻后在评分前公开改由两名互盲冷启动 Swarm 评审者（claude-opus-5-5-high 与 gemini-4-neon-high）执行，评分表、案例与阈值零修改。"
+    },
+    {
+      "en": "Timed & Calibration Lab (FREEZE-SPEC.json sha256 b2d59db3…): Track A (N = 80 paired CRN seeds 81001..81080) tests paired target–sensor co-shift blindness (A0–A5, WALL_SIF_CAL_1/2); Track B (N = 64 real-clock SQLite WAL trials 91001..91064, D = 18.0 ms) tests initial-evidence pairing and assigned->delivered->executed command handoff (B1–B3, WALL_SIF_TIME_1/2) audited by live VilleEProcess.",
+      "zh": "逐时与校准实验（FREEZE-SPEC.json sha256 b2d59db3…）：轨道 A（N = 80 对偶 CRN 种子 81001..81080）检验目标–传感器共移盲区与付费校准探针及耗竭/失真壁垒（A0–A5，WALL_SIF_CAL_1/2）；轨道 B（N = 64 真实时钟 SQLite WAL 试验 91001..91064，D = 18.0 ms）检验初始证据配对与下达–送达–执行三阶段死线（B1–B3，WALL_SIF_TIME_1/2），并接入实时 VilleEProcess 审计。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Universal or eternal demarcation certification: finite dossier performance (13 cases) and finite simulated/SQLite trials establish NEVER_CERTIFIED_BY_FINITE_LOGS (验 ⊭) and do not settle live, adversarial, or ambiguous scientific disputes.",
+      "zh": "不认证普遍或永恒的科学划界分类器：13 份历史与方案档案及有限仿真/SQLite 试验仅给出 NEVER_CERTIFIED_BY_FINITE_LOGS（验 ⊭），不裁决实时对抗或模糊边缘科学争议。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "Independent human disciplinary panel validation or LLM training-knowledge isolation on D01..D12: blind raters were AI models whose pretraining includes famous historical episodes (D13 alone was fully anonymized as RP-13).",
+      "zh": "不替代人类学科同行或科学哲学家盲审，也不排除 AI 预训练对 D01..D12 历史数值的辨识混杂（仅 D13 实现了完全匿名化 RP-13）。",
+      "kind": "scope"
+    },
+    {
+      "en": "Real wet-lab metrology or hardware timing laws: Track A/B establish mechanism consistency on controlled CRN seeds and local SQLite WAL clocks, not calibration of physical laboratory instruments.",
+      "zh": "不替代真实湿实验计量或物理硬件时钟律：轨道 A/B 仅在受控 CRN 种子与本地 SQLite WAL 时钟上验证机制与壁垒，非现实实验室仪器校准。",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Normative derivation from epistemic or dynamical findings: empirical accuracy, kappa, and calibration headroom entail no normative orientation (独 ⊭).",
+      "zh": "不从认识论或动力学结果推导规范应当：经验准确率、kappa 与校准余量不蕴含任何规范立场（独 ⊭）。",
+      "kind": "non-implication"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "conditional-not-universal",
+    "omission-not-refutation",
+    "formal-not-empirical",
+    "no-ethical-premise"
+  ],
+  "validation_scope": {
+    "en": "Read-only verification of 19 cited Lean files across Becoming, inquiry-root, unification-frontiers, observational-channels, and evaluative-legitimacy; Demarcation Lab 5/5 pre-registered hypotheses passed across 26 blind ratings (H1 Fisher p = 0.0021645, H2 0/6 insulated, H3 0/6 insulated, H4 kappa = 1.0, H5 D13 boundary_legitimate_nonstandard; 6/6 unit tests); Timed-Calibration Lab 8/8 pre-registered criteria confirmed (Track A N = 80, Track B N = 64, 4 failure walls triggered, VilleEProcess 1 ARCH_ENFORCED / 1 UNREFUTED_WITH_SLACK / 3 ONLINE_REFUTED / 1 CONE_UNREFUTABLE_BLIND_SPOT; 5/5 unit tests).",
+    "zh": "只读核验 Becoming、inquiry-root、unification-frontiers、observational-channels 与 evaluative-legitimacy 共 19 个 Lean 文件；划界实验 26 次盲评 5/5 预注册假说通过（H1 Fisher p = 0.0021645，H2 0/6 误判，H3 0/6 误判，H4 kappa = 1.0，H5 D13 判为 boundary_legitimate_nonstandard；6/6 单元测试）；逐时校准实验 8/8 准则确认（轨道 A N = 80，轨道 B N = 64，4 道失败壁垒均触发，VilleEProcess 给出 1 ARCH_ENFORCED / 1 UNREFUTED_WITH_SLACK / 3 ONLINE_REFUTED / 1 CONE_UNREFUTABLE_BLIND_SPOT；5/5 单元测试）。"
+  },
+  "next_delta": {
+    "en": "External blind human panel evaluation on the six-question demarcation dossiers (removing pretraining recognizability confounds) and wet-lab / real-apparatus metrological correspondence for Tier 1 calibration and deadline premises.",
+    "zh": "由外部人类学科与科学哲学专家对六问划界档案开展盲评（消除预训练可辨识混杂），并在真实实验装置上检验 Tier 1 校准与死线前提的计量对应。"
+  },
+  "correspondence": {
+    "en": "Closes both October 2026 next_delta tasks of scientific-inquiry-foundation (Row SIF1) and records the layered adjudication of Ren's 13 October 2026 revisable hypothesis without overclaiming full-core representation uniqueness.",
+    "zh": "闭环 scientific-inquiry-foundation 于 2026 年 10 月遗留的两项 next_delta 任务（看板行 SIF1），并就 Ren 2026-10-13 可修正假说给出不夸大完整表示唯一性的分层裁决。"
+  },
+  "canonical_source": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md",
+  "aliases": [
+    "SIF1",
+    "scientific inquiry demarcation and timed assessment",
+    "科学探究划界与逐时校准评估"
+  ],
+  "dependencies": [
+    {
+      "id": "scientific-inquiry-foundation",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Executes the declared demarcation comparison and timed-response calibration pairing specified in scientific-inquiry-foundation's next_delta.",
+        "zh": "执行 scientific-inquiry-foundation 中 next_delta 指定的划界对照与逐时响应校准配对检验。"
+      }
+    },
+    {
+      "id": "what-a-finite-stretch-verifies",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Connects the formal hull/remainder split of finite verification and insulation to the empirical §17.2 demarcation trial.",
+        "zh": "将有限证实与免疫余部的形式分裂连接到经验性的 §17.2 划界对照试验。"
+      }
+    },
+    {
+      "id": "timely-response-necessity",
+      "relation": "application",
+      "detail": {
+        "en": "Tests the finite timed-reach boundary in Track B real-clock SQLite 3-stage command handoff trials.",
+        "zh": "在轨道 B 真实时钟 SQLite 三阶段指令交接试验中检验有限逐时可达边界。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md",
+      "role": "statement",
+      "sha256": "784ba3ec9e70c4676cf0fffbfda7608abbb09cbfeb66b39d8113b350698defcd",
+      "declarations": []
+    },
+    {
+      "path": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.zh.md",
+      "role": "integration",
+      "sha256": "1b1857d1089bdbb9e33d9ba0e3b04bb2a475cd689fbe75a35b2dbca5dbbf272a",
+      "declarations": []
+    },
+    {
+      "path": "experiments/scientific-inquiry-demarcation-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "b51a7262e5786d39551230d08b11083d5da013a17fc551fd6956d88283e90531",
+      "declarations": []
+    },
+    {
+      "path": "experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "fd7dbe1fbb26e0abec522222b29f3d6168c92eb0402b231420abad516e525dd4",
+      "declarations": []
+    },
+    {
+      "path": "experiments/scientific-inquiry-demarcation-lab/runs/claude_opus_5_5_high_blind.json",
+      "role": "review",
+      "sha256": "1a7a6fc43cd592b6106e63128439bd81623740fb2c78909b1fb925589d108481",
+      "declarations": []
+    },
+    {
+      "path": "experiments/scientific-inquiry-demarcation-lab/runs/gemini_4_neon_high_blind.json",
+      "role": "review",
+      "sha256": "3e973411cefbf97c32ada400ce0ed2a41c9de6228237b3d19ed16f77c5a1fe9f",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [],
+  "progress": [
+    {
+      "en": "Layered Necessity Matrix and four-tradition rival comparison adjudicating Tier 1 cross-representation structural necessities against Tier 2 model-local choices.",
+      "zh": "完成分层必要性矩阵与四类竞争传统对照，将 Tier 1 跨表示结构必要性与 Tier 2 模型局部选择明确分离。",
+      "source": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md"
+    },
+    {
+      "en": "Pre-registered 13-dossier cross-model blind demarcation trial across claude-opus-5-5-high and gemini-4-neon-high (5/5 hypotheses passed, kappa = 1.0, D13 self-application non-inflated).",
+      "zh": "完成预注册 13 份盲化档案的跨模型划界对照（claude-opus-5-5-high 与 gemini-4-neon-high，5/5 假说通过，kappa = 1.0，D13 自指档案未夸大权威）。",
+      "source": "experiments/scientific-inquiry-demarcation-lab/RESULTS.md"
+    },
+    {
+      "en": "Pre-registered paired co-shift calibration and real-clock SQLite 3-stage command-deadline trial audited by live VilleEProcess (8/8 criteria confirmed, 4 walls triggered, NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "zh": "完成预注册成对共移校准与真实时钟 SQLite 三阶段指令死线试验及实时 VilleEProcess 审计（8/8 准则确认，4 道壁垒触发，保持 NEVER_CERTIFIED_BY_FINITE_LOGS）。",
+      "source": "experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-08 (SIF1): Created scoped assessment record consolidating the December 2026 Layered Necessity Matrix, rival comparison, blinded cross-model demarcation trial, and timed-calibration lab.",
+      "zh": "2026-12-08（SIF1）：新建限定范围评估记录，汇总 2026 年 12 月分层必要性矩阵、竞争框架对比、盲化跨模型划界试界场与逐时校准实验。"
+    }
+  ]
+}

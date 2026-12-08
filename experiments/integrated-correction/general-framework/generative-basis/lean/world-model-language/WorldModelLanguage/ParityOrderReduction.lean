@@ -67,10 +67,6 @@ theorem nat_blt_false_of_le {a b : Nat} (h : b ≤ a) : Nat.blt a b = false := b
   · rfl
   · exact absurd (nat_blt_true_iff.mp hBlt) (Nat.not_lt_of_ge h)
 
-theorem nat_beq_refl : ∀ n : Nat, Nat.beq n n = true
-  | 0 => rfl
-  | n + 1 => nat_beq_refl n
-
 theorem nat_pow_two_succ (d : Nat) : 2 ^ (d + 1) = 2 ^ d + 2 ^ d := by
   change (2 ^ d) * 2 = 2 ^ d + 2 ^ d
   rw [Nat.mul_add (2 ^ d) 1 1, Nat.mul_one]
@@ -112,60 +108,41 @@ theorem int_mul_assoc (x y z : Int) : (x * y) * z = x * (y * z) := by
     cases y with
     | ofNat n =>
       cases z with
-      | ofNat p => exact congrArg Int.ofNat (nat_mul_assoc m n p)
+      | ofNat p => exact congrArg Int.ofNat (Becoming.mul_assoc_nat m n p)
       | negSucc p =>
         have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
         rw [hz, int_mul_neg, int_mul_neg, int_mul_neg]
-        exact congrArg Neg.neg (congrArg Int.ofNat (nat_mul_assoc m n (p + 1)))
+        exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat m n (p + 1)))
     | negSucc n =>
       have hy : Int.negSucc n = -(Int.ofNat (n + 1)) := rfl
       rw [hy, int_mul_neg, int_neg_mul, int_neg_mul, int_mul_neg]
       cases z with
-      | ofNat p => exact congrArg Neg.neg (congrArg Int.ofNat (nat_mul_assoc m (n + 1) p))
+      | ofNat p => exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat m (n + 1) p))
       | negSucc p =>
         have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
         rw [hz, int_mul_neg, int_mul_neg, int_mul_neg, Int.neg_neg, Int.neg_neg]
-        exact congrArg Int.ofNat (nat_mul_assoc m (n + 1) (p + 1))
+        exact congrArg Int.ofNat (Becoming.mul_assoc_nat m (n + 1) (p + 1))
   | negSucc m =>
     have hx : Int.negSucc m = -(Int.ofNat (m + 1)) := rfl
     rw [hx, int_neg_mul, int_neg_mul, int_neg_mul]
     cases y with
     | ofNat n =>
       cases z with
-      | ofNat p => exact congrArg Neg.neg (congrArg Int.ofNat (nat_mul_assoc (m + 1) n p))
+      | ofNat p => exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) n p))
       | negSucc p =>
         have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
         rw [hz, int_mul_neg, int_mul_neg, int_mul_neg, Int.neg_neg, Int.neg_neg]
-        exact congrArg Int.ofNat (nat_mul_assoc (m + 1) n (p + 1))
+        exact congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) n (p + 1))
     | negSucc n =>
       have hy : Int.negSucc n = -(Int.ofNat (n + 1)) := rfl
       rw [hy, int_mul_neg (Int.ofNat (m + 1)), int_neg_mul, Int.neg_neg,
         int_neg_mul (Int.ofNat (n + 1)) z, int_mul_neg (Int.ofNat (m + 1)), Int.neg_neg]
       cases z with
-      | ofNat p => exact congrArg Int.ofNat (nat_mul_assoc (m + 1) (n + 1) p)
+      | ofNat p => exact congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) (n + 1) p)
       | negSucc p =>
         have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
         rw [hz, int_mul_neg, int_mul_neg, int_mul_neg]
-        exact congrArg Neg.neg (congrArg Int.ofNat (nat_mul_assoc (m + 1) (n + 1) (p + 1)))
-
-theorem int_nonneg_add : ∀ {x y : Int}, x.NonNeg → y.NonNeg → (x + y).NonNeg
-  | Int.ofNat m, Int.ofNat n, _, _ => Int.NonNeg.mk (m + n)
-
-theorem int_le_refl (x : Int) : x ≤ x := by
-  change (x + -x).NonNeg
-  rw [int_add_right_neg]
-  exact Int.NonNeg.mk 0
-
-theorem int_le_trans {a b c : Int} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
-  change (b - a).NonNeg at hab
-  change (c - b).NonNeg at hbc
-  change (c - a).NonNeg
-  have hAdd : (b - a) + (c - b) = c - a := by
-    change (b + -a) + (c + -b) = c + -a
-    rw [int_add_comm b (-a), int_add_assoc (-a) b (c + -b), int_add_comm c (-b),
-      ← int_add_assoc b (-b) c, int_add_right_neg, int_zero_add, int_add_comm (-a) c]
-  rw [← hAdd]
-  exact int_nonneg_add hab hbc
+        exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) (n + 1) (p + 1)))
 
 theorem int_le_total (a b : Int) : a ≤ b ∨ b ≤ a := by
   cases Nat.le_total (intNeg b + intPos a) (intPos b + intNeg a) with
@@ -188,7 +165,7 @@ theorem int_le_add_left (c : Int) {a b : Int} (h : a ≤ b) : c + a ≤ c + b :=
     change (c + b) + -(c + a) = b + -a
     rw [int_neg_add, int_add_comm (-c) (-a), ← int_add_assoc (c + b) (-a) (-c),
       int_add_assoc c b (-a), int_add_comm c (b + -a), int_add_assoc (b + -a) c (-c),
-      int_add_right_neg, int_add_zero]
+      int_add_right_neg, Int.add_zero]
   rw [hEq]
   exact h
 
@@ -206,7 +183,7 @@ theorem int_sub_le_sub_left (c : Int) {a b : Int} (h : a ≤ b) : c - b ≤ c - 
     change (c + -a) + -(c + -b) = b + -a
     rw [int_neg_add, Int.neg_neg, int_add_comm (-c) b, ← int_add_assoc (c + -a) b (-c),
       int_add_assoc c (-a) b, int_add_comm c (-a + b), int_add_assoc (-a + b) c (-c),
-      int_add_right_neg, int_add_zero, int_add_comm (-a) b]
+      int_add_right_neg, Int.add_zero, int_add_comm (-a) b]
   rw [hEq]
   exact h
 
@@ -215,8 +192,8 @@ theorem int_nonneg_of_le_zero_neg {a : Int} (ha : 0 ≤ a) : (0 : Int) ≤ a := 
 theorem int_mul_nonneg {a b : Int} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
   change (a - 0).NonNeg at ha
   change (b - 0).NonNeg at hb
-  have ha' : a.NonNeg := (int_add_zero a) ▸ ha
-  have hb' : b.NonNeg := (int_add_zero b) ▸ hb
+  have ha' : a.NonNeg := (Int.add_zero a) ▸ ha
+  have hb' : b.NonNeg := (Int.add_zero b) ▸ hb
   cases a with
   | ofNat m =>
     cases b with
@@ -230,11 +207,11 @@ theorem int_mul_le_mul_of_nonneg {a b c d : Int}
   have hNeg0 : -(0 : Int) = 0 := rfl
   have hba : 0 ≤ b - a := by
     change (b - a + -0).NonNeg
-    rw [hNeg0, int_add_zero]
+    rw [hNeg0, Int.add_zero]
     exact hab
   have hdc : 0 ≤ d - c := by
     change (d - c + -0).NonNeg
-    rw [hNeg0, int_add_zero]
+    rw [hNeg0, Int.add_zero]
     exact hcd
   have h1 : 0 ≤ (b - a) * c := int_mul_nonneg hba hc
   have h2 : 0 ≤ b * (d - c) := int_mul_nonneg hb hdc
@@ -252,7 +229,7 @@ theorem int_mul_le_mul_of_nonneg {a b c d : Int}
       int_add_right_neg, int_zero_add]
   have hSum' : 0 ≤ b * d - a * c := hEq ▸ hSum
   change (b * d - a * c + -0).NonNeg at hSum'
-  rw [hNeg0, int_add_zero] at hSum'
+  rw [hNeg0, Int.add_zero] at hSum'
   exact hSum'
 
 theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
@@ -278,7 +255,7 @@ theorem intEq_true_iff (a b : Int) : intEq a b = true ↔ a = b := by
     cases b with
     | ofNat n =>
       exact ⟨fun h => congrArg Int.ofNat (Nat.eq_of_beq_eq_true h),
-        fun h => (Int.ofNat.inj h) ▸ nat_beq_refl m⟩
+        fun h => (Int.ofNat.inj h) ▸ Becoming.beq_self m⟩
     | negSucc _ =>
       exact ⟨fun h => Bool.noConfusion h, fun h => Int.noConfusion h⟩
   | negSucc m =>
@@ -287,7 +264,7 @@ theorem intEq_true_iff (a b : Int) : intEq a b = true ↔ a = b := by
       exact ⟨fun h => Bool.noConfusion h, fun h => Int.noConfusion h⟩
     | negSucc n =>
       exact ⟨fun h => congrArg Int.negSucc (Nat.eq_of_beq_eq_true h),
-        fun h => (Int.negSucc.inj h) ▸ nat_beq_refl m⟩
+        fun h => (Int.negSucc.inj h) ▸ Becoming.beq_self m⟩
 
 theorem finEqOfVal {d : Nat} {i j : Fin d} (h : i.val = j.val) : i = j := by
   cases i; cases j; cases h; rfl
@@ -347,7 +324,7 @@ theorem sumFin_nonneg : (d : Nat) → (f : Fin d → Int) → (∀ i, 0 ≤ f i)
     change 0 ≤ f ⟨0, Nat.zero_lt_succ d⟩ + sumFin d (tailFin f)
     have hRest := sumFin_nonneg d (tailFin f) (fun i => h ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)
     have hSum := int_add_le_add (h ⟨0, Nat.zero_lt_succ d⟩) hRest
-    simpa only [int_add_zero] using hSum
+    simpa only [Int.add_zero] using hSum
 
 theorem sumFin_delta : (d : Nat) → (c : Fin d) → (val : Int) →
     sumFin d (fun r => if r = c then val else 0) = val
@@ -367,7 +344,7 @@ theorem sumFin_delta : (d : Nat) → (c : Fin d) → (val : Int) →
         then val else 0) +
       sumFin d (tailFin (fun r : Fin (d + 1) =>
         if r = ⟨0, Nat.zero_lt_succ d⟩ then val else 0)) = val
-    rw [hHead, hTail, int_add_zero]
+    rw [hHead, hTail, Int.add_zero]
   | d + 1, ⟨k + 1, hk⟩, val => by
     have hHead : (if (⟨0, Nat.zero_lt_succ d⟩ : Fin (d + 1)) = ⟨k + 1, hk⟩ then val else 0) = 0 :=
       ite_false_eq (fun hEq => Nat.noConfusion (congrArg Fin.val hEq))
@@ -742,7 +719,7 @@ theorem walsh_orthogonality_ne : (d : Nat) → (A B : Fin d → Bool) → (∃ i
         | succ m =>
           have hSub := walsh_orthogonality_ne d (tailFin A) (tailFin B)
             ⟨⟨m, Nat.lt_of_succ_lt_succ hv⟩, hi⟩
-          rw [hSub, int_mul_zero, int_mul_zero, int_add_zero]
+          rw [hSub, int_mul_zero, int_mul_zero, Int.add_zero]
     · have hNeg : ((if (false : Bool) = true then bitSign false else 1) *
           (if (true : Bool) = true then bitSign false else 1)) = -1 := rfl
       have hPos : ((if (false : Bool) = true then bitSign true else 1) *
@@ -763,7 +740,7 @@ theorem walsh_orthogonality_ne : (d : Nat) → (A B : Fin d → Bool) → (∃ i
         | succ m =>
           have hSub := walsh_orthogonality_ne d (tailFin A) (tailFin B)
             ⟨⟨m, Nat.lt_of_succ_lt_succ hv⟩, hi⟩
-          rw [hSub, int_mul_zero, int_mul_zero, int_add_zero]
+          rw [hSub, int_mul_zero, int_mul_zero, Int.add_zero]
 
 /-- **General Walsh Orthogonality (`walsh_orthogonality`):**
 For arbitrary masks `A B : Fin d → Bool`, `∑_{x ∈ {±1}^d} χ_A(x) χ_B(x) = 2^d` when `A = B`
@@ -1283,7 +1260,7 @@ theorem exists_min_le_avg : (d : Nat) → (f : Fin (d + 1) → Int) →
   | 0, f => by
     refine ⟨⟨0, Nat.zero_lt_succ 0⟩, ?_⟩
     change (1 : Int) * f ⟨0, Nat.zero_lt_succ 0⟩ ≤ f ⟨0, Nat.zero_lt_succ 0⟩ + 0
-    rw [int_one_mul, int_add_zero]
+    rw [int_one_mul, Int.add_zero]
     exact int_le_refl _
   | d + 1, f => by
     obtain ⟨r', hr'⟩ := exists_min_le_avg d (tailFin f)
@@ -1470,7 +1447,7 @@ theorem eraseVal_not_mem_of_strictInc {d : Nat} (p : Nat) : ∀ {xs : List (Fin 
       cases hy with
       | head _ =>
         intro hYp
-        have hBeq : Nat.beq x.val p = true := by rw [hYp]; exact nat_beq_refl p
+        have hBeq : Nat.beq x.val p = true := by rw [hYp]; exact Becoming.beq_self p
         exact Bool.noConfusion (hEq.symm.trans hBeq)
       | tail _ hMem =>
         exact eraseVal_not_mem_of_strictInc p hTail y hMem
@@ -1722,7 +1699,7 @@ theorem eraseCoord_length_succ {d : Nat} (r : Fin d) : ∀ {cs : List (Fin d)},
       rw [hF]
       cases hr with
       | head _ =>
-        have hBeq : Nat.beq r.val r.val = true := nat_beq_refl r.val
+        have hBeq : Nat.beq r.val r.val = true := Becoming.beq_self r.val
         exact absurd (hEq.symm.trans hBeq) Bool.noConfusion
       | tail _ hTail =>
         exact congrArg Nat.succ (eraseCoord_length_succ r hTail)
@@ -1744,7 +1721,7 @@ theorem eraseCoord_not_mem {d : Nat} (r : Fin d) : ∀ {cs : List (Fin d)},
       intro hMem
       cases hMem with
       | head _ =>
-        have hBeq : Nat.beq r.val r.val = true := nat_beq_refl r.val
+        have hBeq : Nat.beq r.val r.val = true := Becoming.beq_self r.val
         exact Bool.noConfusion (hEq.symm.trans hBeq)
       | tail _ hTail =>
         exact eraseCoord_not_mem r hSub hTail
@@ -1771,7 +1748,7 @@ theorem listMask_eraseCoord_eq_setFalse {d : Nat} (r : Fin d) : ∀ {cs : List (
       rw [hF]
       have hNeCR : c ≠ r := fun h => by
         subst h
-        exact Bool.noConfusion (hEq.symm.trans (nat_beq_refl c.val))
+        exact Bool.noConfusion (hEq.symm.trans (Becoming.beq_self c.val))
       have hrCs : r ∈ cs := by
         cases hr with
         | head _ => exact absurd rfl hNeCR.symm
@@ -2025,7 +2002,7 @@ theorem permSliceCoords_eq_prod_of_targeted {d : Nat} :
             v c * permSliceCoords (eraseCoord c (c :: cs)) vs := rfl
         have hErase : eraseCoord c (c :: cs) = cs := by
           unfold eraseCoord
-          rw [nat_beq_refl c.val]
+          rw [Becoming.beq_self c.val]
           rfl
         rw [hCond, hErase, permSliceCoords_eq_prod_of_targeted cs vs hSub hTsub]
       | isFalse hrc =>
@@ -2489,7 +2466,7 @@ theorem noisy_cot_preserves_stein2_margin (d e : Nat) (z_hat : (Fin d → Bool) 
   have hSub1 : d - 1 = d' := by rw [hdSucc]; rfl
   have h2eLt : 2 * e < 2 ^ d' := by
     have h4 : 2 * (2 * e) < 2 * 2 ^ d' := by
-      have h4a : 2 * (2 * e) = 4 * e := (nat_mul_assoc 2 2 e).symm
+      have h4a : 2 * (2 * e) = 4 * e := (Becoming.mul_assoc_nat 2 2 e).symm
       have h2p : 2 * 2 ^ d' = 2 ^ d' + 2 ^ d' := by
         rw [Nat.mul_comm 2 (2 ^ d'), Nat.mul_add (2 ^ d') 1 1, Nat.mul_one]
       rw [h4a, h2p, ← hPowEq]
@@ -2512,7 +2489,7 @@ theorem noisy_cot_preserves_stein2_margin (d e : Nat) (z_hat : (Fin d → Bool) 
         (((2 ^ d' : Nat) : Int) + 1) + 2 * (e : Int) := by
       rw [int_add_assoc, int_add_comm (2 * (e : Int)) 1, ← int_add_assoc]
     have hStep2 := int_le_add_right (-(2 * (e : Int))) hI
-    rw [hI', int_add_assoc, int_add_right_neg, int_add_zero] at hStep2
+    rw [hI', int_add_assoc, int_add_right_neg, Int.add_zero] at hStep2
     exact hStep2
   have hHalfLt : ((2 ^ (d - 1) : Nat) : Int) < stein2Coord d z_hat a b :=
     int_le_trans hIntLt hMargin
@@ -2521,7 +2498,7 @@ theorem noisy_cot_preserves_stein2_margin (d e : Nat) (z_hat : (Fin d → Bool) 
   have hZeroOne : (0 : Int) ≤ (1 : Int) := Int.NonNeg.mk 1
   have hSuccLe : ((2 ^ (d - 1) : Nat) : Int) ≤ ((2 ^ (d - 1) : Nat) : Int) + 1 := by
     have hS := int_le_add_left ((2 ^ (d - 1) : Nat) : Int) hZeroOne
-    rw [int_add_zero] at hS
+    rw [Int.add_zero] at hS
     exact hS
   exact ⟨hHalfLt, int_le_trans hPosHalf (int_le_trans hSuccLe hHalfLt)⟩
 

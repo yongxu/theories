@@ -1,7 +1,10 @@
+import Becoming.Prelude
+import Becoming.CoreHelpers
 import Becoming.Kernel.Modal
 import Becoming.Viability
 import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
+import EndogenousOrderEscape.EmergentVetoGenesis
 
 /-!
 # Three Bare-Dynamics Escapes from `WALL_IT12_1` & Exact Failure Walls
@@ -33,6 +36,7 @@ open Becoming
 open Becoming.Kernel.Modal
 open Becoming.FinitePrefixFirewall
 open Becoming.EvaluativeIndependence
+open EndogenousOrderEscape.EmergentVetoGenesis (takePrefix)
 
 /-- Exact `WALL_IT12_1` parameter bundle (`bWithin + cSever < cSustain < bFull`). -/
 structure TrapParams where
@@ -48,27 +52,15 @@ structure TrapParams where
   sever_lt_sustain : bWithin + cSever < cSustain
   full_beats_sustain : cSustain < bFull
 
-theorem sub_add_cancel_pure : ∀ a b : Nat, b ≤ a → (a - b) + b = a
-  | a, 0, _ => rfl
-  | 0, b' + 1, h => absurd h (Nat.not_succ_le_zero b')
-  | a' + 1, b' + 1, h => by
-    rw [Nat.succ_sub_succ, Nat.add_succ]
-    exact congrArg Nat.succ (sub_add_cancel_pure a' b' (Nat.le_of_succ_le_succ h))
-
 theorem sub_lt_sub_of_cross (a b c d : Nat) (h1 : b ≤ a) (h2 : d ≤ c)
     (hCross : a + d < c + b) : a - b < c - d := by
-  have hS1 : (a - b) + b = a := sub_add_cancel_pure a b h1
-  have hS2 : (c - d) + d = c := sub_add_cancel_pure c d h2
+  have hS1 : (a - b) + b = a := Becoming.Naturals.sub_add_cancel h1
+  have hS2 : (c - d) + d = c := Becoming.Naturals.sub_add_cancel h2
   have hA : ((a - b) + b) + d = (a - b) + (b + d) := Nat.add_assoc (a - b) b d
   have hC : ((c - d) + d) + b = (c - d) + (b + d) := by
     rw [Nat.add_assoc (c - d) d b, Nat.add_comm d b]
   rw [← hS1, ← hS2, hA, hC] at hCross
   exact Nat.lt_of_add_lt_add_right hCross
-
-theorem ble_false_of_not_le (a b : Nat) (h : ¬ (a ≤ b)) : Nat.ble a b = false := by
-  cases hB : Nat.ble a b with
-  | false => rfl
-  | true => exact absurd (Nat.le_of_ble_eq_true hB) h
 
 /-- Myopic `H = 1` reserve under `keep` vs `sever`. -/
 def keepRes1 (p : TrapParams) : Nat := (p.initRes + p.localSurplus + p.bWithin) - p.cSustain
@@ -180,32 +172,6 @@ When local shock zeroes `localSurplus := 0` and `.ext` provides aid `bAid ≥ fl
 def postShockSevered (initRes cSever : Nat) : Nat := initRes - cSever
 def postShockCoupled (initRes bAid cSustain : Nat) : Nat := (initRes + bAid) - cSustain
 
-theorem le_of_add_le_add_right_pure (a b : Nat) : ∀ k : Nat, a + k ≤ b + k → a ≤ b
-  | 0, h => h
-  | k + 1, h => le_of_add_le_add_right_pure a b k (Nat.le_of_succ_le_succ h)
-
-theorem pred_le_pure : ∀ n : Nat, n - 1 ≤ n
-  | 0 => Nat.zero_le 0
-  | m + 1 => Nat.le_succ m
-
-theorem sub_le_self_pure (k : Nat) : ∀ a : Nat, k - a ≤ k
-  | 0 => Nat.le_refl k
-  | a + 1 => Nat.le_trans (pred_le_pure (k - a)) (sub_le_self_pure k a)
-
-theorem sub_le_sub_left_pure : ∀ (b k a : Nat), b ≤ a → k - a ≤ k - b
-  | 0, k, a, _ => sub_le_self_pure k a
-  | b' + 1, k, a, h => by
-    cases a with
-    | zero => exact absurd h (Nat.not_succ_le_zero b')
-    | succ a' =>
-      cases k with
-      | zero =>
-        rw [Nat.zero_sub, Nat.zero_sub]
-        exact Nat.le_refl 0
-      | succ k' =>
-        rw [Nat.succ_sub_succ k' a', Nat.succ_sub_succ k' b']
-        exact sub_le_sub_left_pure b' k' a' (Nat.le_of_succ_le_succ h)
-
 theorem local_feeder_shock_eliminates_wall_builder (flr initRes cSever cSustain bAid : Nat)
     (hWallDies : initRes - cSever < flr)
     (hCoupledLives : flr + cSustain ≤ initRes + bAid) :
@@ -214,15 +180,15 @@ theorem local_feeder_shock_eliminates_wall_builder (flr initRes cSever cSustain 
   unfold postShockCoupled
   have hS : cSustain ≤ initRes + bAid := Nat.le_trans (Nat.le_add_left cSustain flr) hCoupledLives
   have hC : flr + cSustain ≤ ((initRes + bAid) - cSustain) + cSustain := by
-    rw [sub_add_cancel_pure (initRes + bAid) cSustain hS]
+    rw [Becoming.Naturals.sub_add_cancel hS]
     exact hCoupledLives
-  exact le_of_add_le_add_right_pure flr ((initRes + bAid) - cSustain) cSustain hC
+  exact Becoming.le_of_add_le_add_right cSustain hC
 
 theorem correlated_global_shock_defeats_insurance (flr initRes cSustain cSever : Nat)
     (hSeverDies : initRes - cSever < flr) (hOrder : cSever ≤ cSustain) :
     postShockCoupled initRes 0 cSustain < flr := by
   have hLe : (initRes + 0) - cSustain ≤ initRes - cSever :=
-    sub_le_sub_left_pure cSever initRes cSustain hOrder
+    Becoming.Naturals.sub_antitone initRes hOrder
   exact Nat.lt_of_le_of_lt hLe hSeverDies
 
 /-- Concrete bridged trap witness (`flr=2, init=6, surplus=4, bWithin=0, bFull=8, cSustain=3, cSever=1`). -/
@@ -246,21 +212,6 @@ theorem concrete_escape_horizon_witness :
     (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 5)))
     (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3)))))))
 
-def takePrefix {α : Type} (tr : Nat → α) : Nat → List α
-  | 0 => [tr 0]
-  | n + 1 => takePrefix tr n ++ [tr (n + 1)]
-
-theorem takePrefix_eq_of_agree {α : Type} {tr₁ tr₂ : Nat → α} (T : Nat)
-    (hAgree : ∀ t, t ≤ T → tr₁ t = tr₂ t) :
-    takePrefix tr₁ T = takePrefix tr₂ T := by
-  induction T with
-  | zero =>
-    change [tr₁ 0] = [tr₂ 0]
-    rw [hAgree 0 (Nat.le_refl 0)]
-  | succ k ih =>
-    change takePrefix tr₁ k ++ [tr₁ (k + 1)] = takePrefix tr₂ k ++ [tr₂ (k + 1)]
-    rw [ih (fun t ht => hAgree t (Nat.le_succ_of_le ht)), hAgree (k + 1) (Nat.le_refl (k + 1))]
-
 def foreverCoupled (tr : Nat → Bool) : Prop := ∀ t : Nat, tr t = true
 def goodCoupledTrace : Nat → Bool := fun _ => true
 def lateSeverTrace (T : Nat) : Nat → Bool := fun t => Nat.ble t T
@@ -271,9 +222,16 @@ theorem wall_escape_prefix_undecided (T : Nat)
     (hSound : ∀ tr, foreverCoupled tr → refutes (takePrefix tr T) = false) :
     refutes (takePrefix (lateSeverTrace T) T) = false := by
   have hPrefixEq : takePrefix goodCoupledTrace T = takePrefix (lateSeverTrace T) T := by
-    apply takePrefix_eq_of_agree T
-    intro t ht
-    exact (Nat.ble_eq_true_of_le ht).symm
+    suffices hGen : ∀ n, n ≤ T → takePrefix goodCoupledTrace n = takePrefix (lateSeverTrace T) n from
+      hGen T (Nat.le_refl T)
+    intro n hn
+    induction n with
+    | zero => exact congrArg (fun x => [x]) (Nat.ble_eq_true_of_le hn).symm
+    | succ k ih =>
+      change takePrefix goodCoupledTrace k ++ [goodCoupledTrace (k + 1)] =
+        takePrefix (lateSeverTrace T) k ++ [lateSeverTrace T (k + 1)]
+      rw [ih (Nat.le_of_succ_le hn), show goodCoupledTrace (k + 1) = lateSeverTrace T (k + 1) from
+        (Nat.ble_eq_true_of_le hn).symm]
   exact FinitePrefixFirewall.sound_prefix_monitor_passes_bad
     (prefixOf := fun n (tr : Nat → Bool) => takePrefix tr n)
     T

@@ -11,6 +11,611 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 9
 
+<a id="module-c8e9eb461820"></a>
+
+<details>
+<summary>ScaleCondensationTheory.lean — 57 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean`
+
+Imports: `OpenOntology.Core`, `Becoming.Laws`, `Becoming.ProjectedLaws`, `Becoming.Refinement`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ScaleCondensation.boolEquiv_is_grammar_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L69) | 69 |
+| [OpenOntology.ScaleCondensation.find_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L73) | 73 |
+| [OpenOntology.ScaleCondensation.canonRep_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L87) | 87 |
+| [OpenOntology.ScaleCondensation.canonRep_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L102) | 102 |
+| [OpenOntology.ScaleCondensation.canonRep_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L122) | 122 |
+| [OpenOntology.ScaleCondensation.MacroBlock.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L134) | 134 |
+| [OpenOntology.ScaleCondensation.condense_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L154) | 154 |
+| [OpenOntology.ScaleCondensation.condense_rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L160) | 160 |
+| [OpenOntology.ScaleCondensation.condense_rep_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L165) | 165 |
+| [OpenOntology.ScaleCondensation.sectionAt_condense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L176) | 176 |
+| [OpenOntology.ScaleCondensation.sectionAt_equiv_rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L184) | 184 |
+| [OpenOntology.ScaleCondensation.condense_sectionAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L196) | 196 |
+| [OpenOntology.ScaleCondensation.hasEquiv_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L207) | 207 |
+| [OpenOntology.ScaleCondensation.macroBlockCount_le_dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L228) | 228 |
+| [OpenOntology.ScaleCondensation.macroBlockCount_lt_of_merged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L243) | 243 |
+| [OpenOntology.ScaleCondensation.endogenousPartition_obs_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L287) | 287 |
+| [OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L331) | 331 |
+| [OpenOntology.ScaleCondensation.microSignatureEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L348) | 348 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L383) | 383 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_implies_signature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L405) | 405 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L428) | 428 |
+| [OpenOntology.ScaleCondensation.condense_commutes_macroNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L459) | 459 |
+| [OpenOntology.ScaleCondensation.condense_trace_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L475) | 475 |
+| [OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L486) | 486 |
+| [OpenOntology.ScaleCondensation.condensedProcess_trace_of_micro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L518) | 518 |
+| [OpenOntology.ScaleCondensation.condensedProcess_trace_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L528) | 528 |
+| [OpenOntology.ScaleCondensation.condensedProcess_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L548) | 548 |
+| [OpenOntology.ScaleCondensation.condensedProcess_kernel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L559) | 559 |
+| [OpenOntology.ScaleCondensation.condensation_uniform_fiber_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L678) | 678 |
+| [OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L696) | 696 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_refining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L738) | 738 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L747) | 747 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_stabilizes_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L760) | 760 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_exists_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L780) | 780 |
+| [OpenOntology.ScaleCondensation.behavRefineEq_exists_congruent_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L800) | 800 |
+
+Definitions and types:
+
+- `structure` [OpenOntology.ScaleCondensation.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L60) (L60)
+- `def` [OpenOntology.ScaleCondensation.relOfBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L66) (L66)
+- `def` [OpenOntology.ScaleCondensation.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L82) (L82)
+- `structure` [OpenOntology.ScaleCondensation.MacroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L129) (L129)
+- `def` [OpenOntology.ScaleCondensation.condenseOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L145) (L145)
+- `def` [OpenOntology.ScaleCondensation.condense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L150) (L150)
+- `def` [OpenOntology.ScaleCondensation.sectionAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L172) (L172)
+- `def` [OpenOntology.ScaleCondensation.hasEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L203) (L203)
+- `def` [OpenOntology.ScaleCondensation.dedupByEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L220) (L220)
+- `def` [OpenOntology.ScaleCondensation.macroBlockCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L225) (L225)
+- `def` [OpenOntology.ScaleCondensation.firstMatchIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L278) (L278)
+- `def` [OpenOntology.ScaleCondensation.endogenousPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L283) (L283)
+- `def` [OpenOntology.ScaleCondensation.microSignatureEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L343) (L343)
+- `def` [OpenOntology.ScaleCondensation.behavRefineEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L375) (L375)
+- `def` [OpenOntology.ScaleCondensation.MicroCongruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L420) (L420)
+- `def` [OpenOntology.ScaleCondensation.macroNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L452) (L452)
+- `def` [OpenOntology.ScaleCondensation.MicroConstant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L507) (L507)
+- `def` [OpenOntology.ScaleCondensation.condensedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L511) (L511)
+- `def` [OpenOntology.ScaleCondensation.condensedStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L578) (L578)
+- `def` [OpenOntology.ScaleCondensation.condensationPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L597) (L597)
+- `def` [OpenOntology.ScaleCondensation.condensationPullbackAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L607) (L607)
+- `def` [OpenOntology.ScaleCondensation.condensationHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L623) (L623)
+
+</details>
+
+<a id="module-9e5e6cf6186d"></a>
+
+<details>
+<summary>ScaleCondensationWalls.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean`
+
+Imports: `OpenOntology.ScaleCondensationTheory`, `OpenOntology.ScaleCondensationWitnesses`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ScaleCondensation.broken_u1_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L28) | 28 |
+| [OpenOntology.ScaleCondensation.broken_u2_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L38) | 38 |
+| [OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L49) | 49 |
+| [OpenOntology.ScaleCondensation.condWireNext_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L80) | 80 |
+| [OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L124) | 124 |
+| [OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L155) | 155 |
+| [OpenOntology.ScaleCondensation.coneIface_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L181) | 181 |
+| [OpenOntology.ScaleCondensation.extLe_extMin_of_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L210) | 210 |
+| [OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L224) | 224 |
+| [OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L445) | 445 |
+
+Definitions and types:
+
+- `def` [OpenOntology.ScaleCondensation.brokenNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L21) (L21)
+- `def` [OpenOntology.ScaleCondensation.brokenGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L25) (L25)
+- `def` [OpenOntology.ScaleCondensation.condWireNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L77) (L77)
+- `def` [OpenOntology.ScaleCondensation.condWireMicroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L86) (L86)
+- `def` [OpenOntology.ScaleCondensation.condWireEvilMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L104) (L104)
+- `def` [OpenOntology.ScaleCondensation.coneDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L162) (L162)
+- `def` [OpenOntology.ScaleCondensation.coneIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L168) (L168)
+- `def` [OpenOntology.ScaleCondensation.coneOOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L172) (L172)
+- `def` [OpenOntology.ScaleCondensation.coneOCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L175) (L175)
+- `def` [OpenOntology.ScaleCondensation.coneOMicro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L178) (L178)
+
+</details>
+
+<a id="module-dd51793c91a9"></a>
+
+<details>
+<summary>ScaleCondensationWitnesses.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean`
+
+Imports: `OpenOntology.ScaleCondensationTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ScaleCondensation.mem_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L21) | 21 |
+| [OpenOntology.ScaleCondensation.dom4_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L27) | 27 |
+| [OpenOntology.ScaleCondensation.eqLeft_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L45) | 45 |
+| [OpenOntology.ScaleCondensation.coneNext_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L62) | 62 |
+| [OpenOntology.ScaleCondensation.coneNext_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L69) | 69 |
+| [OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L79) | 79 |
+| [OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L105) | 105 |
+| [OpenOntology.ScaleCondensation.macroBlockFalse_ne_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L160) | 160 |
+| [OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L195) | 195 |
+| [OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L241) | 241 |
+| [OpenOntology.ScaleCondensation.macroConeStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L306) | 306 |
+| [OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L349) | 349 |
+| [OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L392) | 392 |
+| [OpenOntology.ScaleCondensation.microRichStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L472) | 472 |
+| [OpenOntology.ScaleCondensation.nextScaleMacroStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L546) | 546 |
+| [OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L668) | 668 |
+
+Definitions and types:
+
+- `def` [OpenOntology.ScaleCondensation.dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L18) (L18)
+- `def` [OpenOntology.ScaleCondensation.eqLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L42) (L42)
+- `def` [OpenOntology.ScaleCondensation.coneNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L52) (L52)
+- `def` [OpenOntology.ScaleCondensation.coneActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L55) (L55)
+- `def` [OpenOntology.ScaleCondensation.coneDebitNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L57) (L57)
+- `def` [OpenOntology.ScaleCondensation.coneGuardB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L60) (L60)
+- `def` [OpenOntology.ScaleCondensation.macroBlockFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L154) (L154)
+- `def` [OpenOntology.ScaleCondensation.macroBlockTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L157) (L157)
+- `def` [OpenOntology.ScaleCondensation.macroConeBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L164) (L164)
+- `def` [OpenOntology.ScaleCondensation.coneReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L169) (L169)
+- `def` [OpenOntology.ScaleCondensation.microConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L175) (L175)
+- `def` [OpenOntology.ScaleCondensation.overCoarseStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L222) (L222)
+- `def` [OpenOntology.ScaleCondensation.macroConeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L280) (L280)
+- `def` [OpenOntology.ScaleCondensation.macroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L288) (L288)
+- `def` [OpenOntology.ScaleCondensation.condensePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L337) (L337)
+- `def` [OpenOntology.ScaleCondensation.microConeCondensedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L342) (L342)
+- `def` [OpenOntology.ScaleCondensation.microRichStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L453) (L453)
+- `def` [OpenOntology.ScaleCondensation.microRichStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L456) (L456)
+- `def` [OpenOntology.ScaleCondensation.nextScaleAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L502) (L502)
+- `def` [OpenOntology.ScaleCondensation.nextScaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L507) (L507)
+- `def` [OpenOntology.ScaleCondensation.nextScaleMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L519) (L519)
+- `def` [OpenOntology.ScaleCondensation.nextScaleStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L543) (L543)
+- `def` [OpenOntology.ScaleCondensation.macroToNextRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L600) (L600)
+- `def` [OpenOntology.ScaleCondensation.richToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L629) (L629)
+- `def` [OpenOntology.ScaleCondensation.macroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L644) (L644)
+- `def` [OpenOntology.ScaleCondensation.microToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L657) (L657)
+
+</details>
+
+<a id="module-0cf9bf6190ee"></a>
+
+<details>
+<summary>OperationalSpace.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean`
+
+Imports: `OperationalSpace.RealScale`, `OperationalSpace.Base`, `OperationalSpace.SimplexBase`, `OperationalSpace.Classicality`, `OperationalSpace.WillemsDissipative`, `OperationalSpace.DPIAsDissipation`, `OperationalSpace.InfiniteDim`, `OperationalSpace.ContinuousDissipative`, `OperationalSpace.Cones.PairwiseTables`, `OperationalSpace.Cones.GeneratedCones`, `OperationalSpace.Cones.FiniteSeparation`, `OperationalSpace.Cones.FinitelyGeneratedCones`, `OperationalSpace.Cones.DualClosed`, `OperationalSpace.Cones.ClosedCones`, `OperationalSpace.Cones.DiscCone`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-29357bbaa4bf"></a>
+
+<details>
+<summary>Base.lean — 77 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean`
+
+Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Algebra.Module.LinearMap.Defs`, `Mathlib.Algebra.Module.LinearMap.Basic`, `Mathlib.Algebra.Module.Prod`, `Mathlib.Order.ConditionallyCompleteLattice.Basic`, `Mathlib.Analysis.Convex.Cone.Extension`, `Mathlib.Tactic`, `Becoming.Frame`, `Becoming.Viability`, `Becoming.Significance`, `OperationalSpace.RealScale`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.dpi_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L104) | 104 |
+| [OperationalSpace.dpi_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L109) | 109 |
+| [OperationalSpace.iterMap_eq_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L118) | 118 |
+| [OperationalSpace.dpi_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L124) | 124 |
+| [OperationalSpace.contractive_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L133) | 133 |
+| [OperationalSpace.ContractiveTube.toViabilityInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L188) | 188 |
+| [OperationalSpace.ContractiveTube.toViabilityCertificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L194) | 194 |
+| [OperationalSpace.ContractiveTube.certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L200) | 200 |
+| [OperationalSpace.metaethical_firewall_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L220) | 220 |
+| [OperationalSpace.BaseNormSpace.splitSet_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L253) | 253 |
+| [OperationalSpace.BaseNormSpace.splitSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L258) | 258 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L264) | 264 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_le_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L269) | 269 |
+| [OperationalSpace.BaseNormSpace.le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L274) | 274 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L281) | 281 |
+| [OperationalSpace.BaseNormSpace.abs_trace_le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L287) | 287 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_of_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L295) | 295 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L303) | 303 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L316) | 316 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L333) | 333 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_smul_nonneg_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L338) | 338 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_smul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L353) | 353 |
+| [OperationalSpace.BaseNormSpace.baseSeminorm_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L364) | 364 |
+| [OperationalSpace.State.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L381) | 381 |
+| [OperationalSpace.mixState_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L398) | 398 |
+| [OperationalSpace.BaseNormSpace.baseDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L408) | 408 |
+| [OperationalSpace.BaseNormSpace.baseDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L412) | 412 |
+| [OperationalSpace.BaseNormSpace.baseDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L416) | 416 |
+| [OperationalSpace.BaseNormSpace.baseDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L421) | 421 |
+| [OperationalSpace.baseDist_mixState_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L454) | 454 |
+| [OperationalSpace.baseDist_mixState_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L468) | 468 |
+| [OperationalSpace.baseDist_mixState_pair_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L475) | 475 |
+| [OperationalSpace.mixState_isContractiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L489) | 489 |
+| [OperationalSpace.strict_pos_not_implies_separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L540) | 540 |
+| [OperationalSpace.PositiveUnitMap.baseSeminorm_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L621) | 621 |
+| [OperationalSpace.PositiveUnitMap.baseDist_vec_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L632) | 632 |
+| [OperationalSpace.PositiveUnitMap.baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L643) | 643 |
+| [OperationalSpace.PositiveUnitMap.isNonExpansiveDPI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L651) | 651 |
+| [OperationalSpace.OperationalChannel.baseNorm_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L679) | 679 |
+| [OperationalSpace.OperationalChannel.baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L686) | 686 |
+| [OperationalSpace.BaseNormSpace.exists_unit_dual_attaining_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L699) | 699 |
+| [OperationalSpace.abs_two_mul_effect_sub_trace_le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L739) | 739 |
+| [OperationalSpace.exists_abstractEffect_attaining_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L756) | 756 |
+| [OperationalSpace.helstrom_baseSeminorm_eq_sSup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L782) | 782 |
+
+Definitions and types:
+
+- `abbrev` [OperationalSpace.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L59) (L59)
+- `abbrev` [OperationalSpace.AdmissibleMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L64) (L64)
+- `abbrev` [OperationalSpace.AdmissibleMap.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L68) (L68)
+- `abbrev` [OperationalSpace.AdmissibleMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L72) (L72)
+- `structure` [OperationalSpace.Distinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L77) (L77)
+- `def` [OperationalSpace.Distinguishability.toQuasiDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L85) (L85)
+- `def` [OperationalSpace.IsNonExpansiveDPI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L92) (L92)
+- `def` [OperationalSpace.IsContractiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L98) (L98)
+- `structure` [OperationalSpace.ContractiveTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L150) (L150)
+- `def` [OperationalSpace.ContractiveTube.toScaleTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L168) (L168)
+- `def` [OperationalSpace.ContractiveTube.tubeSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L183) (L183)
+- `structure` [OperationalSpace.MetaethicalFirewallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L207) (L207)
+- `structure` [OperationalSpace.BaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L233) (L233)
+- `def` [OperationalSpace.BaseNormSpace.splitSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L243) (L243)
+- `def` [OperationalSpace.BaseNormSpace.baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L249) (L249)
+- `structure` [OperationalSpace.State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L376) (L376)
+- `def` [OperationalSpace.mixState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L390) (L390)
+- `def` [OperationalSpace.BaseNormSpace.baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L404) (L404)
+- `def` [OperationalSpace.BaseNormSpace.toDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L431) (L431)
+- `def` [OperationalSpace.BaseNormSpace.baseDist_toQuasiDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L440) (L440)
+- `def` [OperationalSpace.BaseNormSpace.stateDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L445) (L445)
+- `def` [OperationalSpace.BaseNormSpace.IsSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L498) (L498)
+- `def` [OperationalSpace.nonSeparatedCounterexample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L504) (L504)
+- `structure` [OperationalSpace.PositiveUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L577) (L577)
+- `def` [OperationalSpace.PositiveUnitMap.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L585) (L585)
+- `def` [OperationalSpace.PositiveUnitMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L592) (L592)
+- `def` [OperationalSpace.PositiveUnitMap.applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L603) (L603)
+- `def` [OperationalSpace.PositiveUnitMap.toAdmissibleMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L612) (L612)
+- `abbrev` [OperationalSpace.OperationalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L659) (L659)
+- `abbrev` [OperationalSpace.OperationalChannel.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L661) (L661)
+- `abbrev` [OperationalSpace.OperationalChannel.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L665) (L665)
+- `abbrev` [OperationalSpace.OperationalChannel.applyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L673) (L673)
+- `def` [OperationalSpace.BaseNormSpace.IsAbstractEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean#L732) (L732)
+
+</details>
+
+<a id="module-a621c0438125"></a>
+
+<details>
+<summary>Classicality.lean — 62 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean) · [Theory](../../daoli/BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean`
+
+Imports: `OperationalSpace.Base`, `Mathlib.Algebra.BigOperators.Group.Finset.Basic`, `Mathlib.Data.Fintype.BigOperators`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Effect.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L58) | 58 |
+| [OperationalSpace.Effect.complement_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L86) | 86 |
+| [OperationalSpace.Effect.eval_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L96) | 96 |
+| [OperationalSpace.Effect.eval_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L102) | 102 |
+| [OperationalSpace.Effect.eval_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L116) | 116 |
+| [OperationalSpace.Effect.signedForm_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L129) | 129 |
+| [OperationalSpace.Effect.abs_signedForm_on_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L133) | 133 |
+| [OperationalSpace.Effect.abs_signedForm_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L139) | 139 |
+| [OperationalSpace.abs_signed_effect_le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L147) | 147 |
+| [OperationalSpace.abs_effect_diff_le_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L164) | 164 |
+| [OperationalSpace.binaryEffectCompatible_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L193) | 193 |
+| [OperationalSpace.binaryEffectCompatible_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L200) | 200 |
+| [OperationalSpace.binaryEffectCompatible_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L217) | 217 |
+| [OperationalSpace.binaryEffectCompatible_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L235) | 235 |
+| [OperationalSpace.BaseNormSpace.pos_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L252) | 252 |
+| [OperationalSpace.OperationalInstrument.branchEffect_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L293) | 293 |
+| [OperationalSpace.nonDisturbing_eval_eq_on_vec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L308) | 308 |
+| [OperationalSpace.binaryEffectCompatible_of_nonDisturbing_binary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L339) | 339 |
+| [OperationalSpace.incompatible_implies_instrument_disturbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L382) | 382 |
+| [OperationalSpace.BipartiteComposite.prodForm_sub_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L419) | 419 |
+| [OperationalSpace.BipartiteComposite.prodForm_sub_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L430) | 430 |
+| [OperationalSpace.BipartiteComposite.prodForm_signed_abs_le_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L444) | 444 |
+| [OperationalSpace.BipartiteComposite.prodForm_signed_abs_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L510) | 510 |
+| [OperationalSpace.chsh_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L557) | 557 |
+| [OperationalSpace.abs_chsh_four_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L576) | 576 |
+| [OperationalSpace.chsh_le_two_of_product_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L603) | 603 |
+| [OperationalSpace.chsh_le_two_of_convex_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L620) | 620 |
+| [OperationalSpace.chsh_le_two_of_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L664) | 664 |
+| [OperationalSpace.chsh_le_two_of_mixState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L675) | 675 |
+| [OperationalSpace.no_cloning_of_product_dist_expansion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L735) | 735 |
+| [OperationalSpace.no_broadcasting_of_dist_expansion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L753) | 753 |
+| [OperationalSpace.not_stateBroadcastable_of_dist_expansion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L770) | 770 |
+| [OperationalSpace.jointPOVMCompatible_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L828) | 828 |
+| [OperationalSpace.jointPOVMCompatible_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L835) | 835 |
+| [OperationalSpace.jointPOVMCompatible_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L860) | 860 |
+| [OperationalSpace.binaryEffectCompatible_iff_jointPOVMCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L875) | 875 |
+| [OperationalSpace.jointPOVMCompatible_of_nonDisturbing_instrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L902) | 902 |
+
+Definitions and types:
+
+- `structure` [OperationalSpace.Effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L53) (L53)
+- `def` [OperationalSpace.Effect.zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L66) (L66)
+- `def` [OperationalSpace.Effect.unitEff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L72) (L72)
+- `def` [OperationalSpace.Effect.complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L78) (L78)
+- `def` [OperationalSpace.Effect.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L91) (L91)
+- `def` [OperationalSpace.Effect.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L107) (L107)
+- `def` [OperationalSpace.Effect.signedForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L125) (L125)
+- `def` [OperationalSpace.BinaryEffectCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L184) (L184)
+- `structure` [OperationalSpace.OperationalInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L265) (L265)
+- `def` [OperationalSpace.OperationalInstrument.totalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L272) (L272)
+- `def` [OperationalSpace.OperationalInstrument.branchEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L284) (L284)
+- `def` [OperationalSpace.InstrumentNonDisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L302) (L302)
+- `structure` [OperationalSpace.BipartiteComposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L394) (L394)
+- `def` [OperationalSpace.BipartiteComposite.chshForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L523) (L523)
+- `def` [OperationalSpace.BipartiteComposite.chshValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L536) (L536)
+- `def` [OperationalSpace.CHSHBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L548) (L548)
+- `def` [OperationalSpace.IsSeparableState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L653) (L653)
+- `def` [OperationalSpace.Broadcasts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L706) (L706)
+- `def` [OperationalSpace.StateBroadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L717) (L717)
+- `def` [OperationalSpace.UniqueProductMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L725) (L725)
+- `structure` [OperationalSpace.FinitePOVM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L786) (L786)
+- `def` [OperationalSpace.FinitePOVM.ofBinary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L792) (L792)
+- `def` [OperationalSpace.FinitePOVM.ofInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L800) (L800)
+- `def` [OperationalSpace.FinitePOVM.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L807) (L807)
+- `def` [OperationalSpace.JointPOVMCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L820) (L820)
+
+</details>
+
+<a id="module-6f57aa27a98a"></a>
+
+<details>
+<summary>ClosedCones.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean`
+
+Imports: `OperationalSpace.Cones.DualClosed`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.pos_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L52) | 52 |
+| [OperationalSpace.Cones.IsAtom.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L60) | 60 |
+| [OperationalSpace.Cones.exists_normalized_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L87) | 87 |
+| [OperationalSpace.Cones.pos_sub_smul_of_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L128) | 128 |
+| [OperationalSpace.Cones.exists_apex_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L181) | 181 |
+| [OperationalSpace.Cones.kerProj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L201) | 201 |
+| [OperationalSpace.Cones.kerProj_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L206) | 206 |
+| [OperationalSpace.Cones.kerProj_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L234) | 234 |
+| [OperationalSpace.Cones.dualClosed_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L243) | 243 |
+| [OperationalSpace.Cones.boundedStates_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L250) | 250 |
+| [OperationalSpace.Cones.allPairs_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L275) | 275 |
+| [OperationalSpace.Cones.exists_independent_presentation_of_finrank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L309) | 309 |
+| [OperationalSpace.Cones.exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L369) | 369 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_classical_of_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L380) | 380 |
+| [OperationalSpace.Cones.allPairs_iff_exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L399) | 399 |
+| [OperationalSpace.Cones.finitelyGenerated_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L410) | 410 |
+| [OperationalSpace.Cones.exists_incompatible_pair_of_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L419) | 419 |
+| [OperationalSpace.Cones.dualClosed_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L430) | 430 |
+| [OperationalSpace.Cones.boundedStates_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L448) | 448 |
+| [OperationalSpace.Cones.finiteDimensional_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L466) | 466 |
+| [OperationalSpace.Cones.dualClosed_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L485) | 485 |
+| [OperationalSpace.Cones.nonneg_of_nonneg_on_openQuadrant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L529) | 529 |
+| [OperationalSpace.Cones.dualClosed_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L556) | 556 |
+| [OperationalSpace.Cones.quadrant_not_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L617) | 617 |
+| [OperationalSpace.Cones.boundedStates_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L625) | 625 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.kerProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L194) (L194)
+- `def` [OperationalSpace.Cones.faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L214) (L214)
+- `def` [OperationalSpace.Cones.extendEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L261) (L261)
+- `def` [OperationalSpace.Cones.openQuadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L492) (L492)
+
+</details>
+
+<a id="module-b79a7d4ebcc1"></a>
+
+<details>
+<summary>DiscCone.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean`
+
+Imports: `OperationalSpace.Cones.ClosedCones`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.disc_inner_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L32) | 32 |
+| [OperationalSpace.Cones.disc_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L83) | 83 |
+| [OperationalSpace.Cones.vec3_apply_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L87) | 87 |
+| [OperationalSpace.Cones.disc_unit_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L90) | 90 |
+| [OperationalSpace.Cones.disc_abs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L93) | 93 |
+| [OperationalSpace.Cones.disc_pos_functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L100) | 100 |
+| [OperationalSpace.Cones.disc_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L109) | 109 |
+| [OperationalSpace.Cones.disc_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L141) | 141 |
+| [OperationalSpace.Cones.disc_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L202) | 202 |
+| [OperationalSpace.Cones.disc_not_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L247) | 247 |
+| [OperationalSpace.Cones.disc_boundary_face](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L260) | 260 |
+| [OperationalSpace.Cones.disc_generator_on_ray](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L284) | 284 |
+| [OperationalSpace.Cones.disc_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L351) | 351 |
+| [OperationalSpace.Cones.disc_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L379) | 379 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.discBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L45) (L45)
+- `def` [OperationalSpace.Cones.discFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L170) (L170)
+- `def` [OperationalSpace.Cones.discSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L184) (L184)
+- `def` [OperationalSpace.Cones.discRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L279) (L279)
+
+</details>
+
+<a id="module-c09944999925"></a>
+
+<details>
+<summary>DualClosed.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean`
+
+Imports: `Mathlib.Analysis.Convex.KreinMilman`, `OperationalSpace.Cones.FinitelyGeneratedCones`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.strictUnit_of_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L60) | 60 |
+| [OperationalSpace.Cones.unit_ne_zero_of_nontrivial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L76) | 76 |
+| [OperationalSpace.Cones.exists_dominating_vector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L96) | 96 |
+| [OperationalSpace.Cones.exists_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L117) | 117 |
+| [OperationalSpace.Cones.exists_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L218) | 218 |
+| [OperationalSpace.Cones.exists_maximizing_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L237) | 237 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.PosFunctional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L34) (L34)
+- `def` [OperationalSpace.Cones.DualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L39) (L39)
+- `def` [OperationalSpace.Cones.BoundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L43) (L43)
+- `def` [OperationalSpace.Cones.IsAtom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L48) (L48)
+- `def` [OperationalSpace.Cones.AllPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean#L53) (L53)
+
+</details>
+
+<a id="module-6202cb423ee5"></a>
+
+<details>
+<summary>FiniteSeparation.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean`
+
+Imports: `Mathlib.Data.Fintype.EquivFin`, `Mathlib.LinearAlgebra.Dual.Lemmas`, `Mathlib.Tactic.Abel`, `Mathlib.Tactic.FieldSimp`, `OperationalSpace.Cones.PairwiseTables`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.finite_farkas_fin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L40) | 40 |
+| [OperationalSpace.Cones.finite_farkas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L113) | 113 |
+| [OperationalSpace.Cones.not_inCone_of_separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L126) | 126 |
+| [OperationalSpace.Cones.exposedAt_of_irredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L135) | 135 |
+| [OperationalSpace.Cones.irredundant_of_exposedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L164) | 164 |
+| [OperationalSpace.Cones.exposedAt_iff_irredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L186) | 186 |
+| [OperationalSpace.Cones.sum_subtype_eq_sum_extend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L196) | 196 |
+| [OperationalSpace.Cones.inCone_subtype_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L203) | 203 |
+| [OperationalSpace.Cones.inConeOn_erase_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L219) | 219 |
+| [OperationalSpace.Cones.exists_irredundant_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L242) | 242 |
+| [OperationalSpace.Cones.exists_irredundant_subfamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L270) | 270 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.InCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L29) (L29)
+- `def` [OperationalSpace.Cones.Irredundant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L33) (L33)
+- `def` [OperationalSpace.Cones.InConeOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean#L191) (L191)
+
+</details>
+
+<a id="module-039f787bece5"></a>
+
+<details>
+<summary>FinitelyGeneratedCones.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean`
+
+Imports: `OperationalSpace.Cones.GeneratedCones`, `OperationalSpace.Cones.FiniteSeparation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.inCone_comp_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L46) | 46 |
+| [OperationalSpace.Cones.GeneratedBy.comp_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L57) | 57 |
+| [OperationalSpace.Cones.ExposedAt.comp_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L62) | 62 |
+| [OperationalSpace.Cones.GeneratedBy.strictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L69) | 69 |
+| [OperationalSpace.Cones.strictUnit_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L83) | 83 |
+| [OperationalSpace.Cones.exists_unit_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L103) | 103 |
+| [OperationalSpace.Cones.exists_exposed_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L140) | 140 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_classical_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L156) | 156 |
+| [OperationalSpace.Cones.strictUnit_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L187) | 187 |
+| [OperationalSpace.Cones.classical_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L239) | 239 |
+| [OperationalSpace.Cones.classical_strictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L245) | 245 |
+| [OperationalSpace.Cones.square_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L250) | 250 |
+| [OperationalSpace.Cones.square_strictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L255) | 255 |
+| [OperationalSpace.Cones.square_not_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L262) | 262 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.FinitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L37) (L37)
+- `def` [OperationalSpace.Cones.StrictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L42) (L42)
+- `def` [OperationalSpace.Cones.quadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L172) (L172)
+
+</details>
+
+<a id="module-0dcf618eff47"></a>
+
+<details>
+<summary>GeneratedCones.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean`
+
+Imports: `OperationalSpace.Cones.PairwiseTables`, `OperationalSpace.SimplexBase`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.uniqueDecomposition_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L55) | 55 |
+| [OperationalSpace.Cones.GeneratedBy.pos_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L81) | 81 |
+| [OperationalSpace.Cones.GeneratedBy.nonneg_on_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L95) | 95 |
+| [OperationalSpace.Cones.GeneratedBy.state_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L108) | 108 |
+| [OperationalSpace.Cones.GeneratedBy.state_existsUnique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L124) | 124 |
+| [OperationalSpace.Cones.effectAt_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L133) | 133 |
+| [OperationalSpace.Cones.effect_of_effectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L148) | 148 |
+| [OperationalSpace.Cones.jointEffectCompatible_iff_tableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L154) | 154 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_allPairsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L190) | 190 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L205) | 205 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_uniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L216) | 216 |
+| [OperationalSpace.Cones.generatedBaseNormSpace_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L253) | 253 |
+| [OperationalSpace.Cones.classical_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L261) | 261 |
+| [OperationalSpace.Cones.classical_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L273) | 273 |
+| [OperationalSpace.Cones.classical_all_pairs_of_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L281) | 281 |
+| [OperationalSpace.Cones.exists_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L293) | 293 |
+| [OperationalSpace.Cones.all_pairs_joint_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L334) | 334 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L362) | 362 |
+| [OperationalSpace.Cones.squareForm_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L387) | 387 |
+| [OperationalSpace.Cones.square_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L392) | 392 |
+| [OperationalSpace.Cones.square_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L407) | 407 |
+| [OperationalSpace.Cones.square_exposedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L414) | 414 |
+| [OperationalSpace.Cones.square_not_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L436) | 436 |
+| [OperationalSpace.Cones.square_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L454) | 454 |
+| [OperationalSpace.Cones.square_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L473) | 473 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.UniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L48) (L48)
+- `structure` [OperationalSpace.Cones.GeneratedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L76) (L76)
+- `def` [OperationalSpace.Cones.effectOfEffectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L138) (L138)
+- `def` [OperationalSpace.Cones.generatedBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L226) (L226)
+- `def` [OperationalSpace.Cones.squarePoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L379) (L379)
+- `def` [OperationalSpace.Cones.squareForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L383) (L383)
+- `def` [OperationalSpace.Cones.squareBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L402) (L402)
+- `def` [OperationalSpace.Cones.squareFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L443) (L443)
+- `def` [OperationalSpace.Cones.squareSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L448) (L448)
+
+</details>
+
 <a id="module-fda4ade822c0"></a>
 
 <details>
@@ -3002,7 +3607,7 @@ Definitions and types:
 <a id="module-4e5274de226f"></a>
 
 <details>
-<summary>ValenceAlienationDuality.lean — 24 explicit declarations</summary>
+<summary>ValenceAlienationDuality.lean — 22 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md)
 
@@ -3017,28 +3622,26 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.Blanket`, `Bec
 | [ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L114) | 114 |
 | [ProtoValenceGenesis.blind_cue_reroute_hijack_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L159) | 159 |
 | [ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L202) | 202 |
-| [ProtoValenceGenesis.ble_true_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L247) | 247 |
-| [ProtoValenceGenesis.ble_false_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L253) | 253 |
-| [ProtoValenceGenesis.calm_prefix_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L274) | 274 |
-| [ProtoValenceGenesis.prefix_eq_of_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L298) | 298 |
-| [ProtoValenceGenesis.onsetCueStream_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L307) | 307 |
-| [ProtoValenceGenesis.hijack_post_onset_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L314) | 314 |
-| [ProtoValenceGenesis.finite_calm_prefix_never_certifies_coupled_valence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L357) | 357 |
-| [ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L423) | 423 |
-| [ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L438) | 438 |
+| [ProtoValenceGenesis.calm_prefix_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L262) | 262 |
+| [ProtoValenceGenesis.prefix_eq_of_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L286) | 286 |
+| [ProtoValenceGenesis.onsetCueStream_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L295) | 295 |
+| [ProtoValenceGenesis.hijack_post_onset_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L302) | 302 |
+| [ProtoValenceGenesis.finite_calm_prefix_never_certifies_coupled_valence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L345) | 345 |
+| [ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L411) | 411 |
+| [ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L426) | 426 |
 
 Definitions and types:
 
 - `def` [ProtoValenceGenesis.hijackEnvStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L49) (L49)
 - `def` [ProtoValenceGenesis.l4HijackProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L71) (L71)
 - `def` [ProtoValenceGenesis.mkCueBlanketed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L147) (L147)
-- `def` [ProtoValenceGenesis.onsetCueStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L260) (L260)
-- `def` [ProtoValenceGenesis.l4TracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L264) (L264)
-- `def` [ProtoValenceGenesis.EternalCoupledValence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L269) (L269)
-- `inductive` [ProtoValenceGenesis.CareStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L399) (L399)
-- `def` [ProtoValenceGenesis.NormativeCare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L404) (L404)
-- `def` [ProtoValenceGenesis.AutopoieticDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L409) (L409)
-- `def` [ProtoValenceGenesis.AutopoieticPersistenceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L414) (L414)
+- `def` [ProtoValenceGenesis.onsetCueStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L248) (L248)
+- `def` [ProtoValenceGenesis.l4TracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L252) (L252)
+- `def` [ProtoValenceGenesis.EternalCoupledValence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L257) (L257)
+- `inductive` [ProtoValenceGenesis.CareStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L387) (L387)
+- `def` [ProtoValenceGenesis.NormativeCare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L392) (L392)
+- `def` [ProtoValenceGenesis.AutopoieticDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L397) (L397)
+- `def` [ProtoValenceGenesis.AutopoieticPersistenceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean#L402) (L402)
 
 </details>
 
@@ -4444,329 +5047,6 @@ Definitions and types:
 - `structure` [QuantumOnticFoundations.UnitaryDynamicsContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L482) (L482)
 - `def` [QuantumOnticFoundations.PureUnitaryStructureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L490) (L490)
 - `def` [QuantumOnticFoundations.collapsePointerSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L564) (L564)
-
-</details>
-
-<a id="module-dc66acd4c688"></a>
-
-<details>
-<summary>PBRTheorem.lean — 64 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean`
-
-Imports: `QuantumOperatorLayer`, `QuantumOperatorLayer.QuantumL3`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`, `Mathlib.Topology.Order.IntermediateValue`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOnticFoundations.ketProd_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L48) | 48 |
-| [QuantumOnticFoundations.densityPure_ketProd_eq_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L66) | 66 |
-| [QuantumOnticFoundations.pureProj_mul_pureState_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L77) | 77 |
-| [QuantumOnticFoundations.pureProj_mul_pureState_trace_re_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L94) | 94 |
-| [QuantumOnticFoundations.isOrthoProjFamily_of_orthonormal_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L100) | 100 |
-| [QuantumOnticFoundations.OnticProductModel.prodWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L161) | 161 |
-| [QuantumOnticFoundations.OnticProductModel.reproduces_of_fintype](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L173) | 173 |
-| [QuantumOnticFoundations.onticOverlapWitness_of_fintype_min_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L189) | 189 |
-| [QuantumOnticFoundations.no_epistemic_overlap_of_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L206) | 206 |
-| [QuantumOnticFoundations.pbrTwoCopyBasisKet_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L257) | 257 |
-| [QuantumOnticFoundations.pbr_two_copy_basis_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L274) | 274 |
-| [QuantumOnticFoundations.pbr_two_copy_proj_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L301) | 301 |
-| [QuantumOnticFoundations.pbrTwoCopyInputKet_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L314) | 314 |
-| [QuantumOnticFoundations.pbrTwoCopyInputState_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L321) | 321 |
-| [QuantumOnticFoundations.pbr_two_copy_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L333) | 333 |
-| [QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L363) | 363 |
-| [QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap_fintype](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L372) | 372 |
-| [QuantumOnticFoundations.one_add_mul_le_pow_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L385) | 385 |
-| [QuantumOnticFoundations.pbr_exists_n_and_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L402) | 402 |
-| [QuantumOnticFoundations.hadamardEntry_sum_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L465) | 465 |
-| [QuantumOnticFoundations.hadamardN_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L474) | 474 |
-| [QuantumOnticFoundations.hadamardN_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L483) | 483 |
-| [QuantumOnticFoundations.hadamardN_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L509) | 509 |
-| [QuantumOnticFoundations.star_mul_self_of_norm_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L526) | 526 |
-| [QuantumOnticFoundations.diagPhase_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L533) | 533 |
-| [QuantumOnticFoundations.pbrGeneralUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L585) | 585 |
-| [QuantumOnticFoundations.pbrGeneralBasisKet_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L611) | 611 |
-| [QuantumOnticFoundations.pbr_general_proj_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L627) | 627 |
-| [QuantumOnticFoundations.pbrAngleKet_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L637) | 637 |
-| [QuantumOnticFoundations.pbrProdKet_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L661) | 661 |
-| [QuantumOnticFoundations.hadamardEntry_mul_pbrAngleKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L682) | 682 |
-| [QuantumOnticFoundations.pbrGeneralBasisKet_orthogonal_of_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L689) | 689 |
-| [QuantumOnticFoundations.pbr_general_angle_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L764) | 764 |
-| [QuantumOnticFoundations.pbr_general_angle_no_epistemic_overlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L785) | 785 |
-| [QuantumOnticFoundations.single_copy_epistemic_overlap_min_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L855) | 855 |
-| [QuantumOnticFoundations.single_copy_epistemic_overlap_possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L863) | 863 |
-| [QuantumOnticFoundations.deterministicOnticPBRModel_reproducesBorn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L944) | 944 |
-
-Definitions and types:
-
-- `def` [QuantumOnticFoundations.ketProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L44) (L44)
-- `structure` [QuantumOnticFoundations.OnticProductModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L147) (L147)
-- `def` [QuantumOnticFoundations.OnticProductModel.prodWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L156) (L156)
-- `def` [QuantumOnticFoundations.OnticProductModel.ReproducesBorn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L167) (L167)
-- `def` [QuantumOnticFoundations.OnticOverlapWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L183) (L183)
-- `def` [QuantumOnticFoundations.pbrTwoCopyBasisKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L248) (L248)
-- `def` [QuantumOnticFoundations.pbrTwoCopyProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L290) (L290)
-- `def` [QuantumOnticFoundations.fin4EquivFin2Prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L294) (L294)
-- `def` [QuantumOnticFoundations.pbrTwoCopyInputKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L306) (L306)
-- `def` [QuantumOnticFoundations.pbrTwoCopyInputState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L310) (L310)
-- `def` [QuantumOnticFoundations.pbrTwoCopyIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L328) (L328)
-- `def` [QuantumOnticFoundations.hadamardEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L457) (L457)
-- `def` [QuantumOnticFoundations.hadamardN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L461) (L461)
-- `def` [QuantumOnticFoundations.hammingWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L513) (L513)
-- `def` [QuantumOnticFoundations.diagPhaseEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L518) (L518)
-- `def` [QuantumOnticFoundations.diagPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L522) (L522)
-- `def` [QuantumOnticFoundations.pbrGeneralUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L580) (L580)
-- `def` [QuantumOnticFoundations.pbrGeneralBasisKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L606) (L606)
-- `def` [QuantumOnticFoundations.pbrGeneralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L622) (L622)
-- `def` [QuantumOnticFoundations.pbrAngleKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L633) (L633)
-- `def` [QuantumOnticFoundations.pbrProdKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L657) (L657)
-- `def` [QuantumOnticFoundations.singleCopyMu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L809) (L809)
-- `def` [QuantumOnticFoundations.singleCopyRespZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L814) (L814)
-- `def` [QuantumOnticFoundations.singleCopyRespX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L819) (L819)
-- `def` [QuantumOnticFoundations.singleCopyZModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L824) (L824)
-- `def` [QuantumOnticFoundations.singleCopyXModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L841) (L841)
-- `def` [QuantumOnticFoundations.deterministicOnticPBRModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L924) (L924)
-
-</details>
-
-<a id="module-8e4d817dd8b8"></a>
-
-<details>
-<summary>QuantumOperatorLayer.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean`
-
-Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.PartialTrace`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.EvaluativeFirewallBridge`, `QuantumOperatorLayer.PureMarginalFactorization`, `QuantumOperatorLayer.CommutingBroadcast`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer.QuantumCone`, `QuantumOperatorLayer.DiagonalImage`, `QuantumOperatorLayer.SharpCompatibility`, `QuantumOperatorLayer.PauliCompatibility`, `QuantumOperatorLayer.ClassicalFamilies`, `QuantumOperatorLayer.Dephasing`, `QuantumOperatorLayer.ContextJoin`, `QuantumOperatorLayer.GlobalTables`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-55f8ae74415f"></a>
-
-<details>
-<summary>BellBlindness.lean — 68 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean`
-
-Imports: `QuantumOperatorLayer.PartialTrace`, `ObservationalChannels.ObservationalFidelity`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOperatorLayer.bellPauliX_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L46) | 46 |
-| [QuantumOperatorLayer.bellPauliZ_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L50) | 50 |
-| [QuantumOperatorLayer.bellPauliX_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L54) | 54 |
-| [QuantumOperatorLayer.bellPauliZ_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L58) | 58 |
-| [QuantumOperatorLayer.bellPauliZ_mul_X_add_X_mul_Z](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L62) | 62 |
-| [QuantumOperatorLayer.bellPhiPlusMat_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L76) | 76 |
-| [QuantumOperatorLayer.bellPhiMinusMat_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L94) | 94 |
-| [QuantumOperatorLayer.fin2ToBool_boolToFin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L140) | 140 |
-| [QuantumOperatorLayer.boolToFin2_fin2ToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L143) | 143 |
-| [QuantumOperatorLayer.partialTraceA_bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L166) | 166 |
-| [QuantumOperatorLayer.partialTraceA_bellPhiMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L172) | 172 |
-| [QuantumOperatorLayer.partialTraceB_bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L178) | 178 |
-| [QuantumOperatorLayer.partialTraceB_bellPhiMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L184) | 184 |
-| [QuantumOperatorLayer.bell_trace_mul_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L190) | 190 |
-| [QuantumOperatorLayer.bell_traceNormSplit_eq_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L195) | 195 |
-| [QuantumOperatorLayer.bell_traceDist_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L228) | 228 |
-| [QuantumOperatorLayer.bellPhiPlus_compBasisJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L232) | 232 |
-| [QuantumOperatorLayer.bellPhiMinus_compBasisJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L240) | 240 |
-| [QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L253) | 253 |
-| [QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L289) | 289 |
-| [QuantumOperatorLayer.chsh_scalar_abs_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L311) | 311 |
-| [QuantumOperatorLayer.lhv_chsh_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L340) | 340 |
-| [QuantumOperatorLayer.kronecker_smul_right_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L363) | 363 |
-| [QuantumOperatorLayer.kronecker_add_right_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L369) | 369 |
-| [QuantumOperatorLayer.kronecker_sub_right_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L375) | 375 |
-| [QuantumOperatorLayer.trace_mul_hermitian_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L381) | 381 |
-| [QuantumOperatorLayer.abs_trace_mul_hermitian_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L388) | 388 |
-| [QuantumOperatorLayer.product_state_trace_kronecker_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L395) | 395 |
-| [QuantumOperatorLayer.separable_chsh_le_two_of_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L403) | 403 |
-| [QuantumOperatorLayer.separable_chsh_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L440) | 440 |
-| [QuantumOperatorLayer.isSeparable_chsh_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L462) | 462 |
-| [QuantumOperatorLayer.chshA₀_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L492) | 492 |
-| [QuantumOperatorLayer.chshA₁_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L495) | 495 |
-| [QuantumOperatorLayer.chshB₀_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L498) | 498 |
-| [QuantumOperatorLayer.chshB₁_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L521) | 521 |
-| [QuantumOperatorLayer.bellPhiPlus_trace_ZZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L544) | 544 |
-| [QuantumOperatorLayer.bellPhiPlus_trace_ZX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L550) | 550 |
-| [QuantumOperatorLayer.bellPhiPlus_trace_XZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L557) | 557 |
-| [QuantumOperatorLayer.bellPhiPlus_trace_XX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L564) | 564 |
-| [QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L574) | 574 |
-| [QuantumOperatorLayer.bell_not_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L610) | 610 |
-| [QuantumOperatorLayer.bellPhiMinus_trace_ZZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L618) | 618 |
-| [QuantumOperatorLayer.bellPhiMinus_trace_ZX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L624) | 624 |
-| [QuantumOperatorLayer.bellPhiMinus_trace_XZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L631) | 631 |
-| [QuantumOperatorLayer.bellPhiMinus_trace_XX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L638) | 638 |
-| [QuantumOperatorLayer.bellPhiMinus_not_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L645) | 645 |
-| [QuantumOperatorLayer.tsirelson_sos_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L685) | 685 |
-| [QuantumOperatorLayer.tsirelson_commuting_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L772) | 772 |
-| [QuantumOperatorLayer.tsirelson_commuting_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L802) | 802 |
-| [QuantumOperatorLayer.tsirelson_chsh_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L831) | 831 |
-| [QuantumOperatorLayer.tsirelson_chsh_tight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L864) | 864 |
-
-Definitions and types:
-
-- `def` [QuantumOperatorLayer.bellPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L39) (L39)
-- `def` [QuantumOperatorLayer.bellPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L43) (L43)
-- `def` [QuantumOperatorLayer.bellPhiPlusMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L68) (L68)
-- `def` [QuantumOperatorLayer.bellPhiMinusMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L72) (L72)
-- `def` [QuantumOperatorLayer.bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L113) (L113)
-- `def` [QuantumOperatorLayer.bellPhiMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L122) (L122)
-- `def` [QuantumOperatorLayer.boolToFin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L133) (L133)
-- `def` [QuantumOperatorLayer.fin2ToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L137) (L137)
-- `def` [QuantumOperatorLayer.boolEquivFin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L147) (L147)
-- `def` [QuantumOperatorLayer.compBasisJointDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L154) (L154)
-- `def` [QuantumOperatorLayer.chshOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L359) (L359)
-- `def` [QuantumOperatorLayer.IsSeparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L456) (L456)
-- `def` [QuantumOperatorLayer.chshA₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L475) (L475)
-- `def` [QuantumOperatorLayer.chshA₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L478) (L478)
-- `def` [QuantumOperatorLayer.chshB₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L481) (L481)
-- `def` [QuantumOperatorLayer.chshB₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L485) (L485)
-- `def` [QuantumOperatorLayer.bellChshOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean#L489) (L489)
-
-</details>
-
-<a id="module-ddfabe2c3137"></a>
-
-<details>
-<summary>ClassicalFamilies.lean — 34 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean`
-
-Imports: `QuantumOperatorLayer.SharpCompatibility`, `QuantumOperatorLayer.PauliCompatibility`, `QuantumOperatorLayer.DiagonalImage`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.basisProj_eq_diagonal_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L35) | 35 |
-| [LayerJoins.basisProj_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L43) | 43 |
-| [LayerJoins.basisProj_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L49) | 49 |
-| [LayerJoins.rieszHerm_basisEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L71) | 71 |
-| [LayerJoins.basisEffect_isDiagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L76) | 76 |
-| [LayerJoins.rieszHerm_eq_diagonal_of_isDiagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L90) | 90 |
-| [LayerJoins.diagonal_effects_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L103) | 103 |
-| [LayerJoins.joint_with_basis_iff_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L117) | 117 |
-| [LayerJoins.family_with_basis_pairwise_iff_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L131) | 131 |
-| [LayerJoins.star_pairVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L148) | 148 |
-| [LayerJoins.pairVec_dot_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L154) | 154 |
-| [LayerJoins.pairProj_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L166) | 166 |
-| [LayerJoins.pairProj_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L173) | 173 |
-| [LayerJoins.pairProj_apply_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L186) | 186 |
-| [LayerJoins.all_pairs_joint_iff_subsingleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L196) | 196 |
-| [LayerJoins.unsharpTable_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L231) | 231 |
-| [LayerJoins.unsharpTable_x_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L236) | 236 |
-| [LayerJoins.unsharpTable_x_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L241) | 241 |
-| [LayerJoins.unsharpTable_z_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L246) | 246 |
-| [LayerJoins.unsharpTable_z_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L251) | 251 |
-| [LayerJoins.unsharpX_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L256) | 256 |
-| [LayerJoins.one_sub_unsharpX_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L261) | 261 |
-| [LayerJoins.unsharpZ_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L266) | 266 |
-| [LayerJoins.one_sub_unsharpZ_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L271) | 271 |
-| [LayerJoins.unsharpX_mul_unsharpZ_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L276) | 276 |
-| [LayerJoins.unsharp_joint_without_commuting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L285) | 285 |
-
-Definitions and types:
-
-- `def` [LayerJoins.basisEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L58) (L58)
-- `def` [LayerJoins.IsDiagonalEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L66) (L66)
-- `def` [LayerJoins.effectDiag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L85) (L85)
-- `def` [LayerJoins.pairVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L144) (L144)
-- `def` [LayerJoins.pairProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L162) (L162)
-- `def` [LayerJoins.unsharpX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L218) (L218)
-- `def` [LayerJoins.unsharpZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L222) (L222)
-- `def` [LayerJoins.unsharpTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean#L226) (L226)
-
-</details>
-
-<a id="module-1ac7436310c5"></a>
-
-<details>
-<summary>CommutingBroadcast.lean — 66 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean) · [Theory](../../daoli/BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean`
-
-Imports: `QuantumOperatorLayer.PureMarginalFactorization`, `Mathlib.Analysis.InnerProductSpace.JointEigenspace`, `Mathlib.Analysis.Matrix.Hermitian`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OperationalSpace.Quantum.commuting_density_joint_basis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L30) | 30 |
-| [OperationalSpace.Quantum.basis_projectors_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L57) | 57 |
-| [OperationalSpace.Quantum.doubleAmplitude_normalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L68) | 68 |
-| [OperationalSpace.Quantum.basis_vector_normalized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L79) | 79 |
-| [OperationalSpace.Quantum.basisBroadcast_marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L95) | 95 |
-| [OperationalSpace.Quantum.commuting_density_broadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L145) | 145 |
-| [OperationalSpace.Quantum.commuting_hermitian_joint_basis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L159) | 159 |
-| [OperationalSpace.Quantum.diagConjugate_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L214) | 214 |
-| [OperationalSpace.Quantum.diagConjugate_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L218) | 218 |
-| [OperationalSpace.Quantum.diagConjugate_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L222) | 222 |
-| [OperationalSpace.Quantum.diagConjugate_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L231) | 231 |
-| [OperationalSpace.Quantum.diagConjugate_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L240) | 240 |
-| [OperationalSpace.Quantum.diagConjugate_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L249) | 249 |
-| [OperationalSpace.Quantum.diagConjugate_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L265) | 265 |
-| [OperationalSpace.Quantum.diagConjugate_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L269) | 269 |
-| [OperationalSpace.Quantum.basisUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L278) | 278 |
-| [OperationalSpace.Quantum.basisUnitary_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L284) | 284 |
-| [OperationalSpace.Quantum.basisUnitary_conjTranspose_mulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L289) | 289 |
-| [OperationalSpace.Quantum.diagConjugate_basis_mulVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L298) | 298 |
-| [OperationalSpace.Quantum.diagConjugate_eq_of_eigenvectors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L319) | 319 |
-| [OperationalSpace.Quantum.diagConjugate_conj_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L350) | 350 |
-| [OperationalSpace.Quantum.diagConjugate_eq_zero_of_psd_trace_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L361) | 361 |
-| [OperationalSpace.Quantum.diagConjugate_proj_range_eq_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L424) | 424 |
-| [OperationalSpace.Quantum.diagConjugate_proj_finrank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L460) | 460 |
-| [OperationalSpace.Quantum.diagConjugate_proj_trace_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L470) | 470 |
-| [OperationalSpace.Quantum.midpointDensity_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L484) | 484 |
-| [OperationalSpace.Quantum.midpointDensity_sub_left_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L491) | 491 |
-| [OperationalSpace.Quantum.midpointDensity_sub_right_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L501) | 501 |
-| [OperationalSpace.Quantum.midpointDensity_broadcast_marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L511) | 511 |
-| [OperationalSpace.Quantum.heisenbergLeft_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L535) | 535 |
-| [OperationalSpace.Quantum.heisenbergRight_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L539) | 539 |
-| [OperationalSpace.Quantum.heisenbergLeft_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L543) | 543 |
-| [OperationalSpace.Quantum.heisenbergRight_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L551) | 551 |
-| [OperationalSpace.Quantum.heisenbergLeft_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L559) | 559 |
-| [OperationalSpace.Quantum.heisenbergRight_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L563) | 563 |
-| [OperationalSpace.Quantum.trace_mul_kronecker_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L567) | 567 |
-| [OperationalSpace.Quantum.trace_mul_one_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L585) | 585 |
-| [OperationalSpace.Quantum.trace_mul_heisenbergLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L603) | 603 |
-| [OperationalSpace.Quantum.trace_mul_heisenbergRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L608) | 608 |
-| [OperationalSpace.Quantum.trace_mul_conj_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L614) | 614 |
-| [OperationalSpace.Quantum.support_mul_of_dominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L622) | 622 |
-| [OperationalSpace.Quantum.heisenberg_support_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L694) | 694 |
-| [OperationalSpace.Quantum.eq_zero_of_conjTranspose_mul_self_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L775) | 775 |
-| [OperationalSpace.Quantum.kraus_intertwine_of_fixed_heisenbergLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L800) | 800 |
-| [OperationalSpace.Quantum.kraus_intertwine_of_fixed_heisenbergRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L933) | 933 |
-| [OperationalSpace.Quantum.commute_of_fixed_heisenberg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1066) | 1066 |
-| [OperationalSpace.Quantum.diagConjugate_quadForm_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1155) | 1155 |
-| [OperationalSpace.Quantum.diagConjugate_quadForm_pos_of_proj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1174) | 1174 |
-| [OperationalSpace.Quantum.diagConjugate_quadForm_neg_of_proj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1214) | 1214 |
-| [OperationalSpace.Quantum.exists_spectralSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1228) | 1228 |
-| [OperationalSpace.Quantum.spectralSplit_fixed_dual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1757) | 1757 |
-| [OperationalSpace.Quantum.commute_of_spectralSplit_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1880) | 1880 |
-| [OperationalSpace.Quantum.spectralSplit_nested](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L2421) | 2421 |
-| [OperationalSpace.Quantum.commute_of_support_triple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L2530) | 2530 |
-| [OperationalSpace.Quantum.exists_support_triple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L2674) | 2674 |
-| [OperationalSpace.Quantum.commute_of_broadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L2755) | 2755 |
-| [OperationalSpace.Quantum.no_broadcasting_noncommuting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L2810) | 2810 |
-| [OperationalSpace.Quantum.quantum_broadcastable_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L2821) | 2821 |
-
-Definitions and types:
-
-- `def` [OperationalSpace.Quantum.doubleAmplitude](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L65) (L65)
-- `def` [OperationalSpace.Quantum.basisBroadcastChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L86) (L86)
-- `def` [OperationalSpace.Quantum.diagConjugate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L211) (L211)
-- `def` [OperationalSpace.Quantum.basisUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L275) (L275)
-- `def` [OperationalSpace.Quantum.midpointDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L480) (L480)
-- `def` [OperationalSpace.Quantum.heisenbergLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L528) (L528)
-- `def` [OperationalSpace.Quantum.heisenbergRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L532) (L532)
-- `structure` [OperationalSpace.Quantum.SpectralSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean#L1126) (L1126)
 
 </details>
 

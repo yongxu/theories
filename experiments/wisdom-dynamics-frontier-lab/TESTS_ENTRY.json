@@ -1,0 +1,12 @@
+{
+  "id": "FM3-WDF",
+  "name": "Wisdom dynamics frontier boundary lab: M1-M5 cross-civilizational mechanisms and failure walls",
+  "thesis": "",
+  "folder": "experiments/wisdom-dynamics-frontier-lab/RESULTS.md",
+  "frozen": "2026-12-08",
+  "run": "2026-12-08",
+  "outcome": "passed",
+  "quote": "5 / 5 pre-registered criteria pass across N = 80 paired held-out seeds (88101..88180) under NEVER_CERTIFIED_BY_FINITE_LOGS, confirming both constructive separation inside hypotheses and explicit breakdown along WALL_M1–WALL_M5.",
+  "quote_path": "experiments/wisdom-dynamics-frontier-lab/RESULTS.md",
+  "gloss": "Pre-registered SHA-256-frozen (ac4cbf1f8c) pure-stdlib boundary lab testing M1-M5 modules of InstitutionalDynamics with live daoli.trajectory_audit.VilleEProcess across N = 80 held-out seeds per arm (88101..88180; dev 2001..2020) under NEVER_CERTIFIED_BY_FINITE_LOGS and unentailed value independence."
+}

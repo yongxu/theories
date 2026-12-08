@@ -66,6 +66,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
 | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 |
+| [Institutional dynamics M1-M5: power splitting, reflexive beliefs, hormesis, observer load, and cycles](wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 26 | 7 | 24 | 27 |
 | [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 |
@@ -93,10 +94,12 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 7 | 5 | 6 | 13 |
 | [A loss read before its point of no return](a-loss-read-before-its-point-of-no-return.md) | 7 | 4 | 6 | 10 |
 | [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 7 | 4 | 6 | 7 |
+| [Non-possessive support (L1-L3)](non-possessive-support.md) | 7 | 4 | 6 | 8 |
 | [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 7 | 4 | 6 | 7 |
 | [Generalization through a lumping](generalization-through-lumping.md) | 7 | 3 | 6 | 11 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 7 | 2 | 5 | 7 |
+| [Division across permitted conditions](division-across-permitted-conditions.md) | 6 | 4 | 6 | 6 |
 | [A reserve defers the end](reserve-defers-ending.md) | 6 | 4 | 6 | 6 |
 | [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 6 | 3 | 6 | 7 |
 | [When an odd jury improves on one judge](odd-jury-error.md) | 6 | 2 | 4 | 7 |
@@ -113,7 +116,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Balance from conservation along a relation](balance-from-conservation-along-a-relation.md) | 4 | 4 | 4 | 4 |
 | [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 4 | 3 | 4 | 4 |
 | [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 4 | 3 | 3 | 4 |
-| [Division across permitted conditions](division-across-permitted-conditions.md) | 4 | 3 | 4 | 4 |
 | [Separation loses exactly the relation](separation-loses-the-relation.md) | 4 | 3 | 3 | 4 |
 | [What a pool's acts respond to](what-a-pools-acts-respond-to.md) | 4 | 3 | 4 | 4 |
 | [A whole persists through the arising of its parts](whole-persists-through-generation.md) | 4 | 3 | 4 | 4 |
@@ -123,7 +125,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Claims shown in context](claims-shown-in-context.md) | 4 | 2 | 4 | 10 |
 | [Evolution on descent](evolution-on-descent.md) | 4 | 2 | 2 | 4 |
 | [Complete diagnosability with fallible witnesses](fallible-witness-diagnosability.md) | 4 | 2 | 3 | 4 |
-| [Non-possessive support (L1-L3)](non-possessive-support.md) | 4 | 2 | 3 | 5 |
 | [What one move ensures, and covering of moves](one-move-covering.md) | 4 | 2 | 3 | 4 |
 | [Readers a loss removes, and the lock drawing them out](the-lock-draws-its-readers-out.md) | 4 | 2 | 2 | 4 |
 | [What taking all that is given excludes](what-taking-all-excludes.md) | 4 | 2 | 4 | 6 |
@@ -131,9 +132,10 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Experiment needs return](experiment-needs-return.md) | 4 | 1 | 2 | 5 |
 | [Graded significance and priority](graded-significance-and-priority.md) | 4 | 1 | 2 | 4 |
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
-| [The cost of acting on old readings](the-cost-of-acting-on-old-readings.md) | 4 | 1 | 4 | 4 |
+| [The error of acting on old readings](the-cost-of-acting-on-old-readings.md) | 4 | 1 | 4 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
 | [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 3 | 3 | 3 | 3 |
+| [Institutional dynamics: Hirschman exit-vs-voice feedback and Ibn Khaldun / Hong Liangji generational rate races](institutional-dynamics-exit-voice-and-generational-rate-race.md) | 3 | 3 | 3 | 3 |
 | [Reserve-coupled reading: the hold before steering, parametric L1-L3 bridges, and co-regulation](reserve-coupled-reading.md) | 3 | 3 | 3 | 5 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 3 | 3 | 3 | 3 |
 | [When success empties its reserve](when-success-spends-its-reserve.md) | 3 | 3 | 4 | 5 |
@@ -143,6 +145,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Capture through the rule: a selection whose rule reads the share it selects](capture-through-the-rule.md) | 3 | 2 | 3 | 3 |
 | [A continuing family cannot go unfed from beyond](continuing-self-fed-from-beyond.md) | 3 | 2 | 2 | 3 |
 | [When readings in context glue, for parity](gluing-under-parity.md) | 3 | 2 | 3 | 3 |
+| [Musical incommensurability, dissipative aesthetic persistence, and the six-word boundary cuts](harmony-aesthetics-and-six-word-boundaries.md) | 3 | 2 | 2 | 3 |
 | [Over a horizon, optima hold the greatest renewal](horizon-optima-hold-the-greatest-renewal.md) | 3 | 2 | 3 | 3 |
 | [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 3 | 2 | 3 | 4 |
 | [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 3 | 2 | 3 | 3 |
@@ -161,6 +164,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Readers reading readers](readers-reading-readers.md) | 3 | 1 | 2 | 3 |
 | [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](scale-irreducibility-hierarchy.md) | 3 | 1 | 1 | 3 |
 | [What training installs](what-training-installs.md) | 3 | 1 | 3 | 3 |
+| [When clearing receipts raises the assessment](when-clearing-receipts-raises-the-assessment.md) | 3 | 1 | 2 | 3 |
 | [Which selections survive and remain executable when the lumping changes](selection-when-the-lumping-changes.md) | 2 | 3 | 3 | 3 |
 | [Certificates over fault envelopes: sound, available exactly where separated](certificates-sound-and-available.md) | 2 | 2 | 2 | 2 |
 | [Classical definitions in the grammar](classical-definitions-in-the-grammar.md) | 2 | 2 | 1 | 6 |
@@ -204,6 +208,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [A goal along a lineage](a-goal-along-a-lineage.md) | 1 | 1 | 1 | 1 |
 | [A reading against the share does not ratchet](a-reading-against-the-share-does-not-ratchet.md) | 1 | 1 | 1 | 1 |
 | [A weighting falling faster than renewal ends the base](a-weighting-faster-than-renewal-ends-the-base.md) | 1 | 1 | 1 | 1 |
+| [Active inquiry margin sandwich, cascade alarm capture, delay obstructions, and blanket screening](active-inquiry-deadline-cascade-and-blankets.md) | 1 | 1 | 1 | 1 |
 | [Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived](amounts-by-unit-matchings.md) | 1 | 1 | 1 | 1 |
 | [Balance from thermodynamics' first law](balance-from-the-first-law.md) | 1 | 1 | 1 | 1 |
 | [Return grades](becoming-return-grades.md) | 1 | 1 | 1 | 1 |
@@ -221,6 +226,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Dormancy over a stretch, and final ending](dormancy-over-a-stretch.md) | 1 | 1 | 1 | 1 |
 | [Action forms scenes available for binding](enacted-scene-binding.md) | 1 | 1 | 1 | 2 |
 | [Endogenous detection before capture lock and split evidence](endogenous-detection-before-capture-lock.md) | 1 | 1 | 1 | 1 |
+| [Returning-loop persistence, multi-level carrying, J4 standard legitimacy, and retrospective endorsement wall](evaluative-legitimacy-j4-coupling-and-capture-walls.md) | 1 | 1 | 1 | 1 |
 | [Widening on late tails, and what carries a widening](eventual-widening.md) | 1 | 1 | 1 | 1 |
 | [Evidence through change: candidates propagated through every admitted change](evidence-through-change.md) | 1 | 1 | 1 | 2 |
 | [Exclusive footprints support all leaves](exclusive-footprint-support.md) | 1 | 1 | 1 | 1 |
@@ -232,6 +238,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Joint plans from a supported start](joint-plans-from-a-supported-start.md) | 1 | 1 | 1 | 1 |
 | [Keeping widening is generation that loses nothing](keeping-widening-is-generation-losing-nothing.md) | 1 | 1 | 1 | 1 |
 | [The laws of one step](laws-of-one-step.md) | 1 | 1 | 1 | 1 |
+| [Living language dynamics: arbiter-free co-lexicalization, reversible chunking vs. idiom drift, and provisional open morphism (Ru)](living-language-dynamics-coevolution-and-open-lexicon.md) | 1 | 1 | 1 | 1 |
 | [Loops lie within what a law reads, and a loop acting through a stock forms no earlier than its break](loops-within-what-a-law-reads.md) | 1 | 1 | 1 | 1 |
 | [Executed instructions transport candidate evidence](mediated-evidence-transport.md) | 1 | 1 | 1 | 1 |
 | [More needs more renewers](more-needs-renewers.md) | 1 | 1 | 1 | 1 |
@@ -281,7 +288,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [What persisting shows of an order](what-persisting-shows-of-an-order.md) | 1 | 1 | 1 | 1 |
 | [What seeking cannot separate](what-seeking-cannot-separate.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
-| [When clearing receipts raises the assessment](when-clearing-receipts-raises-the-assessment.md) | 1 | 1 | 1 | 1 |
 | [Where a reading locks](where-a-reading-locks.md) | 1 | 1 | 1 | 1 |
 | [The whole and its regions, and centers bounded by dependence](whole-and-regions-and-bounded-centers.md) | 1 | 1 | 1 | 1 |
 | [Wholes summed into a flow of their own: which laws pass, under which reading of need](wholes-summed-into-a-flow-of-their-own.md) | 1 | 1 | 1 | 1 |

@@ -110,7 +110,7 @@ theorem int_add_nonpos {a b : Int} (ha : a ≤ 0) (hb : b ≤ 0) : a + b ≤ 0 :
 
 theorem int_add_ge_one_left {a b : Int} (ha : (1 : Int) ≤ a) (hb : 0 ≤ b) : (1 : Int) ≤ a + b := by
   have t := int_add_le_add ha hb
-  rw [int_add_zero] at t
+  rw [Int.add_zero] at t
   exact t
 
 theorem int_add_ge_one_right {a b : Int} (ha : 0 ≤ a) (hb : (1 : Int) ≤ b) : (1 : Int) ≤ a + b := by
@@ -120,7 +120,7 @@ theorem int_add_ge_one_right {a b : Int} (ha : 0 ≤ a) (hb : (1 : Int) ≤ b) :
 
 theorem int_add_le_neg_one_left {a b : Int} (ha : a ≤ -1) (hb : b ≤ 0) : a + b ≤ -1 := by
   have t := int_add_le_add ha hb
-  rw [int_add_zero] at t
+  rw [Int.add_zero] at t
   exact t
 
 theorem int_add_le_neg_one_right {a b : Int} (ha : a ≤ 0) (hb : b ≤ -1) : a + b ≤ -1 := by
@@ -391,7 +391,7 @@ theorem affine_zero_corr_parity3 (c0 c1 c2 c3 : Int) :
     change sgn (parity3 x) * affinePoly c0 c1 c2 c3 x =
       sgn (parity3 x) * poly2 ⟨c0, c1, c2, c3, 0, 0, 0⟩ x
     unfold affinePoly poly2
-    rw [int_zero_mul, int_zero_mul, int_zero_mul, int_add_zero, int_add_zero, int_add_zero]) allBool3]
+    rw [int_zero_mul, int_zero_mul, int_zero_mul, Int.add_zero, Int.add_zero, Int.add_zero]) allBool3]
   exact quadratic_zero_corr_parity3 ⟨c0, c1, c2, c3, 0, 0, 0⟩
 
 theorem sgn_parity_mul_nonneg_of_sep (f : Bool × Bool × Bool → Int)

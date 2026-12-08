@@ -74,7 +74,7 @@
 
 ## 4. 连续体涌现、四维条件选择与非线性广义相对论（`LorentzianSpacetimeGravity`）
 
-1. **Loomis–Carlip 相变与 GH 连续极限（`A31`–`A35`）：** 在 `LorentzianSpacetimeGravity`（`PGS1B`，`137` 定理 / `256` 声明，`105/105` `HeadlineContracts`）中，`FourDimAndSyntheticTCD` 与 `LorentzianLengthAndRadar` 刻画了临界逆温度 $\beta_c$：$\beta < \beta_c$ 时 KR 三层偏序主导配分函数（`A31`: `kr_dominates_below_critical_beta`），$\beta > \beta_c$ 时 KR 病理被指数压制（`A32`: `kr_exponential_suppression_above_critical_beta`）；离散因果撒点收敛至洛伦兹度量极限（`A33`: `discrete_sprinkling_converges_to_lorentzian_limit`）；合成类时曲率-维数条件 $\mathrm{TCD}(K,N)$ 的熵凸性等价于 Raychaudhuri $\sqrt{A}$ 凹性（`A34`: `tcd_entropic_convexity_iff_raychaudhuri_concavity`）并导出类时 Bonnet–Myers 直径界（`A35`: `tcd_positive_implies_timelike_bonnet_myers_bound`）。
+1. **Loomis–Carlip 相变与 GH 连续极限（`A31`–`A35`）：** 在 `LorentzianSpacetimeGravity`（`PGS1B` + `PF1` Palatini 剥壳，`157` 定理 / `285` 声明，`119/119` `HeadlineContracts`）中，`FourDimAndSyntheticTCD` 与 `LorentzianLengthAndRadar` 刻画了临界逆温度 $\beta_c$：$\beta < \beta_c$ 时 KR 三层偏序主导配分函数（`A31`: `kr_dominates_below_critical_beta`），$\beta > \beta_c$ 时 KR 病理被指数压制（`A32`: `kr_exponential_suppression_above_critical_beta`）；离散因果撒点收敛至洛伦兹度量极限（`A33`: `discrete_sprinkling_converges_to_lorentzian_limit`）；合成类时曲率-维数条件 $\mathrm{TCD}(K,N)$ 的熵凸性等价于 Raychaudhuri $\sqrt{A}$ 凹性（`A34`: `tcd_entropic_convexity_iff_raychaudhuri_concavity`）并导出类时 Bonnet–Myers 直径界（`A35`: `tcd_positive_implies_timelike_bonnet_myers_bound`）。
 2. **条件性 $D = 3+1$ 维可存续选择（`A36`–`A39`）：** 传播外尔曲率自由度存在当且仅当 $D \ge 4$（`A38`: `weylComponents_pos_iff_ge_four`），稳定圆轨道存在当且仅当空间维数 $d = 3$（`A37`: `stable_bound_orbit_iff_spatial_dim_three`），二者交集唯一选出 $D = 3 + 1$（`A36`: `spacetime_4d_unique_viable_gravity_dimension`），但经 `ParamIndep` 严明该选择以观测条件为前提而非无条件绝对推导（`A39`: `dimension_selection_conditional_not_absolute`）。
 3. **非线性广义相对论与强场精确解（`A46`–`A53`）：** `NonlinearStrongFieldAndNullCone` 通过一阶 Palatini/Deser 三次自举导出完整非线性爱因斯坦方程（`A46`: `deser_palatini_bootstrap_eq_nonlinear_einstein`），弱场下无损闭回 `CFP10B` 泊松方程（`A47`: `nonlinear_weak_field_closes_cfp10b_poisson`），并给出精确 Schwarzschild 真空解（`A48`: `schwarzschild_vacuum_einstein_exact`）与非线性四极矩 pp-wave 辐射真空解（`A49`: `pp_wave_quadrupole_exact_vacuum`），同时刻画有限 $G_N > 0$ 的零锥紫外阻尼（`A50`: `finite_GN_null_focusing_damps_uv`）及对应 Mogni 量子引力三道开放壁垒的结构障碍（`A51`–`A53`）。
 
@@ -122,7 +122,7 @@
 |---|---|---|---|
 | `DiscreteCausalSpacetime` (`PGS1A`) | `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` | `e0329bc3b2f3` | `265` / `606`（`[]` ax） |
 | `CFP10B` (`#144`) | `gravity-attraction-bridge/gravity-attraction-bridge-verification.json` | `01d6df6ed610` | `49` / `74`（`Std 3`） |
-| `LorentzianSpacetimeGravity` (`PGS1B`) | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `10447e0dfb62` | `137` / `256`（`Std 3`） |
+| `LorentzianSpacetimeGravity` (`PGS1B`+`PF1`) | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `6e6d43a74f53` | `157` / `285`（`Std 3`） |
 | `CFP11C` (`#148`) | `typeiii-qnec/typeiii-qnec-verification.json` | `ef7d53a1040a` | `56` / `92`（`Std 3`） |
 | `CFP14` (`#152`) | `wall2-qg-nogo/wall2-qg-nogo-verification.json` | `60b86a9d1dc6` | `27` / `48`（`Std 3`） |
 

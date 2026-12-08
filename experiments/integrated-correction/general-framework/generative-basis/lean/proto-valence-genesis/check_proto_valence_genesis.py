@@ -213,8 +213,6 @@ MODULE_SPECS = [
             "ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling",
             "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
             "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
-            "ProtoValenceGenesis.ble_true_of_le",
-            "ProtoValenceGenesis.ble_false_of_lt",
             "ProtoValenceGenesis.calm_prefix_constant",
             "ProtoValenceGenesis.prefix_eq_of_pointwise",
             "ProtoValenceGenesis.onsetCueStream_ge",

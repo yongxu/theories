@@ -274,14 +274,14 @@
     ]
   },
   "live_post_m5_state": {
-    "active_periphery_modules": 136,
-    "active_mathlib_modules": 98,
-    "active_non_mathlib_modules": 38,
+    "active_periphery_modules": 139,
+    "active_mathlib_modules": 99,
+    "active_non_mathlib_modules": 40,
     "compat_alias_modules_remaining": 0,
-    "lakefile_lean_libs": 143,
+    "lakefile_lean_libs": 146,
     "active_layers": {
       "L0-universal": 1,
-      "L1-L3-constructive": 81,
+      "L1-L3-constructive": 84,
       "L2-continuous": 15,
       "L3-operator": 4,
       "bridges-domain": 35
@@ -295,7 +295,7 @@
     }
   },
   "canonicalized_targets": {
-    "total_live_records_scanned": 819,
+    "total_live_records_scanned": 824,
     "canonicalized_records_count": 7,
     "canonicalized_records": [
       "theories/becoming/results/records/dephasing-image-and-effect-compatibility.json",
@@ -484,7 +484,7 @@
     "canonical_mother_target_errors": [],
     "compat_alias_entries_remaining": [],
     "arch_compat_alias_remaining": {},
-    "total_live_records_scanned": 819,
+    "total_live_records_scanned": 824,
     "leftover_record_shell_paths": [],
     "record_binding_errors": [],
     "leftover_paper_shell_paths": [],
@@ -904,8 +904,8 @@
       }
     ],
     "manifest_sync": {
-      "lake_libs_count": 143,
-      "manifest_modules_count": 136,
+      "lake_libs_count": 146,
+      "manifest_modules_count": 139,
       "orphan_shell_libs_in_lakefile": [],
       "orphan_shell_entries_in_architecture": [],
       "missing_from_arch": [],
@@ -913,7 +913,7 @@
       "unregistered_lake_dirs": [],
       "unregistered_manifest_dirs": [],
       "manifest_errors": [],
-      "scanned_active_lean_files": 1422,
+      "scanned_active_lean_files": 1456,
       "leftover_lean_shell_imports": [],
       "reverse_cross_layer_edges": [],
       "package_scc_cycles": []
@@ -928,12 +928,12 @@
     },
     "foundation_freeze_tier_b": {
       "count_mode": "dynamic",
-      "active_total": 136,
-      "active_mathlib": 98,
-      "active_non_mathlib": 38,
+      "active_total": 139,
+      "active_mathlib": 99,
+      "active_non_mathlib": 40,
       "active_layers": {
         "L0-universal": 1,
-        "L1-L3-constructive": 81,
+        "L1-L3-constructive": 84,
         "L2-continuous": 15,
         "L3-operator": 4,
         "bridges-domain": 35

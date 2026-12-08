@@ -1,13 +1,33 @@
 {
  "record": "where-a-run-of-a-regime-comes-to-rest",
- "owner": "WD",
- "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
- "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
- "partial": {
-  "en": "Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.",
-  "zh": "仅含 WD 行其他记录之图所引用的区域。本记录其余定律尚未成图。"
- },
+ "owner": "FM3",
+ "written_by": "Original entry by Opus sessions for row WD (1 December 2026); completed across all 5 laws by row FM3 (8 December 2026)",
+ "checked_by": "verified entry-by-entry against Becoming/LastChange.lean, RegimeMargin.lean, and BandRest.lean by an isolated research subagent (FM3, 8 December 2026); its corrections applied",
  "entries": [
+  {
+   "id": "marked-run-still-within",
+   "kind": "region",
+   "where": {
+    "en": "Any determined law next : S → S with decidable equality ([DecidableEq S]), where a quantity q : S → Nat marks every step at which the state changes (never falls, rises strictly on change) and stays at most B ≤ d + q s along the orbit from s.",
+    "zh": "具有可判定相等（[DecidableEq S]）的任一确定之律 next : S → S，且有一个量 q : S → Nat 标记其变化（从不下降、改变时严格上升），沿从 s 出发的轨道始终不超过 B ≤ d + q s。"
+   },
+   "proves": {
+    "en": "Wherever next leaves s fixed, the run is still from step 0; under a bounded mark with B ≤ d + q s, the run becomes permanently still from some step N ≤ d, decided constructively at each step without omniscience.",
+    "zh": "凡 next 不动 s 之处，运行自第 0 步起静止；在 B ≤ d + q s 的有界标记下，运行最迟自某步 N ≤ d 起永久静止，每步由局部判定确定而无需全知。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.LastChange.still_of_fixed",
+    "Becoming.LastChange.still_succ",
+    "Becoming.LastChange.still_within",
+    "Becoming.LastChange.StillFrom"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "On S = Nat with next x = min (x + 1) 3 from s = 0, q = id marks every change and stays ≤ 3 = 3 + q 0, becoming permanently still at step N = 3 (orbit: 0, 1, 2, 3, 3, ...)."
+   }
+  },
   {
    "id": "regime-giving-rises",
    "kind": "region",
@@ -33,6 +53,169 @@
     "kind": "argued",
     "detail": "Draw H = 1, giving g z = 1 for every z (it rises weakly with what is left), hi = 3. The step is (x − 1) + 1: it sends 0 to 1 and every x from 1 to 3 to itself, so it keeps every level up to 3 within 3. From x = 0 the run is 0, 1, 1, …, still from step N = 1 ≤ 3. Argued, not stated in Lean."
    }
+  },
+  {
+   "id": "adjusted-monotone-halves-rest",
+   "kind": "region",
+   "where": {
+    "en": "The adjusted step (x, r) ↦ (x − H + A (x − H) r, A (x − H) r) where A rises weakly with what is left and with recent giving (Adjusted.Rises A), and the first step moves monotonically in both coordinates (Below p (step p) inside Band A H hi, or Below (step p) p anywhere).",
+    "zh": "调整之步 (x, r) ↦ (x − H + A (x − H) r, A (x − H) r)，其中 A 随所剩与近来所给而微升（Adjusted.Rises A），且第一步在两个分量上同向移动（带内升 Below p (step p)，或任意处降 Below (step p) p）。"
+   },
+   "proves": {
+    "en": "Adjusted.step keeps the componentwise order (step_mono). If the first step lowers neither level nor recent giving (within Band A H hi, from x ≤ hi, r ≤ hi), the entire run is non-decreasing and rests within 2 * hi − (x + r) steps (rests_rising). If the first step raises neither coordinate, the entire run is non-increasing and rests within x + r steps without needing a band (rests_falling).",
+    "zh": "调整之步保持分量序（step_mono）。若首步既不降水平也不降近来所给（在带 Band A H hi 内且 x ≤ hi, r ≤ hi），全运行不降并在 2 * hi − (x + r) 步内静止；若首步既不升水平也不升近来所给，全运行不升并在 x + r 步内静止（无需带上界）。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Adjusted.Rises",
+    "Becoming.RegimeMargin.Adjusted.Below",
+    "Becoming.RegimeMargin.Adjusted.Band",
+    "Becoming.RegimeMargin.Adjusted.step_mono",
+    "Becoming.RegimeMargin.Adjusted.sum_lt_of_below",
+    "Becoming.RegimeMargin.Adjusted.given_le_level",
+    "Becoming.RegimeMargin.Adjusted.in_band",
+    "Becoming.RegimeMargin.Adjusted.run_rises",
+    "Becoming.RegimeMargin.Adjusted.run_falls",
+    "Becoming.RegimeMargin.Adjusted.rests_rising",
+    "Becoming.RegimeMargin.Adjusted.rests_falling"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Adjusted.rests_short"
+   }
+  },
+  {
+   "id": "adjusted-arbitrary-start-comes-to-rest",
+   "kind": "region",
+   "where": {
+    "en": "An adjusted regime satisfying Adjusted.Rises A, Adjusted.RestsAtDraw A g H, and Adjusted.Band A H hi, from any initial state x ≤ hi and r ≤ hi (even when the first step raises one coordinate and lowers the other).",
+    "zh": "满足 Adjusted.Rises A、Adjusted.RestsAtDraw A g H 与 Adjusted.Band A H hi 的调整体制，从带内任意初态 x ≤ hi, r ≤ hi 出发（即便首步一升一降）。"
+   },
+   "proves": {
+    "en": "Wherever r ≤ x (which holds from step 1 onward by given_le_level), every step that neither raises nor lowers both coordinates together strictly lowers Adjusted.unordered H p (unordered_falls; bounded above by hi + 2 via unordered_le, and at most 1 below H via unordered_below). Consequently every run from x ≤ hi, r ≤ hi within the band comes to rest within 3 * hi + 3 steps at an AtRest fixed point: either at or above the draw with r = H and the underlying regime fixed, or below the draw with x < H, x = r, and A 0 r = r (fixed_iff, comes_to_rest).",
+    "zh": "只要满足 r ≤ x（由 given_le_level 从第 1 步起恒成立），凡两个分量不同升亦不同降的一步必使 Adjusted.unordered H p 严格下降（unordered_falls；在带内上界为 hi + 2，汲取之下不超过 1）。由此带内自 x ≤ hi, r ≤ hi 出发的每个运行至多在 3 * hi + 3 步后静止于 AtRest 不动点：或在汲取及以上且 r = H 且基础体制不动，或在汲取以下且 x < H、x = r 且 A 0 r = r（fixed_iff, comes_to_rest）。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Adjusted.unordered",
+    "Becoming.RegimeMargin.Adjusted.unordered_below",
+    "Becoming.RegimeMargin.Adjusted.unordered_le",
+    "Becoming.RegimeMargin.Adjusted.unordered_falls",
+    "Becoming.RegimeMargin.Adjusted.rests_from",
+    "Becoming.RegimeMargin.Adjusted.AtRest",
+    "Becoming.RegimeMargin.Adjusted.fixed_iff",
+    "Becoming.RegimeMargin.Adjusted.comes_to_rest"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Adjusted.rests_short"
+   }
+  },
+  {
+   "id": "rest-below-draw-short",
+   "kind": "region",
+   "where": {
+    "en": "Constant giving A e r = 1 under draw H = 2 within band hi = 1, started at level x = 1 and recent giving r = 1.",
+    "zh": "常设汲取 H = 2、带上界 hi = 1 下的常给予 A e r = 1，自水平 x = 1 与近来所给 r = 1 出发。"
+   },
+   "proves": {
+    "en": "The hypotheses Rises, RestsAtDraw (nowhere fixed at draw), and Band hold, and the run rests permanently at (1, 1) below the draw at every step n.",
+    "zh": "上升、依汲取静止与保带前提皆满足，而运行在每一步 n 都停留在汲取之下的 (1, 1)。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RegimeMargin.Adjusted.rests_short",
+    "Becoming.RegimeMargin.Adjusted.AtRest"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Adjusted.rests_short"
+   }
+  },
+  {
+   "id": "without-rising-giving-alternates",
+   "kind": "region",
+   "where": {
+    "en": "Within a kept band (hi = 2, draw H = 1), giving that falls as what is left rises: Alternation.giving gives 2 at 0 and 0 above 0, started from 1 (or (1, 2) in the adjusted system).",
+    "zh": "在保持的带内（hi = 2, 汲取 H = 1），随所剩上升反而下降的给予：Alternation.giving 在 0 处给 2、余处给 0，自 1（或调整态 (1, 2)）出发。"
+   },
+   "proves": {
+    "en": "Both the regime and adjusted step keep the band up to 2, and even start with both adjusted components rising on step 1, yet giving fails monotonicity and both runs alternate indefinitely between 1 and 2, never still from any N.",
+    "zh": "体制与调整步均保持至 2 的带，且调整态首步两分量均上升，但给予不单调，两条运行都在 1 与 2 之间永久交替，从不静止于任何 N。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RegimeMargin.Alternation.giving",
+    "Becoming.RegimeMargin.Alternation.keeps",
+    "Becoming.RegimeMargin.Alternation.returns",
+    "Becoming.RegimeMargin.Alternation.alternates"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Alternation.alternates"
+   }
+  },
+  {
+   "id": "without-band-climbs-forever",
+   "kind": "region",
+   "where": {
+    "en": "Without a kept band (no upper cap hi), gated rising giving Crossing.giving (0 below 2, 4 at ≥ 2) under draw H = 3 from level 5 (or (5, 3)).",
+    "zh": "无保持带上界（无上限 hi）时，门限上升给予 Crossing.giving（小于 2 给 0，≥ 2 给 4）在汲取 H = 3 下自水平 5（或 (5, 3)）出发。"
+   },
+   "proves": {
+    "en": "Giving rises monotonically with what is left (and RestsAtDraw holds for A e _ = giving e), yet from 5 the level equals n + 5 at step n and neither the regime nor the adjusted run is ever still.",
+    "zh": "给予随所剩单调上升，但自 5 出发第 n 步的水平恒为 n + 5，体制运行与调整运行皆永不静止。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RegimeMargin.Crossing.giving",
+    "Becoming.RegimeMargin.Crossing.giving_rises",
+    "Becoming.RegimeMargin.Crossing.climbs",
+    "Becoming.RegimeMargin.Crossing.rises_without_rest"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Crossing.rises_without_rest"
+   }
+  },
+  {
+   "id": "band-needed-for-rest",
+   "kind": "decides",
+   "where": {
+    "en": "Sufficient: together with rising giving (Adjusted.Rises), keeping a finite band (Band A H hi) guarantees every run from within the band comes to rest within 3 * hi + 3 steps (Adjusted.comes_to_rest); dropping the band lets gated rising giving climb forever (Crossing.rises_without_rest).",
+    "zh": "充分条件：在给予单调上升之上，保持有限带 Band A H hi 足以保证带内运行于 3 * hi + 3 步内静止；去掉带上界时，门限上升的给予可无限攀升而不止。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "adjusted-arbitrary-start-comes-to-rest",
+    "without-band-climbs-forever"
+   ],
+   "declarations": [
+    "Becoming.RegimeMargin.Adjusted.comes_to_rest",
+    "Becoming.RegimeMargin.Crossing.rises_without_rest"
+   ]
+  },
+  {
+   "id": "rising-giving-needed-in-band",
+   "kind": "decides",
+   "where": {
+    "en": "Sufficient: within a finite kept band, monotonicity of giving with what is left guarantees rest within hi steps (rests_within); dropping monotonicity permits persistent oscillation inside the band (Alternation.alternates).",
+    "zh": "充分条件：在有限保持带内，给予随所剩单调上升足以保证 hi 步内静止；去掉单调性则带内仍可永久震荡。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "regime-giving-rises",
+    "without-rising-giving-alternates"
+   ],
+   "declarations": [
+    "Becoming.RegimeMargin.rests_within",
+    "Becoming.RegimeMargin.Alternation.alternates"
+   ]
   }
  ]
 }

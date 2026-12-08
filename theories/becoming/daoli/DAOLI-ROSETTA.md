@@ -2,9 +2,10 @@
 
 # The Daoli / Wisdom Rosetta (`DAOLI-ROSETTA` · Common Ground Translation Layer `⇄`)
 
-[Home](../../../README.md) · [中文](DAOLI-ROSETTA.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [Brief `WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [Crosswalk](../results/atlas/CROSSWALK.md)
+[Home](../../../README.md) · [中文](DAOLI-ROSETTA.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [Map of Wisdom (Entrypoint)](THE-MAP-OF-WISDOM.md) · [Brief `WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [`Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.md) · [Crosswalk](../results/atlas/CROSSWALK.md)
 
 > Start with a familiar expression and follow it to the corresponding theorem. The verified Lean declaration sets the premises, the controlled English and Chinese statements explain the theorem, and the Classical Chinese line is a mnemonic. Each entry also names an observation that would count against the proposed correspondence.
+> **Bridge Hierarchy (Layer 2 Rosetta Reference):** Layer 1 canonical human entrypoint is [`THE-MAP-OF-WISDOM.md`](THE-MAP-OF-WISDOM.md); Layer 2 compiled references are this Rosetta, [`WISDOM-KERNEL.md`](WISDOM-KERNEL.md), and [`BREAKAGE-ATLAS.md`](BREAKAGE-ATLAS.md); Layer 3 `Daoli-Wen 2.0` compiler & glyph-DAG specs live in [`DAOLI-WEN-FULL-MAP.md`](DAOLI-WEN-FULL-MAP.md), [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md), and [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md).
 
 ## Invariants and firewalls of the formal mathematical kernel
 

@@ -311,7 +311,8 @@ def _topological_l1_deps(roots: list[str]) -> list[tuple[str, Path]]:
             return
         src = _find_l1_source(m)
         require(src is not None, f"Unable to locate L1 prerequisite module {m!r}")
-        assert src is not None  # unreachable guard; kept out of runtime checks via require above
+        if src is None:  # unreachable guard; kept -O-safe via explicit branch instead of bare assert
+            raise RuntimeError(f"Unable to locate L1 prerequisite module {m!r}")
         code = strip_comments_lexical(src.read_text(encoding="utf-8"))
         for imp in re.findall(r"^\s*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", code, re.M):
             dfs(imp)

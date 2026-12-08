@@ -3629,7 +3629,7 @@
    "kind": "agreement",
    "declarations": [
     "Becoming.share_rises",
-    "Becoming.Flow.Balances.rise_paid_from_beyond",
+    "Becoming.Flow.Balances.rise_drawn_from_beyond",
     "Becoming.Flow.rise_with_fall",
     "Becoming.Flow.continuing_excludes",
     "Becoming.Flow.rise_netGiver"
@@ -3656,10 +3656,11 @@
     }
    ],
    "relational": "What rises in one place is given from another within one exchange; the passage names the direction in which the low feeds the high.",
-   "reading": "AI 的读法：“损不足以奉有馀”是本切片最清楚的一种集体吸引子的描述。脊柱给出确切结构：每次上升都是被给予的（`Flow.rise_netGiver`）；在平衡的流中，一族的上升完全由族外给予（`Flow.Balances.rise_paid_from_beyond`）；同一交换中一员上升则另一员下降（`Flow.rise_with_fall`）；当一种目标的承载者留下更多后代时，其份额严格上升（`share_rises`）；持续的全拿者使旁边的其他拿取者无法继续（`Flow.continuing_excludes`）。这些是关于方向与来源的定律，不含评价；把它判为“不然”需要延续条件与比较承诺。",
+   "reading": "AI 的读法：“损不足以奉有馀”是本切片最清楚的一种集体吸引子的描述。脊柱给出确切结构：每次上升都是被给予的（`Flow.rise_netGiver`）；在平衡的流中，一族的上升完全由族外给予（`Flow.Balances.rise_drawn_from_beyond`）；同一交换中一员上升则另一员下降（`Flow.rise_with_fall`）；当一种目标的承载者留下更多后代时，其份额严格上升（`share_rises`）；持续的全拿者使旁边的其他拿取者无法继续（`Flow.continuing_excludes`）。这些是关于方向与来源的定律，不含评价；把它判为“不然”需要延续条件与比较承诺。",
    "reading_en": "AI reading: 'taking from those who lack to offer to those who have more' matches the laws that every rise is given, a rise is given from beyond, one member rises only as another falls, and a carrier's share rises; the verdict that this is wrong needs the continuation condition and the comparison commitment.",
    "mapper": "lao",
-   "layer": "经"
+   "layer": "经",
+   "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
   },
   {
    "id": "lao-31-bing-zhe-bu-xiang",
@@ -9657,7 +9658,7 @@
    "kind": "divergence",
    "declarations": [
     "Becoming.RelativePosition.change_opposed",
-    "Becoming.Flow.Balances.rise_paid_from_beyond",
+    "Becoming.Flow.Balances.rise_drawn_from_beyond",
     "Becoming.Withholding.withholding_absorbs",
     "Becoming.Flow.Balances.consumption_ends_with_feeders",
     "Becoming.Redundant.either_suffices"
@@ -9677,7 +9678,8 @@
    "relational": "State and people are set as rival positions: the state rises as the people fall, and all giving passes through one opening.",
    "reading": "AI 读法：\"民弱国强\"把整体与其部分读成相对位置。相对位置确是零和（change_opposed），但整体的存量不是位置：一个家族在一步中的上升，至多是参与者从家族之外所取（rise_paid_from_beyond），国从民所取不是\"民与国\"整体的上升。\"利出一孔\"使一切给予经过一个给予者：一处停止给予在其可达家族中结束一切给予（withholding_absorbs）；一切供给都不受支持时，消耗至多持续存量水平那么多步（consumption_ends_with_feeders）；而两个可互替的供给者任一即足（Redundant.either_suffices）。《弱民》以\"有道\"称弱民（10 月 6 日研究保留的反例）：道被用来命名中心对其部分的争胜。分歧。",
    "reading_en": "民弱国强 treats the whole and its part as rival positions; positions are zero-sum (change_opposed), but the whole's stock is not a position, and a family's rise is paid from beyond it (rise_paid_from_beyond). \"Profit from one opening\" hangs all giving on one giver whose withholding ends what it reaches (withholding_absorbs), where either of two feeders would suffice (either_suffices).",
-   "mapper": "other"
+   "mapper": "other",
+   "corrected": "names follow the LI100 Wave 2 hygiene rename (55ca76e489), statement unchanged"
   },
   {
    "id": "shangjunshu-yi-shang-yi-xing-yi-jiao",

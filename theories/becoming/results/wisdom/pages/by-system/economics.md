@@ -13,7 +13,7 @@
 | economics/investing | 1 | 1 | 1 |
 | economics/portfolio-theory | 1 | 1 | 1 |
 | economics/practical-risk | 1 | 1 | 1 |
-| economics/wamotopia | 4 | 4 | 5 |
+| economics/wamotopia | 4 | 4 | 6 |
 
 ## economics/cooperative-infrastructure
 
@@ -103,6 +103,7 @@ Original withheld (copyright)
 
 - `s-economics-wamo-self-reproducing-automation` · independent line `s-economics-wamo-self-reproducing-automation` · [eng](../by-language/eng.md)
 - Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claims 23, 24, 96 · crosswalk cx-wamo-self-reproducing-automation, quote, Repository crosswalk, cx-wamo-self-reproducing-automation, verbatim excerpt attributed to theories/wamotopia-and-the-wamo-protocol/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · second reader reads it as **no-counterpart** (disagree): Blind reader rated biological self-reproduction and exponential growth as no-counterpart to linear Nat reserve/debt mechanics in M1-M5; FM3 linked to unreset linear accumulation bounds conservatively. — it can, like a living body, self-reproduce and self-maintain, and grow exponentially given sufficient resources
 - [w-reversal](../w-reversal.md) · **divergence** · **checked** by a second reader — That a system of factories building robots that build further factories can reproduce and maintain itself and grow exponentially given sufficient resources: across every step of a balanced flow a family rises by at most what flows into a family containing it and what is drawn from beyond (Flow.Balances.stock_inflow, Flow.Balances.rise_bounded_by_beyond_inflow, consequences), so a rise needs its inflow or a draw from beyond; the record does not prove that sufficient inflow makes any family reproduce, maintain itself or compound.
 
 <span lang="eng-Latn">the emergent pattern from many local consensuses can guide us, collectively, toward better futures</span>

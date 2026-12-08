@@ -5,7 +5,7 @@
     "propext"
   ],
   "anti_drift_gates": {
-    "declarations_scanned": 71,
+    "declarations_scanned": 126,
     "findings": {
       "gate2_underscore_premises": [],
       "gate3a_empty_firewall2": [],
@@ -20,18 +20,18 @@
       "gate3b": true,
       "gate3c": true
     },
-    "theorems_scanned": 41
+    "theorems_scanned": 80
   },
   "bridge_module": "ApproxHSMIAndEffectiveQNEC",
   "checker_files": {
-    "HeadlineContracts.lean": "2c4dbef05d1b25247ff2053dbedc884f33136f4a8e36b0f6206a0d8b92afec95",
-    "check_approx_hsmi_effective_qnec.py": "d3d661ecf098ccc8dbda37b87eb3ca3ed85039c50398981610dce09b15d47b17",
-    "test_approx_hsmi_effective_qnec_tampers.py": "5880106dd3828dd08e0f529477adcec64f627c7ddfe542f804f9f1a5f3a720d9"
+    "HeadlineContracts.lean": "dc1bf3232ac07785fcc5443824e3ef3f3448ee1ecc2f06e2d631f6615a69871e",
+    "check_approx_hsmi_effective_qnec.py": "491bc2a59cfc5f0a382ca01639a2984759baf010e62e1de94c18fa43c26383f2",
+    "test_approx_hsmi_effective_qnec_tampers.py": "c5760af47ed6fea595b3dd3af9742fde29fbb5ba6e92e65a3f0b0501f4952820"
   },
   "counts": {
-    "def": 24,
-    "theorem": 41,
-    "type": 6
+    "def": 38,
+    "theorem": 80,
+    "type": 8
   },
   "frozen": {
     "diff_main_tip": [],
@@ -55,8 +55,8 @@
       "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
       "gravity-attraction-bridge/GravityAttractionBridge",
       "gravity-attraction-bridge/GravityAttractionBridge.lean",
-      "lorentzian-continuum-emergence/LorentzianContinuumEmergence",
-      "lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
+      "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity",
+      "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean",
       "typeiii-qnec/TypeIIIQNEC",
       "typeiii-qnec/TypeIIIQNEC.lean"
     ],
@@ -65,12 +65,12 @@
       "papers/README.md",
       "_process/FOUNDATION-FREEZE-v1.json"
     ],
-    "head": "025d7e46e743cc04b62720cf207cbe16cdb0bdc1",
-    "main": "cb84fcce987f0b1a946d44cf061520d02e241686",
+    "head": "21b11af5a77e6e3dee76f915c5c24c86afefc9e7",
+    "main": "21b11af5a77e6e3dee76f915c5c24c86afefc9e7",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
-  "headline_contract_count": 30,
+  "headline_contract_count": 58,
   "headline_contracts_verified": true,
   "modules": {
     "ApproxHSMIAndEffectiveQNEC": {
@@ -82,7 +82,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 75
+          "line": 91
         },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw": {
           "axioms": [
@@ -91,7 +91,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 111
+          "line": 131
         },
         "ApproxHSMIAndEffectiveQNEC.EffectiveWindowWith4DQFT": {
           "axioms": [
@@ -100,7 +100,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 205
+          "line": 328
         },
         "ApproxHSMIAndEffectiveQNEC.EffectiveWindowWithStrongQG": {
           "axioms": [
@@ -109,7 +109,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 239
+          "line": 362
         },
         "ApproxHSMIAndEffectiveQNEC.EternalEffectiveWindowLog": {
           "axioms": [
@@ -118,7 +118,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 273
+          "line": 396
         },
         "ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTCertified": {
           "axioms": [
@@ -127,7 +127,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 209
+          "line": 332
         },
         "ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTSpec": {
           "axioms": [
@@ -136,7 +136,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 195
+          "line": 318
         },
         "ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGCertified": {
           "axioms": [
@@ -145,7 +145,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 243
+          "line": 366
         },
         "ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGSpec": {
           "axioms": [
@@ -154,7 +154,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 229
+          "line": 352
         },
         "ApproxHSMIAndEffectiveQNEC.WindowDefectLogAgree": {
           "axioms": [
@@ -163,7 +163,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 269
+          "line": 392
         },
         "ApproxHSMIAndEffectiveQNEC.approxHSMIBoundaryWitness": {
           "axioms": [
@@ -172,7 +172,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 301
+          "line": 424
         },
         "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness": {
           "axioms": [
@@ -181,7 +181,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 149
+          "line": 218
         },
         "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_holds": {
           "axioms": [
@@ -190,7 +190,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 132
+          "line": 168
         },
         "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_inhabited": {
           "axioms": [
@@ -199,7 +199,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 185
+          "line": 282
         },
         "ApproxHSMIAndEffectiveQNEC.approx_hsmi_cannot_entail_target": {
           "axioms": [
@@ -208,7 +208,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 325
+          "line": 448
         },
         "ApproxHSMIAndEffectiveQNEC.approx_hsmi_evaluative_non_entails": {
           "axioms": [
@@ -217,7 +217,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 315
+          "line": 438
         },
         "ApproxHSMIAndEffectiveQNEC.effective_window_cannot_entail_4d_continuum_qft": {
           "axioms": [
@@ -226,7 +226,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 215
+          "line": 338
         },
         "ApproxHSMIAndEffectiveQNEC.finite_window_defect_logs_never_certify_eternal_effective_law": {
           "axioms": [
@@ -235,7 +235,16 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 280
+          "line": 403
+        },
+        "ApproxHSMIAndEffectiveQNEC.joint_wall1_bypass_wall2_approach_qfc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 294
         },
         "ApproxHSMIAndEffectiveQNEC.perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg": {
           "axioms": [
@@ -244,7 +253,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 249
+          "line": 372
         },
         "ApproxHSMIAndEffectiveQNEC.unproved4DContinuumQFT": {
           "axioms": [
@@ -253,7 +262,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 200
+          "line": 323
         },
         "ApproxHSMIAndEffectiveQNEC.unprovedStrongNonPerturbativeQG": {
           "axioms": [
@@ -262,15 +271,16 @@
             "propext"
           ],
           "kind": "def",
-          "line": 234
+          "line": 357
         }
       },
       "authored_def_count": 10,
-      "authored_theorem_count": 7,
+      "authored_theorem_count": 8,
       "authored_type_count": 4,
       "expected_theorems": [
         "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_holds",
         "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_inhabited",
+        "ApproxHSMIAndEffectiveQNEC.joint_wall1_bypass_wall2_approach_qfc",
         "ApproxHSMIAndEffectiveQNEC.effective_window_cannot_entail_4d_continuum_qft",
         "ApproxHSMIAndEffectiveQNEC.perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg",
         "ApproxHSMIAndEffectiveQNEC.finite_window_defect_logs_never_certify_eternal_effective_law",
@@ -282,7 +292,10 @@
         "Init",
         "Init",
         "ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI",
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation",
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC",
         "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC",
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGraining",
         "ApproxHSMIAndEffectiveQNEC.TwoSidedWindowAndMotherFold",
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
@@ -371,6 +384,14 @@
           "kind": "def"
         },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig.cut": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -490,6 +511,14 @@
           ],
           "kind": "theorem"
         },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig.hφk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig.k": {
           "axioms": [
             "Classical.choice",
@@ -578,6 +607,14 @@
           ],
           "kind": "def"
         },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig.win": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig.Δx": {
           "axioms": [
             "Classical.choice",
@@ -626,6 +663,22 @@
           ],
           "kind": "def"
         },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.bogoliubovApproxHSMI": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.capacityWindowProps": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.casesOn": {
           "axioms": [
             "Classical.choice",
@@ -635,6 +688,14 @@
           "kind": "def"
         },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.clpwLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.cocycleCutoffIndep": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -667,6 +728,14 @@
           "kind": "theorem"
         },
         "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.optimalWindowLowerBound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw.perturbativeEnv": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -980,6 +1049,50 @@
           ],
           "kind": "theorem"
         },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_10": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_12": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_13": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_14": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_15": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_2": {
           "axioms": [
             "Classical.choice",
@@ -1026,6 +1139,22 @@
           ],
           "kind": "theorem"
         },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "ApproxHSMIAndEffectiveQNEC.finite_window_defect_logs_never_certify_eternal_effective_law._proof_1_1": {
           "axioms": [
             "Quot.sound",
@@ -1034,7 +1163,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "3f6995e4d70fa31ea7c83fd1b368d7af4922747075064f852742686a97f3fd03",
+      "sha256": "fb1091a6fbfd0364c3ff09a9b2c6cc2cb0c4bd795e33ecae1fcecf37e53e28ff",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1122,7 +1251,7 @@
         "Init",
         "Init",
         "InevitableLaws.HorizonThermodynamicsAndGravity",
-        "LorentzianContinuumEmergence.KRPhaseSuppression",
+        "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD",
         "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
         "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
         "Mathlib.Analysis.Calculus.Deriv.Basic",
@@ -1139,7 +1268,1414 @@
           "kind": "theorem"
         }
       },
-      "sha256": "b64c67906fc947139c7d4d04ac51555d36ef79a8cbcb3fe9d025f3124de527fb",
+      "sha256": "770e8b2911ccbc508648ad4db9dbf488719f27c25d8c5ce5d73024fb31f16df4",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGraining": {
+      "authored": {
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 51
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarseRatio": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 67
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 238
+        },
+        "ApproxHSMIAndEffectiveQNEC.discrete_second_diff_between_bounds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 180
+        },
+        "ApproxHSMIAndEffectiveQNEC.discrete_second_diff_qnec_error_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 208
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 73
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 259
+        },
+        "ApproxHSMIAndEffectiveQNEC.planckArea": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 64
+        },
+        "ApproxHSMIAndEffectiveQNEC.sub_planck_aliasing_breaks_discrete_qnec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 284
+        },
+        "ApproxHSMIAndEffectiveQNEC.symm_second_diff_le_of_second_deriv_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 97
+        },
+        "ApproxHSMIAndEffectiveQNEC.windowG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 61
+        }
+      },
+      "authored_def_count": 3,
+      "authored_theorem_count": 7,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G",
+        "ApproxHSMIAndEffectiveQNEC.symm_second_diff_le_of_second_deriv_le",
+        "ApproxHSMIAndEffectiveQNEC.discrete_second_diff_between_bounds",
+        "ApproxHSMIAndEffectiveQNEC.discrete_second_diff_qnec_error_bound",
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks",
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec",
+        "ApproxHSMIAndEffectiveQNEC.sub_planck_aliasing_breaks_discrete_qnec"
+      ],
+      "file": "ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC",
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC",
+        "GravityAttractionBridge.QuantumFocusingAndQNEC",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.a": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.hScale": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.ha": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.hbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.hhbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.hη": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.Δx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow.η_S": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.sub_planck_aliasing_breaks_discrete_qnec._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "b8214112a13321bcda6acd6efc3cdecd5873b54be8da5d3abc34c99f425aba7e",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation": {
+      "authored": {
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseFun": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 110
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseFun_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 120
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 129
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 156
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 146
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_comm_pointProj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 198
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_hasDerivAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 260
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_mem_affineAlgAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 209
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_opNorm_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 193
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 185
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 149
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 529
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_conjugation_second_deriv_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 773
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_derives_approx_qnec_lower_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 882
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_derives_l2_approx_hsmi": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 672
+        },
+        "ApproxHSMIAndEffectiveQNEC.complex_exp_I_sub_one_sub_I_norm_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 216
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealFun": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 47
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealFun_norm_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 58
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 73
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 89
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp_opNorm_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 93
+        },
+        "ApproxHSMIAndEffectiveQNEC.duhamel_approx_hsmi_defect_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 399
+        },
+        "ApproxHSMIAndEffectiveQNEC.duhamel_unitary_flow_defect_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 347
+        },
+        "ApproxHSMIAndEffectiveQNEC.l2_bogoliubov_derives_hsmi_and_qnec_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 963
+        },
+        "ApproxHSMIAndEffectiveQNEC.star_bogPhaseOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 168
+        },
+        "ApproxHSMIAndEffectiveQNEC.star_diagRealOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 97
+        }
+      },
+      "authored_def_count": 5,
+      "authored_theorem_count": 21,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp_opNorm_le",
+        "ApproxHSMIAndEffectiveQNEC.star_diagRealOp",
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_unitary",
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp_hasDerivAt",
+        "ApproxHSMIAndEffectiveQNEC.duhamel_unitary_flow_defect_bound",
+        "ApproxHSMIAndEffectiveQNEC.duhamel_approx_hsmi_defect_bound",
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_derives_l2_approx_hsmi",
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_conjugation_second_deriv_bound",
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_derives_approx_qnec_lower_bound",
+        "ApproxHSMIAndEffectiveQNEC.l2_bogoliubov_derives_hsmi_and_qnec_bound"
+      ],
+      "file": "ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseFun._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogPhaseOp._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_12": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_13": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_14": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_15": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_16": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_17": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_18": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_19": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealFun._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealFun._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.diagRealOp.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "feb633f8c9b62dbc781931bf02cc8568b7e98a9d12ce49add523168d18460c44",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC": {
+      "authored": {
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 59
+        },
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_flow_instantiates_perturbative_null_cut": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 138
+        },
+        "ApproxHSMIAndEffectiveQNEC.curvedErrorBudget": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 44
+        },
+        "ApproxHSMIAndEffectiveQNEC.curvedErrorBudget_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 47
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 82
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 94
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutErrorBudget": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 91
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutSGenDD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 85
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutSGenDD_add_cutSRelDD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 101
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutSRelDD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 88
+        },
+        "ApproxHSMIAndEffectiveQNEC.flat_stationary_limit_recovers_exact_clpw_qfc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 312
+        },
+        "ApproxHSMIAndEffectiveQNEC.perturbative_approx_hsmi_operator_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 280
+        },
+        "ApproxHSMIAndEffectiveQNEC.perturbative_curved_cut_realizes_approx_hsmi": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 128
+        },
+        "ApproxHSMIAndEffectiveQNEC.small_curvature_neighborhood_preserves_qfc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 268
+        },
+        "ApproxHSMIAndEffectiveQNEC.strong_expansion_tidal_defect_breaks_perturbative_qfc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 327
+        },
+        "ApproxHSMIAndEffectiveQNEC.sub_expansion_shear_assists_focusing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 251
+        },
+        "ApproxHSMIAndEffectiveQNEC.toApproxHSMIData": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 109
+        }
+      },
+      "authored_def_count": 6,
+      "authored_theorem_count": 10,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "ApproxHSMIAndEffectiveQNEC.curvedErrorBudget_nonneg",
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split",
+        "ApproxHSMIAndEffectiveQNEC.cutSGenDD_add_cutSRelDD",
+        "ApproxHSMIAndEffectiveQNEC.perturbative_curved_cut_realizes_approx_hsmi",
+        "ApproxHSMIAndEffectiveQNEC.bogoliubov_flow_instantiates_perturbative_null_cut",
+        "ApproxHSMIAndEffectiveQNEC.sub_expansion_shear_assists_focusing",
+        "ApproxHSMIAndEffectiveQNEC.small_curvature_neighborhood_preserves_qfc",
+        "ApproxHSMIAndEffectiveQNEC.perturbative_approx_hsmi_operator_bound",
+        "ApproxHSMIAndEffectiveQNEC.flat_stationary_limit_recovers_exact_clpw_qfc",
+        "ApproxHSMIAndEffectiveQNEC.strong_expansion_tidal_defect_breaks_perturbative_qfc"
+      ],
+      "file": "ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation",
+        "Wall2QuantumGravityNoGo.ShearHSMINoGo",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.A": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.K_exp''": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.R_tidal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.Rkk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.T_kk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hDefect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hEin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hModDefect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hRtidal": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hsmiDefect": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.hσ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.sOut''": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.θ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut.σSq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "ApproxHSMIAndEffectiveQNEC.curvedErrorBudget._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.curvedErrorBudget._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.toApproxHSMIData._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "ApproxHSMIAndEffectiveQNEC.toApproxHSMIData._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "e27a8179fa302b98d3b88eea2493c6bda2e368de77a8a974e0b50ab2bd6f1762",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2498,16 +4034,22 @@
   "package": "ApproxHSMIAndEffectiveQNEC",
   "python_optimize": true,
   "row": "CFP15",
-  "scope": "Weakly Curved Approximate HSMI & Two-Sided Finite-Capacity Effective QNEC (CFP15, strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], zero UniversalKernel and zero CausalMetricEquivalence imports): (1) WeaklyCurvedApproxHSMI: ApproxHSMI on VonNeumannAlgebra H with operator-norm affine defect <= eps_IR * (1 + |lam| * exp(-2*pi*t)) and irDefect = c_sigma*sigmaSq*dx^2 + c_R*|R|*dx^2, zero-defect equivalence to TypeIIIQNEC.HalfSidedModularInclusion, concrete sheared L2Real unitary witness shearedL2ApproxHSMI breaking exact HSMI for 0 < delta < pi, Mathlib HasDerivAt perturbative KMS-strip QNEC (S_rel'' >= -eps_IR, 2*pi*T_kk + eps_IR + delta_K >= S_out''), weakly curved CLPW Type II focusing S_gen_II'' <= eps_IR - sigmaSq*A/(4*G) surviving whenever eps_IR <= sigmaSq*A/(4*G), and strong-curvature QFC countermodel; (2) FiniteCapacityCoarseGrainedQNEC: planckLength^2 = 1/(4*eta_S*c^3) -> 0 as eta_S -> inf, Mathlib 4th-order MVT/monotone discreteSecondDiff remainder, UV bound above beta_c via KRPhaseSuppression and PowersTypeIIIFactors tending to 0 as dx/l_P -> inf without a -> 0, plus sub-Planck localization and subcritical beta < beta_c countermodels; (3) TwoSidedWindowAndMotherFold: U-shaped totalWindowDefect with unique optimal mesoscopic scale dx_* = (c_UV/c_IR)^(1/4)*sqrt(l_P*L_curv) achieving eps_min = 2*sqrt(c_UV*c_IR)*(l_P/L_curv) via HasDerivAt & AM-GM, dual UV/IR breakdown, and Rule-4 MotherSystem fold; (4) Root ApproxHSMIAndEffectiveQNEC: joint law, 4D continuum QFT & strong non-perturbative QG ParamIndep walls, Boundary 1 (FinitePrefixFirewall on defect logs), and Boundary 2 (MetaethicalFirewallWitness & ParamIndep). Explicit limitations and open frontiers (Not proved): existence of 4D continuum interacting QFT (a -> 0), strong non-perturbative curved quantum gravity, eternal defect certification from finite observation logs, and normative orientation.",
+  "scope": "Weakly Curved Approximate HSMI, Unitary Bogoliubov Derivation (C04 peel), & Two-Sided Finite-Capacity Effective QNEC (CFP15, folded with CFP16, strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], zero UniversalKernel and zero CausalMetricEquivalence imports): (1) WeaklyCurvedApproxHSMI: ApproxHSMI on VonNeumannAlgebra H with operator-norm affine defect <= eps_IR * (1 + |lam| * exp(-2*pi*t)) and irDefect = c_sigma*sigmaSq*dx^2 + c_R*|R|*dx^2, zero-defect equivalence to TypeIIIQNEC.HalfSidedModularInclusion, concrete sheared L2Real unitary witness shearedL2ApproxHSMI breaking exact HSMI for 0 < delta < pi, Mathlib HasDerivAt perturbative KMS-strip QNEC (S_rel'' >= -eps_IR, 2*pi*T_kk + eps_IR + delta_K >= S_out''), weakly curved CLPW Type II focusing S_gen_II'' <= eps_IR - sigmaSq*A/(4*G) surviving whenever eps_IR <= sigmaSq*A/(4*G), and strong-curvature QFC countermodel; (2) PerturbativeBogoliubovDerivation: derives both the ApproxHSMI operator-norm defect bound via HasDerivAt / Duhamel remainder bounds on L2Real (bogPhaseOp, diagRealOp, duhamel_unitary_flow_defect_bound, duhamel_approx_hsmi_defect_bound, bogoliubovL2ApproxHSMI) AND the perturbative relative-entropy second-derivative lower bound -eps_IR and semi-convexity directly from HasDerivAt twice on unitary Bogoliubov conjugation rather than assuming an abstract scalar hEnv; (3) PerturbativeCurvedQFC (folded CFP16 Pillar 1): explicit curvedErrorBudget, PerturbativeNullCut grounded by Bogoliubov flow (bogoliubov_flow_instantiates_perturbative_null_cut), sub_expansion_shear_assists_focusing, small_curvature_neighborhood_preserves_qfc, operator-norm stability, exact flat CLPW recovery, and strong-expansion countermodel; (4) FiniteCapacityCoarseGrainedQNEC & FiniteCapacityCoarseGraining (folded CFP16 Pillar 2): planckLength^2 = 1/(4*eta_S*c^3) -> 0 as eta_S -> inf, 4th-order Taylor and O(a) Lipschitz discreteSecondDiff remainder bounds above beta_c via KRPhaseSuppression and PowersTypeIIIFactors without a -> 0, plus sub-Planck localization, subcritical beta < beta_c, and UV aliasing countermodels; (5) TwoSidedWindowAndMotherFold: U-shaped totalWindowDefect with unique optimal mesoscopic scale dx_* = (c_UV/c_IR)^(1/4)*sqrt(l_P*L_curv) achieving eps_min = 2*sqrt(c_UV*c_IR)*(l_P/L_curv) via HasDerivAt & AM-GM, dual UV/IR breakdown, and Rule-4 MotherSystem fold; (6) Root ApproxHSMIAndEffectiveQNEC: joint law, joint_wall1_bypass_wall2_approach_qfc, 4D continuum QFT & strong non-perturbative QG ParamIndep walls, Boundary 1 (FinitePrefixFirewall on defect logs), and Boundary 2 (MetaethicalFirewallWitness & ParamIndep). Explicit limitations and open frontiers (Not proved): existence of a = 0 4D continuum interacting QFT (Wall 1), strong non-perturbative curved quantum gravity beyond curvedErrorBudget (Wall 2), eternal defect certification from finite observation logs, and normative orientation.",
   "source_paths": {
     "ApproxHSMIAndEffectiveQNEC": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
     "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGrainedQNEC.lean",
+    "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGraining": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean",
+    "ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean",
+    "ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean",
     "ApproxHSMIAndEffectiveQNEC.TwoSidedWindowAndMotherFold": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/TwoSidedWindowAndMotherFold.lean",
     "ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean"
   },
   "source_sha256": {
-    "ApproxHSMIAndEffectiveQNEC": "3f6995e4d70fa31ea7c83fd1b368d7af4922747075064f852742686a97f3fd03",
-    "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC": "b64c67906fc947139c7d4d04ac51555d36ef79a8cbcb3fe9d025f3124de527fb",
+    "ApproxHSMIAndEffectiveQNEC": "fb1091a6fbfd0364c3ff09a9b2c6cc2cb0c4bd795e33ecae1fcecf37e53e28ff",
+    "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC": "770e8b2911ccbc508648ad4db9dbf488719f27c25d8c5ce5d73024fb31f16df4",
+    "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGraining": "b8214112a13321bcda6acd6efc3cdecd5873b54be8da5d3abc34c99f425aba7e",
+    "ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation": "feb633f8c9b62dbc781931bf02cc8568b7e98a9d12ce49add523168d18460c44",
+    "ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC": "e27a8179fa302b98d3b88eea2493c6bda2e368de77a8a974e0b50ab2bd6f1762",
     "ApproxHSMIAndEffectiveQNEC.TwoSidedWindowAndMotherFold": "cedc61101b8f0056913ded0ccbf033e378313106a7b9ceef490dde166415b6ab",
     "ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI": "9ce08089e76224cd4aa8702fc028531fcd5c6096521058a89bc2c55d6d2b5843"
   },
@@ -2531,11 +4073,13 @@
     "positive_control": "passed",
     "source_hygiene": "passed",
     "strong_curvature_qfc_wall": "passed",
+    "strong_expansion_qfc_wall": "passed",
     "sub_planck_uv_window_wall": "passed",
     "subcritical_kr_phase_wall": "passed",
     "unreferenced_axiom_leak": "passed",
     "unused_kernel_premise": "passed",
-    "unused_variable_warning": "passed"
+    "unused_variable_warning": "passed",
+    "uv_aliasing_discrete_qnec_wall": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "upstream_cache": {
@@ -2546,9 +4090,9 @@
         "olean_sha256": "2560420bfc18d55fb6f10bcc6cb5379b5a9a0e0d5a97da754571e42ec2526350"
       },
       "Becoming.Kernel.Modal": {
-        "lake_uint64_hash": "00603bbab2d740c8",
-        "lean_sha256": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
-        "olean_sha256": "3327142dde1b8e66578bf3999940c2995dbf960920d0d716d21deb55677fa98b"
+        "lake_uint64_hash": "d59810ababcd28ad",
+        "lean_sha256": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
+        "olean_sha256": "a48c7efdf3b8347b71ddae78778ebfa513fc282205668cf83cbb9f71819f7559"
       },
       "CFP9AnalyticFrontiers.PowersTypeIIIFactors": {
         "lake_uint64_hash": "1d084d8e9bdcd440",
@@ -2556,9 +4100,14 @@
         "olean_sha256": "61a38062d81ff42f38ded533e3752cc8829db3ffd3fce60b191c3194b04f4806"
       },
       "CFP9AnalyticFrontiers.UnifiedMotherLaw": {
-        "lake_uint64_hash": "c0f8057f242c8ab8",
+        "lake_uint64_hash": "c55909f21ef1948a",
         "lean_sha256": "9b342746868d1da656390573c191b197a0ce60cf89438f15ffb530774ea208ff",
-        "olean_sha256": "b654531ea59dc71e30b200a77c789f7c9302a8fda289e7359c0f2f6f4921f3f0"
+        "olean_sha256": "56f7e784e569e9eec9e36ef80c261f79dab72176fc37254a96af0dece932d258"
+      },
+      "GravityAttractionBridge.QuantumFocusingAndQNEC": {
+        "lake_uint64_hash": "635628d3c98d21c4",
+        "lean_sha256": "63191908caca1d4ff53c87ee3df492eb3c61f1e024aa7f046dfd1bfc6cd7b53c",
+        "olean_sha256": "2fe9a77c8a3d3ce3ed3da7ad1c1b73826b6fbccf4f058debb8ff42af88bd7328"
       },
       "GravityAttractionBridge.RaychaudhuriToEinstein": {
         "lake_uint64_hash": "154e9ae75a13bbe0",
@@ -2570,15 +4119,20 @@
         "lean_sha256": "c6af5ea8d9150a83d5581cc3dbe4b325e41917d4b3e5be9ae4f90b6e9df5649b",
         "olean_sha256": "12e7484cdfab9091dce80e63a0ed00c493c4c0983fa098039b9311e236429a0e"
       },
-      "LorentzianContinuumEmergence.KRPhaseSuppression": {
-        "lake_uint64_hash": "11d21c39305b5dfb",
-        "lean_sha256": "a4eff4ef6c54b2007d1708565b5846244801ab56f7507d1483884465e220bec1",
-        "olean_sha256": "5c9e61ebe2928dfd68fa3faa89c4b9b8dc1a8ecbe84b8022a137666cd1c54e81"
+      "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD": {
+        "lake_uint64_hash": "9742a0ac6a5d3078",
+        "lean_sha256": "2b623a8b7b35a628f43d02bd181d93285d56b2ecb17de19b056e0b91a2bfa9dd",
+        "olean_sha256": "4617724619641e7233ac49f177a0773145d9b3ce7d47049d705c7015b5c33daf"
       },
       "OperationalSpace.Base": {
         "lake_uint64_hash": "0cf38f6a5e6b1905",
         "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
         "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
+      },
+      "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets": {
+        "lake_uint64_hash": "9547e1f870789dc1",
+        "lean_sha256": "7893f99648b88943e3b6ae5c12baf2e11055c8da57f04746778b5bfa1401ca5a",
+        "olean_sha256": "a6d2a087975c56d390671a81d2c3ee3de7d9886e0f973b6aa9b02b9949d78644"
       },
       "TypeIIIQNEC.ArakiQNECAndCLPWBridge": {
         "lake_uint64_hash": "4d9251b65c769add",
@@ -2594,6 +4148,11 @@
         "lake_uint64_hash": "452c59e46dbd8922",
         "lean_sha256": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a",
         "olean_sha256": "cb3fb8ae9248489cc94c03fd683c9c069420f9144760c0c4b494fa1317610a61"
+      },
+      "Wall2QuantumGravityNoGo.ShearHSMINoGo": {
+        "lake_uint64_hash": "4f639d4c4681ec89",
+        "lean_sha256": "c6ba7c7e03852b0e2a1712b21c20fb38df7969dc81a4b17cd932397030612808",
+        "olean_sha256": "767e32a2fdefad656631bdd53f82c71bf5867548e536076bcc6a64b47338cda6"
       }
     },
     "direct_upstream_targets": [
@@ -2601,19 +4160,22 @@
       "Becoming.Kernel.Modal",
       "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
       "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+      "GravityAttractionBridge.QuantumFocusingAndQNEC",
       "GravityAttractionBridge.RaychaudhuriToEinstein",
       "InevitableLaws.HorizonThermodynamicsAndGravity",
-      "LorentzianContinuumEmergence.KRPhaseSuppression",
+      "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD",
       "OperationalSpace.Base",
+      "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
       "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
       "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
-      "TypeIIIQNEC.HalfSidedModularInclusion"
+      "TypeIIIQNEC.HalfSidedModularInclusion",
+      "Wall2QuantumGravityNoGo.ShearHSMINoGo"
     ],
     "hash_kind": "lake_uint64_trace_plus_sha256_recorded",
     "leaf_olean_bytes_matched_trace": true,
     "mode": "lake_no_build_and_leaf_trace_verified",
     "rehash_enabled": false
   },
-  "utc": "20261207T224335Z",
+  "utc": "20261208T100802Z",
   "zero_axiom_expected": []
 }

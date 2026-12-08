@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](LIVING-LENSES.md) · [形式数学核](KERNEL.zh.md) · [快速入门](topics/START-HERE.zh.md) · [现行术语](../../TERMINOLOGY.md) · [智慧内核](daoli/WISDOM-KERNEL.md) · [实验检验](../../TESTS.zh.md) · [研究方向](../../_process/DIRECTION.md)
 
-> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **136** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `137` 个包装包，不触碰核心哈希，只把真实结构照亮。
+> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **139** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `140` 个包装包，不触碰核心哈希，只把真实结构照亮。
 
 ## 1. 三扇门入口（按你的来意走进来）
 
@@ -16,7 +16,7 @@
 
 - **根本一动（`一动`）：** **有限立界（成物·成类·成象·成我） ↔ 无尽因果缘网（流·续·外缘·他者）**。立界（成物·成类·成象·成我）是生命与认知得以成立的前提；但任何有限之界，必把更大的因果网留在界外。
 - **数学核三阶载体：** **素核**（`Becoming.Kernel.*`，`0` 公理 `Init`）→ **算核**（`OperationalSpace`、`ProbabilityCore`、`QuantumOperatorLayer`，Mathlib 连续/非对易分析）→ **构策**（`ConstructiveSynthesis` 7 支柱，正交横贯四柱的构造面）。
-- **高扇入脊梁扩展域（静态实扫扇入）：** `OperationalSpace` (`fan-in=58`, Mathlib) · `ConstructiveSynthesis` (`fan-in=37`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **高扇入脊梁扩展域（静态实扫扇入）：** `OperationalSpace` (`fan-in=59`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | 四母理（经柱） | 生成一转 | 阻 ⊥（不可逾越之墙） | 构 ⊤（可执行的协同与保续） | 素核/算核锚点 |
 |---|---|---|---|---|
@@ -43,23 +43,23 @@
 
 ## 4. 纬轴：开放情境棱镜（独见四底牌 + 公共桥面 `公 ⇄`）
 
-当前活跃 `periphery-manifest.json` 共 **136** 域：`spine=6` · `living-lens=120`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
+当前活跃 `periphery-manifest.json` 共 **139** 域：`spine=6` · `living-lens=123`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
 
 每一面活棱镜必须交出**四张底牌（独见剃刀）**：*(1) 本域真问 · (2) 不可约载体独见 · (3) 静态 `import` 实证所映母柱 · (4) 与主干相分及 `TESTS.md` 失败墙*。
 
-### 对齐、对抗监督与运行期护轨（`L-align` · `13` 域：`7` 零公理 / `6` Mathlib）
+### 对齐、对抗监督与运行期护轨（`L-align` · `15` 域：`8` 零公理 / `7` Mathlib）
 
 - **① 本域真问：** 当强智能读懂评估器并多主体并发运行在共享底座上时，监督如何既不做帮凶、也不代人执宰，还不被表面高分欺骗？
 - **② 不可约载体独见：** 写回因果图与 `AirGapCut`、评估感知泄漏上界、非线性规避探针、`OPEN_LOCUS` 三值监督与多主体共享底座序列化闸门。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:11, P2:11, P3:10, P4:8`（覆盖域：`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CryptoClosure`, `EvaluativeLegitimacy`, `FrontierB` 等共 **13** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:13, P2:13, P3:12, P4:10`（覆盖域：`AlignmentDeepFrontiers`, `AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CoAlignmentGrandUnification`, `CryptoClosure` 等共 **15** 域）
 - **④ 相分与失败墙：** 开源大模型真实 GPU 试验（`EX3`/`EX5`）以非线性语义欺骗击穿了线性子空间消融；10 步滞后与 96% 探针混叠各自以 `30/30` 击穿 `WE1-PNG` 护轨（`TESTS.md`）。
 - **直接入口：** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
-### 个体化、活系统与立心发生（`L-life-mind` · `20` 域：`11` 零公理 / `9` Mathlib）
+### 个体化、活系统与立心发生（`L-life-mind` · `21` 域：`12` 零公理 / `9` Mathlib）
 
 - **① 本域真问：** 无生命之物如何先长出边界屏蔽与自维持，再长出趋避、压缩泛化、以及从“看见损失”到“真正计入排序”的跃迁，同时始终守住律不推义？
 - **② 不可约载体独见：** 内生边界屏蔽（`物→生`）、载体分裂合并谱系、复制子分岔阈值、缩放逆泛化墙（`CS1`）与四墙包络（`BipolarOpenTower`）。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:20, P2:19, P3:17, P4:16`（覆盖域：`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain`, `OpenCarrierEmergence` 等共 **20** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:21, P2:20, P3:17, P4:17`（覆盖域：`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `ExchangeLawRepresentation`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain` 等共 **21** 域）
 - **④ 相分与失败墙：** 面粉甲虫反驳试验（`UE31b`）以 `0.83` 对比 `0.004` 推翻了过粗三指标摘要；`CS1` 揭示容量扩大后反而出现“精准算计抛弃无回馈者”的逆泛化墙。
 - **直接入口：** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
@@ -75,7 +75,7 @@
 
 - **① 本域真问：** 连续物理测度下的重整化粗粒化、连续 PBR 互奇异性、C* 代数不可广播性、以及 `CAT(0)` vs `S²` 正负曲率在等全变差下仍分离的 `W₁` 输运，各自有什么硬边界？
 - **② 不可约载体独见：** 连续可测空间、复希尔伯特/C* 代数、Wasserstein-1 与平均宽度凸几何、离散规范和乐与全息 QEC 截割、Donsker–Varadhan `θ` 连续插值。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:25, P2:25, P3:23, P4:18`（覆盖域：`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `ApproxHSMIAndFiniteCapacityQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification` 等共 **27** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:25, P2:25, P3:23, P4:18`（覆盖域：`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification`, `DiscreteCausalSpacetime` 等共 **27** 域）
 - **④ 相分与失败墙：** 明确需要 Mathlib 连续分析公理体系（超出零公理素核边界），且在 RG 失去马尔可夫闭合或规范场遇 Gribov 视界处给出明确失灵边界。
 - **直接入口：** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 

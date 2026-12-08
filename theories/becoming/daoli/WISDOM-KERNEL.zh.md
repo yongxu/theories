@@ -2,15 +2,16 @@
 
 # 道理最小形式核（`WISDOM-KERNEL` · 编译精要）
 
-[首页](../../../README.zh.md) · [English](WISDOM-KERNEL.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [对照表 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [道理读本](THE-MAP-OF-WISDOM.zh.md)
+[首页](../../../README.zh.md) · [English](WISDOM-KERNEL.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [道理地图（总入口）](THE-MAP-OF-WISDOM.zh.md) · [对照表 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [文之全图 `Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.zh.md)
 
 > 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中文陈述解释其含义；文言简铭见[对照表](DAOLI-ROSETTA.zh.md)。
+> **桥面层级（第二层精要）：** 第一层规范人类总入口见[`THE-MAP-OF-WISDOM.zh.md`](THE-MAP-OF-WISDOM.zh.md)；第二层编译参考见本页、[`DAOLI-ROSETTA.zh.md`](DAOLI-ROSETTA.zh.md) 与 [`BREAKAGE-ATLAS.zh.md`](BREAKAGE-ATLAS.zh.md)；第三层 `Daoli-Wen 2.0` 编译器与 431 字表规范见 [`DAOLI-WEN-FULL-MAP.zh.md`](DAOLI-WEN-FULL-MAP.zh.md) 与 [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)。
 
 ## 三域·二不推·公
 
 - **形式理域（`理 ⊢`：素核与算核）** `L0-kernel` 的 9 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。
 - **不推一 · 验（规则 2 / 有限前验边界 `⊭`）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。
-- **经验用域（`用 ▷`：对齐护轨与界限试场）：** 统一运行时 `tools/daoli.py`（`490` 项 `-O` 单测）、边界实验失败墙与 `TESTS.zh.md` 经验检验。
+- **经验用域（`用 ▷`：对齐护轨与界限试场）：** 统一运行时 `tools/daoli.py`（`500` 项 `-O` 单测）、边界实验失败墙与 `TESTS.zh.md` 经验检验。
 - **不推二 · 独（`not_entails` / `律 ⊭ 义`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。
 - **规范立向（`向〔生〕 ∅_dyn`：开放规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。
 - **公共桥面（`公 ⇄`：测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K12` 为翻译槽位，各自锚点公理标牌自动取自回执）。

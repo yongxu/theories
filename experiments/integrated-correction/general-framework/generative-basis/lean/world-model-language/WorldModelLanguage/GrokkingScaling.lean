@@ -52,7 +52,7 @@ open WorldModelLanguage.NeuralToLanguage
 
 theorem nat_beq_eq_true_of_eq {a b : Nat} (h : a = b) : Nat.beq a b = true := by
   rw [h]
-  exact nat_beq_refl b
+  exact Becoming.beq_self b
 
 theorem nat_eq_of_beq_eq_true : ∀ {a b : Nat}, Nat.beq a b = true → a = b
   | 0, 0, _ => rfl
@@ -90,7 +90,7 @@ theorem nat_bernoulli_pow (x : Nat) : ∀ t : Nat, 1 + t * x ≤ (1 + x) ^ t
       Nat.mul_le_mul_right (1 + x) ih
     have hExp : (1 + t * x) * (1 + x) = 1 + (t + 1) * x + t * (x * x) := by
       rw [Nat.mul_add (1 + t * x) 1 x, Nat.mul_one, nat_add_mul 1 (t * x) x, Nat.one_mul,
-        nat_mul_assoc t x x, nat_add_mul t 1 x, Nat.one_mul]
+        Becoming.mul_assoc_nat t x x, nat_add_mul t 1 x, Nat.one_mul]
       rw [Nat.add_assoc 1 (t * x) (x + t * (x * x)), ← Nat.add_assoc (t * x) x (t * (x * x)),
         ← Nat.add_assoc 1 (t * x + x) (t * (x * x))]
     have hDrop : 1 + (t + 1) * x ≤ 1 + (t + 1) * x + t * (x * x) :=
@@ -108,19 +108,19 @@ theorem nat_pow_linear_gap {q p : Nat} (hqp : q + 1 ≤ p) :
     have h2 : q * p ^ t * (q + 1) ≤ q * p ^ t * p :=
       Nat.mul_le_mul_left (q * p ^ t) hqp
     have hR : q * p ^ t * p = q * p ^ (t + 1) := by
-      rw [nat_mul_assoc q (p ^ t) p]
+      rw [Becoming.mul_assoc_nat q (p ^ t) p]
       rfl
     have hL : q ^ (t + 1) * (q + (t + 1)) ≤ q ^ t * (q + t) * (q + 1) := by
       have hStep : (q + t) * (q + 1) = q * (q + (t + 1)) + t := by
-        rw [Nat.mul_add (q + t) q 1, Nat.mul_one, nat_add_mul q t q, nat_mul_comm t q,
+        rw [Nat.mul_add (q + t) q 1, Nat.mul_one, nat_add_mul q t q, Nat.mul_comm t q,
           Nat.mul_add q q (t + 1), Nat.mul_add q t 1, Nat.mul_one]
         rw [← Nat.add_assoc (q * q + q * t) q t]
         apply congrArg (· + t)
         rw [Nat.add_assoc (q * q) (q * t) q, Nat.add_comm (q * t) q, ← Nat.add_assoc (q * q) q (q * t),
           Nat.add_assoc (q * q) q (q * t), Nat.add_comm q (q * t), ← Nat.add_assoc (q * q) (q * t) q]
       have hEq : q ^ t * (q + t) * (q + 1) = q ^ (t + 1) * (q + (t + 1)) + q ^ t * t := by
-        rw [nat_mul_assoc (q ^ t) (q + t) (q + 1), hStep, Nat.mul_add,
-          ← nat_mul_assoc (q ^ t) q (q + (t + 1))]
+        rw [Becoming.mul_assoc_nat (q ^ t) (q + t) (q + 1), hStep, Nat.mul_add,
+          ← Becoming.mul_assoc_nat (q ^ t) q (q + (t + 1))]
         rfl
       rw [hEq]
       exact Nat.le_add_right _ _
@@ -150,7 +150,7 @@ theorem nat_pow_shrinkage_crosses {q p A B : Nat} (hqp : q < p) (hB : 0 < B) :
         rw [Nat.mul_add, Nat.mul_one] at hM
         exact Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right hPowPos) hM
       have hL : q * (q ^ (t + 1) * A) = q ^ (t + 1) * (q * A) := by
-        rw [← nat_mul_assoc q (q ^ (t + 1)) A, nat_mul_comm q (q ^ (t + 1)), nat_mul_assoc]
+        rw [← Becoming.mul_assoc_nat q (q ^ (t + 1)) A, Nat.mul_comm q (q ^ (t + 1)), Becoming.mul_assoc_nat]
       have hR : q * p ^ (t + 1) ≤ q * (p ^ (t + 1) * B) := by
         have hM := Nat.mul_le_mul_left (p ^ (t + 1)) hB
         rw [Nat.mul_one] at hM
@@ -175,7 +175,7 @@ theorem int_sub_mul (x y z : Int) : (x - y) * z = x * z - y * z := by
 
 theorem int_sub_zero (x : Int) : x - 0 = x := by
   change x + -(0 : Int) = x
-  exact int_add_zero x
+  exact Int.add_zero x
 
 theorem int_lt_of_lt_of_le {a b c : Int} (hab : a < b) (hbc : b ≤ c) : a < c :=
   int_le_trans hab hbc
@@ -208,7 +208,7 @@ theorem int_sub_pos_of_lt {a b : Int} (h : a < b) : 0 < b - a := by
   change (a + 1) - a ≤ b - a at h1
   have hEq : (a + 1) - a = 1 := by
     change (a + 1) + -a = 1
-    rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, int_add_zero]
+    rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, Int.add_zero]
   rw [hEq] at h1
   exact h1
 
@@ -587,7 +587,7 @@ theorem frobenius_gram_diag_lower {M d : Nat} (D : Fin M → Vec d) :
     · exact int_sq_nonneg _
     · exact int_le_refl 0
   have hAdd := int_add_le_add_left hOffNonneg (g r)
-  rw [int_add_zero, ← hSplit] at hAdd
+  rw [Int.add_zero, ← hSplit] at hAdd
   exact hAdd
 
 /-- **Exact Welch Bound (`exact_welch_bound`):**
@@ -766,9 +766,9 @@ theorem welch_k_sparse_capacity_wall {M d k : Nat} {D : Fin M → Vec d} {S μ :
   have hWallZ : Int.ofNat d * (4 * (c * c) + Int.ofNat (M - 1)) ≤
       Int.ofNat M * (4 * (c * c)) := by
     have hL : d * (4 * ((k - 1) * (k - 1)) + (M - 1)) = d * ((M - 1) + 4 * (k - 1) * (k - 1)) := by
-      rw [Nat.add_comm (4 * ((k - 1) * (k - 1))) (M - 1), nat_mul_assoc 4 (k - 1) (k - 1)]
+      rw [Nat.add_comm (4 * ((k - 1) * (k - 1))) (M - 1), Becoming.mul_assoc_nat 4 (k - 1) (k - 1)]
     have hR : M * (4 * ((k - 1) * (k - 1))) = 4 * (k - 1) * (k - 1) * M := by
-      rw [nat_mul_comm M (4 * ((k - 1) * (k - 1))), nat_mul_assoc 4 (k - 1) (k - 1)]
+      rw [Nat.mul_comm M (4 * ((k - 1) * (k - 1))), Becoming.mul_assoc_nat 4 (k - 1) (k - 1)]
     have hNat : d * (4 * ((k - 1) * (k - 1)) + (M - 1)) ≤ M * (4 * ((k - 1) * (k - 1))) := by
       rw [hL, hR]
       exact hWall
@@ -786,7 +786,7 @@ theorem sumIdx_single_one : ∀ (d : Nat) (k : Nat), k < d →
     show (1 : Int) + sumIdx d (fun r => cond (Nat.beq 0 (r.val + 1)) 1 0) = 1
     have h0 : sumIdx d (fun r => cond (Nat.beq 0 (r.val + 1)) (1 : Int) 0) = 0 :=
       (sumIdx_congr d (fun _ => rfl)).trans ((sumIdx_const d 0).trans (int_mul_zero _))
-    rw [h0, int_add_zero]
+    rw [h0, Int.add_zero]
   | d + 1, k + 1, hk => by
     have hk' : k < d := Nat.lt_of_succ_lt_succ hk
     show (0 : Int) + sumIdx d (fun r => cond (Nat.beq (k + 1) (r.val + 1)) 1 0) = 1
@@ -859,7 +859,7 @@ theorem orthogonal_condensation_above_threshold {M d : Nat} (hMd : M ≤ d)
         dsimp only [cond]
         rw [hZero, int_mul_zero]
       · rfl
-    rw [hOff0, int_add_zero]
+    rw [hOff0, Int.add_zero]
   unfold symReadout
   rw [hDot, int_one_mul]
   constructor
@@ -876,7 +876,7 @@ theorem orthogonal_condensation_above_threshold {M d : Nat} (hMd : M ≤ d)
     have ha2 : a i ≤ 2 * a i := by
       rw [int_two_mul]
       have hAdd := int_add_le_add_left haNonneg (a i)
-      rw [int_add_zero] at hAdd
+      rw [Int.add_zero] at hAdd
       exact hAdd
     exact int_le_trans ha ha2
 
@@ -1244,7 +1244,7 @@ theorem decayNuance_crosses_witness :
         (fin2_cases (fun _ => ?_) (fun h => absurd rfl h))
       · unfold dot decayNuanceDict
         change absZ (decayC t * decayC t + (5 * 0 + (0 * 5 + 0))) ≤ decayC t * decayC t
-        rw [int_mul_zero, int_zero_mul, int_add_zero, int_add_zero, int_add_zero]
+        rw [int_mul_zero, int_zero_mul, Int.add_zero, Int.add_zero, Int.add_zero]
         have hNonneg := int_sq_nonneg (decayC t)
         change (decayC t * decayC t - 0).NonNeg at hNonneg
         rw [int_sub_zero] at hNonneg
@@ -1253,7 +1253,7 @@ theorem decayNuance_crosses_witness :
         | ofNat _ => exact int_le_refl _
       · unfold dot decayNuanceDict
         change absZ (decayC t * decayC t + (0 * 5 + (5 * 0 + 0))) ≤ decayC t * decayC t
-        rw [int_mul_zero, int_zero_mul, int_add_zero, int_add_zero, int_add_zero]
+        rw [int_mul_zero, int_zero_mul, Int.add_zero, Int.add_zero, Int.add_zero]
         have hNonneg := int_sq_nonneg (decayC t)
         change (decayC t * decayC t - 0).NonNeg at hNonneg
         rw [int_sub_zero] at hNonneg
@@ -1342,7 +1342,7 @@ theorem recovery_from_abs_bound {M d : Nat} {D : Fin M → Vec d} {S tau bound :
       rw [hEq]
       have hPos : 0 ≤ S * tau - 2 * bound := int_sub_nonneg_of_le (int_le_of_lt hMargin)
       have hAdd := int_add_le_add_left hPos (S * tau)
-      rw [int_add_zero] at hAdd
+      rw [Int.add_zero] at hAdd
       exact hAdd
     exact int_le_trans hGap hTwo
 
@@ -1486,7 +1486,7 @@ theorem sumSignCube_const : ∀ (N : Nat) (k : Int),
     rw [sumSignCube_const N k, ← int_two_mul (Int.ofNat (2 ^ N) * k), ← int_mul_assoc]
     have hPow : (2 : Int) * Int.ofNat (2 ^ N) = Int.ofNat (2 ^ (N + 1)) := by
       change Int.ofNat (2 * 2 ^ N) = Int.ofNat (2 ^ N * 2)
-      rw [nat_mul_comm 2 (2 ^ N)]
+      rw [Nat.mul_comm 2 (2 ^ N)]
     rw [hPow]
 
 theorem sumSignCube_le : ∀ (N : Nat) {f g : (Fin N → Bool) → Int},
@@ -1519,7 +1519,7 @@ theorem int_add_sq_add_neg_add_sq (u r : Int) :
       ← int_add_assoc (u * r + r * r) (-(u * r)) (-(u * r) + r * r),
       int_add_comm (u * r) (r * r),
       int_add_assoc (r * r) (u * r) (-(u * r)),
-      int_add_right_neg, int_add_zero,
+      int_add_right_neg, Int.add_zero,
       ← int_add_assoc (r * r) (-(u * r)) (r * r),
       int_add_comm (r * r) (-(u * r)),
       int_add_assoc (-(u * r)) (r * r) (r * r),
@@ -2110,7 +2110,7 @@ theorem coupled_lead_lag_witness :
   have hPow2Mul : ∀ t : Nat, Int.ofNat (2 ^ (t + 1)) = 2 * Int.ofNat (2 ^ t) := fun t => by
     change Int.ofNat (2 ^ t * 2) = Int.ofNat 2 * Int.ofNat (2 ^ t)
     change Int.ofNat (2 ^ t * 2) = Int.ofNat (2 * 2 ^ t)
-    rw [nat_mul_comm 2 (2 ^ t)]
+    rw [Nat.mul_comm 2 (2 ^ t)]
   have hUpper : ∀ t, Int.ofNat 2 * δ (t + 1) * S t ≤ Int.ofNat 1 * δ t * S (t + 1) := by
     intro t
     change 2 * 16 * Int.ofNat (2 ^ t) ≤ 1 * 16 * Int.ofNat (2 ^ (t + 1))

@@ -4,7 +4,7 @@
 Strictly `-O`-safe (zero `assert` statements; runtime `mc.require(...)`).
 Enforces:
 - Strict `Init`-only + `Becoming.Kernel.*` + `DaoliGrammar.*` import allowlist across all
-  28 `DaoliGrammar` source modules (zero `Mathlib`, zero `OperationalSpace`, zero `Std`).
+  29 `DaoliGrammar` source modules (zero `Mathlib`, zero `OperationalSpace`, zero `Std`).
 - Strictly `0` axioms (`[]` — zero `propext`, `Classical.choice`, `Quot.sound`) across every
   authored declaration (public and `private`) and kernel environment constant (`ZERO_AXIOMS`).
 - Full kernel environment constant reconciliation (`ENV_CONST`, `ENV_STRUCT`, `ENV_INDUCT`)
@@ -106,6 +106,14 @@ REQUIRED_DECLARATIONS = (
     "FormalChineseContract.exported_showcases_all_verified_and_safe",
     "FormalChineseContract.metaLift_self_ref_rejected",
     "FormalChineseContract.metaLift_strict_descent_admitted",
+    "DaoliGrammar.ClassicalClosure.clf1_huayan_tong_of_yi_conditional",
+    "DaoliGrammar.ClassicalClosure.clf1_copresent_padoa_independent",
+    "DaoliGrammar.ClassicalClosure.clf1_madhyamaka_second_horn_empty",
+    "DaoliGrammar.ClassicalClosure.clf1_bare_reappearance_cannot_separate_xu_from_xinsheng",
+    "DaoliGrammar.ClassicalClosure.clf1_g1_eval_iff_holds",
+    "DaoliGrammar.ClassicalClosure.clf1_closure_hierarchy_ranking_stance_dependent",
+    "DaoliGrammar.ClassicalClosure.clf1_hall_criterion_iff",
+    "DaoliGrammar.ClassicalClosure.clf1_classical_closure_master",
 )
 
 SCOPE = (
@@ -313,7 +321,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--with-tampers", action="store_true", help="Also run test_daoli_grammar_tampers.py.")
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     lean_files = [HERE / "DaoliGrammar.lean", *sorted((HERE / "DaoliGrammar").rglob("*.lean"))]
-    require(len(lean_files) == 28, f"Expected 28 Lean files in daoli-grammar/, found {len(lean_files)}")
+    require(len(lean_files) == 29, f"Expected 29 Lean files in daoli-grammar/, found {len(lean_files)}")
     for path in lean_files:
         audit_source_hygiene(path)
 
@@ -325,7 +333,7 @@ def main(argv: list[str] | None = None) -> None:
     index = core.module_index()
     order = mc.closure(index, TARGET)
     own_mods = [m for m in order if m == TARGET or m.startswith(TARGET + ".")]
-    require(len(own_mods) == 28, f"Expected 28 DaoliGrammar modules in closure, found {len(own_mods)}")
+    require(len(own_mods) == 29, f"Expected 29 DaoliGrammar modules in closure, found {len(own_mods)}")
     for m in order:
         require(m == "GenerativeCore" or m.startswith(("Becoming.", "DaoliGrammar")),
                 f"Unexpected non-Kernel/Grammar module in closure: {m}")
@@ -458,7 +466,7 @@ def main(argv: list[str] | None = None) -> None:
                             steps["reused"][log] = origin_info
                         return accept(log, driver, output)
                     t0 = time.perf_counter()
-                    with core.lean_slot(beat):
+                    with core.lean_slot(beat, lane="light"):
                         proc = subprocess.run(
                             core.with_lean_threads(command + lean_args),
                             cwd=work,
@@ -496,7 +504,7 @@ def main(argv: list[str] | None = None) -> None:
                 olean = core.source_file(name)[:-5] + ".olean"
                 tasks["compile " + name] = (
                     ["compile " + m for m in core.imports_of(sources[name]) if m in keys],
-                    lambda n=name, ol=olean: run(["-o", ol, core.source_file(n)], n + ".log", key=keys[n], outputs=(ol,)),
+                    lambda n=name, ol=olean: run(["-DwarningAsError=true", "-o", ol, core.source_file(n)], n + ".log", key=keys[n], outputs=(ol,)),
                 )
 
             sequence = ["version.log"] + [name + ".log" for name in order]
@@ -540,8 +548,22 @@ def main(argv: list[str] | None = None) -> None:
                     timeout=TIMEOUT,
                 )
                 require(tamper_proc.returncode == 0, ("DaoliGrammar tamper suite failed", tamper_proc.stdout))
+                cc_tamper_proc = subprocess.run(
+                    [sys.executable, "-B", "-O", str(HERE / "test_classical_closure_tampers.py")],
+                    cwd=str(HERE),
+                    env={
+                        **os.environ,
+                        "BECOMING_OLEAN_ROOT": str(work),
+                        "BECOMING_SKIP_RECEIPT_TEST": "1",
+                    },
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    timeout=TIMEOUT,
+                )
+                require(cc_tamper_proc.returncode == 0, ("ClassicalClosure tamper suite failed", cc_tamper_proc.stdout))
                 receipt["tampers_checked"] = True
-                receipt["tamper_count"] = 6
+                receipt["tamper_count"] = 12
 
         module_records = []
         env_summaries: dict[str, dict] = {}

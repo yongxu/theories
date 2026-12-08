@@ -4,9 +4,9 @@
 
 损失落于谁
 
-**The law** ([record](../../records/on-whom-the-loss-falls.md), recorded-checked). Borne by the shapers, a loss is a cost in the lever of shaping; borne by the others, a return. Borne by the others alone a lock stays closed with no reader of the loss; borne by the shapers past what the rule gives them, the share falls with no reader of it.
+**The law** ([record](../../records/on-whom-the-loss-falls.md), recorded-checked). Borne by the shapers, a loss is a drag in the lever of shaping; borne by the others, a return. Borne by the others alone a lock stays closed with no reader of the loss; borne by the shapers past what the rule gives them, the share falls with no reader of it.
 
-塑规者所担之损失为塑规之杠杆中之成本；他者所担则为回报。唯由他者担时，无损失之读者锁亦常闭；塑规者担而过规则所给时，无读者份额亦降。
+塑规者所担之损失为塑规之杠杆中之拖累；他者所担则为回报。唯由他者担时，无损失之读者锁亦常闭；塑规者担而过规则所给时，无读者份额亦降。
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
