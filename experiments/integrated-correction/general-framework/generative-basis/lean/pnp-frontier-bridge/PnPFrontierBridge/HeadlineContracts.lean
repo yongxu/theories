@@ -3,7 +3,7 @@ import PnPFrontierBridge
 /-!
 # Headline Signature Contracts for `PnPFrontierBridge`
 
-Pins the exact type signatures of key public theorems across all seven reconciled modules so
+Pins the exact type signatures of key public theorems across all eight reconciled modules so
 any accidental weakening breaks compilation immediately.
 -/
 
@@ -15,6 +15,7 @@ open PnPFrontierBridge.WilliamsBridge
 open PnPFrontierBridge.CatalyticAndConvexityWalls
 open PnPFrontierBridge.WhiteBoxTC0FastCAPP
 open PnPFrontierBridge.SuperlinearWireTC0FastCAPP
+open PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0
 
 def contract_exponential_hardware_forces_radius_wall :
     ∀ {n numGates R : Nat},
@@ -479,5 +480,314 @@ def contract_depth2_superlinear_not_entails_general_tc0 :
 def contract_superlinear_tc0_not_entails_orientation :
     ¬ (∀ d v, superlinearMechanisticLaw d v → superlinearOrientationTarget v) :=
   superlinear_tc0_not_entails_orientation
+
+def contract_wall_1c_low_pkt_is_deobfuscation_exact_eval :
+    ∀ {n s1 : Nat} (seam : DeobfuscationISSeam n s1) (xE xK : Fin n → Bool),
+      seam.obfEval (mergeAssign seam.part.inK xE xK) =
+      evalCollapsedLeafLTF seam.decoded seam.part xE xK :=
+  @wall_1c_low_pkt_is_deobfuscation_exact_eval
+
+def contract_wall_1c_low_pkt_rank_deobfuscation_exact_eval :
+    ∀ {n s1 r : Nat} (seam : DeobfuscationRankSeam n s1 r) (x y : Fin n → Bool),
+      (∀ t : Fin r, latentCoord seam.fac x t = latentCoord seam.fac y t) →
+      seam.obfEval x = seam.obfEval y :=
+  @wall_1c_low_pkt_rank_deobfuscation_exact_eval
+
+def contract_wall_1c_deobfuscation_subexp_ops_bound :
+    ∀ (n k leafOps leafLog s : Nat),
+      1 ≤ s → leafOps + 1 ≤ 2 ^ leafLog → k + leafLog + s ≤ n →
+      deobfSeamOps k leafOps ≤ 2 ^ (n - s) ∧ deobfSeamOps k leafOps < 2 ^ n :=
+  @wall_1c_deobfuscation_subexp_ops_bound
+
+def contract_wall_1c_incompressible_spn_resists_low_pkt :
+    ∀ {run : FuelFamily}, FuelMonotone run → ∀ (e k t : Nat) (tr : SoITriple)
+      {n d c_f s gap : Nat},
+      n ≤ tr.k_y + d → tr.k_xy ≤ n + c_f →
+      s + 1 ≤ tr.k_x_given_y → d + c_f + gap ≤ s + 1 →
+      (¬ ∀ x, x < 2 ^ k + 1 → BoundedDescribed run e k t x) ∧
+      (tr.k_xy + gap ≤ tr.k_y + tr.k_x_given_y) :=
+  @wall_1c_incompressible_spn_resists_low_pkt
+
+def contract_wall_1c_deobfuscation_williams_separation :
+    ∀ {sys : ClockedNondetSystem} (spec : DeobfSeamWilliamsSpec)
+      {T_sim T_exp : Nat → Nat},
+      NTimeHierarchyHyp sys T_sim T_exp →
+      HasEasyWitness sys spec.C T_exp T_exp →
+      HasSuccinctCookLevin sys spec.C T_exp (deobfSeamOpsOf spec) T_sim →
+      ¬ NEXPSubset sys spec.C T_exp :=
+  @wall_1c_deobfuscation_williams_separation
+
+def contract_murray_williams_nqp_pushdown_crossover :
+    ∀ (spec : MurrayWilliamsNQPSpec) (n : Nat),
+      spec.n0 ≤ n →
+      nqpFastCappBudget spec n ≤ nqpSimBudget spec n ∧
+      nqpSimBudget spec n < nqpHierBudget spec n :=
+  @murray_williams_nqp_pushdown_crossover
+
+def contract_murray_williams_nqp_williams_separation :
+    ∀ {sys : ClockedNondetSystem} (spec : MurrayWilliamsNQPSpec),
+      (∀ n : Nat, spec.n0 ≤ n → (spec.logN n) ^ spec.cHier ≤ n) →
+      NTimeHierarchyHyp sys (nqpSimBudget spec) (nqpHierBudget spec) →
+      HasEasyWitness sys spec.C (nqpHierBudget spec) (nqpHierBudget spec) →
+      HasSuccinctCookLevin sys spec.C (nqpHierBudget spec) (nqpFastCappBudget spec)
+        (nqpSimBudget spec) →
+      ¬ NEXPSubset sys spec.C (nqpHierBudget spec) :=
+  @murray_williams_nqp_williams_separation
+
+def contract_fixed_poly_vs_padded_pnp_noncontradiction :
+    ∀ (n k cSat kPrime c0 d0 : Nat),
+      2 ≤ n → 1 ≤ cSat →
+      n ^ kPrime ≤ n ^ (cSat * kPrime) ∧
+      (c0 * k + d0 < kPrime → n ^ (c0 * k + d0) < n ^ kPrime) :=
+  @fixed_poly_vs_padded_pnp_noncontradiction
+
+def contract_rademacher_cosh_mgf_le :
+    ∀ (t : ℝ), (Real.exp t + Real.exp (-t)) / 2 ≤ Real.exp (t ^ 2 / 2) :=
+  @rademacher_cosh_mgf_le
+
+def contract_hoeffding_upper_tail_bitcube :
+    ∀ (ws : List Int) (margin : ℝ),
+      0 ≤ margin → 0 < sumSqListInt ws →
+      (sumListNat (fun x =>
+        if margin ≤ (dotInt ws x : ℝ) - (sumListInt ws : ℝ) / 2 then 1 else 0)
+        (allBitStrings ws.length) : ℝ) / ((2 ^ ws.length : Nat) : ℝ) ≤
+      Real.exp (-2 * margin ^ 2 / (sumSqListInt ws : ℝ)) :=
+  @hoeffding_upper_tail_bitcube
+
+def contract_hoeffding_freezing_disagreement_exp_bound :
+    ∀ (curSum : Int) (remW : List Int) (theta : Int),
+      0 < sumSqListInt remW →
+      (sumListNat (fun x =>
+        cond (decide (decide (theta ≤ curSum + dotInt remW x) ≠
+          hoeffdingMajBit curSum (sumListInt remW) theta)) 1 0)
+        (allBitStrings remW.length) : ℝ) ≤
+      ((2 ^ remW.length : Nat) : ℝ) *
+        Real.exp (-((hoeffdingMargin2 curSum (sumListInt remW) theta : ℝ) ^ 2) /
+          (2 * (sumSqListInt remW : ℝ))) :=
+  @hoeffding_freezing_disagreement_exp_bound
+
+def contract_hoeffding_freezing_internalized_union_bound :
+    ∀ {s1 m : Nat} (U : UpperThresholdCircuit s1)
+      (curSum : Fin s1 → Int) (remW : Fin s1 → List Int) (theta : Fin s1 → Int),
+      (∀ j : Fin s1, (remW j).length = m) →
+      (∀ j : Fin s1, 0 < sumSqListInt (remW j)) →
+      let kFrozen : Fin s1 → Kleene3 := fun j =>
+        if hoeffdingMajBit (curSum j) (sumListInt (remW j)) (theta j) then .kTrue else .kFalse
+      let deltaGate : Fin s1 → ℝ := fun j =>
+        Real.exp (-((hoeffdingMargin2 (curSum j) (sumListInt (remW j)) (theta j) : ℝ) ^ 2) /
+          (2 * (sumSqListInt (remW j) : ℝ)))
+      (sumListNat (fun x =>
+        cond (!kleeneRefinesBool (evalUpperKleene U kFrozen)
+          (evalUpperBool U (fun j => decide (theta j ≤ curSum j + dotInt (remW j) x)))) 1 0)
+        (allBitStrings m) : ℝ) ≤
+      ((allBitStrings m).length : ℝ) * sumFinReal deltaGate :=
+  @hoeffding_freezing_internalized_union_bound
+
+def contract_sumListReal_sq_dotInt_centered_eq :
+    ∀ ws : List Int,
+      sumListReal (fun x => ((dotInt ws x : ℝ) - (sumListInt ws : ℝ) / 2) ^ 2)
+        (allBitStrings ws.length) =
+      ((2 ^ ws.length : Nat) : ℝ) * ((sumSqListInt ws : ℝ) / 4) :=
+  @sumListReal_sq_dotInt_centered_eq
+
+def contract_berry_esseen_smoothing_interval_bound :
+    ∀ (F Φ : ℝ → ℝ) (C_BE η σ a b : ℝ),
+      0 < σ → a ≤ b →
+      |F a - Φ (a / σ)| ≤ C_BE * η →
+      |F b - Φ (b / σ)| ≤ C_BE * η →
+      Φ (b / σ) - Φ (a / σ) ≤ ((b - a) / σ) * (1 / Real.sqrt (2 * Real.pi)) →
+      F b - F a ≤ 2 * C_BE * η + (b - a) / (2 * σ) :=
+  @berry_esseen_smoothing_interval_bound
+
+def contract_depth3_is_collapse_exact_depth2_equiv :
+    ∀ {n s1 s2 : Nat} (C : Depth3THRCircuit n s1 s2)
+      (part1 : CooccurrenceISPartition (depth3BottomProjection C)) (xE1 xK1 : Fin n → Bool),
+      evalDepth3 C (mergeAssign part1.inK xE1 xK1) =
+      evalDepth2 (collapsedDepth2OfDepth3 C part1 xE1) xK1 :=
+  @depth3_is_collapse_exact_depth2_equiv
+
+def contract_depth3_recursive_is_collapse_exact_ltf_equiv :
+    ∀ {n s1 s2 : Nat} (C : Depth3THRCircuit n s1 s2)
+      (part1 : CooccurrenceISPartition (depth3BottomProjection C)) (xE1 : Fin n → Bool)
+      (part2 : CooccurrenceISPartition (collapsedDepth2OfDepth3 C part1 xE1))
+      (xE2 xK2 : Fin n → Bool),
+      evalDepth3 C (mergeAssign part1.inK xE1 (mergeAssign part2.inK xE2 xK2)) =
+      evalCollapsedLeafLTF (collapsedDepth2OfDepth3 C part1 xE1) part2 xE2 xK2 :=
+  @depth3_recursive_is_collapse_exact_ltf_equiv
+
+def contract_depth3_recursive_is_collapse_subexp_ops :
+    ∀ (n k1 k2 w1 w2 L s : Nat),
+      k1 ≤ n → k2 ≤ k1 → 1 ≤ s →
+      w1 + 1 ≤ 2 ^ L → w2 + 1 ≤ 2 ^ L → k2 + 1 ≤ 2 ^ L →
+      L + (s + 1) + 1 ≤ k2 / 2 →
+      depth3ISCollapseOps n k1 k2 w1 w2 ≤ 2 ^ (n - s) ∧
+      depth3ISCollapseOps n k1 k2 w1 w2 < 2 ^ n :=
+  @depth3_recursive_is_collapse_subexp_ops
+
+def contract_depth3_is_collapse_williams_separation :
+    ∀ {sys : ClockedNondetSystem} (spec : Depth3ISCollapseSpec)
+      {T_sim T_exp : Nat → Nat},
+      NTimeHierarchyHyp sys T_sim T_exp →
+      HasEasyWitness sys spec.C T_exp T_exp →
+      HasSuccinctCookLevin sys spec.C T_exp (depth3ISCollapseOpsOf spec) T_sim →
+      ¬ NEXPSubset sys spec.C T_exp :=
+  @depth3_is_collapse_williams_separation
+
+def contract_depth3_ci_branch_prune_certified_error :
+    ∀ {M : Nat} (n : Nat) (leaves : Fin M → Depth3CIBranchLeaf) (eps : ℝ),
+      sumFinNat (fun l => (leaves l).leafSize) = 2 ^ n →
+      ((sumFinNat (fun l => (leaves l).ambig) +
+        2 * sumFinNat (fun l => (leaves l).freezeBad1 + (leaves l).freezeBad2) : Nat) : ℝ) /
+        (2 * ((2 ^ n : Nat) : ℝ)) ≤ eps →
+      let totalSat : ℝ := (sumFinNat (fun l => (leaves l).exactSat) : ℝ)
+      let totalSure : ℝ := (sumFinNat (fun l => (leaves l).sureOne) : ℝ)
+      let totalAmbig : ℝ := (sumFinNat (fun l => (leaves l).ambig) : ℝ)
+      let totalBad : ℝ :=
+        (sumFinNat (fun l => (leaves l).freezeBad1 + (leaves l).freezeBad2) : ℝ)
+      let denom : ℝ := ((2 ^ n : Nat) : ℝ)
+      let pLo : ℝ := (totalSure - totalBad) / denom
+      let pHi : ℝ := (totalSure + totalAmbig + totalBad) / denom
+      let pMid : ℝ := (pLo + pHi) / 2
+      let pExact : ℝ := totalSat / denom
+      pLo ≤ pExact ∧ pExact ≤ pHi ∧ |pMid - pExact| ≤ eps :=
+  @depth3_ci_branch_prune_certified_error
+
+def contract_depth3_two_stage_freezing_union_bound :
+    ∀ {s1 s2 : Nat} (layer2 : Fin s2 → LayerGate s1) (topGate : LayerGate s2)
+      (xs : List (List Bool)) (g1Eval : Fin s1 → List Bool → Bool)
+      (k1Frozen : Fin s1 → Kleene3) (k2Frozen : Fin s2 → Kleene3)
+      (delta1 : Fin s1 → ℝ) (delta2 : Fin s2 → ℝ),
+      (∀ j : Fin s1,
+        (sumListNat (fun x => cond (!kleeneRefinesBool (k1Frozen j) (g1Eval j x)) 1 0) xs : ℝ) ≤
+          (xs.length : ℝ) * delta1 j) →
+      (∀ m : Fin s2,
+        (sumListNat (fun x =>
+          cond (!kleeneRefinesBool (k2Frozen m)
+            (evalLayerGateBool (layer2 m) (fun j => g1Eval j x))) 1 0) xs : ℝ) ≤
+          (xs.length : ℝ) * delta2 m) →
+      (sumListNat (fun x =>
+        cond (!kleeneRefinesBool (evalLayerGateKleene topGate k2Frozen)
+          (evalLayerGateBool topGate (fun m =>
+            evalLayerGateBool (layer2 m) (fun j => g1Eval j x)))) 1 0) xs : ℝ) ≤
+      (xs.length : ℝ) * sumFinReal delta2 ∧
+      (sumListNat (fun x =>
+        cond (!kleeneRefinesBool (evalUpperKleene
+          (.composeLayer layer2 (.topGate topGate)) k1Frozen)
+          (evalLayerGateBool topGate (fun m =>
+            evalLayerGateBool (layer2 m) (fun j => g1Eval j x)))) 1 0) xs : ℝ) ≤
+      (xs.length : ℝ) * sumFinReal delta1 :=
+  @depth3_two_stage_freezing_union_bound
+
+def contract_depth3_route1b_two_stage_saving_positive :
+    ∀ (δ₁ α₁ c_be1 ρ₁ δ₂ α₂ c_be2 ρ₂ : ℝ),
+      0 ≤ c_be1 → 0 < α₁ → α₁ < 1 →
+      δ₁ < ((c_be1 + ρ₁) / (2 + c_be1)) * α₁ →
+      0 ≤ c_be2 → 0 < α₂ → α₂ < 1 →
+      δ₂ < ((c_be2 + ρ₂) / (2 + c_be2)) * α₂ →
+      ((2 - ρ₁) / (2 + c_be1)) * α₁ + (1 + δ₁) - 2 * α₁ < 1 - α₁ ∧
+      ((2 - ρ₂) / (2 + c_be2)) * α₂ + (1 + δ₂) - 2 * α₂ < 1 - α₂ ∧
+      0 < (1 - α₁) * (1 - α₂) :=
+  @depth3_route1b_two_stage_saving_positive
+
+def contract_depth3_derandomized_leaf_budget_subexp :
+    ∀ (n k1 k2 s2Max B L s : Nat),
+      k1 ≤ n → k2 ≤ k1 → 1 ≤ s → 2 ≤ L →
+      2 * B ≤ 2 ^ L → s2Max ≤ 2 ^ L →
+      L * s2Max ≤ k2 / 4 → L + s + 1 ≤ k2 / 4 →
+      depth3DerandomizedRRCIOps n k1 k2 s2Max B ≤ 2 ^ (n - s) ∧
+      depth3DerandomizedRRCIOps n k1 k2 s2Max B < 2 ^ n :=
+  @depth3_derandomized_leaf_budget_subexp
+
+def contract_charFunCos_eq_prod_cos :
+    ∀ a : List ℝ, charFunCos a = prodListReal Real.cos a :=
+  @charFunCos_eq_prod_cos
+
+def contract_gram_orthogonal_decouples_quad_form :
+    ∀ {n s1 : Nat} {C : Depth2THRCircuit n s1},
+      OrthogonalRegularTHR2 n s1 C → ∀ t : Fin s1 → ℝ,
+      sumFinReal (fun i => (sumFinReal (fun j => t j * (C.layer1W j i : ℝ))) ^ 2) =
+      sumFinReal (fun j => t j ^ 2 * l2SqFinReal (fun i => (C.layer1W j i : ℝ))) :=
+  @gram_orthogonal_decouples_quad_form
+
+def contract_gram_spectral_gap_sandwiches_quad_form :
+    ∀ {n s1 : Nat} {C : Depth2THRCircuit n s1}
+      (hSpec : SpectralGapRegularTHR2 n s1 C) (t : Fin s1 → ℝ),
+      (1 - hSpec.gammaSpec) *
+        sumFinReal (fun j => t j ^ 2 * l2SqFinReal (fun i => (C.layer1W j i : ℝ))) ≤
+      sumFinReal (fun i => (sumFinReal (fun j => t j * (C.layer1W j i : ℝ))) ^ 2) ∧
+      sumFinReal (fun i => (sumFinReal (fun j => t j * (C.layer1W j i : ℝ))) ^ 2) ≤
+      (1 + hSpec.gammaSpec) *
+        sumFinReal (fun j => t j ^ 2 * l2SqFinReal (fun i => (C.layer1W j i : ℝ))) :=
+  @gram_spectral_gap_sandwiches_quad_form
+
+def contract_orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal :
+    ∀ (part : CooccurrenceISPartition concreteExpanderCircuit2x2)
+      (r : Nat) (fac : LowRankFactorization 2 2 r concreteExpanderCircuit2x2)
+      (t : Fin 2 → ℝ),
+      2 ≤ r ∧
+      dotFinReal (fun i => (concreteExpanderCircuit2x2.layer1W ⟨0, by decide⟩ i : ℝ))
+        (fun i => (concreteExpanderCircuit2x2.layer1W ⟨1, by decide⟩ i : ℝ)) = 0 ∧
+      sumFinReal (fun i =>
+        (sumFinReal (fun j => t j * (concreteExpanderCircuit2x2.layer1W j i : ℝ))) ^ 2) =
+      sumFinReal (fun j =>
+        t j ^ 2 * l2SqFinReal (fun i => (concreteExpanderCircuit2x2.layer1W j i : ℝ))) :=
+  @orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal
+
+def contract_fourier_smoothing_capp_certified_error :
+    ∀ (data : FourierSmoothingCAPPData) (eps : ℝ),
+      data.epsSmooth + data.epsSpec + data.epsTail ≤ eps →
+      |data.fourierEst - data.exactProb| ≤ data.epsSmooth + data.epsSpec + data.epsTail ∧
+      |data.fourierEst - data.exactProb| ≤ eps :=
+  @fourier_smoothing_capp_certified_error
+
+def contract_fourier_smoothing_decides_capp_promise :
+    ∀ (data : FourierSmoothingCAPPData),
+      data.epsSmooth + data.epsSpec + data.epsTail < 1 / 6 →
+      ((2 / 3 : ℝ) ≤ data.exactProb ∨ data.exactProb ≤ (1 / 3 : ℝ)) →
+      (((1 / 2 : ℝ) ≤ data.fourierEst) ↔ ((2 / 3 : ℝ) ≤ data.exactProb)) :=
+  @fourier_smoothing_decides_capp_promise
+
+def contract_fourier_truncation_subexp_ops_bound :
+    ∀ (mFreq n s1 L s : Nat),
+      1 ≤ s → n * s1 + 1 ≤ 2 ^ L → mFreq ≤ 2 ^ (n - s - L) → L + s ≤ n →
+      fourierCAPPOps mFreq n s1 ≤ 2 ^ (n - s) ∧ fourierCAPPOps mFreq n s1 < 2 ^ n :=
+  @fourier_truncation_subexp_ops_bound
+
+def contract_wall_1b2_depth3_and_fourier_not_entails_general_tc0 :
+    ¬ (∀ d v, holdsDepth3AndFourierSeparation d v → generalDepthIndepTC0Target v) :=
+  wall_1b2_depth3_and_fourier_not_entails_general_tc0
+
+def contract_wall_1c_not_entails_unconditional_capp :
+    ¬ (∀ d v, holdsLowPKtDeobfSeparation d v → unconditionalSPNCappTarget v) :=
+  wall_1c_not_entails_unconditional_capp
+
+def contract_gap1_structured_capp_not_entails_general_capp :
+    ¬ (∀ d v, holdsStructuredFastCAPP d v → generalPPolyCAPPTarget v) :=
+  gap1_structured_capp_not_entails_general_capp
+
+def contract_gap2_nqp_lower_bound_never_entails_np_lower_bound :
+    ∀ {sys : ClockedNondetSystem} (spec : MurrayWilliamsNQPSpec)
+      (hSubExp : ∀ n : Nat, spec.n0 ≤ n → (spec.logN n) ^ spec.cHier ≤ n)
+      (hHier : NTimeHierarchyHyp sys (nqpSimBudget spec) (nqpHierBudget spec))
+      (hEW : HasEasyWitness sys spec.C (nqpHierBudget spec) (nqpHierBudget spec))
+      (hCL : HasSuccinctCookLevin sys spec.C (nqpHierBudget spec) (nqpFastCappBudget spec)
+        (nqpSimBudget spec)),
+      (∀ d v, holdsNexpLowerBound d v → npLowerBoundTarget v) →
+      ∀ v : Bool, ¬ holdsNexpLowerBound
+        { sys := sys, C := spec.C, T_exp := nqpHierBudget spec,
+          nexpSeparated := murray_williams_nqp_williams_separation spec hSubExp hHier hEW hCL } v :=
+  @gap2_nqp_lower_bound_never_entails_np_lower_bound
+
+def contract_seam_finite_benchmarks_never_entail_eternal_separation :
+    ∀ (T : Nat) (cert : SeamBenchmarkRun → Prop),
+      Becoming.Kernel.Modal.Closed
+        (fun a b => seamBenchmarkPrefix T a = seamBenchmarkPrefix T b) cert →
+      ¬ ((∀ r, r.asymptoticSeparated = true → cert r) ∧
+         (∀ r, cert r → r.asymptoticSeparated = true)) :=
+  @seam_finite_benchmarks_never_entail_eternal_separation
+
+def contract_seam_not_entails_orientation :
+    ¬ (∀ d v, seamMechanisticLaw d v → seamOrientationTarget v) :=
+  seam_not_entails_orientation
 
 end PnPFrontierBridge.HeadlineContracts

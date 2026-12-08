@@ -5,10 +5,10 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T074425.456711Z",
+  "utc": "20261208T123303.652067Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
-  "scope": "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and four standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, SuperlinearWireTC0FastCAPP, root PnPFrontierBridge). Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; (4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF quantile/boundary-refinement FastCAPP wired via WilliamsBridge, Wall 1B budget boundary, and Theorem A4a-c anti-CHOPRS conservation; (6) Tier 2 (PNP5 / TC0-2) superlinear-width and superlinear-wire white-box TC^0 FastCAPP breaking PNP4's s_1 = O(n / log n) Wall 1B via Route 1A exact 0.0-error IS-Collapse (|K| >= n / (1 + D_2), superlinear width s_1 = n^(1+delta) and balanced wires w = n^(1+delta), wired into WilliamsBridge.williams_algo_to_lb_contradiction), Route 1B integer-safe Hoeffding-margin integrality, cross-gate union-bound freezing soundness, critical-index leaf-partition certified error, leaf Q-MITM budget, and the exponent-balancing arithmetic cores for unbalanced wires (w = n^(9/8-gamma) under explicit ServedioRegularityPremise, w = n^(6/5-gamma) general regular, w = n^(5/4-gamma) regular with fan-in gap; Hoeffding exponential tail, Berry-Esseen, Servedio junta, and MCE potential lemmas remain cited from TC0-2), Route 2 exact rank-1 and constant-rank W = U*V latent collapse eliminating exponential (2*B)^s_1 empty-cell blowup + Gaussian sketch counterexample, and Route 3 sharp Wall 1B-2 dense full-rank expander obstruction (w = s_1*n, G_C = K_n, |K| <= 1, s_1 <= r, plus Route 1B single-round leaf-capacity arithmetic core). Limitations and failure walls: Wall 1B-2 (dense full-rank regular THR o THR at s_1 = Theta(n), w = Theta(n^2)), the depth-independent wire exponent required for general NEXP not subset TC^0 / HasSuccinctCookLevin, GAP_1 general CAPP, and GAP_2 NEXP-to-NP non-entailment remain open; depth-2 superlinear-wire separations never entail general TC^0 separation, the 4-link OWF-to-NP-completeness missing middle is unclosed, finite empirical benchmarks never certify eternal asymptotic separation (Finite not-entails Eternal), complexity bounds never entail normative orientation (Dynamics not-entails Orientation), and 3D packing bounds never rule out poly-time SAT (SpatialPacking not-entails P != NP).",
+  "scope": "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and five standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, SuperlinearWireTC0FastCAPP, WhiteBoxSeamAndDepth3TC0, root PnPFrontierBridge). Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; (4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF quantile/boundary-refinement FastCAPP wired via WilliamsBridge, Wall 1B budget boundary, and Theorem A4a-c anti-CHOPRS conservation; (6) Tier 2 (PNP5 / TC0-2) superlinear-width and superlinear-wire white-box TC^0 FastCAPP breaking PNP4's Wall 1B via Route 1A IS-Collapse, Route 1B integer-safe Hoeffding freezing + CI-BranchPrune, Route 2 low-rank latent collapse, and Route 3 Wall 1B-2 dense full-rank expander obstruction; (7) WhiteBoxSeamAndDepth3TC0 bridging MetaComplexityKt (pK^t / SoI) x Wall 1C SPN de-obfuscation & GAP_2 Murray-Williams NQP pushdown + fixed-poly vs padded P=NP wall, internalizing quantitative Hoeffding exponential tails & Berry-Esseen/Gaussian smoothing constants on {0,1}^m, extending IS-Collapse and Derandomized-RR-CI from depth d=2 to general depth d=3 (s_2 arbitrary via recursive collapse and two-stage freezing), and proving exact Rademacher characteristic-function cosine-product factorization, Gram orthogonality/spectral-gap decoupling, and Fourier-smoothing CAPP bounds probing Wall 1B-2 on concrete Hadamard expanders. Limitations and failure walls: Wall 1B-2 (dense full-rank regular THR o THR and depth-independent wire exponent for general NEXP not subset TC^0), Wall 1C (incompressible SPN-obfuscated witnesses without low-pK^t de-obfuscation), GAP_1 (general P/poly CAPP), GAP_2 (NQP / NEXP lower bounds never entail NP not subset P/poly), the 4-link OWF-to-NP-completeness missing middle, Finite not-entails Eternal (验 ⊭), Dynamics not-entails Orientation (独 ⊭), and SpatialPacking not-entails P != NP.",
   "source_paths": {
     "PnPFrontierBridge.SpatialPackingWall": "pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
     "PnPFrontierBridge.MetaComplexityKt": "pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
@@ -16,6 +16,7 @@
     "PnPFrontierBridge.CatalyticAndConvexityWalls": "pnp-frontier-bridge/PnPFrontierBridge/CatalyticAndConvexityWalls.lean",
     "PnPFrontierBridge.WhiteBoxTC0FastCAPP": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxTC0FastCAPP.lean",
     "PnPFrontierBridge.SuperlinearWireTC0FastCAPP": "pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean",
+    "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxSeamAndDepth3TC0.lean",
     "PnPFrontierBridge": "pnp-frontier-bridge/PnPFrontierBridge.lean"
   },
   "source_sha256": {
@@ -25,7 +26,8 @@
     "PnPFrontierBridge.CatalyticAndConvexityWalls": "6243ec7c170d6d4be901182fa7dd9ff846cd5aa59c3c943d7619b24b4fc36018",
     "PnPFrontierBridge.WhiteBoxTC0FastCAPP": "255d9512ab66f3a8d3b076324e0f25d2b01e6b4de1d902934f4e7738dde270a0",
     "PnPFrontierBridge.SuperlinearWireTC0FastCAPP": "cc1a9dbc7cf58692c6e6830ced624439307a64267c9abab3b26dfd31775a14b6",
-    "PnPFrontierBridge": "40fdb836df2deca233bb41fddc7c98dadd1103ab658361388418235d962a98b8"
+    "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0": "932492e4dd8ee0bd53dea91221578a172b42621f80563f73f3027b9d471f629a",
+    "PnPFrontierBridge": "4d34186c6880a61c9b2ac4b62adbb5dc4522dbf9abce0f959c7a61334b267f5b"
   },
   "modules": [
     {
@@ -8851,9 +8853,4185 @@
       }
     },
     {
+      "module": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0",
+      "file": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxSeamAndDepth3TC0.lean",
+      "sha256": "932492e4dd8ee0bd53dea91221578a172b42621f80563f73f3027b9d471f629a",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-bridges",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Probability.Moments.SubGaussian",
+        "Mathlib.Probability.ProbabilityMassFunction.Integrals",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "PnPFrontierBridge.MetaComplexityKt",
+        "PnPFrontierBridge.SuperlinearWireTC0FastCAPP",
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
+        "PnPFrontierBridge.WilliamsBridge"
+      ],
+      "transitive_import_count": 5011,
+      "total_env_constants": 586,
+      "authored_theorem_count": 96,
+      "authored_def_and_type_count": 254,
+      "compiler_helper_count": 236,
+      "authored_theorems": {
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.leaf_le_pow": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.saving_pos": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.seam_budget": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.soundForClass": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.decodeSound": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.seedExec": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.seedLen": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.decodeSound": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.seedExec": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.seedLen": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.depth3Separated": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.lower_sound": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.sat_le_size": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.upper_sound": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k1_le": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k2_le": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k2_pow": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.saving_pos": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.slack_bound": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.soundForClass": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w1_pow": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w2_pow": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.smoothErr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.specErr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.tailErr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cSize_le_cHier": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.crossover": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.slack_pos": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.soundForClass": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.etaMax_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.ortho": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.regularity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.rowNormPos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.opsBound": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.gammaSpec_lt_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.gammaSpec_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.offDiagBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.deobfSeparated": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.berry_esseen_smoothing_interval_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concrete_murray_williams_nqp_crossover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobf_is_seam_gives_bounded_described": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_ci_branch_prune_certified_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_derandomized_leaf_budget_subexp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_exact_depth2_equiv": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_williams_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_ltf_equiv": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_sat_soundness": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_route1b_two_stage_saving_positive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_two_stage_freezing_union_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotInt_centered_mgf_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalDepth3_eq_upperThresholdCircuit": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fair_bernoulli_weight_mgf_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fixed_poly_vs_padded_pnp_noncontradiction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_capp_certified_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_decides_capp_promise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_truncation_subexp_ops_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_never_entails_general_capp": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_not_entails_general_capp": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap2_nqp_lower_bound_never_entails_np_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_orthogonal_decouples_quad_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_spectral_gap_sandwiches_quad_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_internalized_union_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_pushdown_crossover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_williams_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.one_div_sqrt_two_pi_le_half": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.rademacher_cosh_mgf_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_complexity_invariants_never_entail_orientation": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_finite_benchmarks_never_entail_eternal_separation": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_not_entails_orientation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_eq_of_pointwise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_ite_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_mul_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_sq_expand": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_swap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListNat_append": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_append": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_map": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_sq_dotInt_centered_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_depth3_and_fourier_not_entails_general_tc0": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_fourier_probe_never_entails_general_tc0": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_subexp_ops_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_williams_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_incompressible_spn_resists_low_pkt": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_is_deobfuscation_exact_eval": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_rank_deobfuscation_exact_eval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_seam_never_entails_unconditional_capp": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_not_entails_unconditional_capp": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.C": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.distinguish": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.kOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.leafLogOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.leafOpsOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.n0": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.savingOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam._sizeOf_1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam._sizeOf_inst": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.casesOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.decoded": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.fuel": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.kBound": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.mk._flat_ctor": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.mk.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.obfEval": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.part": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.prog": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.recOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.run": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.seed": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.targetCode": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam._sizeOf_1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam._sizeOf_inst": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.casesOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.decoded": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.fac": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.fuel": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.kBound": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.mk._flat_ctor": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.mk.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.obfEval": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.prog": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.recOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.run": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.seed": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.targetCode": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.upper": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.T_exp": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.sys": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf._sizeOf_1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf._sizeOf_inst": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.ambig": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.casesOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.exactSat": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.freezeBad1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.freezeBad2": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.leafSize": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.mk._flat_ctor": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.mk.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.recOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.sureOne": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.toCIBranchLeaf": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.C": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.distinguish": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k1Of": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k2Of": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.logOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.n0": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.s2Of": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.savingOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w1Of": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w2Of": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit._sizeOf_1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit._sizeOf_inst": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.casesOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer1Theta": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer1W": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer2Theta": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer2W": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.mk._flat_ctor": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.mk.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.recOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.topTheta": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.topW": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.epsSmooth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.epsSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.epsTail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.exactProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.fourierEst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.smoothedProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.spectralProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.C": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cHier": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cSize": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cappSubexp": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.distinguish": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.logN": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.n0": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.slack": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.etaMax": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun._sizeOf_1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun._sizeOf_inst": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.asymptoticSeparated": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.casesOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.finiteScalePass": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.mk._flat_ctor": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.mk.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.recOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.k1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.k2": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.n": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.s": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.w1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.w2": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.gammaSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.C": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.T_fast": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld._sizeOf_1": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld._sizeOf_inst": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.casesOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.fastCAPP": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.mk._flat_ctor": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.mk.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.noConfusion": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.recOn": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.T_exp": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld._sizeOf_1": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld._sizeOf_inst": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.casesOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk._flat_ctor": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.noConfusion": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.recOn": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.sys": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.collapsedDepth2OfDepth3": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3AndFourierWorld": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteSeamComplexityState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteStructuredCAPPWorld": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteWall1CWorld": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamHasFastCAPP": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamOpsOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3BottomProjection": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3DerandomizedRRCIOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseHasFastCAPP": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseOps": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseOpsOf": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3UpperCircuit": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotFinReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotInt_centered_mgf_le._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotSpinList": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotSpinList._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalBottomGate3": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalDepth3": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalMiddleGate3": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourierCAPPOps": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.generalPPolyCAPPTarget": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.holdsDepth3AndFourierSeparation": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.holdsLowPKtDeobfSeparation": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.holdsStructuredFastCAPP": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.l2SqFinReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpFastCappBudget": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpHierBudget": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpSimBudget": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpSpecHasFastCAPP": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seamBenchmarkPrefix": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seamMechanisticLaw": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seamOrientationTarget": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.spinReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListInt": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListInt._f": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListInt._unsafe_rec": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_sq_dotInt_centered_eq._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt._f": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt._unsafe_rec": [],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt_nonneg._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.unconditionalSPNCappTarget": []
+      },
+      "declarations": [
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.leaf_le_pow",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.saving_pos",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.seam_budget",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.soundForClass",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.decodeSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.seedExec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.seedLen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.decodeSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.seedExec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.seedLen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.depth3Separated",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.lower_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.sat_le_size",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.upper_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k1_le",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k2_le",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k2_pow",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.saving_pos",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.slack_bound",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.soundForClass",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w1_pow",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w2_pow",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.smoothErr",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.specErr",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.tailErr",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cSize_le_cHier",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.crossover",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.slack_pos",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.soundForClass",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.etaMax_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.ortho",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.regularity",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.rowNormPos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.opsBound",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.gammaSpec_lt_one",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.gammaSpec_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.offDiagBound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.deobfSeparated",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.berry_esseen_smoothing_interval_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concrete_murray_williams_nqp_crossover",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobf_is_seam_gives_bounded_described",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_ci_branch_prune_certified_error",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_derandomized_leaf_budget_subexp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_exact_depth2_equiv",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_williams_separation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_ltf_equiv",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_sat_soundness",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_route1b_two_stage_saving_positive",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_two_stage_freezing_union_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotInt_centered_mgf_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalDepth3_eq_upperThresholdCircuit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fair_bernoulli_weight_mgf_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fixed_poly_vs_padded_pnp_noncontradiction",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_capp_certified_error",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_decides_capp_promise",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_truncation_subexp_ops_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_never_entails_general_capp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_not_entails_general_capp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap2_nqp_lower_bound_never_entails_np_lower_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_orthogonal_decouples_quad_form",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_spectral_gap_sandwiches_quad_form",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_internalized_union_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_pushdown_crossover",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_williams_separation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.one_div_sqrt_two_pi_le_half",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.rademacher_cosh_mgf_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_complexity_invariants_never_entail_orientation",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_finite_benchmarks_never_entail_eternal_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_eq_of_pointwise",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_ite_eq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_mul_left",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_sq_expand",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_sub",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_swap",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListNat_append",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_append",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_map",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_sq_dotInt_centered_eq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_depth3_and_fourier_not_entails_general_tc0",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_fourier_probe_never_entails_general_tc0",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_subexp_ops_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_williams_separation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_incompressible_spn_resists_low_pkt",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_is_deobfuscation_exact_eval",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_rank_deobfuscation_exact_eval",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_seam_never_entails_unconditional_capp",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_not_entails_unconditional_capp",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.C",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.distinguish",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.kOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.leafLogOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.leafOpsOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.n0",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.savingOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.decoded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.fuel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.kBound",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.obfEval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.part",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.prog",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.run",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.seed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.targetCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.decoded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.fac",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.fuel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.kBound",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.obfEval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.prog",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.run",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.seed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.targetCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.upper",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.T_exp",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.spec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.sys",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.ambig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.exactSat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.freezeBad1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.freezeBad2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.leafSize",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.sureOne",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.toCIBranchLeaf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.C",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.distinguish",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k1Of",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.k2Of",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.logOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.n0",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.s2Of",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.savingOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w1Of",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.w2Of",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer1Theta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer1W",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer2Theta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.layer2W",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.topTheta",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.topW",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.epsSmooth",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.epsSpec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.epsTail",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.exactProb",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.fourierEst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.smoothedProb",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.spectralProb",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.C",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cHier",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cSize",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.cappSubexp",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.distinguish",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.logN",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.n0",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.slack",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.etaMax",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.asymptoticSeparated",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.finiteScalePass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.k1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.k2",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.n",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.s",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.w1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.w2",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.gammaSpec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.C",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.T_fast",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.fastCAPP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.T_exp",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.spec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.sys",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.collapsedDepth2OfDepth3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3AndFourierWorld",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteSeamComplexityState",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteStructuredCAPPWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteWall1CWorld",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamHasFastCAPP",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamOpsOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3BottomProjection",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3DerandomizedRRCIOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseHasFastCAPP",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseOps",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseOpsOf",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3UpperCircuit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotFinReal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotInt_centered_mgf_le._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotSpinList",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotSpinList._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalBottomGate3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalDepth3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalMiddleGate3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourierCAPPOps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.generalPPolyCAPPTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.holdsDepth3AndFourierSeparation",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.holdsLowPKtDeobfSeparation",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.holdsStructuredFastCAPP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.l2SqFinReal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpFastCappBudget",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpHierBudget",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpSimBudget",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpSpecHasFastCAPP",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seamBenchmarkPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seamMechanisticLaw",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seamOrientationTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.spinReal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListInt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListInt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListInt._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_sq_dotInt_centered_eq._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumSqListInt_nonneg._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.unconditionalSPNCappTarget",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfSeamWilliamsSpec.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationISSeam.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.DeobfuscationRankSeam.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3AndFourierWorld.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3CIBranchLeaf.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3ISCollapseSpec.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Depth3THRCircuit.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.FourierSmoothingCAPPData.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.MurrayWilliamsNQPSpec.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.OrthogonalRegularTHR2.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamBenchmarkRun.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SeamComplexityState.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.SpectralGapRegularTHR2.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.StructuredCAPPWorld.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.ctorIdx": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk.inj": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk.injEq": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.mk.sizeOf_spec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.noConfusionType": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.Wall1CWorld.rec": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_10": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_4": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_5": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_6": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_7": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_8": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos._simp_1_9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec._proof_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec._proof_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec._proof_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec._proof_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDeobfSeamSpec._proof_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3AndFourierWorld._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3AndFourierWorld.match_11": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3AndFourierWorld.match_9": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_10": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_11": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_12": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_13": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_8": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteDepth3ISCollapseSpec._proof_9": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteOrthogonalHadamard2x2._proof_9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteSeamComplexityState._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteWall1CWorld._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteWall1CWorld.match_11": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concreteWall1CWorld.match_9": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobfSeamHasFastCAPP._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3ISCollapseHasFastCAPP._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_derandomized_leaf_budget_subexp._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_derandomized_leaf_budget_subexp._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops._proof_1_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotInt_centered_mgf_le.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotSpinList._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotSpinList.match_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fixed_poly_vs_padded_pnp_noncontradiction._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fixed_poly_vs_padded_pnp_noncontradiction._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_decides_capp_promise.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_truncation_subexp_ops_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_truncation_subexp_ops_bound._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_spectral_gap_sandwiches_quad_form.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound._proof_1_7": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_3": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_4": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_5": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_6": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_7": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube._simp_1_9": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_3": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_4": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_5": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_6": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_7": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube._simp_1_9": [
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_pushdown_crossover._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_pushdown_crossover._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.nqpSpecHasFastCAPP._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal.match_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_ite_eq._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_ite_eq._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumFinReal_ite_eq._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListNat_append._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListNat_append._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_subexp_ops_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_subexp_ops_bound._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP.sumListReal.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP.sumListReal.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP.sumListReal.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«pnp-frontier-bridge».PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.0.PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal.match_1.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«pnp-frontier-bridge».PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.0.PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal.match_1.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«pnp-frontier-bridge».PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.0.PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.prodListReal.match_1.splitter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "PnPFrontierBridge",
       "file": "pnp-frontier-bridge/PnPFrontierBridge.lean",
-      "sha256": "40fdb836df2deca233bb41fddc7c98dadd1103ab658361388418235d962a98b8",
+      "sha256": "4d34186c6880a61c9b2ac4b62adbb5dc4522dbf9abce0f959c7a61334b267f5b",
       "layer": "L2",
       "layer_role": "L2-mathlib-bridges",
       "axiom_policy": "standard-mathlib",
@@ -8866,10 +13044,11 @@
         "PnPFrontierBridge.MetaComplexityKt",
         "PnPFrontierBridge.SpatialPackingWall",
         "PnPFrontierBridge.SuperlinearWireTC0FastCAPP",
+        "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0",
         "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
         "PnPFrontierBridge.WilliamsBridge"
       ],
-      "transitive_import_count": 5482,
+      "transitive_import_count": 5674,
       "total_env_constants": 71,
       "authored_theorem_count": 7,
       "authored_def_and_type_count": 40,
@@ -9351,6 +13530,6 @@
       }
     }
   ],
-  "total_authored_theorems": 282,
-  "total_authored_declarations": 895
+  "total_authored_theorems": 378,
+  "total_authored_declarations": 1245
 }
