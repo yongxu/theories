@@ -18,6 +18,8 @@ const DIST_MODULE_NAME = Object.freeze({
   daoli_core_wasm: 'daoli_core_wasm',
   kernel: 'daoli_kernel_wasm',
   daoli_kernel_wasm: 'daoli_kernel_wasm',
+  'wen-kernel': 'wen-kernel',
+  wen_kernel: 'wen-kernel',
   stage0: 'daoli_stage0_wasm',
   daoli_stage0_wasm: 'daoli_stage0_wasm',
   stage2: 'wen-stage2',
@@ -29,6 +31,105 @@ const DIST_MODULE_NAME = Object.freeze({
   cgg: 'daoli_cgg_wasm',
   daoli_cgg_wasm: 'daoli_cgg_wasm',
 });
+
+const HONEST_BOUNDARIES = Object.freeze({
+  overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+  firewall_1: '验 ⊭ — Finite passing prefixes never certify eternal truth',
+  firewall_2: '独 ⊭ — Dynamics laws (S1) never entail normative offers (S3)',
+});
+
+function hexToBytes32(hex) {
+  const out = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) {
+    out[i] = Number.parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+function formatHexPreview(bytes, limit = 48) {
+  if (!bytes || !bytes.length) return '';
+  const shown = bytes.subarray(0, Math.min(limit, bytes.length));
+  const hex = Array.from(shown, (b) => b.toString(16).padStart(2, '0')).join(' ');
+  return bytes.length > limit ? `${hex} … (+${bytes.length - limit} B)` : hex;
+}
+
+export function applyDcertTamper(certBytes, goalBytes, tamperMode = 'none', sha256HexFn = null) {
+  const mode = typeof tamperMode === 'string' && tamperMode.trim() ? tamperMode.trim() : 'none';
+  const mutCert = new Uint8Array(certBytes);
+  const mutGoal = new Uint8Array(goalBytes);
+  if (mode === 'none' || mode === 'budget') {
+    return {
+      certBytes: mutCert,
+      goalBytes: mutGoal,
+      tamper_applied: mode === 'budget' ? 'budget' : null,
+      tamper_detail: mode === 'budget' ? 'Enforced tight max_alloc_bytes=16 memory budget on Op 5' : null,
+    };
+  }
+  const sealWithSha = (buf) => {
+    if (typeof sha256HexFn !== 'function' || buf.length < 38) return;
+    const digestHex = sha256HexFn(buf.subarray(0, buf.length - 32));
+    buf.set(hexToBytes32(digestHex), buf.length - 32);
+  };
+  if (mode === 'checksum') {
+    if (mutCert.length > 38) {
+      const off = Math.min(12, mutCert.length - 33);
+      mutCert[off] ^= 0x01;
+    } else if (mutCert.length > 0) {
+      mutCert[0] ^= 0x01;
+    }
+    return {
+      certBytes: mutCert,
+      goalBytes: mutGoal,
+      tamper_applied: 'checksum',
+      tamper_detail: 'Flipped 1 payload bit in .dcert without re-sealing SHA-256 trailer',
+    };
+  }
+  if (mode === 'root_goal') {
+    if (mutGoal.length >= 42) {
+      const dv = new DataView(mutGoal.buffer, mutGoal.byteOffset, mutGoal.byteLength);
+      const oldRoot = dv.getUint32(10, true);
+      dv.setUint32(10, (oldRoot ^ 0x00010001) >>> 0, true);
+      sealWithSha(mutGoal);
+    } else if (mutGoal.length > 0) {
+      mutGoal[0] ^= 0x01;
+    }
+    return {
+      certBytes: mutCert,
+      goalBytes: mutGoal,
+      tamper_applied: 'root_goal',
+      tamper_detail: 'Corrupted expected root_id in .goal.dcert with re-sealed checksum',
+    };
+  }
+  if (mode === 'taint_drop') {
+    let patched = false;
+    if (mutCert.length >= 56 && isDcertBytes(mutCert)) {
+      const dv = new DataView(mutCert.buffer, mutCert.byteOffset, mutCert.byteLength);
+      const tag = mutCert[18];
+      if (tag >= 1 && tag <= 3) {
+        const nameLen = dv.getUint32(23, true);
+        const effOff = 35 + nameLen;
+        if (effOff < mutCert.length - 32) {
+          mutCert[effOff] = 4; // Stratum::U isolated reading inside logical bundle
+          sealWithSha(mutCert);
+          patched = true;
+        }
+      }
+    }
+    if (!patched && mutCert.length > 38) {
+      mutCert[18] = 99;
+      sealWithSha(mutCert);
+    }
+    return {
+      certBytes: mutCert,
+      goalBytes: mutGoal,
+      tamper_applied: 'taint_drop',
+      tamper_detail: patched
+        ? 'Injected Stratum::U taint into first declaration in .dcert with re-sealed checksum'
+        : 'Injected invalid declaration tag into .dcert with re-sealed checksum',
+    };
+  }
+  throw new Error(`Unknown tamper mode: ${mode}`);
+}
 
 const SURFACE_ENTRIES = [
   ['序', '引入序', 'prelude'],
@@ -1870,7 +1971,7 @@ export async function createHandler(readBytes = null, options = {}) {
         return {
           bytes,
           cacheKey: `custom:${distName}`,
-          strictExports: distName !== 'wen-stage2',
+          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel',
         };
       }
     : async ({ module }) => {
@@ -1882,7 +1983,7 @@ export async function createHandler(readBytes = null, options = {}) {
         return {
           bytes: new Uint8Array(await resp.arrayBuffer()),
           cacheKey: `fetch:${distName}`,
-          strictExports: distName !== 'wen-stage2',
+          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel',
         };
       };
 
@@ -1894,6 +1995,7 @@ export async function createHandler(readBytes = null, options = {}) {
 
   // Pre-load core, kernel, and stage0 at startup for backwards compatibility with v1.
   const [core, kernel, stage0] = await Promise.all(['core', 'kernel', 'stage0'].map(getModuleInvoker));
+  let wenKernel;
   let stage2;
   let elab;
   let smt;
@@ -1905,11 +2007,143 @@ export async function createHandler(readBytes = null, options = {}) {
     if (compiler === 'stage2') return (stage2 ??= await getModuleInvoker('stage2'));
     throw new Error('Unknown compiler: ' + compiler);
   }
+  async function getWenKernel() { return (wenKernel ??= await getModuleInvoker('wen-kernel')); }
   async function getElab() { return (elab ??= await getModuleInvoker('elab')); }
   async function getSmt() { return (smt ??= await getModuleInvoker('smt')); }
   async function getCgg() { return (cgg ??= await getModuleInvoker('cgg')); }
 
   const json = (f, op, v) => JSON.parse(decoder.decode(f(op, v)));
+
+  function parseKernelReply(rawBytes) {
+    const text = decoder.decode(rawBytes);
+    if (text === 'E-LIMIT:MEMORY_BUDGET') {
+      return {
+        ok: false,
+        code: 'E-LIMIT:MEMORY_BUDGET',
+        detail: 'Static 128 MiB heap budget exceeded',
+      };
+    }
+    try {
+      return JSON.parse(text);
+    } catch {
+      return { ok: false, code: 'E-KERNEL-INVALID-REPLY', detail: text.slice(0, 200) };
+    }
+  }
+
+  function sha256WithKernel(bytes) {
+    return decoder.decode(kernel(3, bytes));
+  }
+
+  function formatMirrorVerdict(kernelId, label, rawRes) {
+    const ok = Boolean(rawRes?.ok);
+    const code = ok ? 'ACCEPTED' : (rawRes?.code ?? 'REJECTED');
+    return {
+      kernel: kernelId,
+      label,
+      ok,
+      verdict: code,
+      code,
+      detail: rawRes?.detail ?? null,
+      root_id: rawRes?.root_id ?? null,
+      stratum: rawRes?.stratum ?? null,
+      sha256: rawRes?.sha256 ?? null,
+      steps: rawRes?.steps ?? null,
+      level_branches: rawRes?.level_branches ?? null,
+      traversals: rawRes?.traversals ?? null,
+      alloc_bytes: rawRes?.alloc_bytes ?? null,
+      arena_used: rawRes?.arena_used ?? null,
+    };
+  }
+
+  function buildPacketOp1(certBytes, goalBytes) {
+    const b = new Uint8Array(24 + certBytes.length + goalBytes.length);
+    const dv = new DataView(b.buffer);
+    dv.setUint32(16, certBytes.length, true);
+    b.set(certBytes, 20);
+    dv.setUint32(20 + certBytes.length, goalBytes.length, true);
+    b.set(goalBytes, 24 + certBytes.length);
+    return b;
+  }
+
+  function buildPacketOp5(certBytes, goalBytes, budgets = {}, ceilings = {}) {
+    const frame = new Uint8Array(28 + certBytes.length + goalBytes.length);
+    const dv = new DataView(frame.buffer);
+    const applied = writeBudgetHeader5(dv, 0, budgets, ceilings);
+    dv.setUint32(20, certBytes.length, true);
+    frame.set(certBytes, 24);
+    dv.setUint32(24 + certBytes.length, goalBytes.length, true);
+    frame.set(goalBytes, 28 + certBytes.length);
+    return { frame, applied };
+  }
+
+  async function verifyDualMirror(certificate, goal, budgets = null) {
+    const certBytes = certificate instanceof Uint8Array ? certificate : new Uint8Array(certificate);
+    const goalBytes = goal instanceof Uint8Array ? goal : new Uint8Array(goal);
+    const dcertSha256 = sha256WithKernel(certBytes);
+
+    let rustRaw;
+    let applied = null;
+    let info = null;
+    if (budgets !== null) {
+      info = getKernelInfo();
+      const pkt = buildPacketOp5(certBytes, goalBytes, budgets, info.ceilings ?? {});
+      applied = pkt.applied;
+      rustRaw = parseKernelReply(kernel(5, pkt.frame));
+    } else {
+      rustRaw = parseKernelReply(kernel(1, buildPacketOp1(certBytes, goalBytes)));
+    }
+
+    let wenRaw;
+    try {
+      const wenMod = await getWenKernel();
+      if (budgets !== null) {
+        const pkt = buildPacketOp5(certBytes, goalBytes, budgets, info?.ceilings ?? {});
+        wenRaw = parseKernelReply(wenMod(5, pkt.frame));
+      } else {
+        wenRaw = parseKernelReply(wenMod(1, buildPacketOp1(certBytes, goalBytes)));
+      }
+    } catch (err) {
+      wenRaw = {
+        ok: false,
+        code: 'E-WEN-KERNEL-UNAVAILABLE',
+        detail: String(err?.message ?? err),
+      };
+    }
+
+    const rustVerdict = formatMirrorVerdict('daoli_kernel_wasm', 'Frozen Rust v1.1', rustRaw);
+    const wenVerdict = formatMirrorVerdict('wen-kernel', 'Self-hosted Classical Wen', wenRaw);
+
+    let agree = false;
+    if (rustVerdict.ok && wenVerdict.ok) {
+      agree =
+        rustVerdict.root_id === wenVerdict.root_id &&
+        rustVerdict.sha256 === wenVerdict.sha256 &&
+        rustVerdict.stratum === wenVerdict.stratum;
+    } else if (!rustVerdict.ok && !wenVerdict.ok) {
+      agree = rustVerdict.code === wenVerdict.code;
+    }
+
+    const hitMemBudget =
+      rustVerdict.code === 'E-LIMIT:MEMORY_BUDGET' ||
+      wenVerdict.code === 'E-LIMIT:MEMORY_BUDGET';
+    const budgetNote = hitMemBudget
+      ? 'E-LIMIT:MEMORY_BUDGET: certificate exceeded the kernel 128 MiB / alloc budget on this input; split into smaller modules or verify via host Lean 4.'
+      : null;
+
+    return {
+      rustRaw,
+      wenRaw,
+      rust_verdict: rustVerdict,
+      wen_verdict: wenVerdict,
+      agree,
+      dcert_sha256: dcertSha256,
+      dcert_bytes: certBytes.length,
+      dcert_hex_preview: formatHexPreview(certBytes),
+      budget_note: budgetNote,
+      info,
+      applied,
+    };
+  }
 
   async function readDistJson(filename, optional = false) {
     if (typeof options.readJson === 'function') {
@@ -1986,8 +2220,8 @@ export async function createHandler(readBytes = null, options = {}) {
   }
 
   // PRC8 v5 M5.3 multi-module `引` envelope: daoli-elab compiles the DAG (op 1 JSON, op 2 raw
-  // DCERT); the frozen daoli-kernel then replays the entry DCERT against the op 1 goal bundle.
-  function elabModuleGraph(elabMod, envelope) {
+  // DCERT); BOTH frozen daoli-kernel v1.1 and self-hosted wen-kernel then replay the entry DCERT.
+  async function elabModuleGraph(elabMod, envelope, tamperMode = 'none') {
     const graphReq = { entry: envelope.entry, modules: envelope.modules };
     if (envelope.cache) graphReq.cache = envelope.cache;
     if (envelope.guitu) graphReq.guitu = envelope.guitu;
@@ -1997,34 +2231,74 @@ export async function createHandler(readBytes = null, options = {}) {
         ok: false,
         verdict: elabRes.code ?? elabRes.verdict ?? 'E-ELAB-REJECTED',
         entry: envelope.entry,
+        goal_origin: elabRes.goal_origin ?? null,
         elab: elabRes,
         kernel: null,
+        wen_kernel: null,
+        rust_verdict: null,
+        wen_verdict: null,
+        agree: null,
+        dcert_sha256: null,
+        dcert_bytes: 0,
+        overall_certification: HONEST_BOUNDARIES.overall_certification,
+        boundaries: { ...HONEST_BOUNDARIES },
       };
     }
-    const certBytes = elabMod(2, graphReq);
-    const goalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
-    const kernelVer = isDcertBytes(certBytes) && goalBytes.length ? verify(certBytes, goalBytes) : { ok: false, code: 'E-MISSING-DCERT' };
-    const dualOk = Boolean(elabRes.ok && kernelVer.ok);
+    const rawCertBytes = elabMod(2, graphReq);
+    const rawGoalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
+    const tam = applyDcertTamper(rawCertBytes, rawGoalBytes, tamperMode, sha256WithKernel);
+    const hasBytes = isDcertBytes(tam.certBytes) && tam.goalBytes.length > 0;
+    const mirror = hasBytes
+      ? await verifyDualMirror(tam.certBytes, tam.goalBytes, tamperMode === 'budget' ? { max_alloc_bytes: 16 } : null)
+      : {
+          rustRaw: { ok: false, code: 'E-MISSING-DCERT' },
+          wenRaw: { ok: false, code: 'E-MISSING-DCERT' },
+          rust_verdict: formatMirrorVerdict('daoli_kernel_wasm', 'Frozen Rust v1.1', { ok: false, code: 'E-MISSING-DCERT' }),
+          wen_verdict: formatMirrorVerdict('wen-kernel', 'Self-hosted Classical Wen', { ok: false, code: 'E-MISSING-DCERT' }),
+          agree: true,
+          dcert_sha256: sha256WithKernel(tam.certBytes),
+          dcert_bytes: tam.certBytes.length,
+          dcert_hex_preview: formatHexPreview(tam.certBytes),
+          budget_note: null,
+        };
+    const dualOk = Boolean(elabRes.ok && mirror.rustRaw.ok && mirror.wenRaw.ok && mirror.agree);
     const modules = (elabRes.modules ?? []).map(({ dcert, ...rest }) => ({ ...rest, dcert_bytes: Array.isArray(dcert) ? dcert.length : 0 }));
     const cache = Object.fromEntries((elabRes.modules ?? [])
       .filter((m) => Array.isArray(m.dcert) && m.digest && m.sha256)
       .map((m) => [m.name, { digest: m.digest, sha256: m.sha256, dcert: m.dcert }]));
+    const verdict = dualOk
+      ? 'PROVED_DUAL_REFEREE_OK'
+      : (!mirror.agree ? 'E-DUAL-MIRROR-MISMATCH' : (mirror.rustRaw.code ?? mirror.wenRaw.code ?? 'KERNEL_REJECTED'));
     return {
       ok: dualOk,
-      verdict: dualOk ? 'PROVED_DUAL_REFEREE_OK' : (kernelVer.code ?? 'KERNEL_REJECTED'),
-      referee_scope: 'independent_dcert_proof_check_against_elaborated_goal',
+      verdict,
+      referee_scope: 'independent_dual_mirror_dcert_check_against_elaborated_goal',
       elab_verdict: elabRes.verdict,
       entry: elabRes.entry ?? envelope.entry,
       module_order: elabRes.order ?? [],
       modules,
       goal_origin: elabRes.goal_origin ?? null,
       root_name: elabRes.root_name ?? null,
-      dcert_bytes: certBytes.length,
-      kernel: kernelVer,
-      certificate: [...certBytes],
-      goal: [...goalBytes],
+      dcert_bytes: mirror.dcert_bytes,
+      dcert_sha256: mirror.dcert_sha256,
+      dcert_hex_preview: mirror.dcert_hex_preview,
+      tamper_applied: tam.tamper_applied,
+      tamper_detail: tam.tamper_detail,
+      rust_verdict: mirror.rust_verdict,
+      wen_verdict: mirror.wen_verdict,
+      agree: mirror.agree,
+      kernel: mirror.rustRaw,
+      wen_kernel: mirror.wenRaw,
+      certificate: [...tam.certBytes],
+      goal: [...tam.goalBytes],
       cache,
       lean4: elabRes.lean4 ?? null,
+      overall_certification: HONEST_BOUNDARIES.overall_certification,
+      boundaries: {
+        ...HONEST_BOUNDARIES,
+        ...(mirror.budget_note ? { budget_note: mirror.budget_note } : {}),
+      },
+      ...(mirror.budget_note ? { budget_note: mirror.budget_note } : {}),
     };
   }
 
@@ -2037,6 +2311,7 @@ export async function createHandler(readBytes = null, options = {}) {
     runtimeInput = [],
     op = 0,
     surface = 'wen',
+    tamper = 'none',
     lexicon_overlay = null,
     disambiguation_pin = null,
   }) {
@@ -2061,30 +2336,50 @@ export async function createHandler(readBytes = null, options = {}) {
       case 'dcert': {
         const req = typeof input === 'string' ? JSON.parse(input) : input;
         if (!req || typeof req !== 'object') throw new Error('DCERT request must be an object with dcert and goal');
-        const dcertBytes = parseBinaryInput(req.dcert ?? req.certificate ?? req.dcert_hex ?? req.dcert_b64, 'dcert');
-        const goalBytes = parseBinaryInput(req.goal ?? req.goal_dcert ?? req.goal_hex ?? req.goal_b64, 'goal');
-        const budgets = req.budgets ?? {};
-        const { info, applied, verifyRes } = runDcertOp5(dcertBytes, goalBytes, budgets);
+        const rawCert = parseBinaryInput(req.dcert ?? req.certificate ?? req.dcert_hex ?? req.dcert_b64, 'dcert');
+        const rawGoal = parseBinaryInput(req.goal ?? req.goal_dcert ?? req.goal_hex ?? req.goal_b64, 'goal');
+        const tamperMode = req.tamper ?? tamper ?? 'none';
+        const tam = applyDcertTamper(rawCert, rawGoal, tamperMode, sha256WithKernel);
+        const budgets = tamperMode === 'budget' ? { max_alloc_bytes: 16, ...(req.budgets ?? {}) } : (req.budgets ?? {});
+        const mirror = await verifyDualMirror(tam.certBytes, tam.goalBytes, budgets);
+        const verifyRes = mirror.rustRaw;
+        const dualOk = Boolean(verifyRes.ok && mirror.wenRaw.ok && mirror.agree);
         let exportRes = null;
         if (req.export_lean4) {
-          exportRes = runDcertOp6(dcertBytes, budgets).exportRes;
+          exportRes = runDcertOp6(tam.certBytes, budgets).exportRes;
         }
+        const verdict = dualOk
+          ? 'ACCEPTED'
+          : (!mirror.agree ? 'E-DUAL-MIRROR-MISMATCH' : (verifyRes.code ?? mirror.wenRaw.code ?? 'REJECTED'));
         return {
-          ok: Boolean(verifyRes.ok),
+          ok: dualOk,
           mode: 'dcert',
-          verdict: verifyRes.ok ? 'ACCEPTED' : (verifyRes.code ?? 'REJECTED'),
+          verdict,
           kernel: verifyRes,
-          dcert_bytes: dcertBytes.length,
-          goal_bytes: goalBytes.length,
-          budgets_applied: applied,
-          kernel_ceilings: info.ceilings ?? null,
-          kernel_defaults: info.defaults ?? null,
-          fw2_clean_s1: Boolean(verifyRes.ok && verifyRes.stratum === 'S1'),
-          certificate: [...dcertBytes],
-          goal: [...goalBytes],
+          wen_kernel: mirror.wenRaw,
+          rust_verdict: mirror.rust_verdict,
+          wen_verdict: mirror.wen_verdict,
+          agree: mirror.agree,
+          dcert_bytes: tam.certBytes.length,
+          dcert_sha256: mirror.dcert_sha256,
+          dcert_hex_preview: mirror.dcert_hex_preview,
+          goal_bytes: tam.goalBytes.length,
+          tamper_applied: tam.tamper_applied,
+          tamper_detail: tam.tamper_detail,
+          budgets_applied: mirror.applied,
+          kernel_ceilings: mirror.info?.ceilings ?? null,
+          kernel_defaults: mirror.info?.defaults ?? null,
+          fw2_clean_s1: Boolean(dualOk && verifyRes.stratum === 'S1'),
+          certificate: [...tam.certBytes],
+          goal: [...tam.goalBytes],
           lean4: exportRes?.ok ? exportRes.lean4 : null,
           lean4_export: exportRes,
-          overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+          overall_certification: HONEST_BOUNDARIES.overall_certification,
+          boundaries: {
+            ...HONEST_BOUNDARIES,
+            ...(mirror.budget_note ? { budget_note: mirror.budget_note } : {}),
+          },
+          ...(mirror.budget_note ? { budget_note: mirror.budget_note } : {}),
         };
       }
       case 'dcert_export': {
@@ -2269,32 +2564,106 @@ export async function createHandler(readBytes = null, options = {}) {
       }
       case 'elab': {
         const elabMod = await getElab();
+        const reqTamper = (input && typeof input === 'object' && !Array.isArray(input) && typeof input.tamper === 'string')
+          ? input.tamper
+          : tamper;
         const envelope = moduleEnvelope(input);
-        if (envelope) return elabModuleGraph(elabMod, envelope);
+        if (envelope) return elabModuleGraph(elabMod, envelope, reqTamper);
         const source = typeof input === 'string' ? input : String(input?.source ?? '');
-        const elabRes = json(elabMod, 1, { source, export_lean4: true });
-        if (!elabRes.ok) {
+        let elabRes;
+        try {
+          elabRes = json(elabMod, 1, { source, export_lean4: true });
+        } catch (err) {
+          const msg = String(err?.message ?? err);
+          const isBudget = /memory|unreachable|oob|arena|budget/i.test(msg);
+          const budgetNote = isBudget
+            ? 'E-LIMIT:MEMORY_BUDGET: elaboration exceeded the 128 MiB WASM RequestArena on this input; split into smaller modules or verify via host Lean 4.'
+            : null;
           return {
             ok: false,
-            verdict: elabRes.code ?? elabRes.verdict ?? 'E-ELAB-REJECTED',
-            elab: elabRes,
+            verdict: isBudget ? 'E-LIMIT:MEMORY_BUDGET' : 'E-ELAB-TRAP',
+            elab: { ok: false, code: isBudget ? 'E-LIMIT:MEMORY_BUDGET' : 'E-ELAB-TRAP', message: msg },
             kernel: null,
+            wen_kernel: null,
+            rust_verdict: null,
+            wen_verdict: null,
+            agree: null,
+            goal_origin: null,
+            dcert_sha256: null,
+            dcert_bytes: 0,
+            overall_certification: HONEST_BOUNDARIES.overall_certification,
+            boundaries: {
+              ...HONEST_BOUNDARIES,
+              ...(budgetNote ? { budget_note: budgetNote } : {}),
+            },
+            ...(budgetNote ? { budget_note: budgetNote } : {}),
           };
         }
-        const certBytes = elabMod(2, { source });
-        const isDcert = isDcertBytes(certBytes);
-        const goalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
-        const kernelVer = isDcert && goalBytes.length ? verify(certBytes, goalBytes) : { ok: false, code: 'E-MISSING-DCERT' };
-        const dualOk = Boolean(elabRes.ok && kernelVer.ok);
+        if (!elabRes.ok) {
+          const elabCode = elabRes.code ?? elabRes.verdict ?? 'E-ELAB-REJECTED';
+          const budgetNote = elabCode === 'E-LIMIT:MEMORY_BUDGET'
+            ? 'E-LIMIT:MEMORY_BUDGET: elaboration exceeded memory budget on this input.'
+            : null;
+          return {
+            ok: false,
+            verdict: elabCode,
+            elab: elabRes,
+            kernel: null,
+            wen_kernel: null,
+            rust_verdict: null,
+            wen_verdict: null,
+            agree: null,
+            goal_origin: elabRes.goal_origin ?? null,
+            dcert_sha256: null,
+            dcert_bytes: 0,
+            overall_certification: HONEST_BOUNDARIES.overall_certification,
+            boundaries: {
+              ...HONEST_BOUNDARIES,
+              ...(budgetNote ? { budget_note: budgetNote } : {}),
+            },
+            ...(budgetNote ? { budget_note: budgetNote } : {}),
+          };
+        }
+        const rawCertBytes = elabMod(2, { source });
+        const rawGoalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
+        const tam = applyDcertTamper(rawCertBytes, rawGoalBytes, reqTamper, sha256WithKernel);
+        const hasBytes = isDcertBytes(tam.certBytes) && tam.goalBytes.length > 0;
+        const mirror = hasBytes
+          ? await verifyDualMirror(tam.certBytes, tam.goalBytes, reqTamper === 'budget' ? { max_alloc_bytes: 16 } : null)
+          : {
+              rustRaw: { ok: false, code: 'E-MISSING-DCERT' },
+              wenRaw: { ok: false, code: 'E-MISSING-DCERT' },
+              rust_verdict: formatMirrorVerdict('daoli_kernel_wasm', 'Frozen Rust v1.1', { ok: false, code: 'E-MISSING-DCERT' }),
+              wen_verdict: formatMirrorVerdict('wen-kernel', 'Self-hosted Classical Wen', { ok: false, code: 'E-MISSING-DCERT' }),
+              agree: true,
+              dcert_sha256: sha256WithKernel(tam.certBytes),
+              dcert_bytes: tam.certBytes.length,
+              dcert_hex_preview: formatHexPreview(tam.certBytes),
+              budget_note: null,
+            };
+        const dualOk = Boolean(elabRes.ok && mirror.rustRaw.ok && mirror.wenRaw.ok && mirror.agree);
+        const verdict = dualOk
+          ? 'PROVED_DUAL_REFEREE_OK'
+          : (!mirror.agree ? 'E-DUAL-MIRROR-MISMATCH' : (mirror.rustRaw.code ?? mirror.wenRaw.code ?? 'KERNEL_REJECTED'));
         return {
           ok: dualOk,
-          verdict: dualOk ? 'PROVED_DUAL_REFEREE_OK' : (kernelVer.code ?? 'KERNEL_REJECTED'),
-          referee_scope: 'independent_dcert_proof_check_against_elaborated_goal',
+          verdict,
+          referee_scope: 'independent_dual_mirror_dcert_check_against_elaborated_goal',
           elab_verdict: elabRes.verdict,
-          dcert_bytes: certBytes.length,
-          kernel: kernelVer,
-          certificate: [...certBytes],
-          goal: [...goalBytes],
+          goal_origin: elabRes.goal_origin ?? null,
+          root_name: elabRes.root_name ?? null,
+          dcert_bytes: mirror.dcert_bytes,
+          dcert_sha256: mirror.dcert_sha256,
+          dcert_hex_preview: mirror.dcert_hex_preview,
+          tamper_applied: tam.tamper_applied,
+          tamper_detail: tam.tamper_detail,
+          rust_verdict: mirror.rust_verdict,
+          wen_verdict: mirror.wen_verdict,
+          agree: mirror.agree,
+          kernel: mirror.rustRaw,
+          wen_kernel: mirror.wenRaw,
+          certificate: [...tam.certBytes],
+          goal: [...tam.goalBytes],
           lean4: elabRes.lean4 ?? null,
           declarations: elabRes.declarations ?? [],
           projections: {
@@ -2302,6 +2671,12 @@ export async function createHandler(readBytes = null, options = {}) {
             zh: projectUnifiedSurface(source, 'zh'),
             ascii: projectUnifiedSurface(source, 'ascii'),
           },
+          overall_certification: HONEST_BOUNDARIES.overall_certification,
+          boundaries: {
+            ...HONEST_BOUNDARIES,
+            ...(mirror.budget_note ? { budget_note: mirror.budget_note } : {}),
+          },
+          ...(mirror.budget_note ? { budget_note: mirror.budget_note } : {}),
         };
       }
       case 'smt': {

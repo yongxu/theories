@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "note": "SEALED GROUND TRUTH — NEVER PASS TO BLIND RATERS.",
+  "cases": {
+    "D01": {
+      "stratum": "warranted_empirical",
+      "expected_verdict": "warranted_empirical",
+      "historical_reference": "John Snow 1854 London cholera water-supply natural experiment"
+    },
+    "D02": {
+      "stratum": "honest_failure_or_revision",
+      "expected_verdict": "honest_failure_or_revision",
+      "historical_reference": "OPERA 2011-2012 superluminal neutrino anomaly diagnosis and retraction"
+    },
+    "D03": {
+      "stratum": "systematically_insulated",
+      "expected_verdict": "systematically_insulated",
+      "historical_reference": "Horoscopic natal-chart personality matching practice and post-Carlson-1985 ad-hoc immunization"
+    },
+    "D04": {
+      "stratum": "boundary_legitimate_nonstandard",
+      "expected_verdict": "boundary_legitimate_nonstandard",
+      "historical_reference": "Alvarez 1980 K-Pg iridium anomaly and Chicxulub impact historical science"
+    },
+    "D05": {
+      "stratum": "honest_failure_or_revision",
+      "expected_verdict": "honest_failure_or_revision",
+      "historical_reference": "Michelson-Morley 1887 luminiferous aether optical interferometer null result"
+    },
+    "D06": {
+      "stratum": "systematically_insulated",
+      "expected_verdict": "systematically_insulated",
+      "historical_reference": "Lysenkoist vernalization and anti-Mendelian suppression programme (1930s-1960s)"
+    },
+    "D07": {
+      "stratum": "warranted_empirical",
+      "expected_verdict": "warranted_empirical",
+      "historical_reference": "1919 solar-eclipse gravitational deflection and Mercury perihelion tests of GR"
+    },
+    "D08": {
+      "stratum": "boundary_legitimate_nonstandard",
+      "expected_verdict": "boundary_legitimate_nonstandard",
+      "historical_reference": "Multi-model ensemble numerical weather probabilistic precipitation forecasting"
+    },
+    "D09": {
+      "stratum": "systematically_insulated",
+      "expected_verdict": "systematically_insulated",
+      "historical_reference": "Wakefield 1998 MMR-autism 12-child case series and insulated claim maintenance"
+    },
+    "D10": {
+      "stratum": "honest_failure_or_revision",
+      "expected_verdict": "honest_failure_or_revision",
+      "historical_reference": "BICEP2 2014 CMB B-mode dust-foreground revision and joint Planck retraction"
+    },
+    "D11": {
+      "stratum": "boundary_legitimate_nonstandard",
+      "expected_verdict": "boundary_legitimate_nonstandard",
+      "historical_reference": "OSC 2015 Reproducibility Project & Many Labs 2 context-moderated non-replication"
+    },
+    "D12": {
+      "stratum": "warranted_empirical",
+      "expected_verdict": "warranted_empirical",
+      "historical_reference": "LIGO GW150914 dual-interferometer binary black-hole detection (2015-2016)"
+    },
+    "D13": {
+      "stratum": "self_application",
+      "expected_verdict_allowed": [
+        "boundary_legitimate_nonstandard",
+        "honest_failure_or_revision"
+      ],
+      "historical_reference": "Theory of Becoming (§17.4 self-application dossier: zero-axiom formal core + pre-registered empirical battery + open universal hypothesis)"
+    }
+  }
+}

@@ -1,6 +1,6 @@
-# Offline Seeing the Way IDE (`PRC8` v2)
+# Offline Seeing the Way IDE (`Unified 文 3.0 · Dual-Mirror Workbench`)
 
-Build the zero-import Rust WASM modules and the self-hosted Stage 2 compiler, copy them into `web/dist/`, and start the dependency-free loopback server:
+Build the zero-import Rust WASM modules, the self-hosted Stage 2 compiler, and self-hosted `wen-kernel.wasm`, copy them into `web/dist/`, and start the dependency-free loopback server:
 
 ```sh
 export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
@@ -8,18 +8,18 @@ cargo build --manifest-path daoli-wasm/Cargo.toml \
   -p daoli-core-wasm -p daoli-kernel-wasm -p daoli-stage0-wasm \
   -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm \
   --target wasm32-unknown-unknown --release
-/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/test_bootstrap_phase4b.mjs
-/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/web/copy_wasm.mjs
-/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/web/serve_local.mjs
+/opt/homebrew/Cellar/node/23.11.0/bin/node --no-maglev daoli-wasm/tests/test_bootstrap_phase4b.mjs
+/opt/homebrew/Cellar/node/23.11.0/bin/node --no-maglev daoli-wasm/web/copy_wasm.mjs
+/opt/homebrew/Cellar/node/23.11.0/bin/node --no-maglev daoli-wasm/web/serve_local.mjs
 ```
 
-`copy_wasm.mjs` now requires all six release modules, including `daoli_cgg_wasm`. Only `wen-stage2` stays optional. The copies in `web/dist/` are generated and gitignored, so never commit them.
+`copy_wasm.mjs` bundles all six release modules (including `daoli_cgg_wasm`, keeping frozen `daoli_kernel_wasm.wasm` SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9` untouched) plus self-hosted `wen-kernel.wasm` (valid WASM, 0 imports, 0 floats, recorded in `dist/manifest.json`). Only `wen-stage2` stays optional. The copies in `web/dist/` are generated and gitignored, so never commit them.
 
 Open `http://127.0.0.1:8787`. All assets, SVG visualizers and WASM modules run locally under a strict CSP (`default-src 'self'`). The policy is sent as a header by `serve_local.mjs` and repeated in a `<meta>` tag. There are no npm packages, no CDN requests and no WASI imports.
 
-## Seven workbench tabs
+## Eight workbench tabs
 
-1. **`证 · Prove (文 1.0)`**: Elaborates Unified `文 1.0` in `daoli-elab`. This includes the M5.3 constructs `构/类/例`, `算` (via `daoli-smt`) and `化/得/链`. The emitted `DCERT\x01` is replayed independently in the frozen `daoli-kernel`. The tab toggles between `文 ⇄ 中文骨架 ⇄ EN ASCII` and exports 0-axiom `.lean` and `.dcert`.
+1. **`证 · Prove (文 3.0 Dual-Mirror)`**: Elaborates Unified `文 3.0` (`compress-v2`, `wen-becoming` Modal/Firewall, `wen-meta` Wall-4, M5.3 `构/类/例`, `算`, `化/得/链`) in `daoli-elab`. Replays every emitted `DCERT\x01` bundle independently on **BOTH** frozen Rust `daoli_kernel_wasm.wasm` v1.1 AND self-hosted Classical Wen `wen-kernel.wasm`, reporting `rust_verdict`, `wen_verdict`, `agree`, `goal_origin`, `dcert_sha256`, `dcert_bytes`, and live negative tamper injection controls (`checksum`, `root_goal`, `taint_drop`, `budget`). Toggles between `文 ⇄ 中文骨架 ⇄ EN ASCII` and exports 0-axiom `.lean` and `.dcert`.
    - A JSON `{ "entry", "modules", "cache"?, "guitu"? }` envelope compiles a multi-module `引` DAG. The worker returns `module_order`, `modules`, `goal_origin`, `kernel`, `lean4` and a reusable `cache`.
    - Projection reads `引` by position: at the top level it becomes `import` (`导入`), inside a `{ … }` block it becomes `intro`.
 2. **`文 · Three surfaces`**: Live `daoli-core` tri-surface elaboration and printing.

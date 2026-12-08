@@ -9,21 +9,21 @@
   },
   "_process/navigation/README-ZH.md": {
    "revised": "2026-12-08",
-   "english": "ea0f046511e0888255f44f5f6dcb754015e5ef5e6e9d0c3b5534ba0e3f899d28",
-   "chinese": "647d06341bcb65918222f3f425fefebeb24947142a4e2e894a011c56f711b9b0",
-   "english_commit": "4ca57d3af5"
+   "english": "fa61ed8e2c1800597e64fd03fa6c6ac316036aebfbc67661623ad9722f19bd5b",
+   "chinese": "405cd4df24e8c4b5abb92a1c133f713f9d70b7ff2fe57454637c5fdaa52d33c7",
+   "english_commit": "a273cf5bf0"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-08",
-   "english": "98db779ec198d546a5b2e3dc3b143769ef2a211eb1d12e2dec13f83ea089fad7",
-   "chinese": "b3a4b010ec94aca6285e4026c2c2acac1495cd5630b7f33c32042ee026cc7065",
-   "english_commit": "4ca57d3af5"
+   "english": "b398486020b8093e70f8a3aa6e567ca3e38c4a5bf07d9e32cfb1c6ddc3d816c7",
+   "chinese": "52d23b56c4885dfbf32d43cf1d89af752cba4e7a32ad70496394efbb6d4cd1c6",
+   "english_commit": "cb438d5db6"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-08",
-   "english": "3402761b2a5f490b3435e04b5dfef550f96bd4453e9ae09923220fab1e777647",
-   "chinese": "afade8b7f5dfd1879b5a3e0feb290239f844b0cc013abcfc54b00b15032fe552",
-   "english_commit": "47243f1a84"
+   "english": "0ccebe5b71bd053c72c0184742c637c137052760f6fd6ce2b05b8b394668ddc9",
+   "chinese": "781993e33c9211e525a2e02143f2f325fa2b3e21be2adf685847565e7dd8c230",
+   "english_commit": "cb438d5db6"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-12-08",
@@ -63,9 +63,9 @@
   },
   "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-08",
-   "english": "5b51505d38ad7cffb80490d9923bac191ff7f4e4b599379fd867a0ece259b591",
-   "chinese": "5df8a7c8c98c06df9d10287d388ed5f1f5adad20e8aeac4eea05a198afbe3c96",
-   "english_commit": "4ca57d3af5"
+   "english": "af8dab5f4309cb9166f77fb23739e00a907ff964bf2cee5c7d7a692d384d1b73",
+   "chinese": "44492044cd83140d16c1d17b901c4c195fe851181604c8ef4e855a010bb61a60",
+   "english_commit": "cb438d5db6"
   },
   "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",

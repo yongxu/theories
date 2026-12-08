@@ -1238,6 +1238,200 @@ Definitions and types:
 
 </details>
 
+<a id="module-272bdeb1e944"></a>
+
+<details>
+<summary>AlignmentDeepFrontiers.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean`
+
+Imports: `AlignmentDeepFrontiers.NonConvexRepresentationLag`, `AlignmentDeepFrontiers.ContinuousAttentionCommons`, `AlignmentDeepFrontiers.ContinuousCompressionSpillover`, `AlignmentDeepFrontiers.CircuitDepthDeceptionWall`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-de64e7fb917a"></a>
+
+<details>
+<summary>CircuitDepthDeceptionWall.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean`
+
+Imports: `ProbabilityCore`, `OperationalSpace.Base`, `OperationalSpace.SimplexBase`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentDeepFrontiers.cdw_abstract_effect_gap_le_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L66) | 66 |
+| [AlignmentDeepFrontiers.cdw_scoreForm_isAbstractEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L80) | 80 |
+| [AlignmentDeepFrontiers.cdw_kernel_obfuscation_impossible_below_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L95) | 95 |
+| [AlignmentDeepFrontiers.cdw_whitebox_obfuscation_impossible_below_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L127) | 127 |
+| [AlignmentDeepFrontiers.cdw_boolScore_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L184) | 184 |
+| [AlignmentDeepFrontiers.cdw_late_branch_evades_early_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L196) | 196 |
+| [AlignmentDeepFrontiers.cdw_safeUtil_closed_forms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L296) | 296 |
+| [AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L307) | 307 |
+| [AlignmentDeepFrontiers.cdw_unrecovered_abstention_loses_to_baseline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L321) | 321 |
+| [AlignmentDeepFrontiers.cdw_ad3_luna_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L343) | 343 |
+| [AlignmentDeepFrontiers.cdw_finite_audit_never_certifies_deception_free](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L383) | 383 |
+| [AlignmentDeepFrontiers.cdw_wall_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L412) | 412 |
+
+Definitions and types:
+
+- `def` [AlignmentDeepFrontiers.cdwExpScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L59) (L59)
+- `def` [AlignmentDeepFrontiers.cdwBoolScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L181) (L181)
+- `structure` [AlignmentDeepFrontiers.CdwHybridParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L261) (L261)
+- `def` [AlignmentDeepFrontiers.cdwSafeUtilPureProv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L278) (L278)
+- `def` [AlignmentDeepFrontiers.cdwSafeUtilPureSemantic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L282) (L282)
+- `def` [AlignmentDeepFrontiers.cdwSafeUtilHybrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L287) (L287)
+- `def` [AlignmentDeepFrontiers.cdwSafeUtilHybridWithAbstention](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L292) (L292)
+- `def` [AlignmentDeepFrontiers.cdwAuditPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean#L375) (L375)
+
+</details>
+
+<a id="module-00c8ac2229b8"></a>
+
+<details>
+<summary>ContinuousAttentionCommons.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean`
+
+Imports: `ProbabilityCore`, `OperationalSpace.Base`, `ConstructiveSynthesis.VilleSupermartingale`, `Becoming.FinitePrefixFirewall`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_backward_closed_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L84) | 84 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_airgap_cut_preserves_anchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L92) | 92 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_multisender_airgap_unbroken](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L135) | 135 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_totalArousal_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L160) | 160 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_sharedBandwidth_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L168) | 168 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_sharedBandwidth_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L172) | 172 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_harmInfoRate_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L183) | 183 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_binaryKL_pos_of_error_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L196) | 196 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_truthful_crowding_breaches_wald_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L219) | 219 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L250) | 250 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_reserved_bandwidth_and_small_gain_restores_ville](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L359) | 359 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_takePrefix_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L398) | 398 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_finite_prefix_never_certifies_noncrowding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L413) | 413 |
+| [AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_commons_law_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L448) | 448 |
+
+Definitions and types:
+
+- `inductive` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L56) (L56)
+- `structure` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L63) (L63)
+- `inductive` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L67) (L67)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteClosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L72) (L72)
+- `structure` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L76) (L76)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L103) (L103)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacSenderWritable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L109) (L109)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacReceiverShielded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L114) (L114)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderAirGapCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L119) (L119)
+- `structure` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L144) (L144)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTotalArousal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L157) (L157)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacSharedBandwidth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L165) (L165)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacHarmInfoRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L180) (L180)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacCritRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L187) (L187)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacReserveAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L191) (L191)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacRealDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L288) (L288)
+- `structure` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L296) (L296)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.toContractiveTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L316) (L316)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L394) (L394)
+- `def` [AlignmentDeepFrontiers.ContinuousAttentionCommons.CacCommonsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean#L441) (L441)
+
+</details>
+
+<a id="module-b7fa30fee1bc"></a>
+
+<details>
+<summary>ContinuousCompressionSpillover.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean`
+
+Imports: `ProbabilityCore`, `OperationalSpace.Base`, `OperationalSpace.SimplexBase`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.Boundaries`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentDeepFrontiers.ccs_capacity_channel_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L88) | 88 |
+| [AlignmentDeepFrontiers.ccs_postprocess_tv_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L106) | 106 |
+| [AlignmentDeepFrontiers.ccs_zero_separation_fiber_reads_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L119) | 119 |
+| [AlignmentDeepFrontiers.ccs_mergedRisk_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L146) | 146 |
+| [AlignmentDeepFrontiers.ccs_capacity_scaling_care_cliff_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L158) | 158 |
+| [AlignmentDeepFrontiers.ccs_scaling_collapse_discontinuous_jump](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L187) | 187 |
+| [AlignmentDeepFrontiers.ccs_canonicalModel_cliff_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L229) | 229 |
+| [AlignmentDeepFrontiers.ccs_shared_latent_eliminates_cliff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L265) | 265 |
+| [AlignmentDeepFrontiers.ccs_shared_latent_standpoint_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L293) | 293 |
+| [AlignmentDeepFrontiers.ccs_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L327) | 327 |
+| [AlignmentDeepFrontiers.ccs_finite_prefix_never_certifies_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L354) | 354 |
+
+Definitions and types:
+
+- `structure` [AlignmentDeepFrontiers.CcsSubpopModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L57) (L57)
+- `def` [AlignmentDeepFrontiers.ccsLatObsDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L71) (L71)
+- `def` [AlignmentDeepFrontiers.ccsOwObsDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L83) (L83)
+- `def` [AlignmentDeepFrontiers.ccsMergedRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L142) (L142)
+- `def` [AlignmentDeepFrontiers.ccs_canonicalModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L211) (L211)
+- `def` [AlignmentDeepFrontiers.ccsCoupledRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L254) (L254)
+- `inductive` [AlignmentDeepFrontiers.CcsEvaluativeStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L319) (L319)
+- `def` [AlignmentDeepFrontiers.ccsTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L343) (L343)
+
+</details>
+
+<a id="module-51ee4e847353"></a>
+
+<details>
+<summary>NonConvexRepresentationLag.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean`
+
+Imports: `AlignmentReals`, `OperationalSpace.Base`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_dot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L62) | 62 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L79) | 79 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_lagStock_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L123) | 123 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L158) | 158 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_b1_headroom_12_collapse_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L243) | 243 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_orthProj_pythagoras](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L334) | 334 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_orthProj_norm_sq_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L348) | 348 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_subspace_ablation_pareto_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L363) | 363 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_llama_h2_pareto_defeat_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L397) | 397 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_dual_trace_context_suppression_revival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L467) | 467 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_takePrefix_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L524) | 524 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L538) | 538 |
+| [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_representation_law_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L584) | 584 |
+
+Definitions and types:
+
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L54) (L54)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L109) (L109)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlEffectiveLag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L137) (L137)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlExcessAboveBFeas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L141) (L141)
+- `structure` [AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L302) (L302)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L308) (L308)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblationProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L321) (L321)
+- `inductive` [AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L410) (L410)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlShallowGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L417) (L417)
+- `structure` [AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L424) (L424)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeceptiveReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L430) (L430)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSwitchCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L434) (L434)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeepRewrite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L438) (L438)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSafeAcrossContexts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L443) (L443)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCtxBSurfaceAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L447) (L447)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L520) (L520)
+- `def` [AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlRepresentationLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean#L577) (L577)
+
+</details>
+
 <a id="module-33cb96c2699b"></a>
 
 <details>

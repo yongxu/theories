@@ -5,12 +5,12 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/topics/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/topics/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-819 registered results: 788 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+820 registered results: 788 with a recorded Lean receipt (`recorded-checked`), 21 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
 <a id="主干分层视图-core-spine-by-dependency-tier-tier-0--tier-1--tier-2"></a>
 ## Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)
 
-Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`43`)** · **Tier 1 Core Counterexamples & Pillars (`43`)** · **Tier 2 Leaf Corollaries & Domain Instances (`733`)** (total `819`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
+Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`43`)** · **Tier 1 Core Counterexamples & Pillars (`43`)** · **Tier 2 Leaf Corollaries & Domain Instances (`734`)** (total `820`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
 
 ### Tier 0 — Core Mother Laws (43)
 
@@ -69,12 +69,12 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `how-much-difference-arrives` | [How much difference arrives](theories/becoming/results/records/how-much-difference-arrives.md) | `13` | `2` |
 | `no-finite-part-bears-taking` | [Recurring taking keeps finite families from staying closed](theories/becoming/results/records/no-finite-part-bears-taking.md) | `13` | `9` |
 | `evaluative-independence-universal` | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](theories/becoming/results/records/evaluative-independence-universal.md) | `12` | `1` |
+| `timely-response-necessity` | [Necessary relations for a timely response](theories/becoming/results/records/timely-response-necessity.md) | `12` | `1` |
 | `map-of-premises` | [The map of premises](theories/becoming/results/records/map-of-premises.md) | `11` | `2` |
 | `metaethical-core-characterization` | [Living significance on the Becoming spine, characterized by a seed and boundary neutrality](theories/becoming/results/records/metaethical-core-characterization.md) | `11` | `5` |
 | `own-count-misses-joint-excess` | [Counting one's own draw misses joint excess](theories/becoming/results/records/own-count-misses-joint-excess.md) | `11` | `2` |
 | `premise-recognition-envelope-and-refutability` | [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](theories/becoming/results/records/premise-recognition-envelope-and-refutability.md) | `11` | `1` |
 | `space-and-its-parts` | [The whole and its parts](theories/becoming/results/records/space-and-its-parts.md) | `11` | `2` |
-| `timely-response-necessity` | [Necessary relations for a timely response](theories/becoming/results/records/timely-response-necessity.md) | `11` | `1` |
 | `what-an-optimum-does-beyond-what-couples-in` | [What an optimum does beyond what couples in](theories/becoming/results/records/what-an-optimum-does-beyond-what-couples-in.md) | `11` | `1` |
 | `census-balance` | [The census balance](theories/becoming/results/records/census-balance.md) | `10` | `1` |
 | `claims-shown-in-context` | [Claims shown in context](theories/becoming/results/records/claims-shown-in-context.md) | `10` | `1` |
@@ -108,7 +108,7 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `where-a-run-goes-on` | [Where a run goes on](theories/becoming/results/records/where-a-run-goes-on.md) | `8` | `1` |
 | `widening-as-what-every-positive-weighting-ranks` | [Widening as what every positive weighting ranks](theories/becoming/results/records/widening-as-what-every-positive-weighting-ranks.md) | `8` | `1` |
 
-*Tier 2 holds `733` derived corollaries and domain instances indexed by chapter below.*
+*Tier 2 holds `734` derived corollaries and domain instances indexed by chapter below.*
 
 ## Start here
 
@@ -126,7 +126,7 @@ Every evaluation is with respect to something that formed, and no theorem here p
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (153).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (154).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -978,6 +978,7 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 | `revision-comes-to-drawing-everything` | [Revision comes to drawing everything](theories/becoming/results/records/revision-comes-to-drawing-everything.md) | theorem | superseded | [Becoming.Optimum.lean](experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean) |
 | `robust-internal-model-stability-and-nonlinear-iss` | [Discrete and continuous Francis-Wonham perturbation robustness, nonlinear ISS small-gain tracking, and stabilizing synthesis](theories/becoming/results/records/robust-internal-model-stability-and-nonlinear-iss.md) | theorem | recorded-checked | [RobustInternalModelStability.lean](experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean) |
 | `scale-irreducibility-hierarchy` | [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](theories/becoming/results/records/scale-irreducibility-hierarchy.md) | theorem | recorded-checked | [ScaleIrreducibility.lean](experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean) |
+| `scientific-inquiry-demarcation-and-timed-assessment` | [Scientific inquiry: layered necessity adjudication, blinded demarcation trial, and timed-calibration lab](theories/becoming/results/records/scientific-inquiry-demarcation-and-timed-assessment.md) | assessment | reviewed-scoped | [SCIENTIFIC-INQUIRY-FOUNDATION.md](theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md) |
 | `scope-order-formation-and-endogenous-widening` | [Zero-axiom endogenous self-boundary widening, revealed order formation, and coalition pullback](theories/becoming/results/records/scope-order-formation-and-endogenous-widening.md) | theorem | recorded-checked | [ScopeOrderFormation.lean](experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean) |
 | `seam-loop-switchover-bridge` | [Costed switchover SeamLoop bridge on executed controller runs](theories/becoming/results/records/seam-loop-switchover-bridge.md) | theorem | recorded-checked | [SeamLoopSwitchoverBridge.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean) |
 | `seeing-the-way-cross-species-convergence` | [Seeing the Way: coinductive viability, cross-species convergence, and selection-shift obstructions](theories/becoming/results/records/seeing-the-way-cross-species-convergence.md) | theorem | recorded-checked | [SeeingTheWay.lean](experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay.lean) |
