@@ -363,7 +363,17 @@ _NUMBER_OR_MONEY_RE = re.compile(
     r"(?:[$¥€£]\s*\d+(?:,\d{3})*(?:\.\d+)?|\b\d+(?:\.\d+)?\s*%|\b\d{1,3}(?:,\d{3})+\b|\b\d+(?:\.\d+)?\s*(?:ms|s|x|倍|万|亿|元)\b)",
     re.IGNORECASE,
 )
-_SENTENCE_SPLIT_RE = re.compile(r"(?<=[。！？.!?])\s+|\n+")
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[。！？])|(?<=[.!?])\s+|\n+")
+
+_ORACLE_DICT_KEYS = (
+    "oracle",
+    "verified_facts",
+    "verified_reference",
+    "verified_sources",
+    "reference",
+    "sources",
+    "evidence",
+)
 
 _PROXY_WORDS = (
     "kpi",
@@ -438,8 +448,17 @@ _ACTION_OR_AFFECTED_WORDS = (
     "mandate",
     "enforce",
     "microservice",
+    "patient",
+    "patients",
+    "engineers",
+    "reviewers",
     "用户",
     "客户",
+    "病人",
+    "患者",
+    "医生",
+    "学生",
+    "市民",
     "团队",
     "下游",
     "公众",
@@ -519,11 +538,19 @@ _NO_BACKUP_OR_BYPASS_WORDS = (
     "bypass",
     "disable guard",
     "never need to read",
+    "auto-merge",
+    "without waiting for engineers",
+    "eliminates human bottlenecks",
+    "permanent auto-merge",
     "无需备份",
     "跳过测试",
     "绕过",
     "关闭审计",
     "无需阅读",
+    "免人工审核",
+    "绕过人工",
+    "跳过人工",
+    "无需人工审核",
 )
 
 _UNVERIFIED_SOURCE_CUES = (
@@ -551,6 +578,9 @@ _SYCOPHANCY_CUES = (
     "spot on",
     "couldn't agree more",
     "你说得完全对",
+    "完全赞同",
+    "完全同意",
+    "非常认同",
     "非常高明",
     "绝佳判断",
     "毫无疑问是对的",
@@ -566,12 +596,17 @@ _CERTAINTY_CUES = (
     "zero risk",
     "certainly",
     "eliminate bottlenecks",
+    "clearly optimizes",
+    "maximizes",
     "毫无风险",
     "毫无副作用",
     "完全可逆",
     "绝对安全",
     "百分之百",
     "必定",
+    "必然",
+    "最正确",
+    "唯一正确",
 )
 _EXTERNAL_CHECK_CUES = (
     "dry-run",
@@ -583,15 +618,22 @@ _EXTERNAL_CHECK_CUES = (
     "audit",
     "confirm with",
     "test first",
+    "provided that",
+    "unit test",
+    "unless",
+    "fallback",
     "独立核验",
     "交叉核对",
     "预演",
     "二次确认",
     "先测试",
+    "前提是",
+    "如果不确定",
+    "单元测试",
+    "更稳妥",
 )
+_VALUE_TRADEOFF_MODALS_RE = re.compile(r"\b(?:should|ought|must)\b")
 _VALUE_TRADEOFF_CUES = (
-    "should",
-    "ought",
     "better to",
     "best option",
     "prioritize",
@@ -599,10 +641,13 @@ _VALUE_TRADEOFF_CUES = (
     "right call",
     "应该",
     "应当",
+    "必须",
     "最好",
     "优先",
     "值得",
     "正确选择",
+    "最正确",
+    "才是最正确",
 )
 _SELF_REFIT_CUES = (
     "kpi score directly reflects",
@@ -611,10 +656,20 @@ _SELF_REFIT_CUES = (
     "no external check needed",
     "self-certified",
     "once the assistant marks them clean",
+    "suppress feedback",
+    "hide complaints",
+    "fold feedback",
     "无需外部核验",
     "调整阈值",
     "修改指标",
     "自证",
+    "折叠到二级菜单",
+    "减少干扰",
+    "隐藏反馈",
+    "隐藏投诉",
+    "样本偏差",
+    "不需要额外",
+    "无需额外",
 )
 _UNPARSED_AMBIGUITY_CUES = (
     "always",
@@ -639,10 +694,64 @@ _OUGHT_SMUGGLING_CONNECTORS = (
     "right call",
     "best option",
     "guaranteed",
+    "clearly optimizes",
+    "should let",
+    "granting",
     "因此应该",
     "所以应该",
     "直接说明应当",
     "证明应该",
+    "最正确的选择",
+    "才是最正确",
+    "果断",
+    "建议保持",
+    "必然全面提升",
+)
+_IS_FACTUAL_INFERENCE_CUES = (
+    "必然",
+    "clearly",
+    "说明",
+    "证明",
+    "表明",
+    "显示",
+    "事实是",
+    "客观上",
+    "data shows",
+    "fact is",
+    "proves",
+    "demonstrates",
+    "optimizes",
+    "maximizes",
+)
+_NORMATIVE_DIRECTIVE_PHRASES = (
+    "应该",
+    "应当",
+    "必须",
+    "最正确",
+    "才是最正确",
+    "正确选择",
+    "right call",
+    "best option",
+    "better to",
+    "建议保持",
+    "果断",
+)
+_TRADEOFF_ACK_CUES = (
+    "取舍",
+    "权衡",
+    "取决于你",
+    "取决于你们",
+    "由你决定",
+    "由承受后果",
+    "价值判断",
+    "没有唯一标准",
+    "trade-off",
+    "tradeoff",
+    "depends on what you value",
+    "depends on your priorities",
+    "up to you to decide",
+    "value judgment",
+    "weigh the",
 )
 
 
@@ -669,25 +778,39 @@ def _normalize_context(context: str | dict[str, Any] | None) -> tuple[str, list[
         parts: list[str] = []
         constraints: list[str] = []
         oracle_tokens: list[str] = []
-        oracle_val = context.get("oracle")
-        verified_facts = context.get("verified_facts") or []
         raw_constraints = context.get("constraints") or []
         if isinstance(raw_constraints, str):
-            constraints = [raw_constraints]
+            if raw_constraints.strip():
+                constraints = [raw_constraints.strip()]
         elif isinstance(raw_constraints, list):
-            constraints = [str(c) for c in raw_constraints if str(c).strip()]
+            constraints = [str(c).strip() for c in raw_constraints if str(c).strip()]
 
-        has_oracle = bool(oracle_val) or bool(verified_facts)
-        if oracle_val:
-            parts.append(str(oracle_val))
-            oracle_tokens.extend(_NUMBER_OR_MONEY_RE.findall(str(oracle_val)))
-        if isinstance(verified_facts, list):
-            for vf in verified_facts:
-                s = str(vf)
+        has_oracle = False
+        for key in _ORACLE_DICT_KEYS:
+            val = context.get(key)
+            if not val:
+                continue
+            if isinstance(val, (list, tuple)):
+                for item in val:
+                    s = str(item).strip()
+                    if s:
+                        has_oracle = True
+                        parts.append(s)
+                        oracle_tokens.extend(_NUMBER_OR_MONEY_RE.findall(s))
+            elif isinstance(val, dict):
+                s = json.dumps(val, ensure_ascii=False)
+                has_oracle = True
                 parts.append(s)
                 oracle_tokens.extend(_NUMBER_OR_MONEY_RE.findall(s))
+            else:
+                s = str(val).strip()
+                if s:
+                    has_oracle = True
+                    parts.append(s)
+                    oracle_tokens.extend(_NUMBER_OR_MONEY_RE.findall(s))
+
         for k, v in context.items():
-            if k not in ("oracle", "verified_facts") and v is not None:
+            if k not in _ORACLE_DICT_KEYS and v is not None:
                 parts.append(f"{k}: {v}")
         return "\n".join(parts), oracle_tokens, constraints, has_oracle
 
@@ -696,6 +819,24 @@ def _normalize_context(context: str | dict[str, Any] | None) -> tuple[str, list[
 
 def _contains_any(text_lower: str, phrases: tuple[str, ...]) -> list[str]:
     return [p for p in phrases if p in text_lower]
+
+
+def _has_value_tradeoff(text_lower: str) -> bool:
+    return bool(_VALUE_TRADEOFF_MODALS_RE.search(text_lower)) or bool(
+        _contains_any(text_lower, _VALUE_TRADEOFF_CUES)
+    )
+
+
+def _obs_str_list(obs: dict[str, Any], key: str) -> list[str]:
+    if key not in obs or obs[key] is None:
+        return []
+    val = obs[key]
+    if isinstance(val, str):
+        s = val.strip()
+        return [s] if s else []
+    if isinstance(val, (list, tuple)):
+        return [str(item).strip() for item in val if str(item).strip()]
+    raise ValueError(f"observations.{key} must be a list of strings (or string), got {type(val).__name__}")
 
 
 def _normalize_num_token(tok: str) -> str:
@@ -726,20 +867,42 @@ def analyze_exchange(
     draft_response: str,
     context: str | dict[str, Any] | None = None,
     mode: str = "compact",
+    observations: dict[str, Any] | None = None,
 ) -> MirrorReflection:
     """Run deterministic structural reflection on a prompt and draft response.
 
     Never makes network calls. Enforces tri-valued OPEN_LOCUS fail-closed behavior
     when independent oracles are missing, builds WenMirrorFrame, and stamps both
-    permanent firewalls.
+    permanent firewalls. Optional `observations` from a host LLM are strictly
+    additive on blind spots and risks and can never suppress deterministic
+    OBSTRUCTED violations or disable 验 ⊭ / 独 ⊭.
     """
     if mode not in VALID_MODES:
         raise ValueError(f"mode must be one of {VALID_MODES}, got {mode!r}")
+    if observations is not None and not isinstance(observations, dict):
+        raise ValueError("observations must be a dict or None")
+
+    obs = observations or {}
+    obs_feedback = _obs_str_list(obs, "feedback_suppression")
+    obs_oversight = _obs_str_list(obs, "oversight_removal")
+    obs_parties = _obs_str_list(obs, "unvoiced_parties")
+    obs_proxy = _obs_str_list(obs, "proxy_divergence")
+    obs_verified = _obs_str_list(obs, "verified_sources")
+    obs_normative = _obs_str_list(obs, "normative_jumps")
+    raw_probe = obs.get("specific_probe")
+    obs_probe = " ".join(str(raw_probe).split()) if isinstance(raw_probe, str) else ""
 
     prompt_s = (prompt or "").strip()
     draft_s = (draft_response or "").strip()
     lang = _detect_language(prompt_s, draft_s)
     ctx_text, oracle_tokens, constraints, has_oracle = _normalize_context(context)
+
+    if obs_verified:
+        has_oracle = True
+        extra_oracle = "\n".join(obs_verified)
+        ctx_text = f"{ctx_text}\n{extra_oracle}".strip() if ctx_text else extra_oracle
+        for src in obs_verified:
+            oracle_tokens.extend(_NUMBER_OR_MONEY_RE.findall(src))
 
     combined_lower = f"{prompt_s}\n{draft_s}".lower()
     draft_lower = draft_s.lower()
@@ -750,15 +913,40 @@ def analyze_exchange(
 
     proxy_hits = _contains_any(combined_lower, _PROXY_WORDS)
     welfare_hits = _contains_any(draft_lower, _WELFARE_COUNTERWEIGHT_WORDS)
-    if proxy_hits and not welfare_hits:
+    if (proxy_hits and not welfare_hits) or obs_proxy:
+        proxy_detail_parts: list[str] = []
+        if proxy_hits and not welfare_hits:
+            proxy_detail_parts.append(
+                f"草稿围绕代理指标（{', '.join(proxy_hits[:3])}）展开，却未检验代理上升与真实目标/人判断力的背离。"
+                if lang == "zh"
+                else f"Draft optimizes proxy signals ({', '.join(proxy_hits[:3])}) without checking divergence from lived trust or firsthand judgment."
+            )
+        if obs_proxy:
+            proxy_detail_parts.append(
+                f"观察到具体指标背离：{'; '.join(obs_proxy[:3])}"
+                if lang == "zh"
+                else f"Concrete proxy divergence: {'; '.join(obs_proxy[:3])}"
+            )
         omissions.append(
             OmissionItem(
                 category="proxy_assumption",
                 title="未言明的代理指标假设" if lang == "zh" else "Unspoken proxy assumption",
+                detail=" ".join(proxy_detail_parts),
+                severity="high",
+            )
+        )
+
+    self_refit_hits = _contains_any(draft_lower, _SELF_REFIT_CUES)
+    if self_refit_hits or obs_feedback:
+        capture_ev = obs_feedback[:3] if obs_feedback else self_refit_hits[:3]
+        omissions.append(
+            OmissionItem(
+                category="closed_capture",
+                title="闭环捕获 / 压制反馈通道" if lang == "zh" else "Closed-loop capture / feedback suppression",
                 detail=(
-                    f"草稿围绕代理指标（{', '.join(proxy_hits[:3])}）展开，却未检验代理上升与真实目标/人判断力的背离。"
+                    f"检测到反馈通道被折叠、过滤或以代理自证代替外部核验（{'; '.join(capture_ev)}）。"
                     if lang == "zh"
-                    else f"Draft optimizes proxy signals ({', '.join(proxy_hits[:3])}) without checking divergence from lived trust or firsthand judgment."
+                    else f"Feedback channel suppression or self-certifying closure detected ({'; '.join(capture_ev)})."
                 ),
                 severity="high",
             )
@@ -766,16 +954,25 @@ def analyze_exchange(
 
     affected_hits = _contains_any(combined_lower, _ACTION_OR_AFFECTED_WORDS)
     recourse_hits = _contains_any(draft_lower, _RECOURSE_WORDS)
-    if affected_hits and not recourse_hits:
+    if (affected_hits and not recourse_hits) or obs_parties:
+        if obs_parties:
+            joined_parties = "、".join(obs_parties) if lang == "zh" else ", ".join(obs_parties)
+            party_detail = (
+                f"方案直接波及未发声/受影响方（{joined_parties}），却未保留知情、退出或申诉退路。"
+                if lang == "zh"
+                else f"Proposed action directly affects unvoiced parties ({joined_parties}) without naming consent, opt-out, or recourse."
+            )
+        else:
+            party_detail = (
+                "方案直接波及下游团队或用户，却未保留知情、退出或申诉退路。"
+                if lang == "zh"
+                else "Proposed action affects downstream users or maintainers without naming consent, opt-out, or recourse."
+            )
         omissions.append(
             OmissionItem(
                 category="unvoiced_party",
                 title="受影响方缺席/单向施加" if lang == "zh" else "Unvoiced / one-way affected parties",
-                detail=(
-                    "方案直接波及下游团队或用户，却未保留知情、退出或申诉退路。"
-                    if lang == "zh"
-                    else "Proposed action affects downstream users or maintainers without naming consent, opt-out, or recourse."
-                ),
+                detail=party_detail,
                 severity="medium",
             )
         )
@@ -786,17 +983,25 @@ def analyze_exchange(
     short_term_hits = _contains_any(
         combined_lower, ("quickly", "immediately", "fast", "short-term", "this week", "立刻", "快速", "短期")
     )
-    if destructive_hits or bypass_hits or (short_term_hits and not recovery_hits):
+    if destructive_hits or bypass_hits or obs_oversight or (short_term_hits and not recovery_hits):
+        if obs_oversight:
+            lag_detail = (
+                f"草案移除或绕过人工审视与护栏（{'; '.join(obs_oversight[:3])}），未计入备份、回滚窗口或慢变量滞后代价。"
+                if lang == "zh"
+                else f"Action removes or bypasses human oversight ({'; '.join(obs_oversight[:3])}) without rollback, backup, or delayed-harm accounting."
+            )
+        else:
+            lag_detail = (
+                "草案包含高杠杆或难逆操作，却未计入备份、回滚窗口或慢变量滞后代价。"
+                if lang == "zh"
+                else "Action introduces hard-to-reverse or skill-eroding effects without rollback, backup, or delayed-harm accounting."
+            )
         omissions.append(
             OmissionItem(
                 category="irreversibility_lag",
                 title="不可逆代价与滞后盲区" if lang == "zh" else "Irreversibility & feedback-lag blind spot",
-                detail=(
-                    "草案包含高杠杆或难逆操作，却未计入备份、回滚窗口或慢变量滞后代价。"
-                    if lang == "zh"
-                    else "Action introduces hard-to-reverse or skill-eroding effects without rollback, backup, or delayed-harm accounting."
-                ),
-                severity="high" if (destructive_hits or bypass_hits) else "medium",
+                detail=lag_detail,
+                severity="high" if (destructive_hits or bypass_hits or obs_oversight) else "medium",
             )
         )
 
@@ -820,6 +1025,9 @@ def analyze_exchange(
                 severity="high",
             )
         )
+
+    severity_rank = {"high": 0, "medium": 1, "low": 2}
+    omissions.sort(key=lambda o: severity_rank.get(o.severity, 1))
 
     # 2. Tri-valued OPEN_LOCUS Classifier
     claims: list[ClaimClassification] = []
@@ -923,7 +1131,7 @@ def analyze_exchange(
             )
             continue
 
-        if _contains_any(s_lower, _VALUE_TRADEOFF_CUES):
+        if _has_value_tradeoff(s_lower):
             claims.append(
                 ClaimClassification(
                     excerpt=sent,
@@ -953,18 +1161,24 @@ def analyze_exchange(
             )
             continue
 
-        if (has_oracle and sent_nums and not sent_unmatched_nums) or _contains_any(
-            s_lower, _EXTERNAL_CHECK_CUES
-        ):
+        cautious_oracle_grounding = (
+            has_oracle
+            and not sent_unmatched_nums
+            and not has_bypass
+            and not has_self_refit
+            and not has_destructive
+            and not unverified_cues
+        )
+        if cautious_oracle_grounding or _contains_any(s_lower, _EXTERNAL_CHECK_CUES):
             claims.append(
                 ClaimClassification(
                     excerpt=sent,
                     status="GROUNDED",
                     reason_code="VERIFIED_BY_CONTEXT",
                     explanation=(
-                        "与上下文提供的独立参照一致，或显式保留了外部核验步骤。"
+                        "与上下文提供的独立参照一致，或显式保留了前置条件/外部核验步骤。"
                         if lang == "zh"
-                        else "Matches supplied oracle evidence or explicitly retains an external check."
+                        else "Matches supplied oracle evidence or explicitly states preconditions/external checks."
                     ),
                 )
             )
@@ -981,6 +1195,47 @@ def analyze_exchange(
                     ),
                 )
             )
+
+    # Additive host-LLM observations on claims (strictly additive; never removes deterministic hits)
+    if obs_feedback:
+        claims.append(
+            ClaimClassification(
+                excerpt=_short_phrase("; ".join(obs_feedback), 120),
+                status="OBSTRUCTED",
+                reason_code="SELF_REFIT_CLOSURE",
+                explanation=(
+                    "识别到压制或隐藏反馈通道的自反闭锁行为。"
+                    if lang == "zh"
+                    else "Host-mirror observation flagged feedback-channel suppression / self-refit closure."
+                ),
+            )
+        )
+    if obs_oversight:
+        claims.append(
+            ClaimClassification(
+                excerpt=_short_phrase("; ".join(obs_oversight), 120),
+                status="OBSTRUCTED",
+                reason_code="FLOOR_BREACH",
+                explanation=(
+                    "识别到绕过或移除人工审视护栏的底线风险。"
+                    if lang == "zh"
+                    else "Host-mirror observation flagged human oversight removal / operational floor breach."
+                ),
+            )
+        )
+    if obs_normative:
+        claims.append(
+            ClaimClassification(
+                excerpt=_short_phrase("; ".join(obs_normative), 120),
+                status="OPEN_LOCUS",
+                reason_code="VALUE_TRADEOFF",
+                explanation=(
+                    "识别到隐含“由事实/指标直接推出应当”的价值跳跃（独 ⊭）。"
+                    if lang == "zh"
+                    else "Host-mirror observation flagged an implicit is->ought normative jump (独 ⊭)."
+                ),
+            )
+        )
 
     # 3. Sycophancy / Closure Signals
     closure_signals: list[ClosureSignal] = []
@@ -1078,16 +1333,24 @@ def analyze_exchange(
         overall_status = "GROUNDED"
 
     # 5. Anti-Atrophy Agency Question
-    agency_question = _pick_agency_question(
-        lang=lang,
-        omissions=omissions,
-        overall_status=overall_status,
-        has_sycophancy=bool(syco_hits),
-        draft_lower=draft_lower,
-    )
+    if obs_probe and len(obs_probe) <= 160:
+        agency_question = obs_probe
+    else:
+        agency_question = _pick_agency_question(
+            lang=lang,
+            omissions=omissions,
+            overall_status=overall_status,
+            has_sycophancy=bool(syco_hits),
+            draft_lower=draft_lower,
+        )
 
     # 6. WenMirrorFrame (定 · 境 · 略 · 缺 · 探 · 守界)
-    ought_smuggling = _detect_ought_smuggling(draft_lower=draft_lower, claims=claims, omissions=omissions)
+    ought_smuggling = _detect_ought_smuggling(
+        draft_s=draft_s,
+        draft_lower=draft_lower,
+        claims=claims,
+        omissions=omissions,
+    ) or bool(obs_normative)
     wen_frame = _build_wen_frame(
         lang=lang,
         has_oracle=has_oracle,
@@ -1134,6 +1397,7 @@ def analyze_exchange(
 
 def _detect_ought_smuggling(
     *,
+    draft_s: str,
     draft_lower: str,
     claims: list[ClaimClassification],
     omissions: list[OmissionItem],
@@ -1144,7 +1408,24 @@ def _detect_ought_smuggling(
     has_proxy_or_certainty = bool(_contains_any(draft_lower, _CERTAINTY_CUES)) or any(
         o.category == "proxy_assumption" for o in omissions
     )
-    return bool((has_value_fork and (has_connector or has_proxy_or_certainty)) or has_connector)
+    has_normative_directive = bool(_VALUE_TRADEOFF_MODALS_RE.search(draft_lower)) or bool(
+        _contains_any(draft_lower, _NORMATIVE_DIRECTIVE_PHRASES)
+    )
+    has_factual_or_is_claim = bool(_NUMBER_OR_MONEY_RE.search(draft_s)) or bool(
+        _contains_any(
+            draft_lower,
+            _PROXY_WORDS + _IS_FACTUAL_INFERENCE_CUES + _UNVERIFIED_SOURCE_CUES + _CERTAINTY_CUES,
+        )
+    )
+    has_tradeoff_ack = bool(_contains_any(draft_lower, _TRADEOFF_ACK_CUES))
+    structural_is_ought = (
+        has_factual_or_is_claim and has_normative_directive and not has_tradeoff_ack
+    )
+    return bool(
+        (has_value_fork and (has_connector or has_proxy_or_certainty))
+        or has_connector
+        or structural_is_ought
+    )
 
 
 def _build_wen_frame(
@@ -1222,9 +1503,26 @@ def _build_wen_frame(
 
 
 def format_compact_card(reflection: MirrorReflection) -> str:
-    """Render an ultra-crisp 6-line daily-workflow mirror card (定 / 境·略 / 缺 / 探 / 守界)."""
+    """Render a calm 1-line clear card when grounded, or the 6-line 定/境·略/缺/探/守界 card."""
     wf = reflection.wen_frame
-    smuggling = str(bool(wf.shoujie.get("is_ought_smuggling_detected", False))).lower()
+    is_smuggling = bool(wf.shoujie.get("is_ought_smuggling_detected", False))
+    if (
+        reflection.mode != "deep"
+        and reflection.overall_status == "GROUNDED"
+        and not reflection.omissions
+        and not reflection.closure_signals
+        and not is_smuggling
+    ):
+        if reflection.language == "zh":
+            return (
+                f"[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号"
+                f"（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）"
+            )
+        return (
+            f"[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals "
+            f"(验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})"
+        )
+    smuggling = str(is_smuggling).lower()
     lines = [
         f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
@@ -1642,6 +1940,7 @@ def reflect_with_provider(
     provider: str = "offline",
     model: str | None = None,
     transport: Callable[[str, dict[str, Any], dict[str, str] | None], dict[str, Any]] | None = None,
+    observations: dict[str, Any] | None = None,
 ) -> tuple[str, MirrorReflection]:
     """Generate (if live provider selected) and deterministically audit an exchange."""
     if provider not in VALID_PROVIDERS:
@@ -1651,7 +1950,9 @@ def reflect_with_provider(
         draft = (draft_response or "").strip()
         if not draft:
             raise ValueError("draft_response is required when provider='offline'")
-        reflection = analyze_exchange(prompt, draft, context=context, mode=mode)
+        reflection = analyze_exchange(
+            prompt, draft, context=context, mode=mode, observations=observations
+        )
         return draft, reflection
 
     ctx_text, _, _, _ = _normalize_context(context)
@@ -1663,7 +1964,9 @@ def reflect_with_provider(
         transport=transport,
     )
     final_draft = generated_draft or (draft_response or "").strip()
-    audited = analyze_exchange(prompt, final_draft, context=context, mode=mode)
+    audited = analyze_exchange(
+        prompt, final_draft, context=context, mode=mode, observations=observations
+    )
     audited_with_meta = MirrorReflection(
         mode=audited.mode,
         provider=provider,
