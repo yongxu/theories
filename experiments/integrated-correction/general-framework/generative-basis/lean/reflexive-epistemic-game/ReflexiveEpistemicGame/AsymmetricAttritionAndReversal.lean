@@ -14,29 +14,34 @@ zero `QuantumOperatorLayer`).
 
 Formalizes asymmetric strategic struggle across four core pillars in constructive `Init`-only
 `Nat` dynamics:
-1. **Discrete Colonel Blotto / Local Concentration vs. Uniform Defense (`集中优势兵力` vs. `无所不备`):**
+1. **Single-Sector Concentration vs. Thin-Everywhere Defense (`集中优势兵力` vs. `无所不备`):**
    - `local_concentration_beats_uniform_defense`: against a uniform defense `u` over `n ≥ 2`
      distinct sectors, a globally outnumbered attacker (`A < n * u` possible, with `u < A`)
      concentrating `A` on a single target sector achieves strict local breakthrough (`u < A`)
-     within total attacker force `A`.
+     within total attacker force `A` (single-sector breakthrough; full multi-battle Colonel Blotto
+     majority is modeled separately in the empirical lab).
    - `uniform_defense_thin_everywhere_wall`: for ANY defense allocation over `sectors` whose
      total is strictly below `sectors.length * A`, there constructively exists a weak sector
      `s ∈ sectors` breached by a concentrated strike of size `A` (`defAlloc s < A`).
-2. **Protracted Three-Stage War (`论持久战`) & Principal-Aspect Flip (`矛盾论`):**
+2. **Stylized Three-Stage Protracted Reversal (`论持久战`) & Net-Attrition Flip:**
    - `principal_aspect_flip_iff_net_attrition_gap`: exact `Nat` characterization of when
      cumulative attrition reverses dominance from `ours0 < theirs0` to `theirsAfter < oursAfter`.
-   - `protracted_reversal_three_stage_witness`: concrete 3-stage trajectory transitioning through
-     `.strategicDefense` (`t = 0`), `.strategicStalemate` (`t = 1`), and `.strategicCounteroffensive`
-     (`t = 3`) while preserving `Becoming.Viability.Kernel` and `Kernel.Modal.Closed` throughout.
-   - `premature_decisive_clash_loses_wall`: premature decisive clash in Stage 1 collapses our
-     reserve below `survivalFloor` in one step, refuting `Becoming.Viability.Kernel`.
-3. **Antagonistic ↔ Non-Antagonistic Contradiction Transition (`contradiction_antagonism_transition_iff`):**
-   - A contradiction configuration is antagonistic (`¬ CoexistenceExists cfg`) if and only if
-     `cfg.sharedCapacity < cfg.minNeedA + cfg.minNeedB`; escalation and mediation flip the regime
-     exactly at this boundary.
+   - `protracted_reversal_three_stage_witness`: concrete stylized 3-stage trajectory (`protractedStep`
+     adds `+1` ours and `-1` theirs under fixed ratio cutoffs `2 * ours ≤ theirs`) transitioning
+     through `.strategicDefense` (`t = 0`), `.strategicStalemate` (`t = 1`), and
+     `.strategicCounteroffensive` (`t = 3`) while preserving `Becoming.Viability.Kernel` and
+     `Kernel.Modal.Closed`.
+   - `premature_decisive_clash_loses_wall`: stylized whole-force decisive clash (`decisiveClashStep`)
+     collapses `ours` to `0` whenever `ours < theirs`, refuting `Becoming.Viability.Kernel`.
+3. **Scarcity Proxy for Antagonistic ↔ Non-Antagonistic Regime Shift (`contradiction_antagonism_transition_iff`):**
+   - Under the resource-scarcity coexistence proxy (`CoexistenceExists cfg`), a configuration is
+     antagonistic (`¬ CoexistenceExists cfg`) iff `cfg.sharedCapacity < cfg.minNeedA + cfg.minNeedB`;
+     `contradiction_two_way_regime_shift` proves both contraction (non-antagonistic → antagonistic)
+     and capacity expansion (antagonistic → non-antagonistic).
 4. **Five-Endgame Classification of Positional Conflict (`positional_conflict_five_endgames_witness`):**
    - Exact constructive 5-way partition into `.mutualRuin`, `.deadlock`, `.collapse`,
-     `.winnerTakeAll`, and `.jointReopening`, each witnessed by an inhabited terminal configuration.
+     `.winnerTakeAll`, and `.jointReopening` parameterized by an explicit `canReopen : Bool` flag,
+     each witnessed by an inhabited terminal configuration.
 
 ## Limitations & Failure Walls (Rule 2)
 - Theorems hold strictly inside discrete `Init`-only `Nat` sector-allocation, attrition, and
@@ -382,17 +387,31 @@ theorem contradiction_antagonism_transition_iff (cfg : ContradictionConfig) :
       Nat.le_trans (Nat.add_le_add hA hB) hSum
     exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hLt hNeed)
 
-/-- Companion transition theorem: escalation (`cfg₂.sharedCapacity < cfg₂.minNeedA + cfg₂.minNeedB`)
-turns a non-antagonistic configuration antagonistic, while capacity/mediation expansion
-(`cfg₂.minNeedA + cfg₂.minNeedB ≤ cfg₂.sharedCapacity`) transforms an antagonistic contradiction
-into a non-antagonistic one. -/
-theorem contradiction_two_way_regime_shift (cfg₁ cfg₂ : ContradictionConfig)
-    (hNon1 : CoexistenceExists cfg₁) (hShrink2 : cfg₂.sharedCapacity < cfg₂.minNeedA + cfg₂.minNeedB)
-    (hExpand1 : cfg₁.minNeedA + cfg₁.minNeedB ≤ cfg₂.sharedCapacity) :
-    CoexistenceExists cfg₁ ∧ IsAntagonistic cfg₂ ∧
-    CoexistenceExists { cfg₁ with sharedCapacity := cfg₂.sharedCapacity } := by
-  refine ⟨hNon1, (contradiction_antagonism_transition_iff cfg₂).mpr hShrink2, ?_⟩
-  exact ⟨cfg₁.minNeedA, cfg₁.minNeedB, Nat.le_refl _, Nat.le_refl _, hExpand1⟩
+/-- Named Prop-witness (`Gate 3b`) for bidirectional contradiction regime shifts under capacity
+contraction and expansion. -/
+structure ContradictionRegimeShiftWitness
+    (cfgNon cfgAntag : ContradictionConfig) (capLow capHigh : Nat) : Prop where
+  originallyNonAntagonistic : CoexistenceExists cfgNon
+  contractionMakesAntagonistic : IsAntagonistic { cfgNon with sharedCapacity := capLow }
+  originallyAntagonistic : IsAntagonistic cfgAntag
+  expansionMakesNonAntagonistic : CoexistenceExists { cfgAntag with sharedCapacity := capHigh }
+
+/-- Companion two-way regime-shift theorem: shrinking `sharedCapacity` below
+`cfgNon.minNeedA + cfgNon.minNeedB` turns a non-antagonistic configuration (`CoexistenceExists cfgNon`)
+antagonistic (`IsAntagonistic`), while expanding `sharedCapacity` to at least
+`cfgAntag.minNeedA + cfgAntag.minNeedB` turns an antagonistic configuration (`IsAntagonistic cfgAntag`)
+non-antagonistic (`CoexistenceExists`). -/
+theorem contradiction_two_way_regime_shift (cfgNon cfgAntag : ContradictionConfig)
+    (capLow capHigh : Nat)
+    (hNon : CoexistenceExists cfgNon) (hAntag : IsAntagonistic cfgAntag)
+    (hShrink : capLow < cfgNon.minNeedA + cfgNon.minNeedB)
+    (hExpand : cfgAntag.minNeedA + cfgAntag.minNeedB ≤ capHigh) :
+    ContradictionRegimeShiftWitness cfgNon cfgAntag capLow capHigh :=
+  { originallyNonAntagonistic := hNon
+    contractionMakesAntagonistic := (contradiction_antagonism_transition_iff _).mpr hShrink
+    originallyAntagonistic := hAntag
+    expansionMakesNonAntagonistic :=
+      ⟨cfgAntag.minNeedA, cfgAntag.minNeedB, Nat.le_refl _, Nat.le_refl _, hExpand⟩ }
 
 /-! ## 4. Five-Endgame Classification of Positional Conflict -/
 

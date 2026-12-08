@@ -15,26 +15,29 @@ and United Front strategic isolation in discrete `Init`-only `Nat` arithmetic:
 1. **Hezong (`合纵`) Blocking vs. Lianheng (`连横`) Bribe/Split:**
    - `hezong_blocks_hegemon_iff`: a vertical alliance `C` blocks every hegemonic assault up to
      `G.hegemonPower` iff `G.hegemonPower + G.drag ≤ allianceStrength G C`, even when every
-     individual ally falls short of `G.hegemonPower` (`individual_vulnerability_vs_hezong`).
-   - `lianheng_bribe_breaks_coalition_iff`: a horizontal inducement within diplomatic capacity
-     `diploCap` breaks the coalition at pivot `p` iff `G.coalitionShare p < G.outsideOption p + diploCap`
-     and removing `p` drops the residual alliance strictly below `G.hegemonPower + G.drag`.
+     individual ally `[p]` fails to block (`individual_vulnerability_vs_hezong`).
+   - `lianheng_bribe_breaks_coalition_iff`: given a coalition split into `pre`, `pivot`, and `post`,
+     horizontal inducement within `diploCap` makes `pivot` prefer defection and leaves the residual
+     `pre ++ post` unable to block iff `G.coalitionShare pivot < G.outsideOption pivot + diploCap`
+     and `allianceStrength G (pre ++ post) < G.hegemonPower + G.drag`.
 2. **3-Party Cooperative Coalition Core & Cyclic Betrayal:**
    - `coalition_core_nonempty_iff_no_blocking_pivot`: exact `Nat` Bondareva–Shapley
      characterization showing a 3-party core allocation exists iff none of the five blocking-pivot
      inequalities hold (`HasBlockingPivot`).
    - `empty_core_cyclic_betrayal_witness`: concrete 3-party majority game `(vABC = 3, pairs = 3)`
-     whose core is empty and which admits an explicit 3-step Pareto-improving bilateral betrayal
-     cycle `(2,1,0) →[BC] (0,2,1) →[AC] (1,0,2) →[AB] (2,1,0)`.
+     whose core is empty and which admits an explicit 3-step bilateral coalition-improving betrayal
+     cycle `(2,1,0) →[BC] (0,2,1) →[AC] (1,0,2) →[AB] (2,1,0)` (each step strictly improves the
+     two defecting parties at the third party's expense).
 3. **United Front (`统一战线`) Principal-Enemy Isolation & Middle-Force Neutralization:**
    - `principal_enemy_isolation_dominates_multi_front` & `swing_neutralization_strictly_improves_margin`:
-     isolating the principal enemy and neutralizing the swing/middle force strictly shrinks
-     opposing load, strictly widens cross-added strategic margin, and flips multi-front defeat into
-     decisive dominance (`united_front_isolation_concrete_witness`).
+     under the stylized `UnitedFrontField` load accounting (abstracting away diplomatic isolation
+     costs and side-switching risk), isolating the principal enemy and neutralizing the swing/middle
+     force strictly shrinks opposing load and widens margin (`united_front_isolation_concrete_witness`).
 4. **Evaluative Independence (`独 ⊭`):**
    - `coalition_dominance_not_entails_orientation` & `coalition_evaluative_boundary_witness`:
      mechanistic coalition dominance satisfies `Becoming.EvaluativeIndependence.Independent`
-     (`Kernel.Modal.ParamIndep`) and never entails normative orientation.
+     (`Kernel.Modal.ParamIndep`) by construction (`v`-independent) and never entails normative
+     orientation.
 
 ## Limitations & Failure Walls (Rule 2)
 - Theorems hold inside explicit discrete `Nat` coalition and force-balance models; empirical
@@ -80,21 +83,30 @@ theorem hezong_blocks_hegemon_iff {P : Type} (G : CoalitionGame P) (C : List P) 
    fun hThreshold _ hAdm =>
      Nat.le_trans (Nat.add_le_add_right hAdm G.drag) hThreshold⟩
 
-/-- Named witness showing each member fails individually against `G.hegemonPower` while the
-pooled vertical alliance blocks `G.hegemonPower`. -/
+/-- Named witness showing each member fails individually against `G.hegemonPower` (and every
+singleton alliance `[p]` fails to block, even with `G.synergy`) while the pooled vertical alliance
+`C` blocks `G.hegemonPower`. -/
 structure IndividualVulnerabilityVsHezong {P : Type} (G : CoalitionGame P) (C : List P) : Prop where
   everyMemberVulnerable : ∀ p, p ∈ C → G.memberPower p < G.hegemonPower
+  everySingletonFails : ∀ p, p ∈ C → ¬ HezongBlocksHegemon G [p]
   allianceBlocks : HezongBlocksHegemon G C
   nonemptyAlliance : ∃ p, p ∈ C
 
-/-- Whenever every member is weaker than `G.hegemonPower` alone yet their pooled strength with
-synergy covers `G.hegemonPower + G.drag`, Hezong succeeds where every isolated state fails. -/
+/-- Whenever every member is weaker than `G.hegemonPower` alone and every singleton `[p]` fails
+to reach `G.hegemonPower + G.drag`, yet their pooled strength with synergy covers
+`G.hegemonPower + G.drag`, Hezong succeeds where every isolated state fails. -/
 theorem individual_vulnerability_vs_hezong {P : Type} (G : CoalitionGame P) (C : List P)
     (hNonempty : ∃ p, p ∈ C)
     (hWeak : ∀ p, p ∈ C → G.memberPower p < G.hegemonPower)
+    (hSolo : ∀ p, p ∈ C → G.memberPower p + G.synergy < G.hegemonPower + G.drag)
     (hPool : G.hegemonPower + G.drag ≤ allianceStrength G C) :
     IndividualVulnerabilityVsHezong G C :=
   { everyMemberVulnerable := hWeak
+    everySingletonFails := fun p hp hBlock => by
+      have hGe : G.hegemonPower + G.drag ≤ G.memberPower p + 0 + G.synergy :=
+        (hezong_blocks_hegemon_iff G [p]).mp hBlock
+      rw [Nat.add_zero] at hGe
+      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hSolo p hp) hGe)
     allianceBlocks := (hezong_blocks_hegemon_iff G C).mpr hPool
     nonemptyAlliance := hNonempty }
 

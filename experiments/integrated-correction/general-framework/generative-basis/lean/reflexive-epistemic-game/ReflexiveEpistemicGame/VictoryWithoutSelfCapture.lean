@@ -12,21 +12,24 @@ Layer `L1` (`0`-axiom `Init`-only, zero `Mathlib`, zero `UniversalKernel`, zero 
 
 Formalizes the Victor's Dilemma ("winning without becoming the dragon" / RuleCapture / Meta-Attractor):
 1. **Totalizing Victory & Emergency Ratchet (`Modal.Closed` / `Modal.Gfp` Self-Blind Basin):**
-   - `totalizing_victory_locks_victor_into_closed_gfp`: defeating an adversary by closing the
-     independent error channel (`errorChannelOpen = false`) and collapsing observation onto
-     apparent triumph locks the victor into a `Becoming.Kernel.Modal.Closed` and `Modal.Gfp`
+   - `totalizing_victory_locks_victor_into_closed_gfp`: given a `TotalizingPostVictoryLaw`,
+     defeating an adversary inside `TotalizingBasin` (`errorChannelOpen = false`,
+     `emergencyActive = true`) places the victor in a `Becoming.Kernel.Modal.Closed` and `Modal.Gfp`
      self-blind basin (`TotalizingBasin`) where `ApparentTriumphGuard` holds forever yet
-     `SubstrateHealthy` is uncertifiable (`agree_refutes_closed_cert`) and unrecoverable.
+     `SubstrateHealthy` is uncertifiable via coarse triumph visibility (`agree_refutes_closed_cert`)
+     and `errorChannelOpen` cannot reopen.
    - `emergency_exception_ratchets_capture`: permanent emergency powers without sunset form a
      monotone `Modal.Closed` ratchet (`Viability.Kernel` on `emergencyActive = true`), making
      constitutional restoration unreachable and routing post-victory states into `TotalizingBasin`.
-2. **Bounded Victory & Open Correction (`有理、有利、有节` + Sunset + Error Channel):**
+2. **Bounded Victory & Open Correction (Analytical Bridge from `有理、有利、有节` + Sunset + Error Channel):**
    - `bounded_victory_preserves_viability_and_open_correction`: bounded struggle with reserve
      discipline, finite sunsettable emergency countdown, and an independent error channel defeats
      the external adversary, sunsets emergency authority, preserves `Viability.Kernel`, and keeps
      post-victory error repair reachable from every reachable state.
-   - `dragon_slayer_contrast_witness`: concrete inhabited witness contrasting totalizing self-capture
-     against bounded victory from the exact same initial crisis state.
+   - `dragon_slayer_contrast_witness`: stylized concrete contrast between `totalizingDragonProc`
+     (which closes `errorChannelOpen` and sets `latentRot = true`) and `boundedVictorProcess` from
+     the same `initDragonCrisisState` (note the two transition rules differ in multiple fields,
+     illustrating two distinct institutional regimes rather than a single-factor ablation).
 3. **Dual Boundaries (`验 ⊭`, `独 ⊭`):**
    - `finite_winning_streak_cannot_certify_invincibility` (`验 ⊭` via `Becoming.FinitePrefixFirewall`).
    - `strategic_win_rate_not_entails_normative_good` (`独 ⊭` via `Becoming.EvaluativeIndependence`).
@@ -121,7 +124,7 @@ When a victor defeats the external threat by entering `TotalizingBasin` (`threat
 1. `TotalizingBasin` is `Modal.Closed` under both transition steps and coarse triumph visibility;
 2. `sBasin` enters `Modal.Gfp (guardBoxOp (procStepRel P) ApparentTriumphGuard)` and
    `Viability.Kernel P ApparentTriumphGuard`;
-3. `errorChannelOpen = false` holds along every reachable trace (preventing self-correction);
+3. `errorChannelOpen = false` holds along every reachable trace (preventing error-channel reopening);
 4. Any coarse pair `(sHealthy, sRotted)` sharing `totalizingVisible` refutes every coarse-closed
    certificate for `SubstrateHealthy floor` via `Kernel.Modal.agree_refutes_closed_cert`. -/
 theorem totalizing_victory_locks_victor_into_closed_gfp {A : Type}
@@ -433,10 +436,10 @@ structure DragonSlayerContrastWitness : Prop where
     BoundedVictoryWitness boundedConcreteParams initDragonCrisisState
 
 /-- **Dragon Slayer Contrast Witness (`dragon_slayer_contrast_witness`, `0` axioms):**
-From the identical initial dragon crisis `initDragonCrisisState`:
+Stylized contrast from the identical initial crisis `initDragonCrisisState` (`latentRot = true`):
 - `totalizingDragonProc` ratchets emergency powers (`emergency_exception_ratchets_capture`), locks
-  into `TotalizingBasin` (`totalizing_victory_locks_victor_into_closed_gfp`), and collapses
-  substrate health (`reserve = 0 < 3`, `latentRot = true`);
+  into `TotalizingBasin` (`totalizing_victory_locks_victor_into_closed_gfp`), and keeps
+  `SubstrateHealthy 3` collapsed (`reserve` drains to `0 < 3`, `latentRot = true`);
 - `boundedVictorProcess boundedConcreteParams` defeats the dragon, sunsets emergency powers,
   keeps `errorChannelOpen = true`, preserves `Viability.Kernel`, and repairs `latentRot = false`. -/
 theorem dragon_slayer_contrast_witness : DragonSlayerContrastWitness := by

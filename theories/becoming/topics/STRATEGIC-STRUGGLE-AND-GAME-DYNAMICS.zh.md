@@ -4,7 +4,7 @@
 
 > **当多方主体在没有外部裁判的处境中展开博弈与斗争——通过联盟合纵连横、虚实佯动、不对称消耗、可信自我绑定与节奏抢占——弱方如何反转态势，而胜者又如何避免在获胜后异化为新的“恶龙”（自锁捕获）？**
 
-本专题将 **毛泽东思想**（《矛盾论》《实践论》《论持久战》《中国革命战争的战略问题》《统一战线》与“有理、有利、有节”）、**《战国策》与《鬼谷子》**（合纵连横 / 捭阖）、**东西方古典战略与现实主义**（《孙子兵法》《吴子》《司马法》《韩非子》《政事论》修昔底德、马基雅维利、克劳塞维茨、施米特）以及 **现代战略博弈论**（合作博弈核心、Colonel Blotto 不对称消耗、贝叶斯信号欺骗、谢林承诺悖论、OODA 节奏抢占与胜者自锁困境），完整映射至仓库的 **四根不可约支柱（`P1`–`P4`）**、**正交构造对偶面（`构 ⊤`）** 与 **认知护栏（`理 ⊢ / 验 ⊭ / 用 ▷ / 独 ⊭ / 向〔生〕 / 公 ⇄`）**。
+本专题将 **毛泽东思想**（《矛盾论》《实践论》《论持久战》《中国革命战争的战略问题》《统一战线》与“有理、有利、有节”）、**《战国策》与《鬼谷子》**（合纵连横 / 捭阖）、**东西方古典战略与现实主义**（《孙子兵法》《吴子》《司马法》《韩非子》《政事论》修昔底德、马基雅维利、克劳塞维茨、施米特）以及 **现代战略博弈论**（合作博弈核心、Colonel Blotto 不对称消耗、单交叉信号欺骗、谢林承诺模型、截止期节奏竞争与胜者自锁困境），完整映射至仓库的 **四根不可约支柱（`P1`–`P4`）**、**正交构造对偶面（`构 ⊤`）** 与 **认知护栏（`理 ⊢ / 验 ⊭ / 用 ▷ / 独 ⊭ / 向〔生〕 / 公 ⇄`）**；凡属诠释性或仅在实验台检验的对应，均明确标明而非冒充 Lean 定理。
 
 ---
 
@@ -14,7 +14,7 @@
 
 | 支柱 / 护栏 | 战略斗争机制 | 阻（`阻 ⊥`）/ 病态退化 | 构（`构 ⊤`）/ 修复结构 | 跨文明经典对应 |
 |---|---|---|---|---|
-| **`P1` 观与盲** | 匿形示假、主动试探与主客反制盲区 | `FiberSplit` 欺骗盲区；权柄下放反制（`二柄`）；`AirGapCut` 下镜像操控捕获 | 高代价分离信号；主动 `捭阖` / `去好去恶` 探针；独立物理残差通道 | 《孙子》诡道与知彼知己；《鬼谷子》捭阖；《韩非子》二柄/去好去恶；贝叶斯信号博弈 |
+| **`P1` 观与盲** | 匿形示假、主动试探与主客反制盲区 | `FiberSplit` 欺骗盲区；权柄下放反制（`二柄`）；`AirGapCut` 下镜像操控捕获 | 高负担分离信号；主动 `捭阖` / `去好去恶` 探针；独立物理残差通道 | 《孙子》诡道与知彼知己；《鬼谷子》捭阖；《韩非子》二柄/去好去恶；单交叉信号博弈 |
 | **`P2` 存与耗** | 不对称消耗、存量防线、OODA 时序竞速与胜利顶点 | 处处设防致处处寡（`无所不备则无所不寡`）；`速胜论`提前决战崩盘；`数胜以亡`损耗；超越胜利顶点过伸 | 集中优势兵力各个歼灭；持久战三阶段反转；`CutAt` 节奏抢占；带日落条款的有界斗争 | 毛泽东《论持久战》；《孙子》虚实/先胜后战；《吴子》数胜；克劳塞维茨胜利顶点；Blotto 与 OODA |
 | **`P3` 合与阻** | 多方联盟、核心阻断、双向贿赂分化与中间派争取 | 多线树敌；三方空核循环背叛墙；敌我二元扁平化 | `合纵` 阻断联盟；统一战线孤立单一主敌与争取/中立中间势力 | 《战国策》合纵连横；毛泽东统一战线；《政事论》曼陀罗；合作博弈核理论 |
 | **`P4` 展与开** | 历史阶段迁跃、非平稳实践纠偏与胜后自锁 | 战时永久例外（`军容入国` / 施米特例外）把胜者锁死在 `Modal.Closed` / `Gfp` 自盲盆地 | `有理有利有节` 有界胜利；`实践→认识→再实践` 纠偏环；`OPEN_LOCUS` 与混合制衡 | 毛泽东《实践论》《矛盾论》；《司马法》军容入国；《韩非子》五蠹；马基雅维利混合制衡 |
@@ -28,17 +28,16 @@
 此前仓库批次（`r-dynamics-physics-complexity`、`r-relational-self-and-datong`、`CROSSWALK`）尚未完整收入毛泽东战略与辩证法体系（`sources/materialist-dialectics/PROVENANCE.json` 仅存少量版权受限本地试点记录）。此处将其核心机制逐一拆解为形式定律（`理 ⊢`）、实验台验证（`用 ▷`）与双防火墙（`验 ⊭`、`独 ⊭`）：
 
 1. **《矛盾论》（1937）——主要矛盾、主次方面转化与对抗/非对抗转化：**
-   - **动力学结构（`P2`/`P3`）：** 在多耦合矛盾网络中，识别“主要矛盾”等价于定位决定全局瓶颈的约束边；同一矛盾内部主次方面的转化，严格对应于累计净消耗跨越平衡阈值后的主从翻转（`principal_aspect_flip_iff_net_attrition_gap` 于 `AsymmetricAttritionAndReversal.lean` 证成，并在 `H-SD2` 中实测）。对抗性与非对抗性矛盾的转化（`contradiction_antagonism_transition_iff`、`contradiction_two_way_regime_shift`），刻画了可修复共存窗口（`joint reopening`，见 `positional_conflict_five_endgames_witness`）与强制破裂阈值之间的相变条件。
+   - **风格化动力学模型（`P2`/`P3` 与 `公 ⇄` 诠释桥）：** 将“主要矛盾”对应为 `CutAt` 全局瓶颈属于 **诠释性桥梁（`公 ⇄`，SD1 Lean 中未证此对应）**。在 `AsymmetricAttritionAndReversal.lean` 中，“主次方面转化”被投影为累计净消耗跨越平衡阈值（`principal_aspect_flip_iff_net_attrition_gap`，并在 `H-SD2` 中实测）。对抗/非对抗转化（`contradiction_antagonism_transition_iff`、`contradiction_two_way_regime_shift`）采用 **资源稀缺共存代理模型**（`sharedCapacity < minNeedA + minNeedB`），而非毛泽东关于矛盾解决形式的定性定义；五终局分类（`positional_conflict_five_endgames_witness`）则由显式布尔标志 `canReopen` 参数化。
    - **诚实边界（`验 ⊭` & `独 ⊭`）：** 现实中哪一对矛盾居于主导、是否已滑向对抗，只能靠经验辨认（Rule 2）而非先验标签；动力学层面的“主次翻转”从不自动蕴涵规范正当性。
-2. **《实践论》（1937）——实践—认识—再实践纠偏闭环：**
-   - **动力学结构（`P1`/`P4`/`构 ⊤`）：** 脱离实际的先验蓝图对应于无法区分真实世界分支的粗观测商（`FiberSplit`）；唯有用主动干预（`实践`）把残差误差带回认知修正（`再认识`），才能打破闭环自洽幻觉。
-   - **诚实边界（`验 ⊭`）：** 依据 `FinitePrefixFirewall`，任何有限次实践循环只能证伪错误方案，永不能替未来非平稳世界签发一劳永逸的终极真理论证书。
+2. **《实践论》（1937）——实践—认识—再实践纠偏闭环（`公 ⇄` 诠释映射）：**
+   - **结构对应（`P1`/`P4`/`构 ⊤`，SD1 四个子模块中未单独形式化）：** 脱离实际的先验蓝图对应无法区分真实状态分支的粗观测商（`FiberSplit`），唯有用主动干预（`实践`）将残差带回认知修正（`再认识`）方可破局；`FinitePrefixFirewall` 已在 `验 ⊭` 侧界定有限次实践循环永不能签发终极无误证书。
 3. **《论持久战》（1938）与《中国革命战争的战略问题》（1936）：**
-   - **持久战三阶段反转（`P2`）：** 面对初期占优但补给拉长、损耗加剧的进攻方，过早寻求战略决战（`速胜论`）会在第一阶段直接撞上崩溃墙（`WALL_H2_premature_decisive_clash`），而投降（`亡国论`）则放弃可恢复余量。唯有经过 **战略防御（保底消耗）→ 战略相持（积累翻转）→ 战略反攻（跨越净消耗阈值后收割）**，弱势方才能完成全局反转。
-   - **局部集中兵力（`集中优势兵力，各个歼灭敌人`，`P2`/`P3`）：** 战略内线防御配合战术外线速决，正是离散 Colonel Blotto 博弈的最优解：即使全局总兵力 `18 < 25`，在局部战场形成绝对优势集中仍以 `80/80` 完胜均匀平推进攻（`C2a_blotto_local_concentration`）。
+   - **持久战三阶段反转（`P2`）：** 在全局初期弱势（`ours < theirs`）下，风格化持久消耗步（Lean `protractedStep`；`H-SD2` 空间换消耗）经由 **战略防御 → 战略相持 → 战略反攻** 跨越阈值，而全局过早战略决战（`速胜论`、`decisiveClashStep`、`WALL_H2_premature_decisive_clash`）在第一阶段崩盘。（*`亡国论` 仅有文本对照而无单独 Lean 见证；且须区分战略持久与战役战斗的速决战——毛泽东在战略持久下恰恰主张战役战斗外线速决。*）
+   - **局部集中兵力（`集中优势兵力，各个歼灭敌人`，`P2`/`P3`）：** Lean 中 `local_concentration_beats_uniform_defense` 形式化的是 **单扇区局部集中突破** 对均匀分散防线（`uniform_defense_thin_everywhere_wall` 证明鸽笼分散漏洞）；完整多战区 Colonel Blotto 多数胜（`18` 对 `25`、`C2a_blotto_local_concentration` 中 `80/80` 胜）则在实证实验台（`用 ▷`）检验。
 4. **统一战线与“有理、有利、有节”：**
-   - **联盟拓扑（`P3`）：** 集中孤立单一主要对手、争取或中立中间派（`争取中间势力`），严格优于多线同时开战（`C1b_united_front_vs_multifront` 中 `80/80` 存续 vs `80/80` 崩溃）。
-   - **有界斗争与防胜后自锁（`P1`/`P2`/`P4` & `独 ⊭`）：** “有利”（守住实际存续与收益底线）与“有节”（适时收手、战时特权带日落终止条款、保留独立纠错通道）直接对应 `VictoryWithoutSelfCapture`，防止胜者在胜利后滑入 `Modal.Closed`/`Gfp` 恶龙自锁；而“有理”则明确立在 `独 ⊭` 的规范一侧，不从兵法力学中偷渡推演。
+   - **联盟拓扑（`P3`）：** 在抽象掉孤立外交成本与中间派倒向主敌风险的风格化负载核算（`UnitedFrontField`）下，孤立单一主敌与中立中间势力严格降低对抗负载（`principal_enemy_isolation_dominates_multi_front`、`swing_neutralization_strictly_improves_margin`、`C1b_united_front_vs_multifront` 中 `80/80` 存续 vs `80/80` 崩溃）。
+   - **向有界胜利与防自锁的延伸桥（`P1`/`P2`/`P4` & `独 ⊭`）：** 历史文本中，“有理、有利、有节”是 1940 年统一战线对顽固派斗争的三原则（`有理`=自卫站理、`有利`=打局部必胜仗、`有节`=有限胜利后适时停火）。将“有利/有节”延伸至 `VictoryWithoutSelfCapture` 中的可回收战时特权（日落条款）与开放纠错通道属于 **分析性延伸桥（`公 ⇄`）**；其中“有理”兼跨战术正当性与价值规范立场，其规范维度独立于力学之外（`独 ⊭`）。
 
 ---
 
@@ -51,7 +50,7 @@
 | **《孙子兵法》** | `全胜`、`诡道`、`以正合以奇胜`、`我专为一` vs `无所不备`、`避实击虚`、`投之亡地`、`非利不动`/`亡国不可复存` | `P1` `FiberSplit` 示形；`P2`/`P3` Blotto 集中；`P1`/`构 ⊤` 破釜沉舟承诺；`P2` 不可逆代价底线 | 存本直引 `BI1-S-SZ.txt`（引用 `s-chinese-sunzi-*` + 新增 9 条 `s-sd1-sunzi-*`） |
 | **《吴子》《司马法》** | `数胜得天下者稀，以亡者众`；`好战必亡，忘战必危`；`军容入国则民德废` | `P2` 连胜损耗枯竭；好战/忘战双侧墙；`P1`/`P4` 战时例外入侵民域导致自锁 | 存本直引 `BI1-S-WZ.txt`、`BI1-S-SM.txt`（`s-sd1-wuzi-*`, `s-sd1-simafa-*`） |
 | **《韩非子》** | `二柄`（刑德下放反制主君）、`去好去恶`（防谄媚伪装）、`论世为备`、`无参验而必之者愚也` | `P1` 主客控制反转与隐藏偏好探测；`P4` 非平稳变法；`验 ⊭` 参验谦逊 | 存本直引 `FA1-S-H07/49/50.txt`（`s-sd1-hanfei-*`） |
-| **《政事论》（考底利耶）** | `maṇḍala`（邻敌隔盟几何）与六策切换 | `P3` 空间图联盟拓扑与相对收益切换 | 引用既有：`s-indian-kautilya-fishes`, `-neighbour`, `-ally` |
+| **《政事论》（考底利耶）** | `maṇḍala`（邻敌隔盟几何）与六策切换 | `P3` 空间图联盟拓扑（`公 ⇄` 智慧读录桥，未在 SD1 Lean 形式化） | 引用既有：`s-indian-kautilya-fishes`, `-neighbour`, `-ally` |
 | **修昔底德** | 米洛斯对话（V.89–105）强权与公利；科尔基拉内乱（III.82–83）词义篡改 | `独 ⊭`（强弱力学不蕴涵正义）；`P1` 党争下价值词语义捕获 | 引用既有：`s-greek-thucydides-melos-power`, `-faction` |
 | **马基雅维利** | *Virtù* 筑堤抗 *fortuna*；狐狸与狮子；《论李维》混合制衡 | `P2` 缓冲冗余抗冲击；`P1` 欺骗与武力并用；`P4` 制度分权防专制闭锁 | `s-sd1-machiavelli-virtu-fortuna`（`recalled`） |
 | **克劳塞维茨** | 战争是政治的继续；战争阻力/迷雾（*Friktion*）；胜利顶点 | `P2` 军事服从政治有界目标、执行损耗及过伸反噬拐点 | `s-sd1-clausewitz-politics-friction`, `-culminating-point`（`recalled`） |
@@ -63,20 +62,20 @@
 
 依托 [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) 新增 4 个零公理（仅 `Init` + `Becoming.*`）子模块（对应成果记录 [`strategic-struggle-coalition-and-asymmetric-games`](../results/records/strategic-struggle-coalition-and-asymmetric-games.md)），直接复用 `Becoming.Kernel.Modal`、`Becoming.DeadlineCore`、`Becoming.EvaluativeIndependence`、`Becoming.FinitePrefixFirewall` 与 `Becoming.OpenGames`：
 
-1. **联盟博弈与统一战线（`CoalitionAndUnitedFront.lean`，`51` 条内核定理记录 / `105` 个定义）：**
-   - 形式化合纵阻断阈值（`hezong_blocks_hegemon_iff`、`individual_vulnerability_vs_hezong`）、连横贿赂瓦解阈值（`lianheng_bribe_breaks_coalition_iff`）、合作博弈核心非空充要条件（`coalition_core_nonempty_iff_no_blocking_pivot`）、三方空核循环背叛见证（`empty_core_cyclic_betrayal_witness`）、统一战线孤立单一主敌与争取中间派对比多线作战的优势（`principal_enemy_isolation_dominates_multi_front`、`swing_neutralization_strictly_improves_margin`、`united_front_isolation_concrete_witness`），以及 `独 ⊭` 边界定理（`coalition_mechanics_param_indep`、`coalition_dominance_not_entails_orientation`、`coalition_evaluative_boundary_witness`）。
-2. **不对称消耗、Blotto 与持久战反转（`AsymmetricAttritionAndReversal.lean`，`35` 条内核定理记录 / `102` 个定义）：**
-   - 形式化离散 Colonel Blotto 局部集中击败均匀防御墙（`local_concentration_beats_uniform_defense`、`uniform_defense_thin_everywhere_wall`）、三阶段持久战反转与主要矛盾方面净消耗翻转 vs 过早决战崩盘墙（`principal_aspect_flip_iff_net_attrition_gap`、`protracted_reversal_three_stage_witness`、`premature_decisive_clash_loses_wall`）、对抗/非对抗矛盾转化（`contradiction_antagonism_transition_iff`、`contradiction_two_way_regime_shift`），以及冲突五终局分类（`positional_conflict_five_endgames_witness`：*两败俱伤、僵持相持、单方崩溃、赢者通吃、共同重开*）。
-3. **欺骗信号、谢林承诺悖论与 OODA 节奏（`DeceptionCommitmentAndDeterrence.lean`，`43` 条定理 / `68` 个定义）：**
-   - 形式化 `FiberSplit` 不完全信息佯动与高代价分离信号防线（`feint_exploits_fiber_split`、`sunzi_guiguzi_feint_witness`、`deception_blocked_by_burdened_separating_signal`、`concrete_separating_signal_witness`）；正面回应既有 `s-cx-econ-schelling-commitment` 冲突张力，同时证明 **谢林自我裁撤选项严格改善均衡收益**（`schelling_option_removal_strictly_improves_equilibrium`）与 **双边边缘博弈过承诺两败俱伤墙**（`overcommitment_brinkmanship_mutual_ruin_wall`）；并通过 `Becoming.DeadlineCore.CutAt` 证明 OODA 时序领先抢占定理（`tempo_asymmetry_preempts_slow_responder`、`ooda_tempo_preemption_witness`）。
-4. **免于自锁的胜利（`VictoryWithoutSelfCapture.lean`，`49` 条定理 / `100` 个定义）：**
-   - 形式化“屠龙者变恶龙”困境：总体化胜利与无日落条款的永久例外状态把胜者锁入 `Modal.Closed`/`Modal.Gfp` 自盲盆地（`totalizing_victory_locks_victor_into_closed_gfp`、`emergency_exception_ratchets_capture`）；而有界胜利（可回收战时特权 + 独立残差纠错通道）既能克敌又能保持战后开放纠偏能力（`bounded_victory_preserves_viability_and_open_correction`、`dragon_slayer_contrast_witness`）；并以 `验 ⊭`（`finite_winning_streak_cannot_certify_invincibility`）和 `独 ⊭`（`strategic_win_rate_not_entails_normative_good`）封顶。
+1. **联盟博弈与统一战线（`CoalitionAndUnitedFront.lean`，`17` 条顶层自证定理 / `23` 个顶层定义与类型；内核审核含投影共 `52` 条定理记录 / `105` 项）：**
+   - 形式化合纵阻断阈值（`hezong_blocks_hegemon_iff`、`individual_vulnerability_vs_hezong`）、连横瓦解条件（`lianheng_bribe_breaks_coalition_iff`）、三方合作核非空充要条件（`coalition_core_nonempty_iff_no_blocking_pivot`）、三方空核双边联盟改进循环背叛见证（`empty_core_cyclic_betrayal_witness`：每步皆损第三者而益两背叛者）、统一战线孤立主敌与中立中间派负载核算（`principal_enemy_isolation_dominates_multi_front`、`swing_neutralization_strictly_improves_margin`、`united_front_isolation_concrete_witness`），以及 `独 ⊭` 边界定理（`coalition_mechanics_param_indep`、`coalition_dominance_not_entails_orientation`、`coalition_evaluative_boundary_witness`——依构造而成立，因动力学谓词不依赖评估参数 `v`）。
+2. **不对称消耗、单扇区集中与持久战反转（`AsymmetricAttritionAndReversal.lean`，`11` 条顶层自证定理 / `32` 个顶层定义与类型；内核审核含投影共 `39` 条定理记录 / `106` 项）：**
+   - 形式化单扇区集中突破 vs 鸽笼均匀分散失效墙（`local_concentration_beats_uniform_defense`、`uniform_defense_thin_everywhere_wall`）、风格化三阶段持久战反转与净消耗翻转 vs 全军过早决战崩盘墙（`principal_aspect_flip_iff_net_attrition_gap`、`protracted_reversal_three_stage_witness`、`premature_decisive_clash_loses_wall`）、资源稀缺共存/对抗双向相变（`contradiction_antagonism_transition_iff`、`contradiction_two_way_regime_shift`），以及冲突五终局分类（`positional_conflict_five_endgames_witness`：*两败俱伤、僵持相持、单方崩溃、赢者通吃、共同重开*）。
+3. **欺骗信号、谢林承诺模型与截止期节奏（`DeceptionCommitmentAndDeterrence.lean`，`16` 条顶层自证定理 / `25` 个顶层定义与类型；内核审核含投影共 `43` 条定理记录 / `68` 项）：**
+   - 形式化 `FiberSplit` 不完全信息佯动与观测细化（`widening_refines_separates`）配单交叉发送负担不等式（`feint_exploits_fiber_split`、`sunzi_guiguzi_feint_witness`、`deception_blocked_by_burdened_separating_signal`、`concrete_separating_signal_witness`；未建构先验或接收方均衡）；以具体双人外生、无成本、公开可观测的 `seqPerfect` 承诺见证（`schelling_option_removal_strictly_improves_equilibrium`）对照 `s-cx-econ-schelling-commitment`，并配对 `par` 强制承诺两败俱伤墙与独立 `FiberSplit` 见证（`overcommitment_brinkmanship_mutual_ruin_wall`）；通过 `Becoming.DeadlineCore.CutAt` 证明独立响应节奏赶在截止期前的主导定理（`tempo_asymmetry_preempts_slow_responder`、`ooda_tempo_preemption_witness`）。
+4. **免于自锁的胜利（`VictoryWithoutSelfCapture.lean`，`14` 条顶层自证定理 / `30` 个顶层定义与类型；内核审核含投影共 `49` 条定理记录 / `100` 项）：**
+   - 形式化“屠龙者变恶龙”困境：在 `TotalizingPostVictoryLaw` 与 `EmergencyRatchetLaw` 下，关闭纠错通道与无日落条款的永久例外状态把胜者锁入 `Modal.Closed`/`Modal.Gfp` 自盲盆地（`totalizing_victory_locks_victor_into_closed_gfp`、`emergency_exception_ratchets_capture`），以风格化双机制对比见证（`dragon_slayer_contrast_witness`）对照有界胜利（`bounded_victory_preserves_viability_and_open_correction`：可回收战时特权 + 独立残差纠错通道）；并以 `验 ⊭`（`finite_winning_streak_cannot_certify_invincibility`）和按构造成立的 `独 ⊭`（`strategic_win_rate_not_entails_normative_good`）封顶。
 
 ---
 
 ## 5. 实证实验台（`用 ▷`）与诚实失败墙（`TESTS.md`）
 
-在 [`experiments/strategic-struggle-dynamics-lab/`](../../../experiments/strategic-struggle-dynamics-lab/RESULTS.md) 中（预注册见 [`PRE-REGISTRATION.md`](../../../experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md)，冻结配置 SHA-256 `752ec03b1d4707b1244a0f9d1c1cec462b67eb9d64e6c3e5ee14cb82cf853fd5`，`sim.py` SHA-256 `04241190c74ed720b9da480665146dab75578262a0625d46980a8f0a4cbd7d3a`，`-B -O -W error` 模式下 `8/8` 单元测试 `0.103s` 全部通过），保留样本 `N = 80`（种子 `91001..91080`，与开发种子 `3101..3120` 严格不交）上 **11/11 判据全部通过**（配对符号检验均 `p = 8.272e-25`），同时严格标注 `NEVER_CERTIFIED_BY_FINITE_LOGS`：
+在 [`experiments/strategic-struggle-dynamics-lab/`](../../../experiments/strategic-struggle-dynamics-lab/RESULTS.md) 中（预注册见 [`PRE-REGISTRATION.md`](../../../experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md)，冻结配置 SHA-256 `752ec03b1d4707b1244a0f9d1c1cec462b67eb9d64e6c3e5ee14cb82cf853fd5`，`sim.py` SHA-256 `04241190c74ed720b9da480665146dab75578262a0625d46980a8f0a4cbd7d3a`，`-B -O -W error` 模式下 `8/8` 单元测试 `0.103s` 全部通过），保留样本 `N = 80`（种子 `91001..91080`，与开发种子 `3101..3120` 严格不交）上的低噪声合成基准测试中 **11/11 判据全部通过**（8 项双臂对照 `C1a, C1b, C2a, C2b, C3a, C3b, C3c, C4a` 配对符号检验 `p = 8.272e-25`；`C1c, C2c, C4b` 为单臂/阈值诊断判据），同时严格标注 `NEVER_CERTIFIED_BY_FINITE_LOGS`：
 
 | 预注册判据 | 对照组配置 | 保留样本实测结果（`N = 80`） | 显式失败墙 / Rule 2 边界 |
 |---|---|---|---|

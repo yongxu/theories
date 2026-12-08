@@ -15,25 +15,24 @@ Formalizes three core strategic-struggle mechanisms on top of canonical `Becomin
      `obs` while splitting `realThreat` (`FiberSplit obs realThreat`), no `obs`-closed certificate
      or `obs`-factored decoder can identify `realThreat`, and every `obs`-factored boolean policy
      either fails to defend against a real strike or misallocates against a feint (`sunzi_guiguzi_feint_witness`).
-   - `deception_blocked_by_burdened_separating_signal`: adjoining an effort-verified signal channel
-     with single-crossing burden (`burdenStrong < reward < burdenWeak`) strictly refines the coarse
-     observation relation via `Kernel.Modal.widening_refines_separates` and makes truth-revealing
-     signaling uniquely incentive-compatible.
-2. **Schelling Self-Binding Commitment Paradox (`Becoming.OpenGames`):**
-   - `schelling_option_removal_strictly_improves_equilibrium`: addresses `cx-econ-schelling-commitment`
-     contrary-reading via `OpenGames.seqPerfect` and `OpenGames.decision`. Removing the `retreat`
-     option from a second-mover's menu (`[false, true] -> [true]`, 破釜沉舟) transforms a
-     non-credible threat into a credible commitment, shifting the unique subgame-perfect equilibrium
-     from `(challenge, retreat)` with utility `1` to `(accommodate, standFirm)` with utility `3`.
-   - `overcommitment_brinkmanship_mutual_ruin_wall`: exact failure wall — when both players
-     irreversibly remove de-escalation under unresolved `FiberSplit` threshold uncertainty, every
-     committed profile in `OpenGames.par` lands in mutual ruin `(0, 0)`, strictly dominated by
-     mutual restraint `(2, 2)`.
-3. **Bilateral OODA Tempo Dominance (`Becoming.DeadlineCore.CutAt`):**
+   - `deception_blocked_by_burdened_separating_signal`: pairs an observation-refining readout
+     `sig` (`Kernel.Modal.widening_refines_separates`) with single-crossing sender-burden
+     inequalities (`burdenStrong < reward < burdenWeak`) showing capable actors gain from
+     emitting and weak mimics lose by mimicking (without modeling priors or receiver equilibria).
+2. **Schelling Self-Binding Commitment Witness (`Becoming.OpenGames`):**
+   - `schelling_option_removal_strictly_improves_equilibrium`: concrete two-player `OpenGames.seqPerfect`
+     witness (exogenous, publicly observed, burden-free option removal `[false, true] -> [true]`,
+     破釜沉舟) illustrating `cx-econ-schelling-commitment` by shifting equilibrium from
+     `(challenge, retreat)` (`1`) to `(accommodate, standFirm)` (`3`).
+   - `overcommitment_brinkmanship_mutual_ruin_wall`: failure wall in `OpenGames.par` where
+     bilateral forced commitment menus (`oneShot true [] true []`) land in mutual ruin `(0, 0)`
+     below restraint `(2, 2)`, paired with an independent `FiberSplit` threshold witness.
+3. **Turnaround vs. Deadline Dominance (`Becoming.DeadlineCore.CutAt`):**
    - `tempo_asymmetry_preempts_slow_responder`: via `DeadlineCore.CutAt.turn_in_time_iff` and
-     `DeadlineCore.CutAt.late_turn_fails`, an actor whose OODA turnaround `δFast` closes before
-     the antitone deadline cut `N` (`t + δFast < N ≤ t + δSlow`) preserves recoverability while the
-     slow responder passes the point of no return (`ooda_tempo_preemption_witness`).
+     `DeadlineCore.CutAt.late_turn_fails`, an independent fast actor (`t + δFast < N`) completes
+     before the antitone deadline cut `N` while a slow responder (`N ≤ t + δSlow`) misses it
+     (`ooda_tempo_preemption_witness`; models independent turnaround vs. deadline, not adversarial
+     OODA loop disruption).
 
 ## Limitations & Failure Walls (Rule 2)
 - Theorems hold inside explicit discrete `Init`-only observation, open-game, and deadline models;
@@ -176,12 +175,13 @@ theorem nat_sub_lt_base_of_gt {base reward burden : Nat}
   exact Becoming.le_of_add_le_add_right burden h3
 
 /-- **Deception Blocked by Burdened Separating Signal (`deception_blocked_by_burdened_separating_signal`, `0` axioms):**
-When an effort-verified signal `sig` refines `obs` to make `isStrong` exact (`Closed` under
-`(obs, sig)`), AND single-crossing burdens satisfy `burdenStrong < reward < burdenWeak`:
+Given a readout `sig` assumed to refine `obs` so `isStrong` is exact (`Closed` under `(obs, sig)`),
+AND single-crossing sender burdens `burdenStrong < reward < burdenWeak`:
 1. `Kernel.Modal.widening_refines_separates` proves `(obs, sig)` strictly refines `obs` and eliminates
-   every `obs`-coarse deception gap;
-2. Capable actors strictly gain by signaling (`false < true`), while weak actors strictly lose by
-   mimicking (`true < false`), blocking deceptive mimicry at equilibrium. -/
+   the `obs`-coarse deception gap;
+2. Capable actors strictly gain by emitting (`false < true`), while weak actors strictly lose by
+   mimicking (`true < false`) under `signalBaseScore` (a single-crossing sender inequality, without
+   modeling Bayesian priors or receiver best-response equilibria). -/
 theorem deception_blocked_by_burdened_separating_signal {St Obs Sig : Type}
     (obs : St → Obs) (sig : St → Sig) (isStrong : St → Prop)
     (ch : SeparatingSignalChannel)
@@ -335,9 +335,10 @@ structure SchellingCommitmentWitness : Prop where
       (schellingClose ((seqPerfect schellingRival schellingBoundDefender).play pBound ())).2
 
 /-- **Schelling Option Removal Strictly Improves Equilibrium (`schelling_option_removal_strictly_improves_equilibrium`, `0` axioms):**
-Removing `retreat` (`false`) from the second mover's `OpenGames.decision` menu transforms every
-`seqPerfect` equilibrium from `(challenge, retreat)` with utility `1` into `(accommodate, standFirm)`
-with utility `3`, formally resolving `cx-econ-schelling-commitment`. -/
+In this concrete two-player sequential `OpenGames.seqPerfect` witness (with exogenous, burden-free,
+publicly observed option removal), removing `retreat` (`false`) from the second mover's menu
+transforms every `seqPerfect` equilibrium from `(challenge, retreat)` with utility `1` into
+`(accommodate, standFirm)` with utility `3`, illustrating `cx-econ-schelling-commitment`. -/
 theorem schelling_option_removal_strictly_improves_equilibrium :
     SchellingCommitmentWitness := by
   have hWide : ∀ p, (seqPerfect schellingRival schellingWideDefender).Equil () schellingClose p →
@@ -407,10 +408,10 @@ structure OvercommitmentBrinkmanshipWallWitness : Prop where
       outcome.1.2 < (brinkmanshipUtility false false).2
 
 /-- **Overcommitment Brinkmanship Mutual Ruin Wall (`overcommitment_brinkmanship_mutual_ruin_wall`, `0` axioms):**
-When both sides irreversibly remove de-escalation (`oneShot true [] true []`) while threshold
-uncertainty remains merged under `brinkmanshipObs` (`FiberSplit`), no `brinkmanshipObs`-closed
-certificate can detect whether the adversary will yield, and every committed equilibrium lands in
-mutual ruin `(0, 0)` strictly below mutual restraint `(2, 2)`. -/
+Pairs a forced bilateral commitment game (`oneShot true [] true []`, whose unique `OpenGames.par`
+equilibrium yields mutual ruin `(0, 0)` strictly below restraint `(2, 2)`) with an independent
+`FiberSplit` threshold-uncertainty witness (`brinkmanshipObs`) showing no `brinkmanshipObs`-closed
+certificate separates yielding vs. non-yielding adversaries. -/
 theorem overcommitment_brinkmanship_mutual_ruin_wall :
     OvercommitmentBrinkmanshipWallWitness := by
   have hSplit : FiberSplit brinkmanshipObs isLowThreshold :=
