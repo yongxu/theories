@@ -559,6 +559,37 @@ theorem sub_sub_cancel_mono {a b c : Nat} (hab : a ≤ b) (hbc : b ≤ c) :
       (Naturals.sub_add_cancel hbc)
   exact add_right_cancel a (h1.trans (Naturals.sub_add_cancel (Nat.le_trans hab hbc)).symm)
 
+/-- Quotient-remainder decomposition `n = d * q + r` with `r < d` whenever `0 < d` (`0` axioms). -/
+theorem div_rem {d : Nat} (hd : 0 < d) (n : Nat) : ∃ q r, n = d * q + r ∧ r < d :=
+  let h := div_mod_decomp hd n
+  ⟨n / d, n % d, h.1.trans (congrArg (· + n % d) (Nat.mul_comm (n / d) d)), h.2⟩
+
+/-- `(d * q + r) / d = q` whenever `0 < d` and `r < d` (`0` axioms). -/
+theorem div_mul_add_of_lt {d r : Nat} (hd : 0 < d) (hr : r < d) (q : Nat) :
+    (d * q + r) / d = q :=
+  (congrArg (· / d) (congrArg (· + r) (Nat.mul_comm d q))).trans (div_mul_add_rem hd hr q)
+
+/-- `(d * q + r) % d = r` whenever `0 < d` and `r < d` (`0` axioms). -/
+theorem mod_mul_add_of_lt {d r : Nat} (hd : 0 < d) (hr : r < d) :
+    ∀ q : Nat, (d * q + r) % d = r
+  | 0 => (congrArg (· % d) ((congrArg (· + r) (Nat.mul_zero d)).trans (Nat.zero_add r))).trans
+      (mod_eq_self_of_lt hd hr)
+  | q + 1 =>
+    have hEq : d * (q + 1) + r = (d * q + r) + d :=
+      (congrArg (· + r) (Nat.mul_succ d q)).trans (Nat.add_right_comm (d * q) d r)
+    (congrArg (· % d) hEq).trans ((mod_add_self d hd _).trans (mod_mul_add_of_lt hd hr q))
+
+/-- `(d * a + b) / d = a + b / d` whenever `0 < d` (`0` axioms). -/
+theorem div_mul_add_gen {d : Nat} (hd : 0 < d) (b a : Nat) :
+    (d * a + b) / d = a + b / d :=
+  let h := div_mod_decomp hd b
+  have hb : b = d * (b / d) + b % d :=
+    h.1.trans (congrArg (· + b % d) (Nat.mul_comm (b / d) d))
+  have hSum : d * a + b = d * (a + b / d) + b % d :=
+    ((congrArg (d * a + ·) hb).trans (Nat.add_assoc (d * a) (d * (b / d)) (b % d)).symm).trans
+      (congrArg (· + b % d) (mul_add_nat d a (b / d)).symm)
+  (congrArg (· / d) hSum).trans (div_mul_add_of_lt hd h.2 (a + b / d))
+
 end CoreHelpers
 
 end Becoming

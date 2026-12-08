@@ -933,32 +933,15 @@ theorem normal_iff_least {ps : List α} {w g h : α → Nat} {d : Nat} {Z : List
 
 /-! ## Over generations -/
 
-/-- **The step Fisher's fundamental theorem takes from Fisher's identity.** For exact transmission
-across a step, Fisher's identity for the amount at `t` (with offspring number as the weight and
-denominator `d`) gives `d` times the size times the next total as `d` times the next size times the
-total with the amount's spread. Argued integration: the spine's `Breeding.response` uses this step after
-`Breeding.breeding_balance` (`PROPOSED-EDITS.md` 12). -/
+/-- **The step Fisher's fundamental theorem takes from Fisher's identity**, delegated to
+`Breeding.response_of_balance`. -/
 theorem response_of_balance {G : Generations α} {t d : Nat}
     (exact : Exact (G.family t) (G.kids t) (G.amount t) (G.amount (t + 1)))
     (bal : d * G.concordAt t =
       d * G.discordAt t + concord (G.family t) (G.amount t) (G.amount t)) :
     d * (G.size t * G.sum (t + 1)) =
-      d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) := by
-  have step := G.mean_step t
-  unfold SelectionTerm.Generations.raisedAt SelectionTerm.Generations.loweredAt at step
-  rw [raised_exact exact, lowered_exact exact, Nat.mul_zero, Nat.zero_add, Nat.add_zero] at step
-  exact add_right_cancel _ (calc
-    d * (G.size t * G.sum (t + 1)) + d * G.discordAt t
-        = d * (G.size (t + 1) * G.sum t + G.concordAt t) :=
-          (Nat.left_distrib d _ _).symm.trans
-            (congrArg (d * ·) (step.trans
-              (congrArg (G.size (t + 1) * G.sum t + ·) (Nat.add_zero (G.concordAt t)))))
-    _ = d * (G.size (t + 1) * G.sum t) +
-          (d * G.discordAt t + concord (G.family t) (G.amount t) (G.amount t)) := by
-        rw [Nat.left_distrib]; exact congrArg (_ + ·) bal
-    _ = d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) +
-          d * G.discordAt t := by
-        rw [Nat.add_assoc, Nat.add_comm (d * G.discordAt t)])
+      d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) :=
+  Breeding.response_of_balance exact bal
 
 /-- **Fisher's fundamental theorem for a spanned breeding value.** Read the amount at `t` as a
 spanned solution of the normal equations against offspring number, transmitted exactly: the spine's
@@ -971,14 +954,11 @@ theorem response_spanned {G : Generations α} {t : Nat} {d : Nat} {Z : List (α 
       d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) :=
   response_of_balance exact (balance spans normal)
 
-/-- The step from the response equation to the direction of the mean, stated once: where `d · X`
-is `d · Y` with `s` and `0 < d`, `Y ≤ X`, strictly exactly where `0 < s`. The last four lines of
-the spine's `Breeding.response_rises_iff` (`PROPOSED-EDITS.md` item 12). -/
+/-- The step from the response equation to the direction of the mean, delegated to
+`Breeding.rises_of_response`. -/
 theorem rises_of_response {d X Y s : Nat} (positive : 0 < d) (same : d * X + 0 = d * Y + s) :
     Y ≤ X ∧ (Y < X ↔ 0 < s) :=
-  ⟨le_of_mul_le_mul positive (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq same.symm)),
-    ⟨fun lt => (lt_iff_of_balance same).mp (Nat.mul_lt_mul_of_pos_left lt positive),
-      fun pos => Naturals.lt_of_mul_lt_mul_left ((lt_iff_of_balance same).mpr pos)⟩⟩
+  Breeding.rises_of_response positive same
 
 /-- Under exact transmission, Fisher's identity implies that the mean never falls and rises
 exactly when the amount varies on the members. At denominator zero the identity forces zero spread,

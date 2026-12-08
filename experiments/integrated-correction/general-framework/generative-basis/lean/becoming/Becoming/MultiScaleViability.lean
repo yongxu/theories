@@ -1163,83 +1163,27 @@ namespace WitnessTwoScale
 
 private theorem div2_add2 (n : Nat) : (n + 2) / 2 = n / 2 + 1 := CoreHelpers.div_add_self 2 (Nat.succ_pos 1) n
 
-private theorem mod2_add2 (n : Nat) : (n + 2) % 2 = n % 2 := CoreHelpers.mod_add_self 2 (Nat.succ_pos 1) n
+private theorem div2_rem (n : Nat) : ∃ q r, n = 2 * q + r ∧ r < 2 :=
+  CoreHelpers.div_rem (Nat.succ_pos 1) n
 
-private theorem mod4_add4 (n : Nat) : (n + 4) % 4 = n % 4 := CoreHelpers.mod_add_self 4 (Nat.succ_pos 3) n
+private theorem div4_rem (n : Nat) : ∃ q r, n = 4 * q + r ∧ r < 4 :=
+  CoreHelpers.div_rem (Nat.succ_pos 3) n
 
-private theorem div2_rem : ∀ n : Nat, ∃ q r, n = 2 * q + r ∧ r < 2
-  | 0 => ⟨0, 0, rfl, Nat.succ_pos 1⟩
-  | 1 => ⟨0, 1, rfl, Nat.lt_succ_self 1⟩
-  | n + 2 =>
-    match div2_rem n with
-    | ⟨q, r, eq, lt⟩ =>
-      ⟨q + 1, r, by
-        rw [Nat.mul_succ, Nat.add_right_comm (2 * q) 2 r, ← eq], lt⟩
+private theorem div2_of_two_mul_add {r : Nat} (hr : r < 2) (q : Nat) : (2 * q + r) / 2 = q :=
+  CoreHelpers.div_mul_add_of_lt (Nat.succ_pos 1) hr q
 
-private theorem div4_rem : ∀ n : Nat, ∃ q r, n = 4 * q + r ∧ r < 4
-  | 0 => ⟨0, 0, rfl, by decide⟩
-  | 1 => ⟨0, 1, rfl, by decide⟩
-  | 2 => ⟨0, 2, rfl, by decide⟩
-  | 3 => ⟨0, 3, rfl, by decide⟩
-  | n + 4 =>
-    match div4_rem n with
-    | ⟨q, r, eq, lt⟩ =>
-      ⟨q + 1, r, by
-        rw [Nat.mul_succ, Nat.add_right_comm (4 * q) 4 r, ← eq], lt⟩
+private theorem mod2_of_two_mul_add {r : Nat} (hr : r < 2) (q : Nat) : (2 * q + r) % 2 = r :=
+  CoreHelpers.mod_mul_add_of_lt (Nat.succ_pos 1) hr q
 
-private theorem div2_of_two_mul_add {r : Nat} (hr : r < 2) : ∀ q, (2 * q + r) / 2 = q
-  | 0 =>
-    match r, hr with
-    | 0, _ => rfl
-    | 1, _ => rfl
-    | _ + 2, hr => absurd hr (Nat.not_lt_of_ge (Nat.le_add_left 2 _))
-  | q + 1 => by
-    rw [Nat.mul_succ, Nat.add_right_comm (2 * q) 2 r, div2_add2, div2_of_two_mul_add hr q]
+private theorem mod4_of_four_mul_add {r : Nat} (hr : r < 4) (q : Nat) : (4 * q + r) % 4 = r :=
+  CoreHelpers.mod_mul_add_of_lt (Nat.succ_pos 3) hr q
 
-private theorem mod2_of_two_mul_add {r : Nat} (hr : r < 2) : ∀ q, (2 * q + r) % 2 = r
-  | 0 =>
-    match r, hr with
-    | 0, _ => rfl
-    | 1, _ => rfl
-    | _ + 2, hr => absurd hr (Nat.not_lt_of_ge (Nat.le_add_left 2 _))
-  | q + 1 => by
-    rw [Nat.mul_succ, Nat.add_right_comm (2 * q) 2 r, mod2_add2, mod2_of_two_mul_add hr q]
+private theorem div2_of_four_mul_add (r q : Nat) : (4 * q + r) / 2 = 2 * q + r / 2 :=
+  (congrArg (fun x => (x + r) / 2) (mul_assoc_nat 2 2 q)).trans
+    (CoreHelpers.div_mul_add_gen (Nat.succ_pos 1) r (2 * q))
 
-private theorem mod4_of_four_mul_add {r : Nat} (hr : r < 4) : ∀ q, (4 * q + r) % 4 = r
-  | 0 =>
-    match r, hr with
-    | 0, _ => rfl
-    | 1, _ => rfl
-    | 2, _ => rfl
-    | 3, _ => rfl
-    | _ + 4, hr => absurd hr (Nat.not_lt_of_ge (Nat.le_add_left 4 _))
-  | q + 1 => by
-    rw [Nat.mul_succ, Nat.add_right_comm (4 * q) 4 r, mod4_add4, mod4_of_four_mul_add hr q]
-
-private theorem div2_of_four_mul_add (r : Nat) : ∀ q, (4 * q + r) / 2 = 2 * q + r / 2
-  | 0 => (Nat.zero_add r).symm ▸ (Nat.zero_add (r / 2)).symm
-  | q + 1 => by
-    rw [Nat.mul_succ, Nat.add_right_comm (4 * q) 4 r]
-    show (4 * q + r + 2 + 2) / 2 = 2 * (q + 1) + r / 2
-    rw [div2_add2, div2_add2, div2_of_four_mul_add r q, Nat.mul_succ, Nat.add_right_comm (2 * q) (r / 2) 2]
-
-private theorem div2_mono {a b : Nat} (le : a ≤ b) : a / 2 ≤ b / 2 := by
-  obtain ⟨qa, ra, ha, hra⟩ := div2_rem a
-  obtain ⟨qb, rb, hb, hrb⟩ := div2_rem b
-  rw [ha, hb, div2_of_two_mul_add hra qa, div2_of_two_mul_add hrb qb]
-  match Nat.lt_or_ge qb qa with
-  | .inr ge => exact ge
-  | .inl lt =>
-    have h1 : 2 * qb + rb < 2 * qa + ra := by
-      have hqb1 : qb + 1 ≤ qa := lt
-      have hrb1 : rb ≤ 1 := Nat.le_of_lt_succ hrb
-      have hmul : 2 * qb + 2 ≤ 2 * qa := by
-        rw [← Nat.mul_succ]
-        exact Nat.mul_le_mul_left 2 hqb1
-      exact Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt (Nat.add_le_add_left hrb1 (2 * qb))
-        (Nat.add_lt_add_left (by decide : 1 < 2) (2 * qb)))
-        (Nat.le_trans hmul (Nat.le_add_right _ _))
-    exact absurd (ha ▸ hb ▸ le) (Nat.not_le_of_gt h1)
+private theorem div2_mono {a b : Nat} (le : a ≤ b) : a / 2 ≤ b / 2 :=
+  CoreHelpers.div_mono_nat le 2
 
 private theorem div2_add_le (u d : Nat) : (u + d) / 2 ≤ u / 2 + (d + 1) / 2 := by
   obtain ⟨qu, ru, hu, hru⟩ := div2_rem u
@@ -1374,7 +1318,7 @@ def damp (mid z : Nat) : Nat :=
 def damp40 : Nat → Nat := damp 40
 def damp20 : Nat → Nat := damp 20
 
-private theorem damp_le_of_le (mid : Nat) {z : Nat} (le : z ≤ mid) :
+theorem damp_le_of_le (mid : Nat) {z : Nat} (le : z ≤ mid) :
     damp mid z = mid - (mid - z) / 2 := by
   unfold damp
   match Nat.eq_or_lt_of_le le with
@@ -1384,7 +1328,7 @@ private theorem damp_le_of_le (mid : Nat) {z : Nat} (le : z ≤ mid) :
     rfl
   | .inr lt => rw [CoreHelpers.ite_pos' lt]
 
-private theorem damp_ge_of_ge (mid : Nat) {z : Nat} (ge : mid ≤ z) :
+theorem damp_ge_of_ge (mid : Nat) {z : Nat} (ge : mid ≤ z) :
     damp mid z = mid + (z - mid) / 2 := by
   unfold damp
   rw [CoreHelpers.ite_neg' (Nat.not_lt_of_ge ge)]

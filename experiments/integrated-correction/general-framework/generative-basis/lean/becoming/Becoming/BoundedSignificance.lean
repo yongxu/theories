@@ -206,21 +206,9 @@ theorem responsive_mixed {Pos : Type} {sig : Pos → Nat → Formation → Prop}
     web.Exceeds web.level responsiveWeb.level ∧ web.Exceeds responsiveWeb.level web.level ∧
       ¬ web.Retains sig p web.level responsiveWeb.level ∧
       ¬ web.Retains sig p responsiveWeb.level web.level :=
-  have forest : web.Exceeds web.level responsiveWeb.level :=
-    ⟨2, .forest, fun c requires => match c, requires with
-      | .growth, _ => Nat.succ_le_succ (Nat.zero_le 1)
-      | .herd, no => nomatch no
-      | .den, no => (nomatch no),
-     fun admits => Nat.not_succ_le_zero 0 (admits .growth trivial)⟩
-  have deer : web.Exceeds responsiveWeb.level web.level :=
-    ⟨1, .deer, fun c requires => match c, requires with
-      | .growth, no => nomatch no
-      | .herd, _ => Nat.le_refl 1
-      | .den, no => (nomatch no),
-     fun admits => Nat.not_succ_le_zero 0 (admits .herd trivial)⟩
-  ⟨forest, deer,
-   fun retains => retains.not_added ((Web.adds_iff_exceeds unrestricted p).mpr deer),
-   fun retains => retains.not_added ((Web.adds_iff_exceeds unrestricted p).mpr forest)⟩
+  ⟨responsive_forest_exceeds, responsive_deer_exceeds,
+   fun retains => retains.not_added ((Web.adds_iff_exceeds unrestricted p).mpr responsive_deer_exceeds),
+   fun retains => retains.not_added ((Web.adds_iff_exceeds unrestricted p).mpr responsive_forest_exceeds)⟩
 
 /-- A part with members beyond a system. From the far formation's standpoint, significance bounded
 by each formation's system judges the joint part of the far formation and the wolves as
