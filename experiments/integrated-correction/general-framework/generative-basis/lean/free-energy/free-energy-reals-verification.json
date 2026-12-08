@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261208T001614.955933Z",
+  "utc": "20261208T021039.638347Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261208T001614.955933Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261208T021039.638347Z",
   "bridge_module": "FreeEnergyReals",
   "compile_order": [
     "Becoming.Prelude",
@@ -112,53 +112,134 @@
     ]
   },
   "scope": "On the Becoming core's conditional weights (ConditionalWeights), over Mathlib's reals and a finite set of causes: where a belief is nonnegative with total one and zero wherever the nonnegative joint weights are, its variational free energy is at least the surprisal of the joint weights' total (Gibbs' inequality), with equality exactly at the posterior, which alone has the least free energy among such beliefs; off that support the bound can fail under Mathlib's log 0 = 0 (a two-cause witness), the free energy being infinite there as usually defined. The free energy is the divergence from the joint weights, the energy less the entropy, the divergence from the posterior plus that surprisal, the divergence nonnegative and zero exactly at the posterior, and, where each joint weight is a prior weight times a likelihood, the divergence from the prior less the expected log-likelihood. Read from a core generative model (pairWeight over openSteps, hypotheses listed without repetition), with the joint weights the shares of the courses whose hypothesis is each listed one and whose record agrees: they sum to the record's share (evidence), their posterior is the core's share given the record (posterior_single), the bound and its equality hold in those terms, a belief zero wherever a hypothesis's prior weight times the record's weight under it is zero exists only where the record weighs something, the free energy at the share given the record is then the surprisal of the record's share, and that share is the one belief with the least free energy among such beliefs. Surprisal adds over independent parts whose events each weigh something (share_product) and is the logarithm of a share's reciprocal. On the core's counting form (FreeEnergyCounting), for natural counts over hypotheses listed once with a positive total and no count where the natural joint weight is nothing: the total times the free energy of the belief in counts less the surprisal of the total weight is the logarithm of the ratio of the counting bound's two sides, so the two bounds hold at such a belief exactly together; the bound, its equality exactly in proportion (which is the posterior) and its strictness elsewhere are proved from the core's counting laws (FreeEnergyCounting.bound, bound_eq_iff, bound_lt_of_not_proportional); the log ratio is the total times the divergence from the posterior, the counting bound's two sides differing by the exponential of the total times that divergence; the gap reads the joint weights up to a factor, so against a core generative model's joint shares and record share the same identity holds, with the bound, its equality exactly where every count over the total is the same ratio as the share given the record (as real numbers, equal to it) and its strictness elsewhere proved from the core's laws (bound_given_record, given_record_eq_iff_share); the identity can fail with a hypothesis listed twice or off the support (witnesses), and at one count off the support it holds, the real form at equality and the core's bound strict where the weights total one. That shares are probabilities and a belief a recognition density are correspondences, not checked.",
-  "tampers_checked": false,
-  "tamper_count": 0,
+  "tampers_checked": true,
+  "tamper_count": 2,
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "Becoming.Prelude.log",
-      "Becoming.CoreHelpers.log",
-      "Becoming.Kernel.FiniteCounting.log",
-      "Becoming.Grammar.log",
-      "Becoming.GrammarMap.log",
-      "GenerativeCore.log",
-      "Becoming.Kernel.Modal.log",
-      "Becoming.Kernel.DissipativeOpen.log",
-      "Becoming.Kernel.Enriched.log",
-      "Becoming.Kernel.Diagonal.log",
-      "Becoming.GrammarLaws.log",
-      "Becoming.Frame.log",
-      "Becoming.World.log",
-      "Becoming.Witnesses.log",
-      "RelationalRenewal.log",
-      "Becoming.Amounts.log",
-      "Becoming.Renewal.log",
-      "Becoming.Dependence.log",
-      "Becoming.Restoration.log",
-      "Becoming.Arising.log",
-      "Becoming.Flow.log",
-      "Becoming.FreeEnergyCounting.log",
-      "ProbabilityCore.FiniteProbKrylov.log",
-      "ProbabilityCore.DonskerVaradhan.log",
-      "FreeEnergyReals.log",
-      "FreeEnergyRealsAxiomAudit.log",
-      "FreeEnergyRealsSignatures.log"
+      "version.log"
     ],
     "reused": {
+      "Becoming.Prelude.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.CoreHelpers.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Kernel.FiniteCounting.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Grammar.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.GrammarMap.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "GenerativeCore.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Kernel.DissipativeOpen.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Kernel.Enriched.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Kernel.Diagonal.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.GrammarLaws.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Frame.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.World.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Witnesses.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
       "Becoming.Weighted.log": {
-        "utc": "20261208T001334.310800Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261208T001334.310800Z"
+        "utc": "20261208T013952.427583Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
       },
       "Becoming.Typicality.log": {
-        "utc": "20261208T001334.310800Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261208T001334.310800Z"
+        "utc": "20261208T013952.427583Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
       },
       "Becoming.ConditionalWeights.log": {
-        "utc": "20261208T001334.310800Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261208T001334.310800Z"
+        "utc": "20261208T013952.427583Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
+      },
+      "RelationalRenewal.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Amounts.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Renewal.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Dependence.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Restoration.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Arising.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.Flow.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "Becoming.FreeEnergyCounting.log": {
+        "utc": "20261208T014906.948451Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T014906.948451Z"
+      },
+      "ProbabilityCore.FiniteProbKrylov.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "ProbabilityCore.DonskerVaradhan.log": {
+        "utc": "20261208T013659.373322Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+      },
+      "FreeEnergyReals.log": {
+        "utc": "20261208T014906.948451Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T014906.948451Z"
+      },
+      "FreeEnergyRealsAxiomAudit.log": {
+        "utc": "20261208T001614.955933Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261208T001614.955933Z"
+      },
+      "FreeEnergyRealsSignatures.log": {
+        "utc": "20261208T001614.955933Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261208T001614.955933Z"
       }
     },
     "keys": {
@@ -194,36 +275,9 @@
       "FreeEnergyRealsSignatures.log": "8a9fd6ca6141dbe1d17c290792f9589fbd03a4f306541d9b90ea81d189e4d6df"
     },
     "seconds": {
-      "version.log": 53.412,
-      "Becoming.Prelude.log": 0.851,
-      "Becoming.CoreHelpers.log": 0.427,
-      "Becoming.Kernel.FiniteCounting.log": 0.607,
-      "Becoming.Grammar.log": 0.493,
-      "Becoming.GrammarMap.log": 0.342,
-      "GenerativeCore.log": 0.308,
-      "Becoming.Kernel.Modal.log": 0.452,
-      "Becoming.Kernel.DissipativeOpen.log": 0.572,
-      "Becoming.Kernel.Enriched.log": 0.525,
-      "Becoming.Kernel.Diagonal.log": 0.279,
-      "Becoming.GrammarLaws.log": 1.399,
-      "Becoming.Frame.log": 0.407,
-      "Becoming.World.log": 0.278,
-      "Becoming.Witnesses.log": 0.262,
-      "RelationalRenewal.log": 0.415,
-      "Becoming.Amounts.log": 0.408,
-      "Becoming.Renewal.log": 0.263,
-      "Becoming.Dependence.log": 0.633,
-      "Becoming.Restoration.log": 0.363,
-      "Becoming.Arising.log": 0.527,
-      "Becoming.Flow.log": 0.64,
-      "Becoming.FreeEnergyCounting.log": 0.591,
-      "ProbabilityCore.FiniteProbKrylov.log": 14.871,
-      "ProbabilityCore.DonskerVaradhan.log": 3.717,
-      "FreeEnergyReals.log": 3.845,
-      "FreeEnergyRealsAxiomAudit.log": 2.583,
-      "FreeEnergyRealsSignatures.log": 2.773
+      "version.log": 0.045
     },
-    "wall_seconds": 92.331
+    "wall_seconds": 0.103
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -470,9 +524,44 @@
     ],
     "Becoming.Kernel.Modal": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
-      "conditional/renewal/renewal-bridge-verification.json"
+      "cat-closure/cat-closure-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "daoli-grammar/daoli-grammar-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/linear-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Kernel.DissipativeOpen": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1202,6 +1291,24 @@
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "tamper_suite": {
+    "tamper_count": 2,
+    "passed": 2,
+    "cases": [
+      {
+        "name": "reject_sorry_in_free_energy_reals",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('FreeEnergyReals', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "reject_reversed_term_le",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      }
+    ]
+  },
   "source_unchanged_during_check": true,
   "modules": [
     {
