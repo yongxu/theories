@@ -1,14 +1,24 @@
 {
-  "allowed_axioms": [],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bridge_module": "StructuralRecurrence",
   "checker_files": {
-    "check_structural_recurrence.py": "6df47eab29a509ef47673be0925a4577e9781f4efed6b1125b1879fb8ff57a38",
-    "test_structural_recurrence_tampers.py": "b7d20beca408fb84336c71b57ed3bc0bcbffb82d0abdba5554bc4341ac2b4a14"
+    "check_structural_recurrence.py": "a163fc4dca00989c1853a7a91a02cb45f4a08218720011652320c5cd3214c95d",
+    "test_structural_recurrence_tampers.py": "c238478dcf7460342b1081dd6298f110e2535c1047500a2560e205ed60e32e9c"
   },
   "counts": {
-    "def": 81,
-    "theorem": 147,
+    "def": 90,
+    "theorem": 162,
     "type": 12
   },
+  "dynamics_modules": [
+    "StructuralRecurrenceDynamics.ReservePhaseTransition",
+    "StructuralRecurrenceDynamics.RiskSensitiveRecurrence",
+    "StructuralRecurrenceDynamics"
+  ],
   "modules": {
     "StructuralRecurrence": {
       "authored": {},
@@ -1090,6 +1100,254 @@
       ],
       "sha256": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0",
       "union_axioms": []
+    },
+    "StructuralRecurrenceDynamics": {
+      "authored": {},
+      "authored_def_count": 0,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "file": "structural-recurrence/StructuralRecurrenceDynamics.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "StructuralRecurrenceDynamics.ReservePhaseTransition",
+        "StructuralRecurrenceDynamics.RiskSensitiveRecurrence"
+      ],
+      "sha256": "fc61b7d58faa015b83da767fa0127af0a12183a9f9289905b2f74a428866d559",
+      "transitive_import_count": 5648,
+      "union_axioms": []
+    },
+    "StructuralRecurrenceDynamics.ReservePhaseTransition": {
+      "authored": {
+        "OperationalSpace.Willems.RelDissipative.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.ReserveGated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.bilateral_draw_renewal_phase_transition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness._sparseCasesOn_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness._sparseCasesOn_1.else_eq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness._sparseCasesOn_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness._sparseCasesOn_2.else_eq": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_phase_transition": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.drawdown_deficit_breach_phase": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.expRecoveryState": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.expRecoveryState._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.expRecoveryState._sunfold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.exponential_headroom_recovery": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.exponential_headroom_recovery_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.realDrawdownComp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.realReserveComp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.targetGapComp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "StructuralRecurrenceDynamics.viable_reserve_phase": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 9,
+      "authored_theorem_count": 10,
+      "authored_type_count": 0,
+      "file": "structural-recurrence/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "OperationalSpace.WillemsDissipative",
+        "StructuralRecurrence.Core"
+      ],
+      "sha256": "231eb1d593fd34b71cab31bb333d7ac42de1da20b9f59f06921eae84d62ee016",
+      "transitive_import_count": 3177,
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "StructuralRecurrenceDynamics.RiskSensitiveRecurrence": {
+      "authored": {
+        "StructuralRecurrenceDynamics.kl_shifted_drawdown_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.riskSensitive_atTop_recovers_l1_totalBurden": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.riskSensitive_margin_chain": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.theta_regime_split_bool_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "StructuralRecurrenceDynamics.theta_regime_split_mean_safe_tail_collapse": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 0,
+      "authored_theorem_count": 5,
+      "authored_type_count": 0,
+      "file": "structural-recurrence/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
+      "header_imports": [
+        "GenerativeViability.ContinuousFEPBridge",
+        "Init",
+        "Init",
+        "ProbabilityCore.DonskerVaradhan",
+        "StructuralRecurrenceDynamics.ReservePhaseTransition"
+      ],
+      "sha256": "600da3500bf766b3627240f0a5fc8dcbb6b5d38c7244d270cdb06eb66e64de54",
+      "transitive_import_count": 5647,
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     }
   },
   "package": "StructuralRecurrence",
@@ -1103,7 +1361,10 @@
     "StructuralRecurrence.FullPictureBridge": "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
     "StructuralRecurrence.RoleEquivalence": "structural-recurrence/StructuralRecurrence/RoleEquivalence.lean",
     "StructuralRecurrence.VitalitySpectrum": "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
-    "StructuralRecurrence.Witnesses": "structural-recurrence/StructuralRecurrence/Witnesses.lean"
+    "StructuralRecurrence.Witnesses": "structural-recurrence/StructuralRecurrence/Witnesses.lean",
+    "StructuralRecurrenceDynamics": "structural-recurrence/StructuralRecurrenceDynamics.lean",
+    "StructuralRecurrenceDynamics.ReservePhaseTransition": "structural-recurrence/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+    "StructuralRecurrenceDynamics.RiskSensitiveRecurrence": "structural-recurrence/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean"
   },
   "source_sha256": {
     "StructuralRecurrence": "c896de64156a1963b65da8a68855acca35df8d9a19a2ab4f32d53e66476983b8",
@@ -1112,16 +1373,24 @@
     "StructuralRecurrence.FullPictureBridge": "7d801eeb1e9f5b120860c04537ea81cc2782e6e104a728f4916a1ff1e3bb2c63",
     "StructuralRecurrence.RoleEquivalence": "6f2a7850c12a7ad3cd9d5038da8b8497292e9921605afe24ff39ef743659f7fa",
     "StructuralRecurrence.VitalitySpectrum": "df647acf761d79815bf5cd6efc81984676c39c0d06475c8a8d2bb4d2380203c0",
-    "StructuralRecurrence.Witnesses": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0"
+    "StructuralRecurrence.Witnesses": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0",
+    "StructuralRecurrenceDynamics": "fc61b7d58faa015b83da767fa0127af0a12183a9f9289905b2f74a428866d559",
+    "StructuralRecurrenceDynamics.ReservePhaseTransition": "231eb1d593fd34b71cab31bb333d7ac42de1da20b9f59f06921eae84d62ee016",
+    "StructuralRecurrenceDynamics.RiskSensitiveRecurrence": "600da3500bf766b3627240f0a5fc8dcbb6b5d38c7244d270cdb06eb66e64de54"
   },
   "status": "passed",
   "tampers_checked": true,
   "tests": {
     "compile_warning_as_error": "passed",
+    "dynamics_mathlib_audit": "passed",
     "positive_control": "passed",
     "tamper_broken_proof_rejected": "passed",
     "tamper_classical_choice_rejected": "passed",
+    "tamper_core_dynamics_import_rejected": "passed",
+    "tamper_core_mathlib_import_rejected": "passed",
     "tamper_custom_axiom_rejected": "passed",
+    "tamper_dynamics_custom_axiom_rejected": "passed",
+    "tamper_dynamics_stale_dv_rejected": "passed",
     "tamper_market_word_rejected": "passed",
     "tamper_path_leak_rejected": "passed",
     "tamper_propext_rejected": "passed",
@@ -1131,7 +1400,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T204326.350367Z",
+  "utc": "20261208T062224.150785Z",
   "zero_axiom_modules": [
     "StructuralRecurrence.Core",
     "StructuralRecurrence.DynamicalVitality",

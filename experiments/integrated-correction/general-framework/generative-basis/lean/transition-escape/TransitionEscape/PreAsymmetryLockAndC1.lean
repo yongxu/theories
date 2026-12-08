@@ -2,6 +2,7 @@ import OpenFrontier.AsymmetricZhige
 import OverlappingBoundaries.StoppingConflictCore
 import OverlappingBoundaries.StoppingConflictDynamics
 import Becoming.EvaluativeIndependence
+import TransitionEscape.SeedbedAntiCapture
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
@@ -137,5 +138,17 @@ theorem above_custodial_horizon_not_entails_weak_survival
       floor R₀ Y dBase dPred cPred hFloorPos hPredOver
       mOut hOutlay hNoRet (Pos := Pos) (l := l) without law hInd Target hHolds hCounter
   exact ⟨hGainPos, hNotEntails⟩
+
+/-- Root summary joining preserved `OpenFuture` under `zhigeReopeningProcess` with strictly widened
+pre-asymmetry custodial deterrence horizon (`≤ 2` conjuncts). -/
+theorem living_coexistence_open_future_and_custodial_horizon
+    {cap s_dep s_custody g₀ θ_dep θ_cust : ℝ}
+    (hg₀ : 0 < g₀) (hθ : 0 < θ_cust) (hs : 0 < s_custody) :
+    ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+      OverlappingBoundaries.zhigeReopeningProcess OverlappingBoundaries.peaceTarget .peace ∧
+    OpenFrontier.AsymmetricZhige.asymmetryHorizon cap s_dep g₀ θ_dep <
+      preAsymmetryCustodyHorizon cap s_dep s_custody g₀ θ_dep θ_cust := by
+  exact ⟨OverlappingBoundaries.zhigeReopening_preserves_openFuture,
+    (pre_asymmetry_custody_strictly_widens_horizon hg₀ hθ hs).1⟩
 
 end LivingCoexistence

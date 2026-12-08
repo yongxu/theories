@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 138,
+  "manifest_total_modules": 136,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 122,
+    "living-lens": 120,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 49,
+  "zero_fan_in_total": 47,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -218,7 +218,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 38,
+      "fan_in": 37,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -260,7 +260,7 @@
     {
       "module": "GenerativeViability",
       "role": "spine-constructive",
-      "fan_in": 15,
+      "fan_in": 14,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -326,14 +326,14 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 22,
-      "zero_axiom_count": 12,
-      "mathlib_count": 10,
+      "module_count": 20,
+      "zero_axiom_count": 11,
+      "mathlib_count": 9,
       "verified_pillar_coverage": {
-        "P1": 22,
-        "P2": 21,
-        "P3": 19,
-        "P4": 18
+        "P1": 20,
+        "P2": 19,
+        "P3": 17,
+        "P4": 16
       },
       "modules": [
         "BipolarOpenTower",
@@ -341,7 +341,6 @@
         "EndogenousOrderEscape",
         "EvolutionaryWay",
         "Item12ScopePhaseBoundary",
-        "LivingCoexistence",
         "LivingMindMap",
         "MindGenesisChain",
         "OpenCarrierEmergence",
@@ -355,7 +354,6 @@
         "ScaleIrreducibility",
         "ScopeOrderFormation",
         "StructuralRecurrence",
-        "StructuralRecurrenceDynamics",
         "TransitionEscape",
         "UnificationFrontiers"
       ],
@@ -1386,7 +1384,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 15,
+      "fan_in": 14,
       "file_count": 25,
       "direct_pillars": [
         "P1",
@@ -1474,7 +1472,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 38,
+      "fan_in": 37,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1581,7 +1579,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-harmony-society",
-      "fan_in": 8,
+      "fan_in": 7,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -1731,7 +1729,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 3,
+      "fan_in": 2,
       "file_count": 15,
       "direct_pillars": [
         "P1",
@@ -2462,8 +2460,8 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
-      "file_count": 4,
+      "fan_in": 0,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P2",
@@ -2479,6 +2477,7 @@
         "ConstructiveSynthesis",
         "FrontierB",
         "GenerativeViability",
+        "HumanAICoLearning",
         "OpenConcern",
         "OpenFrontier",
         "OverlappingBoundaries",
@@ -3018,35 +3017,6 @@
       ]
     },
     {
-      "module": "LivingCoexistence",
-      "source": "living-coexistence/LivingCoexistence.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-life-mind",
-      "fan_in": 0,
-      "file_count": 3,
-      "direct_pillars": [
-        "P1",
-        "P2",
-        "P3"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3",
-        "P4"
-      ],
-      "periphery_deps": [
-        "ConstructiveSynthesis",
-        "HumanAICoLearning",
-        "OpenFrontier",
-        "OverlappingBoundaries",
-        "TransitionEscape"
-      ]
-    },
-    {
       "module": "QuantumDeepFoundations",
       "source": "quantum-deep-foundations/QuantumDeepFoundations.lean",
       "package": "BecomingBridges",
@@ -3105,11 +3075,11 @@
       "source": "structural-recurrence/StructuralRecurrence.lean",
       "package": "BecomingConstructive",
       "layer": "L1-L3-constructive",
-      "mathlib": false,
+      "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 2,
-      "file_count": 7,
+      "fan_in": 1,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3124,7 +3094,9 @@
       ],
       "periphery_deps": [
         "BipolarOpenTower",
-        "GenerativeViability"
+        "GenerativeViability",
+        "OperationalSpace",
+        "ProbabilityCore"
       ]
     },
     {
@@ -3359,6 +3331,7 @@
       "periphery_deps": [
         "AestheticMirrorHA4",
         "EndogenousDiscovery",
+        "FiniteSampleNonlinearDiscovery",
         "RealDynamics",
         "ScopeOrderFormation",
         "Tier1UnifiedSpine"
@@ -3386,34 +3359,6 @@
       ],
       "periphery_deps": [
         "OperationalSpace"
-      ]
-    },
-    {
-      "module": "StructuralRecurrenceDynamics",
-      "source": "structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-life-mind",
-      "fan_in": 0,
-      "file_count": 3,
-      "direct_pillars": [
-        "P1",
-        "P2",
-        "P4"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3",
-        "P4"
-      ],
-      "periphery_deps": [
-        "GenerativeViability",
-        "OperationalSpace",
-        "ProbabilityCore",
-        "StructuralRecurrence"
       ]
     },
     {
@@ -3878,7 +3823,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",

@@ -215,6 +215,54 @@
       "TransitionEscape.transition_firewall2_not_entails_l1": [],
       "TransitionEscape.unilateral_exit_eaten_witness": []
     },
+    "TransitionEscape.PreAsymmetryLockAndC1": {
+      "LivingCoexistence.above_custodial_horizon_not_entails_weak_survival": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LivingCoexistence.living_coexistence_open_future_and_custodial_horizon": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LivingCoexistence.orthogonal_c1_reopens_zhige_threshold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LivingCoexistence.preAsymmetryCustodyHorizon": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LivingCoexistence.quorum_two_of_three_survives_single_defection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "TransitionEscape.SeedbedAntiCapture": {
+      "LivingCoexistence.agreePub": [],
+      "LivingCoexistence.agreeWitness": [],
+      "LivingCoexistence.external_loss_port_turns_arbiter_capture": [],
+      "LivingCoexistence.finite_prefix_monitor_passes_undiscovered_mimic": [],
+      "LivingCoexistence.narrow_internal_survival_not_entails_downstream_survival": [],
+      "LivingCoexistence.narrow_viability_not_entails_downstream_openness": [],
+      "LivingCoexistence.rotating_witness_refinement_separates_mimic": [],
+      "LivingCoexistence.staged_seedbed_and_revocable_scaffold_open_future": [],
+      "LivingCoexistence.static_token_channel_blind_to_mimic": []
+    },
     "TransitionEscape.SynthesisAndFirewalls": {
       "TransitionEscape.SynthesisAndFirewalls.ViableTransitionBridgeFull": [
         "propext",
@@ -249,14 +297,16 @@
       "TransitionEscape.SynthesisAndFirewalls.transition_firewall1_empirical_humility": []
     }
   },
-  "declaration_count": 88,
+  "declaration_count": 105,
   "modules": {
     "TransitionEscape": {
       "declaration_count": 0,
       "imports": [
         "TransitionEscape.Core",
+        "TransitionEscape.SeedbedAntiCapture",
         "TransitionEscape.CoalitionBasinDynamics",
-        "TransitionEscape.SynthesisAndFirewalls"
+        "TransitionEscape.SynthesisAndFirewalls",
+        "TransitionEscape.PreAsymmetryLockAndC1"
       ],
       "l2_no_l3_enforced": true,
       "max_axioms": [],
@@ -301,6 +351,42 @@
       "theorem_count": 26,
       "zero_axiom_enforced": true
     },
+    "TransitionEscape.PreAsymmetryLockAndC1": {
+      "declaration_count": 7,
+      "imports": [
+        "OpenFrontier.AsymmetricZhige",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "Becoming.EvaluativeIndependence",
+        "TransitionEscape.SeedbedAntiCapture",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "l2_no_l3_enforced": true,
+      "max_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorem_count": 6,
+      "zero_axiom_enforced": false
+    },
+    "TransitionEscape.SeedbedAntiCapture": {
+      "declaration_count": 10,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "TransitionEscape.Core",
+        "HumanAICoLearning.Core",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "l2_no_l3_enforced": false,
+      "max_axioms": [],
+      "theorem_count": 7,
+      "zero_axiom_enforced": true
+    },
     "TransitionEscape.SynthesisAndFirewalls": {
       "declaration_count": 8,
       "imports": [
@@ -327,18 +413,22 @@
     "TransitionEscape": "transition-escape/TransitionEscape.lean",
     "TransitionEscape.CoalitionBasinDynamics": "transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
     "TransitionEscape.Core": "transition-escape/TransitionEscape/Core.lean",
+    "TransitionEscape.PreAsymmetryLockAndC1": "transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean",
+    "TransitionEscape.SeedbedAntiCapture": "transition-escape/TransitionEscape/SeedbedAntiCapture.lean",
     "TransitionEscape.SynthesisAndFirewalls": "transition-escape/TransitionEscape/SynthesisAndFirewalls.lean"
   },
   "source_sha256": {
-    "TransitionEscape": "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af",
+    "TransitionEscape": "891c2dbfbf858c0aea291e5fa954dc5c0e1e9aa712c2914a181afc4113b5c2d9",
     "TransitionEscape.CoalitionBasinDynamics": "1b6d693444c38f3dc8018fbba4fd78486c4da07989ef556c3f99ef78b4565081",
     "TransitionEscape.Core": "421bef07f95a11cd2959ffa45147b3381be74e423d54dbb783d92475351605c9",
+    "TransitionEscape.PreAsymmetryLockAndC1": "22355c8fba4ebe131eb8c8b5a9ff9ddcd4633a1829c4b8646634a740f9bf5362",
+    "TransitionEscape.SeedbedAntiCapture": "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618",
     "TransitionEscape.SynthesisAndFirewalls": "7bdb9b60b8967814fb323ee022a884732ba5c2395de216602df7f8775803f174"
   },
   "status": "passed",
-  "tamper_count": 5,
+  "tamper_count": 8,
   "tampers_checked": true,
-  "theorem_count": 53,
+  "theorem_count": 66,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T033649.156227Z"
+  "utc": "20261208T062420.069457Z"
 }

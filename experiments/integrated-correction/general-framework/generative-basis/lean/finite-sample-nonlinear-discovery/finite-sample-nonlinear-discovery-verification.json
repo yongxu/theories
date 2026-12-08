@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T000603.180984Z",
+  "utc": "20261208T052752.959217Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Row FSD1` (`FiniteSampleNonlinearDiscovery`) across one zero-axiom Init-only L1 module (`SampleRankDriftCone`), two standard-Mathlib L2 modules (`FiniteSampleSpectralGap`, `ExponentialDegreeAndDriftWall`), and unified root barrel (`FiniteSampleNonlinearDiscovery`). Closes the `CCE1` (population-only continuous emergence) × `ECU1` (fixed-subspace epistemic concern) × `08-METHOD` Item 7 (finite-sample nonlinear discovery under moving targets) gap by coupling discrete four-way phase cones (`N, (r, d), k, probeDraw`), quantitative symmetric Rayleigh spectral-gap survival and Chebyshev `N_crit(gap, δ)` floors, degree-`d` Walsh hypercube `2^d` `L²` / `2^(d-1)` undersampling & Le Cam/Pinsker `Ω(2^(d-1))` sample lower bounds, moving-target SGD tracking vs `v * k > gapMargin` drift outrun, and reserve cadence squeeze inside `FiniteSampleDiscoveryMasterWitness` with explicit `验 ⊭` (`DiscoveryModelWorldWall`) and `独 ⊭` (`DiscoveryEvaluativeBoundary`) walls. Limitations and failure walls: theorems hold only inside explicit discrete phase-cone, finite-dimensional Euclidean, Walsh-hypercube, and star-cocoercive moving-target models (Rule 2 empirical correspondence boundary — not proved for deployed neural nets or unbounded continuous spaces); finite passing traces never certify eternal safety (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); formal countermodels exhibit failure under sample starvation, degree explosion, sub-rank backfire, drift-speed overflow, and reserve squeeze; and mechanistic invariants never entail normative selections (`独 ⊭`).",
   "source_paths": {
@@ -18,7 +18,7 @@
   "source_sha256": {
     "FiniteSampleNonlinearDiscovery.SampleRankDriftCone": "2af3bb845530d656893849092851e389a51cbbc5860bca0aa4b057e99bbe01db",
     "FiniteSampleNonlinearDiscovery.FiniteSampleSpectralGap": "a00c98a1e82e1ba1c9ab7681c092a4925edbdc03b94fb92b259da6a6ab3e5a46",
-    "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall": "40ebb377c5e04b43e1e62907ec61083ba0827b6fcee95117ba26608e051aa25e",
+    "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall": "5ed34e194232d6d2a5bc9d74b4cfce6f2986c91ab70fa8b0676265c6b5d22f86",
     "FiniteSampleNonlinearDiscovery": "61bdca045b6a983929587399f15a2b6e4fc83d33766e0558d22dd1a619b5e575"
   },
   "modules": [
@@ -36,7 +36,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 604,
+      "transitive_import_count": 605,
       "total_env_constants": 162,
       "authored_theorem_count": 56,
       "authored_def_and_type_count": 77,
@@ -2248,20 +2248,22 @@
     {
       "module": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall",
       "file": "finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/ExponentialDegreeAndDriftWall.lean",
-      "sha256": "40ebb377c5e04b43e1e62907ec61083ba0827b6fcee95117ba26608e051aa25e",
+      "sha256": "5ed34e194232d6d2a5bc9d74b4cfce6f2986c91ab70fa8b0676265c6b5d22f86",
       "layer": "L2",
       "layer_role": "L2-mathlib-discovery",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
         "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+        "ConstructiveSynthesis.PassThroughWaldBridge",
         "ConstructiveSynthesis.WaldChernoffDetection",
         "Init",
         "Init",
         "Mathlib.Tactic",
+        "ProbabilityCore.ClassicalRecovery",
         "ProbabilityCore.DonskerVaradhan",
         "RealDynamics.FrobeniusResidual"
       ],
-      "transitive_import_count": 5617,
+      "transitive_import_count": 5626,
       "total_env_constants": 278,
       "authored_theorem_count": 102,
       "authored_def_and_type_count": 90,
@@ -5320,7 +5322,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 5620,
+      "transitive_import_count": 5629,
       "total_env_constants": 73,
       "authored_theorem_count": 26,
       "authored_def_and_type_count": 31,

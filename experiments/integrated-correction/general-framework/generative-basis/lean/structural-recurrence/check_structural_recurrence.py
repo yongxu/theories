@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 from datetime import datetime, timezone
 import hashlib
 import importlib.util
@@ -71,6 +72,72 @@ MODULES = [
     ("StructuralRecurrence.RoleEquivalence", "structural-recurrence/StructuralRecurrence/RoleEquivalence.lean"),
     ("StructuralRecurrence", "structural-recurrence/StructuralRecurrence.lean"),
 ]
+
+DYNAMICS_SPECS = [
+    {
+        "mod": "StructuralRecurrenceDynamics.ReservePhaseTransition",
+        "rel": "structural-recurrence/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+        "expected": frozenset({
+            "StructuralRecurrenceDynamics.viable_reserve_phase",
+            "StructuralRecurrenceDynamics.drawdown_deficit_breach_phase",
+            "StructuralRecurrenceDynamics.bilateral_draw_renewal_phase_transition",
+            "StructuralRecurrenceDynamics.exponential_headroom_recovery",
+            "StructuralRecurrenceDynamics.exponential_headroom_recovery_witness",
+            "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_phase_transition",
+            "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness",
+        }),
+    },
+    {
+        "mod": "StructuralRecurrenceDynamics.RiskSensitiveRecurrence",
+        "rel": "structural-recurrence/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
+        "expected": frozenset({
+            "StructuralRecurrenceDynamics.riskSensitive_margin_chain",
+            "StructuralRecurrenceDynamics.kl_shifted_drawdown_bound",
+            "StructuralRecurrenceDynamics.theta_regime_split_mean_safe_tail_collapse",
+            "StructuralRecurrenceDynamics.theta_regime_split_bool_witness",
+            "StructuralRecurrenceDynamics.riskSensitive_atTop_recovers_l1_totalBurden",
+        }),
+    },
+    {
+        "mod": "StructuralRecurrenceDynamics",
+        "rel": "structural-recurrence/StructuralRecurrenceDynamics.lean",
+        "expected": frozenset(),
+    },
+]
+
+STANDARD_AXIOMS = frozenset({"Classical.choice", "Quot.sound", "propext"})
+CORE_FORBIDDEN_IMPORTS = (
+    "Mathlib",
+    "Std",
+    "OperationalSpace",
+    "ProbabilityCore",
+    "GenerativeViability.ContinuousFEPBridge",
+    "StructuralRecurrenceDynamics",
+)
+DYNAMICS_FORBIDDEN_IMPORTS = (
+    "OperationalSpace.DonskerVaradhan",
+    "QuantumOperatorLayer",
+    "UniversalKernel",
+)
+DYNAMICS_FORBIDDEN_TOKENS = (
+    r"\bsorry\b",
+    r"\badmit\b",
+    r"\baxiom\b",
+    r"\bunsafe\b",
+    r"@\[[^\]]*\bimplemented_by\b",
+    r"@\[[^\]]*\bextern\b",
+    r"\bnative_decide\b",
+    r"skipKernelTC",
+    r"\bopaque\b",
+    r"\bpartial\b",
+)
+DYNAMICS_COMPILER_SUFFIXES = (
+    ".mk.injEq", ".injEq", ".inj", ".noConfusion", ".noConfusionType",
+    ".casesOn", ".recOn", ".rec", ".ctorIdx", ".toCtorIdx",
+    ".sizeOf_spec", ".below", ".brecOn", ".binductionOn",
+    ".eq_1", ".eq_2", ".eq_3", ".eq_4", ".eq_5", ".eq_6", ".eq_7", ".eq_8", ".eq_def",
+)
+DYNAMICS_INTERNAL_SPLITTER_MARKERS = ("._match_", ".match_", "._proof_", "._simp_", ".eq_def", ".eq_")
 
 MARKET_WORDS = {
     "cost", "costs", "costly", "costing", "charge", "charges", "charged", "charging",
@@ -330,7 +397,11 @@ def scan_module(rel_path: str, text: str) -> dict:
     for line in text.splitlines():
         im = HEADER_IMPORT_RE.match(line)
         if im:
-            header_imports.append(im.group(1))
+            imp = im.group(1)
+            header_imports.append(imp)
+            for bad in CORE_FORBIDDEN_IMPORTS:
+                if imp == bad or imp.startswith(bad + "."):
+                    errors.append(f"{rel_path}: forbidden core import {imp!r}")
             continue
         ns_m = SCOPE_OPEN_RE.match(line)
         if ns_m:
@@ -489,6 +560,414 @@ def compile_and_audit(pkg_dir: Path, lean_bin: str, becoming_oleans: Path, lean_
     }
 
 
+def discover_lean_paths(extra_libs: list[Path] | None = None) -> list[Path]:
+    paths: list[Path] = []
+    if extra_libs:
+        for p in extra_libs:
+            resolved = p.resolve()
+            if resolved.is_dir() and resolved not in paths:
+                paths.append(resolved)
+    lake_roots: list[Path] = [LEAN_ROOT]
+    res = subprocess.run(
+        ["git", "-C", str(LEAN_ROOT), "rev-parse", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if res.returncode == 0 and res.stdout.strip():
+        common = Path(res.stdout.strip())
+        if not common.is_absolute():
+            common = (LEAN_ROOT / common).resolve()
+        main_lean_root = common.parent / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean"
+        if main_lean_root.is_dir() and main_lean_root not in lake_roots:
+            lake_roots.append(main_lean_root)
+    for lr in lake_roots:
+        local_lib = lr / ".lake" / "build" / "lib" / "lean"
+        if local_lib.is_dir() and local_lib not in paths:
+            paths.append(local_lib)
+        pkgs_dir = lr / ".lake" / "packages"
+        if pkgs_dir.is_dir():
+            for pkg_lib in sorted(pkgs_dir.glob("*/.lake/build/lib/lean")):
+                if pkg_lib.is_dir() and pkg_lib not in paths:
+                    paths.append(pkg_lib)
+    return paths
+
+
+def _strip_comments_dynamics(src: str) -> str:
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    block_depth = 0
+    in_string = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_string:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+            elif ch == '"':
+                in_string = False
+                i += 1
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        else:
+            if ch == "-" and nxt == "-":
+                while i < n and src[i] != "\n":
+                    i += 1
+            elif ch == "/" and nxt == "-":
+                block_depth = 1
+                i += 2
+            elif ch == '"':
+                in_string = True
+                i += 1
+            else:
+                out.append(ch)
+                i += 1
+    if block_depth != 0:
+        raise RuntimeError("Unclosed block comment in Lean source")
+    return "".join(out)
+
+
+def _name_words(full: str) -> list[str]:
+    return [
+        w.lower()
+        for part in re.split(r"[._']", full)
+        for w in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|[0-9]+", part)
+    ]
+
+
+def scan_dynamics_source(
+    path: Path,
+    forbidden_imports: tuple[str, ...] = DYNAMICS_FORBIDDEN_IMPORTS,
+    expected_theorems: frozenset[str] = frozenset(),
+    expect_import_only: bool = False,
+) -> dict:
+    text = path.read_text(encoding="utf-8")
+    if "AI-written" not in text[:1500]:
+        raise RuntimeError(f"{path.name}: missing AI-written provenance header")
+    if PATH_LEAK in text:
+        raise RuntimeError(f"{path.name}: absolute home-directory path leak")
+    code = _strip_comments_dynamics(text)
+    for pat in DYNAMICS_FORBIDDEN_TOKENS:
+        if re.search(pat, code):
+            raise RuntimeError(f"Forbidden token {pat!r} found in {path.name}")
+    header_imports: list[str] = []
+    for m in re.finditer(r"\bimport\b\s+(?:all\s+)?([A-Za-z0-9_.«»]+)", code):
+        mod = m.group(1)
+        header_imports.append(mod)
+        for bad in forbidden_imports:
+            if mod == bad or mod.startswith(bad + "."):
+                raise RuntimeError(f"Forbidden import {mod!r} in {path.name}")
+    scope_stack: list[tuple[str, str]] = []
+    authored_theorems: list[str] = []
+    authored_defs: list[str] = []
+    for line in code.splitlines():
+        sc = SCOPE_OPEN_RE.match(line)
+        if sc:
+            scope_stack.append((sc.group(1), sc.group(2)))
+            continue
+        em = SCOPE_END_RE.match(line)
+        if em and scope_stack:
+            scope_stack.pop()
+            continue
+        dm = DECL_RE.match(line)
+        if dm:
+            kind, short = dm.group(1), dm.group(2).split(".{")[0].rstrip(".")
+            if short.startswith("_root_."):
+                full = short[len("_root_."):]
+            else:
+                ns_parts = [nm for sk, nm in scope_stack if sk == "namespace" and nm]
+                full = ".".join([*ns_parts, short]) if ns_parts else short
+            bad_words = sorted(set(_name_words(full)) & MARKET_WORDS)
+            if bad_words:
+                raise RuntimeError(f"Forbidden market words {bad_words} in declaration {full} ({path.name})")
+            if "firewall" in short.lower():
+                raise RuntimeError(f"Forbidden firewall boilerplate name {full} ({path.name})")
+            if kind in ("theorem", "lemma"):
+                authored_theorems.append(full)
+            else:
+                authored_defs.append(full)
+    if expect_import_only and (authored_theorems or authored_defs):
+        raise RuntimeError(f"Root barrel {path.name} must contain imports only")
+    missing = expected_theorems - set(authored_theorems)
+    if missing:
+        raise RuntimeError(f"Expected theorems missing from {path.name}: {sorted(missing)}")
+    return {
+        "header_imports": sorted(header_imports),
+        "authored_theorems": sorted(authored_theorems),
+        "authored_defs": sorted(authored_defs),
+    }
+
+
+def _is_dynamics_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_induct: bool) -> bool:
+    if kind in ("ctor", "recursor"):
+        return True
+    if has_decl_range:
+        return False
+    if parent_is_induct and any(name.endswith(sfx) for sfx in DYNAMICS_COMPILER_SUFFIXES):
+        return True
+    return any(mark in name for mark in DYNAMICS_INTERNAL_SPLITTER_MARKERS)
+
+
+def _run_dynamics_lean(args: list[str], lean_bin: str, lean_paths: list[Path]) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    stdlib_dir = find_lean_stdlib_dir(lean_bin)
+    all_paths = [str(p) for p in lean_paths]
+    if stdlib_dir is not None:
+        all_paths.append(str(stdlib_dir))
+    env["LEAN_PATH"] = os.pathsep.join(all_paths)
+    env.setdefault("LEAN_NUM_THREADS", "1")
+    return subprocess.run(
+        [lean_bin, *args],
+        cwd=str(LEAN_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+        env=env,
+    )
+
+
+def compile_and_audit_dynamics_module(
+    source_path: Path,
+    mod_name: str,
+    allowed_authored: frozenset[str],
+    allowed_compiler: frozenset[str],
+    forbidden_imports: tuple[str, ...],
+    expected_theorems: frozenset[str],
+    lean_bin: str,
+    extra_lean_paths: list[Path],
+    staging_dir: Path | None = None,
+) -> dict:
+    ctx = (
+        contextlib.nullcontext(str(staging_dir))
+        if staging_dir is not None
+        else tempfile.TemporaryDirectory(prefix="_sr3_l2_olean_", dir=str(HERE))
+    )
+    with ctx as td:
+        tmp_dir = Path(td)
+        parts = mod_name.split(".")
+        olean_path = tmp_dir.joinpath(*parts).with_suffix(".olean")
+        olean_path.parent.mkdir(parents=True, exist_ok=True)
+        lean_paths = [tmp_dir, *extra_lean_paths]
+        comp = _run_dynamics_lean(
+            ["-DwarningAsError=true", "-o", str(olean_path), str(source_path)],
+            lean_bin=lean_bin,
+            lean_paths=lean_paths,
+        )
+        if comp.returncode != 0:
+            raise RuntimeError(f"Compile failed for {source_path.name}:\n{comp.stdout}\n{comp.stderr}")
+        if "warning:" in (comp.stdout + comp.stderr).lower():
+            raise RuntimeError(f"Unexpected Lean warning in {source_path.name}:\n{comp.stdout}\n{comp.stderr}")
+        safe_tag = "_".join(parts)
+        audit_driver = tmp_dir / f"{safe_tag}EnvAudit.lean"
+        audit_driver.write_text(
+            f"""import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+import Lean.Compiler.ExternAttr
+import Lean.Compiler.ImplementedByAttr
+import {mod_name}
+
+open Lean Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let some idx := env.getModuleIdx? `{mod_name} | throwError "missing module {mod_name}"
+  if h : idx.toNat < env.header.moduleData.size then
+    for imp in (env.header.moduleData[idx.toNat]'h).imports do
+      IO.println s!"AUDIT_IMPORT\\t{{imp.module}}"
+  let mut nameToIdx : Lean.NameMap Nat := {{}}
+  for i in [:env.header.moduleNames.size] do
+    if hi : i < env.header.moduleNames.size then
+      nameToIdx := nameToIdx.insert (env.header.moduleNames[i]'hi) i
+  let mut visited : Array Bool := Array.replicate env.header.moduleNames.size false
+  let mut queue : List Nat := [idx.toNat]
+  visited := visited.set! idx.toNat true
+  while !queue.isEmpty do
+    match queue with
+    | [] => break
+    | cur :: rest =>
+      queue := rest
+      if hcur : cur < env.header.moduleData.size then
+        for imp in (env.header.moduleData[cur]'hcur).imports do
+          if let some ni := nameToIdx.find? imp.module then
+            if hni : ni < visited.size then
+              if !visited[ni]'hni then
+                visited := visited.set! ni true
+                IO.println s!"AUDIT_TRANS_IMPORT\\t{{imp.module}}"
+                queue := ni :: queue
+          else
+            IO.println s!"AUDIT_TRANS_IMPORT\\t{{imp.module}}"
+  for (name, cinfo) in env.constants.map₁.toList do
+    if env.getModuleIdxFor? name == some idx then
+      let axs ← liftCoreM <| Lean.collectAxioms name
+      let dr ← liftCoreM <| findDeclarationRanges? name
+      let parentIsInduct : Bool :=
+        match env.find? name.getPrefix with
+        | some (.inductInfo _) => true
+        | _ =>
+          match env.find? name.getPrefix.getPrefix with
+          | some (.inductInfo _) => true
+          | _ => false
+      let isExt := Lean.isExtern env name
+      let isImpl := (Lean.Compiler.getImplementedBy? env name).isSome
+      let isUns := cinfo.isUnsafe
+      let axStr := String.intercalate "," (axs.toList.map Name.toString)
+      let kind := match cinfo with
+        | .thmInfo _ => "theorem"
+        | .defnInfo _ => "def"
+        | .inductInfo _ => "inductive"
+        | .ctorInfo _ => "ctor"
+        | .recInfo _ => "recursor"
+        | .axiomInfo _ => "axiom"
+        | .opaqueInfo _ => "opaque"
+        | .quotInfo _ => "quot"
+      IO.println s!"AUDIT_CONST\\t{{kind}}\\t{{name}}\\t{{dr.isSome}}\\t{{parentIsInduct}}\\t{{isExt}}\\t{{isImpl}}\\t{{isUns}}\\t{{axStr}}"
+""",
+            encoding="utf-8",
+        )
+        proc = _run_dynamics_lean([str(audit_driver)], lean_bin=lean_bin, lean_paths=lean_paths)
+        if proc.returncode != 0:
+            raise RuntimeError(f"Lean full-env audit failed on {source_path.name}:\n{proc.stdout}\n{proc.stderr}")
+        header_imports: list[str] = []
+        transitive_imports: set[str] = set()
+        authored: dict[str, dict] = {}
+        theorem_count = 0
+        def_count = 0
+        type_count = 0
+        for line in proc.stdout.splitlines():
+            if line.startswith("AUDIT_IMPORT\t"):
+                imp_mod = line.split("\t", 1)[1].strip()
+                header_imports.append(imp_mod)
+                for bad in forbidden_imports:
+                    if imp_mod == bad or imp_mod.startswith(bad + "."):
+                        raise RuntimeError(f"Forbidden direct import {imp_mod!r} in {source_path.name}")
+            elif line.startswith("AUDIT_TRANS_IMPORT\t"):
+                imp_mod = line.split("\t", 1)[1].strip()
+                transitive_imports.add(imp_mod)
+                for bad in forbidden_imports:
+                    if imp_mod == bad or imp_mod.startswith(bad + "."):
+                        raise RuntimeError(f"Forbidden transitive import {imp_mod!r} in {source_path.name}")
+            elif line.startswith("AUDIT_CONST\t"):
+                parts_row = line.split("\t")
+                if len(parts_row) != 9:
+                    raise RuntimeError(f"Malformed AUDIT_CONST line: {line!r}")
+                _, kind, name, has_dr_str, parent_ind_str, is_ext_str, is_impl_str, is_uns_str, ax_str = parts_row
+                if is_ext_str == "true" or is_impl_str == "true" or is_uns_str == "true":
+                    raise RuntimeError(f"Forbidden unsafe/extern/implemented_by constant {name}")
+                axs = sorted([a for a in ax_str.split(",") if a])
+                if kind in ("axiom", "opaque"):
+                    raise RuntimeError(f"Forbidden {kind} declaration {name}")
+                if _is_dynamics_compiler_helper(name, kind, has_dr_str == "true", parent_ind_str == "true"):
+                    extra = set(axs) - set(allowed_compiler)
+                    if extra:
+                        raise RuntimeError(f"Disallowed axioms {sorted(extra)} on compiler helper {name}")
+                else:
+                    bad_words = sorted(set(_name_words(name)) & MARKET_WORDS)
+                    if bad_words:
+                        raise RuntimeError(f"Market word {bad_words} in constant {name}")
+                    extra = set(axs) - set(allowed_authored)
+                    if extra:
+                        raise RuntimeError(f"Disallowed axioms {sorted(extra)} on {kind} {name}")
+                    authored[name] = {"axioms": axs, "kind": kind}
+                    if kind == "theorem":
+                        theorem_count += 1
+                    elif kind in ("inductive",):
+                        type_count += 1
+                    else:
+                        def_count += 1
+        authored_thm_names = {k for k, v in authored.items() if v["kind"] == "theorem"}
+        missing = expected_theorems - authored_thm_names
+        if missing:
+            raise RuntimeError(f"Expected theorems missing from {source_path.name}: {sorted(missing)}")
+        return {
+            "header_imports": sorted(header_imports),
+            "transitive_import_count": len(transitive_imports),
+            "authored": dict(sorted(authored.items())),
+            "authored_theorem_count": theorem_count,
+            "authored_def_count": def_count,
+            "authored_type_count": type_count,
+            "union_axioms": sorted({a for v in authored.values() for a in v["axioms"]}),
+        }
+
+
+def compile_and_audit_dynamics(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> dict:
+    lean_paths = discover_lean_paths()
+    stdlib_dir = find_lean_stdlib_dir(lean_bin)
+    modules: dict[str, dict] = {}
+    source_paths: dict[str, str] = {}
+    source_sha256: dict[str, str] = {}
+    thm_total = 0
+    def_total = 0
+    type_total = 0
+    with tempfile.TemporaryDirectory(prefix="_sr3_l2_olean_", dir=str(pkg_dir)) as shared_td:
+        shared_dir = Path(shared_td)
+        dep_errs = prepare_becoming_deps(pkg_dir, shared_dir, lean_bin, becoming_oleans, stdlib_dir)
+        if dep_errs:
+            return {"errors": dep_errs, "modules": {}, "source_paths": {}, "source_sha256": {}, "counts": {"theorem": 0, "def": 0, "type": 0}}
+        core_src = pkg_dir / "StructuralRecurrence" / "Core.lean"
+        core_ol = shared_dir / "StructuralRecurrence" / "Core.olean"
+        core_ol.parent.mkdir(parents=True, exist_ok=True)
+        core_comp = _run_dynamics_lean(["-DwarningAsError=true", "-o", str(core_ol), str(core_src)], lean_bin, [shared_dir, *lean_paths])
+        if core_comp.returncode != 0:
+            return {"errors": [f"StructuralRecurrence.Core compile failed: {core_comp.stdout}\n{core_comp.stderr}"], "modules": {}, "source_paths": {}, "source_sha256": {}, "counts": {"theorem": 0, "def": 0, "type": 0}}
+        for spec in DYNAMICS_SPECS:
+            mod_name = spec["mod"]
+            src_path = LEAN_ROOT / spec["rel"]
+            scan_dynamics_source(
+                src_path,
+                forbidden_imports=DYNAMICS_FORBIDDEN_IMPORTS,
+                expected_theorems=spec["expected"],
+                expect_import_only=(mod_name == "StructuralRecurrenceDynamics"),
+            )
+            res = compile_and_audit_dynamics_module(
+                src_path,
+                mod_name,
+                allowed_authored=STANDARD_AXIOMS,
+                allowed_compiler=STANDARD_AXIOMS,
+                forbidden_imports=DYNAMICS_FORBIDDEN_IMPORTS,
+                expected_theorems=spec["expected"],
+                lean_bin=lean_bin,
+                extra_lean_paths=lean_paths,
+                staging_dir=shared_dir,
+            )
+            dig = sha256(src_path)
+            source_paths[mod_name] = spec["rel"]
+            source_sha256[mod_name] = dig
+            modules[mod_name] = {
+                "file": spec["rel"],
+                "sha256": dig,
+                "header_imports": res["header_imports"],
+                "transitive_import_count": res["transitive_import_count"],
+                "authored": res["authored"],
+                "authored_def_count": res["authored_def_count"],
+                "authored_theorem_count": res["authored_theorem_count"],
+                "authored_type_count": res["authored_type_count"],
+                "union_axioms": res["union_axioms"],
+            }
+            thm_total += res["authored_theorem_count"]
+            def_total += res["authored_def_count"]
+            type_total += res["authored_type_count"]
+    return {
+        "errors": [],
+        "modules": modules,
+        "source_paths": source_paths,
+        "source_sha256": source_sha256,
+        "counts": {"theorem": thm_total, "def": def_total, "type": type_total},
+    }
+
+
 def run_tamper_suite(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> dict[str, str]:
     tamper_mod_path = pkg_dir / "test_structural_recurrence_tampers.py"
     if not tamper_mod_path.is_file():
@@ -526,8 +1005,16 @@ def main() -> int:
     if audit["errors"]:
         print(json.dumps({"status": "failed", "errors": audit["errors"]}, indent=2), file=sys.stderr)
         return 1
+    dyn_audit = compile_and_audit_dynamics(HERE, lean_bin, becoming_oleans)
+    if dyn_audit["errors"]:
+        print(json.dumps({"status": "failed", "errors": dyn_audit["errors"]}, indent=2), file=sys.stderr)
+        return 1
 
-    tests_map: dict[str, str] = {"zero_axiom_audit": "passed", "compile_warning_as_error": "passed"}
+    tests_map: dict[str, str] = {
+        "zero_axiom_audit": "passed",
+        "dynamics_mathlib_audit": "passed",
+        "compile_warning_as_error": "passed",
+    }
     tampers_checked = False
     if args.with_tampers:
         tampers_checked = True
@@ -545,20 +1032,31 @@ def main() -> int:
     if tamper_script.is_file():
         checker_hashes["test_structural_recurrence_tampers.py"] = sha256(tamper_script)
 
+    all_modules = {**audit["modules"], **dyn_audit["modules"]}
+    all_source_paths = {**audit["source_paths"], **dyn_audit["source_paths"]}
+    all_source_sha256 = {**audit["source_sha256"], **dyn_audit["source_sha256"]}
+    combined_counts = {
+        "theorem": audit["counts"]["theorem"] + dyn_audit["counts"]["theorem"],
+        "def": audit["counts"]["def"] + dyn_audit["counts"]["def"],
+        "type": audit["counts"]["type"] + dyn_audit["counts"]["type"],
+    }
+
     receipt = {
         "schema_version": 3,
         "package": PACKAGE,
+        "bridge_module": PACKAGE,
         "row": "SR3",
         "status": "passed",
         "toolchain": TOOLCHAIN,
-        "allowed_axioms": [],
+        "allowed_axioms": sorted(STANDARD_AXIOMS),
         "zero_axiom_modules": [m for m, _ in MODULES],
+        "dynamics_modules": [s["mod"] for s in DYNAMICS_SPECS],
         "scope": SCOPE,
         "tampers_checked": tampers_checked,
-        "counts": audit["counts"],
-        "modules": audit["modules"],
-        "source_paths": audit["source_paths"],
-        "source_sha256": audit["source_sha256"],
+        "counts": combined_counts,
+        "modules": all_modules,
+        "source_paths": all_source_paths,
+        "source_sha256": all_source_sha256,
         "checker_files": checker_hashes,
         "tests": tests_map,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
@@ -566,7 +1064,7 @@ def main() -> int:
     RECEIPT_FILE.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": "passed",
-        "counts": audit["counts"],
+        "counts": combined_counts,
         "tampers_checked": tampers_checked,
         "tests": tests_map,
         "receipt": str(RECEIPT_FILE.relative_to(LEAN_ROOT)),

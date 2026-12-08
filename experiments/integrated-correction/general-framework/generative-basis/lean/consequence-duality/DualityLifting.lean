@@ -196,7 +196,7 @@ theorem osc_stepOp_le_dobrushin {S : Type*} [Fintype S] [Nonempty S] (P : Markov
       _ = (∑ s' : S, |(P.row s₁).w s' - (P.row s₂).w s'|) * (osc g / 2) :=
           (Finset.sum_mul _ _ _).symm
       _ = tvDist (P.row s₁) (P.row s₂) * osc g := by
-          unfold tvDist FiniteProb.tvDist
+          unfold FiniteProb.tvDist
           ring
       _ ≤ α * osc g := mul_le_mul_of_nonneg_right (hα s₁ s₂) (osc_nonneg g)
   have hle_inf : ∀ s₁ : S, stepOp (kernelMatrix P) g s₁ ≤

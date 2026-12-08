@@ -45,14 +45,17 @@ import module_checker as mc  # noqa: E402
 TARGET = "TransitionEscape"
 SUBMODULES = [
     "TransitionEscape.Core",
+    "TransitionEscape.SeedbedAntiCapture",
     "TransitionEscape.CoalitionBasinDynamics",
     "TransitionEscape.SynthesisAndFirewalls",
+    "TransitionEscape.PreAsymmetryLockAndC1",
 ]
 ALL_MODULES = SUBMODULES + [TARGET]
-ZERO_AXIOM_MODULES = frozenset({"TransitionEscape.Core"})
+ZERO_AXIOM_MODULES = frozenset({"TransitionEscape.Core", "TransitionEscape.SeedbedAntiCapture"})
 L2_NO_L3_MODULES = frozenset({
     "TransitionEscape.CoalitionBasinDynamics",
     "TransitionEscape.SynthesisAndFirewalls",
+    "TransitionEscape.PreAsymmetryLockAndC1",
     "TransitionEscape",
 })
 
@@ -79,6 +82,7 @@ FORBIDDEN_L1_PREFIXES = (
     "OverlappingBoundaries.DynamicsAndRegimes",
     "TransitionEscape.CoalitionBasinDynamics",
     "TransitionEscape.SynthesisAndFirewalls",
+    "TransitionEscape.PreAsymmetryLockAndC1",
 )
 
 FORBIDDEN_L2_L3_PREFIXES = (
@@ -95,8 +99,25 @@ FORBIDDEN_L2_L3_PREFIXES = (
     "FrontierB.PostQuantumUniversality",
 )
 
+def _resolve_lake_lean_root() -> Path:
+    if (LEAN_ROOT / ".lake").is_dir():
+        return LEAN_ROOT
+    proc = subprocess.run(
+        ["git", "-C", str(LEAN_ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        cand = Path(proc.stdout.strip()).parent / "experiments/integrated-correction/general-framework/generative-basis/lean"
+        if (cand / ".lake").is_dir():
+            return cand
+    return mc.resolve_common_lean_root()
+
+
 OLEAN_DIR = HERE / ".olean"
-LAKE_OLEAN_DIR = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
+COMMON_LEAN_ROOT = _resolve_lake_lean_root()
+LAKE_OLEAN_DIR = COMMON_LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
 RECEIPT = HERE / "transition-escape-verification.json"
 TOOLCHAIN = mc.TOOLCHAIN
 DEFAULT_LEAN = mc.DEFAULT_LEAN
@@ -211,6 +232,46 @@ def build_lean_env(include_mathlib: bool) -> tuple[list[str], dict[str, str]]:
 
 
 def compile_modules(idx: dict[str, Path], skip_fresh: bool = False) -> None:
+    full_idx = mc._clean_module_index()
+    closure_order = mc.closure(full_idx, TARGET)
+    own_set = set(ALL_MODULES)
+    for dep in closure_order:
+        if dep in own_set:
+            continue
+        dep_src = full_idx[dep][0]
+        dep_rel = Path(*dep.split(".")).with_suffix(".olean")
+        dep_out = OLEAN_DIR / dep_rel
+        dep_out.parent.mkdir(parents=True, exist_ok=True)
+        lake_ol = LAKE_OLEAN_DIR / dep_rel
+        if lake_ol.is_file():
+            up_to_date = False
+            if LEAN_ROOT in dep_src.parents:
+                main_src = COMMON_LEAN_ROOT / dep_src.relative_to(LEAN_ROOT)
+                if main_src.is_file() and main_src.read_bytes() == dep_src.read_bytes():
+                    up_to_date = True
+            else:
+                up_to_date = True
+            if up_to_date:
+                if dep_out.is_symlink() or dep_out.is_file():
+                    dep_out.unlink()
+                dep_out.symlink_to(lake_ol)
+                continue
+        if dep_out.is_file() and dep_out.stat().st_mtime >= dep_src.stat().st_mtime:
+            continue
+        if dep_out.is_symlink():
+            dep_out.unlink()
+        command, env = build_lean_env(include_mathlib=True)
+        proc = subprocess.run(
+            [*command, "-j1", "-DwarningAsError=true", "-o", str(dep_out), str(dep_src)],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=int(os.environ.get("LEAN_TIMEOUT", "600")),
+        )
+        require(
+            proc.returncode == 0,
+            f"Upstream Lean compilation failed for {dep} (rc={proc.returncode}):\n{proc.stdout}\n{proc.stderr}",
+        )
     for mod in ALL_MODULES:
         out = olean_path(mod)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -367,7 +428,7 @@ def main(argv: list[str]) -> int:
             f"test_transition_escape_tampers.py failed:\n{tamper_proc.stdout}\n{tamper_proc.stderr}",
         )
         receipt["tampers_checked"] = True
-        receipt["tamper_count"] = 5
+        receipt["tamper_count"] = 8
     if not check_only:
         RECEIPT.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     else:
@@ -388,7 +449,13 @@ def main(argv: list[str]) -> int:
                 "declarations": total_decls,
                 "theorems": total_thms,
                 "python_optimize": not __debug__,
-                "l1_axioms": receipt["modules"]["TransitionEscape.Core"]["max_axioms"],
+                "l1_axioms": sorted(
+                    {
+                        ax
+                        for m in ZERO_AXIOM_MODULES
+                        for ax in receipt["modules"][m]["max_axioms"]
+                    }
+                ),
                 "l2_axioms": sorted(
                     {
                         ax

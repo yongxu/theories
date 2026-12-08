@@ -49,71 +49,11 @@ open Classical
 
 /-! ## Part 1: Finite Probability Laws, Pushforward, TV Distance, & Query Floor -/
 
-/-- Probability distribution on a finite carrier `U` with nonnegative weights summing to `1` (re-exported from `FiniteProb`). -/
-abbrev FinDist (U : Type*) [Fintype U] : Type _ := FiniteProb.FinDist U
-
-theorem FinDist.ext {U : Type*} [Fintype U] {p q : FinDist U} (h : ∀ u, p.w u = q.w u) :
-    p = q :=
-  FiniteProb.FinDist.ext h
-
-/-- Point-mass (Dirac) distribution at `u₀ : U`. -/
-noncomputable abbrev diracDist {U : Type*} [Fintype U] [DecidableEq U] (u₀ : U) : FinDist U :=
-  FiniteProb.diracDist u₀
-
-/-- Pushforward distribution `f_* p` along any total map `f : U → Y`. -/
-noncomputable abbrev pushforward {U Y : Type*} [Fintype U] [Fintype Y]
-    (f : U → Y) (p : FinDist U) : FinDist Y :=
-  FiniteProb.pushforward f p
-
-theorem pushforward_comp {U Y Z : Type*} [Fintype U] [Fintype Y] [Fintype Z]
-    (g : Y → Z) (f : U → Y) (p : FinDist U) :
-    pushforward (g ∘ f) p = pushforward g (pushforward f p) :=
-  FiniteProb.pushforward_comp g f p
-
-/-- Normalized total variation distance `(1/2) * ∑ y, |μ.w y - ν.w y|` on finite `Y`. -/
-noncomputable abbrev tvDist {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : ℝ :=
-  FiniteProb.tvDist μ ν
-
-theorem tvDist_nonneg {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : 0 ≤ tvDist μ ν :=
-  FiniteProb.tvDist_nonneg μ ν
-
-theorem tvDist_self {Y : Type*} [Fintype Y] (μ : FinDist Y) : tvDist μ μ = 0 :=
-  FiniteProb.tvDist_self μ
-
-theorem tvDist_symm {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : tvDist μ ν = tvDist ν μ :=
-  FiniteProb.tvDist_symm μ ν
-
-theorem tvDist_triangle {Y : Type*} [Fintype Y] (μ ρ ν : FinDist Y) :
-    tvDist μ ν ≤ tvDist μ ρ + tvDist ρ ν :=
-  FiniteProb.tvDist_triangle μ ρ ν
-
-/-- Data-processing inequality: post-composing by any total map `g : Y → Z` cannot increase TV distance. -/
-theorem tvDist_pushforward_le {Y Z : Type*} [Fintype Y] [Fintype Z]
-    (g : Y → Z) (μ ν : FinDist Y) :
-    tvDist (pushforward g μ) (pushforward g ν) ≤ tvDist μ ν :=
-  FiniteProb.tvDist_pushforward_le g μ ν
-
-/-- Query mass of `lam0` lying outside the image `im(f)` of a total map `f : U → O`. -/
-noncomputable abbrev massOutside {U O : Type*} [Fintype U] [Fintype O]
-    (f : U → O) (lam0 : FinDist O) : ℝ :=
-  FiniteProb.massOutside f lam0
-
-theorem massOutside_nonneg {U O : Type*} [Fintype U] [Fintype O]
-    (f : U → O) (lam0 : FinDist O) : 0 ≤ massOutside f lam0 :=
-  FiniteProb.massOutside_nonneg f lam0
-
-/-- Exact query-image TV blindness floor (`O1` / `G.1`). -/
-theorem optimal_query_tv_floor {U V O : Type*} [Fintype U] [Fintype V] [Fintype O]
-    (χ : U → V) (q : V → O) (μ : FinDist V) :
-    (∀ ν : FinDist U,
-      massOutside (q ∘ χ) (pushforward q μ) ≤ tvDist (pushforward (q ∘ χ) ν) (pushforward q μ)) ∧
-    (Nonempty U → ∃ ν : FinDist U,
-      tvDist (pushforward (q ∘ χ) ν) (pushforward q μ) = massOutside (q ∘ χ) (pushforward q μ)) :=
-  FiniteProb.optimal_query_tv_floor χ q μ
-
-/-- When `U` is empty, `FinDist U` is empty (no local probability law exists). -/
-theorem empty_source_infeasible {U : Type*} [Fintype U] (h : IsEmpty U) : IsEmpty (FinDist U) :=
-  FiniteProb.empty_source_infeasible h
+open FiniteProb
+export FiniteProb (FinDist diracDist pushforward pushforward_comp tvDist tvDist_nonneg
+  tvDist_self tvDist_symm tvDist_triangle tvDist_pushforward_le massOutside massOutside_nonneg
+  optimal_query_tv_floor empty_source_infeasible)
+export FiniteProb.FinDist (ext)
 
 /-! ## Part 2: §7.2 Finite LP / Polyhedral Consequence Minimax Duality -/
 
@@ -749,7 +689,7 @@ theorem multiQueryDualObj_le_multiQueryTvError {I U : Type*} [Fintype I] [Fintyp
           exact mul_le_mul_of_nonneg_left (abs_le.2 ⟨by linarith [(test i o).2.1],
             by linarith [(test i o).2.2]⟩) (abs_nonneg _)
       _ = tvDist (pushforward (f i) ν) (lamq i) := by
-          rw [← Finset.sum_mul, tvDist, FiniteProb.tvDist]
+          rw [← Finset.sum_mul, FiniteProb.tvDist]
           ring
   have hpush : ∑ i : I, ∑ o : O i, (pushforward (f i) ν).w o * (test i o).1 ≤
       Finset.univ.sup' Finset.univ_nonempty (fun u : U => ∑ i : I, (test i (f i u)).1) := by
@@ -874,7 +814,7 @@ theorem common_history_tv_duality {I U : Type*} [Fintype I] [Fintype U] [Nonempt
       multiQueryTvError f lamq ν =
       ∑ p : P, max ((lamq p.1).w p.2 - (pushforward (f p.1) ν).w p.2) 0 := by
     intro ν
-    unfold multiQueryTvError tvDist FiniteProb.tvDist
+    unfold multiQueryTvError FiniteProb.tvDist
     rw [Fintype.sum_sigma]
     refine Finset.sum_congr rfl fun i _ => ?_
     have hdiff0 : ∑ o : O i, ((lamq i).w o - (pushforward (f i) ν).w o) = 0 := by
@@ -1177,7 +1117,7 @@ theorem one_query_tv_floor_via_duality {U O : Type*} [Fintype U] [Nonempty U] [F
     if ∃ u : U, f u = o then ⟨0, ⟨le_rfl, zero_le_one⟩⟩ else ⟨1, ⟨zero_le_one, le_rfl⟩⟩
   have hobj : multiQueryDualObj (fun (_ : Unit) => f) (fun (_ : Unit) => lam0) testOut =
       massOutside f lam0 := by
-    unfold multiQueryDualObj massOutside FiniteProb.massOutside testOut
+    unfold multiQueryDualObj FiniteProb.massOutside testOut
     simp only [Finset.univ_unique, PUnit.default_eq_unit, Finset.sum_singleton]
     have hsup0 : (Finset.univ.sup' Finset.univ_nonempty fun u : U =>
         (if ∃ u' : U, f u' = f u then (⟨0, ⟨le_rfl, zero_le_one⟩⟩ : Set.Icc (0 : ℝ) 1)
@@ -1235,7 +1175,7 @@ theorem one_query_tv_floor_via_duality {U O : Type*} [Fintype U] [Nonempty U] [F
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl fun o _ => by split_ifs <;> ring
     have hlam_split : (∑ o : O, if ∃ u : U, f u = o then lam0.w o else 0) + massOutside f lam0 = 1 := by
-      unfold massOutside FiniteProb.massOutside
+      unfold FiniteProb.massOutside
       rw [← Finset.sum_add_distrib]
       calc ∑ o : O, ((if ∃ u, f u = o then lam0.w o else 0) + (if ∃ u, f u = o then 0 else lam0.w o))
           = ∑ o : O, lam0.w o := Finset.sum_congr rfl fun o _ => by split_ifs <;> ring
@@ -1265,9 +1205,7 @@ theorem one_query_tv_floor_via_duality {U O : Type*} [Fintype U] [Nonempty U] [F
 abbrev diagSupport (ν : FinDist (Bool × Bool)) : Prop :=
   ObservationalFidelity.diagSupport ν
 
-theorem diagSupport_fst_eq_snd {ν : FinDist (Bool × Bool)} (h : diagSupport ν) :
-    pushforward Prod.fst ν = pushforward Prod.snd ν :=
-  ObservationalFidelity.diagSupport_fst_eq_snd h
+export ObservationalFidelity (diagSupport_fst_eq_snd)
 
 /-- Explicit target marginal `(4/5, 1/5)` on `Bool` (re-exported from `ObservationalFidelity`). -/
 noncomputable abbrev fourFifthsBool : FinDist Bool :=
@@ -1326,7 +1264,7 @@ theorem two_query_diagonal_three_fifths_witness :
       simp
       norm_num
     have hprimal : multiQueryTvError f lamq fourFifthsBool = (3 / 5 : ℝ) := by
-      unfold multiQueryTvError tvDist FiniteProb.tvDist f lamq
+      unfold multiQueryTvError FiniteProb.tvDist f lamq
       have hpf : pushforward (fun b : Bool => b) fourFifthsBool = fourFifthsBool := by
         refine FinDist.ext fun b => ?_
         cases b <;> simp [FiniteProb.pushforward]
@@ -1402,7 +1340,7 @@ theorem joint_distribution_one_half_witness :
       simp [Fintype.sum_prod_type]
       norm_num
     have hprimal : multiQueryTvError fJoint lamJoint fairBool = (1 / 2 : ℝ) := by
-      unfold multiQueryTvError tvDist FiniteProb.tvDist fJoint lamJoint uniformPairBool
+      unfold multiQueryTvError FiniteProb.tvDist fJoint lamJoint uniformPairBool
         ObservationalFidelity.uniformPairBool
       simp [FiniteProb.pushforward, fairBool, ObservationalFidelity.fairBool, Fintype.sum_prod_type]
       norm_num

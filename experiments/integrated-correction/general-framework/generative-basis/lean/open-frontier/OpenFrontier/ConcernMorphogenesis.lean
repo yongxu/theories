@@ -7,6 +7,7 @@ import Becoming.Clearing
 import Becoming.Standpoints
 import Becoming.Weightings
 import Becoming.EvaluativeIndependence
+import Becoming.EndogenousOrder
 
 /-!
 # Endogenous Concern Morphogenesis Under Causal Reflux & Firewall-2 Ceiling (`OpenFrontier.ConcernMorphogenesis`)
@@ -535,21 +536,8 @@ theorem ranksNet_increasingInOwn_of_bounds {X : Type} {items : List X} {own : X 
     {pos base : X → Nat}
     (ownPos : ∀ x, x ∈ items → own x = true → base x < pos x)
     (offBase : ∀ y, y ∈ items → own y = false → base y ≤ pos y) :
-    Weighting.IncreasingInOwn items own (Weighting.ranksNet items pos base) := by
-  intro a b widens adds
-  apply (Weighting.ranksNet_iff_beyond items pos base a b).mpr
-  rw [Weighting.weighed_beyond_of_includes pos widens.1,
-    Weighting.weighed_beyond_of_includes base widens.1, Nat.zero_add, Nat.add_zero]
-  obtain ⟨x, xmem, xown, ha, hb⟩ := adds
-  refine Weighting.total_lt ?_ ⟨x, xmem, ?_⟩
-  · intro y ymem
-    exact ListTests.cond_zero_le fun _ =>
-      match hy : own y with
-      | true => Nat.le_of_lt (ownPos y ymem hy)
-      | false => offBase y ymem hy
-  · show cond (a x && !b x) (base x) 0 < cond (a x && !b x) (pos x) 0
-    rw [ha, hb]
-    exact ownPos x xmem xown
+    Weighting.IncreasingInOwn items own (Weighting.ranksNet items pos base) :=
+  EndogenousOrder.ranksNet_increasingInOwn_of_bounds ownPos offBase
 
 /-- **Flagship Theorem 2 (`coupled_reflux_induces_increasingInOwn_on_closure`):**
 When a `RefluxUpdater` couples `U.own` to the causal-reflux continuation closure

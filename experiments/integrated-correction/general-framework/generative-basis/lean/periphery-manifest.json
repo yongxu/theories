@@ -1317,20 +1317,6 @@
       "record": "aesthetic-mirror-deepening-generalized-comma-and-lag"
     },
     {
-      "module": "LivingCoexistence",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "seedbed-anti-capture-rotating-witness-external-loss-port-pre-asymmetry-custodial-horizon-and-staged-open-future",
-      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "living-coexistence/LivingCoexistence.lean",
-      "receipt": "living-coexistence/living-coexistence-verification.json",
-      "checker": "living-coexistence/check_living_coexistence.py",
-      "tamper_test": "living-coexistence/test_living_coexistence_tampers.py"
-    },
-    {
       "module": "QuantumDeepFoundations",
       "region": "knowing",
       "layer": "bridges-domain",
@@ -1365,9 +1351,9 @@
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
       "role": "cross-carrier-structural-recurrence-five-rung-vitality-spectrum-and-firewall-boundaries",
-      "axiom_policy": "zero-axiom-init-only",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
+      "mathlib": true,
       "source": "structural-recurrence/StructuralRecurrence.lean",
       "receipt": "structural-recurrence/structural-recurrence-verification.json",
       "checker": "structural-recurrence/check_structural_recurrence.py",
@@ -1514,20 +1500,6 @@
       "receipt": "bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
       "checker": "bipolar-open-tower-continuous/check_bipolar_open_tower_continuous.py",
       "tamper_test": "bipolar-open-tower-continuous/test_bipolar_open_tower_continuous_tampers.py"
-    },
-    {
-      "module": "StructuralRecurrenceDynamics",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "quantitative-willems-reserve-phase-transition-and-donsker-varadhan-risk-sensitive-structural-recurrence",
-      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
-      "receipt": "structural-recurrence-dynamics/structural-recurrence-dynamics-verification.json",
-      "checker": "structural-recurrence-dynamics/check_structural_recurrence_dynamics.py",
-      "tamper_test": "structural-recurrence-dynamics/test_structural_recurrence_dynamics_tampers.py"
     },
     {
       "module": "CFP9DiscreteGaugeGravity",

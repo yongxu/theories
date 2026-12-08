@@ -144,6 +144,47 @@ def run_all_controls(
         "passed" if market_scan["errors"] else "failed: market word accepted"
     )
 
+    # 10. Tamper I: Core forbidding Mathlib/Dynamics imports; Dynamics forbidding OperationalSpace.DonskerVaradhan & custom axioms.
+    core_mathlib_scan = csr.scan_module(
+        "structural-recurrence/StructuralRecurrence/Core.lean",
+        "-- AI-written\nimport Mathlib.Tactic\ntheorem t : True := trivial\n",
+    )
+    results["tamper_core_mathlib_import_rejected"] = (
+        "passed" if core_mathlib_scan["errors"] else "failed: core Mathlib import accepted"
+    )
+    core_dyn_scan = csr.scan_module(
+        "structural-recurrence/StructuralRecurrence/Core.lean",
+        "-- AI-written\nimport StructuralRecurrenceDynamics\ntheorem t : True := trivial\n",
+    )
+    results["tamper_core_dynamics_import_rejected"] = (
+        "passed" if core_dyn_scan["errors"] else "failed: core Dynamics import accepted"
+    )
+    with tempfile.TemporaryDirectory(dir=str(pkg_dir)) as td:
+        p_dv = Path(td) / "StaleDV.lean"
+        p_dv.write_text("-- AI-written\nimport OperationalSpace.DonskerVaradhan\ntheorem t : True := trivial\n", encoding="utf-8")
+        try:
+            csr.scan_dynamics_source(p_dv)
+            results["tamper_dynamics_stale_dv_rejected"] = "failed: OperationalSpace.DonskerVaradhan accepted"
+        except RuntimeError:
+            results["tamper_dynamics_stale_dv_rejected"] = "passed"
+
+        p_ax = Path(td) / "DynAx.lean"
+        p_ax.write_text("-- AI-written\naxiom bogusDynAx : False\ntheorem bogusDyn : False := bogusDynAx\n", encoding="utf-8")
+        try:
+            csr.compile_and_audit_dynamics_module(
+                p_ax,
+                "DynAx",
+                allowed_authored=csr.STANDARD_AXIOMS,
+                allowed_compiler=csr.STANDARD_AXIOMS,
+                forbidden_imports=csr.DYNAMICS_FORBIDDEN_IMPORTS,
+                expected_theorems=frozenset({"bogusDyn"}),
+                lean_bin=lean_bin,
+                extra_lean_paths=csr.discover_lean_paths(),
+            )
+            results["tamper_dynamics_custom_axiom_rejected"] = "failed: custom axiom accepted"
+        except RuntimeError:
+            results["tamper_dynamics_custom_axiom_rejected"] = "passed"
+
     return results
 
 

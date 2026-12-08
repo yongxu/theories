@@ -1,6 +1,8 @@
 import Becoming.Kernel.Modal
 import ProbabilityCore.FiniteProbKrylov
+import ProbabilityCore.ClassicalRecovery
 import ConstructiveSynthesis.WaldChernoffDetectionWitnesses
+import ConstructiveSynthesis.PassThroughWaldBridge
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -376,199 +378,18 @@ For `p, q ∈ [0, 1]` with support continuity (`q = 0 → p = 0`, `q = 1 → p =
 theorem binary_pinsker {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (h0 : q = 0 → p = 0) (h1 : q = 1 → p = 1) :
     2 * (p - q) ^ 2 ≤ ProbabilityCore.binaryKL p q := by
-  rcases eq_or_lt_of_le hq0 with rfl | hqPos
-  · rw [h0 rfl, ProbabilityCore.binaryKL_eq_sub]
-    norm_num
-  · rcases eq_or_lt_of_le hq1 with rfl | hqLt1
-    · rw [h1 rfl, ProbabilityCore.binaryKL_eq_sub]
-      norm_num
-    · have h1qPos : 0 < 1 - q := by linarith
-      let f : ℝ → ℝ := fun x =>
-        x * Real.log x - x * Real.log q +
-          (1 - x) * Real.log (1 - x) - (1 - x) * Real.log (1 - q) - 2 * (x - q) ^ 2
-      let df : ℝ → ℝ := fun x =>
-        Real.log x - Real.log q - Real.log (1 - x) + Real.log (1 - q) - 4 * (x - q)
-      have hfCont : Continuous f := by
-        have h1c : Continuous (fun x : ℝ => x * Real.log x) := Real.continuous_mul_log
-        have h2c : Continuous (fun x : ℝ => (1 - x) * Real.log (1 - x)) :=
-          Real.continuous_mul_log.comp (continuous_const.sub continuous_id)
-        have h3c : Continuous (fun x : ℝ => x * Real.log q) := continuous_id.mul continuous_const
-        have h4c : Continuous (fun x : ℝ => (1 - x) * Real.log (1 - q)) :=
-          (continuous_const.sub continuous_id).mul continuous_const
-        have h5c : Continuous (fun x : ℝ => 2 * (x - q) ^ 2) :=
-          continuous_const.mul ((continuous_id.sub continuous_const).pow 2)
-        exact (((h1c.sub h3c).add h2c).sub h4c).sub h5c
-      have hfDeriv : ∀ x ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt f (df x) x := by
-        intro x hx
-        have hxPos : 0 < x := hx.1
-        have h1xPos : 0 < 1 - x := by linarith [hx.2]
-        have hd1 : HasDerivAt (fun t : ℝ => t * Real.log t) (1 * Real.log x + x * x⁻¹) x :=
-          (hasDerivAt_id x).mul (Real.hasDerivAt_log hxPos.ne')
-        have hd2 : HasDerivAt (fun t : ℝ => t * Real.log q) (1 * Real.log q) x :=
-          (hasDerivAt_id x).mul_const (Real.log q)
-        have hsub1 : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
-          simpa using (hasDerivAt_id x).const_sub (1 : ℝ)
-        have hd3 : HasDerivAt (fun t : ℝ => (1 - t) * Real.log (1 - t))
-            ((-1) * Real.log (1 - x) + (1 - x) * ((-1) / (1 - x))) x :=
-          hsub1.mul (hsub1.log h1xPos.ne')
-        have hd4 : HasDerivAt (fun t : ℝ => (1 - t) * Real.log (1 - q))
-            ((-1) * Real.log (1 - q)) x :=
-          hsub1.mul_const (Real.log (1 - q))
-        have hd5 : HasDerivAt (fun t : ℝ => 2 * (t - q) ^ 2)
-            (2 * (2 * (x - q) ^ (2 - 1) * 1)) x := by
-          have hpow := ((hasDerivAt_id x).sub_const q).pow 2
-          exact hpow.const_mul 2
-        have htot := (((hd1.sub hd2).add hd3).sub hd4).sub hd5
-        convert htot using 1
-        dsimp only [df]
-        field_simp [hxPos.ne', h1xPos.ne']
-        ring
-      have hdfDeriv : ∀ x ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt df (x⁻¹ + (1 - x)⁻¹ - 4) x := by
-        intro x hx
-        have hxPos : 0 < x := hx.1
-        have h1xPos : 0 < 1 - x := by linarith [hx.2]
-        have hsub1 : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
-          simpa using (hasDerivAt_id x).const_sub (1 : ℝ)
-        have hd1 : HasDerivAt (fun t : ℝ => Real.log t) x⁻¹ x := Real.hasDerivAt_log hxPos.ne'
-        have hd2 : HasDerivAt (fun t : ℝ => Real.log (1 - t)) ((-1) / (1 - x)) x :=
-          hsub1.log h1xPos.ne'
-        have hd3 : HasDerivAt (fun t : ℝ => 4 * (t - q)) (4 * 1) x :=
-          ((hasDerivAt_id x).sub_const q).const_mul 4
-        have htot := (((hd1.sub (hasDerivAt_const x (Real.log q))).sub hd2).add
-          (hasDerivAt_const x (Real.log (1 - q)))).sub hd3
-        convert htot using 1
-        field_simp [hxPos.ne', h1xPos.ne']
-        ring
-      have hdfMono : MonotoneOn df (Set.Ioo (0 : ℝ) 1) := by
-        refine monotoneOn_of_deriv_nonneg (convex_Ioo 0 1) ?_ ?_ ?_
-        · exact fun x hx => (hdfDeriv x hx).continuousAt.continuousWithinAt
-        · rw [isOpen_Ioo.interior_eq]
-          exact fun x hx => (hdfDeriv x hx).differentiableAt.differentiableWithinAt
-        · intro x hx
-          rw [isOpen_Ioo.interior_eq] at hx
-          rw [(hdfDeriv x hx).deriv]
-          have hxPos : 0 < x := hx.1
-          have h1xPos : 0 < 1 - x := by linarith [hx.2]
-          have hIdent : x⁻¹ + (1 - x)⁻¹ - 4 = (1 - 2 * x) ^ 2 / (x * (1 - x)) := by
-            field_simp [hxPos.ne', h1xPos.ne']
-            ring
-          rw [hIdent]
-          exact div_nonneg (sq_nonneg _) (mul_pos hxPos h1xPos).le
-      have hdfq : df q = 0 := by
-        dsimp only [df]
-        ring
-      have hfq : f q = 0 := by
-        dsimp only [f]
-        ring
-      have hfNonneg : 0 ≤ f p := by
-        rcases le_total p q with hpq | hqp
-        · have hfAnti : AntitoneOn f (Set.Icc 0 q) := by
-            refine antitoneOn_of_deriv_nonpos (convex_Icc 0 q) hfCont.continuousOn ?_ ?_
-            · rw [interior_Icc]
-              exact fun x hx => (hfDeriv x ⟨hx.1, lt_trans hx.2 hqLt1⟩).differentiableAt.differentiableWithinAt
-            · intro x hx
-              rw [interior_Icc] at hx
-              have hxIoo : x ∈ Set.Ioo (0 : ℝ) 1 := ⟨hx.1, lt_trans hx.2 hqLt1⟩
-              rw [(hfDeriv x hxIoo).deriv, ← hdfq]
-              exact hdfMono hxIoo ⟨hqPos, hqLt1⟩ hx.2.le
-          rw [← hfq]
-          exact hfAnti ⟨hp0, hpq⟩ ⟨hqPos.le, le_rfl⟩ hpq
-        · have hfMono : MonotoneOn f (Set.Icc q 1) := by
-            refine monotoneOn_of_deriv_nonneg (convex_Icc q 1) hfCont.continuousOn ?_ ?_
-            · rw [interior_Icc]
-              exact fun x hx => (hfDeriv x ⟨lt_trans hqPos hx.1, hx.2⟩).differentiableAt.differentiableWithinAt
-            · intro x hx
-              rw [interior_Icc] at hx
-              have hxIoo : x ∈ Set.Ioo (0 : ℝ) 1 := ⟨lt_trans hqPos hx.1, hx.2⟩
-              rw [(hfDeriv x hxIoo).deriv, ← hdfq]
-              exact hdfMono ⟨hqPos, hqLt1⟩ hxIoo hx.1.le
-          rw [← hfq]
-          exact hfMono ⟨le_rfl, hqLt1.le⟩ ⟨hqp, hp1⟩ hqp
-      have hfEq : f p = ProbabilityCore.binaryKL p q - 2 * (p - q) ^ 2 := by
-        rw [ProbabilityCore.binaryKL_eq_sub]
-        dsimp only [f]
-        ring
-      linarith
+  rw [ProbabilityCore.binaryKL_eq_sub]
+  exact ProbabilityCore.ClassicalRecovery.binary_pinsker_ineq p q hp0 hp1 hq0 hq1
+    (fun hp => lt_of_le_of_ne hq0 (fun h => by linarith [h0 h.symm, hp]))
+    (fun hp => sub_pos.mpr (lt_of_le_of_ne hq1 (fun h => by linarith [h1 h, hp])))
 
 /-- **Finite Pinsker Inequality (`finite_pinsker`):**
-Derived from `ConstructiveSynthesis.WaldChernoff.log_sum_ineq` + `binary_pinsker`:
+Delegated to `ConstructiveSynthesis.PassThroughWaldBridge` (`PassThrough.finDist_pinsker`):
 `2 * (tvDist P Q)^2 ≤ klDiv Finset.univ P.w Q.w`. -/
 theorem finite_pinsker {Ω : Type*} [Fintype Ω]
     (P Q : ProbabilityCore.FinDist Ω) (hAC : ∀ ω : Ω, Q.w ω = 0 → P.w ω = 0) :
-    2 * (ProbabilityCore.tvDist P Q) ^ 2 ≤ ProbabilityCore.klDiv Finset.univ P.w Q.w := by
-  let A : Finset Ω := Finset.univ.filter fun ω => Q.w ω ≤ P.w ω
-  let Ac : Finset Ω := Finset.univ.filter fun ω => ¬ Q.w ω ≤ P.w ω
-  let p : ℝ := ∑ ω ∈ A, P.w ω
-  let q : ℝ := ∑ ω ∈ A, Q.w ω
-  have hp0 : 0 ≤ p := Finset.sum_nonneg fun ω _ => P.nonneg ω
-  have hq0 : 0 ≤ q := Finset.sum_nonneg fun ω _ => Q.nonneg ω
-  have hp1 : p ≤ 1 := by
-    calc p ≤ ∑ ω ∈ Finset.univ, P.w ω :=
-          Finset.sum_le_univ_sum_of_nonneg fun ω => P.nonneg ω
-      _ = 1 := P.sum_eq_one
-  have hq1 : q ≤ 1 := by
-    calc q ≤ ∑ ω ∈ Finset.univ, Q.w ω :=
-          Finset.sum_le_univ_sum_of_nonneg fun ω => Q.nonneg ω
-      _ = 1 := Q.sum_eq_one
-  have hpCompl : ∑ ω ∈ Ac, P.w ω = 1 - p := by
-    have hPart : (∑ ω ∈ A, P.w ω) + (∑ ω ∈ Ac, P.w ω) = ∑ ω : Ω, P.w ω :=
-      Finset.sum_filter_add_sum_filter_not Finset.univ (fun ω => Q.w ω ≤ P.w ω) P.w
-    linarith [P.sum_eq_one]
-  have hqCompl : ∑ ω ∈ Ac, Q.w ω = 1 - q := by
-    have hPart : (∑ ω ∈ A, Q.w ω) + (∑ ω ∈ Ac, Q.w ω) = ∑ ω : Ω, Q.w ω :=
-      Finset.sum_filter_add_sum_filter_not Finset.univ (fun ω => Q.w ω ≤ P.w ω) Q.w
-    linarith [Q.sum_eq_one]
-  have hTvEq : ProbabilityCore.tvDist P Q = p - q := by
-    unfold ProbabilityCore.tvDist FiniteProb.tvDist
-    have hSplitAbs : ∑ ω : Ω, |P.w ω - Q.w ω| =
-        (∑ ω ∈ A, |P.w ω - Q.w ω|) + (∑ ω ∈ Ac, |P.w ω - Q.w ω|) :=
-      (Finset.sum_filter_add_sum_filter_not Finset.univ (fun ω => Q.w ω ≤ P.w ω)
-        (fun ω => |P.w ω - Q.w ω|)).symm
-    have hA : ∑ ω ∈ A, |P.w ω - Q.w ω| = p - q := by
-      calc ∑ ω ∈ A, |P.w ω - Q.w ω|
-          = ∑ ω ∈ A, (P.w ω - Q.w ω) := Finset.sum_congr rfl fun ω hω =>
-              abs_of_nonneg (sub_nonneg.mpr (Finset.mem_filter.mp hω).2)
-        _ = p - q := Finset.sum_sub_distrib _ _
-    have hAc : ∑ ω ∈ Ac, |P.w ω - Q.w ω| = p - q := by
-      calc ∑ ω ∈ Ac, |P.w ω - Q.w ω|
-          = ∑ ω ∈ Ac, (Q.w ω - P.w ω) := Finset.sum_congr rfl fun ω hω => by
-              have hlt : P.w ω < Q.w ω := lt_of_not_ge (Finset.mem_filter.mp hω).2
-              rw [abs_of_neg (by linarith)]
-              ring
-        _ = (∑ ω ∈ Ac, Q.w ω) - (∑ ω ∈ Ac, P.w ω) := Finset.sum_sub_distrib _ _
-        _ = p - q := by rw [hqCompl, hpCompl]; ring
-    rw [hSplitAbs, hA, hAc]
-    ring
-  have h0 : q = 0 → p = 0 := by
-    intro hqZero
-    have hQeach : ∀ ω ∈ A, Q.w ω = 0 :=
-      (Finset.sum_eq_zero_iff_of_nonneg fun ω _ => Q.nonneg ω).mp hqZero
-    exact Finset.sum_eq_zero fun ω hω => hAC ω (hQeach ω hω)
-  have h1 : q = 1 → p = 1 := by
-    intro hqOne
-    have hQcZero : ∑ ω ∈ Ac, Q.w ω = 0 := by linarith
-    have hQeach : ∀ ω ∈ Ac, Q.w ω = 0 :=
-      (Finset.sum_eq_zero_iff_of_nonneg fun ω _ => Q.nonneg ω).mp hQcZero
-    have hPcZero : ∑ ω ∈ Ac, P.w ω = 0 :=
-      Finset.sum_eq_zero fun ω hω => hAC ω (hQeach ω hω)
-    linarith
-  have hLogA := ConstructiveSynthesis.WaldChernoff.log_sum_ineq A P.w Q.w
-    (fun ω _ => P.nonneg ω) (fun ω _ => Q.nonneg ω) (fun ω _ hz => hAC ω hz)
-  have hLogAc := ConstructiveSynthesis.WaldChernoff.log_sum_ineq Ac P.w Q.w
-    (fun ω _ => P.nonneg ω) (fun ω _ => Q.nonneg ω) (fun ω _ hz => hAC ω hz)
-  rw [hpCompl, hqCompl] at hLogAc
-  have hPartKL :
-      (∑ ω ∈ A, P.w ω * (Real.log (P.w ω) - Real.log (Q.w ω))) +
-        (∑ ω ∈ Ac, P.w ω * (Real.log (P.w ω) - Real.log (Q.w ω))) =
-      ProbabilityCore.klDiv Finset.univ P.w Q.w :=
-    Finset.sum_filter_add_sum_filter_not Finset.univ (fun ω => Q.w ω ≤ P.w ω)
-      (fun ω => P.w ω * (Real.log (P.w ω) - Real.log (Q.w ω)))
-  have hBinLe : ProbabilityCore.binaryKL p q ≤ ProbabilityCore.klDiv Finset.univ P.w Q.w := by
-    rw [ProbabilityCore.binaryKL_eq_sub]
-    dsimp only [p, q] at hLogA hLogAc ⊢
-    linarith
-  rw [hTvEq]
-  exact le_trans (binary_pinsker hp0 hp1 hq0 hq1 h0 h1) hBinLe
+    2 * (ProbabilityCore.tvDist P Q) ^ 2 ≤ ProbabilityCore.klDiv Finset.univ P.w Q.w :=
+  PassThrough.finDist_pinsker P Q hAC
 
 /-- **Wald–Chernoff Binary KL DPI Join (`detBandit_event_wald_binary_kl_dpi`):**
 Viewing any deterministic adaptive 2-arm bandit policy + horizon-`T` binary decision rule as a

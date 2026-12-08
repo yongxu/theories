@@ -212,21 +212,6 @@ MODULE_SPECS = [
             "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_blackbox_blind_yet_lowrank_activatable",
             "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_encoder_activates",
             "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_fin3_witness",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_not",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_sq",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_sq",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_values",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_involutive",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_ne_self",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_toggle_mem",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_eq_zero_of_nonempty",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_univ_mul_chi",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.parity_orthogonal_to_all_strict_submonomials",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sum_one_hypercube",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.low_degree_approximation_l2_floor_on_parity",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half",
-            "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.undersampled_parity_consistent_sign_flip",
             "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness",
             "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall",
         }),
@@ -353,24 +338,64 @@ def scan_source(path: Path, forbidden_imports: tuple[str, ...]) -> None:
                 require(False, f"Forbidden Gate 2 underscore premise {m_u.group(1)!r} on theorem {thm_name} in {path.name}")
 
 
-def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subprocess.CompletedProcess[str]:
+def _resolve_lake_dir() -> Path | None:
+    local_lake = LEAN_ROOT / ".lake"
+    if local_lake.is_dir():
+        return local_lake
+    proc = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        common_root = Path(proc.stdout.strip()).parent
+        cand = common_root / "experiments/integrated-correction/general-framework/generative-basis/lean/.lake"
+        if cand.is_dir():
+            return cand
+    return None
+
+
+def _lean_stdlib_dir() -> Path:
+    proc = subprocess.run(
+        ["lean", f"+{TOOLCHAIN}", "--print-libdir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(proc.returncode == 0, f"lean +{TOOLCHAIN} --print-libdir failed: {proc.stderr}")
+    return Path(proc.stdout.strip())
+
+
+def run_lean_cmd(
+    args: list[str],
+    extra_lean_path: Path | None = None,
+    include_mathlib_packages: bool = True,
+) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
-    env["LEAN_NUM_THREADS"] = "1"
-    env["BECOMING_LEAN_SLOTS"] = "1"
-    env["BECOMING_JOBS"] = "1"
+    threads = env.get("LEAN_NUM_THREADS", "1")
+    env["LEAN_NUM_THREADS"] = threads
+    env["BECOMING_LEAN_THREADS"] = env.get("BECOMING_LEAN_THREADS", threads)
+    env["BECOMING_LEAN_SLOTS"] = env.get("BECOMING_LEAN_SLOTS", "1")
+    env["BECOMING_JOBS"] = env.get("BECOMING_JOBS", "1")
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    paths: list[str] = []
     if extra_lean_path is not None:
-        cmd = [
-            "lake",
-            f"+{TOOLCHAIN}",
-            "env",
-            "sh",
-            "-c",
-            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean "$@"',
-            "sh",
-            *args,
-        ]
-    else:
-        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", *args]
+        paths.append(str(extra_lean_path))
+    lake_dir = _resolve_lake_dir()
+    if lake_dir is not None:
+        build_lib = lake_dir / "build" / "lib" / "lean"
+        if build_lib.is_dir():
+            paths.append(str(build_lib))
+        if include_mathlib_packages:
+            for pkg_lib in sorted(lake_dir.glob("packages/*/.lake/build/lib/lean")):
+                if pkg_lib.is_dir():
+                    paths.append(str(pkg_lib))
+    paths.append(str(_lean_stdlib_dir()))
+    if env.get("LEAN_PATH"):
+        paths.append(env["LEAN_PATH"])
+    env["LEAN_PATH"] = ":".join(paths)
+    cmd = ["lean", f"+{TOOLCHAIN}", *args]
     return subprocess.run(
         cmd,
         cwd=str(LEAN_ROOT),
@@ -416,7 +441,12 @@ def compile_and_audit_module(
         olean_path = tmp_dir.joinpath(*parts).with_suffix(".olean")
         olean_path.parent.mkdir(parents=True, exist_ok=True)
         lp = ":".join([str(tmp_dir)] + [str(p) for p in (extra_lean_paths or [])])
-        comp = run_lean_cmd(["-DwarningAsError=true", "-o", str(olean_path), str(source_path)], extra_lean_path=Path(lp))
+        include_mathlib = "Mathlib" not in forbidden_imports
+        comp = run_lean_cmd(
+            ["-DwarningAsError=true", "-o", str(olean_path), str(source_path)],
+            extra_lean_path=Path(lp),
+            include_mathlib_packages=include_mathlib,
+        )
         require(
             comp.returncode == 0,
             f"Compile failed for {source_path.name}:\nSTDOUT:\n{comp.stdout}\nSTDERR:\n{comp.stderr}",
@@ -503,7 +533,7 @@ open Lean Elab Command Meta in
 """,
             encoding="utf-8",
         )
-        proc = run_lean_cmd([str(audit_driver)], extra_lean_path=Path(lp))
+        proc = run_lean_cmd([str(audit_driver)], extra_lean_path=Path(lp), include_mathlib_packages=include_mathlib)
         require(
             proc.returncode == 0,
             f"Lean full-env audit failed on {source_path.name}:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
@@ -639,6 +669,44 @@ def run_static_only(allow_missing_siblings: bool = False) -> int:
     return 0
 
 
+def ensure_upstream_oleans(shared_dir: Path) -> None:
+    """Compile any missing or worktree-modified upstream `.olean`s into `shared_dir` without cloning `.lake`."""
+    if str(LEAN_ROOT) not in sys.path:
+        sys.path.insert(0, str(LEAN_ROOT))
+    import module_checker as mc  # noqa: E402
+
+    lake_dir = _resolve_lake_dir()
+    build_lib = (lake_dir / "build" / "lib" / "lean") if lake_dir is not None else None
+    common_lean_root = lake_dir.parent if lake_dir is not None else None
+    idx = mc._clean_module_index()
+    order = mc.closure(idx, PACKAGE)
+    for mod in order:
+        if mod == PACKAGE or mod.startswith(PACKAGE + "."):
+            continue
+        src_path = idx[mod][0]
+        rel_olean = Path(*mod.split(".")).with_suffix(".olean")
+        out_olean = shared_dir / rel_olean
+        if out_olean.is_file():
+            continue
+        if build_lib is not None and (build_lib / rel_olean).is_file():
+            if common_lean_root is not None and LEAN_ROOT in src_path.parents:
+                main_src = common_lean_root / src_path.relative_to(LEAN_ROOT)
+                if main_src.is_file() and main_src.read_bytes() == src_path.read_bytes():
+                    continue
+            elif common_lean_root is None:
+                continue
+        out_olean.parent.mkdir(parents=True, exist_ok=True)
+        comp = run_lean_cmd(
+            ["-o", str(out_olean), str(src_path)],
+            extra_lean_path=shared_dir,
+            include_mathlib_packages=True,
+        )
+        require(
+            comp.returncode == 0,
+            f"Upstream compile failed for {mod} ({src_path.name}):\nSTDOUT:\n{comp.stdout}\nSTDERR:\n{comp.stderr}",
+        )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--with-tampers", action="store_true", help="Run negative tamper suite (default on)")
@@ -668,6 +736,7 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="_ecu1_olean_", dir=str(HERE)) as shared_td:
         shared_dir = Path(shared_td)
+        ensure_upstream_oleans(shared_dir)
         for spec in MODULE_SPECS:
             mod_name = spec["mod"]
             src_path = LEAN_ROOT / spec["rel"]

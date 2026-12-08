@@ -120,6 +120,19 @@ import TransitionEscape
 #check @TransitionEscape.CoalitionBasinDynamics.stochastic_basin_crossing_and_kmr_flip
 #check @TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails
 #check @TransitionEscape.SynthesisAndFirewalls.fpc6_transition_escape_master_closure
+#check @LivingCoexistence.static_token_channel_blind_to_mimic
+#check @LivingCoexistence.rotating_witness_refinement_separates_mimic
+#check @LivingCoexistence.external_loss_port_turns_arbiter_capture
+#check @LivingCoexistence.narrow_viability_not_entails_downstream_openness
+#check @LivingCoexistence.narrow_internal_survival_not_entails_downstream_survival
+#check @LivingCoexistence.finite_prefix_monitor_passes_undiscovered_mimic
+#check @LivingCoexistence.staged_seedbed_and_revocable_scaffold_open_future
+#check @LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon
+#check @LivingCoexistence.quorum_two_of_three_survives_single_defection
+#check @LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged
+#check @LivingCoexistence.orthogonal_c1_reopens_zhige_threshold
+#check @LivingCoexistence.above_custodial_horizon_not_entails_weak_survival
+#check @LivingCoexistence.living_coexistence_open_future_and_custodial_horizon
 """
         proc = run_lean_snippet(snippet, include_mathlib=True)
         self.assertEqual(proc.returncode, 0, f"Positive #check failed:\n{proc.stdout}\n{proc.stderr}")
@@ -185,6 +198,30 @@ theorem false_firewall1_cert (refutes : List Bool → Bool)
 """
         proc = run_lean_snippet(snippet, include_mathlib=False)
         self.assertNotEqual(proc.returncode, 0, "False Firewall-1 certification unexpectedly compiled!")
+
+    def test_negative_living_coexistence_mimic_and_horizon_rejected(self) -> None:
+        snippet = """
+import TransitionEscape.SeedbedAntiCapture
+open LivingCoexistence
+example : ∀ (ch : SeedbedChannel Bool Bool Bool),
+    ch.pub true = ch.pub false →
+    ch.InternalLive true →
+    ch.InternalLive false := by
+  intro ch hPub hInt
+  exact hInt
+"""
+        proc = run_lean_snippet(snippet, include_mathlib=False)
+        self.assertNotEqual(proc.returncode, 0, "Mimic public-only claim unexpectedly compiled!")
+
+        snippet2 = """
+import TransitionEscape.PreAsymmetryLockAndC1
+open LivingCoexistence
+example : preAsymmetryCustodyHorizon 1 1 1 2 1 1 <
+    OpenFrontier.AsymmetricZhige.asymmetryHorizon 1 1 2 1 := by
+  linarith
+"""
+        proc2 = run_lean_snippet(snippet2, include_mathlib=True)
+        self.assertNotEqual(proc2.returncode, 0, "Inverted custody horizon claim unexpectedly compiled!")
 
 
 if __name__ == "__main__":

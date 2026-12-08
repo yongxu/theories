@@ -561,11 +561,6 @@ srcDir = "aesthetic-mirror-deepening"
 roots = ["AestheticMirrorDeepening"]
 
 [[lean_lib]]
-name = "LivingCoexistence"
-srcDir = "living-coexistence"
-roots = ["LivingCoexistence"]
-
-[[lean_lib]]
 name = "QuantumDeepFoundations"
 srcDir = "quantum-deep-foundations"
 roots = ["QuantumDeepFoundations"]
@@ -578,7 +573,7 @@ roots = ["FaultTolerantShallowQuantum"]
 [[lean_lib]]
 name = "StructuralRecurrence"
 srcDir = "structural-recurrence"
-roots = ["StructuralRecurrence"]
+roots = ["StructuralRecurrence", "StructuralRecurrenceDynamics"]
 
 [[lean_lib]]
 name = "AestheticMirrorHA4"
@@ -629,11 +624,6 @@ roots = ["EpistemicConcernUnification"]
 name = "BipolarOpenTowerContinuous"
 srcDir = "bipolar-open-tower-continuous"
 roots = ["BipolarOpenTowerContinuous"]
-
-[[lean_lib]]
-name = "StructuralRecurrenceDynamics"
-srcDir = "structural-recurrence-dynamics"
-roots = ["StructuralRecurrenceDynamics"]
 
 [[lean_lib]]
 name = "CFP9DiscreteGaugeGravity"

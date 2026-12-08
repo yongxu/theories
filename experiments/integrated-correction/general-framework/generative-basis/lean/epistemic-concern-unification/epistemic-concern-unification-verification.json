@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T194419.628849Z",
+  "utc": "20261208T054822.503093Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Row ECU1` (`EpistemicConcernUnification`) across one zero-axiom Init-only L1 module (`ObservedScopeTruncation`) and three standard-Mathlib L2 modules (`SubRankAblationGeometry`, `DormantFiberAndTwoSidedDegreeWall`, `UnificationCapstone`) plus root barrel. Unifies epistemic scope truncation and probe-draw cliff obstructions, sub-rank ablation geometry, dormant-fiber and two-sided degree walls, and cross-package synthesis joining `EndogenousDiscovery`, `ScopeOrderFormation`, `AestheticMirrorHA4`, and `Tier1UnifiedSpine` inside a named `EpistemicConcernMasterWitness` structure with explicit `验 ⊭` and `独 ⊭` walls. Limitations and failure walls: theorems hold only inside explicit finite-profile, matrix/subspace, and graph/fiber models (Rule 2 empirical correspondence boundary — not proved for deployed neural nets); finite passing traces never certify eternal safety (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); formal countermodels exhibit failure under scope truncation, sub-rank ablation, dormant fibers, and two-sided degree bottlenecks; and mechanistic invariants never entail ethical selections (`独 ⊭`).",
   "source_paths": {
@@ -19,7 +19,7 @@
   "source_sha256": {
     "EpistemicConcernUnification.ObservedScopeTruncation": "d06d2639ac34c9b36f5dc249c2bdaf9dfe9d4c75694d1ab4e87469b32c39b843",
     "EpistemicConcernUnification.SubRankAblationGeometry": "be5c7494670df545bf20f9e779abb8f44f41bf171361223cc1f2f8cb8488b745",
-    "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall": "5a9b0de6e4fb4838a933f3dcf374889776e2c3bfa0d1013db8f38b68b57ed612",
+    "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall": "8e5ba702c5db9d770125c07730c840340766e7e175f990cb9db5a128eb5a9a13",
     "EpistemicConcernUnification.UnificationCapstone": "e1bc8b74cc268d59b2e62654509c8fff63fe9f5cb86148bd8a7784d28dc33dda",
     "EpistemicConcernUnification": "d5e1500622af3321a3be8fef0ef538ce8b9a456801e21e104c5b7b2b2e7db04b"
   },
@@ -1272,7 +1272,7 @@
         "Mathlib.Tactic",
         "RealDynamics.FrobeniusResidual"
       ],
-      "transitive_import_count": 5478,
+      "transitive_import_count": 5479,
       "total_env_constants": 131,
       "authored_theorem_count": 47,
       "authored_def_and_type_count": 37,
@@ -2640,21 +2640,22 @@
     {
       "module": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall",
       "file": "epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean",
-      "sha256": "5a9b0de6e4fb4838a933f3dcf374889776e2c3bfa0d1013db8f38b68b57ed612",
+      "sha256": "8e5ba702c5db9d770125c07730c840340766e7e175f990cb9db5a128eb5a9a13",
       "layer": "L2",
       "layer_role": "L2-mathlib-unification",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
+        "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall",
         "Init",
         "Init",
         "Mathlib.Tactic",
         "RealDynamics.FrobeniusResidual"
       ],
-      "transitive_import_count": 5478,
-      "total_env_constants": 85,
-      "authored_theorem_count": 36,
-      "authored_def_and_type_count": 29,
-      "compiler_helper_count": 20,
+      "transitive_import_count": 5627,
+      "total_env_constants": 48,
+      "authored_theorem_count": 17,
+      "authored_def_and_type_count": 19,
+      "compiler_helper_count": 12,
       "authored_theorems": {
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness.exact_low_degree": [
           "Classical.choice",
@@ -2716,46 +2717,6 @@
           "Quot.sound",
           "propext"
         ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.bipolar_valued": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.disagrees_unobserved": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.matches_observed": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.zero_mean": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_sq": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_toggle_mem": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_univ_mul_chi": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_values": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness": [
           "Classical.choice",
           "Quot.sound",
@@ -2776,56 +2737,7 @@
           "Quot.sound",
           "propext"
         ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.low_degree_approximation_l2_floor_on_parity": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.parity_orthogonal_to_all_strict_submonomials": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_not": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_sq": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sum_one_hypercube": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_involutive": [
-          "Quot.sound"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_ne_self": [],
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.undersampled_parity_consistent_sign_flip": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_eq_zero_of_nonempty": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -2892,31 +2804,6 @@
           "Quot.sound",
           "propext"
         ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.casesOn": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.mk._flat_ctor": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.recOn": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar": [
           "Classical.choice",
           "Quot.sound",
@@ -2942,31 +2829,12 @@
           "Quot.sound",
           "propext"
         ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.flippedParity": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle": [],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggleEquiv": [
-          "Quot.sound"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.walshPoly": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -3082,78 +2950,6 @@
           ]
         },
         {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.bipolar_valued",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.disagrees_unobserved",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.matches_observed",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.zero_mean",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_sq",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_toggle_mem",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_univ_mul_chi",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi_values",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
           "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness",
           "kind": "theorem",
           "axioms": [
@@ -3190,100 +2986,7 @@
           ]
         },
         {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.low_degree_approximation_l2_floor_on_parity",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.parity_orthogonal_to_all_strict_submonomials",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_not",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn_sq",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sum_one_hypercube",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_involutive",
-          "kind": "theorem",
-          "axioms": [
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle_ne_self",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
           "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.undersampled_parity_consistent_sign_flip",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_eq_zero_of_nonempty",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -3400,51 +3103,6 @@
           ]
         },
         {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.casesOn",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.mk._flat_ctor",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.recOn",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
           "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar",
           "kind": "definition",
           "axioms": [
@@ -3490,15 +3148,6 @@
           ]
         },
         {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.flippedParity",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
           "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap",
           "kind": "definition",
           "axioms": [
@@ -3509,36 +3158,6 @@
         },
         {
           "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn",
-          "kind": "definition",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggle",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.toggleEquiv",
-          "kind": "definition",
-          "axioms": [
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.walshPoly",
           "kind": "definition",
           "axioms": [
             "Classical.choice",
@@ -3583,21 +3202,6 @@
           "Quot.sound",
           "propext"
         ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.mk": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.UndersampledParityFlip.rec": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.chi.eq_1": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
         "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar._proof_1": [
           "propext"
         ],
@@ -3617,30 +3221,8 @@
           "Quot.sound",
           "propext"
         ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_1": [
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_2": [
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_3": [
+        "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi.eq_1": [
           "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.missing_pair_of_card_lt_half._proof_1_4": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.sgn.eq_1": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.uniformSum_chi_univ_mul_chi_eq_zero._proof_1_1": [
           "Quot.sound",
           "propext"
         ]
@@ -3664,7 +3246,7 @@
         "ScopeOrderFormation",
         "Tier1UnifiedSpine"
       ],
-      "transitive_import_count": 6187,
+      "transitive_import_count": 6190,
       "total_env_constants": 86,
       "authored_theorem_count": 38,
       "authored_def_and_type_count": 28,
@@ -4630,7 +4212,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 6188,
+      "transitive_import_count": 6191,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -4642,6 +4224,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 194,
-  "total_authored_declarations": 415
+  "total_authored_theorems": 175,
+  "total_authored_declarations": 386
 }
