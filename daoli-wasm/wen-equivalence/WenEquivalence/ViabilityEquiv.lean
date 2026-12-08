@@ -260,11 +260,11 @@ theorem iterMap_ofKernel {S : Type u} (g : S → S) :
   | DNat.succ n, x => iterMap_ofKernel g n (g x)
 
 def decOfDecidable {P : Prop} : Decidable P → DaoliKernelExport.Dec P
-  | isFalse h => DaoliKernelExport.Dec.isFalse h
+  | isFalse h => DaoliKernelExport.Dec.isFalse (fun hp => False.elim (h hp))
   | isTrue h => DaoliKernelExport.Dec.isTrue h
 
 def decidableOfDec {P : Prop} : DaoliKernelExport.Dec P → Decidable P
-  | DaoliKernelExport.Dec.isFalse h => isFalse (fun hp => False.elim (h hp))
+  | DaoliKernelExport.Dec.isFalse h => isFalse (fun hp => by cases (h hp))
   | DaoliKernelExport.Dec.isTrue h => isTrue h
 
 def optionToKernel {α : Type u} : _root_.Option α → DaoliKernelExport.Option.{u} α
@@ -293,42 +293,6 @@ theorem guardedStep_toKernel_eq {S : Type u} {A : Type v}
         (optionToKernel o)
   | none => rfl
   | some s => by
-    change optionToKernel (if guard s ∧ guard (f s a) then some (f s a) else none) = _
-    cases h1 : dec s with
-    | isFalse hn1 =>
-      have hNeg : ¬ (guard s ∧ guard (f s a)) := fun ⟨hs, _⟩ => hn1 hs
-      rw [if_neg hNeg]
-      change DaoliKernelExport.Option.none =
-        DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none) _ (DaoliKernelExport.Dec.isFalse hn1)
-      rfl
-    | isTrue hp1 =>
-      cases h2 : dec (f s a) with
-      | isFalse hn2 =>
-        have hNeg : ¬ (guard s ∧ guard (f s a)) := fun ⟨_, hs2⟩ => hn2 hs2
-        rw [if_neg hNeg]
-        change DaoliKernelExport.Option.none =
-          DaoliKernelExport.Dec.rec _ (fun _ =>
-            DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none) _ (DaoliKernelExport.Dec.isFalse hn2))
-            (DaoliKernelExport.Dec.isTrue hp1)
-        rfl
-      | isTrue hp2 =>
-        have hPos : guard s ∧ guard (f s a) := ⟨hp1, hp2⟩
-        rw [if_pos hPos]
-        change DaoliKernelExport.Option.some (f s a) =
-          DaoliKernelExport.Dec.rec _ (fun _ =>
-            DaoliKernelExport.Dec.rec _ (fun _ => DaoliKernelExport.Option.some (f s a))
-              (DaoliKernelExport.Dec.isTrue hp2))
-            (DaoliKernelExport.Dec.isTrue hp1)
-        rfl
-
-theorem guardedStep_toKernel_eq {S : Type u} {A : Type v}
-    (f : S → A → S) (guard : S → Prop) (dec : ∀ s, Decidable (guard s))
-    (a : A) : ∀ (o : _root_.Option S),
-    optionToKernel (@Becoming.Viability.guardedStep S A f guard dec a o) =
-      DaoliKernelExport.guardedStep.{u, v} S A f guard (fun s => decOfDecidable (dec s)) a
-        (optionToKernel o)
-  | none => rfl
-  | some s => by
     letI : DecidablePred guard := dec
     change optionToKernel (if guard s ∧ guard (f s a) then some (f s a) else none) =
       DaoliKernelExport.Dec.rec
@@ -341,28 +305,15 @@ theorem guardedStep_toKernel_eq {S : Type u} {A : Type v}
     cases h1 : dec s with
     | isFalse hn1 =>
       rw [if_neg (fun h => hn1 h.1)]
-      change DaoliKernelExport.Option.none =
-        DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none) _ (decOfDecidable (dec s))
-      rw [h1]; rfl
+      rfl
     | isTrue hp1 =>
       cases h2 : dec (f s a) with
       | isFalse hn2 =>
         rw [if_neg (fun h => hn2 h.2)]
-        change DaoliKernelExport.Option.none =
-          DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none)
-            (fun _ => DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none) _
-              (decOfDecidable (dec (f s a))))
-            (decOfDecidable (dec s))
-        rw [h1, h2]; rfl
+        rfl
       | isTrue hp2 =>
         rw [if_pos ⟨hp1, hp2⟩]
-        change DaoliKernelExport.Option.some (f s a) =
-          DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none)
-            (fun _ => DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none)
-              (fun _ => DaoliKernelExport.Option.some (f s a))
-              (decOfDecidable (dec (f s a))))
-            (decOfDecidable (dec s))
-        rw [h1, h2]; rfl
+        rfl
 
 theorem guardedStep_ofKernel_eq {S : Type u} {A : Type v}
     (f : S → A → S) (guard : S → Prop) (dec : ∀ s, DaoliKernelExport.Dec (guard s))
@@ -384,26 +335,15 @@ theorem guardedStep_ofKernel_eq {S : Type u} {A : Type v}
       if guard s ∧ guard (f s a) then some (f s a) else none
     cases h1 : dec s with
     | isFalse hn1 =>
-      have hn1' : ¬ guard s := fun hp => False.elim (hn1 hp)
-      rw [if_neg (fun h => hn1' h.1)]
-      change optionOfKernel (DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none) _ (dec s)) = none
-      rw [h1]; rfl
+      have hn1' : ¬ guard s := fun hp => by cases (hn1 hp)
+      rw [if_neg (fun h => hn1' h.1)]; rfl
     | isTrue hp1 =>
       cases h2 : dec (f s a) with
       | isFalse hn2 =>
-        have hn2' : ¬ guard (f s a) := fun hp => False.elim (hn2 hp)
-        rw [if_neg (fun h => hn2' h.2)]
-        change optionOfKernel (DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none)
-          (fun _ => DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none) _ (dec (f s a)))
-          (dec s)) = none
-        rw [h1, h2]; rfl
+        have hn2' : ¬ guard (f s a) := fun hp => by cases (hn2 hp)
+        rw [if_neg (fun h => hn2' h.2)]; rfl
       | isTrue hp2 =>
-        rw [if_pos ⟨hp1, hp2⟩]
-        change optionOfKernel (DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none)
-          (fun _ => DaoliKernelExport.Dec.rec (fun _ => DaoliKernelExport.Option.none)
-            (fun _ => DaoliKernelExport.Option.some (f s a)) (dec (f s a)))
-          (dec s)) = some (f s a)
-        rw [h1, h2]; rfl
+        rw [if_pos ⟨hp1, hp2⟩]; rfl
 
 theorem guardedHistory_toKernel {S : Type u} {A : Type v}
     (f : S → A → S) (guard : S → Prop) (dec : ∀ s, Decidable (guard s))
@@ -439,15 +379,25 @@ theorem guardedHistory_ofKernel {S : Type u} {A : Type v}
           (fun k => d (dnOfNat k)) (natOfDn n))
     rw [guardedStep_ofKernel_eq, ih, dnat_roundtrip]
 
+noncomputable def procToKernel {S : Type u} {A : Type v} (P : Generative.Process S A) :
+    DaoliKernelExport.Process.{u, v} S A :=
+  DaoliKernelExport.Process.mk P.step
+
+noncomputable def procOfKernel {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) :
+    Generative.Process S A :=
+  ⟨fun s a t => DaoliKernelExport.Process.step.{u, v} S A P s a t⟩
+
 theorem regionStep_iff_guardBoxOp_to {S : Type u} {A : Type v}
     (P : Generative.Process S A) (guard : S → Prop) (X Y : S → Prop)
     (hXY : ∀ s, X s ↔ Y s) (s : S) :
-    Becoming.Iteration.regionStep (Generative.Steps P) guard X s ↔
+    Becoming.regionStep (Becoming.Steps P) guard X s ↔
       DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A (procToKernel P))
         guard Y s := by
   constructor
   · intro ⟨hg, hNext⟩
-    exact DAnd.conj hg (fun t ⟨a, hSt⟩ => (hXY t).mp (hNext t ⟨a, hSt⟩))
+    exact DAnd.conj hg (fun t hEx => by
+      cases hEx with
+      | mk a hSt => exact (hXY t).mp (hNext t ⟨a, hSt⟩))
   · intro h
     have hP := dand_iff_and.mp h
     exact ⟨hP.1, fun t ⟨a, hSt⟩ => (hXY t).mpr (hP.2 t (DaoliKernelExport.Exists.mk a hSt))⟩
@@ -456,21 +406,23 @@ theorem regionStep_iff_guardBoxOp_from {S : Type u} {A : Type v}
     (P : DaoliKernelExport.Process.{u, v} S A) (guard : S → Prop) (X Y : S → Prop)
     (hXY : ∀ s, X s ↔ Y s) (s : S) :
     DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A P) guard X s ↔
-      Becoming.Iteration.regionStep (Generative.Steps (procOfKernel P)) guard Y s := by
+      Becoming.regionStep (Becoming.Steps (procOfKernel P)) guard Y s := by
   constructor
   · intro h
     have hP := dand_iff_and.mp h
     exact ⟨hP.1, fun t ⟨a, hSt⟩ => (hXY t).mp (hP.2 t (DaoliKernelExport.Exists.mk a hSt))⟩
   · intro ⟨hg, hNext⟩
-    exact DAnd.conj hg (fun t ⟨a, hSt⟩ => (hXY t).mpr (hNext t ⟨a, hSt⟩))
+    exact DAnd.conj hg (fun t hEx => by
+      cases hEx with
+      | mk a hSt => exact (hXY t).mpr (hNext t ⟨a, hSt⟩))
 
 theorem iter_iff_iter_to {S : Type u} {A : Type v}
     (P : Generative.Process S A) (guard : S → Prop) : ∀ (n : Nat) (s : S),
-    Becoming.Iteration.iter (Becoming.Iteration.regionStep (Generative.Steps P) guard) guard n s ↔
+    Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard n s ↔
       DaoliKernelExport.iter.{u} S
         (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A (procToKernel P)) guard)
         guard (dnOfNat n) s
-  | 0, s => Iff.rfl
+  | 0, _ => Iff.rfl
   | n + 1, s =>
     regionStep_iff_guardBoxOp_to P guard _ _ (fun t => iter_iff_iter_to P guard n t) s
 
@@ -479,19 +431,19 @@ theorem iter_iff_iter_from {S : Type u} {A : Type v}
     DaoliKernelExport.iter.{u} S
         (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A P) guard)
         guard n s ↔
-      Becoming.Iteration.iter (Becoming.Iteration.regionStep (Generative.Steps (procOfKernel P)) guard)
+      Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps (procOfKernel P)) guard)
         guard (natOfDn n) s
-  | DNat.zero, s => Iff.rfl
+  | DNat.zero, _ => Iff.rfl
   | DNat.succ n, s =>
     regionStep_iff_guardBoxOp_from P guard _ _ (fun t => iter_iff_iter_from P guard n t) s
 
 noncomputable def runToKernel {S : Type u} {A : Type v} {P : Generative.Process S A}
-    (r : Generative.Run P) : DaoliKernelExport.Run.{u, v} S A (procToKernel P) :=
+    (r : Becoming.Run P) : DaoliKernelExport.Run.{u, v} S A (procToKernel P) :=
   DaoliKernelExport.Run.mk (fun n => r.state (natOfDn n)) (fun n => r.act (natOfDn n))
     (fun n => r.step (natOfDn n))
 
 noncomputable def runOfKernel {S : Type u} {A : Type v} {P : DaoliKernelExport.Process.{u, v} S A}
-    (r : DaoliKernelExport.Run.{u, v} S A P) : Generative.Run (procOfKernel P) :=
+    (r : DaoliKernelExport.Run.{u, v} S A P) : Becoming.Run (procOfKernel P) :=
   match r with
   | DaoliKernelExport.Run.mk st act step =>
     ⟨fun n => st (dnOfNat n), fun n => act (dnOfNat n), fun n => step (dnOfNat n)⟩
@@ -528,11 +480,11 @@ def qdToWen {V : Type u} {S : Type v} {M : Becoming.Viability.OrderedScale V}
     DaoliKernelExport.QuasiDist.{u, v} V (scaleToWen M) S :=
   DaoliKernelExport.QuasiDist.mk Q.d (fun x => deq_iff_eq.mpr (Q.refl x)) Q.tri
 
-def amToLean {S : Type u} {T : Type v} (f : DaoliKernelExport.AdmissibleMap.{u, v} S T) :
-    Becoming.Generative.AdmissibleMap S T :=
+noncomputable def amToLean {S : Type u} {T : Type v} (f : DaoliKernelExport.AdmissibleMap.{u, v} S T) :
+    Becoming.AdmissibleMap S T :=
   ⟨DaoliKernelExport.AM_apply.{u, v} S T f⟩
 
-def amToWen {S : Type u} {T : Type v} (f : Becoming.Generative.AdmissibleMap S T) :
+def amToWen {S : Type u} {T : Type v} (f : Becoming.AdmissibleMap S T) :
     DaoliKernelExport.AdmissibleMap.{u, v} S T :=
   DaoliKernelExport.AdmissibleMap.mk f.apply
 
@@ -558,7 +510,7 @@ theorem p2NatLe_of_dnatLe {a b : Part2.DaoliKernelExport.DNat}
     (h : Part2.DaoliKernelExport.Le a b) : p2NatOfDn a ≤ p2NatOfDn b := by
   induction h with
   | refl => exact Nat.le_refl _
-  | step _ ih => exact Nat.le_step ih
+  | step _ _ ih => exact Nat.le_succ_of_le ih
 
 theorem p2DnatLe_of_natLe {a b : Nat} (h : a ≤ b) :
     Part2.DaoliKernelExport.Le (p2DnOfNat a) (p2DnOfNat b) := by
@@ -706,15 +658,15 @@ theorem p2Gfp_iff_held {S : Type v}
       Becoming.Viability.Kernel P guard s := by
   constructor
   · intro ⟨K, hPF, hKs⟩ t ⟨w, tr⟩
-    have hKinv : ∀ x y, K x → Generative.Trace P x y t → K t := fun x y hKx hTr => by
-      clear hKs s
-      induction hTr with
-      | nil _ => exact hKx
-      | @cons x0 m0 t0 a0 ws hSt _ ih =>
-        have hPfX := p2Dand_iff_and.mp (hPF x0 hKx)
-        obtain ⟨aK, hStK⟩ := (hRel x0 m0).mpr ⟨a0, hSt⟩
-        exact ih (hPfX.2 m0 (Part2.DaoliKernelExport.Exists.mk aK hStK))
-    have hKt := hKinv s w hKs tr
+    have hKinv : ∀ {x y}, Generative.Trace P x y t → K x → K t :=
+      let rec go : ∀ {x y}, Generative.Trace P x y t → K x → K t
+        | _, _, .nil _, hKx => hKx
+        | x0, _, .cons hSt hRest, hKx =>
+          let hPfX := p2Dand_iff_and.mp (hPF x0 hKx)
+          match (hRel x0 _).mpr ⟨_, hSt⟩ with
+          | ⟨aK, hStK⟩ => go hRest (hPfX.2 _ (Part2.DaoliKernelExport.Exists.mk aK hStK))
+      fun hTr => go hTr
+    have hKt := hKinv tr hKs
     exact (p2Dand_iff_and.mp (hPF t hKt)).1
   · intro hKern
     refine ⟨Becoming.Viability.Kernel P guard, ?_, hKern⟩
@@ -833,14 +785,6 @@ theorem p2BlockStep_ofKernel {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
   have hPair1 := p2Dand_iff_and.mp hPair
   have hPair2 := p2Dand_iff_and.mp hPair1.2
   exact ⟨b, q', hPair1.1, hPair2.1, hPair2.2⟩
-
-noncomputable def procToKernel {S : Type u} {A : Type v} (P : Generative.Process S A) :
-    DaoliKernelExport.Process.{u, v} S A :=
-  DaoliKernelExport.Process.mk P.step
-
-noncomputable def procOfKernel {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) :
-    Generative.Process S A :=
-  ⟨fun s a t => DaoliKernelExport.Process.step.{u, v} S A P s a t⟩
 
 theorem traceToKernel {S : Type u} {A : Type v}
     {P : Generative.Process S A} {PK : DaoliKernelExport.Process.{u, v} S A}
@@ -1090,7 +1034,7 @@ def kernel_iff_iter_becoming_stmt : Prop :=
   ∀ {S : Type u} {A : Type v} {P : Generative.Process S A} {guard : S → Prop}
     {all : _root_.List S}, (∀ x, guard x → x ∈ all) → ∀ {s : S},
     Becoming.Viability.Kernel P guard s ↔
-      Becoming.Iteration.iter (Becoming.Iteration.regionStep (Generative.Steps P) guard) guard all.length s
+      Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard all.length s
 
 theorem kernel_iff_iter_wen_witness : kernel_iff_iter_wen_stmt.{u, v} :=
   DaoliKernelExport.kernel_iff_iter.{u, v}
@@ -1113,7 +1057,7 @@ theorem kernel_iff_iter_equiv :
           (hPair.2 ((length_toKernel all).symm ▸ ((iter_iff_iter_to P guard all.length s).mp hIt))))⟩,
    fun hBec _ _ P guard all within s =>
     have hIff := hBec (P := procOfKernel P) (guard := guard) (all := listOfKernel all)
-      (fun x hx => (dmem_iff_mem_ofKernel x all).mpr (within x hx)) (s := s)
+      (fun x hx => (dmem_iff_mem_ofKernel x all).mp (within x hx)) (s := s)
     DAnd.conj
       (fun hK =>
         have hIt := hIff.mp ((held_ofKernel_iff_kernel P guard s).mp ((gfp_iff_held_struct P guard s).mp hK))
@@ -1144,7 +1088,7 @@ def kernel_iff_iter_pred_length_becoming_stmt : Prop :=
   ∀ {S : Type u} {A : Type v} {P : Generative.Process S A} {guard : S → Prop}
     {all : _root_.List S}, (∀ x, x ∈ all) → ∀ {n : Nat}, all.length = n + 1 → ∀ {s : S},
     Becoming.Viability.Kernel P guard s ↔
-      Becoming.Iteration.iter (Becoming.Iteration.regionStep (Generative.Steps P) guard) guard n s
+      Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard n s
 
 theorem kernel_iff_iter_pred_length_wen_witness : kernel_iff_iter_pred_length_wen_stmt.{u, v} :=
   DaoliKernelExport.kernel_iff_iter_pred_length.{u, v}
@@ -1166,9 +1110,9 @@ theorem kernel_iff_iter_pred_length_equiv :
           (hPair.2 ((iter_iff_iter_to P guard n s).mp hIt)))⟩,
    fun hBec _ _ P guard all every n len s =>
     have hLenB : (listOfKernel all).length = natOfDn n + 1 :=
-      (length_ofKernel all).trans (congrArg natOfDn (deq_iff_eq.mp len))
+      (length_ofKernel all).symm.trans (congrArg natOfDn (deq_iff_eq.mp len))
     have hIff := hBec (P := procOfKernel P) (guard := guard) (all := listOfKernel all)
-      (fun x => (dmem_iff_mem_ofKernel x all).mpr (every x)) hLenB (s := s)
+      (fun x => (dmem_iff_mem_ofKernel x all).mp (every x)) hLenB (s := s)
     DAnd.conj
       (fun hK => (iter_iff_iter_from P guard n s).mpr
         (hIff.mp ((held_ofKernel_iff_kernel P guard s).mp ((gfp_iff_held_struct P guard s).mp hK))))
@@ -1323,7 +1267,7 @@ theorem kernel_largest_equiv :
         ((held_toKernel_iff_kernel P guard s).mpr hs)),
       fun _ _ _ hSt hs => (held_toKernel_iff_kernel P guard _).mp
         ((gfp_iff_held_struct (procToKernel P) guard _).mp
-          (hCertB.closed hSt ((gfp_iff_held_struct (procToKernel P) guard _).mpr
+          (hCertB.closed _ _ _ hSt ((gfp_iff_held_struct (procToKernel P) guard _).mpr
             ((held_toKernel_iff_kernel P guard _).mpr hs))))⟩,
      fun K cert s hs =>
       (held_toKernel_iff_kernel P guard s).mp
@@ -1331,7 +1275,6 @@ theorem kernel_largest_equiv :
           (hPair.2 K ((cert_toKernel_iff P guard K).mpr cert) s hs))⟩,
    fun hBec _ _ P guard =>
     have ⟨hCertB, hMaxB⟩ := hBec (P := procOfKernel P) (guard := guard)
-    have hCertK := (cert_ofKernel_iff P guard (Becoming.Viability.Kernel (procOfKernel P) guard)).mpr hCertB
     DAnd.conj
       (DAnd.conj
         (fun x hx => hCertB.within x ((held_ofKernel_iff_kernel P guard x).mp ((gfp_iff_held_struct P guard x).mp hx)))
@@ -1444,7 +1387,7 @@ def Kernel_run_wen_stmt : Prop :=
 
 def Kernel_run_becoming_stmt : Prop :=
   ∀ {S : Type u} {A : Type v} {P : Generative.Process S A} {guard : S → Prop}
-    (r : Generative.Run P),
+    (r : Becoming.Run P),
     Becoming.Viability.Kernel P guard (r.state 0) →
     ∀ n : Nat, guard (r.state n)
 
@@ -1469,6 +1412,7 @@ theorem Kernel_run_equiv :
         (held_ofKernel_iff_kernel P guard (st DNat.zero)).mp
           ((gfp_iff_held_struct P guard (st DNat.zero)).mp hK)
       have hG := hBec (P := procOfKernel P) ⟨fun m => st (dnOfNat m), fun m => act (dnOfNat m), fun m => step (dnOfNat m)⟩ hK0 (natOfDn n)
+      change guard (st (dnOfNat (natOfDn n))) at hG
       rw [dnat_roundtrip] at hG
       exact hG⟩
 
@@ -1884,9 +1828,9 @@ def never_leaves_iff_certificate_wen_stmt : Prop :=
     DAnd
       ((∀ d : DNat → A, (∀ k : DNat, adm (d k)) → ∀ k : DNat, guard (DaoliKernelExport.history.{u, v} S A f s d k)) →
         DaoliKernelExport.Exists.{u + 1} (S → Prop)
-          (fun K => DAnd (DaoliKernelExport.Certificate.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard K) (K s)))
+          (fun K => DAnd (K s) (DAnd (∀ x, K x → guard x) (∀ x a, adm a → K x → K (f x a)))))
       (DaoliKernelExport.Exists.{u + 1} (S → Prop)
-          (fun K => DAnd (DaoliKernelExport.Certificate.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard K) (K s)) →
+          (fun K => DAnd (K s) (DAnd (∀ x, K x → guard x) (∀ x a, adm a → K x → K (f x a)))) →
         ∀ d : DNat → A, (∀ k : DNat, adm (d k)) → ∀ k : DNat, guard (DaoliKernelExport.history.{u, v} S A f s d k))
 
 def never_leaves_iff_certificate_becoming_stmt : Prop :=
@@ -1911,15 +1855,10 @@ theorem never_leaves_iff_certificate_equiv :
           exact hNever (fun m => d (dnOfNat m)) (fun m => hd (dnOfNat m)) (natOfDn k)) with
       | ⟨K, hPair⟩ =>
         let p := dand_iff_and.mp hPair
-        let hc := dand_iff_and.mp p.1
-        ⟨K, p.2, hc.1, fun x a ha hKx =>
-          hc.2 x hKx (f x a) (DaoliKernelExport.Exists.mk a (DAnd.conj ha DEq.refl))⟩,
+        let hc := dand_iff_and.mp p.2
+        ⟨K, p.1, hc.1, hc.2⟩,
      fun ⟨K, hKs, hW, hC⟩ d hd n => by
-      have hCert : DaoliKernelExport.Certificate.{u, v} _ _ (disturbedProcess.{u, v} _ _ f adm) guard K :=
-        DAnd.conj hW fun x hKx y ⟨a, hSt⟩ =>
-          have hp := dand_iff_and.mp hSt
-          (deq_iff_eq.mp hp.2).symm ▸ hC x a hp.1 hKx
-      have hD := hK.2 (DaoliKernelExport.Exists.mk K (DAnd.conj hCert hKs))
+      have hD := hK.2 (DaoliKernelExport.Exists.mk K (DAnd.conj hKs (DAnd.conj hW hC)))
         (fun k => d (natOfDn k)) (fun k => hd (natOfDn k)) (dnOfNat n)
       rw [history_toKernel] at hD
       exact hD⟩,
@@ -1932,17 +1871,13 @@ theorem never_leaves_iff_certificate_equiv :
             rw [history_toKernel] at hD
             exact hD with
         | ⟨K, hKs, hW, hC⟩ =>
-          DaoliKernelExport.Exists.mk K
-            (DAnd.conj (DAnd.conj hW fun x hKx y ⟨a, hSt⟩ =>
-              have hp := dand_iff_and.mp hSt
-              (deq_iff_eq.mp hp.2).symm ▸ hC x a hp.1 hKx) hKs))
+          DaoliKernelExport.Exists.mk K (DAnd.conj hKs (DAnd.conj hW hC)))
       (fun hEx d hd k =>
         match dexists_iff_exists.mp hEx with
         | ⟨K, hPair⟩ =>
           let p := dand_iff_and.mp hPair
-          let hc := dand_iff_and.mp p.1
-          have hRes := hB.mpr ⟨K, p.2, hc.1, fun x a ha hKx =>
-            hc.2 x hKx (f x a) (DaoliKernelExport.Exists.mk a (DAnd.conj ha DEq.refl))⟩
+          let hc := dand_iff_and.mp p.2
+          have hRes := hB.mpr ⟨K, p.1, hc.1, hc.2⟩
             (fun m => d (dnOfNat m)) (fun m => hd (dnOfNat m)) (natOfDn k)
           by rw [← history_ofKernel] at hRes; exact hRes)⟩
 
@@ -1951,7 +1886,7 @@ def certificate_never_leaves_wen_stmt : Prop :=
   ∀ (S : Type u) (A : Type v) (f : S → A → S) (adm : A → Prop)
     (guard K : S → Prop),
     (∀ x : S, K x → guard x) →
-    (∀ x : S, ∀ a : A, K x → adm a → K (f x a)) →
+    (∀ x : S, ∀ a : A, adm a → K x → K (f x a)) →
     ∀ s : S, K s → ∀ d : DNat → A, (∀ k : DNat, adm (d k)) →
     ∀ k : DNat, guard (DaoliKernelExport.history.{u, v} S A f s d k)
 
@@ -1971,12 +1906,12 @@ theorem certificate_never_leaves_becoming_witness : certificate_never_leaves_bec
 theorem certificate_never_leaves_equiv :
     certificate_never_leaves_wen_stmt.{u, v} ↔ certificate_never_leaves_becoming_stmt.{u, v} :=
   ⟨fun hWen {_ _ f adm guard K} hW hC {s} hKs d hAdm n => by
-    have hK := hWen _ _ f adm guard K hW (fun x a hKx ha => hC x a ha hKx)
+    have hK := hWen _ _ f adm guard K hW hC
       s hKs (fun k => d (natOfDn k)) (fun k => hAdm (natOfDn k)) (dnOfNat n)
     rw [history_toKernel] at hK
     exact hK,
    fun hBec _ _ f adm guard K hW hC s hKs d hAdm k => by
-    have hB := hBec (f := f) (adm := adm) hW (fun x a ha hKx => hC x a hKx ha)
+    have hB := hBec (f := f) (adm := adm) hW hC
       hKs (fun m => d (dnOfNat m)) (fun m => hAdm (dnOfNat m)) (natOfDn k)
     rw [← history_ofKernel] at hB
     exact hB⟩
@@ -2011,7 +1946,7 @@ theorem below_closed_equiv :
     below_closed_wen_stmt.{u, v} ↔ below_closed_becoming_stmt.{u, v} :=
   ⟨fun hWen {_ _ rel} hTr {f adm e} hM hD {a} hE x p hp hx =>
     hWen _ _ rel hTr f adm e hM hD a hE x p hp hx,
-   fun hBec _ _ rel hTr f adm e hM hD a hE x p hp hx =>
+   fun hBec _ _ _ hTr _ _ _ hM hD _ hE x p hp hx =>
     hBec hTr hM hD hE x p hp hx⟩
 
 -- (20c) kept_below_iff
@@ -2055,25 +1990,39 @@ theorem kept_below_iff_equiv :
         Becoming.Viability.Kernel (Becoming.Viability.disturbed f adm) (fun x => rel x a) a :=
       ⟨fun hK t ⟨w, tr⟩ =>
         (gfp_iff_held_struct (DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm) (fun x => rel x a) a).mp hK t
-          (traceToKernel (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) tr),
+          (DaoliKernelExport.Exists.mk (listToKernel w)
+            (traceToKernel (P := Becoming.Viability.disturbed f adm)
+              (PK := DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm)
+              (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) tr)),
        fun hK =>
         (gfp_iff_held_struct (DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm) (fun x => rel x a) a).mpr
-          (fun t tr => hK t ⟨_, traceOfKernel
-            (fun _ _ _ h => ⟨(dand_iff_and.mp h).1, deq_iff_eq.mp (dand_iff_and.mp h).2⟩) tr⟩)⟩
+          (fun t hEx =>
+            match dexists_iff_exists.mp hEx with
+            | ⟨_, tr⟩ =>
+              hK t ⟨_, traceOfKernel (P := Becoming.Viability.disturbed f adm)
+                (PK := DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm)
+                (fun _ _ _ h => ⟨(dand_iff_and.mp h).1, deq_iff_eq.mp (dand_iff_and.mp h).2⟩) tr⟩)⟩
     ⟨fun hK => dand_iff_and.mp (hPair.1 (hG.mpr hK)),
      fun hR => hG.mp (hPair.2 (dand_iff_and.mpr hR))⟩,
-   fun hBec _ _ rel hTr f adm e hE hM hD a =>
+   fun hBec _ _ rel hTr f adm _ hE hM hD a =>
     have hIff := hBec hTr hE hM hD (a := a)
     have hG : DaoliKernelExport.Kernel.{u, v} _ _
         (DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm) (fun x => rel x a) a ↔
         Becoming.Viability.Kernel (Becoming.Viability.disturbed f adm) (fun x => rel x a) a :=
       ⟨fun hK t ⟨w, tr⟩ =>
         (gfp_iff_held_struct (DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm) (fun x => rel x a) a).mp hK t
-          (traceToKernel (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) tr),
+          (DaoliKernelExport.Exists.mk (listToKernel w)
+            (traceToKernel (P := Becoming.Viability.disturbed f adm)
+              (PK := DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm)
+              (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) tr)),
        fun hK =>
         (gfp_iff_held_struct (DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm) (fun x => rel x a) a).mpr
-          (fun t tr => hK t ⟨_, traceOfKernel
-            (fun _ _ _ h => ⟨(dand_iff_and.mp h).1, deq_iff_eq.mp (dand_iff_and.mp h).2⟩) tr⟩)⟩
+          (fun t hEx =>
+            match dexists_iff_exists.mp hEx with
+            | ⟨_, tr⟩ =>
+              hK t ⟨_, traceOfKernel (P := Becoming.Viability.disturbed f adm)
+                (PK := DaoliKernelExport.disturbedProcess.{u, v} _ _ f adm)
+                (fun _ _ _ h => ⟨(dand_iff_and.mp h).1, deq_iff_eq.mp (dand_iff_and.mp h).2⟩) tr⟩)⟩
     DAnd.conj (fun hK => dand_iff_and.mpr (hIff.mp (hG.mp hK)))
       (fun hR => hG.mpr (hIff.mpr (dand_iff_and.mp hR)))⟩
 
@@ -2102,20 +2051,22 @@ theorem needs_admissible_equiv :
     needs_admissible_wen_stmt ↔ needs_admissible_becoming_stmt :=
   ⟨fun hWen =>
     have hP := dand_iff_and.mp hWen
-    ⟨fun _ hAdm n => False.elim (hP.1 (fun _ => DaoliKernelExport.Unit.star)
-        (fun m => hAdm (natOfDn m)) (dnOfNat n)),
-     fun ⟨K, hKs, hKw, _⟩ => hP.2 (DaoliKernelExport.Exists.mk (fun u => K (unitOfKernel u))
-       (DAnd.conj hKs (DAnd.conj (fun x hx => hKw (unitOfKernel x) hx)
-         (fun _ _ hf => False.elim hf))))⟩,
+    ⟨fun _ hAdm n => DaoliKernelExport.DFalse.rec (fun _ => False)
+       (hP.1 (fun _ => DaoliKernelExport.Unit.star) (fun m => False.elim (hAdm (natOfDn m))) (dnOfNat n)),
+     fun ⟨K, hKs, hKw, _⟩ => DaoliKernelExport.DFalse.rec (fun _ => False)
+       (hP.2 (DaoliKernelExport.Exists.mk (fun u => K (unitOfKernel u))
+         (DAnd.conj hKs (DAnd.conj (fun x hx => False.elim (hKw (unitOfKernel x) hx))
+           (fun _ _ hf => DaoliKernelExport.DFalse.rec (fun _ => _) hf)))))⟩,
    fun hBec =>
     DAnd.conj
       (fun d hAdm n => False.elim (hBec.1 (fun k => unitOfKernel (d (dnOfNat k)))
-        (fun k => hAdm (dnOfNat k)) (natOfDn n)))
+        (fun k => DaoliKernelExport.DFalse.rec (fun _ => False) (hAdm (dnOfNat k))) (natOfDn n)))
       (fun ⟨K, hP⟩ =>
         have hP1 := dand_iff_and.mp hP
         have hP2 := dand_iff_and.mp hP1.2
-        hBec.2 ⟨fun u => K (unitToKernel u), hP1.1, fun x hx => hP2.1 (unitToKernel x) hx,
-          fun _ _ hf => False.elim hf⟩)⟩
+        False.elim (hBec.2 ⟨fun u => K (unitToKernel u), hP1.1,
+          fun x hx => DaoliKernelExport.DFalse.rec (fun _ => False) (hP2.1 (unitToKernel x) hx),
+          fun _ _ hf => False.elim hf⟩))⟩
 
 -- (20e) guardedStep_none
 def guardedStep_none_wen_stmt : Prop :=
@@ -2143,10 +2094,10 @@ theorem guardedStep_none_equiv :
     congrArg optionOfKernel ((guardedStep_toKernel_eq f guard dec a none).trans hK),
    fun hBec _ _ f guard dec a =>
     have hB := @hBec _ _ f guard (fun s => decidableOfDec (dec s)) a
-    deq_iff_eq.mpr (congrArg optionToKernel
-      ((guardedStep_ofKernel_eq f guard dec a DaoliKernelExport.Option.none).trans hB)
-      |>.trans (option_toKernel_ofKernel _) |> fun h =>
-        (option_toKernel_ofKernel _).symm.trans h)⟩
+    deq_iff_eq.mpr
+      ((option_toKernel_ofKernel DaoliKernelExport.Option.none).symm.trans
+        (congrArg optionToKernel
+          ((guardedStep_ofKernel_eq f guard dec a DaoliKernelExport.Option.none).trans hB)))⟩
 
 -- (20f) ready_of_step
 def ready_of_step_wen_stmt : Prop :=
@@ -2204,7 +2155,8 @@ theorem step_of_ready_equiv :
     step_of_ready_wen_stmt.{u, v} ↔ step_of_ready_becoming_stmt.{u, v} :=
   ⟨fun hWen {_ _ f guard dec a s} hR =>
     have hK := deq_iff_eq.mp (hWen _ _ f guard (fun x => decOfDecidable (dec x)) a s (dand_iff_and.mpr hR))
-    congrArg optionOfKernel ((guardedStep_toKernel_eq f guard dec a (some s)).trans hK),
+    (option_ofKernel_toKernel _).symm.trans
+      (congrArg optionOfKernel ((guardedStep_toKernel_eq f guard dec a (some s)).trans hK)),
    fun hBec _ _ f guard dec a s hR =>
     have hB := @hBec _ _ f guard (fun x => decidableOfDec (dec x)) a s (dand_iff_and.mp hR)
     have hK := (option_toKernel_ofKernel _).symm.trans
@@ -2236,13 +2188,19 @@ theorem agrees_of_within_equiv :
     agrees_of_within_wen_stmt.{u, v} ↔ agrees_of_within_becoming_stmt.{u, v} :=
   ⟨fun hWen {_ _ f guard dec s d} hW n => by
     have hK := deq_iff_eq.mp (hWen _ _ f guard (fun x => decOfDecidable (dec x)) s
-      (fun k => d (natOfDn k)) (fun k => by rw [← history_ofKernel]; exact hW (natOfDn k)) (dnOfNat n))
-    rw [← guardedHistory_toKernel f guard dec s d n, ← history_toKernel] at hK
-    exact congrArg optionOfKernel hK,
+      (fun k => d (natOfDn k)) (fun k => by
+        have hHw := hW (natOfDn k)
+        rw [← history_toKernel f s d (natOfDn k), dnat_roundtrip] at hHw
+        exact hHw) (dnOfNat n))
+    rw [← guardedHistory_toKernel f guard dec s d n, history_toKernel f s d n] at hK
+    exact (option_ofKernel_toKernel _).symm.trans (congrArg optionOfKernel hK),
    fun hBec _ _ f guard dec s d hW n => by
     have hB := @hBec _ _ f guard (fun x => decidableOfDec (dec x)) s
-      (fun k => d (dnOfNat k)) (fun k => by rw [history_toKernel]; exact hW (dnOfNat k)) (natOfDn n)
-    rw [← guardedHistory_ofKernel f guard dec s d n, ← history_ofKernel] at hB
+      (fun k => d (dnOfNat k)) (fun k => by
+        have hHw := hW (dnOfNat k)
+        rw [history_ofKernel f s d (dnOfNat k), nat_roundtrip] at hHw
+        exact hHw) (natOfDn n)
+    rw [← guardedHistory_ofKernel f guard dec s d n, ← history_ofKernel f s d n] at hB
     have hK := (option_toKernel_ofKernel _).symm.trans (congrArg optionToKernel hB)
     exact deq_iff_eq.mpr hK⟩
 
@@ -2312,14 +2270,17 @@ theorem guarded_iff_equiv :
         have hB := hAg (natOfDn k)
         have hEq := congrArg optionToKernel hB
         rw [guardedHistory_toKernel f guard dec s d (natOfDn k), dnat_roundtrip,
-            history_toKernel, dnat_roundtrip] at hEq
+            ← history_toKernel f s d (natOfDn k), dnat_roundtrip] at hEq
         exact deq_iff_eq.mpr hEq) (dnOfNat n)
-      rw [← history_toKernel] at hK
+      rw [history_toKernel f s d n] at hK
       exact hK,
      fun hW n => by
-      have hK := deq_iff_eq.mp (hPair.2 (fun k => by rw [← history_ofKernel]; exact hW (natOfDn k)) (dnOfNat n))
-      rw [← guardedHistory_toKernel f guard dec s d n, ← history_toKernel] at hK
-      exact congrArg optionOfKernel hK⟩,
+      have hK := deq_iff_eq.mp (hPair.2 (fun k => by
+        have hHw := hW (natOfDn k)
+        rw [← history_toKernel f s d (natOfDn k), dnat_roundtrip] at hHw
+        exact hHw) (dnOfNat n))
+      rw [← guardedHistory_toKernel f guard dec s d n, history_toKernel f s d n] at hK
+      exact (option_ofKernel_toKernel _).symm.trans (congrArg optionOfKernel hK)⟩,
    fun hBec _ _ f guard dec s d =>
     have hIff := @hBec _ _ f guard (fun x => decidableOfDec (dec x)) s (fun k => d (dnOfNat k))
     DAnd.conj
@@ -2329,8 +2290,8 @@ theorem guarded_iff_equiv :
           rw [guardedHistory_ofKernel f guard dec s d (dnOfNat k), nat_roundtrip] at hK
           have hH : Becoming.Viability.history f s (fun j => d (dnOfNat j)) k =
               DaoliKernelExport.history.{u, v} _ _ f s d (dnOfNat k) := by
-            rw [← history_toKernel]
-            exact (dhistory_congr f s (fun x => congrArg d (dnat_roundtrip x)) (dnOfNat k)).symm
+            rw [← history_toKernel f s (fun j => d (dnOfNat j)) k]
+            exact dhistory_congr f s (fun x => congrArg d (dnat_roundtrip x)) (dnOfNat k)
           rw [← hH] at hK
           exact hK) (natOfDn n)
         rw [← history_ofKernel] at hB
@@ -2339,8 +2300,8 @@ theorem guarded_iff_equiv :
         have hB := hIff.mpr (fun k => by
           have hH : Becoming.Viability.history f s (fun j => d (dnOfNat j)) k =
               DaoliKernelExport.history.{u, v} _ _ f s d (dnOfNat k) := by
-            rw [← history_toKernel]
-            exact (dhistory_congr f s (fun x => congrArg d (dnat_roundtrip x)) (dnOfNat k)).symm
+            rw [← history_toKernel f s (fun j => d (dnOfNat j)) k]
+            exact dhistory_congr f s (fun x => congrArg d (dnat_roundtrip x)) (dnOfNat k)
           rw [hH]
           exact hW (dnOfNat k)) (natOfDn n)
         rw [← guardedHistory_ofKernel f guard dec s d n, ← history_ofKernel] at hB
@@ -2385,7 +2346,7 @@ theorem guarded_never_fails_iff_equiv :
       have ⟨K, hP⟩ := hPair.1 (fun d hAdm k => by
         have hB := congrArg optionToKernel (hAg (fun m => d (dnOfNat m)) (fun m => hAdm (dnOfNat m)) (natOfDn k))
         rw [guardedHistory_toKernel f guard dec s (fun m => d (dnOfNat m)) (natOfDn k), dnat_roundtrip,
-            history_toKernel, dnat_roundtrip] at hB
+            ← history_toKernel f s (fun m => d (dnOfNat m)) (natOfDn k), dnat_roundtrip] at hB
         have hG : DaoliKernelExport.guardedHistory.{u, v} _ _ f guard (fun x => decOfDecidable (dec x)) s
               (fun j => d (dnOfNat (natOfDn j))) k =
             DaoliKernelExport.guardedHistory.{u, v} _ _ f guard (fun x => decOfDecidable (dec x)) s d k := by
@@ -2393,9 +2354,14 @@ theorem guarded_never_fails_iff_equiv :
           induction k with
           | zero => rfl
           | succ m ih =>
-            change DaoliKernelExport.guardedStep.{u, v} _ _ f guard _ (d (dnOfNat (natOfDn m))) _ =
-              DaoliKernelExport.guardedStep.{u, v} _ _ f guard _ (d m) _
-            rw [ih, dnat_roundtrip]
+            change DaoliKernelExport.guardedStep.{u, v} _ _ f guard (fun x => decOfDecidable (dec x))
+                (d (dnOfNat (natOfDn m)))
+                (DaoliKernelExport.guardedHistory.{u, v} _ _ f guard (fun x => decOfDecidable (dec x)) s
+                  (fun j => d (dnOfNat (natOfDn j))) m) =
+              DaoliKernelExport.guardedStep.{u, v} _ _ f guard (fun x => decOfDecidable (dec x)) (d m)
+                (DaoliKernelExport.guardedHistory.{u, v} _ _ f guard (fun x => decOfDecidable (dec x)) s d m)
+            exact congr (congrArg (DaoliKernelExport.guardedStep.{u, v} _ _ f guard (fun x => decOfDecidable (dec x)))
+              (congrArg d (dnat_roundtrip m))) ih
         rw [hG, dhistory_congr f s (fun x => congrArg d (dnat_roundtrip x)) k] at hB
         exact deq_iff_eq.mpr hB)
       have hP1 := dand_iff_and.mp hP
@@ -2404,8 +2370,8 @@ theorem guarded_never_fails_iff_equiv :
      fun ⟨K, hKs, hKw, hKc⟩ d hAdm n => by
       have hK := deq_iff_eq.mp (hPair.2 (DaoliKernelExport.Exists.mk K (DAnd.conj hKs (DAnd.conj hKw hKc)))
         (fun k => d (natOfDn k)) (fun k => hAdm (natOfDn k)) (dnOfNat n))
-      rw [← guardedHistory_toKernel f guard dec s d n, ← history_toKernel] at hK
-      exact congrArg optionOfKernel hK⟩,
+      rw [← guardedHistory_toKernel f guard dec s d n, history_toKernel f s d n] at hK
+      exact (option_ofKernel_toKernel _).symm.trans (congrArg optionOfKernel hK)⟩,
    fun hBec _ _ f adm guard dec s a0 h0 =>
     have hIff := @hBec _ _ f adm guard (fun x => decidableOfDec (dec x)) s a0 h0
     DAnd.conj
@@ -2436,7 +2402,7 @@ def dpi_scale_id_wen_stmt : Prop :=
 def dpi_scale_id_becoming_stmt : Prop :=
   ∀ {V : Type u} {M : Becoming.Viability.OrderedScale V} {S : Type v}
     (dS : Becoming.Viability.QuasiDist M S),
-    Becoming.Viability.IsScaleDPI dS dS (Becoming.Generative.AdmissibleMap.id S)
+    Becoming.Viability.IsScaleDPI dS dS (Becoming.AdmissibleMap.id S)
 
 theorem dpi_scale_id_wen_witness : dpi_scale_id_wen_stmt.{u, v} :=
   DaoliKernelExport.dpi_scale_id.{u, v}
@@ -2474,8 +2440,8 @@ def dpi_scale_comp_becoming_stmt : Prop :=
     {dS : Becoming.Viability.QuasiDist M S}
     {dT : Becoming.Viability.QuasiDist M T}
     {dW : Becoming.Viability.QuasiDist M W}
-    {g : Becoming.Generative.AdmissibleMap T W}
-    {f : Becoming.Generative.AdmissibleMap S T},
+    {g : Becoming.AdmissibleMap T W}
+    {f : Becoming.AdmissibleMap S T},
     Becoming.Viability.IsScaleDPI dT dW g →
     Becoming.Viability.IsScaleDPI dS dT f →
     Becoming.Viability.IsScaleDPI dS dW (g.comp f)
@@ -2514,7 +2480,7 @@ def dpi_scale_iter_wen_stmt : Prop :=
 
 def dpi_scale_iter_becoming_stmt : Prop :=
   ∀ {V : Type u} {M : Becoming.Viability.OrderedScale V} {S : Type v}
-    {dS : Becoming.Viability.QuasiDist M S} {f : Becoming.Generative.AdmissibleMap S S},
+    {dS : Becoming.Viability.QuasiDist M S} {f : Becoming.AdmissibleMap S S},
     Becoming.Viability.IsScaleDPI dS dS f →
     ∀ (n : Nat) (x y : S),
       M.le (dS.d (Becoming.Viability.iterMap f.apply n x)
@@ -2535,7 +2501,7 @@ theorem dpi_scale_iter_equiv :
                       (DaoliKernelExport.iterMap _ f.apply (dnOfNat n) y)) (dS.d x y) at hK
     rw [iterMap_toKernel, iterMap_toKernel] at hK
     exact hK,
-   fun hBec _ M _ dS f hf n x y => by
+   fun hBec V M _ dS f hf n x y => by
     have hB := hBec (dS := qdToLean dS) (f := amToLean f)
       (fun a b => by cases dS; exact hf a b) (natOfDn n) x y
     cases dS with
@@ -2882,7 +2848,7 @@ theorem trace_split_equiv :
       rw [p2Length_ofKernel]
       exact p2NatLe_of_dnatLe hle
     obtain ⟨u0, w1, w2, hEq, hLen, tr1, tr2⟩ :=
-      hBec (p2NatOfDn m) hLeB (p2TraceOfKernel (fun _ _ _ h => h) hTr)
+      hBec (P := p2ProcOfKernel P) (p2NatOfDn m) hLeB (p2TraceOfKernel (P := p2ProcOfKernel P) (fun _ _ _ h => h) hTr)
     have hApp : Part2.DaoliKernelExport.DEq.{v + 1} (Part2.DaoliKernelExport.List.{v} _)
         (Part2.DaoliKernelExport.append.{v} _ (p2ListToKernel w1) (p2ListToKernel w2)) w := by
       apply p2Deq_iff_eq.mpr
@@ -2928,6 +2894,7 @@ theorem strict_lt_of_lt_equiv :
       rw [nat_roundtrip, nat_roundtrip]
       exact dnatLe_of_natLe hLt
     have hK := natLe_of_dnatLe (hWen (fun k => dnOfNat (σ (natOfDn k))) hS' (dnOfNat a) (dnOfNat b) hLt')
+    change natOfDn (dnOfNat a) + 1 ≤ natOfDn (dnOfNat b) at hK
     rw [nat_roundtrip, nat_roundtrip] at hK
     exact hK,
    fun hBec σ hS a b hLt => by
@@ -2937,6 +2904,7 @@ theorem strict_lt_of_lt_equiv :
       rw [dnat_roundtrip, dnat_roundtrip]
       exact natLe_of_dnatLe hLt
     have hB := dnatLe_of_natLe (hBec hS' hLt')
+    change DaoliKernelExport.Le (DNat.succ (dnOfNat (natOfDn a))) (dnOfNat (natOfDn b)) at hB
     rw [dnat_roundtrip, dnat_roundtrip] at hB
     exact hB⟩
 
@@ -2969,7 +2937,9 @@ theorem block_of_strict_equiv :
       have hP1 := dand_iff_and.mp hP
       have hLo := natLe_of_dnatLe hP1.1
       have hHi := natLe_of_dnatLe hP1.2
-      rw [nat_roundtrip] at hLo hHi
+      change natOfDn (dnOfNat (σ (natOfDn k))) ≤ natOfDn (dnOfNat t) at hLo
+      change natOfDn (dnOfNat t) + 1 ≤ natOfDn (dnOfNat (σ (natOfDn k + 1))) at hHi
+      rw [nat_roundtrip, nat_roundtrip] at hLo hHi
       exact ⟨natOfDn k, hLo, hHi⟩,
    fun hBec σ hS t h0 => by
     have hB := hBec (σ := fun k => natOfDn (σ (dnOfNat k)))
@@ -2977,6 +2947,8 @@ theorem block_of_strict_equiv :
     obtain ⟨k, hLo, hHi⟩ := hB
     have hLo' := dnatLe_of_natLe hLo
     have hHi' := dnatLe_of_natLe hHi
+    change DaoliKernelExport.Le (DNat.succ (dnOfNat (natOfDn t)))
+      (dnOfNat (natOfDn (σ (DNat.succ (dnOfNat k))))) at hHi'
     rw [dnat_roundtrip, dnat_roundtrip] at hLo' hHi'
     exact DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.conj hLo' hHi')⟩
 
@@ -2991,7 +2963,7 @@ def ScaleTube_toViabilityInvariant_wen_stmt : Prop :=
 def ScaleTube_toViabilityInvariant_becoming_stmt : Prop :=
   ∀ {V : Type u} {M : Becoming.Viability.OrderedScale V} {S : Type v}
     (T : Becoming.Viability.ScaleTube M S),
-    Becoming.Generative.Invariant (Becoming.Generative.detProcess T.step) T.tubeSet
+    Becoming.Invariant (Becoming.detProcess T.step) T.tubeSet
 
 theorem ScaleTube_toViabilityInvariant_wen_witness :
     ScaleTube_toViabilityInvariant_wen_stmt.{u, v} :=
@@ -3004,7 +2976,7 @@ theorem ScaleTube_toViabilityInvariant_becoming_witness :
 theorem ScaleTube_toViabilityInvariant_equiv :
     ScaleTube_toViabilityInvariant_wen_stmt.{u, v} ↔
       ScaleTube_toViabilityInvariant_becoming_stmt.{u, v} :=
-  ⟨fun hWen {_ M _} T s _ t hSt hs => by
+  ⟨fun hWen {V M _} T s _ t hSt hs => by
     have hStK : Part2.DaoliKernelExport.Process.step.{v, 0} _ Part2.DaoliKernelExport.Unit
         (Part2.DaoliKernelExport.detProcess.{v} _
           (Part2.DaoliKernelExport.ST_step.{u, v} V (p2ScaleToWen M) _ (p2StToWen T)))
@@ -3013,7 +2985,7 @@ theorem ScaleTube_toViabilityInvariant_equiv :
     exact hWen V (p2ScaleToWen M) _ (p2StToWen T) s Part2.DaoliKernelExport.Unit.star t hStK hs,
    fun hBec V M _ T s _ t hSt hs =>
     (p2St_tubeSet_iff T t).mpr
-      (hBec (p2StToLean T) ((p2Deq_iff_eq.mp hSt).trans (p2St_step_eq T s))
+      (hBec (p2StToLean T) s () t ((p2Deq_iff_eq.mp hSt).trans (p2St_step_eq T s))
         ((p2St_tubeSet_iff T s).mp hs))⟩
 
 -- (30) ScaleTube.toViabilityCertificate (Part2)
@@ -3028,7 +3000,7 @@ def ScaleTube_toViabilityCertificate_wen_stmt : Prop :=
 def ScaleTube_toViabilityCertificate_becoming_stmt : Prop :=
   ∀ {V : Type u} {M : Becoming.Viability.OrderedScale V} {S : Type v}
     (T : Becoming.Viability.ScaleTube M S),
-    Becoming.Viability.Certificate (Becoming.Generative.detProcess T.step) T.viable T.tubeSet
+    Becoming.Viability.Certificate (Becoming.detProcess T.step) T.viable T.tubeSet
 
 theorem ScaleTube_toViabilityCertificate_wen_witness :
     ScaleTube_toViabilityCertificate_wen_stmt.{u, v} :=
@@ -3041,19 +3013,19 @@ theorem ScaleTube_toViabilityCertificate_becoming_witness :
 theorem ScaleTube_toViabilityCertificate_equiv :
     ScaleTube_toViabilityCertificate_wen_stmt.{u, v} ↔
       ScaleTube_toViabilityCertificate_becoming_stmt.{u, v} :=
-  ⟨fun hWen {_ M _} T =>
+  ⟨fun hWen {V M _} T =>
     have hC := p2Dand_iff_and.mp (hWen V (p2ScaleToWen M) _ (p2StToWen T))
     ⟨hC.1, fun {s _ t} hSt hs =>
       hC.2 s hs t (Part2.DaoliKernelExport.Exists.mk Part2.DaoliKernelExport.Unit.star
         (p2Deq_iff_eq.mpr hSt))⟩,
-   fun hBec V M _ T =>
+   fun hBec _ _ _ T =>
     have hC := hBec (p2StToLean T)
     Part2.DaoliKernelExport.DAnd.conj
       (fun x hx => (p2St_viable_iff T x).mpr (hC.within x ((p2St_tubeSet_iff T x).mp hx)))
       (fun x hx y hEx =>
         have ⟨_, hSt⟩ := p2Dexists_iff_exists.mp hEx
         (p2St_tubeSet_iff T y).mpr
-          (hC.closed ((p2Deq_iff_eq.mp hSt).trans (p2St_step_eq T x))
+          (hC.closed x () y ((p2Deq_iff_eq.mp hSt).trans (p2St_step_eq T x))
             ((p2St_tubeSet_iff T x).mp hx)))⟩
 
 -- (31) ScaleTube.certifies_kernel (Part2)
@@ -3068,7 +3040,7 @@ def ScaleTube_certifies_kernel_wen_stmt : Prop :=
 def ScaleTube_certifies_kernel_becoming_stmt : Prop :=
   ∀ {V : Type u} {M : Becoming.Viability.OrderedScale V} {S : Type v}
     (T : Becoming.Viability.ScaleTube M S) {s : S},
-    T.tubeSet s → Becoming.Viability.Kernel (Becoming.Generative.detProcess T.step) T.viable s
+    T.tubeSet s → Becoming.Viability.Kernel (Becoming.detProcess T.step) T.viable s
 
 theorem ScaleTube_certifies_kernel_wen_witness :
     ScaleTube_certifies_kernel_wen_stmt.{u, v} :=
@@ -3081,13 +3053,13 @@ theorem ScaleTube_certifies_kernel_becoming_witness :
 theorem ScaleTube_certifies_kernel_equiv :
     ScaleTube_certifies_kernel_wen_stmt.{u, v} ↔
       ScaleTube_certifies_kernel_becoming_stmt.{u, v} :=
-  ⟨fun hWen {_ M _} T {s} hs =>
+  ⟨fun hWen {V M _} T {s} hs =>
     have hK := hWen V (p2ScaleToWen M) _ (p2StToWen T) s hs
     (p2Gfp_iff_held
       (Part2.DaoliKernelExport.detProcess.{v} _
         (Part2.DaoliKernelExport.ST_step.{u, v} V (p2ScaleToWen M) _ (p2StToWen T)))
-      (Becoming.Generative.detProcess T.step)
-      (fun x y =>
+      (Becoming.detProcess T.step)
+      (fun _ _ =>
         ⟨fun ⟨_, h⟩ => ⟨(), p2Deq_iff_eq.mp h⟩,
          fun ⟨_, h⟩ => ⟨Part2.DaoliKernelExport.Unit.star, p2Deq_iff_eq.mpr h⟩⟩)
       T.viable s).mp hK,
@@ -3095,8 +3067,8 @@ theorem ScaleTube_certifies_kernel_equiv :
     have hK := hBec (p2StToLean T) ((p2St_tubeSet_iff T s).mp hs)
     (p2Gfp_iff_held
       (Part2.DaoliKernelExport.detProcess.{v} _ (Part2.DaoliKernelExport.ST_step.{u, v} V M _ T))
-      (Becoming.Generative.detProcess (p2StToLean T).step)
-      (fun x y =>
+      (Becoming.detProcess (p2StToLean T).step)
+      (fun x _ =>
         ⟨fun ⟨_, h⟩ => ⟨(), (p2Deq_iff_eq.mp h).trans (p2St_step_eq T x)⟩,
          fun ⟨_, h⟩ => ⟨Part2.DaoliKernelExport.Unit.star, p2Deq_iff_eq.mpr (h.trans (p2St_step_eq T x).symm)⟩⟩)
       (Part2.DaoliKernelExport.ST_viable.{u, v} V M _ T) s).mpr
@@ -3131,8 +3103,9 @@ theorem epochTrace_equiv :
     have hK := hWen _ _ (p2ProcToKernel P) (fun k x => E (p2NatOfDn k) x)
       (fun _ _ _ _ h1 h2 => estep h1 h2)
       (p2DnOfNat n) s t (p2ListToKernel w)
-      ((p2Nat_roundtrip n).symm ▸ ep)
+      (by change E (p2NatOfDn (p2DnOfNat n)) s; rw [p2Nat_roundtrip]; exact ep)
       (p2TraceToKernel (fun _ _ _ h => h) tr)
+    change E (p2NatOfDn (Part2.DaoliKernelExport.dadd (p2DnOfNat n) (Part2.DaoliKernelExport.length _ (p2ListToKernel w)))) t at hK
     rw [p2NatOfDn_dadd, p2Length_toKernel, p2Nat_roundtrip, p2Nat_roundtrip] at hK
     exact hK,
    fun hBec _ _ P E estep n s t w ep tr => by
@@ -3148,6 +3121,7 @@ theorem epochTrace_equiv :
       have hDn := congrArg p2DnOfNat hNat.symm
       rw [p2Dnat_roundtrip] at hDn
       exact hDn
+    change E (p2DnOfNat (p2NatOfDn n + (p2ListOfKernel w).length)) t at hB
     rw [hEq] at hB
     exact hB⟩
 
@@ -3230,7 +3204,7 @@ theorem blockAdvance_equiv :
           (p2DnOfNat (σ (p2NatOfDn (Part2.DaoliKernelExport.dadd (p2DnOfNat j) (p2DnOfNat m)))))
           (p2DnOfNat (σ (p2NatOfDn (p2DnOfNat j)))))
         (Part2.DaoliKernelExport.length.{v} _ (p2ListToKernel wL)) := by
-      rw [p2Length_toKernel]
+      rw [p2Length_toKernel, ← p2Dnat_roundtrip (Part2.DaoliKernelExport.sub _ _)]
       apply p2DnatLe_of_natLe
       rw [p2NatOfDn_sub, p2NatOfDn_dadd, p2Nat_roundtrip, p2Nat_roundtrip, p2Nat_roundtrip, p2Nat_roundtrip]
       exact hlen
@@ -3276,7 +3250,7 @@ theorem blockAdvance_equiv :
     exact ⟨u0, p2ListOfKernel wrK, p2ListOfKernel bsK, q', hWrEq, hBsLen,
       p2TraceOfKernel (fun _ _ _ h => h) h3.1, p2TraceOfKernel (fun _ _ _ h => h) h4.1,
       hEu0, hFq', hNear'⟩,
-   fun hBec _ _ _ _ _ P R σ E F near gain hMono hEstep hBlock m j s q r wL t he hf hn hlen htr => by
+   fun hBec _ _ _ _ V P R σ E F near gain hMono hEstep hBlock m j s q r wL t he hf hn hlen htr => by
     have hMonoB : ∀ {i j : Nat}, i ≤ j →
         p2NatOfDn (σ (p2DnOfNat i)) ≤ p2NatOfDn (σ (p2DnOfNat j)) :=
       fun h => p2NatLe_of_dnatLe (hMono _ _ (p2DnatLe_of_natLe h))
@@ -3310,8 +3284,9 @@ theorem blockAdvance_equiv :
           (Part2.DaoliKernelExport.length.{v} _ (p2ListToKernel wr))
           (Part2.DaoliKernelExport.sub (σ (Part2.DaoliKernelExport.dadd j m)) (σ j))) =
           p2NatOfDn (Part2.DaoliKernelExport.length.{v} _ wL) := by
-        rw [p2NatOfDn_dadd, p2Length_toKernel, p2Nat_roundtrip, p2NatOfDn_sub, ← p2Length_ofKernel,
-            ← hEqAdd, p2Dnat_roundtrip]
+        rw [p2NatOfDn_dadd, p2Length_toKernel, p2Nat_roundtrip, p2NatOfDn_sub,
+            ← p2Length_ofKernel, ← hEqAdd]
+        rw [congrArg (fun x => p2NatOfDn (σ x)) (p2Dnat_roundtrip j)] at hWrEq
         exact hWrEq
       have hDn := congrArg p2DnOfNat hNat
       rw [p2Dnat_roundtrip, p2Dnat_roundtrip] at hDn
@@ -3417,7 +3392,7 @@ theorem blockTraceBound_becoming_witness : blockTraceBound_becoming_stmt.{u, v, 
 
 theorem blockTraceBound_equiv :
     blockTraceBound_wen_stmt.{u, v, w, z, q} ↔ blockTraceBound_becoming_stmt.{u, v, w, z, q} :=
-  ⟨fun hWen {_ _ _ _ _ P R σ E F near gain} hMono hCover hEstep hBlock {after} hExc
+  ⟨fun hWen {S A Q B V P R σ E F near gain} hMono hCover hEstep hBlock {after} hExc
       {s0 t q0 r0 wL} he hf hn htr => by
     have hMonoK : ∀ i j : Part2.DaoliKernelExport.DNat, Part2.DaoliKernelExport.Le i j →
         Part2.DaoliKernelExport.Le (p2DnOfNat (σ (p2NatOfDn i))) (p2DnOfNat (σ (p2NatOfDn j))) :=
@@ -3469,13 +3444,15 @@ theorem blockTraceBound_equiv :
           rw [p2NatOfDn_sub, p2Nat_roundtrip, p2Nat_roundtrip] at hNat
           rw [p2Length_ofKernel]
           exact hNat
-        exact hExc (p2NatOfDn k) s q r (p2ListOfKernel wB) u0 (p2Nat_roundtrip _ ▸ hE) hF hN hLtB
-          (p2TraceOfKernel (fun _ _ _ h => h) hTrB)
+        exact hExc (p2NatOfDn k) s q r (p2ListOfKernel wB) u0 (by rw [p2Nat_roundtrip] at hE; exact hE) hF hN hLtB
+          (p2TraceOfKernel (PK := p2ProcToKernel P) (fun _ _ _ h => h) hTrB)
     obtain ⟨kK, hEx1⟩ := hWen _ _ _ _ _ (p2ProcToKernel P) (p2ProcToKernel R)
       (fun k => p2DnOfNat (σ (p2NatOfDn k)))
       (fun k x => E (p2NatOfDn k) x) (fun k x => F (p2NatOfDn k) x) near gain after
       hMonoK hCoverK (fun _ _ _ _ h1 h2 => hEstep h1 h2) (p2BlockStep_toKernel hBlock) hExcK
-      s0 t q0 r0 (p2ListToKernel wL) (p2Nat_roundtrip _ ▸ he) hf hn (p2TraceToKernel (fun _ _ _ h => h) htr)
+      s0 t q0 r0 (p2ListToKernel wL)
+      (by change E (p2NatOfDn (p2DnOfNat (σ 0))) s0; rw [p2Nat_roundtrip]; exact he)
+      hf hn (p2TraceToKernel (fun _ _ _ h => h) htr)
     obtain ⟨q, hEx2⟩ := p2Dexists_iff_exists.mp hEx1
     obtain ⟨bsK, hP⟩ := p2Dexists_iff_exists.mp hEx2
     have h1 := p2Dand_iff_and.mp hP
@@ -3491,6 +3468,9 @@ theorem blockTraceBound_equiv :
       exact hNat
     have hHiB : σ 0 + wL.length < σ (p2NatOfDn kK + 1) := by
       have hNat := p2NatLe_of_dnatLe h3.1
+      change (p2NatOfDn (Part2.DaoliKernelExport.dadd (p2DnOfNat (σ (p2NatOfDn Part2.DaoliKernelExport.DNat.zero)))
+          (Part2.DaoliKernelExport.length.{v} _ (p2ListToKernel wL)))) + 1 ≤
+        p2NatOfDn (p2DnOfNat (σ (p2NatOfDn (Part2.DaoliKernelExport.DNat.succ kK)))) at hNat
       rw [p2NatOfDn_dadd, p2Length_toKernel, p2Nat_roundtrip, p2Nat_roundtrip, p2Nat_roundtrip] at hNat
       exact hNat
     have hAfterB : after t q (Becoming.Viability.iterMap gain (p2NatOfDn kK) r0) := by
@@ -3498,7 +3478,7 @@ theorem blockTraceBound_equiv :
       exact h5.2
     exact ⟨p2NatOfDn kK, q, p2ListOfKernel bsK, hBsLen, hLoB, hHiB, h4.1,
       p2TraceOfKernel (fun _ _ _ h => h) h5.1, hAfterB⟩,
-   fun hBec _ _ _ _ _ P R σ E F near gain after hMono hCover hEstep hBlock hExc
+   fun hBec _ _ _ _ V P R σ E F near gain after hMono hCover hEstep hBlock hExc
        s0 t q0 r0 wL he hf hn htr => by
     have hMonoB : ∀ {i j : Nat}, i ≤ j →
         p2NatOfDn (σ (p2DnOfNat i)) ≤ p2NatOfDn (σ (p2DnOfNat j)) :=
@@ -3506,10 +3486,12 @@ theorem blockTraceBound_equiv :
     have hCoverB : ∀ n : Nat, ∃ k : Nat,
         p2NatOfDn (σ (p2DnOfNat k)) ≤ p2NatOfDn (σ (p2DnOfNat 0)) + n ∧
         p2NatOfDn (σ (p2DnOfNat 0)) + n < p2NatOfDn (σ (p2DnOfNat (k + 1))) := fun n => by
-      obtain ⟨kK, hLo, hHi⟩ := p2Dexists_iff_exists.mp (hCover (p2DnOfNat n))
-      have hP := p2Dand_iff_and.mp hLo
+      obtain ⟨kK, hPair⟩ := p2Dexists_iff_exists.mp (hCover (p2DnOfNat n))
+      have hP := p2Dand_iff_and.mp hPair
       have hLoB := p2NatLe_of_dnatLe hP.1
       have hHiB := p2NatLe_of_dnatLe hP.2
+      change p2NatOfDn (Part2.DaoliKernelExport.dadd (σ Part2.DaoliKernelExport.DNat.zero) (p2DnOfNat n)) + 1 ≤
+        p2NatOfDn (σ (Part2.DaoliKernelExport.DNat.succ kK)) at hHiB
       rw [p2NatOfDn_dadd, p2Nat_roundtrip] at hLoB hHiB
       rw [← p2Dnat_roundtrip kK] at hLoB
       rw [← p2Dnat_roundtrip (Part2.DaoliKernelExport.DNat.succ kK)] at hHiB
@@ -3533,12 +3515,12 @@ theorem blockTraceBound_equiv :
           have hDn := p2DnatLe_of_natLe hNat
           rw [p2Nat_roundtrip, p2Dnat_roundtrip] at hDn
           exact hDn
-        exact hExc (p2DnOfNat k) s q r (p2ListToKernel wB) u0 (p2Dnat_roundtrip _ ▸ hE) hF hN hLtK
+        exact hExc (p2DnOfNat k) s q r (p2ListToKernel wB) u0 (by rw [p2Dnat_roundtrip] at hE; exact hE) hF hN hLtK
           (p2TraceToKernel (fun _ _ _ h => h) hTrB)
     obtain ⟨k, q, bs, hBsLen, hLoB, hHiB, hFq, hTrR, hAfterB⟩ :=
       hBec (P := p2ProcOfKernel P) (R := p2ProcOfKernel R) hMonoB hCoverB
         (fun {_ _ _ _} h1 h2 => hEstep _ _ _ _ h1 h2) (p2BlockStep_ofKernel hBlock) hExcB
-        (p2Dnat_roundtrip _ ▸ he) hf hn (p2TraceOfKernel (fun _ _ _ h => h) htr)
+        (by rw [p2Dnat_roundtrip]; exact he) hf hn (p2TraceOfKernel (fun _ _ _ h => h) htr)
     have hBsK : Part2.DaoliKernelExport.DEq.{1} Part2.DaoliKernelExport.DNat
         (Part2.DaoliKernelExport.length.{z} _ (p2ListToKernel bs)) (p2DnOfNat k) := by
       apply p2Deq_iff_eq.mpr
@@ -3552,7 +3534,7 @@ theorem blockTraceBound_equiv :
           Part2.DaoliKernelExport.dadd (σ Part2.DaoliKernelExport.DNat.zero) (Part2.DaoliKernelExport.length.{v} _ wL) := by
         have h := congrArg p2DnOfNat (p2NatOfDn_dadd (σ Part2.DaoliKernelExport.DNat.zero)
           (Part2.DaoliKernelExport.length.{v} _ wL)).symm
-        rw [p2Length_ofKernel, p2Dnat_roundtrip] at h
+        rw [← p2Length_ofKernel, p2Dnat_roundtrip] at h
         exact h
       rw [← hEqAdd]
       exact hDn
@@ -3566,7 +3548,7 @@ theorem blockTraceBound_equiv :
           Part2.DaoliKernelExport.dadd (σ Part2.DaoliKernelExport.DNat.zero) (Part2.DaoliKernelExport.length.{v} _ wL) := by
         have h := congrArg p2DnOfNat (p2NatOfDn_dadd (σ Part2.DaoliKernelExport.DNat.zero)
           (Part2.DaoliKernelExport.length.{v} _ wL)).symm
-        rw [p2Length_ofKernel, p2Dnat_roundtrip] at h
+        rw [← p2Length_ofKernel, p2Dnat_roundtrip] at h
         exact h
       rw [← hEqAdd]
       exact hDn

@@ -63,7 +63,7 @@ theorem dle_of_nat_le : ∀ {n m : Nat}, n ≤ m → DaoliKernelExport.Le (dnOfN
 
 theorem nat_le_of_dle : ∀ {a b : DNat}, DaoliKernelExport.Le a b → natOfDn a ≤ natOfDn b
   | _, _, .refl => Nat.le_refl _
-  | _, _, .step _ h => Nat.le_step (nat_le_of_dle h)
+  | _, _, .step _ h => Nat.le_succ_of_le (nat_le_of_dle h)
 
 theorem dle_iff_le_dn (a b : DNat) : DaoliKernelExport.Le a b ↔ natOfDn a ≤ natOfDn b :=
   ⟨nat_le_of_dle, fun h => by
@@ -186,12 +186,10 @@ noncomputable def osOfKernel {V : Type u}
   le := OS_le.{u} V M
   le_refl := OS_le_refl.{u} V M
   le_trans := fun h1 h2 => OS_le_trans.{u} V M _ _ _ h1 h2
-  zero_add := fun a => deq_iff_eq.mp (DaoliKernelExport.OrderedScale.rec.{u, 0} V
-    (fun m => DEq.{u + 1} V (OS_add.{u} V m (OS_zero.{u} V m) a) a)
-    (fun _ _ _ _ _ hza _ _ => hza a) M)
-  add_zero := fun a => deq_iff_eq.mp (DaoliKernelExport.OrderedScale.rec.{u, 0} V
-    (fun m => DEq.{u + 1} V (OS_add.{u} V m a (OS_zero.{u} V m)) a)
-    (fun _ _ _ _ _ _ haz _ => haz a) M)
+  zero_add := fun a => match M with
+    | DaoliKernelExport.OrderedScale.mk _ _ _ _ _ hza _ _ => deq_iff_eq.mp (hza a)
+  add_zero := fun a => match M with
+    | DaoliKernelExport.OrderedScale.mk _ _ _ _ _ _ haz _ => deq_iff_eq.mp (haz a)
   add_le_add := fun h1 h2 => OS_add_le.{u} V M _ _ _ _ h1 h2
 
 noncomputable def ddToKernel {V : Type u}
@@ -225,9 +223,13 @@ noncomputable def ddNatOfKernel {X : Type v} {U : Type w} {Y : Type z}
   outRate := fun u y => natOfDn (DD_outRate.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D u y)
   dissipative := fun x u x' h => by
     have hD := DD_dissipative.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D x u x' h
-    change natOfDn (dadd (dnOfNat _) (dnOfNat _)) ≤ natOfDn (dadd (dnOfNat _) (dnOfNat _))
-    rw [dadd_eq_add, dadd_eq_add, nat_roundtrip, nat_roundtrip] at *
     have hN := nat_le_of_dle hD
+    change natOfDn (dadd (DD_storage.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D x')
+        (DD_outRate.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D u
+          (DD_out.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D x u))) ≤
+      natOfDn (dadd (DD_storage.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D x)
+        (DD_inRate.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D u
+          (DD_out.{0, v, w, z} DNat DaoliKernelExport.natOrderedScale X U Y D x u))) at hN
     rw [dadd_eq_add, dadd_eq_add] at hN
     exact hN
 
@@ -369,7 +371,7 @@ theorem dle2_of_nat_le : ∀ {n m : Nat}, n ≤ m → Part2.DaoliKernelExport.Le
 
 theorem nat_le_of_dle2 : ∀ {a b : Part2.DaoliKernelExport.DNat}, Part2.DaoliKernelExport.Le a b → natOfDn2 a ≤ natOfDn2 b
   | _, _, .refl => Nat.le_refl _
-  | _, _, .step _ h => Nat.le_step (nat_le_of_dle2 h)
+  | _, _, .step _ h => Nat.le_succ_of_le (nat_le_of_dle2 h)
 
 theorem dle2_iff_le_dn (a b : Part2.DaoliKernelExport.DNat) :
     Part2.DaoliKernelExport.Le a b ↔ natOfDn2 a ≤ natOfDn2 b :=
@@ -432,14 +434,10 @@ noncomputable def os2OfKernel {V : Type u}
   le := Part2.DaoliKernelExport.OS_le.{u} V M
   le_refl := Part2.DaoliKernelExport.OS_le_refl.{u} V M
   le_trans := fun h1 h2 => Part2.DaoliKernelExport.OS_le_t.{u} V M _ _ _ h1 h2
-  zero_add := fun a => deq2_iff_eq.mp (Part2.DaoliKernelExport.OrderedScale.rec.{u, 0} V
-    (fun m => Part2.DaoliKernelExport.DEq.{u + 1} V
-      (Part2.DaoliKernelExport.OS_add.{u} V m (Part2.DaoliKernelExport.OS_zero.{u} V m) a) a)
-    (fun _ _ _ _ _ hza _ _ => hza a) M)
-  add_zero := fun a => deq2_iff_eq.mp (Part2.DaoliKernelExport.OrderedScale.rec.{u, 0} V
-    (fun m => Part2.DaoliKernelExport.DEq.{u + 1} V
-      (Part2.DaoliKernelExport.OS_add.{u} V m a (Part2.DaoliKernelExport.OS_zero.{u} V m)) a)
-    (fun _ _ _ _ _ _ haz _ => haz a) M)
+  zero_add := fun a => match M with
+    | Part2.DaoliKernelExport.OrderedScale.mk _ _ _ _ _ hza _ _ => deq2_iff_eq.mp (hza a)
+  add_zero := fun a => match M with
+    | Part2.DaoliKernelExport.OrderedScale.mk _ _ _ _ _ _ haz _ => deq2_iff_eq.mp (haz a)
   add_le_add := fun h1 h2 => Part2.DaoliKernelExport.OS_add_le.{u} V M _ _ _ _ h1 h2
 
 noncomputable def dd2ToKernel {V : Type u}
@@ -473,12 +471,53 @@ noncomputable def dd2NatOfKernel {X : Type v} {U : Type w} {Y : Type z}
   outRate := fun u y => natOfDn2 (Part2.DaoliKernelExport.DD_outRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D u y)
   dissipative := fun x u x' h => by
     have hD := Part2.DaoliKernelExport.DD_dissipative.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D x u x' h
-    change natOfDn2 (Part2.DaoliKernelExport.dadd (dn2OfNat _) (dn2OfNat _)) ≤
-      natOfDn2 (Part2.DaoliKernelExport.dadd (dn2OfNat _) (dn2OfNat _))
     have hN := nat_le_of_dle2 hD
+    change natOfDn2 (Part2.DaoliKernelExport.dadd
+        (Part2.DaoliKernelExport.DD_storage.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D x')
+        (Part2.DaoliKernelExport.DD_outRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D u
+          (Part2.DaoliKernelExport.DD_out.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D x u))) ≤
+      natOfDn2 (Part2.DaoliKernelExport.dadd
+        (Part2.DaoliKernelExport.DD_storage.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D x)
+        (Part2.DaoliKernelExport.DD_inRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D u
+          (Part2.DaoliKernelExport.DD_out.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D x u))) at hN
     rw [dadd2_eq_add, dadd2_eq_add] at hN
-    rw [dadd2_eq_add, dadd2_eq_add, nat2_roundtrip, nat2_roundtrip]
     exact hN
+
+private theorem dd2NatTo_storage {X : Type v} {U : Type w} {Y : Type z}
+    (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat Becoming.Kernel.DissipativeOpen.natOrderedScale X U Y) (x : X) :
+    natOfDn2 (Part2.DaoliKernelExport.DD_storage.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y (dd2NatToKernel D) x) =
+      D.storage x :=
+  nat2_roundtrip (D.storage x)
+
+private theorem dd2NatTo_inRate {X : Type v} {U : Type w} {Y : Type z}
+    (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat Becoming.Kernel.DissipativeOpen.natOrderedScale X U Y) (u : U) (y : Y) :
+    natOfDn2 (Part2.DaoliKernelExport.DD_inRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y (dd2NatToKernel D) u y) =
+      D.inRate u y :=
+  nat2_roundtrip (D.inRate u y)
+
+private theorem dd2NatTo_outRate {X : Type v} {U : Type w} {Y : Type z}
+    (D : Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat Becoming.Kernel.DissipativeOpen.natOrderedScale X U Y) (u : U) (y : Y) :
+    natOfDn2 (Part2.DaoliKernelExport.DD_outRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y (dd2NatToKernel D) u y) =
+      D.outRate u y :=
+  nat2_roundtrip (D.outRate u y)
+
+private theorem dd2NatOf_storage {X : Type v} {U : Type w} {Y : Type z}
+    (D : Part2.DaoliKernelExport.DiscreteDissipative.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y) (x : X) :
+    dn2OfNat ((dd2NatOfKernel D).storage x) =
+      Part2.DaoliKernelExport.DD_storage.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D x :=
+  dnat2_roundtrip _
+
+private theorem dd2NatOf_inRate {X : Type v} {U : Type w} {Y : Type z}
+    (D : Part2.DaoliKernelExport.DiscreteDissipative.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y) (u : U) (y : Y) :
+    dn2OfNat ((dd2NatOfKernel D).inRate u y) =
+      Part2.DaoliKernelExport.DD_inRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D u y :=
+  dnat2_roundtrip _
+
+private theorem dd2NatOf_outRate {X : Type v} {U : Type w} {Y : Type z}
+    (D : Part2.DaoliKernelExport.DiscreteDissipative.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y) (u : U) (y : Y) :
+    dn2OfNat ((dd2NatOfKernel D).outRate u y) =
+      Part2.DaoliKernelExport.DD_outRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D u y :=
+  dnat2_roundtrip _
 
 theorem steps2_toKernel : ∀ (n S : Nat),
     list2ToKernel ((Becoming.steps S n).map dn2OfNat) =
@@ -567,26 +606,26 @@ theorem total2_steps_ofKernel (S n : Part2.DaoliKernelExport.DNat)
         Becoming.total ((list2OfKernel tl).map natOfDn2) (fun k => natOfDn2 (f (dn2OfNat k)))
     rw [dadd2_eq_add, dnat2_roundtrip, ih]
 
-private def pfst2 {A : Type v₁} {B : Type v₂} (p : Part2.DaoliKernelExport.Prod.{v₁, v₂} A B) : A :=
-  Part2.DaoliKernelExport.fstProd.{v₁, v₂} p
+private noncomputable def pfst2 {A : Type v₁} {B : Type v₂} (p : Part2.DaoliKernelExport.Prod.{v₁, v₂} A B) : A :=
+  Part2.DaoliKernelExport.fstProd.{v₁, v₂} A B p
 
-private def psnd2 {A : Type v₁} {B : Type v₂} (p : Part2.DaoliKernelExport.Prod.{v₁, v₂} A B) : B :=
-  Part2.DaoliKernelExport.sndProd.{v₁, v₂} p
+private noncomputable def psnd2 {A : Type v₁} {B : Type v₂} (p : Part2.DaoliKernelExport.Prod.{v₁, v₂} A B) : B :=
+  Part2.DaoliKernelExport.sndProd.{v₁, v₂} A B p
 
-private def coupled_rel2 {V : Type u} (M : Part2.DaoliKernelExport.OrderedScale.{u} V)
+private def coupled_rel2 (V : Type u) (M : Part2.DaoliKernelExport.OrderedScale.{u} V)
     (X₁ : Type v₁) (U₁ : Type w₁) (Y₁ : Type z₁)
     (X₂ : Type v₂) (U₂ : Type w₂) (Y₂ : Type z₂)
     (D₁ : Part2.DaoliKernelExport.DiscreteDissipative.{u, v₁, w₁, z₁} V M X₁ U₁ Y₁)
     (D₂ : Part2.DaoliKernelExport.DiscreteDissipative.{u, v₂, w₂, z₂} V M X₂ U₂ Y₂)
     (Allowed : Part2.DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂ → Part2.DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂ → Prop)
     (p p' : Part2.DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) : Prop :=
-  Part2.DaoliKernelExport.Exists.{max w₁ w₂ + 1} (fun u =>
+  Part2.DaoliKernelExport.Exists.{max w₁ w₂ + 1} (Part2.DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂) (fun u =>
     Part2.DaoliKernelExport.DAnd (Allowed p u)
       (Part2.DaoliKernelExport.DAnd
         (Part2.DaoliKernelExport.DD_step.{u, v₁, w₁, z₁} V M X₁ U₁ Y₁ D₁ (pfst2 p) (pfst2 u) (pfst2 p'))
         (Part2.DaoliKernelExport.DD_step.{u, v₂, w₂, z₂} V M X₂ U₂ Y₂ D₂ (psnd2 p) (psnd2 u) (psnd2 p'))))
 
-private def coupled_sublevel2 {V : Type u} (M : Part2.DaoliKernelExport.OrderedScale.{u} V)
+private def coupled_sublevel2 (V : Type u) (M : Part2.DaoliKernelExport.OrderedScale.{u} V)
     (X₁ : Type v₁) (X₂ : Type v₂)
     (sg₁ : X₁ → V) (sg₂ : X₂ → V) (R : V)
     (p : Part2.DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) : Prop :=
@@ -698,6 +737,8 @@ theorem natOrderedScale_interchange_equiv :
     exact hN,
    fun hBec a b c d => by
     have hN := hBec (natOfDn a) (natOfDn b) (natOfDn c) (natOfDn d)
+    change (natOfDn a + natOfDn b) + (natOfDn c + natOfDn d) =
+      (natOfDn a + natOfDn c) + (natOfDn b + natOfDn d) at hN
     have hD := congrArg dnOfNat hN
     rw [dn_add_eq, dn_add_eq, dn_add_eq, dn_add_eq, dn_add_eq, dn_add_eq,
         dnat_roundtrip, dnat_roundtrip, dnat_roundtrip, dnat_roundtrip] at hD
@@ -808,6 +849,8 @@ theorem natEqScale_interchange_equiv :
     exact hN,
    fun hBec a b c d => by
     have hN := hBec (natOfDn a) (natOfDn b) (natOfDn c) (natOfDn d)
+    change (natOfDn a + natOfDn b) + (natOfDn c + natOfDn d) =
+      (natOfDn a + natOfDn c) + (natOfDn b + natOfDn d) at hN
     have hD := congrArg dnOfNat hN
     rw [dn_add_eq, dn_add_eq, dn_add_eq, dn_add_eq, dn_add_eq, dn_add_eq,
         dnat_roundtrip, dnat_roundtrip, dnat_roundtrip, dnat_roundtrip] at hD
@@ -818,7 +861,7 @@ def orderedScale_times_lfp_wen_stmt : Prop :=
   ∀ (V : Type u) (M : DaoliKernelExport.OrderedScale.{u} V),
     (∀ x : V, OS_le.{u} V M (OS_zero.{u} V M) x) →
     ∀ (ε : V) (m : DNat) (a : V),
-    (OS_le.{u} V M (OS_times.{u} V M m ε) a → False) →
+    (OS_le.{u} V M (OS_times.{u} V M m ε) a → DaoliKernelExport.DFalse) →
     DaoliKernelExport.Lfp.{u} V
       (DaoliKernelExport.Box.{u} V
         (DaoliKernelExport.seqRel.{u} V
@@ -847,7 +890,7 @@ theorem orderedScale_times_lfp_equiv :
   ⟨fun hWen {V} M hZero {ε} m a hNot K hPre => by
     have hK := hWen V (osToKernel M) hZero ε (dnOfNat m) a (fun hL => by
       rw [osTimes_toKernel] at hL
-      exact hNot hL) K (fun s hs => hPre s (fun y ⟨z, hCl, hStep⟩ =>
+      exact False.elim (hNot hL)) K (fun s hs => hPre s (fun y ⟨z, hCl, hStep⟩ =>
       hs y (DaoliKernelExport.Exists.mk z (DAnd.conj (fun P hC hx => hCl P hC hx) hStep))))
     exact hK,
    fun hBec V M hZero ε m a hNot K hPre => by
@@ -856,7 +899,7 @@ theorem orderedScale_times_lfp_equiv :
       let MB := osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha)
       have hB := hBec MB hZero (natOfDn m) a (fun hL => by
         rw [← osTimes_ofKernel] at hL
-        exact hNot hL) K (fun s hs => hPre s (fun y hEx => by
+        cases (hNot hL)) K (fun s hs => hPre s (fun y hEx => by
         cases hEx with
         | mk z hAnd =>
           cases hAnd with
@@ -932,6 +975,15 @@ theorem sum_add_equiv : sum_add_wen_stmt.{u, q} ↔ sum_add_becoming_stmt.{u, q}
     | mk z0 ad le0 hr ht hza haz ha =>
       have hB := hBec (osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha))
         (fun x y w t => deq_iff_eq.mp (hI x y w t)) a b (listOfKernel l)
+      change Becoming.Kernel.DissipativeOpen.OrderedScale.sum
+          (osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha))
+          (listOfKernel l) (fun j => ad (a j) (b j)) =
+        ad (Becoming.Kernel.DissipativeOpen.OrderedScale.sum
+            (osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha))
+            (listOfKernel l) a)
+          (Becoming.Kernel.DissipativeOpen.OrderedScale.sum
+            (osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha))
+            (listOfKernel l) b) at hB
       rw [← osSum_list_ofKernel z0 ad le0 hr ht hza haz ha l (fun j => ad (a j) (b j)),
           ← osSum_list_ofKernel z0 ad le0 hr ht hza haz ha l a,
           ← osSum_list_ofKernel z0 ad le0 hr ht hza haz ha l b] at hB
@@ -1028,7 +1080,7 @@ theorem sum_eq_total_equiv : sum_eq_total_wen_stmt ↔ sum_eq_total_becoming_stm
         natOfDn (OS_sum.{0, 0} DNat Mdn α (listToKernel xs) (fun x => dnOfNat (q0 x))) = M.sum xs q0 := by
       intro xs
       induction xs with
-      | nil => exact hz
+      | nil => exact nat_roundtrip M.zero
       | cons hd tl ih =>
         change natOfDn (dnOfNat (M.add (natOfDn (dnOfNat (q0 hd)))
           (natOfDn (OS_sum.{0, 0} DNat Mdn α (listToKernel tl) (fun x => dnOfNat (q0 x)))))) =
@@ -1062,6 +1114,7 @@ theorem sum_eq_total_equiv : sum_eq_total_wen_stmt ↔ sum_eq_total_becoming_stm
         (congrArg natOfDn (deq_iff_eq.mp hz))
         (fun a b => by
           have h1 := deq_iff_eq.mp (ha (dnOfNat a) (dnOfNat b))
+          change ad (dnOfNat a) (dnOfNat b) = dadd (dnOfNat a) (dnOfNat b) at h1
           change natOfDn (ad (dnOfNat a) (dnOfNat b)) = a + b
           rw [h1, dadd_eq_add, nat_roundtrip, nat_roundtrip])
         (fun x => natOfDn (q0 x)) (listOfKernel l)
@@ -1227,7 +1280,9 @@ theorem storage_trace_le_equiv :
     storage_trace_le_wen_stmt.{u, v, w, z} ↔ storage_trace_le_becoming_stmt.{u, v, w, z} :=
   ⟨fun hWen {_} M {_ _ _} D {Allowed} hCancel hNeutral {x x' us} hTr =>
     hWen _ (osToKernel M) _ _ _ (ddToKernel D) Allowed (fun _ _ _ => hCancel) hNeutral x x'
-      (listToKernel us) (traceToKernel (fun _ _ _ h => dand_iff_and.mpr h) hTr),
+      (listToKernel us) (traceToKernel (P := D.toProcess Allowed)
+        (PK := DD_toProcess.{u, v, w, z} _ (osToKernel M) _ _ _ (ddToKernel D) Allowed)
+        (fun _ _ _ h => dand_iff_and.mpr h) hTr),
    fun hBec V M X U Y D Allowed hCancel hNeutral x x' us hTr => by
     cases M with
     | mk z0 ad le0 hr ht hza haz ha =>
@@ -1237,7 +1292,11 @@ theorem storage_trace_le_equiv :
         let DB : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V MB X U Y :=
           ⟨st, ot, sg, ir, orr, ds⟩
         exact hBec DB (fun {_ _ _} h => hCancel _ _ _ h) hNeutral
-          (traceOfKernel (fun _ _ _ h => dand_iff_and.mp h) hTr)⟩
+          (traceOfKernel (P := DB.toProcess Allowed)
+            (PK := DD_toProcess.{u, v, w, z} V
+              (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha) X U Y
+              (DaoliKernelExport.DiscreteDissipative.mk st ot sg ir orr ds) Allowed)
+            (fun _ _ _ h => dand_iff_and.mp h) hTr)⟩
 
 -- (16) DiscreteDissipative.trace_paired_le
 def trace_paired_le_wen_stmt : Prop :=
@@ -1294,8 +1353,8 @@ theorem trace_paired_le_equiv :
         let MB := osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha)
         let DB : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V MB X U Y :=
           ⟨st, ot, sg, ir, orr, ds⟩
-        have hB := hBec DB (fun a b c d0 => deq_iff_eq.mp (hI a b c d0)) s d hStep hs hd
-          (traceOfKernel (fun _ _ _ h => h) hTr)
+        have hB := hBec DB (fun a b c d0 => deq_iff_eq.mp (hI a b c d0)) (P := procOfKernel P) s d hStep hs hd
+          (traceOfKernel (P := procOfKernel P) (PK := P) (fun _ _ _ h => h) hTr)
         rw [← osSum_list_ofKernel z0 ad le0 hr ht hza haz ha us s,
             ← osSum_list_ofKernel z0 ad le0 hr ht hza haz ha us d] at hB
         exact hB⟩
@@ -1411,7 +1470,7 @@ def neutral_pair_gfp_viability_wen_stmt : Prop :=
     DAnd
       (DaoliKernelExport.Gfp.{v} X
         (DaoliKernelExport.guardBoxOp.{v} X (DD_allowedStepRel.{u, v, w, z} V M X U Y D Allowed) guard) x)
-      (∀ x', DaoliKernelExport.Exists.{w + 1} (fun us =>
+      (∀ x', DaoliKernelExport.Exists.{w + 1} (DaoliKernelExport.List.{w} U) (fun us =>
         DaoliKernelExport.Trace.{v, w} X U (DD_toProcess.{u, v, w, z} V M X U Y D Allowed) x us x') → guard x')
 
 def neutral_pair_gfp_viability_becoming_stmt : Prop :=
@@ -1443,7 +1502,9 @@ theorem neutral_pair_gfp_viability_equiv :
     | conj hGfp hTr =>
       refine ⟨?_, fun x' ⟨us, hTrB⟩ =>
         hTr x' (DaoliKernelExport.Exists.mk (listToKernel us)
-          (traceToKernel (fun _ _ _ h => dand_iff_and.mpr h) hTrB))⟩
+          (traceToKernel (P := D.toProcess Allowed)
+            (PK := DD_toProcess.{u, v, w, z} _ (osToKernel M) _ _ _ (ddToKernel D) Allowed)
+            (fun _ _ _ h => dand_iff_and.mpr h) hTrB))⟩
       cases hGfp with
       | mk P hPair =>
         cases hPair with
@@ -1470,7 +1531,11 @@ theorem neutral_pair_gfp_viability_equiv :
             | mk u hSt => exact hStep.2 y ⟨u, dand_iff_and.mp hSt⟩)
         · cases hEx with
           | mk us hTrK =>
-            exact hB.2 x' ⟨listOfKernel us, traceOfKernel (fun _ _ _ h => dand_iff_and.mp h) hTrK⟩⟩
+            exact hB.2 x' ⟨listOfKernel us, traceOfKernel (P := DB.toProcess Allowed)
+              (PK := DD_toProcess.{u, v, w, z} V
+                (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha) X U Y
+                (DaoliKernelExport.DiscreteDissipative.mk st ot sg ir orr ds) Allowed)
+              (fun _ _ _ h => dand_iff_and.mp h) hTrK⟩⟩
 
 -- (20) nat_neutral_pair_invariant
 def nat_neutral_pair_invariant_wen_stmt : Prop :=
@@ -1535,16 +1600,23 @@ def pooled_le_becoming_stmt : Prop :=
     M.le (M.add (M.sum N.nodes (fun j => N.storage j x')) (M.sum N.nodes (fun j => N.outRate j x u)))
       (M.add (M.sum N.nodes (fun j => N.storage j x)) (M.sum N.nodes (fun j => N.inRate j x u)))
 
-theorem pooled_le_wen_witness : pooled_le_wen_stmt.{u, q, v, w} :=
+theorem pooled_le_wen_witness : pooled_le_wen_stmt.{u, v, w, q} :=
   DaoliKernelExport.Network.pooled_le.{u, q, v, w}
 
-theorem pooled_le_becoming_witness : pooled_le_becoming_stmt.{u, q, v, w} :=
+theorem pooled_le_becoming_witness : pooled_le_becoming_stmt.{u, v, w, q} :=
   fun {_ _ _ _ _} N hI {_ _ _} h => Becoming.Kernel.DissipativeOpen.Network.pooled_le N hI h
 
-theorem pooled_le_equiv : pooled_le_wen_stmt.{u, q, v, w} ↔ pooled_le_becoming_stmt.{u, q, v, w} :=
+theorem pooled_le_equiv : pooled_le_wen_stmt.{u, v, w, q} ↔ pooled_le_becoming_stmt.{u, v, w, q} :=
   ⟨fun hWen {_} M {_ _ _} N hI {x x' u} hSt => by
     have hK := hWen _ (osToKernel M) _ _ _ (netToKernel N)
       (fun a b c d => deq_iff_eq.mpr (hI a b c d)) x x' u hSt
+    change OS_le.{u} _ (osToKernel M)
+      (OS_add.{u} _ (osToKernel M)
+        (OS_sum.{u, q} _ (osToKernel M) _ (listToKernel N.nodes) (fun j => N.storage j x'))
+        (OS_sum.{u, q} _ (osToKernel M) _ (listToKernel N.nodes) (fun j => N.outRate j x u)))
+      (OS_add.{u} _ (osToKernel M)
+        (OS_sum.{u, q} _ (osToKernel M) _ (listToKernel N.nodes) (fun j => N.storage j x))
+        (OS_sum.{u, q} _ (osToKernel M) _ (listToKernel N.nodes) (fun j => N.inRate j x u))) at hK
     rw [osSum_list_toKernel, osSum_list_toKernel, osSum_list_toKernel, osSum_list_toKernel] at hK
     exact hK,
    fun hBec V M ι X U N hI x x' u hSt => by
@@ -1591,14 +1663,14 @@ def neutral_of_links_becoming_stmt : Prop :=
     ∀ x u, Allowed x u →
       M.le (M.sum N.nodes (fun j => N.inRate j x u)) (M.sum N.nodes (fun j => N.outRate j x u))
 
-theorem neutral_of_links_wen_witness : neutral_of_links_wen_stmt.{u, q, v, w} :=
+theorem neutral_of_links_wen_witness : neutral_of_links_wen_stmt.{u, v, w, q} :=
   DaoliKernelExport.Network.neutral_of_links.{u, q, v, w}
 
-theorem neutral_of_links_becoming_witness : neutral_of_links_becoming_stmt.{u, q, v, w} :=
+theorem neutral_of_links_becoming_witness : neutral_of_links_becoming_stmt.{u, v, w, q} :=
   fun {_ _ _ _ _} N hI σ hσ {_} hL => Becoming.Kernel.DissipativeOpen.Network.neutral_of_links N hI σ hσ hL
 
 theorem neutral_of_links_equiv :
-    neutral_of_links_wen_stmt.{u, q, v, w} ↔ neutral_of_links_becoming_stmt.{u, q, v, w} :=
+    neutral_of_links_wen_stmt.{u, v, w, q} ↔ neutral_of_links_becoming_stmt.{u, v, w, q} :=
   ⟨fun hWen {_} M {_ _ _} N hI σ hσ {Allowed} hLink x u hA => by
     have hPermK : DaoliKernelExport.Perm.{q} _ (DaoliKernelExport.listMap.{q, q} _ _ σ (listToKernel N.nodes)) (listToKernel N.nodes) := by
       rw [listMap_toKernel]
@@ -1607,8 +1679,12 @@ theorem neutral_of_links_equiv :
       (fun a b c d => deq_iff_eq.mpr (hI a b c d)) σ hPermK Allowed
       (fun x0 u0 hA0 j hj => hLink x0 u0 hA0 j (by
         have hm := mem_ofKernel_list hj
+        change j ∈ listOfKernel (listToKernel N.nodes) at hm
         rw [list_roundtrip_to] at hm
         exact hm)) x u hA
+    change OS_le.{u} _ (osToKernel M)
+      (OS_sum.{u, q} _ (osToKernel M) _ (listToKernel N.nodes) (fun j => N.inRate j x u))
+      (OS_sum.{u, q} _ (osToKernel M) _ (listToKernel N.nodes) (fun j => N.outRate j x u)) at hK
     rw [osSum_list_toKernel, osSum_list_toKernel] at hK
     exact hK,
    fun hBec V M ι X U N hI σ hσ Allowed hLink x u hA => by
@@ -1695,8 +1771,8 @@ theorem coupledPair_le_equiv :
       (Part2.DaoliKernelExport.Prod.mk u.1 u.2) (Part2.DaoliKernelExport.DAnd.conj h1 h2)
     have hN := nat_le_of_dle2 hK
     rw [dadd2_eq_add, dadd2_eq_add, dadd2_eq_add, dadd2_eq_add, dadd2_eq_add, dadd2_eq_add,
-        nat2_roundtrip, nat2_roundtrip, nat2_roundtrip, nat2_roundtrip,
-        nat2_roundtrip, nat2_roundtrip, nat2_roundtrip, nat2_roundtrip] at hN
+        dd2NatTo_storage, dd2NatTo_storage, dd2NatTo_outRate, dd2NatTo_outRate,
+        dd2NatTo_storage, dd2NatTo_storage, dd2NatTo_inRate, dd2NatTo_inRate] at hN
     exact hN,
    fun hBec X₁ U₁ Y₁ X₂ U₂ Y₂ D₁ D₂ p p' u h => by
     cases p with | mk x₁ x₂ => cases p' with | mk x₁' x₂' => cases u with | mk u₁ u₂ =>
@@ -1705,8 +1781,8 @@ theorem coupledPair_le_equiv :
           (p := (x₁, x₂)) (p' := (x₁', x₂')) (u := (u₁, u₂)) ⟨h1, h2⟩
         have hD := dle2_of_nat_le hB
         rw [dn2_add_eq, dn2_add_eq, dn2_add_eq, dn2_add_eq, dn2_add_eq, dn2_add_eq,
-            dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip,
-            dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip] at hD
+            dd2NatOf_storage, dd2NatOf_storage, dd2NatOf_outRate, dd2NatOf_outRate,
+            dd2NatOf_storage, dd2NatOf_storage, dd2NatOf_inRate, dd2NatOf_inRate] at hD
         exact hD⟩
 
 -- (24) cyclic_pair_dissipative_invariant
@@ -1828,7 +1904,7 @@ theorem cyclic_pair_dissipative_invariant_equiv :
             (Part2.DaoliKernelExport.Exists.mk (Part2.DaoliKernelExport.Prod.mk u.1 u.2)
               (Part2.DaoliKernelExport.DAnd.conj hA (Part2.DaoliKernelExport.DAnd.conj h1 h2)))
           have hN := nat_le_of_dle2 hStepK
-          rw [dadd2_eq_add, nat2_roundtrip, nat2_roundtrip, nat2_roundtrip] at hN
+          rw [dadd2_eq_add, dd2NatTo_storage, dd2NatTo_storage, nat2_roundtrip] at hN
           exact hN
         · intro x₁ x₂ hSub
           have hSubK : Part2.DaoliKernelExport.Le (Part2.DaoliKernelExport.dadd (dn2OfNat (D₁.storage x₁)) (dn2OfNat (D₂.storage x₂))) (dn2OfNat R) := by
@@ -1843,7 +1919,7 @@ theorem cyclic_pair_dissipative_invariant_equiv :
               | conj hLe hBox =>
                 refine ⟨?_, fun q' ⟨u, hA, h1, h2⟩ => ?_⟩
                 · have hN := nat_le_of_dle2 hLe
-                  rw [dadd2_eq_add, nat2_roundtrip, nat2_roundtrip, nat2_roundtrip] at hN
+                  rw [dadd2_eq_add, dd2NatTo_storage, dd2NatTo_storage, nat2_roundtrip] at hN
                   exact hN
                 · exact hBox (Part2.DaoliKernelExport.Prod.mk q'.1 q'.2)
                     (Part2.DaoliKernelExport.Exists.mk (Part2.DaoliKernelExport.Prod.mk u.1 u.2)
@@ -1861,7 +1937,7 @@ theorem cyclic_pair_dissipative_invariant_equiv :
               Part2.DaoliKernelExport.DAnd.conj hSt.1 (Part2.DaoliKernelExport.DAnd.conj hSt.2.1 hSt.2.2)) hTrace
           have hRes := hTr x₁ x₂ x₁' x₂' _ hSubK hTrK
           have hN := nat_le_of_dle2 hRes
-          rw [dadd2_eq_add, nat2_roundtrip, nat2_roundtrip, nat2_roundtrip] at hN
+          rw [dadd2_eq_add, dd2NatTo_storage, dd2NatTo_storage, nat2_roundtrip] at hN
           exact hN,
    fun hBec X₁ U₁ Y₁ X₂ U₂ Y₂ D₁ D₂ Allowed R hNeu => by
     let DB1 := dd2NatOfKernel D₁
@@ -1887,7 +1963,7 @@ theorem cyclic_pair_dissipative_invariant_equiv :
               exact hN
             have hRes := hB.1 (x₁, x₂) hpB (x₁', x₂') ⟨(u₁, u₂), hA, h1, h2⟩
             have hD := dle2_of_nat_le hRes
-            rw [dn2_add_eq, dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip] at hD
+            rw [dn2_add_eq, dd2NatOf_storage, dd2NatOf_storage, dnat2_roundtrip] at hD
             exact hD
     · intro x₁ x₂ hSub
       have hSubB : DB1.storage x₁ + DB2.storage x₂ ≤ natOfDn2 R := by
@@ -1902,7 +1978,7 @@ theorem cyclic_pair_dissipative_invariant_equiv :
         have hStep := hPF (q₁, q₂) hPq
         refine Part2.DaoliKernelExport.DAnd.conj ?_ (fun q' hRel => ?_)
         · have hD := dle2_of_nat_le hStep.1
-          rw [dn2_add_eq, dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip] at hD
+          rw [dn2_add_eq, dd2NatOf_storage, dd2NatOf_storage, dnat2_roundtrip] at hD
           exact hD
         · cases q' with | mk q₁' q₂' =>
             cases hRel with | mk u hSt => cases u with | mk u₁ u₂ =>
@@ -1922,7 +1998,7 @@ theorem cyclic_pair_dissipative_invariant_equiv :
             cases s; cases u; exact ⟨hA, h1, h2⟩) hTr
       have hRes := hB.2.2 x₁ x₂ x₁' x₂' _ hSubB hTrB
       have hD := dle2_of_nat_le hRes
-      rw [dn2_add_eq, dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip] at hD
+      rw [dn2_add_eq, dd2NatOf_storage, dd2NatOf_storage, dnat2_roundtrip] at hD
       exact hD⟩
 
 -- (25) weighted_cyclic_pair_dissipative_invariant
@@ -2006,7 +2082,7 @@ theorem weighted_cyclic_pair_dissipative_invariant_equiv :
         (Part2.DaoliKernelExport.DAnd.conj hA (Part2.DaoliKernelExport.DAnd.conj h1 h2)))
     have hN := nat_le_of_dle2 hK
     rw [dadd2_eq_add, dmul2_eq_mul, dmul2_eq_mul, nat2_roundtrip, nat2_roundtrip,
-        nat2_roundtrip, nat2_roundtrip, nat2_roundtrip] at hN
+        dd2NatTo_storage, dd2NatTo_storage, nat2_roundtrip] at hN
     exact hN,
    fun hBec w₁ w₂ X₁ U₁ Y₁ X₂ U₂ Y₂ D₁ D₂ Allowed R hNeu p hp p' hRel => by
     let DB1 := dd2NatOfKernel D₁
@@ -2031,7 +2107,7 @@ theorem weighted_cyclic_pair_dissipative_invariant_equiv :
             (x₁, x₂) hpB (x₁', x₂') ⟨(u₁, u₂), hA, h1, h2⟩
           have hD := dle2_of_nat_le hB
           rw [dn2_add_eq, dn2_mul_eq, dn2_mul_eq, dnat2_roundtrip, dnat2_roundtrip,
-              dnat2_roundtrip, dnat2_roundtrip, dnat2_roundtrip] at hD
+              dd2NatOf_storage, dd2NatOf_storage, dnat2_roundtrip] at hD
           exact hD⟩
 
 -- (26) OrderedScale.add_comm_of_interchange
@@ -2098,10 +2174,15 @@ theorem interchange_of_comm_assoc_equiv :
 -- (28) OrderedScale.interchange_iff_comm_assoc
 def interchange_iff_comm_assoc_wen_stmt : Prop :=
   ∀ (V : Type u) (M : DaoliKernelExport.OrderedScale.{u} V),
-    DaoliKernelExport.Interchange.{u} V M ↔
     DAnd
-      (∀ a b : V, DEq.{u + 1} V (OS_add.{u} V M a b) (OS_add.{u} V M b a))
-      (∀ a b c : V, DEq.{u + 1} V (OS_add.{u} V M (OS_add.{u} V M a b) c) (OS_add.{u} V M a (OS_add.{u} V M b c)))
+      (DaoliKernelExport.Interchange.{u} V M →
+        DAnd
+          (∀ a b : V, DEq.{u + 1} V (OS_add.{u} V M a b) (OS_add.{u} V M b a))
+          (∀ a b c : V, DEq.{u + 1} V (OS_add.{u} V M (OS_add.{u} V M a b) c) (OS_add.{u} V M a (OS_add.{u} V M b c))))
+      (DAnd
+        (∀ a b : V, DEq.{u + 1} V (OS_add.{u} V M a b) (OS_add.{u} V M b a))
+        (∀ a b c : V, DEq.{u + 1} V (OS_add.{u} V M (OS_add.{u} V M a b) c) (OS_add.{u} V M a (OS_add.{u} V M b c))) →
+        DaoliKernelExport.Interchange.{u} V M)
 
 def interchange_iff_comm_assoc_becoming_stmt : Prop :=
   ∀ {V : Type u} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V),
@@ -2119,26 +2200,28 @@ theorem interchange_iff_comm_assoc_equiv :
     interchange_iff_comm_assoc_wen_stmt.{u} ↔ interchange_iff_comm_assoc_becoming_stmt.{u} :=
   ⟨fun hWen {_} M => by
     have hK := hWen _ (osToKernel M)
-    exact
-      ⟨fun hI =>
-        let h := dand_iff_and.mp (hK.mp (fun a b c d => deq_iff_eq.mpr (hI a b c d)))
-        ⟨fun a b => deq_iff_eq.mp (h.1 a b), fun a b c => deq_iff_eq.mp (h.2 a b c)⟩,
-       fun ⟨hC, hA⟩ a b c d =>
-        deq_iff_eq.mp (hK.mpr (DAnd.conj
-          (fun x y => deq_iff_eq.mpr (hC x y))
-          (fun x y z0 => deq_iff_eq.mpr (hA x y z0))) a b c d)⟩,
+    cases hK with
+    | conj hFwd hBwd =>
+      exact
+        ⟨fun hI =>
+          let h := dand_iff_and.mp (hFwd (fun a b c d => deq_iff_eq.mpr (hI a b c d)))
+          ⟨fun a b => deq_iff_eq.mp (h.1 a b), fun a b c => deq_iff_eq.mp (h.2 a b c)⟩,
+         fun ⟨hC, hA⟩ a b c d =>
+          deq_iff_eq.mp (hBwd (DAnd.conj
+            (fun x y => deq_iff_eq.mpr (hC x y))
+            (fun x y z0 => deq_iff_eq.mpr (hA x y z0))) a b c d)⟩,
    fun hBec V M => by
     cases M with
     | mk z0 ad le0 hr ht hza haz ha =>
       have hB := hBec (osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha))
-      exact
-        ⟨fun hI =>
+      exact DAnd.conj
+        (fun hI =>
           let h := hB.mp (fun a b c d => deq_iff_eq.mp (hI a b c d))
-          DAnd.conj (fun a b => deq_iff_eq.mpr (h.1 a b)) (fun a b c => deq_iff_eq.mpr (h.2 a b c)),
-         fun hCA a b c d =>
+          DAnd.conj (fun a b => deq_iff_eq.mpr (h.1 a b)) (fun a b c => deq_iff_eq.mpr (h.2 a b c)))
+        (fun hCA a b c d =>
           let h := dand_iff_and.mp hCA
           deq_iff_eq.mpr (hB.mpr ⟨fun x y => deq_iff_eq.mp (h.1 x y),
-            fun x y z1 => deq_iff_eq.mp (h.2 x y z1)⟩ a b c d)⟩⟩
+            fun x y z1 => deq_iff_eq.mp (h.2 x y z1)⟩ a b c d))⟩
 
 -- (29) coupledScalePair_le
 def coupledScalePair_le_wen_stmt : Prop :=
@@ -2627,8 +2710,17 @@ theorem nat_stretch_balance_equiv :
       rw [dadd2_eq_add, nat2_roundtrip, nat2_roundtrip]
     have hS : natOfDn2 (dn2OfNat S) = S := nat2_roundtrip S
     have hN := nat_le_of_dle2 hK
-    rw [dadd2_eq_add, dadd2_eq_add, nat2_roundtrip, nat2_roundtrip, hAdd, hS,
-        total2_steps_toKernel S n (fun t => D.outRate (u t) (D.out (x t) (u t))),
+    rw [hAdd, hS] at hN
+    rw [dadd2_eq_add, dadd2_eq_add, dd2NatTo_storage, dd2NatTo_storage] at hN
+    change D.storage (x (S + n)) +
+        natOfDn2 (Part2.DaoliKernelExport.total.{0} Part2.DaoliKernelExport.DNat
+          (Part2.DaoliKernelExport.steps (dn2OfNat S) (dn2OfNat n))
+          (fun d => dn2OfNat (D.outRate (u (natOfDn2 d)) (D.out (x (natOfDn2 d)) (u (natOfDn2 d)))))) ≤
+      D.storage (x S) +
+        natOfDn2 (Part2.DaoliKernelExport.total.{0} Part2.DaoliKernelExport.DNat
+          (Part2.DaoliKernelExport.steps (dn2OfNat S) (dn2OfNat n))
+          (fun d => dn2OfNat (D.inRate (u (natOfDn2 d)) (D.out (x (natOfDn2 d)) (u (natOfDn2 d)))))) at hN
+    rw [total2_steps_toKernel S n (fun t => D.outRate (u t) (D.out (x t) (u t))),
         total2_steps_toKernel S n (fun t => D.inRate (u t) (D.out (x t) (u t)))] at hN
     exact hN,
    fun hBec X U Y D x u hRun S n => by
@@ -2638,9 +2730,27 @@ theorem nat_stretch_balance_equiv :
     have hAdd : dn2OfNat (natOfDn2 S + natOfDn2 n) = Part2.DaoliKernelExport.dadd S n := by
       rw [dn2_add_eq, dnat2_roundtrip, dnat2_roundtrip]
     have hS : dn2OfNat (natOfDn2 S) = S := dnat2_roundtrip S
+    rw [hAdd, hS] at hB
     have hD := dle2_of_nat_le hB
-    rw [← total2_steps_ofKernel S n, ← total2_steps_ofKernel S n,
-        dn2_add_eq, dn2_add_eq, dnat2_roundtrip, dnat2_roundtrip, hAdd, hS] at hD
+    rw [dn2_add_eq, dn2_add_eq, dd2NatOf_storage, dd2NatOf_storage] at hD
+    change Part2.DaoliKernelExport.Le
+      (Part2.DaoliKernelExport.dadd
+        (Part2.DaoliKernelExport.DD_storage.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (x (Part2.DaoliKernelExport.dadd S n)))
+        (dn2OfNat (Becoming.total (Becoming.steps (natOfDn2 S) (natOfDn2 n))
+          (fun k => natOfDn2 (Part2.DaoliKernelExport.DD_outRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (u (dn2OfNat k))
+            (Part2.DaoliKernelExport.DD_out.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (x (dn2OfNat k)) (u (dn2OfNat k))))))))
+      (Part2.DaoliKernelExport.dadd
+        (Part2.DaoliKernelExport.DD_storage.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (x S))
+        (dn2OfNat (Becoming.total (Becoming.steps (natOfDn2 S) (natOfDn2 n))
+          (fun k => natOfDn2 (Part2.DaoliKernelExport.DD_inRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (u (dn2OfNat k))
+            (Part2.DaoliKernelExport.DD_out.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (x (dn2OfNat k)) (u (dn2OfNat k)))))))) at hD
+    rw [← total2_steps_ofKernel S n (fun t =>
+          Part2.DaoliKernelExport.DD_outRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (u t)
+            (Part2.DaoliKernelExport.DD_out.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (x t) (u t))),
+        ← total2_steps_ofKernel S n (fun t =>
+          Part2.DaoliKernelExport.DD_inRate.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (u t)
+            (Part2.DaoliKernelExport.DD_out.{0, v, w, z} Part2.DaoliKernelExport.DNat Part2.DaoliKernelExport.natOrderedScale X U Y D (x t) (u t))),
+        dnat2_roundtrip, dnat2_roundtrip] at hD
     exact hD⟩
 
 -- ============================================================================

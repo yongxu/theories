@@ -18,7 +18,8 @@ Verifies:
   3. All 4 .wen modules elaborate via daoli_elab_wasm.wasm with goal_origin === "daoli-goal" and DCERT\x01 header.
   4. Both frozen kernel and self-hosted wen-kernel verify op 1 (identical root_id + sha256, stratum === "S1")
      and export byte-identical Lean 4 (op 2) matching WenExport/*Export.lean.
-  5. Pure Init-only static non-vacuity audit on WenEquivalence/{FiniteCountingEquiv,EvaluativeIndependenceEquiv}.lean
+  5. Pure Init-only static non-vacuity audit on all 4 WenEquivalence/*Equiv.lean files
+     (FiniteCountingEquiv, FiniteCountingLowerEquiv, EvaluativeIndependenceEquiv, EvaluativeIndependenceLowerEquiv)
      (0 axioms, 0 sorry, 0 Mathlib, 0 propext, 0 funext, 0 simp, bad_refs == 0,
      matching _wen_witness/_becoming_witness/_equiv/#print axioms).
   6. Live Lean compilation (-DwarningAsError=true, 0 axioms) when neither --no-lean nor EXACT_LEAN=0 is set.
@@ -74,10 +75,10 @@ SPECS = [
         BECOMING_DIR / "Kernel" / "FiniteCounting.lean",
         HERE / "限计下.wen",
         LEAN_EQ_DIR / "WenExport" / "FiniteCountingLowerExport.lean",
-        None,
+        LEAN_EQ_DIR / "WenEquivalence" / "FiniteCountingLowerEquiv.lean",
         10,
         10,
-        0,
+        10,
         ["Becoming.Kernel.FiniteCounting"],
     ),
     (
@@ -103,10 +104,10 @@ SPECS = [
         BECOMING_DIR / "EvaluativeIndependence.lean",
         HERE / "独界下.wen",
         LEAN_EQ_DIR / "WenExport" / "EvaluativeIndependenceLowerExport.lean",
-        None,
+        LEAN_EQ_DIR / "WenEquivalence" / "EvaluativeIndependenceLowerEquiv.lean",
         23,
         23,
-        0,
+        23,
         [
             "Becoming.EvaluativeIndependence",
             "Becoming.EvaluativeIndependence.EndogenousValues",

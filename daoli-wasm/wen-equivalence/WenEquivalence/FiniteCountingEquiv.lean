@@ -29,7 +29,7 @@ theorem natOfDn_inj : ∀ {x y : DaoliKernelExport.DNat}, natOfDn x = natOfDn y 
   | DaoliKernelExport.DNat.zero, DaoliKernelExport.DNat.zero, _ => rfl
   | DaoliKernelExport.DNat.zero, DaoliKernelExport.DNat.succ _, h => nomatch h
   | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.zero, h => nomatch h
-  | DaoliKernelExport.DNat.succ x, DaoliKernelExport.DNat.succ y, h =>
+  | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.succ _, h =>
     congrArg DaoliKernelExport.DNat.succ (natOfDn_inj (Nat.succ.inj h))
 
 theorem natOfDn_dadd : ∀ (a b : DaoliKernelExport.DNat),
@@ -91,7 +91,7 @@ theorem natLe_of_le {a b : DaoliKernelExport.DNat}
     (h : DaoliKernelExport.Le a b) : natOfDn a ≤ natOfDn b :=
   match h with
   | DaoliKernelExport.Le.refl => Nat.le_refl _
-  | DaoliKernelExport.Le.step _ h' => Nat.le_step (natLe_of_le h')
+  | DaoliKernelExport.Le.step _ h' => Nat.le_succ_of_le (natLe_of_le h')
 
 theorem le_of_natLe_nat {a b : Nat} (h : a ≤ b) :
     DaoliKernelExport.Le (dnOfNat a) (dnOfNat b) := by
@@ -144,13 +144,13 @@ theorem dlistOfList_eq_nil_iff {α : Type u} (xs : List α) :
     dlistOfList xs = DaoliKernelExport.List.nil.{u} ↔ xs = [] :=
   match xs with
   | [] => ⟨fun _ => rfl, fun _ => rfl⟩
-  | _ :: _ => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | _ :: _ => ⟨fun h => (nomatch h), fun h => (nomatch h)⟩
 
 theorem listOfDlist_eq_nil_iff {α : Type u} (xs : DaoliKernelExport.List.{u} α) :
     listOfDlist xs = [] ↔ xs = DaoliKernelExport.List.nil.{u} :=
   match xs with
   | DaoliKernelExport.List.nil => ⟨fun _ => rfl, fun _ => rfl⟩
-  | DaoliKernelExport.List.cons _ _ => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | DaoliKernelExport.List.cons _ _ => ⟨fun h => (nomatch h), fun h => (nomatch h)⟩
 
 theorem mem_listOfDlist {α : Type u} {x : α} :
     ∀ {xs : DaoliKernelExport.List.{u} α}, DaoliKernelExport.Mem.{u} α x xs → x ∈ listOfDlist xs
@@ -213,7 +213,7 @@ theorem distinctUnder_dlistOfList_iff {α : Type u} (R : α → α → Prop) :
     ∀ xs : List α,
       DaoliKernelExport.DistinctUnder.{u} α R (dlistOfList xs) ↔ Becoming.DistinctUnder R xs
   | [] => ⟨fun _ => trivial, fun _ => DaoliKernelExport.DTrue.intro⟩
-  | x :: xs =>
+  | _ :: xs =>
     ⟨fun h =>
        ⟨fun y hy hR => (dnot_iff_not _).mp
           (DaoliKernelExport.fstP _ _ h y ((mem_dlistOfList_iff y xs).mpr hy)) hR,
@@ -227,7 +227,7 @@ theorem distinctUnder_listOfDlist_iff {α : Type u} (R : α → α → Prop) :
     ∀ xs : DaoliKernelExport.List.{u} α,
       DaoliKernelExport.DistinctUnder.{u} α R xs ↔ Becoming.DistinctUnder R (listOfDlist xs)
   | DaoliKernelExport.List.nil => ⟨fun _ => trivial, fun _ => DaoliKernelExport.DTrue.intro⟩
-  | DaoliKernelExport.List.cons x xs =>
+  | DaoliKernelExport.List.cons _ xs =>
     ⟨fun h =>
        ⟨fun y hy hR => (dnot_iff_not _).mp
           (DaoliKernelExport.fstP _ _ h y ((mem_listOfDlist_iff y xs).mpr hy)) hR,
@@ -310,16 +310,17 @@ theorem cutAt_nat_iff (Rec : Nat → Prop) (N : Nat) :
   ⟨fun ⟨hNot, hBefore⟩ =>
      DaoliKernelExport.DAnd.conj
        ((dnot_iff_not _).mpr fun hN =>
-         hNot (Eq.subst (motive := Rec) (natOfDn_dnOfNat N).symm hN))
+         hNot (Eq.subst (motive := Rec) (natOfDn_dnOfNat N) hN))
        fun n hLt =>
-         Eq.subst (motive := Rec) (natOfDn_dnOfNat n)
-           (hBefore (natOfDn n)
-             (Eq.subst (motive := (natOfDn n < ·)) (natOfDn_dnOfNat N)
-               ((lt_iff_natLt n (dnOfNat N)).mp hLt))),
+         hBefore (natOfDn n)
+           (Eq.subst (motive := (natOfDn n < ·)) (natOfDn_dnOfNat N)
+             ((lt_iff_natLt n (dnOfNat N)).mp hLt)),
    fun h =>
      ⟨fun hN => (dnot_iff_not _).mp (DaoliKernelExport.fstP _ _ h)
-        (Eq.subst (motive := Rec) (natOfDn_dnOfNat N) hN),
-      fun n hLt => DaoliKernelExport.sndP _ _ h (dnOfNat n) ((lt_dnOfNat_iff n N).mpr hLt)⟩⟩
+        (Eq.subst (motive := Rec) (natOfDn_dnOfNat N).symm hN),
+      fun n hLt =>
+        Eq.subst (motive := Rec) (natOfDn_dnOfNat n)
+          (DaoliKernelExport.sndP _ _ h (dnOfNat n) ((lt_dnOfNat_iff n N).mpr hLt))⟩⟩
 
 def lNat {C : Type u} (l : DaoliKernelExport.DNat → C → DaoliKernelExport.DNat) :
     Nat → C → Nat :=
@@ -451,11 +452,13 @@ theorem noReturnAt_dn_iff {C : Type u}
   ⟨fun h =>
      ⟨fun hRec => (dnot_iff_not _).mp (DaoliKernelExport.fstP _ _ h)
         ((recoverable_dn_iff feasible keeps l N).mpr hRec),
-      fun n hLt => (recoverable_dn_iff feasible keeps l (dnOfNat n)).mp
-        (Eq.subst (motive := DaoliKernelExport.Recoverable.{u} C feasible keeps l) (dnOfNat_natOfDn _)
-          (DaoliKernelExport.sndP _ _ h (dnOfNat n)
-            ((lt_iff_natLt (dnOfNat n) N).mpr
-              (Eq.subst (motive := (· < natOfDn N)) (natOfDn_dnOfNat n).symm hLt))))⟩,
+      fun n hLt =>
+        Eq.subst (motive := Becoming.Kernel.FiniteCounting.Recoverable (feasibleOfDn feasible keeps) (fun _ => True) (lNat l))
+          (natOfDn_dnOfNat n)
+          ((recoverable_dn_iff feasible keeps l (dnOfNat n)).mp
+            (DaoliKernelExport.sndP _ _ h (dnOfNat n)
+              ((lt_iff_natLt (dnOfNat n) N).mpr
+                (Eq.subst (motive := (· < natOfDn N)) (natOfDn_dnOfNat n).symm hLt))))⟩,
    fun ⟨hNot, hBefore⟩ =>
      DaoliKernelExport.DAnd.conj
        ((dnot_iff_not _).mpr fun hRec => hNot ((recoverable_dn_iff feasible keeps l N).mp hRec))
@@ -889,9 +892,8 @@ theorem upto_length_equiv : upto_length_wen_stmt ↔ upto_length_becoming_stmt :
   constructor
   · intro h M
     have hEq := congrArg natOfDn ((deq_iff_eq _ _).mp (h (dnOfNat M)))
-    exact ((length_upto_bridge (dnOfNat M)).symm.trans
-      (Eq.subst (motive := fun k => (Becoming.Undecided.upto k).length = natOfDn (dnOfNat M))
-        (natOfDn_dnOfNat M) hEq)).trans (natOfDn_dnOfNat M)
+    exact Eq.subst (motive := fun k => (Becoming.Undecided.upto k).length = M)
+      (natOfDn_dnOfNat M) (((length_upto_bridge (dnOfNat M)).symm.trans hEq).trans (natOfDn_dnOfNat M))
   · intro h M
     have hEq := (length_upto_bridge M).trans (h (natOfDn M))
     exact (deq_iff_eq _ _).mpr (natOfDn_inj hEq)
@@ -1369,7 +1371,7 @@ theorem monotone_drain_antitone_equiv :
     have hAnti := h (fun t => natOfDn (drain (dnOfNat t))) ((monotoneNat_dn_iff drain).mp hMono) (natOfDn headroom)
     have hHold' : natOfDn (drain (dnOfNat (natOfDn n))) ≤ natOfDn headroom :=
       natLe_of_le (Eq.subst (motive := fun k => DaoliKernelExport.Le (drain k) headroom) (dnOfNat_natOfDn n).symm hHold)
-    have hRes := (le_iff_natLe _ _).mpr (hAnti (natOfDn m) (natOfDn n) ((le_iff_natLe m n).mp hLe) hHold')
+    have hRes := (le_iff_natLe _ _).mpr (@hAnti (natOfDn m) (natOfDn n) ((le_iff_natLe m n).mp hLe) hHold')
     exact Eq.subst (motive := fun k => DaoliKernelExport.Le (drain k) headroom) (dnOfNat_natOfDn m) hRes
 
 
@@ -1424,9 +1426,9 @@ theorem monotone_reserve_antitone_equiv :
       Eq.subst (motive := fun k => natOfDn floor ≤ natOfDn reserve - natOfDn (drain k)) (dnOfNat_natOfDn n).symm
         (Eq.subst (motive := (natOfDn floor ≤ ·)) (natOfDn_sub reserve (drain n))
           (natLe_of_le hHold))
-    have hRes := le_of_natLe_nat (hAnti (natOfDn m) (natOfDn n) ((le_iff_natLe m n).mp hLe) hHold')
+    have hRes := le_of_natLe_nat (@hAnti (natOfDn m) (natOfDn n) ((le_iff_natLe m n).mp hLe) hHold')
     have hRes' := Eq.subst (motive := DaoliKernelExport.Le (dnOfNat (natOfDn floor)))
-      (dnOfNat_sub (natOfNat reserve) (natOfDn (drain (dnOfNat (natOfDn m))))) hRes
+      (dnOfNat_sub (natOfDn reserve) (natOfDn (drain (dnOfNat (natOfDn m))))) hRes
     exact Eq.subst (motive := fun k => DaoliKernelExport.Le k (DaoliKernelExport.sub reserve (drain m)))
       (dnOfNat_natOfDn floor)
       (Eq.subst (motive := fun k => DaoliKernelExport.Le (dnOfNat (natOfDn floor)) (DaoliKernelExport.sub k (drain m)))
@@ -1901,8 +1903,8 @@ theorem reach_of_back_chain_equiv :
           (Eq.subst (motive := (· ≤ N)) hAddEq.symm hLe))
     have hPath := (pathIn_dlistOfList_iff xs R _ _).mp
       (h α (dlistOfList xs) R (fun n => g (natOfDn n)) (dnOfNat N) hgStep' (dnOfNat d) (dnOfNat k) hLe')
-    exact Eq.subst (motive := Becoming.Kernel.FiniteCounting.PathIn xs R (g (k + (d + 1)))) (natOfDn_dnOfNat k)
-      (Eq.subst (motive := fun a => Becoming.Kernel.FiniteCounting.PathIn xs R a (g (natOfDn (dnOfNat k))))
+    exact Eq.subst (motive := fun k' => Becoming.Kernel.FiniteCounting.PathIn xs R (g (k + (d + 1))) (g k')) (natOfDn_dnOfNat k)
+      (Eq.subst (motive := fun a => Becoming.Kernel.FiniteCounting.PathIn xs R (g a) (g (natOfDn (dnOfNat k))))
         hAddEq hPath)
   · intro h α xs R g N hgStep d k hLe
     have hgStep' : ∀ n, n < natOfDn N →
@@ -1915,16 +1917,16 @@ theorem reach_of_back_chain_equiv :
     have hAddEq : dnOfNat (natOfDn k + (natOfDn d + 1)) =
         DaoliKernelExport.dadd k (DaoliKernelExport.DNat.succ d) :=
       (dnOfNat_add (natOfDn k) (natOfDn d + 1)).trans
-        ((congrArg (fun a => DaoliKernelExport.dadd a (DaoliKernelExport.DNat.succ (dnOfNat d))) (dnOfNat_natOfDn k)).trans
+        ((congrArg (fun a => DaoliKernelExport.dadd a (DaoliKernelExport.DNat.succ (dnOfNat (natOfDn d)))) (dnOfNat_natOfDn k)).trans
           (congrArg (fun b => DaoliKernelExport.dadd k (DaoliKernelExport.DNat.succ b)) (dnOfNat_natOfDn d)))
     have hLe' : natOfDn k + (natOfDn d + 1) ≤ natOfDn N :=
       Eq.subst (motive := (· ≤ natOfDn N)) (natOfDn_dadd k (DaoliKernelExport.DNat.succ d))
         ((le_iff_natLe _ _).mp hLe)
     have hPath := (pathIn_listOfDlist_iff xs R _ _).mpr
       (h α (listOfDlist xs) R (fun n => g (dnOfNat n)) (natOfDn N) hgStep' (natOfDn d) (natOfDn k) hLe')
-    exact Eq.subst (motive := DaoliKernelExport.PathIn.{u} α xs R (g (DaoliKernelExport.dadd k (DaoliKernelExport.DNat.succ d))))
+    exact Eq.subst (motive := fun k' => DaoliKernelExport.PathIn.{u} α xs R (g (DaoliKernelExport.dadd k (DaoliKernelExport.DNat.succ d))) (g k'))
       (dnOfNat_natOfDn k)
-      (Eq.subst (motive := fun a => DaoliKernelExport.PathIn.{u} α xs R a (g (dnOfNat (natOfDn k))))
+      (Eq.subst (motive := fun a => DaoliKernelExport.PathIn.{u} α xs R (g a) (g (dnOfNat (natOfDn k))))
         hAddEq hPath)
 
 

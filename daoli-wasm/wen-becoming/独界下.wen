@@ -355,9 +355,9 @@
   确 ⟨hKeep t,hDisj _ (hKeep t)⟩。
 
 // 4. 六层范围偏序阶梯 (ScopeLadder)
-型 ReachesAlong.{v} (F:Type v) (rel:F→F→命):F→F→命 曰
-  refl (x:F):ReachesAlong.{v} F rel x x、
-  step (x:F) (y:F) (z:F) (h:ReachesAlong.{v} F rel x y) (hr:rel y z):ReachesAlong.{v} F rel x z。
+型 ReachesAlong.{v} (F:Type v) (rel:F→F→命) (x:F):F→命 曰
+  refl:ReachesAlong.{v} F rel x x、
+  step (y:F) (z:F) (h:ReachesAlong.{v} F rel x y) (hr:rel y z):ReachesAlong.{v} F rel x z。
 
 域.{u,v} (Pos:Type u) (F:Type v) 曰 {
   定 rungEmpty (_:Pos) (_:数) (_:F):命 曰 悖。
@@ -414,8 +414,9 @@
 律 reaches_ladder_iff {f:LadderFormation}:
     ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor f ↔ (f = LadderFormation.actor ∨ f = LadderFormation.sustainer) 证
   施 并证、
-  · 入 h、确 (ReachesAlong.rec.{0} LadderFormation ladderRel (函 x y _=>x = LadderFormation.actor→y = LadderFormation.actor ∨ y = LadderFormation.sustainer)
-      (函 x eq=>左择 eq) (函 x y z _ hr _ _=>右择 (sndP hr)) LadderFormation.actor f h (自同 LadderFormation.actor))、
+  · 入 h、确 (ReachesAlong.rec.{0} LadderFormation ladderRel LadderFormation.actor
+      (函 y _=>y = LadderFormation.actor ∨ y = LadderFormation.sustainer)
+      (左择 (自同 LadderFormation.actor)) (函 y z _ hr _=>右择 (sndP hr)) f h)、
   · 入 h、拆 h 曰 ha | hs、
     · 确 (eq_subst (函 z=>ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) (eq_symm ha) (ReachesAlong.refl LadderFormation ladderRel LadderFormation.actor))、
     · 确 (eq_subst (函 z=>ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) (eq_symm hs)

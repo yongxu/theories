@@ -294,6 +294,13 @@ function computePlan(opts) {
         f.startsWith("daoli-wasm/web/")
       ) {
         selectedStages.add("22");
+        if (f.startsWith("daoli-wasm/web/")) selectedStages.add("24");
+      } else if (
+        f === "daoli-wasm/tests/test_web_ide_wen3.mjs" ||
+        f === "daoli-wasm/tests/test_wen3_repl.mjs" ||
+        f === "daoli-wasm/scripts/wen3_repl.mjs"
+      ) {
+        selectedStages.add("24");
       } else if (f.startsWith("daoli-wasm/runtime/")) {
         selectedStages.add("8");
         selectedStages.add("22");
@@ -887,19 +894,38 @@ if (activeStages.has("24")) {
     repoRoot,
     wen6InnerEnv,
   );
-  if (existsSync(path.join(repoRoot, "daoli-wasm/wen-becoming/verify_m2c.py"))) {
-    run(
-      "24g. WEN6 M2c Becoming FiniteCounting + EvaluativeIndependence static/WASM gate (--no-lean)",
-      "python3",
-      ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2c.py", "--no-lean"],
-      repoRoot,
-      wen6InnerEnv,
-    );
-  }
+  run(
+    "24g. WEN6 M2c Becoming FiniteCounting + EvaluativeIndependence static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2c.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
   run(
     "24h. WEN6 M4 Wall-4 stratified wen-meta static/WASM gate (--no-lean)",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-meta/verify_m4.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24i. WEN6 WenEquivalence standalone static audit (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-equivalence/check_wen_equivalence.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24j. WEN3 Unified Dual-Mirror Web IDE E2E (test_web_ide_wen3.mjs)",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_web_ide_wen3.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24k. WEN3 Interactive Dual-Mirror REPL & M5 19-module audit (test_wen3_repl.mjs)",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen3_repl.mjs"],
     repoRoot,
     wen6InnerEnv,
   );
@@ -921,15 +947,13 @@ if (activeStages.has("25")) {
     repoRoot,
     wen6LeanEnv,
   );
-  if (existsSync(path.join(repoRoot, "daoli-wasm/wen-becoming/verify_m2c.py"))) {
-    run(
-      "25c. WEN6 M2c live Lean 4.30 zero-axiom equivalence gate",
-      "python3",
-      ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2c.py"],
-      repoRoot,
-      wen6LeanEnv,
-    );
-  }
+  run(
+    "25c. WEN6 M2c live Lean 4.30 zero-axiom equivalence gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2c.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
   run(
     "25d. WEN6 M4 live Lean 4.30 Wall-4 self-proof zero-axiom replay",
     "python3",

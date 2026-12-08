@@ -43,7 +43,7 @@ theorem natOfDn_inj : ∀ {x y : DaoliKernelExport.DNat}, natOfDn x = natOfDn y 
   | DaoliKernelExport.DNat.zero, DaoliKernelExport.DNat.zero, _ => rfl
   | DaoliKernelExport.DNat.zero, DaoliKernelExport.DNat.succ _, h => nomatch h
   | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.zero, h => nomatch h
-  | DaoliKernelExport.DNat.succ x, DaoliKernelExport.DNat.succ y, h =>
+  | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.succ _, h =>
     congrArg DaoliKernelExport.DNat.succ (natOfDn_inj (Nat.succ.inj h))
 
 theorem natOfDn_dadd : ∀ (a b : DaoliKernelExport.DNat),
@@ -79,6 +79,10 @@ theorem dand_iff_and (A B : Prop) : DaoliKernelExport.DAnd A B ↔ A ∧ B :=
   ⟨fun h => ⟨DaoliKernelExport.fstP A B h, DaoliKernelExport.sndP A B h⟩,
    fun ⟨a, b⟩ => DaoliKernelExport.DAnd.conj a b⟩
 
+theorem dand_imp_iff_iff {A B : Prop} : DaoliKernelExport.DAnd (A → B) (B → A) ↔ (A ↔ B) :=
+  ⟨fun h => ⟨DaoliKernelExport.fstP _ _ h, DaoliKernelExport.sndP _ _ h⟩,
+   fun h => DaoliKernelExport.DAnd.conj h.1 h.2⟩
+
 theorem dor_iff_or (A B : Prop) : DaoliKernelExport.DOr A B ↔ A ∨ B :=
   ⟨fun h => @DaoliKernelExport.DOr.rec A B (fun _ => A ∨ B) Or.inl Or.inr h,
    fun h => match h with
@@ -99,7 +103,7 @@ theorem natLe_of_le {a b : DaoliKernelExport.DNat}
     (h : DaoliKernelExport.Le a b) : natOfDn a ≤ natOfDn b :=
   match h with
   | DaoliKernelExport.Le.refl => Nat.le_refl _
-  | DaoliKernelExport.Le.step _ h' => Nat.le_step (natLe_of_le h')
+  | DaoliKernelExport.Le.step _ h' => Nat.le_succ_of_le (natLe_of_le h')
 
 theorem le_of_natLe_nat {a b : Nat} (h : a ≤ b) :
     DaoliKernelExport.Le (dnOfNat a) (dnOfNat b) := by
@@ -137,11 +141,11 @@ theorem rivalPredicate_iff {I : Type u} (P : I → Prop) :
     have ⟨R, hAnd⟩ := (dexists_iff_exists _).mp h
     have ⟨hEqv, hEx⟩ := (dand_iff_and _ _).mp hAnd
     have ⟨i, hi⟩ := (dexists_iff_exists _).mp hEx
-    exact ⟨R, fun j => (dand_iff_and _ _).mp (hEqv j), i, (dnot_iff_not _).mp hi⟩
+    exact ⟨R, fun j => dand_imp_iff_iff.mp (hEqv j), i, (dnot_iff_not _).mp hi⟩
   · intro ⟨R, hEqv, i, hi⟩
     refine DaoliKernelExport.Exists.mk R (DaoliKernelExport.DAnd.conj ?_ ?_)
     · intro j
-      exact (dand_iff_and _ _).mpr (hEqv j)
+      exact dand_imp_iff_iff.mpr (hEqv j)
     · exact DaoliKernelExport.Exists.mk i ((dnot_iff_not _).mpr hi)
 
 def wNat {Pos : Type u} {F : Type v}
@@ -322,7 +326,7 @@ theorem nonMyopic_wNat_iff {Pos : Type u} {F : Type v}
     (T K : DaoliKernelExport.DNat) :
     Becoming.EvaluativeIndependence.NonMyopic (wNat w0) (natOfDn T) (natOfDn K) ↔
       DaoliKernelExport.NonMyopic.{u, v} Pos F w0 T K :=
-  ⟨fun h hDom => h ((horizonDominated_wNat_iff w0 T K).mpr hDom),
+  ⟨fun h hDom => False.elim (h ((horizonDominated_wNat_iff w0 T K).mpr hDom)),
    fun h hDom => (dnot_iff_not _).mp h ((horizonDominated_wNat_iff w0 T K).mp hDom)⟩
 
 theorem nonWindowMyopic_wDn_iff {Pos : Type u} {F : Type v}
@@ -337,7 +341,7 @@ theorem nonWindowMyopic_wNat_iff {Pos : Type u} {F : Type v}
     (T N K : DaoliKernelExport.DNat) :
     Becoming.EvaluativeIndependence.NonWindowMyopic (wNat w0) (natOfDn T) (natOfDn N) (natOfDn K) ↔
       DaoliKernelExport.NonWindowMyopic.{u, v} Pos F w0 T N K :=
-  ⟨fun h hDom => h ((windowDominated_wNat_iff w0 T N K).mpr hDom),
+  ⟨fun h hDom => False.elim (h ((windowDominated_wNat_iff w0 T N K).mpr hDom)),
    fun h hDom => (dnot_iff_not _).mp h ((windowDominated_wNat_iff w0 T N K).mp hDom)⟩
 
 theorem myopicWeight_nat_pt {Pos : Type u} {F : Type v}
@@ -360,10 +364,9 @@ def dPairOfPair (a : Becoming.EvaluativeIndependence.TwoOutcomePair) :
     DaoliKernelExport.TwoOutcomePair :=
   DaoliKernelExport.TwoOutcomePair.mk (dnOfNat a.first) (dnOfNat a.second)
 
-def pairOfDPair (a : DaoliKernelExport.TwoOutcomePair) :
-    Becoming.EvaluativeIndependence.TwoOutcomePair :=
-  ⟨natOfDn (DaoliKernelExport.TwoOutcomePair.first a),
-   natOfDn (DaoliKernelExport.TwoOutcomePair.second a)⟩
+def pairOfDPair : DaoliKernelExport.TwoOutcomePair →
+    Becoming.EvaluativeIndependence.TwoOutcomePair
+  | DaoliKernelExport.TwoOutcomePair.mk f s => ⟨natOfDn f, natOfDn s⟩
 
 theorem pairOfDPair_dPairOfPair (a : Becoming.EvaluativeIndependence.TwoOutcomePair) :
     pairOfDPair (dPairOfPair a) = a := by
@@ -385,13 +388,13 @@ theorem natLe_true_of_le : ∀ {a b : DaoliKernelExport.DNat},
   | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.zero, h =>
     absurd h (Nat.not_succ_le_zero _)
   | DaoliKernelExport.DNat.succ a, DaoliKernelExport.DNat.succ b, h =>
-    natLe_true_of_le (Nat.le_of_succ_le_succ h)
+    @natLe_true_of_le a b (Nat.le_of_succ_le_succ h)
 
 theorem le_of_natLe_true : ∀ {a b : DaoliKernelExport.DNat},
     DaoliKernelExport.natLe a b = DaoliKernelExport.DBool.btrue → natOfDn a ≤ natOfDn b
   | DaoliKernelExport.DNat.zero, _, _ => Nat.zero_le _
   | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.zero, h => nomatch h
-  | DaoliKernelExport.DNat.succ a, DaoliKernelExport.DNat.succ b, h =>
+  | DaoliKernelExport.DNat.succ _, DaoliKernelExport.DNat.succ _, h =>
     Nat.succ_le_succ (le_of_natLe_true h)
 
 theorem natOfDn_pairMin (a : DaoliKernelExport.TwoOutcomePair) :
@@ -400,11 +403,14 @@ theorem natOfDn_pairMin (a : DaoliKernelExport.TwoOutcomePair) :
   cases a with
   | mk f s =>
     unfold DaoliKernelExport.pairMin Becoming.EvaluativeIndependence.pairMin pairOfDPair
+      DaoliKernelExport.TwoOutcomePair.first DaoliKernelExport.TwoOutcomePair.second
     dsimp only
     cases hB : DaoliKernelExport.natLe f s with
     | btrue =>
+      dsimp only [DaoliKernelExport.condN]
       exact (if_pos (le_of_natLe_true hB)).symm
     | bfalse =>
+      dsimp only [DaoliKernelExport.condN]
       have hNot : ¬ natOfDn f ≤ natOfDn s := fun hLe =>
         nomatch (natLe_true_of_le hLe).symm.trans hB
       exact (if_neg hNot).symm
@@ -415,11 +421,14 @@ theorem natOfDn_pairMax (a : DaoliKernelExport.TwoOutcomePair) :
   cases a with
   | mk f s =>
     unfold DaoliKernelExport.pairMax Becoming.EvaluativeIndependence.pairMax pairOfDPair
+      DaoliKernelExport.TwoOutcomePair.first DaoliKernelExport.TwoOutcomePair.second
     dsimp only
     cases hB : DaoliKernelExport.natLe f s with
     | btrue =>
+      dsimp only [DaoliKernelExport.condN]
       exact (if_pos (le_of_natLe_true hB)).symm
     | bfalse =>
+      dsimp only [DaoliKernelExport.condN]
       have hNot : ¬ natOfDn f ≤ natOfDn s := fun hLe =>
         nomatch (natLe_true_of_le hLe).symm.trans hB
       exact (if_neg hNot).symm
@@ -485,17 +494,18 @@ theorem localContextValid_d_iff (c : Becoming.EvaluativeIndependence.TriangleCon
     DaoliKernelExport.LocalContextValid (dCtx c) assign ↔
       Becoming.EvaluativeIndependence.LocalContextValid c (fun v => boolOfDb (assign (dTriVar v))) := by
   cases c <;>
-    exact ⟨fun hNe hEq => (dnot_iff_not _).mp hNe
-      ((dbOfBool_boolOfDb _).symm.trans ((congrArg dbOfBool hEq).trans (dbOfBool_boolOfDb _))),
-     fun hNe hEq => hNe (congrArg boolOfDb hEq)⟩
+    exact ⟨fun hNe hEq => (dnot_iff_not _).mp hNe ((deq_iff_eq _ _).mpr
+      ((dbOfBool_boolOfDb _).symm.trans ((congrArg dbOfBool hEq).trans (dbOfBool_boolOfDb _)))),
+     fun hNe hEq => False.elim (hNe (congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)))⟩
 
 theorem localContextValid_b_iff (c : DaoliKernelExport.TriangleContext)
     (assign : Becoming.EvaluativeIndependence.TriVar → Bool) :
     Becoming.EvaluativeIndependence.LocalContextValid (ctxOfD c) assign ↔
       DaoliKernelExport.LocalContextValid c (fun v => dbOfBool (assign (triVarOfD v))) := by
   cases c <;>
-    exact ⟨fun hNe => (dnot_iff_not _).mpr fun hEq => hNe (congrArg boolOfDb hEq),
-           fun hNe hEq => (dnot_iff_not _).mp hNe (congrArg dbOfBool hEq)⟩
+    exact ⟨fun hNe => (dnot_iff_not _).mpr fun hEq => hNe
+      ((boolOfDb_dbOfBool _).symm.trans ((congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)).trans (boolOfDb_dbOfBool _))),
+           fun hNe hEq => (dnot_iff_not _).mp hNe ((deq_iff_eq _ _).mpr (congrArg dbOfBool hEq))⟩
 
 
 /-! ## Section 1: Parameter Independence & Rival Characterization (19 theorems) -/
@@ -717,9 +727,9 @@ theorem Independent_entails_iff_universal_equiv :
       Independent_entails_iff_universal_becoming_stmt.{u, v} := by
   constructor
   · intro h D V law ind Target d v holds
-    exact (dand_iff_and _ _).mp (h D V law ind Target d v holds)
+    exact dand_imp_iff_iff.mp (h D V law ind Target d v holds)
   · intro h D V law ind Target d v holds
-    exact (dand_iff_and _ _).mpr (h D V law ind Target d v holds)
+    exact dand_imp_iff_iff.mpr (h D V law ind Target d v holds)
 
 
 -- 8. Independent_entails_iff_universal_at_dep
@@ -752,9 +762,9 @@ theorem Independent_entails_iff_universal_at_dep_equiv :
       Independent_entails_iff_universal_at_dep_becoming_stmt.{u, v} := by
   constructor
   · intro h D V law ind Target d v holds
-    exact (dand_iff_and _ _).mp (h D V law ind Target d v holds)
+    exact dand_imp_iff_iff.mp (h D V law ind Target d v holds)
   · intro h D V law ind Target d v holds
-    exact (dand_iff_and _ _).mpr (h D V law ind Target d v holds)
+    exact dand_imp_iff_iff.mpr (h D V law ind Target d v holds)
 
 
 -- 9. Independent_implies_target
@@ -858,9 +868,9 @@ theorem Independent_iff_of_weaker_equiv :
     Independent_iff_of_weaker_wen_stmt.{u, v} ↔ Independent_iff_of_weaker_becoming_stmt.{u, v} := by
   constructor
   · intro h D V help ind Target premise d entails v₀ holds weaker v
-    exact (dand_iff_and _ _).mp (h D V help ind Target premise d entails v₀ holds weaker v)
+    exact dand_imp_iff_iff.mp (h D V help ind Target premise d entails v₀ holds weaker v)
   · intro h D V help ind Target premise d entails v₀ holds weaker v
-    exact (dand_iff_and _ _).mpr (h D V help ind Target premise d entails v₀ holds weaker v)
+    exact dand_imp_iff_iff.mpr (h D V help ind Target premise d entails v₀ holds weaker v)
 
 
 -- 12. independent_necessary_countermodel
@@ -973,12 +983,12 @@ theorem witness_necessary_countermodel_equiv :
     refine ⟨fun _ _ _ hF => hF, fun _ _ hF => False.elim hF, ?_⟩
     intro hAll
     exact (dnot_iff_not _).mp hNot fun v => (deq_iff_eq _ _).mpr
-      ((congrArg dbOfBool (hAll (boolOfDb v))).trans (dbOfBool_boolOfDb v))
+      ((dbOfBool_boolOfDb v).symm.trans (congrArg dbOfBool (hAll (boolOfDb v))))
   · intro ⟨_, _, hNot⟩
     refine DaoliKernelExport.DAnd.conj (fun _ _ _ hF => hF)
       (DaoliKernelExport.DAnd.conj (fun _ _ hF => DaoliKernelExport.DFalse.rec (fun _ => _) hF) ?_)
     exact (dnot_iff_not _).mpr fun hAll => hNot fun v =>
-      (congrArg boolOfDb ((deq_iff_eq _ _).mp (hAll (dbOfBool v)))).trans (boolOfDb_dbOfBool v)
+      (boolOfDb_dbOfBool v).symm.trans (congrArg boolOfDb ((deq_iff_eq _ _).mp (hAll (dbOfBool v))))
 
 
 -- 15. rivalPredicate_iff_lacks
@@ -1296,7 +1306,8 @@ theorem nat_positive_weight_not_uniformly_window_dominated_equiv :
     have hN : natOfDn (w0 p DaoliKernelExport.DNat.zero f) + 1 =
         natOfDn (DaoliKernelExport.dadd (w0 p DaoliKernelExport.DNat.zero f)
           (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)) :=
-      (natOfDn_dadd _ _).symm
+      (natOfDn_dadd (w0 p DaoliKernelExport.DNat.zero f)
+        (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)).symm
     have hDom' := (windowDominated_wNat_iff w0 T
       (DaoliKernelExport.dadd (w0 p DaoliKernelExport.DNat.zero f)
         (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)) K).mpr hDom
@@ -1310,7 +1321,7 @@ theorem nat_positive_weight_not_uniformly_window_dominated_equiv :
 -- 22. nat_positive_weight_has_nonempty_nonWindowMyopic
 
 def nat_positive_weight_has_nonempty_nonWindowMyopic_wen_stmt : Prop :=
-  ∀ (Pos : Type u) (F : Type v) (p : Pos) (f : F) (T K : DaoliKernelExport.DNat),
+  ∀ (Pos : Type u) (F : Type v) (_ : Pos) (_ : F) (T K : DaoliKernelExport.DNat),
     DaoliKernelExport.Le (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero) K →
     ∀ (w0 : Pos → DaoliKernelExport.DNat → F → DaoliKernelExport.DNat),
       DaoliKernelExport.PositiveWeight.{u, v} Pos F w0 →
@@ -1320,7 +1331,7 @@ def nat_positive_weight_has_nonempty_nonWindowMyopic_wen_stmt : Prop :=
           (DaoliKernelExport.NonWindowMyopic.{u, v} Pos F w0 T N K)
 
 def nat_positive_weight_has_nonempty_nonWindowMyopic_becoming_stmt : Prop :=
-  ∀ (Pos : Type u) (F : Type v) (p : Pos) (f : F) (T K : Nat),
+  ∀ (Pos : Type u) (F : Type v) (_ : Pos) (_ : F) (T K : Nat),
     1 ≤ K →
     ∀ (w0 : Pos → Nat → F → Nat),
       Becoming.EvaluativeIndependence.PositiveWeight w0 →
@@ -1431,8 +1442,11 @@ theorem windowSum_myopicPositiveWeightOf_equiv :
           natOfDn (DaoliKernelExport.myopicPositiveWeightOf.{u, v} Pos F (dnOfNat peak)
             p (DaoliKernelExport.dadd (DaoliKernelExport.dadd s (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)) k) f) :=
         (natOfDn_dnOfNat _).symm.trans
-          (congrArg natOfDn ((myopicWeight_dn_pt peak p (dnOfNat (natOfDn s + 1 + natOfDn k)) f).trans
-            (congrArg (fun d => DaoliKernelExport.myopicPositiveWeightOf.{u, v} Pos F (dnOfNat peak) p d f) hAdd)))
+          (congrArg natOfDn
+            ((congrArg (fun x => dnOfNat (Becoming.EvaluativeIndependence.myopicPositiveWeightOf (Pos := Pos) (F := F) peak p x f))
+                (natOfDn_dnOfNat (natOfDn s + 1 + natOfDn k)).symm).trans
+              ((myopicWeight_dn_pt peak p (dnOfNat (natOfDn s + 1 + natOfDn k)) f).trans
+                (congrArg (fun d => DaoliKernelExport.myopicPositiveWeightOf.{u, v} Pos F (dnOfNat peak) p d f) hAdd))))
       exact (congrArg2 (· + ·) hPt ih).trans (natOfDn_dadd _ _).symm
   constructor
   · intro h Pos F peak T p f N
@@ -1504,7 +1518,10 @@ theorem positive_everywhere_yet_arbitrarily_myopic_equiv :
               ((congrArg (· + 1) (natOfDn_dnOfNat N).symm).trans
                 (natOfDn_dadd (dnOfNat N) (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)).symm)).trans
             (natOfDn_mul (dnOfNat K) _).symm)).trans
-        (natOfDn_dadd _ _).symm))
+        (natOfDn_dadd
+          (DaoliKernelExport.mul (dnOfNat K)
+            (DaoliKernelExport.dadd (dnOfNat N) (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)))
+          (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero)).symm))
   have hSumEqB : ∀ (Pos : Type u) (F : Type v) (peak : Nat) (p : Pos) (f : F) (s M : Nat),
       Becoming.EvaluativeIndependence.windowSum
         (Becoming.EvaluativeIndependence.myopicPositiveWeightOf (Pos := Pos) (F := F) peak) p f (s + 1) M =
@@ -1526,8 +1543,11 @@ theorem positive_everywhere_yet_arbitrarily_myopic_equiv :
               (DaoliKernelExport.dadd (dnOfNat s) (DaoliKernelExport.DNat.succ DaoliKernelExport.DNat.zero))
               (dnOfNat k)) f) :=
         (natOfDn_dnOfNat _).symm.trans
-          (congrArg natOfDn ((myopicWeight_dn_pt peak p (dnOfNat (s + 1 + k)) f).trans
-            (congrArg (fun d => DaoliKernelExport.myopicPositiveWeightOf.{u, v} Pos F (dnOfNat peak) p d f) hAdd)))
+          (congrArg natOfDn
+            ((congrArg (fun x => dnOfNat (Becoming.EvaluativeIndependence.myopicPositiveWeightOf (Pos := Pos) (F := F) peak p x f))
+                (natOfDn_dnOfNat (s + 1 + k)).symm).trans
+              ((myopicWeight_dn_pt peak p (dnOfNat (s + 1 + k)) f).trans
+                (congrArg (fun d => DaoliKernelExport.myopicPositiveWeightOf.{u, v} Pos F (dnOfNat peak) p d f) hAdd))))
       exact (congrArg2 (· + ·) hPt ih).trans (natOfDn_dadd _ _).symm
   have hSumEqD : ∀ (Pos : Type u) (F : Type v) (peak : DaoliKernelExport.DNat) (p : Pos) (f : F)
       (s M : DaoliKernelExport.DNat),
@@ -1621,7 +1641,7 @@ theorem positive_everywhere_yet_arbitrarily_myopic_equiv :
       exact Eq.subst (motive := (· < K * (N + 1) + 1)) hEqL.symm
         (Eq.subst (motive := (_ < ·)) (natOfDn_dnOfNat _) hL)
     · intro hNM
-      exact (dnot_iff_not _).mp hNotNM (fun hD => hNM fun p f t hLt =>
+      exact (dnot_iff_not _).mp hNotNM (fun hD => False.elim (hNM fun p f t hLt =>
         let hV := (lt_iff_natLt _ _).mp (hD p f (dnOfNat t) ((lt_dnOfNat_iff T t).mpr hLt))
         have hPtEq : natOfDn (DaoliKernelExport.myopicPositiveWeightOf.{u, v} Pos F (dnOfNat (K * (N + 1) + 1)) p (dnOfNat t) f) =
             Becoming.EvaluativeIndependence.myopicPositiveWeightOf (Pos := Pos) (F := F) (K * (N + 1) + 1) p t f :=
@@ -1631,14 +1651,14 @@ theorem positive_everywhere_yet_arbitrarily_myopic_equiv :
             (myopicWeight_nat_pt (dnOfNat (K * (N + 1) + 1)) p t f)
         Eq.subst (motive := (· < K * (N + 1) + 1))
           ((natOfDn_mul _ _).trans (congrArg2 (· * ·) (natOfDn_dnOfNat K) hPtEq))
-          (Eq.subst (motive := (_ < ·)) (natOfDn_dnOfNat _) hV))
+          (Eq.subst (motive := (_ < ·)) (natOfDn_dnOfNat _) hV)))
     · intro hNWM
-      exact (dnot_iff_not _).mp hNotNWM (fun hW => hNWM fun p f =>
+      exact (dnot_iff_not _).mp hNotNWM (fun hW => False.elim (hNWM fun p f =>
         let hV := (lt_iff_natLt _ _).mp (hW p f)
         Eq.subst (motive := (· < K * (N + 1) + 1))
           ((natOfDn_mul _ _).trans (congrArg2 (· * ·) (natOfDn_dnOfNat K)
             (hSumEqB Pos F (K * (N + 1) + 1) p f T N).symm))
-          (Eq.subst (motive := (_ < ·)) (natOfDn_dnOfNat _) hV))
+          (Eq.subst (motive := (_ < ·)) (natOfDn_dnOfNat _) hV)))
   · intro h Pos F T N K
     have raw := h Pos F (natOfDn T) (natOfDn N) (natOfDn K)
     let pkD := DaoliKernelExport.dadd
@@ -1758,7 +1778,7 @@ theorem nonWindowMyopic_not_entails_equiv :
     refine (dnot_iff_not _).mpr (h D Pos F law d holds (natOfDn T) (natOfDn N) (natOfDn K)) ?_
     intro d' w0 hLaw hPos
     exact (nonWindowMyopic_wDn_iff w0 (natOfDn T) (natOfDn N) (natOfDn K)).mp
-      (Eq.subst (motive := fun t => DaoliKernelExport.NonWindowMyopic.{v, w} Pos F (wDn w0) t (dnOfNat (natOfDn N)) (dnOfNat (natOfNat K)))
+      (Eq.subst (motive := fun t => DaoliKernelExport.NonWindowMyopic.{v, w} Pos F (wDn w0) t (dnOfNat (natOfDn N)) (dnOfNat (natOfDn K)))
         (dnOfNat_natOfDn T).symm
         (Eq.subst (motive := fun n => DaoliKernelExport.NonWindowMyopic.{v, w} Pos F (wDn w0) T n (dnOfNat (natOfDn K)))
           (dnOfNat_natOfDn N).symm
@@ -1837,9 +1857,9 @@ theorem sumBetter_b_iff (a b : DaoliKernelExport.TwoOutcomePair) :
     Becoming.EvaluativeIndependence.SumBetter (pairOfDPair a) (pairOfDPair b) ↔
       DaoliKernelExport.SumBetter a b := by
   have h := sumBetter_d_iff (pairOfDPair a) (pairOfDPair b)
-  exact (Eq.subst (motive := fun x => DaoliKernelExport.SumBetter x (dPairOfPair (pairOfDPair b)) ↔ _)
+  exact (Eq.subst (motive := fun x => DaoliKernelExport.SumBetter x b ↔ Becoming.EvaluativeIndependence.SumBetter (pairOfDPair a) (pairOfDPair b))
     (dPairOfPair_pairOfDPair a)
-    (Eq.subst (motive := fun y => DaoliKernelExport.SumBetter a y ↔ _)
+    (Eq.subst (motive := fun y => DaoliKernelExport.SumBetter (dPairOfPair (pairOfDPair a)) y ↔ Becoming.EvaluativeIndependence.SumBetter (pairOfDPair a) (pairOfDPair b))
       (dPairOfPair_pairOfDPair b) h)).symm
 
 theorem floorBetter_d_iff (a b : Becoming.EvaluativeIndependence.TwoOutcomePair) :
@@ -1855,9 +1875,9 @@ theorem floorBetter_b_iff (a b : DaoliKernelExport.TwoOutcomePair) :
     Becoming.EvaluativeIndependence.FloorBetter (pairOfDPair a) (pairOfDPair b) ↔
       DaoliKernelExport.FloorBetter a b := by
   have h := floorBetter_d_iff (pairOfDPair a) (pairOfDPair b)
-  exact (Eq.subst (motive := fun x => DaoliKernelExport.FloorBetter x (dPairOfPair (pairOfDPair b)) ↔ _)
+  exact (Eq.subst (motive := fun x => DaoliKernelExport.FloorBetter x b ↔ Becoming.EvaluativeIndependence.FloorBetter (pairOfDPair a) (pairOfDPair b))
     (dPairOfPair_pairOfDPair a)
-    (Eq.subst (motive := fun y => DaoliKernelExport.FloorBetter a y ↔ _)
+    (Eq.subst (motive := fun y => DaoliKernelExport.FloorBetter (dPairOfPair (pairOfDPair a)) y ↔ Becoming.EvaluativeIndependence.FloorBetter (pairOfDPair a) (pairOfDPair b))
       (dPairOfPair_pairOfDPair b) h)).symm
 
 theorem lexiMinBetter_d_iff (a b : Becoming.EvaluativeIndependence.TwoOutcomePair) :
@@ -1892,9 +1912,9 @@ theorem lexiMinBetter_b_iff (a b : DaoliKernelExport.TwoOutcomePair) :
     Becoming.EvaluativeIndependence.LexiMinBetter (pairOfDPair a) (pairOfDPair b) ↔
       DaoliKernelExport.LexiMinBetter a b := by
   have h := lexiMinBetter_d_iff (pairOfDPair a) (pairOfDPair b)
-  exact (Eq.subst (motive := fun x => DaoliKernelExport.LexiMinBetter x (dPairOfPair (pairOfDPair b)) ↔ _)
+  exact (Eq.subst (motive := fun x => DaoliKernelExport.LexiMinBetter x b ↔ Becoming.EvaluativeIndependence.LexiMinBetter (pairOfDPair a) (pairOfDPair b))
     (dPairOfPair_pairOfDPair a)
-    (Eq.subst (motive := fun y => DaoliKernelExport.LexiMinBetter a y ↔ _)
+    (Eq.subst (motive := fun y => DaoliKernelExport.LexiMinBetter (dPairOfPair (pairOfDPair a)) y ↔ Becoming.EvaluativeIndependence.LexiMinBetter (pairOfDPair a) (pairOfDPair b))
       (dPairOfPair_pairOfDPair b) h)).symm
 
 theorem strictOrder_d_iff (ord : DaoliKernelExport.TwoOutcomePair → DaoliKernelExport.TwoOutcomePair → Prop) :
@@ -1947,18 +1967,18 @@ theorem swapInvariant_d_iff (ord : DaoliKernelExport.TwoOutcomePair → DaoliKer
   constructor
   · intro h a b
     have ⟨hL, hR⟩ := (dand_iff_and _ _).mp (h (dPairOfPair a) (dPairOfPair b))
-    exact ⟨(dand_iff_and _ _).mp hL, (dand_iff_and _ _).mp hR⟩
+    exact ⟨dand_imp_iff_iff.mp hL, dand_imp_iff_iff.mp hR⟩
   · intro h a b
     have hIff := h (pairOfDPair a) (pairOfDPair b)
-    have hL := Eq.subst (motive := fun x => (ord (DaoliKernelExport.TwoOutcomePair.swap x) (dPairOfPair (pairOfDPair b)) ↔ ord x (dPairOfPair (pairOfDPair b))))
+    have hL := Eq.subst (motive := fun x => (ord (DaoliKernelExport.TwoOutcomePair.swap x) b ↔ ord x b))
       (dPairOfPair_pairOfDPair a)
-      (Eq.subst (motive := fun y => (ord (DaoliKernelExport.TwoOutcomePair.swap a) y ↔ ord a y))
+      (Eq.subst (motive := fun y => (ord (DaoliKernelExport.TwoOutcomePair.swap (dPairOfPair (pairOfDPair a))) y ↔ ord (dPairOfPair (pairOfDPair a)) y))
         (dPairOfPair_pairOfDPair b) hIff.1)
-    have hR := Eq.subst (motive := fun x => (ord x (DaoliKernelExport.TwoOutcomePair.swap (dPairOfPair (pairOfDPair b))) ↔ ord x (dPairOfPair (pairOfDPair b))))
+    have hR := Eq.subst (motive := fun x => (ord x (DaoliKernelExport.TwoOutcomePair.swap b) ↔ ord x b))
       (dPairOfPair_pairOfDPair a)
-      (Eq.subst (motive := fun y => (ord a (DaoliKernelExport.TwoOutcomePair.swap y) ↔ ord a y))
+      (Eq.subst (motive := fun y => (ord (dPairOfPair (pairOfDPair a)) (DaoliKernelExport.TwoOutcomePair.swap y) ↔ ord (dPairOfPair (pairOfDPair a)) y))
         (dPairOfPair_pairOfDPair b) hIff.2)
-    exact DaoliKernelExport.DAnd.conj ((dand_iff_and _ _).mpr hL) ((dand_iff_and _ _).mpr hR)
+    exact DaoliKernelExport.DAnd.conj (dand_imp_iff_iff.mpr hL) (dand_imp_iff_iff.mpr hR)
 
 theorem swapInvariant_b_iff (ord : Becoming.EvaluativeIndependence.TwoOutcomePair →
     Becoming.EvaluativeIndependence.TwoOutcomePair → Prop) :
@@ -1966,19 +1986,21 @@ theorem swapInvariant_b_iff (ord : Becoming.EvaluativeIndependence.TwoOutcomePai
       DaoliKernelExport.SwapInvariant (fun a b => ord (pairOfDPair a) (pairOfDPair b)) := by
   constructor
   · intro h a b
-    exact DaoliKernelExport.DAnd.conj ((dand_iff_and _ _).mpr (h (pairOfDPair a) (pairOfDPair b)).1)
-      ((dand_iff_and _ _).mpr (h (pairOfDPair a) (pairOfDPair b)).2)
+    exact DaoliKernelExport.DAnd.conj (dand_imp_iff_iff.mpr (h (pairOfDPair a) (pairOfDPair b)).1)
+      (dand_imp_iff_iff.mpr (h (pairOfDPair a) (pairOfDPair b)).2)
   · intro h a b
     have ⟨hL, hR⟩ := (dand_iff_and _ _).mp (h (dPairOfPair a) (dPairOfPair b))
-    have hL' := (dand_iff_and _ _).mp hL
-    have hR' := (dand_iff_and _ _).mp hR
+    have hL' := dand_imp_iff_iff.mp hL
+    have hR' := dand_imp_iff_iff.mp hR
     exact
-      ⟨Eq.subst (motive := fun x => (ord x.swap (pairOfDPair (dPairOfPair b)) ↔ ord x (pairOfDPair (dPairOfPair b))))
+      ⟨Eq.subst (motive := fun x => (ord x.swap b ↔ ord x b))
          (pairOfDPair_dPairOfPair a)
-         (Eq.subst (motive := fun y => (ord a.swap y ↔ ord a y)) (pairOfDPair_dPairOfPair b) hL'),
-       Eq.subst (motive := fun x => (ord x (pairOfDPair (dPairOfPair b)).swap ↔ ord x (pairOfDPair (dPairOfPair b))))
+         (Eq.subst (motive := fun y => (ord (pairOfDPair (dPairOfPair a)).swap y ↔ ord (pairOfDPair (dPairOfPair a)) y))
+           (pairOfDPair_dPairOfPair b) hL'),
+       Eq.subst (motive := fun x => (ord x b.swap ↔ ord x b))
          (pairOfDPair_dPairOfPair a)
-         (Eq.subst (motive := fun y => (ord a y.swap ↔ ord a y)) (pairOfDPair_dPairOfPair b) hR')⟩
+         (Eq.subst (motive := fun y => (ord (pairOfDPair (dPairOfPair a)) y.swap ↔ ord (pairOfDPair (dPairOfPair a)) y))
+           (pairOfDPair_dPairOfPair b) hR')⟩
 
 theorem sortedMonotone_d_iff (ord : DaoliKernelExport.TwoOutcomePair → DaoliKernelExport.TwoOutcomePair → Prop) :
     DaoliKernelExport.SortedMonotone ord ↔
@@ -2445,7 +2467,7 @@ theorem sumBetter_strictOrder_equiv :
   · intro h
     have ⟨hIrr, hTr⟩ := (strictOrder_b_iff Becoming.EvaluativeIndependence.SumBetter).mp h
     exact DaoliKernelExport.DAnd.conj
-      (fun x hxx => (dnot_iff_not _).mp (hIrr x) ((sumBetter_b_iff x x).mpr hxx))
+      (fun x hxx => hIrr x ((sumBetter_b_iff x x).mpr hxx))
       (fun x y z hxy hyz => (sumBetter_b_iff x z).mp
         (hTr x y z ((sumBetter_b_iff x y).mpr hxy) ((sumBetter_b_iff y z).mpr hyz)))
 
@@ -2475,7 +2497,7 @@ theorem floorBetter_strictOrder_equiv :
   · intro h
     have ⟨hIrr, hTr⟩ := (strictOrder_b_iff Becoming.EvaluativeIndependence.FloorBetter).mp h
     exact DaoliKernelExport.DAnd.conj
-      (fun x hxx => (dnot_iff_not _).mp (hIrr x) ((floorBetter_b_iff x x).mpr hxx))
+      (fun x hxx => hIrr x ((floorBetter_b_iff x x).mpr hxx))
       (fun x y z hxy hyz => (floorBetter_b_iff x z).mp
         (hTr x y z ((floorBetter_b_iff x y).mpr hxy) ((floorBetter_b_iff y z).mpr hyz)))
 
@@ -2505,7 +2527,7 @@ theorem lexiMinBetter_strictOrder_equiv :
   · intro h
     have ⟨hIrr, hTr⟩ := (strictOrder_b_iff Becoming.EvaluativeIndependence.LexiMinBetter).mp h
     exact DaoliKernelExport.DAnd.conj
-      (fun x hxx => (dnot_iff_not _).mp (hIrr x) ((lexiMinBetter_b_iff x x).mpr hxx))
+      (fun x hxx => hIrr x ((lexiMinBetter_b_iff x x).mpr hxx))
       (fun x y z hxy hyz => (lexiMinBetter_b_iff x z).mp
         (hTr x y z ((lexiMinBetter_b_iff x y).mpr hxy) ((lexiMinBetter_b_iff y z).mpr hyz)))
 
@@ -2534,15 +2556,15 @@ theorem sumBetter_swapInvariant_equiv :
         fun hs => (sumBetter_d_iff a.swap b).mp (hIff.1.mpr ((sumBetter_d_iff a b).mpr hs))⟩,
        ⟨fun hs => (sumBetter_d_iff a b).mp (hIff.2.mp ((sumBetter_d_iff a b.swap).mpr hs)),
         fun hs => (sumBetter_d_iff a b.swap).mp (hIff.2.mpr ((sumBetter_d_iff a b).mpr hs))⟩⟩
-  · intro h
-    refine (swapInvariant_b_iff Becoming.EvaluativeIndependence.SumBetter).mp ?_
-    intro a b
+  · intro h a b
     have hIff := h (pairOfDPair a) (pairOfDPair b)
-    exact
-      ⟨⟨fun hs => (sumBetter_b_iff a b).mp (hIff.1.mp ((sumBetter_b_iff a.swap b).mpr hs)),
-        fun hs => (sumBetter_b_iff a.swap b).mp (hIff.1.mpr ((sumBetter_b_iff a b).mpr hs))⟩,
-       ⟨fun hs => (sumBetter_b_iff a b).mp (hIff.2.mp ((sumBetter_b_iff a b.swap).mpr hs)),
-        fun hs => (sumBetter_b_iff a b.swap).mp (hIff.2.mpr ((sumBetter_b_iff a b).mpr hs))⟩⟩
+    exact DaoliKernelExport.DAnd.conj
+      (dand_imp_iff_iff.mpr
+        ⟨fun hs => (sumBetter_b_iff a b).mp (hIff.1.mp ((sumBetter_b_iff a.swap b).mpr hs)),
+         fun hs => (sumBetter_b_iff a.swap b).mp (hIff.1.mpr ((sumBetter_b_iff a b).mpr hs))⟩)
+      (dand_imp_iff_iff.mpr
+        ⟨fun hs => (sumBetter_b_iff a b).mp (hIff.2.mp ((sumBetter_b_iff a b.swap).mpr hs)),
+         fun hs => (sumBetter_b_iff a b.swap).mp (hIff.2.mpr ((sumBetter_b_iff a b).mpr hs))⟩)
 
 
 -- 40. floorBetter_swapInvariant
@@ -2569,15 +2591,15 @@ theorem floorBetter_swapInvariant_equiv :
         fun hs => (floorBetter_d_iff a.swap b).mp (hIff.1.mpr ((floorBetter_d_iff a b).mpr hs))⟩,
        ⟨fun hs => (floorBetter_d_iff a b).mp (hIff.2.mp ((floorBetter_d_iff a b.swap).mpr hs)),
         fun hs => (floorBetter_d_iff a b.swap).mp (hIff.2.mpr ((floorBetter_d_iff a b).mpr hs))⟩⟩
-  · intro h
-    refine (swapInvariant_b_iff Becoming.EvaluativeIndependence.FloorBetter).mp ?_
-    intro a b
+  · intro h a b
     have hIff := h (pairOfDPair a) (pairOfDPair b)
-    exact
-      ⟨⟨fun hs => (floorBetter_b_iff a b).mp (hIff.1.mp ((floorBetter_b_iff a.swap b).mpr hs)),
-        fun hs => (floorBetter_b_iff a.swap b).mp (hIff.1.mpr ((floorBetter_b_iff a b).mpr hs))⟩,
-       ⟨fun hs => (floorBetter_b_iff a b).mp (hIff.2.mp ((floorBetter_b_iff a b.swap).mpr hs)),
-        fun hs => (floorBetter_b_iff a b.swap).mp (hIff.2.mpr ((floorBetter_b_iff a b).mpr hs))⟩⟩
+    exact DaoliKernelExport.DAnd.conj
+      (dand_imp_iff_iff.mpr
+        ⟨fun hs => (floorBetter_b_iff a b).mp (hIff.1.mp ((floorBetter_b_iff a.swap b).mpr hs)),
+         fun hs => (floorBetter_b_iff a.swap b).mp (hIff.1.mpr ((floorBetter_b_iff a b).mpr hs))⟩)
+      (dand_imp_iff_iff.mpr
+        ⟨fun hs => (floorBetter_b_iff a b).mp (hIff.2.mp ((floorBetter_b_iff a b.swap).mpr hs)),
+         fun hs => (floorBetter_b_iff a b.swap).mp (hIff.2.mpr ((floorBetter_b_iff a b).mpr hs))⟩)
 
 
 -- 41. lexiMinBetter_swapInvariant
@@ -2604,15 +2626,15 @@ theorem lexiMinBetter_swapInvariant_equiv :
         fun hs => (lexiMinBetter_d_iff a.swap b).mp (hIff.1.mpr ((lexiMinBetter_d_iff a b).mpr hs))⟩,
        ⟨fun hs => (lexiMinBetter_d_iff a b).mp (hIff.2.mp ((lexiMinBetter_d_iff a b.swap).mpr hs)),
         fun hs => (lexiMinBetter_d_iff a b.swap).mp (hIff.2.mpr ((lexiMinBetter_d_iff a b).mpr hs))⟩⟩
-  · intro h
-    refine (swapInvariant_b_iff Becoming.EvaluativeIndependence.LexiMinBetter).mp ?_
-    intro a b
+  · intro h a b
     have hIff := h (pairOfDPair a) (pairOfDPair b)
-    exact
-      ⟨⟨fun hs => (lexiMinBetter_b_iff a b).mp (hIff.1.mp ((lexiMinBetter_b_iff a.swap b).mpr hs)),
-        fun hs => (lexiMinBetter_b_iff a.swap b).mp (hIff.1.mpr ((lexiMinBetter_b_iff a b).mpr hs))⟩,
-       ⟨fun hs => (lexiMinBetter_b_iff a b).mp (hIff.2.mp ((lexiMinBetter_b_iff a b.swap).mpr hs)),
-        fun hs => (lexiMinBetter_b_iff a b.swap).mp (hIff.2.mpr ((lexiMinBetter_b_iff a b).mpr hs))⟩⟩
+    exact DaoliKernelExport.DAnd.conj
+      (dand_imp_iff_iff.mpr
+        ⟨fun hs => (lexiMinBetter_b_iff a b).mp (hIff.1.mp ((lexiMinBetter_b_iff a.swap b).mpr hs)),
+         fun hs => (lexiMinBetter_b_iff a.swap b).mp (hIff.1.mpr ((lexiMinBetter_b_iff a b).mpr hs))⟩)
+      (dand_imp_iff_iff.mpr
+        ⟨fun hs => (lexiMinBetter_b_iff a b).mp (hIff.2.mp ((lexiMinBetter_b_iff a b.swap).mpr hs)),
+         fun hs => (lexiMinBetter_b_iff a b.swap).mp (hIff.2.mpr ((lexiMinBetter_b_iff a b).mpr hs))⟩)
 
 
 -- 42. sumBetter_sortedMonotone
@@ -2634,10 +2656,9 @@ theorem sumBetter_sortedMonotone_equiv :
   constructor
   · intro h a b hCond
     exact (sumBetter_d_iff a b).mp ((sortedMonotone_d_iff DaoliKernelExport.SumBetter).mp h a b hCond)
-  · intro h
-    refine (sortedMonotone_b_iff Becoming.EvaluativeIndependence.SumBetter).mp ?_
-    intro a b hCond
-    exact (sumBetter_b_iff a b).mp (h a b hCond)
+  · intro h a b hCond
+    exact (sumBetter_b_iff a b).mp
+      (((sortedMonotone_b_iff Becoming.EvaluativeIndependence.SumBetter).mp h) a b hCond)
 
 
 -- 43. lexiMinBetter_sortedMonotone
@@ -2659,10 +2680,9 @@ theorem lexiMinBetter_sortedMonotone_equiv :
   constructor
   · intro h a b hCond
     exact (lexiMinBetter_d_iff a b).mp ((sortedMonotone_d_iff DaoliKernelExport.LexiMinBetter).mp h a b hCond)
-  · intro h
-    refine (sortedMonotone_b_iff Becoming.EvaluativeIndependence.LexiMinBetter).mp ?_
-    intro a b hCond
-    exact (lexiMinBetter_b_iff a b).mp (h a b hCond)
+  · intro h a b hCond
+    exact (lexiMinBetter_b_iff a b).mp
+      (((sortedMonotone_b_iff Becoming.EvaluativeIndependence.LexiMinBetter).mp h) a b hCond)
 
 
 -- 44. componentMonotone_of_sortedMonotone
@@ -2787,7 +2807,7 @@ theorem pairOrder_not_entails_both_equiv :
       have hSO' : DaoliKernelExport.StrictOrder.{0} DaoliKernelExport.TwoOutcomePair ordD :=
         have ⟨hIrr, hTr⟩ := (strictOrder_b_iff ord).mp hSO
         DaoliKernelExport.DAnd.conj
-          (fun x hx => (dnot_iff_not _).mp (hIrr x) ((hIff x x).mpr hx))
+          (fun x hx => hIrr x ((hIff x x).mpr hx))
           (fun x y z hxy hyz => (hIff x z).mp (hTr x y z ((hIff x y).mpr hxy) ((hIff y z).mpr hyz)))
       have hSM' : DaoliKernelExport.SortedMonotone ordD := fun x y hC =>
         (hIff x y).mp (((sortedMonotone_b_iff ord).mp hSM) x y hC)
@@ -2797,7 +2817,7 @@ theorem pairOrder_not_entails_both_equiv :
       have hSO' : DaoliKernelExport.StrictOrder.{0} DaoliKernelExport.TwoOutcomePair ordD :=
         have ⟨hIrr, hTr⟩ := (strictOrder_b_iff ord).mp hSO
         DaoliKernelExport.DAnd.conj
-          (fun x hx => (dnot_iff_not _).mp (hIrr x) ((hIff x x).mpr hx))
+          (fun x hx => hIrr x ((hIff x x).mpr hx))
           (fun x y z hxy hyz => (hIff x z).mp (hTr x y z ((hIff x y).mpr hxy) ((hIff y z).mpr hyz)))
       have hSM' : DaoliKernelExport.SortedMonotone ordD := fun x y hC =>
         (hIff x y).mp (((sortedMonotone_b_iff ord).mp hSM) x y hC)
@@ -2885,14 +2905,12 @@ theorem utilitarianBetter_pareto_becoming_witness : utilitarianBetter_pareto_bec
 theorem utilitarianBetter_pareto_equiv :
     utilitarianBetter_pareto_wen_stmt ↔ utilitarianBetter_pareto_becoming_stmt := by
   constructor
-  · intro h
-    refine (componentMonotone_b_iff Becoming.EvaluativeIndependence.UtilitarianBetter).mp ?_
-    intro a b hCond
-    exact (sumBetter_b_iff a b).mp ((componentMonotone_d_iff DaoliKernelExport.SumBetter).mp h a b hCond)
-  · intro h
-    refine (componentMonotone_d_iff DaoliKernelExport.UtilitarianBetter).mp ?_
-    intro a b hCond
-    exact (sumBetter_d_iff a b).mp ((componentMonotone_b_iff Becoming.EvaluativeIndependence.SumBetter).mp h a b hCond)
+  · intro h a b hCond
+    exact (sumBetter_d_iff a b).mp
+      (((componentMonotone_d_iff DaoliKernelExport.UtilitarianBetter).mp h) a b hCond)
+  · intro h a b hCond
+    exact (sumBetter_b_iff a b).mp
+      (((componentMonotone_b_iff Becoming.EvaluativeIndependence.UtilitarianBetter).mp h) a b hCond)
 
 
 -- 50. leximinBetter_pareto
@@ -2912,14 +2930,12 @@ theorem leximinBetter_pareto_becoming_witness : leximinBetter_pareto_becoming_st
 theorem leximinBetter_pareto_equiv :
     leximinBetter_pareto_wen_stmt ↔ leximinBetter_pareto_becoming_stmt := by
   constructor
-  · intro h
-    refine (componentMonotone_b_iff Becoming.EvaluativeIndependence.LeximinBetter).mp ?_
-    intro a b hCond
-    exact (lexiMinBetter_b_iff a b).mp ((componentMonotone_d_iff DaoliKernelExport.LexiMinBetter).mp h a b hCond)
-  · intro h
-    refine (componentMonotone_d_iff DaoliKernelExport.LeximinBetter).mp ?_
-    intro a b hCond
-    exact (lexiMinBetter_d_iff a b).mp ((componentMonotone_b_iff Becoming.EvaluativeIndependence.LexiMinBetter).mp h a b hCond)
+  · intro h a b hCond
+    exact (lexiMinBetter_d_iff a b).mp
+      (((componentMonotone_d_iff DaoliKernelExport.LeximinBetter).mp h) a b hCond)
+  · intro h a b hCond
+    exact (lexiMinBetter_b_iff a b).mp
+      (((componentMonotone_b_iff Becoming.EvaluativeIndependence.LeximinBetter).mp h) a b hCond)
 
 
 -- 51. leximinBetter_prefers_bothSupported
@@ -3700,10 +3716,13 @@ theorem triangle_no_global_classical_assignment_equiv :
     refine (dnot_iff_not _).mp h
       (DaoliKernelExport.Exists.mk (fun v => dbOfBool (g (triVarOfD v))) ?_)
     exact DaoliKernelExport.DAnd.conj
-      ((dnot_iff_not _).mpr fun hEq => h01 (congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)))
+      ((dnot_iff_not _).mpr fun hEq => h01
+        ((boolOfDb_dbOfBool _).symm.trans ((congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)).trans (boolOfDb_dbOfBool _))))
       (DaoliKernelExport.DAnd.conj
-        ((dnot_iff_not _).mpr fun hEq => h12 (congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)))
-        ((dnot_iff_not _).mpr fun hEq => h20 (congrArg boolOfDb ((deq_iff_eq _ _).mp hEq))))
+        ((dnot_iff_not _).mpr fun hEq => h12
+          ((boolOfDb_dbOfBool _).symm.trans ((congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)).trans (boolOfDb_dbOfBool _))))
+        ((dnot_iff_not _).mpr fun hEq => h20
+          ((boolOfDb_dbOfBool _).symm.trans ((congrArg boolOfDb ((deq_iff_eq _ _).mp hEq)).trans (boolOfDb_dbOfBool _)))))
   · intro h hEx
     have ⟨g, hAnd⟩ := (dexists_iff_exists _).mp hEx
     have ⟨h01, r1⟩ := (dand_iff_and _ _).mp hAnd
@@ -3784,11 +3803,17 @@ theorem specker_contextual_valuations_not_entails_equiv :
         fun c => (localContextValid_b_iff c (fam (ctxOfD c))).mp (hLV (ctxOfD c))) ?_
       refine DaoliKernelExport.Exists.mk (fun v => dbOfBool (g (triVarOfD v))) fun c => ?_
       cases c with
-      | c01 => exact DaoliKernelExport.DAnd.conj ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c01).1))
+      | c01 =>
+        exact DaoliKernelExport.DAnd.conj
+          ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c01).1))
           ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c01).2))
-      | c12 => exact DaoliKernelExport.DAnd.conj ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c12).1))
+      | c12 =>
+        exact DaoliKernelExport.DAnd.conj
+          ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c12).1))
           ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c12).2))
-      | c20 => exact DaoliKernelExport.DAnd.conj ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c20).1))
+      | c20 =>
+        exact DaoliKernelExport.DAnd.conj
+          ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c20).1))
           ((deq_iff_eq _ _).mpr (congrArg dbOfBool (hg .c20).2))
     · intro hEnt
       refine (dnot_iff_not _).mp hNoT fun d' fam hLaw hLV => ?_
@@ -3860,13 +3885,13 @@ theorem context_indexed_not_entails_equiv :
   · intro h D F law d holds f₀ hEnt
     refine (dnot_iff_not _).mp (h D F law d holds f₀) fun d' csig hLaw c t f => ?_
     exact hEnt d' (fun c' t' f' => csig (dCtx c') (dnOfNat t') f') hLaw (ctxOfD c) (natOfDn t) f |>
-      fun hRes => Eq.subst (motive := fun c' => csig c' (dnOfNat (natOfDn t)) f) (dCtx_ctxOfD c)
-        (Eq.subst (motive := fun t' => csig c t' f) (dnOfNat_natOfDn t) hRes)
+      fun hRes => Eq.subst (motive := fun c' => csig c' t f) (dCtx_ctxOfD c)
+        (Eq.subst (motive := fun t' => csig (dCtx (ctxOfD c)) t' f) (dnOfNat_natOfDn t) hRes)
   · intro h D F law d holds f₀ hEnt
     refine (dnot_iff_not _).mpr (h D F law d holds f₀) fun d' csig hLaw c t f => ?_
     exact hEnt d' (fun c' t' f' => csig (ctxOfD c') (natOfDn t') f') hLaw (dCtx c) (dnOfNat t) f |>
-      fun hRes => Eq.subst (motive := fun c' => csig c' (natOfDn (dnOfNat t)) f) (ctxOfD_dCtx c)
-        (Eq.subst (motive := fun t' => csig c t' f) (natOfDn_dnOfNat t) hRes)
+      fun hRes => Eq.subst (motive := fun c' => csig c' t f) (ctxOfD_dCtx c)
+        (Eq.subst (motive := fun t' => csig (ctxOfD (dCtx c)) t' f) (natOfDn_dnOfNat t) hRes)
 
 
 #print axioms independent_of_dynamics_wen_witness

@@ -150,6 +150,11 @@ theorem iterMap_dn_eq {S : Type _} (g : S → S) (n : Nat) (x : S) :
   | zero => rfl
   | succ n ih => exact ih (g x)
 
+theorem iterMap_congr {S : Type _} {g₁ g₂ : S → S} (hg : ∀ x, g₁ x = g₂ x) :
+    ∀ (n : Nat) (x : S), Becoming.Kernel.Enriched.iterMap g₁ n x = Becoming.Kernel.Enriched.iterMap g₂ n x
+  | 0, _ => rfl
+  | n + 1, x => (iterMap_congr hg n (g₁ x)).trans (congrArg (Becoming.Kernel.Enriched.iterMap g₂ n) (hg x))
+
 theorem iterMap_nat_eq {S : Type _} (g : S → S) (n : DNat) (x : S) :
     DaoliKernelExport.iterMap S g n x = Becoming.Kernel.Enriched.iterMap g (natOfDn n) x := by
   have h := iterMap_dn_eq g (natOfDn n) x
@@ -1330,7 +1335,7 @@ def contractiveSublevel_closed_becoming_stmt : Prop :=
     Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel B.proc) B.coneSet
 
 theorem contractiveSublevel_closed_wen_witness : contractiveSublevel_closed_wen_stmt.{u, v, w} :=
-  fun M {_ _} B => DaoliKernelExport.ContractiveSublevel.closed _ M _ _ B
+  @DaoliKernelExport.ContractiveSublevel.closed.{u, v, w}
 
 theorem contractiveSublevel_closed_becoming_witness : contractiveSublevel_closed_becoming_stmt.{u, v, w} :=
   fun {_ _ _ _} B => Becoming.Kernel.Enriched.ContractiveSublevel.closed B
@@ -1360,7 +1365,7 @@ def contractiveSublevel_postFixed_becoming_stmt : Prop :=
     Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel B.proc) B.viable) B.coneSet
 
 theorem contractiveSublevel_postFixed_wen_witness : contractiveSublevel_postFixed_wen_stmt.{u, v, w} :=
-  fun M {_ _} B => DaoliKernelExport.ContractiveSublevel.postFixed _ M _ _ B
+  @DaoliKernelExport.ContractiveSublevel.postFixed.{u, v, w}
 
 theorem contractiveSublevel_postFixed_becoming_witness : contractiveSublevel_postFixed_becoming_stmt.{u, v, w} :=
   fun {_ _ _ _} B => Becoming.Kernel.Enriched.ContractiveSublevel.postFixed B
@@ -1393,7 +1398,7 @@ def contractiveSublevel_certifies_gfp_becoming_stmt : Prop :=
     Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel B.proc) B.viable) s
 
 theorem contractiveSublevel_certifies_gfp_wen_witness : contractiveSublevel_certifies_gfp_wen_stmt.{u, v, w} :=
-  fun M {_ _} B {_} hs => DaoliKernelExport.ContractiveSublevel.certifies_gfp _ M _ _ B _ hs
+  @DaoliKernelExport.ContractiveSublevel.certifies_gfp.{u, v, w}
 
 theorem contractiveSublevel_certifies_gfp_becoming_witness : contractiveSublevel_certifies_gfp_becoming_stmt.{u, v, w} :=
   fun {_ _ _ _} B {_} hs => Becoming.Kernel.Enriched.ContractiveSublevel.certifies_gfp B hs
@@ -1424,7 +1429,7 @@ def scaleTube_closed_becoming_stmt : Prop :=
     Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel T.detProc) T.tubeSet
 
 theorem scaleTube_closed_wen_witness : scaleTube_closed_wen_stmt.{u, v} :=
-  fun M {_} T => DaoliKernelExport.ScaleTube.closed _ M _ T
+  @DaoliKernelExport.ScaleTube.closed.{u, v}
 
 theorem scaleTube_closed_becoming_witness : scaleTube_closed_becoming_stmt.{u, v} :=
   fun {_ _ _} T => Becoming.Kernel.Enriched.ScaleTube.closed T
@@ -1455,7 +1460,7 @@ def scaleTube_certifies_gfp_becoming_stmt : Prop :=
     Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel T.detProc) T.viable) s
 
 theorem scaleTube_certifies_gfp_wen_witness : scaleTube_certifies_gfp_wen_stmt.{u, v} :=
-  fun M {_} T {_} hs => DaoliKernelExport.ScaleTube.certifies_gfp _ M _ T _ hs
+  @DaoliKernelExport.ScaleTube.certifies_gfp.{u, v}
 
 theorem scaleTube_certifies_gfp_becoming_witness : scaleTube_certifies_gfp_becoming_stmt.{u, v} :=
   fun {_ _ _} T {_} hs => Becoming.Kernel.Enriched.ScaleTube.certifies_gfp T hs
@@ -1487,7 +1492,7 @@ def scaleTube_iter_stays_in_tube_becoming_stmt : Prop :=
     T.tubeSet s → T.tubeSet (Becoming.Kernel.Enriched.iterMap T.step n s)
 
 theorem scaleTube_iter_stays_in_tube_wen_witness : scaleTube_iter_stays_in_tube_wen_stmt.{u, v} :=
-  fun M {_} T n {_} hs => DaoliKernelExport.ScaleTube.iter_stays_in_tube _ M _ T n _ hs
+  @DaoliKernelExport.ScaleTube.iter_stays_in_tube.{u, v}
 
 theorem scaleTube_iter_stays_in_tube_becoming_witness : scaleTube_iter_stays_in_tube_becoming_stmt.{u, v} :=
   fun {_ _ _} T n {_} hs => Becoming.Kernel.Enriched.ScaleTube.iter_stays_in_tube T n hs
@@ -1501,7 +1506,7 @@ theorem scaleTube_iter_stays_in_tube_equiv :
     exact hR
   · intro h V M S T n s hs
     have hR := h (stToLean T) (natOfDn n) ((stToLean_tubeSet_iff T s).mp hs)
-    rw [← stToLean_step_eq T, ← iterMap_nat_eq] at hR
+    rw [← iterMap_congr (stToLean_step_eq T), ← iterMap_nat_eq] at hR
     exact (stToLean_tubeSet_iff T _).mpr hR
 
 -- 27. ScaleTube.iter_viable
@@ -1518,7 +1523,7 @@ def scaleTube_iter_viable_becoming_stmt : Prop :=
     T.tubeSet s → T.viable (Becoming.Kernel.Enriched.iterMap T.step n s)
 
 theorem scaleTube_iter_viable_wen_witness : scaleTube_iter_viable_wen_stmt.{u, v} :=
-  fun M {_} T n {_} hs => DaoliKernelExport.ScaleTube.iter_viable _ M _ T n _ hs
+  @DaoliKernelExport.ScaleTube.iter_viable.{u, v}
 
 theorem scaleTube_iter_viable_becoming_witness : scaleTube_iter_viable_becoming_stmt.{u, v} :=
   fun {_ _ _} T n {_} hs => Becoming.Kernel.Enriched.ScaleTube.iter_viable T n hs
@@ -1532,7 +1537,7 @@ theorem scaleTube_iter_viable_equiv :
     exact hR
   · intro h V M S T n s hs
     have hR := h (stToLean T) (natOfDn n) ((stToLean_tubeSet_iff T s).mp hs)
-    rw [← stToLean_step_eq T, ← iterMap_nat_eq] at hR
+    rw [← iterMap_congr (stToLean_step_eq T), ← iterMap_nat_eq] at hR
     exact (stToLean_viable_iff T _).mpr hR
 
 -- 28. VSimulation.trace_sim
@@ -1563,8 +1568,7 @@ def vSimulation_trace_sim_becoming_stmt : Prop :=
       sim.near s' q' (Becoming.Kernel.Enriched.iterMap sim.gain as.length r)
 
 theorem vSimulation_trace_sim_wen_witness : vSimulation_trace_sim_wen_stmt.{u, v, w, z, q} :=
-  fun M {_ _ _ _ _ _} sim {_ _ _ _ _} hTr hNear =>
-    DaoliKernelExport.VSimulation.trace_sim _ M _ _ _ _ _ _ sim _ _ _ _ _ hTr hNear
+  @DaoliKernelExport.VSimulation.trace_sim.{u, v, w, z, q}
 
 theorem vSimulation_trace_sim_becoming_witness : vSimulation_trace_sim_becoming_stmt.{u, v, w, z, q} :=
   fun {_ _ _ _ _ _ _ _} sim {_ _ _ _ _} hTr hNear =>
@@ -1580,8 +1584,9 @@ theorem vSimulation_trace_sim_equiv :
     have ⟨hLen, hRest⟩ := dand_iff_and.mp hq
     have ⟨hTrR, hNear'⟩ := dand_iff_and.mp hRest
     refine ⟨listToLean bs, q'', ?_, trace_of_dtrace hTrR, ?_⟩
-    · have hEq := congrArg natOfDn (deq_iff_eq.mp hLen)
-      rw [length_listToLean, dlength_leanToList, nat_roundtrip] at hEq
+    · have hEq := (length_listToLean bs).trans
+        ((congrArg natOfDn (deq_iff_eq.mp hLen)).trans
+          ((congrArg natOfDn (dlength_leanToList as)).trans (nat_roundtrip as.length)))
       exact hEq
     · rw [dlength_leanToList, iterMap_dn_eq] at hNear'
       exact hNear'
@@ -1591,8 +1596,7 @@ theorem vSimulation_trace_sim_equiv :
     refine DaoliKernelExport.Exists.mk (leanToList bs) (DaoliKernelExport.Exists.mk q'' (dand_iff_and.mpr ⟨?_, dand_iff_and.mpr ⟨dtrace_of_trace_to hTrR, ?_⟩⟩))
     · refine deq_iff_eq.mpr ?_
       rw [dlength_leanToList, hLen, length_listToLean, dnat_roundtrip]
-    · rw [hLen, length_listToLean] at hNear'
-      rw [vsToLean_gain_eq sim, ← iterMap_nat_eq] at hNear'
+    · rw [length_listToLean, ← vsToLean_gain_eq sim, ← iterMap_nat_eq] at hNear'
       exact (vsToLean_near_iff sim s' q'' _).mpr hNear'
 
 -- 29. VSimulation.absorb_step
@@ -1620,8 +1624,7 @@ def vSimulation_absorb_step_becoming_stmt : Prop :=
       ∃ b q', R.step q b q' ∧ sim.near s' q' radius
 
 theorem vSimulation_absorb_step_wen_witness : vSimulation_absorb_step_wen_stmt.{u, v, w, z, q} :=
-  fun M {_ _ _ _ _ _} sim {_} hAbs {_ _ _ _} hStep hNear =>
-    DaoliKernelExport.VSimulation.absorb_step _ M _ _ _ _ _ _ sim _ hAbs _ _ _ _ hStep hNear
+  @DaoliKernelExport.VSimulation.absorb_step.{u, v, w, z, q}
 
 theorem vSimulation_absorb_step_becoming_witness : vSimulation_absorb_step_becoming_stmt.{u, v, w, z, q} :=
   fun {_ _ _ _ _ _ _ _} sim {_} hAbs {_ _ _ _} hStep hNear =>
@@ -1665,8 +1668,7 @@ def vSimulation_absorbing_closed_becoming_stmt : Prop :=
       Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel P) (fun s => ∃ q, K q ∧ sim.near s q radius)
 
 theorem vSimulation_absorbing_closed_wen_witness : vSimulation_absorbing_closed_wen_stmt.{u, v, w, z, q} :=
-  fun M {_ _ _ _ _ _} sim {_} hAbs {_} hCR =>
-    DaoliKernelExport.VSimulation.absorbing_closed _ M _ _ _ _ _ _ sim _ hAbs _ hCR
+  @DaoliKernelExport.VSimulation.absorbing_closed.{u, v, w, z, q}
 
 theorem vSimulation_absorbing_closed_becoming_witness : vSimulation_absorbing_closed_becoming_stmt.{u, v, w, z, q} :=
   fun {_ _ _ _ _ _ _ _} sim {_} hAbs {_} hCR =>
@@ -1685,7 +1687,7 @@ theorem vSimulation_absorbing_closed_equiv :
   · intro h V M S A Q B P R sim radius hAbs K hCR s hs t hst
     rcases (dexists_iff_exists _).mp hs with ⟨q', hq⟩
     have ⟨hKq, hNr⟩ := dand_iff_and.mp hq
-    have hAbsL : ∀ {r : V}, (scaleToLean M).le r radius → (scaleToLean M).le (vsToLean sim).gain r radius :=
+    have hAbsL : ∀ {r : V}, (scaleToLean M).le r radius → (scaleToLean M).le ((vsToLean sim).gain r) radius :=
       fun {r} hr => by rw [← vsToLean_gain_eq sim]; exact hAbs r hr
     have hL := h (vsToLean sim) hAbsL
       (fun u hu v huv => hCR u hu v ((procStepRel_iff_to R u v).mpr huv))
@@ -1725,8 +1727,7 @@ def vSimulation_absorbing_radius_transfer_becoming_stmt : Prop :=
 
 theorem vSimulation_absorbing_radius_transfer_wen_witness :
     vSimulation_absorbing_radius_transfer_wen_stmt.{u, v, w, z, q} :=
-  fun M {_ _ _ _ _ _} sim {_} hAbs {_ _} hGT {_ _ _} hq hNear hr₀ =>
-    DaoliKernelExport.VSimulation.absorbing_radius_transfer _ M _ _ _ _ _ _ sim _ hAbs _ _ hGT _ _ _ hq hNear hr₀
+  @DaoliKernelExport.VSimulation.absorbing_radius_transfer.{u, v, w, z, q}
 
 theorem vSimulation_absorbing_radius_transfer_becoming_witness :
     vSimulation_absorbing_radius_transfer_becoming_stmt.{u, v, w, z, q} :=

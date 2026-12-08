@@ -1342,10 +1342,12 @@ theorem box_not_diamond_not_equiv :
       DaoliKernelExport.Diamond.{u} S R (fun y => P y → DFalse) z ↔
       Becoming.Kernel.Modal.Diamond R (fun y => ¬ P y) z := by
     intro S R P z
-    rw [diamond_iff]
     constructor
-    · intro ⟨y, hr, hn⟩; exact ⟨y, hr, (dnot_iff_not _).mp hn⟩
-    · intro ⟨y, hr, hn⟩; exact ⟨y, hr, (dnot_iff_not _).mpr hn⟩
+    · intro h
+      have ⟨y, hr, hn⟩ := (diamond_iff R (fun y => P y → DFalse) z).mp h
+      exact ⟨y, hr, (dnot_iff_not _).mp hn⟩
+    · intro ⟨y, hr, hn⟩
+      exact (diamond_iff R (fun y => P y → DFalse) z).mpr ⟨y, hr, (dnot_iff_not _).mpr hn⟩
   constructor
   · intro h S R P z hB hD
     exact nomatch (h S R P z hB ((dBridge S R P z).mpr hD))
@@ -1597,7 +1599,7 @@ theorem widening_refines_separates_becoming_witness : widening_refines_separates
     @Becoming.Kernel.Modal.widening_refines_separates.{u} U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes hNo hWide
 theorem widening_refines_separates_equiv :
     widening_refines_separates_wen_stmt.{u} ↔ widening_refines_separates_becoming_stmt.{u} := by
-  have certEx : ∀ {U : Type u} (A P : U → Prop),
+  have certEx : ∀ {U : Type u} (A : U → U → Prop) (P : U → Prop),
       DaoliKernelExport.Exists.{u + 1} (U → Prop)
         (fun c => DAnd (DaoliKernelExport.Closed.{u} U A c) (∀ z, DAnd (c z → P z) (P z → c z))) ↔
       ∃ c : U → Prop, Becoming.Kernel.Modal.Closed A c ∧ ∀ z, c z ↔ P z := by
@@ -1774,8 +1776,8 @@ def realized_quotient_exists_iff_wen_stmt : Prop :=
 def realized_quotient_exists_iff_becoming_stmt : Prop :=
   ∀ (S : Type u) (Q : Type v) (A : Type w) (next : S → A → S) (q : S → Q) (sectionMap : Q → S),
     (∀ k, q (sectionMap k) = k) →
-    (∃ red : Q → A → Q, ∀ s a, q (next s a) = red (q s) a) ↔
-    ∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a)
+    ((∃ red : Q → A → Q, ∀ s a, q (next s a) = red (q s) a) ↔
+     ∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a))
 
 theorem realized_quotient_exists_iff_wen_witness : realized_quotient_exists_iff_wen_stmt.{u, v, w} :=
   @DaoliKernelExport.realized_quotient_exists_iff.{u, v, w}
@@ -1904,7 +1906,7 @@ def ParamIndep_entails_iff_universal_at_dep_becoming_stmt : Prop :=
   ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
     Becoming.Kernel.Modal.ParamIndep law →
     ∀ (Target : D → V → Prop) (d : D) (v : V), law d v →
-    (∀ v', law d v' → Target d v') ↔ ∀ v', Target d v'
+    ((∀ v', law d v' → Target d v') ↔ ∀ v', Target d v')
 
 theorem ParamIndep_entails_iff_universal_at_dep_wen_witness :
     ParamIndep_entails_iff_universal_at_dep_wen_stmt.{u, v} :=
@@ -2423,8 +2425,8 @@ def fiberSplit_iff_not_closed_wen_stmt : Prop :=
 def fiberSplit_iff_not_closed_becoming_stmt : Prop :=
   ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop)
     [∀ s, Decidable (P s)] [DecidableEq S₂] {all : _root_.List S₁}, (∀ s, s ∈ all) →
-    Becoming.Kernel.Modal.FiberSplit proj P ↔
-    ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P
+    (Becoming.Kernel.Modal.FiberSplit proj P ↔
+     ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P)
 
 theorem fiberSplit_iff_not_closed_wen_witness : fiberSplit_iff_not_closed_wen_stmt.{u, v} :=
   @DaoliKernelExport.fiberSplit_iff_not_closed.{u, v}
