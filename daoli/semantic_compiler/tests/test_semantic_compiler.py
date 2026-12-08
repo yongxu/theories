@@ -56,7 +56,7 @@ from daoli.semantic_compiler.evaluator import (
     derive_binding_lexicon,
     judge_sentence_in_situation,
 )
-from daoli.semantic_compiler.lexicon import LEXICON
+from daoli.semantic_compiler.lexicon import LEXICON, lookup_lex
 from daoli.semantic_compiler.parser import ParseDiagnostic, ParseResult, compile_chinese_sentence
 from daoli.semantic_compiler.situation import (
     PredicateSpec,
@@ -1340,6 +1340,95 @@ class TestParserDiagnosticsAndFourFates(unittest.TestCase):
         self.assertTrue(res.ok)
         self.assertEqual(res.parse_count, 4294967295)
         self.assertTrue(res.parse_count_saturated)
+
+
+class TestStructuralRelatorsPythonRoundtripAndLexicon(unittest.TestCase):
+    """Verify M2+M4 structural-relator preservation in `parser.py` and `lexicon.py`."""
+
+    def test_carrier_possessive_clause_end_and_er_roundtrip(self) -> None:
+        cases = (
+            ("彼以为其值高于二分之一。", "以为其值>二分之一"),
+            ("断其源，失退路。", "断其源，失退路"),
+            ("吾心稳。", "吾心稳"),
+            ("止戈为武。", "止戈为武"),
+            ("止戈为武也。", "止戈为武也"),
+            ("以表概全，自盲也。", "以表概全，自盲也"),
+            ("以表概全也。", "以表概全也"),
+            ("只看表。", "只看表"),
+            ("只看表也。", "只看表也"),
+            ("甲观乙矣。", "甲观乙矣"),
+            ("有焉。", "有焉"),
+            ("此诚道也。", "此诚道也"),
+            ("此乃道也。", "此乃道也"),
+            ("开而闭。", "开而闭"),
+            ("虽小而大。", "虽小而大"),
+            ("然而观之。", "然而观之"),
+            ("仅指其表而不察其底，不足为据。", "指其表而不察其底，不足为据"),
+            ("开与闭。", "开，闭"),
+        )
+        for sent, expected_zh in cases:
+            with self.subTest(sentence=sent):
+                res = compile_chinese_sentence(sent)
+                self.assertTrue(res.ok, res.diagnostics)
+                self.assertIsNotNone(res.expr)
+                self.assertEqual(res.natural_zh, expected_zh)
+
+        r_er = compile_chinese_sentence("开而闭。")
+        self.assertEqual(meta_dict(r_er.expr).get("connective"), "而")
+        r_yu = compile_chinese_sentence("开与闭。")
+        self.assertEqual(meta_dict(r_yu.expr).get("connective"), "与")
+
+    def test_assess_particles_and_post_verbal_relator_roundtrip(self) -> None:
+        cases = (
+            ("甲故观乙。", None, "甲故观乙"),
+            ("甲乃观乙。", None, "甲乃观乙"),
+            ("甲既观乙。", None, "甲既观乙"),
+            ("游于溟。", None, "游于溟"),
+            ("源于此。", None, "源于此"),
+            ("止于此。", None, "止于此"),
+            ("行以理。", None, "行以理"),
+            ("行从道。", None, "行从道"),
+            ("出由源。", None, "出由源"),
+            ("行至道。", None, "行至道"),
+            ("生在@境道。", None, "生在@境道"),
+            ("生在道。", "loc", "生在道"),
+            ("物在彼。", None, "物在彼"),
+            ("以表为底。", None, "以表为底"),
+        )
+        for sent, school, expected_zh in cases:
+            with self.subTest(sentence=sent, school=school):
+                res = compile_chinese_sentence(sent, context_school=school)
+                self.assertTrue(res.ok, res.diagnostics)
+                self.assertIsNotNone(res.expr)
+                self.assertEqual(res.natural_zh, expected_zh)
+
+        r_ji = compile_chinese_sentence("甲既观乙。")
+        self.assertEqual(r_ji.expr.taint.stratum, Stratum.S2)
+
+    def test_lexicon_wei_split_ji_s2_and_bare_dangwei(self) -> None:
+        wei_yuan = lookup_lex("为@愿")
+        self.assertEqual(wei_yuan.stratum, Stratum.S3)
+        self.assertEqual(wei_yuan.senses[0].get("sense_tag"), "为@愿")
+        self.assertIs(wei_yuan.senses[0].get("forbid_lean_anchors"), True)
+        self.assertEqual(wei_yuan.senses[0].get("lean_anchors"), ())
+
+        wei_zuo = lookup_lex("为@作")
+        self.assertEqual(wei_zuo.stratum, Stratum.S1)
+        self.assertEqual(wei_zuo.senses[0].get("sense_tag"), "为@作")
+
+        ji_entry = lookup_lex("既")
+        self.assertEqual(ji_entry.stratum, Stratum.S2)
+
+        for sent, expected_zh in (("为了生。", "为了生"), ("应为义。", "应为义")):
+            with self.subTest(sentence=sent):
+                res = compile_chinese_sentence(sent)
+                self.assertTrue(res.ok, res.diagnostics)
+                self.assertEqual(res.expr.taint.stratum, Stratum.S3)
+                self.assertEqual(res.natural_zh, expected_zh)
+
+        bare_dw = compile_chinese_sentence("当为。")
+        self.assertFalse(bare_dw.ok)
+        self.assertIn("E-FW2-DUAL-BARE", {d.code for d in bare_dw.diagnostics})
 
 
 if __name__ == "__main__":

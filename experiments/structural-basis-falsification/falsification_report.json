@@ -10,8 +10,8 @@
     "vocab_sizes": {
       "baseline_substrate": 162,
       "baseline_closed_vocab": 431,
-      "expanded_structural_basis": 276,
-      "expanded_closed_vocab": 462,
+      "expanded_structural_basis": 279,
+      "expanded_closed_vocab": 464,
       "banned_nicknames_excluded": [
         "克",
         "凯",
@@ -56,38 +56,38 @@
       },
       "expanded_structural_basis": {
         "total_tokens": 20487,
-        "covered_tokens": 10255,
-        "token_coverage_pct": 50.06,
+        "covered_tokens": 10557,
+        "token_coverage_pct": 51.53,
         "unique_types": 1601,
-        "covered_types": 221,
-        "type_coverage_pct": 13.8,
+        "covered_types": 223,
+        "type_coverage_pct": 13.93,
         "fw_tokens": 10898,
         "fw_covered": 9161,
         "fw_coverage_pct": 84.06
       },
       "expanded_structural_basis_with_a_reductions": {
         "total_tokens": 20550,
-        "covered_tokens": 10682,
-        "token_coverage_pct": 51.98,
+        "covered_tokens": 10984,
+        "token_coverage_pct": 53.45,
         "unique_types": 1576,
-        "covered_types": 224,
-        "type_coverage_pct": 14.21,
+        "covered_types": 226,
+        "type_coverage_pct": 14.34,
         "fw_tokens": 10996,
         "fw_covered": 9582,
         "fw_coverage_pct": 87.14
       },
       "expanded_closed_vocab_with_a_reductions": {
         "total_tokens": 20550,
-        "covered_tokens": 11516,
-        "token_coverage_pct": 56.04,
+        "covered_tokens": 11818,
+        "token_coverage_pct": 57.51,
         "unique_types": 1576,
-        "covered_types": 321,
-        "type_coverage_pct": 20.37,
+        "covered_types": 323,
+        "type_coverage_pct": 20.49,
         "fw_tokens": 10996,
         "fw_covered": 9991,
         "fw_coverage_pct": 90.86
       },
-      "delta_substrate_token_pp": 8.47,
+      "delta_substrate_token_pp": 9.94,
       "delta_substrate_fw_pp": 7.72,
       "a_grade_reductions_total_fired": 423,
       "a_grade_reductions_breakdown": {
@@ -180,33 +180,33 @@
         },
         "expanded_structural_basis": {
           "total_tokens": 8384,
-          "covered_tokens": 5104,
-          "token_coverage_pct": 60.88,
+          "covered_tokens": 5131,
+          "token_coverage_pct": 61.2,
           "unique_types": 757,
-          "covered_types": 172,
-          "type_coverage_pct": 22.72,
+          "covered_types": 174,
+          "type_coverage_pct": 22.99,
           "fw_tokens": 5425,
           "fw_covered": 4699,
           "fw_coverage_pct": 86.62
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 8398,
-          "covered_tokens": 5287,
-          "token_coverage_pct": 62.96,
+          "covered_tokens": 5314,
+          "token_coverage_pct": 63.28,
           "unique_types": 747,
-          "covered_types": 175,
-          "type_coverage_pct": 23.43,
+          "covered_types": 177,
+          "type_coverage_pct": 23.69,
           "fw_tokens": 5463,
           "fw_covered": 4882,
           "fw_coverage_pct": 89.36
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 8398,
-          "covered_tokens": 5700,
-          "token_coverage_pct": 67.87,
+          "covered_tokens": 5727,
+          "token_coverage_pct": 68.19,
           "unique_types": 747,
-          "covered_types": 236,
-          "type_coverage_pct": 31.59,
+          "covered_types": 238,
+          "type_coverage_pct": 31.86,
           "fw_tokens": 5463,
           "fw_covered": 5088,
           "fw_coverage_pct": 93.14
@@ -243,33 +243,33 @@
         },
         "expanded_structural_basis": {
           "total_tokens": 10700,
-          "covered_tokens": 4294,
-          "token_coverage_pct": 40.13,
+          "covered_tokens": 4567,
+          "token_coverage_pct": 42.68,
           "unique_types": 1273,
-          "covered_types": 188,
-          "type_coverage_pct": 14.77,
+          "covered_types": 189,
+          "type_coverage_pct": 14.85,
           "fw_tokens": 4648,
           "fw_covered": 3773,
           "fw_coverage_pct": 81.17
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 10746,
-          "covered_tokens": 4512,
-          "token_coverage_pct": 41.99,
+          "covered_tokens": 4785,
+          "token_coverage_pct": 44.53,
           "unique_types": 1254,
-          "covered_types": 192,
-          "type_coverage_pct": 15.31,
+          "covered_types": 193,
+          "type_coverage_pct": 15.39,
           "fw_tokens": 4704,
           "fw_covered": 3985,
           "fw_coverage_pct": 84.72
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 10746,
-          "covered_tokens": 4837,
-          "token_coverage_pct": 45.01,
+          "covered_tokens": 5110,
+          "token_coverage_pct": 47.55,
           "unique_types": 1254,
-          "covered_types": 261,
-          "type_coverage_pct": 20.81,
+          "covered_types": 262,
+          "type_coverage_pct": 20.89,
           "fw_tokens": 4704,
           "fw_covered": 4151,
           "fw_coverage_pct": 88.24
@@ -306,33 +306,33 @@
         },
         "expanded_structural_basis": {
           "total_tokens": 1403,
-          "covered_tokens": 857,
-          "token_coverage_pct": 61.08,
+          "covered_tokens": 859,
+          "token_coverage_pct": 61.23,
           "unique_types": 379,
-          "covered_types": 134,
-          "type_coverage_pct": 35.36,
+          "covered_types": 135,
+          "type_coverage_pct": 35.62,
           "fw_tokens": 825,
           "fw_covered": 689,
           "fw_coverage_pct": 83.52
         },
         "expanded_structural_basis_with_a_reductions": {
           "total_tokens": 1406,
-          "covered_tokens": 883,
-          "token_coverage_pct": 62.8,
+          "covered_tokens": 885,
+          "token_coverage_pct": 62.94,
           "unique_types": 375,
-          "covered_types": 137,
-          "type_coverage_pct": 36.53,
+          "covered_types": 138,
+          "type_coverage_pct": 36.8,
           "fw_tokens": 829,
           "fw_covered": 715,
           "fw_coverage_pct": 86.25
         },
         "expanded_closed_vocab_with_a_reductions": {
           "total_tokens": 1406,
-          "covered_tokens": 979,
-          "token_coverage_pct": 69.63,
+          "covered_tokens": 981,
+          "token_coverage_pct": 69.77,
           "unique_types": 375,
-          "covered_types": 178,
-          "type_coverage_pct": 47.47,
+          "covered_types": 179,
+          "type_coverage_pct": 47.73,
           "fw_tokens": 829,
           "fw_covered": 752,
           "fw_coverage_pct": 90.71
@@ -344,8 +344,8 @@
     "unmapped_yet_frontier": {
       "rule2_compliance": "all_escaped_or_zero_hit_items_labeled_unmapped_yet",
       "deadwood_count": 0,
-      "total_oov_types": 1255,
-      "total_oov_tokens": 9034,
+      "total_oov_types": 1253,
+      "total_oov_tokens": 8732,
       "structural_candidates": [
         {
           "char": "齐",
@@ -1519,23 +1519,6 @@
           ]
         },
         {
-          "char": "子",
-          "count": 301,
-          "corpora_hit": [
-            "ch06_direct_quotes",
-            "mojing_6",
-            "zuozhuan_xuangong"
-          ],
-          "corpora_count": 3,
-          "status": "unmapped_yet",
-          "banned_nickname_collision": false,
-          "sample_contexts": [
-            "mojing_6:不知其所处，不害爱之，说在丧子者",
-            "zuozhuan_xuangong:公子遂如齐逆女",
-            "ch06_direct_quotes:天行健，君子以自强不息"
-          ]
-        },
-        {
           "char": "晋",
           "count": 157,
           "corpora_hit": [
@@ -1878,6 +1861,21 @@
           "sample_contexts": [
             "zuozhuan_xuangong:公会齐侯于平州",
             "ch06_direct_quotes:之于根合会是成相，之于缘各住自位是坏相"
+          ]
+        },
+        {
+          "char": "军",
+          "count": 40,
+          "corpora_hit": [
+            "mojing_6",
+            "zuozhuan_xuangong"
+          ],
+          "corpora_count": 2,
+          "status": "unmapped_yet",
+          "banned_nickname_collision": false,
+          "sample_contexts": [
+            "mojing_6:无，子在军，不必其死生",
+            "zuozhuan_xuangong:秋，废胥克，使赵朔佐下军"
           ]
         }
       ]

@@ -1349,7 +1349,8 @@ def _verify_downstream_convergence() -> dict[str, Any]:
     require(isinstance(dag_sv, str) and dag_sv.startswith("3."), f"Expected daoli-glyph-dag schema_version >= 3.0.0, got {dag_sv!r}")
 
     sub = dag.get("lexical_substrate", {})
-    relators = sub.get("structural_relators") or sub.get("pure_grammar", [])
+    relators = sub.get("structural_relators", [])
+    require(bool(relators), "Missing lexical_substrate.structural_relators")
     require("当" not in relators, "Unsplit `当` still present in lexical_substrate.structural_relators")
     unmapped_yet = sub.get("unmapped_yet", [])
     require("如" in unmapped_yet, "Rule 2 violation: `如` missing from lexical_substrate.unmapped_yet")

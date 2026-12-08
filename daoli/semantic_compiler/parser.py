@@ -204,51 +204,136 @@ def _describe_structure(expr: SemExpr) -> str:
     return f"{expr.kind.name}({expr.label})"
 
 
+def _render_post_relators(
+    rd: Mapping[str, SemExpr],
+    md: Mapping[str, Any],
+    *,
+    include_means: bool = False,
+) -> str:
+    """Render post-verbal / post-nominal structural relators (`从/由/自/缘`, `至`, `于/在`, `以`)."""
+    post_relator = str(md.get("post_relator") or "")
+    parts: list[str] = []
+    src = rd.get("src")
+    if src is not None:
+        rel = post_relator if post_relator in ("从", "由", "自", "缘") else "从"
+        parts.append(f"{rel}{render_natural_zh(src)}")
+    dst = rd.get("dst")
+    if dst is not None:
+        rel = post_relator if post_relator == "至" else "至"
+        parts.append(f"{rel}{render_natural_zh(dst)}")
+    domain = rd.get("domain") or rd.get("context")
+    if domain is not None:
+        rel = post_relator if post_relator in ("于", "在", "在@境") else "于"
+        parts.append(f"{rel}{render_natural_zh(domain)}")
+    if include_means:
+        means = rd.get("means")
+        if means is not None:
+            parts.append(f"以{render_natural_zh(means)}")
+    return "".join(parts)
+
+
+def _particle_end(md: Mapping[str, Any]) -> str:
+    return str(md.get("particle_end") or "")
+
+
 def render_natural_zh(expr: SemExpr) -> str:
     """Render any `SemExpr` AST back into natural, bracket-free Chinese."""
     md = meta_dict(expr)
     rd = role_dict(expr)
     k = expr.kind
+    end_part = _particle_end(md)
 
     if k == OperatorKind.CARRIER:
-        return expr.label
+        poss = str(md.get("possessive") or "")
+        base = f"{poss}{expr.label}" if poss else expr.label
+        post_relator = str(md.get("post_relator") or "")
+        means = rd.get("means")
+        cop = str(md.get("copula") or "")
+        deontic = str(md.get("deontic") or "")
+        assess = str(md.get("assess_particle") or "")
+        parts: list[str] = []
+        if assess and not cop:
+            parts.append(assess)
+        if means is not None and post_relator != "以":
+            parts.append(f"以{render_natural_zh(means)}")
+        if cop and means is not None:
+            parts.append(cop)
+        if deontic and not base.startswith(deontic):
+            parts.append(deontic)
+        parts.append(base)
+        post = _render_post_relators(rd, md, include_means=(post_relator == "以"))
+        if post:
+            parts.append(post)
+        parts.append(end_part)
+        return "".join(parts)
     if k == OperatorKind.PRED:
         if md.get("expanded_from") == "dist_cross":
             subj, pred = rd.get("subject"), rd.get("predicate")
             if subj is not None and pred is not None:
-                return f"以{render_natural_zh(subj)}{render_natural_zh(pred)}"
+                return f"以{render_natural_zh(subj)}{render_natural_zh(pred)}{end_part}"
         if "subject" in rd and "target" in rd:
-            return f"{render_natural_zh(rd['subject'])}{expr.label}{render_natural_zh(rd['target'])}"
+            return f"{render_natural_zh(rd['subject'])}{expr.label}{render_natural_zh(rd['target'])}{end_part}"
         if expr.args and expr.label == "常":
-            return f"常{render_natural_zh(expr.args[0])}"
-        return expr.label
+            return f"常{render_natural_zh(expr.args[0])}{end_part}"
+        poss = str(md.get("possessive") or "")
+        base = f"{poss}{expr.label}" if poss else expr.label
+        post_relator = str(md.get("post_relator") or "")
+        parts = []
+        agent = rd.get("agent")
+        if agent is not None:
+            parts.append(render_natural_zh(agent))
+        means = rd.get("means")
+        if means is not None and post_relator != "以":
+            parts.append(f"以{render_natural_zh(means)}")
+        if md.get("assess_particle"):
+            parts.append(str(md["assess_particle"]))
+        if md.get("temporal_aspect"):
+            parts.append(str(md["temporal_aspect"]))
+        if md.get("aspect"):
+            parts.append(str(md["aspect"]))
+        if md.get("deontic"):
+            parts.append(str(md["deontic"]))
+        if md.get("modal"):
+            parts.append(str(md["modal"]))
+        parts.append(base)
+        target = rd.get("target")
+        if target is not None:
+            parts.append(render_natural_zh(target))
+        post = _render_post_relators(rd, md, include_means=(post_relator == "以"))
+        if post:
+            parts.append(post)
+        parts.append(end_part)
+        return "".join(parts)
     if k == OperatorKind.UNMAPPED_YET:
-        return str(md.get("glyph", expr.label))
+        base = str(md.get("glyph", expr.label))
+        post_relator = str(md.get("post_relator") or "")
+        post = _render_post_relators(rd, md, include_means=(post_relator == "以"))
+        return f"{base}{post}{end_part}"
     if k == OperatorKind.REL:
         if md.get("particle") == "之" and len(expr.args) == 2:
-            return f"{render_natural_zh(expr.args[0])}之{render_natural_zh(expr.args[1])}"
+            return f"{render_natural_zh(expr.args[0])}之{render_natural_zh(expr.args[1])}{end_part}"
         if md.get("particle") == "自…至…" and len(expr.args) == 2:
-            return f"自{render_natural_zh(expr.args[0])}至{render_natural_zh(expr.args[1])}"
+            return f"自{render_natural_zh(expr.args[0])}至{render_natural_zh(expr.args[1])}{end_part}"
         if len(expr.args) == 2:
-            return f"{render_natural_zh(expr.args[0])}{render_natural_zh(expr.args[1])}"
-        return expr.label
+            return f"{render_natural_zh(expr.args[0])}{render_natural_zh(expr.args[1])}{end_part}"
+        return f"{expr.label}{end_part}"
     if k == OperatorKind.REIFY:
         nom = md.get("nominalizer")
         if nom == "所" and expr.args:
-            return f"所{render_natural_zh(expr.args[0])}"
+            return f"所{render_natural_zh(expr.args[0])}{end_part}"
         if nom == "者" and expr.args:
-            return f"{render_natural_zh(expr.args[0])}者"
-        return expr.label
+            return f"{render_natural_zh(expr.args[0])}者{end_part}"
+        return f"{expr.label}{end_part}"
     if k == OperatorKind.RESTRICT:
         if md.get("temporal") == "now" and expr.args:
-            return f"今{render_natural_zh(expr.args[0])}"
+            return f"今{render_natural_zh(expr.args[0])}{end_part}"
         if md.get("restrict_only") and expr.args:
-            return f"仅{render_natural_zh(expr.args[0])}"
+            return f"仅{render_natural_zh(expr.args[0])}{end_part}"
         if md.get("particle") == "以" and expr.args:
-            return f"以{render_natural_zh(expr.args[0])}"
+            return f"以{render_natural_zh(expr.args[0])}{end_part}"
         if len(expr.args) == 2:
-            return f"{render_natural_zh(expr.args[1])}{render_natural_zh(expr.args[0])}"
-        return expr.label
+            return f"{render_natural_zh(expr.args[1])}{render_natural_zh(expr.args[0])}{end_part}"
+        return f"{expr.label}{end_part}"
     if k in (OperatorKind.VERB_ACTION, OperatorKind.OBSERVE, OperatorKind.DO_INTERVENE):
         if md.get("transformation") == "causative":
             verb = str(md.get("verb", "使"))
@@ -263,9 +348,9 @@ def render_natural_zh(expr: SemExpr) -> str:
             tgt_zh = render_natural_zh(target) if target is not None else ""
             if verb in ("使", "令"):
                 eff_zh = render_natural_zh(effect) if effect is not None else ""
-                return f"{prefix}{verb}{tgt_zh}{eff_zh}"
-            return f"{prefix}{verb}{tgt_zh}"
-        parts: list[str] = []
+                return f"{prefix}{verb}{tgt_zh}{eff_zh}{end_part}"
+            return f"{prefix}{verb}{tgt_zh}{end_part}"
+        parts = []
         if md.get("restrict_only"):
             parts.append("仅")
         if md.get("strong_force"):
@@ -273,18 +358,22 @@ def render_natural_zh(expr: SemExpr) -> str:
         agent, means = rd.get("agent"), rd.get("means")
         recipient, target = rd.get("recipient"), rd.get("target")
         direction = rd.get("direction")
-        domain = rd.get("domain") or rd.get("context")
+        post_relator = str(md.get("post_relator") or "")
         if agent is not None and agent.label != "自":
             parts.append(render_natural_zh(agent))
-        if means is not None:
+        if means is not None and post_relator != "以":
             parts.append(f"以{render_natural_zh(means)}")
         if agent is not None and agent.label == "自":
             parts.append("自")
         verb = str(md.get("verb", expr.label))
+        if md.get("assess_particle"):
+            parts.append(str(md["assess_particle"]))
         if md.get("adverb"):
             parts.append(str(md["adverb"]))
         if md.get("aspect"):
             parts.append(str(md["aspect"]))
+        if md.get("deontic"):
+            parts.append(str(md["deontic"]))
         if md.get("modal"):
             parts.append(str(md["modal"]))
         parts.append(verb)
@@ -294,119 +383,141 @@ def render_natural_zh(expr: SemExpr) -> str:
             parts.append(render_natural_zh(target))
         if direction is not None:
             parts.append(f"而{render_natural_zh(direction)}")
-        if domain is not None:
-            parts.append(f"于{render_natural_zh(domain)}")
+        post = _render_post_relators(rd, md, include_means=(post_relator == "以"))
+        if post:
+            parts.append(post)
+        parts.append(end_part)
         return "".join(parts)
+    if k == OperatorKind.QUOTIENT:
+        if len(expr.args) >= 2:
+            body = "".join(render_natural_zh(a) for a in expr.args)
+        elif len(expr.args) == 1:
+            body = f"{expr.label}{render_natural_zh(expr.args[0])}"
+        else:
+            body = expr.label
+        return f"{body}{end_part}"
     if k == OperatorKind.UNFOLD:
         if md.get("transformation") == "noun_unfold":
             rn, sub = rd.get("role_norm"), rd.get("subject")
             if rn is not None and sub is not None:
-                return f"{render_natural_zh(rn)}{render_natural_zh(sub)}"
+                return f"{render_natural_zh(rn)}{render_natural_zh(sub)}{end_part}"
         if md.get("modal") == "可" and expr.args:
-            return f"{render_natural_zh(expr.args[0])}可{md.get('verb', expr.args[0].label)}"
-        return expr.label
+            return f"{render_natural_zh(expr.args[0])}可{md.get('verb', expr.args[0].label)}{end_part}"
+        return f"{expr.label}{end_part}"
     if k == OperatorKind.PERSPECTIVE:
         if md.get("transformation") == "putative":
             verb = str(md.get("verb", "以为"))
             target, view = rd.get("target"), rd.get("view")
             if verb == "以为":
                 if target is not None and target.label != "此" and view is not None:
-                    return f"以{render_natural_zh(target)}为{render_natural_zh(view)}"
+                    return f"以{render_natural_zh(target)}为{render_natural_zh(view)}{end_part}"
                 if view is not None:
-                    return f"以为{render_natural_zh(view)}"
+                    return f"以为{render_natural_zh(view)}{end_part}"
             if target is not None:
-                return f"{verb}{render_natural_zh(target)}"
+                return f"{verb}{render_natural_zh(target)}{end_part}"
         if len(expr.args) >= 2:
-            return f"以{render_natural_zh(expr.args[0])}为{render_natural_zh(expr.args[1])}"
-        return expr.label
+            return f"以{render_natural_zh(expr.args[0])}为{render_natural_zh(expr.args[1])}{end_part}"
+        return f"{expr.label}{end_part}"
     if k == OperatorKind.QUANT:
         if md.get("transformation") == "reduplication" and ("generator" in rd or "domain" in rd):
-            base = rd.get("domain") or rd.get("generator")
-            if base is not None:
-                b_zh = render_natural_zh(base)
-                return f"{b_zh}{b_zh}"
+            base_node = rd.get("domain") or rd.get("generator")
+            if base_node is not None:
+                b_zh = render_natural_zh(base_node)
+                return f"{b_zh}{b_zh}{end_part}"
         if md.get("quantifier") == "凡" and expr.args:
-            return f"凡{render_natural_zh(expr.args[0])}"
+            return f"凡{render_natural_zh(expr.args[0])}{end_part}"
         if expr.args:
-            return render_natural_zh(expr.args[0])
-        return expr.label
+            return f"{render_natural_zh(expr.args[0])}{end_part}"
+        return f"{expr.label}{end_part}"
     if k == OperatorKind.NOT:
         if expr.label == "非常" and expr.args:
             inner = expr.args[0]
             if inner.args:
-                return f"非常{render_natural_zh(inner.args[0])}"
-            return "非常"
+                return f"非常{render_natural_zh(inner.args[0])}{end_part}"
+            return f"非常{end_part}"
         if expr.label == "不推" and expr.args and expr.args[0].kind == OperatorKind.IMPLIES:
             imp = expr.args[0]
             if len(imp.args) >= 2:
-                return f"{render_natural_zh(imp.args[0])}不推{render_natural_zh(imp.args[1])}"
+                return f"{render_natural_zh(imp.args[0])}不推{render_natural_zh(imp.args[1])}{end_part}"
         if expr.args:
             inner_zh = render_natural_zh(expr.args[0])
             if expr.label in ("无", "靡", "罔", "蔑"):
-                return f"无{inner_zh}"
+                return f"无{inner_zh}{end_part}"
             if expr.label == "未":
-                return f"未{inner_zh}"
+                return f"未{inner_zh}{end_part}"
             if expr.label == "非":
                 inner_node = expr.args[0]
                 if inner_node.kind == OperatorKind.PRED and inner_node.args:
-                    return f"{render_natural_zh(inner_node.args[0])}非{inner_node.label}"
-                return f"非{inner_zh}"
-            return f"不{inner_zh}"
-        return expr.label
+                    return f"{render_natural_zh(inner_node.args[0])}非{inner_node.label}{end_part}"
+                return f"非{inner_zh}{end_part}"
+            return f"不{inner_zh}{end_part}"
+        return f"{expr.label}{end_part}"
     if k == OperatorKind.IMPLIES and len(expr.args) >= 2:
         lhs, rhs = render_natural_zh(expr.args[0]), render_natural_zh(expr.args[1])
         if md.get("frame") == "precondition_branches":
-            return f"{lhs}，{rhs}"
+            return f"{lhs}，{rhs}{end_part}"
         if expr.label == "推":
-            return f"{lhs}推{rhs}"
+            return f"{lhs}推{rhs}{end_part}"
         if expr.label == "若则":
-            return f"若{lhs}，则{rhs}"
+            return f"若{lhs}，则{rhs}{end_part}"
         if md.get("implicit_conseq"):
-            return f"{lhs}，{rhs}"
-        return f"{lhs}，{md.get('connective', '则')}{rhs}"
+            return f"{lhs}，{rhs}{end_part}"
+        return f"{lhs}，{md.get('connective', '则')}{rhs}{end_part}"
     if k == OperatorKind.IFF and len(expr.args) >= 2:
-        return f"{render_natural_zh(expr.args[0])}当且仅当{render_natural_zh(expr.args[1])}"
+        return f"{render_natural_zh(expr.args[0])}当且仅当{render_natural_zh(expr.args[1])}{end_part}"
     if k == OperatorKind.DEF_EQ and len(expr.args) >= 2:
-        if md.get("copula") == "为":
-            return f"{render_natural_zh(expr.args[0])}为{render_natural_zh(expr.args[1])}"
-        return f"{render_natural_zh(expr.args[0])}，{render_natural_zh(expr.args[1])}{md.get('particle_end', '也')}"
+        lhs = render_natural_zh(expr.args[0])
+        rhs = render_natural_zh(expr.args[1])
+        cop = md.get("copula")
+        if cop:
+            return f"{lhs}{cop}{rhs}{end_part}"
+        return f"{lhs}，{rhs}{md.get('particle_end', '也')}"
     if k == OperatorKind.COMPARE and len(expr.args) >= 2:
         if md.get("surface") == "不如":
-            return f"{render_natural_zh(expr.args[1])}，不如{render_natural_zh(expr.args[0])}"
+            return f"{render_natural_zh(expr.args[1])}，不如{render_natural_zh(expr.args[0])}{end_part}"
         surf = str(md.get("surface") or md.get("op", ">"))
         if surf == "过半":
-            return f"{render_natural_zh(expr.args[0])}过半"
-        return f"{render_natural_zh(expr.args[0])}{surf}{render_natural_zh(expr.args[1])}"
+            return f"{render_natural_zh(expr.args[0])}过半{end_part}"
+        return f"{render_natural_zh(expr.args[0])}{surf}{render_natural_zh(expr.args[1])}{end_part}"
     if k == OperatorKind.FIXPOINT:
         if md.get("transformation") == "reduplication":
-            base = rd.get("generator") or (expr.args[0] if expr.args else None)
-            if base is not None:
-                b_zh = render_natural_zh(base)
-                return f"{b_zh}{b_zh}"
+            base_node = rd.get("generator") or (expr.args[0] if expr.args else None)
+            if base_node is not None:
+                b_zh = render_natural_zh(base_node)
+                return f"{b_zh}{b_zh}{end_part}"
         if len(expr.args) >= 2:
-            return f"愈{render_natural_zh(expr.args[0])}愈{render_natural_zh(expr.args[1])}"
+            return f"愈{render_natural_zh(expr.args[0])}愈{render_natural_zh(expr.args[1])}{end_part}"
     if k == OperatorKind.FW1_WINDOW and expr.args:
-        return "，".join(render_natural_zh(a) for a in expr.args)
+        return f"{'，'.join(render_natural_zh(a) for a in expr.args)}{end_part}"
     if k == OperatorKind.FW2_OFFER and expr.args:
-        inner = render_natural_zh(expr.args[0])
-        if expr.label == "勿" and inner.startswith("不"):
-            return f"勿{inner[1:]}"
-        return f"{expr.label}{inner}"
+        inner_zh = render_natural_zh(expr.args[0])
+        if expr.label == "勿" and inner_zh.startswith("不"):
+            return f"勿{inner_zh[1:]}{end_part}"
+        return f"{expr.label}{inner_zh}{end_part}"
     if k == OperatorKind.AND:
         if md.get("serial_neg"):
-            return "".join(render_natural_zh(a) for a in expr.args)
-        if md.get("connective") == "以及" and len(expr.args) == 2:
-            return f"{render_natural_zh(expr.args[0])}，以及{render_natural_zh(expr.args[1])}"
-        return "，".join(render_natural_zh(a) for a in expr.args)
+            return f"{''.join(render_natural_zh(a) for a in expr.args)}{end_part}"
+        if md.get("contains_unmapped"):
+            post_relator = str(md.get("post_relator") or "")
+            if post_relator and "domain" in rd and len(expr.args) >= 2:
+                head = "".join(render_natural_zh(a) for a in expr.args[:-1])
+                return f"{head}{post_relator}{render_natural_zh(rd['domain'])}{end_part}"
+            return f"{''.join(render_natural_zh(a) for a in expr.args)}{end_part}"
+        conn = md.get("connective")
+        if conn == "以及" and len(expr.args) == 2:
+            return f"{render_natural_zh(expr.args[0])}，以及{render_natural_zh(expr.args[1])}{end_part}"
+        if conn == "而" or (not conn and expr.label == "而"):
+            return f"{'而'.join(render_natural_zh(a) for a in expr.args)}{end_part}"
+        return f"{'，'.join(render_natural_zh(a) for a in expr.args)}{end_part}"
     if k == OperatorKind.OR:
         if md.get("connective") == "非即" and len(expr.args) == 2:
-            return f"非{render_natural_zh(expr.args[0])}即{render_natural_zh(expr.args[1])}"
-        return "或".join(render_natural_zh(a) for a in expr.args)
+            return f"非{render_natural_zh(expr.args[0])}即{render_natural_zh(expr.args[1])}{end_part}"
+        return f"{'或'.join(render_natural_zh(a) for a in expr.args)}{end_part}"
     if k == OperatorKind.PRODUCT:
-        return "".join(render_natural_zh(a) for a in expr.args)
+        return f"{''.join(render_natural_zh(a) for a in expr.args)}{end_part}"
     if expr.args:
-        return "".join(render_natural_zh(a) for a in expr.args)
-    return expr.label
+        return f"{''.join(render_natural_zh(a) for a in expr.args)}{end_part}"
+    return f"{expr.label}{end_part}"
 
 
 def _normalize_diag_code(raw_code: str, msg: str) -> str:

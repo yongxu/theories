@@ -333,14 +333,14 @@ def validate_algebra_contract(
     if not isinstance(ta, dict):
         errors.append("missing task_a_10_defects_resolution")
     else:
-        # #1 Unsplit 当 removed from structural_relators (formerly pure_grammar) & split into 即/今/应
+        # #1 Unsplit 当 removed from structural_relators & split into 即/今/应
         d1 = ta.get("defect_01_unsplit_dang") or {}
         actions = d1.get("actions") or []
         pg_after = next(
             (
                 a.get("after", "")
                 for a in actions
-                if a.get("target") in ("lexical_substrate.structural_relators", "lexical_substrate.pure_grammar")
+                if a.get("target") == "lexical_substrate.structural_relators"
             ),
             "",
         )

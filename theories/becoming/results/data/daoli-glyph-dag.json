@@ -2,7 +2,7 @@
   "schema_version": "3.1.0",
   "title": "Unified Full-Picture Daoli Formal-Glyph DAG v3.0.0 (30 -> 277 Formal / 154 Stratified Non-Domain Substrate = 431 Closed Vocab; Wall 3 K_1..K_5 + K_6a/b/c Algebra, 16-Slot/17-Glyph FW2 Guard, 3-Tier Boundary Law, 9 Freed Tier-B Glyphs & Domain Aliases, CP1 Fibers, 189-Slot Matrix + 18 Unified-Wen Heads & Classical Reductions)",
   "lexical_substrate": {
-    "pure_grammar": "乃之以为于从其亦在故既由然虽至",
+    "structural_relators": "乃之以为于从其亦在故既由然虽至",
     "logic_combinators": "不与且互仅全凡则即可各唯得必或所无有每相者而能自若非皆",
     "order_polarity": "上下大小",
     "finite_numerals": "一三两二六四",
@@ -15,6 +15,417 @@
     "aspect_and_degree_operators": "始今曾将永暂遂待再渐顿愈须固堪盖殆疑未先后",
     "formal_science_operators": "映属含等是抑苟倘悖设任某俱兼体递迭略除滤反顺左右替换例域层倍级间中共实"
   },
+  "structural_operator_registry": [
+    {
+      "char": "乃",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G1"
+      ],
+      "operator_family": "sequential_assessment_copula",
+      "slots": [
+        {
+          "slot_role": "then_assess",
+          "gloss_zh": "承接推演算子（「乃/于是」连接前提与归结）"
+        },
+        {
+          "slot_role": "copula_affirm",
+          "gloss_zh": "确认系词判别（「乃」标定同一或成立）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/Grammar.lean:«则»",
+        "becoming/Becoming/GrammarLaws.lean:«及即迭»"
+      ]
+    },
+    {
+      "char": "之",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G1"
+      ],
+      "operator_family": "dependency_genitive_relator",
+      "slots": [
+        {
+          "slot_role": "genitive_edge",
+          "gloss_zh": "领属/依赖限定边（A 之 B）"
+        },
+        {
+          "slot_role": "object_anaphor",
+          "gloss_zh": "前置宾语回指（V 之）"
+        },
+        {
+          "slot_role": "nominal_clause_relator",
+          "gloss_zh": "主谓间名物化关联算子（道之动）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:StructuralRelator",
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:relator_erasure_breaks_lossless",
+        "structural-basis/StructuralBasis/MinimalGenerators.lean:zhu_iff_zhi_yu"
+      ]
+    },
+    {
+      "char": "以",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "operator_family": "instrumental_causal_quotient_mediator",
+      "slots": [
+        {
+          "slot_role": "instrumental_means",
+          "gloss_zh": "工具/凭据/方式媒介（以 X 测 Y / 止，以久也）"
+        },
+        {
+          "slot_role": "causal_reason",
+          "gloss_zh": "因果/依据引导（以是 / 不以物喜）"
+        },
+        {
+          "slot_role": "quotient_projection",
+          "gloss_zh": "G1 商投影触发算子（以表概全 / 以为）"
+        },
+        {
+          "slot_role": "fw2_s3_purpose",
+          "gloss_zh": "S3 规范目的隔离位（用以 / 以期，受 FW2-10 守卫）"
+        }
+      ],
+      "stratum": "S1/S3_FW2_DUAL",
+      "fw2_slot_id": "FW2-10",
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:StructuralRelator",
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:relator_erasure_breaks_lossless",
+        "structural-basis/StructuralBasis/FiberPolysemy.lean:lawful_slot_polysemy_witness"
+      ]
+    },
+    {
+      "char": "为",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G3"
+      ],
+      "operator_family": "constitutive_copula_action_fw2",
+      "slots": [
+        {
+          "slot_role": "constitutive_copula",
+          "gloss_zh": "S1 结构系词/构成映射（止戈为武 / A 为 B，为@作）"
+        },
+        {
+          "slot_role": "agentive_action",
+          "gloss_zh": "S1 施为/行为动作（是不为也，为@作）"
+        },
+        {
+          "slot_role": "normative_purpose_s3",
+          "gloss_zh": "S3 规范目的/应然义务（为了 / 当为，为@愿，受 FW2-03 隔离且禁动力学锚）"
+        }
+      ],
+      "stratum": "S1/S3_FW2_DUAL",
+      "fw2_slot_id": "FW2-03",
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:wei_fw2_conflation_leaks",
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:wei_fw2_split_restores_isolation"
+      ]
+    },
+    {
+      "char": "于",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G1",
+        "G2"
+      ],
+      "operator_family": "locus_domain_comparison_anchor",
+      "slots": [
+        {
+          "slot_role": "locus_domain",
+          "gloss_zh": "处所/语境域锚定（游于溟 / 于某境）"
+        },
+        {
+          "slot_role": "comparison_anchor",
+          "gloss_zh": "G2 偏序比较基准（高于 / 低于 / 同于）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:StructuralRelator",
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:relator_erasure_breaks_lossless",
+        "structural-basis/StructuralBasis/MinimalGenerators.lean:yu_variant_iff_yu"
+      ]
+    },
+    {
+      "char": "从",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G1"
+      ],
+      "operator_family": "source_origin_derivation_relator",
+      "slots": [
+        {
+          "slot_role": "source_origin",
+          "gloss_zh": "起点/来源引导（从 X 至 Y）"
+        },
+        {
+          "slot_role": "structural_following",
+          "gloss_zh": "顺从/依从前件展开（从而）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/GrammarCandidates.lean:«从缘生非文法之律»"
+      ]
+    },
+    {
+      "char": "其",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0"
+      ],
+      "operator_family": "context_indexed_anaphor_possessive",
+      "slots": [
+        {
+          "slot_role": "anaphoric_possessive",
+          "gloss_zh": "语境索引领属回指（其表 / 其值，编译期严禁剥除）"
+        },
+        {
+          "slot_role": "modal_epistemic_marker",
+          "gloss_zh": "语境焦点/探询提示算子（其然乎）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:StructuralRelator",
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:relator_erasure_breaks_lossless"
+      ]
+    },
+    {
+      "char": "亦",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0"
+      ],
+      "operator_family": "additive_conjunctive_echo",
+      "slots": [
+        {
+          "slot_role": "additive_echo",
+          "gloss_zh": "平行加合/共真呼应（亦步亦趋 / 亦然）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/GrammarLaws.lean:«无后者不入亦不返»"
+      ]
+    },
+    {
+      "char": "在",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G1"
+      ],
+      "operator_family": "locative_containment_relator",
+      "slots": [
+        {
+          "slot_role": "locative_state",
+          "gloss_zh": "处境/域内所在（在于某界 / 在粗细之间）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/GrammarLaws.lean:«缘在所闭»",
+        "becoming/Becoming/GrammarTesting.lean:«核在每层之内»"
+      ]
+    },
+    {
+      "char": "故",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G3"
+      ],
+      "operator_family": "causal_consequence_relator_fw2",
+      "slots": [
+        {
+          "slot_role": "inferential_therefore",
+          "gloss_zh": "S1 因果/推论连结（故 = 因此 / ⊢）"
+        },
+        {
+          "slot_role": "agentive_intent_s3",
+          "gloss_zh": "S3 主体意图/问责理由（故意 / 无故，受 FW2-07 隔离）"
+        }
+      ],
+      "stratum": "S1/S3_FW2_DUAL",
+      "fw2_slot_id": "FW2-07",
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers"
+      ]
+    },
+    {
+      "char": "既",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G1"
+      ],
+      "operator_family": "antecedent_phase_aspect_monitor",
+      "slots": [
+        {
+          "slot_role": "completed_antecedent",
+          "gloss_zh": "S2 既成前件/有限前缀监视条件（既然 / 已经，对应 FW1 有限监控前置态）"
+        }
+      ],
+      "stratum": "S2",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/PremiseRecognition.lean:PremiseMonitor",
+        "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
+      ]
+    },
+    {
+      "char": "由",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0",
+        "G1",
+        "G3"
+      ],
+      "operator_family": "causal_pathway_mediation_relator",
+      "slots": [
+        {
+          "slot_role": "pathway_source",
+          "gloss_zh": "途径/由来起点（由之 / 由此及彼）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/GrammarCandidates.lean:«相由则俱有»"
+      ]
+    },
+    {
+      "char": "然",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0"
+      ],
+      "operator_family": "anaphoric_affirmation_concessive_pivot",
+      "slots": [
+        {
+          "slot_role": "anaphoric_so",
+          "gloss_zh": "指代前件如是成立（不然 / 否则 / 然）"
+        },
+        {
+          "slot_role": "contrastive_pivot",
+          "gloss_zh": "承转枢轴（然而 / 虽然）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "structural-basis/StructuralBasis/MinimalGenerators.lean:raner_iff_so_yet",
+        "structural-basis/StructuralBasis/MinimalGenerators.lean:buran_iff_not_so"
+      ]
+    },
+    {
+      "char": "虽",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G0"
+      ],
+      "operator_family": "concessive_presupposition_relator",
+      "slots": [
+        {
+          "slot_role": "concessive_although",
+          "gloss_zh": "让步前提保留算子（虽 X 亦 Y，保留 X 真值而不被擦除）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "structural-basis/StructuralBasis/MinimalGenerators.lean:suiran_iff_although_so"
+      ]
+    },
+    {
+      "char": "至",
+      "substrate_bucket": "structural_relators",
+      "erlangen_levels": [
+        "G1",
+        "G2"
+      ],
+      "operator_family": "destination_limit_endpoint_relator",
+      "slots": [
+        {
+          "slot_role": "destination_endpoint",
+          "gloss_zh": "到达终点/极限界标（从 X 至 Y / 至于极）"
+        }
+      ],
+      "stratum": "S1",
+      "fw2_slot_id": null,
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "becoming/Becoming/Grammar.lean:«复生至»",
+        "becoming/Becoming/GrammarPath.lean:«至终有常»"
+      ]
+    },
+    {
+      "char": "而",
+      "substrate_bucket": "logic_combinators",
+      "erlangen_levels": [
+        "G0",
+        "G3"
+      ],
+      "operator_family": "sequential_relational_bridge_fw2",
+      "slots": [
+        {
+          "slot_role": "sequential_compose",
+          "gloss_zh": "S1 有向顺承关系复合（«而» / K4OpSeq，异于可交换「与」）"
+        },
+        {
+          "slot_role": "adversative_contrast",
+          "gloss_zh": "S1 对照转折连接（然而 / 非…而…）"
+        },
+        {
+          "slot_role": "fw2_normative_rebuke",
+          "gloss_zh": "S3 隐含道义责备隔离位（然而不应如此，受 FW2-09 守卫）"
+        }
+      ],
+      "stratum": "S1/S3_FW2_DUAL",
+      "fw2_slot_id": "FW2-09",
+      "preserve_in_compiler": true,
+      "lean_anchors": [
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:StructuralRelator",
+        "daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean:relator_erasure_breaks_lossless",
+        "becoming/Becoming/Grammar.lean:«而»",
+        "structural-basis/StructuralBasis/MinimalGenerators.lean:er_iff_eryi"
+      ]
+    }
+  ],
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
   "roots": [
     {
@@ -12517,7 +12928,7 @@
         "slot_id": "FW2-10",
         "char": "以",
         "in_v25_substrate": true,
-        "s1_role": "工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，pure_grammar）",
+        "s1_role": "工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，structural_relators）",
         "s3_role": "规范目的（「用以 / 以期」所指价值目标）",
         "disambiguation_rule": "Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。"
       },
@@ -12582,11 +12993,11 @@
     "guarded_glyph_count": 17
   },
   "three_tier_boundary_law": {
-    "dependency_rule": "Tier A (虚 / Zero-Dynamics Pure-Logic) -> Tier B0 (不可约动基) -> Tier B1 (通用过程衍生) -> Tier C (分域公理根) -> Composite Theorems",
+    "dependency_rule": "Tier A (域无关结构算子 / Zero-Dynamics Pure-Logic) -> Tier B0 (不可约动基) -> Tier B1 (通用过程衍生) -> Tier C (分域公理根) -> Composite Theorems",
     "tier_a_structural_operators": {
       "criterion": "Zero-Dynamics Pure-Logic Test: definable over pure Init polymorphic types ∀ {α : Type u} with 0 time steps, 0 state transitions, 0 real measures, 0 value axioms (Erlangen G0-G4, plus isolated G5/FW2 slot).",
       "substrate_buckets": [
-        "pure_grammar",
+        "structural_relators",
         "logic_combinators",
         "order_polarity",
         "finite_numerals",
@@ -13199,7 +13610,7 @@
         "target": "勿",
         "grade": "A",
         "category": "normative_prohibitive",
-        "note": "禁戒助词归一于 FW2「勿」"
+        "note": "禁戒模态算子归一于 FW2「勿」"
       },
       {
         "source": "暨",
@@ -13234,7 +13645,7 @@
         "target": "唯",
         "grade": "A",
         "category": "restrictive_focus",
-        "note": "发语/限止虚词归「唯」"
+        "note": "发语/限止聚焦算子归「唯」"
       },
       {
         "source": "党",
@@ -13297,7 +13708,7 @@
         "target": "岂",
         "grade": "A",
         "category": "interrogative",
-        "note": "反诘语气虚词归「岂」"
+        "note": "反诘算子归「岂」"
       },
       {
         "source": "俩",

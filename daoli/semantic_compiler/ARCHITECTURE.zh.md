@@ -245,7 +245,7 @@
 - **零依赖**：`extension.js` 只 `require('vscode')`、`child_process`、`path`，无 npm、无打包步骤；本地以符号链接装入 `~/.vscode/extensions/`。
 - **传输**：以 `<daoli.pythonPath> -B -O <daoli.cliPath> lsp --stdio` 启动第七节的服务器，按字节计的 `Content-Length` 分帧读写 JSON-RPC 2.0；请求带超时，进程退出时拒绝所有挂起请求。
 - **能力对应**：`initialize`（声明 `positionEncodings: ["utf-16"]`，与服务器及 VS Code 列单位一致）→ `initialized`；全量 `didOpen` / `didChange` / `didClose`（`textDocumentSync: 1`）；`textDocument/hover` → `MarkdownString`（不受信、无 HTML）；`textDocument/documentSymbol` → `DocumentSymbol`（LSP 从 1 起的 `SymbolKind` 换为 VS Code 从 0 起，`12 → Function`、`13 → Variable`）；`publishDiagnostics` 严重度 `1/2/3/4` → `Error/Warning/Information/Hint`，Rule 2 `依然未知` 保持 Information；`daoli.restartLsp` 与配置变更时重启；停用时 `shutdown` → `exit` → 必要时 `SIGTERM`。
-- **语法高亮**：`source.daoli` TextMate 语法覆盖 `[S1]/[S2]/[S3@n]/[U]/[理]/[用]/[向]/[读]`、`文`/中文/EN 声明与战术（含 `M5.3`）、古典虚词 `若 则 故 必 诚 未 已 虽 然 而 以 为 者 也 彼 己 不 非`、整数与 `p/q`、字符串（`"…"`、`「…」`、`『…』`）与注释。
+- **语法高亮**：`source.daoli` TextMate 语法覆盖 `[S1]/[S2]/[S3@n]/[U]/[理]/[用]/[向]/[读]`、`文`/中文/EN 声明与战术（含 `M5.3`）、古典结构算子（域无关结构算子 `而、以、于、为、之、其` 与 `若 则 故 必 诚 未 已 虽 然 者 也 彼 己 不 非`）、整数与 `p/q`、字符串（`"…"`、`「…」`、`『…』`）与注释。
 - **已知缝（已在 `v7a` 修复）**：`daoli.school` 经 `initializationOptions.school` 与 `DAOLI_SCHOOL` 转发；`daoli/lsp.py` `0.1.0` 曾尚未读取，已于 `v7a` 升级至 `0.2.0` 并打通流派热切换与 `daoli/verifyKernel`（见第十节 10.4）。
 
 ### 9.3 `M5.5`：离线 `见道` IDE v2（[`daoli-wasm/web/`](../../daoli-wasm/web/README.md)）

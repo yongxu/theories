@@ -159,7 +159,7 @@ def verify_all(
             promoted_chars = set(mig.get("promoted_to_derived", []))
             unmapped_chars = set(mig.get("unmapped_yet", []))
             sub = dag["lexical_substrate"]
-            relator_str = sub.get("structural_relators") or sub.get("pure_grammar", "")
+            relator_str = sub.get("structural_relators", "")
             sub_str = relator_str + "".join(
                 sub.get(k, "")
                 for k in (
