@@ -10,7 +10,7 @@
   "_process/navigation/README-ZH.md": {
    "revised": "2026-12-08",
    "english": "86cf8a5ab0e2eb6d3d5a7df0fcfdf07c1b3b5b9a8c14d00dcdf0b7fe3d7cbe03",
-   "chinese": "ba691e55213ccd265d651b15b69b95960aa4035c8ff4dcdd08100cf8906984cd",
+   "chinese": "14b4f6571e2e2da65cd4f40e82ee4b2f66880338751395d15459b8cb4eb41016",
    "english_commit": "948d8a29c4"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
@@ -21,9 +21,9 @@
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-08",
-   "english": "ed14834ddfddc977dd14d48b4308627f6684d5ef642762829e95fb579ab47564",
-   "chinese": "1dc872fedce64beb0c05c9f0a9146ed42341df80aedad629438365d88f8d0e1c",
-   "english_commit": "fc54db471a"
+   "english": "94d128b34ee28a2e8fe4440d1b778e4392e0ac95297625a79dc2453ed571a6ca",
+   "chinese": "90d104bf127fbd6c75ce5ff2eb5681f8352a5757b2cac8fa606a7758b518400f",
+   "english_commit": "5feabf67a9"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-12-07",
