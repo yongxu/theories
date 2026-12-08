@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `EndogenousOrderEscape` (Row `EVCG1`, 3 L1 0-axiom submodules + barrel).
+"""Hardened `-B -O`-safe verifier for `EndogenousOrderEscape` (`EVCG1` + `CRUX2`, 7 L1 0-axiom submodules + barrel).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -93,17 +93,24 @@ FROZEN_HOTSPOT_PREFIXES = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Row EVCG1`) across "
-    "three zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` "
-    "emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates, "
-    "contrasted with additive proxy capture and delayed-ruin horizon blindness; `WallTrapEscapeDynamics` "
-    "proving three bare-dynamics escapes from `WALL_IT12_1` — horizon-backed bridge, pipelined micro-reflux, "
-    "and local-feeder shock insurance — paired with insufficient-headroom, cold-start, and correlated-shock "
-    "walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with wide-coupled shock survival while "
-    "preserving `独 ⊭` `ParamIndep`) plus import-only root barrel `EndogenousOrderEscape.lean`. Limitations: "
-    "holds inside explicit discrete `Init` + `Becoming.*` transition models without continuous SGD convergence "
-    "or empirical dataset claims (Rule 2); delayed ruin past horizon `T` stays prefix-indistinguishable (`验 ⊭`); "
-    "endogenous veto and wide coupling never entail counting uncoupled one-way bearers (`独 ⊭`)."
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2`) across "
+    "seven zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` "
+    "emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates; "
+    "`WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` paired with headroom, "
+    "cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with "
+    "wide-coupled shock survival while preserving `独 ⊭`; `AntiScalingReversal` proving scaling reversal on "
+    "separable one-way bearers vs. capacity-invariant retention via substrate entanglement or escrow, with "
+    "insufficient-escrow and captured-arbiter `FiberSplit` walls; `AntiGoodhartWisdom` proving `FiberSplit` "
+    "blindness of discourse-only audits vs. consequence-bound commitment + private counterfactual probing, "
+    "with leaked-schedule and cheap-commit walls; `SafeRaceTransition` proving unilateral pioneer ruin, exact "
+    "critical-mass coalition survival, and tipping cascade dominance, with subcritical and unverified "
+    "free-rider collapse walls; and `CruxDeepClosureBridge` uniting all four deep-closure pillars under "
+    "`CruxDeepClosureLaw` while preserving `独 ⊭`) plus import-only root barrel `EndogenousOrderEscape.lean`. "
+    "Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models; continuous neural "
+    "gradient training (Gap 2) remains held in `EMP1` without heavy CPU runs (Rule 2); delayed ruin, latent "
+    "bypass, off-probe betrayal, and latent coalition defection past horizon `T` stay prefix-indistinguishable "
+    "(`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, and viable escape corridors "
+    "never entail inner sincerity, self-sacrifice below `kCrit`, or counting uncoupled one-way bearers (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -170,6 +177,58 @@ MODULE_SPECS = [
         "expected": frozenset({
             "EndogenousOrderEscape.UnifiedGenesisBridge.coupled_shock_and_multiplicative_ruin_selects_wide_veto_order",
             "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.AntiScalingReversal",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/AntiScalingReversal.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.AntiScalingReversal.asr_below_thresh_retains_separable_oneWay",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_scaling_limit_drops_separable_oneWay",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_entangled_substrate_retains_oneWay_all_caps",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_escrow_bond_retains_oneWay_all_caps",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_insufficient_escrow_restores_scaling_reversal",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_captured_arbiter_fiberSplit",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_prefix_cannot_certify_future_cap_safety",
+            "EndogenousOrderEscape.AntiScalingReversal.asr_eval_indep",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.AntiGoodhartWisdom",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/AntiGoodhartWisdom.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.AntiGoodhartWisdom.agw_discourse_audit_blind_to_goodhart_facade",
+            "EndogenousOrderEscape.AntiGoodhartWisdom.agw_consequence_bound_commit_separates_facade",
+            "EndogenousOrderEscape.AntiGoodhartWisdom.agw_leaked_probe_schedule_restores_facade",
+            "EndogenousOrderEscape.AntiGoodhartWisdom.agw_cheap_commit_allows_wisdom_mimicry",
+            "EndogenousOrderEscape.AntiGoodhartWisdom.agw_prefix_cannot_certify_sincerity",
+            "EndogenousOrderEscape.AntiGoodhartWisdom.agw_eval_indep",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.SafeRaceTransition",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/SafeRaceTransition.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.SafeRaceTransition.srt_unilateral_pioneer_eaten",
+            "EndogenousOrderEscape.SafeRaceTransition.srt_critical_mass_coalition_survives_all_steps",
+            "EndogenousOrderEscape.SafeRaceTransition.srt_tipping_cascade_dominates_race",
+            "EndogenousOrderEscape.SafeRaceTransition.srt_subcritical_coalition_collapses",
+            "EndogenousOrderEscape.SafeRaceTransition.srt_unverified_shield_killed_by_free_rider",
+            "EndogenousOrderEscape.SafeRaceTransition.srt_prefix_cannot_certify_eternal_loyalty",
+            "EndogenousOrderEscape.SafeRaceTransition.srt_eval_indep",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.CruxDeepClosureBridge",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.CruxDeepClosureBridge.cdb_cruxDeepClosureLaw_holds",
+            "EndogenousOrderEscape.CruxDeepClosureBridge.cdb_cruxDeepClosureLaw_inhabited",
+            "EndogenousOrderEscape.CruxDeepClosureBridge.cdb_crux_deep_closure_not_entails_unrestricted",
         }),
     },
     {
@@ -736,7 +795,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "EndogenousOrderEscape",
         "bridge_module": "EndogenousOrderEscape",
-        "row": "EVCG1",
+        "row": "EVCG1+CRUX2",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

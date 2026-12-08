@@ -213,6 +213,49 @@ class TestEndogenousOrderEscapeTampers(unittest.TestCase):
                     staging_dir=td_path,
                 )
 
+    def test_13_rejects_crux2_submodule_tampers_and_verifies_module_specs(self) -> None:
+        mods = {spec["mod"] for spec in checker.MODULE_SPECS}
+        for req_mod in (
+            "EndogenousOrderEscape.AntiScalingReversal",
+            "EndogenousOrderEscape.AntiGoodhartWisdom",
+            "EndogenousOrderEscape.SafeRaceTransition",
+            "EndogenousOrderEscape.CruxDeepClosureBridge",
+            "EndogenousOrderEscape",
+        ):
+            self.assertIn(req_mod, mods)
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            cases = [
+                ("AntiScalingTamper.lean", "import Mathlib.Data.Nat.Basic\ntheorem asr_tamper : True := trivial\n", r"Forbidden import"),
+                ("AntiGoodhartTamper.lean", "theorem agw_tamper : True := by sorry\n", r"Forbidden token.*sorry"),
+                ("SafeRaceTamper.lean", "theorem srt_tamper : True := by native_decide\n", r"Forbidden token.*native_decide"),
+                ("CruxBridgeTamper.lean", "private theorem cdb_tamper : True := trivial\n", r"Forbidden token.*private"),
+            ]
+            for fname, src, pat in cases:
+                p = Path(td) / fname
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_14_rejects_missing_crux2_expected_theorem(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingCrux2Thm.lean"
+            p.write_text("theorem asr_dummy : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                RuntimeError, r"Expected theorems missing.*asr_scaling_limit_drops_separable_oneWay"
+            ):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingCrux2Thm",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"asr_dummy", "asr_scaling_limit_drops_separable_oneWay"}),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
