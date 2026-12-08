@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "id": "strategic-struggle-coalition-and-asymmetric-games",
+  "title": {
+    "en": "Strategic struggle: coalition cores, asymmetric attrition, deceptive signaling, Schelling commitment, and victory without self-capture",
+    "zh": "策略斗争：联盟核心、不对称消耗、欺骗信号、谢林承诺与免于自锁的胜利"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F03",
+  "reviewed_at_utc": "2026-12-08T13:35:00+00:00",
+  "statement": {
+    "en": "Synthesizes coalition blocking (Hezong vs. Lianheng) and United Front principal-enemy isolation, discrete Colonel Blotto concentration and three-stage protracted reversal, FiberSplit deceptive signaling vs. burdened separating verification, Schelling option-removal commitment vs. bilateral brinkmanship ruin, OODA tempo preemption, and bounded victory preventing victor self-capture across four zero-axiom Init-only ReflexiveEpistemicGame submodules alongside a pre-registered empirical lab and cross-tradition wisdom mapping.",
+    "zh": "在四个零公理仅依赖 Init 的 ReflexiveEpistemicGame 子模块、预注册实证实验台与跨文明智慧读录中，统一刻画合纵阻断与连横分化、统一战线主敌孤立、离散 Blotto 局部集中与三阶段持久战反转、FiberSplit 佯动与高负担分离信号、谢林自我裁撤承诺与双边边缘博弈崩盘、OODA 节奏抢占以及防胜后自锁的有界胜利。"
+  },
+  "laws": [
+    {
+      "en": "CoalitionAndUnitedFront formalizes Hezong vertical blocking vs. Lianheng horizontal inducement thresholds (hezong_blocks_hegemon_iff, individual_vulnerability_vs_hezong, lianheng_bribe_breaks_coalition_iff), three-party coalition core non-emptiness vs. empty-core cyclic betrayal (coalition_core_nonempty_iff_no_blocking_pivot, empty_core_cyclic_betrayal_witness), United Front principal-enemy isolation and middle-force neutralization (principal_enemy_isolation_dominates_multi_front, swing_neutralization_strictly_improves_margin, united_front_isolation_concrete_witness), and evaluative non-entailment (coalition_mechanics_param_indep, coalition_dominance_not_entails_orientation).",
+      "declarations": []
+    },
+    {
+      "en": "AsymmetricAttritionAndReversal formalizes discrete Colonel Blotto local concentration vs. uniform thin defense (local_concentration_beats_uniform_defense, uniform_defense_thin_everywhere_wall), protracted three-stage reversal and principal-aspect net-attrition flip vs. premature decisive clash collapse (principal_aspect_flip_iff_net_attrition_gap, protracted_reversal_three_stage_witness, premature_decisive_clash_loses_wall), antagonistic vs. non-antagonistic regime transitions (contradiction_antagonism_transition_iff, contradiction_two_way_regime_shift), and five positional conflict endgames (positional_conflict_five_endgames_witness).",
+      "declarations": []
+    },
+    {
+      "en": "DeceptionCommitmentAndDeterrence formalizes incomplete-information feints exploiting observation fiber splits vs. burdened separating signals (feint_exploits_fiber_split, sunzi_guiguzi_feint_witness, deception_blocked_by_burdened_separating_signal, concrete_separating_signal_witness), Schelling option-removal commitment vs. bilateral brinkmanship ruin (schelling_option_removal_strictly_improves_equilibrium, overcommitment_brinkmanship_mutual_ruin_wall), and OODA tempo preemption via deadline cutoffs (tempo_asymmetry_preempts_slow_responder, ooda_tempo_preemption_witness).",
+      "declarations": []
+    },
+    {
+      "en": "VictoryWithoutSelfCapture formalizes totalizing victory and un-sunsetted emergency exceptions locking the victor into a self-blind closed viability basin (totalizing_victory_locks_victor_into_closed_gfp, emergency_exception_ratchets_capture), bounded victory via sunsettable emergency powers and independent residual channels (bounded_victory_preserves_viability_and_open_correction, dragon_slayer_contrast_witness), finite-streak non-certification (finite_winning_streak_cannot_certify_invincibility), and normative non-entailment (strategic_win_rate_not_entails_normative_good).",
+      "declarations": []
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Zero-axiom Init and Becoming.* substrate across all four ReflexiveEpistemicGame submodules under Lean v4.30.0-rc2."
+    },
+    {
+      "en": "Coalition thresholds, attrition balances, signal separation burdens, commitment menus, deadline cutoffs, and sunsettable residual channels hold strictly relative to explicit discrete game structures."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "No coalition dominance, attrition reversal, commitment gain, or strategic win rate entails moral legitimacy or normative orientation (独 ⊭; witnesses coalition_dominance_not_entails_orientation, strategic_win_rate_not_entails_normative_good, and ReflexiveEpistemicGame.reflexive_evaluative_not_entails).",
+      "witness": "ReflexiveEpistemicGame.reflexive_evaluative_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "No finite winning streak or empirical simulation run certifies perpetual invincibility or real-world immunity (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS; witnesses finite_winning_streak_cannot_certify_invincibility and ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary).",
+      "witness": "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Real-world applicability of coalition, Blotto, feint, commitment, or bounded-victory bounds remains an empirical recognition, accompanied by 11/11 held-out simulation criteria (p = 8.272e-25, N = 80) and four explicit failure walls (empty-core cyclic betrayal, premature decisive clash, bilateral brinkmanship ruin, and excessive initial restraint against sudden blitz)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+      "detail": {
+        "en": "ReflexiveEpistemicGame constructs finite-prefix and steering failure witnesses (delayedCollapseBoolTrace_fails_at), complemented by the four new submodule failure walls (empty_core_cyclic_betrayal_witness, uniform_defense_thin_everywhere_wall, premature_decisive_clash_loses_wall, overcommitment_brinkmanship_mutual_ruin_wall, emergency_exception_ratchets_capture)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Four zero-axiom Init-only Lean 4 submodules (CoalitionAndUnitedFront: 51 kernel theorem entries / 105 defs; AsymmetricAttritionAndReversal: 35 kernel theorem entries / 102 defs; DeceptionCommitmentAndDeterrence: 43 theorems / 68 defs; VictoryWithoutSelfCapture: 49 theorems / 100 defs) compiled with -DwarningAsError=true and audited with 0 duplicate short names on sibling share branches, alongside 8/8 unit tests and 11/11 held-out criteria (p = 8.272e-25, frozen config sha256 752ec03b1d4707b1244a0f9d1c1cec462b67eb9d64e6c3e5ee14cb82cf853fd5) in the empirical lab; awaiting unified ReflexiveEpistemicGame receipt regeneration to promote status to recorded-checked."
+  },
+  "correspondence": {
+    "en": "Maps Mao Zedong Thought (On Contradiction, On Practice, On Protracted War, United Front, reason-advantage-restraint), Zhanguoce (Hezong/Lianheng), Guiguzi (Baihe), Sunzi, Wuzi, Simafa, Han Feizi, Arthashastra, Thucydides, Machiavelli, Clausewitz, and Schmitt onto the Four Pillars (P1-P4) and modern strategic game theory."
+  },
+  "next_delta": {
+    "en": "Wire CoalitionAndUnitedFront, AsymmetricAttritionAndReversal, DeceptionCommitmentAndDeterrence, and VictoryWithoutSelfCapture into ReflexiveEpistemicGame.lean, check_reflexive_epistemic_game.py, and reflexive-epistemic-game-verification.json, then attach their hashed proof references and proof_bindings to promote this record to recorded-checked."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+  "aliases": [
+    "strategic-struggle-dynamics",
+    "hezong-lianheng-united-front-and-protracted-reversal"
+  ],
+  "dependencies": [
+    {
+      "id": "reflexive-epistemic-game-eval-aware-mirror-steering",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Extends ReflexiveEpistemicGame with multi-party coalition, asymmetric attrition, Schelling commitment, OODA tempo, and bounded-victory anti-capture modules."
+      }
+    },
+    {
+      "id": "equilibria-of-composed-open-games",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses OpenGames sequential/parallel equilibrium mechanics for Schelling option-removal and brinkmanship models."
+      }
+    },
+    {
+      "id": "transition-escape-and-coalition-basin-dynamics",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares coalition mass threshold and basin-capture framing with Hezong/Lianheng and United Front dynamics."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Maintains ParamIndep separation between strategic victory/dominance and normative justification."
+      }
+    },
+    {
+      "id": "what-a-finite-history-refutes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applies FinitePrefixFirewall so finite winning streaks never certify permanent invincibility."
+      }
+    },
+    {
+      "id": "timely-response-necessity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses DeadlineCore CutAt cutoff race mechanics for OODA tempo preemption."
+      }
+    },
+    {
+      "id": "relative-position-is-zero-sum",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Contrasts zero-sum positional conservation with multi-party Blotto allocation and five-endgame classification."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "shaping-read-by-readers-drawn-from-the-selected",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Links Schelling critical-mass coordination thresholds to strategic coalition and commitment games."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+      "role": "proof",
+      "declarations": [
+        "ReflexiveEpistemicGame.reflexive_evaluative_not_entails",
+        "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
+      ],
+      "sha256": "32657ea2d263a5a0f342c373db84569a53c83707f9467ab1d519d67befc50746"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "51e021a461cd73f4c45648d6fd0e8bba34e1dde11f0aa5403fb0d8623f23cd19"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
+      "role": "integration",
+      "sha256": "1bd457400ec6d3458a347f1f71d62a8ab98fab64c99418c8d5f8183e68e2c6d9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
+      "role": "provenance",
+      "sha256": "db23cf4ddcfb9764b48a2629f4685b6a32242058e08a6f232512a8389269fa40"
+    },
+    {
+      "path": "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+      "role": "provenance",
+      "sha256": "34b1a03cc04b3160385b16c04fe9bacaf6d924333398d067673085e1ca7caa72"
+    },
+    {
+      "path": "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+      "role": "provenance",
+      "sha256": "d70bdad20b9b0b9e11ec856c8a229a9f6b5b8b649db3024344ca5f7ba0380ab9"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-08 (Row SD1): Added Schema-2 record bridging the four new ReflexiveEpistemicGame strategic-struggle modules, bilingual topic map, wisdom pass r-sd1-strategic-struggle, and pre-registered empirical lab ahead of integrator merge and receipt binding."
+    }
+  ]
+}
