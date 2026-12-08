@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """`-B -O`-safe static hygiene and tamper unit tests for `InfiniteDimOperational`.
 
-Verifies all 4 submodules + import-only root umbrella + checker + `tampers.json` strictly
+Verifies all 6 submodules + import-only root umbrella + checker + `tampers.json` strictly
 WITHOUT invoking the Lean compiler (safe to run at any time without a build queue token):
 1. `module_checker.strict_scan_split` & `module_checker.scan_package_module` clean pass across
    every module, matching `normalized_legacy_scan` with zero private declarations and zero

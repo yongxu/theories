@@ -87,6 +87,59 @@ WALLS = {
   rfl""",
         r'type mismatch|rfl|definitionally',
     ),
+    # The 3-context odd parity cycle has NO exact (zero-defect) global section.
+    'approx_odd_cycle_zero_defect_wall': (
+        """ApproxGluingCore.oddCycle3Net.HasGlobalSection""",
+        'exact ApproxGluingCore.approxGluing_exact_vs_slack_one_separation.1',
+        """exact ⟨fun _ => false, fun k _ => by fin_cases k <;> rfl⟩""",
+        r'rfl|could not unify|unsolved goals|type mismatch',
+    ),
+    # Marginal (α = 1, ε = 1/2) Oplax RG defect envelope is NOT bounded above by 10.
+    'marginal_oplax_rg_bounded_wall': (
+        """∀ n : ℕ, ApproximateGluingOplaxRG.oplaxErrorEnvelope 1 (1 / 2) 0 n ≤ 10""",
+        """intro hBound
+  obtain ⟨n, hn⟩ := ApproximateGluingOplaxRG.oplaxRG_marginal_linear_accumulation_breaks_cap
+    (ε := 1 / 2) (by norm_num) 0 10
+  linarith [hBound n]""",
+        """intro n
+  norm_num""",
+        r'unsolved goals|linarith|norm_num|failed',
+    ),
+    # A local 3-edge marginal summary cannot certify flat plaquette holonomy.
+    'krw5_marginal_certifies_flat_plaquette_wall': (
+        """∃ cert : ApproxGluingCore.PlaquetteEdges → Prop,
+          Becoming.Kernel.Modal.Closed
+            (ScaleRenormalization.RenormalizationCore.FiberRel ApproxGluingCore.plaquetteMarginal3) cert ∧
+          (∀ p, ApproxGluingCore.plaquetteHolonomy p = false → cert p) ∧
+          (∀ p, cert p → ApproxGluingCore.plaquetteHolonomy p = false)""",
+        """rintro ⟨cert, hClosed, hComp, hSound⟩
+  exact (ApproxGluingCore.plaquetteWalk_marginal_blind_to_holonomy cert hClosed).2 ⟨hComp, hSound⟩""",
+        """exact ⟨fun _ => True, fun _ _ _ _ => trivial, fun _ _ => trivial, fun _ _ => rfl⟩""",
+        r'type mismatch|rfl',
+    ),
+    # No T-prefix-closed classifier is both sound and complete for AlwaysWithinDefectCap.
+    'approx_finite_prefix_eternal_wall': (
+        """∃ (T : ℕ) (cert : (ℕ → Bool) → Prop),
+          Becoming.Kernel.Modal.Closed
+            (fun a b => ApproximateGluingOplaxRG.approxDefectPrefix T a =
+              ApproximateGluingOplaxRG.approxDefectPrefix T b) cert ∧
+          (∀ u, ApproximateGluingOplaxRG.AlwaysWithinDefectCap u → cert u) ∧
+          (∀ u, cert u → ApproximateGluingOplaxRG.AlwaysWithinDefectCap u)""",
+        """rintro ⟨T, cert, hClosed, hComp, hSound⟩
+  exact (ApproximateGluingOplaxRG.approxGluing_finite_prefix_wall T cert hClosed
+    (fun _ => false) (fun _ _ => rfl)).1 ⟨hComp, hSound⟩""",
+        """exact ⟨0, fun _ => True, fun _ _ _ _ => trivial, fun _ _ => trivial, fun _ _ _ => rfl⟩""",
+        r'type mismatch|rfl',
+    ),
+    # OplaxRGGluingLaw never entails Becoming.Unrestricted.
+    'approx_evaluative_non_entails': (
+        """∀ (p : ApproximateGluingOplaxRG.OplaxRGGluingParams) (sig : Unit → Nat → Unit → Prop),
+          ApproximateGluingOplaxRG.OplaxRGGluingLaw p → Becoming.Unrestricted sig""",
+        'exact ApproximateGluingOplaxRG.approxGluing_evaluative_not_entails.1',
+        """intro p sig law
+  exact law""",
+        r'type mismatch.*Unrestricted',
+    ),
 }
 
 
@@ -352,9 +405,84 @@ def letter' : Char := 'a'
     return results
 
 
+def run_static_tests():
+    with tempfile.TemporaryDirectory(prefix='ogp1-static-controls-') as directory:
+        build = Path(directory)
+        base = (check.HERE / 'OverlapGapGluing.lean').read_text(encoding='utf-8')
+        mutation = build / 'Mutation.lean'
+
+        def scan(prefix='', suffix='', module_name=None):
+            mutation.write_text(prefix + base + suffix, encoding='utf-8')
+            return check.scan_source(mutation, module_name=module_name)
+
+        def lexical():
+            scan(suffix='\n/- outer /- nested -/ axiom -/\ndef quiet := "sorry -- /- \\""\n')
+            for token in ('sorry', 'axiom'):
+                rejects(lambda: scan(suffix=f'\n-- /-\n{token} /- -/\n-- -/\n'), f'forbidden source: {token}')
+
+        def imports():
+            for injected in (
+                'import UniversalKernel',
+                'public\nimport /- x -/ all\nUniversalKernel.X',
+                'meta import «UniversalKernel»',
+            ):
+                rejects(lambda: scan(prefix=injected + '\n'), 'forbidden import: UniversalKernel')
+            for mod in sorted(check.L1_MODULES):
+                rejects(lambda: scan(prefix='import Mathlib.Tactic\n', module_name=mod),
+                        'forbidden L1 Mathlib import')
+
+        def hygiene():
+            for term in (
+                'admit', 'unsafe', '@[inline, implemented_by bad]', '@[ extern "f" ]', 'native_decide',
+                'skipKernelTC', '#exit', 'opaque', 'partial', 'lemma', 'private', 'class', 'instance',
+                'noncomputable instance', '@[simp] private',
+            ):
+                rejects(lambda: scan(suffix='\n' + term + '\n'), 'forbidden source')
+            rejects(
+                lambda: scan(suffix='\ntheorem surplus (n : Nat) (_h : n = n) : True := trivial\n'),
+                'underscore hypothesis',
+            )
+
+        def receipt_names():
+            passed = dict.fromkeys(check.MANDATORY_TAMPERS, 'passed')
+            check.validate_tamper_results(passed)
+            passed.pop('stable_local_ogp_wall')
+            rejects(lambda: check.validate_tamper_results(passed), 'tamper name mismatch')
+            rejects(lambda: check.validate_tamper_results({**passed, 'renamed': 'passed'}), 'tamper name mismatch')
+            rejects(
+                lambda: check.validate_tamper_results({**passed, 'stable_local_ogp_wall': 'skipped'}),
+                'failed tamper controls',
+            )
+
+        def market_words():
+            rejects(lambda: scan(suffix='\n-- defect budget\n'), 'forbidden market word')
+
+        cases = {
+            'lexical_injection': lexical,
+            'forbidden_imports': imports,
+            'source_hygiene': hygiene,
+            'missing_or_renamed_tamper_receipt': receipt_names,
+            'market_word_guard': market_words,
+        }
+        results = {}
+        for name, case in cases.items():
+            try:
+                case()
+                results[name] = 'passed'
+            except (RuntimeError, ValueError, OSError) as error:
+                results[name] = str(error)
+        return results
+
+
 if __name__ == '__main__':
     if not sys.flags.optimize or not sys.flags.dont_write_bytecode:
         os.execv(sys.executable, [sys.executable, '-B', '-O', *sys.argv])
+    if '--static-only' in sys.argv[1:]:
+        results = run_static_tests()
+        print(json.dumps(results, indent=2))
+        bad = {k: v for k, v in results.items() if v != 'passed'}
+        check.require(not bad, f'failed static tamper controls: {bad}')
+        sys.exit(0)
     with tempfile.TemporaryDirectory(prefix='ogp1-controls-') as directory:
         build = Path(directory)
         context = check.lean_context(build)
