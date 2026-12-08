@@ -1,0 +1,49 @@
+# Multi-Observer Quantum Reference Frame Gluing & Gravitational Dressing (`MultiObserverQRFGluing`)
+
+[Home](../../../README.md) · [中文](MULTI-OBSERVER-QRF-GLUING.zh.md) · [Formal Kernel `KERNEL`](../KERNEL.md) · [Living Lenses](../LIVING-LENSES.md) · [Wall 2 No-Go (`CFP14`)](WALL2-QUANTUM-GRAVITY-NOGO.md) · [Approaching Wall 2 (`CFP16`)](APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Lab Engine](../../../experiments/pga2-multi-observer-qrf-lab/multi_observer_qrf_lab.py) · [Lab Results](../../../experiments/pga2-multi-observer-qrf-lab/RESULTS.md) · [`THEWAY`](../../../THEWAY.md) · [`TESTS`](../../../TESTS.md) · [Direction](../../../_process/DIRECTION.md) · [Workboard](../../../_process/BECOMING-WORKBOARD.md)
+
+*8 December 2026 (`MultiObserverQRFGluing` + `experiments/pga2-multi-observer-qrf-lab/`). Every claim marks its epistemic register (`理 ⊢` Lean 4 / `Init` 0-axiom & Mathlib `Std 3` theorem, `用 ▷` pure-stdlib `-B -O -W error` numerical trial, `验 ⊭` Model–World Boundary, `独 ⊭` Is–Ought Boundary, `向〔生〕` uncoerced orientation in [`THEWAY.md`](../../../THEWAY.md)). Numerical lab (`5/5` unittest OK under `-B -O -W error`, `4` SUPPORTED / `2` DEFEATED, pre-registration SHA-256 `06a69fca66d0a249db0931bb538aab7dbbfd7aa9c603a8b58ccc59ffa359b6d2`, `NEVER_CERTIFIED_BY_FINITE_LOGS = True`). Lean 4.30 package `MultiObserverQRFGluing` `#L` anchors & Phase-2 verification receipt SHA-256 pending `@route3-qrf-lean` landing.*
+
+> **Core Structural Finding:** Extending the single-observer CLPW crossed-product escape route from [`Wall2QuantumGravityNoGo` (`CFP14`)](WALL2-QUANTUM-GRAVITY-NOGO.md) to **multiple observers** $(A, B, C)$ reveals a sharp **gravitational gluing obstruction**:
+> 1. **Flat Recovery vs. Holonomy Defect (`G · Φ_ABC`):** When gravity decouples ($G = 0$) or the triangle holonomy flux vanishes ($\Phi_{ABC} = 0$ with commuting generators), pairwise QRF frame transitions glue into a trivial 1-cocycle $U_{CA} U_{BC} U_{AB} = I$. Once $G \neq 0$ and Gauss-law boundary dressing couples interior observables to non-vanishing triangle flux $\Phi_{ABC}$, the closed-loop holonomy defect $\|U_{CA} U_{BC} U_{AB} - I\|_{\mathrm{op}}$ grows linearly as $|G \cdot \Phi_{ABC}|$ in the perturbative regime before saturating at the unitary ceiling $\|U - I\|_{\mathrm{op}} \le 2$ (and failing scalar flux-balance sufficiency whenever edge generators fail to commute).
+> 2. **Pairwise-Consistent Čech Obstruction & Causal-Order Anti-Ranking:** Even when every 2-observer overlap $\{A,B\}, \{B,C\}, \{C,A\}$ is locally consistent, an odd $\mathbb{Z}_2$ holonomy twist forbids any global section (`0/8` global assignments), and superposed causal-order branches inject $\ln 2$ mixture entropy excess while refuting every total scalar ordering via `Becoming.Kernel.Enriched.total_refutes_crossed_relations`.
+> 3. **Approximate `ε_QRF` Gluing Corridor:** Exact gluing ($D_{\mathrm{hol}} = 0$) fails on $100\%$ of nonzero $G \cdot \Phi_{ABC}$ points, whereas an explicit tolerance corridor $D_{\mathrm{hol}} + \delta_{\mathrm{clock}}(d) \le \varepsilon_{\mathrm{QRF}}$ preserves relational gluing across small curvature and refines monotonically with internal clock dimension $d$.
+
+---
+
+## 1. Formal Kernel Foundations & `MultiObserverQRFGluing` Architecture (`理 ⊢`)
+
+The formal bridge connects the repo's 0-axiom `Init` relational kernel and Mathlib `Std 3` analytic mother law (specific `MultiObserverQRFGluing` `#L` anchors and Phase-2 receipt SHA-256 will be wired in as soon as `@route3-qrf-lean` lands verification):
+
+| Layer | Kernel / Analytic Anchor | Structural Role in Multi-Observer QRF Gluing |
+|---|---|---|
+| **0-Axiom Čech Obstruction** | [`Becoming.LinearGluing.not_all_met`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean#L334), [`contradicts_not_glues`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean#L348) | Local relational observables glue into a global frame iff the holonomy cocycle vanishes on every cycle; frustrated 3-observer twists exclude every global section despite local consistency. |
+| **0-Axiom Crossed-Branch Anti-Ranking** | [`Becoming.Kernel.Enriched.total_refutes_crossed_relations`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean#L385) | Crossed causal-order branches (`b_fwd` vs. `b_rev`) refute every global scalar total preorder (`0/3` surviving relations). |
+| **0-Axiom Perspective Blindness & `验 ⊭`** | [`Becoming.Kernel.Modal.FiberSplit`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L740), [`ParamIndep`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L347), [`FinitePrefixFirewall.agree_refutes_exact_classifier`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean#L44) | Single-observer coarse projections merge states with different multi-observer holonomy; finite prefix agreement never certifies global gluing. |
+| **Mathlib `Std 3` Mother Law** | [`CFP9AnalyticFrontiers.MotherSystem`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L103) | Unifies flat $G=0$ CLPW recovery, nonzero $G \cdot \Phi_{ABC}$ triangle holonomy lower bounds, approximate $\varepsilon_{\mathrm{QRF}}$ relational corridor, and `ParamIndep` boundary locks (`MultiObserverQRFGluing` anchors pending). |
+
+---
+
+## 2. Numerical Boundary Lab (`experiments/pga2-multi-observer-qrf-lab/` · `用 ▷`)
+
+The pure-stdlib boundary lab ([`qrf_linalg.py`](../../../experiments/pga2-multi-observer-qrf-lab/qrf_linalg.py), [`multi_observer_qrf_lab.py`](../../../experiments/pga2-multi-observer-qrf-lab/multi_observer_qrf_lab.py), [`test_multi_observer_qrf_lab.py`](../../../experiments/pga2-multi-observer-qrf-lab/test_multi_observer_qrf_lab.py)) exports `NEVER_CERTIFIED_BY_FINITE_LOGS = True` and passes **`5/5` unit tests** under `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/pga2-multi-observer-qrf-lab -v`.
+
+Pre-registration [`preregistered_predictions.json`](../../../experiments/pga2-multi-observer-qrf-lab/preregistered_predictions.json) (SHA-256 `06a69fca66d0a249db0931bb538aab7dbbfd7aa9c603a8b58ccc59ffa359b6d2`) was frozen before final sweeps. Both defeated predictions are preserved verbatim in [`RESULTS.json`](../../../experiments/pga2-multi-observer-qrf-lab/RESULTS.json) and [`RESULTS.md`](../../../experiments/pga2-multi-observer-qrf-lab/RESULTS.md) (`4 SUPPORTED / 2 DEFEATED`):
+
+| ID | Pillar | Verdict | Observed Boundary Measurement |
+|---|---|---|---|
+| `P_QRF_1` | Triangle Holonomy (Perturbative) | **SUPPORTED** | At $d_{\mathrm{clock}}=4, d_{\mathrm{sys}}=2$ ($8\times 8$ unitaries, unitarity err $\le 1.98\times 10^{-15}$), flat ($G=0$ or $\Phi_{ABC}=0$) defect vanishes to $\le 6.68\times 10^{-16}$, while perturbative ratio $D_{\mathrm{hol}}/|G\Phi_{ABC}| \in [0.998334, 1.000000]$. |
+| `P_QRF_2` | Triangle Holonomy (Strong Coupling) | **DEFEATED** | Naive extrapolation $D_{\mathrm{hol}}/|G\Phi_{ABC}| \ge 0.90$ fails across $G \cdot \Phi_{ABC} \le 5.0$ (min ratio `0.239389`, max defect `1.897969`), hitting the unitary operator norm ceiling $\|U - I\|_{\mathrm{op}} \le 2$. |
+| `P_QRF_3` | Frustrated 3-Observer Čech Cocycle | **SUPPORTED** | Odd twist $(1,1,1)$ satisfies `3/3` pairwise overlaps locally yet admits `0/8` global sections (`max = 2/3` edges); flat $(1,1,0)$ recovers `2` global sections. Quantum loop trace distance rises from $3.47\times 10^{-16}$ ($G=0$) to `0.932416` ($G\Phi_{ABC}=\pi/2$). |
+| `P_QRF_4` | Causal-Order $\ln 2$ & `P3` Anti-Ranking | **SUPPORTED** | Orthogonal causal-order branches yield $\Delta S_{\mathrm{branch}} = 0.693147180560$ ($\ln 2$, err `0.00e+00`), overlapping reduced system entropy `0.566704`, `0/3` surviving total preorders, and an explicit 3-observer Condorcet cycle. |
+| `P_QRF_5` | Exact vs. Approximate $\varepsilon_{\mathrm{QRF}}$ Corridor | **SUPPORTED** | Exact gluing ($D_{\mathrm{hol}}=0$) survives on `0.000` of nonzero $G\Phi_{ABC}$ points; $\varepsilon_{\mathrm{QRF}} = 0.25$ with $\delta_{\mathrm{clock}}(d) = \pi/(4d)$ survives on `0.5000` overall and grows monotonically with clock dimension ($d=3: 0.0000$, $d=6: 0.8333$, $d=12: 0.9167$). |
+| `P_QRF_6` | Non-Abelian Scalar Flux Cancellation | **DEFEATED** | Vanishing scalar flux sum $\phi_{AB}+\phi_{BC}+\phi_{CA}=0$ (`0.8 + 0.6 - 1.4 = 0`) fails to guarantee gluing under non-commuting edge generators $(\sigma_x, \sigma_y, \sigma_z)$, producing `max D_hol = 0.711141` (`0.0850` at $G=0.05$). |
+
+---
+
+## 3. Epistemic Boundaries (`验 ⊭` · `独 ⊭` · `向〔生〕` · `Not proved`)
+
+- **Not proved (Full 4D Non-Perturbative QG / Continuum Gauge Gluing):** Finite-dimensional $d_{\mathrm{clock}} \le 12$ QRF models and finite $\mathbb{Z}_2$ Čech cocycles never establish full 4D non-perturbative diffeomorphism-invariant quantum gravity or continuum $a = 0$ interacting AQFT existence.
+- **Model–World Boundary (`验 ⊭`):** Every lab module enforces `NEVER_CERTIFIED_BY_FINITE_LOGS = True`; finite parameter sweeps on $(G, \Phi_{ABC}, d)$ can falsify naive extrapolations (`P_QRF_2`, `P_QRF_6`) but can never issue an eternal global gluing certificate on physical substrates.
+- **Is–Ought Boundary (`独 ⊭`):** Frame-gluing obstructions, holonomy defects, and `ParamIndep` clock/zero-point freedoms remain purely descriptive and never entail any normative priority among observers.
+- **Uncoerced Orientation (`向〔生〕`):** Any commitment to keep multi-observer relational corridors open without imposing a coercive single-frame ruler belongs strictly in [`THEWAY.md`](../../../THEWAY.md).
