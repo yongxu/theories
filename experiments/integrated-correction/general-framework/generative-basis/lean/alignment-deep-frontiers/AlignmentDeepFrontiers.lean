@@ -8,13 +8,14 @@ import AlignmentDeepFrontiers.CollusionResistantCoGovernance
 import AlignmentDeepFrontiers.ContinuumAlignmentBridge
 import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction
 import AlignmentDeepFrontiers.MultiHeadResidualSuperposition
+import AlignmentDeepFrontiers.VerifiedContinuousRefinement
 
 /-!
-# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`) — L2 Mathlib Deep Alignment Frontiers
+# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`) — L2 Mathlib Deep Alignment Frontiers
 
 Standard-Mathlib (`Classical.choice`, `Quot.sound`, `propext`) L2 root barrel (`0` custom axioms,
 `0` `UniversalKernel`, `0` `sorry`, `0` `private`/`lemma`/`class`/`instance`, `-DwarningAsError=true`)
-uniting all ten submodules of `AlignmentDeepFrontiers`:
+uniting all eleven submodules of `AlignmentDeepFrontiers`:
 
 ## Limitations & Failure Walls
 - **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships
@@ -96,4 +97,15 @@ uniting all ten submodules of `AlignmentDeepFrontiers`:
     exact Fog 1 Pre-RMSNorm residual non-homogeneity wall (`mhrs_rmsnorm_breaks_homogeneity_wall`),
     plus `验 ⊭` (`mhrs_finite_prefix_never_certifies`) and `独 ⊭`
     (`mhrs_superposition_law_not_entails_unrestricted`).
+11. `AlignmentDeepFrontiers.VerifiedContinuousRefinement` (`pcgtv_` prefix — `PCGT1` Phase 2 Heavy,
+    `order: 328`):
+    Order-isomorphic & additive `PcgtQNat` → `ℝ` embedding and `pcgtFloorQuot`/`pcgtCeilQuot`
+    bracket error (`pcgtv_qnat_real_embedding_order_and_bracket_exact`), outer-bracketed cleared
+    rational refinement to continuous `ℝ` viability & IC margin (`pcgtv_cleared_rational_refines_real_viability`),
+    arbitrary uniform-grid `D ≥ 1` quantization `FiberSplit` wall (`pcgtv_quantized_grid_fiberSplit_continuous_wall`),
+    spectral-cone `|1 - η * L| < 1` + `1 / (1 - ρ)` lag kernel preservation vs. overshoot/lag wall
+    (`pcgtv_continuous_smooth_lag_guard_preserves_kernel`, `pcgtv_uncapped_step_overshoot_or_lag_breaks_refinement`),
+    Check #10 × `PcgtQNat` reserved slow-harm bandwidth Wald–Ville restoration vs. truthful crowding
+    collapse (`pcgtv_continuous_commons_ville_and_op16_guard`, `pcgtv_unreserved_commons_crowding_breaches_despite_check10`),
+    plus `验 ⊭` and `独 ⊭`.
 -/
