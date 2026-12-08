@@ -37,7 +37,9 @@ SCOPE = (
     'OperationalSpace.Distinguishability, unified minkowskiProdSpace (specializing to '
     'minkowski2DSpace), genuine asymptotic forall eps > 0 proof of minkowskiProd_zero_busemann_gap, '
     'delta_n -> 0 sprinkling convergence, and scale-stable continuum dimension power-law selection; '
-    '(2) NonlinearStrongFieldAndNullCone: 4D Palatini/Deser cubic bootstrap, normal-frame '
+    '(2) NonlinearStrongFieldAndNullCone & PalatiniVariation: 4D Palatini/Deser cubic bootstrap, '
+    'explicit HasDerivAt Jacobi determinant/sqrt(-det g)/metric/connection Euler-Lagrange variation '
+    'deriving nonlinear Einstein hVar and palatiniMetricityResidual = 0 -> christoffel4, normal-frame '
     'contracted Bianchi identity, weak-field R_00 = laplacian3D Phi closure of GravityAttractionBridge, '
     'exact Schwarzschild vacuum/Kretschmann/photon-sphere r = 3GM, nonlinear quadrupole pp-waves, '
     'FLRW balance, Bondi dissipation, finite-G_N Gaussian UV damping vs. G_N = 0, and Mogni walls 1-3; '
@@ -108,6 +110,20 @@ EXPECTED: dict[str, list[str]] = {
         mogni_wall3_identity_gluing_circularity
         mogni_wall3_unbounded_ladder_diverges
         mogni_wall3_finite_rank_prefix_wall'''.split(),
+    PACKAGE + '.PalatiniVariation': '''det_curve_hasDerivAt
+        jacobi_det_directional_hasDerivAt
+        jacobi_det4_directional_deriv
+        nonsing_inv_curve_hasDerivAt
+        sqrt_neg_det_directional_hasDerivAt
+        palatiniEHDensity_metric_hasDerivAt
+        palatiniTotalDensity_metric_hasDerivAt
+        palatini_metric_stationarity_derives_symmetrized_einstein
+        palatini_metric_stationarity_derives_hVar
+        palatini_ricci_variation_hasDerivAt
+        palatiniMetricDensity_coordDeriv
+        palatini_conn_variation_ibp
+        palatini_conn_stationarity_derives_metricity
+        palatini_variational_bootstrap_derives_nonlinear_einstein'''.split(),
     PACKAGE + '.FourDimAndSyntheticTCD': '''criticalBetaKR_pos
         krToManifoldRatio_pos
         krToManifoldRatio_eq_exp

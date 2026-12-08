@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "study": "PGA2 Route 2A: Smeared 2D Benincasa-Dowker-Glaser MCMC & FiberSplit-Breaking Manifoldness Suite",
+  "epistemic_note": "Frozen BEFORE running the final parameter sweep (Rule 2). Defeated predictions are preserved verbatim in RESULTS.json and RESULTS.md.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "parameter_grid": {
+    "poset_sizes_N": [12, 16, 20],
+    "action_variants": ["bare", "eps_0.00", "eps_0.25", "eps_0.50", "eps_0.75"],
+    "betas": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+    "burn_in_sweeps": 120,
+    "sample_sweeps": 200,
+    "sample_stride": 2,
+    "reference_2d_sprinklings_per_N": 60
+  },
+  "predictions": [
+    {
+      "id": "P_FS_1",
+      "claim": "On reference ensembles for N in {12, 16, 20}, Myrheim-Meyer d_MM alone fails to separate K_{N/2,N/2} from 2D Minkowski causal diamond sprinklings (|d_MM(kr2) - d_MM(2d)| < 0.25 with both in [1.75, 2.25]), whereas the FiberSplit-breaking suite cleanly separates them at every N.",
+      "success_criterion": "For all N in {12, 16, 20}: abs(d_mm_kr2 - d_mm_2d) < 0.25 and 1.75 <= d_mm_kr2 <= 2.25 and 1.75 <= d_mm_2d <= 2.25 and h_norm_2d >= 1.15 and h_norm_kr2 <= 0.70 and link_to_comp_2d <= 0.65 and link_to_comp_kr2 >= 0.99 and var_k_2d >= 1.5 and var_k_kr2 == 0.0",
+      "defeater": "Any N in {12, 16, 20} where d_MM already separates kr2 and 2D sprinklings by >= 0.25, or where any of h_norm, link_to_comp, or var_k fails its separation threshold."
+    },
+    {
+      "id": "P_SM_1",
+      "claim": "At beta = 1.5, heavy BDG smearing (epsilon = 0.25) rescues unconstrained causal-set MCMC from PGA1's bare-BD KR collapse across N in {12, 16, 20}, maintaining kr_fraction <= 0.40, h_norm >= 1.00, link_to_comp < 0.80, and var_k > 0.50 while bare BD collapses to kr_fraction >= 0.85 and h_norm < 0.75.",
+      "success_criterion": "For all N in {12, 16, 20} at beta=1.5: eps025.kr_fraction <= 0.40 and eps025.mean_h_norm >= 1.00 and eps025.mean_link_to_comp < 0.80 and eps025.mean_var_k > 0.50 and bare.kr_fraction >= 0.85 and bare.mean_h_norm < 0.75",
+      "defeater": "Heavy smearing (eps=0.25) collapses toward KR at beta=1.5 for any N in {12, 16, 20}, or bare BD fails to collapse."
+    },
+    {
+      "id": "P_SM_2",
+      "claim": "Because S_BD^(0.25)(K_{N/2,N/2}) = 0.5*N - 0.0625*N^2 stays negative and O(N^2) for N > 8, at larger size N=20 and strong coupling beta=3.0 even eps=0.25 begins tipping toward KR relative to beta=0.0 (kr_fraction rises by > 0.15 and mean_h_norm drops by > 0.10).",
+      "success_criterion": "kr_fraction(N=20, eps=0.25, beta=3.0) > kr_fraction(N=20, eps=0.25, beta=0.0) + 0.15 and mean_h_norm(N=20, eps=0.25, beta=3.0) < mean_h_norm(N=20, eps=0.25, beta=0.0) - 0.10",
+      "defeater": "At (N=20, eps=0.25, beta=3.0), entropic protection holds back KR onset so kr_fraction rises by <= 0.15 or mean_h_norm drops by <= 0.10."
+    },
+    {
+      "id": "P_SM_3",
+      "claim": "Weak and intermediate smearing (epsilon = 0.50 and epsilon = 0.75) still collapse into the 2-layer bipartite KR crystal by beta = 2.0 across all N in {12, 16, 20} (kr_fraction >= 0.85, link_to_comp >= 0.90, var_k < 0.25).",
+      "success_criterion": "For all N in {12, 16, 20} and eps in {0.50, 0.75} at beta=2.0: kr_fraction >= 0.85 and mean_link_to_comp >= 0.90 and mean_var_k < 0.25",
+      "defeater": "Either eps=0.50 or eps=0.75 avoids KR collapse at beta=2.0 for any N in {12, 16, 20}."
+    },
+    {
+      "id": "P_SM_4",
+      "claim": "At fixed beta = 1.5 for all N in {12, 16, 20}, smaller positive epsilon monotonically reduces KR collapse (kr_fraction(0.25) < kr_fraction(0.50) <= kr_fraction(0.75) and h_norm(0.25) > h_norm(0.50) >= h_norm(0.75)), while eps=0.0 produces S_BD^(0.0) == 0 and preserves the beta=0 uniform poset ensemble within |h_norm(beta=3.0) - h_norm(beta=0.0)| < 0.15.",
+      "success_criterion": "For all N in {12, 16, 20}: kr_fraction(b=1.5, eps=0.25) < kr_fraction(b=1.5, eps=0.50) <= kr_fraction(b=1.5, eps=0.75) and mean_h_norm(b=1.5, eps=0.25) > mean_h_norm(b=1.5, eps=0.50) >= mean_h_norm(b=1.5, eps=0.75) and abs(mean_h_norm(b=3.0, eps=0.0) - mean_h_norm(b=0.0, eps=0.0)) < 0.15",
+      "defeater": "Non-monotonic ordering in epsilon at beta=1.5 or eps=0.0 drift >= 0.15 between beta=0.0 and beta=3.0."
+    },
+    {
+      "id": "P_SM_5",
+      "claim": "Strong manifold-selection test: at (eps=0.25, beta=1.5) for all N in {12, 16, 20}, the smeared BD action actively moves the unconstrained poset ensemble closer to genuine 2D Lorentzian manifold sprinklings than the uniform beta=0.0 baseline (1.8 <= d_MM <= 2.2, mean_h_norm >= 1.25, mean_link_to_comp <= 0.60, mean_var_k >= 1.5, and |mean_h_norm(beta=1.5) - h_norm_2d| < |mean_h_norm(beta=0.0) - h_norm_2d|).",
+      "success_criterion": "For all N in {12, 16, 20} at (eps=0.25, beta=1.5): 1.8 <= mean_d_mm <= 2.2 and mean_h_norm >= 1.25 and mean_link_to_comp <= 0.60 and mean_var_k >= 1.5 and abs(mean_h_norm - ref_2d.mean_h_norm) < abs(beta0.mean_h_norm - ref_2d.mean_h_norm)",
+      "defeater": "Smeared BD at (eps=0.25, beta=1.5) merely slows KR collapse without moving toward 2D manifold sprinklings (e.g. mean_h_norm < 1.25 or distance to ref_2d.mean_h_norm fails to improve over beta=0.0), exposing that smearing alone on unconstrained posets delays collapse rather than generating 2D manifold geometry."
+    }
+  ]
+}
