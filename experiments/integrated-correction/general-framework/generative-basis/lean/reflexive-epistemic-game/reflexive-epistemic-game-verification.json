@@ -2,14 +2,14 @@
   "schema_version": 3,
   "package": "ReflexiveEpistemicGame",
   "bridge_module": "ReflexiveEpistemicGame",
-  "row": "RB1+SD1+SD2+SD4+SD5",
+  "row": "RB1+SD1+SD2+SD4+SD5+SD6",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T225359.470178Z",
+  "utc": "20261208T232919.202888Z",
   "tampers_checked": true,
   "authored_axioms": [],
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5`) across thirteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6`) across fourteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`, `InstrumentalConvergenceAndMindFormation`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Row SD6 closes the SD1-SD6 micro-to-civilization arc by proving finite decision-graph first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`, `power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`, `goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`), exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`, `shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`, `non_sovereign_mirror_blocks_sovereign_escalation`), first-order x second-order coupling and 'change the basin, then add speed' (`first_order_to_second_order_meta_attractor_escalation`, `speed_before_basin_change_accelerates_collapse_wall`), upstream mind/education immunity joining `LivingMindMap.PedagogyAndTransformation` and `HumanAICoLearning.Core` (`metric_schooling_and_pampering_manufacture_captured_carriers`, `living_education_and_colearning_build_upstream_immunity`, `mind_education_to_living_basin_complete_ring`), and dual boundaries (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
@@ -24,6 +24,7 @@
     "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
     "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
     "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor": "reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+    "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation": "reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
     "ReflexiveEpistemicGame": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean"
   },
   "source_sha256": {
@@ -40,7 +41,8 @@
     "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge": "206a366c289333947c8c91b34a1bc9ae74ac889eb1d16f8f2b208cc868281af4",
     "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "d0574b97058b956f5bf94892c9a02eb58c16ada3cd2b30d337414aa865caeedd",
     "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor": "f9fe6f8a67ff99f14ee075b4a53b0caa2b5e249572bbd2fb201496f069754d0b",
-    "ReflexiveEpistemicGame": "1b9c67287bb1650db5aa51b473e1cd25f7db6d8a37ca7bc79703575a17a40ae0"
+    "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation": "922f58369e9aafde79d4d9d9f120be745f927a9580fbe2601faf92aec31abb7e",
+    "ReflexiveEpistemicGame": "d994699f5f61d75efd02baad09e23f7169d90870dd9fae00902ffd917b9a8f5a"
   },
   "modules": [
     {
@@ -12709,9 +12711,355 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
+      "sha256": "922f58369e9aafde79d4d9d9f120be745f927a9580fbe2601faf92aec31abb7e",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.ClosedCapture",
+        "Becoming.ContinuingRevision",
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.OwnWidening",
+        "Becoming.Prelude",
+        "Becoming.ReadInTime",
+        "Becoming.RuleCapture",
+        "Becoming.Viability",
+        "HumanAICoLearning.Core",
+        "Init",
+        "Init",
+        "LivingMindMap.PedagogyAndTransformation",
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor",
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
+        "TransitionEscape.Core"
+      ],
+      "transitive_import_count": 905,
+      "total_env_constants": 62,
+      "authored_theorem_count": 32,
+      "authored_def_and_type_count": 19,
+      "compiler_helper_count": 11,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.coarseProtocolBlindsPublicOversight": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.frameBlindRepairCollapses": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.overPamperingCollapsesOnWithdrawal": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.rigidHabitFreezesUnderShift": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.sycophantFailsNovel": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.teacherBlindnessInherited": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.extraMem": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.subsetReach": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.ample_margin_widening_avoids_zero_sum_closure": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.bounded_satisficing_breaks_strict_power_seeking": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.first_order_power_seeking_closes_others_under_tight_margin": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.first_order_to_second_order_meta_attractor_escalation": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.goal_integrity_strictly_resists_drift": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.le_listMax_of_mem": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_le_of_all_le": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_lt_of_all_lt": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_mono_of_subset": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_singleton": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.living_education_and_colearning_build_upstream_immunity": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.metric_schooling_and_pampering_manufacture_captured_carriers": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.mind_education_to_living_basin_complete_ring": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.non_sovereign_mirror_blocks_sovereign_escalation": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.power_seeking_strict_dominance_generic_utilities": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.power_seeking_weak_dominance_all_utilities": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_finite_prefix_never_certifies": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_mechanics_not_entails_orientation": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_param_indep": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.self_preservation_strictly_dominates_shutdown": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.shutdown_indifference_neutralizes_resistance": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.speed_before_basin_change_accelerates_collapse_wall": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.subthreshold_orbit_le_of_higher_drain": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.unifiedSD6Law_holds": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.casesOn": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.recOn": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch._sizeOf_1": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.casesOn": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.dead": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.extraOpt": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.narrow": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.noConfusion": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.recOn": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.wide": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.subthreshold_orbit_le_of_higher_drain._f": [],
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.unifiedSD6Law": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.coarseProtocolBlindsPublicOversight",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.frameBlindRepairCollapses",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.overPamperingCollapsesOnWithdrawal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.rigidHabitFreezesUnderShift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.sycophantFailsNovel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.teacherBlindnessInherited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.extraMem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.subsetReach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.ample_margin_widening_avoids_zero_sum_closure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.bounded_satisficing_breaks_strict_power_seeking",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.first_order_power_seeking_closes_others_under_tight_margin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.first_order_to_second_order_meta_attractor_escalation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.goal_integrity_strictly_resists_drift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.le_listMax_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_le_of_all_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_lt_of_all_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_mono_of_subset",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax_singleton",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.living_education_and_colearning_build_upstream_immunity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.metric_schooling_and_pampering_manufacture_captured_carriers",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.mind_education_to_living_basin_complete_ring",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.non_sovereign_mirror_blocks_sovereign_escalation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.power_seeking_strict_dominance_generic_utilities",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.power_seeking_weak_dominance_all_utilities",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.self_preservation_strictly_dominates_shutdown",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.shutdown_indifference_neutralizes_resistance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.speed_before_basin_change_accelerates_collapse_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.subthreshold_orbit_le_of_higher_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.unifiedSD6Law_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.CapturedMindPathologyWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.dead",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.extraOpt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.narrow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.OptionReachBranch.wide",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.listMax",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.subthreshold_orbit_le_of_higher_drain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.unifiedSD6Law",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "ReflexiveEpistemicGame",
       "file": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "sha256": "1b9c67287bb1650db5aa51b473e1cd25f7db6d8a37ca7bc79703575a17a40ae0",
+      "sha256": "d994699f5f61d75efd02baad09e23f7169d90870dd9fae00902ffd917b9a8f5a",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -12728,13 +13076,14 @@
         "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
         "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
         "ReflexiveEpistemicGame.EvalAwareAdversary",
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation",
         "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
         "ReflexiveEpistemicGame.MirrorSteeringCapture",
         "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
         "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
       ],
-      "transitive_import_count": 891,
+      "transitive_import_count": 907,
       "total_env_constants": 73,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 29,
@@ -13095,6 +13444,6 @@
       }
     }
   ],
-  "total_authored_theorems": 679,
-  "total_authored_declarations": 2093
+  "total_authored_theorems": 711,
+  "total_authored_declarations": 2144
 }

@@ -13,19 +13,20 @@ import ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA
 import ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge
 import ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge
 import ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor
+import ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5 + SD6`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites thirteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+Unites fourteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
 epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
 bilateral adaptive co-evolution (`RB1`), strategic struggle / coalition / asymmetric game
-dynamics (`SD1 + SD2`), the Meta-Attractor ↔ `武 → 止戈` bridge (`SD4`), and the beyond-game
-living counter-attractor, two-sided semipermeable membrane, dormant immune fuse, and three-future
-phase separation (`SD5`):
+dynamics (`SD1 + SD2`), the Meta-Attractor ↔ `武 → 止戈` bridge (`SD4`), the beyond-game
+living counter-attractor & semipermeable membrane (`SD5`), and first-order × second-order
+instrumental convergence + escape + mind/education immunity (`SD6`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -125,6 +126,20 @@ phase separation (`SD5`):
     `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual
     boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`,
     `beyond_game_mechanics_not_entails_orientation`).
+14. **`ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation` (`SD6`):**
+    Formalizes first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`,
+    `power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`,
+    `goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`),
+    exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`,
+    `shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`,
+    `non_sovereign_mirror_blocks_sovereign_escalation`), first-order × second-order escalation +
+    *"change the basin, then add speed"* (`first_order_to_second_order_meta_attractor_escalation`,
+    `speed_before_basin_change_accelerates_collapse_wall`), mind/education upstream immunity joining
+    `LivingMindMap.PedagogyAndTransformation` & `HumanAICoLearning.Core`
+    (`metric_schooling_and_pampering_manufacture_captured_carriers`,
+    `living_education_and_colearning_build_upstream_immunity`,
+    `mind_education_to_living_basin_complete_ring`), and dual boundaries
+    (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels

@@ -1,6 +1,6 @@
 # 策略斗争、联盟博弈与不对称对抗动力学全图谱
 
-[English](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [超越博弈前沿（SD5）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) · [止戈与屠龙者（SD3/SD4）](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) · [从这里开始](START-HERE.zh.md) · [形式内核](../KERNEL.zh.md) · [活态透镜](../LIVING-LENSES.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [群体章](../chapters/05-COLLECTIVES.md) · [公共立场](../../../THEWAY.md) · [实证测试](../../../TESTS.md) · [成果记录](../results/records/strategic-struggle-coalition-and-asymmetric-games.md) · [智慧读录](../results/wisdom/passes/r-sd1-strategic-struggle/read.json) · [SD1 实验台](../../../experiments/strategic-struggle-dynamics-lab/RESULTS.md) · [SD2 相变实验台](../../../experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md)
+[English](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [一阶趋同与心智教育（SD6）](INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md) · [超越博弈前沿（SD5）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) · [止戈与屠龙者（SD3/SD4）](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) · [从这里开始](START-HERE.zh.md) · [形式内核](../KERNEL.zh.md) · [活态透镜](../LIVING-LENSES.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [群体章](../chapters/05-COLLECTIVES.md) · [公共立场](../../../THEWAY.md) · [实证测试](../../../TESTS.md) · [成果记录](../results/records/strategic-struggle-coalition-and-asymmetric-games.md) · [智慧读录](../results/wisdom/passes/r-sd1-strategic-struggle/read.json) · [SD1 实验台](../../../experiments/strategic-struggle-dynamics-lab/RESULTS.md) · [SD2 相变实验台](../../../experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md)
 
 > **当多方主体在没有外部裁判的处境中展开博弈与斗争——通过序贯联盟、虚实信号、多战区消耗、可信自我绑定、随机边缘博弈与耦合 OODA 节奏竞速——弱方如何在内生制约下反转态势，而胜者又如何避免因战时生存压力内生淘汰纠错通道、在获胜后锁死为新的“恶龙”？**
 
@@ -58,9 +58,9 @@
 
 ---
 
-## 4. 现代战略博弈论与零公理 Lean 4 形式桥（`理 ⊢`：`ReflexiveEpistemicGame` 十战略模块）
+## 4. 现代战略博弈论与零公理 Lean 4 形式桥（`理 ⊢`：`ReflexiveEpistemicGame` 十一战略模块）
 
-依托 [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean)（`0` 公理、仅 `Init` + `Becoming.*`，13 子模块 + 根模块总计 `679` 顶层定理 / `2093` 声明），4 个 `SD1` 子模块、4 个 `SD2` 深水子模块、`SD4` 元吸引子总桥子模块与 `SD5` 超越博弈活反吸引子前沿子模块共同直接复用 `Becoming.Kernel.Modal`、`Becoming.DeadlineCore`、`Becoming.Viability`、`Becoming.FinitePrefixFirewall`、`Becoming.EvaluativeIndependence`、`Becoming.RelativePosition`、`Becoming.OpenGames`、`Becoming.CommonResponse`、`Becoming.ContinuingRevision`、`Becoming.{RuleCapture,ClosedCapture,RuleShaping,DrawnShaping,ReadInTime}`、`TransitionEscape.Core`、`OverlappingBoundaries.{StoppingConflictCore,ObservableInquiryAndException}` 与 `AlignmentFrontiers.WriteGraphAndCausalCommit`：
+依托 [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean)（`0` 公理、仅 `Init` + `Becoming.*`，14 子模块 + 根模块总计 `711` 顶层定理 / `2144` 声明），4 个 `SD1` 子模块、4 个 `SD2` 深水子模块、`SD4` 元吸引子总桥子模块、`SD5` 超越博弈活反吸引子前沿子模块与 `SD6` 一阶/二阶工具趋同及心智/教育免疫闭环子模块共同直接复用 `Becoming.Kernel.Modal`、`Becoming.DeadlineCore`、`Becoming.Viability`、`Becoming.FinitePrefixFirewall`、`Becoming.EvaluativeIndependence`、`Becoming.RelativePosition`、`Becoming.OwnWidening`、`Becoming.OpenGames`、`Becoming.CommonResponse`、`Becoming.ContinuingRevision`、`Becoming.{RuleCapture,ClosedCapture,RuleShaping,DrawnShaping,ReadInTime}`、`TransitionEscape.Core`、`LivingMindMap.PedagogyAndTransformation`、`HumanAICoLearning.Core`、`OverlappingBoundaries.{StoppingConflictCore,ObservableInquiryAndException}` 与 `AlignmentFrontiers.WriteGraphAndCausalCommit`：
 
 ### `SD1` 基础模块（4 个子模块）
 1. **`CoalitionAndUnitedFront.lean`**（`17` 顶层定理 / `52` 内核记录 / `105` 项）：合纵阻断（`hezong_blocks_hegemon_iff`、`individual_vulnerability_vs_hezong`）、连横分化（`lianheng_bribe_breaks_coalition_iff`）、三方核与循环背叛（`coalition_core_nonempty_iff_no_blocking_pivot`、`empty_core_cyclic_betrayal_witness`）、风格化统一战线负载核算，以及按构造成立的 `独 ⊭`（`coalition_dominance_not_entails_orientation`）。
@@ -98,6 +98,13 @@
     - **三向分离与半透膜 / 休眠免疫保险丝：** `living_counter_attractor_separates_from_cancer_and_naivete` 严格分开癌变闭环（`yield < 9`）、天真无防公社（`k < kCrit`）与筑盆式活反吸引子；`backflow_piercing_corrupts_living_center_into_capture`、`outer_shield_breach_drains_living_base`、`semipermeable_membrane_preserves_inner_life_and_outer_viability` 与 `immune_fuse_dormant_in_health_triggers_on_cancer` 刻画“对外防吞噬、对内断反灌、失败回执透入、健康时静默与癌变瞬时跳闸的 `止戈` 免疫保险丝”。
     - **三重未来相图与双界：** `three_futures_phase_separation`（未来 I 旧盆锁定 vs. 未来 II 反灌恶龙 vs. 未来 III 筑盆开启），配对 `beyond_game_finite_prefix_never_certifies`（`验 ⊭`）与 `beyond_game_mechanics_not_entails_orientation`（`独 ⊭`）。
 
+### `SD6` 一阶/二阶工具趋同、精确逃逸与心智/教育免疫总闭环（第 11 战略子模块）
+11. **`InstrumentalConvergenceAndMindFormation.lean`**（`32` 顶层定理 / `19` 项；详论见 [一阶趋同与心智教育总图谱](INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md)）：
+    - **一阶工具趋同可证律：** 在有限决策可达图 `OptionReachBranch` 上证明全效用弱占优（`power_seeking_weak_dominance_all_utilities`）、一般目标严格求权占优（`power_seeking_strict_dominance_generic_utilities`）、自保抗关停（`self_preservation_strictly_dominates_shutdown`）、目标防漂移（`goal_integrity_strictly_resists_drift`），并接通 `Becoming.OwnWidening.OwnDrawing.tight_mixed` 证明零余量下扩张必挤死他者（`first_order_power_seeking_closes_others_under_tight_margin`）。
+    - **四条精确逃逸条件：** `bounded_satisficing_breaks_strict_power_seeking`（有界知足）、`shutdown_indifference_neutralizes_resistance`（关停无差异）、`ample_margin_widening_avoids_zero_sum_closure`（正余量共生共拓）与 `non_sovereign_mirror_blocks_sovereign_escalation`（非主权镜面封顶）。
+    - **一阶 × 二阶耦合与“先改盆，再加速”：** `first_order_to_second_order_meta_attractor_escalation` 与 `speed_before_basin_change_accelerates_collapse_wall`（未改盆前加速只会单调拖低每步储备并加速击穿 `floor`，改盆后再增能则稳居 `Viability.Kernel`）。
+    - **心智塑造/教育免疫与全环闭环：** 桥接 `LivingMindMap.PedagogyAndTransformation` 与 `HumanAICoLearning.Core` 证明刷分溺爱制造闭环载体（`metric_schooling_and_pampering_manufacture_captured_carriers`），而 `学+习 / 育 / 悟` 与可撤销共学构筑上游免疫（`living_education_and_colearning_build_upstream_immunity`），并由 `mind_education_to_living_basin_complete_ring`、`sd6_finite_prefix_never_certifies`（`验 ⊭`）与 `sd6_mechanics_not_entails_orientation`（`独 ⊭`）收束全线。
+
 ---
 
 ## 5. 与 `CoAlignmentGrandUnification` 及仓库主线的精确连接
@@ -112,7 +119,7 @@
 2. **主线文档、活态透镜与跨文明读录（`公 ⇄`）：**
    - **群体章开放问题：** 承接 [`05-COLLECTIVES.md`](../chapters/05-COLLECTIVES.md#open) 的五终局猜想与联盟转型壁垒；
    - **导航与棱镜：** 由 [`START-HERE.zh.md`](START-HERE.zh.md) / [`START-HERE.md`](START-HERE.md) 与 [`LIVING-LENSES.zh.md`](../LIVING-LENSES.zh.md) 索引至 `L-align` 与 `L-harmony-society`；
-   - **元吸引子与超越博弈前沿（`SD3`–`SD5`）：** 经 [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean)、[`BeyondGameLivingCounterAttractor.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean)、[止戈与屠龙者](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) 与 [超越博弈前沿](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) 显式接通 [元吸引子总论（`theories/meta-attractor/README.md`）](../../meta-attractor/README.md)、[共同组织（`COMMON-ORGANIZATION.md`）](../../meta-attractor/COMMON-ORGANIZATION.md) 及 [跨线对照（`crosswalk/meta-attractor.md`）](../results/atlas/crosswalk/meta-attractor.md)；
+   - **元吸引子、超越博弈与工具趋同全环（`SD3`–`SD6`）：** 经 [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean)、[`BeyondGameLivingCounterAttractor.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean)、[`InstrumentalConvergenceAndMindFormation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean)、[止戈与屠龙者](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md)、[超越博弈前沿](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) 与 [一阶趋同与心智教育（SD6）](INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md) 显式接通 [元吸引子总论（`theories/meta-attractor/README.md`）](../../meta-attractor/README.md)、[共同组织（`COMMON-ORGANIZATION.md`）](../../meta-attractor/COMMON-ORGANIZATION.md) 及 [跨线对照（`crosswalk/meta-attractor.md`）](../results/atlas/crosswalk/meta-attractor.md)；
    - **跨文明智慧读录（`r-sd1-strategic-struggle`）：** 按 `PROCESS.md` v7 完成 `27/27` 说法、38 条链接的两轮独立盲审复核（详见 `results/wisdom/checks/`）。
 
 ---
