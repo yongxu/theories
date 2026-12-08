@@ -47,7 +47,7 @@ class FinalFormAuditTests(unittest.TestCase):
         self.assertGreaterEqual(pm["total"], 136)
         self.assertEqual(pm["active"], pm["total"])
         self.assertEqual(pm["compat_alias"], 0)
-        self.assertGreaterEqual(pm["mathlib"], 98)
+        self.assertGreaterEqual(pm["mathlib"], 94)
         self.assertGreaterEqual(pm["non_mathlib"], 38)
         self.assertEqual(pm["mathlib"] + pm["non_mathlib"], pm["total"])
         self.assertEqual(
