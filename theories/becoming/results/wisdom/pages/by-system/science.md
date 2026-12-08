@@ -28,7 +28,7 @@
 | science/medicine/clinical-trials | 1 | 1 | 1 |
 | science/physiology/allostasis | 1 | 1 | 1 |
 | science/physiology/homeostasis | 1 | 3 | 3 |
-| science/physiology/hormesis | 2 | 2 | 3 |
+| science/physiology/hormesis | 2 | 2 | 4 |
 | science/physiology/internal-environment | 1 | 1 | 1 |
 | science/project-history/relational-theory | 3 | 4 | 3 |
 | science/psychology-alignment-logic | 18 | 18 | 1 |
@@ -717,6 +717,7 @@ Original withheld (copyright)
 
 - `s-science-hunt-hormetic-lifespan-response` · independent line `s-science-hunt-hormetic-lifespan-response` · [eng](../by-language/eng.md)
 - Source: P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquinones That Act through Stress Hormesis Mechanisms, Figure 1 and results, adult C. elegans, PLoS ONE 6(7), e21922 (2011), public domain dedication (CC0)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Low-dose plumbagin increases mean lifespan in C. elegans by stress hormesis.
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — A low dose of plumbagin lengthening mean lifespan in C. elegans says that the first dose's benefit exceeds its injury, the premise of Measure.hormesis_interval, said of an actual compound and organism (a recognition), set aside; the saying adds that the lengthening comes about by stress hormesis, a mechanism the dose law does not give.
 - No counterpart · **no-counterpart** · not read by a second reader — The same exposure can help at a low level and injure at a higher one.
 

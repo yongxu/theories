@@ -18,7 +18,7 @@
 | [african/akan/asante](../by-system/african.md) | 1 | 1 | 1 |
 | [african/akan/gyekye](../by-system/african.md) | 3 | 3 | 2 |
 | [african/igbo](../by-system/african.md) | 1 | 1 | 1 |
-| [african/ju-hoansi](../by-system/african.md) | 1 | 1 | 1 |
+| [african/ju-hoansi](../by-system/african.md) | 1 | 1 | 2 |
 | [african/mbiti](../by-system/african.md) | 4 | 4 | 2 |
 | [african/personhood/menkiti](../by-system/african.md) | 1 | 1 | 1 |
 | [african/ubuntu](../by-system/african.md) | 4 | 5 | 5 |
@@ -26,8 +26,8 @@
 | [african/ubuntu/restorative-justice](../by-system/african.md) | 1 | 1 | 1 |
 | [african/yoruba/ifa](../by-system/african.md) | 3 | 3 | 3 |
 | [ai-alignment/context-runtimes](../by-system/ai-alignment.md) | 7 | 7 | 8 |
-| [ai-alignment/meta-attractor](../by-system/ai-alignment.md) | 6 | 6 | 8 |
-| [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md) | 9 | 9 | 10 |
+| [ai-alignment/meta-attractor](../by-system/ai-alignment.md) | 6 | 6 | 10 |
+| [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md) | 9 | 9 | 11 |
 | [ai-alignment/zhishan](../by-system/ai-alignment.md) | 4 | 4 | 4 |
 | [cybernetics/community-protocols](../by-system/cybernetics.md) | 12 | 12 | 15 |
 | [cybernetics/community-swarms](../by-system/cybernetics.md) | 10 | 10 | 10 |
@@ -36,7 +36,7 @@
 | [economics/investing](../by-system/economics.md) | 1 | 1 | 1 |
 | [economics/portfolio-theory](../by-system/economics.md) | 1 | 1 | 1 |
 | [economics/practical-risk](../by-system/economics.md) | 1 | 1 | 1 |
-| [economics/wamotopia](../by-system/economics.md) | 4 | 4 | 5 |
+| [economics/wamotopia](../by-system/economics.md) | 4 | 4 | 6 |
 | [european/english-proverb](../by-system/european.md) | 1 | 1 | 1 |
 | [european/norwegian-drama/ibsen](../by-system/european.md) | 3 | 3 | 3 |
 | [indigenous/andes/huatta](../by-system/indigenous.md) | 1 | 1 | 1 |
@@ -62,9 +62,9 @@
 | [philosophy/ecological-critique-of-growth](../by-system/philosophy.md) | 1 | 1 | 1 |
 | [philosophy/human-solutions-museum](../by-system/philosophy.md) | 2 | 2 | 2 |
 | [philosophy/narrative-attractors](../by-system/philosophy.md) | 5 | 5 | 5 |
-| [philosophy/open-possibilities](../by-system/philosophy.md) | 3 | 3 | 3 |
+| [philosophy/open-possibilities](../by-system/philosophy.md) | 3 | 3 | 4 |
 | [philosophy/relational-self](../by-system/philosophy.md) | 1 | 1 | 1 |
-| [philosophy/selfishness-and-value-frames](../by-system/philosophy.md) | 7 | 7 | 8 |
+| [philosophy/selfishness-and-value-frames](../by-system/philosophy.md) | 7 | 7 | 10 |
 | [rosetta/ai-alignment](../by-system/rosetta.md) | 12 | 16 | 16 |
 | [rosetta/classical-wisdom](../by-system/rosetta.md) | 12 | 27 | 27 |
 | [rosetta/modern-science](../by-system/rosetta.md) | 12 | 39 | 39 |
@@ -85,7 +85,7 @@
 | [science/medicine/clinical-trials](../by-system/science.md) | 1 | 1 | 1 |
 | [science/physiology/allostasis](../by-system/science.md) | 1 | 1 | 1 |
 | [science/physiology/homeostasis](../by-system/science.md) | 1 | 3 | 3 |
-| [science/physiology/hormesis](../by-system/science.md) | 2 | 2 | 3 |
+| [science/physiology/hormesis](../by-system/science.md) | 2 | 2 | 4 |
 | [science/project-history/relational-theory](../by-system/science.md) | 2 | 2 | 1 |
 | [southeast-asian/balinese/tri-hita-karana](../by-system/southeast-asian.md) | 1 | 1 | 1 |
 | [southeast-asian/filipino/sikolohiyang-pilipino](../by-system/southeast-asian.md) | 1 | 1 | 1 |
@@ -1958,6 +1958,63 @@ Original withheld (copyright)
 - `s-lineage-theway-no-weights` · independent line `s-lineage-theway-no-weights` · [lineage/theway](../by-system/lineage.md)
 - Source: THEWAY.md, line 141
 - [widening-as-what-every-positive-weighting-ranks](../widening-as-what-every-positive-weighting-ranks.md) · **divergence** · **checked** by a second reader — not two competing objectives whose relative weights we must calculate
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+Original withheld (copyright)
+
+- `s-african-wiessner-hxaro` · independent line `s-african-wiessner-hxaro` · [african/ju-hoansi](../by-system/african.md)
+- Source: Polly Wiessner, Connecting the Connected, Opening discussion, pp. 1–2, Ju/’hoansi gift partnerships and access to places to stay under local shortages., SFI-hosted English manuscript, fieldwork discussed in opening pages
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Ju/’hoansi gift partnerships and access to places to stay under local shortages
+
+<span lang="eng-Latn">The binding constraint is therefore cognitive rather than motivational</span>
+
+- `s-ai-alignment-asc-common-knowledge-stag-hunt` · independent line `s-ai-alignment-asc-common-knowledge-stag-hunt` · [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md)
+- Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claims 89, 133-134 · crosswalk cx-asc-common-knowledge-stag-hunt, quote, Repository crosswalk, cx-asc-common-knowledge-stag-hunt, verbatim excerpt attributed to theories/alignment-selection-on-cognition/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — The binding constraint is therefore cognitive rather than motivational
+
+<span lang="eng-Latn">shared capability → distributed agency → plural observation, criticism, maintenance and repair</span>
+
+- `s-ai-alignment-ma-positive-recursion` · independent line `s-ai-alignment-ma-positive-recursion` · [ai-alignment/meta-attractor](../by-system/ai-alignment.md)
+- Source: theories/meta-attractor/README.md, The exit, and the constraint; claim 229; open question 23 · crosswalk cx-ma-positive-recursion, quote, Repository crosswalk, cx-ma-positive-recursion, verbatim excerpt attributed to theories/meta-attractor/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — shared capability → distributed agency → plural observation, criticism, maintenance and repair
+
+<span lang="eng-Latn">assuming humans are selfish produces selfish behaviour</span>
+
+- `s-ai-alignment-ma-selfishness-prophecy` · independent line `s-ai-alignment-ma-selfishness-prophecy` · [ai-alignment/meta-attractor](../by-system/ai-alignment.md)
+- Source: theories/meta-attractor/README.md, Claims 12, 106; compare 11 · crosswalk cx-ma-selfishness-prophecy, quote, Repository crosswalk, cx-ma-selfishness-prophecy, verbatim excerpt attributed to theories/meta-attractor/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — assuming humans are selfish produces selfish behaviour
+
+<span lang="eng-Latn">it can, like a living body, self-reproduce and self-maintain, and grow exponentially given sufficient resources</span>
+
+- `s-economics-wamo-self-reproducing-automation` · independent line `s-economics-wamo-self-reproducing-automation` · [economics/wamotopia](../by-system/economics.md)
+- Source: theories/wamotopia-and-the-wamo-protocol/README.md, The argument: Why AI changes the stakes, twice; claims 23, 24, 96 · crosswalk cx-wamo-self-reproducing-automation, quote, Repository crosswalk, cx-wamo-self-reproducing-automation, verbatim excerpt attributed to theories/wamotopia-and-the-wamo-protocol/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · second reader reads it as **no-counterpart** (disagree): Blind reader rated biological self-reproduction and exponential growth as no-counterpart to linear Nat reserve/debt mechanics in M1-M5; FM3 linked to unreset linear accumulation bounds conservatively. — it can, like a living body, self-reproduce and self-maintain, and grow exponentially given sufficient resources
+
+<span lang="eng-Latn">What we need is to have a varieties of systems so they don&#x27;t all collapse</span>
+
+- `s-philosophy-kpso-correlated-collapse` · independent line `s-philosophy-kpso-correlated-collapse` · [philosophy/open-possibilities](../by-system/philosophy.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, The reframe that does the most work; claims 47, 49, 109, 139-140, 230 · crosswalk cx-kpso-correlated-collapse, quote
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence: 'What we need is...' is an unentailed normative demand (独 ⊭), plus blind reader flagged anti-collapse breadth beyond single-cell isolation.) — What we need is to have a varieties of systems so they don't all collapse
+
+<span lang="eng-Latn">this kind of thinking itself creates the trap and reality</span>
+
+- `s-philosophy-sspiral-belief-makes-trap` · independent line `s-philosophy-sspiral-belief-makes-trap` · [philosophy/selfishness-and-value-frames](../by-system/philosophy.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 2; What 2026 changes; claims 48, 52, 66, 142, 143, 148 · crosswalk cx-sspiral-belief-makes-trap, quote
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — this kind of thinking itself creates the trap and reality
+
+<span lang="eng-Latn">Trust is not a prerequisite—it is an outcome.</span>
+
+- `s-philosophy-sspiral-trust-output` · independent line `s-philosophy-sspiral-trust-output` · [philosophy/selfishness-and-value-frames](../by-system/philosophy.md)
+- Source: theories/selfishness-spiral-and-narrative-value-frames/README.md, The responses; claims 121-125, 173 · crosswalk cx-sspiral-trust-output, quote
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Trust is not a prerequisite—it is an outcome.
+
+<span lang="eng-Latn">Low-dose plumbagin increases mean lifespan in C. elegans by stress hormesis.</span>
+
+- `s-science-hunt-hormetic-lifespan-response` · independent line `s-science-hunt-hormetic-lifespan-response` · [science/physiology/hormesis](../by-system/science.md)
+- Source: P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquinones That Act through Stress Hormesis Mechanisms, Figure 1 and results, adult C. elegans, PLoS ONE 6(7), e21922 (2011), public domain dedication (CC0)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Low-dose plumbagin increases mean lifespan in C. elegans by stress hormesis.
 
 
 ## Unlinked or no counterpart

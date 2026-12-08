@@ -9,9 +9,9 @@
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
 | ai-alignment/context-runtimes | 7 | 7 | 8 |
-| ai-alignment/meta-attractor | 6 | 6 | 8 |
-| ai-alignment/selection-on-cognition | 11 | 11 | 13 |
-| ai-alignment/zhishan | 7 | 7 | 7 |
+| ai-alignment/meta-attractor | 6 | 6 | 10 |
+| ai-alignment/selection-on-cognition | 11 | 11 | 14 |
+| ai-alignment/zhishan | 7 | 7 | 8 |
 
 ## ai-alignment/context-runtimes
 
@@ -71,12 +71,14 @@
 
 - `s-ai-alignment-ma-positive-recursion` · independent line `s-ai-alignment-ma-positive-recursion` · [eng](../by-language/eng.md)
 - Source: theories/meta-attractor/README.md, The exit, and the constraint; claim 229; open question 23 · crosswalk cx-ma-positive-recursion, quote, Repository crosswalk, cx-ma-positive-recursion, verbatim excerpt attributed to theories/meta-attractor/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — shared capability → distributed agency → plural observation, criticism, maintenance and repair
 - [w-repair](../w-repair.md) · **divergence** · **checked** by a second reader — The positive recursion, as material as the negative
 
 <span lang="eng-Latn">assuming humans are selfish produces selfish behaviour</span>
 
 - `s-ai-alignment-ma-selfishness-prophecy` · independent line `s-ai-alignment-ma-selfishness-prophecy` · [eng](../by-language/eng.md)
 - Source: theories/meta-attractor/README.md, Claims 12, 106; compare 11 · crosswalk cx-ma-selfishness-prophecy, quote, Repository crosswalk, cx-ma-selfishness-prophecy, verbatim excerpt attributed to theories/meta-attractor/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — assuming humans are selfish produces selfish behaviour
 - [w-repair](../w-repair.md) · **divergence** · not read by a second reader — That a published prediction, read by the response, is right exactly where the response leaves it (Becoming.ReflexivePrediction.Right, a definition: a premise of the record); the saying says that the response to the published assumption 'selfish' leaves it in place, which the record neither proves nor denies of any actual response.
 
 <span lang="eng-Latn">Slack is what the advantage runs on.</span>
@@ -106,6 +108,7 @@
 
 - `s-ai-alignment-asc-common-knowledge-stag-hunt` · independent line `s-ai-alignment-asc-common-knowledge-stag-hunt` · [eng](../by-language/eng.md)
 - Source: theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claims 89, 133-134 · crosswalk cx-asc-common-knowledge-stag-hunt, quote, Repository crosswalk, cx-asc-common-knowledge-stag-hunt, verbatim excerpt attributed to theories/alignment-selection-on-cognition/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — The binding constraint is therefore cognitive rather than motivational
 - [w-judging-together](../w-judging-together.md) · **divergence** · **checked** by a second reader — The binding constraint on slowing the race is cognitive rather than motivational: not that participants want catastrophe-priced acceleration, but that the danger profile is not common knowledge. Where each formation gives once all but its tolerance of what it waits on gave, total withholding stays unless some formation spares all it waits on (Tolerance.total_stays, Tolerance.gives_needs_sparing), a consequence; knowledge, and common knowledge, the law does not represent.
 
 <span lang="eng-Latn">unconditional cooperation is exploitable and, when exploited, manufactures the justification for its opposite</span>
@@ -177,6 +180,7 @@
 
 - `s-ai-alignment-zhishan-belief-manufactures-trap` · independent line `s-ai-alignment-zhishan-belief-manufactures-trap` · [cmn](../by-language/cmn.md)
 - Source: theories/zhishan-intelligence-must-be-good/README.md, The loop closes; claims 26, 40, 41, 63 · crosswalk cx-zhishan-belief-manufactures-trap, quote
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 一个关于人性的断言，就这样通过制度变成了现实
 - [w-repair](../w-repair.md) · **divergence** · second reader reads it as **scope** (disagree): An assertion about human nature made real by the institutions built on it is a case of a published prediction made right by the response it reads, the law's first clause, without the clauses that none is right where the response moves every value or that repeated publication on a chain reaches the least right prediction. — That the response read by a published prediction leaves it where it is, so that the prediction is right (Becoming.ReflexivePrediction.Right, a definition: a premise of the record), said of one actual history in which the winners' institutions are the response and the assertion that people are selfish is the prediction; the record proves this of no actual response.
 
 <span lang="eng-Latn">independence is material, not nominal</span>

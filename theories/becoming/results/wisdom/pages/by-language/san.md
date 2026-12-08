@@ -15,9 +15,9 @@
 | [indian/artha/statecraft](../by-system/indian.md) | 7 | 9 | 9 |
 | [indian/ayurveda/caraka](../by-system/indian.md) | 3 | 3 | 3 |
 | [indian/ayurveda/susruta](../by-system/indian.md) | 2 | 2 | 2 |
-| [indian/brahmanical/bhagavad-gita](../by-system/indian.md) | 16 | 24 | 25 |
+| [indian/brahmanical/bhagavad-gita](../by-system/indian.md) | 16 | 24 | 26 |
 | [indian/dharmasastra](../by-system/indian.md) | 3 | 3 | 3 |
-| [indian/epic/mahabharata](../by-system/indian.md) | 2 | 2 | 2 |
+| [indian/epic/mahabharata](../by-system/indian.md) | 2 | 2 | 3 |
 | [indian/grammar/paninian](../by-system/indian.md) | 2 | 3 | 3 |
 | [indian/jain](../by-system/indian.md) | 7 | 13 | 13 |
 | [indian/jain/digambara](../by-system/indian.md) | 3 | 8 | 9 |
@@ -1151,6 +1151,21 @@ Original text owed
 - `s-indian-sk-oil` · independent line `s-indian-sk-effect` · [indian/samkhya](../by-system/indian.md)
 - Source: Gauḍapāda, Sāṃkhyakārikābhāṣya, Gauḍapāda’s bhāṣya on 9, oil and sand illustration, Tatya ed., Bombay 1887, kārikā numbering following Mainkar, GRETIL
 - [where-novelty-gain-comes-from](../where-novelty-gain-comes-from.md) · **divergence** · **checked** by a second reader — As there is no production of oil from sand, therefore, because what is made is the existent, [the manifest] exists [before production] (Gauḍapāda on Sāṃkhyakārikā 9; the quoted words run from yathā through tasmāt sataḥ karaṇād asti). The grounding side, read with the clause before it (iha loke 'satkaraṇaṃ nāsti, in this world the non-existent is not made), meets rise_given as a case: across a step at which a stock rises, some relatum taking part gives it more than it takes, so oil does not rise where nothing taking part gives it. The grounded side, that the effect exists before its production, is not a claim of this record.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="san-Latn">duṣpūreṇānalena ca</span>
+
+- `s-indian-gita-desire-fire` · independent line `s-indian-gita-desire-fire` · [indian/brahmanical/bhagavad-gita](../by-system/indian.md)
+- Source: Bhagavad Gītā, 3.37–39, close of 3.39, GRETIL Sanskrit edition of the epic excerpt
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence (assumes 0 < inc rather than proving kāma insatiable); blind reader tagged mixed noting surrounding soteriological framing.) — duṣpūreṇānalena ca
+
+<span lang="san-Latn">haviṣā kṛṣṇavartmeva bhūya evābhivardhate</span>
+
+- `s-indian-yayati-fire-parallel` · independent line `s-indian-yayati-fire-parallel` · [indian/epic/mahabharata](../by-system/indian.md)
+- Source: Mahābhārata, Ādiparvan, 1.70.44b, starred addition *693.6–7, second half, BORI critical-edition apparatus, Tokunaga and Smith electronic text, GRETIL
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — haviṣā kṛṣṇavartmeva bhūya evābhivardhate
 
 
 ## Unlinked or no counterpart

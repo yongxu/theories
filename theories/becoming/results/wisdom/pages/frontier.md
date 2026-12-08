@@ -13,7 +13,7 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | agreement | 46 | 4% |
 | scope | 211 | 20% |
 | situational | 17 | 2% |
-| divergence | 625 | 60% |
+| divergence | 652 | 61% |
 | contrary-reading | 9 | 1% |
 | no-counterpart | 128 | 12% |
 
@@ -21,18 +21,18 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 
 | Divergence kind | Meaning | Links | Share of divergence |
 |---|---|---:|---:|
-| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 374 | 59.8% |
-| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 195 | 31.2% |
-| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 55 | 8.8% |
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 375 | 57.5% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 213 | 32.7% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 63 | 9.7% |
 | `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.2% |
 
 ### Open Dynamical Frontier triage (`理 ⊢` vs. `验 ⊭` vs. metaphysical)
 
 | Triage subkind | Meaning | Links | Share of open-dyn |
 |---|---|---:|---:|
-| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 76 | 30.4% |
-| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 99 | 39.6% |
-| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 75 | 30.0% |
+| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 27.9% |
+| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 121 | 43.8% |
+| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 28.3% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -58,6 +58,7 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | Law | Links | Proved | Beside | Contrary |
 |---|---:|---:|---:|---:|
 | [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 61 | 1 | 58 | 2 |
+| [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../../records/wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 27 | 0 | 27 | 0 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 26 | 5 | 21 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 20 | 0 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 25 | 5 | 19 | 0 |
@@ -81,7 +82,6 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
 | [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 14 | 7 | 7 | 0 |
 | [conditional-laws-of-the-corpus](../../records/conditional-laws-of-the-corpus.md) | 9 | 3 | 6 | 0 |
-| [two-sided-regulation-and-late-reading](../../records/two-sided-regulation-and-late-reading.md) | 17 | 11 | 6 | 0 |
 
 ## Regions of the laws' maps no saying is placed on
 

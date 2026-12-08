@@ -66,6 +66,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
 | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 |
+| [Institutional dynamics M1-M5: power splitting, reflexive beliefs, hormesis, observer load, and cycles](wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 26 | 7 | 24 | 27 |
 | [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 |

@@ -97,7 +97,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "892cf0de6b7e80780fb4d1025ecf1cdf247042b92757c6ff1c0546f63785e46d"
+      "sha256": "ac68b141a33c185121f50abfbdbb03074b5aa7f006da29962ce25878692f3dc0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean",
@@ -133,12 +133,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/institutional-dynamics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "06e8c6ccc1842814de2b0f45cfce1c3ad0283ea79a7923b7c10e4b84af879ba8"
+      "sha256": "57e7953fb45dc6d08cf7a7d2d8a840aad9e8c6099492662655f44662e9316a7f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/check_institutional_dynamics.py",
       "role": "integration",
-      "sha256": "09237456ed0e51257f9c40136b4cf53600e9a63c8aabf86f935efd4b0633eac6"
+      "sha256": "9eeebd54d7e9597fb47a10e4ebd2f9e23a375c77b0772ef42209757a52c85204"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/test_institutional_dynamics_tampers.py",

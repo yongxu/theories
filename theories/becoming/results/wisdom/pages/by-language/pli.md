@@ -8,7 +8,7 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
-| [buddhist/pali/anguttara](../by-system/buddhist.md) | 1 | 1 | 1 |
+| [buddhist/pali/anguttara](../by-system/buddhist.md) | 1 | 1 | 2 |
 | [buddhist/pali/digha](../by-system/buddhist.md) | 2 | 3 | 3 |
 | [buddhist/pali/majjhima](../by-system/buddhist.md) | 1 | 1 | 1 |
 | [buddhist/pali/samyutta](../by-system/buddhist.md) | 18 | 22 | 23 |
@@ -194,6 +194,15 @@
 - `s-buddhist-examining-action` · independent line `s-buddhist-examining-action` · [buddhist/pali/majjhima](../by-system/buddhist.md)
 - Source: Majjhima Nikāya · Ambalaṭṭhikarāhulovādasutta, MN 61 §8.4, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
 - [what-holding-for-a-reading-is-worth](../what-holding-for-a-reading-is-worth.md) · **divergence** · not read by a second reader — MN 61 §8.4 (stored mn61_root-pli-ms.json): just so, Rāhula, an act is to be done by body, by speech and by mind only after reflecting again and again, as one looks in a mirror. It meets law 3, which speaks to acting after a reading against committing to an act beforehand.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="pli-Latn">Yadā pana te, soṇa, vīṇāya tantiyo na accāyatā honti nātisithilā same guṇe patiṭṭhitā, api nu te vīṇā tasmiṁ samaye saravatī vā hoti kammaññā vā”ti? “Evaṁ, bhante”. “Evamevaṁ kho, soṇa, accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati.</span>
+
+- `s-buddhist-lute-and-effort` · independent line `s-buddhist-lute-and-effort` · [buddhist/pali/anguttara](../by-system/buddhist.md)
+- Source: Aṅguttara Nikāya · Soṇasutta, AN 6.55 §6.1–7.1, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati
 
 
 ## Unlinked or no counterpart

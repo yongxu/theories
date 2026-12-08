@@ -14,15 +14,15 @@
 | [greek/biography/plutarchan](../by-system/greek.md) | 1 | 1 | 1 |
 | [greek/doxography](../by-system/greek.md) | 7 | 7 | 7 |
 | [greek/doxography/heraclitean](../by-system/greek.md) | 2 | 2 | 2 |
-| [greek/epicurean](../by-system/greek.md) | 11 | 11 | 11 |
+| [greek/epicurean](../by-system/greek.md) | 11 | 11 | 12 |
 | [greek/epicurean/scholia](../by-system/greek.md) | 1 | 1 | 1 |
-| [greek/historiography/polybian](../by-system/greek.md) | 8 | 8 | 8 |
+| [greek/historiography/polybian](../by-system/greek.md) | 8 | 8 | 9 |
 | [greek/historiography/thucydidean](../by-system/greek.md) | 9 | 9 | 9 |
 | [greek/medicine/galenic](../by-system/greek.md) | 2 | 2 | 2 |
 | [greek/medicine/hippocratic](../by-system/greek.md) | 8 | 8 | 8 |
 | [greek/neoplatonic](../by-system/greek.md) | 2 | 2 | 2 |
-| [greek/peripatetic](../by-system/greek.md) | 43 | 43 | 48 |
-| [greek/platonic](../by-system/greek.md) | 21 | 23 | 23 |
+| [greek/peripatetic](../by-system/greek.md) | 43 | 43 | 49 |
+| [greek/platonic](../by-system/greek.md) | 21 | 23 | 24 |
 | [greek/platonic/commentary](../by-system/greek.md) | 3 | 3 | 3 |
 | [greek/presocratic/eleatic](../by-system/greek.md) | 5 | 5 | 5 |
 | [greek/presocratic/empedoclean](../by-system/greek.md) | 1 | 1 | 1 |
@@ -1080,6 +1080,33 @@ Original text owed
 - `s-greek-aristotle-self-sufficient-life` · independent line `s-greek-aristotle-self-sufficient-life` · [greek/peripatetic](../by-system/greek.md)
 - Source: Aristotle, Nicomachean Ethics, I.7, 1097b6–21, I. Bywater, Greek text, Perseus
 - [whole-and-regions-and-bounded-centers](../whole-and-regions-and-bounded-centers.md) · **divergence** · relation adopted from the second reader by the link's owner (In the cited Greek the quoted ἐπειδή clause supplies the ground for including others. The English fragment about the final good is an earlier sentence. The record can compare a region of significance with a wider region, but it takes the region or the rule bounding it as given. It does not derive this social boundary or political nature as its ground.) — A human being is by nature political; the self-sufficiency in question includes family, friends and fellow citizens.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="grc-Grek">χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·</span>
+
+- `s-greek-aristotle-few-friends` · independent line `s-greek-aristotle-few-friends` · [greek/peripatetic](../by-system/greek.md)
+- Source: Aristotle, Nicomachean Ethics, IX.10, W. D. Ross, English translation, Internet Classics Archive
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·
+
+<span lang="grc-Grek">Ὁ τῆς φύσεως πλοῦτος καὶ ὥρισται καὶ εὐπόριστός ἐστιν· ὁ δὲ τῶν κενῶν δοξῶν εἰς ἄπειρον ἐκπίπτει.</span>
+
+- `s-greek-epicurus-wealth` · independent line `s-greek-epicurus-wealth` · [greek/epicurean](../by-system/greek.md)
+- Source: Epicurus, Principal Doctrines, 15, R. D. Hicks, Loeb, 1925, Diogenes Laertius X, Wikisource
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Ὁ τῆς φύσεως πλοῦτος καὶ ὥρισται καὶ εὐπόριστός ἐστιν· ὁ δὲ τῶν κενῶν δοξῶν εἰς ἄπειρον ἐκπίπτει.
+
+<span lang="grc-Grek">ἆρʼ οὖν καὶ ὃ δημοκρατία ὁρίζεται ἀγαθόν, ἡ τούτου ἀπληστία καὶ ταύτην καταλύει;</span>
+
+- `s-greek-plato-democracy-liberty` · independent line `s-greek-plato-democracy-liberty` · [greek/platonic](../by-system/greek.md)
+- Source: Plato, Republic, VIII 562b–c, Benjamin Jowett, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence on political dissolution driven by insatiable desire (FM3 tagged mixed citing 'ἀγαθόν', reader tagged unproved-dynamics).) — ἡ τούτου ἀπληστία καὶ ταύτην καταλύει
+
+<span lang="grc-Grek">δυεῖν δὲ τρόπων ὄντων, καθʼ οὓς φθείρεσθαι πέφυκε πᾶν γένος πολιτείας, τοῦ μὲν ἔξωθεν, τοῦ δʼ ἐν αὐτοῖς φυομένου, τὸν μὲν ἐκτὸς ἄστατον ἔχειν συμβαίνει τὴν θεωρίαν, τὸν δʼ ἐξ αὐτῶν τεταγμένην.</span>
+
+- `s-greek-polybius-internal-decay` · independent line `s-greek-polybius-internal-decay` · [greek/historiography/polybian](../by-system/greek.md)
+- Source: Polybius, Histories, VI.57.1–9, W. R. Paton, Loeb III, 1923, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — τὸν δʼ ἐξ αὐτῶν τεταγμένην
 
 
 ## Unlinked or no counterpart

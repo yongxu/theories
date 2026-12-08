@@ -11,9 +11,9 @@
 | indian/artha/statecraft | 7 | 9 | 9 |
 | indian/ayurveda/caraka | 3 | 3 | 3 |
 | indian/ayurveda/susruta | 2 | 2 | 2 |
-| indian/brahmanical/bhagavad-gita | 16 | 24 | 25 |
+| indian/brahmanical/bhagavad-gita | 16 | 24 | 26 |
 | indian/dharmasastra | 3 | 3 | 3 |
-| indian/epic/mahabharata | 2 | 2 | 2 |
+| indian/epic/mahabharata | 2 | 2 | 3 |
 | indian/gandhian | 1 | 1 | 1 |
 | indian/grammar/paninian | 2 | 3 | 3 |
 | indian/jain | 7 | 13 | 13 |
@@ -165,6 +165,7 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
 
 - `s-indian-gita-desire-fire` · independent line `s-indian-gita-desire-fire` · [san](../by-language/san.md)
 - Source: Bhagavad Gītā, 3.37–39, close of 3.39, GRETIL Sanskrit edition of the epic excerpt
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence (assumes 0 < inc rather than proving kāma insatiable); blind reader tagged mixed noting surrounding soteriological framing.) — duṣpūreṇānalena ca
 - [seeking-boundary](../seeking-boundary.md) · **divergence** · not read by a second reader — Bhagavadgītā 3.39, Kṛṣṇa describes desire as the insatiable fire by which knowledge is covered.
 
 <span lang="san-Latn">ahaṃkāravimūḍhātmā kartāham iti manyate</span>
@@ -311,6 +312,7 @@ vidyate</span>
 
 - `s-indian-yayati-fire-parallel` · independent line `s-indian-yayati-fire-parallel` · [san](../by-language/san.md)
 - Source: Mahābhārata, Ādiparvan, 1.70.44b, starred addition *693.6–7, second half, BORI critical-edition apparatus, Tokunaga and Smith electronic text, GRETIL
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — haviṣā kṛṣṇavartmeva bhūya evābhivardhate
 - [seeking-boundary](../seeking-boundary.md) · **divergence** · not read by a second reader — Mahābhārata 1.70.44b, starred addition *693.7, Yayāti’s comparison of the growth of desire through enjoyment to a fed fire.
 
 

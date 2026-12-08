@@ -9,7 +9,7 @@
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
 | [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md) | 1 | 1 | 1 |
-| [ai-alignment/zhishan](../by-system/ai-alignment.md) | 3 | 3 | 3 |
+| [ai-alignment/zhishan](../by-system/ai-alignment.md) | 3 | 3 | 4 |
 | [chinese/formal-language/jian-wen](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/literary/lu-xun](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/modern/relational-ethics](../by-system/chinese.md) | 1 | 1 | 1 |
@@ -20,7 +20,7 @@
 | [chinese/proverbial/yijing](../by-system/chinese.md) | 1 | 1 | 2 |
 | [philosophy/human-solutions-museum](../by-system/philosophy.md) | 2 | 2 | 2 |
 | [philosophy/narrative-attractors](../by-system/philosophy.md) | 1 | 1 | 1 |
-| [philosophy/open-possibilities](../by-system/philosophy.md) | 1 | 1 | 1 |
+| [philosophy/open-possibilities](../by-system/philosophy.md) | 1 | 1 | 2 |
 | [philosophy/relational-self](../by-system/philosophy.md) | 3 | 3 | 3 |
 | [science/project-history/relational-theory](../by-system/science.md) | 1 | 2 | 2 |
 
@@ -173,3 +173,18 @@ Original withheld (other)
 - `s-chinese-reserve-room` · independent line `s-chinese-reserve-room` · [chinese/proverbial/prudence](../by-system/chinese.md)
 - Source: 《成語典》, 修訂本參考資料，留有餘地, Taiwan Ministry of Education, Dictionary of Chinese Idioms, revised reference material
 - [w-ruin-and-time](../w-ruin-and-time.md) · **divergence** · **checked** by a second reader — That in speaking or acting one should leave room to manoeuvre, not going to the limit: a configuration covers another where every course from the other is included by some course from it, and covering implies inclusion now (Reaching.Covers, a definition; Reaching.Covers.now, a consequence); nothing is added to the whole possible along a course, and a step losing a possibility has no way back (Run.possible_of_later, Run.not_possible_returns, consequences). The record compares what courses keep reachable and demands no keeping of room.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="cmn-Hans">一个关于人性的断言，就这样通过制度变成了现实</span>
+
+- `s-ai-alignment-zhishan-belief-manufactures-trap` · independent line `s-ai-alignment-zhishan-belief-manufactures-trap` · [ai-alignment/zhishan](../by-system/ai-alignment.md)
+- Source: theories/zhishan-intelligence-must-be-good/README.md, The loop closes; claims 26, 40, 41, 63 · crosswalk cx-zhishan-belief-manufactures-trap, quote
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 一个关于人性的断言，就这样通过制度变成了现实
+
+<span lang="cmn-Hans">「无论你是建立核查机制（verification），还是提高透明度（transparency），只要没有信任，这些都白搭」</span>
+
+- `s-philosophy-kpso-trust-before-verification` · independent line `s-philosophy-kpso-trust-before-verification` · [philosophy/open-possibilities](../by-system/philosophy.md)
+- Source: theories/keep-the-possibility-space-open/README.md, The argument, 2026-10-04, Trust before verification; claims 225-227 · crosswalk cx-kpso-trust-before-verification, quote, Repository crosswalk, cx-kpso-trust-before-verification, verbatim excerpt attributed to theories/keep-the-possibility-space-open/README.md
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 无论你是建立核查机制（verification），还是提高透明度（transparency），只要没有信任，这些都白搭

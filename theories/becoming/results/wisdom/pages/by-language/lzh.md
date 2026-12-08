@@ -24,9 +24,9 @@
 | [chinese/confucian/mencian](../by-system/chinese.md) | 5 | 6 | 11 |
 | [chinese/confucian/zhongyong](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/correlative/five-powers](../by-system/chinese.md) | 3 | 3 | 3 |
-| [chinese/daoist/laozi](../by-system/chinese.md) | 4 | 4 | 5 |
+| [chinese/daoist/laozi](../by-system/chinese.md) | 4 | 4 | 6 |
 | [chinese/daoist/taiping-jing](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/daoist/zhuangzi](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/historical-thought/wang-fuzhi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/historiography/early-han](../by-system/chinese.md) | 1 | 1 | 1 |
@@ -37,7 +37,7 @@
 | [chinese/literary-thought/gong-zizhen](../by-system/chinese.md) | 3 | 3 | 3 |
 | [chinese/literary-thought/li-zhi](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/medicine/nanjing](../by-system/chinese.md) | 2 | 2 | 3 |
-| [chinese/medicine/neijing](../by-system/chinese.md) | 8 | 9 | 12 |
+| [chinese/medicine/neijing](../by-system/chinese.md) | 8 | 9 | 13 |
 | [chinese/medicine/shanghan](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/military/sima-fa](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/military/sunzi](../by-system/chinese.md) | 3 | 4 | 4 |
@@ -46,15 +46,15 @@
 | [chinese/nurturing-life/zihuazi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/philosophy/fan-zhen](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/poetry/zhou-odes](../by-system/chinese.md) | 5 | 6 | 10 |
-| [chinese/political-thought/gu-yanwu](../by-system/chinese.md) | 3 | 3 | 3 |
-| [chinese/political-thought/huang-zongxi](../by-system/chinese.md) | 7 | 7 | 10 |
+| [chinese/political-thought/gu-yanwu](../by-system/chinese.md) | 3 | 3 | 4 |
+| [chinese/political-thought/huang-zongxi](../by-system/chinese.md) | 7 | 7 | 11 |
 | [chinese/political-thought/liu-zongyuan](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/reformist/tan-sitong](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/ritual/monthly-ordinances](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/statecraft/hong-liangji](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/statecraft/qin/five-powers](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/statecraft/qingzhong](../by-system/chinese.md) | 4 | 4 | 10 |
-| [chinese/statecraft/remonstrance](../by-system/chinese.md) | 2 | 2 | 2 |
+| [chinese/statecraft/remonstrance](../by-system/chinese.md) | 2 | 2 | 3 |
 | [chinese/statecraft/salt-and-iron/literati](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/statecraft/salt-and-iron/official](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/statecraft/zhou](../by-system/chinese.md) | 1 | 1 | 2 |
@@ -1163,6 +1163,48 @@
 - `s-chinese-sunzi-without-fighting` · independent line `s-chinese-sunzi-without-fighting` · [chinese/military/sunzi](../by-system/chinese.md)
 - Source: 孫子兵法, 謀攻第三 (BI1-S-SZ:16)
 - [widening-as-what-every-positive-weighting-ranks](../widening-as-what-every-positive-weighting-ranks.md) · **scope** · not read by a second reader — The gain in what survives when submission is secured without battle.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>
+
+- `s-chinese-gu-yanwu-local-power` · independent line `s-chinese-gu-yanwu-local-power` · [chinese/political-thought/gu-yanwu](../by-system/chinese.md)
+- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論, received Chinese transcription
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 封建之失，其專在下；郡縣之失，其專在上。
+
+<span lang="lzh-Hant">兼聽則明，偏信則暗。</span>
+
+- `s-chinese-hear-both` · independent line `s-chinese-hear-both` · [chinese/statecraft/remonstrance](../by-system/chinese.md)
+- Source: 《資治通鑑》, 卷一九二，唐紀八，太宗問魏徵, Chinese Wikisource, received text, Traditional Chinese display
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 兼聽則明，偏信則暗。
+
+<span lang="lzh-Hant">法愈密而天下之亂即生於法之中，所謂非法之法也。</span>
+
+- `s-chinese-huang-yuanfa-denser-laws` · independent line `s-chinese-huang-yuanfa-denser-laws` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
+- Source: 明夷待訪錄, 原法, V3Q02:40
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 法愈密而天下之亂即生於法之中，所謂非法之法也。
+
+<span lang="lzh-Hans">知足不辱，知止不殆，可以长久。</span>
+
+- `s-chinese-stop-peril` · independent line `s-chinese-stop-peril` · [chinese/daoist/laozi](../by-system/chinese.md)
+- Source: 《老子》, 四十四，王弼本正文
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 知足不辱，知止不殆，可以长久。
+
+<span lang="lzh-Hant">亢則害，承迺制，制則生化</span>
+
+- `s-chinese-suwen-excess-and-restraint` · independent line `s-chinese-suwen-excess-and-restraint` · [chinese/medicine/neijing](../by-system/chinese.md)
+- Source: Huangdi neijing, Suwen, Juan 19, ch. 68, Liuwéi zhi dalun, the six positions, Received text of the Huangdi neijing on Chinese Wikisource
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 亢則害，承迺制，制則生化
+
+<span lang="lzh-Hans">务欲进其所能，益其所习。〉
+为道日损。
+
+〈务欲反虚无也。</span>
+
+- `s-chinese-wangbi-laozi-48` · independent line `s-chinese-laozi-48-weidao-risun` · [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md)
+- Source: 王弼《老子注》, 四十八章注
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 为道日损。〈务欲反虚无也。〉
 
 
 ## Unlinked or no counterpart

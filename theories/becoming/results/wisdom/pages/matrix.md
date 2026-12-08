@@ -66,6 +66,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 | Law | Independent lines | Languages | Systems | Links | agreement | scope | divergence | contrary-reading | situational |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [evaluative-independence-universal](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 | 0 | 1 | 58 | 2 | 0 |
+| [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 26 | 7 | 24 | 27 | 0 | 0 | 27 | 0 | 0 |
 | [organizational-rule-inheritance](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 | 1 | 4 | 21 | 0 | 0 |
 | [self-concern-through-dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 | 3 | 6 | 14 | 0 | 0 |
 | [continuation-relative-to-a-class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 | 1 | 4 | 19 | 0 | 1 |
@@ -294,7 +295,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 
 ## Coverage and gaps
 
-2364 sayings on 2027 independent lines; 1238 readings. Browse [35 languages](languages.md) or [300 systems in 24 families](systems.md).
+2364 sayings on 2027 independent lines; 1265 readings. Browse [35 languages](languages.md) or [300 systems in 24 families](systems.md).
 
 [Frontier](frontier.md) · [Contrary readings](contrary.md)
 

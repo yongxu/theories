@@ -17,7 +17,7 @@
 | buddhist/korea/hwajaeng | 1 | 1 | 1 |
 | buddhist/korea/seon | 1 | 1 | 1 |
 | buddhist/madhyamaka | 8 | 17 | 17 |
-| buddhist/pali/anguttara | 1 | 1 | 1 |
+| buddhist/pali/anguttara | 1 | 1 | 2 |
 | buddhist/pali/digha | 2 | 3 | 3 |
 | buddhist/pali/majjhima | 1 | 1 | 1 |
 | buddhist/pali/samyutta | 18 | 22 | 23 |
@@ -302,6 +302,7 @@ Original text owed
 
 - `s-buddhist-lute-and-effort` · independent line `s-buddhist-lute-and-effort` · [pli](../by-language/pli.md)
 - Source: Aṅguttara Nikāya · Soṇasutta, AN 6.55 §6.1–7.1, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — Overstraining and slackening effort lead to restlessness and laziness respectively.
 
 

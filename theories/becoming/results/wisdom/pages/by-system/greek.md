@@ -11,15 +11,15 @@
 | greek/biography/plutarchan | 1 | 1 | 1 |
 | greek/doxography | 7 | 7 | 7 |
 | greek/doxography/heraclitean | 2 | 2 | 2 |
-| greek/epicurean | 11 | 11 | 11 |
+| greek/epicurean | 11 | 11 | 12 |
 | greek/epicurean/scholia | 1 | 1 | 1 |
-| greek/historiography/polybian | 8 | 8 | 8 |
+| greek/historiography/polybian | 8 | 8 | 9 |
 | greek/historiography/thucydidean | 9 | 9 | 9 |
 | greek/medicine/galenic | 2 | 2 | 2 |
 | greek/medicine/hippocratic | 8 | 8 | 8 |
 | greek/neoplatonic | 2 | 2 | 2 |
-| greek/peripatetic | 43 | 43 | 48 |
-| greek/platonic | 21 | 23 | 23 |
+| greek/peripatetic | 43 | 43 | 49 |
+| greek/platonic | 21 | 23 | 24 |
 | greek/platonic/commentary | 3 | 3 | 3 |
 | greek/presocratic/eleatic | 5 | 5 | 5 |
 | greek/presocratic/empedoclean | 1 | 1 | 1 |
@@ -164,6 +164,7 @@
 
 - `s-greek-epicurus-wealth` · independent line `s-greek-epicurus-wealth` · [grc](../by-language/grc.md)
 - Source: Epicurus, Principal Doctrines, 15, R. D. Hicks, Loeb, 1925, Diogenes Laertius X, Wikisource
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Ὁ τῆς φύσεως πλοῦτος καὶ ὥρισται καὶ εὐπόριστός ἐστιν· ὁ δὲ τῶν κενῶν δοξῶν εἰς ἄπειρον ἐκπίπτει.
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — The wealth that empty opinion requires recedes without limit. The record takes a need with a cap as given for a formation (Web.FitsBand, a definition): a want said to have no limit denies, for that want, that it is such a need, and nothing in the record says which wants have caps or how opinion forms one.
 
 
@@ -200,6 +201,7 @@
 
 - `s-greek-polybius-internal-decay` · independent line `s-greek-polybius-internal-decay` · [grc](../by-language/grc.md)
 - Source: Polybius, Histories, VI.57.1–9, W. R. Paton, Loeb III, 1923, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — τὸν δʼ ἐξ αὐτῶν τεταγμένην
 - [w-reversal](../w-reversal.md) · **divergence** · not read by a second reader — That a state's decay from within follows a regular, ordered course: the record takes a determined law's run as its premise, and proves of it that, for a relation decided on every pair, where a run turns some earlier step takes a pair in the relation to a pair out of it (RunTurns.turns_where_order_breaks, a consequence); that the change within an actual state is such a run is a recognition, set aside; that a turn comes, and in what order a state's forms follow, the record does not show.
 
 <span lang="grc-Grek">ἃ προϊδόμενος Λυκοῦργος οὐχ ἁπλῆν οὐδὲ μονοειδῆ συνεστήσατο τὴν πολιτείαν, ἀλλὰ πάσας ὁμοῦ συνήθροιζε τὰς ἀρετὰς καὶ τὰς ἰδιότητας τῶν ἀρίστων πολιτευμάτων</span>
@@ -475,6 +477,7 @@ Original text owed
 
 - `s-greek-aristotle-few-friends` · independent line `s-greek-aristotle-few-friends` · [grc](../by-language/grc.md)
 - Source: Aristotle, Nicomachean Ethics, IX.10, W. D. Ross, English translation, Internet Classics Archive
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·
 - No counterpart · **no-counterpart** · not read by a second reader — Aristotle calls intimate sympathy with many friends difficult because occasions for rejoicing with one and grieving with another are likely to coincide.
 
 <span lang="grc-Grek">συναισθάνεσθαι ἄρα δεῖ καὶ τοῦ φίλου ὅτι ἔστιν, τοῦτο δὲ γίνοιτʼ ἂν ἐν τῷ συζῆν καὶ κοινωνεῖν λόγων καὶ διανοίας·</span>
@@ -661,6 +664,7 @@ Original text owed
 
 - `s-greek-plato-democracy-liberty` · independent line `s-greek-plato-democracy-liberty` · [grc](../by-language/grc.md)
 - Source: Plato, Republic, VIII 562b–c, Benjamin Jowett, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence on political dissolution driven by insatiable desire (FM3 tagged mixed citing 'ἀγαθόν', reader tagged unproved-dynamics).) — ἡ τούτου ἀπληστία καὶ ταύτην καταλύει
 - [w-reversal](../w-reversal.md) · **divergence** · **checked** by a second reader — That democracy's insatiable desire for its own good, freedom, brings it to dissolution: for a relation decided on every pair, where it holds between a run's start and its next state and fails later, some earlier step takes a pair in it to a pair out of it (RunTurns.turns_where_order_breaks, a consequence); on a regime under a standing draw, a run that falls names two amounts left, the less first, at which more left is given less (RunTurns.regime_turn_overcompensates, a consequence). That a run turns, and that a desire for a polity's good is what turns it, the record does not show.
 
 <span lang="grc-Grek">τὸ δὲ πλῆθος μὴ συνοίεται</span>
