@@ -78,7 +78,7 @@
 
 ### 3.2 `B05` 剥离：第一性原理 4D Palatini 变分（`LorentzianSpacetimeGravity`）
 
-在 `LorentzianSpacetimeGravity`（收据 `6e6d43a74f53`，`157` 定理 / `285` 声明，`119/119` `HeadlineContracts`）中，新增的 `PalatiniVariation.lean` 贡献 `20` 条机检定理（同时保持 `NonlinearStrongFieldAndNullCone.lean` 原有行号锚点零漂移），把 Tier B 假设 `hVar` 与度规相容性 `hMet` 从 `deser_palatini_bootstrap_eq_nonlinear_einstein` 中彻底剥离：
+在 `LorentzianSpacetimeGravity`（收据 `153fe6302706`，`170` 定理 / `309` 声明，`132/132` `HeadlineContracts`）中，新增的 `PalatiniVariation.lean` 贡献 `20` 条机检定理（同时保持 `NonlinearStrongFieldAndNullCone.lean` 原有行号锚点零漂移），把 Tier B 假设 `hVar` 与度规相容性 `hMet` 从 `deser_palatini_bootstrap_eq_nonlinear_einstein` 中彻底剥离：
 
 - **4×4 度规行列式与 $\sqrt{-\det g}$ 变分（`F26`–`F28`）：** 经 `HasDerivAt` 证明 4D Jacobi 行列式方向导数（`F26`: `jacobi_det4_directional_deriv`）与 $\sqrt{-\det(g + \varepsilon\,\delta g)}$ 变分（`F27`: `sqrt_neg_det_directional_hasDerivAt`），直接从度规驻定性推出含 `-(1/2) R g_{μν}` 迹项的非线性爱因斯坦方程 `hVar`（`F28`: `palatini_metric_stationarity_derives_hVar`）。
 - **无挠联络分部积分与完整自举（`F29`、`F30`）：** 证明 Palatini 里奇变分恒等式 $\delta R_{\mu\nu} = \nabla_\rho \delta\Gamma^\rho_{\nu\mu} - \nabla_\nu \delta\Gamma^\rho_{\rho\mu}$ 并执行精确 4D 坐标分部积分，直接推出 `palatiniMetricityResidual = 0` 与 $\Gamma = \mathrm{christoffel4}$（`F29`: `palatini_conn_stationarity_derives_metricity`），将度规与联络两支驻定性汇成完整非线性爱因斯坦变分自举（`F30`: `palatini_variational_bootstrap_derives_nonlinear_einstein`）。
@@ -145,7 +145,7 @@
 |---|---|---|---|
 | `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `5bac8fa155ed` | `168` / `341`（`20` `0`公理 / `Std 3`） |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126`（`Std 3`） |
-| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `6e6d43a74f53` | `157` / `285`（`Std 3`） |
+| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `153fe6302706` | `170` / `309`（`Std 3`） |
 | `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108`（`Std 3`） |
 
 | 编号 | 形式包 | 公理层 | Lean 定理（`#L`） | 机检命题 |
