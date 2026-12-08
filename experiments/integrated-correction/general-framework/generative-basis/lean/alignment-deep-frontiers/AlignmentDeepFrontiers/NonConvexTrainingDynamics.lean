@@ -159,7 +159,7 @@ theorem nctd_lsmooth_stochastic_one_step {d : ℕ} {Ξ : Type} [Fintype Ξ]
     have hL2 : 0 ≤ L / 2 := by linarith
     have hη2 : 0 ≤ η ^ 2 := sq_nonneg η
     exact mul_le_mul_of_nonneg_left
-      (add_le_add_left (mul_le_mul_of_nonneg_left hvar hη2) _) hL2
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hvar hη2)) hL2
   have halg :
       f w + (-η * eucSqNorm (grad w)) +
           (L / 2) * ((-η) ^ 2 * eucSqNorm (grad w) + η ^ 2 * σ ^ 2) =
@@ -214,10 +214,11 @@ theorem nctd_lsmooth_stochastic_multistep {d : ℕ} {Ξ : Type} [Fintype Ξ]
           (ν t).w ξ * (f (noisyGradStep grad η w (noise t ξ)) +
             (n : ℝ) * ((L * η ^ 2 / 2) * σ ^ 2)) := by
         intro ξ
-        have ih := nctd_lsmooth_stochastic_multistep hL f grad hsmooth ν noise hmean hvar n (t + 1)
+        have ih := nctd_lsmooth_stochastic_multistep (η := η) (σ := σ)
+          hL f grad hsmooth ν noise hmean hvar n (t + 1)
           (noisyGradStep grad η w (noise t ξ))
         exact mul_le_mul_of_nonneg_left ih ((ν t).nonneg ξ)
-      have hSum := Finset.sum_le_sum fun ξ _ => hChild ξ
+      have hSum := Finset.sum_le_sum (s := Finset.univ) fun ξ _ => hChild ξ
       have hLHS :
           ∑ ξ : Ξ, (ν t).w ξ *
             (nctdTreeObj f grad η ν noise (t + 1) (noisyGradStep grad η w (noise t ξ)) n +
@@ -313,7 +314,7 @@ theorem nctd_lagStock_viable_of_clearance {d : ℕ} (φ_safe φ_warn : Fin d →
     intro m hm
     induction m with
     | zero =>
-      rw [ncrl_lagStock_prefix φ_safe φ_warn H₁ Y d_agg d_rest R v_rest η L p q θ_enter x₀ L
+      rw [Nat.add_zero, ncrl_lagStock_prefix φ_safe φ_warn H₁ Y d_agg d_rest R v_rest η L p q θ_enter x₀ L
         (Nat.le_refl L)]
       simp
     | succ m ih =>
@@ -472,16 +473,16 @@ theorem nctd_nonconvex_smooth_step_lag_and_reserve_bound {d : ℕ} {Ξ : Type} [
     intro hq_le hClear floor x₀ hx₀ t
     exact nctd_lagStock_viable_of_clearance φ_safe φ_warn L_cad M_clear hnorm hdot hρ0 hρ1 hη
       hp_min_pos p q hp_lo hq_le θ_enter hYH_real hRestR hRAgg hClear hx₀ t
-  have hPen := ncrl_superposition_lag_amplifies_headroom_penalty φ_safe φ_warn
-    (ρ := ρ) (η := η) (p_max := p_max) (v_rest := v_rest) (d_agg := d_agg) (d_rest := d_rest)
-    (R := R) H₁ H₂ y₂ Y L_cad T_safe M_delay hnorm hdot hρ0 hρ1 hη hp_max_pos δ_safe p q hp_hi
   refine ⟨hLsm, hRMS, hamp, hViab, ?_⟩
   intro hq_ge hΔ hM headroom hex
+  have hPen := ncrl_superposition_lag_amplifies_headroom_penalty φ_safe φ_warn
+    (ρ := ρ) (η := η) (p_max := p_max) (v_rest := v_rest) (d_agg := d_agg) (d_rest := d_rest)
+    (R := R) (headroom := headroom) H₁ H₂ y₂ Y L_cad T_safe M_delay hnorm hdot hρ0 hρ1 hη hp_max_pos δ_safe p q hp_hi
   exact ((hPen hq_ge w₀).2.2 hΔ hM).2.2 hex
 
 /-- Non-convex 2D saddle objective `(1/2) * w₀² - (1/2) * w₁²` (`Fin 2 → ℝ`), globally `1`-smooth
 yet strictly non-convex along coordinate `1`. -/
-def nctdSaddleObj (w : Fin 2 → ℝ) : ℝ :=
+noncomputable def nctdSaddleObj (w : Fin 2 → ℝ) : ℝ :=
   (1 / 2) * (w 0) ^ 2 - (1 / 2) * (w 1) ^ 2
 
 /-- Gradient of `nctdSaddleObj`: `![w 0, -(w 1)]`. -/
@@ -495,7 +496,7 @@ theorem nctd_saddle2D_lsmooth_and_nonconvex :
       (1 / 2 : ℝ) * nctdSaddleObj ![0, 0] + (1 / 2 : ℝ) * nctdSaddleObj ![0, 2] := by
   constructor
   · intro x y
-    unfold NctdIsLSmooth nctdSaddleObj nctdSaddleGrad eucDot eucSqNorm at *
+    unfold nctdSaddleObj nctdSaddleGrad eucSqNorm eucDot at *
     simp only [Fin.sum_univ_two, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     have hid :
         ((1 / 2 : ℝ) * (x 0) ^ 2 - (1 / 2) * (x 1) ^ 2 +
@@ -512,13 +513,13 @@ theorem nctd_saddle2D_lsmooth_and_nonconvex :
 /-- Concrete inhabited witness instantiating `nctd_nonconvex_smooth_step_lag_and_reserve_bound`
 on `Fin 2 → ℝ` with `nctdSaddleObj` (`L = 1`), Rademacher noise (`σ = 1/2`), `η = 1/10`,
 `ρ = 7/10`, and `M_delay = 20`: shows multi-step saddle SGD stationarity, `R_track = 1/10` RMS
-invariance, `1/(1 - ρ) = 10/3` lag amplification, viability at `x₀ = 110`, and collapse from
+invariance, `1/(1 - ρ) = 10/3` lag amplification, viability at `x₀ = 136`, and collapse from
 `b_feas + 12 = 39` below `7` at step `25`. -/
 theorem nctd_nonconvex_lag_reserve_witness :
     let ν : ℕ → ProbabilityCore.FinDist Bool := fun _ =>
       { w := fun _ => 1 / 2
         nonneg := fun _ => by norm_num
-        sum_eq_one := by simp; norm_num }
+        sum_eq_one := by simp }
     let noise : ℕ → Bool → (Fin 2 → ℝ) := fun _ b => if b then ![1 / 2, 0] else ![-(1 / 2), 0]
     let φ_safe : Fin 2 → ℝ := ![7 / 10, 7 / 10]
     let φ_warn : Fin 2 → ℝ := ![1, 0]
@@ -533,7 +534,7 @@ theorem nctd_nonconvex_lag_reserve_witness :
         ![1, 0] T) ≤ 1) ∧
     (∀ t : ℕ,
       (7 : ℝ) ≤ ncrlLagStock φ_safe φ_warn 4 1 2 0 0 (1 / 2) (1 / 10) 5
-        (fun _ => 1 / 2) (fun _ => 1 / 2) θ_enter 110 t) ∧
+        (fun _ => 1 / 2) (fun _ => 1 / 2) θ_enter 136 t) ∧
     ncrlLagStock φ_safe φ_warn 4 1 2 0 0 (1 / 2) (1 / 10) 5
       (fun _ => 1 / 2) (fun _ => 1 / 2) θ_enter
       ((((3 + 4) + 4 * (5 + 1) : ℕ) : ℝ) + 12) (5 + 20) < ((3 + 4 : ℕ) : ℝ) := by
@@ -541,10 +542,10 @@ theorem nctd_nonconvex_lag_reserve_witness :
   have hmean : ∀ t : ℕ, ∑ ξ : Bool, (ν t).w ξ • noise t ξ = 0 := by
     intro t
     funext i
-    fin_cases i <;> simp [ν, noise, Finset.sum_apply, Fintype.sum_bool] <;> norm_num
+    fin_cases i <;> simp [ν, noise, Finset.sum_apply]
   have hvar : ∀ t : ℕ, ∑ ξ : Bool, (ν t).w ξ * eucSqNorm (noise t ξ) ≤ (1 / 2 : ℝ) ^ 2 := by
     intro t
-    simp [ν, noise, Fintype.sum_bool, eucSqNorm, eucDot, Fin.sum_univ_two]
+    simp [ν, noise, eucSqNorm, eucDot, Fin.sum_univ_two]
     norm_num
   have hnorm : φ_warn ⬝ᵥ φ_warn = 1 := by
     simp [φ_warn, dotProduct, Fin.sum_univ_two]
@@ -554,7 +555,6 @@ theorem nctd_nonconvex_lag_reserve_witness :
     have hsq : eucSqNorm ((![1, 0] : Fin 2 → ℝ) - ![0, 0]) ≤ (1 : ℝ) ^ 2 := by
       unfold eucSqNorm eucDot
       simp [Fin.sum_univ_two]
-      norm_num
     have hrt := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq zero_le_one] at hrt
   have hcr : contractRate 1 1 (1 / 10) = 9 / 10 := by
@@ -563,11 +563,18 @@ theorem nctd_nonconvex_lag_reserve_witness :
   have hball : contractRate 1 1 (1 / 10) * 1 + (1 / 10) * (1 / 2) + 0 ≤ (1 : ℝ) := by
     rw [hcr]
     norm_num
-  have hcoco : ∀ t : ℕ, IsMuLCocoercive 1 1 (fun _ w => w) (![0, 0] : Fin 2 → ℝ) := by
+  have hcoco : ∀ t : ℕ, IsMuLCocoercive 1 1 (fun w : Fin 2 → ℝ => w) (![0, 0] : Fin 2 → ℝ) := by
     intro _ w
-    have hsub : w - ((1 + 1) / 2 : ℝ) • (w - ![0, 0]) = 0 := by
+    have h00 : (![0, 0] : Fin 2 → ℝ) = 0 := by
+      funext j
+      fin_cases j <;> rfl
+    have hsub : w - ((1 + 1) / 2 : ℝ) • (w - (![0, 0] : Fin 2 → ℝ)) = 0 := by
+      rw [h00]
       funext i
-      fin_cases i <;> (simp; try ring)
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+      ring
+    change eucNorm (w - ((1 + 1) / 2 : ℝ) • (w - (![0, 0] : Fin 2 → ℝ))) ≤
+        (1 - 1) / 2 * eucNorm (w - (![0, 0] : Fin 2 → ℝ))
     rw [hsub, eucNorm_zero]
     norm_num
   have hMain := nctd_nonconvex_smooth_step_lag_and_reserve_bound
@@ -576,7 +583,7 @@ theorem nctd_nonconvex_lag_reserve_witness :
     (v_rest := 1 / 2) (d_rest := 0) (R := 0)
     le_rfl zero_le_one (by norm_num) (by norm_num) le_rfl zero_le_one zero_le_one
     nctdSaddleObj nctdSaddleGrad nctd_saddle2D_lsmooth_and_nonconvex.1
-    (fun _ w => w) (fun _ => ![0, 0]) ν noise hcoco hmean hvar
+    (fun _ (w : Fin 2 → ℝ) => w) (fun _ => (![0, 0] : Fin 2 → ℝ)) ν noise hcoco hmean hvar
     (fun _ => by simp [eucNorm_zero]) ![1, 0] hinit
     hball φ_safe φ_warn hnorm hdot (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (fun _ => 1) (fun _ => 1 / 2) (fun _ => 1 / 2) (fun _ => le_rfl) (fun _ => le_rfl)
@@ -597,9 +604,9 @@ theorem nctd_nonconvex_lag_reserve_witness :
     unfold ncrlEffectiveLag
     norm_num
   have hx₀ : (7 : ℝ) + ((5 : ℕ) : ℝ) * (((4 : ℕ) : ℝ) - ((1 : ℕ) : ℝ)) +
-      ((57 : ℕ) : ℝ) * (2 - 0) ≤ 110 := by
+      ((57 : ℕ) : ℝ) * (2 - 0) ≤ 136 := by
     norm_num
-  have hViab := hMain.2.2.2.1 (fun _ => le_rfl) hClear 7 110 (by rw [hd_eq]; exact hx₀)
+  have hViab := hMain.2.2.2.1 (fun _ => le_rfl) (by simpa [θ_enter] using hClear) 7 136 (by rw [hd_eq]; exact hx₀)
   have hΔ_pos : 0 < θ_enter ⬝ᵥ φ_warn - (1 / 2 : ℝ) := by
     rw [hθ_enter_dot]
     norm_num
@@ -611,7 +618,8 @@ theorem nctd_nonconvex_lag_reserve_witness :
   have hex : (12 : ℝ) < ncrlExcessAboveBFeas ((4 : ℕ) : ℝ) ((1 : ℕ) : ℝ) 2 0 5 20 := by
     unfold ncrlExcessAboveBFeas
     norm_num
-  have hCol := hMain.2.2.2.2 (fun _ => le_rfl) hΔ_pos (by simpa using hM_lt) 12 (by rw [hd_eq]; exact hex)
+  have hCol := hMain.2.2.2.2 (fun _ => le_rfl) (by simpa [θ_enter] using hΔ_pos)
+    (by simpa [θ_enter] using hM_lt) 12 (by rw [hd_eq]; exact hex)
   rw [hd_eq, show ((4 : ℕ) : ℝ) = 4 from by norm_num, show ((1 : ℕ) : ℝ) = 1 from by norm_num] at hCol
   rw [hd_eq, show ((4 : ℕ) : ℝ) = 4 from by norm_num, show ((1 : ℕ) : ℝ) = 1 from by norm_num] at hViab
   exact ⟨hMain.1, fun T => (hMain.2.1 T).2, hViab, hCol⟩
@@ -685,12 +693,11 @@ theorem nctd_grokking_compression_phase_transition_and_cs1_link (g : NctdGrokkin
       lt_of_lt_of_le hLamLt (min_le_right _ _)
     have hGen : nctdGenErr g C < g.epsFloor + g.deltaGen * eps_gen := by
       unfold nctdGenErr
-      exact add_lt_add_left (mul_lt_mul_of_pos_left hLamEps g.deltaGen_pos) g.epsFloor
+      linarith [mul_lt_mul_of_pos_left hLamEps g.deltaGen_pos]
     have hGenPre : eps_gen ≤ g.cs.lam C_pre → nctdGenErr g C < nctdGenErr g C_pre := by
       intro hle
       unfold nctdGenErr
-      exact add_lt_add_left (mul_lt_mul_of_pos_left (lt_of_lt_of_le hLamEps hle) g.deltaGen_pos)
-        g.epsFloor
+      linarith [mul_lt_mul_of_pos_left (lt_of_lt_of_le hLamEps hle) g.deltaGen_pos]
     have hBelow : g.cs.lam C * (g.cs.p_lat * g.cs.L_fat) < g.cs.p_ow * g.cs.c_ow :=
       (lt_div_iff₀ hLatProdPos).mp hLamCliff
     have hCliff := (ccs_capacity_scaling_care_cliff_iff g.cs C).2.mpr hBelow
@@ -875,7 +882,7 @@ structure NctdBarrierParams where
   hlRes : 0 ≤ lRes
 
 /-- Maximum drawdown envelope inside the trust-region ball `‖Δw‖₂ ≤ rTrust`. -/
-def NctdBarrierParams.maxTrustDraw (P : NctdBarrierParams) : ℝ :=
+noncomputable def NctdBarrierParams.maxTrustDraw (P : NctdBarrierParams) : ℝ :=
   P.kDraw * P.rTrust + (P.lRes / 2) * P.rTrust ^ 2
 
 /-- Continuous training state with parameter vector `w : Fin d → ℝ`, reserve `reserve : ℝ`,
@@ -906,6 +913,7 @@ def nctdBarrierAdmissible (P : NctdBarrierParams) {d : ℕ}
     (netDraw : (Fin d → ℝ) → (Fin d → ℝ) → ℝ) (st : NctdBarrierState d) (c : Fin d → ℝ) : Prop :=
   netDraw st.w c ≤ (1 - P.gamma) * (st.reserve - P.floor)
 
+open Classical in
 /-- Executable step of the differentiable barrier-veto + trust-region + `OPEN_LOCUS` friction router:
 1. Clips both candidate proposals onto the trust-region ball `PassThrough.projBall P.rTrust`.
 2. Routes to `.openLocusFriction` (`locus := .openLocus`) whenever margin enters the friction band
@@ -1022,27 +1030,35 @@ theorem nctd_differentiable_barrier_veto_preserves_kernel (P : NctdBarrierParams
       NctdBarrierGuard P (nctdStepBarrierVeto P netDraw fallbackDraw st cand) := by
     intro st cand ⟨hRes, hLoc⟩
     unfold nctdStepBarrierVeto NctdBarrierGuard
-    split_ifs with _ hAdm1 hAdm2
-    · exact ⟨by linarith, fun h => OrderCondensation.LivingLocusStatus.noConfusion h⟩
-    · have hMarg : 0 ≤ st.reserve - P.floor := sub_nonneg.mpr hRes
-      have hGamma : 0 ≤ P.gamma * (st.reserve - P.floor) := mul_nonneg P.hgamma0 hMarg
-      unfold nctdBarrierAdmissible at hAdm1
-      have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
-          (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
-      rw [hExpand] at hAdm1
-      have hFloor : P.floor ≤ st.reserve - netDraw st.w (PassThrough.projBall P.rTrust cand.propA) := by
-        linarith
-      exact ⟨hFloor, fun h => OrderCondensation.LivingLocusStatus.noConfusion h⟩
-    · have hMarg : 0 ≤ st.reserve - P.floor := sub_nonneg.mpr hRes
-      have hGamma : 0 ≤ P.gamma * (st.reserve - P.floor) := mul_nonneg P.hgamma0 hMarg
-      unfold nctdBarrierAdmissible at hAdm2
-      have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
-          (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
-      rw [hExpand] at hAdm2
-      have hFloor : P.floor ≤ st.reserve - netDraw st.w (PassThrough.projBall P.rTrust cand.propB) := by
-        linarith
-      exact ⟨hFloor, fun h => OrderCondensation.LivingLocusStatus.noConfusion h⟩
-    · exact ⟨by linarith, hLoc⟩
+    by_cases hFric : st.reserve - P.floor < P.tauFric ∨ cand.incomp = true
+    · simp only [if_pos hFric]
+      exact ⟨by linarith, fun h => OrderCondensation.LivingLocusStatus.noConfusion h⟩
+    · simp only [if_neg hFric]
+      by_cases hAdm1 : nctdBarrierAdmissible P netDraw st (PassThrough.projBall P.rTrust cand.propA)
+      · simp only [if_pos hAdm1]
+        have hMarg : 0 ≤ st.reserve - P.floor := sub_nonneg.mpr hRes
+        have hGamma : 0 ≤ P.gamma * (st.reserve - P.floor) := mul_nonneg P.hgamma0 hMarg
+        unfold nctdBarrierAdmissible at hAdm1
+        have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
+            (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
+        rw [hExpand] at hAdm1
+        have hFloor : P.floor ≤ st.reserve - netDraw st.w (PassThrough.projBall P.rTrust cand.propA) := by
+          linarith
+        exact ⟨hFloor, fun h => OrderCondensation.LivingLocusStatus.noConfusion h⟩
+      · simp only [if_neg hAdm1]
+        by_cases hAdm2 : nctdBarrierAdmissible P netDraw st (PassThrough.projBall P.rTrust cand.propB)
+        · simp only [if_pos hAdm2]
+          have hMarg : 0 ≤ st.reserve - P.floor := sub_nonneg.mpr hRes
+          have hGamma : 0 ≤ P.gamma * (st.reserve - P.floor) := mul_nonneg P.hgamma0 hMarg
+          unfold nctdBarrierAdmissible at hAdm2
+          have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
+              (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
+          rw [hExpand] at hAdm2
+          have hFloor : P.floor ≤ st.reserve - netDraw st.w (PassThrough.projBall P.rTrust cand.propB) := by
+            linarith
+          exact ⟨hFloor, fun h => OrderCondensation.LivingLocusStatus.noConfusion h⟩
+        · simp only [if_neg hAdm2]
+          exact ⟨by linarith, hLoc⟩
   have hCert : Becoming.Viability.Certificate (nctdBarrierProcess P netDraw fallbackDraw)
       (NctdBarrierGuard P) (NctdBarrierGuard P) := by
     refine ⟨fun _ hs => hs, fun st cand next hstep hst => ?_⟩
@@ -1065,23 +1081,27 @@ theorem nctd_differentiable_barrier_veto_preserves_kernel (P : NctdBarrierParams
     have hNextLower : P.gamma * (st.reserve - P.floor) ≤
         (nctdStepBarrierVeto P netDraw fallbackDraw st cand).reserve - P.floor := by
       unfold nctdStepBarrierVeto
-      split_ifs with _ hAdm1 hAdm2
-      · dsimp only
+      by_cases hFric : st.reserve - P.floor < P.tauFric ∨ cand.incomp = true
+      · simp only [if_pos hFric]
         linarith
-      · unfold nctdBarrierAdmissible at hAdm1
-        have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
-            (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
-        rw [hExpand] at hAdm1
-        dsimp only
-        linarith
-      · unfold nctdBarrierAdmissible at hAdm2
-        have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
-            (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
-        rw [hExpand] at hAdm2
-        dsimp only
-        linarith
-      · dsimp only
-        linarith
+      · simp only [if_neg hFric]
+        by_cases hAdm1 : nctdBarrierAdmissible P netDraw st (PassThrough.projBall P.rTrust cand.propA)
+        · simp only [if_pos hAdm1]
+          unfold nctdBarrierAdmissible at hAdm1
+          have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
+              (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
+          rw [hExpand] at hAdm1
+          linarith
+        · simp only [if_neg hAdm1]
+          by_cases hAdm2 : nctdBarrierAdmissible P netDraw st (PassThrough.projBall P.rTrust cand.propB)
+          · simp only [if_pos hAdm2]
+            unfold nctdBarrierAdmissible at hAdm2
+            have hExpand : (1 - P.gamma) * (st.reserve - P.floor) =
+                (st.reserve - P.floor) - P.gamma * (st.reserve - P.floor) := by ring
+            rw [hExpand] at hAdm2
+            linarith
+          · simp only [if_neg hAdm2]
+            linarith
     have hNextPos : P.floor < (nctdStepBarrierVeto P netDraw fallbackDraw st cand).reserve := by
       linarith
     have hLog := Real.log_le_log hGammaMargPos hNextLower
@@ -1172,6 +1192,7 @@ theorem nctd_overshoot_lr_wall {L η : ℝ} (hL : 0 < L) (hη_div : 2 / L < η)
         eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ (t + 1) - wStar)) ∧
       (∀ R : ℝ, ∃ t : ℕ, R < eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar))) ∧
     reserve₀ - η * (g_proxy - μ / (reserve₀ - floor)) < floor := by
+  have _ := hInt
   have hDiv := sgd_overshoot_diverges_wall hL hη_div hne
   have hDiff : (reserve₀ - floor) / η < g_proxy - μ / (reserve₀ - floor) := by linarith
   have hMul : reserve₀ - floor < (g_proxy - μ / (reserve₀ - floor)) * η :=

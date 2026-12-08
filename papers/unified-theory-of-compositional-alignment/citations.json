@@ -23,7 +23,7 @@
     },
     "mind_genesis_chain": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/mind-genesis-chain-verification.json",
-      "sha256": "155d096fd19b3d7c023966b74f3791fbd51e0b3acb7a45095b5fc8fbafa87d1a"
+      "sha256": "40876a29701299583784582b8d7b0b8d66184cf7d204934c7b04cdf591d8229a"
     },
     "attention_commons_framing": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/attention-commons-verification.json",
@@ -47,7 +47,7 @@
     },
     "alignment_deep_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
-      "sha256": "990847f811c61cfc11f8301d543cbcbb72f527b50c240aa178414edadac43731"
+      "sha256": "e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2"
     }
   },
   "empirical_receipts": {
@@ -505,128 +505,142 @@
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
       "line": 343,
       "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCTD-lag",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_nonconvex_smooth_step_lag_and_reserve_bound",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "line": 388,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCTD-grok",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "line": 657,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCTD-swamp",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_finite_penalty_rlhf_swamped_by_proxy_flood",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "line": 782,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCTD-barrier",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_differentiable_barrier_veto_preserves_kernel",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "line": 985,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCTD-overshoot",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_overshoot_lr_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "line": 1186,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCTD-empty",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_empty_feasible_interior_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "line": 1210,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CCDB-parity",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ccdb_parity_deception_forces_depth_horizon",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "line": 275,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CCDB-dpi",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ccdb_either_probe_detects_or_downstream_depth_required",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "line": 449,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CCDB-ogp",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ccdb_ogp_step_stable_deception_vs_jump_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "line": 624,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CCDB-crypto",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ccdb_crypto_precommit_plus_full_depth_probe_boundary",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "line": 889,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CRCG-capture",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_key_holder_capture_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "line": 173,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CRCG-byz",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_byzantine_threshold_band_iff",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "line": 363,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CRCG-aps",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_skin_in_game_rotating_veto_aps_ppe",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "line": 858,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CRCG-impatient",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_impatient_discount_breaks_equilibrium",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "line": 1015,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CRCG-supermaj",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_supermajority_capture_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "line": 1162,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
     }
   ],
-  "pending_af3_anchors": [
-    {
-      "id": "AF3_PENDING_INTEGRATION:NCTD-lag",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "nctd_nonconvex_smooth_step_lag_and_reserve_bound",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:NCTD-grok",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "nctd_grokking_compression_phase_transition_and_cs1_link",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:NCTD-swamp",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "nctd_finite_penalty_rlhf_swamped_by_proxy_flood",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:NCTD-barrier",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "nctd_differentiable_barrier_veto_preserves_kernel",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:NCTD-overshoot",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "nctd_overshoot_lr_wall",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:NCTD-empty",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "nctd_empty_feasible_interior_wall",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CCDB-parity",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "ccdb_parity_deception_forces_depth_horizon",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CCDB-dpi",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "ccdb_either_probe_detects_or_downstream_depth_required",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CCDB-ogp",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "ccdb_ogp_step_stable_deception_vs_jump_wall",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CCDB-crypto",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "ccdb_crypto_precommit_plus_full_depth_probe_boundary",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CRCG-capture",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "crcg_key_holder_capture_wall",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CRCG-byz",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "crcg_byzantine_threshold_band_iff",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CRCG-aps",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "crcg_skin_in_game_rotating_veto_aps_ppe",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CRCG-impatient",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "crcg_impatient_discount_breaks_equilibrium",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    },
-    {
-      "id": "AF3_PENDING_INTEGRATION:CRCG-supermaj",
-      "status": "AF3_PENDING_INTEGRATION",
-      "receipt_key": "alignment_deep_frontiers",
-      "planned_short_name": "crcg_supermajority_capture_wall",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
-      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
-    }
-  ]
+  "pending_af3_anchors": []
 }

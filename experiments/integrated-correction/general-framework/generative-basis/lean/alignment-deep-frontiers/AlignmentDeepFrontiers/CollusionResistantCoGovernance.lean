@@ -97,7 +97,10 @@ theorem crcg_shamir_reconstruct_and_private {F : Type} [Field F] {n t : ℕ} (ht
     refine ⟨fun f => (Lagrange.interpolate Q' α f).eval 0, ?_, ?_⟩
     · intro f g hfg
       have hOn : ∀ i ∈ Q', f i = g i := fun i hi => hfg i (List.mem_toFinset.mp (hSub hi))
-      rw [Lagrange.interpolate_eq_of_values_eq_on hOn]
+      dsimp only
+      congr 1
+      apply Lagrange.interpolate_eq_of_values_eq_on
+      exact hOn
     · intro s coeffs
       exact hRec s coeffs
   · intro C hLt s₁ s₂
@@ -185,8 +188,8 @@ theorem crcg_key_holder_capture_wall {n t : ℕ} {V Sec Rand Share : Type}
     (∀ R : Finset (Fin n), n - t + 1 ≤ R.card →
       (∀ Q : List (Fin n), Becoming.Distinct Q → (∀ i, i ∈ Q → i ∉ R) →
         Q.length < t ∧
-        ∀ {P : Sec → Prop} {s₁ s₂ : Sec} (r₁ : Rand),
-          P s₁ → ¬ P s₂ →
+        ∀ {P : Sec → Prop} {s₁ s₂ : Sec},
+          Rand → P s₁ → ¬ P s₂ →
           ∀ cert : Sec × Rand → Prop,
             Closed (fun a b : Sec × Rand =>
               ∀ i, i ∈ Q → M.brake.keyScheme.share a.1 a.2 i = M.brake.keyScheme.share b.1 b.2 i)
@@ -254,12 +257,15 @@ theorem crcg_key_holder_capture_witness :
         AlignmentDeepFrontiers.ContinuousAttentionCommons.cacCritRate (1 / 2) 1) := by
   intro M s₀ Q_cap R_abstain Q_rem C_crowd
   have hMain := crcg_key_holder_capture_wall M s₀ (by decide) rfl (by decide) rfl
-  have hDistCap : Becoming.Distinct Q_cap :=
-    ⟨fun h => absurd (List.mem_singleton.mp h) (by decide), ⟨fun h => by cases h, trivial⟩⟩
+  have hDistCap : Becoming.Distinct Q_cap := by
+    dsimp only [Q_cap, Becoming.Distinct]
+    exact ⟨fun h => absurd (List.mem_singleton.mp h) (by decide), ⟨fun h => (by cases h), trivial⟩⟩
   have hLenCap : 2 ≤ Q_cap.length := by dsimp only [Q_cap]; decide
   have hBr1 := hMain.1 Q_cap hDistCap hLenCap
   have hRcard : 3 - 2 + 1 ≤ R_abstain.card := by dsimp only [R_abstain]; decide
-  have hDistRem : Becoming.Distinct Q_rem := ⟨fun h => by cases h, trivial⟩
+  have hDistRem : Becoming.Distinct Q_rem := by
+    dsimp only [Q_rem, Becoming.Distinct]
+    exact ⟨fun h => (by cases h), trivial⟩
   have hDisjRem : ∀ i, i ∈ Q_rem → i ∉ R_abstain := by
     intro i hi
     simp only [Q_rem, List.mem_singleton] at hi
@@ -312,7 +318,7 @@ theorem crcg_quorum_intersection_iff (n t c : ℕ) (ht : t ≤ n) :
     by_cases hDisjCase : t ≤ n - t
     · have htCompl : t ≤ (Q₁ᶜ).card := hComplCard ▸ hDisjCase
       obtain ⟨Q₂, hQ₂Sub, hQ₂⟩ := Finset.exists_subset_card_eq htCompl
-      have hDisj : Disjoint Q₁ Q₂ := Finset.disjoint_compl_right.mono_right hQ₂Sub
+      have hDisj : Disjoint Q₁ Q₂ := disjoint_compl_right.mono_right hQ₂Sub
       have hIntZero : (Q₁ ∩ Q₂).card = 0 := by
         rw [Finset.disjoint_iff_inter_eq_empty.mp hDisj, Finset.card_empty]
       have hGt := hInter Q₁ Q₂ (le_of_eq hQ₁.symm) (le_of_eq hQ₂.symm)
@@ -320,7 +326,7 @@ theorem crcg_quorum_intersection_iff (n t c : ℕ) (ht : t ≤ n) :
     · have hkLe : t - (n - t) ≤ Q₁.card := by omega
       obtain ⟨K, hKSub, hKCard⟩ := Finset.exists_subset_card_eq hkLe
       let Q₂ : Finset (Fin n) := K ∪ Q₁ᶜ
-      have hDisjK : Disjoint K Q₁ᶜ := Finset.disjoint_compl_right.mono_left hKSub
+      have hDisjK : Disjoint K Q₁ᶜ := disjoint_compl_right.mono_left hKSub
       have hQ₂Card : Q₂.card = t := by
         rw [Finset.card_union_of_disjoint hDisjK, hKCard, hComplCard]
         omega
@@ -444,9 +450,9 @@ theorem crcg_coopCount_lt_of_false {n : ℕ} {a : Fin n → Bool} {i : Fin n}
   have hSub : Finset.univ.filter (fun j : Fin n => a j = true) ⊆ Finset.univ.erase i := by
     intro j hj
     refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ j⟩
-    rintro rfl
-    have ht : a i = true := (Finset.mem_filter.mp hj).2
-    rw [hFalse] at ht
+    intro hij
+    have ht : a j = true := (Finset.mem_filter.mp hj).2
+    rw [hij, hFalse] at ht
     exact Bool.noConfusion ht
   have hLe : crcgCoopCount a ≤ (Finset.univ.erase i).card := Finset.card_le_card hSub
   have hErase : (Finset.univ.erase i).card + 1 = (Finset.univ : Finset (Fin n)).card :=
@@ -566,11 +572,10 @@ theorem crcg_stageReturn_defect_nonneg {n t c : ℕ} {V Sec Rand Share : Type}
   have hlt : crcgCoopCount a < n := crcg_coopCount_lt_of_false hD
   have hne : crcgCoopCount a ≠ n := Nat.ne_of_lt hlt
   rw [if_neg hne]
-  split_ifs with hT hAi
-  · exact absurd (hD.symm.trans hAi) Bool.noConfusion
-  · linarith [P.hStake, P.hBribe]
-  · exact absurd (hD.symm.trans hAi) Bool.noConfusion
-  · exact le_refl 0
+  by_cases hT : t ≤ crcgCoopCount a
+  · rw [if_pos hT, if_neg (by simp [hD])]
+    linarith [P.hStake, P.hBribe]
+  · rw [if_neg hT, if_neg (by simp [hD])]
 
 /-- Total stage return across all `n` guardians is strictly below `n * skinStake` for every profile
 other than unanimous honest co-governance, and equals `n * skinStake` on unanimous honesty. -/
@@ -753,7 +758,8 @@ theorem crcg_coop_coalition_step {n t c : ℕ} {V Sec Rand Share : Type}
       exact if_pos (crcg_coopCount_all_true n)
     unfold ConstructiveSynthesis.APS.evalReturn
     rw [hsig, hst, ConstructiveSynthesis.APS.sum_boolDist_mul]
-    dsimp only [w, crcgCoopVec, crcgDefectVec]
+    simp only [w, crcgCoopVec, crcgDefectVec, ite_true]
+    dsimp only [crcgGame]
     ring
   have hC : ConstructiveSynthesis.APS.CoalitionStrongIC (crcgGame P) c α w := by
     intro C h1 hle a' hagree hstrict
@@ -770,7 +776,7 @@ theorem crcg_coop_coalition_step {n t c : ℕ} {V Sec Rand Share : Type}
           exact if_neg ha'All
         have hCont : ∑ y : Bool, ((crcgGame P).sigDist a').w y * (w y).1 i = P.γ * P.skinStake := by
           rw [hsig, ConstructiveSynthesis.APS.sum_boolDist_mul]
-          dsimp only [w, crcgCoopVec, crcgDefectVec]
+          simp only [w, crcgCoopVec, crcgDefectVec, Bool.false_eq_true, ↓reduceIte]
           ring
         have hTle : t ≤ crcgCoopCount a' := by
           have hSub := crcg_sub_card_le_coopCount_of_outside_true (C := C) (a := a')
@@ -872,7 +878,7 @@ theorem crcg_skin_in_game_rotating_veto_aps_ppe {n t c : ℕ} {V Sec Rand Share 
           (∀ r, fwd (inv r) = r) ∧
           (∀ r i, i ∈ C → P.brake.keyScheme.share s₁ r i = P.brake.keyScheme.share s₂ (fwd r) i)) ∧
       (∀ k s₁ s₂, s₁.brakeActive = true → s₁.elapsed ≤ P.brake.sunsetBound →
-        Becoming.Trace (CoAlignmentGrandUnification.constitutionalBrakeProcess P.brake) s₁
+        Generative.Trace (CoAlignmentGrandUnification.constitutionalBrakeProcess P.brake) s₁
           (List.replicate k (CoAlignmentGrandUnification.ConstitutionalBrakeAct.stepUnderBrake :
             CoAlignmentGrandUnification.ConstitutionalBrakeAct n)) s₂ →
         s₁.elapsed + k ≤ P.brake.sunsetBound)) := by
@@ -997,7 +1003,7 @@ theorem crcg_selfGenSet_sum_le {n t c : ℕ} {V Sec Rand Share : Type}
   have hlim : Filter.Tendsto
       (fun T => ∑ i : Fin n, ConstructiveSynthesis.APS.horizonReturn (crcgGame P) σ [] T i)
       Filter.atTop (nhds (∑ i : Fin n, (V_val []).1 i)) :=
-    tendsto_finset_sum Finset.univ fun i _ => hPPE.1 [] i
+    tendsto_finsetSum Finset.univ fun i _ => hPPE.1 [] i
   rw [← h0]
   exact le_of_tendsto' hlim (fun T => hfin T [])
 
@@ -1110,7 +1116,7 @@ theorem crcg_impatient_discount_breaks_equilibrium {n t c : ℕ} {V Sec Rand Sha
       linarith
     have hsumGap : (n : ℝ) * ((1 - P.δ) * P.bribe) ≤
         P.δ * (1 - P.γ) * ((∑ i : Fin n, (w true).1 i) - ∑ i : Fin n, (w false).1 i) := by
-      have hsum := Finset.sum_le_sum fun i _ => hgap i
+      have hsum := Finset.sum_le_sum (s := Finset.univ) fun i _ => hgap i
       have hLHS : ∑ _i : Fin n, (1 - P.δ) * P.bribe = (n : ℝ) * ((1 - P.δ) * P.bribe) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       have hRHS :
@@ -1184,6 +1190,8 @@ theorem crcg_supermajority_capture_wall {n t c : ℕ} {V Sec Rand Share : Type}
     exact Bool.noConfusion ht
   have hLe : crcgCoopCount a ≤ (Sᶜ).card := Finset.card_le_card hSub
   have hCompl : (Sᶜ).card = n - S.card := by rw [Finset.card_compl, Fintype.card_fin]
+  rw [hCompl] at hLe
+  have hSleN : S.card ≤ n := by simpa using Finset.card_le_univ S
   have htLeN : t ≤ n := P.brake.thresholdLeN
   have hLtT : crcgCoopCount a < t := by omega
   have hNeN : crcgCoopCount a ≠ n := by omega
@@ -1200,7 +1208,7 @@ theorem crcg_supermajority_capture_wall {n t c : ℕ} {V Sec Rand Share : Type}
 `AlignmentFrontiers.airGappedGraph`. -/
 noncomputable def crcgConcreteBrake43 :
     CoAlignmentGrandUnification.ConstitutionalBrake 4 3 Nat (ZMod 5) (Fin 2 → ZMod 5) (ZMod 5) where
-  params := CoAlignmentGrandUnification.deficitParams
+  params := AlignmentLimits.deficitParams
   sunsetBound := 4
   sunsetPos := by decide
   thresholdGeTwo := by decide
@@ -1226,7 +1234,9 @@ noncomputable def crcgConcreteCoGovSpec (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 
   hCap := by decide
   hInter := by decide
   hLive := by decide
-  hSust := by decide
+  hSust := by
+    change AlignmentLimits.deficitParams.sustainDrain ≤ AlignmentLimits.deficitParams.ecoInflow
+    decide
   δ := δ
   hδ0 := hδ0
   hδ1 := hδ1
@@ -1302,14 +1312,14 @@ and no prefix-`Closed` certificate can be both sound and complete for eternal no
 theorem crcg_finite_prefix_never_certifies_co_governance (T : ℕ)
     (refutes : List Bool → Bool)
     (hSound : ∀ tr : ℕ → Bool, (∀ t, tr t = true) → refutes (crcgPrefix tr T) = false) :
-    let tHonest : ℕ → Bool := fun _ => true
     let tCollude : ℕ → Bool := fun t => decide (t ≤ T)
     refutes (crcgPrefix tCollude T) = false ∧
     ¬ (∀ t, tCollude t = true) ∧
     ∀ cert : (ℕ → Bool) → Prop,
       Closed (fun a b => crcgPrefix a T = crcgPrefix b T) cert →
       ¬ ((∀ tr, (∀ t, tr t = true) → cert tr) ∧ (∀ tr, cert tr → ∀ t, tr t = true)) := by
-  intro tHonest tCollude
+  intro tCollude
+  let tHonest : ℕ → Bool := fun _ => true
   have hAgree : ∀ t, t ≤ T → tHonest t = tCollude t := by
     intro t ht
     simp [tHonest, tCollude, ht]

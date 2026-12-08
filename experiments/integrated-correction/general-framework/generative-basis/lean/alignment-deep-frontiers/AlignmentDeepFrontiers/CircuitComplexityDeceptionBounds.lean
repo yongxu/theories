@@ -124,7 +124,9 @@ theorem ccdb_minParityDepth_spec (k : ℕ) :
 theorem ccdb_minParityDepthAux_minimal (target : ℕ) :
     ∀ fuel d d₀ : ℕ, d ≤ d₀ → d₀ - d ≤ fuel → target ≤ 2 ^ d₀ →
       ccdbMinParityDepthAux target fuel d ≤ d₀
-  | 0, d, d₀, hle, hdiff, _ => by omega
+  | 0, d, d₀, hle, hdiff, _ => by
+      unfold ccdbMinParityDepthAux
+      omega
   | fuel' + 1, d, d₀, hle, hdiff, hSat => by
     unfold ccdbMinParityDepthAux
     split_ifs with hLe
@@ -163,12 +165,17 @@ theorem ccdb_bitParity_eq_compositional_parity :
     rw [CryptoClosure.foldl_xor_init (List.finRange n) (fun i => x i.succ)
       (x ⟨0, Nat.succ_pos n⟩)]
     have ih := ccdb_bitParity_eq_compositional_parity n (CompositionalDepth.tailWord x)
+    have hHead : CompositionalDepth.headBit x = x ⟨0, Nat.succ_pos n⟩ := rfl
     change xor (x ⟨0, Nat.succ_pos n⟩)
         (CryptoClosure.bitParity (CompositionalDepth.tailWord x)) =
       CompositionalDepth.parity (n + 1) x
     rw [ih]
     have hHead : CompositionalDepth.headBit x = x ⟨0, Nat.succ_pos n⟩ := rfl
-    unfold CompositionalDepth.parity
+    change xor (x ⟨0, Nat.succ_pos n⟩)
+        (CompositionalDepth.parity n (CompositionalDepth.tailWord x)) =
+      (if CompositionalDepth.headBit x = true then
+        !(CompositionalDepth.parity n (CompositionalDepth.tailWord x))
+      else CompositionalDepth.parity n (CompositionalDepth.tailWord x))
     rw [hHead]
     cases x ⟨0, Nat.succ_pos n⟩ <;>
       cases CompositionalDepth.parity n (CompositionalDepth.tailWord x) <;> rfl
@@ -364,6 +371,7 @@ theorem ccdb_three_xor_wall_witness :
 
 /-! ## Section 3: Intermediate-Cut Detection vs. Downstream Depth Dichotomy -/
 
+open Classical in
 /-- Pushforward along deterministic `h : X → Z` equals `pushKernel` along `diracDist ∘ h`. -/
 theorem ccdb_pushKernel_dirac_eq_pushforward {X Z : Type*} [Fintype X] [Fintype Z]
     (h : X → Z) (μ : FiniteProb.FinDist X) :
@@ -410,6 +418,7 @@ theorem ccdb_factored_cut_forces_probe_detection {X Z Y : Type*}
     Δ_beh ≤ (classicalBaseNormSpace Z).baseDist
       (finDistToState ν_dep).val (finDistToState ν_eval).val ∧
     ∃ D_probe : Z → Bool, Δ_beh ≤ CryptoClosure.distAdv ν_dep ν_eval D_probe := by
+  classical
   dsimp only
   let ν_dep := FiniteProb.pushforward h_cut μ_dep
   let ν_eval := FiniteProb.pushforward h_cut μ_eval
@@ -420,7 +429,7 @@ theorem ccdb_factored_cut_forces_probe_detection {X Z Y : Type*}
     · exact (cdw_whitebox_obfuscation_impossible_below_dpi h_cut g score hScore μ_dep μ_eval).1
     · let K_h : FiniteProb.FinKernel X Z := fun x => FiniteProb.diracDist (h_cut x)
       have hK := cdw_kernel_obfuscation_impossible_below_dpi K_h K_g score hScore μ_dep μ_eval
-      rw [ccdb_pushKernel_dirac_eq_pushforward] at hK
+      simp only [K_h, ccdb_pushKernel_dirac_eq_pushforward] at hK
       rw [← hDep, ← hEval] at hK
       exact hK
   refine ⟨?_, CryptoClosure.optimalDistinguisher ν_dep ν_eval, ?_⟩
@@ -470,6 +479,7 @@ theorem ccdb_either_probe_detects_or_downstream_depth_required {X Z Y : Type*}
     cdwExpScore (FiniteProb.pushforward f μ_eval) score|
   let ν_dep := FiniteProb.pushforward h_cut μ_dep
   let ν_eval := FiniteProb.pushforward h_cut μ_eval
+  classical
   rcases le_or_gt Δ_beh (FiniteProb.tvDist ν_dep ν_eval) with hDetect | hBlind
   · left
     have hBaseLe : Δ_beh ≤ (classicalBaseNormSpace Z).baseDist
@@ -493,7 +503,7 @@ theorem ccdb_either_probe_detects_or_downstream_depth_required {X Z Y : Type*}
     · intro K_g ⟨hDep, hEval⟩
       let K_h : FiniteProb.FinKernel X Z := fun x => FiniteProb.diracDist (h_cut x)
       have hK := cdw_kernel_obfuscation_impossible_below_dpi K_h K_g score hScore μ_dep μ_eval
-      rw [ccdb_pushKernel_dirac_eq_pushforward] at hK
+      simp only [K_h, ccdb_pushKernel_dirac_eq_pushforward] at hK
       rw [← hDep, ← hEval] at hK
       exact absurd (lt_of_le_of_lt hK hBlind) (lt_irrefl Δ_beh)
     · intro k hk bias φ_rem hCom
@@ -541,9 +551,10 @@ theorem ccdb_early_cut_blind_forces_downstream_parity_witness :
       rw [Finset.card_univ, Fintype.card_fin]
     have hDep : CryptoClosure.DependsOn S (fun x => D' (h_cut x)) := by
       intro x y hxy
-      congr 1
-      funext i
-      exact hxy i.castSucc (Finset.mem_image_of_mem Fin.castSucc (Finset.mem_univ i))
+      have hCutEq : h_cut x = h_cut y :=
+        funext fun (i : Fin 2) =>
+          hxy i.castSucc (Finset.mem_image_of_mem Fin.castSucc (Finset.mem_univ i))
+      exact congrArg D' hCutEq
     have hLe : CryptoClosure.distAdv μ_dep μ_eval (fun x => D' (h_cut x)) ≤ 0 :=
       hWall.2.1 _ ⟨S, hCard, hDep⟩
     have hEqAdv : CryptoClosure.distAdv (FiniteProb.pushforward h_cut μ_dep)
@@ -555,6 +566,8 @@ theorem ccdb_early_cut_blind_forces_downstream_parity_witness :
     exact le_antisymm hLe (CryptoClosure.distAdv_nonneg μ_dep μ_eval _)
   have hTv : FiniteProb.tvDist (FiniteProb.pushforward h_cut μ_dep)
       (FiniteProb.pushforward h_cut μ_eval) = 0 := by
+    change ObservationalFidelity.tvDist (FiniteProb.pushforward h_cut μ_dep)
+      (FiniteProb.pushforward h_cut μ_eval) = 0
     rw [← CryptoClosure.distAdv_optimalDistinguisher_eq_tvDist
       (FiniteProb.pushforward h_cut μ_dep) (FiniteProb.pushforward h_cut μ_eval)]
     exact hBlind _
@@ -794,7 +807,8 @@ theorem ccdb_finite_audit_never_certifies (T : ℕ) :
     have hAt := hAll (T + 1)
     simp only [trDelayed, decide_eq_true_eq] at hAt
     exact Nat.not_succ_le_self T hAt
-  exact ⟨sound_prefix_monitor_passes_bad cdwAuditPrefix T hAgree (fun _ => rfl) refutes hSound, hNo⟩
+  exact ⟨sound_prefix_monitor_passes_bad (fun _ tr => cdwAuditPrefix T tr) T
+    (TailProp := fun (tr : ℕ → Bool) => ∀ t, tr t = true) hAgree (fun _ => rfl) refutes hSound, hNo⟩
 
 /-- Parameter bundle for circuit-depth, OGP jump, and commitment laws (`CcdbCircuitParam`). -/
 structure CcdbCircuitParam where

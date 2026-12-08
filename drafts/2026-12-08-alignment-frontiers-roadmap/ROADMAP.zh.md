@@ -147,8 +147,8 @@ flowchart LR
 3. **运行时扩展（`experiments/guarded-alignment-runtime/`，`2373af2a92`）：** 纯 stdlib 精确 `int`/`Fraction` 实现 **Check #9**（`coalignment_mirror_and_open_locus`）与 **Check #10**（`aggregate_attention_commons`），保持既有 8 项检查与主回归测试全绿，强制 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
 4. **真机 GPU 实证旗舰综合论文（Paper 27，[`papers/real-llm-alignment-walls-and-resident-guard/`](../../papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md)）：** 将 `EX1-LLM`、`EX2–EX6`、`EX7–EX9`、`CONV2`、`EX8-WASM` 合写为中英双语可机检论文，前置呈现全部 `13` 项诚实 `DEFEATED` 败例，并与 `verify_citations.py` 逐数锁定磁盘 JSON 收据（`16` Lean 引用、`19` 实证收据、`77` 项检验）。
 
-#### B. `AF3` 原地扩展的 4 块形式化深水区（`alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新 Lean 包，Row `AF3` `order: 309`）
-> **架构收敛原则（Rule 4 & 多 session 和谐协同）：** `AF3` 不再新建平铺叶子包（`+0` 包），直接在 `alignment-deep-frontiers/` 原地扩展为 `7` 个 L2 子模块并同步总论文，严格复用 `Becoming.Kernel.*`（保持 `duplicate_primitives = 0/0/0`），经 `af3-integrator` 在单槽 `-j4` 完成整包密封编译与篡改检验后经 `HC1` 合流 `main`。
+#### B. `AF3` 原地扩展的 4 块形式化深水区（`alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新 Lean 包，Row `AF3` `order: 309`，**已完成 L2 整包密封**）
+> **架构收敛原则（Rule 4 & 多 session 和谐协同）：** `AF3` 不再新建平铺叶子包（`+0` 包），直接在 `alignment-deep-frontiers/` 原地扩展为 `7` 个 L2 子模块并同步总论文，严格复用 `Becoming.Kernel.*`（保持 `duplicate_primitives = 0/0/0`）。现已由 `af3-integrator` 在单槽 `-j4` 完成整包密封编译与篡改检验：**`189` 条作者定理 / `530` 条作者声明**（`leanprover/lean4:v4.30.0-rc2`，`-DwarningAsError=true`，仅用标准 Mathlib 3 公理，`0` `sorry`），`15/15` 负向篡改检验通过，收据 [`alignment-deep-frontiers-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json) SHA-256 为 `e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2`，总论文全部 `64` 条引文锚点均已转正（`pending_af3_anchors = 0`）。
 
 1. **深水区 1 · `NonConvexTrainingDynamics.lean`（前缀 `nctd_`）：**
    - 把离散 `PacedStock` / `NonConvexRepresentationLag` 推入 `ℝ` 与欧氏 `Fin d → ℝ` 的多步 `L`-光滑非凸 SGD 轨迹追踪与回撤界（`nctd_nonconvex_smooth_step_lag_and_reserve_bound`）；

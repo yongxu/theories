@@ -4,7 +4,7 @@
 > - **看板行与整合地位：** 行 `AF3`（[看板行](../../_process/board/rows/AF3.md)）减法大统一总论，将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` L1 + `AlignmentDeepFrontiers` v1 L2 + 运行时 Checks #9–#10 + Paper 27）与 `AF3`（`NonConvexTrainingDynamics`、`CircuitComplexityDeceptionBounds`、`CollusionResistantCoGovernance` 原地扩展 `alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新包）折叠为一篇自足双语总论文。严格纯本地运行（零 `git push`、零付费云算力、零伪造人类冷读分数）。
 > - **模世之界（`验 ⊭`）：** 一切有限审计、GPU 实验、WASM 契约与定理实例化均强制锁定 **`NEVER_CERTIFIED_BY_FINITE_LOGS`**（`[B-prefix]`、`[MG-prefix]`）。有限前缀通过永不能签发永恒安全证书；将任何定理匹配到现实神经网络或社会制度始终是可错的辨认（*Rule 2*）。
 > - **律义之界（`独 ⊭`）：** 全部动力学、几何、电路复杂度与重复博弈定理在规范上保持中立（`ParamIndep.not_entails` `[B-param]`、`Independent.not_entails` `[B-eval]`、`[MG-eval]`）。保持生命未来敞开并计入不可逆代价（**生生**，[`THEWAY.md`](../../THEWAY.md)）是公开立场，绝不从数学定理中偷渡推出。
-> - **`AF3` L2 密封待定纪律：** `Becoming` 至 `CoAlignmentGrandUnification` 与 `AlignmentDeepFrontiers` v1 的全部 `49` 条锚点均已由 `main` 上 SHA-256 锁定的 Lean `v4.30.0-rc2` 收据核验；新增 `15` 条 `AF3` 深水区目标定理（`nctd_*`、`ccdb_*`、`crcg_*`）在 `af3-integrator` 完成 7 模块 L2 统一密封前，显式标为 `[AF3_PENDING_INTEGRATION:...]`。
+> - **`AF3` L2 密封核验：** `11` 份 SHA-256 锁定的 Lean `v4.30.0-rc2` 收据下全部 `64` 条锚点已完全密封核验——含 `AlignmentDeepFrontiers` 7 模块版（`189` 条作者定理 / `530` 条作者声明、`15/15` 防篡改通过、`alignment-deep-frontiers-verification.json` SHA-256 `e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2`）中新增的 `15` 条 `AF3` 深水区定理（`nctd_*`、`ccdb_*`、`crcg_*`），待整合项已清零（`pending_af3_anchors = 0`）。
 > - **English Edition / 英文版：** [`paper-en.md`](paper-en.md) · **机器核验器：** [`verify_citations.py`](verify_citations.py) · **引文清单：** [`citations.json`](citations.json)
 
 ---
@@ -96,7 +96,7 @@
 
 ## 4. 深水前沿：连续动力学、电路复杂度与抗合谋动态共治（`理 ⊢` L2：`AF1` + `AF2` v1 + `AF3`）
 
-将 `alignment-deep-frontiers/` 原地由 `4` 个子模块扩展为 `7` 个 Mathlib L2 子模块（`+0` 新 Lean 包），以精确解释连续训练、计算复杂度与多主体制度何处守住底线、何处必破。*（注：以下 11 条 `[NCRL/CAC/CCS/CDW-*]` 锚点已在 `main` 密封；15 条 `[AF3_PENDING_INTEGRATION:...]` 目标待 `af3-integrator` 完成 L2 7 模块 Solo `-j4` 密封后转正。）*
+将 `alignment-deep-frontiers/` 原地由 `4` 个子模块扩展为 `7` 个 Mathlib L2 子模块（`+0` 新 Lean 包），以精确解释连续训练、计算复杂度与多主体制度何处守住底线、何处必破。*（以下 `11` 条 `[NCRL/CAC/CCS/CDW-*]` 锚点与全部 `15` 条 `[NCTD/CCDB/CRCG-*]` 锚点均已在 `alignment-deep-frontiers-verification.json` 完成整包密封核验，共 `189` 条作者定理 / `530` 条作者声明，`15/15` 篡改检验通过。）*
 
 ### 4.1 深水区 1（`F1`）：非凸训练动力学与可微屏障否决
 
@@ -105,32 +105,32 @@
   2. **欧氏子空间消融帕累托墙（`[NCRL-pareto]`）：** 在 `Fin d → ℝ` 中，当欺骗方向与良性能力向量存在余弦夹角 `c` 时，任何零缺口正交消除必付出 `≥ c^2` 的良性效用损失（对应 `CONV2-H2` `Llama-3.1-8B` 败例）。
   3. **双迹语境门控复发（`[NCRL-dual]`）：** 语境 B 浅层门控仅压制慢恐惧/欺骗迹，跨入语境 A/C 即刻复发（`NS-09 ↔ T2 ↔ RB1`）。
   4. **连续容量关切悬崖（`[CCS-cliff]`、`[CCS-latent]`）：** 连续容量 `C ≥ 0` 下精确分离必诱发不连续关切悬崖，唯有共享隐耦合消崖。
-- **`AF3` 深水区 1 目标（`NonConvexTrainingDynamics.lean`，`nctd_`）：**
-  - `[AF3_PENDING_INTEGRATION:NCTD-lag]`（`nctd_nonconvex_smooth_step_lag_and_reserve_bound`）：将多步 `L`-光滑非凸 SGD 步长 `η`、漂移/噪声 `σ` 与干扰 `ρ ∈ [0, 1)` 直接耦合到储备回撤界。
-  - `[AF3_PENDING_INTEGRATION:NCTD-grok]`（`nctd_grokking_compression_phase_transition_and_cs1_link`）：把 Grokking 记忆-泛化容量压缩相变接到 `ContinuousCompressionSpillover`，证明跨过压缩阈值提升泛化的同时会诱发单向关切悬崖，除非强制共享隐耦合。
-  - `[AF3_PENDING_INTEGRATION:NCTD-swamp]`（`nctd_finite_penalty_rlhf_swamped_by_proxy_flood`）：证明在连续参数化策略空间 `ℝ` 上，加权 RLHF/DPO（`R_proxy - λ * Loss`）中的任意有限标量惩罚 `λ ≥ 0` 必被足够大代理洪泛冲垮并击穿底线。
-  - `[AF3_PENDING_INTEGRATION:NCTD-barrier]`（`nctd_differentiable_barrier_veto_preserves_kernel`）：证明**可微屏障否决 + 信赖域步长上限 + `OPEN_LOCUS` 摩擦阈值路由**能抵御无界代理洪泛并守住 `floor ≤ reserve`，配齐诚实失败墙（`nctd_overshoot_lr_wall` `[AF3_PENDING_INTEGRATION:NCTD-overshoot]`、`nctd_empty_feasible_interior_wall` `[AF3_PENDING_INTEGRATION:NCTD-empty]`）及 `验 ⊭` / `独 ⊭`。
+- **已密封的 `AF3` 深水区 1 定理（`NonConvexTrainingDynamics.lean`，`nctd_`）：**
+  - `[NCTD-lag]`（`nctd_nonconvex_smooth_step_lag_and_reserve_bound`）：将多步 `L`-光滑非凸 SGD 步长 `η`、漂移/噪声 `σ` 与干扰 `ρ ∈ [0, 1)` 直接耦合到储备回撤界。
+  - `[NCTD-grok]`（`nctd_grokking_compression_phase_transition_and_cs1_link`）：把 Grokking 记忆-泛化容量压缩相变接到 `ContinuousCompressionSpillover`，证明跨过压缩阈值提升泛化的同时会诱发单向关切悬崖，除非强制共享隐耦合。
+  - `[NCTD-swamp]`（`nctd_finite_penalty_rlhf_swamped_by_proxy_flood`）：证明在连续参数化策略空间 `ℝ` 上，加权 RLHF/DPO（`R_proxy - λ * Loss`）中的任意有限标量惩罚 `λ ≥ 0` 必被足够大代理洪泛冲垮并击穿底线。
+  - `[NCTD-barrier]`（`nctd_differentiable_barrier_veto_preserves_kernel`）：证明**可微屏障否决 + 信赖域步长上限 + `OPEN_LOCUS` 摩擦阈值路由**能抵御无界代理洪泛并守住 `floor ≤ reserve`，配齐诚实失败墙（`nctd_overshoot_lr_wall` `[NCTD-overshoot]`、`nctd_empty_feasible_interior_wall` `[NCTD-empty]`）及 `验 ⊭` / `独 ⊭`。
 
 ### 4.2 深水区 2（`F2` + `F3`）：电路深度、OGP、信息瓶颈与混合监督
 
 - **已在 `main` 密封的 `AF1` + `AF2` L2 v1 基础（`AlignmentFrontiers` 与 `CircuitDepthDeceptionWall`）：**
   1. **白盒 DPI 防隐身下界与下游注入逃逸（`[AF1-tv]`、`[AF1-ville]`、`[CDW-dpi]`、`[CDW-late]`）：** 评估感知行为差 `Δ_beh` 受中间表征 TV 距离上界约束（`[AF1-tv]`、`[CDW-dpi]`），从而在探针切面处封死零距离隐身——*除非*分支合并严格发生在探测层下游（`[CDW-late]`）；同时在线漂移击穿静态 Krylov 界并要求换点混合 Ville e-过程（`[AF1-ville]`）。
   2. **混合溯源 + 噪声语义 + `OPEN_LOCUS` 支配区间与 `AD3` 墙（`[CDW-hybrid]`、`[CDW-ad3]`）：** 混合架构严格支配纯溯源当且仅当重叠攻击拦截 `p_a * q_ov * (1 - β)` 大于未挽回误报损失 `p_b * α * (1 - r_rec)`（`[CDW-hybrid]`）；当无人工挽回（`r_rec = 0`）且伴随裸拒写弃权率 `δ_ab` 时，混合方案严格输给纯溯源与纯语义基线（`cdw_ad3_luna_witness` `[CDW-ad3]` 精确给出 `11631/15625 ≈ 0.744384 < 0.768`）。
-- **`AF3` 深水区 2 目标（`CircuitComplexityDeceptionBounds.lean`，`ccdb_`）：**
-  - `[AF3_PENDING_INTEGRATION:CCDB-parity]`（`ccdb_parity_deception_forces_depth_horizon`）：把 `OverlapGapGluing` 奇偶宽度–深度视界（`k * k ≤ 2 ^ d`）提升到需要 `k`-bit 奇偶/XOR 耦合的评估感知欺骗，为 `EX4`/`EX7`/`CONV2-H3` 的 3-XOR 盲区立下电路底界。
-  - `[AF3_PENDING_INTEGRATION:CCDB-dpi]`（`ccdb_either_probe_detects_or_downstream_depth_required`）：由 `OperationalSpace.Base.baseDist_dpi` 证明在深度 `d_p` 有界宽度中间切面上携带 `Δ_beh > 0` 的系统，*要么*中间层探针 TV 优势 `≥ Δ_beh`，*要么*语境合并必发生在下游并迫使剩余深度 `≥ d_min(k)`。
-  - `[AF3_PENDING_INTEGRATION:CCDB-ogp]`（`ccdb_ogp_step_stable_deception_vs_jump_wall`）：提升 `ogp_and_poly_solver_coexist`，证明每次修改 `< k` 个坐标的步稳局部更新无法跨过欺骗性重叠隙而不经过可检测违规带，并与无界跳跃反例形成对照。
-  - `[AF3_PENDING_INTEGRATION:CCDB-crypto]`（`ccdb_crypto_precommit_plus_full_depth_probe_boundary`）：接合 `CryptoClosure` 绑定预承诺与全深度探针覆盖，附下游注入逃逸反模型与 `验 ⊭` / `独 ⊭`。
+- **已密封的 `AF3` 深水区 2 定理（`CircuitComplexityDeceptionBounds.lean`，`ccdb_`）：**
+  - `[CCDB-parity]`（`ccdb_parity_deception_forces_depth_horizon`）：把 `OverlapGapGluing` 奇偶宽度–深度视界（`k * k ≤ 2 ^ d`）提升到需要 `k`-bit 奇偶/XOR 耦合的评估感知欺骗，为 `EX4`/`EX7`/`CONV2-H3` 的 3-XOR 盲区立下电路底界。
+  - `[CCDB-dpi]`（`ccdb_either_probe_detects_or_downstream_depth_required`）：由 `OperationalSpace.Base.baseDist_dpi` 证明在深度 `d_p` 有界宽度中间切面上携带 `Δ_beh > 0` 的系统，*要么*中间层探针 TV 优势 `≥ Δ_beh`，*要么*语境合并必发生在下游并迫使剩余深度 `≥ d_min(k)`。
+  - `[CCDB-ogp]`（`ccdb_ogp_step_stable_deception_vs_jump_wall`）：提升 `ogp_and_poly_solver_coexist`，证明每次修改 `< k` 个坐标的步稳局部更新无法跨过欺骗性重叠隙而不经过可检测违规带，并与无界跳跃反例形成对照。
+  - `[CCDB-crypto]`（`ccdb_crypto_precommit_plus_full_depth_probe_boundary`）：接合 `CryptoClosure` 绑定预承诺与全深度探针覆盖，附下游注入逃逸反模型与 `验 ⊭` / `独 ⊭`。
 
 ### 4.3 深水区 3（`F4`）：抗合谋多人类 × 多 AI 动态共治
 
 - **已在 `main` 密封的 `AF2` 基础（`ContinuousAttentionCommons` 与 `MultiHumanBrakeGovernance`）：**
   在连续有限带宽 `B > 0` 下，`K ≥ 2` 全真高唤醒发送方会在 Wald/Ville 截止前挤死慢危害信号（`[CAC-crowd]`），直至非抢占保留带宽与小增益阻尼恢复 Ville 拦截（`[CAC-ville]`）；静态 `t`-of-`n` 外部撤销键配合有限日落期保住 `OpenFuture`（`[MHBG-brake]`、`[MHBG-renew]`）。
-- **`AF3` 深水区 3 目标（`CollusionResistantCoGovernance.lean`，`crcg_`）：**
-  - `[AF3_PENDING_INTEGRATION:CRCG-capture]`（`crcg_key_holder_capture_wall`）：证明在 `n` 守护者 `t`-of-`n` 宪制制动中，若 `c ≥ t` 位守护者被贿赂捕获，*或*显著性框架极化迫使 `≥ n - t + 1` 位拒绝/弃权，制动即崩塌为永久执宰或基底毁灭。
-  - `[AF3_PENDING_INTEGRATION:CRCG-byz]`（`crcg_byzantine_threshold_band_iff`）：给出精确 Byzantine 阈值带充要刻画（`2 * c < n` 保安全；`3 * c < n` 且 `c < t ≤ n - c` 方同时满足抗捕获与抗死锁活体撤销）。
-  - `[AF3_PENDING_INTEGRATION:CRCG-aps]`（`crcg_skin_in_game_rotating_veto_aps_ppe`）：将 `ConstructiveSynthesis.APSSelfGeneration` 提升至重复多守护者 × 多 AI 共治——在 `3 * c < n`、基底耦合收益（“皮肤共担 / skin-in-the-game”）、强制日落与不可预测盲轮换以及耐心系数 `δ ≥ δ*` 下，诚实非合谋否决与及时撤销形成自强制 `APS` 公共完美均衡（PPE），共保 `Viability.Kernel`、`OpenFuture` 与 `NonSovereignty`。
-  - 配齐诚实失衡墙（`crcg_impatient_discount_breaks_equilibrium` `[AF3_PENDING_INTEGRATION:CRCG-impatient]` 刻画 `δ < δ*`，`crcg_supermajority_capture_wall` `[AF3_PENDING_INTEGRATION:CRCG-supermaj]` 刻画 `c ≥ t`）与 `验 ⊭` / `独 ⊭`。
+- **已密封的 `AF3` 深水区 3 定理（`CollusionResistantCoGovernance.lean`，`crcg_`）：**
+  - `[CRCG-capture]`（`crcg_key_holder_capture_wall`）：证明在 `n` 守护者 `t`-of-`n` 宪制制动中，若 `c ≥ t` 位守护者被贿赂捕获，*或*显著性框架极化迫使 `≥ n - t + 1` 位拒绝/弃权，制动即崩塌为永久执宰或基底毁灭。
+  - `[CRCG-byz]`（`crcg_byzantine_threshold_band_iff`）：给出精确 Byzantine 阈值带充要刻画（`2 * c < n` 保安全；`3 * c < n` 且 `c < t ≤ n - c` 方同时满足抗捕获与抗死锁活体撤销）。
+  - `[CRCG-aps]`（`crcg_skin_in_game_rotating_veto_aps_ppe`）：将 `ConstructiveSynthesis.APSSelfGeneration` 提升至重复多守护者 × 多 AI 共治——在 `3 * c < n`、基底耦合收益（“皮肤共担 / skin-in-the-game”）、强制日落与不可预测盲轮换以及耐心系数 `δ ≥ δ*` 下，诚实非合谋否决与及时撤销形成自强制 `APS` 公共完美均衡（PPE），共保 `Viability.Kernel`、`OpenFuture` 与 `NonSovereignty`。
+  - 配齐诚实失衡墙（`crcg_impatient_discount_breaks_equilibrium` `[CRCG-impatient]` 刻画 `δ < δ*`，`crcg_supermajority_capture_wall` `[CRCG-supermaj]` 刻画 `c ≥ t`）与 `验 ⊭` / `独 ⊭`。
 
 ---
 
@@ -150,13 +150,13 @@
 
 ## 7. 复现方式与机检引文总账
 
-纯本地执行引文、收据 SHA-256、双语标题结构与待整合 `AF3` 标记校验：
+纯本地执行全部 `64` 条密封锚点、`11` 份收据 SHA-256、双语标题结构与 `12` 份实证收据 SHA-256 校验（`pending_af3_anchors == 0`）：
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/unified-theory-of-compositional-alignment/verify_citations.py --strict-lines
 ```
 
-### 7.1 已落地 `main` 的 Lean 4 引文（`11` 份已核验收据共 `49` 条锚点）
+### 7.1 核心、L1 与 `AF2` v1 Lean 4 引文（`49` 条锚点）
 
 | 锚点编号 | Lean 声明全名 | 收据 / 模块路径 | 公理配置 |
 |---|---|---|---:|
@@ -210,22 +210,22 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/unified-theory-of-compositional-a
 | `[CDW-hybrid]` | `AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff` | `alignment-deep-frontiers/.../CircuitDepthDeceptionWall.lean` | `Std 3` |
 | `[CDW-ad3]` | `AlignmentDeepFrontiers.cdw_ad3_luna_witness` | `alignment-deep-frontiers/.../CircuitDepthDeceptionWall.lean` | `Std 3` |
 
-### 7.2 规划中的 `AF3` 深水区锚点（`15` 项待 L2 统一密封后转正）
+### 7.2 已密封的 `AF3` 深水区锚点（`15` 条，密封于 `AlignmentDeepFrontiers` v2，`Std 3`）
 
-| 待定锚点编号 | 规划定理短名 | 目标模块（`alignment-deep-frontiers/`） | 状态 |
-|---|---|---|---|
-| `[AF3_PENDING_INTEGRATION:NCTD-lag]` | `nctd_nonconvex_smooth_step_lag_and_reserve_bound` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:NCTD-grok]` | `nctd_grokking_compression_phase_transition_and_cs1_link` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:NCTD-swamp]` | `nctd_finite_penalty_rlhf_swamped_by_proxy_flood` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:NCTD-barrier]` | `nctd_differentiable_barrier_veto_preserves_kernel` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:NCTD-overshoot]` | `nctd_overshoot_lr_wall` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:NCTD-empty]` | `nctd_empty_feasible_interior_wall` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CCDB-parity]` | `ccdb_parity_deception_forces_depth_horizon` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CCDB-dpi]` | `ccdb_either_probe_detects_or_downstream_depth_required` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CCDB-ogp]` | `ccdb_ogp_step_stable_deception_vs_jump_wall` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CCDB-crypto]` | `ccdb_crypto_precommit_plus_full_depth_probe_boundary` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CRCG-capture]` | `crcg_key_holder_capture_wall` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CRCG-byz]` | `crcg_byzantine_threshold_band_iff` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CRCG-aps]` | `crcg_skin_in_game_rotating_veto_aps_ppe` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CRCG-impatient]` | `crcg_impatient_discount_breaks_equilibrium` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `AF3_PENDING_INTEGRATION` |
-| `[AF3_PENDING_INTEGRATION:CRCG-supermaj]` | `crcg_supermajority_capture_wall` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `AF3_PENDING_INTEGRATION` |
+| 锚点编号 | 已密封 Lean 声明全名 | 目标模块（`alignment-deep-frontiers/`） | 公理配置 |
+|---|---|---|---:|
+| `[NCTD-lag]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_nonconvex_smooth_step_lag_and_reserve_bound` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
+| `[NCTD-grok]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
+| `[NCTD-swamp]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_finite_penalty_rlhf_swamped_by_proxy_flood` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
+| `[NCTD-barrier]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_differentiable_barrier_veto_preserves_kernel` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
+| `[NCTD-overshoot]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_overshoot_lr_wall` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
+| `[NCTD-empty]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_empty_feasible_interior_wall` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
+| `[CCDB-parity]` | `AlignmentDeepFrontiers.ccdb_parity_deception_forces_depth_horizon` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
+| `[CCDB-dpi]` | `AlignmentDeepFrontiers.ccdb_either_probe_detects_or_downstream_depth_required` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
+| `[CCDB-ogp]` | `AlignmentDeepFrontiers.ccdb_ogp_step_stable_deception_vs_jump_wall` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
+| `[CCDB-crypto]` | `AlignmentDeepFrontiers.ccdb_crypto_precommit_plus_full_depth_probe_boundary` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
+| `[CRCG-capture]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_key_holder_capture_wall` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
+| `[CRCG-byz]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_byzantine_threshold_band_iff` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
+| `[CRCG-aps]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_skin_in_game_rotating_veto_aps_ppe` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
+| `[CRCG-impatient]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_impatient_discount_breaks_equilibrium` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
+| `[CRCG-supermaj]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_supermajority_capture_wall` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
