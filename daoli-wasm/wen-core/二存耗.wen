@@ -1,0 +1,612 @@
+// 《二存耗》—— Pillar 2 不可约母柱（存与耗：Gfp/Lfp、有界迭代、尺度耗散网络、收缩管/模拟与 CutAt/余量）
+引 素序;
+引 一观盲;
+
+// 1. 共享自然数/列表辅助（零前导重复，不重声明 素序/一观盲 符号）
+型 Unit:型 曰 star。
+
+定 length.{u} {α:Type u} (l:List.{u} α):数 曰
+  List.rec.{u,1} α (函 (_:List.{u} α)=>数) 零 (函 (_:α) (_:List.{u} α) (ih:数)=>继 ih) l。
+
+定 p2_pred (n:数):数 曰 数之归 (函 (_:数)=>数) 零 (函 (k _:数)=>k) n。
+定 p2_sub (a b:数):数 曰 数之归 (函 (_:数)=>数) a (函 (_:数) (ih:数)=>p2_pred ih) b。
+定 p2_isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 Lt (a b:数):命 曰 Le (继 a) b。
+
+律 congrSucc {a b:数} (h:a=b):继 a=继 b 证 确 (@eq_congr.{0,0} 数 数 (函 (z:数)=>继 z) a b h)。
+律 succ_inj {a b:数} (h:继 a=继 b):a=b 证 确 (@eq_congr.{0,0} 数 数 p2_pred (继 a) (继 b) h)。
+律 succ_ne_zero {n:数} (h:继 n=零):悖 证 确 (@eq_subst.{0} 数 p2_isZero 零 (继 n) (@eq_symm.{0} 数 (继 n) 零 h) 固然)。
+律 iff_refl (P:命):P↔P 证 确 ⟨(函 h=>h),(函 h=>h)⟩。
+律 iff_trans {P Q R:命} (h1:P↔Q) (h2:Q↔R):P↔R 证 确 ⟨(函 p=>fstP h2 (fstP h1 p)),(函 r=>sndP h1 (sndP h2 r))⟩。
+
+律 zero_le (n:数):Le 零 n 证 确 (数之归 (函 k=>Le 零 k) (Le.refl 零) (函 k ih=>Le.step 零 k ih) n)。
+律 succ_le_succ {n m:数} (h:Le n m):Le (继 n) (继 m) 证
+  确 (Le.rec n (函 k _=>Le (继 n) (继 k)) (Le.refl (继 n)) (函 k _ ih=>Le.step (继 n) (继 k) ih) m h)。
+律 not_lt_zero {n:数} (h:Lt n 零):悖 证
+  确 (Le.rec (继 n) (函 k _=>p2_isZero k→悖) (函 hz=>hz) (函 _ _ _ hz=>hz) 零 h 固然)。
+律 not_succ_le_self (n:数) (h:Le (继 n) n):悖 证
+  确 (数之归 (函 k=>Le (继 k) k→悖) (not_lt_zero) (函 k ih hs=>ih (pred_le_of_succ_le hs)) n h)。
+律 not_lt_of_ge {a b:数} (h:Le b a):~Lt a b 证
+  入 hlt、确 (not_succ_le_self a (le_trans hlt h))。
+律 le_antisymm {a b:数} (h1:Le a b) (h2:Le b a):a=b 证
+  确 (数之归 (函 x=>∀ y:数,Le x y→Le y x→x=y)
+    (函 y _ hy0=>@eq_symm.{0} 数 y 零 (数之归 (函 k=>Le k 零→k=零) (函 _=>自同 零) (函 k _ hk=>exfalso_thm (not_lt_zero hk)) y hy0))
+    (函 x ih y hxy hyx=>数之归 (函 z=>Le (继 x) z→Le z (继 x)→继 x=z)
+      (函 h0 _=>exfalso_thm (not_lt_zero h0))
+      (函 z _ hxz hzx=>congrSucc (ih z (pred_le_of_succ_le hxz) (pred_le_of_succ_le hzx))) y hxy hyx) a b h1 h2)。
+律 lt_or_ge (a b:数):Lt a b∨Le b a 证
+  确 (数之归 (函 x=>∀ y:数,Lt x y∨Le y x)
+    (函 y=>数之归 (函 z=>Lt 零 z∨Le z 零) (右择 (Le.refl 零)) (函 z _=>左择 (succ_le_succ (zero_le z))) y)
+    (函 x ih y=>数之归 (函 z=>Lt (继 x) z∨Le z (继 x))
+      (右择 (zero_le (继 x)))
+      (函 z _=>择之归 (Lt x z) (Le z x) (函 _=>Lt (继 x) (继 z)∨Le (继 z) (继 x))
+        (函 hl=>左择 (succ_le_succ hl)) (函 hr=>右择 (succ_le_succ hr)) (ih z)) y) a b)。
+律 le_add_right (a b:数):Le a (加 a b) 证
+  确 (@eq_subst.{0} 数 (函 z=>Le z (加 a b)) (加 a 零) a (da_zero a) (da_le_add (Le.refl a) (zero_le b)))。
+律 le_of_add_le_add_right (c:数) {a b:数} (h:Le (加 a c) (加 b c)):Le a b 证
+  确 (le_of_add_le_add_left c (@eq_subst.{0} 数 (函 x=>Le x (加 c b)) (加 a c) (加 c a) (da_comm a c)
+    (@eq_subst.{0} 数 (函 y=>Le (加 a c) y) (加 b c) (加 c b) (da_comm b c) h)))。
+
+律 sub_succ_succ (n m:数):p2_sub (继 n) (继 m)=p2_sub n m 证
+  确 (数之归 (函 k=>∀ x:数,p2_sub (继 x) (继 k)=p2_sub x k) (函 x=>自同 x)
+    (函 k ih x=>@eq_congr.{0,0} 数 数 p2_pred (p2_sub (继 x) (继 k)) (p2_sub x k) (ih x)) m n)。
+律 sub_zero_left (b:数):p2_sub 零 b=零 证
+  归 b、· 自反、· 确 (@eq_congr.{0,0} 数 数 p2_pred (p2_sub 零 b) 零 ih)。
+律 sub_eq_zero_of_le {n m:数} (h:Le n m):p2_sub n m=零 证
+  确 (数之归 (函 x=>∀ y:数,Le x y→p2_sub x y=零) (函 y _=>sub_zero_left y)
+    (函 x ih y hxy=>数之归 (函 z=>Le (继 x) z→p2_sub (继 x) z=零)
+      (函 h0=>exfalso_thm (not_lt_zero h0))
+      (函 z _ hxz=>@eq_trans.{0} 数 (p2_sub (继 x) (继 z)) (p2_sub x z) 零 (sub_succ_succ x z) (ih z (pred_le_of_succ_le hxz))) y hxy) n m h)。
+律 add_sub_of_le {a c:数} (h:Le c a):加 c (p2_sub a c)=a 证
+  确 (@eq_trans.{0} 数 (加 c (p2_sub a c)) (加 (p2_sub a c) c) a (da_comm c (p2_sub a c))
+    (数之归 (函 x=>∀ y:数,Le x y→加 (p2_sub y x) x=y) (函 y _=>da_zero y)
+      (函 x ih y hxy=>数之归 (函 z=>Le (继 x) z→加 (p2_sub z (继 x)) (继 x)=z)
+        (函 h0=>exfalso_thm (not_lt_zero h0))
+        (函 z _ hxz=>@eq_trans.{0} 数 (加 (p2_sub (继 z) (继 x)) (继 x)) (继 (加 (p2_sub (继 z) (继 x)) x)) (继 z)
+          (da_succ (p2_sub (继 z) (继 x)) x)
+          (congrSucc (@eq_trans.{0} 数 (加 (p2_sub (继 z) (继 x)) x) (加 (p2_sub z x) x) z
+            (@eq_congr.{0,0} 数 数 (函 w=>加 w x) (p2_sub (继 z) (继 x)) (p2_sub z x) (sub_succ_succ z x))
+            (ih z (pred_le_of_succ_le hxz))))) y hxy) c a h))。
+律 le_sub_of_add_le {a b n:数} (h:Le (加 a b) n):Le b (p2_sub n a) 证
+  确 (le_of_add_le_add_left a (le_trans h (@eq_subst.{0} 数 (函 z=>Le n z) n (加 a (p2_sub n a)) (@eq_symm.{0} 数 (加 a (p2_sub n a)) n (add_sub_of_le (le_trans (le_add_right a b) h))) (Le.refl n))))。
+律 add_le_of_le_sub {a b n:数} (w:Le a n) (h:Le b (p2_sub n a)):Le (加 a b) n 证
+  确 (@eq_subst.{0} 数 (函 z=>Le (加 a b) z) (加 a (p2_sub n a)) n (add_sub_of_le w) (da_le_add (Le.refl a) h))。
+
+律 mem_length_zero_absurd.{u} {α:Type u} (l:List.{u} α) (hlen:length.{u} l=零) (x:α) (hmem:Mem.{u} α x l):悖 证
+  确 (List.rec.{u,0} α (函 xs=>length.{u} xs=零→Mem.{u} α x xs→悖)
+    (函 _ hm=>@mem_nil_absurd.{u} α x hm) (函 _ tl _ hs _=>succ_ne_zero hs) l hlen hmem)。
+
+律 remove_mem.{u} {X:Type u} (l:List.{u} X) (x:X):
+    Mem.{u} X x l→@Exists.{succ u} (List.{u} X) (函 (l':List.{u} X)=>继 (length.{u} l')=length.{u} l∧(∀ y:X,Mem.{u} X y l→y=x∨Mem.{u} X y l')) 证
+  确 (List.rec.{u,0} X (函 xs=>Mem.{u} X x xs→@Exists.{succ u} (List.{u} X) (函 l'=>继 (length.{u} l')=length.{u} xs∧(∀ y:X,Mem.{u} X y xs→y=x∨Mem.{u} X y l')))
+    (函 hm=>exfalso_thm (@mem_nil_absurd.{u} X x hm))
+    (函 a tl ih hm=>@DOr.rec (x=a) (Mem.{u} X x tl) (函 _=>@Exists.{succ u} (List.{u} X) (函 l'=>继 (length.{u} l')=继 (length.{u} tl)∧(∀ y:X,Mem.{u} X y (List.cons.{u} X a tl)→y=x∨Mem.{u} X y l')))
+      (函 same=>⟨tl,⟨@自同.{1} 数 (继 (length.{u} tl)),(函 y hy=>@DOr.rec (y=a) (Mem.{u} X y tl) (函 _=>y=x∨Mem.{u} X y tl)
+        (函 here=>左择 (@eq_trans.{u} X y a x here (@eq_symm.{u} X x a same))) (函 lat=>右择 lat) (@mem_cons_cases.{u} X y a tl hy))⟩⟩)
+      (函 later=>ex_elim (ih later) (函 t' ht'=>⟨List.cons.{u} X a t',⟨congrSucc (fstP ht'),(函 y hy=>@DOr.rec (y=a) (Mem.{u} X y tl) (函 _=>y=x∨Mem.{u} X y (List.cons.{u} X a t'))
+        (函 here=>右择 (@eq_subst.{u} X (函 w=>Mem.{u} X w (List.cons.{u} X a t')) a y (@eq_symm.{u} X y a here) (Mem.head.{u} X a t')))
+        (函 lat'=>@DOr.rec (y=x) (Mem.{u} X y t') (函 _=>y=x∨Mem.{u} X y (List.cons.{u} X a t'))
+          (函 s'=>左择 s') (函 kept=>右择 (Mem.tail.{u} X y a t' kept)) ((sndP ht') y lat'))
+        (@mem_cons_cases.{u} X y a tl hy))⟩⟩))
+      (@mem_cons_cases.{u} X x a tl hm)) l)。
+
+// 2. Gfp / Lfp / guardBoxOp / 有界迭代母定律（律 1–9）
+定 MonotoneOp.{u} (S:Type u) (F:(S→命)→S→命):命 曰 ∀ P Q:S→命,(∀ x:S,P x→Q x)→∀ x:S,F P x→F Q x。
+定 PostFixed.{u} (S:Type u) (F:(S→命)→S→命) (K:S→命):命 曰 ∀ x:S,K x→F K x。
+定 Gfp.{u} (S:Type u) (F:(S→命)→S→命) (x:S):命 曰 @Exists.{succ u} (S→命) (函 (K:S→命)=>PostFixed.{u} S F K∧K x)。
+定 guardBoxOp.{u} (S:Type u) (R:S→S→命) (guard K:S→命) (x:S):命 曰 guard x∧Box.{u} R K x。
+
+// 母律 1: gfp_greatest
+律 gfp_greatest.{u} {S:Type u} (F:(S→命)→S→命) (K:S→命) (hPF:PostFixed.{u} S F K) (x:S) (hx:K x):Gfp.{u} S F x 证
+  确 ⟨K,⟨hPF,hx⟩⟩。
+
+律 gfp_postfixed.{u} {S:Type u} (F:(S→命)→S→命) (hMono:MonotoneOp.{u} S F):PostFixed.{u} S F (Gfp.{u} S F) 证
+  入 x hG、拆 hG 曰 ⟨K,hPF,hx⟩、确 (hMono K (Gfp.{u} S F) (@gfp_greatest.{u} S F K hPF) x (hPF x hx))。
+
+律 gfp_prefixed.{u} {S:Type u} (F:(S→命)→S→命) (hMono:MonotoneOp.{u} S F):∀ x:S,F (Gfp.{u} S F) x→Gfp.{u} S F x 证
+  入 x h、确 ⟨F (Gfp.{u} S F),(函 y hy=>hMono (Gfp.{u} S F) (F (Gfp.{u} S F)) (@gfp_postfixed.{u} S F hMono) y hy),h⟩。
+
+// 母律 2: gfp_fixed
+律 gfp_fixed.{u} {S:Type u} (F:(S→命)→S→命) (hMono:MonotoneOp.{u} S F):∀ x:S,Gfp.{u} S F x↔F (Gfp.{u} S F) x 证
+  入 x、确 ⟨@gfp_postfixed.{u} S F hMono x,@gfp_prefixed.{u} S F hMono x⟩。
+
+// 母律 3: guardBoxOp_mono
+律 guardBoxOp_mono.{u} {S:Type u} (R:S→S→命) (guard:S→命):MonotoneOp.{u} S (guardBoxOp.{u} S R guard) 证
+  入 P Q hSub x hGB、拆 hGB 曰 ⟨hg,hb⟩、确 ⟨hg,@box_mono.{u} S R P Q hSub x hb⟩。
+
+律 postFixed_trace_preserved.{u,v} {S:Type u} {A:Type v} (P:Process.{u,v} S A) (guard K:S→命)
+    (hPF:PostFixed.{u} S (guardBoxOp.{u} S (@StepRel.{u,v} S A P) guard) K)
+    {s t:S} {as:List.{v} A} (hTr:Trace.{u,v} S A P s as t):K s→K t 证
+  确 (@Trace.rec.{u,v} S A P (函 s0 _ t0 _=>K s0→K t0) (函 _ hs=>hs)
+    (函 s0 m0 _ a0 _ hSt _ ih hs=>ih (sndP (hPF s0 hs) m0 ⟨a0,hSt⟩)) s as t hTr)。
+
+律 gfp_trace_invariant.{u,v} {S:Type u} {A:Type v} (P:Process.{u,v} S A) (guard:S→命) (x:S)
+    (hG:Gfp.{u} S (guardBoxOp.{u} S (@StepRel.{u,v} S A P) guard) x)
+    (x':S) (us:List.{v} A) (hTr:Trace.{u,v} S A P x us x'):guard x' 证
+  拆 hG 曰 ⟨K,⟨hPF,hKx⟩⟩、
+  确 (fstP (hPF x' (@postFixed_trace_preserved.{u,v} S A P guard K hPF x x' us hTr hKx)))。
+
+// 母律 4: gfp_step_viability
+律 gfp_step_viability.{u,v} {S:Type u} {A:Type v} (P:Process.{u,v} S A) (guard:S→命) (s:S):
+    Gfp.{u} S (guardBoxOp.{u} S (@StepRel.{u,v} S A P) guard) s ↔
+    (∀ t:S,@Exists.{succ v} (List.{v} A) (函 (as:List.{v} A)=>Trace.{u,v} S A P s as t)→guard t) 证
+  施 并证、
+  入 hG t hR、拆 hR 曰 ⟨as,hTr⟩、确 (@gfp_trace_invariant.{u,v} S A P guard s hG t as hTr)、
+  入 hR、确 ⟨(函 u'=>∀ t:S,@Exists.{succ v} (List.{v} A) (函 (as:List.{v} A)=>Trace.{u,v} S A P u' as t)→guard t),
+    (函 u' hu'=>⟨hu' u' ⟨List.nil.{v} A,Trace.nil.{u,v} S A P u'⟩,
+      (函 m' hs t hm=>ex_elim hs (函 a ha=>ex_elim hm (函 as tr=>hu' t ⟨List.cons.{v} A a as,Trace.cons.{u,v} S A P u' m' t a as ha tr⟩)))⟩),hR⟩。
+
+定 Diamond.{u} (S:Type u) (R:S→S→命) (P:S→命) (x:S):命 曰 @Exists.{succ u} S (函 (y:S)=>R x y∧P y)。
+定 PreFixed.{u} (S:Type u) (F:(S→命)→S→命) (K:S→命):命 曰 ∀ x:S,F K x→K x。
+定 Lfp.{u} (S:Type u) (F:(S→命)→S→命) (x:S):命 曰 ∀ K:S→命,PreFixed.{u} S F K→K x。
+定 relClosure.{u} (S:Type u) (Q:S→S→命) (x y:S):命 曰 ∀ P:S→命,Closed.{u} Q P→P x→P y。
+定 seqRel.{u} (S:Type u) (R1 R2:S→S→命) (x z:S):命 曰 @Exists.{succ u} S (函 (y:S)=>R1 x y∧R2 y z)。
+
+// 母律 5: lfp_least
+律 lfp_least.{u} {S:Type u} (F:(S→命)→S→命) (K:S→命) (p:PreFixed.{u} S F K) (x:S) (hx:Lfp.{u} S F x):K x 证
+  确 (hx K p)。
+
+律 lfp_prefixed.{u} {S:Type u} (F:(S→命)→S→命) (m:MonotoneOp.{u} S F):PreFixed.{u} S F (Lfp.{u} S F) 证
+  入 x h K p、确 (p x (m (Lfp.{u} S F) K (@lfp_least.{u} S F K p) x h))。
+
+律 lfp_postfixed.{u} {S:Type u} (F:(S→命)→S→命) (m:MonotoneOp.{u} S F):∀ x:S,Lfp.{u} S F x→F (Lfp.{u} S F) x 证
+  确 (@lfp_least.{u} S F (F (Lfp.{u} S F)) (函 x h=>m (F (Lfp.{u} S F)) (Lfp.{u} S F) (@lfp_prefixed.{u} S F m) x h))。
+
+// 母律 6: lfp_fixed
+律 lfp_fixed.{u} {S:Type u} (F:(S→命)→S→命) (m:MonotoneOp.{u} S F):∀ x:S,Lfp.{u} S F x↔F (Lfp.{u} S F) x 证
+  入 x、确 ⟨@lfp_postfixed.{u} S F m x,@lfp_prefixed.{u} S F m x⟩。
+
+律 relClosure_refl.{u} {S:Type u} (Q:S→S→命) (x:S):relClosure.{u} S Q x x 证 入 _ _ hx、确 hx。
+律 relClosure_step.{u} {S:Type u} (Q:S→S→命) (x y:S) (h:Q x y):relClosure.{u} S Q x y 证 入 _ c hx、确 (c x hx y h)。
+律 relClosure_trans.{u} {S:Type u} (Q:S→S→命) (x y z:S) (h1:relClosure.{u} S Q x y) (h2:relClosure.{u} S Q y z):relClosure.{u} S Q x z 证
+  入 P c hx、确 (h2 P c (h1 P c hx))。
+
+律 not_not_relClosure_of_le.{u} {S:Type u} (Q:S→S→命) {g:数→S} {N:数}
+    (hS:∀ t:数,Le N t→~~Q (g t) (g (继 t))):∀ {t:数},Le N t→~~relClosure.{u} S Q (g N) (g t) 证
+  入 t ht、确 (Le.rec N (函 t' _=>~~relClosure.{u} S Q (g N) (g t'))
+    (函 hN=>hN (@relClosure_refl.{u} S Q (g N)))
+    (函 t' hLe ih hN=>ih (函 hCl=>hS t' hLe (函 hs=>hN (@relClosure_trans.{u} S Q (g N) (g t') (g (继 t')) hCl (@relClosure_step.{u} S Q (g t') (g (继 t')) hs))))) t ht)。
+
+律 lfp_box_nonrecurrent.{u} {S:Type u} {R:S→S→命} {g:数→S} {T:数} (hL:Lfp.{u} S (Box.{u} R) (g T)):
+    ~(∀ N:数,Le T N→~~@Exists.{1} 数 (函 (t:数)=>Le N t∧R (g N) (g (继 t)))) 证
+  入 hR、确 (hL (函 (x:S)=>∀ T':数,g T'=x→(∀ N:数,Le T' N→~~@Exists.{1} 数 (函 (t:数)=>Le N t∧R (g N) (g (继 t))))→悖)
+    (函 x hB T' hx hR'=>hR' T' (Le.refl T')
+      (函 hE=>ex_elim hE (函 t ht=>hB (g (继 t)) (@eq_subst.{u} S (函 z=>R z (g (继 t))) (g T') x hx (sndP ht))
+        (继 t) (@自同.{succ u} S (g (继 t))) (函 N hN=>hR' N (le_trans (fstP ht) (le_of_succ_le hN)))))) T (@自同.{succ u} S (g T)) hR)。
+
+// 母律 7: lfp_box_closure_nonrecurrent
+律 lfp_box_closure_nonrecurrent.{u} {S:Type u} {Q F:S→S→命} {g:数→S} {T:数}
+    (hS:∀ t:数,Le T t→~~Q (g t) (g (继 t))) (hL:Lfp.{u} S (Box.{u} (seqRel.{u} S (relClosure.{u} S Q) F)) (g T)):
+    ~(∀ N:数,Le T N→~~@Exists.{1} 数 (函 (t:数)=>Le N t∧F (g t) (g (继 t)))) 证
+  入 hR、确 (@lfp_box_nonrecurrent.{u} S (seqRel.{u} S (relClosure.{u} S Q) F) g T hL
+    (函 N hTN hNo=>hR N hTN (函 hE=>ex_elim hE (函 t ht=>
+      @not_not_relClosure_of_le.{u} S Q g N (函 u0 hu0=>hS u0 (le_trans hTN hu0)) t (fstP ht)
+        (函 hCl=>hNo ⟨t,⟨fstP ht,⟨g t,⟨hCl,sndP ht⟩⟩⟩⟩)))))。
+
+定 iter.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (n:数) (x:S):命 曰
+  数之归 (函 (_:数)=>S→命) V0 (函 (_:数) (ih:S→命)=>Φ ih) n x。
+定 MonotoneStep.{u} {S:Type u} (Φ:(S→命)→S→命):命 曰 MonotoneOp.{u} S Φ。
+
+律 iter_iff_stages.{u} {T:Type u} (Φ:(T→命)→T→命) (start:T→命) (stage:数→T→命)
+    (mono:MonotoneStep.{u} Φ) (zero:∀ z:T,start z↔stage 零 z) (next:∀ (n:数) (z:T),Φ (stage n) z↔stage (继 n) z) (n:数) (z:T):
+    iter.{u} Φ start n z↔stage n z 证
+  确 (数之归 (函 k=>∀ w:T,iter.{u} Φ start k w↔stage k w) zero
+    (函 k ih w=>iff_trans ⟨mono _ _ (函 t=>fstP (ih t)) w,mono _ _ (函 t=>sndP (ih t)) w⟩ (next k w)) n z)。
+
+律 iter_pred.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ) (start:∀ y:S,Φ V0 y→V0 y) (n:数) (y:S):
+    iter.{u} Φ V0 (继 n) y→iter.{u} Φ V0 n y 证
+  确 (数之归 (函 k=>∀ w:S,iter.{u} Φ V0 (继 k) w→iter.{u} Φ V0 k w) start (函 k ih=>mono _ _ ih) n y)。
+
+律 iter_within.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ) (start:∀ y:S,Φ V0 y→V0 y) (n:数) (y:S) (h:iter.{u} Φ V0 n y):V0 y 证
+  确 (数之归 (函 k=>∀ w:S,iter.{u} Φ V0 k w→V0 w) (函 _ hw=>hw) (函 k ih w hw=>start w (mono _ _ ih w hw)) n y h)。
+
+律 extend_at_places.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ) (start:∀ y:S,Φ V0 y→V0 y)
+    (n:数) (left:List.{u} S) (len:length.{u} left=n) (cover:∀ z:S,V0 z→Mem.{u} S z left∨iter.{u} Φ V0 (继 n) z) (y:S) (kept:iter.{u} Φ V0 n y):
+    iter.{u} Φ V0 (继 n) y 证
+  确 (数之归 (函 k=>∀ l:List.{u} S,length.{u} l=k→(∀ z:S,V0 z→Mem.{u} S z l∨iter.{u} Φ V0 (继 k) z)→∀ w:S,iter.{u} Φ V0 k w→iter.{u} Φ V0 (继 k) w)
+    (函 l l0 cov w kp=>择之归 (Mem.{u} S w l) (iter.{u} Φ V0 (继 零) w) (函 _=>iter.{u} Φ V0 (继 零) w)
+      (函 mem=>exfalso_thm (@mem_length_zero_absurd.{u} S l l0 w mem)) (函 ok=>ok) (cov w kp))
+    (函 k ih l lSk cov w kp=>择之归 (Mem.{u} S w l) (iter.{u} Φ V0 (继 (继 k)) w) (函 _=>iter.{u} Φ V0 (继 (继 k)) w)
+      (函 mem=>ex_elim (@remove_mem.{u} S l w mem) (函 rest hrest=>
+        mono _ _ (ih rest (succ_inj (@eq_trans.{0} 数 (继 (length.{u} rest)) (length.{u} l) (继 k) (fstP hrest) lSk))
+          (函 z inside=>择之归 (Mem.{u} S z l) (iter.{u} Φ V0 (继 (继 k)) z) (函 _=>Mem.{u} S z rest∨iter.{u} Φ V0 (继 k) z)
+            (函 listed=>择之归 (z=w) (Mem.{u} S z rest) (函 _=>Mem.{u} S z rest∨iter.{u} Φ V0 (继 k) z)
+              (函 same=>右择 (@eq_subst.{u} S (iter.{u} Φ V0 (继 k)) w z (@eq_symm.{u} S z w same) kp)) (函 unused=>左择 unused) ((sndP hrest) z listed))
+            (函 earlier=>右择 (@iter_pred.{u} S Φ V0 mono start (继 k) z earlier)) (cov z inside))) w kp))
+      (函 enough=>enough) (cov w (@iter_within.{u} S Φ V0 mono start (继 k) w kp)))
+    n left len cover y kept)。
+
+律 iter_persists.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ) (start:∀ y:S,Φ V0 y→V0 y)
+    (all:List.{u} S) (within:∀ x:S,V0 x→Mem.{u} S x all) (y:S) (h:iter.{u} Φ V0 (length.{u} all) y):iter.{u} Φ V0 (继 (length.{u} all)) y 证
+  确 (@extend_at_places.{u} S Φ V0 mono start (length.{u} all) all (@自同.{1} 数 (length.{u} all)) (函 z hz=>左择 (within z hz)) y h)。
+
+律 postfixed_in_iter.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ)
+    (K:S→命) (inside:∀ y:S,K y→V0 y) (post:∀ y:S,K y→Φ K y) (n:数) (y:S) (h:K y):iter.{u} Φ V0 n y 证
+  确 (数之归 (函 k=>∀ w:S,K w→iter.{u} Φ V0 k w) inside (函 k ih w hw=>mono _ _ ih w (post w hw)) n y h)。
+
+// 母律 8: iter_iff_gfp_of_bounded
+律 iter_iff_gfp_of_bounded.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ)
+    (start:∀ y:S,Φ V0 y→V0 y) (bounded:∀ K:S→命,(∀ y:S,K y→Φ K y)→∀ y:S,K y→V0 y)
+    (all:List.{u} S) (within:∀ x:S,V0 x→Mem.{u} S x all) (y:S):
+    iter.{u} Φ V0 (length.{u} all) y↔Gfp.{u} S Φ y 证
+  施 并证、
+  入 kept、确 ⟨iter.{u} Φ V0 (length.{u} all),(函 z hz=>@iter_persists.{u} S Φ V0 mono start all within z hz),kept⟩、
+  入 hgfp、拆 hgfp 曰 ⟨K,hp,hk⟩、确 (@postfixed_in_iter.{u} S Φ V0 mono K (bounded K hp) hp (length.{u} all) y hk)。
+
+律 iter_shift.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ) (U:S→命) (first:∀ y:S,V0 y↔Φ U y) (n:数) (y:S):
+    iter.{u} Φ V0 n y↔iter.{u} Φ U (继 n) y 证
+  确 (@iter_iff_stages.{u} S Φ V0 (函 k=>iter.{u} Φ U (继 k)) mono first (函 _ _=>iff_refl _) n y)。
+
+律 iter_persists_from_all.{u} {S:Type u} (Φ:(S→命)→S→命) (V0:S→命) (mono:MonotoneStep.{u} Φ)
+    (all:List.{u} S) (every:∀ x:S,Mem.{u} S x all) (first:∀ y:S,V0 y↔Φ (函 (_:S)=>固) y)
+    (n:数) (len:length.{u} all=继 n) (y:S) (kept:iter.{u} Φ V0 n y):iter.{u} Φ V0 (继 n) y 证
+  确 ((sndP (@iter_shift.{u} S Φ V0 mono (函 _=>固) first (继 n) y))
+    (@eq_subst.{0} 数 (函 k=>iter.{u} Φ (函 _=>固) (继 k) y) (length.{u} all) (继 n) len
+      (@iter_persists.{u} S Φ (函 _=>固) mono (函 _ _=>固然) all (函 x _=>every x) y
+        (@eq_subst.{0} 数 (函 k=>iter.{u} Φ (函 _=>固) k y) (继 n) (length.{u} all) (@eq_symm.{0} 数 (length.{u} all) (继 n) len)
+          ((fstP (@iter_shift.{u} S Φ V0 mono (函 _=>固) first n y)) kept)))))。
+
+定 givesStep.{u} {S:Type u} (Ψ:(S→命)→S→命) (G:命) (X:S→命) (z:S):命 曰 Ψ (函 (t:S)=>X t→G) z→G。
+定 CommutesWithImplication.{u} {S:Type u} (Ψ:(S→命)→S→命) (G:命):命 曰
+  ∀ (W:S→命) (z:S),Ψ (函 (t:S)=>(W t→G)→G) z→(Ψ W z→G)→G。
+
+律 gives_mono.{u} {S:Type u} (Ψ:(S→命)→S→命) (G:命) (mono:MonotoneStep.{u} Ψ):MonotoneStep.{u} (@givesStep.{u} S Ψ G) 证
+  入 X Y sub z h k、确 (h (mono (函 (t:S)=>Y t→G) (函 (t:S)=>X t→G) (函 t f x=>f (sub t x)) z k))。
+
+律 imp_iff_iter_gives.{u} {S:Type u} (Ψ:(S→命)→S→命) (W0:S→命) (G:命)
+    (mono:MonotoneStep.{u} Ψ) (comm:@CommutesWithImplication.{u} S Ψ G) (n:数) (z:S):
+    (iter.{u} Ψ W0 n z→G)↔iter.{u} (@givesStep.{u} S Ψ G) (函 (x:S)=>W0 x→G) n z 证
+  确 (iff_symm (@iter_iff_stages.{u} S (@givesStep.{u} S Ψ G) (函 x=>W0 x→G) (函 m t=>iter.{u} Ψ W0 m t→G)
+    (@gives_mono.{u} S Ψ G mono) (函 t=>iff_refl _)
+    (函 m t=>⟨(函 f h=>f (mono (iter.{u} Ψ W0 m) (函 (t:S)=>((iter.{u} Ψ W0 m t→G)→G)) (函 _ w k=>k w) t h)),(函 h k=>comm _ t k h)⟩) n z))。
+
+律 gives_start.{u} {S:Type u} (Ψ:(S→命)→S→命) (W0:S→命) (G:命)
+    (mono:MonotoneStep.{u} Ψ) (start:∀ y:S,W0 y→Ψ W0 y) (z:S) (h:@givesStep.{u} S Ψ G (函 (t:S)=>W0 t→G) z) (w:W0 z):G 证
+  确 (h (mono W0 (函 (t:S)=>((W0 t→G)→G)) (函 _ x k=>k x) z (start z w)))。
+
+// 母律 9: iter_within_pred_length
+律 iter_within_pred_length.{u} {S:Type u} (Ψ:(S→命)→S→命) (W0:S→命) (mono:MonotoneStep.{u} Ψ)
+    (start:∀ y:S,W0 y→Ψ W0 y) (all:List.{u} S) (y:S) (n:数) (every:∀ x:S,Mem.{u} S x all) (len:length.{u} all=继 n)
+    (comm:@CommutesWithImplication.{u} S Ψ (iter.{u} Ψ W0 n y))
+    (first:∀ z:S,(W0 z→iter.{u} Ψ W0 n y)↔@givesStep.{u} S Ψ (iter.{u} Ψ W0 n y) (函 (_:S)=>固) z)
+    (m:数) (hm:iter.{u} Ψ W0 m y):iter.{u} Ψ W0 n y 证
+  确 (令 G:=iter.{u} Ψ W0 n y;
+    令 GS:=@givesStep.{u} S Ψ G;
+    令 gm:=@gives_mono.{u} S Ψ G mono;
+    令 V0':=函 (x:S)=>W0 x→G;
+    (sndP (@imp_iff_iter_gives.{u} S Ψ W0 G mono comm m y))
+    (@postfixed_in_iter.{u} S GS V0' gm (iter.{u} GS V0' n)
+      (@iter_within.{u} S GS V0' gm (@gives_start.{u} S Ψ W0 G mono start) n)
+      (函 w=>@iter_persists_from_all.{u} S GS V0' gm all every first n len w)
+      m y ((fstP (@imp_iff_iter_gives.{u} S Ψ W0 G mono comm n y)) (函 x=>x))) hm)。
+
+// 3. 尺度幺半群与耗散网络母定律（律 10–15，无重型 .rec 投影）
+定 IsOrderedScale.{u} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命):命 曰
+  (∀ a:V,le0 a a) ∧ ((∀ a b c:V,le0 a b→le0 b c→le0 a c) ∧
+  ((∀ a:V,ad z0 a=a) ∧ ((∀ a:V,ad a z0=a) ∧ (∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d)))))。
+
+定 RightCancellative.{u} {V:Type u} (ad:V→V→V) (le0:V→V→命):命 曰 ∀ a b c:V,le0 (ad a c) (ad b c)→le0 a b。
+定 Interchange.{u} {V:Type u} (ad:V→V→V):命 曰 ∀ a b c d:V,ad (ad a b) (ad c d)=ad (ad a c) (ad b d)。
+定 scaleSum.{u,q} {V:Type u} (z0:V) (ad:V→V→V) {ι:Type q} (l:List.{q} ι) (f:ι→V):V 曰
+  List.rec.{q,succ u} ι (函 (_:List.{q} ι)=>V) z0 (函 (j:ι) (_:List.{q} ι) (ih:V)=>ad (f j) ih) l。
+
+定 IsDissipative.{u,v,w,z} {V:Type u} (ad:V→V→V) (le0:V→V→命) {X:Type v} {U:Type w} {Y:Type z}
+    (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V):命 曰
+  ∀ x:X,∀ u:U,∀ x':X,st x u x'→le0 (ad (sg x') (orr u (ot x u))) (ad (sg x) (ir u (ot x u)))。
+
+定 dd_proc.{v,w} {X:Type v} {U:Type w} (st:X→U→X→命) (Allowed:X→U→命):Process.{v,w} X U 曰
+  @Process.mk.{v,w} X U (函 (x:X) (u:U) (x':X)=>Allowed x u ∧ st x u x')。
+
+律 os_assoc_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x)
+    (hI:Interchange.{u} ad) (a b c:V):ad (ad a b) c=ad a (ad b c) 证
+  确 (@eq_trans.{u} V _ _ _ (@eq_congr.{u,u} V V (ad (ad a b)) _ _ (@eq_symm.{u} V _ _ (hza c)))
+    (@eq_trans.{u} V _ _ _ (hI a b z0 c) (@eq_congr.{u,u} V V (函 t=>ad t (ad b c)) _ _ (haz a))))。
+
+律 os_lcomm_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x)
+    (hI:Interchange.{u} ad) (a b c:V):ad a (ad b c)=ad b (ad a c) 证
+  确 (@eq_trans.{u} V _ _ _ (@eq_congr.{u,u} V V (函 t=>ad t (ad b c)) _ _ (@eq_symm.{u} V _ _ (hza a)))
+    (@eq_trans.{u} V _ _ _ (hI z0 a b c) (@eq_congr.{u,u} V V (函 t=>ad t (ad a c)) _ _ (hza b))))。
+
+律 os_comm_aux.{u} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x)
+    (hI:Interchange.{u} ad) (a b:V):ad a b=ad b a 证
+  确 (@eq_trans.{u} V _ _ _
+    (@eq_trans.{u} V _ _ _ (@eq_congr.{u,u} V V (函 t=>ad t b) _ _ (@eq_symm.{u} V _ _ (hza a))) (@eq_congr.{u,u} V V (ad (ad z0 a)) _ _ (@eq_symm.{u} V _ _ (haz b))))
+    (@eq_trans.{u} V _ _ _ (hI z0 a b z0) (@eq_trans.{u} V _ _ _ (@eq_congr.{u,u} V V (函 t=>ad t (ad a z0)) _ _ (hza b)) (@eq_congr.{u,u} V V (ad b) _ _ (haz a)))))。
+
+律 interchange_ca_aux.{u} {V:Type u} (ad:V→V→V)
+    (hComm:∀ a b:V,ad a b=ad b a) (hAssoc:∀ a b c:V,ad (ad a b) c=ad a (ad b c)) (a b c d:V):
+    ad (ad a b) (ad c d)=ad (ad a c) (ad b d) 证
+  确 (令 s1:=hAssoc b c d;
+  令 s2:=@eq_congr.{u,u} V V (函 t=>ad t d) (ad b c) (ad c b) (hComm b c);
+  令 s3:=hAssoc c b d;
+  令 s4:=@eq_trans.{u} V (ad b (ad c d)) (ad (ad b c) d) (ad c (ad b d)) (@eq_symm.{u} V (ad (ad b c) d) (ad b (ad c d)) s1) (@eq_trans.{u} V (ad (ad b c) d) (ad (ad c b) d) (ad c (ad b d)) s2 s3);
+  @eq_trans.{u} V (ad (ad a b) (ad c d)) (ad a (ad b (ad c d))) (ad (ad a c) (ad b d)) (hAssoc a b (ad c d))
+    (@eq_trans.{u} V (ad a (ad b (ad c d))) (ad a (ad c (ad b d))) (ad (ad a c) (ad b d)) (@eq_congr.{u,u} V V (ad a) (ad b (ad c d)) (ad c (ad b d)) s4)
+      (@eq_symm.{u} V (ad (ad a c) (ad b d)) (ad a (ad c (ad b d))) (hAssoc a c (ad b d)))))。
+
+// 母律 10: OrderedScale.interchange_iff_comm_assoc
+律 OrderedScale.interchange_iff_comm_assoc.{u} {V:Type u} (z0:V) (ad:V→V→V)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a):
+    Interchange.{u} ad ↔ ((∀ a b:V,ad a b=ad b a) ∧ (∀ a b c:V,ad (ad a b) c=ad a (ad b c))) 证
+  确 ⟨(函 hI=>⟨os_comm_aux z0 ad hza haz hI,os_assoc_aux z0 ad hza haz hI⟩),
+     (函 h=>interchange_ca_aux ad (fstP h) (sndP h))⟩。
+
+律 scale_sum_le.{u,q} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命) (hr:∀ x:V,le0 x x)
+    (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c) (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    {ι:Type q} (a b:ι→V) (l:List.{q} ι) (h:∀ j:ι,Mem.{q} ι j l→le0 (a j) (b j)):
+    le0 (scaleSum.{u,q} z0 ad l a) (scaleSum.{u,q} z0 ad l b) 证
+  确 (List.rec.{q,0} ι (函 xs=>(∀ j:ι,Mem.{q} ι j xs→le0 (a j) (b j))→le0 (scaleSum.{u,q} z0 ad xs a) (scaleSum.{u,q} z0 ad xs b))
+    (函 _=>hr z0)
+    (函 hd tl ih hm=>ha _ _ _ _ (hm hd (Mem.head.{q} ι hd tl)) (ih (函 k hk=>hm k (Mem.tail.{q} ι k hd tl hk)))) l h)。
+
+律 scale_sum_add.{u,q} {V:Type u} (z0:V) (ad:V→V→V) (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x) (hI:Interchange.{u} ad)
+    {ι:Type q} (a b:ι→V) (l:List.{q} ι):
+    @scaleSum.{u,q} V z0 ad ι l (函 (j:ι)=>ad (a j) (b j))=ad (@scaleSum.{u,q} V z0 ad ι l a) (@scaleSum.{u,q} V z0 ad ι l b) 证
+  确 (List.rec.{q,0} ι (函 xs=>scaleSum.{u,q} z0 ad xs (函 j=>ad (a j) (b j))=ad (scaleSum.{u,q} z0 ad xs a) (scaleSum.{u,q} z0 ad xs b))
+    (@eq_symm.{u} V _ _ (hza z0))
+    (函 j tl ih=>@eq_trans.{u} V _ _ _ (@eq_congr.{u,u} V V (ad (ad (a j) (b j))) _ _ ih) (hI (a j) (b j) _ _)) l)。
+
+律 scale_sum_paired_le.{u,q} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ x:V,le0 x x) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ x:V,ad z0 x=x) (haz:∀ x:V,ad x z0=x) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hI:Interchange.{u} ad) {ι:Type q} (a b c d:ι→V) (l:List.{q} ι)
+    (h:∀ j:ι,Mem.{q} ι j l→le0 (ad (a j) (b j)) (ad (c j) (d j))):
+    le0 (ad (scaleSum.{u,q} z0 ad l a) (scaleSum.{u,q} z0 ad l b))
+        (ad (scaleSum.{u,q} z0 ad l c) (scaleSum.{u,q} z0 ad l d)) 证
+  确 (ht _ _ _ (@eq_subst.{u} V (函 w=>le0 w (scaleSum.{u,q} z0 ad l (函 j=>ad (a j) (b j)))) _ _ (scale_sum_add z0 ad hza haz hI a b l) (hr _))
+    (ht _ _ _ (scale_sum_le z0 ad le0 hr ht hza haz ha (函 j=>ad (a j) (b j)) (函 j=>ad (c j) (d j)) l h)
+      (@eq_subst.{u} V (函 w=>le0 (scaleSum.{u,q} z0 ad l (函 j=>ad (c j) (d j))) w) _ _ (scale_sum_add z0 ad hza haz hI c d l) (hr _))))。
+
+律 storage_step_le.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hCancel:RightCancellative.{u} ad le0)
+    {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+    (hDiss:IsDissipative.{u,v,w,z} ad le0 st ot sg ir orr) (Allowed:X→U→命)
+    (hNeutral:∀ x:X,∀ u:U,Allowed x u→le0 (ir u (ot x u)) (orr u (ot x u)))
+    (x x':X) (u:U) (hStep:@Process.step.{v,w} X U (dd_proc st Allowed) x u x'):le0 (sg x') (sg x) 证
+  拆 hStep 曰 ⟨hA,hs⟩、
+  确 (hCancel (sg x') (sg x) (orr u (ot x u))
+    (ht _ _ _ (hDiss x u x' hs) (ha _ _ _ _ (hr (sg x)) (hNeutral x u hA))))。
+
+// 母律 11: DiscreteDissipative.storage_trace_le
+律 DiscreteDissipative.storage_trace_le.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hCancel:RightCancellative.{u} ad le0)
+    {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+    (hDiss:IsDissipative.{u,v,w,z} ad le0 st ot sg ir orr) (Allowed:X→U→命)
+    (hNeutral:∀ x:X,∀ u:U,Allowed x u→le0 (ir u (ot x u)) (orr u (ot x u)))
+    (x x':X) (us:List.{w} U) (hTr:Trace.{v,w} X U (dd_proc st Allowed) x us x'):le0 (sg x') (sg x) 证
+  确 (@Trace.rec.{v,w} X U (dd_proc st Allowed)
+    (函 s0 _ t0 _=>le0 (sg t0) (sg s0))
+    (函 s0=>hr (sg s0))
+    (函 s0 m0 _ u0 _ hSt _ ih=>ht _ _ _ ih (storage_step_le z0 ad le0 hr ht hza haz ha hCancel st ot sg ir orr hDiss Allowed hNeutral s0 m0 u0 hSt))
+    x us x' hTr)。
+
+定 p2_steps (S n:数):List.{0} 数 曰
+  数之归 (函 (_:数)=>数→List.{0} 数) (函 (_:数)=>List.nil.{0} 数) (函 (_:数) (ih:数→List.{0} 数) (s:数)=>List.cons.{0} 数 s (ih (继 s))) n S。
+
+// 母律 12: DiscreteDissipative.stretch_paired_le
+律 DiscreteDissipative.stretch_paired_le.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hI:Interchange.{u} ad)
+    {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+    (ds:IsDissipative.{u,v,w,z} ad le0 st ot sg ir orr)
+    (x:数→X) (u:数→U) (hRun:∀ t:数,st (x t) (u t) (x (继 t))) (n S:数):
+    le0 (ad (sg (x (加 S n))) (@scaleSum.{u,0} V z0 ad 数 (p2_steps S n) (函 (t:数)=>orr (u t) (ot (x t) (u t)))))
+        (ad (sg (x S)) (@scaleSum.{u,0} V z0 ad 数 (p2_steps S n) (函 (t:数)=>ir (u t) (ot (x t) (u t))))) 证
+  确 (数之归 (函 m=>∀ S:数,
+    le0 (ad (sg (x (加 S m))) (scaleSum.{u,0} z0 ad (p2_steps S m) (函 t=>orr (u t) (ot (x t) (u t)))))
+        (ad (sg (x S)) (scaleSum.{u,0} z0 ad (p2_steps S m) (函 t=>ir (u t) (ot (x t) (u t))))))
+  (函 S=>@eq_subst.{u} V (函 z=>le0 z (ad (sg (x S)) z0)) _ _
+    (@eq_trans.{u} V (ad (sg (x S)) z0) (sg (x S)) (ad (sg (x (加 S 零))) z0) (haz (sg (x S)))
+      (@eq_trans.{u} V (sg (x S)) (sg (x (加 S 零))) (ad (sg (x (加 S 零))) z0) (@eq_congr.{0,u} 数 V (函 k=>sg (x k)) S (加 S 零) (@eq_symm.{0} 数 (加 S 零) S (da_zero S))) (@eq_symm.{u} V _ _ (haz _)))) (hr _))
+  (函 k ih S=>
+    令 sumOut:=scaleSum.{u,0} z0 ad (p2_steps (继 S) k) (函 t=>orr (u t) (ot (x t) (u t)));
+    令 sumIn:=scaleSum.{u,0} z0 ad (p2_steps (继 S) k) (函 t=>ir (u t) (ot (x t) (u t)));
+    令 hSt:=ds (x S) (u S) (x (继 S)) (hRun S);
+    令 ih':=@eq_subst.{0} 数 (函 m=>le0 (ad (sg (x m)) sumOut) (ad (sg (x (继 S))) sumIn)) (加 (继 S) k) (加 S (继 k)) (@eq_symm.{0} 数 _ _ (da_succ S k)) (ih (继 S));
+    ht _ _ _ (@eq_subst.{u} V (函 w=>le0 w (ad (orr (u S) (ot (x S) (u S))) (ad (sg (x (加 S (继 k)))) sumOut))) _ _ (@eq_symm.{u} V _ _ (os_lcomm_aux z0 ad hza hI _ _ _)) (hr _))
+      (ht _ _ _ (ha _ _ _ _ (hr _) ih')
+        (ht _ _ _ (@eq_subst.{u} V (函 w=>le0 (ad (orr (u S) (ot (x S) (u S))) (ad (sg (x (继 S))) sumIn)) w) _ _
+            (@eq_trans.{u} V _ _ _ (os_lcomm_aux z0 ad hza hI (orr (u S) (ot (x S) (u S))) (sg (x (继 S))) sumIn)
+              (@eq_symm.{u} V _ _ (os_assoc_aux z0 ad hza haz hI (sg (x (继 S))) (orr (u S) (ot (x S) (u S))) sumIn))) (hr _))
+          (ht _ _ _ (ha _ _ _ _ hSt (hr sumIn))
+            (@eq_subst.{u} V (函 w=>le0 (ad (ad (sg (x S)) (ir (u S) (ot (x S) (u S)))) sumIn) w) _ _ (os_assoc_aux z0 ad hza haz hI (sg (x S)) (ir (u S) (ot (x S) (u S))) sumIn) (hr _)))))) n S)。
+
+// 母律 13: neutral_pair_invariant
+律 neutral_pair_invariant.{u,v,w,z} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hCancel:RightCancellative.{u} ad le0)
+    {X:Type v} {U:Type w} {Y:Type z} (st:X→U→X→命) (ot:X→U→Y) (sg:X→V) (ir orr:U→Y→V)
+    (hDiss:IsDissipative.{u,v,w,z} ad le0 st ot sg ir orr) (Allowed:X→U→命) (R:V)
+    (hNeutral:∀ x:X,∀ u:U,Allowed x u→le0 (ir u (ot x u)) (orr u (ot x u))):
+    @Closed.{v} X (@StepRel.{v,w} X U (@dd_proc.{v,w} X U st Allowed)) (函 (x:X)=>le0 (sg x) R) 证
+  入 x hx y hRel、拆 hRel 曰 ⟨u,hSt⟩、
+  确 (ht _ _ _ (storage_step_le z0 ad le0 hr ht hza haz ha hCancel st ot sg ir orr hDiss Allowed hNeutral x y u hSt) hx)。
+
+// 母律 14: Network.pooled_le
+律 Network.pooled_le.{u,q,v,w} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c) (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hI:Interchange.{u} ad) {ι:Type q} {X:Type v} {U:Type w}
+    (nodes:List.{q} ι) (st:X→U→X→命) (sg:ι→X→V) (ir orr:ι→X→U→V)
+    (hNetDiss:∀ j:ι,Mem.{q} ι j nodes→∀ x:X,∀ u:U,∀ x':X,st x u x'→le0 (ad (sg j x') (orr j x u)) (ad (sg j x) (ir j x u)))
+    (x x':X) (u:U) (h:st x u x'):
+    le0 (ad (@scaleSum.{u,q} V z0 ad ι nodes (函 (j:ι)=>sg j x')) (@scaleSum.{u,q} V z0 ad ι nodes (函 (j:ι)=>orr j x u)))
+        (ad (@scaleSum.{u,q} V z0 ad ι nodes (函 (j:ι)=>sg j x)) (@scaleSum.{u,q} V z0 ad ι nodes (函 (j:ι)=>ir j x u))) 证
+  确 (scale_sum_paired_le z0 ad le0 hr ht hza haz ha hI
+    (函 j=>sg j x') (函 j=>orr j x u) (函 j=>sg j x) (函 j=>ir j x u) nodes
+    (函 j hm=>hNetDiss j hm x u x' h))。
+
+律 csp_le_aux.{u} {V:Type u} (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c) (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hI:Interchange.{u} ad) (s1 s1' s2 s2' i1 o1 i2 o2:V)
+    (h1:le0 (ad s1' o1) (ad s1 i1)) (h2:le0 (ad s2' o2) (ad s2 i2)):
+    le0 (ad (ad s1' s2') (ad o1 o2)) (ad (ad s1 s2) (ad i1 i2)) 证
+  确 (ht _ _ _ (@eq_subst.{u} V (函 w=>le0 w (ad (ad s1' o1) (ad s2' o2))) (ad (ad s1' o1) (ad s2' o2)) (ad (ad s1' s2') (ad o1 o2)) (@eq_symm.{u} V _ _ (hI s1' s2' o1 o2)) (hr _))
+    (ht _ _ _ (ha _ _ _ _ h1 h2)
+      (@eq_subst.{u} V (函 w=>le0 (ad (ad s1 i1) (ad s2 i2)) w) (ad (ad s1 i1) (ad s2 i2)) (ad (ad s1 s2) (ad i1 i2)) (hI s1 i1 s2 i2) (hr _))))。
+
+// 母律 15: cyclic_scale_pair_dissipative_invariant
+律 cyclic_scale_pair_dissipative_invariant.{u,v1,w1,z1,v2,w2,z2} {V:Type u} (z0:V) (ad:V→V→V) (le0:V→V→命)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    (hI:Interchange.{u} ad) (hCancel:RightCancellative.{u} ad le0)
+    {X1:Type v1} {U1:Type w1} {Y1:Type z1} {X2:Type v2} {U2:Type w2} {Y2:Type z2}
+    (st1:X1→U1→X1→命) (ot1:X1→U1→Y1) (sg1:X1→V) (ir1 orr1:U1→Y1→V)
+    (st2:X2→U2→X2→命) (ot2:X2→U2→Y2) (sg2:X2→V) (ir2 orr2:U2→Y2→V)
+    (hD1:IsDissipative.{u,v1,w1,z1} ad le0 st1 ot1 sg1 ir1 orr1)
+    (hD2:IsDissipative.{u,v2,w2,z2} ad le0 st2 ot2 sg2 ir2 orr2)
+    (Allowed:Prod.{v1,v2} X1 X2→Prod.{w1,w2} U1 U2→命) (R:V)
+    (hCyclicNeutral:∀ x1:X1,∀ x2:X2,∀ u1:U1,∀ u2:U2,Allowed (@Prod.mk.{v1,v2} X1 X2 x1 x2) (@Prod.mk.{w1,w2} U1 U2 u1 u2)→
+      le0 (ad (ir1 u1 (ot1 x1 u1)) (ir2 u2 (ot2 x2 u2))) (ad (orr1 u1 (ot1 x1 u1)) (orr2 u2 (ot2 x2 u2)))):
+    (∀ p:Prod.{v1,v2} X1 X2,le0 (ad (sg1 (@Prod.fst.{v1,v2} X1 X2 p)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p))) R→
+      @Box.{max v1 v2} (Prod.{v1,v2} X1 X2) (@StepRel.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2)
+        (@dd_proc.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2) (函 (p0:Prod.{v1,v2} X1 X2) (u0:Prod.{w1,w2} U1 U2) (p1:Prod.{v1,v2} X1 X2)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                          st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1)) Allowed))
+        (函 (p0:Prod.{v1,v2} X1 X2)=>le0 (ad (sg1 (@Prod.fst.{v1,v2} X1 X2 p0)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p0))) R) p) ∧
+    ((∀ x1:X1,∀ x2:X2,le0 (ad (sg1 x1) (sg2 x2)) R→
+      Gfp.{max v1 v2} (Prod.{v1,v2} X1 X2)
+        (guardBoxOp.{max v1 v2} (Prod.{v1,v2} X1 X2)
+          (@StepRel.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2)
+            (@dd_proc.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2) (函 (p0:Prod.{v1,v2} X1 X2) (u0:Prod.{w1,w2} U1 U2) (p1:Prod.{v1,v2} X1 X2)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                              st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1)) Allowed))
+          (函 (p0:Prod.{v1,v2} X1 X2)=>le0 (ad (sg1 (@Prod.fst.{v1,v2} X1 X2 p0)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p0))) R))
+        (@Prod.mk.{v1,v2} X1 X2 x1 x2)) ∧
+    (∀ x1:X1,∀ x2:X2,∀ x1':X1,∀ x2':X2,∀ us:List.{max w1 w2} (Prod.{w1,w2} U1 U2),
+      le0 (ad (sg1 x1) (sg2 x2)) R→
+      Trace.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2)
+        (@dd_proc.{max v1 v2,max w1 w2} (Prod.{v1,v2} X1 X2) (Prod.{w1,w2} U1 U2) (函 (p0:Prod.{v1,v2} X1 X2) (u0:Prod.{w1,w2} U1 U2) (p1:Prod.{v1,v2} X1 X2)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                          st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1)) Allowed)
+        (@Prod.mk.{v1,v2} X1 X2 x1 x2) us (@Prod.mk.{v1,v2} X1 X2 x1' x2')→
+      le0 (ad (sg1 x1') (sg2 x2')) R)) 证
+  确 (令 PX:=Prod.{v1,v2} X1 X2; 令 PU:=Prod.{w1,w2} U1 U2;
+  令 stP:PX→PU→PX→命:=函 (p0:PX) (u0:PU) (p1:PX)=>st1 (@Prod.fst.{v1,v2} X1 X2 p0) (@Prod.fst.{w1,w2} U1 U2 u0) (@Prod.fst.{v1,v2} X1 X2 p1) ∧
+                                     st2 (@Prod.snd.{v1,v2} X1 X2 p0) (@Prod.snd.{w1,w2} U1 U2 u0) (@Prod.snd.{v1,v2} X1 X2 p1);
+  令 sgP:PX→V:=函 (p0:PX)=>ad (sg1 (@Prod.fst.{v1,v2} X1 X2 p0)) (sg2 (@Prod.snd.{v1,v2} X1 X2 p0));
+  令 hc:Closed.{max v1 v2} (@StepRel.{max v1 v2,max w1 w2} PX PU (@dd_proc.{max v1 v2,max w1 w2} PX PU stP Allowed)) (函 (p0:PX)=>le0 (sgP p0) R):=
+    函 p hx q hRel=>@ex_elim.{succ (max w1 w2)} PU (函 u=>@Process.step.{max v1 v2,max w1 w2} PX PU (@dd_proc.{max v1 v2,max w1 w2} PX PU stP Allowed) p u q) _ hRel
+      (函 u hSt=>
+        Prod.rec.{v1,v2,0} X1 X2 (函 p0=>le0 (sgP p0) R→(Allowed p0 u ∧ stP p0 u q)→le0 (sgP q) R)
+          (函 x1 x2 hx0 hSt0=>
+            Prod.rec.{w1,w2,0} U1 U2 (函 u0=>(Allowed (@Prod.mk.{v1,v2} X1 X2 x1 x2) u0 ∧ stP (@Prod.mk.{v1,v2} X1 X2 x1 x2) u0 q)→le0 (sgP q) R)
+              (函 u1 u2 hSt1=>
+                Prod.rec.{v1,v2,0} X1 X2 (函 q0=>(Allowed (@Prod.mk.{v1,v2} X1 X2 x1 x2) (@Prod.mk.{w1,w2} U1 U2 u1 u2) ∧ stP (@Prod.mk.{v1,v2} X1 X2 x1 x2) (@Prod.mk.{w1,w2} U1 U2 u1 u2) q0)→le0 (sgP q0) R)
+                  (函 x1' x2' hSt2=>
+                    ht _ _ _ (hCancel (ad (sg1 x1') (sg2 x2')) (ad (sg1 x1) (sg2 x2)) (ad (orr1 u1 (ot1 x1 u1)) (orr2 u2 (ot2 x2 u2)))
+                      (ht _ _ _ (csp_le_aux ad le0 hr ht ha hI (sg1 x1) (sg1 x1') (sg2 x2) (sg2 x2') (ir1 u1 (ot1 x1 u1)) (orr1 u1 (ot1 x1 u1)) (ir2 u2 (ot2 x2 u2)) (orr2 u2 (ot2 x2 u2)) (hD1 x1 u1 x1' (fstP (sndP hSt2))) (hD2 x2 u2 x2' (sndP (sndP hSt2))))
+                        (ha _ _ _ _ (hr _) (hCyclicNeutral x1 x2 u1 u2 (fstP hSt2))))) hx0) q hSt1) u hSt0) p hx hSt);
+  令 hPF:PostFixed.{max v1 v2} PX (guardBoxOp.{max v1 v2} PX (@StepRel.{max v1 v2,max w1 w2} PX PU (@dd_proc.{max v1 v2,max w1 w2} PX PU stP Allowed)) (函 (p0:PX)=>le0 (sgP p0) R)) (函 (p0:PX)=>le0 (sgP p0) R):=函 q hq=>⟨hq,hc q hq⟩;
+  令 hG:∀ x1:X1,∀ x2:X2,le0 (ad (sg1 x1) (sg2 x2)) R→Gfp.{max v1 v2} PX (guardBoxOp.{max v1 v2} PX (@StepRel.{max v1 v2,max w1 w2} PX PU (@dd_proc.{max v1 v2,max w1 w2} PX PU stP Allowed)) (函 (p0:PX)=>le0 (sgP p0) R)) (@Prod.mk.{v1,v2} X1 X2 x1 x2):=
+    函 x1 x2 hs=>@gfp_greatest.{max v1 v2} PX (guardBoxOp.{max v1 v2} PX (@StepRel.{max v1 v2,max w1 w2} PX PU (@dd_proc.{max v1 v2,max w1 w2} PX PU stP Allowed)) (函 (p0:PX)=>le0 (sgP p0) R)) (函 (p0:PX)=>le0 (sgP p0) R) hPF (@Prod.mk.{v1,v2} X1 X2 x1 x2) hs;
+  ⟨hc,⟨hG,函 x1 x2 x1' x2' us hs hTr=>@gfp_trace_invariant.{max v1 v2,max w1 w2} PX PU (@dd_proc.{max v1 v2,max w1 w2} PX PU stP Allowed) (函 (p0:PX)=>le0 (sgP p0) R) (@Prod.mk.{v1,v2} X1 X2 x1 x2) (hG x1 x2 hs) (@Prod.mk.{v1,v2} X1 X2 x1' x2') us hTr⟩⟩)。
+
+// 4. ScaleTube 与 VSimulation 母定律（律 16–17）
+定 iterMap.{u} (S:Type u) (g:S→S) (n:数) (x:S):S 曰
+  数之归 (函 (_:数)=>S→S) (函 (z:S)=>z) (函 (_:数) (ih:S→S) (z:S)=>ih (g z)) n x。
+
+// 母律 16: ScaleTube.certifies_gfp
+律 ScaleTube.certifies_gfp.{u,v} {V:Type u} (z0:V) (le0:V→V→命) (ad:V→V→V)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    {S:Type v} (d:S→S→V) (qr:∀ x:S,d x x=z0) (qt:∀ x y z:S,le0 (d x z) (ad (d x y) (d y z)))
+    (st:S→S) (rf:S→S) (vb:S→命) (gn:V→V) (ep rd:V)
+    (gm:∀ r1 r2:V,le0 r1 r2→le0 (gn r1) (gn r2)) (rc:le0 (ad (gn rd) ep) rd)
+    (sc:∀ s:S,le0 (d (st s) (rf (st s))) (ad (gn (d s (rf s))) ep)) (ts:∀ s:S,le0 (d s (rf s)) rd→vb s)
+    {s:S} (hs:le0 (d s (rf s)) rd):
+    Gfp.{v} S (guardBoxOp.{v} S (@StepRel.{v,0} S Unit (@Process.mk.{v,0} S Unit (函 (u:S) (_:Unit) (t:S)=>t=st u))) vb) s 证
+  确 (@gfp_greatest.{v} S (guardBoxOp.{v} S (@StepRel.{v,0} S Unit (@Process.mk.{v,0} S Unit (函 (u:S) (_:Unit) (t:S)=>t=st u))) vb)
+    (函 x=>le0 (d x (rf x)) rd)
+    (函 u hu=>⟨ts u hu,(函 t hst=>@ex_elim.{1} Unit (函 (_:Unit)=>t=st u) (le0 (d t (rf t)) rd) hst
+      (函 _ hEq=>@eq_subst.{v} S (函 w=>le0 (d w (rf w)) rd) (st u) t (@eq_symm.{v} S t (st u) hEq)
+        (ht _ _ _ (sc u) (ht _ _ _ (ha _ _ _ _ (gm (d u (rf u)) rd hu) (hr ep)) rc))))⟩) s hs)。
+
+// 母律 17: VSimulation.absorbing_radius_transfer
+律 VSimulation.absorbing_radius_transfer.{u,v,w,z,q} {V:Type u} (z0:V) (le0:V→V→命) (ad:V→V→V)
+    (hr:∀ a:V,le0 a a) (ht:∀ a b c:V,le0 a b→le0 b c→le0 a c)
+    (hza:∀ a:V,ad z0 a=a) (haz:∀ a:V,ad a z0=a)
+    (ha:∀ a b c d:V,le0 a b→le0 c d→le0 (ad a c) (ad b d))
+    {S:Type v} {A:Type w} {Q:Type z} {B:Type q} (P:Process.{v,w} S A) (R:Process.{z,q} Q B)
+    (nr:S→Q→V→命) (gn:V→V)
+    (nm:∀ (s:S) (q':Q) (r1 r2:V),le0 r1 r2→nr s q' r1→nr s q' r2)
+    (gm:∀ r1 r2:V,le0 r1 r2→le0 (gn r1) (gn r2))
+    (ss:∀ (s:S) (a:A) (s':S) (q':Q) (r:V),@Process.step.{v,w} S A P s a s'→nr s q' r→@Exists.{succ q} B (函 (b:B)=>@Exists.{succ z} Q (函 (q'':Q)=>@Process.step.{z,q} Q B R q' b q''∧nr s' q'' (gn r))))
+    {radius:V} (hAbs:∀ r:V,le0 r radius→le0 (gn r) radius)
+    {guardS:S→命} {guardQ:Q→命} (hGT:∀ (s:S) (q':Q),guardQ q'→nr s q' radius→guardS s)
+    {s:S} {q':Q} {r0:V} (hq:Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) q') (hNear:nr s q' r0) (hr0:le0 r0 radius):
+    Gfp.{v} S (guardBoxOp.{v} S (@StepRel.{v,w} S A P) guardS) s∧(∀ s':S,@Exists.{succ w} (List.{w} A) (函 (as:List.{w} A)=>Trace.{v,w} S A P s as s')→guardS s') 证
+  确 (令 L:=函 (u:S)=>@Exists.{succ z} Q (函 (q1:Q)=>Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) q1∧nr u q1 radius);
+    令 hPF_R:=函 (x:Q) (hx:Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) x)=>@ex_elim.{succ z} (Q→命) (函 K=>PostFixed.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) K∧K x) _ hx
+      (函 K hK=>并证 (fstP (fstP hK x (sndP hK))) (函 y hxy=>@gfp_greatest.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) K (fstP hK) y (sndP (fstP hK x (sndP hK)) y hxy)));
+    令 hPF_S:PostFixed.{v} S (guardBoxOp.{v} S (@StepRel.{v,w} S A P) guardS) L:=函 u hu=>
+      并证 (@ex_elim.{succ z} Q (函 (q1:Q)=>Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) q1∧nr u q1 radius) _ hu (函 q1 hq1=>hGT u q1 (fstP (hPF_R q1 (fstP hq1))) (sndP hq1)))
+           (函 t hst=>@ex_elim.{succ z} Q (函 (q1:Q)=>Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) q1∧nr u q1 radius) _ hu (函 q1 hq1=>
+             @ex_elim.{succ w} A (函 (a:A)=>@Process.step.{v,w} S A P u a t) _ hst (函 a ha=>
+               @ex_elim.{succ q} B (函 (b:B)=>@Exists.{succ z} Q (函 (q'':Q)=>@Process.step.{z,q} Q B R q1 b q''∧nr t q'' (gn radius))) _ (ss u a t q1 radius ha (sndP hq1))
+                 (函 b hb=>@ex_elim.{succ z} Q (函 (q'':Q)=>@Process.step.{z,q} Q B R q1 b q''∧nr t q'' (gn radius)) _ hb
+                   (函 q'' hq''=>@Exists.mk.{succ z} Q (函 (q0:Q)=>Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) q0∧nr t q0 radius) q''
+                     (并证 (sndP (hPF_R q1 (fstP hq1)) q'' (@Exists.mk.{succ q} B (函 (b':B)=>@Process.step.{z,q} Q B R q1 b' q'') b (fstP hq''))) (nm t q'' (gn radius) radius (hAbs radius (hr radius)) (sndP hq''))))))));
+    令 hsL:L s:=@Exists.mk.{succ z} Q (函 (q1:Q)=>Gfp.{z} Q (guardBoxOp.{z} Q (@StepRel.{z,q} Q B R) guardQ) q1∧nr s q1 radius) q' (并证 hq (nm s q' r0 radius hr0 hNear));
+    并证 (@gfp_greatest.{v} S (guardBoxOp.{v} S (@StepRel.{v,w} S A P) guardS) L hPF_S s hsL)
+         (函 s' hR=>@ex_elim.{succ w} (List.{w} A) (函 (as:List.{w} A)=>Trace.{v,w} S A P s as s') _ hR (函 as hTr=>fstP (hPF_S s' (@postFixed_trace_preserved.{v,w} S A P guardS L hPF_S s s' as hTr hsL)))))。
+
+// 5. CutAt / NoReturnAt / 余量条件母定律（律 18–19）
+定 AgreeUpTo.{v} {C:Type v} (l l':数→C→数) (t:数):命 曰 ∀ s:数,Le s t→∀ c:C,l s c=l' s c。
+定 AntitoneNat (Rec:数→命):命 曰 ∀ (m n:数),Le m n→Rec n→Rec m。
+定 MonotoneNat (f:数→数):命 曰 ∀ (m n:数),Le m n→Le (f m) (f n)。
+定 CutAt (Rec:数→命) (N:数):命 曰 ~Rec N ∧ (∀ n:数,Lt n N→Rec n)。
+定 Recoverable.{v} {C:Type v} (feasible keeps:(数→C→数)→命) (l:数→C→数) (N:数):命 曰
+  @Exists.{succ v} (数→C→数) (函 (l':数→C→数)=>feasible l' ∧ (@AgreeUpTo.{v} C l' l N ∧ keeps l'))。
+定 NoReturnAt.{v} {C:Type v} (feasible keeps:(数→C→数)→命) (l:数→C→数) (N:数):命 曰
+  CutAt (@Recoverable.{v} C feasible keeps l) N。
+
+律 CutAt.iff_lt {Rec:数→命} (hAnti:AntitoneNat Rec) {N:数} (cut:CutAt Rec N) {n:数}:Rec n↔Lt n N 证
+  确 ⟨(函 rec=>@DOr.rec (Lt n N) (Le N n) (函 _=>Lt n N) (函 hl=>hl) (函 hg=>exfalso_thm (fstP cut (hAnti N n hg rec))) (lt_or_ge n N)),sndP cut n⟩。
+
+// 母律 18: CutAt.turn_in_time_iff
+律 CutAt.turn_in_time_iff {Rec:数→命} (hAnti:AntitoneNat Rec) {N:数} (cut:CutAt Rec N) (t δ:数):
+    Rec (加 t δ)↔Lt (加 t δ) N 证
+  确 (CutAt.iff_lt hAnti cut)。
+
+// 母律 19: reserve_margin_viable_iff
+律 reserve_margin_viable_iff {floor reserve d:数} (hPos:Lt 零 floor) (hInit:Le floor reserve):
+    Le floor (p2_sub reserve d)↔Le d (p2_sub reserve floor) 证
+  确 ⟨(函 hPost=>le_sub_of_add_le (@eq_subst.{0} 数 (函 z=>Le z reserve) (加 d floor) (加 floor d) (da_comm d floor)
+        (add_le_of_le_sub (@DOr.rec (Lt reserve d) (Le d reserve) (函 _=>Le d reserve)
+          (函 hLt=>exfalso_thm (not_lt_zero (le_trans hPos (@eq_subst.{0} 数 (函 z=>Le floor z) (p2_sub reserve d) 零 (sub_eq_zero_of_le (le_of_succ_le hLt)) hPost))))
+          (函 hGe=>hGe) (lt_or_ge reserve d)) hPost))),
+      (函 hMargin=>le_sub_of_add_le (@eq_subst.{0} 数 (函 z=>Le z reserve) (加 floor d) (加 d floor) (da_comm floor d) (add_le_of_le_sub hInit hMargin)))⟩。
+
+// 6. 二存耗总束（Pillar 2 不可约母核锚点：语句直连关键母律 + let 锁定全 19 母律）
+律 二存耗总束 :
+    (∀ (S:Type 0) (F:(S→命)→S→命), MonotoneOp.{0} S F → ∀ x:S, Gfp.{0} S F x ↔ F (Gfp.{0} S F) x) ∧
+    ((∀ (S:Type 0) (F:(S→命)→S→命), MonotoneOp.{0} S F → ∀ x:S, Lfp.{0} S F x ↔ F (Lfp.{0} S F) x) ∧
+     (∀ (floor reserve d:数), Lt 零 floor → Le floor reserve → (Le floor (p2_sub reserve d) ↔ Le d (p2_sub reserve floor)))) 证
+  确 (令 _:=@gfp_greatest.{0}、
+      令 _:=@guardBoxOp_mono.{0}、
+      令 _:=@gfp_step_viability.{0,0}、
+      令 _:=@lfp_least.{0}、
+      令 _:=@lfp_box_closure_nonrecurrent.{0}、
+      令 _:=@iter_iff_gfp_of_bounded.{0}、
+      令 _:=@iter_within_pred_length.{0}、
+      令 _:=@OrderedScale.interchange_iff_comm_assoc.{0}、
+      令 _:=@DiscreteDissipative.storage_trace_le.{0,0,0,0}、
+      令 _:=@DiscreteDissipative.stretch_paired_le.{0,0,0,0}、
+      令 _:=@neutral_pair_invariant.{0,0,0,0}、
+      令 _:=@Network.pooled_le.{0,0,0,0}、
+      令 _:=@cyclic_scale_pair_dissipative_invariant.{0,0,0,0,0,0,0}、
+      令 _:=@ScaleTube.certifies_gfp.{0,0}、
+      令 _:=@VSimulation.absorbing_radius_transfer.{0,0,0,0,0}、
+      令 _:=@CutAt.turn_in_time_iff、
+      并证 (函 S F hM=>@gfp_fixed.{0} S F hM)
+           (并证 (函 S F hM=>@lfp_fixed.{0} S F hM)
+                (函 floor reserve d hp hi=>@reserve_margin_viable_iff floor reserve d hp hi)))。

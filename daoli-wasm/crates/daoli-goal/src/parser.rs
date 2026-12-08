@@ -1553,6 +1553,7 @@ impl Dec {
         lps: &[String],
         eps: &[String],
         is_thm: bool,
+        is_entry: bool,
         cand: &[(DomEntry, bool)],
     ) -> Result<(Ctx, Vec<Binder>, Term, bool, Option<Term>, Option<(usize, usize)>), GoalError>
     {
@@ -1582,11 +1583,11 @@ impl Dec {
         }
         let (is_root, fval, skip_span) = if is_thm {
             let sp = self.skip_body()?;
-            (!self.has_more_vals(), None, Some(sp))
+            (is_entry && !self.has_more_vals(), None, Some(sp))
         } else {
             let save = self.pos;
             let sp = self.skip_body()?;
-            if !self.has_more_vals() {
+            if is_entry && !self.has_more_vals() {
                 (true, None, Some(sp))
             } else {
                 self.pos = save;

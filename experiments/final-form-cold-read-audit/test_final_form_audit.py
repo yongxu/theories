@@ -16,6 +16,7 @@ if str(AUDIT_DIR) not in sys.path:
     sys.path.insert(0, str(AUDIT_DIR))
 
 import audit_final_form  # noqa: E402
+import rehearse_human_audit  # noqa: E402
 
 
 class FinalFormAuditTests(unittest.TestCase):
@@ -128,17 +129,31 @@ class FinalFormAuditTests(unittest.TestCase):
             self.assertFalse(res["passed"])
             self.assertEqual(len(res["normative_wisdom_violations"]), 1)
 
-    def test_08_front_audit_catches_489_677_oracle_quirk_and_mw1_drift(self) -> None:
-        cats = {f.category for f in self.findings}
-        self.assertIn("p1_1_oracle_quirk_wording", cats)
-        self.assertIn("experiments_dir_count", cats)
-        self.assertIn("stale_tests_row_count", cats)
-
-        readme_zh_quirks = [
+    def test_08_front_audit_clean_live_and_catches_injected_drift(self) -> None:
+        # Unrendered HC1 targets README.md and README.zh.md sync on make research-render during train;
+        # all templates and hand-maintained front docs must have zero HIGH/MEDIUM findings.
+        high_or_med = [
             f for f in self.findings
-            if f.file == "README.zh.md" and f.category == "p1_1_oracle_quirk_wording"
+            if f.severity in ("HIGH", "MEDIUM") and f.file not in ("README.md", "README.zh.md")
         ]
-        self.assertEqual(len(readme_zh_quirks), 1)
+        self.assertEqual(high_or_med, [], msg=str(high_or_med))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            readme_zh = troot / "README.zh.md"
+            readme_zh.write_text(
+                "保留 `1` 项待修的 Lean 预言机兼容发现\n158 个实验目录\n",
+                encoding="utf-8",
+            )
+            guide = troot / "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md"
+            guide.parent.mkdir(parents=True, exist_ok=True)
+            guide.write_text("489 core unit + 188 E2E = 677\n", encoding="utf-8")
+
+            synthetic_findings = audit_final_form.audit_front_pages(troot, self.receipts)
+            cats = {f.category for f in synthetic_findings}
+            self.assertIn("p1_1_oracle_quirk_wording", cats)
+            self.assertIn("experiments_dir_count", cats)
+            self.assertIn("runtime_test_count", cats)
 
     def test_09_markdown_links_three_doors_resolve_cleanly(self) -> None:
         self.assertTrue(self.links["passed"], msg=str(self.links["broken_links"]))
@@ -185,6 +200,16 @@ class FinalFormAuditTests(unittest.TestCase):
 
         rc = audit_final_form.main(["--check-only"])
         self.assertEqual(rc, 0)
+
+    def test_13_human_audit_rehearsal_passes_and_preserves_zero_external_reviews(self) -> None:
+        s1 = rehearse_human_audit.check_step_1_core_receipt(REPO_ROOT)
+        s4 = rehearse_human_audit.check_step_4_failed_predictions(REPO_ROOT)
+        s5 = rehearse_human_audit.check_step_5_firewalls_and_review_standing(REPO_ROOT)
+        self.assertTrue(s1["passed"], msg=str(s1))
+        self.assertTrue(s4["passed"], msg=str(s4))
+        self.assertTrue(s5["passed"], msg=str(s5))
+        self.assertEqual(s5["external_human_reviews_completed"], 0)
+        self.assertEqual(s5["status"], "STATUS: AWAITING_EXTERNAL_HUMAN_REVIEW")
 
 
 if __name__ == "__main__":

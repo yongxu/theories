@@ -3,6 +3,7 @@
 
 extern crate alloc;
 
+mod graph;
 mod lex;
 mod macros;
 mod parser;
@@ -14,7 +15,11 @@ use alloc::{
     collections::{BTreeMap, BTreeSet},
     vec::Vec,
 };
-use daoli_kernel::{Env, KernelBudget};
+use daoli_kernel::{Env, KernelBudget, TaintEffect};
+pub use graph::{
+    encode_goal_graph, encode_goal_graph_with_guitu, prune_bundle_to_root, MAX_MODULES,
+    USER_ID_FLOOR,
+};
 use lex::tokenize;
 pub use prelude::PRELUDE_DCERT;
 use types::{is_guitu_sym, stub_eff, Dec};
@@ -55,6 +60,7 @@ pub fn encode_goal_bundle_with_guitu(
         domain_scopes: Vec::new(),
         decls: Vec::new(),
         next_id: 1,
+        own_taint: TaintEffect::clean_s1(),
         budget: KernelBudget::default(),
     }
     .compile(guitu)

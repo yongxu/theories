@@ -287,7 +287,8 @@
         "DiscreteCausalSpacetime",
         "CoAlignmentGrandUnification",
         "AlignmentDeepFrontiers",
-        "ExchangeLawRepresentation"
+        "ExchangeLawRepresentation",
+        "TransitionGluingSplit"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -377,7 +378,8 @@
         "DiscreteCausalSpacetime",
         "CoAlignmentGrandUnification",
         "AlignmentDeepFrontiers",
-        "ExchangeLawRepresentation"
+        "ExchangeLawRepresentation",
+        "TransitionGluingSplit"
       ],
       "compat_alias_modules": []
     }

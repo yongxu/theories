@@ -1,0 +1,383 @@
+{
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "preregistered_predictions_sha256": "9421237936d16b14a4eeb90648552b26a86dad02d710cc23eb979ed934227d4b",
+  "verdicts": {
+    "P_DYN_1": "SUPPORTED",
+    "P_DYN_2": "DEFEATED",
+    "P_DYN_3": "SUPPORTED",
+    "P_DYN_4": "DEFEATED",
+    "P_DYN_5": "DEFEATED",
+    "P_DYN_6": "SUPPORTED",
+    "P_DYN_7": "DEFEATED"
+  },
+  "supported_count": 3,
+  "defeated_count": 4,
+  "scored_predictions": [
+    {
+      "id": "P_DYN_1",
+      "pillar": "exp1_coupled_su2_qrf_backreaction",
+      "verdict": "SUPPORTED",
+      "claim": "On both triangle (V=3, E=3) and tetrahedron (V=4, E=6) coupled SU(2)-QRF + matter networks (G=0.1, lam=1.0), (i) a matter entropy pulse (r_0=(0.7,0,0) vs reference (0,0,0.4)) starting from flat links induces nonzero loop holonomy (D_hol > 1e-4 at G>0 vs <= 1e-12 at G=0 or equilibrium), (ii) a holonomy twist (D_hol > 0.1) deflects parallel-transported matter (trace distance > 1e-3), (iii) coupled gradient-proximal updates monotonically decay generalized free energy F (max_step_delta_F <= 1e-12 across 25 steps on both graphs), and (iv) frozen-cut evolution leaves strictly higher balance violation (balance_residual_frozen > 5.0 * balance_residual_coupled) and higher final free energy (F_frozen_final > F_coupled_final).",
+      "success_criterion": "tri_pulse_holonomy > 1e-4 and tet_pulse_holonomy > 1e-4 and flat_eq_holonomy <= 1e-12 and g0_holonomy <= 1e-12 and transport_deflection_tr > 1e-3 and tri_max_delta_F <= 1e-12 and tet_max_delta_F <= 1e-12 and tri_balance_ratio > 5.0 and tet_balance_ratio > 5.0 and tri_F_frozen > tri_F_coupled and tet_F_frozen > tet_F_coupled",
+      "defeater": "Any flat/equilibrium point exceeds 1e-12 holonomy, matter pulse fails to induce >1e-4 holonomy, transport deflection fails to exceed 1e-3, coupled free energy increases by >1e-12, or frozen-cut evolution fails to leave >5x higher balance residual and strictly higher final F.",
+      "observed": {
+        "tri_pulse_holonomy": 0.0048204699503508405,
+        "tet_pulse_holonomy": 0.0018424531803758802,
+        "flat_eq_holonomy": 0.0,
+        "g0_holonomy": 0.0,
+        "transport_deflection_tr": 0.11104757996008899,
+        "tri_max_delta_F": -0.000100300492338981,
+        "tet_max_delta_F": -8.386090573381244e-06,
+        "tri_balance_ratio": 36.27042167878459,
+        "tet_balance_ratio": 254.06634409901284,
+        "tri_F_coupled": 0.0023993485442090085,
+        "tri_F_frozen": 0.41358897589679194,
+        "tet_F_coupled": 0.0014851758597033866,
+        "tet_F_frozen": 0.8207857136052772
+      }
+    },
+    {
+      "id": "P_DYN_2",
+      "pillar": "exp1_coupled_su2_qrf_backreaction",
+      "verdict": "DEFEATED",
+      "claim": "Naive perturbative linear scaling of matter-induced triangle holonomy response (0.90 <= (D_hol(G) / G) / (D_hol(0.01) / 0.01) <= 1.10) holds uniformly across the strong-coupling sweep G in {0.01, 0.05, 0.25, 1.0, 2.5}.",
+      "success_criterion": "min_normalized_response_ratio >= 0.90 and max_normalized_response_ratio <= 1.10 across G in {0.01, 0.05, 0.25, 1.0, 2.5}",
+      "defeater": "Compact SU(2) saturation and diminishing 1/(4G) curvature stiffness drive (D_hol(G)/G)/(D_hol(0.01)/0.01) strictly outside [0.90, 1.10] at G >= 1.0 (expected honest defeat exposing breakdown of linear backreaction extrapolation).",
+      "observed": {
+        "min_normalized_response_ratio": 2.1053510259351114e-12,
+        "max_normalized_response_ratio": 1.0
+      }
+    },
+    {
+      "id": "P_DYN_3",
+      "pillar": "exp2_finite_capacity_uv_bounce",
+      "verdict": "SUPPORTED",
+      "claim": "Comparing continuum Raychaudhuri collapse (A(0)=1.0, theta(0)=-2.0, tau_caustic=1.0) against finite-capacity non-commutative (A_hat, theta_hat) unitary evolution (dim=28, hbar=1.0, G=0.05, A_min=4*hbar*G=0.20) over t in [0, 1.4]: (i) continuum collapses to caustic (A_cont_min <= 1e-6) while quantum evolution maintains a strictly positive area floor (<A>_min >= A_min > 0), (ii) unitary error stays < 1e-12, (iii) Robertson uncertainty min_t(dA*dtheta - 0.5*|<[A_hat, theta_hat]>|) >= -1e-12 holds at all steps, and (iv) smooth-quotient failure occurs at the UV bounce with (dA/<A>)_max >= 0.25 and (dA/<A>)_max >= 2.0 * (dA/<A>)_init.",
+      "success_criterion": "A_cont_min <= 1e-6 and q_area_min >= A_min and A_min > 0.0 and unitarity_err < 1e-12 and min_uncertainty_margin >= -1e-12 and rel_fluct_max >= 0.25 and rel_fluct_max >= 2.0 * rel_fluct_init",
+      "defeater": "Continuum avoids collapse, quantum <A>_min breaches A_min, unitarity error >= 1e-12, Robertson uncertainty is violated, or relative area fluctuation fails to reach O(1) (>= 0.25 and >= 2x initial) at bounce.",
+      "observed": {
+        "A_cont_min": 0.0,
+        "A_min": 0.2,
+        "q_area_min": 0.4302137229605979,
+        "unitarity_err": 1.3943773750439434e-14,
+        "min_uncertainty_margin": 0.0006530011395061396,
+        "rel_fluct_init": 0.08999999993644217,
+        "rel_fluct_max": 0.7963515950127072
+      }
+    },
+    {
+      "id": "P_DYN_4",
+      "pillar": "exp2_finite_capacity_uv_bounce",
+      "verdict": "DEFEATED",
+      "claim": "The continuum Raychaudhuri mean trajectory A_cont(t) tracks the finite-capacity quantum expectation <A(t)> within 20% relative error (max_t |<A(t)> - A_cont(t)| / max(<A(t)>, 1e-12) <= 0.20) across the full evolution window t in [0, 1.4] past tau_caustic=1.0.",
+      "success_criterion": "max_rel_trajectory_err <= 0.20 across t in [0, 1.4]",
+      "defeater": "Continuum caustic collapse vs UV bounce divergence drives max_rel_trajectory_err > 0.20 (expected honest defeat demonstrating failure of smooth semiclassical quotient extrapolation across the UV bounce).",
+      "observed": {
+        "max_rel_trajectory_err": 1.0
+      }
+    },
+    {
+      "id": "P_DYN_5",
+      "pillar": "exp2_finite_capacity_uv_bounce",
+      "verdict": "DEFEATED",
+      "claim": "In the classical limit G -> 0 (hbar=1.0, G in {0.10, 0.05, 0.02, 0.01}, A_min = 4*hbar*G, initial packet centered at A_init=1.2), the quantum bounce floor <A>_min decreases strictly monotonically with G and satisfies <A>_min(G=0.01) < 0.25 * <A>_min(G=0.10), recovering the zero-area caustic limit as hbar*G -> 0.",
+      "success_criterion": "monotone_decreasing_floor and floor_001 < 0.25 * floor_010",
+      "defeater": "Quantum area floor fails to decrease monotonically as G -> 0 or stays >= 0.25 * floor(0.10) at G=0.01.",
+      "observed": {
+        "monotone_decreasing_floor": true,
+        "floor_010": 0.5616368815647774,
+        "floor_001": 0.2711527855704969
+      }
+    },
+    {
+      "id": "P_DYN_6",
+      "pillar": "exp3_quantum_switch_and_nonabelian_bmv",
+      "verdict": "SUPPORTED",
+      "claim": "(a) Multi-step Quantum Switch (K in {1, 2, 3}, S_K unitary with unitarity_err < 1e-12) achieves causal-witness control interference max_{K in {1,2,3}} P_switch(|->) > 0.75 for anti-commuting gates, strictly violating the 0.5 convex definite-order bound, whereas commuting gates and full corridor decoherence obey P(|->) <= 0.5 + 1e-12; (b) in the 3-mass non-Abelian BMV interferometer, Abelian commutator excess vanishes (<= 1e-12), non-Abelian commutator excess Delta_BCH(g) scales quadratically O(g^2) across weak g in {0.01, 0.02, 0.04, 0.08} (log-log slope in [1.90, 2.10]), and 3-mass reduced-state trace distance D_tr(rho_123^NA, rho_123^Ab) > 1e-4 at g=0.08.",
+      "success_criterion": "switch_unitarity_err < 1e-12 and max_switch_p_minus > 0.75 and commuting_p_minus <= 0.5 + 1e-12 and decohered_p_minus <= 0.5 + 1e-12 and abelian_bch_max <= 1e-12 and 1.90 <= weak_bch_slope <= 2.10 and bmv_3mass_trace_dist_008 > 1e-4",
+      "defeater": "Switch fails unitarity or fails to violate 0.5 bound (>0.75), commuting/decohered switch violates 0.5, Abelian BMV has nonzero commutator excess, weak non-Abelian excess exits O(g^2) slope [1.90, 2.10], or 3-mass trace distance <= 1e-4 at g=0.08.",
+      "observed": {
+        "switch_unitarity_err": 5.329070518200751e-15,
+        "max_switch_p_minus": 0.9999999999999988,
+        "commuting_p_minus": 0.0,
+        "decohered_p_minus": 0.4999999999999994,
+        "abelian_bch_max": 6.955527313080394e-16,
+        "weak_bch_slope": 2.002924564645888,
+        "bmv_3mass_trace_dist_008": 0.018956269856900174
+      }
+    },
+    {
+      "id": "P_DYN_7",
+      "pillar": "exp3_quantum_switch_and_nonabelian_bmv",
+      "verdict": "DEFEATED",
+      "claim": "Weak-coupling O(G^2) quadratic scaling of the 3-mass non-Abelian commutator phase excess (Delta_BCH(g) / (C_weak * g^2) >= 0.75, where C_weak = Delta_BCH(0.01) / 0.01^2) holds uniformly across the strong-coupling sweep g in {0.5, 1.0, 2.5, 5.0}.",
+      "success_criterion": "min_strong_bch_quad_ratio >= 0.75 across g in {0.5, 1.0, 2.5, 5.0}",
+      "defeater": "Unitary norm saturation (||U_NA - U_sum||_op <= 2.0) drives Delta_BCH(g) / (C_weak * g^2) strictly below 0.75 at strong coupling g >= 1.0 (expected honest defeat exposing breakdown of perturbative O(G^2) extrapolation).",
+      "observed": {
+        "min_strong_bch_quad_ratio": 0.2661252643272543,
+        "c_weak": 0.2792083203688682
+      }
+    }
+  ],
+  "exp1_coupled_su2_qrf_backreaction": {
+    "tri_pulse_holonomy": 0.0048204699503508405,
+    "tet_pulse_holonomy": 0.0018424531803758802,
+    "flat_eq_holonomy": 0.0,
+    "g0_holonomy": 0.0,
+    "twist_D_hol": 0.40047158601366134,
+    "transport_deflection_tr": 0.11104757996008899,
+    "triangle_relaxation": {
+      "graph": "triangle",
+      "F_initial": 1.5400492298326505,
+      "F_coupled_final": 0.0023993485442090085,
+      "F_frozen_final": 0.41358897589679194,
+      "max_step_delta_F": -0.000100300492338981,
+      "balance_residual_coupled": 0.06825669994914621,
+      "balance_residual_frozen": 2.4756992895578076,
+      "balance_ratio_frozen_over_coupled": 36.27042167878459,
+      "coupled_D_hol_final": 0.01072273639510753,
+      "frozen_D_hol_final": 0.40047158601366134
+    },
+    "tetrahedron_relaxation": {
+      "graph": "tetrahedron",
+      "F_initial": 2.2601424041494638,
+      "F_coupled_final": 0.0014851758597033866,
+      "F_frozen_final": 0.8207857136052772,
+      "max_step_delta_F": -8.386090573381244e-06,
+      "balance_residual_coupled": 0.015891190251091855,
+      "balance_residual_frozen": 4.0374166104767815,
+      "balance_ratio_frozen_over_coupled": 254.06634409901284,
+      "coupled_D_hol_final": 0.0017554794600228968,
+      "frozen_D_hol_final": 0.5677102318161884
+    },
+    "strong_coupling_sweep": [
+      {
+        "G": 0.01,
+        "D_hol": 0.018642876611096808,
+        "D_hol_over_G": 1.8642876611096808,
+        "normalized_response_ratio": 1.0
+      },
+      {
+        "G": 0.05,
+        "D_hol": 0.014610695593167963,
+        "D_hol_over_G": 0.2922139118633592,
+        "normalized_response_ratio": 0.15674293080362103
+      },
+      {
+        "G": 0.25,
+        "D_hol": 1.9625998746910832e-11,
+        "D_hol_over_G": 7.850399498764333e-11,
+        "normalized_response_ratio": 4.210937862503224e-11
+      },
+      {
+        "G": 1.0,
+        "D_hol": 1.9625841725104203e-11,
+        "D_hol_over_G": 1.9625841725104203e-11,
+        "normalized_response_ratio": 1.0527260430089583e-11
+      },
+      {
+        "G": 2.5,
+        "D_hol": 9.812449849888591e-12,
+        "D_hol_over_G": 3.924979939955436e-12,
+        "normalized_response_ratio": 2.1053510259351114e-12
+      }
+    ],
+    "min_normalized_response_ratio": 2.1053510259351114e-12,
+    "max_normalized_response_ratio": 1.0
+  },
+  "exp2_finite_capacity_uv_bounce": {
+    "main_bounce": {
+      "dim": 28,
+      "G": 0.05,
+      "A_min": 0.2,
+      "unitarity_err": 1.3943773750439434e-14,
+      "norm_final": 1.0000000000000373,
+      "A_cont_min": 0.0,
+      "q_area_min": 0.4302137229605979,
+      "rel_fluct_init": 0.08999999993644217,
+      "rel_fluct_max": 0.7963515950127072,
+      "min_uncertainty_margin": 0.0006530011395061396,
+      "max_rel_trajectory_err": 1.0,
+      "trajectory_samples": [
+        {
+          "t": 0.0,
+          "q_area_mean": 1.0,
+          "q_area_std": 0.08999999993644217,
+          "q_rel_fluct": 0.08999999993644217,
+          "a_continuum": 1.0,
+          "rel_trajectory_err": 0.0
+        },
+        {
+          "t": 0.19999999999999998,
+          "q_area_mean": 0.793915720263964,
+          "q_area_std": 0.15218042288919953,
+          "q_rel_fluct": 0.19168334749512458,
+          "a_continuum": 0.6400000000000001,
+          "rel_trajectory_err": 0.19386909256915758
+        },
+        {
+          "t": 0.39999999999999997,
+          "q_area_mean": 0.5904712489658389,
+          "q_area_std": 0.2566742554061093,
+          "q_rel_fluct": 0.43469390906949795,
+          "a_continuum": 0.3600000000000001,
+          "rel_trajectory_err": 0.3903174784030382
+        },
+        {
+          "t": 0.6,
+          "q_area_mean": 0.4411748911825089,
+          "q_area_std": 0.33023179715785345,
+          "q_rel_fluct": 0.7485280866114395,
+          "a_continuum": 0.16000000000000003,
+          "rel_trajectory_err": 0.6373320349869823
+        },
+        {
+          "t": 0.7999999999999999,
+          "q_area_mean": 0.4835851844884194,
+          "q_area_std": 0.3462144386485517,
+          "q_rel_fluct": 0.7159326831214008,
+          "a_continuum": 0.04000000000000003,
+          "rel_trajectory_err": 0.9172844799984605
+        },
+        {
+          "t": 0.9999999999999999,
+          "q_area_mean": 0.6562621438752977,
+          "q_area_std": 0.341726377065629,
+          "q_rel_fluct": 0.5207162720794748,
+          "a_continuum": 1.232595164407831e-32,
+          "rel_trajectory_err": 1.0
+        },
+        {
+          "t": 1.2,
+          "q_area_mean": 0.8395204444795626,
+          "q_area_std": 0.3812563520518628,
+          "q_rel_fluct": 0.45413587549760276,
+          "a_continuum": 0.0,
+          "rel_trajectory_err": 1.0
+        },
+        {
+          "t": 1.4,
+          "q_area_mean": 1.0389486829317955,
+          "q_area_std": 0.4263885191031999,
+          "q_rel_fluct": 0.4104038304374955,
+          "a_continuum": 0.0,
+          "rel_trajectory_err": 1.0
+        }
+      ]
+    },
+    "classical_limit_sweep": [
+      {
+        "G": 0.1,
+        "A_min_theoretical": 0.4,
+        "q_area_min": 0.5616368815647774,
+        "unitarity_err": 2.0674133185803015e-14
+      },
+      {
+        "G": 0.05,
+        "A_min_theoretical": 0.2,
+        "q_area_min": 0.4009762562161521,
+        "unitarity_err": 2.0667524988056677e-14
+      },
+      {
+        "G": 0.02,
+        "A_min_theoretical": 0.08,
+        "q_area_min": 0.30426300708315884,
+        "unitarity_err": 2.2175044293329006e-14
+      },
+      {
+        "G": 0.01,
+        "A_min_theoretical": 0.04,
+        "q_area_min": 0.2711527855704969,
+        "unitarity_err": 2.2153018731781156e-14
+      }
+    ],
+    "monotone_decreasing_floor": true,
+    "floor_010": 0.5616368815647774,
+    "floor_001": 0.2711527855704969
+  },
+  "exp3_quantum_switch_and_nonabelian_bmv": {
+    "switch_steps": [
+      {
+        "k_steps": 1.0,
+        "unitarity_err": 1.7763568394002505e-15,
+        "p_minus": 0.9999999999999988
+      },
+      {
+        "k_steps": 2.0,
+        "unitarity_err": 3.552713678800501e-15,
+        "p_minus": 0.0
+      },
+      {
+        "k_steps": 3.0,
+        "unitarity_err": 5.329070518200751e-15,
+        "p_minus": 0.9999999999999971
+      }
+    ],
+    "switch_unitarity_err": 5.329070518200751e-15,
+    "max_switch_p_minus": 0.9999999999999988,
+    "commuting_p_minus": 0.0,
+    "decohered_p_minus": 0.4999999999999994,
+    "weak_bmv_rows": [
+      {
+        "g_eff": 0.01,
+        "delta_bch_na": 2.7920832036886824e-05,
+        "delta_bch_ab": 1.734723475976807e-18,
+        "trace_dist_na_vs_ab": 0.002307155977582075
+      },
+      {
+        "g_eff": 0.02,
+        "delta_bch_na": 0.00011178548738190953,
+        "delta_bch_ab": 1.1102230246251565e-16,
+        "trace_dist_na_vs_ab": 0.004632358877388124
+      },
+      {
+        "g_eff": 0.04,
+        "delta_bch_na": 0.00044793994634729746,
+        "delta_bch_ab": 2.220446049250313e-16,
+        "trace_dist_na_vs_ab": 0.009336466901529726
+      },
+      {
+        "g_eff": 0.08,
+        "delta_bch_na": 0.0017978335268278877,
+        "delta_bch_ab": 1.3877787807814457e-17,
+        "trace_dist_na_vs_ab": 0.018956269856900174
+      }
+    ],
+    "strong_bmv_rows": [
+      {
+        "g_eff": 0.5,
+        "delta_bch_na": 0.07171252622499709,
+        "delta_bch_ab": 2.2887833992611187e-16,
+        "trace_dist_na_vs_ab": 0.13518090641417896,
+        "quad_extrap_ratio": 1.0273694728044795
+      },
+      {
+        "g_eff": 1.0,
+        "delta_bch_na": 0.2840501351236466,
+        "delta_bch_ab": 1.6653345369377348e-16,
+        "trace_dist_na_vs_ab": 0.30509958311540664,
+        "quad_extrap_ratio": 1.017341226609514
+      },
+      {
+        "g_eff": 2.5,
+        "delta_bch_na": 1.3684866090638075,
+        "delta_bch_ab": 3.510833468576701e-16,
+        "trace_dist_na_vs_ab": 0.860232846513948,
+        "quad_extrap_ratio": 0.7842096437561
+      },
+      {
+        "g_eff": 5.0,
+        "delta_bch_na": 1.857609701513344,
+        "delta_bch_ab": 6.955527313080394e-16,
+        "trace_dist_na_vs_ab": 0.8226219348074427,
+        "quad_extrap_ratio": 0.2661252643272543
+      }
+    ],
+    "abelian_bch_max": 6.955527313080394e-16,
+    "weak_bch_slope": 2.002924564645888,
+    "c_weak": 0.2792083203688682,
+    "bmv_3mass_trace_dist_008": 0.018956269856900174,
+    "min_strong_bch_quad_ratio": 0.2661252643272543
+  }
+}

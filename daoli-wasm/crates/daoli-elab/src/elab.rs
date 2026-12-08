@@ -4466,9 +4466,8 @@ fn apply_import_seed(
         state.readings.insert(name.clone(), (*id, summary.clone()));
     }
     for d in &seed.decls {
-        let mut kb = state.budget.clone();
+        let mut kb = KernelBudget::default();
         state.env.add_decl(d.clone(), &mut kb)?;
-        state.budget = kb;
         decl_inputs.push(d.clone());
     }
     for (k, v) in &seed.name_to_id {
