@@ -209,6 +209,24 @@ class InARepository(unittest.TestCase):
             self.assertEqual(files.read(rel), expected)
         self.assertIsNotNone(files._cache)
 
+    def test_tracked_workboard_snapshot_passes_check_and_hooks_do_not_dirty_it(self):
+        base = git(self.root, 'rev-parse', 'HEAD').strip()
+        write(self.root, '.gitignore', '')
+        git(self.root, 'add', '-f', '.gitignore', board.BOARD)
+        git(self.root, 'commit', '-q', '-m', 'Track slim workboard snapshot')
+        self.assertEqual(board.check(base, root=self.root)['errors'], [])
+        # Editing and committing a row triggers the post-commit hook (`view --quiet`),
+        # which must not dirty the tracked snapshot.
+        write(self.root, '_process/board/rows/AA.md',
+              (self.root / '_process/board/rows/AA.md').read_text().replace('claimed', 'working'))
+        commit(self.root, 'Row AA: update state', '_process/board/rows/AA.md')
+        self.assertEqual(git(self.root, 'status', '--porcelain'), '')
+        self.assertEqual(board.check(base, root=self.root)['errors'], [])
+        # Explicit `write_view(quiet=False)` refreshes the tracked snapshot cleanly.
+        res = board.write_view(self.root, quiet=False)
+        self.assertTrue(res['written'])
+        self.assertIn('working', self.view_text())
+
 
 if __name__ == '__main__':
     unittest.main()

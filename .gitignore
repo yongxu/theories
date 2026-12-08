@@ -32,5 +32,5 @@ experiments/guardian-anarchy/
 verification-history/
 verification-runs/
 
-# The board page is a view of _process/board/ (tools/research/board.py)
-/_process/BECOMING-WORKBOARD.md
+# The board page (_process/BECOMING-WORKBOARD.md) is assembled from _process/board/ (tools/research/board.py)
+# and tracked as a slim snapshot so fresh clones and GitHub links resolve without 404.

@@ -850,7 +850,7 @@ def outputs(manifest: dict, sources: dict) -> dict[str, str]:
     base = OUT.relative_to(ROOT).as_posix()
     parts = layout(manifest, sources)
     files = {
-        base + "/data/lean-index.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        base + "/data/lean-index.json": json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n",
         base + "/data/source-index.json": json.dumps(sources, ensure_ascii=False, indent=2) + "\n",
         base + "/LEAN-INDEX.md": render_index(manifest, sources, parts),
         base + "/LEAN-DECLARATIONS.md": render_declarations(manifest, sources, parts=parts),

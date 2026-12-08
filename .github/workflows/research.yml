@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Full history is required here:
+      # - `research.py check --strict-fresh` calls `registry.reviewed_version()` (`git log` + `git cat-file`)
+      #   across 518 GROWN records and `lineage.render()` (`git show <commit>:<path>`).
+      # - `research.py links` checks `oversized_links(..., since='196b32e21')` (107 grandfathered links).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -18,3 +22,5 @@ jobs:
       # catalogue included) fails here; locally `make research-check` only reports stale indexes.
       - name: Check records, evidence bindings, preservation and generated navigation (strict freshness)
         run: make research-check-strict
+      - name: Check relative links and anchors
+        run: make research-links

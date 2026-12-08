@@ -288,12 +288,17 @@ def record_path(root=ROOT) -> Path:
 
 
 def write_view(root=ROOT, quiet=False) -> dict:
-    """Write the view read-only at the board's path. If the page there is not what this tool last wrote (an edit made
-    to the view, or a page from before the cut-over that git left), move it aside first, never lose it."""
+    """Write the view at the board's path. When `BOARD` is tracked in git and `quiet` is True (git hooks), skip
+    overwriting so feature-branch commits and merge-train merges do not dirty a tracked file; run `board.py view`
+    explicitly (`quiet=False`) to refresh the committed snapshot. When untracked, write read-only and preserve any
+    manual edits to `tmp/board-unincorporated/`."""
     root = Path(root)
     files = Files(root)
     if not files.exists():
         return {'written': False, 'reason': f'no {FOLDER}/ here (before the cut-over)'}
+    tracked = bool(git('ls-files', '--', BOARD, root=root, check=False).strip())
+    if quiet and tracked:
+        return {'written': False, 'reason': 'tracked_hook_skip'}
     page = view(files=files)
     target, record = root / BOARD, record_path(root)
     moved = None
@@ -310,7 +315,7 @@ def write_view(root=ROOT, quiet=False) -> dict:
             return {'written': False, 'reason': 'current', 'moved_aside': None}
         target.chmod(0o644)
     target.write_text(page, encoding='utf-8')
-    target.chmod(0o444)
+    target.chmod(0o644 if tracked else 0o444)
     record.write_text(hashlib.sha256(page.encode()).hexdigest() + '\n')
     if moved and not quiet:
         print(f'board: the page held an edit made to the view; kept at {moved.relative_to(root)}. '
@@ -429,8 +434,6 @@ def check(base='main', root=ROOT, reach=None) -> dict:
     merge_base = git('merge-base', base, 'HEAD', root=root).strip()
     head, old = Files(root, 'HEAD'), Files(root, merge_base)
     errors = []
-    if git('ls-files', '--', BOARD, root=root).strip():
-        errors.append(f'{BOARD} is tracked; it is a view of {FOLDER}/')
     try:
         page = view(files=head)
     except (ValueError, KeyError, RuntimeError) as e:
