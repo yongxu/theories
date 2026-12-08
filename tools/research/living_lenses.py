@@ -278,6 +278,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "FrontierB",
             "AttentionCommonsFraming",
             "CoAlignmentGrandUnification",
+            "AlignmentDeepFrontiers",
         ],
         "razor": {
             "native_predicament_en": "When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?",

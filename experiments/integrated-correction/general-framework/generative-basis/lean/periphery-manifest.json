@@ -1948,6 +1948,20 @@
       "receipt": "coalignment-grand-unification/coalignment-grand-unification-verification.json",
       "checker": "coalignment-grand-unification/check_coalignment_grand_unification.py",
       "tamper_test": "coalignment-grand-unification/test_coalignment_grand_unification_tampers.py"
+    },
+    {
+      "module": "AlignmentDeepFrontiers",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "mathlib-nonconvex-superposition-lag-subspace-ablation-pareto-continuous-attention-commons-capacity-cliff-and-circuit-depth-deception-wall",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+      "receipt": "alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
+      "checker": "alignment-deep-frontiers/check_alignment_deep_frontiers.py",
+      "tamper_test": "alignment-deep-frontiers/test_alignment_deep_frontiers_tampers.py"
     }
   ]
 }

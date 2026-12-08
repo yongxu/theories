@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 137,
+  "manifest_total_modules": 138,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 121,
+    "living-lens": 122,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 46,
+  "zero_fan_in_total": 47,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -208,7 +208,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 58,
+      "fan_in": 59,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -218,7 +218,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 38,
+      "fan_in": 39,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -229,7 +229,7 @@
     {
       "module": "ProbabilityCore",
       "role": "spine-operational",
-      "fan_in": 28,
+      "fan_in": 29,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -275,16 +275,17 @@
       "id": "L-align",
       "en": "Alignment, Adversarial Oversight & Runtime Guards",
       "zh": "对齐、对抗监督与运行期护轨",
-      "module_count": 14,
+      "module_count": 15,
       "zero_axiom_count": 8,
-      "mathlib_count": 6,
+      "mathlib_count": 7,
       "verified_pillar_coverage": {
-        "P1": 12,
-        "P2": 12,
-        "P3": 11,
-        "P4": 9
+        "P1": 13,
+        "P2": 13,
+        "P3": 12,
+        "P4": 10
       },
       "modules": [
+        "AlignmentDeepFrontiers",
         "AlignmentFrontiers",
         "AlignmentLimits",
         "AlignmentReals",
@@ -716,7 +717,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 1,
       "direct_pillars": [
         "P2"
@@ -1338,7 +1339,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 58,
+      "fan_in": 59,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1473,7 +1474,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 38,
+      "fan_in": 39,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -2079,7 +2080,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 28,
+      "fan_in": 29,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4163,6 +4164,34 @@
         "MindGenesisChain",
         "OrderCondensation",
         "ReflexiveEpistemicGame"
+      ]
+    },
+    {
+      "module": "AlignmentDeepFrontiers",
+      "source": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentReals",
+        "ConstructiveSynthesis",
+        "OperationalSpace",
+        "ProbabilityCore"
       ]
     }
   ]

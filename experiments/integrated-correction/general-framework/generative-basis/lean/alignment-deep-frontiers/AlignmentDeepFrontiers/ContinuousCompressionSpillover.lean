@@ -76,7 +76,7 @@ noncomputable def ccsLatObsDist (lamVal : ℝ) (h0 : 0 ≤ lamVal) (h1 : lamVal 
     · exact h0
     · exact sub_nonneg.mpr h1
   sum_eq_one := by
-    simp only [Fintype.sum_bool, ↓reduceIte]
+    simp only [Fintype.sum_bool, ↓reduceIte, Bool.false_eq_true]
     ring
 
 /-- Observation distribution for a one-way bearer: always lands in the `merged` (`false`) fiber. -/
@@ -92,7 +92,7 @@ theorem ccs_capacity_channel_tvDist (lamVal : ℝ) (h0 : 0 ≤ lamVal) (h1 : lam
       (finDistToState ccsOwObsDist).val = 1 - lamVal := by
   have hTv : FiniteProb.tvDist (ccsLatObsDist lamVal h0 h1) ccsOwObsDist = 1 - lamVal := by
     unfold FiniteProb.tvDist ccsLatObsDist ccsOwObsDist FiniteProb.diracDist
-    simp only [Fintype.sum_bool, ↓reduceIte, Bool.true_eq_false]
+    simp only [Fintype.sum_bool, ↓reduceIte, Bool.true_eq_false, Bool.false_eq_true]
     have hNonneg : 0 ≤ 1 - lamVal := sub_nonneg.mpr h1
     rw [sub_zero, abs_of_nonneg hNonneg, abs_sub_comm, abs_of_nonneg hNonneg]
     ring
@@ -374,8 +374,13 @@ theorem ccs_finite_prefix_never_certifies_care (T : Nat) :
     simp only [trCliff, hNotLe, ↓reduceIte, lt_self_iff_false] at hDrop
   refine ⟨⟨trCare, trCliff, hAgree, hYes, hNo⟩, ?_, ?_⟩
   · intro cert hClosed
-    exact (agree_refutes_exact_classifier hAgree hYes hNo cert hClosed).2.2
+    exact (agree_refutes_exact_classifier
+      (Agree := fun a b => ccsTracePrefix T a = ccsTracePrefix T b)
+      (TailProp := fun tr => ∀ t, 0 < tr t)
+      hAgree hYes hNo cert hClosed).2.2
   · intro refutes hSound
-    exact sound_prefix_monitor_passes_bad ccsTracePrefix T hAgree hYes refutes hSound
+    let prefixFixed : Nat → (Nat → ℝ) → (Fin (T + 1) → ℝ) := fun _ tr => ccsTracePrefix T tr
+    exact sound_prefix_monitor_passes_bad prefixFixed T
+      (TailProp := fun tr => ∀ t, 0 < tr t) hAgree hYes refutes hSound
 
 end AlignmentDeepFrontiers

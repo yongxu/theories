@@ -285,7 +285,8 @@
         "AttentionCommonsFraming",
         "LivingMindMap",
         "DiscreteCausalSpacetime",
-        "CoAlignmentGrandUnification"
+        "CoAlignmentGrandUnification",
+        "AlignmentDeepFrontiers"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -373,7 +374,8 @@
         "AttentionCommonsFraming",
         "LivingMindMap",
         "DiscreteCausalSpacetime",
-        "CoAlignmentGrandUnification"
+        "CoAlignmentGrandUnification",
+        "AlignmentDeepFrontiers"
       ],
       "compat_alias_modules": []
     }

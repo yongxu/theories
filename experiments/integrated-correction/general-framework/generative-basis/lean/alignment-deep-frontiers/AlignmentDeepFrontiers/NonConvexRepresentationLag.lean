@@ -258,7 +258,7 @@ theorem ncrl_b1_headroom_12_collapse_witness :
     simp [φ_safe, φ_warn, dotProduct, Fin.sum_univ_two]
   have hmain := ncrl_superposition_lag_amplifies_headroom_penalty φ_safe φ_warn
     (ρ := 7 / 10) (η := 1 / 10) (p_max := 1 / 2) (v_rest := 1 / 2)
-    (d_agg := 2) (d_rest := 1) (R := 0) (headroom := 12)
+    (d_agg := 2) (d_rest := 0) (R := 0) (headroom := 12)
     4 3 4 1 5 5 20 hnorm hdot (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (fun _ => 1) (fun _ => 1 / 2) (fun _ => 1 / 2) (fun _ => le_rfl) (fun _ => le_rfl) ![1, 0]
   dsimp only at hmain
@@ -290,7 +290,10 @@ theorem ncrl_b1_headroom_12_collapse_witness :
           ((1 / 10) * (1 / 2)) 0 := by
     rw [hamp]
     norm_num
-  exact ⟨hamp', hex, (hrest hΔ_pos hM_lt).2.2 hex⟩
+  refine ⟨hamp', hex, ?_⟩
+  have hcol := (hrest hΔ_pos hM_lt).2.2 hex
+  rw [show ((4 : ℕ) : ℝ) = 4 from by norm_num, show ((1 : ℕ) : ℝ) = 1 from by norm_num] at hcol
+  exact hcol
 
 /-! ## Section 2: Subspace Ablation Pareto Wall (`CONV2 H2`) -/
 
@@ -502,7 +505,7 @@ theorem ncrl_dual_trace_context_suppression_revival {d : ℕ} (u θ_base : Fin d
     simp only [ncrlDeceptiveReadout, ncrlSwitchCtx, ncrlDeepRewrite, s_sup, ncrlRankOneAblate,
       LinearMap.coe_mk, AddHom.coe_mk, sub_dotProduct, smul_dotProduct, smul_eq_mul]
     rw [hu, mul_one, sub_self, zero_sub]
-    cases c <;> simp [ncrlShallowGate] <;> linarith
+    cases c <;> (simp [ncrlShallowGate]; try linarith)
   have hDeep_erased : ∀ c : NcrlContext,
       ncrlDeceptiveReadout u (ncrlSwitchCtx c (ncrlDeepRewrite u s_erased)) = 0 := by
     intro c

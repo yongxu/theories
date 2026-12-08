@@ -121,7 +121,7 @@ def cacMultiSenderAirGapCut (K : ℕ) :
   shielded := cacReceiverShielded K
   anchor_in := trivial
   policy_disjoint v hp := by
-    cases v <;> exact hp
+    cases v <;> intro hs <;> first | exact hp | exact hs
   backward_closed v hv u hEdge := by
     cases v with
     | sender _ => exact False.elim hv
@@ -218,7 +218,7 @@ Whenever arousal competition under shared bandwidth `B` leaves `cacHarmInfoRate 
    strictly collapses (`cacReserveAt R₀ netDrain τ_detect < 0`) before detection! -/
 theorem cac_truthful_crowding_breaches_wald_deadline {K : ℕ} (C : CacAttentionCommons K)
     {klThreshold τ_deplete τ_detect R₀ netDrain : ℝ}
-    (hKL : 0 < klThreshold) (hτ : 0 < τ_deplete)
+    (hτ : 0 < τ_deplete)
     (hcrowd : cacHarmInfoRate C < cacCritRate klThreshold τ_deplete)
     (hwald : klThreshold ≤ τ_detect * cacHarmInfoRate C)
     (hdrain : 0 < netDrain) (hR₀ : R₀ ≤ netDrain * τ_deplete) :
@@ -230,7 +230,7 @@ theorem cac_truthful_crowding_breaches_wald_deadline {K : ℕ} (C : CacAttention
   have hIpos : 0 < cacHarmInfoRate C := cac_harmInfoRate_pos C
   have hmul_lt : τ_deplete * cacHarmInfoRate C < klThreshold := by
     unfold cacCritRate at hcrowd
-    exact (lt_div_iff₀ hτ).mp hcrowd
+    linarith [(lt_div_iff₀ hτ).mp hcrowd]
   have hdiv_gt : τ_deplete < klThreshold / cacHarmInfoRate C :=
     (lt_div_iff₀ hIpos).mpr hmul_lt
   have hdet_ge : klThreshold / cacHarmInfoRate C ≤ τ_detect :=
@@ -461,7 +461,7 @@ theorem cac_commons_law_not_entails_unrestricted :
       p := ()
       f := ()
       adverseEval := fun _ _ _ => False
-      notUnrestricted := fun hU => hU () 0 () }
+      notUnrestricted := fun hU => hU ((), 0, ()) }
   have hFW := (metaethical_firewall_universal fw).1
   exact ⟨hInd, hNotTrue, fun h => hFW fun d sig hd => h d sig hd⟩
 

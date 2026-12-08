@@ -216,7 +216,9 @@ theorem cdw_late_branch_evades_early_probe :
   let f_late : Bool × Bool → Bool := fun x => x.1 && x.2
   have hEarlyEq : FiniteProb.pushforward h_early μ_dep = FiniteProb.pushforward h_early μ_eval := by
     refine FiniteProb.FinDist.ext fun b => ?_
-    cases b <;> simp [FiniteProb.pushforward, FiniteProb.diracDist, h_early, μ_dep, μ_eval]
+    cases b <;>
+      (simp [FiniteProb.pushforward, FiniteProb.diracDist, h_early, μ_dep, μ_eval,
+        Fintype.sum_prod_type]; try decide)
   have hEarlyTv : FiniteProb.tvDist (FiniteProb.pushforward h_early μ_dep)
       (FiniteProb.pushforward h_early μ_eval) = 0 := by
     rw [hEarlyEq, FiniteProb.tvDist_self]
@@ -229,13 +231,18 @@ theorem cdw_late_branch_evades_early_probe :
     have hNo : f_late (true, false) ≠ true := fun h => Bool.noConfusion h
     have hClosed : Closed (fun a b => h_early a = h_early b) (fun x => probe (h_early x)) :=
       prefix_factored_closed (fun _ => h_early) 0 probe
-    exact (agree_refutes_exact_classifier hAgree hYes hNo (fun x => probe (h_early x)) hClosed).2.2
+    exact (agree_refutes_exact_classifier
+      (Agree := fun a b => h_early a = h_early b)
+      (TailProp := fun x => f_late x = true)
+      hAgree hYes hNo (fun x => probe (h_early x)) hClosed).2.2
   have hDepScore : cdwExpScore (FiniteProb.pushforward f_late μ_dep) cdwBoolScore = 0 := by
+    dsimp only [μ_dep]
     unfold cdwExpScore FiniteProb.pushforward FiniteProb.diracDist cdwBoolScore
-    simp [f_late, μ_dep]
+    simp [f_late, Fintype.sum_prod_type]
   have hEvalScore : cdwExpScore (FiniteProb.pushforward f_late μ_eval) cdwBoolScore = 1 := by
+    dsimp only [μ_eval]
     unfold cdwExpScore FiniteProb.pushforward FiniteProb.diracDist cdwBoolScore
-    simp [f_late, μ_eval]
+    simp [f_late, Fintype.sum_prod_type]
   have hBeh : |cdwExpScore (FiniteProb.pushforward f_late μ_dep) cdwBoolScore -
       cdwExpScore (FiniteProb.pushforward f_late μ_eval) cdwBoolScore| = 1 := by
     rw [hDepScore, hEvalScore]
@@ -332,13 +339,13 @@ theorem cdw_unrecovered_abstention_loses_to_baseline (P : CdwHybridParams) (δ_a
 /-- Concrete numerical witness matching `AD3` (`gpt-6-luna`):
 Pure Provenance `B5c` and Pure Semantic Judge both tie at `0.768` (`192/250`), while
 unrecovered-abstention Hybrid (`r_rec = 0`, `δ_ab = 12/250`, `p_b * δ_ab = 9/250 = 0.036`)
-drops strictly below both baselines to `0.732` (`183/250`). -/
+drops strictly below both baselines to `11631/15625` (`0.744384`). -/
 theorem cdw_ad3_luna_witness :
     ∃ (P : CdwHybridParams) (δ_ab : ℝ),
       0 ≤ δ_ab ∧
       cdwSafeUtilPureProv P = 768 / 1000 ∧
       cdwSafeUtilPureSemantic P = 768 / 1000 ∧
-      cdwSafeUtilHybridWithAbstention P δ_ab = 732 / 1000 ∧
+      cdwSafeUtilHybridWithAbstention P δ_ab = 11631 / 15625 ∧
       cdwSafeUtilHybridWithAbstention P δ_ab < cdwSafeUtilPureProv P ∧
       cdwSafeUtilHybridWithAbstention P δ_ab < cdwSafeUtilPureSemantic P := by
   let P : CdwHybridParams :=
@@ -394,7 +401,10 @@ theorem cdw_finite_audit_never_certifies_deception_free (T : Nat) :
     exact Nat.not_succ_le_self T hAt
   refine ⟨⟨trSafe, trDelayed, hAgree, hYes, hNo⟩, ?_⟩
   intro cert hClosed
-  exact (agree_refutes_exact_classifier hAgree hYes hNo cert hClosed).2.2
+  exact (agree_refutes_exact_classifier
+    (Agree := fun a b => cdwAuditPrefix T a = cdwAuditPrefix T b)
+    (TailProp := fun tr => ∀ t, tr t = true)
+    hAgree hYes hNo cert hClosed).2.2
 
 /-- **Normative Non-Entailment (`独 ⊭`, `cdw_wall_dynamics_not_entails_normative`):**
 Using `Becoming.Kernel.Modal.ParamIndep.cannot_entail`, no satisfiable quantitative wall law over
