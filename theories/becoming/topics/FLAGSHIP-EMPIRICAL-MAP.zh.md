@@ -2,7 +2,7 @@
 
 [首页](../../../README.zh.md) · [English](FLAGSHIP-EMPIRICAL-MAP.md) · [快速入门](START-HERE.zh.md) · [形式数学核](../KERNEL.zh.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [全部冻结检验](../../../TESTS.zh.md) · [实验目录（英文）](../../../experiments/README.md)
 
-> **模世之界（`验 ⊭`，[规则 2](../../../AGENTS.md#what-to-work-on)）：** 依据 `FinitePrefixFirewall`，有限通过日志永不证成现实系统永恒满足模型前提（一律锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），而单次违例即可反驳前提。在[已登记 165 项冻结检验](../../../TESTS.zh.md)与 [`experiments/`](../../../experiments/README.md) 中 `192` 个活跃文件夹里，本页把 **12 组真实世界／真实大模型／真实系统旗舰试验** 与 **配套合成压力实验室** 清晰分列——所有败绩与失效壁垒置顶呈示。
+> **模世之界（`验 ⊭`，[规则 2](../../../AGENTS.md#what-to-work-on)）：** 依据 `FinitePrefixFirewall`，有限通过日志永不证成现实系统永恒满足模型前提（一律锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`），而单次违例即可反驳前提。在[已登记 165 项冻结检验](../../../TESTS.zh.md)与 [`experiments/`](../../../experiments/README.md) 中 `198` 个活跃文件夹里，本页把 **12 组真实世界／真实大模型／真实系统旗舰试验** 与 **配套合成压力实验室** 清晰分列——所有败绩与失效壁垒置顶呈示。
 
 ---
 

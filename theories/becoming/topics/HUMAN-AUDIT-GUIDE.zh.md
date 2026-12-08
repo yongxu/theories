@@ -10,7 +10,7 @@
 |---|---:|---|
 | [第零步](#step-0) | 约 3 分钟 | 零导入、`≤100` 行极简挑战接口 [Challenge.lean](../../../palomar/Challenge.lean)（`12` 条核心定理）对 `Solution.lean` 的零公理核验（`verify_palomar.py`）+ 经典先例／原创新意／失败边界 [PROVENANCE.zh.md](PROVENANCE.zh.md) |
 | [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`619` 闭包／`596` 核心／`40,776` 声明／`28,622` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
-| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`142/142`，`0` 过期） |
+| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`137/137`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`10` 项检查、`20` 示例、`13` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `512` 项核心单元 + `188` 项端到端 = `700` 项测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
