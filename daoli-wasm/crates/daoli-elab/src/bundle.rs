@@ -150,7 +150,7 @@ fn tactics_use_m53(tacs: &[STactic]) -> bool {
     })
 }
 
-fn expr_uses_m53(e: &SExpr) -> bool {
+pub(crate) fn expr_uses_m53(e: &SExpr) -> bool {
     match e {
         SExpr::By(t) => tactics_use_m53(t),
         SExpr::Pi { cod: b, .. } | SExpr::Lam { body: b, .. } | SExpr::Not(b) => expr_uses_m53(b),
@@ -457,13 +457,16 @@ pub(crate) fn decl_name(decls: &[DeclInput], target_id: u32) -> Option<String> {
     None
 }
 
-fn goal_err_to_elab(e: daoli_goal::GoalError) -> ElabError {
+pub(crate) fn goal_err_to_elab(e: daoli_goal::GoalError) -> ElabError {
     match e.code {
         "E-CERT-ROOT-MISMATCH" => ElabError::MissingGoalRoot(e.detail),
         "E-FW2-TAINT-DROP" => ElabError::TaintDrop(e.detail),
         "E-READ-IMPORT" => ElabError::ReadImport(e.detail),
         "E-FW2-OFFER-LEAN-ANCHOR" => ElabError::OfferLeanAnchor(e.detail),
         "E-KERNEL-PARTIAL-LOGICAL" => ElabError::PartialInLogical(e.detail),
+        "E-MODULE-CYCLE" => ElabError::ModuleCycle(e.detail),
+        "E-MODULE-UNKNOWN" => ElabError::UnknownModule(e.detail),
+        "E-LIMIT:MODULES" => ElabError::LimitExceeded("E-LIMIT:MODULES"),
         _ => ElabError::Syntax {
             pos: 0,
             msg: format!("{}: {}", e.code, e.detail),
