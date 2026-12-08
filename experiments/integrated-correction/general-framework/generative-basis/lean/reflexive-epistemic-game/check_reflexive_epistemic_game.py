@@ -95,12 +95,13 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4`) "
-    "across twelve zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5`) "
+    "across thirteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
     "`BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, "
     "`DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, "
     "`MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, "
-    "`EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
+    "`EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, "
+    "`BeyondGameLivingCounterAttractor`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
     "Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` "
     "(L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), "
     "refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors "
@@ -163,6 +164,18 @@ SCOPE = (
     "`method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure "
     "(`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, "
     "`meta_attractor_zhige_mechanics_not_entails_orientation`). "
+    "Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture "
+    "double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, "
+    "`pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination "
+    "(`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, "
+    "`constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation "
+    "(`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, "
+    "`living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & "
+    "dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, "
+    "`outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, "
+    "`immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries "
+    "(`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, "
+    "`beyond_game_mechanics_not_entails_orientation`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -380,6 +393,30 @@ MODULE_SPECS = [
             "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_master_bridge_canonical",
             "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_finite_prefix_never_certifies",
             "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_mechanics_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.veto_fragmentation_eaten_below_tipping",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonical_veto_fragmentation_witness",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.adversarial_checks_recaptured_via_rule_capture",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.pointwise_local_action_fails_common_response",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_realizable",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_and_coordination_cross_tipping_basin",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_center_self_revises_and_nourishes_base",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.cancerous_closure_cannot_repeat_generative_cycles",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.naive_unshielded_commune_drained_by_predatory_arbitrage",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.living_counter_attractor_separates_from_cancer_and_naivete",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.backflow_piercing_corrupts_living_center_into_capture",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.outer_shield_breach_drains_living_base",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.semipermeable_membrane_preserves_inner_life_and_outer_viability",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immune_fuse_dormant_in_health_triggers_on_cancer",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.three_futures_phase_separation",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_mechanics_not_entails_orientation",
         }),
     },
     {
@@ -991,7 +1028,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1+SD1+SD2+SD4",
+        "row": "RB1+SD1+SD2+SD4+SD5",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

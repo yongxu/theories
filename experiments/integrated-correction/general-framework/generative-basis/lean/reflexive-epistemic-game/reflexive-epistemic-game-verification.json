@@ -2,14 +2,14 @@
   "schema_version": 3,
   "package": "ReflexiveEpistemicGame",
   "bridge_module": "ReflexiveEpistemicGame",
-  "row": "RB1+SD1+SD2+SD4",
+  "row": "RB1+SD1+SD2+SD4+SD5",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T215950.469688Z",
+  "utc": "20261208T225359.470178Z",
   "tampers_checked": true,
   "authored_axioms": [],
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4`) across twelve zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5`) across thirteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
@@ -23,6 +23,7 @@
     "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA": "reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean",
     "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
     "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+    "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor": "reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
     "ReflexiveEpistemicGame": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean"
   },
   "source_sha256": {
@@ -38,7 +39,8 @@
     "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA": "accd9004f848fe516c93414ce72a3b59e927c60851ddb202bc48e7a91fb8cbc5",
     "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge": "206a366c289333947c8c91b34a1bc9ae74ac889eb1d16f8f2b208cc868281af4",
     "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "d0574b97058b956f5bf94892c9a02eb58c16ada3cd2b30d337414aa865caeedd",
-    "ReflexiveEpistemicGame": "0bba36d8f47c75064f15dd9a50670a7f8a54da1dd8be35377279d6da5a78e2f3"
+    "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor": "f9fe6f8a67ff99f14ee075b4a53b0caa2b5e249572bbd2fb201496f069754d0b",
+    "ReflexiveEpistemicGame": "1b9c67287bb1650db5aa51b473e1cd25f7db6d8a37ca7bc79703575a17a40ae0"
   },
   "modules": [
     {
@@ -11749,9 +11751,967 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+      "sha256": "f9fe6f8a67ff99f14ee075b4a53b0caa2b5e249572bbd2fb201496f069754d0b",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.ClosedCapture",
+        "Becoming.CommonResponse",
+        "Becoming.CommonResponseWitnesses",
+        "Becoming.ContinuingRevision",
+        "Becoming.CoreHelpers",
+        "Becoming.DrawnShaping",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "Becoming.ReadInTime",
+        "Becoming.RuleCapture",
+        "Becoming.Viability",
+        "Init",
+        "Init",
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
+        "TransitionEscape.Core"
+      ],
+      "transitive_import_count": 889,
+      "total_env_constants": 195,
+      "authored_theorem_count": 55,
+      "authored_def_and_type_count": 98,
+      "compiler_helper_count": 42,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.accrues": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.monotone": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.raises": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.unread": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.upper": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.belowCrit": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.floorPos": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.netDrainPos": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.extractiveYield": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.ruleLocked": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.arbitrarilyManyFeasible": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.baseReserveAtN": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.formedFromSeed": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.minimumYield": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.perpetualCycles": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.aboveFloor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.backflowIsolatedEq": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.generativeYield": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.hasOuterShield": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.lossPortOpenEq": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.sustainableBase": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.floorPos": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.generativeYield": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.predatoryDrain": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.unshieldedMass": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.aboveFloor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.beforeDeadline": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.commonResponseHolds": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.reachesCrit": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.sustainable": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.aboveFloor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.baseSust": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.floorPos": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.predatoryDrain": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.adversarial_checks_recaptured_via_rule_capture": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.backflow_piercing_corrupts_living_center_into_capture": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_finite_prefix_never_certifies": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_mechanics_not_entails_orientation": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_param_indep": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.cancerous_closure_cannot_repeat_generative_cycles": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonical_veto_fragmentation_witness": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_center_self_revises_and_nourishes_base": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_and_coordination_cross_tipping_basin": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_of_le": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_realizable": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immune_fuse_dormant_in_health_triggers_on_cancer": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.living_counter_attractor_separates_from_cancer_and_naivete": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.naive_unshielded_commune_drained_by_predatory_arbitrage": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.nourishment_yield_threshold_exact": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.outer_shield_breach_drains_living_base": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.pointwise_local_action_fails_common_response": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.semipermeable_membrane_preserves_inner_life_and_outer_viability": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.three_futures_phase_separation": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.uniform_reading_common_response_iff": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.veto_fragmentation_eaten_below_tipping": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame._sizeOf_1": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.favours": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.lossStep": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.readShare": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.ruleStep": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.shareOrder": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime._sizeOf_1": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.exitParams": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.fragmentedMass": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.initReserve": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.FutureIII_LivingBasinOpening": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.FutureII_BackflowCounterDragonLock": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.FutureI_IncumbentMetaAttractorLock": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor._sizeOf_1": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.backflowIsolated": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.exitParams": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.initReserve": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.lossPortOpen": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.shieldedMass": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune._sizeOf_1": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.exitParams": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.exposedMass": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.initReserve": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift._sizeOf_1": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.commonRegion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.coordinatedMass": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.exitParams": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.initReserve": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem._sizeOf_1": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.backflowCutActive": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.casesOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.effectiveMass": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.exitParams": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.initReserve": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.innerYield": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.lossReceiptPermeable": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.noConfusion": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.outerShieldActive": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.recOn": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalAdversarialOversight": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalAtomizedVetoRegime": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalLivingCounterAttractor": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalLivingMembraneSystem": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalNaiveCommune": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalProblemShift": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalWartimeCapState": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalWartimeParams": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immuneFuseFriction": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immuneFuseTripped": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.membraneBackflowStep": [],
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.unifiedBeyondGameLaw": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.accrues",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.monotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.raises",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.unread",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.upper",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.belowCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.floorPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.netDrainPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.extractiveYield",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.ruleLocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.arbitrarilyManyFeasible",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.baseReserveAtN",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.formedFromSeed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.minimumYield",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.perpetualCycles",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.aboveFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.backflowIsolatedEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.generativeYield",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.hasOuterShield",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.lossPortOpenEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.sustainableBase",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.floorPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.generativeYield",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.predatoryDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.unshieldedMass",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.aboveFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.beforeDeadline",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.commonResponseHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.reachesCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.sustainable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.aboveFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.baseSust",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.floorPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.predatoryDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.adversarial_checks_recaptured_via_rule_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.backflow_piercing_corrupts_living_center_into_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.beyond_game_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.cancerous_closure_cannot_repeat_generative_cycles",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonical_veto_fragmentation_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_center_self_revises_and_nourishes_base",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_and_coordination_cross_tipping_basin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.constructive_hope_realizable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immune_fuse_dormant_in_health_triggers_on_cancer",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.living_counter_attractor_separates_from_cancer_and_naivete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.naive_unshielded_commune_drained_by_predatory_arbitrage",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.nourishment_yield_threshold_exact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.outer_shield_breach_drains_living_base",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.pointwise_local_action_fails_common_response",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.semipermeable_membrane_preserves_inner_life_and_outer_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.three_futures_phase_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.uniform_reading_common_response_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.veto_fragmentation_eaten_below_tipping",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.favours",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.lossStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.readShare",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.ruleStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AdversarialOversightGame.shareOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.exitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.fragmentedMass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.initReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.AtomizedVetoRegime.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.CancerousClosure.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ConstructiveHopeWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.FutureIII_LivingBasinOpening",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.FutureII_BackflowCounterDragonLock",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.FutureI_IncumbentMetaAttractorLock",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.backflowIsolated",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.exitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.initReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.lossPortOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.LivingCounterAttractor.shieldedMass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.exitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.exposedMass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.initReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.NaiveUnshieldedCommune.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.commonRegion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.coordinatedMass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.exitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.initReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.ProblemConstitutedShift.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.backflowCutActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.effectiveMass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.exitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.initReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.innerYield",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.lossReceiptPermeable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.outerShieldActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.TwoSidedMembraneSystem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalAdversarialOversight",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalAtomizedVetoRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalLivingCounterAttractor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalLivingMembraneSystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalNaiveCommune",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalProblemShift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalWartimeCapState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.canonicalWartimeParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immuneFuseFriction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.immuneFuseTripped",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.membraneBackflowStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.unifiedBeyondGameLaw",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "ReflexiveEpistemicGame",
       "file": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "sha256": "0bba36d8f47c75064f15dd9a50670a7f8a54da1dd8be35377279d6da5a78e2f3",
+      "sha256": "1b9c67287bb1650db5aa51b473e1cd25f7db6d8a37ca7bc79703575a17a40ae0",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -11762,6 +12722,7 @@
         "Init",
         "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal",
         "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA",
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor",
         "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium",
         "ReflexiveEpistemicGame.CoalitionAndUnitedFront",
         "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
@@ -11773,7 +12734,7 @@
         "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
       ],
-      "transitive_import_count": 886,
+      "transitive_import_count": 891,
       "total_env_constants": 73,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 29,
@@ -12134,6 +13095,6 @@
       }
     }
   ],
-  "total_authored_theorems": 624,
-  "total_authored_declarations": 1940
+  "total_authored_theorems": 679,
+  "total_authored_declarations": 2093
 }
