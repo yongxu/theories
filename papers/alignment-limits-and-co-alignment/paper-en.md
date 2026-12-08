@@ -114,6 +114,7 @@ Even if every `i : I` is nominally included inside `B`, compressing heterogeneou
 
 ---
 
+<a id="5-humanaiecology-bidirectional-co-alignment--the-non-sovereign-mirror"></a>
 ## 5. Human–AI–Ecology Bidirectional Co-Alignment & the Open Mirror (`敞镜 / nonSovereignMirror`)
 
 > **Lean 4 zero-axiom module:** `AlignmentLimits.CoAlignmentAndNonSovereignMirror`
