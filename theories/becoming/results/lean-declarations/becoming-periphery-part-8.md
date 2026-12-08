@@ -11,6 +11,149 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 10
 
+<a id="module-50ad89c6ae99"></a>
+
+<details>
+<summary>Hedge.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean`
+
+Imports: `Becoming.VotedElimination`, `ProbabilityCore.DonskerVaradhan`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Probability.ProbabilityMassFunction.Integrals`, `ConstructiveSynthesis.VilleSupermartingale`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilisticLearning.Hedge.finite_log_moment_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L51) | 51 |
+| [ProbabilisticLearning.Hedge.uniform_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L78) | 78 |
+| [ProbabilisticLearning.Hedge.expertLaw_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L91) | 91 |
+| [ProbabilisticLearning.Hedge.normalizer_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L95) | 95 |
+| [ProbabilisticLearning.Hedge.one_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L104) | 104 |
+| [ProbabilisticLearning.Hedge.comparator_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L125) | 125 |
+| [ProbabilisticLearning.Hedge.potential_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L137) | 137 |
+| [ProbabilisticLearning.Hedge.mixed_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L165) | 165 |
+| [ProbabilisticLearning.Hedge.rate_minimum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L175) | 175 |
+| [ProbabilisticLearning.Hedge.mixed_regret_le_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L200) | 200 |
+| [ProbabilisticLearning.Hedge.diagonal_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L211) | 211 |
+| [ProbabilisticLearning.Hedge.expected_next_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L249) | 249 |
+| [ProbabilisticLearning.Hedge.expected_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L263) | 263 |
+| [ProbabilisticLearning.Hedge.two_expert_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L301) | 301 |
+
+Definitions and types:
+
+- `def` [ProbabilisticLearning.Hedge.normalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L84) (L84)
+- `def` [ProbabilisticLearning.Hedge.expertLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L88) (L88)
+- `def` [ProbabilisticLearning.Hedge.mixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L100) (L100)
+- `def` [ProbabilisticLearning.Hedge.mixedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L134) (L134)
+- `def` [ProbabilisticLearning.Hedge.expertTotals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L230) (L230)
+- `def` [ProbabilisticLearning.Hedge.realizedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L236) (L236)
+- `def` [ProbabilisticLearning.Hedge.drawKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L242) (L242)
+
+</details>
+
+<a id="module-bb692c30effa"></a>
+
+<details>
+<summary>PosteriorConcentration.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean`
+
+Imports: `ConstructiveSynthesis.VilleSupermartingale`, `ExpectedFreeEnergyReals`, `Becoming.SurvivingDraws`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilisticLearning.PosteriorConcentration.ratio_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L74) | 74 |
+| [ProbabilisticLearning.PosteriorConcentration.ratio_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L78) | 78 |
+| [ProbabilisticLearning.PosteriorConcentration.ratio_excursion_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L94) | 94 |
+| [ProbabilisticLearning.PosteriorConcentration.bernoulliEProcess_eq_pathRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L100) | 100 |
+| [ProbabilisticLearning.PosteriorConcentration.kt_point_null_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L110) | 110 |
+| [ProbabilisticLearning.PosteriorConcentration.affinity_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L124) | 124 |
+| [ProbabilisticLearning.PosteriorConcentration.posteriorAt_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L152) | 152 |
+| [ProbabilisticLearning.PosteriorConcentration.weighted_root_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L172) | 172 |
+| [ProbabilisticLearning.PosteriorConcentration.root_ratio_tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L181) | 181 |
+| [ProbabilisticLearning.PosteriorConcentration.expected_root_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L200) | 200 |
+| [ProbabilisticLearning.PosteriorConcentration.root_odds_of_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L209) | 209 |
+| [ProbabilisticLearning.PosteriorConcentration.treeExp_le_on_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L235) | 235 |
+| [ProbabilisticLearning.PosteriorConcentration.treeExp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L249) | 249 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_tail_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L257) | 257 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L276) | 276 |
+| [ProbabilisticLearning.PosteriorConcentration.iid_courseLik](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L294) | 294 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L303) | 303 |
+| [ProbabilisticLearning.PosteriorConcentration.tied_posterior_eq_prior_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L313) | 313 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_zero_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L324) | 324 |
+| [ProbabilisticLearning.PosteriorConcentration.labeled_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L339) | 339 |
+| [ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L352) | 352 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_tied_on_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L369) | 369 |
+| [ProbabilisticLearning.PosteriorConcentration.labeled_separation_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L375) | 375 |
+| [ProbabilisticLearning.PosteriorConcentration.labeled_path_pos_iff_fit_and_possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L381) | 381 |
+| [ProbabilisticLearning.PosteriorConcentration.labeled_path_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L392) | 392 |
+| [ProbabilisticLearning.PosteriorConcentration.noiseless_support_iff_learn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L401) | 401 |
+| [ProbabilisticLearning.PosteriorConcentration.bad_survives_iff_filtered_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L415) | 415 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_bad_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L438) | 438 |
+| [ProbabilisticLearning.PosteriorConcentration.posterior_bad_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L452) | 452 |
+
+Definitions and types:
+
+- `def` [ProbabilisticLearning.PosteriorConcentration.pathRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L71) (L71)
+- `def` [ProbabilisticLearning.PosteriorConcentration.affinity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L122) (L122)
+- `def` [ProbabilisticLearning.PosteriorConcentration.posteriorAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L147) (L147)
+- `def` [ProbabilisticLearning.PosteriorConcentration.odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L169) (L169)
+- `def` [ProbabilisticLearning.PosteriorConcentration.labeledLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L336) (L336)
+
+</details>
+
+<a id="module-0433e300601e"></a>
+
+<details>
+<summary>UpdatesKeepFree.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean`
+
+Imports: `ConstructiveSynthesis.NonStationarySGDTracking`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L58) | 58 |
+| [ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L73) | 73 |
+| [ProbabilisticLearning.UpdatesKeepFree.dot_zero_on_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L81) | 81 |
+| [ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L87) | 87 |
+| [ProbabilisticLearning.UpdatesKeepFree.training_predictions_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L102) | 102 |
+| [ProbabilisticLearning.UpdatesKeepFree.coupled_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L115) | 115 |
+| [ProbabilisticLearning.UpdatesKeepFree.coupled_predictions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L130) | 130 |
+| [ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L135) | 135 |
+| [ProbabilisticLearning.UpdatesKeepFree.query_gap_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L141) | 141 |
+| [ProbabilisticLearning.UpdatesKeepFree.query_gap_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L152) | 152 |
+| [ProbabilisticLearning.UpdatesKeepFree.diagonal_preconditioner_moves_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L165) | 165 |
+| [ProbabilisticLearning.UpdatesKeepFree.state_coefficient_separates_predictions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L184) | 184 |
+| [ProbabilisticLearning.UpdatesKeepFree.different_batches_separate_predictions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L198) | 198 |
+| [ProbabilisticLearning.UpdatesKeepFree.initial_velocity_moves_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L205) | 205 |
+
+Definitions and types:
+
+- `def` [ProbabilisticLearning.UpdatesKeepFree.featureRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L51) (L51)
+- `def` [ProbabilisticLearning.UpdatesKeepFree.predictionRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L69) (L69)
+
+</details>
+
+<a id="module-ed0fe7346f89"></a>
+
+<details>
+<summary>ProbabilityClosure.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean`
+
+Imports: `ProbabilityClosure.CausalCore`, `ProbabilityClosure.SequentialDetection`, `ProbabilityClosure.DriftCoupling`, `ProbabilityClosure.CausalSCM`, `ProbabilityClosure.CausalDoCalculus`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-87acdfc8e2c2"></a>
 
 <details>
@@ -4573,166 +4716,6 @@ Definitions and types:
 - `def` [QuantumUniqueness.ballEPRMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1434) (L1434)
 - `def` [QuantumUniqueness.IsSelfDualAnsatzEPRCandidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1534) (L1534)
 - `def` [QuantumUniqueness.ballBellRefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean#L1572) (L1572)
-
-</details>
-
-<a id="module-499a8551b072"></a>
-
-<details>
-<summary>BoxworldDynamicalTriviality.lean — 82 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean`
-
-Imports: `FrontierB.PostQuantumUniversality`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`, `CausalFlowPhysics.DecoherenceAndClassicality`, `Mathlib.Analysis.Convex.Cone.InnerDual`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.RevAuto.applyState_left_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L103) | 103 |
-| [QuantumUniqueness.RevAuto.applyState_right_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L108) | 108 |
-| [QuantumUniqueness.RevAuto.maps_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L113) | 113 |
-| [QuantumUniqueness.RevAuto.eval_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L122) | 122 |
-| [QuantumUniqueness.RevAuto.preserves_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L127) | 127 |
-| [QuantumUniqueness.RevAuto.preserves_isExtremeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L132) | 132 |
-| [QuantumUniqueness.gbit_isExtremeState_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L160) | 160 |
-| [QuantumUniqueness.gbit_revAuto_permutes_vertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L255) | 255 |
-| [QuantumUniqueness.d4LinearMap_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L271) | 271 |
-| [QuantumUniqueness.gbitVertex_sum_eq_two_t](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L303) | 303 |
-| [QuantumUniqueness.gbitVertex_all_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L311) | 311 |
-| [QuantumUniqueness.gbit_revAuto_is_d4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L323) | 323 |
-| [QuantumUniqueness.d4LinearMap_entry_discrete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L499) | 499 |
-| [QuantumUniqueness.gbit_no_continuous_revAuto_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L508) | 508 |
-| [QuantumUniqueness.gbitRayEff_coord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L589) | 589 |
-| [QuantumUniqueness.gbitRayEff_pair_sum_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L608) | 608 |
-| [QuantumUniqueness.gbitRayEff_pair_sum_23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L613) | 613 |
-| [QuantumUniqueness.gbit_effect_eq_nonneg_sum_rays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L619) | 619 |
-| [QuantumUniqueness.gbitProdForm_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L663) | 663 |
-| [QuantumUniqueness.gbitProdForm_smul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L667) | 667 |
-| [QuantumUniqueness.gbitProdForm_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L671) | 671 |
-| [QuantumUniqueness.gbitProdForm_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L675) | 675 |
-| [QuantumUniqueness.gbitBip_pos_iff_sixteen_rays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L706) | 706 |
-| [QuantumUniqueness.gbitBip_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L771) | 771 |
-| [QuantumUniqueness.inner_gbitFormToEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L783) | 783 |
-| [QuantumUniqueness.gbitProdRay_unitTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L805) | 805 |
-| [QuantumUniqueness.inner_gbitRayVec_unitTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L818) | 818 |
-| [QuantumUniqueness.gbitBip_every_effect_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L898) | 898 |
-| [QuantumUniqueness.gbitProdRay_witness00_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L941) | 941 |
-| [QuantumUniqueness.gbitProdRay_witness00_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L948) | 948 |
-| [QuantumUniqueness.gbitRayPermIdx_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L983) | 983 |
-| [QuantumUniqueness.gbitRayEff_comp_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L987) | 987 |
-| [QuantumUniqueness.gbitProdRay_witness_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1000) | 1000 |
-| [QuantumUniqueness.gbitProdRay_witness_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1046) | 1046 |
-| [QuantumUniqueness.gbitProdRay_witness_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1053) | 1053 |
-| [QuantumUniqueness.gbitBip_sixteen_rays_extreme](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1066) | 1066 |
-| [QuantumUniqueness.gbitProdRay_nonneg_degen_forced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1086) | 1086 |
-| [QuantumUniqueness.revAuto_maps_extreme_effect_ray](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1140) | 1140 |
-| [QuantumUniqueness.revAutoRayPerm_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1306) | 1306 |
-| [QuantumUniqueness.gbitBip_revAuto_preserves_zeroRayCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1317) | 1317 |
-| [QuantumUniqueness.gbitProdRay_eval_prodState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1330) | 1330 |
-| [QuantumUniqueness.gbitRayEff_eval_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1335) | 1335 |
-| [QuantumUniqueness.zeroRayCount_prodVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1347) | 1347 |
-| [QuantumUniqueness.zeroRayCount_prBoxState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1367) | 1367 |
-| [QuantumUniqueness.gbitBip_no_reversible_entangling_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1384) | 1384 |
-| [QuantumUniqueness.gbitBip_zeroRayCount_twelve_eq_prodVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1394) | 1394 |
-| [QuantumUniqueness.gbitBip_revAuto_maps_prodVertex_to_prodVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1686) | 1686 |
-| [QuantumUniqueness.gbitState_eq_convex_vertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1695) | 1695 |
-| [QuantumUniqueness.gbitBip_revAuto_preserves_separable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1724) | 1724 |
-| [QuantumUniqueness.gbitBip_no_product_to_nonlocal_chsh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1807) | 1807 |
-| [QuantumUniqueness.hadamardMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1878) | 1878 |
-| [QuantumUniqueness.hadamardMat_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1882) | 1882 |
-| [QuantumUniqueness.hadamardMat_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1888) | 1888 |
-| [QuantumUniqueness.bellPrepUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1896) | 1896 |
-| [QuantumUniqueness.bellPrepUnitary_maps_plusPlus_to_bellPhiPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1913) | 1913 |
-| [QuantumUniqueness.quantum_has_reversible_entangling_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1938) | 1938 |
-| [QuantumUniqueness.boxworld_vs_quantum_dynamical_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1969) | 1969 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.RevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L70) (L70)
-- `def` [QuantumUniqueness.RevAuto.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L77) (L77)
-- `def` [QuantumUniqueness.RevAuto.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L84) (L84)
-- `def` [QuantumUniqueness.RevAuto.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L92) (L92)
-- `def` [QuantumUniqueness.IsRevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L150) (L150)
-- `def` [QuantumUniqueness.d4LinearMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L262) (L262)
-- `def` [QuantumUniqueness.d4RevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L284) (L284)
-- `def` [QuantumUniqueness.gbitRayEff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L583) (L583)
-- `def` [QuantumUniqueness.gbitProdRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L680) (L680)
-- `abbrev` [QuantumUniqueness.GbitBipEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L759) (L759)
-- `def` [QuantumUniqueness.gbitBipToEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L762) (L762)
-- `def` [QuantumUniqueness.gbitFormToEuc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L768) (L768)
-- `def` [QuantumUniqueness.gbitRayVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L798) (L798)
-- `def` [QuantumUniqueness.gbitUnitTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L802) (L802)
-- `def` [QuantumUniqueness.gbitSepCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L823) (L823)
-- `def` [QuantumUniqueness.gbitWitness00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L934) (L934)
-- `def` [QuantumUniqueness.gbitRayLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L959) (L959)
-- `def` [QuantumUniqueness.gbitRayPermIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L967) (L967)
-- `def` [QuantumUniqueness.gbitWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L996) (L996)
-- `def` [QuantumUniqueness.revAutoRayPerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1274) (L1274)
-- `def` [QuantumUniqueness.zeroRayCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1313) (L1313)
-- `def` [QuantumUniqueness.unitaryOperationalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1826) (L1826)
-- `def` [QuantumUniqueness.unitaryRevAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1851) (L1851)
-- `def` [QuantumUniqueness.hadamardMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1875) (L1875)
-- `def` [QuantumUniqueness.bellPrepUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean#L1893) (L1893)
-
-</details>
-
-<a id="module-05cffb977fda"></a>
-
-<details>
-<summary>EntropicObstruction.lean — 40 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean`
-
-Imports: `FrontierB.PostQuantumUniversality`, `CausalFlowPhysics.InternalEntropyProduction`, `CausalFlowPhysics.DecoherenceAndClassicality`, `InevitableLaws.UncertaintyAndFourier`, `QuantumOperatorLayer.QuantumL3`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.gbitEffX_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L90) | 90 |
-| [QuantumUniqueness.gbitEffY_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L94) | 94 |
-| [QuantumUniqueness.gbit_vertex_measEnt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L99) | 99 |
-| [QuantumUniqueness.gbit_center_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L106) | 106 |
-| [QuantumUniqueness.gbit_center_measEnt_log2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L114) | 114 |
-| [QuantumUniqueness.gbitBipOutcomeProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L142) | 142 |
-| [QuantumUniqueness.gbitBipMinMeasEnt_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L159) | 159 |
-| [QuantumUniqueness.prBox_outcomeProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L168) | 168 |
-| [QuantumUniqueness.prBox_measEntAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L176) | 176 |
-| [QuantumUniqueness.prBox_minMeasEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L182) | 182 |
-| [QuantumUniqueness.gbitAxisEffect_vertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L187) | 187 |
-| [QuantumUniqueness.prod_vertex_measEntAt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L194) | 194 |
-| [QuantumUniqueness.prod_vertex_minMeasEnt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L211) | 211 |
-| [QuantumUniqueness.gbitBip_eq_prBox_of_zero_forbidden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L217) | 217 |
-| [QuantumUniqueness.prBox_isExtremeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L254) | 254 |
-| [QuantumUniqueness.bellPhiPlusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L300) | 300 |
-| [QuantumUniqueness.bellPhiPlus_eq_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L307) | 307 |
-| [QuantumUniqueness.bellPhiPlus_vonNeumannEnt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L319) | 319 |
-| [QuantumUniqueness.prBox_pure_state_nonzero_measEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L336) | 336 |
-| [QuantumUniqueness.ConsistentCausalEntropyOnPRBox.info_A0A1_BM_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L395) | 395 |
-| [QuantumUniqueness.ConsistentCausalEntropyOnPRBox.ssa_mutual_info_superadditive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L402) | 402 |
-| [QuantumUniqueness.no_consistent_causal_entropy_on_prBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L414) | 414 |
-| [QuantumUniqueness.classical_single_bit_entropy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L431) | 431 |
-| [QuantumUniqueness.quantum_tsirelson_information_causality_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L456) | 456 |
-| [QuantumUniqueness.shannonEnt_le_log_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L481) | 481 |
-| [QuantumUniqueness.shannonEnt_subadd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L509) | 509 |
-| [QuantumUniqueness.prBox_joint_dist_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L608) | 608 |
-| [QuantumUniqueness.quantum_composite_reeb_wolf_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L649) | 649 |
-| [QuantumUniqueness.quantum_satisfies_causal_entropy_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L672) | 672 |
-
-Definitions and types:
-
-- `def` [QuantumUniqueness.gbitMeasEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L87) (L87)
-- `def` [QuantumUniqueness.gbitBipOutcomeProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L138) (L138)
-- `def` [QuantumUniqueness.gbitBipMeasEntAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L148) (L148)
-- `def` [QuantumUniqueness.gbitBipMinMeasEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L155) (L155)
-- `def` [QuantumUniqueness.bellPhiPlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L297) (L297)
-- `structure` [QuantumUniqueness.ConsistentCausalEntropyOnPRBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L361) (L361)
-- `def` [QuantumUniqueness.classicalSingleBitH](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L427) (L427)
-- `def` [QuantumUniqueness.shannonEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L478) (L478)
-- `def` [QuantumUniqueness.margL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L502) (L502)
-- `def` [QuantumUniqueness.margR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L506) (L506)
-- `structure` [QuantumUniqueness.ClassicalJointPRDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L587) (L587)
 
 </details>
 

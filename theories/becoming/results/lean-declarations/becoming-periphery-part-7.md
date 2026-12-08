@@ -11,6 +11,154 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 10
 
+<a id="module-646787ccea29"></a>
+
+<details>
+<summary>NeuromodulatorRouting.lean — 37 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean) · [Theory](../../topics/NEURO-BOUNDARY-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `NeuroBoundaryBridges.DualTraceExtinction`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuroBoundaryBridges.NeuromodulatorRouting.intZeroAdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L61) | 61 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.intAddZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L65) | 65 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.intOneMul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L71) | 71 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.intZeroMul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L78) | 78 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.low_dim_broadcast_crosstalk_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L88) | 88 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.rigid_1to1_modulator_refuted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L102) | 102 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.gated_inactive_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L123) | 123 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.sparse_gated_routing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L146) | 146 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.gated_coherence_strict_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L156) | 156 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.phasic_tonic_regime_switch_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L193) | 193 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.frozen_slow_drifts_past_every_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L214) | 214 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.overgainErr_ge_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L228) | 228 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.overgain_reset_escapes_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L240) | 240 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.calibrated_ne_reset_tracks_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L249) | 249 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.neuromod_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L273) | 273 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.neuromod_eval_law_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L299) | 299 |
+| [NeuroBoundaryBridges.NeuromodulatorRouting.neuromod_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L304) | 304 |
+
+Definitions and types:
+
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.vecSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L46) (L46)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.vecDot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L51) (L51)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.overlapReceptor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L56) (L56)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.intMag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L95) (L95)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.gatedMeta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L119) (L119)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.sparseReceptor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L132) (L132)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.sparseActiveMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L137) (L137)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.sparseCommand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L142) (L142)
+- `inductive` [NeuroBoundaryBridges.NeuromodulatorRouting.ModMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L171) (L171)
+- `structure` [NeuroBoundaryBridges.NeuromodulatorRouting.DualModState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L176) (L176)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.DualModGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L182) (L182)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.dualModStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L185) (L185)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.dualModProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L190) (L190)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.movingWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L211) (L211)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.overgainErr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L224) (L224)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.calibratedSlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L244) (L244)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.reserveOkTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L262) (L262)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.goodModTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L265) (L265)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.collapseAfterTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L267) (L267)
+- `def` [NeuroBoundaryBridges.NeuromodulatorRouting.NeuromodEvalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean#L296) (L296)
+
+</details>
+
+<a id="module-a5706d3a9e77"></a>
+
+<details>
+<summary>ObservationalChannels.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean`
+
+Imports: `ObservationalChannels.ObservationalFidelity`, `ObservationalChannels.ClassicalL2`, `ObservationalChannels.SureSafety`, `ObservationalChannels.BlackwellEquivalence`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-5ba1c893076a"></a>
+
+<details>
+<summary>BlackwellEquivalence.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean`
+
+Imports: `ObservationalChannels.ObservationalFidelity`, `Mathlib.Analysis.LocallyConvex.Separation`, `Mathlib.Analysis.LocallyConvex.WithSeminorms`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ObservationalChannels.BlackwellEquivalence.blackwell_compKernel_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L58) | 58 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_compKernel_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L74) | 74 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_garbling_implies_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L91) | 91 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_embed_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L107) | 107 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_mem_garblingSet_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L135) | 135 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_garblingSet_convex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L150) | 150 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_garblingSet_compact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L155) | 155 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_dominates_implies_garbling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L166) | 166 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_equivalence_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L219) | 219 |
+| [ObservationalChannels.BlackwellEquivalence.blackwell_incomparable_experiments_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L253) | 253 |
+
+Definitions and types:
+
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellExpUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L40) (L40)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellIdKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L45) (L45)
+- `def` [ObservationalChannels.BlackwellEquivalence.BlackwellDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L51) (L51)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellEmbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L103) (L103)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellGarbleLinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L114) (L114)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellKernelSimplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L126) (L126)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellGarblingSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L130) (L130)
+- `structure` [ObservationalChannels.BlackwellEquivalence.BlackwellIncomparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L227) (L227)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellWitnessP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L235) (L235)
+- `def` [ObservationalChannels.BlackwellEquivalence.blackwellWitnessQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean#L243) (L243)
+
+</details>
+
+<a id="module-0d8a1e92e4f5"></a>
+
+<details>
+<summary>ClassicalL2.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean) · [Theory](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean`
+
+Imports: `OperationalSpace.SimplexBase`, `ProbabilityCore.ClassicalRecovery`, `ObservationalChannels.ObservationalFidelity`, `Becoming.HandoffOptionEntry`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Models.ClassicalL2.classicalReadoutInstrument_totalChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L63) | 63 |
+| [OperationalSpace.Models.ClassicalL2.l2_projective_instrument_nondisturbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L75) | 75 |
+| [OperationalSpace.Models.ClassicalL2.l2_bipartite_chsh_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L200) | 200 |
+| [OperationalSpace.Models.ClassicalL2.l2_universal_broadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L251) | 251 |
+| [OperationalSpace.Models.ClassicalL2.two_mul_max_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L297) | 297 |
+| [OperationalSpace.Models.ClassicalL2.two_mul_optSurplus_eq_baseNorm_add_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L303) | 303 |
+| [OperationalSpace.Models.ClassicalL2.optionValue_loss_eq_half_baseNorm_drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L315) | 315 |
+| [OperationalSpace.Models.ClassicalL2.coarse_graining_optSurplus_le_via_baseSeminorm_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L330) | 330 |
+| [OperationalSpace.Models.ClassicalL2.nat_sub_cast_eq_max_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L339) | 339 |
+| [OperationalSpace.Models.ClassicalL2.handoffOptionEntry_netVec_baseNorm_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L351) | 351 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Models.ClassicalL2.classicalReadoutInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L41) (L41)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalMargLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L84) (L84)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalMargRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L97) (L97)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalProdState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L111) (L111)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalProdForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L130) (L130)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalBipartiteComposite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L148) (L148)
+- `def` [OperationalSpace.Models.ClassicalL2.classicalBroadcastChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L227) (L227)
+- `def` [OperationalSpace.Models.ClassicalL2.coarsePushChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L269) (L269)
+- `def` [OperationalSpace.Models.ClassicalL2.optSurplus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean#L293) (L293)
+
+</details>
+
 <a id="module-30dfbb975f99"></a>
 
 <details>
@@ -4908,149 +5056,6 @@ Definitions and types:
 - `def` [ProbabilisticLearning.Agnostic.copiedDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L243) (L243)
 - `abbrev` [ProbabilisticLearning.Agnostic.fairBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L254) (L254)
 - `def` [ProbabilisticLearning.Agnostic.bitLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L257) (L257)
-
-</details>
-
-<a id="module-50ad89c6ae99"></a>
-
-<details>
-<summary>Hedge.lean — 21 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean`
-
-Imports: `Becoming.VotedElimination`, `ProbabilityCore.DonskerVaradhan`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Probability.ProbabilityMassFunction.Integrals`, `ConstructiveSynthesis.VilleSupermartingale`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilisticLearning.Hedge.finite_log_moment_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L51) | 51 |
-| [ProbabilisticLearning.Hedge.uniform_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L78) | 78 |
-| [ProbabilisticLearning.Hedge.expertLaw_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L91) | 91 |
-| [ProbabilisticLearning.Hedge.normalizer_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L95) | 95 |
-| [ProbabilisticLearning.Hedge.one_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L104) | 104 |
-| [ProbabilisticLearning.Hedge.comparator_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L125) | 125 |
-| [ProbabilisticLearning.Hedge.potential_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L137) | 137 |
-| [ProbabilisticLearning.Hedge.mixed_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L165) | 165 |
-| [ProbabilisticLearning.Hedge.rate_minimum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L175) | 175 |
-| [ProbabilisticLearning.Hedge.mixed_regret_le_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L200) | 200 |
-| [ProbabilisticLearning.Hedge.diagonal_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L211) | 211 |
-| [ProbabilisticLearning.Hedge.expected_next_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L249) | 249 |
-| [ProbabilisticLearning.Hedge.expected_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L263) | 263 |
-| [ProbabilisticLearning.Hedge.two_expert_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L301) | 301 |
-
-Definitions and types:
-
-- `def` [ProbabilisticLearning.Hedge.normalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L84) (L84)
-- `def` [ProbabilisticLearning.Hedge.expertLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L88) (L88)
-- `def` [ProbabilisticLearning.Hedge.mixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L100) (L100)
-- `def` [ProbabilisticLearning.Hedge.mixedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L134) (L134)
-- `def` [ProbabilisticLearning.Hedge.expertTotals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L230) (L230)
-- `def` [ProbabilisticLearning.Hedge.realizedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L236) (L236)
-- `def` [ProbabilisticLearning.Hedge.drawKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L242) (L242)
-
-</details>
-
-<a id="module-bb692c30effa"></a>
-
-<details>
-<summary>PosteriorConcentration.lean — 34 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean`
-
-Imports: `ConstructiveSynthesis.VilleSupermartingale`, `ExpectedFreeEnergyReals`, `Becoming.SurvivingDraws`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilisticLearning.PosteriorConcentration.ratio_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L74) | 74 |
-| [ProbabilisticLearning.PosteriorConcentration.ratio_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L78) | 78 |
-| [ProbabilisticLearning.PosteriorConcentration.ratio_excursion_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L94) | 94 |
-| [ProbabilisticLearning.PosteriorConcentration.bernoulliEProcess_eq_pathRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L100) | 100 |
-| [ProbabilisticLearning.PosteriorConcentration.kt_point_null_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L110) | 110 |
-| [ProbabilisticLearning.PosteriorConcentration.affinity_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L124) | 124 |
-| [ProbabilisticLearning.PosteriorConcentration.posteriorAt_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L152) | 152 |
-| [ProbabilisticLearning.PosteriorConcentration.weighted_root_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L172) | 172 |
-| [ProbabilisticLearning.PosteriorConcentration.root_ratio_tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L181) | 181 |
-| [ProbabilisticLearning.PosteriorConcentration.expected_root_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L200) | 200 |
-| [ProbabilisticLearning.PosteriorConcentration.root_odds_of_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L209) | 209 |
-| [ProbabilisticLearning.PosteriorConcentration.treeExp_le_on_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L235) | 235 |
-| [ProbabilisticLearning.PosteriorConcentration.treeExp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L249) | 249 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tail_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L257) | 257 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L276) | 276 |
-| [ProbabilisticLearning.PosteriorConcentration.iid_courseLik](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L294) | 294 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L303) | 303 |
-| [ProbabilisticLearning.PosteriorConcentration.tied_posterior_eq_prior_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L313) | 313 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_zero_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L324) | 324 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L339) | 339 |
-| [ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L352) | 352 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tied_on_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L369) | 369 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_separation_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L375) | 375 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_path_pos_iff_fit_and_possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L381) | 381 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_path_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L392) | 392 |
-| [ProbabilisticLearning.PosteriorConcentration.noiseless_support_iff_learn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L401) | 401 |
-| [ProbabilisticLearning.PosteriorConcentration.bad_survives_iff_filtered_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L415) | 415 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_bad_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L438) | 438 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_bad_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L452) | 452 |
-
-Definitions and types:
-
-- `def` [ProbabilisticLearning.PosteriorConcentration.pathRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L71) (L71)
-- `def` [ProbabilisticLearning.PosteriorConcentration.affinity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L122) (L122)
-- `def` [ProbabilisticLearning.PosteriorConcentration.posteriorAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L147) (L147)
-- `def` [ProbabilisticLearning.PosteriorConcentration.odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L169) (L169)
-- `def` [ProbabilisticLearning.PosteriorConcentration.labeledLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L336) (L336)
-
-</details>
-
-<a id="module-0433e300601e"></a>
-
-<details>
-<summary>UpdatesKeepFree.lean — 16 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean`
-
-Imports: `ConstructiveSynthesis.NonStationarySGDTracking`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L58) | 58 |
-| [ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L73) | 73 |
-| [ProbabilisticLearning.UpdatesKeepFree.dot_zero_on_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L81) | 81 |
-| [ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L87) | 87 |
-| [ProbabilisticLearning.UpdatesKeepFree.training_predictions_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L102) | 102 |
-| [ProbabilisticLearning.UpdatesKeepFree.coupled_difference](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L115) | 115 |
-| [ProbabilisticLearning.UpdatesKeepFree.coupled_predictions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L130) | 130 |
-| [ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L135) | 135 |
-| [ProbabilisticLearning.UpdatesKeepFree.query_gap_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L141) | 141 |
-| [ProbabilisticLearning.UpdatesKeepFree.query_gap_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L152) | 152 |
-| [ProbabilisticLearning.UpdatesKeepFree.diagonal_preconditioner_moves_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L165) | 165 |
-| [ProbabilisticLearning.UpdatesKeepFree.state_coefficient_separates_predictions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L184) | 184 |
-| [ProbabilisticLearning.UpdatesKeepFree.different_batches_separate_predictions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L198) | 198 |
-| [ProbabilisticLearning.UpdatesKeepFree.initial_velocity_moves_orthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L205) | 205 |
-
-Definitions and types:
-
-- `def` [ProbabilisticLearning.UpdatesKeepFree.featureRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L51) (L51)
-- `def` [ProbabilisticLearning.UpdatesKeepFree.predictionRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean#L69) (L69)
-
-</details>
-
-<a id="module-ed0fe7346f89"></a>
-
-<details>
-<summary>ProbabilityClosure.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean`
-
-Imports: `ProbabilityClosure.CausalCore`, `ProbabilityClosure.SequentialDetection`, `ProbabilityClosure.DriftCoupling`, `ProbabilityClosure.CausalSCM`, `ProbabilityClosure.CausalDoCalculus`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

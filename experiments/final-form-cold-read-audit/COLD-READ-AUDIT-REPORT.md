@@ -10,7 +10,7 @@
 | **Extended Domains (`periphery-manifest.json`)** | `139` active (`99` Mathlib = `1` `L0-universal` + `44` `L1-L3` + `15` `L2` + `4` `L3` + `35` `bridges-domain`; `40` non-Mathlib `0`-ax `L1-L3`; `0` legacy) | `PASS` |
 | **Living Lenses (`living-lenses.json`)** | `139` modules (`{'archived-capstone': 4, 'living-lens': 123, 'spine-constructive': 2, 'spine-operational': 4, 'transverse-bridge': 6}`), `45` zero-fan-in leaves, duplicate primitives `{'FiberSplit': 0, 'ParamIndep': 0, 'FinitePrefix': 0}`, `unmapped_yet_modules = 0` | `PASS` |
 | **Alignment Guard Runtime (`daoli/` & `guarded-alignment-runtime/`)** | `10` structural checks, `20` examples (`13` proposals), **`512` core unit (`32` files) + `188` E2E (`8` files) = `700` `-O` tests** | `PASS` |
-| **Records, Atlas, Tests & Experiments** | `825` records (`792` `recorded-checked`), `272` dynamics (`8` families), `1,187` crosswalk readings, `165` test rows (`37` thesis-named: `34` ran, `4` failed, `19` mixed, `4` passed, `7` other, `3` unrun), `183` active `experiments/` dirs | `PASS` |
+| **Records, Atlas, Tests & Experiments** | `825` records (`792` `recorded-checked`), `272` dynamics (`8` families), `1,187` crosswalk readings, `165` test rows (`37` thesis-named: `34` ran, `4` failed, `19` mixed, `4` passed, `7` other, `3` unrun), `185` active `experiments/` dirs | `PASS` |
 | **WASM/Lean Matrix & Glyph DAG** | `27` cells (`P1.1` = `oracle_known_quirk`); Glyph DAG `v3.1.0` (`30` roots, `unmapped_yet = '如'`) | `PASS` |
 
 ## 2. Rule-2 Honesty & Epistemic Firewall Invariants
@@ -25,16 +25,12 @@
 
 ## 3. Markdown Link Integrity (Three Doors + Convergence Pages)
 
-- **Checked files:** `27` files · **Local links verified:** `1998` · **Broken links:** `0` · **Missing target files:** `[]`
+- **Checked files:** `27` files · **Local links verified:** `1999` · **Broken links:** `0` · **Missing target files:** `[]`
 - All local relative markdown links across the Three Doors and `FINAL-FORM-CONVERGENCE{.zh}.md` resolve on disk.
 
 ## 4. Front-Page vs. Live-Receipt Discrepancies Caught
 
-Found **`4`** exact front-page discrepancies requiring `HC1` / navigation-template sync (detailed patch instructions in [`HC1-FRONT-SYNC-NOTES.md`](HC1-FRONT-SYNC-NOTES.md)):
+Found **`0`** exact front-page discrepancies requiring `HC1` / navigation-template sync (detailed patch instructions in [`HC1-FRONT-SYNC-NOTES.md`](HC1-FRONT-SYNC-NOTES.md)):
 
 | ID | Severity | File | Line | Category | Observed | Live Receipt |
 |---|---|---|---:|---|---|---|
-| `RT-README.zh.md-L21` | HIGH | `README.zh.md` | 21 | `runtime_test_count` | `512` 项核心单元 + `188` 项端到端（共 `681` | 512 core unit + 188 E2E = 700 tests under -O |
-| `P11-README.zh.md-L20` | MEDIUM | `README.zh.md` | 20 | `p1_1_oracle_quirk_wording` | `保留 `1` 项待修的 Lean 预言机兼容发现` | matrix.json P1.1 status='oracle_known_quirk' (Lean v4.30.0-rc2 upstream Sort (imax 1 (max u v)) = rfl elaborator quirk, distinct from Rust kernel soundness) |
-| `EXP-README.zh.md-L35` | MEDIUM | `README.zh.md` | 35 | `experiments_dir_count` | `158 个实验目录` | 183 active directories under experiments/ (per experiments/README.md and live disk scan) |
-| `RT-README.md-L24` | HIGH | `README.md` | 24 | `runtime_test_count` | `512` core unit + `188` E2E = `681` | 512 core unit + 188 E2E = 700 tests under -O |
