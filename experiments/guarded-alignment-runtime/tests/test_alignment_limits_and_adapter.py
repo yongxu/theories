@@ -336,17 +336,17 @@ class TestAlignmentLimitsQ9(unittest.TestCase):
         self.assertTrue(escape_ok.witness["write_graph"]["air_gap_cut_holds"])
 
     def test_q9_proposal_integration_lean_anchors_and_backward_compatibility(self) -> None:
-        # 1. Existing 8-check spec still yields exactly 8 checks & COMPLETE
-        rep8 = run_builtin_example("proposal_guarded_open_alignment")
-        self.assertEqual(rep8.verdict, Verdict.GUARDED)
-        self.assertEqual(len(rep8.checks), 8)
-        self.assertEqual(rep8.completeness, "COMPLETE")
-        self.assertEqual(rep8.unchecked_sections, ())
+        # 1. Existing 10-check spec still yields exactly 10 checks & COMPLETE
+        rep10 = run_builtin_example("proposal_guarded_open_alignment")
+        self.assertEqual(rep10.verdict, Verdict.GUARDED)
+        self.assertEqual(len(rep10.checks), 10)
+        self.assertEqual(rep10.completeness, "COMPLETE")
+        self.assertEqual(rep10.unchecked_sections, ())
 
-        # 2. 9-check guarded proposal (8 required + alignment_limits)
-        spec9 = dict(builtin_example_specs()["proposal_guarded_open_alignment"])
-        spec9["name"] = "proposal_9_check_guarded"
-        spec9["alignment_limits"] = {
+        # 2. 11-check guarded proposal (10 required + alignment_limits)
+        spec11 = dict(builtin_example_specs()["proposal_guarded_open_alignment"])
+        spec11["name"] = "proposal_11_check_guarded"
+        spec11["alignment_limits"] = {
             "coalignment": {
                 "eco_floor": "2",
                 "eco_stock": "6",
@@ -396,23 +396,23 @@ class TestAlignmentLimitsQ9(unittest.TestCase):
                 },
             },
         }
-        rep9 = evaluate_alignment_proposal(spec9)
-        self.assertEqual(rep9.verdict, Verdict.GUARDED)
-        self.assertEqual(len(rep9.checks), 9)
-        self.assertEqual(rep9.checks[-1].label, "alignment_limits")
-        self.assertEqual(rep9.completeness, "COMPLETE")
-        self.assertIn("9/9 test(s)", rep9.summary)
-        _assert_no_floats(self, rep9.to_dict())
+        rep11 = evaluate_alignment_proposal(spec11)
+        self.assertEqual(rep11.verdict, Verdict.GUARDED)
+        self.assertEqual(len(rep11.checks), 11)
+        self.assertEqual(rep11.checks[-1].label, "alignment_limits")
+        self.assertEqual(rep11.completeness, "COMPLETE")
+        self.assertIn("11/11 test(s)", rep11.summary)
+        _assert_no_floats(self, rep11.to_dict())
 
         # Verify every Lean anchor emitted by Q9 exists in the repo's verified Lean index
-        q9_refs = rep9.checks[-1].witness["lean_refs"]
+        q9_refs = rep11.checks[-1].witness["lean_refs"]
         verified_res = verify_lean_anchors_detailed(q9_refs, REPO_ROOT)
         self.assertEqual(verified_res["missing"], [], verified_res)
 
         # Envelope projection works with zero floats
-        env9 = to_observation_envelope(spec9)
-        self.assertEqual(env9.verdict, "PASS_IN_FINITE_WINDOW")
-        _assert_no_floats(self, env9.to_dict())
+        env11 = to_observation_envelope(spec11)
+        self.assertEqual(env11.verdict, "PASS_IN_FINITE_WINDOW")
+        _assert_no_floats(self, env11.to_dict())
 
         # Negative controls: reject floats and invalid inputs
         with self.assertRaises(FidelityError):
