@@ -944,7 +944,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T130448.667310Z",
+  "utc": "20261208T131055.500912Z",
   "zero_axiom_modules": [
     "BipolarOpenTower.Core",
     "BipolarOpenTower.GroupSliceDegeneration",

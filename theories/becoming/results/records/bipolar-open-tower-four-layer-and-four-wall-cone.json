@@ -251,7 +251,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "efab6dea1aad520f42cbc1b3c98e4b56489271a1ad8ad7457b03e56185ef87c1"
+      "sha256": "e32f7265ce7b648a34239c76fc35f3e7cee5b2d302a44b1e216250c5a32d0ee0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/check_bipolar_open_tower.py",
