@@ -40,9 +40,9 @@
   },
   "theories/becoming/review/README.zh.md": {
    "revised": "2026-12-09",
-   "english": "5f3620aa70a02a1a7e189487fa5961e1bd6c3a7677a8f3d2c5c1b2c091e6292e",
-   "chinese": "33f46c122afc84fba961659893eb0f52b594d0825d1dd2d909c3644cbe1a3f91",
-   "english_commit": "b62196bba8"
+   "english": "e4a9be465621a38f2d2329182deda2636e2d5a248b05d6b77643f0a139eba4ad",
+   "chinese": "6e5bf02fd1da2a9fcb9e2af3a85fac2e472119a41fccd6a6d6a46afb7d94260c",
+   "english_commit": "acfb3ceb7e"
   },
   "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md": {
    "revised": "2026-12-04",
