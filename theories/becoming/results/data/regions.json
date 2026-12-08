@@ -7439,6 +7439,21 @@
     "bipolar-open-tower-four-layer-and-four-wall-cone": {
       "region": "life",
       "note": "row BOT1 (NSUB1): BipolarOpenTower 0-ax Init-only 4-layer tower, unified 4-wall cone, V4 group-slice limit, and absorbing V_sim tube"
+    },
+    "alignment-limits-coalignment-and-nonsovereign-mirror": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "AlignmentLimits: Uncoupled boundary & aggregation traps, OPEN_LOCUS map incompleteness, concurrent/eval-aware killers, and non-sovereign Human-AI-Ecology co-alignment mirror"
+    },
+    "attention-commons-concurrent-framing-and-aggregate-gate": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "AttentionCommonsFraming: Multi-sender concurrent attention commons crowding, four-invariant aggregate receiver gate, race Prisoner Dilemma, and serialized cross-channel quota"
+    },
+    "living-mind-pedagogy-attention-and-seven-emotions-six-desires": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LivingMindMap: Growth/transformation (学/习/教/育/改/悟/误), endogenous attention dual-pathway/fatigue/meta-cadence, and 7-emotion/6-desire mechanics with 57-character open-edge map"
     }
   }
 }

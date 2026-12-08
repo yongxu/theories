@@ -14,7 +14,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 
 ## A. Absorption and ending
 
-33 dynamics, 54 exits.
+34 dynamics, 54 exits.
 
 ```mermaid
 flowchart LR
@@ -54,6 +54,7 @@ flowchart LR
   n33["Derived selection-to-drawdown collapse, multi-site exchange…"]
   n34["Open-interface composition, boundary hiding, structural…"]:::other
   n35["Template selection versus successor structure"]
+  n36["Grief/loss three-regime separation: freeze, manic denial…"]
   e1(["outside the region R at step n + 1 from inside it at step n: the move…"])
   n0 -.->|necessary| e1
   e2(["a witness: in Exit…"])
@@ -193,6 +194,7 @@ flowchart LR
 | [The market model's share, margin and ends](families/a.md#market-model-share-margin-and-ends) | 1. where the margin M = α(1 − θ) − βλθ is negative, the floor is not protected: some level θ ≤ q ≤ 1 under some influence 0 ≤ w ≤ λ falls below θ at the next step (exact)<br>2. a witness: in the original example at β = 1/2 with no shocks, from the box about the maintenance end with stock at least 5, the guarded history never stops (witness) | — |
 | [Derived selection-to-drawdown collapse, multi-site exchange bridges, and compositional transitions](families/a.md#derived-evolutionary-drawdown-and-transitions) | 1. eventual drawdown collapse once embodied positive-selection surplus pushes uptake above bounded substrate renewal (sufficient)<br>2. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 | [Template selection versus successor structure](families/a.md#a-selected-template-need-not-raise-structure) | **none: no exit is stated** | — |
+| [Grief/loss three-regime separation: freeze, manic denial and live unbinding (哀与丧失三态分离：冻结抑郁、躁狂否认代理劫持与活哀解绑)](families/a.md#ai-grief-freeze-manic-denial-and-live-unbinding) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -229,7 +231,7 @@ flowchart LR
 
 ## B. Drains beyond what couples in
 
-36 dynamics, 84 exits.
+38 dynamics, 84 exits.
 
 ```mermaid
 flowchart LR
@@ -284,6 +286,8 @@ flowchart LR
   n48["Open-stage contravariant handoffs, diagonal escape beyond…"]
   n49["Endogenous concern-order emergence, harm-aware scale…"]
   n50["Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)"]
+  n51["Five-stage mind-genesis functor, weakest-link collapse and…"]
+  n52["Concurrent attention commons tragedy, Prisoner's Dilemma…"]
   e1(["across a step at which the formations together take from c at most…"])
   n0 -->|sufficient| e1
   n0 -->|sufficient| n1
@@ -468,6 +472,8 @@ flowchart LR
 | [Open-stage contravariant handoffs, diagonal escape beyond fixed carriers, and endogenous scale condensation across L1–L3](families/b.md#open-ontology-and-scale-condensation) | **none: no exit is stated** | — |
 | [Endogenous concern-order emergence, harm-aware scale condensation, continuous phase thresholds, and native L3 operator concern](families/b.md#concern-emergence-open-ontology-phases) | **none: no exit is stated** | — |
 | [Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)](families/b.md#joy-sufficiency-vs-craving-ratchet) | 1. a rule that no longer favours the locked craving option (sufficient) | — |
+| [Five-stage mind-genesis functor, weakest-link collapse and compound metacapture (五阶心智发生函子、最弱环塌缩与复合元捕获)](families/b.md#mind-genesis-five-stage-tower-and-weakest-link) | **none: no exit is stated** | — |
+| [Concurrent attention commons tragedy, Prisoner's Dilemma race and aggregate gate (并发注意力公地悲剧、军备囚徒困境与聚合门控)](families/b.md#concurrent-attention-commons-crowding-and-aggregate-gate) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -516,7 +522,7 @@ flowchart LR
 
 ## C. Capture of the selection
 
-23 dynamics, 35 exits.
+24 dynamics, 35 exits.
 
 ```mermaid
 flowchart LR
@@ -544,6 +550,7 @@ flowchart LR
   n21["Own count misses joint excess"]:::other
   n22["Endogenous detection before capture lock and split evidence…"]
   n23["Affected-party pre-capture verification race and truth-port…"]
+  n24["Truthful persuasive framing under airgap and Open Mirror…"]
   e1(["permanently shifted orbit following the perturbed rule from the next…"])
   n0 -.->|witness| e1
   e2(["from the locked configuration carriers two to one under hi…"])
@@ -638,6 +645,7 @@ flowchart LR
 | [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](families/c.md#coupled-adaptive-loops-and-race) | 1. permanent joint Viability.Kernel above x_crit across heterogeneous black-box adaptive loops when warning buffer covers (globalMaxLag + 1) * preTotal (sufficient)<br>2. [Own count misses joint excess](families/b.md#own-count-misses-joint-excess) (sufficient) | [Division by exclusive footprints](families/h.md#division-by-exclusive-footprints) (sufficient), [Own count misses joint excess](families/b.md#own-count-misses-joint-excess) (sufficient) |
 | [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) | 1. permanent disfavouring of target carriers and admission of alternatives (admits = true) at every step from r + 1 on iff carrier <= other at r + 1 (exact)<br>2. [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient)<br>3. split-evidence contrast where isolated locally sound filters stay locked in carrier favour while pooled exchange turns to alternative admission (sufficient) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient) |
 | [Affected-party pre-capture verification race and truth-port soundness boundary](families/c.md#affected-party-pre-capture-verification) | 1. [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (sufficient) |
+| [Truthful persuasive framing under airgap and Open Mirror counter-framing (空气隙下的真话框架捕获与开放镜像反框)](families/c.md#persuasive-framing-salience-capture-and-open-mirror) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it. Where an exit's law reads beyond the share, the exit drops Unread: the joined laws of closed capture hold it by their form, the loss there unread, and list it; the other locks hold it by having nothing beyond the share, and do not list it.
 
@@ -662,7 +670,7 @@ flowchart LR
 
 ## D. Locks of knowing
 
-45 dynamics, 91 exits.
+47 dynamics, 91 exits.
 
 ```mermaid
 flowchart LR
@@ -720,6 +728,8 @@ flowchart LR
   n51["Exact minimax diagnostic headroom DP and receipt-only…"]
   n52["Reserve-coupled reading, inhibitory steering, and…"]
   n53["Action pullback (live guilt) versus passive neglect and…"]
+  n54["Human-AI-Eco impossibility trilemma, perspective trap and…"]
+  n55["Mi concealment lock, in-frame Gai ceiling and Wu frame…"]
   e1(["the orbit rests with its target met from some step on, exactly where…"])
   n0 ==>|exact| e1
   e2(["for every condition, it is not the case that it rises at arbitrarily…"])
@@ -930,6 +940,8 @@ flowchart LR
 | [Exact minimax diagnostic headroom DP and receipt-only strategy synthesis](families/d.md#endogenous-headroom-minimax-dp) | 1. [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (exact) | [Closed capture (meta-attractor, in the glossary's sense) (元吸引子)](families/c.md#closed-capture) (sufficient), [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](families/c.md#endogenous-detection-before-capture-lock) (exact) |
 | [Reserve-coupled reading, inhibitory steering, and meta-cognition across L1, L2, and L3](families/d.md#reserve-coupled-reading) | **none: no exit is stated** | — |
 | [Action pullback (live guilt) versus passive neglect and active sensory port closure (toxic shame) (行动拉回（健康内疚）与被动疏忽及主动闭口排斥（毒羞耻）)](families/d.md#guilt-pullback-vs-toxic-shame-port-closure) | 1. intact cooperative viability (intact = true and floor <= res) with portOpen = true preserved eternally under liveGuilt (sufficient)<br>2. unlocking a ClosedCapture proxy-addiction loop at step r + 1 once a loss-coupled reading executes past threshold N (sufficient) | — |
+| [Human-AI-Eco impossibility trilemma, perspective trap and open-map unfolding (人-机-生态不可能三元悖论、全观视角陷阱与开放展开)](families/d.md#human-ai-eco-trilemma-and-perspective-limits) | **none: no exit is stated** | — |
+| [Mi concealment lock, in-frame Gai ceiling and Wu frame refinement (迷之遮蔽锁、框内改盲区与悟之破框重构)](families/d.md#mi-concealment-in-frame-gai-and-wu-frame-refinement) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -951,7 +963,7 @@ flowchart LR
 
 ## E. Waiting and reciprocity
 
-10 dynamics, 15 exits.
+11 dynamics, 15 exits.
 
 ```mermaid
 flowchart LR
@@ -965,6 +977,7 @@ flowchart LR
   n7["What giving that waits draws on"]
   n8["A circular dependence: maintenance running or a wait no one…"]
   n9["Cooperation read as giving that waits on giving"]
+  n10["Tri-valued OpenLocus, Non-Sovereign Mirror and…"]
   n0 -.->|witness| n1
   n0 -->|sufficient| n1
   e1(["under giving first, with the sources decided, a formation gives at…"])
@@ -1007,6 +1020,7 @@ flowchart LR
 | [What giving that waits draws on](families/e.md#what-giving-that-waits-draws-on) | **none: no exit is stated** | — |
 | [A circular dependence: maintenance running or a wait no one can begin](families/e.md#a-circular-wait-needs-a-reserve-present) | 1. from the configuration with neither side active and the reserve present, an ignition reaches a configuration whose run is jointly active at every step (a witness) | — |
 | [Cooperation read as giving that waits on giving](families/e.md#cooperation-read-as-giving-that-waits) | **none: no exit is stated** | — |
+| [Tri-valued OpenLocus, Non-Sovereign Mirror and bidirectional co-alignment (三值开放场域、非主权镜鉴与双向共对齐闭合)](families/e.md#coalignment-nonsovereign-mirror-and-open-locus) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1020,7 +1034,7 @@ flowchart LR
 
 ## F. Cycles and alternation
 
-24 dynamics, 11 exits.
+26 dynamics, 11 exits.
 
 ```mermaid
 flowchart LR
@@ -1052,6 +1066,8 @@ flowchart LR
   n25["The law of waxing and waning (消息之律)"]
   n26["How loops form within the unfolding"]
   n27["Whether a loop closes, keeps or widens a difference"]
+  n28["Xue-Xi recalibrated learning duality and Jiao-Yu-Ni…"]
+  n29["Dual-pathway attention, restorative pause and cadenced…"]
   n2 -->|sufficient| n3
   n8 -->|sufficient| n9
   e1(["a witness: with the undecided value and the strong three-valued…"])
@@ -1097,6 +1113,8 @@ flowchart LR
 | [The law of waxing and waning (消息之律)](families/f.md#waxing-and-waning-returns) | **none: no exit is stated** | — |
 | [How loops form within the unfolding](families/f.md#how-loops-form) | **none: no exit is stated** | — |
 | [Whether a loop closes, keeps or widens a difference](families/f.md#whether-a-loop-closes-a-difference) | 1. closed difference at 0 within d turns whenever every positive state contracts strictly (sufficient)<br>2. some link around the loop returning strictly less than it receives (necessary) | — |
+| [Xue-Xi recalibrated learning duality and Jiao-Yu-Ni nurturing separation (学—习重校准对偶与教—育—溺三态分离)](families/f.md#xue-xi-duality-and-graded-yu-vs-ni-nurturing) | **none: no exit is stated** | — |
+| [Dual-pathway attention, restorative pause and cadenced meta-attention (双通路注意、修复性休止与节律化元注意)](families/f.md#dual-pathway-attention-rest-pause-and-cadenced-meta) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1337,7 +1355,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-71 dynamics, 145 exits.
+72 dynamics, 145 exits.
 
 ```mermaid
 flowchart LR
@@ -1431,6 +1449,7 @@ flowchart LR
   n87["Non-possessive support across L1, L2, and L3"]
   n88["Multi-modal affective routing and metabolic sweet-spot…"]
   n89["Benign emulation versus malicious envy and the Red Queen…"]
+  n90["You-Si forethought vs rumination and Six Desires Yi-proxy…"]
   e1(["restoration of the sustaining activity after a deficit-length window…"])
   n1 -->|sufficient| e1
   e2(["flat absorbed level immune to later nominal inputs once both…"])
@@ -1741,6 +1760,7 @@ flowchart LR
 | [Non-possessive support across L1, L2, and L3](families/h.md#non-possessive-support) | **none: no exit is stated** | — |
 | [Multi-modal affective routing and metabolic sweet-spot viability (多模情绪路由与代谢甜点存活性)](families/h.md#affective-mode-bank-and-valence-routing) | 1. leaving ViabCore or failing to escape a disturbance when switching latency meets or exceeds the tightest of depletion, lockout, and self-blinding deadlines (exact)<br>2. rescue into Viability.Kernel from critical reserve resCrit via early low-draw inhibitory pause where direct unpaused steering and post-hoc narrative crash (sufficient) | — |
 | [Benign emulation versus malicious envy and the Red Queen race (良性效法、恶性嫉妒与红皇后竞赛)](families/h.md#benign-emulation-vs-malicious-envy-red-queen) | **none: no exit is stated** | — |
+| [You-Si forethought vs rumination and Six Desires Yi-proxy self-excitation (忧思前瞻与反刍二分及六欲意门内生自激脱缰)](families/h.md#you-si-rumination-and-six-desires-grounded-gates) | **none: no exit is stated** | — |
 
 **Which premise releases which lock.** Each premise an exit of the family drops, and the exits that drop it.
 
@@ -1935,7 +1955,7 @@ flowchart LR
 
 *Computed at each render from what Lean printed of the theorems each proof uses (the print; what it was made from is under the next paragraph) and from which theorems the entries list; typed by no one, and no result. The lines are last in each dynamic's section on its family's page, for every family, read for its premises or not.*
 
-A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 3,010 of the 29,180 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 117 pairs of dynamics with an exit from one to the other, 59 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 110 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 49 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 124 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
+A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 3,010 of the 29,180 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 117 pairs of dynamics with an exit from one to the other, 59 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 110 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 59 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 124 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
 
 **What the print was made from.** Commit `ae47bcf9a247`, the core run of `20261205T111018.802869Z`, leanprover/lean4:v4.30.0-rc2: 29,180 theorems in 612 modules. 87 modules differ between the print and the core receipt as it now stands (changed since, or in only one of the two): `Becoming`, `Becoming.ActiveInquiryLoop`, `Becoming.Amounts`, `Becoming.AnsweredBreach`, `Becoming.Boundaries`, `Becoming.CatalyticDiagonal`, `Becoming.CatalyticOpenComposition`, `Becoming.CausalGrowth`, `Becoming.Change`, `Becoming.ClosedCapture`, `Becoming.Closing`, `Becoming.ConnectivityInstances` and 75 more, all named in the data file. Lines of theorems declared in them were printed before those modules last changed: such a line may show a use that is gone, and a use made since is not shown. 1 theorem the entries list is declared in a module changed or added since the print was made and has no row in it (it may have been declared or renamed after it), so that having no line says nothing of it.
 

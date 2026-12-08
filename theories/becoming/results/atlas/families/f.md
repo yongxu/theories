@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-24 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+26 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -38,6 +38,8 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [The law of waxing and waning (消息之律)](#waxing-and-waning-returns) | [hexagrams-on-the-spine](../../records/hexagrams-on-the-spine.md), [hexagram-arrangements-and-laws](../../records/hexagram-arrangements-and-laws.md), [fixed-places-and-sole-lines](../../records/fixed-places-and-sole-lines.md), [hexagram-world-laws](../../records/hexagram-world-laws.md), [place-relations-in-context](../../records/place-relations-in-context.md) | a named model | recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem) | 0 | 2 |
 | [How loops form within the unfolding](#how-loops-form) | [how-loops-form](../../records/how-loops-form.md), [loops-within-what-a-law-reads](../../records/loops-within-what-a-law-reads.md), [how-a-carried-difference-grows](../../records/how-a-carried-difference-grows.md), [how-much-difference-arrives](../../records/how-much-difference-arrives.md), [how-often-couplings-act](../../records/how-often-couplings-act.md), [observation-is-a-route](../../records/observation-is-a-route.md), [orders-as-a-sum-over-histories](../../records/orders-as-a-sum-over-histories.md), [two-act-worlds-carry-the-difference](../../records/two-act-worlds-carry-the-difference.md), [what-a-cut-loses](../../records/what-a-cut-loses.md), [where-a-level-couples](../../records/where-a-level-couples.md), [sums-over-histories-by-support-horizon-and-order](../../records/sums-over-histories-by-support-horizon-and-order.md) | World | recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem); recorded-checked (theorem) | 0 | 4 |
 | [Whether a loop closes, keeps or widens a difference](#whether-a-loop-closes-a-difference) | [whether-a-loop-closes-a-difference](../../records/whether-a-loop-closes-a-difference.md) | any type | recorded-checked (theorem) | 2 | 4 |
+| [Xue-Xi recalibrated learning duality and Jiao-Yu-Ni nurturing separation (学—习重校准对偶与教—育—溺三态分离)](#xue-xi-duality-and-graded-yu-vs-ni-nurturing) | [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) | periphery | recorded-checked (theorem) | 0 | 1 |
+| [Dual-pathway attention, restorative pause and cadenced meta-attention (双通路注意、修复性休止与节律化元注意)](#dual-pathway-attention-rest-pause-and-cadenced-meta) | [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="overcompensating-giving-cycles"></a>
 ### Overcompensating giving can cycle for ever
@@ -911,5 +913,47 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-whether-a-loop-closes-a-difference](../../../chapters/02-MAP.md#r-whether-a-loop-closes-a-difference)
 - **Uses between proofs.** None found. A use Lean's printer did not follow would not show here, and a chain that ends at a theorem listed here is shown where it starts ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="xue-xi-duality-and-graded-yu-vs-ni-nurturing"></a>
+### Xue-Xi recalibrated learning duality and Jiao-Yu-Ni nurturing separation (学—习重校准对偶与教—育—溺三态分离)
+
+- **Mechanism.** Intake without consolidation (xue without xi) decays retention; rigid repetition without recalibration (xi without world-shift tracking) freezes and collapses when world parameters shift; only recalibrated xue-xi duality survives. Across developmental coupling, directive teaching (jiao) gives shallow tracking, graded scaffolding withdrawal (yu) builds an autonomous viable kernel, and over-pampering (ni) causes post-withdrawal collapse.
+- **Base.** periphery
+- **How far seen.** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem)
+- **Declarations.** `LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention`, `LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget`, `LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift`, `LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift`, `LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel`, `LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse`, `LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Unconsolidated rote exposure never retains under forgetting, uncalibrated practice never transfers under shift, and uninterrupted external subsidy weakens rather than builds the inner kernel.
+- **Exits.** None.
+- **Transitions.**
+  - tipping in a parameter: Under worldShift = true, un-recalibrated habit drains reserve across iterations whereas recalibrated xue-xi preserves kernel; similarly, once mentor support withdraws, only graded yu keeps reserve above floor. (`LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift`, `LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation`). Records: [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/living-mind-map-lab/README.md](../../../../../experiments/living-mind-map-lab/README.md): None, run
+- **Open.**
+  - Optimal withdrawal schedules across heterogeneous human curricula and continual-learning replay schedules remain empirical design choices. ([paper-zh.md#7-局限性反瞎造纪律与可复现说明](../../../../../papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明))
+- **Beyond its couplings.** Maps classical Chinese pedagogical distinctions (学/习/教/育/溺) into exact dynamical stability vs fragility regimes without reifying static traits.
+- **Sources.** [paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合](../../../../../papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合), [paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls](../../../../../papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="dual-pathway-attention-rest-pause-and-cadenced-meta"></a>
+### Dual-pathway attention, restorative pause and cadenced meta-attention (双通路注意、修复性休止与节律化元注意)
+
+- **Mechanism.** Completes endogenous attention kinematics alongside exogenous framing walls: pure bottom-up salience capture drains via distraction; pure top-down tunnel focus fails via peripheral blindness; gated dual-pathway steering preserves both task progress and periphery safety. Under continuous load, unrested effort collapses effective budget unless periodic restorative pauses intervene; continuous meta-monitoring self-starves its own headroom while cadenced meta-attention resolves locks inside budget.
+- **Base.** periphery
+- **How far seen.** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem)
+- **Declarations.** `LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall`, `LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall`, `LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task`, `LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget`, `LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel`, `LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall`, `LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Neither un-gated stimulus reactivity, rigid tunnel locking, uninterrupted continuous execution, nor nonstop self-monitoring can stay viable over finite energy budgets.
+- **Exits.** None.
+- **Transitions.**
+  - pace bound: Sustained step load exceeding restorative recovery collapses effective budget; periodic rest and finite meta-check cadence keep net drain bounded inside the attention kernel. (`LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task`, `LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel`, `LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget`). Records: [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/living-mind-map-lab/README.md](../../../../../experiments/living-mind-map-lab/README.md): None, run
+- **Open.**
+  - Empirical biological sleep/DMN periods and inference-time compute budget ratios for cadenced meta-checks remain to be measured across tasks. ([paper-zh.md#7-局限性反瞎造纪律与可复现说明](../../../../../papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明))
+- **Beyond its couplings.** Reveals rest and rhythmic disengagement as dynamical stability theorems rather than passive downtime.
+- **Sources.** [paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合](../../../../../papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合), [paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls](../../../../../papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), [C](c.md), [D](d.md), [E](e.md), **F**, [G](g.md), [H](h.md).

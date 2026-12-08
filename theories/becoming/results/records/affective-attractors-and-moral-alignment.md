@@ -68,7 +68,7 @@ Formalizes affect as bounded-bandwidth viability routing, distinguishing correct
 - **formal-reuse**: [evaluative-independence-universal](evaluative-independence-universal.md). Reuses parameter-independence non-entailment for affective Firewall 2.
 - **formal-reuse**: [premise-recognition-envelope-and-refutability](premise-recognition-envelope-and-refutability.md). Reuses Firewall 1 premise-recognition refutability and anytime monitoring structure for affective alarm bounds.
 
-**Used by:** [cognitive-attractors-and-theory-of-mind](cognitive-attractors-and-theory-of-mind.md)
+**Used by:** [cognitive-attractors-and-theory-of-mind](cognitive-attractors-and-theory-of-mind.md) · [living-mind-pedagogy-attention-and-seven-emotions-six-desires](living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources

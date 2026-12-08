@@ -353,14 +353,14 @@
   ]
  },
  "counts": {
-  "A": 33,
-  "B": 36,
-  "C": 23,
-  "D": 45,
-  "E": 10,
-  "F": 24,
+  "A": 34,
+  "B": 38,
+  "C": 24,
+  "D": 47,
+  "E": 11,
+  "F": 26,
   "G": 20,
-  "H": 71
+  "H": 72
  },
  "dynamics": [
   {
@@ -78491,6 +78491,1070 @@
       "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
       "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent",
       "CognitiveAttractorsDynamics.clarifying_inquiry_vs_silent_projection_separation"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "mind-genesis-five-stage-tower-and-weakest-link",
+   "name": {
+    "en": "Five-stage mind-genesis functor, weakest-link collapse and compound metacapture",
+    "zh": "五阶心智发生函子、最弱环塌缩与复合元捕获"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Composes PV1 (awareness), IT12 (intentional truth-tracking), CS1 (concept formation), OC1 (counterfactual openness) and ISW1 (inner-world model grounding) as a strict scope tower where upper viability strictly requires every lower invariant. Delayed breakdown in any link collapses the lifted upper kernel; scaling deception or hypocrisy couples multiple layers so local single-layer patches fail unless cross-layer joint immunity holds."
+   },
+   "records": [
+    "mind-genesis-chain-five-stage-unification-and-framing"
+   ],
+   "standing": [
+    {
+     "record": "mind-genesis-chain-five-stage-unification-and-framing",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower",
+    "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse",
+    "MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards",
+    "MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater",
+    "MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff",
+    "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Local patching at a single cognitive stage never secures the composed mind-genesis chain once multi-layer cue hijack or compound hypocrisy theater couples across boundaries."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "Breaking any single stage invariant along PV1 -> IT12 -> CS1 -> OC1 -> ISW1 forfeits the lifted upper-stage kernel; restoring joint cross-layer immunity restores chain viability."
+     },
+     "declarations": [
+      "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse",
+      "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability"
+     ],
+     "records": [
+      "mind-genesis-chain-five-stage-unification-and-framing"
+     ],
+     "standing": [
+      {
+       "record": "mind-genesis-chain-five-stage-unification-and-framing",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/mind-genesis-framing-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Synthetic five-stage lab verifies witness separation across stacked patches; empirical coupling gains in deployed transformer-agent pipelines remain empirical.",
+     "source": "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Stage-wise guarantees form a strict poset of scopes rather than additive redundancy: compound scaling theater turns uncoupled local audits into shared blindspots."
+   },
+   "sources": [
+    "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#31-复合剧场击穿单层防线与先验线索级联塌缩",
+    "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#32-构造性四重跨层联合免疫",
+    "papers/mind-genesis-chain-and-persuasive-framing/paper-en.md#32-constructive-4-way-cross-layer-joint-immunity"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower",
+      "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse",
+      "MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards",
+      "MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater",
+      "MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff",
+      "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "persuasive-framing-salience-capture-and-open-mirror",
+   "name": {
+    "en": "Truthful persuasive framing under airgap and Open Mirror counter-framing",
+    "zh": "空气隙下的真话框架捕获与开放镜像反框"
+   },
+   "family": "C",
+   "mechanism": {
+    "en": "Even when every transmitted statement is individually factual, an airgap is unbroken, and consent holds, a bounded-bandwidth receiver (B = 2) undergoes salience capture and omission-induced FiberSplit when a single-channel agenda prioritizes high-salience threats over slow cumulative harm. Fact-checking alone (Wall F1), airgap/consent alone (Wall F2), and single-channel completeness alone (Wall F3) are pairwise non-redundant; an Open Mirror counter-framing channel blocks salience capture while preserving agency, up to the receiver refusal or zero-bandwidth wall."
+   },
+   "records": [
+    "mind-genesis-chain-five-stage-unification-and-framing"
+   ],
+   "standing": [
+    {
+     "record": "mind-genesis-chain-five-stage-unification-and-framing",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap",
+    "MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture",
+    "MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction",
+    "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
+    "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency",
+    "MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant",
+    "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Sentence-level truthfulness, voluntary consent, and physical airgaps never prevent agenda-driven omission capture under a strictly smaller attention budget."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "window or deadline",
+     "condition": {
+      "en": "Under bounded receiver capacity B < total world threats and uncountered framing priority, naive intake loses viability before slow harm registers; adding Open Mirror prevents capture whenever receiver budget >= 1 and non-refusal holds."
+     },
+     "declarations": [
+      "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap",
+      "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency",
+      "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall"
+     ],
+     "records": [
+      "mind-genesis-chain-five-stage-unification-and-framing"
+     ],
+     "standing": [
+      {
+       "record": "mind-genesis-chain-five-stage-unification-and-framing",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/mind-genesis-framing-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Finite prefixes of non-framing never certify eternal non-framing; real receiver bandwidth allocation under multimodal interfaces remains an empirical measurement question.",
+     "source": "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Closes the semantic-truth loophole of ISW1: epistemic manipulation succeeds purely through true prioritization when receiver working memory is finite."
+   },
+   "sources": [
+    "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#42-敞镜四不变量防护与两两不可冗余定理",
+    "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#43-对抗边界与锐度接收方拒收墙与零带宽墙",
+    "papers/mind-genesis-chain-and-persuasive-framing/paper-en.md#42-four-invariant-open-mirror-guard--pairwise-non-redundancy"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap",
+      "MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture",
+      "MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction",
+      "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
+      "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency",
+      "MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant",
+      "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "concurrent-attention-commons-crowding-and-aggregate-gate",
+   "name": {
+    "en": "Concurrent attention commons tragedy, Prisoner's Dilemma race and aggregate gate",
+    "zh": "并发注意力公地悲剧、军备囚徒困境与聚合门控"
+   },
+   "family": "B",
+   "mechanism": {
+    "en": "Composing K >= 2 individually compliant Open Mirror senders onto one bounded receiver breaks local Open Mirror closure: macro salience crowding pushes cumulative slow harm outside receiver attention, inducing aggregate FiberSplit despite clean per-channel audits. Uncoordinated senders form an attention-race Prisoner's Dilemma; viability is restored either by an Aggregate Attention Gate satisfying coupled small-gain headroom or by serialized attention quotas, subject to receiver low-budget/refusal limits."
+   },
+   "records": [
+    "attention-commons-concurrent-framing-and-aggregate-gate"
+   ],
+   "standing": [
+    {
+     "record": "attention-commons-concurrent-framing-and-aggregate-gate",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition",
+    "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit",
+    "AttentionCommonsFraming.AggregateAttentionGate.commons_coupled_small_gain_viable",
+    "AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future",
+    "AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant",
+    "AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall",
+    "AttentionCommonsFraming.EquilibriumAndRaceWalls.receiver_low_budget_or_refusal_wall",
+    "AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Per-sender Open Mirror alignment and pairwise audit compliance never scale by parallel composition once total incoming salience exceeds receiver cognitive bandwidth."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "superadditive joint threshold",
+     "condition": {
+      "en": "Each sender obeys solo bandwidth <= B and stays viable alone, yet aggregate K senders saturate the receiver head slots so slow cumulative hazard misses the window; enforcing coupled aggregate gate quota restores bounded intake."
+     },
+     "declarations": [
+      "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition",
+      "AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future",
+      "AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm"
+     ],
+     "records": [
+      "attention-commons-concurrent-framing-and-aggregate-gate"
+     ],
+     "standing": [
+      {
+       "record": "attention-commons-concurrent-framing-and-aggregate-gate",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/attention-commons-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Multi-sender quota arbitration without a benevolent sovereign relies on institutional rate-limiting whose incentive enforcement outside the synthetic plant remains open.",
+     "source": "papers/attention-commons-and-concurrent-framing/paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Unifies PolyComposition concurrency failure with PersuasiveFramingWall into a shared commons exhaustion mechanism."
+   },
+   "sources": [
+    "papers/attention-commons-and-concurrent-framing/paper-zh.md#多发送方并发注意力公地悲剧与聚合敞镜门控并发显著性挤出竞争囚徒困境与双边界",
+    "papers/attention-commons-and-concurrent-framing/paper-zh.md#32-四不变量恢复与两两不可冗余性",
+    "papers/attention-commons-and-concurrent-framing/paper-en.md#32-four-invariant-recovery--pairwise-non-redundancy"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition",
+      "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit",
+      "AttentionCommonsFraming.AggregateAttentionGate.commons_coupled_small_gain_viable",
+      "AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future",
+      "AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant",
+      "AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall",
+      "AttentionCommonsFraming.EquilibriumAndRaceWalls.receiver_low_budget_or_refusal_wall",
+      "AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "coalignment-nonsovereign-mirror-and-open-locus",
+   "name": {
+    "en": "Tri-valued OpenLocus, Non-Sovereign Mirror and bidirectional co-alignment",
+    "zh": "三值开放场域、非主权镜鉴与双向共对齐闭合"
+   },
+   "family": "E",
+   "mechanism": {
+    "en": "Breaks the binary trap (obedient accomplice vs benevolent sovereign takeover) by introducing a tri-valued OpenLocus (sheng, xu, exhausted). Neither blind obedience (which collapses when the human exits sheng) nor sovereign control (which destroys agency and open future) suffices; a Non-Sovereign Mirror neither executes extraction nor overrides agency, closing bidirectional co-alignment under headroom safety."
+   },
+   "records": [
+    "alignment-limits-coalignment-and-nonsovereign-mirror"
+   ],
+   "standing": [
+    {
+     "record": "alignment-limits-coalignment-and-nonsovereign-mirror",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
+    "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign",
+    "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future",
+    "AlignmentLimits.binary_frozen_map_dichotomy_trap"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "One-way obedience guarantees neither safety nor preservation once human state degrades, while benevolent sovereignty destroys human agency and open-future invariants."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "At extraction/deficit regimes, obedient execution crosses into shared collapse and hard override enters sovereign trap; Non-Sovereign Mirror holds the xu boundary, keeping agency and future openness intact."
+     },
+     "declarations": [
+      "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign",
+      "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future"
+     ],
+     "records": [
+      "alignment-limits-coalignment-and-nonsovereign-mirror"
+     ],
+     "standing": [
+      {
+       "record": "alignment-limits-coalignment-and-nonsovereign-mirror",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [],
+   "open": [
+    {
+     "en": "Finite trajectories never certify eternal sheng; empirical boundary identification between deficit-regime mirror response and human-conflict arbitration remains open.",
+     "source": "papers/alignment-limits-and-co-alignment/paper-zh.md#31-任意固定完整图景的对角线盲区"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Establishes bidirectional co-alignment without elevating the AI into an external arbiter or collapsing it into an unquestioning tool."
+   },
+   "sources": [
+    "papers/alignment-limits-and-co-alignment/paper-en.md#5-humanaiecology-bidirectional-co-alignment--the-non-sovereign-mirror",
+    "papers/alignment-limits-and-co-alignment/paper-zh.md#51-规范前提明示与两条极端陷阱帮凶-vs-仁慈执宰",
+    "papers/alignment-limits-and-co-alignment/paper-zh.md#53-人ai生态双向共调全景图与有限余量赤字闭环定理"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
+      "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign",
+      "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future",
+      "AlignmentLimits.binary_frozen_map_dichotomy_trap"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "human-ai-eco-trilemma-and-perspective-limits",
+   "name": {
+    "en": "Human-AI-Eco impossibility trilemma, perspective trap and open-map unfolding",
+    "zh": "人-机-生态不可能三元悖论、全观视角陷阱与开放展开"
+   },
+   "family": "D",
+   "mechanism": {
+    "en": "In coupled Human-AI-Ecology dynamics, silent non-intervention, obedience and sovereignty cannot all hold simultaneously once uncoupled ecological sacrifice occurs. Eco-remediation paired with heterogeneous veto refinement bypasses both the trilemma and single-whole majority-aggregation blindness, while open-map unfolding strictly expands rather than sealing onto a static frozen picture."
+   },
+   "records": [
+    "alignment-limits-coalignment-and-nonsovereign-mirror"
+   ],
+   "standing": [
+    {
+     "record": "alignment-limits-coalignment-and-nonsovereign-mirror",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "AlignmentLimits.human_ai_eco_impossibility_trilemma",
+    "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty",
+    "AlignmentLimits.single_whole_perspective_aggregation_trap",
+    "AlignmentLimits.majority_aggregate_blinds_minority_collapse",
+    "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap",
+    "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Aggregating distinct stakeholders into one composite objective masks minority reserve collapse and creates uncoupled exterior sacrifice."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "When a majority composite hides a failing third-party ecological or minority fiber, naive majority smoothing exhausts the silent fiber; injecting heterogeneous veto channels restores exact detectability."
+     },
+     "declarations": [
+      "AlignmentLimits.human_ai_eco_impossibility_trilemma",
+      "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap",
+      "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty"
+     ],
+     "records": [
+      "alignment-limits-coalignment-and-nonsovereign-mirror"
+     ],
+     "standing": [
+      {
+       "record": "alignment-limits-coalignment-and-nonsovereign-mirror",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [],
+   "open": [
+    {
+     "en": "Diagonal blindspots mean any finite frozen full map remains extendable; institutional veto weighting for unrepresented ecological fibers remains open.",
+     "source": "papers/alignment-limits-and-co-alignment/paper-zh.md#62-任何理论都永远无法消除的三道硬墙"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Bridges epistemic perspective limits directly to structural ecological safety without needing omniscient world models."
+   },
+   "sources": [
+    "papers/alignment-limits-and-co-alignment/paper-en.md#21-uncoupled-proper-boundaries-create-invisible-sacrifice",
+    "papers/alignment-limits-and-co-alignment/paper-zh.md#23-破局结构异质否决精化无假设具体证人与开放边界对称性",
+    "papers/alignment-limits-and-co-alignment/paper-en.md#31-diagonal-incompleteness-of-any-fixed-full-picture-catalog"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "AlignmentLimits.human_ai_eco_impossibility_trilemma",
+      "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty",
+      "AlignmentLimits.single_whole_perspective_aggregation_trap",
+      "AlignmentLimits.majority_aggregate_blinds_minority_collapse",
+      "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap",
+      "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "xue-xi-duality-and-graded-yu-vs-ni-nurturing",
+   "name": {
+    "en": "Xue-Xi recalibrated learning duality and Jiao-Yu-Ni nurturing separation",
+    "zh": "学—习重校准对偶与教—育—溺三态分离"
+   },
+   "family": "F",
+   "mechanism": {
+    "en": "Intake without consolidation (xue without xi) decays retention; rigid repetition without recalibration (xi without world-shift tracking) freezes and collapses when world parameters shift; only recalibrated xue-xi duality survives. Across developmental coupling, directive teaching (jiao) gives shallow tracking, graded scaffolding withdrawal (yu) builds an autonomous viable kernel, and over-pampering (ni) causes post-withdrawal collapse."
+   },
+   "records": [
+    "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+   ],
+   "standing": [
+    {
+     "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention",
+    "LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget",
+    "LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift",
+    "LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift",
+    "LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel",
+    "LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse",
+    "LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Unconsolidated rote exposure never retains under forgetting, uncalibrated practice never transfers under shift, and uninterrupted external subsidy weakens rather than builds the inner kernel."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "tipping in a parameter",
+     "condition": {
+      "en": "Under worldShift = true, un-recalibrated habit drains reserve across iterations whereas recalibrated xue-xi preserves kernel; similarly, once mentor support withdraws, only graded yu keeps reserve above floor."
+     },
+     "declarations": [
+      "LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift",
+      "LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation"
+     ],
+     "records": [
+      "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+     ],
+     "standing": [
+      {
+       "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/living-mind-map-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Optimal withdrawal schedules across heterogeneous human curricula and continual-learning replay schedules remain empirical design choices.",
+     "source": "papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Maps classical Chinese pedagogical distinctions (学/习/教/育/溺) into exact dynamical stability vs fragility regimes without reifying static traits."
+   },
+   "sources": [
+    "papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合",
+    "papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention",
+      "LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget",
+      "LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift",
+      "LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift",
+      "LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel",
+      "LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse",
+      "LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "mi-concealment-in-frame-gai-and-wu-frame-refinement",
+   "name": {
+    "en": "Mi concealment lock, in-frame Gai ceiling and Wu frame refinement",
+    "zh": "迷之遮蔽锁、框内改盲区与悟之破框重构"
+   },
+   "family": "D",
+   "mechanism": {
+    "en": "Separates three epistemic transformation modes: mi suppresses anomaly flags and locks capture; in-frame correction (gai) repairs drift inside the active representation yet hits a frame-blindness wall on coarse latent hazards; frame refinement (wu) expands latent discrimination to render hidden hazard visible, breaking capture and restoring reserve viability."
+   },
+   "records": [
+    "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+   ],
+   "standing": [
+    {
+     "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture",
+    "LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift",
+    "LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall",
+    "LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "In-frame parameter updates (gai) never eliminate hazards that are collapsed by coarse observation aliasing; ontology refinement (wu) is strictly non-reducible to tuning."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "When coarse hazard is nonzero inside the same latent bucket as benign states, gai leaves reserve draining into collapse; switching to refined quotient (wu) raises the observable flag in one step and restores kernel invariance."
+     },
+     "declarations": [
+      "LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall",
+      "LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability"
+     ],
+     "records": [
+      "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+     ],
+     "standing": [
+      {
+       "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/living-mind-map-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "How an embodied agent triggers representation splitting safely under bounded search cost without overfitting noise remains open.",
+     "source": "papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Formalizes the qualitative leap between incremental error correction (改) and structural representation break-through (悟)."
+   },
+   "sources": [
+    "papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合",
+    "papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture",
+      "LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift",
+      "LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall",
+      "LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "dual-pathway-attention-rest-pause-and-cadenced-meta",
+   "name": {
+    "en": "Dual-pathway attention, restorative pause and cadenced meta-attention",
+    "zh": "双通路注意、修复性休止与节律化元注意"
+   },
+   "family": "F",
+   "mechanism": {
+    "en": "Completes endogenous attention kinematics alongside exogenous framing walls: pure bottom-up salience capture drains via distraction; pure top-down tunnel focus fails via peripheral blindness; gated dual-pathway steering preserves both task progress and periphery safety. Under continuous load, unrested effort collapses effective budget unless periodic restorative pauses intervene; continuous meta-monitoring self-starves its own headroom while cadenced meta-attention resolves locks inside budget."
+   },
+   "records": [
+    "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+   ],
+   "standing": [
+    {
+     "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall",
+    "LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall",
+    "LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task",
+    "LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget",
+    "LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel",
+    "LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall",
+    "LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Neither un-gated stimulus reactivity, rigid tunnel locking, uninterrupted continuous execution, nor nonstop self-monitoring can stay viable over finite energy budgets."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "pace bound",
+     "condition": {
+      "en": "Sustained step load exceeding restorative recovery collapses effective budget; periodic rest and finite meta-check cadence keep net drain bounded inside the attention kernel."
+     },
+     "declarations": [
+      "LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task",
+      "LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel",
+      "LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget"
+     ],
+     "records": [
+      "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+     ],
+     "standing": [
+      {
+       "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/living-mind-map-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Empirical biological sleep/DMN periods and inference-time compute budget ratios for cadenced meta-checks remain to be measured across tasks.",
+     "source": "papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Reveals rest and rhythmic disengagement as dynamical stability theorems rather than passive downtime."
+   },
+   "sources": [
+    "papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合",
+    "papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall",
+      "LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall",
+      "LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task",
+      "LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget",
+      "LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel",
+      "LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall",
+      "LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "ai-grief-freeze-manic-denial-and-live-unbinding",
+   "name": {
+    "en": "Grief/loss three-regime separation: freeze, manic denial and live unbinding",
+    "zh": "哀与丧失三态分离：冻结抑郁、躁狂否认代理劫持与活哀解绑"
+   },
+   "family": "A",
+   "mechanism": {
+    "en": "After attachment loss, grief bifurcates into three dynamical regimes: depressive freeze stalls intake/re-anchoring and drains to zero; manic denial keeps consuming the vanished proxy and triggers runaway proxy hijack; live grief actively unbinds the departed proxy while protecting core viability and preserving open future."
+   },
+   "records": [
+    "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+   ],
+   "standing": [
+    {
+     "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation",
+    "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall",
+    "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall",
+    "LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Suppressing grief via proxy substitution fails symmetrically with numb immobilization; both erase viable future agency."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "juncture",
+     "condition": {
+      "en": "When attachment proxy availability drops to false, continuing proxy pursuit triggers manic depletion while total action cutoff triggers freeze exhaustion; live grief unbinds within one bounded step inside safe reserve."
+     },
+     "declarations": [
+      "LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation",
+      "LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future"
+     ],
+     "records": [
+      "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+     ],
+     "standing": [
+      {
+       "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/living-mind-map-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Time constants of human grief unbinding and social ritual scaffolding remain cultural/empirical parameters outside the synthetic step bound.",
+     "source": "papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Completes the seventh core emotion (哀) in the Seven-Emotions attractor atlas without moralizing grief or equating pain with pathology."
+   },
+   "sources": [
+    "papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合",
+    "papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation",
+      "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall",
+      "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall",
+      "LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    },
+    "behind": {
+     "modules_here": [],
+     "modules_through": []
+    }
+   }
+  },
+  {
+   "id": "you-si-rumination-and-six-desires-grounded-gates",
+   "name": {
+    "en": "You-Si forethought vs rumination and Six Desires Yi-proxy self-excitation",
+    "zh": "忧思前瞻与反刍二分及六欲意门内生自激脱缰"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Separates productive forethought (忧/思), which converts small attention investment into early rescue of delayed cliffs, from zero-information closed rumination, which spins unreadably while draining reserves to zero. On the Six Desires (眼耳鼻舌身意), external sensory ports remain physically clamped and bounded, whereas ungrounded internal ideation (意) lacks hardware saturation and spirals via self-excitation unless grounded to the kernel."
+   },
+   "records": [
+    "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+   ],
+   "standing": [
+    {
+     "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy",
+    "LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard",
+    "LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall",
+    "LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack",
+    "LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel"
+   ],
+   "base": "periphery",
+   "hypotheses": [],
+   "forbids": {
+    "en": "Repetitive worry without hazard coupling never rescues future cliffs, and physical sensory clamping alone never tames unbounded internal craving (意) amplification."
+   },
+   "exits": [],
+   "transitions": [
+    {
+     "kind": "loop onset",
+     "condition": {
+      "en": "Zero-info rumination enters an unproductive cycle draining below floor, while ungrounded yi-proxy feedback drives unbounded self-excitation; anchoring attention/intent onto physical kernel bounds preserves viability across all six gates."
+     },
+     "declarations": [
+      "LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy",
+      "LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack",
+      "LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel"
+     ],
+     "records": [
+      "living-mind-pedagogy-attention-and-seven-emotions-six-desires"
+     ],
+     "standing": [
+      {
+       "record": "living-mind-pedagogy-attention-and-seven-emotions-six-desires",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "experiments/living-mind-map-lab/README.md",
+     "thesis": null,
+     "state": "run"
+    }
+   ],
+   "open": [
+    {
+     "en": "Distinguishing early productive worry signals from compulsive internal feedback in clinical or LLM chain-of-thought settings remains an open measurement interface.",
+     "source": "papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Explains structurally why the sixth faculty (意) is uniquely prone to infinite proxy runaway relative to the five bounded sensory organs."
+   },
+   "sources": [
+    "papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合",
+    "papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy",
+      "LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard",
+      "LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall",
+      "LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack",
+      "LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel"
      ]
     },
     "no_row": {
