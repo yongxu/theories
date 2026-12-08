@@ -10,7 +10,7 @@
 | **Extended Domains (`periphery-manifest.json`)** | `142` active (`99` Mathlib = `1` `L0-universal` + `44` `L1-L3` + `15` `L2` + `4` `L3` + `35` `bridges-domain`; `43` non-Mathlib `0`-ax `L1-L3`; `0` legacy) | `PASS` |
 | **Living Lenses (`living-lenses.json`)** | `142` modules (`{'archived-capstone': 4, 'living-lens': 125, 'spine-constructive': 2, 'spine-operational': 4, 'transverse-bridge': 7}`), `48` zero-fan-in leaves, duplicate primitives `{'FiberSplit': 0, 'ParamIndep': 0, 'FinitePrefix': 0}`, `unmapped_yet_modules = 0` | `PASS` |
 | **Alignment Guard Runtime (`daoli/` & `guarded-alignment-runtime/`)** | `10` structural checks, `20` examples (`13` proposals), **`512` core unit (`32` files) + `188` E2E (`8` files) = `700` `-O` tests** | `PASS` |
-| **Records, Atlas, Tests & Experiments** | `825` records (`792` `recorded-checked`), `272` dynamics (`8` families), `1,187` crosswalk readings, `165` test rows (`37` thesis-named: `34` ran, `4` failed, `19` mixed, `4` passed, `7` other, `3` unrun), `191` active `experiments/` dirs | `PASS` |
+| **Records, Atlas, Tests & Experiments** | `825` records (`792` `recorded-checked`), `272` dynamics (`8` families), `1,187` crosswalk readings, `165` test rows (`37` thesis-named: `34` ran, `4` failed, `19` mixed, `4` passed, `7` other, `3` unrun), `192` active `experiments/` dirs | `PASS` |
 | **WASM/Lean Matrix & Glyph DAG** | `27` cells (`P1.1` = `oracle_known_quirk`); Glyph DAG `v3.1.0` (`30` roots, `unmapped_yet = '如'`) | `PASS` |
 
 ## 2. Rule-2 Honesty & Epistemic Firewall Invariants

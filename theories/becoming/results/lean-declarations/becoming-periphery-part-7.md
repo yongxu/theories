@@ -11,63 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 11
 
-<a id="module-f9d15810c25f"></a>
-
-<details>
-<summary>DenseRestCalibration.lean — 38 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean`
-
-Imports: `Init`, `MetamathematicalMinimalBasis.ConstructiveOracleCalibration`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L39) | 39 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L47) | 47 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.rests_refutes_endless_fall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L85) | 85 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_implies_noEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L98) | 98 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dyadicStrictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L110) | 110 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_has_endless_fall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L120) | 120 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_not_everyRunRests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L125) | 125 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.boolStrictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L136) | 136 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L141) | 141 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L150) | 150 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.bool_noEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L156) | 156 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream_rest_to_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L176) | 176 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_boolRun_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L216) | 216 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_bool_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L233) | 233 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L240) | 240 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L249) | 249 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.rests_of_shiftNatRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L262) | 262 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_rests_of_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L271) | 271 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L277) | 277 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.nat_not_not_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L295) | 295 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.nat_noEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L299) | 299 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.boolRun_rests_of_natRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L316) | 316 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L334) | 334 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_nat_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L354) | 354 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dense_rest_calibration_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L375) | 375 |
-
-Definitions and types:
-
-- `structure` [MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L58) (L58)
-- `structure` [MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L64) (L64)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.Rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L69) (L69)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.EveryRunRests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L73) (L73)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.HasEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L77) (L77)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.NoEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L81) (L81)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.dyadicLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L106) (L106)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.dyadicHalvingRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L115) (L115)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.boolLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L132) (L132)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L164) (L164)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.shiftNatRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L255) (L255)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.natRunOfBoolRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L305) (L305)
-- `structure` [MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L363) (L363)
-
-</details>
-
 <a id="module-fd9364c7dd5f"></a>
 
 <details>
@@ -4274,6 +4217,133 @@ Definitions and types:
 - `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixedPhaseProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L431) (L431)
 - `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.fixedInitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L434) (L434)
 - `def` [OpenFrontier.EvolvingCertificatesCore.CyclicWitness.opsDummy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreTheory.lean#L552) (L552)
+
+</details>
+
+<a id="module-45b97597ea59"></a>
+
+<details>
+<summary>EvolvingCertificatesCoreWitnesses.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean`
+
+Imports: `OpenFrontier.EvolvingCertificatesCoreTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenFrontier.EvolvingCertificatesCore.dagClosed_site_balanced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L59) | 59 |
+| [OpenFrontier.EvolvingCertificatesCore.dag_upgrades_async_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L170) | 170 |
+| [OpenFrontier.EvolvingCertificatesCore.clampProfile_clamp_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L317) | 317 |
+| [OpenFrontier.EvolvingCertificatesCore.edgeConsistent_site_balanced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L326) | 326 |
+| [OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L400) | 400 |
+| [OpenFrontier.EvolvingCertificatesCore.cyclic_witness_restored_by_two_phase_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L534) | 534 |
+
+Definitions and types:
+
+- `def` [OpenFrontier.EvolvingCertificatesCore.dagAllow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L18) (L18)
+- `def` [OpenFrontier.EvolvingCertificatesCore.DAGClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L26) (L26)
+- `def` [OpenFrontier.EvolvingCertificatesCore.DAGInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L31) (L31)
+- `structure` [OpenFrontier.EvolvingCertificatesCore.DAGCouplingConditions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L41) (L41)
+- `def` [OpenFrontier.EvolvingCertificatesCore.twoPhaseAllow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L277) (L277)
+- `def` [OpenFrontier.EvolvingCertificatesCore.EdgeConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L283) (L283)
+- `def` [OpenFrontier.EvolvingCertificatesCore.BridgeInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L287) (L287)
+- `structure` [OpenFrontier.EvolvingCertificatesCore.TwoPhaseBridgeConditions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/EvolvingCertificatesCoreWitnesses.lean#L296) (L296)
+
+</details>
+
+<a id="module-bb0cd44decb9"></a>
+
+<details>
+<summary>InfiniteDimAndRecovery.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/InfiniteDimAndRecovery.lean`
+
+Imports: `OperationalSpace.InfiniteDim`, `ProbabilityCore.ClassicalRecovery`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-e9eaa70cf279"></a>
+
+<details>
+<summary>NonMarkovRobustness.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustness.lean`
+
+Imports: `OpenFrontier.NonMarkovRobustnessTheory`, `OpenFrontier.NonMarkovRobustnessWitnesses`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-033192bdf7d7"></a>
+
+<details>
+<summary>NonMarkovRobustnessTheory.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean`
+
+Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`, `ConstructiveSynthesis.VilleSupermartingale`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.NonStationarySGDTracking`, `Becoming.PremiseRecognition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenFrontier.NonMarkovRobustness.naive_ville_breaks_under_positive_drift_bias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L81) | 81 |
+| [OpenFrontier.NonMarkovRobustness.driftDeflator_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L159) | 159 |
+| [OpenFrontier.NonMarkovRobustness.driftDeflator_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L163) | 163 |
+| [OpenFrontier.NonMarkovRobustness.driftDeflator_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L167) | 167 |
+| [OpenFrontier.NonMarkovRobustness.driftDeflator_const_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L177) | 177 |
+| [OpenFrontier.NonMarkovRobustness.deflatedProcess_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L190) | 190 |
+| [OpenFrontier.NonMarkovRobustness.deflatedProcess_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L194) | 194 |
+| [OpenFrontier.NonMarkovRobustness.deflatedProcess_isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L199) | 199 |
+| [OpenFrontier.NonMarkovRobustness.deflated_ville_restores_anytime_validity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L231) | 231 |
+| [OpenFrontier.NonMarkovRobustness.deflatedStepLogGrowth_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L265) | 265 |
+| [OpenFrontier.NonMarkovRobustness.stepLogGrowth_likelihoodRatio_eq_actionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L283) | 283 |
+| [OpenFrontier.NonMarkovRobustness.drift_exceeds_signal_erases_detection_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L307) | 307 |
+| [OpenFrontier.NonMarkovRobustness.correlated_mixing_detection_clock_inflation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L392) | 392 |
+
+Definitions and types:
+
+- `def` [OpenFrontier.NonMarkovRobustness.IsDriftBiasedSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L70) (L70)
+- `def` [OpenFrontier.NonMarkovRobustness.driftDeflator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L156) (L156)
+- `def` [OpenFrontier.NonMarkovRobustness.deflatedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L186) (L186)
+- `def` [OpenFrontier.NonMarkovRobustness.stepLogGrowth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L249) (L249)
+- `def` [OpenFrontier.NonMarkovRobustness.deflatedStepLogGrowth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L255) (L255)
+- `def` [OpenFrontier.NonMarkovRobustness.likelihoodRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessTheory.lean#L261) (L261)
+
+</details>
+
+<a id="module-b626f8818ff3"></a>
+
+<details>
+<summary>NonMarkovRobustnessWitnesses.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean`
+
+Imports: `OpenFrontier.NonMarkovRobustnessTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenFrontier.NonMarkovRobustness.weighted_eucDot_le_sqrt_mul_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L17) | 17 |
+| [OpenFrontier.NonMarkovRobustness.correlated_shock_rms_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L92) | 92 |
+| [OpenFrontier.NonMarkovRobustness.corrIterPair_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L233) | 233 |
+| [OpenFrontier.NonMarkovRobustness.correlated_shock_sgd_tracking_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L280) | 280 |
+| [OpenFrontier.NonMarkovRobustness.nonmarkov_premise_no_green_light](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L466) | 466 |
+
+Definitions and types:
+
+- `def` [OpenFrontier.NonMarkovRobustness.corrIterPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L225) (L225)
+- `def` [OpenFrontier.NonMarkovRobustness.DriftEnvelopePremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/NonMarkovRobustnessWitnesses.lean#L456) (L456)
 
 </details>
 

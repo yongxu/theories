@@ -11,133 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 11
 
-<a id="module-0395e41e24ff"></a>
-
-<details>
-<summary>QuantumAC0Advantage.lean — 9 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean`
-
-Imports: `QuantumAC0Advantage.QuantitativeLeakageBGK`, `QuantumAC0Advantage.AC0SwitchingWall`, `QuantumAC0Advantage.WKSTSeparation`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumAC0Advantage.subcube_eq_slice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L64) | 64 |
-| [QuantumAC0Advantage.dtree_family_readsOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L70) | 70 |
-| [QuantumAC0Advantage.DTree.card_vars_le_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L79) | 79 |
-| [QuantumAC0Advantage.ceiling_lt_one_of_large](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L85) | 85 |
-| [QuantumAC0Advantage.collapsed_php_success_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L112) | 112 |
-| [QuantumAC0Advantage.collapsed_php_loses_somewhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L124) | 124 |
-| [QuantumAC0Advantage.collapsed_rphp_success_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L168) | 168 |
-| [QuantumAC0Advantage.collapsed_rphp_loses_somewhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L201) | 201 |
-
-Definitions and types:
-
-- `def` [QuantumAC0Advantage.rphpWinCountOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean#L157) (L157)
-
-</details>
-
-<a id="module-80fd5132b6e9"></a>
-
-<details>
-<summary>AC0SwitchingWall.lean — 30 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean`
-
-Imports: `Mathlib.Algebra.BigOperators.Fin`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumAC0Advantage.mem_subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L69) | 69 |
-| [QuantumAC0Advantage.self_mem_subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L73) | 73 |
-| [QuantumAC0Advantage.flipAt_mem_subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L76) | 76 |
-| [QuantumAC0Advantage.card_true_flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L84) | 84 |
-| [QuantumAC0Advantage.xorParity_flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L110) | 110 |
-| [QuantumAC0Advantage.DTree.eval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L159) | 159 |
-| [QuantumAC0Advantage.DTree.card_vars_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L171) | 171 |
-| [QuantumAC0Advantage.DTree.neg_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L187) | 187 |
-| [QuantumAC0Advantage.DTree.neg_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L194) | 194 |
-| [QuantumAC0Advantage.DTree.depth_ge_of_sensitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L208) | 208 |
-| [QuantumAC0Advantage.parity_dtree_depth_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L263) | 263 |
-| [QuantumAC0Advantage.parity_not_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L275) | 275 |
-| [QuantumAC0Advantage.DTree.toDNF_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L305) | 305 |
-| [QuantumAC0Advantage.DTree.toDNF_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L317) | 317 |
-| [QuantumAC0Advantage.DTree.toDNF_neg_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L336) | 336 |
-| [QuantumAC0Advantage.parity_dnf_term_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L353) | 353 |
-| [QuantumAC0Advantage.parity_dnf_width_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L374) | 374 |
-| [QuantumAC0Advantage.parity_dnf_wide_term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L389) | 389 |
-
-Definitions and types:
-
-- `def` [QuantumAC0Advantage.xorParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L58) (L58)
-- `def` [QuantumAC0Advantage.flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L62) (L62)
-- `def` [QuantumAC0Advantage.subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L66) (L66)
-- `inductive` [QuantumAC0Advantage.DTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L129) (L129)
-- `def` [QuantumAC0Advantage.DTree.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L138) (L138)
-- `def` [QuantumAC0Advantage.DTree.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L143) (L143)
-- `def` [QuantumAC0Advantage.DTree.vars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L148) (L148)
-- `def` [QuantumAC0Advantage.DTree.neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L153) (L153)
-- `def` [QuantumAC0Advantage.CollapsesTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L270) (L270)
-- `def` [QuantumAC0Advantage.termSat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L290) (L290)
-- `def` [QuantumAC0Advantage.dnfEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L294) (L294)
-- `def` [QuantumAC0Advantage.DTree.toDNF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L298) (L298)
-
-</details>
-
-<a id="module-7273bcd13b0d"></a>
-
-<details>
-<summary>QuantitativeLeakageBGK.lean — 31 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean`
-
-Imports: `QuantumShallowAdvantage.ClassicalLightCone`, `KRWComposition.FrontierBridge`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumAC0Advantage.uniformLaw_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L88) | 88 |
-| [QuantumAC0Advantage.postWin_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L97) | 97 |
-| [QuantumAC0Advantage.postWin_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L103) | 103 |
-| [QuantumAC0Advantage.winProb_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L113) | 113 |
-| [QuantumAC0Advantage.posterior_mass_dv_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L125) | 125 |
-| [QuantumAC0Advantage.leaky_dv_win_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L180) | 180 |
-| [QuantumAC0Advantage.post_supported_of_win_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L203) | 203 |
-| [QuantumAC0Advantage.leaky_perfect_win_requires_leakage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L239) | 239 |
-| [QuantumAC0Advantage.leaky_win_lt_one_of_leakage_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L272) | 272 |
-| [QuantumAC0Advantage.leaky_zero_leakage_win_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L282) | 282 |
-| [QuantumAC0Advantage.ghz_card_eq_listFilter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L336) | 336 |
-| [QuantumAC0Advantage.ghz_local_won_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L358) | 358 |
-| [QuantumAC0Advantage.leaky_ghz_win_dv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L373) | 373 |
-| [QuantumAC0Advantage.leaky_ghz_explicit_curve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L379) | 379 |
-| [QuantumAC0Advantage.leaky_ghz_win_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L391) | 391 |
-| [QuantumAC0Advantage.leaky_ghz_isolated_three_quarters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L399) | 399 |
-| [QuantumAC0Advantage.leaky_pauli_framed_win_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L433) | 433 |
-| [QuantumAC0Advantage.leaky_ghz_threshold_tight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L482) | 482 |
-
-Definitions and types:
-
-- `def` [QuantumAC0Advantage.uniformLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L54) (L54)
-- `structure` [QuantumAC0Advantage.LeakyStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L60) (L60)
-- `def` [QuantumAC0Advantage.leakage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L72) (L72)
-- `def` [QuantumAC0Advantage.wonSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L76) (L76)
-- `def` [QuantumAC0Advantage.postWin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L80) (L80)
-- `def` [QuantumAC0Advantage.winProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L84) (L84)
-- `def` [QuantumAC0Advantage.ghzTriple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L332) (L332)
-- `abbrev` [QuantumAC0Advantage.LocalGHZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L349) (L349)
-- `def` [QuantumAC0Advantage.ghzLocalWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L352) (L352)
-- `structure` [QuantumAC0Advantage.PauliFramedResponse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L406) (L406)
-- `def` [QuantumAC0Advantage.pauliFramedWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L421) (L421)
-- `def` [QuantumAC0Advantage.thresholdResp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L459) (L459)
-- `def` [QuantumAC0Advantage.thresholdStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L467) (L467)
-
-</details>
-
 <a id="module-ea3e6afcb80a"></a>
 
 <details>
@@ -3870,7 +3743,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean`
 
-Imports: `AlignmentReals`, `RegimeReals`, `MovingFeatureCone`, `RealDynamics.OperationalDichotomy`, `RealDynamics.FrobeniusResidual`, `RealDynamics.ContinuousLyapunovLaSalle`
+Imports: `AlignmentReals`, `RegimeReals`, `MovingFeatureCone`, `RealDynamics.OperationalDichotomy`, `RealDynamics.FrobeniusResidual`, `RealDynamics.ContinuousLyapunovLaSalle`, `RealDynamics.ContinuousSoftmaxAttention`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3904,6 +3777,95 @@ Definitions and types:
 - `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_InvarianceConclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L67) (L67)
 - `def` [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L162) (L162)
 - `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_translationSemiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L275) (L275)
+
+</details>
+
+<a id="module-4685ad7fb5e6"></a>
+
+<details>
+<summary>ContinuousSoftmaxAttention.lean — 70 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean) · [Theory](../../topics/TRANSFORMER-ATTENTION-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean`
+
+Imports: `RealDynamics.ContinuousLyapunovLaSalle`, `RealDynamics.OperationalDichotomy`, `Mathlib.Analysis.InnerProductSpace.Calculus`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Topology.MetricSpace.ProperSpace`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_sum_exp_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L68) | 68 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L72) | 72 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L76) | 76 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L81) | 81 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L87) | 87 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_shift_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L93) | 93 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L102) | 102 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmaxCoordFDeriv_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L122) | 122 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmaxFDeriv_apply_delta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L130) | 130 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmaxCoord_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L151) | 151 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L201) | 201 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_klDiv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L211) | 211 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_klDiv_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L236) | 236 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_freeEnergy_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L292) | 292 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_minimizes_free_energy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L322) | 322 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_orthProj_eq_sphereProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L350) | 350 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_inner_orthProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L355) | 355 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_inner_sphereProj_of_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L364) | 364 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_inner_sphereProj_self_of_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L370) | 370 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_sphere_norm_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L391) | 391 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_geshkovskiEnergy_hasDerivAt_general](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L455) | 455 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_geshkovski_energy_deriv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L492) | 492 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_geshkovski_row_symmetric_deriv_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L551) | 551 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_globalGeshkovski_energy_deriv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L600) | 600 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_sphereProduct_isCompact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L708) | 708 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_geshkovskiEnergy_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L712) | 712 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_sphere_lasalle_critical_set](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L740) | 740 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_sphere_omega_critical_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L781) | 781 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_tokenSpread_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L822) | 822 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_norm_sub_le_tokenSpread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L830) | 830 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_rowStochastic_dobrushin_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L837) | 837 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax_dobrushin_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L933) | 933 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_pure_softmax_rank_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L997) | 997 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_residualBlock_spread_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1064) | 1064 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_residualStack_spread_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1111) | 1111 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_residual_passthrough_preserves_spread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1142) | 1142 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_causalSoftmax_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1183) | 1183 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_causalSoftmax_zero_above](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1192) | 1192 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_causalSoftmax_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1198) | 1198 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_causal_first_token_anchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1229) | 1229 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_saturation_gradient_suffocation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1286) | 1286 |
+| [RealDynamics.ContinuousSoftmaxAttention.attnFlow_uniform_collapse_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1416) | 1416 |
+
+Definitions and types:
+
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L65) (L65)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmaxCoordFDeriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L109) (L109)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmaxFDeriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L118) (L118)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_klDiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L206) (L206)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_variationalFreeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L287) (L287)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_sphereProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L341) (L341)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_orthProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L346) (L346)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_attnMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L403) (L403)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_attnMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L408) (L408)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_symAttnMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L414) (L414)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_globalAttnMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L419) (L419)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_globalAttnMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L424) (L424)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_geshkovskiField](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L429) (L429)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_symGeshkovskiField](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L434) (L434)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_globalGeshkovskiField](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L439) (L439)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_geshkovskiEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L444) (L444)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_globalGeshkovskiEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L450) (L450)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_sphereProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L705) (L705)
+- `structure` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_SphereLaSalleResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L730) (L730)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_tokenSpread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L818) (L818)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_iteratedAttn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L989) (L989)
+- `structure` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_ResidualLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1041) (L1041)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_residualBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1050) (L1050)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_applyResidualStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1055) (L1055)
+- `def` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_causalSoftmax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1176) (L1176)
+- `structure` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_CausalAnchorResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1217) (L1217)
+- `structure` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_SaturationWallResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1259) (L1259)
+- `structure` [RealDynamics.ContinuousSoftmaxAttention.attnFlow_UniformCollapseResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean#L1403) (L1403)
 
 </details>
 
@@ -4142,6 +4104,79 @@ Definitions and types:
 - `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termWinnerTakeAll](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L458) (L458)
 - `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termJointReopening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L459) (L459)
 - `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L463) (L463)
+
+</details>
+
+<a id="module-4f06ac68767f"></a>
+
+<details>
+<summary>BayesianSignalingBrinkmanshipAndCoupledOODA.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.DeadlineCore`, `Becoming.Viability`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.add_cancel_lt_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L63) | 63 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.mul_sub_add_cancel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L74) | 74 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.add_mul_sub_cancel_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L78) | 78 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.discrete_bayesian_separating_equilibrium_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L196) | 196 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.pooling_feint_equilibrium_under_weak_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L330) | 330 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.signaling_separation_vs_pooling_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L402) | 402 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.brinkmanship_risk_extracts_concession](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L480) | 480 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateral_weight_partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L554) | 554 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateral_brinkmanship_expected_ruin_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L582) | 582 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.concrete_bilateral_brinkmanship_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L637) | 637 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_tempo_invalidates_stale_plan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L688) | 688 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_interference_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L739) | 739 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.invariant_guard_limits_ooda_disruption](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L791) | 791 |
+| [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.guarded_slow_exec_rescues_unguarded_executor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L838) | 838 |
+
+Definitions and types:
+
+- `inductive` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.SignalSenderType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L85) (L85)
+- `inductive` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.SignalMessage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L91) (L91)
+- `inductive` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.ReceiverAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L96) (L96)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.BayesianSignalingGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L102) (L102)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.senderEffortBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L113) (L113)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.senderActionGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L119) (L119)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.senderStrictPrefers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L127) (L127)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.posteriorWeightStrong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L134) (L134)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.posteriorWeightWeak](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L142) (L142)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.receiverExpectedReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L150) (L150)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.receiverBestResponse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L157) (L157)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.sepSignalStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L164) (L164)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.poolSignalStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L169) (L169)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.ReceiverSeparatingIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L175) (L175)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.StrictSeparatingEquilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L181) (L181)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.poolingReceiverRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L303) (L303)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.PoolingFeintEquilibriumWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L309) (L309)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.sepSignalGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L378) (L378)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.weakSepPoolGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L390) (L390)
+- `inductive` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.BrinkAdversaryType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L422) (L422)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.brinkTypeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L426) (L426)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.isCautiousType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L428) (L428)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.BrinkmanshipScenario](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L431) (L431)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.advStandExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L445) (L445)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.advConcedeExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L449) (L449)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.challengerBrinkExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L454) (L454)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.challengerSqExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L458) (L458)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.BrinkmanshipConcessionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L463) (L463)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.neitherTriggersWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L545) (L545)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.ruinTriggerWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L550) (L550)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateralExpectedReturn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L570) (L570)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateralRestraintScaled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L574) (L574)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.concreteBrinkScenario](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L625) (L625)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.OODAWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L653) (L653)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.fastActorMutate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L658) (L658)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.unguardedSlowExec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L663) (L663)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.CoupledOODAInterferenceWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L671) (L671)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.guardedSlowExec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L755) (L755)
+- `def` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.guardedOODAProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L763) (L763)
+- `structure` [ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.InvariantGuardMitigationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean#L770) (L770)
 
 </details>
 

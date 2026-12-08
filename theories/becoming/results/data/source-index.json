@@ -16459,6 +16459,50 @@
         "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
       ]
     },
+    "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.md": {
+      "title": "Transformer Attention Dynamics: Continuous Softmax Flow, Two-Timescale ICL & Multi-Head Residual Superposition (`TAD1`)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/transformer-attention-dynamics-lab/FREEZE-SPEC.json",
+        "experiments/transformer-attention-dynamics-lab/RESULTS.md",
+        "experiments/transformer-attention-dynamics-lab/results/heldout_results.json",
+        "sources/15-codex-theory-conversations/2026-12-08-tad1-transformer-attention-dynamics.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.zh.md": {
+      "title": "Transformer 注意力动力学：连续 Softmax 流、双时间尺度上下文学习与多头残差叠加（`TAD1`）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/transformer-attention-dynamics-lab/FREEZE-SPEC.json",
+        "experiments/transformer-attention-dynamics-lab/RESULTS.md",
+        "experiments/transformer-attention-dynamics-lab/results/heldout_results.json",
+        "sources/15-codex-theory-conversations/2026-12-08-tad1-transformer-attention-dynamics.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.md"
+      ]
+    },
     "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md": {
       "title": "Type III AQFT, Borchers–Wiesbrock HSMI, Connes Cocycle, and QNEC (`CFP11C`)",
       "local_links": [

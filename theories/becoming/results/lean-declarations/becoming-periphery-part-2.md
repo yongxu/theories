@@ -11,6 +11,54 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 11
 
+<a id="module-43ca789d3953"></a>
+
+<details>
+<summary>ProjectionTaxonomy.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean) · [Theory](../../topics/MULTI-OBSERVER-NOGO.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean`
+
+Imports: `OperationalSpace.Base`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer.Dephasing`, `CausalFlowPhysics`, `ProjectionAudit`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalSpaceProjection.stage1_unitary_projection_zero_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L23) | 23 |
+| [CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L45) | 45 |
+| [CausalSpaceProjection.stage2_partial_trace_lossy_and_entropy_accounting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L73) | 73 |
+| [CausalSpaceProjection.stage3_pinching_idempotent_and_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L100) | 100 |
+| [CausalSpaceProjection.stage3_orthogonal_phase_collision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L118) | 118 |
+| [CausalSpaceProjection.stage3_biased_records_not_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L144) | 144 |
+| [CausalSpaceProjection.stage3_orthogonal_records_classical_interface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L165) | 165 |
+| [CausalSpaceProjection.projective_born_one_iff_supported](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L204) | 204 |
+| [CausalSpaceProjection.stage4_luders_distance_and_coincidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L230) | 230 |
+| [CausalSpaceProjection.pauliZ_plus_born](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L289) | 289 |
+| [CausalSpaceProjection.plusZBranch_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L299) | 299 |
+| [CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L323) | 323 |
+| [CausalSpaceProjection.operationalMeasurementLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L380) | 380 |
+| [CausalSpaceProjection.stage4_measurement_interpretation_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L390) | 390 |
+| [CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L418) | 418 |
+| [CausalSpaceProjection.stage5_unified_two_projection_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L451) | 451 |
+| [CausalSpaceProjection.stage5_bell_release_verbal_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L464) | 464 |
+
+Definitions and types:
+
+- `def` [CausalSpaceProjection.mixedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L40) (L40)
+- `def` [CausalSpaceProjection.ketMinusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L95) (L95)
+- `def` [CausalSpaceProjection.ludersConditionedState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L187) (L187)
+- `def` [CausalSpaceProjection.plusZBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L295) (L295)
+- `abbrev` [CausalSpaceProjection.MeasurementInterpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L363) (L363)
+- `def` [CausalSpaceProjection.MeasurementInterpretation.collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L365) (L365)
+- `def` [CausalSpaceProjection.MeasurementInterpretation.everett](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L366) (L366)
+- `def` [CausalSpaceProjection.MeasurementInterpretation.hiddenVariable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L367) (L367)
+- `def` [CausalSpaceProjection.OperationalMeasurementLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L371) (L371)
+- `structure` [CausalSpaceProjection.CWSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L404) (L404)
+- `def` [CausalSpaceProjection.CWSystem.zeroFieldMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L409) (L409)
+- `def` [CausalSpaceProjection.CWSystem.centralMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean#L412) (L412)
+
+</details>
+
 <a id="module-2c206d538838"></a>
 
 <details>
