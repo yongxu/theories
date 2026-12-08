@@ -1,46 +1,57 @@
-# Milestone M2a Benchmark Report (`观盲.wen` & `验界.wen`)
+# Milestone M2a Benchmark Report (`验界.wen` & `观盲.wen`, Wave 3)
 
 ## Status & Verification Scope
 
-- **Post-BO10 Live Lean Verified (`0` axioms, `0` sorry, `-DwarningAsError=true`)**: All WASM elaboration (`daoli-elab` + `daoli-goal`), frozen `daoli-kernel` `op 1` & `op 2` verification, Lean 4 export generation (`WenExport/*.lean`), static non-vacuity/zero-axiom audits, and live Lean `4.30.0-rc2` (`-DwarningAsError=true` + `#print axioms`) verification on `WenExport/{FirewallExport,ModalExport}.lean` and `WenEquivalence/{FirewallEquiv,ModalEquiv}.lean` passed via `verify_m2a.py`.
+- **Pre-BO10 Offline Verified (`EXACT_LEAN=0`, dual-kernel WASM + static audit PASS)**: All WASM elaboration (`daoli_elab_wasm` + `daoli-goal`), dual-kernel `op 1` & `op 2` cross-verification (frozen `daoli_kernel_wasm.wasm` AND self-hosted `wen-kernel.wasm` compiled from `./daoli-wasm/wen-kernel/bundle.mjs` via `wen-stage2.wasm` with `0` imports and `WebAssembly.validate=true`), deterministic Lean 4 export matching (`WenExport/{Firewall,Modal}Export.lean`), and pure `Init`-only static non-vacuity/zero-axiom audits (`WenEquivalence/{Firewall,Modal}Equiv.lean`, `bad_refs = 0`, zero `propext`/`funext`/`simp`/`sorry`/`axiom`/`Mathlib`) passed 100% via `verify_m2a.py --no-lean`.
+- **Live Lean compilation (`lean -DwarningAsError=true`)**: Deferred to `BO10` under the `EXACT_LEAN=0` hold.
 
-## Pipeline & Kernel Integrity
+## Dual-Kernel Pipeline & Integrity Receipts
 
-| Artifact | Origin / Verification | `dcert` | `goal_dcert` | Frozen `op 1` (`S1`) | Lean Export (`op 2`) |
+- Frozen `daoli_kernel_wasm.wasm` (`178,251 B`): SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`.
+- Self-hosted `wen-kernel.wasm` (`194,449 B`, `0` imports, `WebAssembly.validate=true`): SHA-256 `7a785413e29753c8820d77307f8a962cdccb5aed4e8e9593578c947d9e2b1fa4`.
+
+| Artifact | Origin / Verdict | `DCERT\x01` | `goal_dcert` | Dual-Kernel `op 1` (`S1`) MATCH & SHA-256 | Dual-Kernel `op 2` Export |
 | --- | --- | ---: | ---: | --- | ---: |
-| `验界.wen` (`FinitePrefixFirewall`) | `daoli-goal` (`ok: true`) | `22,061 B` | `3,564 B` | `3,494` steps / `626,808 B` arena | `16,872 B` (`10` exported) |
-| `观盲.wen` (`Becoming.Kernel.Modal`) | `daoli-goal` (`ok: true`) | `127,567 B` | `16,042 B` | `20,243` steps / `3,183,384 B` arena | `101,651 B` (`60` exported) |
+| `验界.wen` (`FinitePrefixFirewall`) | `daoli-goal` (`ok: true`) | `22,524 B` | `3,564 B` | `root_id=54`, `3,606` steps / `702,696 B` arena (`b1c4c1a0...51442e0`) | `17,268 B` (`10` exported) |
+| `观盲.wen` (`Becoming.Kernel.Modal`) | `daoli-goal` (`ok: true`) | `315,874 B` | `19,573 B` | `root_id=185`, `51,275` steps / `7,812,336 B` arena (`0463a417...4a3d5b1`) | `260,589 B` (`91` exported) |
 
-- Frozen `daoli_kernel_wasm.wasm` SHA-256 verified: `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`.
-- `FirewallExport.lean` SHA/content and `ModalExport.lean` SHA/content match deterministic frozen `op 2` output byte-for-byte with `0` `sorry`, `0` `axiom`, and `#print axioms` checks present.
+- Both `WenExport/FirewallExport.lean` and `WenExport/ModalExport.lean` match deterministic dual-kernel `op 2` output byte-for-byte with `0` `sorry`, `0` `axiom`, and `0` `Mathlib`.
 
-## Honest Compression & Coverage Metrics
+## Honest Compression & Coverage Metrics (Wave 1 vs Wave 3 vs Lean 4)
+
+### Wave 3 vs Lean 4 Source
 
 | Suite | Theorems | Total LOC (Lean → Wen) | Code LOC (Lean → Wen) | Total UTF-8 Bytes (Lean → Wen) | Code UTF-8 Bytes (Lean → Wen) | Total Tokens (Lean → Wen) | Code Tokens (Lean → Wen) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `FinitePrefixFirewall` (`验界.wen`) | **6 / 6 (100%)** | `105 → 40` (**2.62x**) | `44 → 32` (**1.38x**) | `6,059 → 4,827` (**1.26x**) | `2,578 → 4,644` (`0.56x`) | `1,533 → 1,621` (`0.95x`) | `752 → 1,600` (`0.47x`) |
-| `Becoming.Kernel.Modal` (`观盲.wen`) | **48 / 67 (71.6%, all 5 sections)** | `737 → 179` (**4.12x**) | `430 → 174` (**2.47x**) | `43,013 → 30,266` (**1.42x**) | `24,698 → 29,896` (`0.83x`) | `13,129 → 11,590` (**1.13x**) | `8,379 → 11,527` (`0.73x`) |
+| `FinitePrefixFirewall` (`验界.wen`) | **6 / 6 (100%)** | `105 → 41` (**2.56x**) | `44 → 36` (**1.22x**) | `6,059 → 2,714` (**2.23x**) | `2,691 → 2,640` (**1.02x**) | `1,379 → 1,119` (**1.23x**) | `709 → 1,100` (`0.64x`) |
+| `Becoming.Kernel.Modal` (`观盲.wen`) | **75 / 75 (100%)** | `871 → 308` (**2.83x**) | `536 → 293` (**1.83x**) | `49,862 → 28,621` (**1.74x**) | `31,366 → 28,315` (**1.11x**) | `13,828 → 11,354` (**1.22x**) | `9,232 → 11,269` (`0.82x`) |
+
+### Wave 1 vs Wave 3 Comparison (`compress-v2`: `域.{u}`, `{...}`, `⟨a, b⟩`, `拆/立/推`, `->`)
+
+| Suite | Wave 1 Theorems | Wave 3 Theorems | Wave 1 Bytes / Tokens | Wave 3 Bytes / Tokens | Per-Theorem Density (W1 → W3) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `FinitePrefixFirewall` (`验界.wen`) | `6 / 6 (100%)` | **6 / 6 (100%)** | `4,827 B` / `1,621` tok | **`2,714 B` / `1,119` tok** | `804.5 → 452.3 B/thm` (**1.78x**), `270.2 → 186.5 tok/thm` (**1.45x**) |
+| `Becoming.Kernel.Modal` (`观盲.wen`) | `48 / 67 (71.6%)` | **75 / 75 (100%)** | `30,266 B` / `11,590` tok | **`28,621 B` / `11,354` tok** | `630.5 → 381.6 B/thm` (**1.65x**), `241.5 → 151.4 tok/thm` (**1.60x**) |
 
 ### Coverage & Compression Findings (Reported Without Padding)
 
-1. **Why `观盲.wen` contains `48/67` core mother theorems in one file**:
-   - All `67/67` theorems of `Modal.lean` individually elaborate with `goal_origin === "daoli-goal"` in two batches (`1..46` and `deps + 47..67`), **however** `daoli_elab_wasm.wasm` hardcodes a `32 MiB` `RequestArena` (`daoli-elab-wasm/src/lib.rs`, frozen/unmodifiable in M2a).
-   - Combining elaboration + `daoli-goal` verification + JSON `[byte, ...]` `dcert` serialization inside that `32 MiB` arena panics (`unreachable`) around `~131 KB` `dcert`.
-   - Keeping **48/67 core mother theorems** across **all 5 sections** (`Box`/`Closed` 8/8, Indistinguishability/Summaries 9/15, `ParamIndep` 6/12, `Gfp`/Step Viability/`BestSound` 13/14, `Diamond`/`Lfp`/`relClosure` 12/18) with a sink-only `Modal_all` dependency root yields `127,567 B` `dcert`, fitting comfortably in a single `daoli_elab_wasm` call (`ok: true`, `goal_origin: "daoli-goal"`) and exporting all 48 theorems + helper theorems + `Modal_all` via frozen `op 2`.
-2. **Why UTF-8 byte & token ratios are `< 1.5x` on code metrics despite `2.62x`–`4.12x` total LOC compression**:
-   - **Universe polymorphism works** end-to-end (`Box.{u}`, `Prod.{u, v}`, `Process.{u, v}`, `Trace.{u, v}`, `merged_refutes_judge.{u, v, w, x}`), so missing universe polymorphism did *not* block equivalence.
-   - Instead, `daoli-elab` / `daoli-goal` currently lacks (a) `variable`/`section` binder hoisting (`S`, `R`, `P` repeated on every `律`), (b) implicit `{...}` type inference and `⟨...⟩` constructor sugar (`Exists.mk.{succ u} (由 U 至 命) _ K` instead of `⟨K, ...⟩`), and (c) Wen CJK keywords (`为`, `由`, `至`, `命`, `即`, `凡`) cost 3 UTF-8 bytes/char vs 1-byte ASCII in Lean.
+1. **Full `75 / 75` (`100%`) `Modal.lean` coverage in a single `观盲.wen` file**:
+   - Expanding from Wave 1's `48/67` to **all `75/75` theorems** across all 6 sections (`Box`/`Closed` 8/8, Indistinguishability/Summaries 15/15, `ParamIndep` 12/12, `Gfp`/Step Viability/`BestSound` 14/14, `Diamond`/`Lfp`/`relClosure` 18/18, and `FiberSplit` 8/8) elaborates cleanly in the `128 MiB` `daoli_elab_wasm` arena (`315,874 B` `dcert`, `goal_origin === "daoli-goal"`), AND remains compatible with the W2-2 single-file stress splice (`test_wen6_w2_compress.mjs`).
+   - Using Wave 3 `compress-v2` syntax (`域.{u}` hoisting, `{...}` implicit arguments, `⟨a, b⟩` constructor sugar, `拆`/`立`/`推` tactics, and `->` arrows) fits **56% more theorems (`+27`)** into **fewer total UTF-8 bytes (`28,621 B < 30,266 B`) and tokens (`11,354 < 11,590`)** than Wave 1's partial file.
+2. **Honest byte & token gap vs Lean 4**:
+   - `验界.wen` exceeds `2x` vs Lean on both total LOC (**2.56x**) and total UTF-8 bytes (**2.23x**).
+   - `观盲.wen` achieves **2.83x** total LOC and **1.74x** total UTF-8 bytes vs Lean `Modal.lean`, while total tokens (`1.22x`) and code tokens (`0.82x`) remain constrained by explicit `Type u` arguments on `定` (`daoli-goal` requires explicit `Type` parameters on definitions like `Closed`, `ParamIndep`, `FiberSplit`), explicit universe annotations (`@{...}`), and explicit `Modal_all` dependency sink references (`~1.6 KB`).
 
-## Structural Zero-Axiom `↔` Equivalence Bridge
+## Structural Zero-Axiom `↔` Equivalence Bridges (`81/81` = `100%`)
 
-- `WenEquivalence/FirewallEquiv.lean`: pure `Init`-only Lean 4 (`set_option autoImplicit false`, `0` axioms, `0` `sorry`) bridging `DBool ↔ Bool`, `DNat ↔ Nat`, `DEq ↔ Eq`, `DAnd ↔ And`, `dnot ↔ Not`, `Exists ↔ Exists`, `Box`/`Closed` ↔ `Becoming.Kernel.Modal.{Box,Closed}`, proving `_wen_witness`, `_becoming_witness`, and non-vacuous structural `_equiv : wen_stmt ↔ becoming_stmt` for all **6/6** `FinitePrefixFirewall` theorems.
-- `WenEquivalence/ModalEquiv.lean`: pure `Init`-only Lean 4 (`set_option autoImplicit false`, `0` axioms, `0` `sorry`) bridging `DNat`, `DEq`, `DAnd`, `dnot`, `Exists`, `Prod ↔ ×`, `List ↔ List`, `Process ↔ Generative.Process`, `Trace ↔ Generative.Trace`, `Le ↔ Nat.le`, and all 16 Modal definitions (`Box`, `Closed`, `procStepRel`, `fiberDecode`, `ContextEq`, `ExactSummary`, `ParamIndep`, `MonotoneOp`, `PostFixed`, `Gfp`, `guardBoxOp`, `SoundFor`, `BestSound`, `Diamond`, `PreFixed`, `Lfp`, `relClosure`), proving `_wen_witness`, `_becoming_witness`, and non-vacuous structural `_equiv` for all **48/48** exported `Modal` theorems.
+- `WenEquivalence/FirewallEquiv.lean`: pure `Init`-only Lean 4 (`set_option autoImplicit false`, `0` `propext`/`funext`/`simp`/`sorry`/`axiom`), `bad_refs = 0`, `6/6` `_equiv` theorems, `#print axioms` = `18`.
+- `WenEquivalence/ModalEquiv.lean`: pure `Init`-only Lean 4 (`set_option autoImplicit false`, `0` `propext`/`funext`/`simp`/`sorry`/`axiom`), `bad_refs = 0`, **`75/75` (`100%`)** `_equiv` theorems bridging `DNat`, `DEq`, `DAnd`, `DOr ↔ ∨`, `dnot`, `Exists`, `Prod ↔ ×`, `List ↔ List`, `Mem ↔ ∈`, `Dec ↔ Decidable`, `Process ↔ Generative.Process`, `Trace ↔ Generative.Trace`, `Le ↔ Nat.le`, and all 20 Modal definitions (`Box`, `Closed`, `procStepRel`, `fiberDecode`, `quotRel`, `ContextEq`, `ExactSummary`, `ParamIndep`, `MonotoneOp`, `PostFixed`, `Gfp`, `guardBoxOp`, `SoundFor`, `BestSound`, `Diamond`, `PreFixed`, `Lfp`, `relClosure`, `seqRel`, `FiberSplit`), `#print axioms` = `81`.
 
 ## Reproduction
 
 ```bash
-# Under EXACT_LEAN=0 hold (WASM + daoli-goal + frozen op1/op2 + static equivalence audit):
-EXACT_LEAN=0 LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-becoming/verify_m2a.py --no-lean
+# Under EXACT_LEAN=0 hold (daoli-elab + daoli-goal + dual-kernel op1/op2 + static audit):
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-becoming/verify_m2a.py --no-lean
 
 # Post-BO10 full verification (adds lean -DwarningAsError=true + #print axioms):
 LEAN_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-becoming/verify_m2a.py
