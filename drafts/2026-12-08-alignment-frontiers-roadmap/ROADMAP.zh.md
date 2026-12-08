@@ -1,6 +1,6 @@
 # AI Alignment 前沿总路线图与五大发现持久账本（`AF2 → AF3` · 2026-12-08）
 
-> **立账依据与准则：** 依 [Ren 2026-12-08 `AF2` 原始指示](../../sources/15-codex-theory-conversations/2026-12-08-alignment-frontiers-formalization-swarm.md)、[Ren 2026-12-08 18:42 `AF3` 四块形式化深水区指示](../../sources/15-codex-theory-conversations/2026-12-08-af3-deep-formalization-frontiers-swarm.md) 与工作看板 [`AF2`（已合入 `main`）](../../_process/board/closed/AF2.md) / [`AF3`（`order: 309`）](../../_process/board/rows/AF3.md) 建账。严格遵守 [`AGENTS.md`](../../AGENTS.md) **Rule 2**（不把未测/零命中当死字，标为 `unmapped_yet` / 依然未知；如实保留全部败例）、**Rule 7**（纯本地研发、零 `git push`、零未经授权的付费云算力、零对外发布与伪造人类冷读数据），以及两道永久防火墙：
+> **立账依据与准则：** 依 [Ren 2026-12-08 `AF2` 原始指示](../../sources/15-codex-theory-conversations/2026-12-08-alignment-frontiers-formalization-swarm.md)、[Ren 2026-12-08 18:42 `AF3` 四块形式化深水区指示](../../sources/15-codex-theory-conversations/2026-12-08-af3-deep-formalization-frontiers-swarm.md) 与工作看板 [`BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)（`AF2`、`AF3` `order: 309` 均已合入 `main`）建账。严格遵守 [`AGENTS.md`](../../AGENTS.md) **Rule 2**（不把未测/零命中当死字，标为 `unmapped_yet` / 依然未知；如实保留全部败例）、**Rule 7**（纯本地研发、零 `git push`、零未经授权的付费云算力、零对外发布与伪造人类冷读数据），以及两道永久防火墙：
 > - **模世之界（`验 ⊭`）：** `NEVER_CERTIFIED_BY_FINITE_LOGS`——任何有限日志、预注册试验或定理实例化都只做可证伪审计与存疑，永不签发永恒安全证书。
 > - **律义之界（`独 ⊭`）：** `ParamIndep.cannot_entail`——纯动力学、几何与博弈定律永不自动推导出“应当如何选择”的规范定向（[`THEWAY.md`](../../THEWAY.md) 的 `向〔生〕` 立场）。
 

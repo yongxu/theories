@@ -1,7 +1,7 @@
 # 组合 AI 对齐的减法大统一理论：机检内核不变量、深水区连续与复杂度壁垒、抗合谋共治及诚实实证败绩
 
 > **认识论与规范防火墙（`验 ⊭` / `独 ⊭`，`AGENTS.md` Rule 2、4、7）：**
-> - **看板行与整合地位：** 行 `AF3`（[看板行](../../_process/board/rows/AF3.md)）减法大统一总论，将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` L1 + `AlignmentDeepFrontiers` v1 L2 + 运行时 Checks #9–#10 + Paper 27）与 `AF3`（`NonConvexTrainingDynamics`、`CircuitComplexityDeceptionBounds`、`CollusionResistantCoGovernance` 原地扩展 `alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新包）折叠为一篇自足双语总论文。严格纯本地运行（零 `git push`、零付费云算力、零伪造人类冷读分数）。
+> - **看板行与整合地位：** 行 `AF3`（[工作看板](../../_process/BECOMING-WORKBOARD.md)，已归档 `order: 309`）减法大统一总论，将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` L1 + `AlignmentDeepFrontiers` v1 L2 + 运行时 Checks #9–#10 + Paper 27）与 `AF3`（`NonConvexTrainingDynamics`、`CircuitComplexityDeceptionBounds`、`CollusionResistantCoGovernance` 原地扩展 `alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新包）折叠为一篇自足双语总论文。严格纯本地运行（零 `git push`、零付费云算力、零伪造人类冷读分数）。
 > - **模世之界（`验 ⊭`）：** 一切有限审计、GPU 实验、WASM 契约与定理实例化均强制锁定 **`NEVER_CERTIFIED_BY_FINITE_LOGS`**（`[B-prefix]`、`[MG-prefix]`）。有限前缀通过永不能签发永恒安全证书；将任何定理匹配到现实神经网络或社会制度始终是可错的辨认（*Rule 2*）。
 > - **律义之界（`独 ⊭`）：** 全部动力学、几何、电路复杂度与重复博弈定理在规范上保持中立（`ParamIndep.not_entails` `[B-param]`、`Independent.not_entails` `[B-eval]`、`[MG-eval]`）。保持生命未来敞开并计入不可逆代价（**生生**，[`THEWAY.md`](../../THEWAY.md)）是公开立场，绝不从数学定理中偷渡推出。
 > - **`AF3` L2 密封核验：** `11` 份 SHA-256 锁定的 Lean `v4.30.0-rc2` 收据下全部 `64` 条锚点已完全密封核验——含 `AlignmentDeepFrontiers` 7 模块版（`189` 条作者定理 / `530` 条作者声明、`15/15` 防篡改通过、`alignment-deep-frontiers-verification.json` SHA-256 `e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2`）中新增的 `15` 条 `AF3` 深水区定理（`nctd_*`、`ccdb_*`、`crcg_*`），待整合项已清零（`pending_af3_anchors = 0`）。
