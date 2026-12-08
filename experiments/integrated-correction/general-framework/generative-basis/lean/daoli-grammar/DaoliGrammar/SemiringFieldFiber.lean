@@ -6,10 +6,9 @@ import DaoliGrammar.Substrate
 Cracks `W_OTHER` two-operation rings/fields (`#012`), multiplicative cross-ratio ordering
 (`#022`), and triangular/Cantor pairing arithmetic (`#093`, `#094`) inside the strictly
 `0`-axiom `Init`-only microkernel:
-1. Pure `0`-axiom `Nat` semiring helpers (`nat_add_comm`, `nat_mul_comm`, `nat_mul_assoc`,
-   `nat_left_distrib`, `nat_right_distrib`, `nat_add_left_cancel`).
-2. `SemiringFiber V`: extends `ValueBase V` with additive associativity plus multiplicative
-   monoid `(one, mul)`, distributivity, and monotonicity, separating `toAddBase` and `toMulBase`.
+1. `SemiringFiber V`: extends `ValueBase V` with additive associativity plus multiplicative
+   monoid `(one, mul)`, distributivity, and monotonicity, separating `toAddBase` and `toMulBase`
+   (reusing `Init` + `Becoming.{Prelude,CoreHelpers}` `0`-axiom arithmetic).
 3. `FieldFiber F`: commutative `SemiringFiber` over exact equality `le := Eq` with `neg`,
    multiplicative `inv` on nonzero elements, and `one ≠ zero` (`gf2Field` witness).
 4. Impossibility boundary `idempotent_base_cannot_be_field`: proves why single-monoid
@@ -294,6 +293,12 @@ theorem paced_margin_rises_strictly (p : SharePair) (a m : Nat)
 def tri : Nat → Nat
   | 0 => 0
   | n + 1 => tri n + (n + 1)
+
+theorem tri_twice : ∀ n : Nat, tri n * 2 = n * (n + 1)
+  | 0 => rfl
+  | n + 1 => by
+    dsimp [tri]
+    rw [Becoming.add_mul_split, tri_twice n, Nat.mul_comm n (n + 1), ← Becoming.CoreHelpers.mul_add_nat]
 
 private theorem tri_mono_aux : ∀ {a b : Nat}, a ≤ b → tri a ≤ tri b
   | 0, _, _ => Nat.zero_le _

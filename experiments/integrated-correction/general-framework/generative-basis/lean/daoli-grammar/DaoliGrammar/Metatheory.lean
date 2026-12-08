@@ -10,6 +10,9 @@ namespace CognitiveGrammar
 
 universe u v
 
+abbrev bool_and_true {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true :=
+  CognitiveSubstrate.bool_and_true
+
 /-! ## T1: Exact Lossless Higher-Order Reification (Abstraction II) -/
 
 theorem reify_unfold_id {α : Type u} {β : Type v} (f : α → β) :
