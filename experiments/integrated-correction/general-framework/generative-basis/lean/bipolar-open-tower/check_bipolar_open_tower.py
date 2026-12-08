@@ -44,7 +44,12 @@ SCOPE = (
     "monistic-collapse fiber split and viability failure, three-way separation of solipsistic "
     "drain vs. collusive uniformity vs. plural responsive coupling preserving Modal.Gfp, and "
     "PluralStances openness across ParamIndep.cannot_entail with conditional non-drain "
-    "(BipolarOpenTower.PluralHarmonicNexus). "
+    "(BipolarOpenTower.PluralHarmonicNexus); and five plural-foundations fixes (PHN2): difference "
+    "prior to quotient equivalence, irreducible plurality exceeding homogeneous multiplicity >= 2, "
+    "plural sight without a common coarsest summary, recurring blindness and shift at every diagonal "
+    "stage, public counterpart preceding solitary self-sight via widening_refines_separates, and "
+    "dual boundaries (FinitePrefixFirewall and ParamIndep.cannot_entail) "
+    "(BipolarOpenTower.PluralFoundations). "
     "Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on "
     "physical, biological, or AI substrates; eternal viability certification from finite logs "
     "(NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative stances from dynamical laws."
@@ -56,6 +61,7 @@ MODULES = [
     ("BipolarOpenTower.ApproximateSeatInvariance", "bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean"),
     ("BipolarOpenTower.FourWallUnifiedCone", "bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean"),
     ("BipolarOpenTower.PluralHarmonicNexus", "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean"),
+    ("BipolarOpenTower.PluralFoundations", "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean"),
     ("BipolarOpenTower", "bipolar-open-tower/BipolarOpenTower.lean"),
 ]
 

@@ -27,7 +27,7 @@
 | **② `动` · 演化、相变与时间箭头** | **`未 / 尚 · 待 · 渐 · 顿 · 兆 · 迹`** | `LD2`（`PhaseArrow`、`CoupledEngine`）+ `LD3`（`FourInsightsGeneral`） | 从静态步进升级为“阈下缓积 → 早期前兆 → 竞争时钟干预 → 骤翻或带伤恢复”的完整时间箭头。 |
 | **③ `关` · 多视角、共词与礼序** | **`我/己 · 汝/你 · 他/彼 · 主/客 · 礼`** | `LD1`（`DiachronicDrift`、`CoLexicalization`）+ `LD3`（`PerspectiveShift`、`WisdomCandidates`） | 补齐第一人称盲区、对话他证、第三方承伤与可撤回委托，并与 `ISW1` / `WM2` 共词桥自然对接。 |
 | **④ `限` · 悬疑、反例与两道壁** | **`疑 · 试 · 竟 · 虽 / 却`** + 全系 `验 ⊭ / 独 ⊭` | `LD2`（`DiscoveryLoop`）+ `LD3`（`FourInsightsGeneral`） | 确立 **`兆 ↔ 疑`** 对偶防盲原理、`如 × 未` 双开放柱，防止任何局部绿灯偷渡为永恒定论或规范伦理。 |
-| **⑤ `用` · 实践桥面与诚实边界** | 经验对应待独立对照（`用 ▷`） | [diachronic ledger & topics](LIVING-LANGUAGE-DYNAMICS.zh.md) | 保持 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) `"unmapped_yet": "如"` 原状不变；`礼/忍/刚/庸` 待合流时由 `HC1` 统一刷新账本状态。 |
+| **⑤ `用` · 实践桥面与诚实边界** | 经验对应待独立对照（`用 ▷`） | [diachronic ledger & topics](LIVING-LANGUAGE-DYNAMICS.zh.md) | 保持 [`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) `"unmapped_yet": "如"` 原状不变；`礼/忍/刚/庸` 已全部升级同步为 `PROVED_REPO`（[`daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json) 与 [`DAOLI-WISDOM-LEXICON.zh.md`](../daoli/DAOLI-WISDOM-LEXICON.zh.md)）。 |
 
 ---
 

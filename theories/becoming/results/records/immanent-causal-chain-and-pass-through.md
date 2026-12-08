@@ -85,7 +85,8 @@ Aliases: `«通链».«内在因果通链总定理»`, `«通链».«生灵不�
 ### History
 
 - 3 December 2026: Registered ImmanentChain (Row JD2, 24 authored theorems across Core and Dynamics) into unified periphery-manifest.json and canonical result records. AI-written.
+- 8 December 2026 (Row PHN2): Re-reviewed IMMANENT-CAUSAL-CHAIN.md after updating exposition from a one-way seven-rung ladder to a coupled recurring-loop reading (Diagonal.Unfolds / PHN2), adding Link 5/6 anti-monism plural-sight calibration (noting PHN2 §3 is an Init-only port/extension of WisdomResponseStructure.no_coarsest_adequate_description), and updating JD1 SeeingTheWay status to merged on main; Lean theorems and verification receipt unchanged. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-12-03T07:21:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-08T15:19:04+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
