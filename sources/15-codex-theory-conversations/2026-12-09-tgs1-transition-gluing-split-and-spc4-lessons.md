@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-09 +07:00
 - **Row:** `TGS1`
-- **Provenance note:** Recorded from the `TGS1` `/swarm` execution launched immediately after the technical audit of `openai/math` Result Family 381 (commit `231fff3d84657fd4e36282e32c099d048bbe6b68`, `2026-12-04 17:03:54 -0800`; audit report `/Users/ren/.gemini/antigravity/brain/fb167ade-7bde-44f5-a0e6-7f482ad42df9/spc4_openai_audit.md`, board assignments `#1`–`#5` and verified receipts `#6`–`#7`). Per `AGENTS.md` Rule 5, the external audit findings and the repository's own `/swarm` synthesis are kept cleanly separated below without fabricating unquoted chat strings.
+- **Provenance note:** Recorded from the `TGS1` `/swarm` execution launched immediately after the technical audit of `openai/math` Result Family 381 (commit `231fff3d84657fd4e36282e32c099d048bbe6b68`, `2026-12-04 17:03:54 -0800`; conversation `fb167ade` SPC4 audit artifact `spc4_openai_audit.md`, board assignments `#1`–`#5` and verified receipts `#6`–`#16`). Per `AGENTS.md` Rule 5, the external audit findings and the repository's own `/swarm` synthesis are kept cleanly separated below without fabricating unquoted chat strings.
 - **Role:** Source provenance & structural extraction record (`sources/15-codex-theory-conversations/`).
 
 ## Audit Baseline (`openai/math` Family 381 / SPC4)

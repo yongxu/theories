@@ -116,12 +116,12 @@
 ## 8. 复现指令与验凭汇总
 
 - **Lean 4 形式包（`0`-公理、纯 `Init`，看板 `#7`）：**
-  - 工作区：`/Users/ren/.gemini/antigravity/worktrees/fb167ade-7bde-44f5-a0e6-7f482ad42df9/swarm-kernel-architect-baddff5b`
+  - 工作区分支：`swarm-kernel-architect-baddff5b`（share worktree）
   - Commit SHA：`3bfd80c8feaa6753e2c06322d88c945a77f4c7ae`
   - 包路径：`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/`（`8` 文件；`161` 项声明 = `76` 定理 / `63` 定义 / `22` 类型）
   - 核验：`LEAN_NUM_THREADS=2 lake build`（`warningAsError = true`，`leanprover/lean4:v4.30.0-rc2`）输出 `Build completed successfully (16 jobs).`；`AXIOM AUDIT: 161/161 declarations verified with [] axioms`；静态卫生扫描 `CLEAN`。
 - **试界场实验（`LAB-TGS-v1`，纯 CPU，看板 `#6`）：**
-  - 工作区：`/Users/ren/.gemini/antigravity/worktrees/fb167ade-7bde-44f5-a0e6-7f482ad42df9/swarm-empirical-lab-8410dd41`
+  - 工作区分支：`swarm-empirical-lab-8410dd41`（share worktree）
   - Commit SHA：`1f512e66fcab79a9353768a36abaebcb67c1c740`
   - 运行：`PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/transition-gluing-split-lab/run_lab.py`（耗时 `37.425s`，`10/10` `PASS`，`4/4` 失败墙确认，`NEVER_CERTIFIED_BY_FINITE_LOGS`）
   - 单测：`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/transition-gluing-split-lab/test_lab.py -v`（`Ran 3 tests in 0.009s ... OK`）。

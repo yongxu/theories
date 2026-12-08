@@ -116,12 +116,12 @@ Following `AGENTS.md` Rule 2 and [`TESTS.md`](../../../TESTS.md), **paired commu
 ## 8. Reproduction & Verification Receipts
 
 - **Lean 4 Package (`0`-axiom `Init`-only, board `#7`):**
-  - Workspace: `/Users/ren/.gemini/antigravity/worktrees/fb167ade-7bde-44f5-a0e6-7f482ad42df9/swarm-kernel-architect-baddff5b`
+  - Workspace branch: `swarm-kernel-architect-baddff5b` (share worktree)
   - Commit SHA: `3bfd80c8feaa6753e2c06322d88c945a77f4c7ae`
   - Package dir: `experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/` (`8` files; `161` declarations = `76` theorems, `63` defs/abbrevs, `22` inductive/structures)
   - Verification: `LEAN_NUM_THREADS=2 lake build` (`warningAsError = true`, `leanprover/lean4:v4.30.0-rc2`): `Build completed successfully (16 jobs).`; `AXIOM AUDIT: 161/161 declarations verified with [] axioms`; hygiene scan `CLEAN`.
 - **Empirical Lab (`LAB-TGS-v1`, pure CPU, board `#6`):**
-  - Workspace: `/Users/ren/.gemini/antigravity/worktrees/fb167ade-7bde-44f5-a0e6-7f482ad42df9/swarm-empirical-lab-8410dd41`
+  - Workspace branch: `swarm-empirical-lab-8410dd41` (share worktree)
   - Commit SHA: `1f512e66fcab79a9353768a36abaebcb67c1c740`
   - Run: `PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/transition-gluing-split-lab/run_lab.py` (`37.425s`, `10/10` `PASS`, `4/4` adversarial failure walls confirmed, `NEVER_CERTIFIED_BY_FINITE_LOGS`)
   - Tests: `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/transition-gluing-split-lab/test_lab.py -v` (`Ran 3 tests in 0.009s ... OK`).
