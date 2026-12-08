@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "study": "PGA4 Track 2A: 4D BDG Unconstrained Poset MCMC, Loomis-Carlip KR Suppression, Trans-Dimensional Competing Order Ensemble, and P_2D_6 Sparse-Bipartite Witness",
+  "epistemic_note": "Frozen BEFORE running the full --write sweep (Rule 2). Defeated predictions are preserved verbatim in RESULTS.json and RESULTS.md.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "parameter_grid": {
+    "poset_sizes_N": [24, 48, 64],
+    "probe_size_N": 96,
+    "pt_betas": [0.0, 0.25, 0.5, 1.0, 1.5, 2.5],
+    "unconstrained_burn_in": 120,
+    "unconstrained_sweeps": 160,
+    "sample_stride": 2,
+    "hysteresis_beta": 1.5,
+    "hysteresis_inits": ["antichain", "kr2", "diamond_4d"],
+    "transdim_sizes_N": [24, 48],
+    "transdim_dims": [1, 2, 3, 4],
+    "transdim_betas": [0.0, 0.25, 0.5, 1.0, 1.5, 2.5],
+    "transdim_burn_in": 120,
+    "transdim_sweeps": 200,
+    "reference_sprinklings_per_N": 40
+  },
+  "predictions": [
+    {
+      "id": "P_4D_1",
+      "claim": "C99 128-bit bitmask kernel matches the pure-Python O(N^3) reference bit-for-bit on N in {12, 16}, and the exact P_2D_6 height-2 sparse bipartite witness matches integer-rounded N_0 of both 2D and 4D Minkowski sprinklings across N in {24, 48, 64, 96} with height == 2, N_1 == N_2 == N_3 == 0, link_to_comp == 1.0, and var_k == 0.0 (while 4D sprinklings have height >= 4 and N_1 > 0 for N >= 48).",
+      "success_criterion": "All N in {12, 16} kernel checks pass with |delta_S| < 1e-12 and exact integer equality on (height, comp, N_0..N_3); and for all N in {24, 48, 64, 96}, both 2D-matched and 4D-matched bipartite witnesses satisfy n0 == target_n0, height == 2, n1 == n2 == n3 == 0, link_to_comp == 1.0, var_k == 0.0, while 4D sprinklings at N >= 48 have mean_height >= 4.0 and mean_n1 > 0.0.",
+      "defeater": "Any kernel discrepancy >= 1e-12 or any failure to construct an exact height-2 bipartite witness with N_{k>=1} == 0 matching 2D/4D sprinkling N_0."
+    },
+    {
+      "id": "P_4D_2",
+      "claim": "Under naive Euclidean coupling exp(-beta * S_BD^(4)) at beta = 1.5 (PT), bare 4D BDG collapses to KR/crystalline pathology across N in {24, 48, 64} (kr_fraction >= 0.85 or mean_h_norm_4d <= 0.90 with mean_link_to_comp >= 0.90), and unlike 2D at N <= 20, smeared eps = 0.25 also fails to sustain a 4D Minkowski manifold phase by N in {48, 64} (mean_h_norm_4d < 1.00 or kr_fraction >= 0.40).",
+      "success_criterion": "At beta = 1.5 (PT): for all N in {24, 48, 64}, naive_bare has (kr_fraction >= 0.85 or (mean_h_norm_4d <= 0.90 and mean_link_to_comp >= 0.90)); and at N in {48, 64}, naive_eps_0.25 has (mean_h_norm_4d < 1.00 or kr_fraction >= 0.40 or mean_d_mm < 3.4 or mean_d_mm > 4.6).",
+      "defeater": "Naive Euclidean bare or eps = 0.25 4D BDG maintains a non-crystalline 4D Minkowski-like phase across N in {24, 48, 64}."
+    },
+    {
+      "id": "P_4D_3",
+      "claim": "Flipping to the Loomis-Carlip KR-suppressing sign — both link penalty I_link = N_0 and flipped-sign smeared 4D BDG exp(+beta_LC * S_BD^(4, eps=0.25)) — suppresses 2/3-layer KR dominance at beta_LC = 1.5 across all N in {24, 48, 64} (kr_fraction <= 0.15 for both conventions, strictly below naive_bare).",
+      "success_criterion": "For all N in {24, 48, 64} at beta_LC = 1.5 (PT): loomis_carlip_link.kr_fraction <= 0.15 and flipped_eps_0.25.kr_fraction <= 0.15 and loomis_carlip_link.kr_fraction < naive_bare.kr_fraction and flipped_eps_0.25.kr_fraction < naive_bare.kr_fraction.",
+      "defeater": "Dense height <= 3 KR orders still exceed 15% of samples at beta_LC = 1.5 under either Loomis-Carlip sign convention."
+    },
+    {
+      "id": "P_4D_4",
+      "claim": "Sufficiency test of KR suppression alone: once KR is suppressed at beta_LC = 1.5 via either Loomis-Carlip I_link = N_0 or flipped-sign smeared 4D BDG (eps = 0.25), unconstrained poset MCMC enters a genuine 4D Minkowski manifold-like phase across N in {24, 48, 64} (3.40 <= mean_d_mm <= 4.60, mean_h_norm_4d >= 1.15, 0.65 <= mean_link_to_comp <= 0.92, mean_var_k >= 0.25).",
+      "success_criterion": "For at least one of {loomis_carlip_link, flipped_eps_0.25} at beta_LC = 1.5 across ALL N in {24, 48, 64}: 3.40 <= mean_d_mm <= 4.60 and mean_h_norm_4d >= 1.15 and 0.65 <= mean_link_to_comp <= 0.92 and mean_var_k >= 0.25.",
+      "defeater": "Unconstrained posets under Loomis-Carlip KR suppression instead collapse into sparse/antichain-like low-height orders (mean_d_mm > 4.60 or mean_h_norm_4d < 1.15) or layered/1D-leaning/bottleneck phases outside the 4D manifold window, proving KR suppression alone does not produce 4D manifolds."
+    },
+    {
+      "id": "P_4D_5",
+      "claim": "Triple-start hysteresis (antichain vs kr2 vs diamond_4d at beta = 1.5): single-chain naive bare 4D BDG exhibits severe start-dependent hysteresis across N in {24, 48, 64} (max pairwise |h_norm_4d| >= 0.25 or acceptance_rate(kr2) <= 0.10), whereas Parallel Tempering at moderate coupling (eps_0.25 at beta = 0.5 and I_link at beta = 0.5) reduces antichain-vs-diamond_4d h_norm_4d hysteresis below 0.20 across all N in {24, 48, 64}.",
+      "success_criterion": "For all N in {24, 48, 64}: single-chain naive_bare at beta = 1.5 has (max_h_norm_4d_gap >= 0.25 or kr2.acceptance_rate <= 0.10), while PT eps_0.25 at beta = 0.5 and PT I_link at beta = 0.5 each have |pt_antichain.mean_h_norm_4d - pt_diamond_4d.mean_h_norm_4d| < 0.20.",
+      "defeater": "Either single-chain bare mixes ergodically without freezing/hysteresis, or PT fails to equilibrate antichain and diamond_4d starts at beta = 0.5."
+    },
+    {
+      "id": "P_4D_6",
+      "claim": "Trans-dimensional selection test on union_{d in {1,2,3,4}} Omega_{dD}: with reversible d <-> d +/- 1 moves, beta = 0.0 recovers exact uniform dimension occupancy (|P(d) - 0.25| <= 0.06 at N = 24), and at beta = 1.5 across N in {24, 48} at least one tested action (smeared 4D BDG or dimension-agnostic I_link / I_link_comp) selects a non-degenerate finite interior or 4D manifold-like regime (dim_frac[2] + dim_frac[3] + dim_frac[4] >= 0.50, 1.80 <= mean_d_mm <= 4.60, kr_fraction <= 0.15, mean_h_norm_4d >= 1.15).",
+      "success_criterion": "At beta = 0.0 (N = 24), max_d |dim_frac[d] - 0.25| <= 0.06; and at beta = 1.5 for at least one trans-dimensional action across both N in {24, 48}: dim_frac[2] + dim_frac[3] + dim_frac[4] >= 0.50 and 1.80 <= mean_d_mm <= 4.60 and kr_fraction <= 0.15 and mean_h_norm_4d >= 1.15.",
+      "defeater": "All tested trans-dimensional actions either collapse to the d = 1 total-chain boundary (dim_frac[1] > 0.50), collapse to d >= 2 KR/bottleneck crystals (kr_fraction > 0.15 or mean_h_norm_4d < 1.15), or drift into sparse antichain-like d = 4 disorder (mean_d_mm > 4.60)."
+    }
+  ]
+}
