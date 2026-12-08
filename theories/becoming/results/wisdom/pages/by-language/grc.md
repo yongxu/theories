@@ -14,19 +14,19 @@
 | [greek/biography/plutarchan](../by-system/greek.md) | 1 | 1 | 1 |
 | [greek/doxography](../by-system/greek.md) | 7 | 7 | 7 |
 | [greek/doxography/heraclitean](../by-system/greek.md) | 2 | 2 | 2 |
-| [greek/epicurean](../by-system/greek.md) | 11 | 11 | 11 |
+| [greek/epicurean](../by-system/greek.md) | 11 | 11 | 12 |
 | [greek/epicurean/scholia](../by-system/greek.md) | 1 | 1 | 1 |
-| [greek/historiography/polybian](../by-system/greek.md) | 8 | 8 | 8 |
+| [greek/historiography/polybian](../by-system/greek.md) | 8 | 8 | 9 |
 | [greek/historiography/thucydidean](../by-system/greek.md) | 9 | 9 | 9 |
 | [greek/medicine/galenic](../by-system/greek.md) | 2 | 2 | 2 |
 | [greek/medicine/hippocratic](../by-system/greek.md) | 8 | 8 | 8 |
 | [greek/neoplatonic](../by-system/greek.md) | 2 | 2 | 2 |
-| [greek/peripatetic](../by-system/greek.md) | 43 | 43 | 47 |
-| [greek/platonic](../by-system/greek.md) | 21 | 23 | 23 |
+| [greek/peripatetic](../by-system/greek.md) | 43 | 43 | 49 |
+| [greek/platonic](../by-system/greek.md) | 21 | 23 | 24 |
 | [greek/platonic/commentary](../by-system/greek.md) | 3 | 3 | 3 |
 | [greek/presocratic/eleatic](../by-system/greek.md) | 5 | 5 | 5 |
 | [greek/presocratic/empedoclean](../by-system/greek.md) | 1 | 1 | 1 |
-| [greek/presocratic/heraclitean](../by-system/greek.md) | 12 | 12 | 12 |
+| [greek/presocratic/heraclitean](../by-system/greek.md) | 12 | 12 | 13 |
 | [greek/presocratic/milesian](../by-system/greek.md) | 1 | 1 | 1 |
 | [greek/pyrrhonist](../by-system/greek.md) | 6 | 6 | 7 |
 | [greek/stoic/epictetan](../by-system/greek.md) | 2 | 2 | 2 |
@@ -323,10 +323,10 @@
 - Source: Thucydides, History of the Peloponnesian War, V.89, Athenian envoys, Richard Crawley, English translation
 - [endogenous-order-scope-coevolution-and-nash](../endogenous-order-scope-coevolution-and-nash.md) · **divergence** · not read by a second reader — The Athenian envoys restrict judgments of justice to parties under equal compulsion and contrast what the stronger can do with what the weaker concede.
 
-Original text owed
+<span lang="grc-Grek">ἡγούμεθα γὰρ τό τε θεῖον δόξῃ τὸ ἀνθρώπειόν τε σαφῶς διὰ παντὸς ὑπὸ φύσεως ἀναγκαίας, οὗ ἂν κρατῇ, ἄρχειν·</span>
 
 - `s-greek-thucydides-melos-power` · independent line `s-greek-thucydides-melos-power` · [greek/historiography/thucydidean](../by-system/greek.md)
-- Source: Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, Richard Crawley, English translation
+- Source: Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, Thucydides, Historiae, PerseusDL canonical-greekLit TEI (CC BY-SA 4.0)
 - [endogenous-order-scope-coevolution-and-nash](../endogenous-order-scope-coevolution-and-nash.md) · **divergence** · second reader reads it as **no-counterpart** (disagree): The saying is the Athenians' line at V.105 (stored Greek): of mankind we know clearly that always, by a necessity of nature, it rules wherever it has power (οὗ ἂν κρατῇ, ἄρχειν); of the gods it is believed. In a drama-like dialogue the line is the envoys', not Thucydides'. It is an always- and must-claim about ruling over others wherever one is able. The named record's laws are about an order updater's convergence, scope modes, and pure Nash equilibria over a course menu of restraining or overdrawing a shared condition, with gating that restores restraint. These are statements about a particular structure: drawers on a shared condition and their menus. By step 1 such a statement speaks only to a saying about the same quantities or relations, and subjugating another polity is not drawing jointly on a shared condition. I searched the records' titles and statements for domination, ruling, power, conquest, capture and restraint or overdraw (drawers-in-turn, dynamical-scope, ranking-under-readings, seeking-boundary's above-all-others). None names rule over others or acting on power wherever one has it. seeking-boundary's AboveAll is a target of standing above all, not the claim that power is always used to rule. So no law is the saying's counterpart. It is no-counterpart, kept under its wisdom node, after a search in both the saying's words and the map's. — Thucydides V.105, the Athenian envoys to Melos: of the gods we believe, and of men we know clearly, that always, by a necessity of their nature, they rule wherever they have the upper hand (οὗ ἂν κρατῇ, ἄρχειν; Crawley: 'rule wherever they can'). Near it the law proves, for two parties drawing on a shared condition, that on a menu widened to hold overdrawing with no gate, mutual overdrawing is the unique pure Nash equilibrium (Becoming.EndogenousOrder.course_menu_widening_nash_obstruction), and that under a reciprocal gate that closes an overdrawing partner's port after a cutoff, with what overdrawing yields before the cutoff below what restraint yields over the horizon, mutual restraint is (Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash). The law neither proves nor denies that men or gods rule wherever they have the upper hand, nor that a necessity of nature makes them: ruling over others is not drawing on a shared condition, an equilibrium is not what parties do of necessity, and the law proves the envoys' rule only in its ungated case, not of every party with the upper hand.
 
 
@@ -486,6 +486,15 @@ Original text owed
 - [graded-significance-and-priority](../graded-significance-and-priority.md) · **divergence** · not read by a second reader — Bringing treatment of distant people nearer while differences of degree remain.
 
 
+## [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md)
+
+<span lang="grc-Grek">ἁρμονίη ὅκωσπερ τόξου καὶ λύρης</span>
+
+- `s-greek-heraclitus-b51` · independent line `s-greek-heraclitus-b51` · [greek/presocratic/heraclitean](../by-system/greek.md)
+- Source: Heraclitus, Fragments, DK 22 B51 (the attunement of bow and lyre), H. Diels, Fragmente der Vorsokratiker, Bibliotheca Augustana
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · **checked** by a second reader — ἁρμονίη ὅκωσπερ τόξου καὶ λύρης
+
+
 ## [identification-where-bounded](../identification-where-bounded.md)
 
 <span lang="grc-Grek">ἀβέβαιος ἔσται ἡ ἐπαγωγή</span>
@@ -541,6 +550,15 @@ Original text owed
 - `s-greek-aristotle-akrasia` · independent line `s-greek-aristotle-akrasia` · [greek/peripatetic](../by-system/greek.md)
 - Source: Aristotle, Nicomachean Ethics, VII.2–3, 1145b–1147b, W. D. Ross, English translation, Internet Classics Archive
 - [loops-within-what-a-law-reads](../loops-within-what-a-law-reads.md) · **scope** · **checked** by a second reader — Since we speak of knowing in two ways, having knowledge without using it and using it, it will make a difference whether one acts wrongly having knowledge but not exercising it or exercising it; the first does not seem strange (VII.3, 1146b31-35), read with 1147a1-3: nothing prevents one who has both premises from acting against knowledge, using the universal and not the particular. It meets L1 and L3 as consequences: a level the law does not read is coupled with strength zero, and what nothing reads is carried nowhere, two courses differing only there going alike.
+
+
+## [non-possessive-support](../non-possessive-support.md)
+
+<span lang="grc-Grek">τάς τε κτήσεις κοινὰς εἶναι βέλ- τιον καὶ τὰς χρήσεις</span>
+
+- `s-greek-aristotle-common-property` · independent line `s-greek-aristotle-common-property` · [greek/peripatetic](../by-system/greek.md)
+- Source: Aristotle, Politics, II.5, Benjamin Jowett, English translation, Internet Classics Archive
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — τάς τε κτήσεις κοινὰς εἶναι βέλτιον καὶ τὰς χρήσεις
 
 
 ## [one-move-covering](../one-move-covering.md)
@@ -1062,6 +1080,33 @@ Original text owed
 - `s-greek-aristotle-self-sufficient-life` · independent line `s-greek-aristotle-self-sufficient-life` · [greek/peripatetic](../by-system/greek.md)
 - Source: Aristotle, Nicomachean Ethics, I.7, 1097b6–21, I. Bywater, Greek text, Perseus
 - [whole-and-regions-and-bounded-centers](../whole-and-regions-and-bounded-centers.md) · **divergence** · relation adopted from the second reader by the link's owner (In the cited Greek the quoted ἐπειδή clause supplies the ground for including others. The English fragment about the final good is an earlier sentence. The record can compare a region of significance with a wider region, but it takes the region or the rule bounding it as given. It does not derive this social boundary or political nature as its ground.) — A human being is by nature political; the self-sufficiency in question includes family, friends and fellow citizens.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="grc-Grek">χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·</span>
+
+- `s-greek-aristotle-few-friends` · independent line `s-greek-aristotle-few-friends` · [greek/peripatetic](../by-system/greek.md)
+- Source: Aristotle, Nicomachean Ethics, IX.10, W. D. Ross, English translation, Internet Classics Archive
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·
+
+<span lang="grc-Grek">Ὁ τῆς φύσεως πλοῦτος καὶ ὥρισται καὶ εὐπόριστός ἐστιν· ὁ δὲ τῶν κενῶν δοξῶν εἰς ἄπειρον ἐκπίπτει.</span>
+
+- `s-greek-epicurus-wealth` · independent line `s-greek-epicurus-wealth` · [greek/epicurean](../by-system/greek.md)
+- Source: Epicurus, Principal Doctrines, 15, R. D. Hicks, Loeb, 1925, Diogenes Laertius X, Wikisource
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Ὁ τῆς φύσεως πλοῦτος καὶ ὥρισται καὶ εὐπόριστός ἐστιν· ὁ δὲ τῶν κενῶν δοξῶν εἰς ἄπειρον ἐκπίπτει.
+
+<span lang="grc-Grek">ἆρʼ οὖν καὶ ὃ δημοκρατία ὁρίζεται ἀγαθόν, ἡ τούτου ἀπληστία καὶ ταύτην καταλύει;</span>
+
+- `s-greek-plato-democracy-liberty` · independent line `s-greek-plato-democracy-liberty` · [greek/platonic](../by-system/greek.md)
+- Source: Plato, Republic, VIII 562b–c, Benjamin Jowett, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence on political dissolution driven by insatiable desire (FM3 tagged mixed citing 'ἀγαθόν', reader tagged unproved-dynamics).) — ἡ τούτου ἀπληστία καὶ ταύτην καταλύει
+
+<span lang="grc-Grek">δυεῖν δὲ τρόπων ὄντων, καθʼ οὓς φθείρεσθαι πέφυκε πᾶν γένος πολιτείας, τοῦ μὲν ἔξωθεν, τοῦ δʼ ἐν αὐτοῖς φυομένου, τὸν μὲν ἐκτὸς ἄστατον ἔχειν συμβαίνει τὴν θεωρίαν, τὸν δʼ ἐξ αὐτῶν τεταγμένην.</span>
+
+- `s-greek-polybius-internal-decay` · independent line `s-greek-polybius-internal-decay` · [greek/historiography/polybian](../by-system/greek.md)
+- Source: Polybius, Histories, VI.57.1–9, W. R. Paton, Loeb III, 1923, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — τὸν δʼ ἐξ αὐτῶν τεταγμένην
 
 
 ## Unlinked or no counterpart

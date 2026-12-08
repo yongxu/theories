@@ -4,7 +4,7 @@
 
 世系上之需要漂移
 
-**The law** ([record](../../records/need-drift-along-a-lineage.md), recorded-checked). Along a lineage each member depending on c with its need not rising until it gives, transmission within δ keeps the need after i + 1 descents within the founder's need, or the level where the founder was supported, plus (i + 1) δ.
+**The law** ([record](../../records/need-drift-along-a-lineage.md), recorded-checked). Along a lineage each member depending on c with its need steady or falling until it gives, transmission within δ keeps the need after i + 1 descents within the founder's need, or the level where the founder was supported, plus (i + 1) δ.
 
 世系每员依 c 且所需在其给予前不升时，在 δ 内之传使 i + 1 代后之所需至多为始祖所需（或始祖受支持处之水平）加 (i + 1)·δ。
 

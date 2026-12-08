@@ -9,8 +9,7 @@
     "a law on the map for: 明夷待訪錄 (田制三, Tang consolidation and Song reasses)",
     "a law on the map for: 明夷待訪錄 (田制三, Single Whip and returning labor dut)",
     "an open stored edition of 洪亮吉《治平篇》 (ctext refuses scripted requests; the Wikisource copy of the same text to be used instead ()",
-    "an open stored edition of 黃帝內經素問 (ctext refuses scripted requests; the Wikisource copy of the same text to be used instead ()",
-    "a stored text of 郡縣論 (a transclusion page: the text is on the subpages 郡縣論一 to 九, not fetched)"
+    "an open stored edition of 黃帝內經素問 that preserves 明道藏 reading 正氣存內，邪不可干 (zh.wikisource.org 素問第二十一卷 is now stored and carries the variant 正氣存內，邪氣可幹; ctext refuses scripted requests)"
   ],
   "summary": {
     "en": "77 sayings in 1 languages and 1 system roots (73 stored, 4 cited, 0 recalled; 0 withheld for copyright), 47 links (3 agreement, 31 scope, 4 divergence, 6 contrary, 3 with no counterpart), 27 terms.",
@@ -21,5 +20,8 @@
   ],
   "register": "translation",
   "non_canonical": true,
-  "target_ref": "theories/becoming/results/records"
+  "target_ref": "theories/becoming/results/records",
+  "notes": [
+    "Wave 3 (2026-12-08): stored zh.wikisource.org 郡縣論一 (revid 2363183) promoting s-chinese-gu-yanwu-local-power to stored, and stored zh.wikisource.org 黃帝內經/素問第二十一卷 (revid 2093943). s-chinese-hong-mouths-and-fields remains in recheck (Archive.org 02103744..02103753.cn lacked 治平篇)."
+  ]
 }

@@ -30,16 +30,22 @@
 
 ## roman/epicurean
 
-Original text owed
+<span lang="lat">Nil igitur mors est ad nos neque pertinet hilum,
+quandoquidem natura animi mortalis habetur.</span>
 
 - `s-roman-lucretius-death` · independent line `s-greek-epicurus-death` · [lat](../by-language/lat.md)
-- Source: Lucretius, De rerum natura, III.830–831, William Ellery Leonard, 1916, English translation
+- Source: Lucretius, De rerum natura, III.830–831, The Latin Library, T. Lucreti Cari De rerum natura liber tertius (public domain)
 - [what-the-step-across-standpoints-reaches](../what-the-step-across-standpoints-reaches.md) · **divergence** · not read by a second reader — De rerum natura III.830–831, Lucretius denies that death concerns us and gives the mortality of mind as his reason.
 
-Original text owed
+<span lang="lat">respice item quam nil ad nos ante acta vetustas
+temporis aeterni fuerit, quam nascimur ante.
+hoc igitur speculum nobis natura futuri
+temporis exponit post mortem denique nostram.
+numquid ibi horribile apparet, num triste videtur
+quicquam, non omni somno securius exstat?</span>
 
 - `s-roman-lucretius-prenatal-mirror` · independent line `s-greek-epicurus-death-sensation` · [lat](../by-language/lat.md)
-- Source: Lucretius, De rerum natura, III.972–977, William Ellery Leonard, 1916, English translation
+- Source: Lucretius, De rerum natura, III.972–977, The Latin Library, T. Lucreti Cari De rerum natura liber tertius (public domain)
 - No counterpart · **no-counterpart** · not read by a second reader — De rerum natura III.972–977, the pre-birth past held up as a mirror of the future after our deaths.
 
 <span lang="lat-Latn">nec reperire cibum nec iungi per Veneris res</span>

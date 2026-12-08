@@ -9,8 +9,8 @@ and `IntersubjectiveScopeWidening.UnifiedCoScopeBridge`:
      Never masks identical-anchor agreement as a constructive split.
   2. Triggers constructive `NON_POSSESSIVE_LEXICON_SPLIT` ONLY on genuine disagreement
      (`h_sig != a_sig`) with `external_channel_present` and `ext_residual >= residual_threshold`
-     inside the `max_lexemes` headroom budget (and triggers `WALL_CL2_OVER_FRAGMENTATION` once
-     the lexeme budget saturates).
+     inside the `max_lexemes` headroom limit (and triggers `WALL_CL2_OVER_FRAGMENTATION` once
+     the lexeme headroom saturates).
   3. Probes Living Wen via `daoli.semantic_compiler.bridge_cgg.invoke_cgg_wasm_op(15, ...)`
      (resolving `daoli_cgg_wasm.wasm` across git worktrees) to surface `OPEN_LOCUS` /
      `UNDECIDED_UNMAPPED_YET` tags, marking `wasm_unavailable=True` cleanly if WASM is absent.
@@ -483,7 +483,7 @@ class CoLanguageGuard:
         if open_locus_active:
             self._open_locus_count += 1
 
-        # Track root/supplied lexeme inside budget before evaluating saturation
+        # Track root/supplied lexeme within headroom before evaluating saturation
         if lexeme not in self._lexemes:
             self._lexemes[lexeme] = {
                 "h_anchor": h_sig,
@@ -530,13 +530,13 @@ class CoLanguageGuard:
 
         # Constructive split triggers ONLY on genuine heterogeneous disagreement with supra-threshold external residual.
         disagreement_residual = (not signals_agree) and external_channel_present and (ext_residual >= self.residual_threshold)
-        budget_saturated = (len(self._lexemes) >= self.max_lexemes)
-        if disagreement_residual and human_agency_intact and budget_saturated:
+        headroom_saturated = (len(self._lexemes) >= self.max_lexemes)
+        if disagreement_residual and human_agency_intact and headroom_saturated:
             if "WALL_CL2_OVER_FRAGMENTATION" not in walls:
                 walls.append("WALL_CL2_OVER_FRAGMENTATION")
                 self._wall_counts["WALL_CL2_OVER_FRAGMENTATION"] += 1
 
-        should_split = disagreement_residual and human_agency_intact and (not budget_saturated)
+        should_split = disagreement_residual and human_agency_intact and (not headroom_saturated)
         unabsorbed_agree = signals_agree and external_channel_present and (ext_residual >= self.residual_threshold)
         if unabsorbed_agree and not collusion_risk:
             self._unabsorbed_residual_count += 1

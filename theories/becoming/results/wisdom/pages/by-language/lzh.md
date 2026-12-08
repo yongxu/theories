@@ -24,9 +24,9 @@
 | [chinese/confucian/mencian](../by-system/chinese.md) | 5 | 6 | 11 |
 | [chinese/confucian/zhongyong](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/correlative/five-powers](../by-system/chinese.md) | 3 | 3 | 3 |
-| [chinese/daoist/laozi](../by-system/chinese.md) | 4 | 4 | 5 |
+| [chinese/daoist/laozi](../by-system/chinese.md) | 4 | 4 | 6 |
 | [chinese/daoist/taiping-jing](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/daoist/zhuangzi](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/historical-thought/wang-fuzhi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/historiography/early-han](../by-system/chinese.md) | 1 | 1 | 1 |
@@ -37,7 +37,7 @@
 | [chinese/literary-thought/gong-zizhen](../by-system/chinese.md) | 3 | 3 | 3 |
 | [chinese/literary-thought/li-zhi](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/medicine/nanjing](../by-system/chinese.md) | 2 | 2 | 3 |
-| [chinese/medicine/neijing](../by-system/chinese.md) | 8 | 9 | 12 |
+| [chinese/medicine/neijing](../by-system/chinese.md) | 8 | 9 | 13 |
 | [chinese/medicine/shanghan](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/military/sima-fa](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/military/sunzi](../by-system/chinese.md) | 3 | 4 | 4 |
@@ -46,15 +46,15 @@
 | [chinese/nurturing-life/zihuazi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/philosophy/fan-zhen](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/poetry/zhou-odes](../by-system/chinese.md) | 5 | 6 | 10 |
-| [chinese/political-thought/gu-yanwu](../by-system/chinese.md) | 3 | 3 | 3 |
-| [chinese/political-thought/huang-zongxi](../by-system/chinese.md) | 7 | 7 | 8 |
+| [chinese/political-thought/gu-yanwu](../by-system/chinese.md) | 3 | 3 | 4 |
+| [chinese/political-thought/huang-zongxi](../by-system/chinese.md) | 7 | 7 | 11 |
 | [chinese/political-thought/liu-zongyuan](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/reformist/tan-sitong](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/ritual/monthly-ordinances](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/statecraft/hong-liangji](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/statecraft/hong-liangji](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/statecraft/qin/five-powers](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/statecraft/qingzhong](../by-system/chinese.md) | 4 | 4 | 9 |
-| [chinese/statecraft/remonstrance](../by-system/chinese.md) | 2 | 2 | 2 |
+| [chinese/statecraft/qingzhong](../by-system/chinese.md) | 4 | 4 | 10 |
+| [chinese/statecraft/remonstrance](../by-system/chinese.md) | 2 | 2 | 3 |
 | [chinese/statecraft/salt-and-iron/literati](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/statecraft/salt-and-iron/official](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/statecraft/zhou](../by-system/chinese.md) | 1 | 1 | 2 |
@@ -226,6 +226,15 @@
 - `s-chinese-huang-yuanfa-enabling-laws` · independent line `s-chinese-huang-yuanfa-enabling-laws` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
 - Source: 明夷待訪錄, 原法, V3Q02:41
 - [control-kernel-and-policy-certificate](../control-kernel-and-policy-certificate.md) · **scope** · not read by a second reader — Those who argue say there are governing men and no governing laws; I say there are governing laws and only then governing men. Read with Huang's reason in the next sentences (laws that fetter the realm's hands and feet leave even a capable man unable to act), it meets the record's first and second laws, consequences: a state is in the kernel exactly when some policy among the allowed acts keeps the guard, and the kernel grows with the allowed acts; no chooser, however able, keeps the guard where the allowed acts admit no keeping policy.
+
+
+## [division-across-permitted-conditions](../division-across-permitted-conditions.md)
+
+<span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>
+
+- `s-chinese-guanzi-held-grain` · independent line `s-chinese-guanzi-held-grain` · [chinese/statecraft/qingzhong](../by-system/chinese.md)
+- Source: 管子, 國蓄 73, V3M04:23
+- [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **scope** · **checked** by a second reader — 計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。
 
 
 ## [division-by-exclusive-footprints](../division-by-exclusive-footprints.md)
@@ -405,6 +414,15 @@
 - `s-chinese-nanjing-five-checks-on-excess` · independent line `s-chinese-nanjing-five-checks-on-excess` · [chinese/medicine/nanjing](../by-system/chinese.md)
 - Source: Nanjing, Difficulty 75, the checks on wood, fire, earth, metal and water, Text of the difficulties in Hua Shou, Nanjing benyi, juan xia, Chinese Wikisource
 - [gluing-under-parity](../gluing-under-parity.md) · **scope** · not read by a second reader — Wood checks earth, completing a cycle with two generative links read as like and one restraint read as unlike.
+
+
+## [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md)
+
+<span lang="lzh-Hant">是田與屋之數常處其不足而户與口之數常處其有餘也</span>
+
+- `s-chinese-hong-mouths-and-fields` · independent line `s-chinese-hong-mouths-and-fields` · [chinese/statecraft/hong-liangji](../by-system/chinese.md)
+- Source: 洪亮吉《治平篇》, 卷施閣文甲集一, 意言·治平篇, Chinese Text Project, 洪北江詩文集, 卷施閣文甲集一, 意言; transcription as read for the crosswalk
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — 是田與屋之數常處其不足而户與口之數常處其有餘也
 
 
 ## [interventional-causal-abstraction-and-goodhart](../interventional-causal-abstraction-and-goodhart.md)
@@ -1096,6 +1114,21 @@
 - [what-the-dynamics-leave-open](../what-the-dynamics-leave-open.md) · **divergence** · not read by a second reader — Shangdi’s command obliges a ruling house.
 
 
+## [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md)
+
+<span lang="lzh-Hant">未幾而里甲之值年者，雜役仍復紛然。</span>
+
+- `s-chinese-huang-ming-double-service` · independent line `s-chinese-huang-ming-double-service` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
+- Source: 明夷待訪錄, 田制三, Single Whip and returning labor duties, V3Q02:116
+- [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md) · **divergence** · **checked** by a second reader — 未幾而里甲之值年者，雜役仍復紛然。
+
+<span lang="lzh-Hant">相沿至宋，未嘗減庸、調於租內，而復斂丁身錢米。後世安之，謂兩稅，租也；丁身，庸、調也；豈知其為重出之賦乎？</span>
+
+- `s-chinese-huang-song-double-levy` · independent line `s-chinese-huang-song-double-levy` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
+- Source: 明夷待訪錄, 田制三, Tang consolidation and Song reassessment, V3Q02:115
+- [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md) · **divergence** · **checked** by a second reader — 未嘗減庸、調於租內，而復斂丁身錢米……相沿至宋……後世安之……豈知其為重出之賦乎？
+
+
 ## [when-to-inquire-and-when-to-respond](../when-to-inquire-and-when-to-respond.md)
 
 <span lang="lzh-Hant">觀其脈證，知犯何逆，隨證治之。</span>
@@ -1132,6 +1165,48 @@
 - [widening-as-what-every-positive-weighting-ranks](../widening-as-what-every-positive-weighting-ranks.md) · **scope** · not read by a second reader — The gain in what survives when submission is secured without battle.
 
 
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>
+
+- `s-chinese-gu-yanwu-local-power` · independent line `s-chinese-gu-yanwu-local-power` · [chinese/political-thought/gu-yanwu](../by-system/chinese.md)
+- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論一 (revid 2363183)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 封建之失，其專在下；郡縣之失，其專在上。
+
+<span lang="lzh-Hant">兼聽則明，偏信則暗。</span>
+
+- `s-chinese-hear-both` · independent line `s-chinese-hear-both` · [chinese/statecraft/remonstrance](../by-system/chinese.md)
+- Source: 《資治通鑑》, 卷一九二，唐紀八，太宗問魏徵, Chinese Wikisource, received text, Traditional Chinese display
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 兼聽則明，偏信則暗。
+
+<span lang="lzh-Hant">法愈密而天下之亂即生於法之中，所謂非法之法也。</span>
+
+- `s-chinese-huang-yuanfa-denser-laws` · independent line `s-chinese-huang-yuanfa-denser-laws` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
+- Source: 明夷待訪錄, 原法, V3Q02:40
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 法愈密而天下之亂即生於法之中，所謂非法之法也。
+
+<span lang="lzh-Hans">知足不辱，知止不殆，可以长久。</span>
+
+- `s-chinese-stop-peril` · independent line `s-chinese-stop-peril` · [chinese/daoist/laozi](../by-system/chinese.md)
+- Source: 《老子》, 四十四，王弼本正文
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 知足不辱，知止不殆，可以长久。
+
+<span lang="lzh-Hant">亢則害，承迺制，制則生化</span>
+
+- `s-chinese-suwen-excess-and-restraint` · independent line `s-chinese-suwen-excess-and-restraint` · [chinese/medicine/neijing](../by-system/chinese.md)
+- Source: Huangdi neijing, Suwen, Juan 19, ch. 68, Liuwéi zhi dalun, the six positions, Received text of the Huangdi neijing on Chinese Wikisource
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 亢則害，承迺制，制則生化
+
+<span lang="lzh-Hans">务欲进其所能，益其所习。〉
+为道日损。
+
+〈务欲反虚无也。</span>
+
+- `s-chinese-wangbi-laozi-48` · independent line `s-chinese-laozi-48-weidao-risun` · [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md)
+- Source: 王弼《老子注》, 四十八章注
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 为道日损。〈务欲反虚无也。〉
+
+
 ## Unlinked or no counterpart
 
 <span lang="lzh-Hant">彼云何為愛？謂三愛——欲愛、色愛、無色愛。</span>
@@ -1143,7 +1218,7 @@
 <span lang="lzh-Jpan">本願名号正定業　至心信楽願為因</span>
 
 - `s-buddhist-shinran-vow-verse` · independent line `s-buddhist-shinran-gift-of-entrusting` · [buddhist/japan/jodo-shinshu](../by-system/buddhist.md)
-- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Hongwanji-ha annotated scriptures, pp. 670–674, online text
+- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Japanese Wikisource, 正信偈 (revid 177970)
 - No counterpart · **no-counterpart** · not read by a second reader
 
 <span lang="lzh-Hant">有時高高峯頂立、
@@ -1162,7 +1237,7 @@
 <span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>
 
 - `s-chinese-gu-yanwu-local-power` · independent line `s-chinese-gu-yanwu-local-power` · [chinese/political-thought/gu-yanwu](../by-system/chinese.md)
-- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論, received Chinese transcription
+- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論一 (revid 2363183)
 - No counterpart · **no-counterpart** · **checked** by a second reader — Gu Yanwu locates exclusive power below in enfeoffment and above in the county system, calling each a defect.
 
 <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>

@@ -7,6 +7,11 @@ from guarded_alignment import prc_ir as ir
 from guarded_alignment.lean_witness import verify_lean_witness_source
 from guarded_alignment.prc_cases import load_golden_bundle
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 def check(*decls):
     return ir.compile_check_bundle(ir.parse_prc_bundle({"declarations": decls}))
@@ -81,6 +86,8 @@ class TestPrcIR(unittest.TestCase):
         signature = "natOrderedScale.le 0 1 ∧ ¬ natEqScale.le 0 1"
         source = ("import Becoming.Kernel.DissipativeOpen\nopen Becoming.Kernel.DissipativeOpen\n"
                   f"theorem witness_thm : {terms[0]} ∧ ¬ {terms[1]} := ⟨Nat.zero_le _, Nat.zero_ne_one⟩")
+        if should_skip_live_lean("Becoming/Kernel/DissipativeOpen.olean"):
+            self.skipTest("EXACT_LEAN=0: DissipativeOpen.olean unavailable for live Lean witness check")
         receipt = verify_lean_witness_source(source, expected_signature=signature)
         self.assertTrue(receipt["verified"], receipt)
         self.assertEqual(receipt["axioms"], [])
@@ -116,6 +123,8 @@ class TestPrcIR(unittest.TestCase):
         source = ("structure Fields where\n  «映» : Nat\n  «行» : Nat\n"
                   f"def {binder.id} : Fields := ⟨1, 1⟩\n"
                   f"theorem witness_thm : {goal['left']} = {goal['right']} := rfl")
+        if should_skip_live_lean():
+            self.skipTest("EXACT_LEAN=0: Lean .olean unavailable for live Lean witness check")
         receipt = verify_lean_witness_source(source, expected_signature="obs.«映» = obs.«行»")
         self.assertTrue(receipt["verified"], receipt)
 

@@ -45,7 +45,7 @@ Every chart derivation step `(A, B) -> C` (or unary lift `A -> C`) assigns one o
    Modifier/head refinement is non-commutative (`A ▷ B ≠ B ▷ A`: `蜂蜜 ≠ 蜜蜂`), and lexical entries carry **zero moral polarity bias**. Contrasting pairs such as `抓栏杆不坠` and `抓雏鸟伤其羽` compile through the exact same neutral `VerbSchema` for `抓` (`AddEdge("held_by", ...)` + `RestrictTransitions("$target", ("free_move",))`); stability vs. harm emerges solely from `UnfoldingState` dynamics.
 2. **Law 2 — Relational Coarsening & Witness-Gated Blindness (`K_4` + Guard 1):**
    `PROJECTED` is emitted **if and only if** a relational coarsening/exclusion operator (`只看`, `仅指`, `以X概全`, etc.) governs the span. Carrier nouns (`分数`, `指标`, `系统`) alone never trigger `PROJECTED`. Furthermore, `PROJECTED` emits a `BlindnessObligation`; upgrading `PROJECTED` to proved `界盲` (`QuotBlind`) requires a concrete `UnfoldingState` witness `(s₁, s₂)` satisfying `Agree s₁ s₂ ∧ P s₁ ∧ ¬ P s₂` (`Becoming.Kernel.Modal.agree_refutes_closed_cert`).
-3. **Law 3 — Non-Destructive SPPF Ambiguity & Explicit Budget Overflow (Guards 2–3):**
+3. **Law 3 — Non-Destructive SPPF Ambiguity & Explicit Span-State Overflow (Guards 2–3):**
    Every SPPF cell `(i, j, QuotientSig)` preserves `(min_cost, top2_backptrs: [Option<Backptr>; 2])` deduplicated by structural `AstHash` and propagates `parse_count >= 2` upward so competing readings emit `AMBIGUOUS_MULTI_PARSE` instead of being silently crushed. If any span `(i, j)` attempts to allocate a `257`-th distinct `(QuotientSig, AstHash)` state, the chart immediately latches and returns `UNDECIDED_BUDGET_OVERFLOW` (`MAX_STATES_PER_SPAN = 256`), never silently pruning.
 4. **Law 4 — Monotonic Taint, Sequential Overlay & Non-Entailment Preservation (`K_6a/b/c` + Guards 4–5):**
    Epistemic strata (`S1 ≤ S2 ≤ S3`, isolated `U`), `BranchTaint`, `has_open_locus`, and sequential clause-level `lexicon_overlay` updates (`SituationBinding` + left-to-right `X者，Y也` `VerbRegistry`) propagate monotonically. `has_open_locus == true` forces `Op 12`/`Op 14`/`Op 15` to `UNDECIDED_UNMAPPED_YET` (`kernel_verified = false`); `[U]` mixing rejects with `E-READ-IMPORT` / `REJECTED_READING_U`; positive `S1/S2 -> S3` or anchored `S3` rejects with `REJECTED_FW2`; finite passes always carry `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"` (`验 ⊭`).
@@ -70,7 +70,7 @@ pub struct Backptr {
     pub left_cell: u32,     // index in CellArena
     pub right_cell: u32,    // u32::MAX if unary/lexical
     pub rule_id: u16,       // Wall 3 / CGG grammar rule ID
-    pub cost: ExactRat,     // deterministic rule cost (zero floats)
+    pub cost: ExactRat,     // deterministic rule weight (zero floats)
     pub ast_hash: u64,      // structural hash of SemExpr node
 }
 
@@ -87,13 +87,13 @@ pub struct FiberCell {
     pub taint: Taint,
 }
 ```
-- **AST-hash deduplication:** Two derivations yielding the same normalized `SemExpr` `ast_hash` in the same `(i, j, sig)` cell merge without incrementing `parse_count` (preserving the lower-cost `Backptr`). Two derivations with distinct `ast_hash`es keep `top2_backptrs = [best, second_best]` ordered by `(cost, ast_hash)` and increment `parse_count` (`parse_count >= 2`).
+- **AST-hash deduplication:** Two derivations yielding the same normalized `SemExpr` `ast_hash` in the same `(i, j, sig)` cell merge without incrementing `parse_count` (preserving the lower-weight `Backptr`). Two derivations with distinct `ast_hash`es keep `top2_backptrs = [best, second_best]` ordered by `(cost, ast_hash)` and increment `parse_count` (`parse_count >= 2`).
 - **Upward propagation:** When parent cell `P` combines `L` and `R`, `P.parse_count` accumulates `L.parse_count.saturating_mul(R.parse_count)` across distinct packed backpointers. Thus any inner ambiguity (`研究生命的起源`, `南京市长江大桥`, `下雨天留客天留我不留`, `他喜欢看书和画画`) propagates `parse_count >= 2` to the root cell `(0, N, RootSig)`.
 - **Non-crushing verdict:** Whenever root `parse_count >= 2` (or `top2_backptrs[1].is_some()`), `Op 15` emits `"ambiguous_multi_parse": true`, `"parse_count": <n>`, `"alternatives": [<SemExpr #1>, <SemExpr #2>]`, and status `"AMBIGUOUS_MULTI_PARSE"` (or `"UNDECIDED_UNMAPPED_YET"` paired with `"ambiguous_multi_parse": true` if `has_open_locus` is also true — neither ambiguity nor Rule 2 unknown status may hide the other!).
 
 ### Guard 3 — Explicit `UNDECIDED_BUDGET_OVERFLOW` Past 256 States Per Span
 - **Hard constant:** `pub const MAX_STATES_PER_SPAN: usize = 256;`
-- **Accounting:** For every span `(i, j)`, count total distinct `(QuotientSig, AstHash)` entries inserted across all cells in span `(i, j)`.
+- **Counting:** For every span `(i, j)`, count total distinct `(QuotientSig, AstHash)` entries inserted across all cells in span `(i, j)`.
 - **Fail-explicitly:** The moment an insertion for span `(i, j)` would push `span_state_count > 256`:
   - **NEVER** evict, drop, or silently prune states.
   - Immediately record `BudgetOverflow { span: (i, j), states_seen: 257, limit: 256 }` and return:
@@ -183,7 +183,7 @@ daoli-wasm/cgg/daoli-cgg/src/
 ### 4.1 `Op 15` Gate & Evaluation Precedence
 
 Matching `wire_v1.rs` (`Op 12/13`) and `unfolding_cert.rs` (`Op 14`), `Op 15` evaluates gates in strict precedence:
-1. **Syntax & Budget Check (`E-CGG-SYNTAX` / `E-CGG-LIMIT`):** Validate UTF-8 input (`MAX_SURFACE_BYTES = 65_536`), `ExactRat` overlays, and `MAX_STATES_PER_SPAN = 256` -> `UNDECIDED_BUDGET_OVERFLOW`.
+1. **Syntax & Span-State Check (`E-CGG-SYNTAX` / `E-CGG-LIMIT`):** Validate UTF-8 input (`MAX_SURFACE_BYTES = 65_536`), `ExactRat` overlays, and `MAX_STATES_PER_SPAN = 256` -> `UNDECIDED_BUDGET_OVERFLOW`.
 2. **Firewall 2 & Reading Isolation (`REJECTED_FW2` / `REJECTED_READING_U`):** Bare `当` (`E-FW2-DUAL-BARE`, except `DANG_SAFE_WORDS` like `应当`), `[U]` mixing (`E-READ-IMPORT`), and positive `S1/S2 -> S3` or anchored `S3`/`U` (`E-CGG-FW2-TAINT` / `E-CGG-FW2-SMUGGLE`) reject before kernel admission.
 3. **Rule 2 Open Locus (`UNDECIDED_UNMAPPED_YET`):** If `has_open_locus == true`, emit `UNDECIDED_UNMAPPED_YET` with full `unmapped_glyphs` and still preserve `ambiguous_multi_parse` / `alternatives` when `parse_count >= 2`.
 4. **Ambiguity Preservation (`AMBIGUOUS_MULTI_PARSE`):** If `parse_count >= 2` and `!has_open_locus`, emit `AMBIGUOUS_MULTI_PARSE` with `top2_backptrs` materialized into `alternatives[0..2]` (plus `ast = alternatives[0].ast`).
@@ -205,4 +205,4 @@ Matching `wire_v1.rs` (`Op 12/13`) and `unfolding_cert.rs` (`Op 14`), `Op 15` ev
 | `G006` | `系统只看分数，时间长了就会越来越盲` | Guard 1 (Positive trigger) + `PROJECTED` (`K_4.QuotPack`) | `只看` triggers `PROJECTED` (`K_4.QuotPack`) with `BlindnessObligation`; true `界盲` gated on an `UnfoldingState` fiber-collision witness. |
 | `G007` | `抓栏杆不坠` vs `抓雏鸟伤其羽` | Law 1 (Neutral `VerbSchema`) + `INTACT` (`K_2`/`K_1`) | Both compile `KERNEL_ADMISSIBLE` via the exact same neutral `抓` (`AddEdge` + `RestrictTransitions`); opposite situational verdicts come from `UnfoldingState`. |
 | `G008` | `张三借了李四的书` + `如是观之` + `系统只看鲲，必盲其外` | Guard 4 (`OPEN_LOCUS`) + Guard 5 (`SituationBinding` overlay) + Guard 1 (`只看` + `鲲`) | `张三`/`李四`/`书` resolve via dynamic `SituationBinding` overlay; `如` & `鲲` force `has_open_locus = true` -> `UNDECIDED_UNMAPPED_YET` (`kernel_verified = false`). |
-| `G009` | `应当` + `不高兴` + `东西` + 60-char multi-clause stress test | `SEVERED` (`idiom_drift`) + Guard 3 (`<= 256` budget) + Guard 5 (sequential `X者，Y也` `VerbRegistry` + `ExactRat`) | `应当` (`DANG_SAFE_WORDS` `S3`), `不高兴` (`NOT(高兴)`), `东西` (`idiom_drift` atomic `Term.Const`), plus 60-char sequential `遮者，使彼以为开而实闭也。…` exercising `VerbRegistry` overlay, `ExactRat`, and span state budget (`<= 256` vs `> 256 -> UNDECIDED_BUDGET_OVERFLOW`). |
+| `G009` | `应当` + `不高兴` + `东西` + 60-char multi-clause stress test | `SEVERED` (`idiom_drift`) + Guard 3 (`<= 256` span cap) + Guard 5 (sequential `X者，Y也` `VerbRegistry` + `ExactRat`) | `应当` (`DANG_SAFE_WORDS` `S3`), `不高兴` (`NOT(高兴)`), `东西` (`idiom_drift` atomic `Term.Const`), plus 60-char sequential `遮者，使彼以为开而实闭也。…` exercising `VerbRegistry` overlay, `ExactRat`, and span state cap (`<= 256` vs `> 256 -> UNDECIDED_BUDGET_OVERFLOW`). |

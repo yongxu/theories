@@ -27,7 +27,7 @@ class DaoliWasmRunnerTests(unittest.TestCase):
         plan = self._plan()
         self.assertEqual(plan["mode"], "full")
         self.assertEqual(len(plan["wasm_targets"]), 6)
-        self.assertEqual(len(plan["cargo_test_crates"]), 12)
+        self.assertEqual(len(plan["cargo_test_crates"]), 14)
         for s in ("1", "2", "2b", "3", "4", "19", "21", "21b"):
             self.assertIn(s, plan["selected_stages"])
 
@@ -35,7 +35,7 @@ class DaoliWasmRunnerTests(unittest.TestCase):
         plan = self._plan("--only", "cgg")
         self.assertEqual(plan["cargo_test_crates"], ["daoli-cgg", "daoli-cgg-wasm"])
         self.assertEqual(plan["wasm_targets"], ["daoli_cgg_wasm"])
-        self.assertEqual(plan["selected_stages"], ["1", "2", "2b", "21", "21b"])
+        self.assertEqual(plan["selected_stages"], ["1", "2", "2b", "21", "21b", "22"])
 
     def test_inner_tier_skips_slow_lean_and_hygiene_stages(self) -> None:
         plan = self._plan("--tier", "inner")
@@ -49,7 +49,7 @@ class DaoliWasmRunnerTests(unittest.TestCase):
         cgg_plan = self._plan("--changed-files", "daoli-wasm/cgg/daoli-cgg/src/lib.rs")
         self.assertEqual(cgg_plan["cargo_test_crates"], ["daoli-cgg", "daoli-cgg-wasm"])
         self.assertEqual(cgg_plan["wasm_targets"], ["daoli_cgg_wasm"])
-        self.assertEqual(cgg_plan["selected_stages"], ["1", "2", "2b", "21", "21b"])
+        self.assertEqual(cgg_plan["selected_stages"], ["1", "2", "2b", "21", "21b", "22"])
 
         smt_plan = self._plan("--changed-files", "daoli-wasm/crates/daoli-smt/src/lib.rs")
         self.assertEqual(
@@ -57,7 +57,7 @@ class DaoliWasmRunnerTests(unittest.TestCase):
             ["daoli-smt", "daoli-smt-wasm", "daoli-cgg", "daoli-cgg-wasm"],
         )
         self.assertEqual(smt_plan["wasm_targets"], ["daoli_smt_wasm", "daoli_cgg_wasm"])
-        self.assertEqual(smt_plan["selected_stages"], ["1", "2", "2b", "14", "15", "21", "21b"])
+        self.assertEqual(smt_plan["selected_stages"], ["1", "2", "2b", "14", "15", "21", "21b", "22"])
 
         docs_plan = self._plan("--changed-files", "papers/README.md")
         self.assertEqual(docs_plan["selected_stages"], [])

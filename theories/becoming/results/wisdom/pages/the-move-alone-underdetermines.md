@@ -4,7 +4,7 @@
 
 动作本身不定结果
 
-**The law** ([record](../../records/the-move-alone-underdetermines.md), recorded-checked). Where a step by a move has situations reaching two different configurations, the finer law takes both by the same move, and no law giving the next configuration from the configuration and the move alone is right on both.
+**The law** ([record](../../records/the-move-alone-underdetermines.md), recorded-checked). Where a step by a move has situations reaching two different configurations, the finer law takes both by the same move; no law giving the next configuration from the configuration and the move alone is right on both.
 
 一步之动作有两情境到达不同构形时，细律以同一动作取二者，只由构形与动作给下一构形之律不能二者皆对。
 

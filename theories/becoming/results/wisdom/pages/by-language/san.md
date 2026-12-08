@@ -15,9 +15,9 @@
 | [indian/artha/statecraft](../by-system/indian.md) | 7 | 9 | 9 |
 | [indian/ayurveda/caraka](../by-system/indian.md) | 3 | 3 | 3 |
 | [indian/ayurveda/susruta](../by-system/indian.md) | 2 | 2 | 2 |
-| [indian/brahmanical/bhagavad-gita](../by-system/indian.md) | 16 | 24 | 25 |
+| [indian/brahmanical/bhagavad-gita](../by-system/indian.md) | 16 | 24 | 26 |
 | [indian/dharmasastra](../by-system/indian.md) | 3 | 3 | 3 |
-| [indian/epic/mahabharata](../by-system/indian.md) | 2 | 2 | 2 |
+| [indian/epic/mahabharata](../by-system/indian.md) | 2 | 2 | 3 |
 | [indian/grammar/paninian](../by-system/indian.md) | 2 | 3 | 3 |
 | [indian/jain](../by-system/indian.md) | 7 | 13 | 13 |
 | [indian/jain/digambara](../by-system/indian.md) | 3 | 8 | 9 |
@@ -36,10 +36,13 @@
 
 ## [a-certified-drain-lets-nothing-outlast-its-stock](../a-certified-drain-lets-nothing-outlast-its-stock.md)
 
-Original text owed
+<span lang="san-Deva">बन्धहेत्व भावनिर्जराभ्यां कृत्स्न कर्मविप्रमोक्षो मोक्षः।।
+औपशमिकादिभव्यत्वानां च।
+अन्यत्र केवल सम्यक्त्वज्ञान दर्शन सिद्धत्वेभ्यः।।
+तदनन्तरमूर्ध्वं गच्छत्यालोगन्तात्।।</span>
 
 - `s-indian-jain-tattvartha-10-2-5` · independent line `s-indian-jain-tattvartha-10-2-5` · [indian/jain](../by-system/indian.md)
-- Source: Tattvārthasūtra, 10.2–5, Nathmal Tatia edition, TITUS Sanskrit transcription
+- Source: Tattvārthasūtra, 10.2–5, Sanskrit Wikisource, तत्त्वार्थसूत्रम्/दशमोऽध्यायः (pre-modern text public domain; Wikisource markup CC BY-SA 4.0)
 - [a-certified-drain-lets-nothing-outlast-its-stock](../a-certified-drain-lets-nothing-outlast-its-stock.md) · **divergence** · second reader could not judge (There is no local passage, rendering or edition in the item. A comparison of ending karmic bondage with depletion would depend on exactly what the verses attribute to stopping influx, shedding prior karma and liberation. Modeling karma as a natural-number stock with a gate would itself need justification.) — From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the dispositional states other than perfect faith, knowledge, vision and accomplishment; then the soul goes upward to the end of the world (Tattvārthasūtra 10.2–5, TITUS text). The stock part meets the record: with nothing given to the stock and positive uptake at each step, the level falls by at least one a step.
 
 <span lang="san-Latn">kr̥tsnakarmakṣayo mokṣaḥ</span>
@@ -1151,6 +1154,21 @@ Original text owed
 - `s-indian-sk-oil` · independent line `s-indian-sk-effect` · [indian/samkhya](../by-system/indian.md)
 - Source: Gauḍapāda, Sāṃkhyakārikābhāṣya, Gauḍapāda’s bhāṣya on 9, oil and sand illustration, Tatya ed., Bombay 1887, kārikā numbering following Mainkar, GRETIL
 - [where-novelty-gain-comes-from](../where-novelty-gain-comes-from.md) · **divergence** · **checked** by a second reader — As there is no production of oil from sand, therefore, because what is made is the existent, [the manifest] exists [before production] (Gauḍapāda on Sāṃkhyakārikā 9; the quoted words run from yathā through tasmāt sataḥ karaṇād asti). The grounding side, read with the clause before it (iha loke 'satkaraṇaṃ nāsti, in this world the non-existent is not made), meets rise_given as a case: across a step at which a stock rises, some relatum taking part gives it more than it takes, so oil does not rise where nothing taking part gives it. The grounded side, that the effect exists before its production, is not a claim of this record.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="san-Latn">duṣpūreṇānalena ca</span>
+
+- `s-indian-gita-desire-fire` · independent line `s-indian-gita-desire-fire` · [indian/brahmanical/bhagavad-gita](../by-system/indian.md)
+- Source: Bhagavad Gītā, 3.37–39, close of 3.39, GRETIL Sanskrit edition of the epic excerpt
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence (assumes 0 < inc rather than proving kāma insatiable); blind reader tagged mixed noting surrounding soteriological framing.) — duṣpūreṇānalena ca
+
+<span lang="san-Latn">haviṣā kṛṣṇavartmeva bhūya evābhivardhate</span>
+
+- `s-indian-yayati-fire-parallel` · independent line `s-indian-yayati-fire-parallel` · [indian/epic/mahabharata](../by-system/indian.md)
+- Source: Mahābhārata, Ādiparvan, 1.70.44b, starred addition *693.6–7, second half, BORI critical-edition apparatus, Tokunaga and Smith electronic text, GRETIL
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — haviṣā kṛṣṇavartmeva bhūya evābhivardhate
 
 
 ## Unlinked or no counterpart

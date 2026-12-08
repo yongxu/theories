@@ -23,13 +23,13 @@
 | abrahamic/christian/thomist | 6 | 9 | 10 |
 | abrahamic/hebrew-bible/prophets | 17 | 18 | 19 |
 | abrahamic/hebrew-bible/scholarship | 1 | 1 | 0 |
-| abrahamic/hebrew-bible/torah | 19 | 25 | 25 |
-| abrahamic/hebrew-bible/wisdom | 11 | 11 | 11 |
+| abrahamic/hebrew-bible/torah | 19 | 25 | 26 |
+| abrahamic/hebrew-bible/wisdom | 11 | 11 | 12 |
 | abrahamic/hebrew-bible/writings | 5 | 5 | 5 |
 | abrahamic/islamic/falsafa | 1 | 1 | 1 |
 | abrahamic/islamic/hadith | 7 | 7 | 7 |
 | abrahamic/islamic/hanbali | 1 | 1 | 1 |
-| abrahamic/islamic/history | 9 | 9 | 9 |
+| abrahamic/islamic/history | 9 | 9 | 10 |
 | abrahamic/islamic/imami | 1 | 1 | 0 |
 | abrahamic/islamic/jurisprudence | 6 | 8 | 8 |
 | abrahamic/islamic/kalam | 1 | 1 | 2 |
@@ -42,7 +42,7 @@
 | abrahamic/jewish/modern | 1 | 1 | 0 |
 | abrahamic/rabbinic/bavli | 2 | 3 | 5 |
 | abrahamic/rabbinic/maimonidean | 4 | 4 | 4 |
-| abrahamic/rabbinic/mishnah | 6 | 8 | 10 |
+| abrahamic/rabbinic/mishnah | 6 | 8 | 11 |
 
 ## abrahamic/christian/apocalyptic
 
@@ -438,6 +438,7 @@ Original withheld (copyright)
 
 - `s-abrahamic-deut-remission` · independent line `s-abrahamic-deut-remission` · [hbo](../by-language/hbo.md)
 - Source: Deuteronomy, 15:1–11, especially 9, Sefaria, Miqra according to the Masorah with JPS English
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence (real seventh-year sabbatical vs modular arithmetic); blind reader tagged mixed noting Deuteronomy 15:9 legal warning.) — קָֽרְבָ֣ה שְׁנַֽת־הַשֶּׁ֘בַע֮ שְׁנַ֣ת הַשְּׁמִטָּה֒
 - No counterpart · **no-counterpart** · not read by a second reader
 
 <span lang="hbo-Hebr" dir="rtl">לְמַ֗עַן יָנ֛וּחַ עַבְדְּךָ֥ וַאֲמָתְךָ֖ כָּמֽ֑וֹךָ׃</span>
@@ -633,6 +634,7 @@ Original withheld (copyright)
 
 - `s-abrahamic-prov-hearing` · independent line `s-abrahamic-prov-hearing` · [hbo](../by-language/hbo.md)
 - Source: Proverbs, 18:17, Sefaria, Miqra according to the Masorah with JPS English
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — צַדִּ֣יק הָרִאשׁ֣וֹן בְּרִיב֑וֹ
 - [w-judging-together](../w-judging-together.md) · **divergence** · **checked** by a second reader — The first to state his case is in the right, read in its verse as appearing so to the hearer before the other side examines him. Where a hearing selects through one account's coupling alone, it selects alike every two histories that account couples alike (a pool holding one member separates exactly what that member couples apart), a consequence; whether the hearer then finds the first in the right the law neither proves nor denies.
 
 <span lang="hbo-Hebr" dir="rtl">יִרְאַ֣ת יְ֭הֹוָה רֵאשִׁ֣ית דָּ֑עַת</span>
@@ -756,6 +758,7 @@ Original withheld (copyright)
 
 - `s-abrahamic-khaldun-dynasty` · independent line `s-abrahamic-khaldun-dynasty` · [arb](../by-language/arb.md)
 - Source: Ibn Khaldūn, al-Muqaddimah, III.12, Franz Rosenthal, The Muqaddimah (1958)
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — usually does not exceed three generations (each forty years)
 - [w-reversal](../w-reversal.md) · **divergence** · not read by a second reader — Dynastic success changes the habits and solidarity on which rule depended.
 
 <span lang="arb-Arab" dir="rtl">فإذا استقرّت الرّئاسة في أهل النّصاب المخصوص بالملك في الدّولة وتوارثوه واحدا بعد آخر في أعقاب كثيرين ودول متعاقبة نسيت النّفوس شأن الأوّليّة</span>
@@ -1176,4 +1179,5 @@ Original text owed
 
 - `s-abrahamic-sheviit-prozbul` · independent line `s-abrahamic-deut-remission` · [hbo](../by-language/hbo.md)
 - Source: Mishnah Sheviit, 10:2–6, especially 3–4, Torat Emet 357, Sefaria
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — כְּשֶׁרָאָה שֶׁנִּמְנְעוּ הָעָם מִלְּהַלְווֹת זֶה אֶת זֶה
 - No counterpart · **no-counterpart** · not read by a second reader

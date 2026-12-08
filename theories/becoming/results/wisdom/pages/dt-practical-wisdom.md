@@ -17,7 +17,7 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
-| [The cost of acting on old readings](../../records/the-cost-of-acting-on-old-readings.md) ([sayings](the-cost-of-acting-on-old-readings.md)) | `case` | `r-dt-deeper-themes` | Timeliness case: a once-fixed middle fails on every moving course with positive drift, requiring fresh readings within d*l <= b. |
+| [The error of acting on old readings](../../records/the-cost-of-acting-on-old-readings.md) ([sayings](the-cost-of-acting-on-old-readings.md)) | `case` | `r-dt-deeper-themes` | Timeliness case: a once-fixed middle fails on every moving course with positive drift, requiring fresh readings within d*l <= b. |
 | [What holding an act for a reading is worth](../../records/what-holding-for-a-reading-is-worth.md) ([sayings](what-holding-for-a-reading-is-worth.md)) | `case` | `r-dt-deeper-themes` | Deferral case: characterizes exactly when holding an action for a distinguishing reading strictly gains over acting immediately. |
 | [When to inquire and when to respond](../../records/when-to-inquire-and-when-to-respond.md) ([sayings](when-to-inquire-and-when-to-respond.md)) | `part` | `r-dt-deeper-themes` | States the exact fiber-feasibility biconditional separating when a uniform rule on readings succeeds from when inquiry or finer discrimination is required (second-reader downgrade to part: Choice over readings yields the shared-good-act criterion, and supplied inquiries can resolve particular conflicts. Timely rereading under ongoing change is outside the general result.) |
 

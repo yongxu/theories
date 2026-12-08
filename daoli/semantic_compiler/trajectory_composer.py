@@ -346,7 +346,7 @@ _SUPPLEMENTAL_TRAJECTORY_SCHEMAS: tuple[VerbSchema, ...] = (
                 True,
                 disturbance=(("probe_backaction", Fraction(1, 4)),),
             ),
-            UpdateSupport("$agent", "$target", "probe_budget", Fraction(-1, 4)),
+            UpdateSupport("$agent", "$target", "probe_headroom", Fraction(-1, 4)),
         ),
         unfolding_mode=UnfoldingMode.PROJECTING_NAMING,
         summary_zh="施作型探查：伴随显式观测反作用扰动与探查预算消耗",
@@ -443,7 +443,7 @@ class ComposedTrajectory:
     open_future: bool
     post_fixed_capture: bool
     causal_pass_through: bool
-    support_budget: dict[str, Any]
+    support_balance: dict[str, Any]
     coupling_summary: dict[str, Any]
     becoming_correspondence: dict[str, Any]
     stratum: Stratum
@@ -472,7 +472,7 @@ class ComposedTrajectory:
             "step_count": len(self.steps),
             "steps": [step.to_dict() for step in self.steps],
             "transition_graph": _serialize_exact(self.transition_graph),
-            "support_budget": _serialize_exact(self.support_budget),
+            "support_balance": _serialize_exact(self.support_balance),
             "coupling_summary": _serialize_exact(self.coupling_summary),
             "becoming_correspondence": _serialize_exact(self.becoming_correspondence),
             "unmapped_glyphs": list(self.unmapped_glyphs),
@@ -491,7 +491,7 @@ class ComposedTrajectory:
 
 
 # ---------------------------------------------------------------------------
-# Viability, Graph Reachability, Support Budget & Coupling Summaries
+# Viability, Graph Reachability, Support Balance & Coupling Summaries
 # ---------------------------------------------------------------------------
 
 
@@ -721,7 +721,7 @@ def analyze_transition_graph(
     }
 
 
-def compute_support_budget(
+def compute_support_balance(
     initial_state: UnfoldingState,
     final_state: UnfoldingState,
     steps: Sequence[ComposedStepRecord],
@@ -868,7 +868,7 @@ def compute_coupling_summary(
 
 def compute_becoming_correspondence(
     transition_graph: Mapping[str, Any],
-    support_budget: Mapping[str, Any],
+    support_balance: Mapping[str, Any],
     coupling_summary: Mapping[str, Any],
     steps: Sequence[ComposedStepRecord],
     *,
@@ -924,11 +924,11 @@ def compute_becoming_correspondence(
             ),
         },
         "dissipative_drawdown_vs_renewal": {
-            "balance_status": support_budget.get("balance_status"),
-            "total_drawdown": support_budget.get("total_drawdown"),
-            "total_renewal": support_budget.get("total_renewal"),
-            "net_support_delta": support_budget.get("net_support_delta"),
-            "depleted_channels": list(support_budget.get("depleted_channels", ())),
+            "balance_status": support_balance.get("balance_status"),
+            "total_drawdown": support_balance.get("total_drawdown"),
+            "total_renewal": support_balance.get("total_renewal"),
+            "net_support_delta": support_balance.get("net_support_delta"),
+            "depleted_channels": list(support_balance.get("depleted_channels", ())),
             "becoming_anchor": "Becoming.Kernel.DissipativeOpen.nat_stretch_balance",
         },
     }
@@ -1461,7 +1461,7 @@ def compose_verb_sequence(
         "shortest_viable_paths": graph_analysis["shortest_viable_paths"],
     }
 
-    support_budget = compute_support_budget(
+    support_balance = compute_support_balance(
         u_init,
         cur_state,
         step_records,
@@ -1475,7 +1475,7 @@ def compose_verb_sequence(
     causal_pass = _has_causal_pass_through(cur_state, eff_target_locus)
     becoming_corr = compute_becoming_correspondence(
         graph_analysis,
-        support_budget,
+        support_balance,
         coupling_summary,
         step_records,
         causal_pass_through=causal_pass,
@@ -1598,7 +1598,7 @@ def compose_verb_sequence(
         open_future=bool(graph_analysis["open_future"]),
         post_fixed_capture=bool(graph_analysis["post_fixed_capture"]),
         causal_pass_through=causal_pass,
-        support_budget=support_budget,
+        support_balance=support_balance,
         coupling_summary=coupling_summary,
         becoming_correspondence=becoming_corr,
         stratum=cur_stratum,
@@ -1951,11 +1951,11 @@ def _blocked_parse_trajectory(
         "can_reach_viable": [],
         "shortest_viable_paths": {},
     }
-    support_budget = compute_support_budget(u0, u0, (), target_locus=target_locus)
+    support_balance = compute_support_balance(u0, u0, (), target_locus=target_locus)
     coupling_summary = compute_coupling_summary(u0, (), claim_non_disturbance=False)
     becoming_corr = compute_becoming_correspondence(
         graph,
-        support_budget,
+        support_balance,
         coupling_summary,
         (),
         causal_pass_through=False,
@@ -2001,7 +2001,7 @@ def _blocked_parse_trajectory(
         open_future=False,
         post_fixed_capture=False,
         causal_pass_through=False,
-        support_budget=support_budget,
+        support_balance=support_balance,
         coupling_summary=coupling_summary,
         becoming_correspondence=becoming_corr,
         stratum=stratum,
@@ -2244,7 +2244,7 @@ __all__ = [
     "compose_verb_sequence",
     "compute_becoming_correspondence",
     "compute_coupling_summary",
-    "compute_support_budget",
+    "compute_support_balance",
     "default_trajectory_registry",
     "verify_trajectory_op14",
 ]

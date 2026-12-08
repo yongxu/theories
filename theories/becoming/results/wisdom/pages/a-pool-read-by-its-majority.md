@@ -4,7 +4,7 @@
 
 按多数读取之池
 
-**The law** ([record](../../records/a-pool-read-by-its-majority.md), recorded-checked). Taking what more than half the members read is a selection through the pooled coupling, separating no more than the pool; where more than half read alike on two histories it goes alike on them, though the fewer than half left may tell them apart: shares decide what it separates.
+**The law** ([record](../../records/a-pool-read-by-its-majority.md), recorded-checked). Taking what more than half the members read is a selection through the pooled coupling, separating at most what the pool separates; where more than half read alike on two histories it goes alike on them, though the fewer than half left may tell them apart: shares decide what it separates.
 
 取过半成员之所读，是经合用之耦合之选择，所分开者不多于池；过半成员对两历程读法相同处，余下不足半数之成员或能分开二者，其读皆同：份额决定其所分开者。
 
