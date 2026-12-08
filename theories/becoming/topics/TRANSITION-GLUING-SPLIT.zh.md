@@ -44,7 +44,7 @@
   - `stateBijection_zero_point_merging` 与 `stateBijection_preserves_readout`：状态双射绝不合并任何状态，且保持任意状态级读数不变。
   - `gluing_compatible_certifies_gfp`：相容局部转移胶合（`GluingCompatible`）导出模型内 `Becoming.Kernel.Modal.Gfp` 存续。
   - `gluing_obstruction_forces_dissipative_debt`、`gluing_obstruction_pooled_debt` 与 `gluing_obstruction_breaks_gfp`：重叠图册间的 `HasGluingObstruction` 强制产生严格正耗散接缝债（及联合网络债）并击穿 `Modal.Gfp` 存续。
-  - `state_bijection_blinds_state_readouts` 与 `fin4_gluing_split_witness`：借助 `Becoming.Kernel.Modal.FiberSplit` / `Closed.cannot_entail` 证明 `StateBijectivePair` 上一切状态读数均失明，并在 4 态 2 图册见证（`ChartState` 上 `fin4CompatibleSys` vs. `fin4ObstructedSys`，配 `fin4Swap13`）构造性实例化。
+  - `state_bijection_blinds_state_readouts` 与 `fin4_gluing_split_witness`：借助 `Becoming.Kernel.Modal.FiberSplit`（`fiberSplit_refutes_reads_off`、`fiberSplit_refutes_closed_cert` 与 `merged_refutes_judge`）证明 `StateBijectivePair` 上一切状态读数均失明，并在 4 态 2 图册见证（`ChartState` 上 `fin4CompatibleSys` vs. `fin4ObstructedSys`）中经 `bij := Bij.refl ChartState` 构造性实例化（`fin4Swap13` 用于定义 `fin4ObstructedSys.atlas.glue false true` 与 `fin4StateBijection`）。
 - **试界场实测（`用 ▷`，`LAB-TGS-v1` 实验 1，`N = 12` 种子 `60001..60012`）：**
   两组藏在随机正交混合矩阵 $Q \in O(8)$ 后的 8 维连续非线性流 $F_A$（`s_glue = +1`，可积 Lie 括号 `[v_1, v_2] = 0`）与 $F_B$（`s_glue = -1`，非零和乐）共享精确状态微分同胚 $\Phi$，保持 $\mathcal{N}(0, I_8)$ 与单步边缘分布不变。在干净正交区间（`noise_std = 0.015`，$\theta = \pi/2$）：
   - **静态/线性/阿贝尔探针全部跌在随机水平（`H1_static_and_abelian_blind = PASS`）：** `static_mlp_auc = 0.5027 ± 0.0224`、`linear_step_auc = 0.5117 ± 0.0303`、`abelian_sym_auc = 0.5166 ± 0.0226`（均 `<= 0.58`）。
