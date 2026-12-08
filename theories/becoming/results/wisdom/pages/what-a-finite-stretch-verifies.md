@@ -4,7 +4,7 @@
 
 有限片段所证实者，与无片段能否证者
 
-**The law** ([record](../../records/what-a-finite-stretch-verifies.md), recorded-checked). Open classes of histories are the verifiable ones, with no premise; refuting is verifying the complement. Every reading is its hull met with a remainder no finite stretch refutes, dense exactly where it is decided at each stretch whether the reading can still hold.
+**The law** ([record](../../records/what-a-finite-stretch-verifies.md), recorded-checked). Open classes of histories are exactly the verifiable ones, unconditionally; refuting is verifying the complement. Every reading is its hull met with a remainder no finite stretch refutes, dense exactly where it is decided at each stretch whether the reading can still hold.
 
 历史的开类即可证实类，无需前提；否证即证实补集。每个读法都是其包与一个无有限片段能否证的余部之交，余部恰在每个片段处判定读法是否仍可成立时稠密。
 

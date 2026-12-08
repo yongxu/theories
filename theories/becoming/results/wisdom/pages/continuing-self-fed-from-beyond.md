@@ -4,7 +4,7 @@
 
 延续者不能不从其外得到供给
 
-**The law** ([record](../../records/continuing-self-fed-from-beyond.md), recorded-checked). A continuing family cannot from any step on be fed from nothing beyond it, the conveyance form of the draw-in laws. With equality decided, being fed from beyond is exactly a step that is not inward; being fed is needed, and no source condition need recur.
+**The law** ([record](../../records/continuing-self-fed-from-beyond.md), recorded-checked). A continuing family is fed from beyond at or after every step, in double-negation form: it cannot from any step on be fed from nothing beyond it, the conveyance form of the draw-in laws. With equality decided, being fed from beyond is exactly a step that is not inward; being fed is needed, and no source condition need recur.
 
 延续者不能从某步起都不从其外得到供给，这是汲入律的输送形式。在可判定相等之下，从其外得到供给恰是该步不内向；必要的是得到供给，不必有哪个来源条件复现。
 

@@ -75,7 +75,7 @@
 
 - **① 本域真问：** 连续物理测度下的重整化粗粒化、连续 PBR 互奇异性、C* 代数不可广播性、以及 `CAT(0)` vs `S²` 正负曲率在等全变差下仍分离的 `W₁` 输运，各自有什么硬边界？
 - **② 不可约载体独见：** 连续可测空间、复希尔伯特/C* 代数、Wasserstein-1 与平均宽度凸几何、离散规范和乐与全息 QEC 截割、Donsker–Varadhan `θ` 连续插值。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:25, P2:25, P3:23, P4:18`（覆盖域：`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `ApproxHSMIAndFiniteCapacityQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification` 等共 **27** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:25, P2:25, P3:23, P4:18`（覆盖域：`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification`, `DiscreteCausalSpacetime` 等共 **27** 域）
 - **④ 相分与失败墙：** 明确需要 Mathlib 连续分析公理体系（超出零公理素核边界），且在 RG 失去马尔可夫闭合或规范场遇 Gribov 视界处给出明确失灵边界。
 - **直接入口：** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 
@@ -105,7 +105,7 @@
 
 ## 5. 净减法账本与反膨胀准入门槛
 
-- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **48** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
+- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **47** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
 - **重复原语棘轮基线（非 Becoming 核心 `.lean` 声明数，只许降不许升）：** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`。由 `test_living_lenses.py` 强制锁定，随 `WM7`/`KD1`/后续折叠逐步消零。
 - **Rule 2 未知保留区（`unmapped_yet`）：** 当前 `0` 域。未来未归类探索先诚实静置在此，不乱并、不静默删除。
 - **新建工作“三问准入门槛”（新增包前必须先答一问）：** *(a) 把四柱中某一柱削得更尖？* *(b) 带来现有棱镜没有的不可约载体与真实辨认眼？* *(c) 拿非自造的外部真实反例撞破现有假设？* —— 三者皆非，直接并入既有棱镜或向下折叠进 [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)。

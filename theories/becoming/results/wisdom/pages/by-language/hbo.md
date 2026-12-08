@@ -9,12 +9,12 @@
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
 | [abrahamic/hebrew-bible/prophets](../by-system/abrahamic.md) | 17 | 18 | 19 |
-| [abrahamic/hebrew-bible/torah](../by-system/abrahamic.md) | 19 | 25 | 25 |
-| [abrahamic/hebrew-bible/wisdom](../by-system/abrahamic.md) | 11 | 11 | 11 |
+| [abrahamic/hebrew-bible/torah](../by-system/abrahamic.md) | 19 | 25 | 26 |
+| [abrahamic/hebrew-bible/wisdom](../by-system/abrahamic.md) | 11 | 11 | 12 |
 | [abrahamic/hebrew-bible/writings](../by-system/abrahamic.md) | 5 | 5 | 5 |
 | [abrahamic/rabbinic/bavli](../by-system/abrahamic.md) | 1 | 1 | 2 |
 | [abrahamic/rabbinic/maimonidean](../by-system/abrahamic.md) | 2 | 2 | 2 |
-| [abrahamic/rabbinic/mishnah](../by-system/abrahamic.md) | 6 | 8 | 10 |
+| [abrahamic/rabbinic/mishnah](../by-system/abrahamic.md) | 6 | 8 | 11 |
 
 ## [a-code-formed-between-formations](../a-code-formed-between-formations.md)
 
@@ -434,6 +434,27 @@
 - `s-abrahamic-isa-new` · independent line `s-abrahamic-isa-new` · [abrahamic/hebrew-bible/prophets](../by-system/abrahamic.md)
 - Source: Isaiah, 43:18–19, Sefaria, Miqra according to the Masorah with JPS English
 - [where-novelty-gain-comes-from](../where-novelty-gain-comes-from.md) · **divergence** · **checked** by a second reader — In Isaiah 43:19 the LORD announces one new thing and promises rivers in a dry place; insofar as this is read as a gain of water, the law identifies a net contribution to the rise, including the residual when the rest is counted.
+
+
+## [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md)
+
+<span lang="hbo-Hebr" dir="rtl">קָֽרְבָ֣ה שְׁנַֽת־הַשֶּׁ֘בַע֮ שְׁנַ֣ת הַשְּׁמִטָּה֒</span>
+
+- `s-abrahamic-deut-remission` · independent line `s-abrahamic-deut-remission` · [abrahamic/hebrew-bible/torah](../by-system/abrahamic.md)
+- Source: Deuteronomy, 15:1–11, especially 9, Sefaria, Miqra according to the Masorah with JPS English
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence (real seventh-year sabbatical vs modular arithmetic); blind reader tagged mixed noting Deuteronomy 15:9 legal warning.) — קָֽרְבָ֣ה שְׁנַֽת־הַשֶּׁ֘בַע֮ שְׁנַ֣ת הַשְּׁמִטָּה֒
+
+<span lang="hbo-Hebr" dir="rtl">צַדִּ֣יק הָרִאשׁ֣וֹן בְּרִיב֑וֹ</span>
+
+- `s-abrahamic-prov-hearing` · independent line `s-abrahamic-prov-hearing` · [abrahamic/hebrew-bible/wisdom](../by-system/abrahamic.md)
+- Source: Proverbs, 18:17, Sefaria, Miqra according to the Masorah with JPS English
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — צַדִּ֣יק הָרִאשׁ֣וֹן בְּרִיב֑וֹ
+
+<span lang="hbo-Hebr" dir="rtl">כְּשֶׁרָאָה שֶׁנִּמְנְעוּ הָעָם מִלְּהַלְווֹת זֶה אֶת זֶה</span>
+
+- `s-abrahamic-sheviit-prozbul` · independent line `s-abrahamic-deut-remission` · [abrahamic/rabbinic/mishnah](../by-system/abrahamic.md)
+- Source: Mishnah Sheviit, 10:2–6, especially 3–4, Torat Emet 357, Sefaria
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — כְּשֶׁרָאָה שֶׁנִּמְנְעוּ הָעָם מִלְּהַלְווֹת זֶה אֶת זֶה
 
 
 ## Unlinked or no counterpart

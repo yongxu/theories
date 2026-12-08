@@ -101,9 +101,6 @@ abbrev natLtBool : Nat → Nat → Bool := Nat.blt
 theorem natLeBool_true_iff (a b : Nat) : natLeBool a b = true ↔ a ≤ b :=
   Becoming.CoreHelpers.natBle_true_iff a b
 
-theorem natLtBool_true_iff (a b : Nat) : natLtBool a b = true ↔ a < b :=
-  Becoming.CoreHelpers.natBlt_true_iff
-
 theorem natLeBool_false_iff (a b : Nat) : natLeBool a b = false ↔ ¬ (a ≤ b) :=
   (Becoming.CoreHelpers.natBle_false_iff a b).trans ⟨Nat.not_le_of_gt, Nat.gt_of_not_le⟩
 
@@ -114,12 +111,6 @@ theorem le_sub_of_add_le (a b c : Nat) (h : a + b ≤ c) : a ≤ c - b :=
 /-- Constructive `0`-axiom subtraction to zero when `a ≤ b` (collapsed onto `Becoming.sub_eq_zero_of_le`). -/
 theorem sub_eq_zero_of_le (a b : Nat) (h : a ≤ b) : a - b = 0 :=
   Becoming.sub_eq_zero_of_le h
-
-/-- Helper: `r - r * d = 0` for `0 < d`. -/
-theorem sub_mul_eq_zero_of_pos (r d : Nat) (hd : 0 < d) : r - r * d = 0 := by
-  have hmul : r * 1 ≤ r * d := Nat.mul_le_mul_left r hd
-  rw [Nat.mul_one] at hmul
-  exact sub_eq_zero_of_le r (r * d) hmul
 
 /-- Generic deterministic single-step process over any state type `S` (collapsed onto `Becoming.Law.process`). -/
 abbrev detStepProc {S : Type} (step : S → S) : Generative.Process S Unit :=
@@ -343,7 +334,7 @@ theorem grief_vs_denial_vs_numbness_three_way_separation
   have hPost : floor ≤ r - griefCost := le_sub_of_add_le floor griefCost r hHead
   have hDenZero : (lossOrbit .denial griefCost ⟨r, d, true, false, false⟩ r).res = 0 := by
     rw [denial_orbit_eq griefCost r d false r]
-    exact sub_mul_eq_zero_of_pos r d hd
+    exact Becoming.sub_eq_zero_of_le (Nat.le_trans (Nat.le_of_eq (Nat.mul_one r).symm) (Nat.mul_le_mul_left r hd))
   refine ⟨⟨hDenZero, ?_⟩, ⟨?_, fun k => ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
   · intro hKer
     have hReach := (reach_detStepProc_iff_orbit (lossStep .denial griefCost) ⟨r, d, true, false, false⟩ _).mpr ⟨r, rfl⟩
@@ -473,7 +464,7 @@ theorem cowardice_before_deadline (deadline crossCost recklessCost catDrain r : 
       (windowOrbit .cowardice deadline crossCost recklessCost catDrain ⟨r, 0, false⟩ k) =
       ⟨r, k + 1, false⟩
     rw [cowardice_before_deadline deadline crossCost recklessCost catDrain r k hkLe]
-    have hBool : natLtBool k deadline = true := (natLtBool_true_iff k deadline).mpr hlt
+    have hBool : natLtBool k deadline = true := Becoming.CoreHelpers.natBlt_true_iff.mpr hlt
     show (if natLtBool k deadline then (⟨r, k + 1, false⟩ : WindowState) else ⟨r - catDrain, k + 1, false⟩) =
       ⟨r, k + 1, false⟩
     rw [hBool]
@@ -526,7 +517,7 @@ theorem courage_cowardice_recklessness_three_way_separation
   have hCowZero : (windowOrbit .cowardice (d0 + 1) crossCost recklessCost catDrain
       ⟨r, 0, false⟩ ((d0 + 1) + r)).res = 0 := by
     rw [cowardice_after_deadline (d0 + 1) crossCost recklessCost catDrain r r]
-    exact sub_mul_eq_zero_of_pos r catDrain hDrain
+    exact Becoming.sub_eq_zero_of_le (Nat.le_trans (Nat.le_of_eq (Nat.mul_one r).symm) (Nat.mul_le_mul_left r hDrain))
   have hReckLt : (windowOrbit .recklessness (d0 + 1) crossCost recklessCost catDrain ⟨r, 0, false⟩ 1).res < floor := by
     rw [recklessness_orbit_succ (d0 + 1) crossCost recklessCost catDrain r 0]
     show r - recklessCost < floor
@@ -802,7 +793,7 @@ theorem trust_audit_duality_three_way_separation
     exact hAux rA floor auditHigh hFloor hHighOver
   have hBetZero : (trustOrbit .betrayalLowAudit auditHigh auditLow betrayDrain ⟨rA, rB, false⟩ rA).resA = 0 := by
     rw [betrayal_orbit_eq auditHigh auditLow betrayDrain rA rB rA]
-    exact sub_mul_eq_zero_of_pos rA betrayDrain hBetray
+    exact Becoming.sub_eq_zero_of_le (Nat.le_trans (Nat.le_of_eq (Nat.mul_one rA).symm) (Nat.mul_le_mul_left rA hBetray))
   refine ⟨⟨hFullLt, ?_⟩, ⟨?_, ?_⟩, ⟨hBetZero, ?_, ?_⟩⟩
   · intro hKer
     have hReach := (reach_detStepProc_iff_orbit (trustStepClean .fullAudit auditHigh auditLow betrayDrain) ⟨rA, rB, false⟩ _).mpr ⟨1, rfl⟩
@@ -1019,7 +1010,7 @@ theorem gratitude_vs_entitlement_inflow_separation
   have hPost : floor ≤ r - returnCost := le_sub_of_add_le floor returnCost r hHead
   have hEnt := entitlement_res_bound take returnCost r src0 ht r
   have hEntResZero : (inflowOrbit .entitlement take returnCost ⟨r, src0, false⟩ (src0 + r)).res = 0 := by
-    have hZ := sub_mul_eq_zero_of_pos r take ht
+    have hZ := Becoming.sub_eq_zero_of_le (Nat.le_trans (Nat.le_of_eq (Nat.mul_one r).symm) (Nat.mul_le_mul_left r ht))
     rw [hZ] at hEnt
     exact Nat.eq_zero_of_le_zero hEnt.2
   refine ⟨Becoming.Lone.fed, ⟨hEnt.1, hEntResZero, ?_⟩, ?_⟩
@@ -1134,7 +1125,7 @@ theorem checkBoundaryContract_admissible_iff (q : BoundaryCheckQuery) :
     · cases hWin : natLtBool el dl
       · constructor
         · intro h; exact BoundaryVerdict.noConfusion h
-        · intro ⟨_, h2, _⟩; exact False.elim (Bool.noConfusion (hWin.symm.trans ((natLtBool_true_iff _ _).mpr h2)))
+        · intro ⟨_, h2, _⟩; exact False.elim (Bool.noConfusion (hWin.symm.trans (Becoming.CoreHelpers.natBlt_true_iff.mpr h2)))
       · cases exit
         · constructor
           · intro h; exact BoundaryVerdict.noConfusion h
@@ -1159,7 +1150,7 @@ theorem checkBoundaryContract_admissible_iff (q : BoundaryCheckQuery) :
                   · constructor
                     · intro h; exact BoundaryVerdict.noConfusion h
                     · intro ⟨_, _, _, _, _, _, _, h8, _⟩; exact False.elim (Bool.noConfusion h8)
-                  · exact ⟨fun _ => ⟨(natLeBool_true_iff _ _).mp hCone, (natLtBool_true_iff _ _).mp hWin,
+                  · exact ⟨fun _ => ⟨(natLeBool_true_iff _ _).mp hCone, Becoming.CoreHelpers.natBlt_true_iff.mp hWin,
                       rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, fun _ => rfl⟩
   · constructor
     · intro h; exact BoundaryVerdict.noConfusion h

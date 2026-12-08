@@ -26,9 +26,10 @@ RECEIPT_FILE = HERE / 'approx-hsmi-effective-qnec-verification.json'
 PATH_LEAK = '/' + 'Users' + '/'
 
 SCOPE = (
-    'Weakly Curved Approximate HSMI & Two-Sided Finite-Capacity Effective QNEC (CFP15, '
-    'strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], zero UniversalKernel and '
-    'zero CausalMetricEquivalence imports): '
+    'Weakly Curved Approximate HSMI, Unitary Bogoliubov Derivation (C04 peel), & Two-Sided '
+    'Finite-Capacity Effective QNEC (CFP15, folded with CFP16, strictly 3 Mathlib axioms '
+    '[Classical.choice, Quot.sound, propext], zero UniversalKernel and zero '
+    'CausalMetricEquivalence imports): '
     '(1) WeaklyCurvedApproxHSMI: ApproxHSMI on VonNeumannAlgebra H with operator-norm affine '
     'defect <= eps_IR * (1 + |lam| * exp(-2*pi*t)) and irDefect = c_sigma*sigmaSq*dx^2 + '
     'c_R*|R|*dx^2, zero-defect equivalence to TypeIIIQNEC.HalfSidedModularInclusion, concrete '
@@ -37,19 +38,31 @@ SCOPE = (
     'delta_K >= S_out\'\'), weakly curved CLPW Type II focusing S_gen_II\'\' <= eps_IR - '
     'sigmaSq*A/(4*G) surviving whenever eps_IR <= sigmaSq*A/(4*G), and strong-curvature QFC '
     'countermodel; '
-    '(2) FiniteCapacityCoarseGrainedQNEC: planckLength^2 = 1/(4*eta_S*c^3) -> 0 as eta_S -> inf, '
-    'Mathlib 4th-order MVT/monotone discreteSecondDiff remainder, UV bound above beta_c via '
-    'KRPhaseSuppression and PowersTypeIIIFactors tending to 0 as dx/l_P -> inf without a -> 0, '
-    'plus sub-Planck localization and subcritical beta < beta_c countermodels; '
-    '(3) TwoSidedWindowAndMotherFold: U-shaped totalWindowDefect with unique optimal mesoscopic '
+    '(2) PerturbativeBogoliubovDerivation: derives both the ApproxHSMI operator-norm defect bound '
+    'via HasDerivAt / Duhamel remainder bounds on L2Real (bogPhaseOp, diagRealOp, '
+    'duhamel_unitary_flow_defect_bound, duhamel_approx_hsmi_defect_bound, bogoliubovL2ApproxHSMI) '
+    'AND the perturbative relative-entropy second-derivative lower bound -eps_IR and '
+    'semi-convexity directly from HasDerivAt twice on unitary Bogoliubov conjugation rather than '
+    'assuming an abstract scalar hEnv; '
+    '(3) PerturbativeCurvedQFC (folded CFP16 Pillar 1): explicit curvedErrorBudget, '
+    'PerturbativeNullCut grounded by Bogoliubov flow (bogoliubov_flow_instantiates_perturbative_null_cut), '
+    'sub_expansion_shear_assists_focusing, small_curvature_neighborhood_preserves_qfc, operator-norm '
+    'stability, exact flat CLPW recovery, and strong-expansion countermodel; '
+    '(4) FiniteCapacityCoarseGrainedQNEC & FiniteCapacityCoarseGraining (folded CFP16 Pillar 2): '
+    'planckLength^2 = 1/(4*eta_S*c^3) -> 0 as eta_S -> inf, 4th-order Taylor and O(a) Lipschitz '
+    'discreteSecondDiff remainder bounds above beta_c via KRPhaseSuppression and PowersTypeIIIFactors '
+    'without a -> 0, plus sub-Planck localization, subcritical beta < beta_c, and UV aliasing '
+    'countermodels; '
+    '(5) TwoSidedWindowAndMotherFold: U-shaped totalWindowDefect with unique optimal mesoscopic '
     'scale dx_* = (c_UV/c_IR)^(1/4)*sqrt(l_P*L_curv) achieving eps_min = 2*sqrt(c_UV*c_IR)*'
     '(l_P/L_curv) via HasDerivAt & AM-GM, dual UV/IR breakdown, and Rule-4 MotherSystem fold; '
-    '(4) Root ApproxHSMIAndEffectiveQNEC: joint law, 4D continuum QFT & strong non-perturbative QG '
-    'ParamIndep walls, Boundary 1 (FinitePrefixFirewall on defect logs), and Boundary 2 '
-    '(MetaethicalFirewallWitness & ParamIndep). '
-    'Explicit limitations and open frontiers (Not proved): existence of 4D continuum interacting '
-    'QFT (a -> 0), strong non-perturbative curved quantum gravity, eternal defect certification from '
-    'finite observation logs, and normative orientation.'
+    '(6) Root ApproxHSMIAndEffectiveQNEC: joint law, joint_wall1_bypass_wall2_approach_qfc, '
+    '4D continuum QFT & strong non-perturbative QG ParamIndep walls, Boundary 1 '
+    '(FinitePrefixFirewall on defect logs), and Boundary 2 (MetaethicalFirewallWitness & ParamIndep). '
+    'Explicit limitations and open frontiers (Not proved): existence of a = 0 4D continuum '
+    'interacting QFT (Wall 1), strong non-perturbative curved quantum gravity beyond '
+    'curvedErrorBudget (Wall 2), eternal defect certification from finite observation logs, and '
+    'normative orientation.'
 )
 
 EXPECTED: dict[str, list[str]] = {
@@ -67,17 +80,45 @@ EXPECTED: dict[str, list[str]] = {
         weakly_curved_clpw_approx_qfc
         shear_focusing_margin_vs_hsmi_defect
         strong_curvature_breaks_approx_qfc_window'''.split(),
+    PACKAGE + '.PerturbativeBogoliubovDerivation': '''diagRealOp_opNorm_le
+        star_diagRealOp
+        bogPhaseOp_unitary
+        bogPhaseOp_hasDerivAt
+        duhamel_unitary_flow_defect_bound
+        duhamel_approx_hsmi_defect_bound
+        bogoliubov_derives_l2_approx_hsmi
+        bogoliubov_conjugation_second_deriv_bound
+        bogoliubov_derives_approx_qnec_lower_bound
+        l2_bogoliubov_derives_hsmi_and_qnec_bound'''.split(),
+    PACKAGE + '.PerturbativeCurvedQFC': '''curvedErrorBudget_nonneg
+        cutAreaDD_eq_einstein_split
+        cutSGenDD_add_cutSRelDD
+        perturbative_curved_cut_realizes_approx_hsmi
+        bogoliubov_flow_instantiates_perturbative_null_cut
+        sub_expansion_shear_assists_focusing
+        small_curvature_neighborhood_preserves_qfc
+        perturbative_approx_hsmi_operator_bound
+        flat_stationary_limit_recovers_exact_clpw_qfc
+        strong_expansion_tidal_defect_breaks_perturbative_qfc'''.split(),
     PACKAGE + '.FiniteCapacityCoarseGrainedQNEC': '''planck_length_from_finite_entropy_capacity
         discreteSecondDiff_ge_of_deriv4_bound
         finite_capacity_coarse_qnec_uv_bound
         sub_planck_uv_window_breaks_effective_qnec
         subcritical_kr_phase_destroys_coarse_window'''.split(),
+    PACKAGE + '.FiniteCapacityCoarseGraining': '''finite_capacity_fixes_planck_area_and_newton_G
+        symm_second_diff_le_of_second_deriv_le
+        discrete_second_diff_between_bounds
+        discrete_second_diff_qnec_error_bound
+        coarse_grained_dimensionless_error_shrinks
+        finite_capacity_window_powers_cocycle_and_approx_qnec
+        sub_planck_aliasing_breaks_discrete_qnec'''.split(),
     PACKAGE + '.TwoSidedWindowAndMotherFold': '''two_sided_effective_window_optimal_scale
         two_sided_window_nonempty_iff
         breakdown_at_both_uv_and_ir_walls
         effectiveWindowMotherSystem_holds'''.split(),
     PACKAGE: '''approxHSMIEffectiveQNECLaw_holds
         approxHSMIEffectiveQNECLaw_inhabited
+        joint_wall1_bypass_wall2_approach_qfc
         effective_window_cannot_entail_4d_continuum_qft
         perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg
         finite_window_defect_logs_never_certify_eternal_effective_law
@@ -106,7 +147,9 @@ PHASE2_EXTRA_TAMPERS = frozenset('''unused_variable_warning unreferenced_axiom_l
     positive_control'''.split())
 
 SEMANTIC_WALL_TAMPERS = frozenset('''strong_curvature_qfc_wall
+    strong_expansion_qfc_wall
     sub_planck_uv_window_wall
+    uv_aliasing_discrete_qnec_wall
     subcritical_kr_phase_wall
     finite_window_certification_wall
     evaluative_independence_wall'''.split())
@@ -132,8 +175,8 @@ FROZEN_LEAN = (
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean',
     'gravity-attraction-bridge/GravityAttractionBridge',
     'gravity-attraction-bridge/GravityAttractionBridge.lean',
-    'lorentzian-continuum-emergence/LorentzianContinuumEmergence',
-    'lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean',
+    'lorentzian-spacetime-gravity/LorentzianSpacetimeGravity',
+    'lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean',
     'typeiii-qnec/TypeIIIQNEC',
     'typeiii-qnec/TypeIIIQNEC.lean',
 )
@@ -171,10 +214,12 @@ ALLOWED_DOWNWARD_IMPORTS = frozenset({
     'CFP9AnalyticFrontiers.PowersTypeIIIFactors',
     'CFP9AnalyticFrontiers.UnifiedMotherLaw',
     'GravityAttractionBridge.RaychaudhuriToEinstein',
-    'LorentzianContinuumEmergence.KRPhaseSuppression',
+    'GravityAttractionBridge.QuantumFocusingAndQNEC',
+    'LorentzianSpacetimeGravity.FourDimAndSyntheticTCD',
     'TypeIIIQNEC.HalfSidedModularInclusion',
     'TypeIIIQNEC.ConnesCocycleAndKMSStrip',
     'TypeIIIQNEC.ArakiQNECAndCLPWBridge',
+    'Wall2QuantumGravityNoGo.ShearHSMINoGo',
 })
 
 

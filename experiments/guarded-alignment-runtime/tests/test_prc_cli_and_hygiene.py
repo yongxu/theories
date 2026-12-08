@@ -9,6 +9,11 @@ import sys
 import tempfile
 import unittest
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 RUNTIME = Path(__file__).resolve().parents[1]
 ROOT = RUNTIME.parents[1]
@@ -30,6 +35,7 @@ class TestPrcCLI(unittest.TestCase):
         return json.loads(proc.stdout)
 
     def test_daoli_commands_and_status(self):
+        skip_lean = should_skip_live_lean("Becoming/Kernel/Modal.olean", repo_root=ROOT)
         for cmd, key, flags, code, verdict in (
             ("refute", "G07.a_clock_refute", ["--verify-lean", "--smt", "off"], 3, "REFUTED"),
             ("refute", "G01.a_orthodox", ["--no-verify-lean", "--smt", "off"], 0, "WITNESS_FOUND"),
@@ -39,9 +45,14 @@ class TestPrcCLI(unittest.TestCase):
             ("refute", "G01.unknown", [], 2, "INVALID_INPUT"),
         ):
             with self.subTest(cmd=cmd, key=key):
-                report = self.command(DAOLI, [cmd, family(key), "--sub", key, *flags], code)
+                eff_flags = (
+                    ["--no-verify-lean" if f == "--verify-lean" else f for f in flags]
+                    if skip_lean and "--verify-lean" in flags
+                    else flags
+                )
+                report = self.command(DAOLI, [cmd, family(key), "--sub", key, *eff_flags], code)
                 self.assertEqual((report["exit_code"], report["verdict"]), (code, verdict))
-                if "--verify-lean" in flags:
+                if not skip_lean and "--verify-lean" in flags:
                     self.assertTrue(report["lean_verification"]["verified"])
                 if cmd == "run":
                     self.assertEqual((report["storage_after"], report["bound_R"]), (3, 2))

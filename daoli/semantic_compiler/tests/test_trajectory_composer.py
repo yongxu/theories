@@ -366,7 +366,7 @@ class TestCouplingBackactionAndSupportFlows(unittest.TestCase):
             ],
             target_locus="system",
         )
-        sb = traj.support_budget
+        sb = traj.support_balance
         # Renewal: +1/2 (益)
         # Drawdown: 1/2 (损) + 1/2 (损) + 1/3 (explicit) = 4/3
         # Net: 1/2 - 4/3 = -5/6; flow_rate = 2 - 5/6 = 7/6 > 0 (not depleted)
@@ -389,7 +389,7 @@ class TestCouplingBackactionAndSupportFlows(unittest.TestCase):
             ],
             target_locus="system",
         )
-        sb_dep = traj_dep.support_budget
+        sb_dep = traj_dep.support_balance
         self.assertEqual(sb_dep["total_renewal"], Fraction(1, 1))
         self.assertEqual(sb_dep["total_drawdown"], Fraction(4, 3))
         self.assertEqual(sb_dep["net_support_delta"], Fraction(-1, 3))

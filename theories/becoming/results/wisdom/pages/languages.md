@@ -7,16 +7,16 @@
 | Language (ISO 639-3) | Independent lines | Sayings | Systems | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- |
 | [Undetermined (und)](by-language/und.md) | 1191 | 1191 | 32 | 3 | 9 |
-| [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 63 | 302 |
-| [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 67 | 167 |
-| [Literary Chinese (lzh)](by-language/lzh.md) | 117 | 136 | 61 | 55 | 169 |
-| [Sanskrit (san)](by-language/san.md) | 109 | 179 | 25 | 36 | 186 |
-| [Ancient Hebrew (hbo)](by-language/hbo.md) | 54 | 70 | 7 | 28 | 74 |
-| [Standard Arabic (arb)](by-language/arb.md) | 49 | 56 | 12 | 29 | 56 |
+| [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 69 | 319 |
+| [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 70 | 173 |
+| [Literary Chinese (lzh)](by-language/lzh.md) | 117 | 136 | 61 | 59 | 179 |
+| [Sanskrit (san)](by-language/san.md) | 109 | 179 | 25 | 37 | 188 |
+| [Ancient Hebrew (hbo)](by-language/hbo.md) | 54 | 70 | 7 | 29 | 77 |
+| [Standard Arabic (arb)](by-language/arb.md) | 49 | 56 | 12 | 30 | 57 |
 | [Chinese (zho)](by-language/zho.md) | 48 | 100 | 4 | 12 | 100 |
 | [Latin (lat)](by-language/lat.md) | 32 | 39 | 15 | 21 | 40 |
-| [Pali (pli)](by-language/pli.md) | 22 | 27 | 4 | 11 | 28 |
-| [Mandarin Chinese (cmn)](by-language/cmn.md) | 20 | 21 | 15 | 8 | 22 |
+| [Pali (pli)](by-language/pli.md) | 22 | 27 | 4 | 12 | 29 |
+| [Mandarin Chinese (cmn)](by-language/cmn.md) | 20 | 21 | 15 | 9 | 24 |
 | [Japanese (jpn)](by-language/jpn.md) | 8 | 9 | 6 | 4 | 9 |
 | [French (fra)](by-language/fra.md) | 7 | 7 | 4 | 2 | 3 |
 | [Akkadian (akk)](by-language/akk.md) | 6 | 6 | 2 | 1 | 4 |
@@ -34,7 +34,7 @@
 | [Judeo-Arabic (jrb)](by-language/jrb.md) | 2 | 2 | 1 | 1 | 2 |
 | [Russian (rus)](by-language/rus.md) | 2 | 2 | 1 | 1 | 2 |
 | [Jewish Babylonian Aramaic (ca. 200-1200 CE) (tmr)](by-language/tmr.md) | 2 | 2 | 1 | 3 | 3 |
-| [No linguistic content (zxx)](by-language/zxx.md) | 2 | 2 | 2 | 2 | 2 |
+| [No linguistic content (zxx)](by-language/zxx.md) | 2 | 2 | 2 | 3 | 3 |
 | [Akan (aka)](by-language/aka.md) | 1 | 1 | 1 | 1 | 1 |
 | [Persian (fas)](by-language/fas.md) | 1 | 1 | 1 | 1 | 1 |
 | [Gujarati (guj)](by-language/guj.md) | 1 | 1 | 1 | 0 | 1 |

@@ -7,7 +7,7 @@
   "scope": "BoundaryCalculus (BC1, L1-L3-constructive, 0 authored axioms over Init + Becoming.*): unifies the 6-Layer x 12-Operator boundary calculus, IsNonPossessiveLove, 5 vocabulary gap theorems, and executable checkBoundaryContract. Outside the proof: empirical correspondence, real-world calibration, and normative ethical claims (Firewall 2 preserved).",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T124848.189331Z",
+  "utc": "20261208T105107.902363Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "source_paths": {
@@ -15,13 +15,13 @@
     "BoundaryCalculusCore": "boundary-calculus/BoundaryCalculusCore.lean"
   },
   "source_sha256": {
-    "BoundaryCalculus": "ba82419b4ad6a29b289b4793e71599a59ff4e5f572839a00879ae2b06a12add0",
-    "BoundaryCalculusCore": "ba82419b4ad6a29b289b4793e71599a59ff4e5f572839a00879ae2b06a12add0"
+    "BoundaryCalculus": "8a94fe89baa3aff6ecd7daeb554e4115190e075b7fc99f4cecc27f155a5f0f5c",
+    "BoundaryCalculusCore": "8a94fe89baa3aff6ecd7daeb554e4115190e075b7fc99f4cecc27f155a5f0f5c"
   },
   "modules": {
     "BoundaryCalculusCore": {
       "file": "boundary-calculus/BoundaryCalculusCore.lean",
-      "sha256": "ba82419b4ad6a29b289b4793e71599a59ff4e5f572839a00879ae2b06a12add0",
+      "sha256": "8a94fe89baa3aff6ecd7daeb554e4115190e075b7fc99f4cecc27f155a5f0f5c",
       "axiom_policy": "zero-axiom-authored (Init-only L1; compiler .mk.injEq reported transparently; zero transitive Mathlib)",
       "header_imports": [
         "AffectiveAttractorsCore",
@@ -42,9 +42,9 @@
         "OpenOntology.Core",
         "OverlappingBoundaries.StoppingConflictCore"
       ],
-      "transitive_import_count": 889,
-      "total_env_constants": 524,
-      "authored_theorem_count": 48,
+      "transitive_import_count": 892,
+      "total_env_constants": 522,
+      "authored_theorem_count": 46,
       "authored_def_and_type_count": 248,
       "compiler_helper_count": 228,
       "authored_theorems": {
@@ -85,14 +85,12 @@
         "BoundaryCalculus.love_four_way_boundary_separation": [],
         "BoundaryCalculus.natLeBool_false_iff": [],
         "BoundaryCalculus.natLeBool_true_iff": [],
-        "BoundaryCalculus.natLtBool_true_iff": [],
         "BoundaryCalculus.nonPossessiveLove_witness_exists": [],
         "BoundaryCalculus.numbness_orbit_succ": [],
         "BoundaryCalculus.reach_detStepProc_iff_orbit": [],
         "BoundaryCalculus.recklessness_orbit_succ": [],
         "BoundaryCalculus.reserve_only_checker_blind_to_higher_order_collapse": [],
         "BoundaryCalculus.sub_eq_zero_of_le": [],
-        "BoundaryCalculus.sub_mul_eq_zero_of_pos": [],
         "BoundaryCalculus.trust_audit_duality_three_way_separation": [],
         "BoundaryCalculus.trustworthy_orbit_succ": [],
         "BoundaryCalculus.wholeness_is_non_sealing_openness": []
@@ -370,7 +368,7 @@
       }
     }
   },
-  "authored_theorems": 48,
-  "authored_declarations": 296,
+  "authored_theorems": 46,
+  "authored_declarations": 294,
   "authored_axioms": []
 }

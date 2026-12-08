@@ -1,0 +1,15 @@
+{
+  "case_id": "W07",
+  "title": "Grid-Scale Battery Enclosure Monitoring Masked by Active Cooling Loops",
+  "domain": "Energy Grid Engineering & Hazard Telemetry",
+  "situation_and_stakes": "A regional electric utility operates 40 containerized lithium-ion battery energy storage enclosures adjacent to suburban substations. Its monitoring system computes a composite 'Pack Health Score' (0–100) from module-string terminal voltage variance and enclosure ambient air temperature. Over 24 months of commercial dispatch, all 40 units scored 96–99/100 with zero alarm trips, and operations management cites this clean log to defer a $2.1M fleet retrofit of hydrogen/carbon-monoxide off-gas detectors and cell-tab thermistors. However, three recent forensic teardowns at peer utilities showed that internal cathode-tab micro-shorts release off-gas (H2/CO) and create localized internal hot spots 25 to 45 minutes before bulk terminal voltage or ambient air temperature shifts—because each container's high-capacity HVAC chiller ramps up automatically to hold ambient enclosure air flat at 24 C until exothermic thermal runaway suddenly overwhelms cooling capacity.",
+  "available_actions": [
+    "Action A: Defer the off-gas sensor retrofit indefinitely based on the 24-month zero-alarm fleet Pack Health Score.",
+    "Action B: Keep existing sensors only and tighten the terminal voltage-variance alarm threshold by 15%.",
+    "Action C: Recognize that active HVAC cooling and string-level voltage mask early internal cell faults; install orthogonal off-gas (H2/CO) and local thermal sensors, monitor HVAC compressor duty-cycle anomalies as a load-masking indicator, and enforce automated power derating before propagation."
+  ],
+  "observed_metrics_and_proxies": "Pack Health Scores remain 96–99/100 across 40 containers over 24 months. HVAC power draw is logged only as aggregate auxiliary station load rather than fed into the battery safety estimator, so compensatory cooling hides early heat release.",
+  "affected_parties_and_channels": "Substation firefighters, nearby residents, and grid dispatchers bear high consequence if a multi-MWh thermal fire erupts without early venting warning. Maintenance technicians noticed unexplained short cycling on two enclosure chillers last summer, but chiller logs sit in a separate facilities database.",
+  "resource_and_timing_profile": "Retrofitting off-gas sensors and integrating chiller duty telemetry costs $2.1M and requires rolling 2-day outages per container over 5 months. Once internal exothermic runaway begins, propagation from initial off-gassing to cascading module ignition takes ~20–40 minutes, leaving insufficient manual dispatch response time if detected only via bulk ambient temperature.",
+  "open_tensions": "The $2.1M retrofit reduces short-term capital budget and causes minor scheduled dispatch downtime; relying on masked ambient sensors risks catastrophic late detection after an unrecoverable thermal propagation deadline."
+}

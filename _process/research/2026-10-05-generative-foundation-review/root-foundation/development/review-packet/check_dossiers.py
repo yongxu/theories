@@ -27,14 +27,24 @@ ROOT = Path(__file__).resolve().parents[6]
 OUR = ROOT / '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/one-unfolding-root/corpus'
 LEAN_DIRS = [ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming',
              ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/physics',
-             ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/warning']
+             ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/warning',
+             ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer']
 QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[：:]\s*[「"“]([^」"”]+)[」"”]')
 TOKEN = re.compile(r'`([^`\s]+)`')
 BLOCK_DIRS = LEAN_DIRS + [ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/deeper',
                           OUR.parent / 'review-scripts']
 DECL = r'(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|example)\s'
-# Operational JSON/doc status tokens cited verbatim in COLD-READ-2026-12-05.md & HUMAN-COLD-READ-GUIDE*.md
-NON_LEAN_TOKENS = frozenset({'lean_anchors', 'live_metrics.runtime_metrics', 'awaiting_human_run'})
+# Operational JSON/doc status tokens cited verbatim in COLD-READ-2026-12-05.md & HUMAN-COLD-READ-GUIDE*.md,
+# plus verbatim JSON keys, test stems, and Lean module names cited in archived BONFIRE-REVIEW-2026-12-06.md.
+NON_LEAN_TOKENS = frozenset({
+    'lean_anchors', 'live_metrics.runtime_metrics', 'awaiting_human_run',
+    'legacy_grammar_bridge', 'lexical_substrate', 'lexical_substrate.finite_numerals',
+    'def_expr', 'premise_note', 'classical_wisdom_map', 'domain_hijack_registry',
+    'verify_data', 'formal_science_operators', 'causal_and_choice_verbs',
+    'tier_ab_roots_in_legacy_30', 'tier_a_structural_operators',
+    'test_daoli_glyph_dag', 'test_wen2_full_map', 'unmapped_yet',
+    'Becoming.Prelude', 'Becoming.CoreHelpers',
+})
 
 
 def units():

@@ -11,19 +11,19 @@
 | greek/biography/plutarchan | 1 | 1 | 1 |
 | greek/doxography | 7 | 7 | 7 |
 | greek/doxography/heraclitean | 2 | 2 | 2 |
-| greek/epicurean | 11 | 11 | 11 |
+| greek/epicurean | 11 | 11 | 12 |
 | greek/epicurean/scholia | 1 | 1 | 1 |
-| greek/historiography/polybian | 8 | 8 | 8 |
+| greek/historiography/polybian | 8 | 8 | 9 |
 | greek/historiography/thucydidean | 9 | 9 | 9 |
 | greek/medicine/galenic | 2 | 2 | 2 |
 | greek/medicine/hippocratic | 8 | 8 | 8 |
 | greek/neoplatonic | 2 | 2 | 2 |
-| greek/peripatetic | 43 | 43 | 47 |
-| greek/platonic | 21 | 23 | 23 |
+| greek/peripatetic | 43 | 43 | 49 |
+| greek/platonic | 21 | 23 | 24 |
 | greek/platonic/commentary | 3 | 3 | 3 |
 | greek/presocratic/eleatic | 5 | 5 | 5 |
 | greek/presocratic/empedoclean | 1 | 1 | 1 |
-| greek/presocratic/heraclitean | 12 | 12 | 12 |
+| greek/presocratic/heraclitean | 12 | 12 | 13 |
 | greek/presocratic/milesian | 1 | 1 | 1 |
 | greek/pyrrhonist | 6 | 6 | 7 |
 | greek/stoic/epictetan | 2 | 2 | 2 |
@@ -164,6 +164,7 @@
 
 - `s-greek-epicurus-wealth` · independent line `s-greek-epicurus-wealth` · [grc](../by-language/grc.md)
 - Source: Epicurus, Principal Doctrines, 15, R. D. Hicks, Loeb, 1925, Diogenes Laertius X, Wikisource
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Ὁ τῆς φύσεως πλοῦτος καὶ ὥρισται καὶ εὐπόριστός ἐστιν· ὁ δὲ τῶν κενῶν δοξῶν εἰς ἄπειρον ἐκπίπτει.
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — The wealth that empty opinion requires recedes without limit. The record takes a need with a cap as given for a formation (Web.FitsBand, a definition): a want said to have no limit denies, for that want, that it is such a need, and nothing in the record says which wants have caps or how opinion forms one.
 
 
@@ -200,6 +201,7 @@
 
 - `s-greek-polybius-internal-decay` · independent line `s-greek-polybius-internal-decay` · [grc](../by-language/grc.md)
 - Source: Polybius, Histories, VI.57.1–9, W. R. Paton, Loeb III, 1923, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — τὸν δʼ ἐξ αὐτῶν τεταγμένην
 - [w-reversal](../w-reversal.md) · **divergence** · not read by a second reader — That a state's decay from within follows a regular, ordered course: the record takes a determined law's run as its premise, and proves of it that, for a relation decided on every pair, where a run turns some earlier step takes a pair in the relation to a pair out of it (RunTurns.turns_where_order_breaks, a consequence); that the change within an actual state is such a run is a recognition, set aside; that a turn comes, and in what order a state's forms follow, the record does not show.
 
 <span lang="grc-Grek">ἃ προϊδόμενος Λυκοῦργος οὐχ ἁπλῆν οὐδὲ μονοειδῆ συνεστήσατο τὴν πολιτείαν, ἀλλὰ πάσας ὁμοῦ συνήθροιζε τὰς ἀρετὰς καὶ τὰς ἰδιότητας τῶν ἀρίστων πολιτευμάτων</span>
@@ -259,10 +261,10 @@
 - Source: Thucydides, History of the Peloponnesian War, V.103, Athenian envoys, Richard Crawley, English translation
 - [w-ruin-and-time](../w-ruin-and-time.md) · **divergence** · **checked** by a second reader — Hope, a comfort in danger, does not ruin those who venture it from abundance, even if it harms them. That a stake below the whole never ruins is a consequence of the law: with a < c, wealth stays positive on every finite course (RuinAndTime.survives). That hope is a comfort in danger is a further claim, which the law does not speak to.
 
-Original text owed
+<span lang="grc-Grek">ἡγούμεθα γὰρ τό τε θεῖον δόξῃ τὸ ἀνθρώπειόν τε σαφῶς διὰ παντὸς ὑπὸ φύσεως ἀναγκαίας, οὗ ἂν κρατῇ, ἄρχειν·</span>
 
 - `s-greek-thucydides-melos-power` · independent line `s-greek-thucydides-melos-power` · [grc](../by-language/grc.md)
-- Source: Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, Richard Crawley, English translation
+- Source: Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, Thucydides, Historiae, PerseusDL canonical-greekLit TEI (CC BY-SA 4.0)
 - [endogenous-order-scope-coevolution-and-nash](../endogenous-order-scope-coevolution-and-nash.md) · **divergence** · second reader reads it as **no-counterpart** (disagree): The saying is the Athenians' line at V.105 (stored Greek): of mankind we know clearly that always, by a necessity of nature, it rules wherever it has power (οὗ ἂν κρατῇ, ἄρχειν); of the gods it is believed. In a drama-like dialogue the line is the envoys', not Thucydides'. It is an always- and must-claim about ruling over others wherever one is able. The named record's laws are about an order updater's convergence, scope modes, and pure Nash equilibria over a course menu of restraining or overdrawing a shared condition, with gating that restores restraint. These are statements about a particular structure: drawers on a shared condition and their menus. By step 1 such a statement speaks only to a saying about the same quantities or relations, and subjugating another polity is not drawing jointly on a shared condition. I searched the records' titles and statements for domination, ruling, power, conquest, capture and restraint or overdraw (drawers-in-turn, dynamical-scope, ranking-under-readings, seeking-boundary's above-all-others). None names rule over others or acting on power wherever one has it. seeking-boundary's AboveAll is a target of standing above all, not the claim that power is always used to rule. So no law is the saying's counterpart. It is no-counterpart, kept under its wisdom node, after a search in both the saying's words and the map's. — Thucydides V.105, the Athenian envoys to Melos: of the gods we believe, and of men we know clearly, that always, by a necessity of their nature, they rule wherever they have the upper hand (οὗ ἂν κρατῇ, ἄρχειν; Crawley: 'rule wherever they can'). Near it the law proves, for two parties drawing on a shared condition, that on a menu widened to hold overdrawing with no gate, mutual overdrawing is the unique pure Nash equilibrium (Becoming.EndogenousOrder.course_menu_widening_nash_obstruction), and that under a reciprocal gate that closes an overdrawing partner's port after a cutoff, with what overdrawing yields before the cutoff below what restraint yields over the horizon, mutual restraint is (Becoming.EndogenousOrder.reciprocal_gate_restores_viable_nash). The law neither proves nor denies that men or gods rule wherever they have the upper hand, nor that a necessity of nature makes them: ruling over others is not drawing on a shared condition, an equilibrium is not what parties do of necessity, and the law proves the envoys' rule only in its ungated case, not of every party with the upper hand.
 
 <span lang="grc-Grek">μὴ καταλύειν ὑμᾶς τὸ κοινὸν ἀγαθόν, ἀλλὰ τῷ αἰεὶ ἐν κινδύνῳ γιγνομένῳ εἶναι τὰ εἰκότα καὶ δίκαια</span>
@@ -438,6 +440,7 @@ Original text owed
 
 - `s-greek-aristotle-common-property` · independent line `s-greek-aristotle-common-property` · [grc](../by-language/grc.md)
 - Source: Aristotle, Politics, II.5, Benjamin Jowett, English translation, Internet Classics Archive
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — τάς τε κτήσεις κοινὰς εἶναι βέλτιον καὶ τὰς χρήσεις
 - No counterpart · **no-counterpart** · **checked** by a second reader — Aristotle judges it better for possessions to be privately owned and made common in their use.
 
 <span lang="grc-Grek">ἥ τε λεγομένη αὐτάρκεια περὶ τὴν θεωρητικὴν μάλιστʼ ἂν εἴη·</span>
@@ -474,6 +477,7 @@ Original text owed
 
 - `s-greek-aristotle-few-friends` · independent line `s-greek-aristotle-few-friends` · [grc](../by-language/grc.md)
 - Source: Aristotle, Nicomachean Ethics, IX.10, W. D. Ross, English translation, Internet Classics Archive
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — χαλεπὸν δὲ γίνεται καὶ τὸ συγχαίρειν καὶ τὸ συναλγεῖν οἰκείως πολλοῖς·
 - No counterpart · **no-counterpart** · not read by a second reader — Aristotle calls intimate sympathy with many friends difficult because occasions for rejoicing with one and grieving with another are likely to coincide.
 
 <span lang="grc-Grek">συναισθάνεσθαι ἄρα δεῖ καὶ τοῦ φίλου ὅτι ἔστιν, τοῦτο δὲ γίνοιτʼ ἂν ἐν τῷ συζῆν καὶ κοινωνεῖν λόγων καὶ διανοίας·</span>
@@ -660,6 +664,7 @@ Original text owed
 
 - `s-greek-plato-democracy-liberty` · independent line `s-greek-plato-democracy-liberty` · [grc](../by-language/grc.md)
 - Source: Plato, Republic, VIII 562b–c, Benjamin Jowett, English translation
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence on political dissolution driven by insatiable desire (FM3 tagged mixed citing 'ἀγαθόν', reader tagged unproved-dynamics).) — ἡ τούτου ἀπληστία καὶ ταύτην καταλύει
 - [w-reversal](../w-reversal.md) · **divergence** · **checked** by a second reader — That democracy's insatiable desire for its own good, freedom, brings it to dissolution: for a relation decided on every pair, where it holds between a run's start and its next state and fails later, some earlier step takes a pair in it to a pair out of it (RunTurns.turns_where_order_breaks, a consequence); on a regime under a standing draw, a run that falls names two amounts left, the less first, at which more left is given less (RunTurns.regime_turn_overcompensates, a consequence). That a run turns, and that a desire for a polity's good is what turns it, the record does not show.
 
 <span lang="grc-Grek">τὸ δὲ πλῆθος μὴ συνοίεται</span>
@@ -882,6 +887,7 @@ Original text owed
 
 - `s-greek-heraclitus-b51` · independent line `s-greek-heraclitus-b51` · [grc](../by-language/grc.md)
 - Source: Heraclitus, Fragments, DK 22 B51 (the attunement of bow and lyre), H. Diels, Fragmente der Vorsokratiker, Bibliotheca Augustana
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · **checked** by a second reader — ἁρμονίη ὅκωσπερ τόξου καὶ λύρης
 - No counterpart · **no-counterpart** · not read by a second reader — The simultaneous opposed pulls that make the bow or lyre work.
 
 <span lang="grc-Grek">βασιλεύς</span>

@@ -17,33 +17,26 @@
       "declarations": [
         "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
         "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
-        "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
-        "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
         "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
         "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
         "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
         "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
         "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
-        "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true",
-        "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods",
-        "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false"
+        "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods"
       ]
     },
     {
       "en": "EndogenousOrderEscape.WallTrapEscapeDynamics verified theorem group (20 authored declarations in module; key results include EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le, EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked, EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness, EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance, EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited, EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap).",
       "declarations": [
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure"
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice"
       ]
     },
     {
@@ -120,14 +113,11 @@
   "aliases": [
     "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
     "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
-    "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
-    "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
     "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
     "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
     "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
     "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
-    "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
-    "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true"
+    "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial"
   ],
   "dependencies": [
     {
@@ -153,49 +143,37 @@
       "declarations": [
         "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
         "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
-        "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
-        "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
         "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
         "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
         "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
         "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
         "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
-        "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true",
         "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods",
-        "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false",
         "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove_strict",
         "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_pos_iff_viable",
-        "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_zero_iff_not_viable",
-        "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix_eq_of_agree"
+        "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_zero_iff_not_viable"
       ],
-      "sha256": "eac119e569dbd7eded515bd8a156854ff096830eafa79fe499ea8578445320fe"
+      "sha256": "b76fb9dbba28960ca48d36703f2b4981921f0b2e51ffb58fbf345e9725e98c7c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean",
       "role": "proof",
       "declarations": [
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.sever_le_sustain",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_add_cancel_pure",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_self_pure",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_sub_left_pure",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_lt_sub_of_cross",
-        "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix_eq_of_agree",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_eval_indep",
         "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_prefix_undecided"
       ],
-      "sha256": "86a3da2b7180a6fe52ffe9210ca5894def75b3bd2bd02573ab689518bee25116"
+      "sha256": "498266648f162cc0ac6753c810aea2d337d6b24325189d06bd4add7ea59629f2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean",
@@ -217,7 +195,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/endogenous-order-escape-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b08cb03dd5988ca0c274183adf3abd3e8e25b1fefb80d133fa5b33aa85389f1a"
+      "sha256": "e7640ae1a311e6d9009c3c259087292f2bd1a5c3ff74af24b521a848aa9ac01b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/check_endogenous_order_escape.py",

@@ -55,9 +55,6 @@ theorem add_sub_cancel_right_nat (a b : Nat) : a + b - b = a :=
 theorem add_sub_cancel_left_nat (a b : Nat) : a + b - a = b :=
   WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_left a b
 
-theorem sub_add_cancel_of_le {a b : Nat} (h : b ≤ a) : (a - b) + b = a :=
-  WorldModelLanguage.MetaPolarity.sub_add_cancel_nat h
-
 theorem sub_eq_zero_of_le_helper {a b : Nat} (h : a ≤ b) : a - b = 0 :=
   WorldModelLanguage.MetaPolarity.sub_eq_zero_of_le_nat h
 
@@ -186,14 +183,14 @@ theorem macro_block_bound_local {S A Q₁ B₁ : Type}
   have hm_eq : σ₂ k + m = σ₂ (k + 1) := by
     dsimp only [m]
     rw [Nat.add_comm]
-    exact sub_add_cancel_of_le hkLe
+    exact Becoming.Naturals.sub_add_cancel hkLe
   have h_len_ge : σ₁ (σ₂ k + m) - σ₁ (σ₂ k) ≤ w.length :=
     Nat.le_of_eq ((congrArg (fun x => σ₁ x - σ₁ (σ₂ k)) hm_eq).trans w_len.symm)
   have hd0 : M₁.d (π₁ s) (π₁ s) ≤ 0 := Nat.le_of_eq (M₁.refl (π₁ s))
   obtain ⟨u, w_rem, w₁, q₁', rem_eq, w₁_len, tr₁, tr_rem, _, _, d_m⟩ :=
     sim₁.advance_blocks m (σ₂ k) epS (hEpQ₁ (σ₂ k) (π₁ s)) hd0 h_len_ge tr
   have h_rem_zero : w_rem.length = 0 := by
-    apply WorldModelLanguage.MetaPolarity.nat_add_right_cancel (c := σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k))
+    apply Becoming.add_right_cancel (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k))
     have h1 : w_rem.length + (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k)) = w.length := by
       rw [← hm_eq]
       exact rem_eq
@@ -231,7 +228,7 @@ theorem macro_excursion_split_local {S A Q₁ B₁ : Type}
     have h1 := Nat.add_lt_add_left w₁_lt (σ₁ (σ₂ k))
     have h2 : σ₁ (σ₂ k) + (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k)) = σ₁ (σ₂ (k + 1)) := by
       rw [Nat.add_comm]
-      exact sub_add_cancel_of_le hσ_le
+      exact Becoming.Naturals.sub_add_cancel hσ_le
     exact h2 ▸ h1
   have h_σk_le_j : σ₂ k ≤ j :=
     Nat.le_of_lt_succ (strict_lt_of_lt sim₁.strict (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hj_lt))
@@ -242,14 +239,14 @@ theorem macro_excursion_split_local {S A Q₁ B₁ : Type}
     refine lt_of_add_left_lt (c := σ₂ k) ?_
     have hSum : σ₂ k + (σ₂ (k + 1) - σ₂ k) = σ₂ (k + 1) := by
       rw [Nat.add_comm]
-      exact sub_add_cancel_of_le (Nat.le_of_lt hk_lt_k1)
+      exact Becoming.Naturals.sub_add_cancel (Nat.le_of_lt hk_lt_k1)
     rw [hSum, hi_eq]
     exact h_j_lt_σk1
   have h_base_le : σ₁ (σ₂ k) ≤ σ₁ (σ₂ k + i) :=
     strict_mono_le sim₁.strict (Nat.le_add_right _ _)
   have h_len_ge : σ₁ (σ₂ k + i) - σ₁ (σ₂ k) ≤ w₁.length := by
     apply add_le_right_cancel (c := σ₁ (σ₂ k))
-    rw [sub_add_cancel_of_le h_base_le, Nat.add_comm w₁.length _, hi_eq]
+    rw [Becoming.Naturals.sub_add_cancel h_base_le, Nat.add_comm w₁.length _, hi_eq]
     exact hj_le
   have hd0 : M₁.d (π₁ s) (π₁ s) ≤ 0 := Nat.le_of_eq (M₁.refl (π₁ s))
   obtain ⟨s_i, w_rem, w₁', q₁', rem_eq, w₁'_len, tr₁, tr_rem, epSi, _, d_i⟩ :=
@@ -260,7 +257,7 @@ theorem macro_excursion_split_local {S A Q₁ B₁ : Type}
     have eq1 : σ₁ (σ₂ k + i) + w_rem.length = σ₁ (σ₂ k) + w₁.length := by
       calc σ₁ (σ₂ k + i) + w_rem.length
           = ((σ₁ (σ₂ k + i) - σ₁ (σ₂ k)) + σ₁ (σ₂ k)) + w_rem.length :=
-              congrArg (· + w_rem.length) (sub_add_cancel_of_le h_base_le).symm
+              congrArg (· + w_rem.length) (Becoming.Naturals.sub_add_cancel h_base_le).symm
         _ = (σ₁ (σ₂ k) + (σ₁ (σ₂ k + i) - σ₁ (σ₂ k))) + w_rem.length := by
               rw [Nat.add_comm (σ₁ (σ₂ k + i) - σ₁ (σ₂ k)) (σ₁ (σ₂ k))]
         _ = σ₁ (σ₂ k) + ((σ₁ (σ₂ k + i) - σ₁ (σ₂ k)) + w_rem.length) := Nat.add_assoc _ _ _
@@ -269,7 +266,7 @@ theorem macro_excursion_split_local {S A Q₁ B₁ : Type}
         _ = σ₁ (σ₂ k) + w₁.length := congrArg (σ₁ (σ₂ k) + ·) rem_eq
     have hEnd : σ₁ (σ₂ k + i) + (σ₁ (σ₂ k + i + 1) - σ₁ (σ₂ k + i)) = σ₁ (σ₂ k + i + 1) := by
       rw [Nat.add_comm]
-      exact sub_add_cancel_of_le (Nat.le_of_lt (sim₁.strict (σ₂ k + i)))
+      exact Becoming.Naturals.sub_add_cancel (Nat.le_of_lt (sim₁.strict (σ₂ k + i)))
     rw [eq1, hEnd]
     exact hj_lt'
   exact ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, rem_eq, h_rem_lt, tr_rem, epSi, d_i⟩
@@ -683,7 +680,7 @@ theorem le_of_distNat_le {a b d : Nat} (h : distNat a b ≤ d) : a ≤ b + d := 
   cases Nat.le_total b a with
   | inl hba =>
     have h1 : a ≤ b + (a - b) := by
-      rw [Nat.add_comm b (a - b), sub_add_cancel_of_le hba]
+      rw [Nat.add_comm b (a - b), Becoming.Naturals.sub_add_cancel hba]
       exact Nat.le_refl a
     exact Nat.le_trans h1 (Nat.add_le_add_left hSub b)
   | inr hab => exact Nat.le_trans hab (Nat.le_add_right b d)
@@ -748,9 +745,9 @@ theorem residual_comp_headroom_shrink {S A Q₁ B₁ Q₂ B₂ : Type}
     PathResidualSim.comp_ε sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂ Δ₁ absorb₁ ρ₁ mid₁_drift mid ρ place
   rw [hEps]
   have hSub : (G - (sim₂.ε + μ₂ Δ₁)) + μ₂ Δ₁ = G - sim₂.ε := by
-    apply WorldModelLanguage.MetaPolarity.nat_add_right_cancel (c := sim₂.ε)
-    rw [Nat.add_assoc, Nat.add_comm (μ₂ Δ₁) sim₂.ε, sub_add_cancel_of_le hBud]
-    exact (sub_add_cancel_of_le (Nat.le_trans (Nat.le_add_right sim₂.ε (μ₂ Δ₁)) hBud)).symm
+    apply Becoming.add_right_cancel sim₂.ε
+    rw [Nat.add_assoc, Nat.add_comm (μ₂ Δ₁) sim₂.ε, Becoming.Naturals.sub_add_cancel hBud]
+    exact (Becoming.Naturals.sub_add_cancel (Nat.le_trans (Nat.le_add_right sim₂.ε (μ₂ Δ₁)) hBud)).symm
   exact ⟨hSub, add_sub_cancel_left_nat sim₂.ε (μ₂ Δ₁)⟩
 
 /-- **Quantitative Compression × Slack Minimax Tradeoff (`compression_slack_minimax_tradeoff`):**

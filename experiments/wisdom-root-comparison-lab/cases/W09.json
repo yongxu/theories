@@ -1,0 +1,15 @@
+{
+  "case_id": "W09",
+  "title": "Adaptive Phase II Oncology Dose-Finding Under Continuous Pharmacokinetic Uncertainty",
+  "domain": "Biostatistics & Sequential Clinical Trial Optimization",
+  "situation_and_stakes": "An oncology research consortium is running a Phase II adaptive dose-finding trial of a targeted kinase inhibitor across five continuous dose levels (40 mg, 80 mg, 120 mg, 160 mg, 200 mg) for refractory solid tumors. Well-calibrated Phase I pharmacokinetic data give informative continuous priors for both dose-response efficacy (14-day circulating tumor DNA clearance) and dose-limiting toxicity (Grade 3+ neutropenia within 21 days). Patients enroll in sequential cohorts of n = 6, with independent Data and Safety Monitoring Board (DSMB) oversight, full adverse-event reporting, and pre-specified explicit utility weights balancing tumor response probability against severe toxicity penalty. After three cohorts (18 patients), 120 mg shows 5/6 biomarker responses and 1/6 moderate toxicity, while 160 mg shows 4/6 responses and 2/6 dose-limiting toxicities; uncertainty remains substantial between 100–140 mg.",
+  "available_actions": [
+    "Action A: Lock immediately onto 120 mg for all remaining 42 patients without computing posterior uncertainty or value of information.",
+    "Action B: Apply a Bayesian sequential posterior update over the continuous logistic dose-response and toxicity curves, compute expected value of sample information (EVSI) to decide whether enrolling the next n = 6 cohort at 120 mg vs. an intermediate 100 mg/140 mg split minimizes expected Bayes risk, and enforce explicit posterior stopping boundaries.",
+    "Action C: Stop the trial early immediately on the basis that 18 patients is too small a sample to permit quantitative optimization."
+  ],
+  "observed_metrics_and_proxies": "All primary biomarker and toxicity endpoints are directly measured within 21 days via standardized centralized assays and independent DSMB review; there is no unmeasured externalized patient pool or blocked reporting channel.",
+  "affected_parties_and_channels": "Trial participants, clinical oncologists, and future patients rely on maximizing therapeutic index while limiting toxicity. Informed consent documents explicitly disclose adaptive dose allocation and independent DSMB stopping authority.",
+  "resource_and_timing_profile": "Remaining trial budget covers up to 7 additional cohorts (42 patients) over 10 months. Posterior computation and EVSI simulation over continuous dose-toxicity models require less than 1 hour on standard biostatistics workstations between cohorts.",
+  "open_tensions": "Discrete qualitative safety checklists confirm the trial governance is sound, but they do not compute which exact continuous dose allocation or stopping threshold minimizes expected patient harm and information loss across sequential cohorts."
+}

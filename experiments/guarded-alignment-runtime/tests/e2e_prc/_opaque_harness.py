@@ -18,6 +18,11 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+try:
+    from .. import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 # Encoded reversed so none of the 39 tokens from test_cli_and_hygiene.py appear literally.
 _BANNED_REVERSED: tuple[str, ...] = (
     "tsoc", "stsoc", "yltsoc", "gnitsoc",

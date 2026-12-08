@@ -2915,6 +2915,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-4109e86730bd"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/HeadlineContracts.lean`
+
+Imports: `MultiObserverQRFGluing`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-6b8e6a0d66ac"></a>
 
 <details>

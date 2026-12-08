@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 48,
+  "zero_fan_in_total": 47,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -470,7 +470,6 @@
       "modules": [
         "AlgebraicCancellation",
         "ApproxHSMIAndEffectiveQNEC",
-        "ApproxHSMIAndFiniteCapacityQNEC",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalFlowPhysics",
@@ -483,6 +482,7 @@
         "InfiniteDimOperational",
         "LorentzianSpacetimeGravity",
         "MultiObserverNoGo",
+        "MultiObserverQRFGluing",
         "QuantumDeepFoundations",
         "QuantumFrontierFoundations",
         "QuantumMultiBody",
@@ -2654,7 +2654,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -2752,7 +2752,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 11,
+      "file_count": 14,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2779,7 +2779,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 3,
-      "file_count": 5,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3194,7 +3194,7 @@
       "role": "living-lens",
       "lens": "L-harmony-society",
       "fan_in": 0,
-      "file_count": 3,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3264,7 +3264,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3395,7 +3395,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 3,
-      "file_count": 7,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3709,7 +3709,9 @@
         "P3",
         "P4"
       ],
-      "periphery_deps": []
+      "periphery_deps": [
+        "OpenCarrierEmergence"
+      ]
     },
     {
       "module": "MindGenesisChain",
@@ -3774,7 +3776,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 0,
-      "file_count": 9,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P4"
@@ -3889,7 +3891,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4032,7 +4034,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4047,8 +4049,11 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "InevitableLaws",
+        "LorentzianSpacetimeGravity",
         "OperationalSpace",
-        "TypeIIIQNEC"
+        "QuantumFrontierFoundations",
+        "TypeIIIQNEC",
+        "Wall2QuantumGravityNoGo"
       ]
     },
     {
@@ -4083,8 +4088,8 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 6,
+      "fan_in": 1,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4106,8 +4111,8 @@
       ]
     },
     {
-      "module": "ApproxHSMIAndFiniteCapacityQNEC",
-      "source": "approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean",
+      "module": "MultiObserverQRFGluing",
+      "source": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "package": "BecomingBridges",
       "layer": "bridges-domain",
       "mathlib": true,
@@ -4117,7 +4122,8 @@
       "file_count": 4,
       "direct_pillars": [
         "P1",
-        "P2"
+        "P2",
+        "P3"
       ],
       "transitive_pillars": [
         "P1",
@@ -4127,11 +4133,9 @@
       ],
       "periphery_deps": [
         "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge",
         "OperationalSpace",
         "QuantumFrontierFoundations",
-        "TypeIIIQNEC",
-        "Wall2QuantumGravityNoGo"
+        "TypeIIIQNEC"
       ]
     },
     {

@@ -75,7 +75,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 - **1. Native Predicament:** What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?
 - **2. Irreducible Carrier:** Continuous `[MeasurableSpace]`, complex Hilbert/C*-algebras, `W₁` & `MeanWidth` convex geometry, discrete gauge holonomy / holographic QEC cuts, and DV-to-minimax `θ`-interpolation.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:25, P3:23, P4:18` (`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `ApproxHSMIAndFiniteCapacityQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification` (+19 more; **27** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:25, P3:23, P4:18` (`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification`, `DiscreteCausalSpacetime` (+19 more; **27** total))
 - **4. Divergence & Failure Walls:** Explicitly carries Mathlib analytic axioms (`propext`, `Classical.choice`, `Quot.sound`) outside L0 zero-axiom reach, and `ScaleRenormalization` / `CFP9` fail wherever RG flow loses Markov closure or gauge slicing hits Gribov horizons.
 - **Entry Points:** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 
@@ -105,7 +105,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 ## 5. Subtraction Ledger & Anti-Bloat Admission Gate
 
-- **Live Topology Reality:** **48** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
+- **Live Topology Reality:** **47** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
 - **Duplicate-Primitive Ratchet (non-`Becoming` `.lean` files; monotonic non-increasing):** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`.
 - **Rule 2 `unmapped_yet` Reserve:** currently `0` domains.
 - **Three-Question Admission Gate:** Before adding any future Lean package, state which single contribution it makes: *(a) sharpens P1–P4 directly*, *(b) contributes an irreducible carrier or empirical recognition eye*, or *(c) confronts existing premises with a non-synthetic external counterexample*—otherwise fold downward into [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) or merge into an existing lens.

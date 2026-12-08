@@ -308,7 +308,7 @@ class TestE2EA2TypedIRTaintAndReadingLock(unittest.TestCase):
         if str(dag.get("schema_version", "")).startswith("3."):
             glue = {ch for text in dag["lexical_substrate"].values() for ch in text}
             vocab = roots | derived | glue
-            self.assertEqual((len(roots), len(derived), len(glue), len(vocab)), (30, 247, 154, 431))
+            self.assertEqual((len(roots), len(derived), len(glue), len(vocab)), (30, 239, 162, 431))
             self.assertEqual(K_SURFACE & vocab, frozenset({"耦", "律", "测", "愿", "读", "策", "映", "行"}))
             self.assertEqual(K_SURFACE - vocab, frozenset({"系", "监"}))
         elif "lexical_substrate" in dag:

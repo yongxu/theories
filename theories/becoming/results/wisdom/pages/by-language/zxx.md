@@ -8,8 +8,17 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
-| [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md) | 1 | 1 | 1 |
+| [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md) | 1 | 1 | 2 |
 | [chinese/formal-language/jian-wen](../by-system/chinese.md) | 1 | 1 | 1 |
+
+## [active-inquiry-deadline-cascade-and-blankets](../active-inquiry-deadline-cascade-and-blankets.md)
+
+<span lang="zxx-Latn">τ_eval + τ_decide + τ_reverse &lt; T_irreversible</span>
+
+- `s-ai-alignment-asc-latency-window` · independent line `s-ai-alignment-asc-latency-window` · [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md)
+- Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 188, 196 · crosswalk cx-asc-latency-window, quote, Repository crosswalk, cx-asc-latency-window, verbatim excerpt attributed to theories/alignment-selection-on-cognition/README.md
+- [active-inquiry-deadline-cascade-and-blankets](../active-inquiry-deadline-cascade-and-blankets.md) · **divergence** · **checked** by a second reader — τ_eval + τ_decide + τ_reverse < T_irreversible
+
 
 ## [w-reversal](../w-reversal.md)
 

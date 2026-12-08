@@ -2,9 +2,10 @@
 
 # Cross-Substrate Breakage Atlas (`BREAKAGE-ATLAS` · Single Compiled Table)
 
-[Home](../../../README.md) · [中文](BREAKAGE-ATLAS.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [`WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md)
+[Home](../../../README.md) · [中文](BREAKAGE-ATLAS.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [Map of Wisdom (Entrypoint)](THE-MAP-OF-WISDOM.md) · [`WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [`Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.md)
 
 > Which laws carry across classical probability and quantum models, and where do their predictions diverge? Each row compares the two settings and links to the Lean declarations with their premises and axioms.
+> **Bridge Hierarchy (Layer 2 Substrate Reference):** Canonical human entrypoint is [`THE-MAP-OF-WISDOM.md`](THE-MAP-OF-WISDOM.md); companion Layer 2 references are [`WISDOM-KERNEL.md`](WISDOM-KERNEL.md) and [`DAOLI-ROSETTA.md`](DAOLI-ROSETTA.md); Layer 3 `Daoli-Wen 2.0` compiler & glyph-DAG specs live in [`DAOLI-WEN-FULL-MAP.md`](DAOLI-WEN-FULL-MAP.md) and [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md).
 
 | Quadrant | Law or Non-Commutative Break | Classical `L2` | Quantum `L3` | Verified Lean Anchors (Axioms & Source Lines) |
 |---|---|---|---|---|

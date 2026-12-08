@@ -96,6 +96,8 @@ MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
 
 ALLOWED_IMPORTS = {
     "Init",
+    "Becoming.Prelude",
+    "Becoming.CoreHelpers",
     "Becoming.Kernel.Modal",
     "Becoming.Kernel.Diagonal",
     "Becoming.Kernel.DissipativeOpen",

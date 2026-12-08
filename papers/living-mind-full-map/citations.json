@@ -2,7 +2,7 @@
   "schema_version": 1,
   "row": "LMM1",
   "package": "LivingMindMap",
-  "receipt_sha256": "5683a68d066edbd09d29a1adacfcbc8314214fbf7dc6a86a1020bbce74d28f1a",
+  "receipt_sha256": "137ceda10c00f8183ceb2717cbf4a008a0d9d8b9cb4066528ccf7eba93ec9a1a",
   "anchors": [
     {
       "module": "LivingMindMap.PedagogyAndTransformation",

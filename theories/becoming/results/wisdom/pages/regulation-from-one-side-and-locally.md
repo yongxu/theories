@@ -4,7 +4,7 @@
 
 单侧、越界与局部之调节
 
-**The law** ([record](../../records/regulation-from-one-side-and-locally.md), recorded-checked). With balance, a level below m with no exchange raising it there never returns to m; overcorrecting never rests at m; formations each opposing on their own condition regulate it, and a family so regulated settles in total with nothing reading the total.
+**The law** ([record](../../records/regulation-from-one-side-and-locally.md), recorded-checked). With balance, a level below m that the exchange there leaves unraised stays below m for good; overcorrecting never rests at m; formations each opposing on their own condition regulate it, and a family so regulated settles in total with nothing reading the total.
 
 平衡之下，m 之下无交换举之者不回到 m；矫枉过正者永不止于 m；各形成在其条件上相反即调节之，如此调节之族其总量定，无一形成读总量。
 

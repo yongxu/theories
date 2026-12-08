@@ -259,7 +259,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/mind-genesis-chain-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "155d096fd19b3d7c023966b74f3791fbd51e0b3acb7a45095b5fc8fbafa87d1a"
+      "sha256": "40876a29701299583784582b8d7b0b8d66184cf7d204934c7b04cdf591d8229a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/check_mind_genesis_chain.py",

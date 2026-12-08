@@ -1,5 +1,5 @@
 import InevitableLaws.HorizonThermodynamicsAndGravity
-import LorentzianContinuumEmergence.KRPhaseSuppression
+import LorentzianSpacetimeGravity.FourDimAndSyntheticTCD
 import CFP9AnalyticFrontiers.PowersTypeIIIFactors
 import TypeIIIQNEC.ArakiQNECAndCLPWBridge
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -42,7 +42,7 @@ namespace ApproxHSMIAndEffectiveQNEC
 open scoped BigOperators
 open Filter Topology
 open InevitableLaws
-open LorentzianContinuumEmergence
+open LorentzianSpacetimeGravity
 open CFP9AnalyticFrontiers
 open QuantumOperatorLayer
 open UmegakiDPI
