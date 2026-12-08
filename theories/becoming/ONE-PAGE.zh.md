@@ -4,7 +4,7 @@
 
 [快速入门](topics/START-HERE.zh.md) · [形式数学核](KERNEL.zh.md) · [道理简核](daoli/WISDOM-KERNEL.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [开放立向（`THEWAY.md`）](../../THEWAY.md) · [1 小时审计指南](topics/HUMAN-AUDIT-GUIDE.zh.md)
 
-*约十六至二十一分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。更短可先看[《快速入门》](topics/START-HERE.zh.md)；深读见[形式数学核](KERNEL.zh.md)（约十五至二十分钟）、[经纬活镜](LIVING-LENSES.zh.md)或[总览](topics/THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零五分钟）。*
+*约十七至二十二分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。更短可先看[《快速入门》](topics/START-HERE.zh.md)；深读见[形式数学核](KERNEL.zh.md)（约十五至二十分钟）、[经纬活镜](LIVING-LENSES.zh.md)或[总览](topics/THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零五分钟）。*
 
 > **是什么维系它继续下去？哪些变化能到达它的选择？它们何时还来得及改变走向？**
 
