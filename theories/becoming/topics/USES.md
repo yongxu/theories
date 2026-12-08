@@ -10,14 +10,14 @@
 Before opening any proof, ask three questions of any system that selects—a reward model, an AI judge, a market, a public contract, or a committee:
 
 1. **What keeps this going?** (Which reserves, staff, clinics, ecosystems, or skills sustain it?)
-2. **Which changes can reach the decision?** (What makes a difference to the metric, vote, or rubric, and what lies outside its view?)
-3. **When can they still change what happens?** (Before the reserve passes its point of no return, or after the rule has locked?)
+2. **Which changes can reach the decision?** (What makes a difference to the metric, vote, or rubric, and what makes no difference to it?)
+3. **When can they still change what happens?** (Before the reserve passes its point of no return, or after the self-resetting loop stays invariant?)
 
 This account maps how anything forms, persists, changes, and ends within one relational unfolding so humans and AI can see the way together. Its four practical uses need no Lean:
 
 - **A checkable map with no guardian, failures upfront.** Its core is Lean-checked (`0` axioms in the core closure; isolated Mathlib periphery), so no authority guards what follows from which premises. Applying any theorem stays a fallible recognition ([Rule 2](../../../AGENTS.md#what-to-work-on)), and failed tests stay upfront.
 - **From static objects and single metrics to living couplings.** Rather than trusting one fixed score, the map tracks couplings, fiber splits (opposite fates behind one green dashboard), pace-margin clocks (warning while headroom still covers switchover cost), XOR complementarity (two feeds useless alone that expose drops together), and anti-green-light humility (passing finite logs never certify eternal safety).
-- **Auditing AI judges and pipelines before they drift or lock.** A concrete worksheet maps what a judge reads, what it misses, where optimization can drain what lies beyond it, and where self-referential updates lock.
+- **Auditing AI judges and pipelines before they drift or settle into a closed invariant.** A concrete worksheet maps which differences couple into a judge, which make no difference to it, where optimization leaves uncoupled conditions at their eligible floor, and where self-referential updates stay invariant under the step.
 - **Diagnosing locked institutional patterns without pretending theorems dictate values.** Five checked structural traps—closed capture vs. visible commons excess, performative compliance, downstream invisibility, greedy marginal screening, and static quotas—come with model exits, without ranking policies or judging named firms, states, or people.
 
 **Where to go next (two paths):**
@@ -37,7 +37,7 @@ Fields: [Alignment](#alignment) · [People and AI](#people-and-ai) · [Locks in 
 <a id="alignment"></a>
 ### Alignment of AI systems
 
-**Do today.** Map what a reward, judge, or evaluation cannot read and where its rule can lock: [the language-model judge audit](USES-EXAMPLES.md#auditing-a-language-model-judge) and [its worksheet](USES-EXAMPLES.md#the-judge-audit-as-a-sheet).
+**Do today.** Map which differences make no difference to a reward, judge, or evaluation, and where its self-resetting loop stays invariant: [the language-model judge audit](USES-EXAMPLES.md#auditing-a-language-model-judge) and [its worksheet](USES-EXAMPLES.md#the-judge-audit-as-a-sheet).
 
 - **Proved.** Histories alike through a selector's couplings are selected alike ([03](../chapters/03-KNOWING.md#r-selection-through-couplings)). Under *room*, optima of a rising order drain uncoupled dependences as far as any eligible outcome does ([05 §7](../chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in)). A monotone rule on a favoured share under non-lowering selection and upward-closed favour locks permanently; if unread loss grows by ≥ 1 per step (`Accrues`), it passes every bound while locked (any type, no noise; [02 §9](../chapters/02-MAP.md#r-closed-capture)).
 - **Tested.** T3 on trained systems is conjectured, partly supported (no frozen run trained an LLM; [05](../chapters/05-COLLECTIVES.md#t3)). In [LA2](USES-EXAMPLES.md#auditing-a-language-model-judge) (T7, conjectured), `H1-LA2` failed when `1/9` loss note (five calls) flipped the in-context judge (`60/60` lists to `50/50` prose), `late`/`L3`/`L4` passed by tie, and training stayed untested. On adjacent neural controllers, see the `B2`/`B3`/`B4` collapse limits under [Locks in shared life](#locks-in-shared-life) and the [neural stress lab](../../../experiments/neural-alignment-stress-lab/RESULTS.md).
