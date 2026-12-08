@@ -31,7 +31,7 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `margin-of-a-regime` | [The margin of a regime](theories/becoming/results/records/margin-of-a-regime.md) | `18` | `recorded-checked` |
 | `typicality-by-counting` | [Typicality by counting](theories/becoming/results/records/typicality-by-counting.md) | `18` | `recorded-checked` |
 | `becoming-dependence-dynamics` | [Dependence that forms, holds, breaks and transforms](theories/becoming/results/records/becoming-dependence-dynamics.md) | `17` | `recorded-checked` |
-| `capture-through-the-rule` | [Capture through the rule: a selection whose rule reads the share it selects](theories/becoming/results/records/capture-through-the-rule.md) | `16` | `recorded-checked` |
+| `capture-through-the-rule` | [Capture through the rule: a selection whose rule reads the share it selects](theories/becoming/results/records/capture-through-the-rule.md) | `17` | `recorded-checked` |
 | `four-cases-of-a-part` | [Four cases of a part](theories/becoming/results/records/four-cases-of-a-part.md) | `16` | `recorded-checked` |
 | `levels-of-closure` | [Five levels of closure](theories/becoming/results/records/levels-of-closure.md) | `16` | `recorded-checked` |
 | `process-and-frame-as-readings` | [Process and frame as readings of one unfolding](theories/becoming/results/records/process-and-frame-as-readings.md) | `16` | `recorded-checked` |
@@ -85,6 +85,7 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `how-a-carried-difference-grows` | [How a carried difference grows](theories/becoming/results/records/how-a-carried-difference-grows.md) | `10` | `1` |
 | `quantum-operator-layer-three-layer-architecture` | [Non-commutative operator algebras, subalgebra edge modes, Bell blindness, and Petz recovery](theories/becoming/results/records/quantum-operator-layer-three-layer-architecture.md) | `10` | `4` |
 | `becoming-stepwise-reading` | [The stepwise reading](theories/becoming/results/records/becoming-stepwise-reading.md) | `9` | `15` |
+| `closed-capture` | [Closed capture: a loop whose every level reads only the share](theories/becoming/results/records/closed-capture.md) | `9` | `1` |
 | `closing-needs-net-draw` | [Closing needs a net draw](theories/becoming/results/records/closing-needs-net-draw.md) | `9` | `2` |
 | `evolution-on-descent` | [Evolution on descent](theories/becoming/results/records/evolution-on-descent.md) | `9` | `1` |
 | `experiment-needs-return` | [Experiment needs return](theories/becoming/results/records/experiment-needs-return.md) | `9` | `1` |
@@ -93,7 +94,6 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `observational-fidelity-and-multi-regime-error` | [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md) | `9` | `1` |
 | `oplax-history-comparison-and-relational-loss` | [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](theories/becoming/results/records/oplax-history-comparison-and-relational-loss.md) | `9` | `3` |
 | `what-a-rise-draws-from-beyond` | [What a rise draws from beyond](theories/becoming/results/records/what-a-rise-draws-from-beyond.md) | `9` | `1` |
-| `closed-capture` | [Closed capture: a loop whose every level reads only the share](theories/becoming/results/records/closed-capture.md) | `8` | `1` |
 | `feeding-closure` | [The feeding closure](theories/becoming/results/records/feeding-closure.md) | `8` | `1` |
 | `free-energy-bound-in-counts` | [The free-energy bound in counts](theories/becoming/results/records/free-energy-bound-in-counts.md) | `8` | `2` |
 | `groups-whose-conditions-are-coupled` | [Groups whose conditions are coupled](theories/becoming/results/records/groups-whose-conditions-are-coupled.md) | `8` | `1` |

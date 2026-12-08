@@ -16315,16 +16315,20 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
         "sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/chapters/02-MAP.md",
         "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
-        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md": {
@@ -16338,16 +16342,20 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
         "sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/chapters/02-MAP.md",
         "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
         "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
-        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md": {
@@ -16358,6 +16366,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
@@ -16367,7 +16376,9 @@
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/topics/START-HERE.md",
         "theories/becoming/topics/START-HERE.zh.md",
-        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md": {
@@ -16378,6 +16389,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
@@ -16387,7 +16399,9 @@
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/topics/START-HERE.md",
         "theories/becoming/topics/START-HERE.zh.md",
-        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md": {

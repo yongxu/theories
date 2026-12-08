@@ -220,7 +220,7 @@
 <text x="506" y="1381.9" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
 <text x="506" y="1399.9" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
 <text x="506" y="1417.9" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
-<text x="506" y="1435.9" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 2052 条这样的边中有</text>
+<text x="506" y="1435.9" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 2056 条这样的边中有</text>
 <text x="506" y="1453.9" font-size="14" text-anchor="start" fill="#1c1917">1018 条，所引的都是 Lean 文件）；这项检查</text>
 <text x="506" y="1471.9" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
 <line x1="470" y1="1488.9" x2="496" y2="1488.9" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
@@ -237,7 +237,7 @@
 <text x="506" y="1631.9" font-size="14" text-anchor="start" fill="#1c1917">定理者所占的比例，其数写在章旁，作“m 个模</text>
 <text x="506" y="1649.9" font-size="14" text-anchor="start" fill="#1c1917">块中 k 个在文法上”。它计的是模块，不是推导</text>
 <text x="506" y="1667.9" font-size="14" text-anchor="start" fill="#1c1917">而得的结果。</text>
-<text x="506" y="1689.9" font-size="14" text-anchor="start" fill="#1c1917">不画出：相关（related，用于类比，1746 条边），</text>
+<text x="506" y="1689.9" font-size="14" text-anchor="start" fill="#1c1917">不画出：相关（related，用于类比，1745 条边），</text>
 <text x="506" y="1707.9" font-size="14" text-anchor="start" fill="#1c1917">以及少于 10 次 formal-reuse 使用之配对的实</text>
 <text x="506" y="1725.9" font-size="14" text-anchor="start" fill="#1c1917">线；少于 15 次的不标数字。理论图“各章一览”</text>
 <text x="506" y="1743.9" font-size="14" text-anchor="start" fill="#1c1917">的中文版（THEORY-GRAPH.zh.md）中各章之间边</text>
