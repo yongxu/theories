@@ -58,9 +58,9 @@
 
 ---
 
-## 4. 现代战略博弈论与零公理 Lean 4 形式桥（`理 ⊢`：`ReflexiveEpistemicGame` 八模块）
+## 4. 现代战略博弈论与零公理 Lean 4 形式桥（`理 ⊢`：`ReflexiveEpistemicGame` 九模块）
 
-依托 [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean)（`0` 公理、仅 `Init` + `Becoming.*`），4 个 `SD1` 子模块与 4 个 `SD2` 深水子模块共同直接复用 `Becoming.Kernel.Modal`、`Becoming.DeadlineCore`、`Becoming.Viability`、`Becoming.FinitePrefixFirewall`、`Becoming.EvaluativeIndependence`、`Becoming.RelativePosition`、`Becoming.OpenGames` 与 `AlignmentFrontiers.WriteGraphAndCausalCommit`：
+依托 [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean)（`0` 公理、仅 `Init` + `Becoming.*`，12 子模块 + 根模块总计 `624` 顶层定理 / `1940` 声明），4 个 `SD1` 子模块、4 个 `SD2` 深水子模块与 `SD4` 元吸引子总桥子模块共同直接复用 `Becoming.Kernel.Modal`、`Becoming.DeadlineCore`、`Becoming.Viability`、`Becoming.FinitePrefixFirewall`、`Becoming.EvaluativeIndependence`、`Becoming.RelativePosition`、`Becoming.OpenGames`、`Becoming.{RuleCapture,ClosedCapture,RuleShaping,DrawnShaping,ReadInTime}`、`OverlappingBoundaries.{StoppingConflictCore,ObservableInquiryAndException}` 与 `AlignmentFrontiers.WriteGraphAndCausalCommit`：
 
 ### `SD1` 基础模块（4 个子模块）
 1. **`CoalitionAndUnitedFront.lean`**（`17` 顶层定理 / `52` 内核记录 / `105` 项）：合纵阻断（`hezong_blocks_hegemon_iff`、`individual_vulnerability_vs_hezong`）、连横分化（`lianheng_bribe_breaks_coalition_iff`）、三方核与循环背叛（`coalition_core_nonempty_iff_no_blocking_pivot`、`empty_core_cyclic_betrayal_witness`）、风格化统一战线负载核算，以及按构造成立的 `独 ⊭`（`coalition_dominance_not_entails_orientation`）。
@@ -85,6 +85,12 @@
    - `AirGapCut` 隔离后转移模型下的宪法日落与残差救援（`shielded_sunset_channel_escapes_endogenous_capture`）：同时保住危机期存续与战后错误通道重开。
    - 载体无关战略–对齐桥梁（`StrategicAlignmentCarrier`、`StrategicStruggleAlignmentBridge`、`strategic_struggle_alignment_bridge_of_carrier`、`strategic_struggle_alignment_bridge_canonical`、`strategic_bridge_param_indep`、`strategic_bridge_not_entails`）。
 
+### `SD4` 元吸引子 ↔ `武 → 止戈` 形式总桥（第 9 战略子模块）
+9. **`MetaAttractorAndStoppingHalberdBridge.lean`**（`83` 顶层定理 / `91` 项）：
+   - **恶龙 = 元吸引子（`RuleCapture` + `ClosedCapture`）：** `wartime_suppression_instantiates_rule_capture_lock` 与 `unshielded_victor_is_closed_capture_meta_attractor` 直接把战时压制选择接入 `Becoming.RuleCapture` 与 `Becoming.ClosedCapture.lock_outlives_loss`。
+   - **`科举 → 八股` 反吸引子自锁二分法：** `self_reading_counter_attractor_becomes_meta_attractor`（自读份额形成或临界质量抽样读者必锁成新元吸引子）对照 `non_self_reading_counter_rule_escapes_lock`（`RuleCapture.Alternating.never_locked` + `ClosedCapture.turned_by_loss`）。
+   - **狭窄之门与六重防线：** `narrow_gate_wu_to_zhige_separation` 刻画“无武必被吞 / 无限武必自锁”夹击下的 `止戈` 窄门；`method1_airgap_severs_rule_rewrite` 到 `method6_non_sovereign_mirror_and_dual_boundaries` 逐一形式化写隔离、倒置日落赶在 `ReadInTime.deadline` 前、独立残差通道、Ren 游戏功权脱钩律（`honorLedger` vs. `ruleWeight`）、拆除咽喉保退出、非主权镜面与双界（`验 ⊭` / `独 ⊭`），并以 `meta_attractor_zhige_master_bridge_canonical` 收束。
+
 ---
 
 ## 5. 与 `CoAlignmentGrandUnification` 及仓库主线的精确连接
@@ -99,6 +105,7 @@
 2. **主线文档、活态透镜与跨文明读录（`公 ⇄`）：**
    - **群体章开放问题：** 承接 [`05-COLLECTIVES.md`](../chapters/05-COLLECTIVES.md#open) 的五终局猜想与联盟转型壁垒；
    - **导航与棱镜：** 由 [`START-HERE.zh.md`](START-HERE.zh.md) / [`START-HERE.md`](START-HERE.md) 与 [`LIVING-LENSES.zh.md`](../LIVING-LENSES.zh.md) 索引至 `L-align` 与 `L-harmony-society`；
+   - **元吸引子与止戈道理（`SD3 + SD4`）：** 经 [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean) 与 [止戈与屠龙者](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) 显式接通 [元吸引子总论（`theories/meta-attractor/README.md`）](../../meta-attractor/README.md) 及 [跨线对照（`crosswalk/meta-attractor.md`）](../results/atlas/crosswalk/meta-attractor.md)；
    - **跨文明智慧读录（`r-sd1-strategic-struggle`）：** 按 `PROCESS.md` v7 完成 `27/27` 说法、38 条链接的两轮独立盲审复核（详见 `results/wisdom/checks/`）。
 
 ---

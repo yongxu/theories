@@ -236,23 +236,23 @@
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
       ],
-      "sha256": "0efaedd016d12d8058dd8f9419b5944f546f595e8b139d837c68cc03afed115d"
+      "sha256": "0bba36d8f47c75064f15dd9a50670a7f8a54da1dd8be35377279d6da5a78e2f3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "f51d88d1e59e47869587d4ac82001095f2643a211caa4f302ec77cbef7cb526e"
+      "sha256": "ee22f44c258a2a9b5a5927afc92f186af52ad9b824bf49b564349f7b96f3f376"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
       "role": "integration",
-      "sha256": "6d5aa44ff8c974c13378e8118203907f3bb30022002c08a85d0ec3b23d676a34"
+      "sha256": "bd38138768bcdd6e012685fa31ad96e5f2a81163c0f26cfaea0b9db8c85c9c88"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
       "role": "provenance",
-      "sha256": "06ea8dd3b24d5857c362db76078ce1b23c08b5ecec1ceba68ee2d58d8784ae5e"
+      "sha256": "5a9720f9f8a9225238b64d046cda4f2f2bfa064e6d197933de2ba336f9f0cf79"
     },
     {
       "path": "experiments/live-gpu-resident-guard/RESULTS.md",
@@ -293,6 +293,9 @@
   "history": [
     {
       "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified ReflexiveEpistemicGame package (136 authored theorems) into THEORY-GRAPH and JOINS."
+    },
+    {
+      "en": "2026-12-09 (Row SD4): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding MetaAttractorAndStoppingHalberdBridge (unified 13-module receipt ee22f44c258a2a9b5a5927afc92f186af52ad9b824bf49b564349f7b96f3f376)."
     }
   ]
 }

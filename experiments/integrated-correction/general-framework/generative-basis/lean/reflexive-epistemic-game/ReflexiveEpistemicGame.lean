@@ -11,17 +11,19 @@ import ReflexiveEpistemicGame.SequentialCoalitionAndBargaining
 import ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction
 import ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA
 import ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge
+import ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites eleven `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+Unites twelve `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
 epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
-bilateral adaptive co-evolution (`RB1`) and strategic struggle / coalition / asymmetric game
-dynamics (`SD1 + SD2`):
+bilateral adaptive co-evolution (`RB1`), strategic struggle / coalition / asymmetric game
+dynamics (`SD1 + SD2`), and the formal Meta-Attractor ↔ `武 → 止戈` & Six-Method Anti-Capture
+bridge (`SD4`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -97,6 +99,18 @@ dynamics (`SD1 + SD2`):
     rescue (`shielded_sunset_channel_escapes_endogenous_capture`), and carrier-independent
     `StrategicStruggleAlignmentBridge` (`strategic_struggle_alignment_bridge_of_carrier`,
     `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`).
+12. **`ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge` (`SD4`):**
+    Formalizes the Meta-Attractor ↔ `武 → 止戈` & Six-Method Anti-Capture bridge: wartime suppression
+    as `RuleCapture` / `ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`,
+    `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 → 八股` counter-attractor
+    self-capture dichotomy (`self_reading_counter_attractor_becomes_meta_attractor` vs.
+    `non_self_reading_counter_rule_escapes_lock`), the `向〔生〕 + 武 = 止戈` narrow gate
+    (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`,
+    `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`,
+    `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`,
+    `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test honesty closure
+    (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`,
+    `meta_attractor_zhige_mechanics_not_entails_orientation`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels

@@ -2,14 +2,14 @@
   "schema_version": 3,
   "package": "ReflexiveEpistemicGame",
   "bridge_module": "ReflexiveEpistemicGame",
-  "row": "RB1+SD1+SD2",
+  "row": "RB1+SD1+SD2+SD4",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T203425.969029Z",
+  "utc": "20261208T215950.469688Z",
   "tampers_checked": true,
   "authored_axioms": [],
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2`) across eleven zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4`) across twelve zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
@@ -22,6 +22,7 @@
     "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction": "reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean",
     "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA": "reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean",
     "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+    "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
     "ReflexiveEpistemicGame": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean"
   },
   "source_sha256": {
@@ -36,7 +37,8 @@
     "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction": "26b5de3cc6ef0cbb872c677c325eb851d71423b5b77f0d2fb52aa7c7f48da23f",
     "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA": "accd9004f848fe516c93414ce72a3b59e927c60851ddb202bc48e7a91fb8cbc5",
     "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge": "206a366c289333947c8c91b34a1bc9ae74ac889eb1d16f8f2b208cc868281af4",
-    "ReflexiveEpistemicGame": "0efaedd016d12d8058dd8f9419b5944f546f595e8b139d837c68cc03afed115d"
+    "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "d0574b97058b956f5bf94892c9a02eb58c16ada3cd2b30d337414aa865caeedd",
+    "ReflexiveEpistemicGame": "0bba36d8f47c75064f15dd9a50670a7f8a54da1dd8be35377279d6da5a78e2f3"
   },
   "modules": [
     {
@@ -10658,9 +10660,1098 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+      "sha256": "d0574b97058b956f5bf94892c9a02eb58c16ada3cd2b30d337414aa865caeedd",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
+        "Becoming.ClosedCapture",
+        "Becoming.CoreHelpers",
+        "Becoming.DrawnShaping",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "Becoming.ReadInTime",
+        "Becoming.RuleCapture",
+        "Becoming.RuleShaping",
+        "Becoming.Viability",
+        "Init",
+        "Init",
+        "OverlappingBoundaries.ObservableInquiryAndException",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
+        "ReflexiveEpistemicGame.MirrorSteeringCapture",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
+      ],
+      "transitive_import_count": 884,
+      "total_env_constants": 219,
+      "authored_theorem_count": 83,
+      "authored_def_and_type_count": 91,
+      "compiler_helper_count": 45,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.dismantlingRestoresSafeExit": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.floorPos": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.monopolyBlocksSafeExit": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.drawnCriticalMassRange": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.drawnPoolLocksInFavour": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.selfFormedReadersLock": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.alternatingNeverLockedEven": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.alternatingNeverLockedOdd": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.externalLossTurnsRule": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.practiceCycleBoundary": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.winningStreakBoundary": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method1AirGap": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method2SunsetDeadline": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method3IndependentLoss": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method4MeritDecoupling": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method5ChokepointExit": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method6NonSovereignAndDual": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section1DragonIsMetaAttractor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section2NonSelfReadingEscapes": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section2SelfReadingLocks": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section3NarrowGate": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.strategicSpineBridge": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.airGapDoesNotBlockSteeringAlone": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.shieldedSunsetEscape": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.inTimeUnlocksBeforeDeadline": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.pastDeadlineStaysLocked": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.sunsetClearsEmergencyToZero": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.externalLossTurnsCapture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.groundedResidualDefense": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.inquiryHoldPreservesOpenFuture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.lossReadingReadsBeyond": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.shareOnlyClosedCaptureLocked": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.compoundingLocksIntoRuleCapture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.compoundingShareAndRuleNeverFall": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.decoupledHonorStillGrows": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.decoupledSovereignRuleTurnsUnderLoss": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.dismantledExitPreservesFloor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.monopolyExitBreachesFloor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.pluralCoexistenceSeparatesFromUniform": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.benevolentSovereignTrapDestroysOpenFuture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.finiteStreakNeverCertifiesInvincibility": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.nonSovereignMirrorHolds": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.strategicMechanicsNotEntailsTarget": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.leftCliffCapitulationCollapses": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.leftCliffSoloVulnerable": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.leftCliffUnguardedDrained": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateCareBlocksPredation": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateInhibitoryDeescalation": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateShieldedSunsetEscapes": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateZhigeReopeningOpenFuture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffDragonSelfCapture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffEmergencyRatchets": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffGrimTriggerLosesOpenFuture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffPartisanDualCollapse": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.closedCaptureOutlivesLoss": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.dragonSelfCapture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.directionPreservingReformAbsorbed": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.raisesSuppression": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.shareAndRuleNeverFall": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.staysLocked": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRule_raises": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRule_readsShare": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLossRead_turns": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLoss_accrues": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupled_honor_grows": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_finite_prefix_never_certifies": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_master_bridge_canonical": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_mechanics_not_entails_orientation": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_param_indep": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method1_airgap_severs_rule_rewrite": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method2_sunset_beats_read_in_time_deadline": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method3_independent_loss_channel_unlocks_closed_capture": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method4_merit_decoupling_prevents_winner_take_all_lock": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method5_dismantling_chokepoints_restores_exit_and_plurality": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method6_non_sovereign_mirror_and_dual_boundaries": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.narrow_gate_wu_to_zhige_separation": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.non_self_reading_counter_rule_escapes_lock": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.self_reading_counter_attractor_becomes_meta_attractor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unifiedMetaAttractorZhigeLaw_canonical_holds": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unshielded_step_raises_suppression": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unshielded_victor_is_closed_capture_meta_attractor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.victorFavours_upper": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.wartime_suppression_instantiates_rule_capture_lock": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams._sizeOf_1": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.dismantledExitToll": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.floor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.monopolyExitToll": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.noConfusion": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.reserve": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState._sizeOf_1": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.honorLedger": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.noConfusion": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.ruleWeight": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritRuleShareOrder": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.SuppressionSharePreorder": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.VictorRuleOrder": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.casesOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.recOn": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalChokepointExitParams": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalCoalitionGame": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalDeescThreePhase": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalEmergencyRatchetLaw": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalThreeWayMedModel": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalThreeWayOutModel": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRuleRead": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRuleStep": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLossRead": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLossStep": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledStep": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unifiedMetaAttractorZhigeLaw": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.victorFavours": [],
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.wartimeFavouringStep": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.dismantlingRestoresSafeExit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.floorPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.monopolyBlocksSafeExit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.drawnCriticalMassRange",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.drawnPoolLocksInFavour",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.selfFormedReadersLock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.alternatingNeverLockedEven",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.alternatingNeverLockedOdd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.externalLossTurnsRule",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.practiceCycleBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.winningStreakBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method1AirGap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method2SunsetDeadline",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method3IndependentLoss",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method4MeritDecoupling",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method5ChokepointExit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.method6NonSovereignAndDual",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section1DragonIsMetaAttractor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section2NonSelfReadingEscapes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section2SelfReadingLocks",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.section3NarrowGate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.strategicSpineBridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.airGapDoesNotBlockSteeringAlone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.shieldedSunsetEscape",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.inTimeUnlocksBeforeDeadline",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.pastDeadlineStaysLocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.sunsetClearsEmergencyToZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.externalLossTurnsCapture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.groundedResidualDefense",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.inquiryHoldPreservesOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.lossReadingReadsBeyond",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.shareOnlyClosedCaptureLocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.compoundingLocksIntoRuleCapture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.compoundingShareAndRuleNeverFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.decoupledHonorStillGrows",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.decoupledSovereignRuleTurnsUnderLoss",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.dismantledExitPreservesFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.monopolyExitBreachesFloor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.pluralCoexistenceSeparatesFromUniform",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.benevolentSovereignTrapDestroysOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.finiteStreakNeverCertifiesInvincibility",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.nonSovereignMirrorHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.strategicMechanicsNotEntailsTarget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.leftCliffCapitulationCollapses",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.leftCliffSoloVulnerable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.leftCliffUnguardedDrained",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateCareBlocksPredation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateInhibitoryDeescalation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateShieldedSunsetEscapes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.narrowGateZhigeReopeningOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffDragonSelfCapture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffEmergencyRatchets",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffGrimTriggerLosesOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.rightCliffPartisanDualCollapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.closedCaptureOutlivesLoss",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.dragonSelfCapture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.directionPreservingReformAbsorbed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.raisesSuppression",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.shareAndRuleNeverFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.staysLocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRule_raises",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRule_readsShare",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLossRead_turns",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLoss_accrues",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupled_honor_grows",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_master_bridge_canonical",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method1_airgap_severs_rule_rewrite",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method2_sunset_beats_read_in_time_deadline",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method3_independent_loss_channel_unlocks_closed_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method4_merit_decoupling_prevents_winner_take_all_lock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method5_dismantling_chokepoints_restores_exit_and_plurality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method6_non_sovereign_mirror_and_dual_boundaries",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.narrow_gate_wu_to_zhige_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.non_self_reading_counter_rule_escapes_lock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.self_reading_counter_attractor_becomes_meta_attractor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unifiedMetaAttractorZhigeLaw_canonical_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unshielded_step_raises_suppression",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unshielded_victor_is_closed_capture_meta_attractor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.victorFavours_upper",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.wartime_suppression_instantiates_rule_capture_lock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.dismantledExitToll",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.monopolyExitToll",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.ChokepointExitParams.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterAttractorRecaptureWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.CounterRuleEscapeWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.honorLedger",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritDecouplingState.ruleWeight",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MeritRuleShareOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeFinitePrefixBoundary.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.MetaAttractorZhigeMasterBridge.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method1AirGapWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method2SunsetDeadlineWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method3IndependentLossWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method4MeritDecouplingWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method5ExitPluralityWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.Method6NonSovereignMirrorWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.NarrowGateWuToZhigeWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.SuppressionSharePreorder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.UnshieldedClosedCaptureMetaAttractorWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.VictorRuleOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.WartimeMetaAttractorLockWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalChokepointExitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalCoalitionGame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalDeescThreePhase",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalEmergencyRatchetLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalThreeWayMedModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.canonicalThreeWayOutModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRuleRead",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.compoundingRuleStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLossRead",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledLossStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meritDecoupledStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unifiedMetaAttractorZhigeLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.victorFavours",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.wartimeFavouringStep",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "ReflexiveEpistemicGame",
       "file": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "sha256": "0efaedd016d12d8058dd8f9419b5944f546f595e8b139d837c68cc03afed115d",
+      "sha256": "0bba36d8f47c75064f15dd9a50670a7f8a54da1dd8be35377279d6da5a78e2f3",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -10676,12 +11767,13 @@
         "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
         "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
         "ReflexiveEpistemicGame.EvalAwareAdversary",
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
         "ReflexiveEpistemicGame.MirrorSteeringCapture",
         "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
         "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
       ],
-      "transitive_import_count": 846,
+      "transitive_import_count": 886,
       "total_env_constants": 73,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 29,
@@ -11042,6 +12134,6 @@
       }
     }
   ],
-  "total_authored_theorems": 541,
-  "total_authored_declarations": 1766
+  "total_authored_theorems": 624,
+  "total_authored_declarations": 1940
 }
