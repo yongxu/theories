@@ -3491,11 +3491,11 @@
       "layer": "mother_kernel",
       "loc": 871,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 288,
+      "periphery_importers": 289,
       "record_bindings": 5,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 75,
-      "total_importers": 315
+      "total_importers": 316
     },
     {
       "core_importers": 7,
@@ -8138,11 +8138,11 @@
       "layer": "mother_kernel",
       "loc": 871,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 288,
+      "periphery_importers": 289,
       "record_bindings": 5,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 75,
-      "total_importers": 315
+      "total_importers": 316
     },
     {
       "core_importers": 4,

@@ -15823,6 +15823,46 @@
         "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md"
       ]
     },
+    "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.md": {
+      "title": "Non-Homogeneous & Large-Step Edge of Stability (`SLB4`)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/slb4-eos-lab/PREREGISTRATION.md",
+        "experiments/slb4-eos-lab/README.md",
+        "experiments/slb4-eos-lab/RESULTS.json",
+        "experiments/slb4-eos-lab/run_lab.py",
+        "sources/15-codex-theory-conversations/2026-12-08-slb4-nonhomogeneous-edge-of-stability.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DEEP-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.zh.md"
+      ]
+    },
+    "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.zh.md": {
+      "title": "非齐次与大步长稳定边缘理论（`SLB4`）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/slb4-eos-lab/PREREGISTRATION.md",
+        "experiments/slb4-eos-lab/README.md",
+        "experiments/slb4-eos-lab/RESULTS.json",
+        "experiments/slb4-eos-lab/run_lab.py",
+        "sources/15-codex-theory-conversations/2026-12-08-slb4-nonhomogeneous-edge-of-stability.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DEEP-FORMAL-CLOSURES.zh.md",
+        "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.md"
+      ]
+    },
     "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md": {
       "title": "Societal allostasis: from Situation to revocable steering",
       "local_links": [
