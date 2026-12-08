@@ -1,5 +1,5 @@
 ---
 item: GRN1
-order: 296
+order: 298
 ---
 | **GRN1: vNext P0+P1 Sprint — Chapter Slimming & Evidence Appendices (`07-SIGNIFICANCE.md` + `03-KNOWING.md`)** | Antigravity (`swarm`: `chapters-slimmer`), 8 Dec | **ACTIVE (`P1/P2` Chapter Slimming & Evidence Extraction)** — Extracting verbose proof-register, witness, case-study, and extended-reading blocks from [`07-SIGNIFICANCE.md`](../theories/becoming/chapters/07-SIGNIFICANCE.md) and [`03-KNOWING.md`](../theories/becoming/chapters/03-KNOWING.md) into [`CH07-EVIDENCE-APPENDIX.md`](../theories/becoming/results/CH07-EVIDENCE-APPENDIX.md) and [`CH03-EVIDENCE-APPENDIX.md`](../theories/becoming/results/CH03-EVIDENCE-APPENDIX.md) with inline links, preserving 100% of `<a id="...">` anchors and all test/dossier-quoted phrases. **Cross-session harmony:** Strict hands-off respect for active sibling session `26e3a715` (`WEN6` Wave 3 — zero edits anywhere under `daoli-wasm/` or `_process/board/rows/WEN6.md`). | `swarm-chapters-slimmer-a5d4454f` | `_process/board/rows/GRN1.md`, `theories/becoming/chapters/07-SIGNIFICANCE.md`, `theories/becoming/results/CH07-EVIDENCE-APPENDIX.md`, `theories/becoming/chapters/03-KNOWING.md`, `theories/becoming/results/CH03-EVIDENCE-APPENDIX.md` |
