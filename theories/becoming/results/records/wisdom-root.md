@@ -26,9 +26,6 @@
 14. One relation for content and continuation: three pure-core adapters join content fidelity to joint content/step preservation, needing fidelity only where R relates configurations and keeping processes, actions and R. [study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md#one-relation-for-content-and-continuation)
 15. Alternative action: records, warranted laws and generated responses are distinguished; static accounts keeping the relations stand equally, and a record class missing actual laws neither shows nor rules out what it omits. [study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md#static-description-and-warranted-alternatives)
 16. Fallible acceptance takes up warranted support, not a sufficient ground of truth, resting on the contestable epistemic candidate rather than living significance or an error bound alone; false content is neither knowledge nor automatically excused. [study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md#fallible-acceptance-and-operative-grounds)
-17. Layered necessity adjudication and five-rival confrontation: integrates UnificationFrontiers.RelationalNecessity, EvaluativeLegitimacy, NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, and EvaluativeIndependence, rejecting full-core uniqueness while substantiating Tier 1 invariants across six wisdom capacities and comparing Aristotle, Dewey, Dancy, Buddhist Dependent Origination/Madhyamaka, and Modern Decision Theory/Bayesian Rationality. [study](../../topics/WISDOM-ROOT-FOUNDATION.md)
-18. Cross-civilizational 611-link divergence ledger sync: separates 373 normative (Firewall 2), 183 unproved-dynamics, 54 mixed, and 1 unclassified link, leaving 237 open dynamical mechanisms across 35 languages outside core coverage. [study](../wisdom/pages/frontier.md)
-19. Pre-registered cold-start blind comparison lab across 12 aphorism-free dilemmas scored by pro and flash raters on A01..A24: 3/5 hypotheses passed (H3 kappa = 1.0, H4 limits 6/6 and W08 underdetermination 2/2, H5 self-application 4/4) while H1 and H2 were DEFEATED verbatim (0.0 vs 0.0 ad-hoc patches, 1.0 vs 1.0 trap recall on W01..W07) under NEVER_CERTIFIED_BY_FINITE_LOGS. [study](../../../../experiments/wisdom-root-comparison-lab/RESULTS.md)
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -73,7 +70,7 @@ Canonical source: [CORE-CONSTRAINT-AND-WISDOM.md](../../../../_process/research/
 <a id="next--下一步"></a>
 ## Next
 
-Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus formal investigation of the 237 open dynamical links across 35 languages.
+Complete the substantive necessity of the whole core for independently specified wisdom: align content, grounds, uptake and claimed activity, explain why the selected claims and relations preserve the same achievement, and compare faithful alternatives.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -158,9 +155,6 @@ Each connection of independently specified wisdom content to the core’s formal
 - related, not a proved adapter: [conditional-foundation-assessment](conditional-foundation-assessment.md). The completed candidate has its own bounded wisdom scope, which does not automatically satisfy this target.
 - related, not a proved adapter: [risk-certificate-outcome-distinction](risk-certificate-outcome-distinction.md). The local result corrects the strength of the necessity test; it is not a formal adapter or completion proof for the full root.
 - related, not a proved adapter: [wisdom-root-without-axiom](wisdom-root-without-axiom.md). Completes this target's formal part: the laws of coupling, 理 (Ren's reading), testing, learning and generalization, selection and training, enough, runaway, judgment and the meta level hold of every extrapolation and every representation, with no axiom.
-- related, not a proved adapter: [wisdom-root-necessity-and-rival-assessment](wisdom-root-necessity-and-rival-assessment.md). Scoped assessment adjudicating Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions, confronting five rival traditions, and executing the pre-registered 12-dilemma blind comparison lab under NEVER_CERTIFIED_BY_FINITE_LOGS.
-
-**Used by:** [wisdom-root-necessity-and-rival-assessment](wisdom-root-necessity-and-rival-assessment.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -230,12 +224,6 @@ Each connection of independently specified wisdom content to the core’s formal
 | receipt | [fallible-inquiry-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-verification.json) | — |
 | receipt | [acquired-binding-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/acquired-binding-verification.json) | — |
 | receipt | [scientific-inquiry-necessity-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/scientific-inquiry-necessity-verification.json) | — |
-| integration | [WISDOM-ROOT-FOUNDATION.md](../../topics/WISDOM-ROOT-FOUNDATION.md) | — |
-| integration | [WISDOM-ROOT-FOUNDATION.zh.md](../../topics/WISDOM-ROOT-FOUNDATION.zh.md) | — |
-| integration | [RESULTS.md](../../../../experiments/wisdom-root-comparison-lab/RESULTS.md) | — |
-| integration | [PROTOCOL-AMENDMENT-v1.1.md](../../../../experiments/wisdom-root-comparison-lab/PROTOCOL-AMENDMENT-v1.1.md) | — |
-| integration | [frontier.md](../wisdom/pages/frontier.md) | — |
-| provenance | [2026-12-08-wr1-wisdom-root-closure.md](../../../../sources/15-codex-theory-conversations/2026-12-08-wr1-wisdom-root-closure.md) | — |
 
 Aliases: —
 
@@ -281,7 +269,6 @@ Aliases: —
 - 25 October 2026, board item DF (study section 418): the retired label G0 replaced by living significance in the premises, correspondence and dependency notes (G0/J by living significance and the practical commitments), the premise on the positive route giving its argument without naming whose correction it was or citing the retired chapter section, the comparison C named beside J; a former record id updated; the scope is unchanged.
 - 9 November 2026, board item AG (the review after the map, on Ren's words of that day, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md): the hypothesis on morality re-said within the map: appraisal of becoming formed within it and resting on the account's own laws, which read becoming, ranking only under the readings it names (chapter 7), in place of universal generative principles; Ren's direction of 8 October 2026 kept; the target and its Lean unchanged.
 - 10 November 2026, AG eighth pass: an interface condition says "without deriving the original reading's actual adequacy or an argument for adopting it" in place of "normative warrant": the ethics seeks no warrant above becoming (Ren, 9 November 2026). No law changed. (on the seventh pass's two cold readings and Ren's messages 9 to 12, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
-- 2026-12-08 (WR1): Audited October foundational studies alongside November–December Lean modules (RelationalNecessity, EvaluativeLegitimacy, NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, EvaluativeIndependence) and the 611-link frontier.md ledger under EXACT_LEAN=0; rejected full-core universal indispensability in favor of a scoped Tier 1/Tier 2/Exclusion verdict, confronted all 5 mandated rival frameworks, and executed the pre-registered 12-dilemma cold-start blind lab recorded in wisdom-root-necessity-and-rival-assessment (3/5 passed, H1/H2 DEFEATED verbatim, NEVER_CERTIFIED_BY_FINITE_LOGS); target stays open awaiting independent cross-vendor/human panel evaluation and the 237 open dynamical links.
 - 2 rebinding entries (2026-10-17 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](wisdom-root.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -292,4 +279,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-12-08T12:03:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

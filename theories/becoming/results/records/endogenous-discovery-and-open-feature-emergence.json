@@ -239,5 +239,7 @@
     {
       "en": "2026-12-08 (Row FM3): Added Schema-2 result record for landed EndogenousDiscovery (`endogenous-discovery-verification.json`), unblocked by `registry.py:488` `isinstance(..., list)` guard. AI-written."
     }
-  ]
+  ],
+  "dependencies": [],
+  "counterexamples": []
 }

@@ -184,5 +184,6 @@
     {
       "en": "2026-12-08 (Row FM3): Added Schema-2 result record for landed InstitutionalDynamics (`ExitVsVoiceFeedback` and `GenerationalRateRace`, `institutional-dynamics-verification.json`). AI-written."
     }
-  ]
+  ],
+  "dependencies": []
 }

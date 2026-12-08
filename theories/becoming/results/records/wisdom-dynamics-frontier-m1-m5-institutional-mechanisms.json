@@ -273,5 +273,6 @@
     {
       "en": "2026-12-08 (Row FM3 Wave 2): Added M1-M5 zero-axiom Init-only Lean modules + pre-registered boundary lab (wisdom-dynamics-frontier-lab) + Schema-2 record. AI-written."
     }
-  ]
+  ],
+  "dependencies": []
 }

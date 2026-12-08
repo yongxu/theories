@@ -256,7 +256,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/check_compression_spillover.py",
       "role": "integration",
-      "sha256": "a40b9618275dcce29c98dd36b5b598d4fd31cf426837b66b7530ffc129c82e7c"
+      "sha256": "4cb19266a66af936b5799b5a0828fd3a6ac626c17f5b9a842bb94d3bd1d1e1ea"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/test_compression_spillover_tampers.py",
