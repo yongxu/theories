@@ -110,10 +110,14 @@
    - **SUPPORTED：** `P_QRF_1`（微扰比值 `D_hol/|G*Phi| in [0.998334, 1.000000]`，平直极限 `<= 6.68e-16`）；`P_QRF_3`（奇扭 `(1,1,1)` 满足全部 `3/3` 成对重叠却只有 `0/8` 全局截面，回路迹距在 $\pi/2$ 达 `0.932416`）；`P_QRF_4`（$\Delta S_{\mathrm{branch}} = \ln 2$ 误差 `0.00e+00`，`0/3` 全序存活，存在 Condorcet 环）；`P_QRF_5`（精确粘合存活 `0.000` 对比 $\varepsilon_{\mathrm{QRF}}$ 存活 `0.5000` 且随时钟维数单调增长 `d=3: 0.0000 -> d=12: 0.9167`）。
    - **DEFEATED（原样保留）：** `P_QRF_2`（强耦合触及幺正算子范数天花板 $\|U-I\|_{\mathrm{op}} \le 2$，最小比值 `0.239389 < 0.90`）；`P_QRF_6`（非对易 Pauli 生成元 $(\sigma_x,\sigma_y,\sigma_z)$ 下，即使标量通量代数和为零 $\phi_{AB}+\phi_{BC}+\phi_{CA}=0$，仍出现 `max D_hol = 0.711141`）。
 
-### 4.3 `PGA3` 第二波：破解 2D 序流形相区与空间零面 QNEC
+### 4.3 `PGA3` 第二波：破解 2D 序流形相区与空间零面 QNEC（`7/11` SUPPORTED，`4/11` DEFEATED）
 
-1. **Surya–Glaser $\Omega_{2D}$ 因果集系综（`pga3-2d-order-causal-set-mcmc`）：** *[待 `pf2-2d-order-mcmc` 验证并入]*
-2. **稀疏阈值互信息度规与空间零面 QNEC（`pga3-null-sheet-qnec-and-sparse-metric`）：** *[待 `pf2-null-sheet-qnec` 验证并入]*
+1. **Surya–Glaser $\Omega_{2D}$ 因果集系综（`experiments/pga3-2d-order-causal-set-mcmc/`，`4` SUPPORTED / `2` DEFEATED；预注册 `f34f519f8b60...`，`6/6` 测试通过）：**
+   - **SUPPORTED（`P_2D_2`–`P_2D_5`）：** 将相空间限制在 Surya–Glaser 2D 序系综 $\Omega_{2D}$ 并施加重度涂抹（$\epsilon = 0.25$）于 $\beta = 1.0$ **成功破解 `P_SM_5`**：跨越全部 $N \in \{16, 24, 32\}$，$\Omega_{2D}$ 稳定维持真实 2D 液相/流形相（`d_MM = 2.004 / 2.066 / 1.972`、`h/sqrt(N) = 1.378 / 1.340 / 1.335`、`link/comp = 0.468 / 0.402 / 0.358`、`kr_fraction <= 0.013`）且从 `antichain`、`chain`、`diamond_2d` 三种初态遍历收敛；而在 $(\epsilon=0.25, \beta=1.5)$ 下 $N=32$ 出现晶化软化（`h/sqrt(N) = 0.829`）并于 $\beta=2.5$ 塌回 KR（`0.763`，`P_2D_3`），裸作用量与 $\epsilon \ge 0.50$ 在双初态间严重滞后冻结（`P_2D_4`），$\beta = -2.0$ 则进入偏 1D 链拉伸相（`P_2D_5`）。
+   - **DEFEATED（`P_2D_1`、`P_2D_6` 原样保留）：** 在 $(N=16, \beta=0.0)$ 下，`2/80` 有限样本涨落触及 $h \le 3$（`kr_fraction = 0.025 > 0.02`，`P_2D_1`）；在无约束偏序上仅加围绕精确 $E_{2D}[N_0]$ 的强链接预算正则项（`lambda_link = 10.0`）**未能**（`P_2D_6`）阻止裸作用量 KR 塌缩（`kr_fraction = 1.000`、`d_MM = 3.010–3.519`）或 $\epsilon=0.25$ 下的高维漂移（`d_MM -> 2.539`、`h/sqrt(N) -> 1.001`）。
+2. **稀疏阈值互信息度规与空间零面 QNEC（`experiments/pga3-null-sheet-qnec-and-sparse-metric/`，`3` SUPPORTED / `2` DEFEATED；预注册 `d85acda2631c...`，`7/7` 测试通过）：**
+   - **SUPPORTED（`P_MG_1`、`P_MG_2`、`P_NS_2`）：** 以 $I_{\mathrm{cut}} = 10^{-6}$ 阈值剪除微弱长程互信息边彻底消除 $10^{-12}$ 截断捷径（跨 $N \in \{32..256\}$ 与 $I_{\mathrm{cut}} \in \{10^{-5}, 10^{-6}, 10^{-8}\}$ 均实现 `0` 断连、`0.0000` 三角违例率）：`gapped_1d` 欧氏线性相关在 $N=256$ 从 `0.5470` 跃升至 `1.0000`，`gapless_1d` 保持 $\mathrm{AdS}_2$/对数弦标度（`corr_log1d = 0.9350`、`corr_chord = 0.9473 > corr_1d = 0.7514`），`nonlocal_scrambled` 保持塌缩（`|corr_1d| <= 0.0161`）。在滑动半环空间切口 $A(x) = [x, x+N//2)$ 与键对齐手征能流 $2\pi\langle T_{++}\rangle$ 下，紫外 $h=1$ 违背 QNEC（$N=256$ 达 `10/39`），而经 Fejér 匹配涂抹后 $N \in \{128, 256\}$ 在 $h \in \{4, 8\}$（$\mu \in \{0.0, -0.35\}$）均降至 `0` 违例；对比控制显示未涂抹点态右端项与反手征 $T_{--}$ 均违背 QNEC（`P_NS_2`）。
+   - **DEFEATED（`P_NS_1`、`P_NS_3` 原样保留）：** `P_NS_1` 仅因 $N=64, h=4$ 下的有限尺寸环绕渗漏（`3/33`、`+0.000043`）而败北，并在 $h=8$ 清零（`0/25`）；沿真实时空零射线 $v = x + v_F t = \mathrm{const}$（$N=256$），`P_NS_3` 在 $h=4$（`du=8`：`2/33`、`+0.000113`）因紧束缚非线性色散 $\epsilon(k) = -2J\cos k$ 偏离线性 $v_F$ 而败北，随后在 $h=8$（`du=16`）清零（`0/25`、`-0.032527`）。
 
 ---
 
