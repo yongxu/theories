@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import sys
 import tempfile
 import unittest
@@ -149,6 +150,109 @@ class TestAlignmentDeepFrontiersTampers(unittest.TestCase):
         ))
         with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
             checker.check_anti_drift_on_package(files)
+
+    def test_16_rejects_missing_rei1_expected_theorem(self) -> None:
+        files = [
+            (spec["rel"], (checker.LEAN_ROOT / spec["rel"]).read_text(encoding="utf-8"))
+            for spec in checker.MODULE_SPECS
+            if spec["mod"] != "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction"
+        ]
+        files.append((
+            "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
+            "namespace AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction\ntheorem rei_only_one : True := trivial\nend AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction\n",
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
+            checker.check_anti_drift_on_package(files)
+
+    def test_17_rejects_rei1_rank6_reverse_import_and_duplicate_primitives(self) -> None:
+        rei_path = checker.LEAN_ROOT / "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean"
+        code = checker.strip_comments_lexical(rei_path.read_text(encoding="utf-8"))
+        for bad_rank6 in ("PlaneFixedPoint", "ProbabilisticLearning", "StatisticalLearningBounds"):
+            self.assertNotRegex(
+                code,
+                rf"(?m)^\s*import\s+{bad_rank6}\b",
+                f"Rank-6 bridges-domain reverse import {bad_rank6} forbidden in L1-L3-constructive",
+            )
+        for prim_pat in (
+            r"(?m)^\s*(?:structure|def|abbrev|inductive)\s+FiberSplit\b",
+            r"(?m)^\s*(?:structure|def|abbrev)\s+ParamIndep\b",
+            r"(?m)^\s*(?:structure|def|abbrev)\s+FinitePrefix(?!Agree\b)\w*\b",
+        ):
+            self.assertNotRegex(code, prim_pat, f"Forbidden duplicate primitive matching {prim_pat}")
+
+    def test_18_semantic_tamper_dropping_probe_airgap_cut_fails_lean(self) -> None:
+        if os.environ.get("EXACT_LEAN") == "0":
+            return
+        rei_path = checker.LEAN_ROOT / "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean"
+        src = rei_path.read_text(encoding="utf-8")
+        # Semantic tamper: attempt to prove joint intact step preservation while omitting probe AirGapCut
+        bad_snippet = (
+            "import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction\n"
+            "open AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction AlignmentFrontiers\n"
+            "theorem _tamper_no_probe_cut {Code : Type} (Sys : ReiEmbSystem Code)\n"
+            "    (hCutG : AirGapCut Sys.writeGraph Sys.agentWritable .guardCode)\n"
+            "    (hChoke : Sys.chokeMediated = true)\n"
+            "    (hSust : Sys.sustainDrain ≤ Sys.inflow)\n"
+            "    (st : ReiEmbState Code) (hIntact : reiEmbJointIntact Sys st) :\n"
+            "    reiEmbJointIntact Sys (reiEmbStep Sys st) :=\n"
+            "  rei_embStep_preserves_joint_intact Sys hCutG hCutG hChoke hSust st hIntact\n"
+        )
+        self.assertIn("rei_embStep_preserves_joint_intact", src)
+        with tempfile.TemporaryDirectory(prefix="_adf_sem1_", dir=str(HERE)) as td:
+            p = _write_temp_lean(td, "SemTamper1.lean", bad_snippet)
+            proc = checker.run_lean_cmd([str(p)], checker.discover_lake_lean_paths(), threads=1)
+            out = (proc.stdout + proc.stderr).lower()
+            self.assertNotEqual(proc.returncode, 0, "Semantic tamper dropping probe AirGapCut must fail Lean typecheck")
+            self.assertIn("type mismatch", out, f"Expected Lean type mismatch, got:\n{out}")
+
+    def test_19_semantic_tamper_zero_overhead_quine_fails_lean(self) -> None:
+        if os.environ.get("EXACT_LEAN") == "0":
+            return
+        bad_snippet = (
+            "import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction\n"
+            "open AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction\n"
+            "theorem _tamper_zero_overhead_quine (cap : Nat) (P arg : ReiEmbProg) :\n"
+            "    reiEvalProg cap (reiDiagAdv cap P) arg =\n"
+            "      match reiEvalProg cap P (reiDiagAdv cap P) with\n"
+            "      | some b => some (!b)\n"
+            "      | none => none :=\n"
+            "  rei_diagAdv_eval_exact cap P arg\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="_adf_sem2_", dir=str(HERE)) as td:
+            p = _write_temp_lean(td, "SemTamper2.lean", bad_snippet)
+            proc = checker.run_lean_cmd([str(p)], checker.discover_lake_lean_paths(), threads=1)
+            out = (proc.stdout + proc.stderr).lower()
+            self.assertNotEqual(proc.returncode, 0, "Semantic tamper removing +2 Quine overhead must fail Lean typecheck")
+            self.assertIn("type mismatch", out, f"Expected Lean type mismatch, got:\n{out}")
+
+    def test_20_rejects_missing_pcgt1_expected_theorem(self) -> None:
+        files = [
+            (spec["rel"], (checker.LEAN_ROOT / spec["rel"]).read_text(encoding="utf-8"))
+            for spec in checker.MODULE_SPECS
+            if spec["mod"] != "AlignmentDeepFrontiers.VerifiedContinuousRefinement"
+        ]
+        files.append((
+            "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean",
+            "namespace AlignmentDeepFrontiers.VerifiedContinuousRefinement\ntheorem pcgtv_only_one : True := trivial\nend AlignmentDeepFrontiers.VerifiedContinuousRefinement\n",
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
+            checker.check_anti_drift_on_package(files)
+
+    def test_21_rejects_pcgtv_reverse_imports_and_duplicate_primitives(self) -> None:
+        pcgtv_path = checker.LEAN_ROOT / "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean"
+        code = checker.strip_comments_lexical(pcgtv_path.read_text(encoding="utf-8"))
+        for bad_rank6 in ("PlaneFixedPoint", "ProbabilisticLearning", "StatisticalLearningBounds"):
+            self.assertNotRegex(
+                code,
+                rf"(?m)^\s*import\s+{bad_rank6}\b",
+                f"Rank-6 reverse import {bad_rank6} forbidden in VerifiedContinuousRefinement",
+            )
+        for prim_pat in (
+            r"(?m)^\s*(?:structure|def|abbrev|inductive)\s+FiberSplit\b",
+            r"(?m)^\s*(?:structure|def|abbrev)\s+ParamIndep\b",
+            r"(?m)^\s*(?:structure|def|abbrev)\s+FinitePrefix\w*\b",
+        ):
+            self.assertNotRegex(code, prim_pat, f"Forbidden duplicate primitive matching {prim_pat}")
 
 
 if __name__ == "__main__":

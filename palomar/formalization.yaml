@@ -1,0 +1,140 @@
+# formalization.yaml v0.4 (Local Palomar-Ready Contract; Strictly Local per AGENTS.md Rule 7)
+version: "v0.4"
+
+project:
+  name: "Becoming / Daoli Formal Core (Four Pillars & Dual Non-Entailments)"
+  description: >-
+    Zero-axiom Init-only Lean 4 formalization of the Four Pillars of open-system persistence
+    and observation (Observation & Closure, Persistence & Dissipation, Gluing & Anti-Scalarity,
+    Diagonal & Unbounded Unfolding), the two proved non-entailments (Model-World FinitePrefix
+    and Is-Ought ParamIndep), and the concrete 6-unit dual-clock SeamLoop witness.
+  authors:
+    - "Ren (project direction & core concepts)"
+    - "AI collaborators (formalization & verification)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ren"
+
+classification:
+  arxiv: ["cs.LO", "math.LO"]
+  msc2020: ["03B35", "03B45", "68Q85", "93C30", "06A06"]
+
+sources:
+  - title: "Becoming Formal Kernel (KERNEL.md) & Seeing the Way (ONE-PAGE.md)"
+    authors:
+      - "Ren"
+    type: "original-proof"
+    location: "../theories/becoming/KERNEL.md"
+    relationship: "other"
+    note: "Original formalization of relational open-system persistence, capture, and dual boundaries."
+    author_endorsement: "participated"
+  - title: "Classical Mathematical Precedents (Knaster-Tarski 1955, Lawvere 1969, Willems 1972, Abramsky et al. 2015)"
+    type: "article"
+    location: "../theories/becoming/topics/PROVENANCE.md"
+    relationship: "background"
+    note: "Explicitly separated classical vs. original contributions in PROVENANCE.md."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Covers the 12 foundational 0-axiom Init-only mother theorems and the concrete 6-unit SeamLoop
+    witness from Becoming.*. Excludes Mathlib continuous extensions (OperationalSpace,
+    ProbabilityCore, QuantumOperatorLayer) and empirical boundary trials (TESTS.md), which remain
+    governed by Rule 2 and NEVER_CERTIFIED_BY_FINITE_LOGS.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude", "Codex", "Gemini"]
+      framework: "Antigravity / multi-session Lean 4 verification"
+      tool_setup: "Lean v4.30.0-rc2 Init-only kernel + Python tamper/comparator verifier"
+      cost:
+        wall_time: "multi-session"
+        spend_usd: "not tracked"
+        hardware: "local macOS"
+      prompting_notes: "Direct delegation from thin Challenge.lean to Becoming.* kernel."
+  spend_usd: "not tracked"
+  notes: "Strictly local Palomar-style wrapper; pending external human cold read and nanoda replay."
+
+fidelity:
+  divergences: >-
+    Challenge.lean states all 12 theorems using pure Init types (no custom wrapper structs) for
+    zero-import auditability; Solution.lean bridges these to Becoming.* records definitionally.
+
+review:
+  status: "local-machine-checked-awaiting-external-review"
+  reviewers:
+    - "none (external human cold read pending)"
+  notes: >-
+    Verified locally by palomar/verify_palomar.py (Lean v4.30.0-rc2 kernel compilation,
+    definitional type comparator, #print axioms = [], and negative tamper rejection).
+
+alignment:
+  namespace: "BecomingPalomar"
+  statements:
+    - source: "KERNEL.md §1 P1 (merged_reads_alike)"
+      lean: "BecomingPalomar.quotient_reads_alike"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Modal.merged_reads_alike."
+    - source: "KERNEL.md §1 P1 (agree_refutes_closed_cert)"
+      lean: "BecomingPalomar.agree_refutes_closed_cert"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Modal.agree_refutes_closed_cert."
+    - source: "KERNEL.md §1 P1 (realized_quotient_exists_iff)"
+      lean: "BecomingPalomar.realized_quotient_exists_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Modal.realized_quotient_exists_iff."
+    - source: "KERNEL.md §1 P1 (turn_locked / locked_stays)"
+      lean: "BecomingPalomar.closed_capture_locked_stays"
+      module: "Challenge"
+      status: "proved"
+      note: "Bridges pacedOrbit to Becoming.RuleCapture.locked_stays."
+    - source: "KERNEL.md §1 P2 (gfp_step_viability)"
+      lean: "BecomingPalomar.gfp_step_viability"
+      module: "Challenge"
+      status: "proved"
+      note: "Bridges Nat-indexed paths to Becoming.Kernel.Modal.gfp_step_viability."
+    - source: "KERNEL.md §1 P2 (neutral_pair_invariant)"
+      lean: "BecomingPalomar.dissipative_neutral_invariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Unpacks OrderedScale and DiscreteDissipative over arbitrary types."
+    - source: "KERNEL.md §1 P3 (total_refutes_crossed_relations)"
+      lean: "BecomingPalomar.total_refutes_crossed_relations"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Enriched.total_refutes_crossed_relations."
+    - source: "KERNEL.md §1 P4 (gap_unsaid)"
+      lean: "BecomingPalomar.diagonal_gap_unsaid"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Diagonal.gap_unsaid."
+    - source: "KERNEL.md §1 P4 (Unfolds.never_returns)"
+      lean: "BecomingPalomar.unfolding_never_returns"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Diagonal.Unfolds.never_returns."
+    - source: "KERNEL.md §2 Boundary 1 (验 ⊭)"
+      lean: "BecomingPalomar.finite_prefix_cannot_certify_eternal"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad."
+    - source: "KERNEL.md §2 Boundary 2 (独 ⊭)"
+      lean: "BecomingPalomar.dynamics_cannot_entail_normative_stance"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct wrapper of Becoming.Kernel.Modal.ParamIndep.cannot_entail."
+    - source: "KERNEL.md §3.3 (SeamLoop 6-unit witness)"
+      lean: "BecomingPalomar.dual_clock_six_unit_separation"
+      module: "Challenge"
+      status: "proved"
+      note: "Existential closed-loop separation proved from SeamLoop.recognition_backedge_witness."
+
+acknowledgements: "Lean 4, PalomarRegistry comparator pattern, and Scott Armstrong's provenance.md layout."

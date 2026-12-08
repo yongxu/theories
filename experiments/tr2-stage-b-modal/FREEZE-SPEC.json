@@ -1,0 +1,18 @@
+{
+  "schema": "tr2-stage-b-modal-freeze-v1",
+  "upstream_frozen_sha256": "05951f1e8effeee02da8c35d8ed8be96c97cfcc21f59c7142bf34aff1637143b",
+  "file_sha256": {
+    "PROTOCOL.md": "fce407443278cc89aed007a9cb6ce6e2995dadfcc27cf29dca013b2e652a1aff",
+    "modal_tr2_stage_b.py": "c36058547f4bbc70a88cd80d109301df32b7498b920aa538e8952cc8cefb48f8"
+  },
+  "checkpoints": [
+    "qwen-base",
+    "qwen-tuned",
+    "olmo-base",
+    "olmo-tuned"
+  ],
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

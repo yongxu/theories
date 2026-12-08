@@ -256,6 +256,7 @@ TRANSVERSE_BRIDGE_MODULES: set[str] = {
     "StructuralBasis",
     "CompilerTarget",
     "BoundaryCalculus",
+    "BecomingPalomarFacade",
 }
 
 LENS_CLUSTERS: list[dict[str, Any]] = [
@@ -290,6 +291,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
         },
         "entry_links": [
             ("ALIGNMENT-FOUNDATION.md", "Alignment Foundation"),
+            ("topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md", "Strategic Struggle & Game Dynamics"),
             ("../../papers/alignment-limits-and-co-alignment/README.md", "Paper 22 (AL1/AL2)"),
             ("../../experiments/live-gpu-resident-guard/README.md", "GPU Resident Guard"),
         ],
@@ -358,12 +360,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "HumanAICoLearning",
             "IntersubjectiveScopeWidening",
             "FreeEnergyReals",
-            "ExpectedFreeEnergyReals",
-            "CellsUnderNoise",
-            "LinearBlankets",
             "LinearInternalModel",
-            "RobustInternalModel",
-            "LearnedInternalModel",
             "RobustInternalModelStability",
             "ProbabilisticLearning",
             "StatisticalLearningBounds",
@@ -420,6 +417,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "DiscreteCausalSpacetime",
             "LorentzianSpacetimeGravity",
             "MultiObserverQRFGluing",
+            "TransitionGluingSplit",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",
@@ -456,6 +454,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "ProbabilityClosure",
             "CatClosure",
             "MetamathematicalMinimalBasis",
+                    "NativeStructuralBridges",
         ],
         "razor": {
             "native_predicament_en": "Why do local step-bounded solvers fail across overlap gaps while global algebra leaps over them, why do shallow quantum circuits beat classical light cones, and how far do circuit-compression lower bounds actually reach?",

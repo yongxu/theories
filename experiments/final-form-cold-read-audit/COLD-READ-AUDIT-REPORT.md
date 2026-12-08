@@ -7,10 +7,10 @@
 | Layer / Source | Observed Live Metrics | Status |
 |---|---|---|
 | **Zero-Axiom Core (`becoming-verification.json`)** | `619` closure / `596` core / `9` kernel anchor files / `40,776` decls / `28,622` theorems / `0` authored axioms (`469` compiler-generated `['propext']` entries separated) | `PASS` |
-| **Extended Domains (`periphery-manifest.json`)** | `136` active (`98` Mathlib = `1` `L0-universal` + `43` `L1-L3` + `15` `L2` + `4` `L3` + `35` `bridges-domain`; `38` non-Mathlib `0`-ax `L1-L3`; `0` legacy) | `PASS` |
-| **Living Lenses (`living-lenses.json`)** | `136` modules (`{'archived-capstone': 4, 'living-lens': 120, 'spine-constructive': 2, 'spine-operational': 4, 'transverse-bridge': 6}`), `47` zero-fan-in leaves, duplicate primitives `{'FiberSplit': 0, 'ParamIndep': 0, 'FinitePrefix': 0}`, `unmapped_yet_modules = 0` | `PASS` |
-| **Alignment Guard Runtime (`daoli/` & `guarded-alignment-runtime/`)** | `8` structural checks, `16` examples (`9` proposals), **`490` core unit (`29` files) + `188` E2E (`8` files) = `678` `-O` tests** | `PASS` |
-| **Records, Atlas, Tests & Experiments** | `819` records (`788` `recorded-checked`), `272` dynamics (`8` families), `1,187` crosswalk readings, `165` test rows (`37` thesis-named: `34` ran, `4` failed, `19` mixed, `4` passed, `7` other, `3` unrun), `167` active `experiments/` dirs | `PASS` |
+| **Extended Domains (`periphery-manifest.json`)** | `137` active (`94` Mathlib = `1` `L0-universal` + `44` `L1-L3` + `12` `L2` + `4` `L3` + `33` `bridges-domain`; `43` non-Mathlib `0`-ax `L1-L3`; `0` legacy) | `PASS` |
+| **Living Lenses (`living-lenses.json`)** | `137` modules (`{'archived-capstone': 4, 'living-lens': 120, 'spine-constructive': 2, 'spine-operational': 4, 'transverse-bridge': 7}`), `47` zero-fan-in leaves, duplicate primitives `{'FiberSplit': 0, 'ParamIndep': 0, 'FinitePrefix': 0}`, `unmapped_yet_modules = 0` | `PASS` |
+| **Alignment Guard Runtime (`daoli/` & `guarded-alignment-runtime/`)** | `10` structural checks, `20` examples (`13` proposals), **`512` core unit (`32` files) + `188` E2E (`8` files) = `700` `-O` tests** | `PASS` |
+| **Records, Atlas, Tests & Experiments** | `825` records (`792` `recorded-checked`), `272` dynamics (`8` families), `1,187` crosswalk readings, `165` test rows (`37` thesis-named: `34` ran, `4` failed, `19` mixed, `4` passed, `7` other, `3` unrun), `198` active `experiments/` dirs | `PASS` |
 | **WASM/Lean Matrix & Glyph DAG** | `27` cells (`P1.1` = `oracle_known_quirk`); Glyph DAG `v3.1.0` (`30` roots, `unmapped_yet = '如'`) | `PASS` |
 
 ## 2. Rule-2 Honesty & Epistemic Firewall Invariants
@@ -25,39 +25,12 @@
 
 ## 3. Markdown Link Integrity (Three Doors + Convergence Pages)
 
-- **Checked files:** `23` files · **Local links verified:** `1786` · **Broken links:** `0` · **Missing target files:** `[]`
+- **Checked files:** `27` files · **Local links verified:** `2021` · **Broken links:** `0` · **Missing target files:** `[]`
 - All local relative markdown links across the Three Doors and `FINAL-FORM-CONVERGENCE{.zh}.md` resolve on disk.
 
 ## 4. Front-Page vs. Live-Receipt Discrepancies Caught
 
-Found **`27`** exact front-page discrepancies requiring `HC1` / navigation-template sync (detailed patch instructions in [`HC1-FRONT-SYNC-NOTES.md`](HC1-FRONT-SYNC-NOTES.md)):
+Found **`0`** exact front-page discrepancies requiring `HC1` / navigation-template sync (detailed patch instructions in [`HC1-FRONT-SYNC-NOTES.md`](HC1-FRONT-SYNC-NOTES.md)):
 
 | ID | Severity | File | Line | Category | Observed | Live Receipt |
 |---|---|---|---:|---|---|---|
-| `RT-README.zh.md-L21` | HIGH | `README.zh.md` | 21 | `runtime_test_count` | `490` 项核心单元 + `188` 项端到端（共 `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `P11-README.zh.md-L20` | MEDIUM | `README.zh.md` | 20 | `p1_1_oracle_quirk_wording` | `保留 `1` 项待修的 Lean 预言机兼容发现` | matrix.json P1.1 status='oracle_known_quirk' (Lean v4.30.0-rc2 upstream Sort (imax 1 (max u v)) = rfl elaborator quirk, distinct from Rust kernel soundness) |
-| `EXP-README.zh.md-L35` | MEDIUM | `README.zh.md` | 35 | `experiments_dir_count` | `158 个实验目录` | 167 active directories under experiments/ (per experiments/README.md and live disk scan) |
-| `RT-README.md-L24` | HIGH | `README.md` | 24 | `runtime_test_count` | `490` core unit + `188` E2E = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-README-ZH.md-L21` | HIGH | `_process/navigation/README-ZH.md` | 21 | `runtime_test_count` | `{{runtime:tests}}` 项核心单元 + `188` 项端到端（共 `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `P11-README-ZH.md-L20` | MEDIUM | `_process/navigation/README-ZH.md` | 20 | `p1_1_oracle_quirk_wording` | `保留 `1` 项待修的 Lean 预言机兼容发现` | matrix.json P1.1 status='oracle_known_quirk' (Lean v4.30.0-rc2 upstream Sort (imax 1 (max u v)) = rfl elaborator quirk, distinct from Rust kernel soundness) |
-| `EXP-README-ZH.md-L35` | MEDIUM | `_process/navigation/README-ZH.md` | 35 | `experiments_dir_count` | `158 个实验目录` | 167 active directories under experiments/ (per experiments/README.md and live disk scan) |
-| `RT-README-FIRST-SCREEN.md-L17` | HIGH | `_process/navigation/README-FIRST-SCREEN.md` | 17 | `runtime_test_count` | `{{runtime:tests}}` core unit + `188` E2E = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-HUMAN-AUDIT-GUIDE.zh.md-L13` | HIGH | `theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md` | 13 | `runtime_test_count` | `489` 项核心单元 + `188` 项端到端 = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-HUMAN-AUDIT-GUIDE.zh.md-L97` | HIGH | `theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md` | 97 | `runtime_test_count` | `489`** 项核心单元测试（另加 `tests/e2e_prc/` 下 **`188`** 项端到端测试，共 **`677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-HUMAN-AUDIT-GUIDE.md-L13` | HIGH | `theories/becoming/topics/HUMAN-AUDIT-GUIDE.md` | 13 | `runtime_test_count` | `489` core unit + `188` E2E = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-HUMAN-AUDIT-GUIDE.md-L94` | HIGH | `theories/becoming/topics/HUMAN-AUDIT-GUIDE.md` | 94 | `runtime_test_count` | `489`** core unit tests under `-O` (plus **`188`** E2E tests in `tests/e2e_prc/` = **`677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-ALIGNMENT-FOUNDATION.zh.md-L54` | HIGH | `theories/becoming/ALIGNMENT-FOUNDATION.zh.md` | 54 | `runtime_test_count` | `489` 项核心单元 + `188` 项端到端 = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-ALIGNMENT-FOUNDATION.md-L54` | HIGH | `theories/becoming/ALIGNMENT-FOUNDATION.md` | 54 | `runtime_test_count` | `489` core unit + `188` E2E = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `MW1-KERNEL.zh.md-L76` | MEDIUM | `theories/becoming/KERNEL.zh.md` | 76 | `post_mw1_record_count` | `816 条结果登记` | 819 registered results (788 recorded-checked) |
-| `MW1-KERNEL.md-L77` | MEDIUM | `theories/becoming/KERNEL.md` | 77 | `post_mw1_record_count` | `816 results register` | 819 registered results (788 recorded-checked) |
-| `EXP-FLAGSHIP-EMPIRICAL-MAP.zh.md-L5` | MEDIUM | `theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.zh.md` | 5 | `experiments_dir_count` | ``158` 个活跃文件夹` | 167 active directories under experiments/ (per experiments/README.md and live disk scan) |
-| `EXP-FLAGSHIP-EMPIRICAL-MAP.md-L5` | MEDIUM | `theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.md` | 5 | `experiments_dir_count` | ``158` active folders` | 167 active directories under experiments/ (per experiments/README.md and live disk scan) |
-| `TST66-USES.zh.md-L67` | LOW | `theories/becoming/topics/USES.zh.md` | 67 | `stale_tests_row_count` | `TESTS.zh.md]（共 `66` 行` | 165 total rows (37 thesis-named, 34 ran) in TESTS.md |
-| `TST66-USES.md-L62` | LOW | `theories/becoming/topics/USES.md` | 62 | `stale_tests_row_count` | `TESTS.md] (`66` rows` | 165 total rows (37 thesis-named, 34 ran) in TESTS.md |
-| `RT-README.zh.md-L5` | HIGH | `theories/becoming/review/README.zh.md` | 5 | `runtime_test_count` | `489` 项核心单元 + `188` 项端到端 = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-README.zh.md-L14` | HIGH | `theories/becoming/review/README.zh.md` | 14 | `runtime_test_count` | `489` 项核心单元 + `188` 项端到端 = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-README.zh.md-L48` | HIGH | `theories/becoming/review/README.zh.md` | 48 | `runtime_test_count` | `489` 项核心单元 + `188` 项端到端（共 `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-README.md-L5` | HIGH | `theories/becoming/review/README.md` | 5 | `runtime_test_count` | `489` core unit + `188` E2E = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-README.md-L14` | HIGH | `theories/becoming/review/README.md` | 14 | `runtime_test_count` | `489` core unit + `188` E2E = `677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `RT-README.md-L48` | HIGH | `theories/becoming/review/README.md` | 48 | `runtime_test_count` | `489` core unit + `188` E2E (`677` | 490 core unit + 188 E2E = 678 tests under -O |
-| `MAP77-L32` | LOW | `MAP.md` | 32 | `stale_tests_row_count` | ``77` bound tests` | 165 registered rows (37 thesis-named) in TESTS.md |

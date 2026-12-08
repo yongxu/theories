@@ -559,7 +559,7 @@ Original text owed
 
 - `s-cx-econ-schelling-commitment` · independent line `s-cx-econ-schelling-commitment` · [und](../by-language/und.md)
 - Source: Thomas C. Schelling, The Strategy of Conflict (1960), the chapters on bargaining and on commitment, as recalled; locator unverified
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — a bargainer can gain by visibly giving up options
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · **checked** by a second reader — a bargainer can gain by visibly giving up options
 
 Original text owed
 
@@ -575,7 +575,7 @@ Original text owed
 
 - `s-cx-econ-schmitt-friend-enemy-exception` · independent line `s-cx-econ-schmitt-friend-enemy-exception` · [und](../by-language/und.md)
 - Source: Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922), friend-enemy criterion and state of exception; page unverified
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — friend-enemy reduction and sovereign state of exception
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · **checked** by a second reader — friend-enemy reduction and sovereign state of exception
 
 Original text owed
 

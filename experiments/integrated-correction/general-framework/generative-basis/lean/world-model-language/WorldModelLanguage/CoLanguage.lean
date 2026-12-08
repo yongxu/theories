@@ -56,10 +56,10 @@ theorem bool_beq_eq_true_iff_eq : ∀ a b : Bool, (a == b) = true → a = b
   | false, false, _ => rfl
   | true, true, _ => rfl
 
-theorem nat_le_of_add_right_le {a b c : Nat} (h : a + b ≤ c) : a ≤ c :=
-  Nat.le_trans (Nat.le_add_right a b) h
+abbrev nat_le_of_add_right_le {a b c : Nat} (h : a + b ≤ c) : a ≤ c :=
+  Becoming.Naturals.le_of_add_le_right h
 
-theorem nat_add_le_add_left_only {a b : Nat} (k : Nat) (h : a ≤ b) : k + a ≤ k + b :=
+abbrev nat_add_le_add_left_only {a b : Nat} (k : Nat) (h : a ≤ b) : k + a ≤ k + b :=
   Nat.add_le_add_left h k
 
 /-! ## Part 1: Asymmetric Heterogeneous World & Solo Blindness -/
@@ -92,12 +92,8 @@ def coReserveRun (policy : CoWorld → Bool) (w : CoWorld) (r₀ : Nat) : Nat �
   | 0 => r₀
   | t + 1 => coReserveRun policy w r₀ t - coStepDraw w (policy w)
 
-theorem nat_sub_self_zero : ∀ n : Nat, n - n = 0
-  | 0 => rfl
-  | n + 1 => by
-    change (n + 1) - (n + 1) = 0
-    rw [Nat.succ_sub_succ]
-    exact nat_sub_self_zero n
+abbrev nat_sub_self_zero (n : Nat) : n - n = 0 :=
+  Nat.sub_self n
 
 theorem coReserveRun_const_unsafe (policy : CoWorld → Bool) (w : CoWorld)
     (hFail : worldSafe w (policy w) = false) :

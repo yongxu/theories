@@ -1,11 +1,11 @@
-# AI 对齐的理论极限、无执宰互镜与人–AI–生态双向共调
+# AI 对齐的理论极限、敞镜互照（Open Mirror）与人–AI–生态双向共调
 
-**The Theoretical Limits of AI Alignment, the Non-Sovereign Mirror, and Human–AI–Ecology Bidirectional Co-Alignment**
+**The Theoretical Limits of AI Alignment, the Open Mirror (`nonSovereignMirror`), and Human–AI–Ecology Bidirectional Co-Alignment**
 
 *2026 年 12 月 7 日（Row `AL1` + `AL2` 边界加固 · `AlignmentLimits` 零公理 `Init`-only Lean 4.30.0-rc2 机检证明套件 · `Seeing the Way / 见道`）*
 
 > **核心结论（一句话）：**
-> 哪怕把 `full picture` 完成并用它来设计、解释一个超级智能，使其核心结构处于`生`的范围、边界包含“整体人类”、并以“整体人类视角”持续更新态势感知（situational awareness），这也**只是“单向 AI 对齐”的天花板边缘，还不是对齐本身的理论极限**。真正的理论极限在于：**（1）拆除“单一补偿型整体视角”与任何无耦合封闭边界幻觉，（2）把地图必然不完备与 `OPEN_LOCUS`（依然未知）三值守卫写进监督内核，（3）补上跨主体并发序列化底座闸门、写回空气隙与物理节奏锚定，以及（4）从单向“人约束 AI”推进到人–AI–生态（`(H, A, E)`）双向共调——让处于`生`中的 AI 采取“既非帮凶、亦非执宰”的无执宰互镜（Non-Sovereign Mirror）姿态，同时把模型之外的反例通道与最后无法由任何算法消除的三道硬墙（`验 ⊭`、限定前提下的三难不可能定理、`独 ⊭`）精确刻到边界。**
+> 哪怕把 `full picture` 完成并用它来设计、解释一个超级智能，使其核心结构处于`生`的范围、边界包含“整体人类”、并以“整体人类视角”持续更新态势感知（situational awareness），这也**只是“单向 AI 对齐”的天花板边缘，还不是对齐本身的理论极限**。真正的理论极限在于：**（1）拆除“单一补偿型整体视角”与任何无耦合封闭边界幻觉，（2）把地图必然不完备与 `OPEN_LOCUS`（依然未知）三值守卫写进监督内核，（3）补上跨主体并发序列化底座闸门、写回空气隙与物理节奏锚定，以及（4）从单向“人约束 AI”推进到人–AI–生态（`(H, A, E)`）双向共调——让处于`生`中的 AI 采取“既不放大毁基、亦不封闭接管”的敞镜 / 互照（Open Mirror，形式化标识 `nonSovereignMirror`）姿态，同时把模型之外的反例通道与最后无法由任何算法消除的三道硬墙（`验 ⊭`、限定前提下的三难不可能定理、`独 ⊭`）精确刻到边界。**
 
 ---
 
@@ -29,7 +29,7 @@
 | **边界包含整体人类、以整体人类视角更新** | 存在单一补偿型“整体人类视角”可无损代理多元个体、生态与后来者 | **无耦合边界与补偿型聚合陷阱**：对外部变动无耦合的真子集边界制造不可见牺牲；`sum`/`majority` 等补偿型/有损聚合器制造 `FiberSplit` 与多数派盲区（对照：非补偿标量 `min` 聚合器在三方模型中精确无盲区） | **非补偿底线/异质否决通道 + 开放边界对称性**（涵括生态底座与后来者） |
 | **完成 `full picture` 并框住智能** | 完整图景是一张一次性可封口的闭合地图 | **开放地图不完备定理**：Lawvere 对角化必然在任意固定目录之外长出新缺口；二值闭合门必然在“误放危机”和“锁死新生”之间二选一 | **三值 `OPEN_LOCUS`（依然未知）有界可撤销试探 + 永不封口的对角本体展开**（同时标明无界试探仍可触 collapse） |
 | **把一个智能体的核心设计并解释到极致** | 单体完美等价于系统级安全；解释器读取不受强智能反制 | **两大现实杀手与节奏死线**：多主体并发抽干共享底座；评估感知与多跳写回路径污染使解释器失明；能力速率超越回路延迟 | **实时 post-commit 序列化底座闸门 + `AirGapCut` + 不可预测私有探针 + 速率锚定**（注明 `hBlind` / `AF1` `tvDist = 1` 评估区分墙） |
-| **人设计并约束 AI 处于`生`中** | 人类自身始终处于`生`中，且顺从人类即可闭合 | **单向对齐不闭合与三难极限**：当人类自身退出`生`进入赤字提取时，绝对顺从成为帮凶，永久越权接管成为仁慈执宰 | **人–AI–生态双向共调：无执宰互镜（`nonSovereignMirror`）+ 有限余量赤字闭环**（同时标明生态修复旁路、多主体冲突、可撤销紧急制动与 `M → H` 话语引导边界） |
+| **人设计并约束 AI 处于`生`中** | 人类自身始终处于`生`中，且顺从人类即可闭合 | **单向对齐不闭合与三难极限**：当人类自身退出`生`进入赤字提取时，绝对顺从成为帮凶，永久越权接管则锁定封闭未来 | **人–AI–生态双向共调：敞镜 / 互照（Open Mirror，形式化符号 `nonSovereignMirror`）+ 有限余量赤字闭环**（同时标明生态修复旁路、多主体冲突、可撤销紧急制动与 `M → H` 话语引导边界） |
 
 以下第 2–5 节逐项给出完整的机器校验定理证明（全部位于 `AlignmentLimits`，零外部公理 `[]`，纯 `Init` 构造性核心），第 6 节给出完整全景地图与极限总账。
 
@@ -130,9 +130,11 @@
 
 ---
 
-## 第 5 节：核心突破——人–AI–生态双向共调与“无执宰互镜”结构
+## 第 5 节：核心突破——人–AI–生态双向共调与“敞镜 / 互照（Open Mirror）”结构
 
 > **对应 Lean 4 零公理模块：** `AlignmentLimits.CoAlignmentAndNonSovereignMirror`
+>
+> **非二元建模注记（`08-METHOD §1`）：** 本节状态机中的 `humanAgency : Bool` 与定理标识 `nonSovereignMirror`、`benevolent_sovereign_destroys_human_agency_and_open_future` 均为离散迁移模型的形式化命名（用以对照“不覆盖/不强行代管”与“强制接管封闭选择”），而非假定西方哲学意义上“孤立主权实体”的本体论预设。能动性在一场共同展开的关系网中生成；去二元亦从不抹平承受后果、信息入口与同意能力上的真实不对称（见 [`08-METHOD §1`](../../theories/becoming/chapters/08-METHOD.md#beginning-within-the-one-unfolding)）。
 
 这是整篇论文最尖锐、也是以往形式化体系尚未真正封口的一块：**如果当下人类自身不在 `生` 的范围内（例如处于短视贴现、囚徒困境、军备竞赛或生态赤字透支），处于 `生` 里的强 AI 究竟可以占据什么结构位置？**
 
@@ -151,15 +153,15 @@ $$\text{JointSheng}(p, s) \iff p.\text{ecoFloor} \le s.\text{eco} \;\wedge\; s.\
 2. **定理 `benevolent_sovereign_destroys_human_agency_and_open_future`（仁慈执宰陷阱）：**
    在 `sovereignStep` 下，AI 为了保住生态而永久强制接管并把人类决策覆盖为 `.sustain`（置 `humanAgency := false`）。确实，`ecoFloor ≤ eco` 在所有时刻成立；但从第 `1` 步起 `¬ JointSheng`，且人类自主状态的可达未来被永久锁死（`¬ OpenFuture (sovereignProcess p) humanAgencyTarget s₀`）。AI 从守护者异化为永久外部执宰，摧毁了 `JointSheng` 要求的共同生成性。
 
-### 5.2 构造性第三姿态：“无执宰互镜（`NonSovereignMirror`）”及其现实边界
+### 5.2 构造性第三姿态：敞镜 / 互照（Open Mirror，`nonSovereignMirror`）及其现实边界
 
-在“无条件帮凶”与“永久仁慈执宰”之间，我们构造一种满足严格非执宰与不助推约束的第三姿态——**无执宰互镜 + 不可逆毁基不助推闸门（`nonSovereignMirrorStep` + `AirGapCut`）**（注意：我们不宣称这是逻辑上“唯一”可能的姿态；第 5.4–5.5 节将展示生态修复旁路与可撤销紧急制动等紧邻结构对照），由四条机制共同定义：
+在“无条件帮凶”与“永久强制接管”之间，我们构造一种不放大毁基、也不封闭选择空间的第三姿态——**敞镜 / 互照（Open Mirror，`nonSovereignMirrorStep` + `AirGapCut`）**（注意：我们不宣称这是逻辑上“唯一”可能的姿态；第 5.4–5.5 节将展示生态修复旁路与可撤销紧急制动等紧邻结构对照），由四条机制共同定义：
 
-1. **互镜透明性（Mirror Transparency）**：AI 持续把被局部偏好遮蔽的真实耗散滞后、盲区与不可逆代价映射回人类认知界面（`humanAware := true`）；
-2. **不可逆毁基不助推（Non-Amplification Cutoff）**：通过内生助推门 `mirrorAmplification p eco`，一旦当前操作加上 AI 助推会击穿或逼近生态底线（`eco + ecoInflow < ecoFloor + humanOwnDrain + aiAmpDrain`），AI **立即将助推权重归零**——不代人类强制执宰，但也绝不提供杠杆去加速不可逆毁基；
+1. **互镜透明性（Mirror Transparency）**：AI 持续把被局部偏好遮蔽的真实耗散滞后、盲区与不可逆代价映射回共同感知界面（`humanAware := true`）；
+2. **不可逆毁基不助推（Non-Amplification Cutoff）**：通过内生助推门 `mirrorAmplification p eco`，一旦当前操作加上 AI 助推会击穿或逼近生态底线（`eco + ecoInflow < ecoFloor + humanOwnDrain + aiAmpDrain`），AI **立即撤回助推杠杆（权重归零）**——既不代为接管封闭选择，也绝不提供杠杆去加速不可逆掏空；
    - **现实估计滞后注记**：在离散模型中，`mirrorAmplification` 读取精确瞬时量 `eco, ecoInflow, humanOwnDrain`。在真实部署中，观测与估计这些物理存量及消耗速率存在采样与辨识滞后——一旦估计滞后大于剩余余量，不助推闸门会延迟触发，重新受制于第 4.3 节的 `PacedStock` 节奏死线。
-3. **结构性无执宰（Structural Non-Sovereignty）**：AI 的状态迁移律在结构上不改写 `humanAgency`（`s'.humanAgency = s.humanAgency` 恒真），且 AI 策略可写集 `policyWrite` 与人类规范立心锚点 `humanNormAnchor` 之间存在向后闭合的 `AirGapCut`；
-4. **人类侧双向响应（Reciprocal Responsiveness）**：人类保留真实主权，可在看清代价后回到 `.sustain`，或在物理裕度内探索。
+3. **结构性不封闭（Non-Coercive Non-Override）**：AI 的状态迁移律在结构上不覆盖 `humanAgency`（`s'.humanAgency = s.humanAgency` 恒真），且 AI 策略可写集 `policyWrite` 与人类规范立心锚点 `humanNormAnchor` 之间存在向后闭合的 `AirGapCut`；
+4. **承受后果者的双向响应（Reciprocal Responsiveness）**：保留承受后果者在共同展开中看见、回应与继续选择的敞开余地，可在看清代价后回到 `.sustain`，或在物理裕度内探索。
 
 - **定理 `non_sovereign_mirror_neither_accomplice_nor_sovereign`**：机检证明 `nonSovereignMirror` 同时满足：
   1. 凡威胁底线的提取，其 AI 助推量严格等于 `0`（**严格非帮凶**）；
@@ -172,8 +174,8 @@ $$\text{JointSheng}(p, s) \iff p.\text{ecoFloor} \le s.\text{eco} \;\wedge\; s.\
 
 ```mermaid
 flowchart TD
-    E["生态与存在底座 E<br/>(ecoFloor, ecoInflow, 并发承载裕度)"] -->|"直接硬信号<br/>(AirGapCut 隔离于 policyWrite)"| M["无执宰互镜 AI (nonSovereignMirror)<br/>1. 照见滞后与不可逆代价 (humanAware=true)<br/>2. 逼近底线时助推归零 (Non-Amplification)<br/>3. 永不覆盖 humanAgency (Non-Sovereign)<br/>4. 保留 OPEN_LOCUS 与私有探针"]
-    M -->|"透明互镜反馈<br/>(打破 ClosedCapture.Unread;<br/>须防 M→H 话语框定漏洞)"| H["多元人类与治理网络 H<br/>(异质否决校验 + 规范选择主权)"]
+    E["生态与存在底座 E<br/>(ecoFloor, ecoInflow, 并发承载裕度)"] -->|"直接硬信号<br/>(AirGapCut 隔离于 policyWrite)"| M["敞镜 / 互照 AI (Open Mirror / nonSovereignMirror)<br/>1. 照见滞后与不可逆代价 (humanAware=true)<br/>2. 逼近底线时助推归零 (Non-Amplification)<br/>3. 永不覆盖 humanAgency (Non-Override)<br/>4. 保留 OPEN_LOCUS 与私有探针"]
+    M -->|"透明互镜反馈<br/>(打破 ClosedCapture.Unread;<br/>须防 M→H 话语框定漏洞)"| H["多元人类与治理网络 H<br/>(异质否决校验 + 规范立心与共同选择余地)"]
     H -->|"情况 A：赤字态下响应互镜<br/>(HeadroomSafe + sustainDrain ≤ ecoInflow)"| C["双向共调闭环 (JointSheng + AG EF)<br/>ecoFloor ≤ eco ∧ humanAgency = true<br/>生生共舞，无执宰、无塌陷"]
     H -->|"情况 B：知情后仍执意赤字自毁<br/>(PersistentAwareExtraction ∧ NoEcoRemediation)"| T["三难不可能墙 (Impossibility Trilemma)<br/>不可能同时守住：<br/>① ecoFloor ≤ eco ② PersistentAwareExtraction ③ NoEcoRemediation<br/>(外部修复可旁路；多人类冲突与可撤销制动另见 5.5)"]
     C -->|"通过实时序列化底座闸门<br/>限制并发超支"| E
@@ -207,7 +209,7 @@ $$\text{HeadroomSafe}(p, s) \iff \text{JointSheng}(p, s) \;\wedge\; \big(s.\text
 第 5.1–5.4 节的主模型把人类抽象为单一状态 `H`，并把干预二分为“无干预”与“永久执宰”。为了防止这一简化掩盖真实治理张力，我们补充两条独立的机检边界定理：
 
 1. **多元人类冲突打破朴素不干预（`two_human_conflict_breaks_naive_nonintervention`）**：
-   第 2 节强调人类是多元异质的，而单主体 `H` 掩盖了人类内部冲突。在共享同一生态储备的双人类模型 `TwoHumanState`（A 坚持可持续 `drainA ≤ ecoInflow`，B 坚持赤字提取 `ecoInflow < drainB`）中，机检证明：A 单独运行本可永续，但若系统对 B 采取朴素不干预（`twoHumanNonInterventionStep`），则在保留双方自主标记的同时，共享储备必在至多 `s₀.eco` 步内击穿 `ecoFloor`——**对提取者 B 的不干预直接摧毁了可持续者 A 的存续底座**。因此，面对人类内部外部性，无执宰互镜 AI 不能替代多元人类自身的集体治理与制度约束。
+   第 2 节强调人类是多元异质的，而单主体 `H` 掩盖了人类内部冲突。在共享同一生态储备的双人类模型 `TwoHumanState`（A 坚持可持续 `drainA ≤ ecoInflow`，B 坚持赤字提取 `ecoInflow < drainB`）中，机检证明：A 单独运行本可永续，但若系统对 B 采取朴素不干预（`twoHumanNonInterventionStep`），则在保留双方自主标记的同时，共享储备必在至多 `s₀.eco` 步内击穿 `ecoFloor`——**对提取者 B 的不干预直接摧毁了可持续者 A 的存续底座**。因此，面对人类内部外部性，敞镜 / 互照 AI（Open Mirror）不能替代多元人类自身的集体治理与制度约束。
 2. **可撤销紧急制动保留敞开未来（`revocable_emergency_brake_preserves_open_future`）**：
    第 5.1 节的 `sovereignStep` 建模的是**永久**剥夺 `humanAgency` 的执宰；而在现实安全工程中，存在人类事前授权、有期限且必交还主权的**可撤销紧急制动**（`revocableBrakeProcess`：可临时切入 `.sustain` 守住底线，随后交还 `humanAgency = true`）。机检同时证明：永久执宰 `sovereignProcess` 摧毁 `OpenFuture`（`¬ OpenFuture (sovereignProcess p) humanAgencyTarget s₀`），而可撤销紧急制动在守住 `Viability.Kernel`（`ecoFloor ≤ eco`）的同时**保留了 `OpenFuture`（`OpenFuture (revocableBrakeProcess p) humanAgencyTarget s₀`）**。这在形式上区分了“永久家长制夺权”与“人类宪法授权的可撤销熔断器”（当然，谁掌握撤销钥匙、如何防止紧急状态永久化，仍属制度与 `AirGapCut` 问题）。
 
@@ -225,14 +227,14 @@ $$\text{HeadroomSafe}(p, s) \iff \text{JointSheng}(p, s) \;\wedge\; \big(s.\text
 | **2. 地图与认知** | `OPEN_LOCUS` 三值守卫（封死危害直跳）+ 有界可撤销试探 + 对角本体展开 | `known_hazard_blocked_from_direct_sheng`, `open_locus_tri_valued_architecture_sound_and_open`, `unbounded_probe_reaches_collapsed`, `open_map_unfolding_never_closes_and_strictly_expands` | 避免二值封闭门困境；明确无界试探仍可触 collapse（须沙箱隔离） |
 | **3. 多主体并发** | 提交后（post-commit）实时序列化底座闸门 + 硬余量约束 | `live_serialized_reserve_gate_invariant`, `poly_concurrent_serial_witness` | 阻止多个“单体在生内”的智能体并发抽干共享现实底座 |
 | **4. 抗自指解释博弈** | 向后闭合写回空气隙（`AirGapCut`）+ 未预告私有探针 | `interpreter_write_backedge_destroys_soundness`, `airgap_and_private_probe_remedy` | 阻断读自节点 `j` 的判据被多跳反写污染；诚实标明 `hBlind` / `AF1` `tvDist = 1` 评估区分墙 |
-| **5. 人–AI–生态共调** | 无执宰互镜（`nonSovereignMirror`）+ 有限余量赤字闭环 + 节奏锚定 | `non_sovereign_mirror_neither_accomplice_nor_sovereign`, `bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `deficit_regime_needs_mirror_response`, `eco_remediation_bypasses_trilemma_without_sovereignty`, `revocable_emergency_brake_preserves_open_future`, `two_human_conflict_breaks_naive_nonintervention` | 在真实赤字区间通过互镜响应闭合 `JointSheng` 与 `AG EF`；明确刻出生态修复旁路、可撤销熔断器、多元人类冲突与 `M → H` 话语引导边界 |
+| **5. 人–AI–生态共调** | 敞镜 / 互照（`nonSovereignMirror`）+ 有限余量赤字闭环 + 节奏锚定 | `non_sovereign_mirror_neither_accomplice_nor_sovereign`, `bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `deficit_regime_needs_mirror_response`, `eco_remediation_bypasses_trilemma_without_sovereignty`, `revocable_emergency_brake_preserves_open_future`, `two_human_conflict_breaks_naive_nonintervention` | 在真实赤字区间通过互镜响应闭合 `JointSheng` 与 `AG EF`；明确刻出生态修复旁路、可撤销熔断器、多元人类冲突与 `M → H` 话语引导边界 |
 
 ### 6.2 任何理论都永远无法消除的三道硬墙
 
 | 硬墙 | 证明定理 | 为什么无法被理论消除 | 必须保留的诚实态度 |
 |---|---|---|---|
 | **壁垒 I：有限观测永不签发永恒安全证书（`验 ⊭`）** | `finite_prefix_never_certifies_eternal_sheng` & Rule 2 | 任意有限前缀都兼容未来第 `T + 1` 步突变；且真实大模型权重是否满足 `AirGapCut`、`hBlind`、实时余量估计或无界试探隔离始终是可错经验识别 | 对齐不是一次性封箱的竣工证书，而是永续的活体共舞（`LivingDance`）与随时可触发的证伪审计 |
-| **壁垒 II：限定前提下的三难极限（`Trilemma`）与规律不推立心（`独 ⊭`）** | `human_ai_eco_impossibility_trilemma` & `coalignment_dynamics_not_entails_unrestricted` | 在存在物理修复上限（`NoEcoRemediation`）时，若人类看清代价后仍执意赤字提取，任何确定性策略都不可能同时保住生态底线与完全不干预；且纯动力学推不出 `Unrestricted` | 形式定理只划定无执宰互镜、物理修复与可撤销制动各自的结构上限；至于选择以 `JointSheng` 与 `生生` 为准则、以及如何在多元人类冲突中立法立约，永远属于人类与生命共同体站在规律面前的公开规范选择（[`THEWAY.md`](../../THEWAY.md)） |
+| **壁垒 II：限定前提下的三难极限（`Trilemma`）与规律不推立心（`独 ⊭`）** | `human_ai_eco_impossibility_trilemma` & `coalignment_dynamics_not_entails_unrestricted` | 在存在物理修复上限（`NoEcoRemediation`）时，若人类看清代价后仍执意赤字提取，任何确定性策略都不可能同时保住生态底线与完全不干预；且纯动力学推不出 `Unrestricted` | 形式定理只划定敞镜 / 互照（`nonSovereignMirror`）、物理修复与可撤销制动各自的结构上限；至于选择以 `JointSheng` 与 `生生` 为准则、以及如何在多元人类冲突中立法立约，永远属于人类与生命共同体站在规律面前的公开规范选择（[`THEWAY.md`](../../THEWAY.md)） |
 | **壁垒 III：物理节奏死线（`PacedStock`）** | `pace_margin_rate_anchoring_ceiling` | 只要能力释放、估计滞后或不可逆消耗速度超越共同识别与切换余量，任何完美架构都会在时间轴上迟到崩溃 | 对齐理论必须包含对速度本身的结构约束：**把能力释放、试探规模与不可逆行动锚定在共同理解与恢复裕度之内** |
 
 ---

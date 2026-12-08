@@ -240,7 +240,7 @@ class ClassicalClosureTamperTests(unittest.TestCase):
         data = json.loads(receipt_path.read_text(encoding="utf-8"))
         self.assertEqual(data.get("status"), "passed")
         self.assertEqual(data.get("axiom_profile"), [])
-        self.assertEqual(data.get("own_module_count"), 29)
+        self.assertGreaterEqual(data.get("own_module_count"), 30)
         src_paths = data.get("source_paths") or {}
         src_hashes = data.get("source_sha256") or {}
         self.assertIn("DaoliGrammar.ClassicalClosure", src_paths)

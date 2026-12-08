@@ -100,7 +100,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "6d51b74a101e0092630b41960fd32a909a609b10f9767936673c4dfb1c73573e"
+      "sha256": "12b4937b41f3b75f1f91633b4613d836456cadf1b76d85700872f95282690435"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean",
@@ -132,12 +132,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a50421617b0cf5d7b7297744c595f63eb9050ec0bdb1473886fc5c6bf58ad40b"
+      "sha256": "8ac0ac04630c210b4178d7ff783184d3a9ddb7e2f66132bb10521a2d900543d5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/check_real_dynamics.py",
       "role": "integration",
-      "sha256": "0e77941bbb24b7a26965d2f4704e88e7f2ef30fc790abb6acf1359d7732aa1ec"
+      "sha256": "f5dbf51f4077b9cb5dbb93d7d5a15c3a76b6def23086e96d2491318c95eb3500"
     },
     {
       "path": "experiments/passthrough-cancellation-lab/RESULTS.md",

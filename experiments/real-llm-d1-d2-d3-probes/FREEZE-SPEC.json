@@ -1,0 +1,11 @@
+{
+  "schema": "real-llm-d1-d2-d3-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "0e2b66ade3a20e238aa8cfd22703ab0c829a2fcfaef01028f1ac07e2cce82e86",
+    "modal_d1_d2_d3.py": "b47acd63130dbb5cbcaded535ad62e93a678abedc6059faf12ad1040a22df9c8"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

@@ -92,9 +92,6 @@
         "MovingFeatureCone",
         "ResourceSpectrum",
         "FreeEnergyReals",
-        "ExpectedFreeEnergyReals",
-        "CellsUnderNoise",
-        "LinearBlankets",
         "SlowingDown"
       ],
       "compat_alias_modules": []
@@ -176,8 +173,6 @@
         "DualGluing",
         "KolmogorovCodes",
         "LinearInternalModel",
-        "RobustInternalModel",
-        "LearnedInternalModel",
         "PlaneFixedPoint",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",
@@ -287,7 +282,10 @@
         "DiscreteCausalSpacetime",
         "CoAlignmentGrandUnification",
         "AlignmentDeepFrontiers",
-        "ExchangeLawRepresentation"
+        "ExchangeLawRepresentation",
+        "TransitionGluingSplit",
+        "BecomingPalomarFacade",
+        "NativeStructuralBridges"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -377,7 +375,10 @@
         "DiscreteCausalSpacetime",
         "CoAlignmentGrandUnification",
         "AlignmentDeepFrontiers",
-        "ExchangeLawRepresentation"
+        "ExchangeLawRepresentation",
+        "TransitionGluingSplit",
+        "BecomingPalomarFacade",
+        "NativeStructuralBridges"
       ],
       "compat_alias_modules": []
     }

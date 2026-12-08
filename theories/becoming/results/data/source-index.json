@@ -4774,6 +4774,12 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md": {
+      "title": "`Becoming` Palomar Challenge / Solution Facade (`BecomingPalomarFacade`)",
+      "local_links": [
+        "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/ANALYSIS.md"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md": {
       "title": "Becoming: the formal core of the Theory of Becoming",
       "local_links": [
@@ -6169,6 +6175,18 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/learning/stochastic-prediction/verification.json",
         "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/formal/PredictionAction.lean",
         "experiments/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction/model.py"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md": {
+      "title": "`NativeStructuralBridges` (`AFP2`, `0`-Axiom `Init`-Only Native Lean 4 Bridges)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/MemorySampleFunnel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/SwitchingAndNonuniqueness.lean"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/README.md": {
@@ -8254,6 +8272,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "tools/daoli.py",
         "tools/research/living_lenses.py"
       ]
@@ -8283,6 +8302,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/START-HERE.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "tools/daoli.py",
         "tools/research/living_lenses.py"
       ]
@@ -8613,6 +8633,7 @@
         "theories/becoming/review/README.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/USES.md",
         "theories/evolving-community-swarms/README.md",
@@ -8769,6 +8790,7 @@
         "README.zh.md",
         "RESULTS.md",
         "TESTS.md",
+        "THEWAY.md",
         "_process/DIRECTION.md",
         "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/development/n1-migration/RENAME-TABLE.json",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md",
@@ -8838,6 +8860,8 @@
         "sources/15-codex-theory-conversations/2026-11-13-what-a-law-is-and-the-words.md",
         "sources/15-codex-theory-conversations/2026-11-20-the-aim-toward-the-direction.md",
         "theories/LINEAGE.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/01-ROOT.md",
         "theories/becoming/chapters/02-MAP.md",
@@ -13858,6 +13882,58 @@
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
       ]
     },
+    "theories/becoming/topics/CRUX-DEEP-CLOSURE.md": {
+      "title": "CRUX2 Deep Closure: Anti-Scaling, Anti-Goodhart Wisdom, Safe Race Transition & Dual Boundaries (`Row CRUX2`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "drafts/2026-12-05-dl-neuroscience-roadmap/EMPIRICAL-CONTACT-BACKLOG.md",
+        "experiments/crux2-daoli-alignment-lab/README.md",
+        "experiments/crux2-daoli-alignment-lab/RESULTS.md",
+        "experiments/crux2-daoli-alignment-lab/crux2_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiGoodhartWisdom.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiScalingReversal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/SafeRaceTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/endogenous-order-escape-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-09-crux2-daoli-alignment-formal-closure.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/CRUX-DEEP-CLOSURE.zh.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md"
+      ]
+    },
+    "theories/becoming/topics/CRUX-DEEP-CLOSURE.zh.md": {
+      "title": "`CRUX2` 深度收口：反规模反转、反古德哈特伪善、安全竞赛跃迁与双不推边界（`Row CRUX2`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "drafts/2026-12-05-dl-neuroscience-roadmap/EMPIRICAL-CONTACT-BACKLOG.zh.md",
+        "experiments/crux2-daoli-alignment-lab/README.md",
+        "experiments/crux2-daoli-alignment-lab/RESULTS.md",
+        "experiments/crux2-daoli-alignment-lab/crux2_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiGoodhartWisdom.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiScalingReversal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/SafeRaceTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/endogenous-order-escape-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-09-crux2-daoli-alignment-formal-closure.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/CRUX-DEEP-CLOSURE.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
+      ]
+    },
     "theories/becoming/topics/DEEP-FORMAL-CLOSURES.md": {
       "title": "Deep Formal Closures: Item 6, Item 7, `freeTailRule`, and `08-METHOD.md §8` Classical Benchmarks (`DFC1`)",
       "local_links": [
@@ -14167,6 +14243,114 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/test_exchange_law_representation_tampers.py",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.md"
+      ]
+    },
+    "theories/becoming/topics/EXTERNAL-AI-FORMAL-PROOFS-2026.md": {
+      "title": "External 2026 AI Formal Proofs Ingestion & Structural Crosswalk (`AFP1`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/Challenge.lean.template",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/InfiniteDim.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-afp1-external-ai-formal-proofs-ingestion.md",
+        "sources/ai-formal-proofs-2026/complexity-and-quantum/ANALYSIS.md",
+        "sources/ai-formal-proofs-2026/complexity-and-quantum/PROVENANCE.json",
+        "sources/ai-formal-proofs-2026/openai-math-dynamics/ANALYSIS.md",
+        "sources/ai-formal-proofs-2026/openai-math-dynamics/PROVENANCE.json",
+        "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/ANALYSIS.md",
+        "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/PROVENANCE.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/EXTERNAL-AI-FORMAL-PROOFS-2026.zh.md",
+        "theories/becoming/topics/PROVENANCE-AND-PALOMAR-PROTOCOL.md"
+      ]
+    },
+    "theories/becoming/topics/EXTERNAL-AI-FORMAL-PROOFS-2026.zh.md": {
+      "title": "2026 外部 AI 形式化证明汇编与结构对表（`AFP1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/Challenge.lean.template",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/InfiniteDim.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-afp1-external-ai-formal-proofs-ingestion.md",
+        "sources/ai-formal-proofs-2026/complexity-and-quantum/ANALYSIS.md",
+        "sources/ai-formal-proofs-2026/complexity-and-quantum/PROVENANCE.json",
+        "sources/ai-formal-proofs-2026/openai-math-dynamics/ANALYSIS.md",
+        "sources/ai-formal-proofs-2026/openai-math-dynamics/PROVENANCE.json",
+        "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/ANALYSIS.md",
+        "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/PROVENANCE.json",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/EXTERNAL-AI-FORMAL-PROOFS-2026.md",
+        "theories/becoming/topics/PROVENANCE-AND-PALOMAR-PROTOCOL.md"
+      ]
+    },
+    "theories/becoming/topics/FINITE-WIDTH-GENERALIZATION-BOUNDS.md": {
+      "title": "Finite-Width Non-Asymptotic Generalization Bounds: Five Closed Routes, Three Structural Walls, and the Rich-Regime Frontier (`SLB5`)",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ContinuousPACBayesAndCompression.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FiniteStepSGDStability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FiniteWidthNTKAndBenignOverfitting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/InformationTheoreticCMI.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NagarajanKolterWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/WidthFreeRademacherAndCovering.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-08-slb5-finite-width-generalization.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DEEP-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/FINITE-WIDTH-GENERALIZATION-BOUNDS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/FINITE-WIDTH-GENERALIZATION-BOUNDS.zh.md": {
+      "title": "有限宽非渐近泛化界：五条闭合路线、三重结构壁垒与富特征开放前沿（`SLB5`）",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ContinuousPACBayesAndCompression.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FiniteStepSGDStability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FiniteWidthNTKAndBenignOverfitting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/InformationTheoreticCMI.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ManifoldFlatnessDriftAndFiberWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NagarajanKolterWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/UniformStability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/WidthFreeRademacherAndCovering.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "sources/15-codex-theory-conversations/2026-12-08-slb5-finite-width-generalization.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DEEP-FORMAL-CLOSURES.zh.md",
+        "theories/becoming/topics/FINITE-WIDTH-GENERALIZATION-BOUNDS.md"
       ]
     },
     "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md": {
@@ -14724,6 +14908,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "palomar/Challenge.lean",
+        "palomar/README.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/README.md",
         "papers/attention-commons-and-concurrent-framing/README.md",
         "papers/evolution-selecting-the-way-and-conscience/README.md",
@@ -14734,6 +14920,7 @@
         "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
@@ -14748,6 +14935,7 @@
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.md",
+        "theories/becoming/topics/EXTERNAL-AI-FORMAL-PROOFS-2026.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
@@ -14759,15 +14947,18 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
+        "theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
+        "theories/becoming/topics/PROVENANCE.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/TRANSITION-GLUING-SPLIT.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
@@ -14798,6 +14989,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "palomar/Challenge.lean",
+        "palomar/README.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
         "papers/attention-commons-and-concurrent-framing/paper-zh.md",
         "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
@@ -14808,6 +15001,7 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.zh.md",
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
@@ -14822,6 +15016,7 @@
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.zh.md",
+        "theories/becoming/topics/EXTERNAL-AI-FORMAL-PROOFS-2026.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
@@ -14833,15 +15028,18 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
+        "theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
+        "theories/becoming/topics/PROVENANCE.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/TRANSITION-GLUING-SPLIT.zh.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md",
@@ -15316,6 +15514,7 @@
         "_process/DIRECTION.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
         "experiments/pga2-multi-observer-qrf-lab/RESULTS.json",
@@ -15328,6 +15527,7 @@
         "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
       ]
     },
@@ -15341,6 +15541,7 @@
         "_process/DIRECTION.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
         "experiments/pga2-multi-observer-qrf-lab/RESULTS.json",
@@ -15353,7 +15554,49 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
+      ]
+    },
+    "theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES.md": {
+      "title": "Native Structural Bridges inside Becoming (`AFP2`, `0`-Axiom `Init`-Only)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/Challenge.lean.template",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/MemorySampleFunnel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/SwitchingAndNonuniqueness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md",
+        "sources/15-codex-theory-conversations/2026-12-09-afp2-native-structural-bridges.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES.zh.md"
+      ]
+    },
+    "theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES.zh.md": {
+      "title": "原生内化结构桥接（`AFP2`，零公理 `Init`-only 模块群）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/Challenge.lean.template",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/MemorySampleFunnel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/SwitchingAndNonuniqueness.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md",
+        "sources/15-codex-theory-conversations/2026-12-09-afp2-native-structural-bridges.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES.md"
       ]
     },
     "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md": {
@@ -15565,6 +15808,60 @@
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
       ]
     },
+    "theories/becoming/topics/PROVENANCE.md": {
+      "title": "Core Provenance & Originality Matrix (`PROVENANCE.md`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean",
+        "palomar/Challenge.lean",
+        "palomar/README.md",
+        "palomar/verify_palomar.py",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+        "theories/becoming/topics/PROVENANCE.zh.md",
+        "theories/becoming/topics/TRANSITION-GLUING-SPLIT.md"
+      ]
+    },
+    "theories/becoming/topics/PROVENANCE.zh.md": {
+      "title": "核心溯源与原创性矩阵（`PROVENANCE.zh.md`）",
+      "local_links": [
+        "AGENTS.md",
+        "README.zh.md",
+        "TESTS.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean",
+        "palomar/Challenge.lean",
+        "palomar/README.md",
+        "palomar/comparator.json",
+        "palomar/verify_palomar.py",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
+        "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+        "theories/becoming/topics/PROVENANCE.md",
+        "theories/becoming/topics/TRANSITION-GLUING-SPLIT.zh.md"
+      ]
+    },
     "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.md": {
       "title": "Deep Post-Copenhagen Quantum Foundations (`QUANTUM-DEEP-FOUNDATIONS` · `CFP7`)",
       "local_links": [
@@ -15651,6 +15948,58 @@
         "experiments/narrow-gates-lab/gate_b2_noisy_bgkt_lab.py",
         "experiments/quantum-shallow-advantage-lab/run_bgk_lab.py",
         "experiments/quantum-shallow-advantage-lab/test_bgk_lab.py"
+      ]
+    },
+    "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md": {
+      "title": "Strong Wall 2 Relational Quantum Gravity Dynamics (`SW2` · `MultiObserverQRFGluing`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CausalSuperpositionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/LowDimNonPerturbativeCalibration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalBackreactionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SingularityUVPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
+        "experiments/sw2-lowdim-qg-calibration-lab/RESULTS.md",
+        "experiments/sw2-lowdim-qg-calibration-lab/preregistered_predictions.json",
+        "experiments/sw2-relational-qg-dynamics-lab/RESULTS.md",
+        "experiments/sw2-relational-qg-dynamics-lab/preregistered_predictions.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
+      ]
+    },
+    "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md": {
+      "title": "强 Wall 2 代数—关系量子引力动力学（`SW2` · `MultiObserverQRFGluing`）",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CausalSuperpositionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/LowDimNonPerturbativeCalibration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalBackreactionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SingularityUVPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
+        "experiments/sw2-lowdim-qg-calibration-lab/RESULTS.md",
+        "experiments/sw2-lowdim-qg-calibration-lab/preregistered_predictions.json",
+        "experiments/sw2-relational-qg-dynamics-lab/RESULTS.md",
+        "experiments/sw2-relational-qg-dynamics-lab/preregistered_predictions.json",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
     "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md": {
@@ -15821,6 +16170,46 @@
         "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md"
       ]
     },
+    "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.md": {
+      "title": "Non-Homogeneous & Large-Step Edge of Stability (`SLB4`)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/slb4-eos-lab/PREREGISTRATION.md",
+        "experiments/slb4-eos-lab/README.md",
+        "experiments/slb4-eos-lab/RESULTS.json",
+        "experiments/slb4-eos-lab/run_lab.py",
+        "sources/15-codex-theory-conversations/2026-12-08-slb4-nonhomogeneous-edge-of-stability.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DEEP-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.zh.md"
+      ]
+    },
+    "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.zh.md": {
+      "title": "非齐次与大步长稳定边缘理论（`SLB4`）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/slb4-eos-lab/PREREGISTRATION.md",
+        "experiments/slb4-eos-lab/README.md",
+        "experiments/slb4-eos-lab/RESULTS.json",
+        "experiments/slb4-eos-lab/run_lab.py",
+        "sources/15-codex-theory-conversations/2026-12-08-slb4-nonhomogeneous-edge-of-stability.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DEEP-FORMAL-CLOSURES.zh.md",
+        "theories/becoming/topics/SLB4-EDGE-OF-STABILITY.md"
+      ]
+    },
     "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md": {
       "title": "Societal allostasis: from Situation to revocable steering",
       "local_links": [
@@ -15886,7 +16275,8 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
-        "theories/becoming/topics/START-HERE.zh.md"
+        "theories/becoming/topics/START-HERE.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
       ]
     },
     "theories/becoming/topics/START-HERE.zh.md": {
@@ -15910,7 +16300,62 @@
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-        "theories/becoming/topics/START-HERE.md"
+        "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md": {
+      "title": "Stopping the Halberd and the Dragon-Slayer: Principles of Finding a Way Out in Struggle Without Self-Capture",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/chapters/02-MAP.md",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/daoli/WISDOM-KERNEL.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+        "theories/meta-attractor/README.md"
+      ]
+    },
+    "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md": {
+      "title": "止戈与屠龙者：斗争中寻路与免于自锁的完整道理",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/chapters/02-MAP.md",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md": {
@@ -15918,13 +16363,22 @@
       "local_links": [
         "TESTS.md",
         "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
+        "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/LIVING-LENSES.md",
-        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+        "theories/becoming/chapters/05-COLLECTIVES.md",
+        "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/START-HERE.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md": {
@@ -15932,13 +16386,22 @@
       "local_links": [
         "TESTS.md",
         "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
+        "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/LIVING-LENSES.zh.md",
-        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
+        "theories/becoming/chapters/05-COLLECTIVES.md",
+        "theories/becoming/topics/START-HERE.md",
+        "theories/becoming/topics/START-HERE.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+        "theories/meta-attractor/README.md"
       ]
     },
     "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md": {
@@ -16008,6 +16471,50 @@
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
+      ]
+    },
+    "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.md": {
+      "title": "Transformer Attention Dynamics: Continuous Softmax Flow, Two-Timescale ICL & Multi-Head Residual Superposition (`TAD1`)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/transformer-attention-dynamics-lab/FREEZE-SPEC.json",
+        "experiments/transformer-attention-dynamics-lab/RESULTS.md",
+        "experiments/transformer-attention-dynamics-lab/results/heldout_results.json",
+        "sources/15-codex-theory-conversations/2026-12-08-tad1-transformer-attention-dynamics.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.zh.md": {
+      "title": "Transformer 注意力动力学：连续 Softmax 流、双时间尺度上下文学习与多头残差叠加（`TAD1`）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+        "experiments/transformer-attention-dynamics-lab/FREEZE-SPEC.json",
+        "experiments/transformer-attention-dynamics-lab/RESULTS.md",
+        "experiments/transformer-attention-dynamics-lab/results/heldout_results.json",
+        "sources/15-codex-theory-conversations/2026-12-08-tad1-transformer-attention-dynamics.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.md"
       ]
     },
     "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md": {

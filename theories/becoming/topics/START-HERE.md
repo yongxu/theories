@@ -14,8 +14,8 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 
 ## 2. Three proved mechanisms (and where each stops)
 
-1. **Optimization drains what the goal cannot see.** Under trade-off (`room`), every optimum rising with coupled inputs pushes every uncoupled condition to its eligible floor ([record](../results/records/what-an-optimum-does-beyond-what-couples-in.md)). *Stops:* trade-off is a premise, not a value verdict.
-2. **A rule reset only from the share it favours can lock.** Under three noiseless conditions, a self-resetting rule can stay locked as uncoupled losses grow ([record](../results/records/closed-capture.md)). *Stops:* noise or open feedback can break it; real systems must be tested.
+1. **Optimization drains conditions uncoupled from the goal.** Under trade-off (`room`), every optimum rising with coupled inputs leaves every uncoupled condition at its eligible floor ([record](../results/records/what-an-optimum-does-beyond-what-couples-in.md)). *Stops:* trade-off is a premise, not a value verdict.
+2. **A loop reset only from the favoured share can stay invariant.** Under three noiseless conditions, a self-resetting selection loop enters a closed invariant and stays fixed even as uncoupled losses grow ([record](../results/records/closed-capture.md)). *Stops:* noise or open feedback can break the invariant; real systems must be tested.
 3. **Late warnings fail once the reserve clock runs out.** Acting on `a`-step-old noiseless readings against speed `d`/step has exact worst-case error `d·a` ([record](../results/records/the-cost-of-acting-on-old-readings.md)). On a `6`-unit reserve witness (`sharedFacadePlant`, drain `2`/step, floor `1`), a reserve monitor switches at step `1` and stays safe forever; every sound facade-only monitor stays blind through step `3` and hits `0` ([`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L830-L888)). *Stops:* survival needs post-switch headroom and a safe fallback.
 
 ## 3. What happened in the tests
@@ -36,4 +36,4 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 
 ## 5. Next
 
-[Warp & Weft Living Lenses (4 Pillars + Toolkits)](../LIVING-LENSES.md) · [Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [3-Layer Bipolar × Plural-Harmonic Nexus](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).
+[Warp & Weft Living Lenses (4 Pillars + Toolkits)](../LIVING-LENSES.md) · [Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [Strategic Struggle & Game Dynamics](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [3-Layer Bipolar × Plural-Harmonic Nexus](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).

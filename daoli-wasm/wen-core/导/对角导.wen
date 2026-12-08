@@ -1,0 +1,86 @@
+// 《对角导》—— Becoming.Kernel.Diagonal 全十八律（引 素序 / 四展开，零前导重复，6 母律继承 + 12 域律导出）
+引 素序;
+引 四展开;
+
+// 1. 折叠自 四展开 的 9 条导出律
+律 Says.congr.{u,v} {A:Type u} {B:Type v} {same:B→B→命}
+    (trans:∀ b b' b'':B, same b b' → same b' b'' → same b b'')
+    {ψ:A→A→B} {g g':A→B} (h:Says.{u,v} A B same ψ g) (e:∀ x:A, same (g x) (g' x)):
+    Says.{u,v} A B same ψ g' 证
+  确 (@ex_elim.{succ u} A (函 (a:A)=>∀ x:A, same (ψ a x) (g x)) (Says.{u,v} A B same ψ g')
+    h (函 a ha=>@Exists.mk.{succ u} A (函 (a':A)=>∀ x:A, same (ψ a' x) (g' x)) a (函 x=>trans (ψ a x) (g x) (g' x) (ha x) (e x))))。
+
+律 moves_not:Moves.{0} 命 (函 (P Q:命)=>P ↔ Q) (函 (P:命)=>~P) 证
+  确 p4_moves_not。
+
+律 claims_gap.{u} {A:Type u} (ψ:A→A→命):
+    ~Says.{u,0} A 命 (函 (P Q:命)=>P ↔ Q) ψ (函 (x:A)=>~ψ x x) 证
+  确 (@gap_unsaid.{u,0} A 命 (函 (P Q:命)=>P ↔ Q) (函 (P:命)=>~P) moves_not ψ)。
+
+律 alike_of_complete.{u,v} {A:Type u} {B:Type v} (ψ:A→A→B)
+    (all:∀ g:A→B, Says.{u,v} A B (函 (x y:B)=>x = y) ψ g)
+    (b b':B) (decided:∀ x:B, Dec (x = b)):b' = b 证
+  确 (@ex_elim.{succ v} B (函 (x:B)=>x = Dec.rec.{succ v} (x = b) (函 _=>B) (函 _=>b) (函 _=>b') (decided x)) (b' = b)
+    (@fixed_of_complete.{u,v} A B (函 (x y:B)=>x = y) ψ all (函 (x:B)=>Dec.rec.{succ v} (x = b) (函 _=>B) (函 _=>b) (函 _=>b') (decided x)))
+    (函 x fixed=>Dec.rec.{0} (x = b)
+      (函 d=>x = Dec.rec.{succ v} (x = b) (函 _=>B) (函 _=>b) (函 _=>b') d → b' = b)
+      (函 differ hEq=>@exfalso_thm (b' = b) (differ hEq))
+      (函 same hEq=>@eq_trans.{v} B b' x b (@eq_symm.{v} B x b' hEq) same)
+      (decided x) fixed))。
+
+律 complete_of_alike.{u,v} {A:Type u} {B:Type v} (a0:A) (b0:B) (alike:∀ b b':B, b = b'):
+    @Exists.{succ (max u v)} (A→A→B) (函 (ψ:A→A→B)=>∀ g:A→B, Says.{u,v} A B (函 (x y:B)=>x = y) ψ g) 证
+  确 ⟨(函 (_:A) (_:A)=>b0),(函 g=>⟨a0,(函 x=>alike b0 (g x))⟩)⟩。
+
+律 Unfolds.keeps_on.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B} {φ:数→A→A→B}
+    (U:Unfolds.{u,v} A B same f φ) (g:A→B) (n k:数) (h:Says.{u,v} A B same (φ n) g):
+    Says.{u,v} A B same (φ (加 n k)) g 证
+  确 (@p4_keeps_on.{u,v} A B same f φ U g n k h)。
+
+律 Unfolds.incomplete.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B} {φ:数→A→A→B}
+    (_:Unfolds.{u,v} A B same f φ) (moves:Moves.{v} B same f) (n:数):
+    ~Says.{u,v} A B same (φ n) (gap.{u,v} A B f (φ n)) 证
+  确 (@gap_unsaid.{u,v} A B same f moves (φ n))。
+
+律 Unfolds.gap_new.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B} {φ:数→A→A→B}
+    (U:Unfolds.{u,v} A B same f φ) (moves:Moves.{v} B same f) (m k:数):
+    ~Says.{u,v} A B same (φ m) (gap.{u,v} A B f (φ (加 m k))) 证
+  入 h、确 (@gap_unsaid.{u,v} A B same f moves (φ (加 m k)) (@Unfolds.keeps_on.{u,v} A B same f φ U (gap.{u,v} A B f (φ (加 m k))) m k h))。
+
+律 Unfolds.gaps_differ.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B} {φ:数→A→A→B}
+    (U:Unfolds.{u,v} A B same f φ) (moves:Moves.{v} B same f)
+    (trans:∀ b b' b'':B, same b b' → same b' b'' → same b b'') (m k:数):
+    ~(∀ x:A, same (gap.{u,v} A B f (φ m) x) (gap.{u,v} A B f (φ (加 (继 m) k)) x)) 证
+  入 e、确 (@gap_unsaid.{u,v} A B same f moves (φ (加 (继 m) k))
+    (@Says.congr.{u,v} A B same trans (φ (加 (继 m) k)) (gap.{u,v} A B f (φ m)) (gap.{u,v} A B f (φ (加 (继 m) k)))
+      (@Unfolds.keeps_on.{u,v} A B same f φ U (gap.{u,v} A B f (φ m)) (继 m) k ((@Unfolds.chases.{u,v} A B same f φ U) m)) e))。
+
+// 2. 域内构造性非空见证 3 律
+律 unfolding_fresh (n a:数) (h:Le (继 n) a) (x:数):unfolding n a x = 否 证
+  确 (p4_unfolding_fresh n a h x)。
+
+律 unfolding_zero (n x:数):unfolding n 零 x = 否 证
+  确 (p4_unfolding_zero n x)。
+
+律 flip_moves:Moves.{0} 然否 (函 (a b:然否)=>a = b) 反 证
+  入 b、确 (然否之归 (函 (z:然否)=>~(z = 反 z))
+    (函 h=>p4_bool_false_ne_true h)
+    (函 h=>p4_bool_false_ne_true (@eq_symm.{0} 然否 然 否 h))
+    b)。
+
+// 3. 对角导总束（全 18 律：6 母律 + 9 折叠 + 3 域见证，语句直连核心导出律）
+律 对角导总束 :
+    (∀ (A:Type 0) (ψ:A→A→命), ~Says.{0,0} A 命 (函 (P Q:命)=>P ↔ Q) ψ (函 (x:A)=>~ψ x x)) ∧
+    ((∀ (A:Type 0) (B:Type 0) (same:B→B→命) (f:B→B) (φ:数→A→A→B),
+      Unfolds.{0,0} A B same f φ → Moves.{0} B same f → ∀ (n k:数),
+      ~(∀ g:A→B, Says.{0,0} A B same (φ (加 (继 n) k)) g → Says.{0,0} A B same (φ n) g)) ∧
+     Moves.{0} 然否 (函 (a b:然否)=>a = b) 反) 证
+  确 (令 _:=@gap_unsaid.{0,0}、令 _:=@fixed_of_complete.{0,0}、令 _:=@Says.congr.{0,0}、
+      令 _:=moves_not、令 _:=@claims_incomplete.{0}、
+      令 _:=@alike_of_complete.{0,0}、令 _:=@complete_of_alike.{0,0}、令 _:=@complete_iff_alike.{0,0}、
+      令 _:=@Unfolds.keeps_on.{0,0}、令 _:=@Unfolds.incomplete.{0,0}、令 _:=@Unfolds.gap_new.{0,0}、
+      令 _:=@Unfolds.gaps_differ.{0,0}、
+      令 _:=unfolding_fresh、令 _:=unfolding_zero、令 _:=unfolding_unfolds、
+      并证 (函 A ψ=>@claims_gap.{0} A ψ)
+           (并证 (函 A B same f φ U moves n k=>@Unfolds.never_returns.{0,0} A B same f φ U moves n k)
+                flip_moves))。

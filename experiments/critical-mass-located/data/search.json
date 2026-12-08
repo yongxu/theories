@@ -1,0 +1,83 @@
+{
+  "about": "CMT frozen archive search for exact phrase \"stag hunt\" across Harvard Dataverse, Zenodo, OSF, and openICPSR (cutoff <= 2026-11-05).",
+  "searched_utc": "2026-12-09T03:30:00Z",
+  "archives": {
+    "Harvard Dataverse": {"query": "\"stag hunt\" type=dataset", "raw_hits": 5},
+    "Zenodo": {"query": "\"stag hunt\"", "raw_hits": 31},
+    "OSF": {"query": "filter[title|description]=stag hunt", "raw_hits": 10},
+    "openICPSR": {"query": "\"stag hunt\"", "raw_hits": 0, "note": "public web search returned HTTP 500 and site index returned 0 hits; no login bypass"}
+  },
+  "already_listed": [],
+  "hits": [
+    {
+      "id": "dv_fpa10a",
+      "deposit": "https://doi.org/10.7910/DVN/FPA10A",
+      "title": "Replication Data for: Decomposing coordination failure in stag hunt games (Harvard Dataverse, 2022-01-21)"
+    },
+    {
+      "id": "dv_8ligq5",
+      "deposit": "https://doi.org/10.7910/DVN/8LIGQ5",
+      "title": "Sibling Kinship, Prosociality, and Norms (Harvard Dataverse, 2025-07-24)"
+    },
+    {
+      "id": "dv_enjcpb",
+      "deposit": "https://doi.org/10.7910/DVN/ENJCPB",
+      "title": "Replication Data for: Chatbot or Humanaut? How the Source of Advice Impacts Prosocial Behavior (Harvard Dataverse, 2025-01-12)"
+    },
+    {
+      "id": "dv_y3ladg",
+      "deposit": "https://doi.org/10.7910/DVN/Y3LADG",
+      "title": "Dataset: Communicative eye contact signals a commitment to cooperate for young children (Harvard Dataverse, 2018-06-01)"
+    },
+    {
+      "id": "dv_o1chn7",
+      "deposit": "https://doi.org/10.34894/O1CHN7",
+      "title": "Replication Data for: Going green: Framing effects in a dynamic coordination game (DataverseNL, 2025-12-01)"
+    },
+    {
+      "id": "zn_dryad_7825c",
+      "deposit": "https://doi.org/10.5061/dryad.7825c",
+      "title": "Data from: Coordination strategies of chimpanzees and human children in a stag hunt game (Zenodo/Dryad, 2015-04-09)"
+    },
+    {
+      "id": "zn_dryad_t4b8gtj6b",
+      "deposit": "https://doi.org/10.5061/dryad.t4b8gtj6b",
+      "title": "Dogs can find the payoff-dominant outcome in the Assurance game (Zenodo/Dryad, 2023-04-19)"
+    },
+    {
+      "id": "zn_dryad_xsj3tx9gd",
+      "deposit": "https://doi.org/10.5061/dryad.xsj3tx9gd",
+      "title": "Dying to cooperate: the role of environmental harshness in human collaboration (Zenodo/Dryad, 2021-10-07)"
+    },
+    {
+      "id": "osf_r97g5",
+      "deposit": "https://osf.io/r97g5/",
+      "title": "Stag Hunt minimal groups (OSF, 2025-10-20)"
+    },
+    {
+      "id": "osf_2we9n",
+      "deposit": "https://osf.io/2we9n/",
+      "title": "Study 2 - Cooperation of students in an online Stag Hunt game: The role of communication (OSF, 2025-05-09)"
+    },
+    {
+      "id": "osf_j7uce",
+      "deposit": "https://osf.io/j7uce/",
+      "title": "Stag Hunt Data Thesis (OSF, 2020-11-24)"
+    },
+    {
+      "id": "osf_8jbev",
+      "deposit": "https://osf.io/8jbev/",
+      "title": "Assurance, Confidence, Positive Imagery, and Trust in Gaming (OSF, 2020-11-22)"
+    },
+    {
+      "id": "osf_rdcxj",
+      "deposit": "https://osf.io/rdcxj/",
+      "title": "\"If Only\" Counterfactual Thoughts about Cooperative and Uncooperative Decisions in Social Dilemmas (OSF, 2019-06-18)"
+    },
+    {
+      "id": "osf_a7pkn",
+      "deposit": "https://osf.io/a7pkn/",
+      "title": "Oxytocin and heuristic information processing: insights from an fMRI study (OSF, 2024-06-27)"
+    }
+  ]
+}

@@ -84,6 +84,33 @@ impl Dec {
         ))
     }
 
+    pub(crate) fn is_goal_name_tok(t: &Tok) -> bool {
+        Self::is_name_tok(t) && !matches!(t, Tok::Id(w) if matches!(w.as_str(), "而" | "不"))
+    }
+
+    pub(crate) fn looks_domain_decl_ideal(&self, idx: usize) -> bool {
+        let kw = match self.toks.get(idx) {
+            Some(Tok::Id(w)) if w == "域" || w == "境" => w.as_str(),
+            _ => return false,
+        };
+        let at_decl_start = idx == 0
+            || matches!(
+                self.toks.get(idx - 1),
+                Some(Tok::S(Sym::Period | Sym::Semi))
+            );
+        match self.toks.get(idx + 1) {
+            Some(t) if Self::is_goal_name_tok(t) => kw == "域" || at_decl_start,
+            Some(Tok::S(Sym::DotLB)) => true,
+            Some(Tok::S(Sym::LP)) => self.looks_binder_at(idx + 1, false),
+            Some(Tok::S(Sym::LB)) => self.looks_binder_at(idx + 1, true),
+            _ => false,
+        }
+    }
+
+    pub(crate) fn is_decl_head_ideal(&self, idx: usize) -> bool {
+        self.is_decl_head_at(idx) || self.looks_domain_decl_ideal(idx)
+    }
+
     pub(crate) fn looks_binder(&self, brace: bool) -> bool {
         self.looks_binder_at(self.pos, brace)
     }
@@ -91,7 +118,7 @@ impl Dec {
     pub(crate) fn looks_binder_at(&self, start: usize, brace: bool) -> bool {
         let (close, mut i, mut seen) = (if brace { Sym::RB } else { Sym::RP }, 1, false);
         while let Some(t) = self.toks.get(start + i) {
-            if Self::is_name_tok(t) {
+            if !self.is_decl_head_at(start + i) && Self::is_goal_name_tok(t) {
                 seen = true;
                 i += 1;
             } else if Self::is_type_sep(t) {
@@ -105,7 +132,7 @@ impl Dec {
         false
     }
 
-    pub(crate) fn looks_pi(&self) -> bool {
+    pub(crate) fn looks_pi(&self, allow_then_arrow: bool) -> bool {
         let brace = *self.peek() == Tok::S(Sym::LB);
         let (open, close) = if brace {
             (Sym::LB, Sym::RB)
@@ -122,7 +149,11 @@ impl Dec {
             } else if *t == Tok::S(close) {
                 d -= 1;
                 if d == 0 {
-                    return matches!(self.toks.get(self.pos + i + 1), Some(Tok::S(Sym::Arr)));
+                    return match self.toks.get(self.pos + i + 1) {
+                        Some(Tok::S(Sym::Arr)) => true,
+                        Some(Tok::Id(w)) if allow_then_arrow && w == "则" => true,
+                        _ => false,
+                    };
                 }
             }
             i += 1;
@@ -143,7 +174,7 @@ impl Dec {
         {
             let imp = self.bump() == Tok::S(Sym::LB);
             let mut names = Vec::new();
-            while Self::is_name_tok(self.peek()) {
+            while Self::is_goal_name_tok(self.peek()) {
                 names.push(self.exp_id()?);
             }
             if names.is_empty() {
@@ -239,11 +270,23 @@ impl Dec {
         si: Option<SelfInd<'_>>,
         exp: Option<&Term>,
     ) -> Result<Term, GoalError> {
+        self.expr_exp_mode(lps, eps, ctx, si, exp, true)
+    }
+
+    fn expr_exp_mode(
+        &mut self,
+        lps: &[String],
+        eps: &[String],
+        ctx: &mut Ctx,
+        si: Option<SelfInd<'_>>,
+        exp: Option<&Term>,
+        allow_then_arrow: bool,
+    ) -> Result<Term, GoalError> {
         self.depth += 1;
         if self.depth > 256 {
             return Err(GoalError::new("E-LIMIT:DEPTH", "parse depth"));
         }
-        let res = self.expr_inner(lps, eps, ctx, si, exp);
+        let res = self.expr_inner(lps, eps, ctx, si, exp, allow_then_arrow);
         self.depth -= 1;
         res
     }
@@ -255,13 +298,14 @@ impl Dec {
         ctx: &mut Ctx,
         si: Option<SelfInd<'_>>,
         exp: Option<&Term>,
+        allow_then_arrow: bool,
     ) -> Result<Term, GoalError> {
         if self.eat_id(&["forall", "凡"]) {
             let saved = ctx.len();
             let mut bs = self.parse_binders(lps, eps, ctx, si)?;
             if bs.is_empty() {
                 let mut names = Vec::new();
-                while Self::is_name_tok(self.peek()) {
+                while Self::is_goal_name_tok(self.peek()) {
                     names.push(self.exp_id()?);
                 }
                 if names.is_empty() {
@@ -299,7 +343,7 @@ impl Dec {
             let mut next_exp = exp.cloned();
             if bs.is_empty() {
                 let mut names = Vec::new();
-                while Self::is_name_tok(self.peek()) {
+                while Self::is_goal_name_tok(self.peek()) {
                     names.push(self.exp_id()?);
                 }
                 if names.is_empty() {
@@ -401,9 +445,9 @@ impl Dec {
                 }
                 self.exp_s(Sym::Turn)?;
             } else {
-                ps.push(self.expr(lps, eps, ctx, si)?);
-                while self.eat_s(Sym::Com) || self.eat_s(Sym::And) {
-                    ps.push(self.expr(lps, eps, ctx, si)?);
+                ps.push(self.expr_exp_mode(lps, eps, ctx, si, None, false)?);
+                while self.eat_s(Sym::Com) || self.eat_s(Sym::And) || self.eat_id(&["而"]) {
+                    ps.push(self.expr_exp_mode(lps, eps, ctx, si, None, false)?);
                 }
                 if !self.eat_id(&["则"]) {
                     return Err(syn(self.pos, "expected 则"));
@@ -412,7 +456,7 @@ impl Dec {
             for p in &ps {
                 ctx.push((String::new(), TaintEffect::clean_s1(), p.clone(), None));
             }
-            let mut cod = self.expr(lps, eps, ctx, si)?;
+            let mut cod = self.expr_exp_mode(lps, eps, ctx, si, None, allow_then_arrow)?;
             ctx.truncate(saved);
             for p in ps.into_iter().rev() {
                 cod = Term::pi_clean(RoleSlot::Premise, p, cod);
@@ -425,17 +469,19 @@ impl Dec {
                 return Err(syn(self.pos, "expected 至"));
             }
             ctx.push((String::new(), TaintEffect::clean_s1(), dom.clone(), None));
-            let cod = self.expr(lps, eps, ctx, si);
+            let cod = self.expr_exp_mode(lps, eps, ctx, si, None, allow_then_arrow);
             ctx.pop();
             return Ok(Term::pi_clean(RoleSlot::Value, dom, cod?));
         }
-        if self.looks_pi() {
+        if self.looks_pi(allow_then_arrow) {
             let saved = ctx.len();
             let bs = self.parse_binders(lps, eps, ctx, si)?;
             let (_, lat) = self.opt_at_eff(eps)?;
             lat.forbid_reading_u()?;
-            self.exp_s(Sym::Arr)?;
-            let mut cod = self.expr(lps, eps, ctx, si)?;
+            if !self.eat_s(Sym::Arr) && !(allow_then_arrow && self.eat_id(&["则"])) {
+                return Err(syn(self.pos, "expected '->' or '则'"));
+            }
+            let mut cod = self.expr_exp_mode(lps, eps, ctx, si, None, allow_then_arrow)?;
             ctx.truncate(saved);
             let last = bs.len().saturating_sub(1);
             for (i, (_, _, r, de, dt)) in bs.into_iter().enumerate().rev() {
@@ -454,9 +500,9 @@ impl Dec {
             return Ok(cod);
         }
         let lhs = self.bin(0, lps, eps, ctx, si, exp)?;
-        if self.eat_s(Sym::Arr) {
+        if self.eat_s(Sym::Arr) || (allow_then_arrow && self.eat_id(&["则"])) {
             ctx.push((String::new(), TaintEffect::clean_s1(), lhs.clone(), None));
-            let c = self.expr(lps, eps, ctx, si);
+            let c = self.expr_exp_mode(lps, eps, ctx, si, None, allow_then_arrow);
             ctx.pop();
             Ok(Term::pi_clean(RoleSlot::Value, lhs, c?))
         } else if self.eat_s(Sym::Iff) {
@@ -477,6 +523,40 @@ impl Dec {
         }
     }
 
+    fn combine_and_or_prod(&mut self, ctx: &Ctx, l: Term, r: Term) -> Result<Term, GoalError> {
+        let mut kc = Self::kctx(ctx);
+        if let (Ok((lty, _)), Ok((rty, _))) = (
+            infer_type_with_ctx(&self.env, &mut kc, &l, &mut self.budget),
+            infer_type_with_ctx(&self.env, &mut kc, &r, &mut self.budget),
+        ) {
+            if let (Ok(Term::Sort(Level::Succ(u))), Ok(Term::Sort(Level::Succ(v)))) = (
+                whnf_with_ctx(&self.env, &mut kc, &lty, &mut self.budget),
+                whnf_with_ctx(&self.env, &mut kc, &rty, &mut self.budget),
+            ) {
+                for pname in ["Prod", "积"] {
+                    if let Some(&pid) = self.names.get(pname) {
+                        if let Some(d) = self.env.get(pid) {
+                            if matches!(&d.kind, DeclKind::Inductive(info) if info.num_params == 2 && info.ctor_ids.len() == 1)
+                            {
+                                let lvls = if d.level_params == 2 {
+                                    vec![*u, *v]
+                                } else {
+                                    vec![]
+                                };
+                                return Ok(Term::mk_apps(
+                                    Term::const_with(pid, lvls, vec![]),
+                                    vec![l, r],
+                                    &mut self.budget,
+                                )?);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Ok(Term::app(Term::app(Term::const_simple(28), l), r))
+    }
+
     fn bin(
         &mut self,
         prec: u8,
@@ -487,7 +567,7 @@ impl Dec {
         exp: Option<&Term>,
     ) -> Result<Term, GoalError> {
         if prec == 2 {
-            let lt = if self.eat_s(Sym::Not) {
+            let lt = if self.eat_s(Sym::Not) || self.eat_id(&["不"]) {
                 Term::pi_clean(
                     RoleSlot::Premise,
                     self.bin(2, lps, eps, ctx, si, None)?,
@@ -534,17 +614,20 @@ impl Dec {
             }
             return Ok(eq_t);
         }
-        let (sym, cid) = if prec == 0 {
-            (Sym::Or, 31)
-        } else {
-            (Sym::And, 28)
-        };
-        let mut l = self.bin(prec + 1, lps, eps, ctx, si, exp)?;
-        while self.eat_s(sym) {
-            l = Term::app(
-                Term::app(Term::const_simple(cid), l),
-                self.bin(prec + 1, lps, eps, ctx, si, None)?,
-            );
+        if prec == 0 {
+            let mut l = self.bin(1, lps, eps, ctx, si, exp)?;
+            while self.eat_s(Sym::Or) {
+                l = Term::app(
+                    Term::app(Term::const_simple(31), l),
+                    self.bin(1, lps, eps, ctx, si, None)?,
+                );
+            }
+            return Ok(l);
+        }
+        let mut l = self.bin(2, lps, eps, ctx, si, exp)?;
+        while self.eat_s(Sym::And) || self.eat_id(&["而"]) {
+            let r = self.bin(2, lps, eps, ctx, si, None)?;
+            l = self.combine_and_or_prod(ctx, l, r)?;
         }
         Ok(l)
     }
@@ -555,6 +638,8 @@ impl Dec {
                 !matches!(
                     w.as_str(),
                     "in" | "则"
+                        | "而"
+                        | "不"
                         | "with"
                         | "与"
                         | "where"
@@ -596,7 +681,7 @@ impl Dec {
                         | "构"
                         | "类"
                 ) && !self.looks_ind_decl_at(self.pos)
-                    && !self.looks_domain_decl_at(self.pos)
+                    && !self.looks_domain_decl_ideal(self.pos)
             }
             Tok::Num(_) | Tok::S(Sym::LP | Sym::LAngle | Sym::At | Sym::Und) => true,
             _ => false,
@@ -852,6 +937,67 @@ impl Dec {
         Err(GoalError::new("E-ELAB-TYPE-MISMATCH", "cannot infer ⟨a, b⟩"))
     }
 
+    fn proj_field(&mut self, ctx: &Ctx, base: Term, field: &str) -> Result<Term, GoalError> {
+        let mut kc = Self::kctx(ctx);
+        let (base_ty, _) = infer_type_with_ctx(&self.env, &mut kc, &base, &mut self.budget)?;
+        let wn_ty = whnf_with_ctx(&self.env, &mut kc, &base_ty, &mut self.budget)?;
+        let mut cur = &wn_ty;
+        let mut rev_args = Vec::new();
+        while let Term::App(f, a) = cur {
+            rev_args.push((**a).clone());
+            cur = f.as_ref();
+        }
+        rev_args.reverse();
+        let Term::Const(ind_id, lvls, effs) = cur else {
+            return Err(GoalError::new(
+                "E-ELAB-TYPE-MISMATCH",
+                format!("cannot project '.{}' from non-structure type", field),
+            ));
+        };
+        let Some(ind_decl) = self.env.get(*ind_id) else {
+            return Err(GoalError::new("E-ELAB-UNKNOWN-IDENT", field));
+        };
+        let is_struct = matches!(
+            &ind_decl.kind,
+            DeclKind::Inductive(info) if info.ctor_ids.len() == 1 && info.num_indices == 0
+        );
+        if !is_struct {
+            return Err(GoalError::new(
+                "E-ELAB-TYPE-MISMATCH",
+                format!("type '{}' is not a structure for '.{}'", ind_decl.name, field),
+            ));
+        }
+        let proj_name = format!("{}.{}", ind_decl.name, field);
+        let Some(&proj_id) = self.names.get(&proj_name) else {
+            return Err(GoalError::new("E-ELAB-UNKNOWN-IDENT", proj_name));
+        };
+        rev_args.push(base);
+        Ok(Term::mk_apps(
+            Term::const_with(proj_id, lvls.to_vec(), effs.to_vec()),
+            rev_args,
+            &mut self.budget,
+        )?)
+    }
+
+    fn apply_postfix_dots(
+        &mut self,
+        ctx: &Ctx,
+        mut base: Term,
+    ) -> Result<Term, GoalError> {
+        while *self.peek() == Tok::S(Sym::Dot) {
+            let next_ok = matches!(self.toks.get(self.pos + 1), Some(Tok::Id(_)));
+            if !next_ok {
+                break;
+            }
+            self.bump();
+            let field = self.exp_id()?;
+            for seg in field.split('.') {
+                base = self.proj_field(ctx, base, seg)?;
+            }
+        }
+        Ok(base)
+    }
+
     fn atom(
         &mut self,
         lps: &[String],
@@ -865,8 +1011,8 @@ impl Dec {
             Some(Term::Sort(Level::Zero))
         } else if self.eat_id(&["Type"]) {
             let l = if matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP))
-                || (matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"为"|"至"))
-                    && !self.is_decl_head_at(self.pos))
+                || (matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"而"|"不"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"为"|"至"))
+                    && !self.is_decl_head_ideal(self.pos))
             {
                 self.lvl_atom(lps)?
             } else {
@@ -922,6 +1068,7 @@ impl Dec {
         };
         let mut arg_ts = Vec::new();
         if let Some(h) = non_id {
+            let h = self.apply_postfix_dots(ctx, h)?;
             if with_args {
                 while self.can_atom() {
                     arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
@@ -941,6 +1088,79 @@ impl Dec {
             self.list(Sym::DotLB, |s| s.lvl(lps))?,
             self.list(Sym::AtLB, |s| s.parse_eff(eps))?,
         );
+        // Handle local/global dotted field projections (`s.sub`, `s.sub.val`) before eating app args.
+        let direct_local = ctx.iter().rposition(|b| b.0 == name);
+        let direct_global = if direct_local.is_none() {
+            self.resolve_name(&name)
+        } else {
+            None
+        };
+        let si_hit = si.is_some_and(|(sn, _, _, _)| sn == name);
+        if direct_local.is_none()
+            && direct_global.is_none()
+            && !si_hit
+            && !explicit
+            && lvls.is_none()
+            && effs.is_none()
+            && name.contains('.')
+        {
+            let parts: Vec<&str> = name.split('.').collect();
+            for split_at in (1..parts.len()).rev() {
+                let prefix = parts[..split_at].join(".");
+                let base_opt = if let Some(pos) = ctx.iter().rposition(|b| b.0 == prefix) {
+                    if ctx[pos].1.is_reading_u() {
+                        return Err(GoalError::new("E-READ-IMPORT", prefix));
+                    }
+                    Some(Term::Var((ctx.len() - 1 - pos) as u32))
+                } else if let Some(cid) = self.resolve_name(&prefix) {
+                    let decl = self
+                        .env
+                        .get(cid)
+                        .ok_or_else(|| GoalError::new("E-ELAB-UNKNOWN-IDENT", prefix.clone()))?;
+                    if decl.level_params == 0 && decl.eff_params == 0 {
+                        Some(Term::const_simple(cid))
+                    } else {
+                        Some(Term::const_with(
+                            cid,
+                            vec![Level::Zero; decl.level_params as usize],
+                            vec![TaintEffect::clean_s1(); decl.eff_params as usize],
+                        ))
+                    }
+                } else {
+                    None
+                };
+                if let Some(mut head_term) = base_opt {
+                    for field in &parts[split_at..] {
+                        head_term = self.proj_field(ctx, head_term, field)?;
+                    }
+                    head_term = self.apply_postfix_dots(ctx, head_term)?;
+                    if with_args {
+                        while self.can_atom() {
+                            arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
+                        }
+                    }
+                    return Ok(Term::mk_apps(head_term, arg_ts, &mut self.budget)?);
+                }
+            }
+        }
+        // Check immediate `.field` postfix after local/simple ident when base is not taking args yet
+        if !with_args || *self.peek() == Tok::S(Sym::Dot) {
+            if let Some(pos) = direct_local {
+                if ctx[pos].1.is_reading_u() {
+                    return Err(GoalError::new("E-READ-IMPORT", name));
+                }
+                let head_term = self.apply_postfix_dots(
+                    ctx,
+                    Term::Var((ctx.len() - 1 - pos) as u32),
+                )?;
+                if with_args {
+                    while self.can_atom() {
+                        arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
+                    }
+                }
+                return Ok(Term::mk_apps(head_term, arg_ts, &mut self.budget)?);
+            }
+        }
         if with_args {
             while self.can_atom() {
                 arg_ts.push(self.atom(lps, eps, ctx, si, false, None)?);
@@ -1059,6 +1279,31 @@ impl Dec {
             }
         }
         all_args.extend(arg_ts);
+        if lv_slots.iter().any(Option::is_none) && decl.level_params > 0 {
+            if let Some(et) = exp {
+                let mut cur_ty = decl.ty.inst_levels_and_effs(
+                    &(0..decl.level_params).map(Level::Param).collect::<Vec<_>>(),
+                    &es,
+                    &mut self.budget,
+                )?;
+                let mut ok = true;
+                for arg in &all_args {
+                    cur_ty = whnf_with_ctx(&self.env, &[], &cur_ty, &mut self.budget)?;
+                    let Term::Pi { cod, .. } = cur_ty else {
+                        ok = false;
+                        break;
+                    };
+                    cur_ty = cod.subst_top(arg, &mut self.budget)?;
+                }
+                if ok {
+                    let norm_et = whnf_with_ctx(&self.env, &mut Self::kctx(ctx), et, &mut self.budget)
+                        .unwrap_or_else(|_| et.clone());
+                    let norm_ct = whnf_with_ctx(&self.env, &mut Self::kctx(ctx), &cur_ty, &mut self.budget)
+                        .unwrap_or(cur_ty);
+                    match_pat(&norm_ct, &norm_et, 0, &mut [], &mut lv_slots);
+                }
+            }
+        }
         let final_lvls: Vec<Level> = lv_slots
             .into_iter()
             .map(|o| o.unwrap_or(Level::Zero))
@@ -1115,7 +1360,7 @@ impl Dec {
             };
             p += 1;
             while let Some(nt) = self.toks.get(p) {
-                if Self::is_name_tok(nt) {
+                if Self::is_goal_name_tok(nt) {
                     if let Tok::Id(s) = nt {
                         out.push(s.clone());
                     }
@@ -1152,7 +1397,7 @@ impl Dec {
             pushed_any_parens = true;
             let imp = self.bump() == Tok::S(Sym::LB);
             let mut names = Vec::new();
-            while Self::is_name_tok(self.peek()) {
+            while Self::is_goal_name_tok(self.peek()) {
                 names.push(self.exp_id()?);
             }
             if names.is_empty() {
@@ -1186,7 +1431,7 @@ impl Dec {
         if !pushed_any_parens {
             loop {
                 let mut dnames = Vec::new();
-                while !self.is_decl_head_at(self.pos) && Self::is_name_tok(self.peek()) {
+                while !self.is_decl_head_ideal(self.pos) && Self::is_goal_name_tok(self.peek()) {
                     dnames.push(self.exp_id()?);
                 }
                 if dnames.is_empty() {
@@ -1224,7 +1469,7 @@ impl Dec {
                         {
                             let imp = self.bump() == Tok::S(Sym::LB);
                             let mut names = Vec::new();
-                            while Self::is_name_tok(self.peek()) {
+                            while Self::is_goal_name_tok(self.peek()) {
                                 names.push(self.exp_id()?);
                             }
                             self.exp_type_sep()?;
@@ -1266,7 +1511,7 @@ impl Dec {
 
     pub(crate) fn parse_name_list(&mut self) -> Result<Vec<String>, GoalError> {
         let mut names = Vec::new();
-        while Self::is_name_tok(self.peek()) {
+        while Self::is_goal_name_tok(self.peek()) {
             names.push(self.exp_id()?);
         }
         if names.is_empty() {
@@ -1284,7 +1529,7 @@ impl Dec {
             if d == 0
                 && (*self.peek() == Tok::S(Sym::Semi)
                     || *self.peek() == Tok::S(Sym::Period)
-                    || self.is_decl_head_at(self.pos)
+                    || self.is_decl_head_ideal(self.pos)
                     || (!self.domain_scopes.is_empty()
                         && (*self.peek() == Tok::S(Sym::RB)
                             || matches!(self.peek(), Tok::Id(w) if w == "止"))))
@@ -1345,7 +1590,7 @@ impl Dec {
                     }
                 }
                 Tok::Id(w) if paren_d == 0 && brace_stack.iter().all(|&b| b) => {
-                    if w == "域" {
+                    if w == "域" || w == "境" {
                         in_dom_head = true;
                     } else if matches!(
                         w.as_str(),
@@ -1445,7 +1690,7 @@ impl Dec {
                     while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
                     if *self.peek() == Tok::S(Sym::Period)
                         || *self.peek() == Tok::Eof
-                        || self.is_decl_head_at(self.pos)
+                        || self.is_decl_head_ideal(self.pos)
                     {
                         break;
                     }
@@ -1456,7 +1701,7 @@ impl Dec {
                         fs.extend(self.parse_binders(lps, eps, &mut cc, Some(si))?);
                         continue;
                     }
-                    if Self::is_name_tok(self.peek()) {
+                    if Self::is_goal_name_tok(self.peek()) {
                         let fns = self.parse_name_list()?;
                         self.exp_type_sep()?;
                         let mut cc = p_ctx.clone();
@@ -1521,7 +1766,7 @@ impl Dec {
                 while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
                 if *self.peek() == Tok::S(Sym::Period)
                     || *self.peek() == Tok::Eof
-                    || self.is_decl_head_at(self.pos)
+                    || self.is_decl_head_ideal(self.pos)
                 {
                     break;
                 }
@@ -1553,6 +1798,7 @@ impl Dec {
         lps: &[String],
         eps: &[String],
         is_thm: bool,
+        is_entry: bool,
         cand: &[(DomEntry, bool)],
     ) -> Result<(Ctx, Vec<Binder>, Term, bool, Option<Term>, Option<(usize, usize)>), GoalError>
     {
@@ -1582,11 +1828,11 @@ impl Dec {
         }
         let (is_root, fval, skip_span) = if is_thm {
             let sp = self.skip_body()?;
-            (!self.has_more_vals(), None, Some(sp))
+            (is_entry && !self.has_more_vals(), None, Some(sp))
         } else {
             let save = self.pos;
             let sp = self.skip_body()?;
-            if !self.has_more_vals() {
+            if is_entry && !self.has_more_vals() {
                 (true, None, Some(sp))
             } else {
                 self.pos = save;

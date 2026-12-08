@@ -133,6 +133,7 @@ pub enum SExpr {
         body: Box<SExpr>,
     },
     App(Box<SExpr>, Box<SExpr>),
+    Proj(Box<SExpr>, String),
     Let {
         name: String,
         ty: Option<Box<SExpr>>,
@@ -225,6 +226,17 @@ pub enum SDecl {
         inst_premises: Vec<bool>,
         ty: SExpr,
         val: SExpr,
+    },
+    /// `归图 Sym.{u} (params) : Type 曰 域桩("...")` — Wall-3 outside host-delegated domain stub.
+    Guitu {
+        name: String,
+        level_params: Vec<String>,
+        eff_params: Vec<String>,
+        declared_eff: Option<SEff>,
+        params: Vec<SBinder>,
+        ty: SExpr,
+        stub_desc: Option<String>,
+        val_fallback: Option<SExpr>,
     },
 }
 

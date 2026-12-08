@@ -14,12 +14,14 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_core::json::{self, Value as V};
+use daoli_elab::bundle::{clamp_kernel_budget, compile_and_verify_detailed_with_budget};
+use daoli_elab::elab::OmissionReport;
+use daoli_elab::module_graph::compile_module_graph_detailed_with_budget;
 use daoli_elab::{
-    compile_and_verify, compile_module_graph, elaborate_cgg_hook, run_cgg_hooks_suite,
-    run_wall_suite, CacheEntry, CggHookOutcome, CompiledProof, ElabError, GraphProof,
-    CGG_OP8_HOOK_IDS,
+    elaborate_cgg_hook, run_cgg_hooks_suite, run_wall_suite, CacheEntry, CggHookOutcome,
+    CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
 };
-use daoli_kernel::Stratum;
+use daoli_kernel::{KernelBudget, Stratum};
 
 #[cfg(target_arch = "wasm32")]
 mod wasm_alloc {
@@ -27,7 +29,7 @@ mod wasm_alloc {
     use core::cell::UnsafeCell;
     use core::ptr::null_mut;
 
-    const MAX_HEAP_BYTES: usize = 128 * 1024 * 1024;
+    const MAX_HEAP_BYTES: usize = 256 * 1024 * 1024;
     const PAGE_SIZE: usize = 65_536;
     const CLASSES: usize = MAX_HEAP_BYTES.trailing_zeros() as usize;
 
@@ -181,6 +183,102 @@ fn elab_err_json(e: &ElabError) -> Vec<u8> {
     json::stringify(&err_json_value(e.verdict(), e.code(), &e.detail())).into_bytes()
 }
 
+fn omission_report_json(rep: &OmissionReport) -> V {
+    let ng: Vec<V> = rep
+        .needs_guidance
+        .iter()
+        .map(|g| {
+            V::object(&[
+                ("tag", V::from(g.tag)),
+                ("code", V::from(g.code)),
+                ("locus", V::String(g.locus.clone())),
+                ("expected_type", V::String(g.expected_type.clone())),
+                ("probe_hint", V::String(g.probe_hint.clone())),
+            ])
+        })
+        .collect();
+    let gs: Vec<V> = rep
+        .guitu_stubs
+        .iter()
+        .map(|s| {
+            V::object(&[
+                ("symbol", V::String(s.symbol.clone())),
+                ("summary", V::String(s.summary.clone())),
+                ("stratum", V::from(s.stratum)),
+            ])
+        })
+        .collect();
+    V::object(&[
+        ("preserved_count", V::number(rep.preserved_count)),
+        ("safely_omitted_count", V::number(rep.safely_omitted_count)),
+        (
+            "omitted_universe_params",
+            V::number(rep.omitted_universe_params),
+        ),
+        (
+            "omitted_implicit_binders",
+            V::number(rep.omitted_implicit_binders),
+        ),
+        ("scope_binders", V::number(rep.scope_binders)),
+        ("needs_guidance", V::Array(ng)),
+        ("guitu_stubs", V::Array(gs)),
+    ])
+}
+
+fn parse_budget_opt(v: &V) -> Result<Option<KernelBudget>, (&'static str, &'static str)> {
+    let Some(bv) = v.get("budget") else {
+        return Ok(None);
+    };
+    if matches!(bv, V::Null) {
+        return Ok(None);
+    }
+    let V::Object(_) = bv else {
+        return Err(("E-SCHEMA:BUDGET", "'budget' must be an object"));
+    };
+    let mut b = KernelBudget::default();
+    let read_u64 = |k: &str| -> Result<Option<u64>, (&'static str, &'static str)> {
+        match bv.get(k) {
+            None | Some(V::Null) => Ok(None),
+            Some(V::Number(s)) => s
+                .parse::<u64>()
+                .map(Some)
+                .map_err(|_| ("E-SCHEMA:BUDGET", "budget field must be a non-negative integer")),
+            Some(_) => Err(("E-SCHEMA:BUDGET", "budget field must be an integer")),
+        }
+    };
+    if let Some(n) = read_u64("max_steps")? {
+        b.max_steps = n;
+    }
+    if let Some(n) = read_u64("max_level_branches")? {
+        b.max_level_branches = n;
+    }
+    if let Some(n) = read_u64("max_traversals")? {
+        b.max_traversals = n;
+    }
+    if let Some(n) = read_u64("max_alloc_bytes")? {
+        b.max_alloc_bytes = n;
+    }
+    if let Some(n) = read_u64("max_depth")? {
+        b.max_depth = u32::try_from(n).unwrap_or(u32::MAX);
+    }
+    Ok(Some(clamp_kernel_budget(Some(&b))))
+}
+
+fn elab_detailed_err_json(e: &ElabError, rep_opt: Option<&OmissionReport>) -> Vec<u8> {
+    let is_open_locus_err = matches!(e, ElabError::UnsolvedMeta(_) | ElabError::UnsolvedGoals(_))
+        || matches!(e, ElabError::TacticFailed(msg) if msg.contains("E-OPEN-LOCUS"));
+    if is_open_locus_err {
+        if let Some(rep) = rep_opt {
+            if !rep.needs_guidance.is_empty() {
+                let mut obj = err_json_value("NEEDS_GUIDANCE", "E-OPEN-LOCUS", &e.detail());
+                obj.insert("omission_report", omission_report_json(rep));
+                return json::stringify(&obj).into_bytes();
+            }
+        }
+    }
+    elab_err_json(e)
+}
+
 fn proof_to_json(p: &CompiledProof) -> V {
     let eff_val = V::object(&[
         ("stratum", V::from(stratum_str(p.root_eff.stratum))),
@@ -215,7 +313,10 @@ fn proof_to_json(p: &CompiledProof) -> V {
         ("goal_dcert", bytes_to_json_array(&p.goal_bytes)),
         ("sha256", V::String(hex_str(&p.verified.sha256))),
         ("steps", V::number(p.verified.steps_used as usize)),
+        ("alloc_bytes", V::number(p.alloc_bytes as usize)),
+        ("max_alloc_bytes", V::number(p.max_alloc_bytes as usize)),
         ("goal_origin", V::from(p.goal_origin)),
+        ("omission_report", omission_report_json(&p.omission_report)),
     ]);
     if let Some(ref lean) = p.lean4 {
         obj.insert("lean4", V::String(lean.clone()));
@@ -240,6 +341,8 @@ fn graph_to_json(g: &GraphProof) -> V {
         "order",
         V::Array(g.order.iter().map(|n| V::String(n.clone())).collect()),
     );
+    obj.insert("total_decls", V::number(g.total_decls));
+    obj.insert("cone_pruned_decls", V::number(g.cone_pruned_decls));
     let mods: Vec<V> = g
         .modules
         .iter()
@@ -368,11 +471,24 @@ fn invoke_graph(v: &V, raw_dcert: bool) -> Vec<u8> {
             return json::stringify(&err_json_value("REJECTED", code, detail)).into_bytes()
         }
     };
+    let budget_opt = match parse_budget_opt(v) {
+        Ok(b) => b,
+        Err((code, detail)) => {
+            return json::stringify(&err_json_value("REJECTED", code, detail)).into_bytes()
+        }
+    };
     let export_lean = !raw_dcert && v.flag("export_lean4");
-    match compile_module_graph(&req.entry, &req.modules, &req.cache, &req.guitu, export_lean) {
+    match compile_module_graph_detailed_with_budget(
+        &req.entry,
+        &req.modules,
+        &req.cache,
+        &req.guitu,
+        export_lean,
+        budget_opt.as_ref(),
+    ) {
         Ok(g) if raw_dcert => g.proof.dcert_bytes,
         Ok(g) => json::stringify(&graph_to_json(&g)).into_bytes(),
-        Err(e) => elab_err_json(&e),
+        Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
     }
 }
 
@@ -428,7 +544,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 .into_bytes();
             };
             let trimmed = text.trim_start();
-            let (source, goal_bytes, export_lean) = if trimmed.starts_with('{') {
+            let (source, goal_bytes, export_lean, budget_opt) = if trimmed.starts_with('{') {
                 let Ok(v) = json::parse(trimmed) else {
                     return json::stringify(&err_json_value(
                         "REJECTED",
@@ -448,6 +564,13 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                         "missing 'source' field",
                     ))
                     .into_bytes();
+                };
+                let budget_opt = match parse_budget_opt(&v) {
+                    Ok(b) => b,
+                    Err((code, detail)) => {
+                        return json::stringify(&err_json_value("REJECTED", code, detail))
+                            .into_bytes();
+                    }
                 };
                 let goal = match v.get("goal_dcert").filter(|g| !matches!(g, V::Null)) {
                     Some(g) => match json_array_to_bytes(g) {
@@ -464,14 +587,19 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                     None => None,
                 };
                 let export_lean = v.flag("export_lean4");
-                (String::from(src), goal, export_lean)
+                (String::from(src), goal, export_lean, budget_opt)
             } else {
-                (String::from(text), None, true)
+                (String::from(text), None, true, None)
             };
 
-            match compile_and_verify(&source, goal_bytes.as_deref(), export_lean) {
+            match compile_and_verify_detailed_with_budget(
+                &source,
+                goal_bytes.as_deref(),
+                export_lean,
+                budget_opt.as_ref(),
+            ) {
                 Ok(proof) => json::stringify(&proof_to_json(&proof)).into_bytes(),
-                Err(e) => elab_err_json(&e),
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
             }
         }
         2 => {
@@ -484,7 +612,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 .into_bytes();
             };
             let trimmed = text.trim_start();
-            let (source, goal_bytes) = if trimmed.starts_with('{') {
+            let (source, goal_bytes, budget_opt) = if trimmed.starts_with('{') {
                 let Ok(v) = json::parse(trimmed) else {
                     return json::stringify(&err_json_value(
                         "REJECTED",
@@ -519,13 +647,25 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                     },
                     None => None,
                 };
-                (String::from(src), goal)
+                let budget_opt = match parse_budget_opt(&v) {
+                    Ok(b) => b,
+                    Err((code, detail)) => {
+                        return json::stringify(&err_json_value("REJECTED", code, detail))
+                            .into_bytes();
+                    }
+                };
+                (String::from(src), goal, budget_opt)
             } else {
-                (String::from(text), None)
+                (String::from(text), None, None)
             };
-            match compile_and_verify(&source, goal_bytes.as_deref(), false) {
+            match compile_and_verify_detailed_with_budget(
+                &source,
+                goal_bytes.as_deref(),
+                false,
+                budget_opt.as_ref(),
+            ) {
                 Ok(proof) => proof.dcert_bytes,
-                Err(e) => elab_err_json(&e),
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
             }
         }
         3 => {
@@ -602,9 +742,9 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 ))
                 .into_bytes();
             };
-            match compile_and_verify(src, Some(goal_bytes), true) {
+            match compile_and_verify_detailed_with_budget(src, Some(goal_bytes), true, None) {
                 Ok(proof) => json::stringify(&proof_to_json(&proof)).into_bytes(),
-                Err(e) => elab_err_json(&e),
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
             }
         }
         6 => {
@@ -844,7 +984,9 @@ mod tests {
         let res = run_json(1, &req);
         assert_eq!(res.get("ok"), Some(&V::Bool(true)), "{:?}", res);
         assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"));
-        assert_eq!(res.str("goal_origin"), Some("elaborated-statement"));
+        assert_eq!(res.str("goal_origin"), Some("daoli-goal"));
+        assert!(res.get("total_decls").is_some());
+        assert!(res.get("cone_pruned_decls").is_some());
         assert!(res.str("lean4").unwrap().contains("#print axioms "));
 
         // op 2 returns raw DCERT bytes for the same envelope.

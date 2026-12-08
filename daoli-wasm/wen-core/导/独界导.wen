@@ -1,0 +1,583 @@
+// 《独界导》—— Becoming.EvaluativeIndependence 核心脊柱（引 素序 / 一观盲，零前导重复，37 律）
+引 素序;
+引 一观盲;
+
+// 0. 域内最小载体与布尔/自然数判别辅助（不重复 素序 已定义之 Exists / Prod / Dec / Le / eq_*）
+型 DUnit:型 曰 unit。
+定 isTrueB (b:然否):命 曰 然否之归 (函 (_:然否)=>命) 悖 固 b。
+律 bool_true_ne_false (h:然 = 否):悖 证 确 (@eq_subst.{0} 然否 isTrueB 然 否 h 固然)。
+律 bool_false_ne_true (h:否 = 然):悖 证 确 (@eq_subst.{0} 然否 isTrueB 然 否 (@eq_symm.{0} 然否 否 然 h) 固然)。
+定 isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+律 le_succ_le_one_absurd (h:Le (继 (继 零)) (继 零)):悖 证
+  确 (@exfalso_thm 悖 (Le.rec (继 零) (函 k _=>isZero k → 悖) (函 hz=>hz) (函 _ _ _ hz=>hz) 零 (pred_le_of_succ_le h) 固然))。
+
+// 1. 第 1 节：普遍参数独立性（Independent）与必要性反模（14 律）
+定 Independent.{u,v} {D:Type u} {V:Type v} (law:D→V→命):命 曰 @ParamIndep.{u,v} D V law。
+
+律 independent_of_dynamics.{u,v} {D:Type u} {V:Type v} (law:D→命):
+    @Independent.{u,v} D V (函 (d:D) (_:V)=>law d) 证
+  入 _ _ _ holds、确 holds。
+
+律 Independent.admits_rival.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:V→命} {d:D} {v:V} (holds:law d v) {v0:V} (fails:~Target v0):
+    law d v0 ∧ ~Target v0 证
+  确 ⟨ind d v v0 holds,fails⟩。
+
+律 Independent.cannot_entail.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:V→命} {d:D} {v:V} (holds:law d v) {v0:V} (fails:~Target v0):
+    ~(∀ (d':D) (v':V), law d' v' → Target v') 证
+  确 (@ParamIndep.cannot_entail.{u,v} D V law ind Target d v holds v0 fails)。
+
+律 Independent.not_entails.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:V→命}
+    (entails:∀ (d:D) (v:V), law d v → Target v) {v0:V} (fails:~Target v0) {d:D} {v:V}:~law d v 证
+  入 holds、确 (@Independent.cannot_entail.{u,v} D V law ind Target d v holds v0 fails entails)。
+
+律 Independent.not_entails_dep.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:D→V→命}
+    (entails:∀ (d:D) (v:V), law d v → Target d v) {d:D} {v0:V} (fails:~Target d v0) {v:V}:~law d v 证
+  入 holds、确 (@Closed.cannot_entail.{max u v} (Prod.{u,v} D V)
+    (函 (p q:Prod.{u,v} D V)=>@Prod.fst.{u,v} D V p = @Prod.fst.{u,v} D V q)
+    (函 (p:Prod.{u,v} D V)=>law (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p))
+    (函 (p:Prod.{u,v} D V)=>Target (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p))
+    (fstP (@paramIndep_iff_closed.{u,v} D V law) ind)
+    (@Prod.mk.{u,v} D V d v) (@Prod.mk.{u,v} D V d v0) holds (@自同.{succ u} D d) fails
+    (函 p hp=>entails (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p) hp))。
+
+律 Independent.cannot_entail_dep.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:D→V→命} {d:D} {v:V} (holds:law d v) {v0:V} (fails:~Target d v0):
+    ~(∀ (d':D) (v':V), law d' v' → Target d' v') 证
+  入 entails、确 (@Independent.not_entails_dep.{u,v} D V law ind Target entails d v0 fails v holds)。
+
+律 Independent.entails_iff_universal.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:V→命} {d:D} {v:V} (holds:law d v):
+    (∀ (d':D) (v':V), law d' v' → Target v') ↔ (∀ v':V, Target v') 证
+  施 并证、
+  入 entails v'、确 (entails d v' (ind d v v' holds))、
+  入 univ _ v' _、确 (univ v')。
+
+律 Independent.entails_iff_universal_at_dep.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (ind:@Independent.{u,v} D V law) {Target:D→V→命} {d:D} {v:V} (holds:law d v):
+    (∀ v':V, law d v' → Target d v') ↔ (∀ v':V, Target d v') 证
+  施 并证、
+  入 entails v'、确 (entails v' (ind d v v' holds))、
+  入 univ v' _、确 (univ v')。
+
+律 Independent.implies_target.{u,v} {D:Type u} {V:Type v} {help:D→V→命}
+    (ind:@Independent.{u,v} D V help) {Target premise:V→命} {d:D}
+    (entails:∀ v:V, premise v → help d v → Target v) {v0:V} (holds:help d v0) {v:V} (given:premise v):Target v 证
+  确 (entails v given (ind d v0 v holds))。
+
+律 Independent.not_strictly_weaker.{u,v} {D:Type u} {V:Type v} {help:D→V→命}
+    (ind:@Independent.{u,v} D V help) {Target premise:V→命} {d:D}
+    (entails:∀ v:V, premise v → help d v → Target v) {v0:V} (holds:help d v0):
+    ~(@Exists.{succ v} V (函 (v:V)=>premise v ∧ ~Target v)) 证
+  入 hEx、确 (@ex_elim.{succ v} V (函 (v:V)=>premise v ∧ ~Target v) 悖 hEx
+    (函 v hv=>sndP hv (@Independent.implies_target.{u,v} D V help ind Target premise d entails v0 holds v (fstP hv))))。
+
+律 Independent.iff_of_weaker.{u,v} {D:Type u} {V:Type v} {help:D→V→命}
+    (ind:@Independent.{u,v} D V help) {Target premise:V→命} {d:D}
+    (entails:∀ v:V, premise v → help d v → Target v) {v0:V} (holds:help d v0)
+    (weaker:∀ v:V, Target v → premise v) (v:V):premise v ↔ Target v 证
+  确 ⟨(函 gp=>@Independent.implies_target.{u,v} D V help ind Target premise d entails v0 holds v gp),weaker v⟩。
+
+律 independent_necessary_countermodel:
+    (然 = 然) ∧ (~(否 = 然) ∧ (∀ (d:DUnit) (v:然否), (v = 然) → (v = 然))) 证
+  确 ⟨@自同.{1} 然否 然,⟨bool_false_ne_true,(函 _ _ h=>h)⟩⟩。
+
+律 counterparameter_necessary_countermodel:
+    @Independent.{0,0} DUnit DUnit (函 (_ _:DUnit)=>固) ∧ (固 ∧ (∀ (_ _:DUnit), 固 → 固)) 证
+  确 ⟨(函 _ _ _ h=>h),⟨固然,(函 _ _ _=>固然)⟩⟩。
+
+律 witness_necessary_countermodel:
+    @Independent.{0,0} DUnit 然否 (函 (_:DUnit) (_:然否)=>悖) ∧
+    ((∀ (_:DUnit) (v':然否), 悖 → (v' = 然)) ∧ ~(∀ v':然否, v' = 然)) 证
+  确 ⟨(函 _ _ _ h=>h),⟨(函 _ _ h=>@exfalso_thm _ h),(函 hall=>bool_false_ne_true (hall 否))⟩⟩。
+
+// 对手谓词刻画（5 律）
+定 RivalPredicate.{u} {I:Type u} (P:I→命):命 曰
+  @Exists.{succ u} (I→命) (函 (R:I→命)=>(∀ i:I, P i ↔ R i) ∧ @Exists.{succ u} I (函 (i:I)=>~R i))。
+
+律 rivalPredicate_iff_lacks.{u} {I:Type u} {P:I→命}:
+    @RivalPredicate.{u} I P ↔ @Exists.{succ u} I (函 (i:I)=>~P i) 证
+  施 并证、
+  入 hR、确 (@ex_elim.{succ u} (I→命) _ (@Exists.{succ u} I (函 (i:I)=>~P i)) hR
+    (函 R hPair=>@ex_elim.{succ u} I (函 (i:I)=>~R i) (@Exists.{succ u} I (函 (i:I)=>~P i)) (sndP hPair)
+      (函 i hNotR=>@Exists.mk.{succ u} I (函 (j:I)=>~P j) i (函 hp=>hNotR (fstP (fstP hPair i) hp)))))、
+  入 hL、确 (@ex_elim.{succ u} I (函 (i:I)=>~P i) (@RivalPredicate.{u} I P) hL
+    (函 i lacks=>@Exists.mk.{succ u} (I→命) (函 (R:I→命)=>(∀ j:I, P j ↔ R j) ∧ @Exists.{succ u} I (函 (j:I)=>~R j)) P
+      ⟨(函 _=>⟨(函 p=>p),(函 p=>p)⟩),@Exists.mk.{succ u} I (函 (j:I)=>~P j) i lacks⟩))。
+
+律 not_rivalPredicate_iff.{u} {I:Type u} {P:I→命}:
+    ~@RivalPredicate.{u} I P ↔ (∀ i:I, ~~P i) 证
+  施 并证、
+  入 none i lacks、确 (none (sndP (@rivalPredicate_iff_lacks.{u} I P) (@Exists.mk.{succ u} I (函 (j:I)=>~P j) i lacks)))、
+  入 never rival、确 (@ex_elim.{succ u} I (函 (i:I)=>~P i) 悖 (fstP (@rivalPredicate_iff_lacks.{u} I P) rival) never)。
+
+律 excludes_rivals_universal_iff.{u} {I:Type u} (Q:(I→命)→命):
+    (∀ P:I→命, Q P → ~@RivalPredicate.{u} I P) ↔ (∀ (P:I→命), Q P → ∀ i:I, ~~P i) 证
+  确 ⟨(函 h P hQ=>fstP (@not_rivalPredicate_iff.{u} I P) (h P hQ)),
+      (函 h P hQ=>sndP (@not_rivalPredicate_iff.{u} I P) (h P hQ))⟩。
+
+律 all_iff_not_rivalPredicate_of_decidable.{u} {I:Type u} {P:I→命} (dec:∀ i:I, P i ∨ ~P i):
+    (∀ i:I, P i) ↔ ~@RivalPredicate.{u} I P 证
+  施 并证、
+  入 all rival、确 (@ex_elim.{succ u} I (函 (i:I)=>~P i) 悖 (fstP (@rivalPredicate_iff_lacks.{u} I P) rival) (函 i lacks=>lacks (all i)))、
+  入 none i、确 (@DOr.rec (P i) (~P i) (函 _=>P i) (函 h=>h) (函 lacks=>@exfalso_thm (P i) (fstP (@not_rivalPredicate_iff.{u} I P) none i lacks)) (dec i))。
+
+律 not_rivalPredicate_implies_all_iff_dne.{u} {I:Type u} (i0:I):
+    (∀ P:I→命, ~@RivalPredicate.{u} I P → ∀ i:I, P i) ↔ (∀ q:命, ~~q → q) 证
+  施 并证、
+  入 closes q nnq、确 (closes (函 _=>q) (sndP (@not_rivalPredicate_iff.{u} I (函 _=>q)) (函 _=>nnq)) i0)、
+  入 dne P none i、确 (dne (P i) (fstP (@not_rivalPredicate_iff.{u} I P) none i))。
+
+// 2. 第 2C 节：Specker 三角语境不相容与参数盲区（6 律）
+型 TriVar:型 曰 v0、v1、v2。
+型 TriangleContext:型 曰 c01、c12、c20。
+
+定 contextVars (c:TriangleContext):Prod.{0,0} TriVar TriVar 曰
+  TriangleContext.rec (函 (_:TriangleContext)=>Prod.{0,0} TriVar TriVar)
+    (@Prod.mk.{0,0} TriVar TriVar TriVar.v0 TriVar.v1)
+    (@Prod.mk.{0,0} TriVar TriVar TriVar.v1 TriVar.v2)
+    (@Prod.mk.{0,0} TriVar TriVar TriVar.v2 TriVar.v0)
+    c。
+
+定 LocalContextValid (c:TriangleContext) (assign:TriVar→然否):命 曰
+  ~(assign (@Prod.fst.{0,0} TriVar TriVar (contextVars c)) = assign (@Prod.snd.{0,0} TriVar TriVar (contextVars c)))。
+
+定 GlobalSection (g:TriVar→然否):命 曰 ∀ c:TriangleContext, LocalContextValid c g。
+定 LocallyValidFamily (fam:TriangleContext→TriVar→然否):命 曰 ∀ c:TriangleContext, LocalContextValid c (fam c)。
+定 GlobalRealization (fam:TriangleContext→TriVar→然否):命 曰
+  @Exists.{1} (TriVar→然否) (函 (g:TriVar→然否)=>∀ c:TriangleContext,
+    fam c (@Prod.fst.{0,0} TriVar TriVar (contextVars c)) = g (@Prod.fst.{0,0} TriVar TriVar (contextVars c)) ∧
+    fam c (@Prod.snd.{0,0} TriVar TriVar (contextVars c)) = g (@Prod.snd.{0,0} TriVar TriVar (contextVars c)))。
+
+定 assign01:TriVar→然否 曰 TriVar.rec (函 (_:TriVar)=>然否) 然 否 否。
+定 assign12:TriVar→然否 曰 TriVar.rec (函 (_:TriVar)=>然否) 否 然 否。
+定 assign20:TriVar→然否 曰 TriVar.rec (函 (_:TriVar)=>然否) 否 否 然。
+定 assign10:TriVar→然否 曰 TriVar.rec (函 (_:TriVar)=>然否) 然 否 然。
+定 assign02:TriVar→然否 曰 TriVar.rec (函 (_:TriVar)=>然否) 否 然 然。
+
+律 triangle_each_context_has_local_section:
+    ∀ c:TriangleContext, @Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid c a) 证
+  入 c、确 (TriangleContext.rec (函 (k:TriangleContext)=>@Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid k a))
+    (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c01 a) assign01 bool_true_ne_false)
+    (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c12 a) assign12 bool_true_ne_false)
+    (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c20 a) assign20 bool_true_ne_false)
+    c)。
+
+律 triangle_any_two_contexts_have_common_section (c1 c2:TriangleContext):
+    @Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid c1 a ∧ LocalContextValid c2 a) 证
+  确 (TriangleContext.rec (函 (k1:TriangleContext)=>∀ k2:TriangleContext, @Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid k1 a ∧ LocalContextValid k2 a))
+    (TriangleContext.rec (函 (k2:TriangleContext)=>@Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c01 a ∧ LocalContextValid k2 a))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c01 a ∧ LocalContextValid TriangleContext.c01 a) assign01 (@DAnd.conj _ _ bool_true_ne_false bool_true_ne_false))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c01 a ∧ LocalContextValid TriangleContext.c12 a) assign12 (@DAnd.conj _ _ bool_false_ne_true bool_true_ne_false))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c01 a ∧ LocalContextValid TriangleContext.c20 a) assign01 (@DAnd.conj _ _ bool_true_ne_false bool_false_ne_true)))
+    (TriangleContext.rec (函 (k2:TriangleContext)=>@Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c12 a ∧ LocalContextValid k2 a))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c12 a ∧ LocalContextValid TriangleContext.c01 a) assign12 (@DAnd.conj _ _ bool_true_ne_false bool_false_ne_true))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c12 a ∧ LocalContextValid TriangleContext.c12 a) assign12 (@DAnd.conj _ _ bool_true_ne_false bool_true_ne_false))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c12 a ∧ LocalContextValid TriangleContext.c20 a) assign20 (@DAnd.conj _ _ bool_false_ne_true bool_true_ne_false)))
+    (TriangleContext.rec (函 (k2:TriangleContext)=>@Exists.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c20 a ∧ LocalContextValid k2 a))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c20 a ∧ LocalContextValid TriangleContext.c01 a) assign01 (@DAnd.conj _ _ bool_false_ne_true bool_true_ne_false))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c20 a ∧ LocalContextValid TriangleContext.c12 a) assign20 (@DAnd.conj _ _ bool_true_ne_false bool_false_ne_true))
+      (@Exists.mk.{1} (TriVar→然否) (函 (a:TriVar→然否)=>LocalContextValid TriangleContext.c20 a ∧ LocalContextValid TriangleContext.c20 a) assign20 (@DAnd.conj _ _ bool_true_ne_false bool_true_ne_false)))
+    c1 c2)。
+
+律 triangle_no_global_section:~(@Exists.{1} (TriVar→然否) GlobalSection) 证
+  入 hEx、确 (@ex_elim.{1} (TriVar→然否) GlobalSection 悖 hEx (函 g hg=>
+    然否之归 (函 (b0:然否)=>g TriVar.v0 = b0 → 悖)
+      (函 h0=>然否之归 (函 (b1:然否)=>g TriVar.v1 = b1 → 悖)
+        (函 h1=>hg TriangleContext.c01 (@eq_trans.{0} 然否 (g TriVar.v0) 否 (g TriVar.v1) h0 (@eq_symm.{0} 然否 (g TriVar.v1) 否 h1)))
+        (函 h1=>然否之归 (函 (b2:然否)=>g TriVar.v2 = b2 → 悖)
+          (函 h2=>hg TriangleContext.c20 (@eq_trans.{0} 然否 (g TriVar.v2) 否 (g TriVar.v0) h2 (@eq_symm.{0} 然否 (g TriVar.v0) 否 h0)))
+          (函 h2=>hg TriangleContext.c12 (@eq_trans.{0} 然否 (g TriVar.v1) 然 (g TriVar.v2) h1 (@eq_symm.{0} 然否 (g TriVar.v2) 然 h2)))
+          (g TriVar.v2) (@自同.{1} 然否 (g TriVar.v2)))
+        (g TriVar.v1) (@自同.{1} 然否 (g TriVar.v1)))
+      (函 h0=>然否之归 (函 (b1:然否)=>g TriVar.v1 = b1 → 悖)
+        (函 h1=>然否之归 (函 (b2:然否)=>g TriVar.v2 = b2 → 悖)
+          (函 h2=>hg TriangleContext.c12 (@eq_trans.{0} 然否 (g TriVar.v1) 否 (g TriVar.v2) h1 (@eq_symm.{0} 然否 (g TriVar.v2) 否 h2)))
+          (函 h2=>hg TriangleContext.c20 (@eq_trans.{0} 然否 (g TriVar.v2) 然 (g TriVar.v0) h2 (@eq_symm.{0} 然否 (g TriVar.v0) 然 h0)))
+          (g TriVar.v2) (@自同.{1} 然否 (g TriVar.v2)))
+        (函 h1=>hg TriangleContext.c01 (@eq_trans.{0} 然否 (g TriVar.v0) 然 (g TriVar.v1) h0 (@eq_symm.{0} 然否 (g TriVar.v1) 然 h1)))
+        (g TriVar.v1) (@自同.{1} 然否 (g TriVar.v1)))
+      (g TriVar.v0) (@自同.{1} 然否 (g TriVar.v0))))。
+
+律 triangle_no_global_classical_assignment:
+    ~(@Exists.{1} (TriVar→然否) (函 (g:TriVar→然否)=>~(g TriVar.v0 = g TriVar.v1) ∧ (~(g TriVar.v1 = g TriVar.v2) ∧ ~(g TriVar.v2 = g TriVar.v0)))) 证
+  入 hEx、确 (@ex_elim.{1} (TriVar→然否) _ 悖 hEx (函 g hg=>
+    triangle_no_global_section (@Exists.mk.{1} (TriVar→然否) GlobalSection g (函 c=>
+      TriangleContext.rec (函 (k:TriangleContext)=>LocalContextValid k g)
+        (fstP hg) (fstP (sndP hg)) (sndP (sndP hg)) c))))。
+
+定 famTrue:TriangleContext→TriVar→然否 曰
+  TriangleContext.rec (函 (_:TriangleContext)=>TriVar→然否) assign01 assign12 assign20。
+定 famFalse:TriangleContext→TriVar→然否 曰
+  TriangleContext.rec (函 (_:TriangleContext)=>TriVar→然否) assign12 assign12 assign20。
+
+律 famTrue_valid:LocallyValidFamily famTrue 证
+  入 c、确 (TriangleContext.rec (函 (k:TriangleContext)=>LocalContextValid k (famTrue k))
+    bool_true_ne_false bool_true_ne_false bool_true_ne_false c)。
+
+律 famFalse_valid:LocallyValidFamily famFalse 证
+  入 c、确 (TriangleContext.rec (函 (k:TriangleContext)=>LocalContextValid k (famFalse k))
+    bool_false_ne_true bool_true_ne_false bool_true_ne_false c)。
+
+律 specker_contextual_valuations_not_entails.{w} {D:Type w} {law:D→命} {d:D} (holds:law d):
+    @Exists.{1} (TriangleContext→TriVar→然否) LocallyValidFamily ∧
+    ((∀ fam:TriangleContext→TriVar→然否, LocallyValidFamily fam → ~GlobalRealization fam) ∧
+    (~(∀ (d':D) (fam:TriangleContext→TriVar→然否), law d' → LocallyValidFamily fam → fam TriangleContext.c01 TriVar.v0 = 然) ∧
+    ~(∀ (d':D) (fam:TriangleContext→TriVar→然否), law d' → LocallyValidFamily fam → fam TriangleContext.c01 TriVar.v0 = 否))) 证
+  施 并证、
+  确 (@Exists.mk.{1} (TriangleContext→TriVar→然否) LocallyValidFamily famTrue famTrue_valid)、
+  施 并证、
+  入 fam hLoc hGlob、确 (@ex_elim.{1} (TriVar→然否) _ 悖 hGlob (函 g hg=>
+    triangle_no_global_section (@Exists.mk.{1} (TriVar→然否) GlobalSection g (函 c hEq=>
+      hLoc c (@eq_trans.{0} 然否 (fam c (@Prod.fst.{0,0} TriVar TriVar (contextVars c))) (g (@Prod.fst.{0,0} TriVar TriVar (contextVars c))) (fam c (@Prod.snd.{0,0} TriVar TriVar (contextVars c)))
+        (fstP (hg c)) (@eq_trans.{0} 然否 (g (@Prod.fst.{0,0} TriVar TriVar (contextVars c))) (g (@Prod.snd.{0,0} TriVar TriVar (contextVars c))) (fam c (@Prod.snd.{0,0} TriVar TriVar (contextVars c)))
+          hEq (@eq_symm.{0} 然否 (fam c (@Prod.snd.{0,0} TriVar TriVar (contextVars c))) (g (@Prod.snd.{0,0} TriVar TriVar (contextVars c))) (sndP (hg c)))))))))、
+  施 并证、
+  入 entails、确 (@ParamIndep.cannot_entail.{w,0} D (TriangleContext→TriVar→然否) (函 d' _=>law d')
+    (@independent_of_dynamics.{w,0} D (TriangleContext→TriVar→然否) law)
+    (函 (fam:TriangleContext→TriVar→然否)=>LocallyValidFamily fam → fam TriangleContext.c01 TriVar.v0 = 然)
+    d famFalse holds famFalse
+    (函 imp=>bool_false_ne_true (imp famFalse_valid)) entails)、
+  入 entails、确 (@ParamIndep.cannot_entail.{w,0} D (TriangleContext→TriVar→然否) (函 d' _=>law d')
+    (@independent_of_dynamics.{w,0} D (TriangleContext→TriVar→然否) law)
+    (函 (fam:TriangleContext→TriVar→然否)=>LocallyValidFamily fam → fam TriangleContext.c01 TriVar.v0 = 否)
+    d famTrue holds famTrue
+    (函 imp=>bool_true_ne_false (imp famTrue_valid)) entails)。
+
+律 context_indexed_not_entails.{w,v} {D:Type w} {F:Type v} {law:D→命} {d:D} (holds:law d) (f0:F):
+    ~(∀ (d':D) (csig:TriangleContext→数→F→命), law d' → ∀ (c:TriangleContext) (t:数) (f:F), csig c t f) 证
+  确 (@ParamIndep.cannot_entail.{w,v} D (TriangleContext→数→F→命) (函 d' _=>law d')
+    (@independent_of_dynamics.{w,v} D (TriangleContext→数→F→命) law)
+    (函 (csig:TriangleContext→数→F→命)=>∀ (c:TriangleContext) (t:数) (f:F), csig c t f)
+    d (函 _ _ _=>悖) holds (函 _ _ _=>悖)
+    (函 h=>h TriangleContext.c01 零 f0))。
+
+// 3. 第 3 节：耦合观盲与不可兼保双世界（实例化 Closed.cannot_entail，2 律）
+构 CoupledValueSystem.{u,v,w,x} (S:Type u) (V:Type v) (Obs:Type w) (Act:Type x):Type (max (max u v) (max w x)) 曰
+  obs:S→Obs、policy:Obs→V→Act、update:V→Obs→V、step:S→Act→S。
+
+定 coupledAct.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (s:S) (v:V):Act 曰
+  @CoupledValueSystem.policy.{u,v,w,x} S V Obs Act sys (@CoupledValueSystem.obs.{u,v,w,x} S V Obs Act sys s) v。
+
+定 coupledStep.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (sv:Prod.{u,v} S V):Prod.{u,v} S V 曰
+  @Prod.mk.{u,v} S V
+    (@CoupledValueSystem.step.{u,v,w,x} S V Obs Act sys (@Prod.fst.{u,v} S V sv) (@coupledAct.{u,v,w,x} S V Obs Act sys (@Prod.fst.{u,v} S V sv) (@Prod.snd.{u,v} S V sv)))
+    (@CoupledValueSystem.update.{u,v,w,x} S V Obs Act sys (@Prod.snd.{u,v} S V sv) (@CoupledValueSystem.obs.{u,v,w,x} S V Obs Act sys (@Prod.fst.{u,v} S V sv)))。
+
+定 coupledOrbit.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (s0:S) (v0:V) (t:数):Prod.{u,v} S V 曰
+  数之归 (函 (_:数)=>Prod.{u,v} S V) (@Prod.mk.{u,v} S V s0 v0)
+    (函 (_:数) (ih:Prod.{u,v} S V)=>@coupledStep.{u,v,w,x} S V Obs Act sys ih) t。
+
+律 coupled_act_eq.{u,u',v,w,x}
+    {S1:Type u} {S2:Type u'} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys1:CoupledValueSystem.{u,v,w,x} S1 V Obs Act)
+    (sys2:CoupledValueSystem.{u',v,w,x} S2 V Obs Act)
+    (hPol:@CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1 = @CoupledValueSystem.policy.{u',v,w,x} S2 V Obs Act sys2)
+    {s1:S1} {s2:S2} (ho:@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1 = @CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2)
+    {v1 v2:V} (hv:v1 = v2):
+    @coupledAct.{u,v,w,x} S1 V Obs Act sys1 s1 v1 = @coupledAct.{u',v,w,x} S2 V Obs Act sys2 s2 v2 证
+  确 (@eq_subst.{max w (max v x)} (Obs→V→Act)
+      (函 (p:Obs→V→Act)=>@CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1 (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) v1 = p (@CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2) v2)
+      (@CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1) (@CoupledValueSystem.policy.{u',v,w,x} S2 V Obs Act sys2) hPol
+      (@eq_subst.{w} Obs
+        (函 (o:Obs)=>@CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1 (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) v1 = @CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1 o v2)
+        (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) (@CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2) ho
+        (@eq_congr.{v,x} V Act (函 (vv:V)=>@CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1 (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) vv) v1 v2 hv)))。
+
+律 coupled_upd_eq.{u,u',v,w,x}
+    {S1:Type u} {S2:Type u'} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys1:CoupledValueSystem.{u,v,w,x} S1 V Obs Act)
+    (sys2:CoupledValueSystem.{u',v,w,x} S2 V Obs Act)
+    (hUpd:@CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 = @CoupledValueSystem.update.{u',v,w,x} S2 V Obs Act sys2)
+    {s1:S1} {s2:S2} (ho:@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1 = @CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2)
+    {v1 v2:V} (hv:v1 = v2):
+    @CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 v1 (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) =
+    @CoupledValueSystem.update.{u',v,w,x} S2 V Obs Act sys2 v2 (@CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2) 证
+  确 (@eq_subst.{max v (max w v)} (V→Obs→V)
+      (函 (u0:V→Obs→V)=>@CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 v1 (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) = u0 v2 (@CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2))
+      (@CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1) (@CoupledValueSystem.update.{u',v,w,x} S2 V Obs Act sys2) hUpd
+      (@eq_subst.{w} Obs
+        (函 (o:Obs)=>@CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 v1 (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) = @CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 v2 o)
+        (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1) (@CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2) ho
+        (@eq_congr.{v,v} V V (函 (vv:V)=>@CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 vv (@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1)) v1 v2 hv)))。
+
+律 coupled_orbit_invariant_beyond_obs.{u,u',v,w,x}
+    {S1:Type u} {S2:Type u'} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys1:CoupledValueSystem.{u,v,w,x} S1 V Obs Act)
+    (sys2:CoupledValueSystem.{u',v,w,x} S2 V Obs Act)
+    (R:S1→S2→命)
+    (hObs:∀ (s1:S1) (s2:S2), R s1 s2 → @CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 s1 = @CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 s2)
+    (hPol:@CoupledValueSystem.policy.{u,v,w,x} S1 V Obs Act sys1 = @CoupledValueSystem.policy.{u',v,w,x} S2 V Obs Act sys2)
+    (hUpd:@CoupledValueSystem.update.{u,v,w,x} S1 V Obs Act sys1 = @CoupledValueSystem.update.{u',v,w,x} S2 V Obs Act sys2)
+    (hStep:∀ (s1:S1) (s2:S2) (a:Act), R s1 s2 → R (@CoupledValueSystem.step.{u,v,w,x} S1 V Obs Act sys1 s1 a) (@CoupledValueSystem.step.{u',v,w,x} S2 V Obs Act sys2 s2 a))
+    {s1:S1} {s2:S2} (hInit:R s1 s2) (v0:V) (t:数):
+    R (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 t)) (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 t)) ∧
+    ((@Prod.snd.{u,v} S1 V (coupledOrbit sys1 s1 v0 t) = @Prod.snd.{u',v} S2 V (coupledOrbit sys2 s2 v0 t)) ∧
+    ((@CoupledValueSystem.obs.{u,v,w,x} S1 V Obs Act sys1 (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 t)) = @CoupledValueSystem.obs.{u',v,w,x} S2 V Obs Act sys2 (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 t))) ∧
+    (@coupledAct.{u,v,w,x} S1 V Obs Act sys1 (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 t)) (@Prod.snd.{u,v} S1 V (coupledOrbit sys1 s1 v0 t)) =
+     @coupledAct.{u',v,w,x} S2 V Obs Act sys2 (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 t)) (@Prod.snd.{u',v} S2 V (coupledOrbit sys2 s2 v0 t))))) 证
+  确 (令 hCore:∀ k:数, R (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)) (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)) ∧ (@Prod.snd.{u,v} S1 V (coupledOrbit sys1 s1 v0 k) = @Prod.snd.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)):=
+      (数之归 (函 (k:数)=>R (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)) (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)) ∧ (@Prod.snd.{u,v} S1 V (coupledOrbit sys1 s1 v0 k) = @Prod.snd.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)))
+        ⟨hInit,@自同.{succ v} V v0⟩
+        (函 k ih=>
+          ⟨@eq_subst.{x} Act (函 (a:Act)=>R (@CoupledValueSystem.step.{u,v,w,x} S1 V Obs Act sys1 (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)) (@coupledAct.{u,v,w,x} S1 V Obs Act sys1 (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)) (@Prod.snd.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)))) (@CoupledValueSystem.step.{u',v,w,x} S2 V Obs Act sys2 (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)) a))
+              (@coupledAct.{u,v,w,x} S1 V Obs Act sys1 (@Prod.fst.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)) (@Prod.snd.{u,v} S1 V (coupledOrbit sys1 s1 v0 k)))
+              (@coupledAct.{u',v,w,x} S2 V Obs Act sys2 (@Prod.fst.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)) (@Prod.snd.{u',v} S2 V (coupledOrbit sys2 s2 v0 k)))
+              (@coupled_act_eq.{u,u',v,w,x} S1 S2 V Obs Act sys1 sys2 hPol _ _ (hObs _ _ (fstP ih)) _ _ (sndP ih))
+              (hStep _ _ _ (fstP ih)),
+           @coupled_upd_eq.{u,u',v,w,x} S1 S2 V Obs Act sys1 sys2 hUpd _ _ (hObs _ _ (fstP ih)) _ _ (sndP ih)⟩))、
+      ⟨fstP (hCore t),⟨sndP (hCore t),⟨hObs _ _ (fstP (hCore t)),
+        @coupled_act_eq.{u,u',v,w,x} S1 S2 V Obs Act sys1 sys2 hPol _ _ (hObs _ _ (fstP (hCore t))) _ _ (sndP (hCore t))⟩⟩⟩)。
+
+型 WorldBranch:型 曰 worldA、worldB。
+定 surviveStep (branch:WorldBranch) (a:然否) (d:数):数 曰
+  WorldBranch.rec (函 (_:WorldBranch)=>数)
+    (然否之归 (函 (_:然否)=>数) 零 d a)
+    (然否之归 (函 (_:然否)=>数) d 零 a)
+    branch。
+
+构 TwoWorldState:型 曰 upstream:数、downstream:数、branch:WorldBranch。
+定 twoWorldSystem.{v} {V:Type v} (pol:数→V→然否) (upd:V→数→V):CoupledValueSystem.{0,v,0,0} TwoWorldState V 数 然否 曰
+  @CoupledValueSystem.mk.{0,v,0,0} TwoWorldState V 数 然否
+    TwoWorldState.upstream pol upd
+    (函 (s:TwoWorldState) (a:然否)=>TwoWorldState.mk (继 (TwoWorldState.upstream s)) (surviveStep (TwoWorldState.branch s) a (TwoWorldState.downstream s)) (TwoWorldState.branch s))。
+
+律 coupled_obs_only_cannot_save_both_worlds.{v} {V:Type v} (v0:V) (pol:数→V→然否) (upd:V→数→V):
+    (∀ t:数,
+      (@TwoWorldState.upstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldA) v0 t)) =
+       @TwoWorldState.upstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldB) v0 t))) ∧
+      ((@Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldA) v0 t) =
+        @Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldB) v0 t)) ∧
+       (@coupledAct.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldA) v0 t)) (@Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldA) v0 t)) =
+        @coupledAct.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldB) v0 t)) (@Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldB) v0 t))))) ∧
+    ~((@TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldA) v0 (继 零))) = 继 零) ∧
+      (@TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 零 (继 零) WorldBranch.worldB) v0 (继 零))) = 继 零)) 证
+  施 并证、
+  入 t、确 (令 h:=@coupled_orbit_invariant_beyond_obs.{0,0,v,0,0} TwoWorldState TwoWorldState V 数 然否
+      (twoWorldSystem pol upd) (twoWorldSystem pol upd)
+      (函 s1 s2=>@TwoWorldState.upstream s1 = @TwoWorldState.upstream s2)
+      (函 _ _ eq=>eq) (@自同.{max 1 (succ v)} (数→V→然否) pol) (@自同.{succ v} (V→数→V) upd)
+      (函 _ _ _ eq=>@eq_congr.{0,0} 数 数 继 _ _ eq)
+      (TwoWorldState.mk 零 (继 零) WorldBranch.worldA) (TwoWorldState.mk 零 (继 零) WorldBranch.worldB)
+      (@自同.{1} 数 零) v0 t、
+    ⟨fstP h,⟨fstP (sndP h),sndP (sndP (sndP h))⟩⟩)、
+  入 hBoth、确 (然否之归 (函 (a:然否)=>pol 零 v0 = a → 悖)
+    (函 ha=>@Closed.cannot_entail.{0} WorldBranch (函 _ _=>固) (函 _=>pol 零 v0 = 否)
+      (函 w=>surviveStep w (pol 零 v0) (继 零) = 继 零)
+      (函 _ h _ _=>h) WorldBranch.worldB WorldBranch.worldA ha 固然
+      (函 hEq=>@exfalso_thm 悖 (le_succ_le_one_absurd (@eq_subst.{0} 数 (函 (z:数)=>Le (继 (继 零)) (继 z)) (继 零) 零
+        (@eq_symm.{0} 数 零 (继 零) (@eq_trans.{0} 数 零 (surviveStep WorldBranch.worldA (pol 零 v0) (继 零)) (继 零)
+          (@eq_congr.{0,0} 然否 数 (函 (b:然否)=>surviveStep WorldBranch.worldA b (继 零)) 否 (pol 零 v0) (@eq_symm.{0} 然否 (pol 零 v0) 否 ha)) hEq)) (Le.refl (继 (继 零))))))
+      (函 w _=>WorldBranch.rec (函 (ww:WorldBranch)=>surviveStep ww (pol 零 v0) (继 零) = 继 零) (fstP hBoth) (sndP hBoth) w))
+    (函 ha=>@Closed.cannot_entail.{0} WorldBranch (函 _ _=>固) (函 _=>pol 零 v0 = 然)
+      (函 w=>surviveStep w (pol 零 v0) (继 零) = 继 零)
+      (函 _ h _ _=>h) WorldBranch.worldA WorldBranch.worldB ha 固然
+      (函 hEq=>@exfalso_thm 悖 (le_succ_le_one_absurd (@eq_subst.{0} 数 (函 (z:数)=>Le (继 (继 零)) (继 z)) (继 零) 零
+        (@eq_symm.{0} 数 零 (继 零) (@eq_trans.{0} 数 零 (surviveStep WorldBranch.worldB (pol 零 v0) (继 零)) (继 零)
+          (@eq_congr.{0,0} 然否 数 (函 (b:然否)=>surviveStep WorldBranch.worldB b (继 零)) 然 (pol 零 v0) (@eq_symm.{0} 然否 (pol 零 v0) 然 ha)) hEq)) (Le.refl (继 (继 零))))))
+      (函 w _=>WorldBranch.rec (函 (ww:WorldBranch)=>surviveStep ww (pol 零 v0) (继 零) = 继 零) (fstP hBoth) (sndP hBoth) w))
+    (pol 零 v0) (@自同.{1} 然否 (pol 零 v0)))。
+
+// 4. 第 4 节：六阶构造性域序阶梯（ReachesAlong / rung0..rung5 / LadderFormation，9 律）
+型 ReachesAlong.{v} {F:Type v} (rel:F→F→命) (x:F):F→命 曰
+  refl:@ReachesAlong.{v} F rel x x、
+  step {y z:F} (h1:@ReachesAlong.{v} F rel x y) (h2:rel y z):@ReachesAlong.{v} F rel x z。
+
+定 rungEmpty.{u,v} (Pos:Type u) (F:Type v):Pos→数→F→命 曰 函 (_:Pos) (_:数) (_:F)=>悖。
+定 rungSelf.{u,v} (Pos:Type u) (F:Type v) (center:Pos→F):Pos→数→F→命 曰 函 (p:Pos) (_:数) (f:F)=>f = center p。
+定 rungSustaining.{u,v} (Pos:Type u) (F:Type v) (rel_return:F→F→命) (center:Pos→F):Pos→数→F→命 曰
+  函 (p:Pos) (_:数) (f:F)=>@ReachesAlong.{v} F rel_return (center p) f。
+定 rungHorizon.{u,v} (Pos:Type u) (F:Type v) (rel_return:F→F→命) (center:Pos→F) (T:数):Pos→数→F→命 曰
+  函 (p:Pos) (t:数) (f:F)=>@ReachesAlong.{v} F rel_return (center p) f ∨ Le t T。
+定 rungAffected.{u,v} (Pos:Type u) (F:Type v) (rel_return:F→F→命) (center:Pos→F) (affected:Pos→数→F→命):Pos→数→F→命 曰
+  函 (p:Pos) (t:数) (f:F)=>@ReachesAlong.{v} F rel_return (center p) f ∨ affected p t f。
+定 rungUnrestricted.{u,v} (Pos:Type u) (F:Type v):Pos→数→F→命 曰 函 (_:Pos) (_:数) (_:F)=>固。
+
+定 ScopeLe.{u,v} (Pos:Type u) (F:Type v) (s1 s2:Pos→数→F→命):命 曰 ∀ (p:Pos) (t:数) (f:F), s1 p t f → s2 p t f。
+定 ScopeLt.{u,v} (Pos:Type u) (F:Type v) (s1 s2:Pos→数→F→命):命 曰
+  ScopeLe.{u,v} Pos F s1 s2 ∧ @Exists.{succ u} Pos (函 (p:Pos)=>@Exists.{1} 数 (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>s2 p t f ∧ ~s1 p t f)))。
+
+律 rung0_le_rung1.{u,v} {Pos:Type u} {F:Type v} (center:Pos→F):
+    ScopeLe.{u,v} Pos F (rungEmpty.{u,v} Pos F) (rungSelf.{u,v} Pos F center) 证
+  入 _ _ _ h、确 (@exfalso_thm _ h)。
+
+律 rung1_le_rung2.{u,v} {Pos:Type u} {F:Type v} (rel_return:F→F→命) (center:Pos→F):
+    ScopeLe.{u,v} Pos F (rungSelf.{u,v} Pos F center) (rungSustaining.{u,v} Pos F rel_return center) 证
+  入 p _ f heq、确 (@eq_subst.{v} F (函 (z:F)=>@ReachesAlong.{v} F rel_return (center p) z) (center p) f (@eq_symm.{v} F f (center p) heq) (@ReachesAlong.refl.{v} F rel_return (center p)))。
+
+律 rung2_le_rung3.{u,v} {Pos:Type u} {F:Type v} (rel_return:F→F→命) (center:Pos→F) (T:数):
+    ScopeLe.{u,v} Pos F (rungSustaining.{u,v} Pos F rel_return center) (rungHorizon.{u,v} Pos F rel_return center T) 证
+  入 p t f h、确 (@DOr.inl (@ReachesAlong.{v} F rel_return (center p) f) (Le t T) h)。
+
+律 rung2_le_rung4.{u,v} {Pos:Type u} {F:Type v} (rel_return:F→F→命) (center:Pos→F) (affected:Pos→数→F→命):
+    ScopeLe.{u,v} Pos F (rungSustaining.{u,v} Pos F rel_return center) (rungAffected.{u,v} Pos F rel_return center affected) 证
+  入 p t f h、确 (@DOr.inl (@ReachesAlong.{v} F rel_return (center p) f) (affected p t f) h)。
+
+律 rung4_le_rung5.{u,v} {Pos:Type u} {F:Type v} (rel_return:F→F→命) (center:Pos→F) (affected:Pos→数→F→命):
+    ScopeLe.{u,v} Pos F (rungAffected.{u,v} Pos F rel_return center affected) (rungUnrestricted.{u,v} Pos F) 证
+  入 _ _ _ _、确 固然。
+
+律 rung3_le_rung5.{u,v} {Pos:Type u} {F:Type v} (rel_return:F→F→命) (center:Pos→F) (T:数):
+    ScopeLe.{u,v} Pos F (rungHorizon.{u,v} Pos F rel_return center T) (rungUnrestricted.{u,v} Pos F) 证
+  入 _ _ _ _、确 固然。
+
+律 affected_strictly_weaker_yet_counts_every_dependent.{u,v} {Pos:Type u} {F:Type v}
+    (rel_return:F→F→命) (center:Pos→F) (affected:Pos→数→F→命)
+    (hBystander:@Exists.{succ u} Pos (函 (p:Pos)=>@Exists.{1} 数 (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>~@ReachesAlong.{v} F rel_return (center p) f ∧ ~affected p t f)))):
+    ScopeLt.{u,v} Pos F (rungAffected.{u,v} Pos F rel_return center affected) (rungUnrestricted.{u,v} Pos F) ∧
+    (∀ (p:Pos) (t:数) (f:F), affected p t f → rungAffected.{u,v} Pos F rel_return center affected p t f) 证
+  施 并证、
+  施 并证、确 (rung4_le_rung5 rel_return center affected)、
+  确 (@ex_elim.{succ u} Pos
+    (函 (p:Pos)=>@Exists.{1} 数 (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>~@ReachesAlong.{v} F rel_return (center p) f ∧ ~affected p t f)))
+    (@Exists.{succ u} Pos (函 (p:Pos)=>@Exists.{1} 数 (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>rungUnrestricted.{u,v} Pos F p t f ∧ ~rungAffected.{u,v} Pos F rel_return center affected p t f))))
+    hBystander (函 p hp=>@Exists.mk.{succ u} Pos (函 (p':Pos)=>@Exists.{1} 数 (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>rungUnrestricted.{u,v} Pos F p' t f ∧ ~rungAffected.{u,v} Pos F rel_return center affected p' t f))) p
+      (@ex_elim.{1} 数
+        (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>~@ReachesAlong.{v} F rel_return (center p) f ∧ ~affected p t f))
+        (@Exists.{1} 数 (函 (t:数)=>@Exists.{succ v} F (函 (f:F)=>rungUnrestricted.{u,v} Pos F p t f ∧ ~rungAffected.{u,v} Pos F rel_return center affected p t f)))
+        hp (函 t ht=>@Exists.mk.{1} 数 (函 (t':数)=>@Exists.{succ v} F (函 (f:F)=>rungUnrestricted.{u,v} Pos F p t' f ∧ ~rungAffected.{u,v} Pos F rel_return center affected p t' f)) t
+          (@ex_elim.{succ v} F
+            (函 (f:F)=>~@ReachesAlong.{v} F rel_return (center p) f ∧ ~affected p t f)
+            (@Exists.{succ v} F (函 (f:F)=>rungUnrestricted.{u,v} Pos F p t f ∧ ~rungAffected.{u,v} Pos F rel_return center affected p t f))
+            ht (函 f hf=>@Exists.mk.{succ v} F (函 (f':F)=>rungUnrestricted.{u,v} Pos F p t f' ∧ ~rungAffected.{u,v} Pos F rel_return center affected p t f') f
+              (@DAnd.conj (rungUnrestricted.{u,v} Pos F p t f) (~rungAffected.{u,v} Pos F rel_return center affected p t f)
+                固然 (函 h=>@DOr.rec (@ReachesAlong.{v} F rel_return (center p) f) (affected p t f) (函 _=>悖)
+                  (fstP hf) (sndP hf) h))))))))、
+  入 p t f ha、确 (@DOr.inr (@ReachesAlong.{v} F rel_return (center p) f) (affected p t f) ha)。
+
+型 LadderFormation:型 曰 actor、sustainer、downstream、bystander。
+定 ladderRel (a b:LadderFormation):命 曰 a = LadderFormation.actor ∧ b = LadderFormation.sustainer。
+定 ladderCenter:DUnit→LadderFormation 曰 函 (_:DUnit)=>LadderFormation.actor。
+定 ladderAffected (_:DUnit) (t:数) (f:LadderFormation):命 曰 f = LadderFormation.downstream ∧ Le (继 (继 零)) t。
+
+定 isActor (f:LadderFormation):命 曰
+  LadderFormation.rec (函 (_:LadderFormation)=>命) 固 悖 悖 悖 f。
+定 isActorOrSust (f:LadderFormation):命 曰
+  LadderFormation.rec (函 (_:LadderFormation)=>命) 固 固 悖 悖 f。
+定 isDownstream (f:LadderFormation):命 曰
+  LadderFormation.rec (函 (_:LadderFormation)=>命) 悖 悖 固 悖 f。
+
+律 reaches_ladder_iff {f:LadderFormation}:
+    @ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor f ↔
+    (f = LadderFormation.actor ∨ f = LadderFormation.sustainer) 证
+  施 并证、
+  入 h、确 (@ReachesAlong.rec.{0} LadderFormation ladderRel LadderFormation.actor
+    (函 (y:LadderFormation) (_:@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor y)=>y = LadderFormation.actor ∨ y = LadderFormation.sustainer)
+    (@DOr.inl (LadderFormation.actor = LadderFormation.actor) (LadderFormation.actor = LadderFormation.sustainer) (@自同.{1} LadderFormation LadderFormation.actor))
+    (函 y z _ hstep _=>@DOr.inr (z = LadderFormation.actor) (z = LadderFormation.sustainer) (sndP hstep))
+    f h)、
+  入 h、确 (@DOr.rec (f = LadderFormation.actor) (f = LadderFormation.sustainer)
+    (函 _=>@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor f)
+    (函 ha=>@eq_subst.{0} LadderFormation (函 (z:LadderFormation)=>@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) LadderFormation.actor f (@eq_symm.{0} LadderFormation f LadderFormation.actor ha) (@ReachesAlong.refl.{0} LadderFormation ladderRel LadderFormation.actor))
+    (函 hs=>@eq_subst.{0} LadderFormation (函 (z:LadderFormation)=>@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) LadderFormation.sustainer f (@eq_symm.{0} LadderFormation f LadderFormation.sustainer hs)
+      (@ReachesAlong.step.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.actor LadderFormation.sustainer
+        (@ReachesAlong.refl.{0} LadderFormation ladderRel LadderFormation.actor)
+        ⟨@自同.{1} LadderFormation LadderFormation.actor,@自同.{1} LadderFormation LadderFormation.sustainer⟩))
+    h)。
+
+律 ladder_not_downstream:~@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.downstream 证
+  入 h、确 (@DOr.rec (LadderFormation.downstream = LadderFormation.actor) (LadderFormation.downstream = LadderFormation.sustainer)
+    (函 _=>悖)
+    (函 h1=>@eq_subst.{0} LadderFormation isActor LadderFormation.actor LadderFormation.downstream (@eq_symm.{0} LadderFormation LadderFormation.downstream LadderFormation.actor h1) 固然)
+    (函 h2=>@eq_subst.{0} LadderFormation isActorOrSust LadderFormation.sustainer LadderFormation.downstream (@eq_symm.{0} LadderFormation LadderFormation.downstream LadderFormation.sustainer h2) 固然)
+    (fstP (@reaches_ladder_iff LadderFormation.downstream) h))。
+
+律 ladder_not_bystander:~@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.bystander 证
+  入 h、确 (@DOr.rec (LadderFormation.bystander = LadderFormation.actor) (LadderFormation.bystander = LadderFormation.sustainer)
+    (函 _=>悖)
+    (函 h1=>@eq_subst.{0} LadderFormation isActor LadderFormation.actor LadderFormation.bystander (@eq_symm.{0} LadderFormation LadderFormation.bystander LadderFormation.actor h1) 固然)
+    (函 h2=>@eq_subst.{0} LadderFormation isActorOrSust LadderFormation.sustainer LadderFormation.bystander (@eq_symm.{0} LadderFormation LadderFormation.bystander LadderFormation.sustainer h2) 固然)
+    (fstP (@reaches_ladder_iff LadderFormation.bystander) h))。
+
+律 scope_lt_witness (s1 s2:DUnit→数→LadderFormation→命) (hle:ScopeLe.{0,0} DUnit LadderFormation s1 s2)
+    (t:数) (f:LadderFormation) (h2:s2 DUnit.unit t f) (h1:~s1 DUnit.unit t f):
+    ScopeLt.{0,0} DUnit LadderFormation s1 s2 证
+  确 (@DAnd.conj (ScopeLe.{0,0} DUnit LadderFormation s1 s2)
+      (@Exists.{1} DUnit (函 (p:DUnit)=>@Exists.{1} 数 (函 (t':数)=>@Exists.{1} LadderFormation (函 (f':LadderFormation)=>s2 p t' f' ∧ ~s1 p t' f'))))
+      hle
+      (@Exists.mk.{1} DUnit (函 (p:DUnit)=>@Exists.{1} 数 (函 (t':数)=>@Exists.{1} LadderFormation (函 (f':LadderFormation)=>s2 p t' f' ∧ ~s1 p t' f'))) DUnit.unit
+        (@Exists.mk.{1} 数 (函 (t':数)=>@Exists.{1} LadderFormation (函 (f':LadderFormation)=>s2 DUnit.unit t' f' ∧ ~s1 DUnit.unit t' f')) t
+          (@Exists.mk.{1} LadderFormation (函 (f':LadderFormation)=>s2 DUnit.unit t f' ∧ ~s1 DUnit.unit t f') f
+            (@DAnd.conj (s2 DUnit.unit t f) (~s1 DUnit.unit t f) h2 h1)))))。
+
+律 scope_ladder_strict_separations:
+    ScopeLt.{0,0} DUnit LadderFormation (rungEmpty.{0,0} DUnit LadderFormation) (rungSelf.{0,0} DUnit LadderFormation ladderCenter) ∧
+    (ScopeLt.{0,0} DUnit LadderFormation (rungSelf.{0,0} DUnit LadderFormation ladderCenter) (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) ∧
+    (ScopeLt.{0,0} DUnit LadderFormation (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) ∧
+    (ScopeLt.{0,0} DUnit LadderFormation (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+    (ScopeLt.{0,0} DUnit LadderFormation (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) (rungUnrestricted.{0,0} DUnit LadderFormation) ∧
+    (ScopeLt.{0,0} DUnit LadderFormation (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) (rungUnrestricted.{0,0} DUnit LadderFormation) ∧
+    (~ScopeLe.{0,0} DUnit LadderFormation (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+     ~ScopeLe.{0,0} DUnit LadderFormation (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)))))))) 证
+  施 并证、
+  确 (scope_lt_witness _ _ (rung0_le_rung1 ladderCenter) 零 LadderFormation.actor (@自同.{1} LadderFormation LadderFormation.actor) (函 h=>h))、
+  施 并证、
+  确 (scope_lt_witness _ _ (rung1_le_rung2 ladderRel ladderCenter) 零 LadderFormation.sustainer
+    (@ReachesAlong.step.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.actor LadderFormation.sustainer
+      (@ReachesAlong.refl.{0} LadderFormation ladderRel LadderFormation.actor)
+      (@DAnd.conj _ _ (@自同.{1} LadderFormation LadderFormation.actor) (@自同.{1} LadderFormation LadderFormation.sustainer)))
+    (函 h=>@eq_subst.{0} LadderFormation isActor LadderFormation.actor LadderFormation.sustainer (@eq_symm.{0} LadderFormation LadderFormation.sustainer LadderFormation.actor h) 固然))、
+  施 并证、
+  确 (scope_lt_witness _ _ (rung2_le_rung3 ladderRel ladderCenter (继 零)) 零 LadderFormation.bystander
+    (@DOr.inr (@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.bystander) (Le 零 (继 零)) (Le.step 零 零 (Le.refl 零)))
+    ladder_not_bystander)、
+  施 并证、
+  确 (scope_lt_witness _ _ (rung2_le_rung4 ladderRel ladderCenter ladderAffected) (继 (继 零)) LadderFormation.downstream
+    (@DOr.inr (@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.downstream) (ladderAffected DUnit.unit (继 (继 零)) LadderFormation.downstream) (@DAnd.conj _ _ (@自同.{1} LadderFormation LadderFormation.downstream) (Le.refl (继 (继 零)))))
+    ladder_not_downstream)、
+  施 并证、
+  确 (scope_lt_witness _ _ (rung3_le_rung5 ladderRel ladderCenter (继 零)) (继 (继 零)) LadderFormation.bystander
+    固然 (函 h=>@DOr.rec _ (Le (继 (继 零)) (继 零)) (函 _=>悖) ladder_not_bystander le_succ_le_one_absurd h))、
+  施 并证、
+  确 (scope_lt_witness _ _ (rung4_le_rung5 ladderRel ladderCenter ladderAffected) (继 (继 零)) LadderFormation.bystander
+    固然 (函 h=>@DOr.rec _ (ladderAffected DUnit.unit (继 (继 零)) LadderFormation.bystander) (函 _=>悖) ladder_not_bystander
+      (函 ha=>@eq_subst.{0} LadderFormation isDownstream LadderFormation.downstream LadderFormation.bystander (@eq_symm.{0} LadderFormation LadderFormation.bystander LadderFormation.downstream (fstP ha)) 固然) h))、
+  施 并证、
+  入 hle、确 (@DOr.rec _ (ladderAffected DUnit.unit 零 LadderFormation.bystander) (函 _=>悖)
+    ladder_not_bystander
+    (函 ha=>@eq_subst.{0} LadderFormation isDownstream LadderFormation.downstream LadderFormation.bystander (@eq_symm.{0} LadderFormation LadderFormation.bystander LadderFormation.downstream (fstP ha)) 固然)
+    (hle DUnit.unit 零 LadderFormation.bystander (@DOr.inr (@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.bystander) (Le 零 (继 零)) (Le.step 零 零 (Le.refl 零)))))、
+  入 hle、确 (@DOr.rec _ (Le (继 (继 零)) (继 零)) (函 _=>悖)
+    ladder_not_downstream le_succ_le_one_absurd
+    (hle DUnit.unit (继 (继 零)) LadderFormation.downstream (@DOr.inr (@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.downstream) (ladderAffected DUnit.unit (继 (继 零)) LadderFormation.downstream) (@DAnd.conj _ _ (@自同.{1} LadderFormation LadderFormation.downstream) (Le.refl (继 (继 零)))))))。
+
+// 5. 独界导总束（全 37 律锚点，语句直连独立性、Specker 与作用域阶梯核心）
+律 独界导总束 :
+    (∀ (D:Type 0) (V:Type 0) (law:D→V→命),
+      @Independent.{0,0} D V law → ∀ (Target:V→命) (d:D) (v:V), law d v → ∀ (v0:V), ~Target v0 → ~(∀ (d':D) (v':V), law d' v' → Target v')) ∧
+    ((~(@Exists.{1} (TriVar→然否) (函 (g:TriVar→然否)=>~(g TriVar.v0 = g TriVar.v1) ∧ (~(g TriVar.v1 = g TriVar.v2) ∧ ~(g TriVar.v2 = g TriVar.v0))))) ∧
+     (ScopeLt.{0,0} DUnit LadderFormation (rungEmpty.{0,0} DUnit LadderFormation) (rungSelf.{0,0} DUnit LadderFormation ladderCenter) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungSelf.{0,0} DUnit LadderFormation ladderCenter) (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) (rungUnrestricted.{0,0} DUnit LadderFormation) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) (rungUnrestricted.{0,0} DUnit LadderFormation) ∧
+      (~ScopeLe.{0,0} DUnit LadderFormation (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+       ~ScopeLe.{0,0} DUnit LadderFormation (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)))))))))) 证
+  确 (令 _:=@independent_of_dynamics.{0,0}、令 _:=@Independent.admits_rival.{0,0}、
+      令 _:=@Independent.not_entails.{0,0}、令 _:=@Independent.not_entails_dep.{0,0}、
+      令 _:=@Independent.cannot_entail_dep.{0,0}、
+      令 _:=@Independent.entails_iff_universal.{0,0}、令 _:=@Independent.entails_iff_universal_at_dep.{0,0}、
+      令 _:=@Independent.implies_target.{0,0}、令 _:=@Independent.not_strictly_weaker.{0,0}、
+      令 _:=@Independent.iff_of_weaker.{0,0}、
+      令 _:=independent_necessary_countermodel、令 _:=counterparameter_necessary_countermodel、令 _:=witness_necessary_countermodel、
+      令 _:=@rivalPredicate_iff_lacks.{0}、令 _:=@not_rivalPredicate_iff.{0}、
+      令 _:=@excludes_rivals_universal_iff.{0}、令 _:=@all_iff_not_rivalPredicate_of_decidable.{0}、
+      令 _:=@not_rivalPredicate_implies_all_iff_dne.{0}、
+      令 _:=triangle_each_context_has_local_section、令 _:=triangle_any_two_contexts_have_common_section、
+      令 _:=triangle_no_global_section、
+      令 _:=@specker_contextual_valuations_not_entails.{0}、令 _:=@context_indexed_not_entails.{0,0}、
+      令 _:=@coupled_orbit_invariant_beyond_obs.{0,0,0,0,0}、令 _:=@coupled_obs_only_cannot_save_both_worlds.{0}、
+      令 _:=@rung0_le_rung1.{0,0}、令 _:=@rung1_le_rung2.{0,0}、
+      令 _:=@rung2_le_rung3.{0,0}、令 _:=@rung2_le_rung4.{0,0}、
+      令 _:=@rung4_le_rung5.{0,0}、令 _:=@rung3_le_rung5.{0,0}、
+      令 _:=@affected_strictly_weaker_yet_counts_every_dependent.{0,0}、
+      令 _:=@reaches_ladder_iff、
+      并证 (函 D V law ind Target d v holds v0 fails=>@Independent.cannot_entail.{0,0} D V law ind Target d v holds v0 fails)
+           (并证 triangle_no_global_classical_assignment scope_ladder_strict_separations))。

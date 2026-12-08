@@ -231,6 +231,69 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.FlatnessStability\nopen StatisticalLearningBounds.FlatnessStability\nexample : 1 < Becoming.Representation.rate (1 - (1 : ℝ) * 3) :=\n  (sharp_mode_escapes_above_two_div_eta (η := 1) (lam := 3) zero_lt_one (by norm_num)).1\n",
       "body": "import StatisticalLearningBounds.FlatnessStability\nopen StatisticalLearningBounds.FlatnessStability\nexample : Becoming.Representation.rate (1 - (1 : ℝ) * 3) < 1 := by\n  have h := (sharp_mode_escapes_above_two_div_eta (η := 1) (lam := 3) zero_lt_one (by norm_num)).1\n  linarith\n"
+    },
+    {
+      "name": "neg_eos_self_stabilization_drop_x0_nonzero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nopen StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nexample : ∃ t : ℕ, eos_localSharpness 3 ![1] (eos_cubicTraj 3 1 ![1] ![0] 1 ![0] t).2 < 2 / 1 :=\n  eos_self_stabilization_restores_below_threshold 3 1 zero_lt_one ![1] ![0] (by intro h; have h0 := congrFun h 0; norm_num at h0) 1 one_ne_zero ![0] (by simp [eos_localSharpness, PassThrough.eucDot]; norm_num)\n",
+      "body": "import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nopen StatisticalLearningBounds.EdgeOfStabilitySelfStabilization\nexample : eos_localSharpness 3 ![1] (eos_cubicTraj 3 1 ![1] ![0] 0 ![0] 1).2 < 2 / 1 := by\n  simp [eos_localSharpness, eos_cubicTraj, eos_cubicStep, PassThrough.eucDot]\n  norm_num\n"
+    },
+    {
+      "name": "neg_eos_soft_period2_above_upper_threshold",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nopen StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nexample : ¬ eos_SoftPeriod2Stable 1 5 1 := by\n  intro h\n  have hBnd := (eos_soft_period2_stable_iff (η := 1) (a := 5) (c := 1) zero_lt_one).mp h\n  norm_num at hBnd\n",
+      "body": "import StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nopen StatisticalLearningBounds.NonHomogeneousDiscreteEoS\nexample : eos_SoftPeriod2Stable 1 5 1 :=\n  (eos_soft_period2_stable_iff (η := 1) (a := 5) (c := 1) zero_lt_one).mpr ⟨by norm_num, by norm_num⟩\n"
+    },
+    {
+      "name": "neg_eos_walls_relu_differentiable_at_zero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.EdgeOfStabilityWalls\nopen StatisticalLearningBounds.EdgeOfStabilityWalls\nexample : ¬ DifferentiableAt ℝ eos_biasedReluLoss 0 :=\n  eos_nonsmooth_relu_kink_wall.2\n",
+      "body": "import StatisticalLearningBounds.EdgeOfStabilityWalls\nopen StatisticalLearningBounds.EdgeOfStabilityWalls\nexample : DifferentiableAt ℝ eos_biasedReluLoss 0 := by\n  have h := eos_nonsmooth_relu_kink_wall.2\n  exact False.elim (h (by assumption))\n"
+    },
+    {
+      "name": "neg_cont_pac_bayes_sharp_nonvacuous",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.ContinuousPACBayesAndCompression\nopen StatisticalLearningBounds.ContinuousPACBayesAndCompression MeasureTheory ProbabilityTheory InformationTheory ProbabilisticLearning.Agnostic\nopen scoped NNReal\nexample :\n    let vPrior : ℝ≥0 := ⟨(1 / 16 : ℝ), by norm_num⟩\n    let π : Measure (Fin 1 → ℝ) := Measure.pi fun _ => gaussianReal 0 vPrior\n    let qSharp : Measure (Fin 1 → ℝ) := Measure.pi fun _ : Fin 1 => gaussianReal 10 ⟨1, by norm_num⟩\n    let ℓ : (Fin 1 → ℝ) → Unit → ℝ := fun w _ => if |w 0| ≤ 1 then 0 else if |w 0 - 10| ≤ (1 / 100 : ℝ) then 0 else 1\n    let s : Fin 100 → Unit := fun _ => ()\n    (80 : ℝ) < (∫ w, empRisk s (ℓ w) ∂qSharp) +\n      ((klDiv qSharp π).toReal + Real.log (1 / (1 / 4 : ℝ))) / 10 + 10 / (8 * (100 : ℝ)) :=\n  (contPacBayes_flatness_nonvacuous_wall.sharp_all_gaussian_vacuous ⟨1, by norm_num⟩ one_ne_zero).2\n",
+      "body": "import StatisticalLearningBounds.ContinuousPACBayesAndCompression\nopen StatisticalLearningBounds.ContinuousPACBayesAndCompression MeasureTheory ProbabilityTheory InformationTheory ProbabilisticLearning.Agnostic\nopen scoped NNReal\nexample :\n    let vPrior : ℝ≥0 := ⟨(1 / 16 : ℝ), by norm_num⟩\n    let π : Measure (Fin 1 → ℝ) := Measure.pi fun _ => gaussianReal 0 vPrior\n    let qSharp : Measure (Fin 1 → ℝ) := Measure.pi fun _ : Fin 1 => gaussianReal 10 ⟨1, by norm_num⟩\n    let ℓ : (Fin 1 → ℝ) → Unit → ℝ := fun w _ => if |w 0| ≤ 1 then 0 else if |w 0 - 10| ≤ (1 / 100 : ℝ) then 0 else 1\n    let s : Fin 100 → Unit := fun _ => ()\n    (∫ w, empRisk s (ℓ w) ∂qSharp) +\n      ((klDiv qSharp π).toReal + Real.log (1 / (1 / 4 : ℝ))) / 10 + 10 / (8 * (100 : ℝ)) ≤ 80 := by\n  have h := (contPacBayes_flatness_nonvacuous_wall.sharp_all_gaussian_vacuous ⟨1, by norm_num⟩ one_ne_zero).2\n  linarith\n"
+    },
+    {
+      "name": "neg_info_cmi_raw_mi_finite",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.InformationTheoreticCMI\nopen StatisticalLearningBounds.InformationTheoreticCMI MeasureTheory ProbabilityTheory ProbabilisticLearning.Agnostic\nexample : infoGen_mutualInfo ((draws (gaussianReal 0 1) 1) ⊗ₘ Kernel.deterministic (fun s : Fin 1 → ℝ => s 0) (measurable_pi_apply 0)) = ⊤ :=\n  infoGen_deterministic_mi_infinite_cmi_finite_wall.raw_mi_infinite\n",
+      "body": "import StatisticalLearningBounds.InformationTheoreticCMI\nopen StatisticalLearningBounds.InformationTheoreticCMI MeasureTheory ProbabilityTheory ProbabilisticLearning.Agnostic\nexample : infoGen_mutualInfo ((draws (gaussianReal 0 1) 1) ⊗ₘ Kernel.deterministic (fun s : Fin 1 → ℝ => s 0) (measurable_pi_apply 0)) ≠ ⊤ := by\n  have h := infoGen_deterministic_mi_infinite_cmi_finite_wall.raw_mi_infinite\n  simp [h]\n"
+    },
+    {
+      "name": "neg_rademacher_norm_blowup_nonvacuous",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.WidthFreeRademacherAndCovering\nopen StatisticalLearningBounds.WidthFreeRademacherAndCovering\nexample :\n    1 < (1 + Real.sqrt (2 * Real.log 2)) * Real.sqrt ((0 + 1 : ℕ) : ℝ) *\n      (PassThrough.eucNorm (rademacher_wallNetV 0) *\n        ∏ l ∈ Finset.range 0, rademacher_rectFrobNorm (rademacher_wallNetW l)) * 1 /\n      Real.sqrt ((1 : ℕ) : ℝ) :=\n  (rademacher_norm_blowup_wall 0 1 le_rfl (by decide)).grs_bound_vacuous\n",
+      "body": "import StatisticalLearningBounds.WidthFreeRademacherAndCovering\nopen StatisticalLearningBounds.WidthFreeRademacherAndCovering\nexample :\n    (1 + Real.sqrt (2 * Real.log 2)) * Real.sqrt ((0 + 1 : ℕ) : ℝ) *\n      (PassThrough.eucNorm (rademacher_wallNetV 0) *\n        ∏ l ∈ Finset.range 0, rademacher_rectFrobNorm (rademacher_wallNetW l)) * 1 /\n      Real.sqrt ((1 : ℕ) : ℝ) ≤ 1 := by\n  have h := (rademacher_norm_blowup_wall 0 1 le_rfl (by decide)).grs_bound_vacuous\n  linarith\n"
+    },
+    {
+      "name": "neg_hrs_large_step_stable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.FiniteStepSGDStability\nopen StatisticalLearningBounds.FiniteStepSGDStability\nexample : 1 < |(3 : ℝ) * 1 - 1| :=\n  (hrs_large_step_instability_wall (β := 1) (η := 3) zero_lt_one (by norm_num)).rate_gt_one\n",
+      "body": "import StatisticalLearningBounds.FiniteStepSGDStability\nopen StatisticalLearningBounds.FiniteStepSGDStability\nexample : |(3 : ℝ) * 1 - 1| ≤ 1 := by\n  have h := (hrs_large_step_instability_wall (β := 1) (η := 3) zero_lt_one (by norm_num)).rate_gt_one\n  linarith\n"
+    },
+    {
+      "name": "neg_nagarajan_kolter_ood_fiber_decidable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.NagarajanKolterWall\nopen StatisticalLearningBounds.NagarajanKolterWall StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall\nexample : ¬ ∃ d : ℝ × ℝ → Prop, ∀ θ : Fin 2 → ℝ, manifoldDrift_witnessDeployOK θ ↔ d (manifoldDrift_witnessTrainObs θ) :=\n  slb5_three_wall_boundary_synthesis.ood_manifold_fiber_split_wall.2\n",
+      "body": "import StatisticalLearningBounds.NagarajanKolterWall\nopen StatisticalLearningBounds.NagarajanKolterWall StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall\nexample : ∃ d : ℝ × ℝ → Prop, ∀ θ : Fin 2 → ℝ, manifoldDrift_witnessDeployOK θ ↔ d (manifoldDrift_witnessTrainObs θ) := by\n  have h := slb5_three_wall_boundary_synthesis.ood_manifold_fiber_split_wall.2\n  exact False.elim (h (by assumption))\n"
+    },
+    {
+      "name": "neg_benign_overfitting_variance_zero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nopen StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nexample : 0 < benignOverfitting_variance 1 (fun _ : Fin (1 * 1) => (1 : ℝ)) (benignOverfitting_wallDesign 1 1) (benignOverfitting_wallKInv 1 1) :=\n  (benignOverfitting_small_effective_rank_wall.2 (n := 1) (c := 1) le_rfl le_rfl (σ := 1) zero_lt_one).variance_pos\n",
+      "body": "import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nopen StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nexample : benignOverfitting_variance 1 (fun _ : Fin (1 * 1) => (1 : ℝ)) (benignOverfitting_wallDesign 1 1) (benignOverfitting_wallKInv 1 1) ≤ 0 := by\n  have h := (benignOverfitting_small_effective_rank_wall.2 (n := 1) (c := 1) le_rfl le_rfl (σ := 1) zero_lt_one).variance_pos\n  linarith\n"
     }
   ]
 }

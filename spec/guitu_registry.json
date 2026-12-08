@@ -1,0 +1,115 @@
+{
+  "schema_version": "wen9_guitu_registry_v1",
+  "title": "Wall-3-Outside 归图 Domain Stub Registry",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "entries": [
+    {
+      "id": "operational_space_kl_dpi",
+      "symbol": "OperationalSpace_KL_DPI",
+      "wen_decl": "归图 OperationalSpace_KL_DPI : Type 0 曰 域桩(\"Quantitative KL-DPI dissipation monotonicity outside Wall 3 zero-axiom core\")。",
+      "stratum": "S1",
+      "host_lean_only": true,
+      "lean_file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+      "lean_theorems": [
+        "dpi_is_zero_supply_dissipativity",
+        "channel_dist_trace_le",
+        "indistinguishable_stays_indistinguishable"
+      ],
+      "axioms_added": [
+        "Mathlib classical reals and positive unit map analysis (Classical.choice, propext, Quot.sound in Mathlib host)"
+      ],
+      "why_outside_wall3": "Quantitative KL / PositiveUnitMap divergence dissipation over ℝ requires real analysis beyond the finite Init-only Wall-3 WEN core.",
+      "countermodel_id": "non_stochastic_amplification_breaks_dpi"
+    },
+    {
+      "id": "quantum_kraus_channel",
+      "symbol": "QuantumOperator_KrausChannel",
+      "wen_decl": "归图 QuantumOperator_KrausChannel : Type 0 曰 域桩(\"CPTP Kraus matrix positive-semidefinite & trace preservation outside Wall 3\")。",
+      "stratum": "S1",
+      "host_lean_only": true,
+      "lean_file": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
+      "lean_theorems": [
+        "KrausChannel.apply_psd",
+        "KrausChannel.apply_trace",
+        "KrausChannel.comp_apply"
+      ],
+      "axioms_added": [
+        "Mathlib complex matrices Matrix n n Complex and Hermitian PSD algebra"
+      ],
+      "why_outside_wall3": "Complex CPTP Kraus channel positivity and adjoint identities require Mathlib linear algebra over ℂ.",
+      "countermodel_id": "transpose_map_breaks_cp_or_trace"
+    },
+    {
+      "id": "stat_learning_finite_width_ntk",
+      "symbol": "StatLearning_FiniteWidthNTK",
+      "wen_decl": "归图 StatLearning_FiniteWidthNTK : Type 0 曰 域桩(\"Finite-width operator norm vs Frobenius matrix concentration outside Wall 3\")。",
+      "stratum": "S1",
+      "host_lean_only": true,
+      "lean_file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FiniteWidthNTKAndBenignOverfitting.lean",
+      "lean_theorems": [
+        "matrixConc_opNorm_nonneg",
+        "matrixConc_opNorm_le_frobNorm",
+        "matrixConc_eucDot_matVec_symm"
+      ],
+      "axioms_added": [
+        "Mathlib Real inner-product spectral norm and Fin n matrix concentration"
+      ],
+      "why_outside_wall3": "Finite-width matrix operator-norm bounds depend on Mathlib real supremum and Euclidean norms.",
+      "countermodel_id": "unscaled_rank_k_matrix_exceeds_unit_op_norm"
+    },
+    {
+      "id": "cat_closure_sheaf_gluing",
+      "symbol": "CatClosure_SheafGluing",
+      "wen_decl": "归图 CatClosure_SheafGluing : Type 0 曰 域桩(\"Presheaf compatible family gluing & Cech obstruction outside Wall 3\")。",
+      "stratum": "S1",
+      "host_lean_only": true,
+      "lean_file": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean",
+      "lean_theorems": [
+        "glues_iff_compatible_family",
+        "glued_section_unique",
+        "obstructionCert_iff_noGlobal"
+      ],
+      "axioms_added": [
+        "Dependent presheaf restriction sheaf indexing in host Lean Type u/v/w"
+      ],
+      "why_outside_wall3": "Indexed cover pullback & presheaf obstruction certificates live in multi-universe CatClosure Lean modules.",
+      "countermodel_id": "three_cycle_frustrated_sections_no_global"
+    },
+    {
+      "id": "physics_entropy_production",
+      "symbol": "Physics_EntropyProduction",
+      "wen_decl": "归图 Physics_EntropyProduction : Type 0 曰 域桩(\"Thermodynamic ExergyBalance Second Law dissipation outside Wall 3\")。",
+      "stratum": "S1",
+      "host_lean_only": true,
+      "lean_file": "experiments/integrated-correction/general-framework/generative-basis/lean/physics/EntropyProduction.lean",
+      "lean_theorems": [
+        "ExergyBalance.give_le",
+        "gainless_of_secondLaw",
+        "dissipative_of_irreversible"
+      ],
+      "axioms_added": [
+        "Mathlib ordered ℝ thermodynamic exergy accounting and unit refinement"
+      ],
+      "why_outside_wall3": "Real-valued exergy balance and entropy production bounds require Mathlib ℝ ordering.",
+      "countermodel_id": "negative_entropy_production_violates_second_law"
+    },
+    {
+      "id": "mmb_expressive_minimality",
+      "symbol": "MMB_ExpressiveMinimality",
+      "wen_decl": "归图 MMB_ExpressiveMinimality : Type 0 曰 域桩(\"Relational first-order fragment & anchor graph expressibility separation outside Wall 3\")。",
+      "stratum": "S1",
+      "host_lean_only": true,
+      "lean_file": "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ExpressiveMinimalityAndFragment.lean",
+      "lean_theorems": [
+        "relFormula_eval_ext",
+        "anchorEdge_self_loop_iff",
+        "anchorGraph_fBase_iff"
+      ],
+      "axioms_added": [
+        "Host Lean inductive relational-formula semantics over finite/infinite carriers"
+      ],
+      "why_outside_wall3": "Metamathematical fragment separation over AnchorVertex n relies on host Finset/model extensions.",
+      "countermodel_id": "bisimilar_graphs_split_unframed_property"
+    }
+  ]
+}

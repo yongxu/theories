@@ -6,20 +6,22 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T224139.058077Z",
+  "utc": "20261208T183310.239458Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, absorbing `CFP10A` + `CFP11A` + `CFP13A`) across three zero-axiom Init-only L1 submodules (`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`) plus root synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. species-coupled countermodel, single-worldline flatness vs. paired-geodesic tidal deviation, spacelike no-signaling, Myrheim-Meyer 1D/2D/3D causal dimension separation, and `Viability.Kernel` / `OpenFuture` persistence (`CausalOrderAndProperTime`); constructive 3-layer Kleitman-Rothschild `krPoset` height-3 bottleneck and quadratic link breach (`kr_vs_manifold_action_gap`, `kr_excluded_from_area_law_viability_kernel`), `DiscreteLorentzianSpace` lifted directly from `CausalPoset` via `properTime`, Bellman-Ford Sormani-Vega `nullDist` metric laws, `CausalRGMorphism` reverse-triangle & `Gfp` preservation, size-only KR obstruction, and discrete Alexandrov volume sandwiches (`ContinuumPreGeometry`); unified `0`-axiom `Int` kernel, `SignedCausalSpace` bridged from both `CausalPoset` and `DiscreteLorentzianSpace`, Busemann monotonicity, sandwich, vanishing gap, `1`-steepness, and zero-gap co-ray gluing, causal radar metric axioms, 2D Minkowski isometric splitting, curved-cone countermodel, and `Viability.Kernel` / `SeqGrowth` persistence (`BusemannSplittingAndRadar`); plus unified root `DiscreteCausalSpacetimeLaw`, Boundary 1 (`验 ⊭`, `FinitePrefixFirewall`), and Boundary 2 (`独 ⊭`, `ParamIndep`). Not proved & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to physical Lorentzian spacetime, smooth 4D manifold or Gromov-Hausdorff / Sormani-Vega continuum convergence in `R`, Einstein field equations, timelike Ricci curvature bounds, or elliptic `p`-d'Alembertian PDE rigidity (`CFP13B`); finite causal-poset or line-only prefixes never certify eternal flatness or global splitting (`验 ⊭`); and discrete causal-spacetime dynamics never entails `Becoming.Unrestricted` or normative choice (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, absorbing `CFP10A` + `CFP11A` + `CFP13A` + `PF3` KR-suppression/`P_2D_6`) across four zero-axiom Init-only L1 submodules (`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`, `CausalSetSuppressionAndFiberSplit`) plus root synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. species-coupled countermodel, single-worldline flatness vs. paired-geodesic tidal deviation, spacelike no-signaling, Myrheim-Meyer 1D/2D/3D causal dimension separation, and `Viability.Kernel` / `OpenFuture` persistence (`CausalOrderAndProperTime`); constructive 3-layer Kleitman-Rothschild `krPoset` height-3 bottleneck and quadratic link breach (`kr_vs_manifold_action_gap`, `kr_excluded_from_area_law_viability_kernel`), `DiscreteLorentzianSpace` lifted directly from `CausalPoset` via `properTime`, Bellman-Ford Sormani-Vega `nullDist` metric laws, `CausalRGMorphism` reverse-triangle & `Gfp` preservation, size-only KR obstruction, and discrete Alexandrov volume sandwiches (`ContinuumPreGeometry`); unified `0`-axiom `Int` kernel, `SignedCausalSpace` bridged from both `CausalPoset` and `DiscreteLorentzianSpace`, Busemann monotonicity, sandwich, vanishing gap, `1`-steepness, and zero-gap co-ray gluing, causal radar metric axioms, 2D Minkowski isometric splitting, curved-cone countermodel, and `Viability.Kernel` / `SeqGrowth` persistence (`BusemannSplittingAndRadar`); plus unified root `DiscreteCausalSpacetimeLaw`, Boundary 1 (`验 ⊭`, `FinitePrefixFirewall`), and Boundary 2 (`独 ⊭`, `ParamIndep`). Not proved & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to physical Lorentzian spacetime, smooth 4D manifold or Gromov-Hausdorff / Sormani-Vega continuum convergence in `R`, Einstein field equations, timelike Ricci curvature bounds, or elliptic `p`-d'Alembertian PDE rigidity (`CFP13B`); finite causal-poset or line-only prefixes never certify eternal flatness or global splitting (`验 ⊭`); and discrete causal-spacetime dynamics never entails `Becoming.Unrestricted` or normative choice (`独 ⊭`).",
   "source_paths": {
     "DiscreteCausalSpacetime.CausalOrderAndProperTime": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
     "DiscreteCausalSpacetime.ContinuumPreGeometry": "discrete-causal-spacetime/DiscreteCausalSpacetime/ContinuumPreGeometry.lean",
     "DiscreteCausalSpacetime.BusemannSplittingAndRadar": "discrete-causal-spacetime/DiscreteCausalSpacetime/BusemannSplittingAndRadar.lean",
+    "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean",
     "DiscreteCausalSpacetime": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean"
   },
   "source_sha256": {
     "DiscreteCausalSpacetime.CausalOrderAndProperTime": "471fd206e8dad8afa4d4445baac1429e833ffdc64162e9a241ec393a154e1011",
     "DiscreteCausalSpacetime.ContinuumPreGeometry": "ff5a12177ec421ff44c4834b0f2c18b1031dacb52be9ff075413dced5d6cbf18",
     "DiscreteCausalSpacetime.BusemannSplittingAndRadar": "75c39027a6ceeac4cef87e4dd8ab6ebd96c8d0b012ae10a8d07309cc672b351c",
-    "DiscreteCausalSpacetime": "f368d9f1863ebabe172e7202565b2da06829d7f47e6c785c8669cf0e9dad5af8"
+    "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit": "ed13610abbe3271f27c9825d0d1ef8f5d1bce55f3c4d6be3dcf48b7dff4574fd",
+    "DiscreteCausalSpacetime": "0eca158e20e3bf034774cc7ca25d5989297cca14b75dd46ec1499ed438782283"
   },
   "modules": [
     {
@@ -3609,9 +3611,316 @@
       }
     },
     {
+      "module": "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean",
+      "sha256": "ed13610abbe3271f27c9825d0d1ef8f5d1bce55f3c4d6be3dcf48b7dff4574fd",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+        "DiscreteCausalSpacetime.ContinuumPreGeometry",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 609,
+      "total_env_constants": 61,
+      "authored_theorem_count": 26,
+      "authored_def_and_type_count": 20,
+      "compiler_helper_count": 15,
+      "authored_theorems": {
+        "DiscreteCausalSpacetime.causal_suppression_not_entails_normative": [],
+        "DiscreteCausalSpacetime.causal_suppression_prefix_never_certifies": [],
+        "DiscreteCausalSpacetime.diamondGrid2D_hasSpacelikePair": [],
+        "DiscreteCausalSpacetime.existsNatLt_true_iff": [],
+        "DiscreteCausalSpacetime.hasFourChainBool_true_iff": [],
+        "DiscreteCausalSpacetime.kr_suppression_insufficient_for_higher_dim": [],
+        "DiscreteCausalSpacetime.linearChainPoset_alexandrov_adj": [],
+        "DiscreteCausalSpacetime.linearChainPoset_alexandrov_nonadj": [],
+        "DiscreteCausalSpacetime.linearChainPoset_hasFourChain": [],
+        "DiscreteCausalSpacetime.linearChainPoset_interval1_and_three_chain": [],
+        "DiscreteCausalSpacetime.linearChainPoset_linkCount": [],
+        "DiscreteCausalSpacetime.linearChainPoset_link_for_top": [],
+        "DiscreteCausalSpacetime.linearChainPoset_link_for_x": [],
+        "DiscreteCausalSpacetime.linearChainPoset_no_spacelike": [],
+        "DiscreteCausalSpacetime.loomis_carlip_kr_suppression_at_two": [],
+        "DiscreteCausalSpacetime.loomis_carlip_kr_suppression_threshold": [],
+        "DiscreteCausalSpacetime.loomis_carlip_kr_vs_manifold_boltzmann_gap": [],
+        "DiscreteCausalSpacetime.p2d6_interval_widening_resolves": [],
+        "DiscreteCausalSpacetime.p2d6_link_budget_cannot_certify": [],
+        "DiscreteCausalSpacetime.p2d6_link_budget_fiber_split": [],
+        "DiscreteCausalSpacetime.pow2_le_pow2": [],
+        "DiscreteCausalSpacetime.sparseBipartitePoset_alexandrov_zero": [],
+        "DiscreteCausalSpacetime.sparseBipartitePoset_height_le_two": [],
+        "DiscreteCausalSpacetime.sparseBipartitePoset_interval_pos_zero": [],
+        "DiscreteCausalSpacetime.sparseBipartitePoset_linkCount": [],
+        "DiscreteCausalSpacetime.sumUpTo_unique_true": []
+      },
+      "authored_defs": {
+        "DiscreteCausalSpacetime.HasN1Interval": [],
+        "DiscreteCausalSpacetime.HasSpacelikePair": [],
+        "DiscreteCausalSpacetime.HasThreeChain": [],
+        "DiscreteCausalSpacetime.IsExtendedCandidate": [],
+        "DiscreteCausalSpacetime.SizeAndLinkAgree": [],
+        "DiscreteCausalSpacetime.SizeAndLinkSummary": [],
+        "DiscreteCausalSpacetime.SizeLinkAndN1Summary": [],
+        "DiscreteCausalSpacetime.existsNatLt": [],
+        "DiscreteCausalSpacetime.existsNatLt._f": [],
+        "DiscreteCausalSpacetime.existsNatLt._sunfold": [],
+        "DiscreteCausalSpacetime.existsNatLt._unsafe_rec": [],
+        "DiscreteCausalSpacetime.existsNatLt_true_iff._f": [],
+        "DiscreteCausalSpacetime.hasFourChainBool": [],
+        "DiscreteCausalSpacetime.krEntropyBits": [],
+        "DiscreteCausalSpacetime.linearChainPoset": [],
+        "DiscreteCausalSpacetime.linearChainRel": [],
+        "DiscreteCausalSpacetime.loomisCarlipLinkAction": [],
+        "DiscreteCausalSpacetime.sparseBipartitePoset": [],
+        "DiscreteCausalSpacetime.sparseBipartiteRel": [],
+        "DiscreteCausalSpacetime.subKRProfile": []
+      },
+      "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.causal_suppression_not_entails_normative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causal_suppression_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.diamondGrid2D_hasSpacelikePair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.existsNatLt_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.hasFourChainBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.kr_suppression_insufficient_for_higher_dim",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_alexandrov_adj",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_alexandrov_nonadj",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_hasFourChain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_interval1_and_three_chain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_linkCount",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_link_for_top",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_link_for_x",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset_no_spacelike",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.loomis_carlip_kr_suppression_at_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.loomis_carlip_kr_suppression_threshold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.loomis_carlip_kr_vs_manifold_boltzmann_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.p2d6_interval_widening_resolves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.p2d6_link_budget_cannot_certify",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.p2d6_link_budget_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pow2_le_pow2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sparseBipartitePoset_alexandrov_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sparseBipartitePoset_height_le_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sparseBipartitePoset_interval_pos_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sparseBipartitePoset_linkCount",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_unique_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.HasN1Interval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.HasSpacelikePair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.HasThreeChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsExtendedCandidate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SizeAndLinkAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SizeAndLinkSummary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SizeLinkAndN1Summary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.existsNatLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.existsNatLt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.existsNatLt._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.existsNatLt._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.existsNatLt_true_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.hasFourChainBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krEntropyBits",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linearChainRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.loomisCarlipLinkAction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sparseBipartitePoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sparseBipartiteRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.subKRProfile",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "DiscreteCausalSpacetime",
       "file": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
-      "sha256": "f368d9f1863ebabe172e7202565b2da06829d7f47e6c785c8669cf0e9dad5af8",
+      "sha256": "0eca158e20e3bf034774cc7ca25d5989297cca14b75dd46ec1499ed438782283",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -3619,15 +3928,16 @@
         "Becoming.Significance",
         "DiscreteCausalSpacetime.BusemannSplittingAndRadar",
         "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+        "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit",
         "DiscreteCausalSpacetime.ContinuumPreGeometry",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 636,
-      "total_env_constants": 31,
-      "authored_theorem_count": 25,
-      "authored_def_and_type_count": 4,
-      "compiler_helper_count": 2,
+      "transitive_import_count": 637,
+      "total_env_constants": 42,
+      "authored_theorem_count": 30,
+      "authored_def_and_type_count": 8,
+      "compiler_helper_count": 4,
       "authored_theorems": {
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.alexandrov_sandwich": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_monotonicity_and_sandwich": [],
@@ -3650,7 +3960,12 @@
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.viability_and_proper_time_bridge": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.wep_carrier_blindness": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.zero_gap_co_ray_gluing": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.krInsufficientForHigherDim": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.loomisCarlipThreshold": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.p2d6Split": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.p2d6Widening": [],
         "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds": [],
+        "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds": [],
         "DiscreteCausalSpacetime.discrete_causal_spacetime_not_entails_normative": [],
         "DiscreteCausalSpacetime.discrete_causal_spacetime_prefix_never_certifies": [],
         "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel": []
@@ -3659,7 +3974,11 @@
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.casesOn": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.mk._flat_ctor": [],
-        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.recOn": []
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.recOn": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.casesOn": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.recOn": []
       },
       "declarations": [
         {
@@ -3768,7 +4087,32 @@
           "axioms": []
         },
         {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.krInsufficientForHigherDim",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.loomisCarlipThreshold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.p2d6Split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.p2d6Widening",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds",
           "kind": "theorem",
           "axioms": []
         },
@@ -3806,12 +4150,32 @@
           "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.recOn",
           "kind": "definition",
           "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.recOn",
+          "kind": "definition",
+          "axioms": []
         }
       ],
       "authored_union_axioms": [],
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 265,
-  "total_authored_declarations": 606
+  "total_authored_theorems": 296,
+  "total_authored_declarations": 661
 }

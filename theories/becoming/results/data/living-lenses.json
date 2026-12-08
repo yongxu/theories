@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 139,
+  "manifest_total_modules": 137,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 123,
+    "living-lens": 120,
     "spine-constructive": 2,
     "spine-operational": 4,
-    "transverse-bridge": 6
+    "transverse-bridge": 7
   },
-  "zero_fan_in_total": 46,
+  "zero_fan_in_total": 47,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -239,7 +239,7 @@
     {
       "module": "QuantumOperatorLayer",
       "role": "spine-operational",
-      "fan_in": 23,
+      "fan_in": 24,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -315,6 +315,10 @@
           "Alignment Foundation"
         ],
         [
+          "topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+          "Strategic Struggle & Game Dynamics"
+        ],
+        [
           "../../papers/alignment-limits-and-co-alignment/README.md",
           "Paper 22 (AL1/AL2)"
         ],
@@ -387,33 +391,29 @@
       "id": "L-language-cognition",
       "en": "Mind, Neural Dynamics, Language & World Models",
       "zh": "心智、神经、语言与世界模型",
-      "module_count": 33,
+      "module_count": 28,
       "zero_axiom_count": 8,
-      "mathlib_count": 25,
+      "mathlib_count": 20,
       "verified_pillar_coverage": {
-        "P1": 29,
-        "P2": 24,
+        "P1": 25,
+        "P2": 23,
         "P3": 14,
         "P4": 18
       },
       "modules": [
         "AffectiveAttractors",
-        "CellsUnderNoise",
         "CharacterPolymorphism",
         "CognitiveAttractors",
         "CompressionSpillover",
         "ContinuousConceptEmergence",
         "CorpusCoevolution",
         "EndogenousDiscovery",
-        "ExpectedFreeEnergyReals",
         "FiniteSampleNonlinearDiscovery",
         "FreeEnergyReals",
         "HumanAICoLearning",
         "InterfaceBits",
         "IntersubjectiveScopeWidening",
         "LanguageEmergenceGrounding",
-        "LearnedInternalModel",
-        "LinearBlankets",
         "LinearInternalModel",
         "LivingLanguageDynamics",
         "MultiLevelCodes",
@@ -424,7 +424,6 @@
         "QuantitativeTransfer",
         "RegimeReals",
         "Representation",
-        "RobustInternalModel",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",
         "SurvivalDistinguishability",
@@ -458,13 +457,13 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 27,
-      "zero_axiom_count": 2,
+      "module_count": 28,
+      "zero_axiom_count": 3,
       "mathlib_count": 25,
       "verified_pillar_coverage": {
-        "P1": 25,
-        "P2": 25,
-        "P3": 23,
+        "P1": 26,
+        "P2": 26,
+        "P3": 24,
         "P4": 18
       },
       "modules": [
@@ -492,6 +491,7 @@
         "ScaleRenormalization",
         "SlowingDown",
         "Tier1UnifiedSpine",
+        "TransitionGluingSplit",
         "TypeIIIQNEC",
         "UmegakiDPI",
         "Wall2QuantumGravityNoGo"
@@ -523,14 +523,14 @@
       "id": "L-computation-complexity",
       "en": "Computation, Circuits & Combinatorial Barriers",
       "zh": "计算、电路与组合复杂度壁垒",
-      "module_count": 16,
-      "zero_axiom_count": 2,
+      "module_count": 17,
+      "zero_axiom_count": 3,
       "mathlib_count": 14,
       "verified_pillar_coverage": {
-        "P1": 15,
-        "P2": 14,
-        "P3": 11,
-        "P4": 13
+        "P1": 16,
+        "P2": 15,
+        "P3": 12,
+        "P4": 14
       },
       "modules": [
         "CatClosure",
@@ -543,6 +543,7 @@
         "KRWComposition",
         "KolmogorovCodes",
         "MetamathematicalMinimalBasis",
+        "NativeStructuralBridges",
         "OverlapGapGluing",
         "PnPFrontierBridge",
         "ProbabilityClosure",
@@ -633,8 +634,9 @@
     "irreducible_carrier_zh": "爱尔兰根跨载体结构基、`DaoliNativeKernel` 关系核、开放中文关系语义编译器（`daoli-wasm/`）、`28` 组跨文明 `CROSSWALK` 与可追溯铭文桥。",
     "divergence_and_walls_en": "Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).",
     "divergence_and_walls_zh": "编译器严格执行 `独 ⊭`（`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`）拒绝从定律偷渡命令；跨文明对读公开留存大量 `相分` 与 `相反` 条目，绝不强行合流。",
-    "module_count": 6,
+    "module_count": 7,
     "modules": [
+      "BecomingPalomarFacade",
       "BoundaryCalculus",
       "CompilerTarget",
       "DaoliGrammar",
@@ -643,10 +645,10 @@
       "StructuralBasis"
     ],
     "verified_pillar_coverage": {
-      "P1": 5,
-      "P2": 4,
-      "P3": 4,
-      "P4": 5
+      "P1": 6,
+      "P2": 5,
+      "P3": 5,
+      "P4": 6
     }
   },
   "archived_capstones": [
@@ -737,8 +739,9 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 7,
-      "file_count": 1,
+      "file_count": 4,
       "direct_pillars": [
+        "P1",
         "P2"
       ],
       "transitive_pillars": [
@@ -748,57 +751,6 @@
       "periphery_deps": [
         "ProbabilityCore"
       ]
-    },
-    {
-      "module": "ExpectedFreeEnergyReals",
-      "source": "free-energy/ExpectedFreeEnergyReals.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 3,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": [
-        "FreeEnergyReals"
-      ]
-    },
-    {
-      "module": "CellsUnderNoise",
-      "source": "free-energy/CellsUnderNoise.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [],
-      "periphery_deps": []
-    },
-    {
-      "module": "LinearBlankets",
-      "source": "free-energy/LinearBlankets.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [
-        "P1"
-      ],
-      "transitive_pillars": [
-        "P1"
-      ],
-      "periphery_deps": []
     },
     {
       "module": "EntropyProduction",
@@ -1118,7 +1070,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 1,
+      "file_count": 3,
       "direct_pillars": [
         "P1"
       ],
@@ -1126,42 +1078,6 @@
         "P1"
       ],
       "periphery_deps": []
-    },
-    {
-      "module": "RobustInternalModel",
-      "source": "internal-model/RobustInternalModel.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 2,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1"
-      ],
-      "periphery_deps": [
-        "LinearInternalModel"
-      ]
-    },
-    {
-      "module": "LearnedInternalModel",
-      "source": "internal-model/LearnedInternalModel.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1"
-      ],
-      "periphery_deps": [
-        "RobustInternalModel"
-      ]
     },
     {
       "module": "PlaneFixedPoint",
@@ -1208,11 +1124,8 @@
       ],
       "periphery_deps": [
         "AlignmentReals",
-        "CellsUnderNoise",
         "EntropyProduction",
-        "ExpectedFreeEnergyReals",
         "FreeEnergyReals",
-        "LinearBlankets",
         "RegimeReals",
         "Representation",
         "SlowingDown"
@@ -1314,7 +1227,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 23,
+      "fan_in": 24,
       "file_count": 20,
       "direct_pillars": [
         "P1",
@@ -1402,7 +1315,6 @@
         "P4"
       ],
       "periphery_deps": [
-        "ExpectedFreeEnergyReals",
         "FreeEnergyReals",
         "ObservationalChannels",
         "OperationalSpace",
@@ -1547,7 +1459,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
-        "ExpectedFreeEnergyReals",
+        "FreeEnergyReals",
         "ProbabilityCore"
       ]
     },
@@ -1582,7 +1494,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-harmony-society",
-      "fan_in": 7,
+      "fan_in": 8,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -1634,7 +1546,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 3,
       "direct_pillars": [
         "P3"
@@ -2128,7 +2040,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 12,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2268,7 +2180,7 @@
       "role": "transverse-bridge",
       "lens": "T-common-ground",
       "fan_in": 1,
-      "file_count": 29,
+      "file_count": 30,
       "direct_pillars": [
         "P1",
         "P2",
@@ -2353,7 +2265,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -2739,8 +2651,8 @@
         "P2"
       ],
       "periphery_deps": [
-        "OperationalSpace",
-        "RobustInternalModel"
+        "LinearInternalModel",
+        "OperationalSpace"
       ]
     },
     {
@@ -2752,7 +2664,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 14,
+      "file_count": 24,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2764,6 +2676,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
+        "InfiniteDimOperational",
         "ProbabilisticLearning",
         "ProbabilityCore",
         "RealDynamics",
@@ -2778,7 +2691,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -2967,7 +2880,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 7,
+      "fan_in": 8,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3395,7 +3308,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 10,
       "direct_pillars": [
         "P1",
@@ -3576,10 +3489,11 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 8,
+      "file_count": 13,
       "direct_pillars": [
         "P1",
-        "P2"
+        "P2",
+        "P3"
       ],
       "transitive_pillars": [
         "P1",
@@ -3589,7 +3503,8 @@
       ],
       "periphery_deps": [
         "AlignmentFrontiers",
-        "AlignmentLimits"
+        "AlignmentLimits",
+        "OverlappingBoundaries"
       ]
     },
     {
@@ -3758,7 +3673,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3952,7 +3867,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 3,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4067,7 +3982,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4091,7 +4006,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 1,
-      "file_count": 7,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4121,7 +4036,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4137,7 +4052,9 @@
         "CFP9AnalyticFrontiers",
         "OperationalSpace",
         "QuantumFrontierFoundations",
-        "TypeIIIQNEC"
+        "QuantumOperatorLayer",
+        "TypeIIIQNEC",
+        "UmegakiDPI"
       ]
     },
     {
@@ -4149,11 +4066,12 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 4,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",
-        "P3"
+        "P3",
+        "P4"
       ],
       "transitive_pillars": [
         "P1",
@@ -4182,7 +4100,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 8,
+      "file_count": 12,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4196,13 +4114,16 @@
         "P4"
       ],
       "periphery_deps": [
+        "AlignmentFrontiers",
         "AlignmentReals",
         "CoAlignmentGrandUnification",
         "ConstructiveSynthesis",
         "CryptoClosure",
+        "Item12ScopePhaseBoundary",
         "OperationalSpace",
         "OverlapGapGluing",
         "PnPFrontierBridge",
+        "ProbabilityClosure",
         "ProbabilityCore"
       ]
     },
@@ -4224,6 +4145,76 @@
       "transitive_pillars": [
         "P1",
         "P2",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "TransitionGluingSplit",
+      "source": "transition-gluing-split/TransitionGluingSplit.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "BecomingPalomarFacade",
+      "source": "becoming-palomar-facade/BecomingPalomarFacade.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "NativeStructuralBridges",
+      "source": "native-structural-bridges/NativeStructuralBridges.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
         "P4"
       ],
       "periphery_deps": []

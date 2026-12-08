@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**139** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**137** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -16,7 +16,7 @@
 
 - **Root Tension (`一动`):** **Finite Boundary Formation ↔ Unbounded Relational Web**. Boundary-cutting makes things, life, and observers possible—yet every finite boundary leaves a wider web of causes outside.
 - **Three Carrier Tiers:** **Relational Core** (`Becoming.Kernel.*`, `0` axioms `Init`) -> **Operational Core** (`OperationalSpace`, `ProbabilityCore`, `QuantumOperatorLayer`, Mathlib analysis) -> **Constructive Dual** (`ConstructiveSynthesis`, running orthogonally across all four pillars).
-- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=59`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=59`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | Four Pillars (Warp) | Generative Turning | Block (`阻 ⊥`) | Construct (`构 ⊤`) | Primary Anchors |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **139** active domains (`spine=6` · `living-lens=123` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **137** active domains (`spine=6` · `living-lens=120` across 6 open situational clusters · `transverse-bridge=7` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
@@ -53,7 +53,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **2. Irreducible Carrier:** Write-provenance DAGs & `AirGapCut`, eval-aware `δ`-leakage bounds, `QTree` / nonlinear evasion probes, `OPEN_LOCUS` tri-valued governance, and serialized multi-agent substrate gates.
 - **3. Verified Spine Pillar Coverage (static imports):** `P1:13, P2:13, P3:12, P4:10` (`AlignmentDeepFrontiers`, `AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CoAlignmentGrandUnification`, `CryptoClosure` (+7 more; **15** total))
 - **4. Divergence & Failure Walls:** Real open-weight GPU trials (`EX3`/`EX5` in `TESTS.md`) broke linear subspace ablation via non-linear semantic deception, and 10-step lag / 96% probe aliasing broke `WE1-PNG` guards `30/30` times.
-- **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
+- **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Strategic Struggle & Game Dynamics](topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
 ### Individuation, Living Recurrence & Genesis of Concern (`L-life-mind` · `21` domains: `12` 0-ax / `9` Mathlib)
 
@@ -63,27 +63,27 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** Flour-beetle life-stage refutation (`UE31b`) defeated our coarse 3-number summary (`0.83` vs `0.004`), and `CS1` proved scale capacity can shrink generalized care back into parasitic lookup.
 - **Entry Points:** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
-### Mind, Neural Dynamics, Language & World Models (`L-language-cognition` · `33` domains: `8` 0-ax / `25` Mathlib)
+### Mind, Neural Dynamics, Language & World Models (`L-language-cognition` · `28` domains: `8` 0-ax / `20` Mathlib)
 
 - **1. Native Predicament:** How do neural superpositions condense into symbols, train across corpus generations without semantic echo drift, route drives like shame vs guilt, and widen concern via shared language?
 - **2. Irreducible Carrier:** Superposition coherence dictionaries (`M > d` aliasing), dual-timescale plasticity tubes, `X → X元 ↔ 元X` corpus sediment feedback, affective valence gating, and 5-wall hypocritical word–deed probes.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:29, P2:24, P3:14, P4:18` (`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `EndogenousDiscovery` (+25 more; **33** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:23, P3:14, P4:18` (`AffectiveAttractors`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `EndogenousDiscovery`, `FiniteSampleNonlinearDiscovery` (+20 more; **28** total))
 - **4. Divergence & Failure Walls:** `B4`/`B5` neural stress trials showed 25–50% guarded collapse and 4/11 failed predictions (`TESTS.md`), and `ISW1` Phase-Grid mapped exact hypocrisy invasion below critical probe effort `m*`.
 - **Entry Points:** [Endogenous Modeling & Language](topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [Paper 24 (ISW1)](../../papers/intersubjective-scope-widening/README.md) · [Affective Attractors](results/records/affective-attractors-and-moral-alignment.md)
 
-### Physics, Quantum Foundations & Cross-Scale Geometry (`L-physics-geometry` · `27` domains: `2` 0-ax / `25` Mathlib)
+### Physics, Quantum Foundations & Cross-Scale Geometry (`L-physics-geometry` · `28` domains: `3` 0-ax / `25` Mathlib)
 
 - **1. Native Predicament:** What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?
 - **2. Irreducible Carrier:** Continuous `[MeasurableSpace]`, complex Hilbert/C*-algebras, `W₁` & `MeanWidth` convex geometry, discrete gauge holonomy / holographic QEC cuts, and DV-to-minimax `θ`-interpolation.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:25, P3:23, P4:18` (`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification`, `DiscreteCausalSpacetime` (+19 more; **27** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:26, P2:26, P3:24, P4:18` (`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification`, `DiscreteCausalSpacetime` (+20 more; **28** total))
 - **4. Divergence & Failure Walls:** Explicitly carries Mathlib analytic axioms (`propext`, `Classical.choice`, `Quot.sound`) outside L0 zero-axiom reach, and `ScaleRenormalization` / `CFP9` fail wherever RG flow loses Markov closure or gauge slicing hits Gribov horizons.
 - **Entry Points:** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 
-### Computation, Circuits & Combinatorial Barriers (`L-computation-complexity` · `16` domains: `2` 0-ax / `14` Mathlib)
+### Computation, Circuits & Combinatorial Barriers (`L-computation-complexity` · `17` domains: `3` 0-ax / `14` Mathlib)
 
 - **1. Native Predicament:** Why do local step-bounded solvers fail across overlap gaps while global algebra leaps over them, why do shallow quantum circuits beat classical light cones, and how far do circuit-compression lower bounds actually reach?
 - **2. Irreducible Carrier:** 3D RHG syndrome spacetime distance (`p_circ`), 2D GHZ parity light-cone isolation, Williams `FastCAPP → NEXP ⊄ C` non-black-box diagonalization, OGP local-stability gaps, and Kolmogorov incompressibility.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:15, P2:14, P3:11, P4:13` (`CatClosure`, `ComplexityBarriers`, `CompositionalDepth`, `ComputationalArrow`, `DualGluing`, `FaultTolerantShallowQuantum`, `InfoTheoryClosure`, `KRWComposition` (+8 more; **16** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:16, P2:15, P3:12, P4:14` (`CatClosure`, `ComplexityBarriers`, `CompositionalDepth`, `ComputationalArrow`, `DualGluing`, `FaultTolerantShallowQuantum`, `InfoTheoryClosure`, `KRWComposition` (+9 more; **17** total))
 - **4. Divergence & Failure Walls:** Explicitly proves `ParamIndep` scope boundaries (`NEXP ⊭ NP`, `QNC⁰ ≠ NC⁰ ⊭ P ≠ BQP`): none of these circuit/query separations resolve ZFC-open `P vs NP`.
 - **Entry Points:** [PnP Frontier Bridge](results/records/pnp-frontier-bridge-and-complexity-walls.md) · [Quantum Shallow Advantage](results/records/quantum-shallow-circuit-advantage-and-light-cone-bound.md) · [Overlap-Gap Gluing](results/records/overlap-gap-gluing-and-step-stability.md)
 
@@ -95,17 +95,17 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** Zero-slack craft becomes brittle under tiny drift; stochastic shock variance pushes bounded excursions across the irreversible trauma wall; and in `HA4` high probe aliasing breaks multi-cycle frustration monitors.
 - **Entry Points:** [Harmony & Six-Word Boundaries](results/records/harmony-aesthetics-and-six-word-boundaries.md) · [Aesthetic Mirror](results/records/aesthetic-mirror-frustration-and-cognitive-learning.md) · [Overlapping Boundaries](../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean)
 
-### Transverse Bridge Across All Lenses: Common Ground & Open Relational Language (`公 ⇄`) (`6` domains)
+### Transverse Bridge Across All Lenses: Common Ground & Open Relational Language (`公 ⇄`) (`7` domains)
 
 - **1. Native Predicament:** How can mathematicians, engineers, artists, and classical Chinese / world wisdom traditions inspect the exact same structural claims without reducing living traditions to Lean axioms or drowning practice in prose?
 - **2. Irreducible Medium:** Erlangen cross-carrier structural basis, `DaoliNativeKernel` (`L1`), controlled Chinese/English semantic compiler (`daoli-wasm/`), 28-group `CROSSWALK`, and `DAOLI-ROSETTA` crest/ID mapping.
-- **3. Verified Spine Pillar Coverage:** `P1:5, P2:4, P3:4, P4:5` (`BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`)
+- **3. Verified Spine Pillar Coverage:** `P1:6, P2:5, P3:5, P4:6` (`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`)
 - **4. Divergence & Firewalls:** Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).
 - **Entry Points:** [`WISDOM-KERNEL.md`](daoli/WISDOM-KERNEL.md) · [`DAOLI-ROSETTA.md`](daoli/DAOLI-ROSETTA.md) · [`CROSSWALK.md`](results/atlas/CROSSWALK.md)
 
 ## 5. Subtraction Ledger & Anti-Bloat Admission Gate
 
-- **Live Topology Reality:** **46** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
+- **Live Topology Reality:** **47** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
 - **Duplicate-Primitive Ratchet (non-`Becoming` `.lean` files; monotonic non-increasing):** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`.
 - **Rule 2 `unmapped_yet` Reserve:** currently `0` domains.
 - **Three-Question Admission Gate:** Before adding any future Lean package, state which single contribution it makes: *(a) sharpens P1–P4 directly*, *(b) contributes an irreducible carrier or empirical recognition eye*, or *(c) confronts existing premises with a non-synthetic external counterexample*—otherwise fold downward into [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) or merge into an existing lens.

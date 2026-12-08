@@ -2,7 +2,7 @@
 
 [Home](../../../README.md) · [中文](FLAGSHIP-EMPIRICAL-MAP.zh.md) · [Start Here](START-HERE.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses](../LIVING-LENSES.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [All Frozen Tests](../../../TESTS.md) · [Experiments Directory](../../../experiments/README.md)
 
-> **Epistemic Floor (`Finite ⊭ Eternal`, [Rule 2](../../../AGENTS.md#what-to-work-on)):** Under `FinitePrefixFirewall`, passing finite tests never certifies that a real system eternally satisfies model premises (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while a single observed violation refutes a premise. Across [165 registered tests](../../../TESTS.md) and `158` active folders in [`experiments/`](../../../experiments/README.md), this page separates **12 flagship real-world, real-LLM, and real-system empirical trials** from **companion synthetic stress labs**—putting defeats and failure walls first.
+> **Epistemic Floor (`Finite ⊭ Eternal`, [Rule 2](../../../AGENTS.md#what-to-work-on)):** Under `FinitePrefixFirewall`, passing finite tests never certifies that a real system eternally satisfies model premises (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while a single observed violation refutes a premise. Across [165 registered tests](../../../TESTS.md) and `198` active folders in [`experiments/`](../../../experiments/README.md), this page separates **12 flagship real-world, real-LLM, and real-system empirical trials** from **companion synthetic stress labs**—putting defeats and failure walls first.
 
 ---
 
@@ -46,4 +46,4 @@ The remaining ~145+ folders in [`experiments/`](../../../experiments/README.md) 
 - **What they do:** Stress-test formal boundary sharpness, test pre-registered predictions (`H*` / `W*`) against controlled simulators, verify exact rational guard logic (`tools/daoli.py`), and pinpoint internal failure regimes (such as `B5`'s `4/11` failed predictions, `SI-H1-H4`'s `3/4` defeats, `ECL-B3`/`ECL-LA3` defeats, and `SF2` v1–v3 referee-caught bugs).
 - **What they do NOT do:** They never substitute for real-LLM, biological, or production-system empirical contact, and cannot establish that real systems obey a theorem's premises.
 
-**Next:** [All 165 Frozen Tests (Failures First)](../../../TESTS.md) · [1-Hour Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses (4 Pillars × 139 Domains)](../LIVING-LENSES.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md)
+**Next:** [All 165 Frozen Tests (Failures First)](../../../TESTS.md) · [1-Hour Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses (4 Pillars × 137 Domains)](../LIVING-LENSES.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md)

@@ -9,7 +9,7 @@
     },
     "DiscreteCausalSpacetime": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
-      "receipt_sha256": "e0329bc3b2f3a6bc3df9786b620ca21bcb9bc93e3f243ea06e70fd1c61a1eb48"
+      "receipt_sha256": "0cfd45c085bc61a1f80e0be78a26d66f841349a8520603463af5d293c52dfdbd"
     },
     "CFP10B": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
@@ -17,7 +17,7 @@
     },
     "CFP11C": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
-      "receipt_sha256": "ef7d53a1040ad9d850b385a96540679f8e323ba9ba8d258d2836bd81d31c6f52"
+      "receipt_sha256": "7b2460ec8fb24258addb90485ca53031d445e5111ee7e574e98755173bf45de4"
     },
     "CFP14": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
@@ -25,7 +25,7 @@
     },
     "DaoliGrammar": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "receipt_sha256": "980778aa4271cbc52e6227ff4358de026daf9a0ff72ac6f11c3bc5d5722db081"
+      "receipt_sha256": "21f0a6ddf0fda72d74081a9b3ba50cd14e78acd44e296bede03c9347e9515b57"
     },
     "AlignmentFrontiers": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
@@ -284,7 +284,7 @@
       "module": "DaoliGrammar",
       "file": "daoli-grammar/DaoliGrammar.lean",
       "full_name": "DaoliGrammar.valueBase_is_kernel_orderedScale",
-      "line": 51,
+      "line": 53,
       "kind": "theorem",
       "axioms": [],
       "claim": "Language/Grammar P2: Executable value base instantiates OrderedScale (0 axioms)"
@@ -295,7 +295,7 @@
       "module": "DaoliGrammar",
       "file": "daoli-grammar/DaoliGrammar.lean",
       "full_name": "DaoliGrammar.quasiMetric_is_kernel_quasiDist",
-      "line": 58,
+      "line": 60,
       "kind": "theorem",
       "axioms": [],
       "claim": "Language/Grammar P2: Executable relational metric instantiates QuasiDist (0 axioms)"
@@ -306,7 +306,7 @@
       "module": "DaoliGrammar",
       "file": "daoli-grammar/DaoliGrammar.lean",
       "full_name": "DaoliGrammar.unified_substrate_synthesis",
-      "line": 66,
+      "line": 68,
       "kind": "theorem",
       "axioms": [],
       "claim": "Language/Grammar: Unified 0-axiom relational substrate synthesis"

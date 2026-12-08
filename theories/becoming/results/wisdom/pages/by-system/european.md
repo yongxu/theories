@@ -28,13 +28,13 @@ Original text owed
 
 - `s-sd1-clausewitz-culminating-point` · independent line `s-sd1-clausewitz-culminating-point` · [und](../by-language/und.md)
 - Source: Carl von Clausewitz, On War (Vom Kriege, 1832), Book VII ch. 5 and ch. 22 (Culminating Point of Victory), recalled
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — relative strength reversing beyond the culminating point of attack and victory
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · **checked** by a second reader — relative strength reversing beyond the culminating point of attack and victory
 
 Original text owed
 
 - `s-sd1-clausewitz-politics-friction` · independent line `s-sd1-clausewitz-politics-friction` · [und](../by-language/und.md)
 - Source: Carl von Clausewitz, On War (Vom Kriege, 1832), Book I ch. 1 §24 (politics) and ch. 7 (friction), recalled
-- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — war as continuation of politics, and execution friction / fog of war
+- No counterpart · **no-counterpart** · **checked** by a second reader — war as continuation of politics, and execution friction / fog of war
 
 
 ## european/norwegian-drama/ibsen
@@ -64,4 +64,4 @@ Original text owed
 
 - `s-sd1-machiavelli-virtu-fortuna` · independent line `s-sd1-machiavelli-virtu-fortuna` · [und](../by-language/und.md)
 - Source: Niccolò Machiavelli, The Prince (1513/1532) & Discourses on Livy, The Prince ch. 15, 18, 25; Discourses I.2, recalled
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — virtu dikes against fortuna, fox-and-lion, and mixed institutional checks
+- No counterpart · **no-counterpart** · **checked** by a second reader — virtu dikes against fortuna, fox-and-lion, and mixed institutional checks

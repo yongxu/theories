@@ -4,7 +4,7 @@
 
 Original material and its provenance: Ren's writings and directions, exported conversations, imported papers and data. Ren's words and the imported originals here are kept verbatim and are never moved; an AI-authored section of a record is labelled, and is changed only where it would mislead the next reader, its earlier text kept in git history; corrections and readings live in the studies and theory chapters that cite them. The hand-kept [provenance manifest](SOURCES.md) records each import with its scope; the [directive index](../_process/DIRECTIVE-INDEX.md) lists the directive records of groups 15 and 16, and the [directive register](../_process/RESEARCH-DIRECTIVES.md) curates the authorizations among them.
 
-66 groups: 43 numbered and 23 named by subject. Where two numbered groups share a number, the alias adds a letter in name order.
+67 groups: 43 numbered and 24 named by subject. Where two numbered groups share a number, the alias adds a letter in name order.
 
 ## Numbered groups
 
@@ -23,7 +23,7 @@ Original material and its provenance: Ren's writings and directions, exported co
 | 10 | `10-context-runtime-ember/` | — | 71 | 2026-03-28 to 2026-08-30 |
 | 11 | `11-human-solutions-museum/` | — | 6 |  |
 | 14 | `14-claude-code-prompts/` | — | 17 |  |
-| 15a | `15-codex-theory-conversations/` | — | 684 | 2026-09-05 to 2026-12-08 |
+| 15a | `15-codex-theory-conversations/` | — | 697 | 2026-09-05 to 2026-12-09 |
 | 15b | `15-user-provided-2026-09-06/` | — | 4 |  |
 | 16 | `16-claude-code-directions/` | — | 15 | 2026-09-25 to 2026-10-04 |
 | 17 | `17-user-provided-2026-10-02/` | — | 1 |  |
@@ -58,6 +58,7 @@ Original material and its provenance: Ren's writings and directions, exported co
 
 | Group | Description | Files | Dated files |
 |---|---|---:|---|
+| `ai-formal-proofs-2026/` | — | 110 |  |
 | `biological-scale-correspondence/` | — | 30 |  |
 | [chinese-classical-texts/](chinese-classical-texts/README.md) | Chinese classical texts quoted by the passage map of board item RO | 95 |  |
 | [civilization-thought-v1.0/](civilization-thought-v1.0/README.md) | 中华思想脉络 · 1.0.0 | 439 |  |

@@ -64,6 +64,8 @@ Formalizes Rows AL1/AL2 (Paper 22) as a zero-axiom Init-only synthesis bounding 
 - **formal-reuse**: [alignment-frontiers-eval-aware-krylov-and-airgap](alignment-frontiers-eval-aware-krylov-and-airgap.md). Reuses write-graph AirGapCut isolation and eval-aware probe thresholds.
 - **formal-reuse**: [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md). Reuses diagonal non-sealing and OPEN_LOCUS three-valued structure.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

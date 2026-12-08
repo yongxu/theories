@@ -20,7 +20,8 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2, L2-statistical-learning over Mathlib): "
+    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1, "
+    "L2-statistical-learning over Mathlib): "
     "VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected "
     "and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC "
     "joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound "
@@ -50,10 +51,35 @@ SCOPE = (
     "stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank "
     "(deep linear layer balance conservation and depth-2 logistic mode exponential separation); "
     "ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and "
-    "Becoming.Kernel.Modal.FiberSplit OOD blindness wall); and import-only root "
+    "Becoming.Kernel.Modal.FiberSplit OOD blindness wall); "
+    "EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic "
+    "derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow "
+    "projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous "
+    "factorization breaking homogeneity/balance with exact flatness region, plus softening "
+    "potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); "
+    "EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss "
+    "trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative "
+    "independence Wall 4, and eos_SLB4Synthesis); "
+    "ContinuousPACBayesAndCompression (continuous Catoni PAC-Bayes, Gaussian KL closed form, "
+    "deep layer perturbation & spectral-margin PAC-Bayes, finite-code compression bounds, and "
+    "flat vs. sharp non-vacuous witness); InformationTheoreticCMI (Xu-Raginsky MI bound, "
+    "Steinke-Zakynthinou CMI <= m log 2 bound, and deterministic MI=top vs CMI<=log 2 wall); "
+    "WidthFreeRademacherAndCovering (Ledoux-Talagrand contraction, GRS width-free peeling, "
+    "dyadic Dudley chaining, Maurey L2,1 & BFT spectral covering bound, and exponential norm wall); "
+    "FiniteStepSGDStability (HRS convex & nonconvex burn-in SGD stability and eta > 2/beta wall); "
+    "NagarajanKolterWall (high-dimensional SGD twin-sample uniform-convergence vacuity wall and "
+    "slb5_ThreeWallBoundarySynthesis); FiniteWidthNTKAndBenignOverfitting (matrix concentration, "
+    "Weyl lambda_min & finite-width NTK trajectory/generalization bounds, benign overfitting "
+    "excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); "
+    "AttentionTrainingAndICL (Tarzanagh single-layer Softmax Attention-SVM score-gradient alignment, "
+    "KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, "
+    "zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head "
+    "Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram "
+    "FiberSplit impossibility wall); and import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
-    "arbitrary architectures, and normative claims."
+    "arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, "
+    "and normative claims."
 )
 
 SUBMODULES = [
@@ -70,11 +96,24 @@ SUBMODULES = [
     "StatisticalLearningBounds.HomogeneousKKTImplicitBias",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall",
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization",
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS",
+    "StatisticalLearningBounds.EdgeOfStabilityWalls",
+    "StatisticalLearningBounds.ContinuousPACBayesAndCompression",
+    "StatisticalLearningBounds.InformationTheoreticCMI",
+    "StatisticalLearningBounds.WidthFreeRademacherAndCovering",
+    "StatisticalLearningBounds.FiniteStepSGDStability",
+    "StatisticalLearningBounds.NagarajanKolterWall",
+    "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting",
+    "StatisticalLearningBounds.AttentionTrainingAndICL",
 ]
 
 ISOLATION_RULES = {
     "ban_metaprogramming": True,
     "allow_private": False,
+    "forbidden_mathlib_prefixes": tuple(
+        p for p in mc.FORBIDDEN_UNBUILT_MATHLIB if p != "Mathlib.Analysis.Matrix.Spectrum"
+    ),
 }
 
 REQUIRED_DECLARATIONS = {
@@ -200,6 +239,180 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_expected_sharpness_decreases",
         "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_implicit_bias_blind_to_uncoupled_fiber",
         "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.manifoldDrift_uncoupled_ood_fiber_witness",
+    ],
+    "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization": [
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_ge_rayleigh",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_eq_top_eigval",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_top_eigval_deriv_eq_cubic",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_sharpness_deriv_eq_cubic",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_cubic_self_stabilization_step",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_equilibrium_variance",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_effective_drift",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_central_flow_strict_loss_descent",
+    ],
+    "StatisticalLearningBounds.NonHomogeneousDiscreteEoS": [
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_not_homogeneous",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_breaks_layer_balance",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_manifold_sharpness_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_biased_flatness_region_iff",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_grad_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_hess_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_progressive_sharpening",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_exact_period2_orbit",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_exists_iff_above_threshold",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_multiplier_eq",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.eos_soft_period2_stable_iff",
+    ],
+    "StatisticalLearningBounds.EdgeOfStabilityWalls": [
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_hardening_cubic_blowup_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_nonsmooth_relu_kink_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_period2_limit_cycle_traps_positive_loss_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_flatness_blind_to_uncoupled_ood_fiber_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_prefix_twin_cannot_certify_asymptotic_wall",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_evaluative_non_entails",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls.eos_slb4_synthesis",
+    ],
+    "StatisticalLearningBounds.ContinuousPACBayesAndCompression": [
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_catoni_high_prob",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_klDiv_map_equiv",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_klDiv_prod",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_klDiv_pi",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_klDiv_gaussianReal",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_gaussian_kl_closed_form",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_feedforward",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_feedforward_norm_le",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_feedforward_diff_le_prod",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_deep_layer_perturbation_bound",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_matCLM",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_matCLM_opNorm_le_frob",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_layerOp",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_feedforward_continuous",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_zeroOneLoss",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_marginLoss",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_gaussian_cube_tail",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_spectral_margin_generalization",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_compression_generalization",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_compression_sqrt_bound",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_FlatnessWitness",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression.contPacBayes_flatness_nonvacuous_wall",
+    ],
+    "StatisticalLearningBounds.InformationTheoreticCMI": [
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_mutualInfo",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_abs_diff_le_sqrt_kl",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_decoupling_kl_bound",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_empRisk_sub_risk_subgaussian",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_xu_raginsky_mi_bound",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_xu_raginsky_bounded_loss_bound",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_uniformBool",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_uniformBoolPi",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_supersample",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_selectTrain",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_selectGhost",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_condUWKernel",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_condProdKernel",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_cmi",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_klDiv_le_of_le_smul",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_cmi_le_m_log_two",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_trainGhostEquiv",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_measurePreserving_train_ghost",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_steinke_zakynthinou_cmi_bound",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_MICMISeparationWitness",
+        "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_deterministic_mi_infinite_cmi_finite_wall",
+    ],
+    "StatisticalLearningBounds.WidthFreeRademacherAndCovering": [
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_ledoux_talagrand_contraction_coord",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_ledoux_talagrand_contraction",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_IsOneLip",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_IsPosHom",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_rectFrobNorm",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_rectMatVec",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_actLayer",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_relu_peeling_step",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_nnFeature",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_nnEval",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_grs_mgf_inductive",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_rampLoss",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_zeroOneMarginLoss",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_empMarginFailure",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_margin_generalization_of_rad_bound",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_golowich_rakhlin_shamir_width_free",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_empL2Norm",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_empL2Dist",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_IsEmpNet",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_dudley_chaining_general",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_dudley_chaining_bound",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_matL21Norm",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_HasSpecNormAtMost",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_empMatNorm",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_empMatDist",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_maurey_simplex_approx",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_maurey_matrix_l21_bound",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_bftComplexity",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_bft_layerwise_net",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_bft_net_of_eps",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.covering_bartlett_foster_telgarsky_bound",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_relu",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_wallNetW",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_wallNetV",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_NormBlowupWitness",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering.rademacher_norm_blowup_wall",
+    ],
+    "StatisticalLearningBounds.FiniteStepSGDStability": [
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_convex_smooth_gd_nonexpansive",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_nonconvex_smooth_gd_expansive",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_ConvexSGDStabilityResult",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_convex_sgd_expected_stability",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_NonconvexSGDBurninResult",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_nonconvex_sgd_burnin_stability",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_LargeStepInstabilityWitness",
+        "StatisticalLearningBounds.FiniteStepSGDStability.hrs_large_step_instability_wall",
+    ],
+    "StatisticalLearningBounds.NagarajanKolterWall": [
+        "StatisticalLearningBounds.NagarajanKolterWall.NagarajanKolterWallWitness",
+        "StatisticalLearningBounds.NagarajanKolterWall.nagarajanKolter_uniform_convergence_vacuous_wall",
+        "StatisticalLearningBounds.NagarajanKolterWall.slb5_ThreeWallBoundarySynthesis",
+        "StatisticalLearningBounds.NagarajanKolterWall.slb5_three_wall_boundary_synthesis",
+    ],
+    "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting": [
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_opNorm",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_opNorm_le_frobNorm",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_frob_hoeffding_exp_tail",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_frob_hoeffding_tail",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_QuarterNet",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_opNorm_le_two_mul_quarterNet",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.matrixConc_sphere_net_operator_tail",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_lambdaMin",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_weyl_lambdaMin_stability",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_finite_width_gram_init_concentration",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_FiniteWidthGDSystem",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_TrajectoryAssumptions",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_TrajectoryConclusions",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_finite_width_trajectory_stability_and_convergence",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_ledoux_talagrand_contraction",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_l2_ball_empRademacher_le",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_gram_inv_quad_perturbation",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_rademacher_ball_generalization",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.ntk_finite_width_nonasymptotic_generalization",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_effRank_r",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_effRank_R",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_r_le_R",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_minNormEstimator_is_min_norm",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_minNorm_excess_risk_decomp",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_vanishing_variance_upper_bound",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_WallWitness",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_small_effective_rank_wall",
+    ],
+    "StatisticalLearningBounds.AttentionTrainingAndICL": [
+        "StatisticalLearningBounds.AttentionTrainingAndICL.attnTrain_softmax_score_grad_alignment",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.attnTrain_locally_optimal_token_svm_kkt",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.attnTrain_suboptimal_token_local_kkt_wall",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_linear_attn_eq_one_step_gd",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_zero_weight_update_continuous_hijack_wall",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_stage1_prev_token_alignment",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_stage2_induction_copy_exact",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_single_layer_cannot_solve_bigram_wall",
     ],
 }
 

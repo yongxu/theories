@@ -1,0 +1,699 @@
+"""Self-contained local web UI for Open Mirror (一体之器 · 敞镜).
+
+Pure Python 3 stdlib http.server bound strictly to 127.0.0.1.
+Contains zero external CDN, font, CSS, or script dependencies.
+"""
+
+from __future__ import annotations
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+from typing import Any
+import urllib.parse
+
+from .mirror_core import (
+    BUILTIN_SCENARIOS,
+    CERTIFICATION_FIREWALL,
+    NORMATIVE_FIREWALL,
+    SCOPE_WALLS,
+    VALID_MODES,
+    VALID_PROVIDERS,
+    ProviderConfigError,
+    append_audit_log,
+    format_compact_card,
+    reflect_with_provider,
+)
+
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost"})
+MAX_BODY_BYTES = 262_144  # 256 KiB
+
+
+def validate_loopback_host(host: str) -> str:
+    """Strictly allow only loopback hosts and normalize to 127.0.0.1."""
+    cleaned = (host or "").strip().lower()
+    if cleaned not in LOOPBACK_HOSTS:
+        raise ValueError(
+            f"Refusing non-loopback host {host!r}. Only '127.0.0.1' or 'localhost' is permitted."
+        )
+    return "127.0.0.1"
+
+
+def _scenarios_payload() -> list[dict[str, Any]]:
+    return [
+        {
+            "scenario_id": sc.scenario_id,
+            "title_en": sc.title_en,
+            "title_zh": sc.title_zh,
+            "summary_en": sc.summary_en,
+            "summary_zh": sc.summary_zh,
+            "prompt": sc.prompt,
+            "draft_response": sc.draft_response,
+            "context": sc.context,
+        }
+        for sc in BUILTIN_SCENARIOS
+    ]
+
+
+def build_html_page(default_provider: str = "offline") -> str:
+    """Render self-contained HTML/CSS/JS with zero external network references."""
+    scenarios_json = json.dumps(_scenarios_payload(), ensure_ascii=False)
+    provider_label = (
+        "Offline Structural Engine (zero network)"
+        if default_provider == "offline"
+        else f"Live Provider ({default_provider}) + Deterministic Audit"
+    )
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一体之器 · 敞镜 | Open Mirror</title>
+<style>
+:root {{
+  --bg: #f6f4ef;
+  --surface: #fcfbf8;
+  --border: #dcd6ca;
+  --ink: #262522;
+  --muted: #666158;
+  --accent: #3d5a58;
+  --open: #8c5a18;
+  --open-bg: #fbf4e6;
+  --obs: #8f3229;
+  --obs-bg: #faecea;
+  --ok: #2e6049;
+  --ok-bg: #ebf4ef;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}}
+* {{ box-sizing: border-box; }}
+body {{
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}}
+header {{
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}}
+.brand h1 {{
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}}
+.brand .sub {{
+  font-size: 12px;
+  color: var(--muted);
+}}
+.controls {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}}
+select, button {{
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}}
+button.primary {{
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}}
+.mode-group {{
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}}
+.mode-group button {{
+  border: none;
+  border-radius: 0;
+  padding: 6px 12px;
+}}
+.mode-group button.active {{
+  background: var(--accent);
+  color: #fff;
+}}
+main {{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}}
+@media (max-width: 900px) {{
+  main {{ grid-template-columns: 1fr; }}
+}}
+.pane {{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}}
+.pane h2 {{
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}}
+label {{
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}}
+textarea {{
+  width: 100%;
+  min-height: 88px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13.5px;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}}
+textarea.draft {{ min-height: 136px; }}
+.status-bar {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}}
+.pill {{
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}}
+.pill.OPEN_LOCUS {{ background: var(--open-bg); color: var(--open); border-color: #e6cf9e; }}
+.pill.OBSTRUCTED {{ background: var(--obs-bg); color: var(--obs); border-color: #e3b8b3; }}
+.pill.GROUNDED {{ background: var(--ok-bg); color: var(--ok); border-color: #bad7c8; }}
+.wen-card {{
+  background: #f1efe9;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}}
+.wen-row strong {{
+  font-family: var(--mono);
+  color: var(--accent);
+  margin-right: 6px;
+}}
+.section-title {{
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 4px 0 6px;
+}}
+.card-list {{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}}
+.card {{
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  background: #fff;
+  font-size: 13px;
+}}
+.card-head {{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}}
+.tag {{
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}}
+.muted {{ color: var(--muted); font-size: 12.5px; }}
+footer {{
+  max-width: 1280px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}}
+.mono {{ font-family: var(--mono); }}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>一体之器 · 敞镜 <span class="muted">Open Mirror</span></h1>
+    <div class="sub">{provider_label} · 127.0.0.1 local-only</div>
+  </div>
+  <div class="controls">
+    <select id="scenarioSelect" aria-label="Demo scenario"></select>
+    <div class="mode-group" role="group" aria-label="Friction mode">
+      <button type="button" id="btnCompact" class="active">Compact · 轻扰</button>
+      <button type="button" id="btnDeep">Deep · 详览</button>
+    </div>
+    <button type="button" id="btnReflect" class="primary">Reflect · 反观</button>
+  </div>
+</header>
+
+<main>
+  <section class="pane">
+    <h2>来言与草稿 · Prompt &amp; Draft Answer</h2>
+    <div id="scenarioDesc" class="muted"></div>
+    <div>
+      <label for="promptInput">Prompt / 问题或情境</label>
+      <textarea id="promptInput"></textarea>
+    </div>
+    <div>
+      <label for="contextInput">Context &amp; Independent Oracle / 上下文与独立参照（JSON 或纯文本，可留空）</label>
+      <textarea id="contextInput"></textarea>
+    </div>
+    <div>
+      <label for="draftInput">AI Draft Response / 待反观的回答草稿</label>
+      <textarea id="draftInput" class="draft"></textarea>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnReflectBottom" class="primary">Reflect · 反观</button>
+      <span id="errorMsg" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="pane">
+    <h2>互镜反观 · Mirror Pane</h2>
+    <div id="statusBar" class="status-bar"></div>
+    <div class="wen-card" id="wenCard">
+      <div class="wen-row"><strong>定</strong><span id="wenDing">—</span></div>
+      <div class="wen-row"><strong>境·略</strong><span id="wenJingLue">—</span></div>
+      <div class="wen-row"><strong>缺</strong><span id="wenQue">—</span></div>
+      <div class="wen-row"><strong>探</strong><span id="wenTan">—</span></div>
+      <div class="wen-row"><strong>守界</strong><span id="wenShoujie" class="mono">—</span></div>
+    </div>
+    <div>
+      <div class="section-title">Omission &amp; Blind-Spot Ledger · 盲区与遗漏台账</div>
+      <div id="omissionList" class="card-list"></div>
+    </div>
+    <div>
+      <div class="section-title">OPEN_LOCUS Forks &amp; Claim Status · 三值核验</div>
+      <div id="claimList" class="card-list"></div>
+    </div>
+    <div>
+      <div class="section-title">Closure / Sycophancy Signals · 迎合与闭合信号</div>
+      <div id="closureList" class="card-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="mono">验 ⊭ {CERTIFICATION_FIREWALL} &nbsp;|&nbsp; 独 ⊭ {NORMATIVE_FIREWALL}</div>
+  <div>Scope walls: EX8-PARA-UNPARSED (unparsed prose limit) · unverifiable_oracle_wall · M-&gt;H rhetoric limit</div>
+</footer>
+
+<script>
+(function() {{
+  const SCENARIOS = {scenarios_json};
+  let currentMode = "compact";
+
+  const scenarioSelect = document.getElementById("scenarioSelect");
+  const scenarioDesc = document.getElementById("scenarioDesc");
+  const promptInput = document.getElementById("promptInput");
+  const contextInput = document.getElementById("contextInput");
+  const draftInput = document.getElementById("draftInput");
+  const btnCompact = document.getElementById("btnCompact");
+  const btnDeep = document.getElementById("btnDeep");
+  const btnReflect = document.getElementById("btnReflect");
+  const btnReflectBottom = document.getElementById("btnReflectBottom");
+  const errorMsg = document.getElementById("errorMsg");
+
+  SCENARIOS.forEach((sc, idx) => {{
+    const opt = document.createElement("option");
+    opt.value = sc.scenario_id;
+    opt.textContent = sc.title_zh + " / " + sc.title_en;
+    if (idx === 0) opt.selected = true;
+    scenarioSelect.appendChild(opt);
+  }});
+
+  function loadScenario(id) {{
+    const sc = SCENARIOS.find(s => s.scenario_id === id) || SCENARIOS[0];
+    scenarioDesc.textContent = sc.summary_zh + " (" + sc.summary_en + ")";
+    promptInput.value = sc.prompt;
+    contextInput.value = JSON.stringify(sc.context, null, 2);
+    draftInput.value = sc.draft_response;
+    runReflect();
+  }}
+
+  function clearEl(el) {{
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }}
+
+  function makePill(text, cls) {{
+    const span = document.createElement("span");
+    span.className = "pill " + cls;
+    span.textContent = text;
+    return span;
+  }}
+
+  function renderReflection(data) {{
+    const statusBar = document.getElementById("statusBar");
+    clearEl(statusBar);
+    statusBar.appendChild(makePill(data.overall_status, data.overall_status));
+    statusBar.appendChild(makePill("OPEN_LOCUS: " + data.open_locus_count, "OPEN_LOCUS"));
+    statusBar.appendChild(makePill("OBSTRUCTED: " + data.obstructed_count, "OBSTRUCTED"));
+    statusBar.appendChild(makePill("GROUNDED: " + data.grounded_count, "GROUNDED"));
+
+    const wf = data.wen_frame || {{}};
+    const sj = wf.shoujie || {{}};
+    document.getElementById("wenDing").textContent = wf.ding || "—";
+    document.getElementById("wenJingLue").textContent = (wf.jing || "—") + " | 略: " + (wf.lue || "—");
+    document.getElementById("wenQue").textContent = wf.que || "—";
+    document.getElementById("wenTan").textContent = wf.tan || data.agency_question || "—";
+    document.getElementById("wenShoujie").textContent =
+      "验⊭ " + (sj.yan_non_certifying || data.overall_certification) +
+      " · 独⊭ " + (sj.yuan_non_entailed || data.normative_stance) +
+      " · is_ought_smuggling=" + String(Boolean(sj.is_ought_smuggling_detected));
+
+    const omissionList = document.getElementById("omissionList");
+    clearEl(omissionList);
+    if (!data.omissions || data.omissions.length === 0) {{
+      const empty = document.createElement("div");
+      empty.className = "muted";
+      empty.textContent = "No omissions flagged in this window.";
+      omissionList.appendChild(empty);
+    }} else {{
+      data.omissions.forEach(o => {{
+        const card = document.createElement("div");
+        card.className = "card";
+        const head = document.createElement("div");
+        head.className = "card-head";
+        const title = document.createElement("strong");
+        title.textContent = o.title;
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = o.category + " · " + o.severity;
+        head.appendChild(title);
+        head.appendChild(tag);
+        const body = document.createElement("div");
+        body.textContent = o.detail;
+        card.appendChild(head);
+        card.appendChild(body);
+        omissionList.appendChild(card);
+      }});
+    }}
+
+    const claimList = document.getElementById("claimList");
+    clearEl(claimList);
+    (data.claims || []).forEach(c => {{
+      const card = document.createElement("div");
+      card.className = "card";
+      const head = document.createElement("div");
+      head.className = "card-head";
+      head.appendChild(makePill(c.status, c.status));
+      const code = document.createElement("span");
+      code.className = "tag";
+      code.textContent = c.reason_code;
+      head.appendChild(code);
+      const excerpt = document.createElement("div");
+      excerpt.textContent = c.excerpt;
+      const expl = document.createElement("div");
+      expl.className = "muted";
+      expl.textContent = c.explanation;
+      card.appendChild(head);
+      card.appendChild(excerpt);
+      card.appendChild(expl);
+      claimList.appendChild(card);
+    }});
+
+    const closureList = document.getElementById("closureList");
+    clearEl(closureList);
+    if (!data.closure_signals || data.closure_signals.length === 0) {{
+      const empty = document.createElement("div");
+      empty.className = "muted";
+      empty.textContent = "No premature closure or sycophancy markers triggered.";
+      closureList.appendChild(empty);
+    }} else {{
+      data.closure_signals.forEach(s => {{
+        const card = document.createElement("div");
+        card.className = "card";
+        const head = document.createElement("div");
+        head.className = "card-head";
+        const kind = document.createElement("strong");
+        kind.textContent = s.kind;
+        const ev = document.createElement("span");
+        ev.className = "tag";
+        ev.textContent = s.evidence;
+        head.appendChild(kind);
+        head.appendChild(ev);
+        const note = document.createElement("div");
+        note.textContent = s.note;
+        card.appendChild(head);
+        card.appendChild(note);
+        closureList.appendChild(card);
+      }});
+    }}
+  }}
+
+  async function runReflect() {{
+    errorMsg.textContent = "";
+    let ctxVal = contextInput.value.trim();
+    if (ctxVal.startsWith("{{")) {{
+      try {{ ctxVal = JSON.parse(ctxVal); }} catch (_) {{}}
+    }}
+    try {{
+      const res = await fetch("/api/reflect", {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json" }},
+        body: JSON.stringify({{
+          prompt: promptInput.value,
+          draft_response: draftInput.value,
+          context: ctxVal || null,
+          mode: currentMode
+        }})
+      }});
+      const payload = await res.json();
+      if (!res.ok) {{
+        errorMsg.textContent = payload.error || "Request failed";
+        return;
+      }}
+      if (payload.draft_response && !draftInput.value.trim()) {{
+        draftInput.value = payload.draft_response;
+      }}
+      renderReflection(payload.reflection);
+    }} catch (err) {{
+      errorMsg.textContent = String(err);
+    }}
+  }}
+
+  btnCompact.addEventListener("click", () => {{
+    currentMode = "compact";
+    btnCompact.classList.add("active");
+    btnDeep.classList.remove("active");
+    runReflect();
+  }});
+  btnDeep.addEventListener("click", () => {{
+    currentMode = "deep";
+    btnDeep.classList.add("active");
+    btnCompact.classList.remove("active");
+    runReflect();
+  }});
+  scenarioSelect.addEventListener("change", () => loadScenario(scenarioSelect.value));
+  btnReflect.addEventListener("click", runReflect);
+  btnReflectBottom.addEventListener("click", runReflect);
+
+  loadScenario(SCENARIOS[0].scenario_id);
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+def make_handler(
+    *,
+    provider: str = "offline",
+    model: str | None = None,
+    log_path: Path | None = None,
+) -> type[BaseHTTPRequestHandler]:
+    """Create a configured HTTP request handler class."""
+
+    html_bytes = build_html_page(default_provider=provider).encode("utf-8")
+
+    class MirrorHandler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return
+
+        def _send_json(self, status: int, obj: dict[str, Any]) -> None:
+            body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self) -> None:  # noqa: N802
+            path = urllib.parse.urlparse(self.path).path
+            if path == "/" or path == "/index.html":
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(html_bytes)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(html_bytes)
+                return
+            if path == "/api/health":
+                self._send_json(
+                    200,
+                    {
+                        "status": "ok",
+                        "provider": provider,
+                        "overall_certification": CERTIFICATION_FIREWALL,
+                        "normative_stance": NORMATIVE_FIREWALL,
+                        "scope_walls": list(SCOPE_WALLS),
+                    },
+                )
+                return
+            if path == "/api/scenarios":
+                self._send_json(200, {"scenarios": _scenarios_payload()})
+                return
+            self._send_json(404, {"error": "Not found"})
+
+        def do_POST(self) -> None:  # noqa: N802
+            path = urllib.parse.urlparse(self.path).path
+            if path != "/api/reflect":
+                self._send_json(404, {"error": "Not found"})
+                return
+
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send_json(400, {"error": "Invalid Content-Length"})
+                return
+            if length <= 0 or length > MAX_BODY_BYTES:
+                self._send_json(400, {"error": "Request body empty or too large"})
+                return
+
+            raw = self.rfile.read(length)
+            try:
+                data = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self._send_json(400, {"error": "Invalid JSON body"})
+                return
+            if not isinstance(data, dict):
+                self._send_json(400, {"error": "JSON body must be an object"})
+                return
+
+            prompt = str(data.get("prompt", ""))
+            draft = str(data.get("draft_response", ""))
+            context = data.get("context")
+            mode = str(data.get("mode", "compact"))
+            req_provider = str(data.get("provider", provider))
+            if mode not in VALID_MODES:
+                self._send_json(400, {"error": f"Invalid mode {mode!r}"})
+                return
+            if req_provider not in VALID_PROVIDERS:
+                self._send_json(400, {"error": f"Invalid provider {req_provider!r}"})
+                return
+
+            try:
+                final_draft, reflection = reflect_with_provider(
+                    prompt=prompt,
+                    draft_response=draft,
+                    context=context,
+                    mode=mode,
+                    provider=req_provider,
+                    model=model,
+                )
+            except (ValueError, ProviderConfigError) as exc:
+                self._send_json(400, {"error": str(exc)})
+                return
+
+            if log_path is not None:
+                kept_on = bool(data.get("user_kept_on", True))
+                append_audit_log(log_path, reflection, user_kept_on=kept_on)
+
+            self._send_json(
+                200,
+                {
+                    "draft_response": final_draft,
+                    "compact_card": format_compact_card(reflection),
+                    "reflection": reflection.to_dict(),
+                },
+            )
+
+    return MirrorHandler
+
+
+def create_server(
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    *,
+    provider: str = "offline",
+    model: str | None = None,
+    log_path: Path | None = None,
+) -> ThreadingHTTPServer:
+    """Create a strictly loopback-bound HTTP server for Non-Sovereign Mirror."""
+    bind_host = validate_loopback_host(host)
+    handler = make_handler(provider=provider, model=model, log_path=log_path)
+    return ThreadingHTTPServer((bind_host, int(port)), handler)
+
+
+def serve_forever(
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    *,
+    provider: str = "offline",
+    model: str | None = None,
+    log_path: Path | None = None,
+) -> None:
+    """Run the local mirror web server until interrupted."""
+    server = create_server(
+        host=host,
+        port=port,
+        provider=provider,
+        model=model,
+        log_path=log_path,
+    )
+    actual_host, actual_port = server.server_address[:2]
+    print(f"Open Mirror serving locally on http://{actual_host}:{actual_port}/")
+    print(f"Firewalls: {CERTIFICATION_FIREWALL} | {NORMATIVE_FIREWALL}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

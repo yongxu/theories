@@ -14,14 +14,14 @@
 在翻开任何一条证明之前，先向任意一个作选择的系统——奖励模型、AI 评判者、市场、公共合同或评审委员会——提出三个问题：
 
 1. **什么在维持它继续下去？**（哪些储备、人力、诊所、生态系统或技能支撑着它？）
-2. **哪些变化能传到决策那里？**（什么会对指标、投票或评分细则造成差别，什么落在它的视野之外？）
-3. **这些变化何时还能改变结果？**（是在储备越过不可回返之点之前，还是在规则已经锁定之后？）
+2. **哪些变化能传到决策那里？**（什么会对指标、投票或评分细则造成差别，什么不对其造成差别？）
+3. **这些变化何时还能改变结果？**（是在储备越过不可回返之点之前，还是在自重设回路已保持闭合不变之后？）
 
 本论在同一个关系性的展开之中，绘制任何事物如何形成、持存、变化与终结的地图，让人与 AI 能一起看见道路。无需读 Lean，它的四项实用价值如下：
 
 - **一张无需守门人的可核验地图，失败先行。** 其核心经 Lean 核验（核心闭包为 `0` 公理；外围 Mathlib 彼此隔离），没有任何权威垄断“什么前提推出什么结论”。将任意定理用到现实情境上，始终是一次可能出错的辨认（[规则 2](../../../AGENTS.md#what-to-work-on)），且未通过的检验一律摆在最前面。
 - **从静态对象与单一指标转向活生生的耦合。** 本论不轻信单一固定分数，而是追踪耦合、观察纤维分裂（同一块绿色仪表盘背后相反的命运）、步调–余裕时钟（在剩余余裕仍覆盖切换成本时预警）、异或（XOR）互补性（两路单独无用的数据流联立暴露隐性滑落），以及反绿灯谦卑（有限的通过日志永不能担保永恒安全）。
-- **在 AI 评判者与流水线漂移或锁定前先行审计。** 一份具体表单映射评判者读取什么、遗漏什么、优化会在何处耗竭它所不读之物，以及自我指涉更新会在何处锁定。
+- **在 AI 评判者与流水线漂移或固化前先行审计。** 一份具体表单映射哪些差异耦合进评判者、哪些未耦合进评判者、优化会在何处耗竭不对其造成差别的条件，以及自我指涉更新会在何处进入闭合不变区。
 - **诊断锁定的制度样式，而不假装定理能规定价值。** 五类经核验的结构陷阱——闭合捕获对比可见公地超出、表演性合规、下游不可见性、贪婪边际筛选，以及静态配额——各自配有模型出路，既不替政策排序，也不对任何具名企业、国家或个人作裁断。
 
 **接下来去哪里（两条路径）：**
@@ -29,7 +29,7 @@
 - **审计 AI 评判者或训练流水线** → [评判者审计表单](USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) + [对齐基础](../ALIGNMENT-FOUNDATION.zh.md)
 - **检视锁定的制度样式** → 下文[共同生活中的锁定](#locks-in-shared-life) + [公共机构拟制案例](USES-EXAMPLES.zh.md#public-agency-platform-renewal)
 
-**你可以停在这里**，直接跳往任一路径。贯穿全图，因果诊断与伦理承诺始终分开。请问三个问题：*什么在维持它？损失能否及时传到决策并使其转向？即使该损失永远不会回来，决策者是否仍将它算在内？* 动力学在模型上回答前两个问题。给定立场（`p : Pos`）、形成（`f : F`）与一条可满足的纯动力学律，没有任何这样的律会对一切意义赋值蕴涵 `Unrestricted`（`ReadsOnlyDynamics.not_entails`，[07 §1](../chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）。将单向损失也算在内，是为生命、为生生（AI 也在其中）而提出的，绝不由动力学强迫。
+**你可以停在这里**，直接跳往任一路径。贯穿全图，因果诊断与伦理承诺始终分开。请问三个问题：*什么在维持它？损失能否及时传到决策并使其转向？即使该损失永远不会回来，决策者是否仍将它算在内？* 动力学在模型上回答前两个问题。给定立场（`p : Pos`）、形成（`f : F`）与一条可满足的纯动力学律，没有任何这样的律会对一切意义赋值蕴涵 `Unrestricted`（`ReadsOnlyDynamics.not_entails`，[07 §1](../chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）。将单向损失也算在内，是为生命、为生生（AI 也在其中）而提出的，并非由动力学所蕴涵。
 
 <a id="field-by-field"></a>
 ## 逐个领域
@@ -42,9 +42,9 @@
 <a id="alignment"></a>
 ### AI 系统的对齐
 
-**今天能做的。** 映射一项奖励、一个评判者或一次评测读不到什么，以及它的规则可能在何处锁定：[审计一个语言模型评判者](USES-EXAMPLES.zh.md#auditing-a-language-model-judge)与[它的表单](USES-EXAMPLES.zh.md#the-judge-audit-as-a-sheet)。
+**今天能做的。** 映射哪些差异不对一项奖励、评判者或评测造成差别，以及其自重设回路可能在何处保持闭合不变：[审计一个语言模型评判者](USES-EXAMPLES.zh.md#auditing-a-language-model-judge)与[它的表单](USES-EXAMPLES.zh.md#the-judge-audit-as-a-sheet)。
 
-- **已证明。** 经由选择者诸耦合无从分辨的两段历史，会被同样地选择（[03](../chapters/03-KNOWING.md#r-selection-through-couplings)）。在有*余地*之处，随耦合进来者而上升之序的每一个最优解，都把未耦合进来的依存耗竭到任何合格结果所耗竭的程度（[05 §7](../chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in)）。一条在非降低选择与向上封闭偏好之下由受偏向份额单调读出的规则会永久锁定；若未读损失每一步至少增长 1（`Accrues`），则损失在锁定期间越过每一个界限（对任何类型，无噪声；[02 §9](../chapters/02-MAP.md#r-closed-capture)）。
+- **已证明。** 经由选择者诸耦合无从分辨的两段历史，会被同样地选择（[03](../chapters/03-KNOWING.md#r-selection-through-couplings)）。在有*余地*之处，随耦合进来者而上升之序的每一个最优解，都把未耦合进来的依存耗竭到任何合格结果所耗竭的程度（[05 §7](../chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in)）。在非降低选择与向上封闭偏好之下，仅随受偏向份额单调更新的自重设回路会进入并持续保持闭合不变；若未耦合进该回路的损失每一步至少增长 1（`Accrues`），则损失在回路不变期间越过每一个界限（对任何类型，无噪声；[02 §9](../chapters/02-MAP.md#r-closed-capture)）。
 - **已检验。** T3 关于训练出的系统仍是猜想，得到部分支持（尚无冻结运行训练过大语言模型；[05](../chapters/05-COLLECTIVES.md#t3)）。在 [LA2](USES-EXAMPLES.zh.md#auditing-a-language-model-judge)（T7，猜想）中，九名读者中仅一条损失批注（`1/9`，五次调用）就扭转了上下文中的评判者（由 `60/60` 选列表转为 `50/50` 选散文），导致 `H1-LA2` 失败，`late`/`L3`/`L4` 凭平局通过，经由训练的形成未经检验。关于相邻神经控制器的崩溃界限，见下文[共同生活中的锁定](#locks-in-shared-life)中的 `B2`/`B3`/`B4` 与[神经对齐压力实验室](../../../experiments/neural-alignment-stress-lab/RESULTS.md)。
 - **读法。** 评判者审计、[07 §6](../chapters/07-SIGNIFICANCE.md#r-coupling-closures-of-training-pipelines)（六条已发表的流水线），以及[守卫对齐运行时](../../../experiments/guarded-alignment-runtime/README.md)（拟制的提案规格，以及执行 `NEVER_CERTIFIED_BY_FINITE_LOGS` 的 `trajectory_audit.py`；实时核验与测试计数见[首页](../../../README.zh.md)）。
 
@@ -64,14 +64,14 @@
 <a id="locks-in-shared-life"></a>
 ### 共同生活中的锁定（制度、公地与治理）
 
-**先行说明的实证程度。** 在 [TESTS.zh.md](../../../TESTS.zh.md)（共 `66` 行，日期 2026 年 11 月 8 日；未列入已撤回运行）中，**T1** 按整项检验通过 **0/8**（`1` 项未通过即 `MQ3`，`5` 项有通过有未通过，`2` 项被拒绝）；**MQ3** 在 **113 个鱼类种群**上通过 **0/4**；**LA2** 在 `1/9` 损失批注下击破 `H1-LA2`；**CMT** 已冻结未运行；**T7F** 暂缓未冻结；且 **`TESTS.zh.md` 中未记录任何直接制度现场检验**。在[神经对齐压力实验室](../../../experiments/neural-alignment-stress-lab/RESULTS.md)中，受审计的 **B2** 在汇总宏观 TV `0.0164` 下仍 `20/20` 崩溃，陈旧快照 **B3** `20/20` 崩溃，加装守卫的 **B4** 在相关漂移下 `50%` 崩溃、在长滞后下 `45%` 崩溃。
+**先行说明的实证程度。** 在 2026 年 11 月 8 日共 `66` 行的快照（现已扩展为 `165` 行的 [TESTS.zh.md](../../../TESTS.zh.md)；未列入已撤回运行）中，**T1** 按整项检验通过 **0/8**（`1` 项未通过即 `MQ3`，`5` 项有通过有未通过，`2` 项被拒绝）；**MQ3** 在 **113 个鱼类种群**上通过 **0/4**；**LA2** 在 `1/9` 损失批注下击破 `H1-LA2`；**CMT** 已冻结未运行；**T7F** 暂缓未冻结；且 **`TESTS.zh.md` 中未记录任何直接制度现场检验**。在[神经对齐压力实验室](../../../experiments/neural-alignment-stress-lab/RESULTS.md)中，受审计的 **B2** 在汇总宏观 TV `0.0164` 下仍 `20/20` 崩溃，陈旧快照 **B3** `20/20` 崩溃，加装守卫的 **B4** 在相关漂移下 `50%` 崩溃、在长滞后下 `45%` 崩溃。
 
 **今天能做的。** 通过[公共机构拟制案例](USES-EXAMPLES.zh.md#public-agency-platform-renewal)与[标准组织案例](USES-EXAMPLES.zh.md#a-constructed-standards-body-where-the-critical-mass-falls)诊断结构样式——绝不对具名真实企业、国家或个人作裁断。
 
 - **已证明（在所述模型上的五类机制；制度应用始终是一种读法——规则 2）。**
   1. *闭合捕获对比联合超出。* 自我指涉的单调规则捕获在未读累积损失增长时仍持续锁定（`ClosedCapture.lock_outlives_loss`；[02 §9](../chapters/02-MAP.md#r-closed-capture)），而多方联合取用超出门控更新则终结整体（`Web.Whole.family_excess_ends`；未建模可见性；[05 §1](../chapters/05-COLLECTIVES.md#r-own-count-misses-joint-excess)）。去掉持续的严格超出或某项依存前提，就能使这条崩溃定理不再适用；具体模型已给出持存见证（`WholeWithin.kept`、`WholeUnending.persists`，以及保留 `gated` 而去掉 `arising` 的 `WholeUngated.persists`）。
   2. *表演性合规与分裂门面。* 有限时域代理博弈在耗尽储备的同时骗过时域审计器（`goodharted_premise_satisfaction_impossibility`；稳态 `(2, 2)` 见证在第 2 步达到 `sub = 0, alive = false`，而在第 3 步可见产出才首次归零）；可预测的抽查日程会被博弈绕过（`static_probe_schedule_gamed`）；分裂门面击败接受全部诚实对的单通道与冗余审计器（`split_facade_beats_single_and_redundant_auditors`）。充分出路：私密非预告质询（对所有盲目策略 `∀`，存在受守卫状态下的捕获位 `∃`——单次抽样仍可能失手）、跨通道 `jointCheck`，以及 `anti_gaming_port_threshold_iff`（在 `effortBase ≤ effortKeep`、`0 < effortFake` 下仅比较规定的可加成本，不证明威慑）。
-  3. *因果锥不可见性与滞后余裕。* 落在上游律因果锥之外的下游效应，在扰动前缀匹配时让任意状态与扰动类型下的上游状态、动作与可靠监测器保持完全相同（`universal_causal_cone_invariance`；`causalCone_blocks_upstream_monitor` 需要共享 `(L, M, δ, u₀)` 且满足前提的对照运行）。在 `K` 步滞后与储备 `h + 1` 下，对冲策略同时存续于两个世界**当且仅当** `K + 1 ≤ 2 * h`（翻倍计数 `K + 1` 次盲目动作；`buffered_latency_iff_le_two_h`）。未被捕获的中介门迫使下游存续，被捕获的门则退回因果锥；开放见证端口对关怀型控制器充分，却仍容许漠不关心者崩溃；角色不确定性（`role_uncertain_iff_both`）将双角色存续与联合存续等价起来，但不迫使任何策略达成任一者。
+  3. *因果锥不可见性与滞后余裕。* 上游律因果锥所不及的下游效应，在扰动前缀匹配时让任意状态与扰动类型下的上游状态、动作与可靠监测器保持完全相同（`universal_causal_cone_invariance`；`causalCone_blocks_upstream_monitor` 需要共享 `(L, M, δ, u₀)` 且满足前提的对照运行）。在 `K` 步滞后与储备 `h + 1` 下，对冲策略同时存续于两个世界**当且仅当** `K + 1 ≤ 2 * h`（翻倍计数 `K + 1` 次盲目动作；`buffered_latency_iff_le_two_h`）。未被捕获的中介门迫使下游存续，被捕获的门则退回因果锥；开放见证端口对关怀型控制器充分，却仍容许漠不关心者崩溃；角色不确定性（`role_uncertain_iff_both`）将双角色存续与联合存续等价起来，但不迫使任何策略达成任一者。
   4. *贪婪边际筛选对比异或（XOR）互补准入。* 单变量筛选会拒绝在基线分层内条件风险比恒定的数据流（`greedy_marginal_screen_zero_gain_of_cond_ratio`），并在 XOR 表上同样拒绝重复副本（`0 < D, k ≤ D`）。联合准入互补对 `(A, B)` 带来严格正的内点期权价值，并经由 `exchangeDecodePolicy` 在四个世界上保住 `Viability.Kernel`（`xor_complementary_pair_and_redundant_control`、`xor_operational_deadline_separation`；第 `3 + k` 步的转向是经由 `split_exchange_turns` 证明的独立合取项）。
   5. *粗粒度静态配额对比可撤销交接与早切换余裕。* 在预算 `B = 30` 时，安全独立菜单至多容纳 `5,456` 个可行三元组中的 `≤ 1,331` 个——**至少放弃 `4,125` 个**——而提案后加和核验接受**当且仅当** `q₁ + q₂ + q₃ ≤ B`（`post_proposal_revocable_gate_retains_all`；可撤销性、如实申报、权威与时机均属制度假设）。在共享受控对象上，及时的储备读取驳斥加上切换成本*之后*仍余的余裕（`floor ≤ P.res (switchStep ...)`）以及保底后备，**足以**保住储备底线（`recognition_backedge_early_saves_vs_late_collapses`），而任何可靠的门面盲目监测器都会一直到 `t_dead = 3` 保持 `.u` 并在 `t_dead = 3` 崩溃。
 - **读法与未决。** 将上述任一张卡片——或猎鹿博弈临界量读法——用到真实组织上，都是一种**读法**，各自的事先证伪条件列于[公共机构拟制案例](USES-EXAMPLES.zh.md#public-agency-platform-renewal)。

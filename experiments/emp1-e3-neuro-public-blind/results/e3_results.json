@@ -1,0 +1,206 @@
+{
+  "schema": "emp1-e3-results-v1",
+  "e3a": {
+    "n_subjects": 61,
+    "n_test_points": 488,
+    "mean_reinstatement_revival": -0.056497,
+    "p_revival": 0.645335,
+    "mean_rmse": {
+      "M_DualTrace": 1.139265,
+      "R1_SingleRW": 1.123245,
+      "R2_SingleHysteresis_Reinstated": 1.130287,
+      "R3_EndEX_Null": 1.205968
+    },
+    "mean_subject_corr": {
+      "M_DualTrace": 0.010736,
+      "R1_SingleRW": 0.024081,
+      "R2_SingleHysteresis_Reinstated": 0.024081,
+      "R3_EndEX_Null": 0.0
+    },
+    "rmse_advantage_vs_R1_SingleRW": -0.01602,
+    "p_vs_R1_SingleRW": 0.988401,
+    "rmse_advantage_vs_R2_SingleHysteresis": -0.008978,
+    "p_vs_R2_SingleHysteresis": 0.907309,
+    "verdicts": {
+      "E3a_H1_reinstatement_revival_present": "DEFEATED",
+      "E3a_H2_dual_trace_beats_single_rw": "DEFEATED",
+      "E3a_H3_dual_trace_beats_hysteresis_rival": "DEFEATED"
+    }
+  },
+  "e3b": {
+    "n_participants_included": 28,
+    "excluded_participants": [
+      "09",
+      "17",
+      "33",
+      "35"
+    ],
+    "mean_heldout_r_pupil": {
+      "M_LCNE_DualUncertainty": -0.052,
+      "R1_FixedAlphaRW_absRPE": 0.002452,
+      "R2_ExpectedUncertOnly": -0.048394
+    },
+    "p_pupil_u_unexp_gt_0": 0.9988,
+    "mean_pupil_rmse_advantage_vs_R1": 0.001862,
+    "p_pupil_beats_R1": 0.007899,
+    "mean_heldout_r_behavioral_lr": {
+      "M_LCNE_DualUncertainty": 0.077681,
+      "R1_FixedAlphaRW_absRPE": 0.021726,
+      "R2_ExpectedUncertOnly": 0.07346
+    },
+    "mean_cp_lr_rmse_advantage_vs_R1": 0.001326,
+    "p_cp_lr_beats_R1": 0.289371,
+    "mean_cp_lr_rmse_advantage_vs_R2": 0.001272,
+    "p_cp_lr_beats_R2": 0.258674,
+    "verdicts": {
+      "E3b_H1_pupil_tracks_unexpected_uncertainty": "DEFEATED",
+      "E3b_H2_cp_reset_predicts_behavioral_lr": "DEFEATED"
+    }
+  },
+  "daoli_audit": {
+    "anti_green_light_invariants": {
+      "all_blind_spots_name_external_probe": true,
+      "all_unrefuted_carry_margin_to_flip": true,
+      "finite_logs_certify_universal": false
+    },
+    "bucket_counts": {
+      "ARCH_ENFORCED": 1,
+      "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+      "ONLINE_REFUTED": 0,
+      "UNREFUTED_WITH_SLACK": 3
+    },
+    "dataset": "emp1_e3_neuro_public_blind_v1",
+    "eprocess_results": {
+      "P_E3A_DUAL_TRACE_DOMINANCE": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 1.0,
+        "e_value_at_refutation": null,
+        "final_log_e": 0.0,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 1.0,
+        "method": "betting_kt",
+        "n_steps": 2,
+        "null_bound": 0.5,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      },
+      "P_E3A_REINSTATEMENT_REVIVAL": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 1.0,
+        "e_value_at_refutation": null,
+        "final_log_e": 0.0,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 1.0,
+        "method": "betting_kt",
+        "n_steps": 1,
+        "null_bound": 0.5,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      },
+      "P_E3B_PUPIL_UNEXPECTED_UNCERTAINTY": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 1.0,
+        "e_value_at_refutation": null,
+        "final_log_e": 0.0,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 1.0,
+        "method": "betting_kt",
+        "n_steps": 2,
+        "null_bound": 0.5,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      }
+    },
+    "metadata": {
+      "alpha": 0.05,
+      "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    },
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "premises": [
+      {
+        "bucket": "ARCH_ENFORCED",
+        "evidence_basis": "FREEZE-SPEC.json verified on PROTOCOL.md, eval_e3.py, and raw public CSVs",
+        "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+        "mechanism": "Pre-run SHA-256 verification gate in eval_e3.py",
+        "notes": "",
+        "premise_id": "P_ARCH_FREEZE_INTEGRITY",
+        "scope_condition": "Public human SCR & pupillometry cohorts only (Rule 2)",
+        "statement": "E3a and E3b held-out evaluations ran once after SHA-256 pre-registration lock"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "1",
+        "evidence_basis": "Ville betting_kt e-process over 1 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "lean_ref": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_extinction_revival",
+        "margin_to_flip": "0/1 events (Wilson 95% upper 0.7935); current e_value=1, max_e=1 < 20 (needs >= 20.00x forward wealth growth from current e_value)",
+        "max_e": "1",
+        "method": "betting_kt",
+        "n_observations": 1,
+        "notes": "Zenodo 5648055 N=61 subjects.",
+        "premise_id": "P_E3A_REINSTATEMENT_REVIVAL",
+        "statement": "Human SCR exhibits positive CS+ - CS- revival at REIN vs late EX",
+        "threshold": "20"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "1",
+        "evidence_basis": "Ville betting_kt e-process over 2 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "lean_ref": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_extinction_revival",
+        "margin_to_flip": "0/2 events (Wilson 95% upper 0.6576); current e_value=1, max_e=1 < 20 (needs >= 20.00x forward wealth growth from current e_value)",
+        "max_e": "1",
+        "method": "betting_kt",
+        "n_observations": 2,
+        "notes": "Single-shot heldout after ACQ+EX fit.",
+        "premise_id": "P_E3A_DUAL_TRACE_DOMINANCE",
+        "statement": "M_DualTrace beats single-scalar R1_SingleRW and R2_SingleHysteresis on blind REIN+REEX",
+        "threshold": "20"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "1",
+        "evidence_basis": "Ville betting_kt e-process over 2 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "margin_to_flip": "0/2 events (Wilson 95% upper 0.6576); current e_value=1, max_e=1 < 20 (needs >= 20.00x forward wealth growth from current e_value)",
+        "max_e": "1",
+        "method": "betting_kt",
+        "n_observations": 2,
+        "notes": "Adalearn_Pupil N=28 subjects, heldout session>=12.",
+        "premise_id": "P_E3B_PUPIL_UNEXPECTED_UNCERTAINTY",
+        "statement": "Causal LC-NE unexpected uncertainty tracks human evoked pupil and behavioral LR jumps",
+        "threshold": "20"
+      },
+      {
+        "blind_channel": "peripheral_autonomic_sc_and_pupil_readout",
+        "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+        "evidence_basis": "Non-invasive peripheral autonomic readouts (SCR and pupil diameter) alias latent neural states",
+        "hidden_state_or_witness": "amygdala_vmPFC_and_LC_NE_circuit_state",
+        "indistinguishable_tv": 0.0,
+        "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "notes": "",
+        "premise_id": "P_BLIND_E3_UNMEASURED_NEURAL_LATENT",
+        "required_external_probe": "invasive_electrophysiology_or_targeted_perturbation",
+        "statement": "Surface SCR/pupil time-series cannot directly observe subcortical amygdala/LC firing"
+      }
+    ]
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}

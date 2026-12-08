@@ -95,6 +95,8 @@ Collingridge's dilemma (1980) has two horns: while change is easy its need canno
 - **formal-reuse**: [rest-at-every-resolution](rest-at-every-resolution.md). powers and bernoulli_powers (Bernoulli's inequality for powers).
 - related, not a proved adapter: [closed-capture](closed-capture.md). The loop whose every level reads only the share; here a reading beyond the share, the loss read by the others, leaves its lock only before their late reading would favour the shapers.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

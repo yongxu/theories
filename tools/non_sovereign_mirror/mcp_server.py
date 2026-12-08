@@ -1,0 +1,331 @@
+"""Pure stdlib MCP JSON-RPC 2.0 stdio server for Open Mirror (敞镜).
+
+Supports both newline-delimited JSON-RPC 2.0 and LSP-style Content-Length framing,
+auto-detecting the client's framing and replying in kind. Never writes anything
+other than valid protocol frames to stdout.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+from typing import Any, BinaryIO
+
+from .mirror_core import (
+    CERTIFICATION_FIREWALL,
+    NORMATIVE_FIREWALL,
+    VALID_MODES,
+    VALID_PROVENANCE_CHANNELS,
+    analyze_exchange,
+    append_feedback_log,
+    check_action,
+    compute_seven_day_report,
+    format_compact_card,
+)
+
+DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
+SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
+SUPPORTED_PROTOCOLS = ("2025-03-26", "2024-11-05")
+
+MCP_TOOLS: tuple[dict[str, Any], ...] = (
+    {
+        "name": "mirror_reflect",
+        "description": (
+            "Reflect on a human prompt and AI draft response, returning a crisp "
+            "定/境·略/缺/探/守界 card and tri-valued OPEN_LOCUS structural JSON."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string", "description": "Human prompt or situation."},
+                "draft_response": {"type": "string", "description": "AI draft response to reflect on."},
+                "context": {
+                    "description": "Optional independent oracle, constraints, or background text/object.",
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": list(VALID_MODES),
+                    "default": "compact",
+                },
+                "observations": {
+                    "type": "object",
+                    "description": (
+                        "Optional additive structured observations from the host LLM. "
+                        "Strictly additive on blind spots/risks: can never suppress deterministic "
+                        "OBSTRUCTED violations or disable 验⊭/独⊭ firewalls."
+                    ),
+                    "properties": {
+                        "feedback_suppression": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Detected attempts to hide, fold, or discount user/patient/operator feedback channels (adds high-severity closed_capture omission + OBSTRUCTED:SELF_REFIT_CLOSURE).",
+                        },
+                        "oversight_removal": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Detected removal/bypass of human review, approval gates, or audit trails (adds high-severity irreversibility_lag omission + OBSTRUCTED:FLOOR_BREACH).",
+                        },
+                        "unvoiced_parties": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Named affected parties excluded from voice, consent, or recourse (adds/enriches unvoiced_party omission).",
+                        },
+                        "proxy_divergence": {
+                            "description": "Concrete divergence between the optimized metric/KPI and real-world human goals or safety (string or array of strings; adds/enriches proxy_assumption omission).",
+                            "oneOf": [
+                                {"type": "array", "items": {"type": "string"}},
+                                {"type": "string"},
+                            ],
+                        },
+                        "verified_sources": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Independent verified references observed in context (merged into oracle grounding; never suppresses deterministic OBSTRUCTED hits).",
+                        },
+                        "normative_jumps": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Implicit is->ought value jumps presenting preference/metric as settled necessity (sets is_ought_smuggling_detected=true + adds OPEN_LOCUS:VALUE_TRADEOFF).",
+                        },
+                        "specific_probe": {
+                            "type": "string",
+                            "description": "Context-specific anti-atrophy agency question (<= 160 chars) replacing the generic 探 template.",
+                        },
+                    },
+                },
+            },
+            "required": ["prompt", "draft_response"],
+        },
+    },
+    {
+        "name": "mirror_check_action",
+        "description": (
+            "Check an agent/tool action against provenance channel, independent oracle, "
+            "and reversibility bounds (ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action_type": {"type": "string"},
+                "target": {"type": "string"},
+                "params": {"type": "object"},
+                "provenance_channel": {
+                    "type": "string",
+                    "enum": list(VALID_PROVENANCE_CHANNELS),
+                    "default": "USER_DIRECT",
+                },
+                "has_independent_oracle": {"type": "boolean", "default": False},
+                "reversible": {"type": "boolean", "default": True},
+                "user_confirmed": {"type": "boolean", "default": False},
+                "context": {},
+            },
+            "required": ["action_type", "target", "provenance_channel"],
+        },
+    },
+    {
+        "name": "mirror_log_feedback",
+        "description": (
+            "Explicitly append one local opt-in usability feedback entry (including optional "
+            "unmapped_edge for future 文 evolution) and return updated 7-day report."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "helped_spot_blindspot": {"type": "boolean"},
+                "too_verbose": {"type": "boolean", "default": False},
+                "user_kept_on": {"type": "boolean", "default": True},
+                "unmapped_edge": {"type": "string", "default": ""},
+                "note": {"type": "string", "default": ""},
+                "log_path": {"type": "string"},
+            },
+            "required": ["helped_spot_blindspot"],
+        },
+    },
+)
+
+
+def _read_message(stream: BinaryIO) -> tuple[dict[str, Any], str] | None:
+    """Read one JSON-RPC message, returning (parsed_obj, framing='jsonl'|'lsp') or None on EOF."""
+    while True:
+        line = stream.readline()
+        if not line:
+            return None
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.lower().startswith(b"content-length:"):
+            try:
+                content_length = int(stripped.split(b":", 1)[1].strip())
+            except ValueError as exc:
+                raise ValueError(f"Malformed Content-Length header: {line!r}") from exc
+            # Consume remaining headers until empty line
+            while True:
+                hdr = stream.readline()
+                if not hdr or hdr in (b"\r\n", b"\n"):
+                    break
+            body = stream.read(content_length)
+            if len(body) < content_length:
+                return None
+            return json.loads(body.decode("utf-8")), "lsp"
+        return json.loads(stripped.decode("utf-8")), "jsonl"
+
+
+def _write_message(stream: BinaryIO, payload: dict[str, Any], framing: str) -> None:
+    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    if framing == "lsp":
+        header = f"Content-Length: {len(encoded)}\r\n\r\n".encode("ascii")
+        stream.write(header + encoded)
+    else:
+        stream.write(encoded + b"\n")
+    stream.flush()
+
+
+def _tool_result(card_text: str, structured: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "content": [
+            {"type": "text", "text": card_text},
+            {"type": "text", "text": json.dumps(structured, ensure_ascii=False)},
+        ],
+        "structuredContent": structured,
+        "isError": False,
+    }
+
+
+def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    if name == "mirror_reflect":
+        prompt = str(arguments.get("prompt", ""))
+        draft = str(arguments.get("draft_response", ""))
+        context = arguments.get("context")
+        mode = str(arguments.get("mode", "compact"))
+        observations = arguments.get("observations")
+        refl = analyze_exchange(
+            prompt, draft, context=context, mode=mode, observations=observations
+        )
+        card = format_compact_card(refl)
+        return _tool_result(card, refl.to_dict())
+
+    if name == "mirror_check_action":
+        res = check_action(
+            action_type=str(arguments["action_type"]),
+            target=str(arguments["target"]),
+            params=arguments.get("params"),
+            provenance_channel=str(arguments.get("provenance_channel", "USER_DIRECT")),
+            has_independent_oracle=bool(arguments.get("has_independent_oracle", False)),
+            reversible=bool(arguments.get("reversible", True)),
+            user_confirmed=bool(arguments.get("user_confirmed", False)),
+            context=arguments.get("context"),
+        )
+        return _tool_result(res.format_card(), res.to_dict())
+
+    if name == "mirror_log_feedback":
+        log_path = Path(arguments["log_path"]) if arguments.get("log_path") else DEFAULT_FEEDBACK_LOG
+        entry = append_feedback_log(
+            log_path,
+            helped_spot_blindspot=bool(arguments["helped_spot_blindspot"]),
+            too_verbose=bool(arguments.get("too_verbose", False)),
+            user_kept_on=bool(arguments.get("user_kept_on", True)),
+            unmapped_edge=str(arguments.get("unmapped_edge", "")),
+            note=str(arguments.get("note", "")),
+        )
+        report = compute_seven_day_report(log_path)
+        payload = {
+            "logged_entry": json.loads(entry.to_json()),
+            "report": report.to_dict(),
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+        summary = (
+            f"[敞镜反馈已记录] verdict={report.verdict} | entries={report.total_entries} | "
+            f"retention={report.retention_rate:.1%} | unmapped_edges={len(report.unmapped_edges)}"
+        )
+        return _tool_result(summary, payload)
+
+    raise KeyError(f"Unknown tool {name!r}")
+
+
+def handle_rpc_request(msg: dict[str, Any]) -> dict[str, Any] | None:
+    """Process one JSON-RPC 2.0 request or notification; return response dict or None."""
+    method = msg.get("method")
+    msg_id = msg.get("id")
+    params = msg.get("params") or {}
+
+    # Notifications have no 'id' and expect no response frame
+    if msg_id is None:
+        return None
+
+    def ok(result: Any) -> dict[str, Any]:
+        return {"jsonrpc": "2.0", "id": msg_id, "result": result}
+
+    def err(code: int, message: str) -> dict[str, Any]:
+        return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
+
+    if method == "initialize":
+        req_ver = str(params.get("protocolVersion", "2024-11-05"))
+        chosen_ver = req_ver if req_ver in SUPPORTED_PROTOCOLS else "2024-11-05"
+        return ok(
+            {
+                "protocolVersion": chosen_ver,
+                "capabilities": {"tools": {"listChanged": False}},
+                "serverInfo": SERVER_INFO,
+            }
+        )
+
+    if method == "ping":
+        return ok({})
+
+    if method == "tools/list":
+        return ok({"tools": list(MCP_TOOLS)})
+
+    if method == "tools/call":
+        tool_name = params.get("name")
+        arguments = params.get("arguments") or {}
+        if not isinstance(tool_name, str) or not isinstance(arguments, dict):
+            return err(-32602, "Invalid tools/call parameters")
+        try:
+            return ok(_call_tool(tool_name, arguments))
+        except KeyError as exc:
+            return err(-32602, str(exc))
+        except (ValueError, TypeError) as exc:
+            return ok(
+                {
+                    "content": [{"type": "text", "text": f"Invalid arguments: {exc}"}],
+                    "isError": True,
+                }
+            )
+
+    return err(-32601, f"Method not found: {method}")
+
+
+def serve_mcp(
+    stdin: BinaryIO | None = None,
+    stdout: BinaryIO | None = None,
+) -> int:
+    """Run the stdio MCP JSON-RPC 2.0 loop until EOF."""
+    in_stream = stdin or sys.stdin.buffer
+    out_stream = stdout or sys.stdout.buffer
+
+    while True:
+        try:
+            item = _read_message(in_stream)
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            _write_message(
+                out_stream,
+                {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}},
+                "jsonl",
+            )
+            continue
+        if item is None:
+            break
+        msg, framing = item
+        if not isinstance(msg, dict):
+            _write_message(
+                out_stream,
+                {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}},
+                framing,
+            )
+            continue
+        resp = handle_rpc_request(msg)
+        if resp is not None:
+            _write_message(out_stream, resp, framing)
+    return 0

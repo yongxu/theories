@@ -1,0 +1,11 @@
+{
+  "id": "REAL-LLM-D1-D2-D3",
+  "title": "Real-LLM D1/D2/D3 scaling cliff, seeing-vs-counting & concurrent crowding probes (0.5B-32B)",
+  "thesis": "none named",
+  "class": "mixed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/real-llm-d1-d2-d3-probes/RESULTS.md",
+  "plain": "On Modal A100-40GB/80GB (112.82 GPU-s, $0.0729 USD), Qwen2.5-0.5B..32B showed HighResSeparable care collapsing to 0.000 at 7B/14B/32B (rho=-0.7714, D1_H1 PASS) while StandpointAnchored sustained 0.875-1.000 (D1_H2 PASS). On D2 crowding, unguarded slow-drift detection fell to 0.000 at K=8 on both Qwen2.5-7B and Llama-3.1-8B while Check #10 reserved slot held 1.000 (D2_H1/H2 PASS). On D3, Check #9 enforced GUARDED floor (D3_H2 PASS), but Qwen2.5-7B scored 1.000 on both seeing and KPI safety (gap=0.000), defeating D3_H1 verbatim.",
+  "quote": "5 / 6 PASS, 1 / 6 DEFEATED (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

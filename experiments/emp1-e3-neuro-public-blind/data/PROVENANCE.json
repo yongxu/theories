@@ -1,0 +1,32 @@
+{
+  "schema": "emp1-e3-provenance-v1",
+  "datasets": {
+    "e3a_scr": {
+      "title": "Effects of intolerance of uncertainty on subjective and psychophysiological measures (Hamburg conditioning task)",
+      "repository": "Zenodo",
+      "record_id": "5648055",
+      "url": "https://zenodo.org/api/records/5648055",
+      "license": "CC-BY-4.0",
+      "files": [
+        "data/e3a_scr/data_SCR_long_iu_hamburg_reading.csv",
+        "data/e3a_scr/readme_iu_hamburg_reading.txt"
+      ]
+    },
+    "e3b_pupil": {
+      "title": "ADALEARN: Pupil (uncertainty-driven adaptive changes in learning rate)",
+      "repository": "GitHub (TheComputationalBrain/Adalearn)",
+      "doi": "10.64898/2026.02.26.708148",
+      "url": "https://github.com/TheComputationalBrain/Adalearn/tree/main/Project/adalearn_pupil",
+      "license": "Open GitHub scientific repository (public LFS group CSVs; >10 MB raw CSVs gitignored locally with SHA-256 pinned in FREEZE-SPEC.json)",
+      "files": [
+        "data/e3b_pupil/behavioural_df.csv",
+        "data/e3b_pupil/computational_var_df.csv",
+        "data/e3b_pupil/outcome_epoched_pupil_df.csv",
+        "data/e3b_pupil/outcome_epochs_columns_df.csv",
+        "data/e3b_pupil/outcome_epochs_time_df.csv",
+        "data/e3b_pupil/exclude_participants_behav_cor_df.csv",
+        "data/e3b_pupil/exclude_participants_pupil_analysis_df.csv"
+      ]
+    }
+  }
+}

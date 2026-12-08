@@ -192,7 +192,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9b8a0c03b5ff2fbf7ad773237f04f1bb77d3689c5f84c356fe2212e771714442"
+      "sha256": "8a9c5b66ac2deb7ea02e7a5be34841def3a0873b230e89eceb355159c8b87d15"
     },
     {
       "path": "tools/research/tests/test_daoli_glyph_dag.py",

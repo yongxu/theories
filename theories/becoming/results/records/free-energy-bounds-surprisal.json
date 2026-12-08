@@ -409,7 +409,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
       "role": "integration",
-      "sha256": "7f11a6b76fb4288b4ece284b456f8feb983647b84b9c096c622a80c7ef0cda5c"
+      "sha256": "363676cf82c206150f4cf929178a7ba3cc9ed0a5a1998c051722123885825d63"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -429,7 +429,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "38e9b31ee0a288198791b787765ac05adc8a14747e14ac1384b4d131fc818bfc"
+      "sha256": "f6bbbc7e4c521b15f270662da13fe5dc1be8d22a1af861aebe03fbea531b7ca9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean",
@@ -460,7 +460,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "11851e34a1bcb7b5218bc9b2c901e388f1820f882344ebc2e2be50df80332260",
+      "sha256": "52c523db752c1cfa12492287af07101a0f59cc184865d74d22f0a2a6af99089d",
       "declarations": []
     }
   ],

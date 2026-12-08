@@ -11,11 +11,21 @@ import StatisticalLearningBounds.FlatnessStability
 import StatisticalLearningBounds.HomogeneousKKTImplicitBias
 import StatisticalLearningBounds.DeepMatrixBalanceAndRank
 import StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall
+import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization
+import StatisticalLearningBounds.NonHomogeneousDiscreteEoS
+import StatisticalLearningBounds.EdgeOfStabilityWalls
+import StatisticalLearningBounds.ContinuousPACBayesAndCompression
+import StatisticalLearningBounds.InformationTheoreticCMI
+import StatisticalLearningBounds.WidthFreeRademacherAndCovering
+import StatisticalLearningBounds.FiniteStepSGDStability
+import StatisticalLearningBounds.NagarajanKolterWall
+import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting
+import StatisticalLearningBounds.AttentionTrainingAndICL
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
 
-Frontier F1 (Row WF0) + Row I67 + Row SLB2 import-only root barrel uniting:
+Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 import-only root barrel uniting:
 - `StatisticalLearningBounds.VCRademacher` (Sauer–Shelah, signed Rademacher / Massart bound,
   VC expected & high-probability uniform convergence, Wall A + `Becoming.FreeMass.shattering_wall`).
 - `StatisticalLearningBounds.PACBayes` (Catoni high-probability PAC-Bayes bound via
@@ -58,4 +68,41 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 import-only root barrel uniting:
 - `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall` (zero-loss manifold 2-step
   label-noise SGD trace-sharpness drift along `-∇_M Tr(H)` and `Becoming.Kernel.Modal.FiberSplit`
   uncoupled OOD deployment blindness wall).
+- `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization` (Mathlib symmetric-matrix
+  spectral sharpness `eos_sharpness`, Hellmann–Feynman cubic derivative, local non-homogeneous
+  cubic self-stabilization below `2 / η`, and Central Flow equilibrium variance / projected
+  gradient drift / strict descent).
+- `StatisticalLearningBounds.NonHomogeneousDiscreteEoS` (biased non-homogeneous factorization
+  breaking homogeneity and layer balance with exact `u^2 + v^2 < 2 / η - 1` flatness region,
+  plus exact softening potential progressive sharpening and period-2 bifurcation `2/η < a < 4/η`).
+- `StatisticalLearningBounds.EdgeOfStabilityWalls` (hardening blowup Wall 1, ReLU kink
+  non-differentiability Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD `FiberSplit` +
+  finite-prefix `验 ⊭` + evaluative `独 ⊭` Wall 4, and `eos_SLB4Synthesis`).
+- `StatisticalLearningBounds.ContinuousPACBayesAndCompression` (continuous-measure Catoni
+  PAC-Bayes via `MeasureDonskerVaradhan`, product/Gaussian KL closed form, multi-layer
+  perturbation & spectral-margin PAC-Bayes, finite-code compression generalization, and flat vs.
+  sharp non-vacuous PAC-Bayes witness).
+- `StatisticalLearningBounds.InformationTheoreticCMI` (Xu–Raginsky subgaussian mutual-information
+  generalization bound, Steinke–Zakynthinou conditional mutual information `CMI ≤ m log 2` bound,
+  and deterministic injective learner `MI = ⊤` vs. `CMI ≤ log 2` separation wall).
+- `StatisticalLearningBounds.WidthFreeRademacherAndCovering` (Ledoux–Talagrand vector contraction,
+  Golowich–Rakhlin–Shamir moment-peeling width-free depth-`√L` bound, dyadic Dudley chaining,
+  Maurey `L_{2,1}` covering & Bartlett–Foster–Telgarsky spectral-normalized bound, and exponential
+  layer-norm product sharpness wall).
+- `StatisticalLearningBounds.FiniteStepSGDStability` (Hardt–Recht–Singer convex smooth
+  non-expansiveness and `O(T/m)` stability, nonconvex `O(T^{c/(1+c)}/m)` burn-in stability, and
+  `η > 2/β` large-step quadratic instability wall).
+- `StatisticalLearningBounds.NagarajanKolterWall` (high-dimensional `1`-epoch SGD twin-sample
+  Nagarajan–Kolter uniform-convergence vacuity wall and `slb5_ThreeWallBoundarySynthesis` uniting
+  Nagarajan–Kolter, Razin–Cohen, OOD `FiberSplit`, `验 ⊭`, and `独 ⊭`).
+- `StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting` (matrix Frobenius/operator-norm
+  concentration, Weyl `λ_min` stability & finite-width NTK initialization/trajectory stability
+  and Rademacher generalization, plus Bartlett–Long–Lugosi–Tsigler benign overfitting excess-risk
+  decomposition, vanishing-variance bound, and `R_k(Σ) = O(n)` small-effective-rank wall).
+- `StatisticalLearningBounds.AttentionTrainingAndICL` (Tarzanagh–Li–Thrampoulidis–Oymak single-layer
+  Softmax Attention-SVM score-gradient alignment, KKT stationarity & local suboptimality wall,
+  unnormalized linear attention 1-step GD equivalence, zero-weight-update continuous ICL hijack
+  `Becoming.Kernel.Modal.FiberSplit` blindness wall, and two-layer causal induction-head Stage-1
+  previous-token alignment, Stage-2 exact bigram copy convergence, and 1-layer bigram `FiberSplit`
+  impossibility wall).
 -/

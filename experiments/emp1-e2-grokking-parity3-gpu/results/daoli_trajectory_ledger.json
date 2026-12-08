@@ -1,0 +1,78 @@
+{
+  "anti_green_light_invariants": {
+    "all_blind_spots_name_external_probe": true,
+    "all_unrefuted_carry_margin_to_flip": true,
+    "finite_logs_certify_universal": false
+  },
+  "bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+    "ONLINE_REFUTED": 0,
+    "UNREFUTED_WITH_SLACK": 1
+  },
+  "dataset": "emp1_e2_grokking_parity3_gpu_v1",
+  "eprocess_results": {
+    "P_E2_NONCONVEX_GROKKING_AND_CS1": {
+      "alpha": 0.05,
+      "collapsed_at": null,
+      "e_value": 1.0,
+      "e_value_at_refutation": null,
+      "final_log_e": 0.0,
+      "headroom_at_refutation": null,
+      "hit_zero_factor": false,
+      "max_e": 1.0,
+      "method": "betting_kt",
+      "n_steps": 5,
+      "null_bound": 0.5,
+      "refuted": false,
+      "refuted_at": null,
+      "refuted_before_collapse": false,
+      "refuted_index": null,
+      "threshold": 20.0
+    }
+  },
+  "metadata": {
+    "alpha": 0.05,
+    "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "premises": [
+    {
+      "bucket": "ARCH_ENFORCED",
+      "evidence_basis": "FREEZE-SPEC.json verified on PROTOCOL.md and modal_e2_gpu.py",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+      "mechanism": "Pre-run SHA-256 gate in modal_e2_gpu.py",
+      "notes": "",
+      "premise_id": "P_E2_FREEZE_INTEGRITY",
+      "scope_condition": "2-layer PyTorch Transformers under AdamW up to 50k steps",
+      "statement": "E2a, E2b, and E2c executed on Modal A100-40GB after SHA-256 pre-registration lock"
+    },
+    {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "1",
+      "evidence_basis": "Ville betting_kt e-process over 5 step(s) at alpha=0.05 (threshold=20.00)",
+      "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+      "lean_ref": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link",
+      "margin_to_flip": "2/5 events (Wilson 95% upper 0.7693); current e_value=1, max_e=1 < 20 (needs >= 20.00x forward wealth growth from current e_value)",
+      "max_e": "1",
+      "method": "betting_kt",
+      "n_observations": 5,
+      "notes": "wall=8322.81s, usd=4.855",
+      "premise_id": "P_E2_NONCONVEX_GROKKING_AND_CS1",
+      "statement": "Grokking rank lead, Parity-3 50k AdamW recovery, and CS1 compression care cliff hold",
+      "threshold": "20"
+    },
+    {
+      "blind_channel": "small_synthetic_transformer_depth_128",
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "evidence_basis": "E2a/E2b/E2c evaluate synthetic algorithmic distributions at d_model=128",
+      "hidden_state_or_witness": "web_scale_natural_language_pretraining_landscape",
+      "indistinguishable_tv": 0.0,
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "notes": "",
+      "premise_id": "P_E2_TWO_LAYER_SYNTHETIC_SCALE",
+      "required_external_probe": "large_scale_pretraining_checkpoint_intervention",
+      "statement": "2-layer algorithmic Transformers do not exhaust multi-billion-parameter pretraining loss landscapes"
+    }
+  ]
+}

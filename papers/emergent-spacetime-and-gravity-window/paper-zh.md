@@ -11,9 +11,9 @@
 
 ## 摘要
 
-本文提出一套经过 Lean 4（`v4.30.0-rc2`）机器校验的数学架构，将主线 `main` 上五个已验真物理学包（`DiscreteCausalSpacetime`、`GravityAttractionBridge`、`LorentzianSpacetimeGravity`、`TypeIIIQNEC` 与 `Wall2QuantumGravityNoGo`——由原 `CausalMetricEquivalence`、`CausalContinuumPreGeometry`、`DiscreteLorentzianSplitting`、`LorentzianContinuumEmergence`、`NonlinearNullConeGravity` 与 `LorentzianSplittingTheorem` 经 `PGS1` 净减法折叠合并而成）共计 **534** 条自撰定理（**1,076** 条自撰声明）连成统一链条，并配套 **41/41** 项确定性数值试界场检验。该架构不再将 3+1 维光滑洛伦兹时空视为无条件的先验舞台，而是证明：经典几何与吸引引力生存于由有限边界信息容量 $\eta_S$（$G = 1/(4\hbar\eta_S)$）所掌控的**双边介观可存续窗口** $\ell_P \ll \Delta x \ll L_{\mathrm{curv}}$ 之内。
+本文提出一套经过 Lean 4（`v4.30.0-rc2`）机器校验的数学架构，将主线 `main` 上五个已验真物理学包（`DiscreteCausalSpacetime`、`GravityAttractionBridge`、`LorentzianSpacetimeGravity`、`TypeIIIQNEC` 与 `Wall2QuantumGravityNoGo`——由原 `CausalMetricEquivalence`、`CausalContinuumPreGeometry`、`DiscreteLorentzianSplitting`、`LorentzianContinuumEmergence`、`NonlinearNullConeGravity` 与 `LorentzianSplittingTheorem` 经 `PGS1` 净减法折叠合并而成）共计 **606** 条自撰定理（**1,200** 条自撰声明）连成统一链条，并配套 **41/41** 项确定性数值试界场检验。该架构不再将 3+1 维光滑洛伦兹时空视为无条件的先验舞台，而是证明：经典几何与吸引引力生存于由有限边界信息容量 $\eta_S$（$G = 1/(4\hbar\eta_S)$）所掌控的**双边介观可存续窗口** $\ell_P \ll \Delta x \ll L_{\mathrm{curv}}$ 之内。
 
-在**构造性前几何一侧**（统一收束于 `DiscreteCausalSpacetime` 内 `265` 条 `Init`-only `0` 公理定理），仅凭有限因果偏序的传递性即可导出满足逆三角不等式的离散洛伦兹固有时、载体盲性的弱等效原理（WEP）普适性、Malament 共形-体积商分裂、Myrheim–Meyer 维数分离、Kleitman–Rothschild（KR）作用量间隙排除、Sormani–Vega 零距度量公理以及离散 Busemann 等距分裂。在**信息到引力的解析一侧**，量子相对熵数据处理不等式（`UmegakiDPI`）直接推出三方强次可加性、量子聚焦/量子零能量条件（QFC/QNEC）的零锥吸引符号（$R_{kk} \ge 0$）、基于 Mathlib `HasDerivAt` 的 Raychaudhuri $\sqrt{A}$ 严格凹性与有限仿射焦散界 $\lambda < 2/|\theta_0|$、固定正 $G$ 与吸引号的 Jacobson–爱因斯坦方程、静态尘埃泊松方程与 3D 牛顿平方反比吸引（由束缚轨道稳定性与 $D \ge 4$ 外尔自由度交集唯一锁定 $d=3$）、Type III 代数量子场论的半边模包含（`HSMI`）QNEC 与 Chandrasekaran–Longo–Penington–Witten（`CLPW`）观察者交叉积正则化，以及一阶 Palatini/Deser 非线性爱因斯坦自举和精确 Schwarzschild / pp-wave 强场解。最后，**Wall 2 三重不可行定理**（`CFP14`）证明：当零剪切 $\sigma^2 > 0$、牛顿耦合 $G > 0$ 与面积-膨胀非对易性 $\hbar G > 0$ 同时打开时，平直精确 `HSMI`、严格类空微因果与尖锐标量面积轨迹结构性互斥——同时严格给出经典退化恢复极限（$\sigma^2 \to 0, G \to 0, \hbar G \to 0$）、近似 `HSMI` / `CLPW` 替代出路以及 `ParamIndep` 不越界防火墙。
+在**构造性前几何一侧**（统一收束于 `DiscreteCausalSpacetime` 内 `296` 条 `Init`-only `0` 公理定理），仅凭有限因果偏序的传递性即可导出满足逆三角不等式的离散洛伦兹固有时、载体盲性的弱等效原理（WEP）普适性、Malament 共形-体积商分裂、Myrheim–Meyer 维数分离、Kleitman–Rothschild（KR）作用量间隙排除、Sormani–Vega 零距度量公理以及离散 Busemann 等距分裂。在**信息到引力的解析一侧**，量子相对熵数据处理不等式（`UmegakiDPI`）直接推出三方强次可加性、量子聚焦/量子零能量条件（QFC/QNEC）的零锥吸引符号（$R_{kk} \ge 0$）、基于 Mathlib `HasDerivAt` 的 Raychaudhuri $\sqrt{A}$ 严格凹性与有限仿射焦散界 $\lambda < 2/|\theta_0|$、固定正 $G$ 与吸引号的 Jacobson–爱因斯坦方程、静态尘埃泊松方程与 3D 牛顿平方反比吸引（由束缚轨道稳定性与 $D \ge 4$ 外尔自由度交集唯一锁定 $d=3$）、Type III 代数量子场论的半边模包含（`HSMI`）QNEC 与 Chandrasekaran–Longo–Penington–Witten（`CLPW`）观察者交叉积正则化，以及一阶 Palatini/Deser 非线性爱因斯坦自举和精确 Schwarzschild / pp-wave 强场解。最后，**Wall 2 三重不可行定理**（`CFP14`）证明：当零剪切 $\sigma^2 > 0$、牛顿耦合 $G > 0$ 与面积-膨胀非对易性 $\hbar G > 0$ 同时打开时，平直精确 `HSMI`、严格类空微因果与尖锐标量面积轨迹结构性互斥——同时严格给出经典退化恢复极限（$\sigma^2 \to 0, G \to 0, \hbar G \to 0$）、近似 `HSMI` / `CLPW` 替代出路以及 `ParamIndep` 不越界防火墙。
 
 **关键词：** 涌现时空、量子零能量条件（QNEC）、Jacobson 视界热力学、因果集、Sormani–Vega 零距、Type III 冯诺依曼代数、Lean 4 形式验证、不可行定理。
 
@@ -34,7 +34,7 @@
 
 | 支柱方向 | 物理与数学前人基础 | 本机检架构的新贡献（`理 ⊢`） |
 |---|---|---|
-| **零公理因果前几何** | Malament [6]、Sorkin [7]、Sormani–Vega [9]、Galloway 分裂 [13] | **首次给出纯 `0` 公理 `Init`-only 构造证明**：证明逆三角不等式（`A1`）、Malament 共形-体积 `FiberSplit`（`A2`–`A3`）、载体盲 WEP（`A4`–`A5`）、潮汐曲率分离（`A6`）、KR 作用量间隙排除（`A26`–`A30`）与 2D 离散闵氏分裂（`A54`–`A57`）均不依赖实数分析与选择公理（统一收束于 `DiscreteCausalSpacetime` 共 `265` 条 `0` 公理定理）。 |
+| **零公理因果前几何** | Malament [6]、Sorkin [7]、Sormani–Vega [9]、Galloway 分裂 [13] | **首次给出纯 `0` 公理 `Init`-only 构造证明**：证明逆三角不等式（`A1`）、Malament 共形-体积 `FiberSplit`（`A2`–`A3`）、载体盲 WEP（`A4`–`A5`）、潮汐曲率分离（`A6`）、KR 作用量间隙排除（`A26`–`A30`）与 2D 离散闵氏分裂（`A54`–`A57`）均不依赖实数分析与选择公理（统一收束于 `DiscreteCausalSpacetime` 共 `296` 条 `0` 公理定理）。 |
 | **信息驱动的引力吸引** | Jacobson [1]、Bousso 等 [2, 3]、Umegaki DPI、`CLPW` [11] | **打通端到端类型链**：从 `UmegakiDPI` 直推三方 SSA（`A9`）、最小割 SSA（`A10`）、QFC/QNEC 聚焦（`A11`–`A12`）、Mathlib `HasDerivAt` Raychaudhuri 凹性与焦散界（`A16`–`A17`）、正 $G$ 爱因斯坦吸引号（`A18`）及 3D 牛顿 $1/r^2$（`A19`–`A23`），衔接 Type III `HSMI`/Araki/`CLPW`（`A40`–`A43`）与斥力/退耦尖锐反模型（`A13`–`A15`）。 |
 | **连续窗口与非线性 GR** | Loomis–Carlip [8]、合成 TCD、Deser [10]、外尔/轨道维数论证 | **在同一 Lean 有向无环图（`LorentzianSpacetimeGravity`）中收束**：$\beta > \beta_c$ KR 压制（`A31`–`A32`）、GH 极限（`A33`）、合成 `TCD(K,N)` ↔ Raychaudhuri 等价（`A34`–`A35`）、条件 $D=3+1$ 选择（`A36`–`A39`）、Palatini/Deser 自举（`A46`–`A47`）、Schwarzschild/pp-wave 精确解（`A48`–`A49`）与有限 $G_N$ 紫外阻尼 / Mogni 三壁垒（`A50`–`A53`）。 |
 | **Wall 2 三重不可行与不越界** | Wiesbrock `HSMI`、Donnelly–Giddings 缀饰 [14]、分支熵 | **单架构 Wall 2 三重 No-Go（`CFP14`）**：将剪切破坏（`A58`–`A59`）、Gauss 缀饰破坏微因果（`A60`–`A61`）、面积-膨胀不确定性（`A62`）与**对齐研究同款零公理反标量核心定理（`Becoming.Kernel.Enriched.total_refutes_crossed_relations`, `A63`）**统一；附精确恢复极限（`A65`–`A66`）与 `ParamIndep` 不越界证明（`A67`）。 |
@@ -43,7 +43,7 @@
 
 ## 2. 构造性零公理因果前几何（`DiscreteCausalSpacetime`）
 
-形式化过程揭示了一个出人意料的数学事实：大量洛伦兹相对论核心结构在引入实数、光滑流形或选择公理**之前**便已成型。在统一包 `DiscreteCausalSpacetime`（`PGS1A`，`265` 定理 / `606` 声明，`[]` 公理，整合 `CausalOrderAndProperTime`、`ContinuumPreGeometry` 与 `BusemannSplittingAndRadar`）中，**265 条纯 `Init` 定理**筑起五根前几何支柱：
+形式化过程揭示了一个出人意料的数学事实：大量洛伦兹相对论核心结构在引入实数、光滑流形或选择公理**之前**便已成型。在统一包 `DiscreteCausalSpacetime`（`PGS1A`，`296` 定理 / `661` 声明，`[]` 公理，整合 `CausalOrderAndProperTime`、`ContinuumPreGeometry`、`BusemannSplittingAndRadar` 与 `CausalSetSuppressionAndFiberSplit`）中，**296 条纯 `Init` 定理**筑起五根前几何支柱：
 
 1. **固有时与逆三角不等式（`A1`、`A7`）：** 在任意有限反自反传递 `CausalPoset` 上，可计算最长因果链长度 `properTime C x y : Nat` 在 $x \prec y \prec z$ 时满足 `properTime C x y + properTime C y z ≤ properTime C x z`（`A1`: `properTime_reverse_triangle`）；类空不可比较事件既无因果链相连，在局部更新下也严格交换（`A7`: `spacelike_cannot_influence`）。
 2. **离散 Malament 共形–体积分裂（`A2`、`A3`）：** 仅靠边界因果序会把不同共形因子折叠到同一商纤维（`A2`: `order_alone_misses_conformal_volume`，经 `Becoming.Kernel.Modal.agree_refutes_closed_cert` 证伪一切仅读序的体积判别器）；加入 Alexandrov 区间计数后则严格细分商空间并分离共形纤维（`A3`: `order_plus_volume_separates_conformal_fibers`）。
@@ -74,7 +74,7 @@
 
 ## 4. 连续体涌现、四维条件选择与非线性广义相对论（`LorentzianSpacetimeGravity`）
 
-1. **Loomis–Carlip 相变与 GH 连续极限（`A31`–`A35`）：** 在 `LorentzianSpacetimeGravity`（`PGS1B` + `PF1` Palatini 剥壳，`157` 定理 / `285` 声明，`119/119` `HeadlineContracts`）中，`FourDimAndSyntheticTCD` 与 `LorentzianLengthAndRadar` 刻画了临界逆温度 $\beta_c$：$\beta < \beta_c$ 时 KR 三层偏序主导配分函数（`A31`: `kr_dominates_below_critical_beta`），$\beta > \beta_c$ 时 KR 病理被指数压制（`A32`: `kr_exponential_suppression_above_critical_beta`）；离散因果撒点收敛至洛伦兹度量极限（`A33`: `discrete_sprinkling_converges_to_lorentzian_limit`）；合成类时曲率-维数条件 $\mathrm{TCD}(K,N)$ 的熵凸性等价于 Raychaudhuri $\sqrt{A}$ 凹性（`A34`: `tcd_entropic_convexity_iff_raychaudhuri_concavity`）并导出类时 Bonnet–Myers 直径界（`A35`: `tcd_positive_implies_timelike_bonnet_myers_bound`）。
+1. **Loomis–Carlip 相变与 GH 连续极限（`A31`–`A35`）：** 在 `LorentzianSpacetimeGravity`（`PGS1B` + `PF1` Palatini 剥壳 + `PF3` `B03`/BMS 桥，`170` 定理 / `309` 声明，`132/132` `HeadlineContracts`）中，`FourDimAndSyntheticTCD` 与 `LorentzianLengthAndRadar` 刻画了临界逆温度 $\beta_c$：$\beta < \beta_c$ 时 KR 三层偏序主导配分函数（`A31`: `kr_dominates_below_critical_beta`），$\beta > \beta_c$ 时 KR 病理被指数压制（`A32`: `kr_exponential_suppression_above_critical_beta`）；离散因果撒点收敛至洛伦兹度量极限（`A33`: `discrete_sprinkling_converges_to_lorentzian_limit`）；合成类时曲率-维数条件 $\mathrm{TCD}(K,N)$ 的熵凸性等价于 Raychaudhuri $\sqrt{A}$ 凹性（`A34`: `tcd_entropic_convexity_iff_raychaudhuri_concavity`）并导出类时 Bonnet–Myers 直径界（`A35`: `tcd_positive_implies_timelike_bonnet_myers_bound`）。
 2. **条件性 $D = 3+1$ 维可存续选择（`A36`–`A39`）：** 传播外尔曲率自由度存在当且仅当 $D \ge 4$（`A38`: `weylComponents_pos_iff_ge_four`），稳定圆轨道存在当且仅当空间维数 $d = 3$（`A37`: `stable_bound_orbit_iff_spatial_dim_three`），二者交集唯一选出 $D = 3 + 1$（`A36`: `spacetime_4d_unique_viable_gravity_dimension`），但经 `ParamIndep` 严明该选择以观测条件为前提而非无条件绝对推导（`A39`: `dimension_selection_conditional_not_absolute`）。
 3. **非线性广义相对论与强场精确解（`A46`–`A53`）：** `NonlinearStrongFieldAndNullCone` 通过一阶 Palatini/Deser 三次自举导出完整非线性爱因斯坦方程（`A46`: `deser_palatini_bootstrap_eq_nonlinear_einstein`），弱场下无损闭回 `CFP10B` 泊松方程（`A47`: `nonlinear_weak_field_closes_cfp10b_poisson`），并给出精确 Schwarzschild 真空解（`A48`: `schwarzschild_vacuum_einstein_exact`）与非线性四极矩 pp-wave 辐射真空解（`A49`: `pp_wave_quadrupole_exact_vacuum`），同时刻画有限 $G_N > 0$ 的零锥紫外阻尼（`A50`: `finite_GN_null_focusing_damps_uv`）及对应 Mogni 量子引力三道开放壁垒的结构障碍（`A51`–`A53`）。
 
@@ -116,14 +116,14 @@
 
 ## 8. 机检定理总账本与本地复核命令
 
-以下全部 **68** 条定理锚点（`A1`–`A68`）均已绑定至 `main` 上经 SHA-256 密封的 **5** 份 Lean `v4.30.0-rc2` 收据（零 `sorryAx`，共 `534` 条自撰定理 / `1,076` 条自撰声明）：
+以下全部 **68** 条定理锚点（`A1`–`A68`）均已绑定至 `main` 上经 SHA-256 密封的 **5** 份 Lean `v4.30.0-rc2` 收据（零 `sorryAx`，共 `606` 条自撰定理 / `1,200` 条自撰声明）：
 
 | 形式化包 | 收据路径（`experiments/integrated-correction/general-framework/generative-basis/lean/...`） | 收据 SHA-256（前 12 位） | 自撰定理 / 声明 |
 |---|---|---|---|
-| `DiscreteCausalSpacetime` (`PGS1A`) | `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` | `e0329bc3b2f3` | `265` / `606`（`[]` ax） |
+| `DiscreteCausalSpacetime` (`PGS1A`+`PF3`) | `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` | `0cfd45c085bc` | `296` / `661`（`[]` ax） |
 | `CFP10B` (`#144`) | `gravity-attraction-bridge/gravity-attraction-bridge-verification.json` | `01d6df6ed610` | `49` / `74`（`Std 3`） |
-| `LorentzianSpacetimeGravity` (`PGS1B`+`PF1`) | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `6e6d43a74f53` | `157` / `285`（`Std 3`） |
-| `CFP11C` (`#148`) | `typeiii-qnec/typeiii-qnec-verification.json` | `ef7d53a1040a` | `56` / `92`（`Std 3`） |
+| `LorentzianSpacetimeGravity` (`PGS1B`+`PF1`+`PF3`) | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `153fe6302706` | `170` / `309`（`Std 3`） |
+| `CFP11C` (`#148`+`PF2`) | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108`（`Std 3`） |
 | `CFP14` (`#152`) | `wall2-qg-nogo/wall2-qg-nogo-verification.json` | `60b86a9d1dc6` | `27` / `48`（`Std 3`） |
 
 | ID | Package | Axiom Tier | Lean Theorem (`#L`) | Verified Claim |

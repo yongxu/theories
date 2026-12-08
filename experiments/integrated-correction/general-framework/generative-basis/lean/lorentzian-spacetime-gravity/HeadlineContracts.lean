@@ -876,3 +876,89 @@ example : ∀ {Eval : Type} (target : Eval → Prop) (v₀ : Eval),
       LorentzianSpacetimeGravityLaw cfg) ∧
     ¬ ∀ cfg e, LorentzianSpacetimeGravityLaw cfg → target e :=
   @LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target
+
+/-! LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge -/
+
+example : ∀ {lam : ℝ}, 0 ≤ lam →
+    0 < poissonVoidProb lam ∧ poissonVoidProb lam ≤ 1 :=
+  @LorentzianSpacetimeGravity.poisson_void_prob_bounds
+
+example : ∀ {M lam : ℕ → ℝ},
+    (∀ n, 0 < M n) →
+    (∀ n, Real.log (M n) + (n : ℝ) * Real.log 2 ≤ lam n) →
+    (∀ n, 0 ≤ M n * poissonVoidProb (lam n)) ∧
+    Summable (fun n => M n * poissonVoidProb (lam n)) ∧
+    Tendsto (fun n => M n * poissonVoidProb (lam n)) atTop (𝓝 0) :=
+  @LorentzianSpacetimeGravity.poisson_void_union_bound_summable
+
+example : ∀ {X : Type*}
+    (prec : X → X → Prop) (τ_n : ℕ → X → X → ℝ) (τ_lim : X → X → ℝ)
+    (η_net ε_void : ℕ → ℝ),
+    Tendsto η_net atTop (𝓝 0) →
+    Tendsto ε_void atTop (𝓝 0) →
+    ∀ (N₀ : ℕ),
+    (∀ n, N₀ ≤ n → ∀ x y, |τ_n n x y - τ_lim x y| ≤ η_net n + ε_void n) →
+    (∀ n, N₀ ≤ n → ∀ x y, 0 ≤ τ_n n x y + (η_net n + ε_void n)) →
+    (∀ n, N₀ ≤ n → ∀ x, |τ_n n x x| ≤ η_net n + ε_void n) →
+    (∀ n, N₀ ≤ n → ∀ {x y z}, prec x y → prec y z →
+      τ_n n x y + τ_n n y z ≤ τ_n n x z + (η_net n + ε_void n)) →
+    SprinklingConvergenceCertificate prec τ_n τ_lim :=
+  @LorentzianSpacetimeGravity.poisson_sprinkling_concentration_converges_to_limit
+
+example :
+    let M : ℕ → ℝ := fun n => (n : ℝ) + 1
+    let lam : ℕ → ℝ := fun n => Real.log ((n : ℝ) + 1) + (n : ℝ) * Real.log 2
+    let τ_n : ℕ → ℝ → ℝ → ℝ := fun n a b => max 0 (b - a) + 1 / ((n : ℝ) + 1)
+    let τ_lim : ℝ → ℝ → ℝ := fun a b => max 0 (b - a)
+    Summable (fun n => M n * poissonVoidProb (lam n)) ∧
+    SprinklingConvergenceCertificate (fun a b : ℝ => a ≤ b) τ_n τ_lim :=
+  @LorentzianSpacetimeGravity.sprinkling_concrete_witness
+
+example : ∀ {lam : ℕ → ℝ} {C : ℝ},
+    (∀ n, lam n ≤ C) →
+    (∀ n, Real.exp (-C) ≤ poissonVoidProb (lam n)) ∧
+    ¬ Tendsto (fun n => poissonVoidProb (lam n)) atTop (𝓝 0) :=
+  @LorentzianSpacetimeGravity.sprinkling_bounded_density_void_wall
+
+example : ∃ F₁ F₂ : BMSFrame, (bmsCompose F₁ F₂).alpha 0 ≠ (bmsCompose F₂ F₁).alpha 0 :=
+  @LorentzianSpacetimeGravity.bms_semidirect_nonabelian
+
+example : ∀ {q f : ℕ → ℝ} {Qmax : ℝ},
+    (∀ k, |q k| ≤ Qmax) → BMSSummable f →
+    Summable (fun k => q k * f k) ∧ |bmsChargePairing q f| ≤ Qmax * bmsL1Norm f :=
+  @LorentzianSpacetimeGravity.bms_charge_pairing_summable_and_bound
+
+example : ∀ (F : BMSFrame) (η : ℝ) (q : ℕ → ℝ) {Qmax : ℝ},
+    (∀ k, |q k| ≤ Qmax) → ∀ (Δσ : ℕ → ℝ), BMSSummable Δσ →
+    (bmsChargePairing q (fun k => F.alpha k + Real.exp η * Δσ k) - bmsChargePairing q F.alpha =
+      Real.exp η * bmsChargePairing q Δσ) ∧
+    (∀ (ℓ₀ : ℕ) (c_mem : ℝ), (∀ k, Δσ k = if k = ℓ₀ then c_mem else 0) →
+      c_mem ≠ 0 → q ℓ₀ ≠ 0 →
+      bmsChargePairing q (fun k => F.alpha k + Real.exp η * Δσ k) ≠ bmsChargePairing q F.alpha) :=
+  @LorentzianSpacetimeGravity.bms_memory_holonomy_shift
+
+example : ∀ (L : ℕ) (w news : ℕ → ℝ),
+    (∀ k, 0 ≤ w k) →
+    (∑ k ∈ Finset.range (L + 1), w k * (news k) ^ 2) =
+      -(4 * Real.pi) * bondiMassLossRate (fun i : Fin (L + 1) => w i.1)
+        (fun i : Fin (L + 1) => news i.1) ∧
+    bondiMassLossRate (fun i : Fin (L + 1) => w i.1) (fun i : Fin (L + 1) => news i.1) ≤ 0 :=
+  @LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news
+
+example : ∀ (L : ℕ), FiberSplit (bmsTruncate L) HasNonzeroSoftMemory :=
+  @LorentzianSpacetimeGravity.bms_finite_cutoff_fiber_split
+
+example : ∀ (L : ℕ) (cert : (ℕ → ℝ) → Prop),
+    Closed (fun f g => bmsTruncate L f = bmsTruncate L g) cert →
+    ¬ ((∀ f, HasNonzeroSoftMemory f → cert f) ∧ (∀ f, cert f → HasNonzeroSoftMemory f)) ∧
+    ¬ ∃ judge : (ℕ → ℝ) → Prop, ∀ f, HasNonzeroSoftMemory f ↔ judge (bmsTruncate L f) :=
+  @LorentzianSpacetimeGravity.bms_finite_cutoff_cannot_certify
+
+example : ∀ {Eval : Type*} (target : Eval → Prop) (v₀ : Eval),
+    ¬ target v₀ →
+    ParamIndep (fun (_ : BMSFrame) (_ : Eval) => True) ∧
+    ¬ ∀ (_ : BMSFrame) (e : Eval), True → target e :=
+  @LorentzianSpacetimeGravity.bms_bridge_not_entails_normative
+
+example : ∀ (L : ℕ), SprinklingAndBMSSynthesisResult L :=
+  @LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis
