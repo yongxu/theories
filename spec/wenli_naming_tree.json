@@ -967,7 +967,7 @@
     }
   ],
   "ucic_seven_constructors": {
-    "status": "proposed_v1_pending_ren_signoff",
+    "status": "approved_v1_by_ren",
     "lean_module": "WenLi.UCICDerivation",
     "primary_glyph_set": [
       "体",

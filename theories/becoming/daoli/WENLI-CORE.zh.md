@@ -151,7 +151,7 @@ flowchart TD
 
 ---
 
-## 六、七构造子 μCIC 自 `境 · 衡 · 迭 · 格` 推导与定字考 `[proved]` · **`待 Ren 定字 / proposed v1`**
+## 六、七构造子 μCIC 自 `境 · 衡 · 迭 · 格` 推导与定字考 `[proved]` · **`已获 Ren 确认选用 (v1)`**
 
 冻结微核 [`DaoliUCIC.Term`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean) 的全部 7 个构造子（`sort`, `var`, `const`, `pi`, `lam`, `app`, `letIn`）并非外部拼接，而是 `境 · 衡 · 迭 · 格` 在离散理解范畴（comprehension telescope `Γ_n = (Γ_{n-1}.A_{n-1}) —p_{n-1}→ … → Γ_0 = 1`，展示映射 `displayView := ⟨Sigma.fst⟩`，右伴随 `p_A* ⊣ Π_{p_A}`）上的必然导出。
 
@@ -167,11 +167,11 @@ flowchart TD
 6. **`app (fn, arg)` ← `衡` + `境`**：沿截面 `sectionMap a = ⟨id_Γ, a⟩` 拉回右伴随余单位 `ε_B : p_A*(Π_{p_A} B) → B`（`piApp`），三角恒等式直接给出 `β` 归约。
 7. **`letIn (dom, val, body)` ← `境`**：沿截面 `s = ⟨id_Γ, val⟩` 直接重索引 `s*(body)`（`letSection`），不绕经 `Π_p`，直接给出 `ζ` 归约。
 
-### 6.2 七构造子单字定名碰撞审计表（**`待 Ren 定字 / proposed v1`**）
+### 6.2 七构造子单字定名碰撞审计表（**`已获 Ren 确认选用 (v1)`**）
 
-经对全仓 6 份规范（[`spec/wen_atoms.json`](../../../spec/wen_atoms.json)、[`spec/surface_keywords.json`](../../../spec/surface_keywords.json)、[`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)、`IDEAL-WEN-ARCHITECTURE.zh.md`、`daoli-elab/src/surface.rs`、[`FiniteBasisRefinement.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FiniteBasisRefinement.lean)）逐字程序化碰撞审计，拟定如下 **`{体, 此, 典, 凡, 函, 施/投, 令}`** 方案供 **Ren 拍板定字**（与 `境·衡·迭·格`、`定·略·缺·探·退`、`表·里`、`理·用·向·读`、`FW2` 禁词 `当` 及已弃 `升/纤/伴` 零重叠，7 字两两互异）：
+经对全仓 6 份规范（[`spec/wen_atoms.json`](../../../spec/wen_atoms.json)、[`spec/surface_keywords.json`](../../../spec/surface_keywords.json)、[`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)、`IDEAL-WEN-ARCHITECTURE.zh.md`、`daoli-elab/src/surface.rs`、[`FiniteBasisRefinement.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FiniteBasisRefinement.lean)）逐字程序化碰撞审计，并获 **Ren 确认选用 `{体, 此, 典, 凡, 函, 施, 令}`**（保留 `投` 作为 `app` 的无策略重名备选；与 `境·衡·迭·格`、`定·略·缺·探·退`、`表·里`、`理·用·向·读`、`FW2` 禁词 `当` 及已弃 `升/纤/伴` 零重叠，7 字两两互异）：
 
-| μCIC 构造子 | 归源根律 | 拟定主字（`proposed v1`） | 字义与结构理据 | 碰撞审计状态 | 备选方案与权衡 |
+| μCIC 构造子 | 归源根律 | 选用主字（`v1`） | 字义与结构理据 | 碰撞审计状态 | 备选方案与权衡 |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **`sort`** | **`格`** | **`体`**（`体_ℓ`） | 载体/宇宙位格（`体₀ = 命`，`体_{ℓ+1} = Type ℓ`），承接 `WFB1` `B0_12` 与字谱 Tier B0 | `existing_aligned`（与 `B0_12` 对齐，关键字表 0 冲突） | **`宇`**（全域 0 冲突，但断 `WFB1` `体` 延续）；**`品`**（全域 0 冲突，偏等级） |
 | **`var`** | **`境`** | **`此`**（`此_i`） | 语境望远镜内焦点指针 `π_i : Γ → A_i`，承接 `WFB1` `B0_22` 与 `wen_atoms` `K1.This` | `existing_aligned`（`B0_22` / `K1.This` 对齐） | **`项`**（全域 0 冲突，表槽位项）；**`其`**（已作回指 `K1.Anaphor`，略重载） |
