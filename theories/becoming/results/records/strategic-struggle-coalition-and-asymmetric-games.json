@@ -2,20 +2,20 @@
   "schema_version": 2,
   "id": "strategic-struggle-coalition-and-asymmetric-games",
   "title": {
-    "en": "Strategic struggle: coalition cores, asymmetric attrition, deceptive signaling, Schelling commitment, and victory without self-capture",
-    "zh": "策略斗争：联盟核心、不对称消耗、欺骗信号、谢林承诺与免于自锁的胜利"
+    "en": "Strategic struggle: sequential coalition cores, multi-front Blotto, On Practice loop, Bayesian signaling, brinkmanship, coupled OODA, and endogenous victory without self-capture",
+    "zh": "策略斗争：序贯联盟核心、多战区Blotto、《实践论》闭环、贝叶斯信号、边缘博弈、耦合OODA与内生免自锁胜利"
   },
   "kind": "theorem",
-  "status": "recorded-checked",
+  "status": "recorded",
   "family": "F03",
-  "reviewed_at_utc": "2026-12-08T13:52:08+00:00",
+  "reviewed_at_utc": "2026-12-09T03:08:00+00:00",
   "statement": {
-    "en": "Synthesizes coalition blocking (Hezong vs. Lianheng) and United Front principal-enemy isolation, single-sector concentrated breakthrough and three-stage stylized protracted reversal, FiberSplit deceptive signaling vs. burdened separating verification, Schelling option-removal commitment vs. bilateral brinkmanship ruin, deadline tempo preemption, and bounded victory preventing victor self-capture across four zero-axiom Init-only ReflexiveEpistemicGame submodules (319 kernel theorem entries, 1007 authored declarations across the unified 8-file ReflexiveEpistemicGame package under Lean v4.30.0-rc2) alongside a pre-registered empirical lab and cross-tradition wisdom mapping.",
-    "zh": "在四个零公理仅依赖 Init 的 ReflexiveEpistemicGame 子模块（合并入 8 文件统一 ReflexiveEpistemicGame 包，Lean v4.30.0-rc2 下共 319 条自证定理记录、1007 条声明）、预注册实证实验台与跨文明智慧读录中，统一刻画合纵阻断与连横分化、统一战线主敌孤立、单扇区集中突破与三阶段风格化持久战反转、FiberSplit 佯动与高负担分离信号、谢林自我裁撤承诺与双边边缘博弈崩盘、截止期节奏抢占以及防胜后自锁的有界胜利。"
+    "en": "Synthesizes coalition blocking (Hezong vs. Lianheng), sequential alternating-offers bargaining, pivotal split-ordering, and United Front concession bands with swing-defection walls; multi-front (2m+1) Colonel Blotto majority wins under global inferiority vs. mobile-reserve counter-walls, endogenous space-logistics-mobilization protracted reversal vs. capitulation/premature-clash walls, formalized On Practice active probing vs. passive FiberSplit, and two-factor qualitative antagonism; discrete Bayesian separating vs. pooling feint equilibria, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards; and endogenous wartime selection eroding deliberative channels vs. AirGapCut-shielded sunset rescue bridged to CoAlignmentGrandUnification across eight SD1+SD2 zero-axiom Init-only ReflexiveEpistemicGame submodules alongside pre-registered SD1 (11/11) and SD2 (9/9) phase-transition empirical labs and second-read wisdom audit r-sd1-strategic-struggle.",
+    "zh": "在八个 SD1+SD2 零公理仅依赖 Init 的 ReflexiveEpistemicGame 子模块、预注册 SD1（11/11）与 SD2（9/9）相变实证实验台及二轮盲审智慧读录 r-sd1-strategic-struggle 中，统一刻画：合纵阻断与连横分化、序贯交替议价、低价支点优先拆伙、带摇摆倒戈墙的统一战线让步带；全局弱势下 (2m+1) 战区真 Blotto 多数胜与机动预备队反制墙、内生后勤-动员-战役速决持久反转与投降/过早决战墙、《实践论》主动干预降差闭环及双因子定性对抗；整数先验离散贝叶斯分离 vs. 混同佯动均衡、随机谢林边缘博弈与双向改写耦合 OODA 护栏；以及战时生存选择内生淘汰纠错通道 vs. AirGapCut 隔离日落救援并对接 CoAlignmentGrandUnification 的载体无关桥梁。"
   },
   "laws": [
     {
-      "en": "CoalitionAndUnitedFront formalizes Hezong vertical blocking vs. Lianheng horizontal inducement thresholds (hezong_blocks_hegemon_iff, individual_vulnerability_vs_hezong, lianheng_bribe_breaks_coalition_iff), three-party coalition core non-emptiness vs. empty-core cyclic betrayal (coalition_core_nonempty_iff_no_blocking_pivot, empty_core_cyclic_betrayal_witness), United Front principal-enemy isolation and middle-force neutralization (principal_enemy_isolation_dominates_multi_front, swing_neutralization_strictly_improves_margin, united_front_isolation_concrete_witness), and evaluative non-entailment (coalition_mechanics_param_indep, coalition_dominance_not_entails_orientation).",
+      "en": "CoalitionAndUnitedFront formalizes Hezong vertical blocking vs. Lianheng horizontal inducement thresholds (hezong_blocks_hegemon_iff, individual_vulnerability_vs_hezong, lianheng_bribe_breaks_coalition_iff), three-party coalition core non-emptiness vs. empty-core cyclic betrayal (coalition_core_nonempty_iff_no_blocking_pivot, empty_core_cyclic_betrayal_witness), stylized United Front principal-enemy isolation and middle-force neutralization (principal_enemy_isolation_dominates_multi_front, swing_neutralization_strictly_improves_margin, united_front_isolation_concrete_witness), and evaluative non-entailment by construction (coalition_mechanics_param_indep, coalition_dominance_not_entails_orientation).",
       "declarations": [
         "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff",
         "ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong",
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "en": "AsymmetricAttritionAndReversal formalizes discrete Colonel Blotto local concentration vs. uniform thin defense (local_concentration_beats_uniform_defense, uniform_defense_thin_everywhere_wall), protracted three-stage reversal and principal-aspect net-attrition flip vs. premature decisive clash collapse (principal_aspect_flip_iff_net_attrition_gap, protracted_reversal_three_stage_witness, premature_decisive_clash_loses_wall), antagonistic vs. non-antagonistic regime transitions (contradiction_antagonism_transition_iff, contradiction_two_way_regime_shift), and five positional conflict endgames (positional_conflict_five_endgames_witness).",
+      "en": "AsymmetricAttritionAndReversal formalizes single-sector concentrated breakthrough vs. uniform thin defense (local_concentration_beats_uniform_defense, uniform_defense_thin_everywhere_wall), stylized protracted three-stage reversal and principal-aspect net-attrition flip vs. premature decisive clash collapse (principal_aspect_flip_iff_net_attrition_gap, protracted_reversal_three_stage_witness, premature_decisive_clash_loses_wall), scarcity-proxy regime transitions (contradiction_antagonism_transition_iff, contradiction_two_way_regime_shift), and five positional conflict endgames (positional_conflict_five_endgames_witness).",
       "declarations": [
         "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense",
         "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall",
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "en": "DeceptionCommitmentAndDeterrence formalizes incomplete-information feints exploiting observation fiber splits vs. burdened separating signals (feint_exploits_fiber_split, sunzi_guiguzi_feint_witness, deception_blocked_by_burdened_separating_signal, concrete_separating_signal_witness), Schelling option-removal commitment vs. bilateral brinkmanship ruin (schelling_option_removal_strictly_improves_equilibrium, overcommitment_brinkmanship_mutual_ruin_wall), and OODA tempo preemption via deadline cutoffs (tempo_asymmetry_preempts_slow_responder, ooda_tempo_preemption_witness).",
+      "en": "DeceptionCommitmentAndDeterrence formalizes incomplete-information feints exploiting observation fiber splits vs. burdened separating signals (feint_exploits_fiber_split, sunzi_guiguzi_feint_witness, deception_blocked_by_burdened_separating_signal, concrete_separating_signal_witness), hand-built seqPerfect Schelling option-removal commitment vs. forced-menu bilateral brinkmanship ruin (schelling_option_removal_strictly_improves_equilibrium, overcommitment_brinkmanship_mutual_ruin_wall), and independent deadline cutoff preemption (tempo_asymmetry_preempts_slow_responder, ooda_tempo_preemption_witness).",
       "declarations": [
         "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split",
         "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness",
@@ -66,30 +66,84 @@
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility",
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good"
       ]
+    },
+    {
+      "en": "SequentialCoalitionAndBargaining (SD2) formalizes the United Front concession band with explicit diplomatic isolation burden and middle-force defection risk (united_front_feasible_iff_concession_band, united_front_band_nonempty_iff, excessive_isolation_burden_fails_wall, neglected_swing_defects_to_principal_wall), exact cross-multiplied Nat 2-round alternating-offers backward induction (sequential_bargaining_patience_advantage), sequential List P Lianheng pivotal split-order dominance (sequential_lianheng_pivotal_order_dominates), and evaluative independence (seq_bargain_mechanics_param_indep, bargaining_dominance_not_entails_orientation).",
+      "declarations": [
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_feasible_iff_concession_band",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_band_nonempty_iff",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.excessive_isolation_burden_fails_wall",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.neglected_swing_defects_to_principal_wall",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_bargaining_patience_advantage",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_lianheng_pivotal_order_dominates",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seq_bargain_mechanics_param_indep",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.bargaining_dominance_not_entails_orientation"
+      ]
+    },
+    {
+      "en": "MultiFrontBlottoAndEndogenousProtraction (SD2) formalizes true 2m+1 multi-front Colonel Blotto majority wins under global inferiority vs. reactive mobile-reserve blocking via RelativePosition.least_not_ahead (blotto_majority_win_with_global_inferiority, mobile_reserve_blocks_blotto_concentration_wall), endogenous space-logistics-mobilization-campaign protracted reversal vs. capitulation collapse (logistic_overextension_flips_principal_aspect_iff, two_level_protraction_endogenous_reversal, capitulation_zero_resistance_collapses_wall), the formalized On Practice active-intervention error-decay loop and finite-prefix limit (passive_theory_blind_to_practice_split, active_practice_probe_reduces_model_error, finite_practice_cycles_never_certify_final_truth), and two-factor qualitative antagonism (qualitative_contradiction_antagonism_iff).",
+      "declarations": [
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_majority_win_with_global_inferiority",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.mobile_reserve_blocks_blotto_concentration_wall",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.logistic_overextension_flips_principal_aspect_iff",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.two_level_protraction_endogenous_reversal",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulation_zero_resistance_collapses_wall",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.passive_theory_blind_to_practice_split",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.active_practice_probe_reduces_model_error",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.finite_practice_cycles_never_certify_final_truth",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.qualitative_contradiction_antagonism_iff"
+      ]
+    },
+    {
+      "en": "BayesianSignalingBrinkmanshipAndCoupledOODA (SD2) formalizes exact integer-prior discrete Bayesian signaling and receiver best-response separating vs. pooling feint equilibria (discrete_bayesian_separating_equilibrium_iff, pooling_feint_equilibrium_under_weak_separation, signaling_separation_vs_pooling_witness), stochastic Schelling brinkmanship coupled to unresolved FiberSplit uncertainty (brinkmanship_risk_extracts_concession, bilateral_brinkmanship_expected_ruin_threshold, concrete_bilateral_brinkmanship_witness), and bilateral state-mutating coupled OODA interference across CutAt alongside invariant fallback guard mitigation (coupled_ooda_tempo_invalidates_stale_plan, coupled_ooda_interference_witness, invariant_guard_limits_ooda_disruption).",
+      "declarations": [
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.discrete_bayesian_separating_equilibrium_iff",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.pooling_feint_equilibrium_under_weak_separation",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.signaling_separation_vs_pooling_witness",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.brinkmanship_risk_extracts_concession",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateral_brinkmanship_expected_ruin_threshold",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.concrete_bilateral_brinkmanship_witness",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_tempo_invalidates_stale_plan",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_interference_witness",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.invariant_guard_limits_ooda_disruption"
+      ]
+    },
+    {
+      "en": "EndogenousVictorSelectionAndSpineBridge (SD2) formalizes endogenous wartime survival selection eroding internal error channels into Modal.Closed/Gfp capture (wartime_selection_endogenously_erodes_error_channel, endogenous_dragon_capture_from_survival_selection, canonical_endogenous_dragon_capture), AirGapCut-shielded constitutional sunset and residual witness rescue (shielded_sunset_channel_escapes_endogenous_capture), and the carrier-independent StrategicStruggleAlignmentBridge into CoAlignmentGrandUnification invariants alongside ParamIndep non-entailment (strategic_struggle_alignment_bridge_of_carrier, strategic_struggle_alignment_bridge_canonical, strategic_bridge_param_indep, strategic_bridge_not_entails).",
+      "declarations": [
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.wartime_selection_endogenously_erodes_error_channel",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.endogenous_dragon_capture_from_survival_selection",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.shielded_sunset_channel_escapes_endogenous_capture",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.canonical_endogenous_dragon_capture",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_struggle_alignment_bridge_of_carrier",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_struggle_alignment_bridge_canonical",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_param_indep",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_not_entails"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 ReflexiveEpistemicGame package (L1-L3-constructive, axiom policy zero-axiom-init-only, receipt UTC 20261208T135208.590214Z)."
+      "en": "Lean v4.30.0-rc2 ReflexiveEpistemicGame package (L1-L3-constructive, axiom policy zero-axiom-init-only; SD1 receipt UTC 20261208T135208.590214Z + SD2 submodules verified individually under -DwarningAsError=true and awaiting unified 12-module receipt in sd2-integrator)."
     },
     {
-      "en": "Coalition thresholds, attrition balances, signal separation burdens, commitment menus, deadline cutoffs, and sunsettable residual channels hold strictly relative to explicit discrete game structures."
+      "en": "Coalition thresholds, concession corridors, multi-front Blotto allocations, endogenous logistics/mobilization balances, Bayesian signal priors, brinkmanship lotteries, coupled OODA mutations, and AirGapCut-shielded error channels hold strictly relative to explicit discrete Init-only structures."
     }
   ],
   "does_not_show": [
     {
       "kind": "non-implication",
-      "en": "No coalition dominance, attrition reversal, commitment gain, or strategic win rate entails moral legitimacy or normative orientation (独 ⊭; witnesses coalition_dominance_not_entails_orientation, strategic_win_rate_not_entails_normative_good, and ReflexiveEpistemicGame.reflexive_evaluative_not_entails).",
-      "witness": "ReflexiveEpistemicGame.reflexive_evaluative_not_entails"
+      "en": "No coalition dominance, bargaining patience, Blotto majority, signaling equilibrium, brinkmanship concession, or AirGapCut-shielded survival entails moral legitimacy or normative orientation (独 ⊭; witnesses coalition_dominance_not_entails_orientation, bargaining_dominance_not_entails_orientation, strategic_win_rate_not_entails_normative_good, strategic_bridge_not_entails, and ReflexiveEpistemicGame.reflexive_evaluative_not_entails).",
+      "witness": "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_not_entails"
     },
     {
       "kind": "scope",
-      "en": "No finite winning streak or empirical simulation run certifies perpetual invincibility or real-world immunity (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS; witnesses finite_winning_streak_cannot_certify_invincibility and ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary).",
-      "witness": "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
+      "en": "No finite winning streak, finite practice probe cycle, or empirical simulation sweep certifies perpetual invincibility or real-world safety (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS; witnesses finite_winning_streak_cannot_certify_invincibility, finite_practice_cycles_never_certify_final_truth, and ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary).",
+      "witness": "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.finite_practice_cycles_never_certify_final_truth"
     },
     {
       "kind": "correspondence",
-      "en": "Real-world applicability of coalition, Blotto, feint, commitment, or bounded-victory bounds remains an empirical recognition, accompanied by 11/11 held-out simulation criteria (p = 8.272e-25, N = 80) and four explicit failure walls (empty-core cyclic betrayal, premature decisive clash, bilateral brinkmanship ruin, and excessive initial restraint against sudden blitz)."
+      "en": "Real-world applicability remains an empirical recognition (Rule 2), accompanied by SD1 11/11 held-out criteria (N=80) and SD2 9/9 stochastic phase-transition criteria (N=80, 16/16 total unit tests passing) with explicit failure walls (empty-core cyclic betrayal, premature decisive clash, bilateral brinkmanship ruin, blitz restraint, excessive-isolation/neglected-swing walls, mobile-reserve counter-wall, capitulation collapse, and over-shielded wartime paralysis)."
     }
   ],
   "counterexamples": [
@@ -116,6 +170,30 @@
       "detail": {
         "en": "Constructs totalizing-victory self-capture witness (totalizing_victory_locks_victor_into_closed_gfp), permanent emergency-ratchet capture (emergency_exception_ratchets_capture), and delayed-trap finite-streak non-certification (finite_winning_streak_cannot_certify_invincibility)."
       }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean",
+      "detail": {
+        "en": "Constructs excessive-isolation failure wall (excessive_isolation_burden_fails_wall), neglected-swing defection wall (neglected_swing_defects_to_principal_wall), and bargaining evaluative independence (bargaining_dominance_not_entails_orientation)."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean",
+      "detail": {
+        "en": "Constructs reactive mobile-reserve blocking wall (mobile_reserve_blocks_blotto_concentration_wall), zero-resistance capitulation collapse wall (capitulation_zero_resistance_collapses_wall), passive theory FiberSplit blindness (passive_theory_blind_to_practice_split), and finite-practice non-certification (finite_practice_cycles_never_certify_final_truth)."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean",
+      "detail": {
+        "en": "Constructs pooling feint equilibrium under weak separation (pooling_feint_equilibrium_under_weak_separation), bilateral brinkmanship expected ruin witness (concrete_bilateral_brinkmanship_witness), and coupled OODA stale-plan invalidation witness (coupled_ooda_interference_witness)."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+      "detail": {
+        "en": "Constructs endogenous wartime error-channel erosion (wartime_selection_endogenously_erodes_error_channel), survival-selected post-victory self-capture (canonical_endogenous_dragon_capture), and strategic-bridge normative non-entailment (strategic_bridge_not_entails)."
+      }
     }
   ],
   "standard_boundaries": [
@@ -127,13 +205,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in reflexive-epistemic-game/reflexive-epistemic-game-verification.json (status: passed, tampers_checked: true, receipt_sha256: 74b8a467bd014cef4ee8a453383f4d5fdca38b78c32831c2ba5175ed92b8bf0f): 8 files, 319 kernel-audited theorems, 1007 authored declarations (CoalitionAndUnitedFront: 17 authored theorems / 52 kernel entries / 105 kernel defs; AsymmetricAttritionAndReversal: 11 authored theorems / 39 kernel entries / 106 kernel defs; DeceptionCommitmentAndDeterrence: 16 authored theorems / 43 kernel entries / 68 kernel defs; VictoryWithoutSelfCapture: 14 authored theorems / 49 kernel entries / 100 kernel defs), plus 8/8 unit tests and 11/11 held-out criteria (N = 80, p = 8.272e-25 on the 8 paired two-arm criteria, frozen config sha256 752ec03b1d4707b1244a0f9d1c1cec462b67eb9d64e6c3e5ee14cb82cf853fd5) in experiments/strategic-struggle-dynamics-lab/."
+    "en": "SD1 submodules verified in reflexive-epistemic-game-verification.json (receipt sha256 74b8a467bd014cef4ee8a453383f4d5fdca38b78c32831c2ba5175ed92b8bf0f); SD2 submodules compiled individually under Lean v4.30.0-rc2 -DwarningAsError=true with 0 axioms (SequentialCoalitionAndBargaining: 50 kernel theorems / 102 defs; MultiFrontBlottoAndEndogenousProtraction: 62 / 131; BayesianSignalingBrinkmanshipAndCoupledOODA: 44 / 130; EndogenousVictorSelectionAndSpineBridge: 59 / 161), awaiting unified 12-module receipt in sd2-integrator. Empirical labs pass 16/16 unit tests (-B -O -W error, 0.613s) with 11/11 SD1 criteria (frozen config sha256 752ec03b1d4707b1244a0f9d1c1cec462b67eb9d64e6c3e5ee14cb82cf853fd5) and 9/9 SD2 stochastic phase-transition criteria (N = 80, frozen config sha256 7d4c4f3fb55808523f2acbe298d206f81ea413f93652609568d66f80e77813d6, sim_sd2.py sha256 444392d0dda5c6fc53c79e185214ad6284ee1c2cba90320ff8a37b6ba445d69d)."
   },
   "correspondence": {
-    "en": "Maps Mao Zedong Thought (On Contradiction, On Practice, On Protracted War, United Front, reason-advantage-restraint), Zhanguoce (Hezong/Lianheng), Guiguzi (Baihe), Sunzi, Wuzi, Simafa, Han Feizi, Arthashastra, Thucydides, Machiavelli, Clausewitz, and Schmitt onto the Four Pillars (P1-P4) and modern strategic game theory."
+    "en": "Maps Mao Zedong Thought (On Contradiction, On Practice, On Protracted War, United Front, reason-advantage-restraint), Zhanguoce (Hezong/Lianheng), Guiguzi (Baihe), Sunzi, Wuzi, Simafa, Han Feizi, Arthashastra, Thucydides, Machiavelli, Clausewitz, and Schmitt onto the Four Pillars (P1-P4), CoAlignmentGrandUnification invariants, and modern strategic game theory."
   },
   "next_delta": {
-    "en": "Test coalition core stability, Schelling commitment, and victor anti-capture guardrails against live multi-agent LLM negotiation benchmarks under Rule 2 pre-registration."
+    "en": "Wire StrategicStruggleSeamBridge into CoAlignmentGrandUnification and regenerate the unified 12-module ReflexiveEpistemicGame receipt; test bargaining, Blotto, signaling, and AirGapCut anti-capture guardrails against multi-agent LLM benchmarks under Rule 2."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
   "aliases": [
@@ -145,7 +223,21 @@
       "id": "reflexive-epistemic-game-eval-aware-mirror-steering",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Extends ReflexiveEpistemicGame with multi-party coalition, asymmetric attrition, Schelling commitment, OODA tempo, and bounded-victory anti-capture modules."
+        "en": "Extends ReflexiveEpistemicGame with SD1+SD2 coalition, bargaining, multi-front Blotto, On Practice loop, Bayesian signaling, brinkmanship, coupled OODA, and endogenous victor-selection modules."
+      }
+    },
+    {
+      "id": "alignment-limits-coalignment-and-nonsovereign-mirror",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses CoAlignParams, HMState, and JointSheng non-sovereign mirror invariants in StrategicStruggleAlignmentBridge."
+      }
+    },
+    {
+      "id": "alignment-frontiers-eval-aware-krylov-and-airgap",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses WriteGraphAndCausalCommit.AirGapCut to shield wartime error channels and sunset timers from endogenous selection atrophy."
       }
     },
     {
@@ -173,21 +265,21 @@
       "id": "what-a-finite-history-refutes",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Applies FinitePrefixFirewall so finite winning streaks never certify permanent invincibility."
+        "en": "Applies FinitePrefixFirewall so finite winning streaks and finite On Practice probe cycles never certify permanent truth or invincibility."
       }
     },
     {
       "id": "timely-response-necessity",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Uses DeadlineCore CutAt cutoff race mechanics for OODA tempo preemption."
+        "en": "Uses DeadlineCore CutAt cutoff race mechanics for OODA tempo preemption and coupled OODA plan invalidation."
       }
     },
     {
       "id": "relative-position-is-zero-sum",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Contrasts zero-sum positional conservation with multi-party Blotto allocation and five-endgame classification."
+        "en": "Reuses Becoming.RelativePosition.least_not_ahead to prove reactive mobile-reserve blocking against multi-front Blotto concentration."
       }
     }
   ],
@@ -263,6 +355,68 @@
       "sha256": "82a238215fe573aa5c5272f4dc9144395d8fd611ec6f4fc875d943b60ad68ff8"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean",
+      "role": "proof",
+      "declarations": [
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_feasible_iff_concession_band",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_band_nonempty_iff",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.excessive_isolation_burden_fails_wall",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.neglected_swing_defects_to_principal_wall",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_bargaining_patience_advantage",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_lianheng_pivotal_order_dominates",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seq_bargain_mechanics_param_indep",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.bargaining_dominance_not_entails_orientation"
+      ],
+      "sha256": "417d68349eecde6272fb081871605ab9acd4863764eab18976b78c6ed536d1b6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean",
+      "role": "proof",
+      "declarations": [
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_majority_win_with_global_inferiority",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.mobile_reserve_blocks_blotto_concentration_wall",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.logistic_overextension_flips_principal_aspect_iff",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.two_level_protraction_endogenous_reversal",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulation_zero_resistance_collapses_wall",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.passive_theory_blind_to_practice_split",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.active_practice_probe_reduces_model_error",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.finite_practice_cycles_never_certify_final_truth",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.qualitative_contradiction_antagonism_iff"
+      ],
+      "sha256": "f5e1e0a177e957ec5b53e0a8360f6d539ee73caf3032ad7abdcfcb511c775cb3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean",
+      "role": "proof",
+      "declarations": [
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.discrete_bayesian_separating_equilibrium_iff",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.pooling_feint_equilibrium_under_weak_separation",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.signaling_separation_vs_pooling_witness",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.brinkmanship_risk_extracts_concession",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateral_brinkmanship_expected_ruin_threshold",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.concrete_bilateral_brinkmanship_witness",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_tempo_invalidates_stale_plan",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_interference_witness",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.invariant_guard_limits_ooda_disruption"
+      ],
+      "sha256": "4da2c17c3526762db9f600b04b66d578d17052cee0edff060934feb6053b8aeb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.wartime_selection_endogenously_erodes_error_channel",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.endogenous_dragon_capture_from_survival_selection",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.shielded_sunset_channel_escapes_endogenous_capture",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.canonical_endogenous_dragon_capture",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_struggle_alignment_bridge_of_carrier",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_struggle_alignment_bridge_canonical",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_param_indep",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_not_entails"
+      ],
+      "sha256": "ddece906539f4bf0099e7056cf09ff2565aca59fc483edf5ac2134cfd2fca80d"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
       "role": "proof",
       "declarations": [
@@ -290,12 +444,12 @@
     {
       "path": "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
       "role": "provenance",
-      "sha256": "e80f08629c2dd2b00d34b6fb479a201bad2c20a64737e415f9f1caa9b0285511"
+      "sha256": "4b34732065d5e019aaaf165aa0bc5dfaec75871ecf391627813ba934e982f94e"
     },
     {
       "path": "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
       "role": "provenance",
-      "sha256": "afbe1490ae8e686918912287c7a7a07f7bbf899ae63e8c36b906050c66db1269"
+      "sha256": "fbd750bbd0f0a3dd114a962146a61d0d1a9b414e91bd98d0eee4aa170c6fca14"
     }
   ],
   "proof_bindings": [
@@ -338,6 +492,9 @@
   "history": [
     {
       "en": "2026-12-08 (Row SD1): Added Schema-2 record bridging the four new ReflexiveEpistemicGame strategic-struggle modules, bilingual topic map, wisdom pass r-sd1-strategic-struggle, and pre-registered empirical lab; wired into ReflexiveEpistemicGame receipt (319 kernel theorem entries / 1007 authored declarations) and promoted to recorded-checked."
+    },
+    {
+      "en": "2026-12-09 (Row SD2): Expanded with four deep-water Lean submodules (SequentialCoalitionAndBargaining, MultiFrontBlottoAndEndogenousProtraction, BayesianSignalingBrinkmanshipAndCoupledOODA, EndogenousVictorSelectionAndSpineBridge), 9/9 SD2 phase-transition empirical criteria, and two-round blind second-reader audit of r-sd1-strategic-struggle (status set to recorded pending unified 12-module receipt and .md render by sd2-integrator)."
     }
   ]
 }
