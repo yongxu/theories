@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 148,
+  "manifest_total_modules": 138,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 132,
+    "living-lens": 122,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 53,
+  "zero_fan_in_total": 49,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -208,7 +208,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 59,
+      "fan_in": 58,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -218,7 +218,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 40,
+      "fan_in": 38,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -250,7 +250,7 @@
     {
       "module": "ObservationalChannels",
       "role": "spine-operational",
-      "fan_in": 18,
+      "fan_in": 17,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -386,14 +386,14 @@
       "id": "L-language-cognition",
       "en": "Mind, Neural Dynamics, Language & World Models",
       "zh": "心智、神经、语言与世界模型",
-      "module_count": 40,
+      "module_count": 33,
       "zero_axiom_count": 8,
-      "mathlib_count": 32,
+      "mathlib_count": 25,
       "verified_pillar_coverage": {
-        "P1": 35,
-        "P2": 30,
+        "P1": 29,
+        "P2": 24,
         "P3": 14,
-        "P4": 20
+        "P4": 18
       },
       "modules": [
         "AffectiveAttractors",
@@ -419,17 +419,10 @@
         "NeuralCognitiveDynamics",
         "NeuroBoundaryBridges",
         "PlaneFixedPoint",
-        "ProbabilisticLearning.Agnostic",
-        "ProbabilisticLearning.Hedge",
-        "ProbabilisticLearning.PosteriorConcentration",
-        "ProbabilisticLearning.UpdatesKeepFree",
+        "ProbabilisticLearning",
         "QuantitativeTransfer",
         "RegimeReals",
         "Representation",
-        "Representation.Perron",
-        "Representation.PerronGap",
-        "Representation.PerronIrreducible",
-        "Representation.PerronPrimitive",
         "RobustInternalModel",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",
@@ -464,9 +457,9 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 28,
+      "module_count": 27,
       "zero_axiom_count": 2,
-      "mathlib_count": 26,
+      "mathlib_count": 25,
       "verified_pillar_coverage": {
         "P1": 25,
         "P2": 25,
@@ -484,7 +477,6 @@
         "CrossScaleUnification",
         "DiscreteCausalSpacetime",
         "EntropyProduction",
-        "FoldBifurcation",
         "GravityAttractionBridge",
         "InevitableLaws",
         "InfiniteDimOperational",
@@ -530,9 +522,9 @@
       "id": "L-computation-complexity",
       "en": "Computation, Circuits & Combinatorial Barriers",
       "zh": "计算、电路与组合复杂度壁垒",
-      "module_count": 18,
+      "module_count": 16,
       "zero_axiom_count": 2,
-      "mathlib_count": 16,
+      "mathlib_count": 14,
       "verified_pillar_coverage": {
         "P1": 15,
         "P2": 14,
@@ -549,8 +541,6 @@
         "InfoTheoryClosure",
         "KRWComposition",
         "KolmogorovCodes",
-        "KolmogorovHalting",
-        "KolmogorovPairing",
         "MetamathematicalMinimalBasis",
         "OverlapGapGluing",
         "PnPFrontierBridge",
@@ -1052,7 +1042,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 3,
+      "fan_in": 2,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -1064,93 +1054,7 @@
       ],
       "periphery_deps": [
         "ObservationalChannels",
-        "OperationalSpace",
-        "Representation.Perron",
-        "Representation.PerronGap",
-        "Representation.PerronPrimitive"
-      ]
-    },
-    {
-      "module": "Representation.Perron",
-      "source": "representation/Representation/Perron.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 2,
-      "file_count": 1,
-      "direct_pillars": [
-        "P1",
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": [
-        "OperationalSpace",
-        "Representation"
-      ]
-    },
-    {
-      "module": "Representation.PerronGap",
-      "source": "representation/Representation/PerronGap.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 2,
-      "file_count": 1,
-      "direct_pillars": [
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": [
-        "ObservationalChannels",
-        "Representation.Perron"
-      ]
-    },
-    {
-      "module": "Representation.PerronPrimitive",
-      "source": "representation/Representation/PerronPrimitive.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 2,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": [
-        "Representation.PerronGap"
-      ]
-    },
-    {
-      "module": "Representation.PerronIrreducible",
-      "source": "representation/Representation/PerronIrreducible.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": [
-        "Representation.PerronPrimitive"
+        "OperationalSpace"
       ]
     },
     {
@@ -1161,27 +1065,11 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
-      "file_count": 1,
+      "fan_in": 2,
+      "file_count": 2,
       "direct_pillars": [],
       "transitive_pillars": [],
       "periphery_deps": []
-    },
-    {
-      "module": "FoldBifurcation",
-      "source": "warning/FoldBifurcation.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [],
-      "periphery_deps": [
-        "SlowingDown"
-      ]
     },
     {
       "module": "DualGluing",
@@ -1214,43 +1102,11 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 1,
-      "file_count": 1,
+      "fan_in": 0,
+      "file_count": 3,
       "direct_pillars": [],
       "transitive_pillars": [],
       "periphery_deps": []
-    },
-    {
-      "module": "KolmogorovPairing",
-      "source": "description-complexity/KolmogorovPairing.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-computation-complexity",
-      "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [],
-      "periphery_deps": [
-        "KolmogorovCodes"
-      ]
-    },
-    {
-      "module": "KolmogorovHalting",
-      "source": "description-complexity/KolmogorovHalting.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-computation-complexity",
-      "fan_in": 0,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [],
-      "periphery_deps": [
-        "KolmogorovPairing"
-      ]
     },
     {
       "module": "LinearInternalModel",
@@ -1483,7 +1339,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 59,
+      "fan_in": 58,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1618,7 +1474,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 40,
+      "fan_in": 38,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1671,51 +1527,15 @@
       ]
     },
     {
-      "module": "ProbabilisticLearning.Agnostic",
-      "source": "probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
+      "module": "ProbabilisticLearning",
+      "source": "probabilistic-learning/ProbabilisticLearning.lean",
       "package": "BecomingBridges",
       "layer": "bridges-domain",
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [],
-      "periphery_deps": []
-    },
-    {
-      "module": "ProbabilisticLearning.UpdatesKeepFree",
-      "source": "probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P4"
-      ],
-      "periphery_deps": [
-        "ConstructiveSynthesis"
-      ]
-    },
-    {
-      "module": "ProbabilisticLearning.Hedge",
-      "source": "probabilistic-learning/ProbabilisticLearning/Hedge.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 1,
+      "file_count": 5,
       "direct_pillars": [
         "P2"
       ],
@@ -1726,30 +1546,8 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
+        "ExpectedFreeEnergyReals",
         "ProbabilityCore"
-      ]
-    },
-    {
-      "module": "ProbabilisticLearning.PosteriorConcentration",
-      "source": "probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 1,
-      "direct_pillars": [
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P4"
-      ],
-      "periphery_deps": [
-        "ConstructiveSynthesis",
-        "ExpectedFreeEnergyReals"
       ]
     },
     {
@@ -2304,7 +2102,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 18,
+      "fan_in": 17,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -2964,8 +2762,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
-        "ProbabilisticLearning.Agnostic",
-        "ProbabilisticLearning.UpdatesKeepFree",
+        "ProbabilisticLearning",
         "ProbabilityCore",
         "RealDynamics",
         "Representation"

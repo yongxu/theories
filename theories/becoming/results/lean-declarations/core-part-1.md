@@ -3731,5 +3731,55 @@ Contains 11 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-1adaf59f3185"></a>
+
+<details>
+<summary>ExplanatoryInfiniteBranches.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean`
+
+Imports: `ExplanatoryCompactness`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Generative.ExplanatoryInfiniteBranches.after_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L34) | 34 |
+| [Generative.ExplanatoryInfiniteBranches.after_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L38) | 38 |
+| [Generative.ExplanatoryInfiniteBranches.after_endless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L42) | 42 |
+| [Generative.ExplanatoryInfiniteBranches.finite_approximates_endless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L46) | 46 |
+| [Generative.ExplanatoryInfiniteBranches.finite_model_agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L68) | 68 |
+| [Generative.ExplanatoryInfiniteBranches.root_after_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L82) | 82 |
+| [Generative.ExplanatoryInfiniteBranches.root_after_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L93) | 93 |
+| [Generative.ExplanatoryInfiniteBranches.roots_same_all_finite_tests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L106) | 106 |
+| [Generative.ExplanatoryInfiniteBranches.endless_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L128) | 128 |
+| [Generative.ExplanatoryInfiniteBranches.finite_survives_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L133) | 133 |
+| [Generative.ExplanatoryInfiniteBranches.no_finite_matches_endless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L142) | 142 |
+| [Generative.ExplanatoryInfiniteBranches.no_rooted_bisimulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L149) | 149 |
+| [Generative.ExplanatoryInfiniteBranches.countdown_not_successorCompact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L158) | 158 |
+| [Generative.ExplanatoryInfiniteBranches.no_infinite_run_from_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L171) | 171 |
+| [Generative.ExplanatoryInfiniteBranches.countdown_has_no_infinite_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L184) | 184 |
+| [Generative.ExplanatoryInfiniteBranches.completed_has_infinite_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L195) | 195 |
+| [Generative.ExplanatoryInfiniteBranches.finite_answers_do_not_determine_infinite_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L200) | 200 |
+| [Generative.ExplanatoryInfiniteBranches.countdown_no_unbounded_successor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L210) | 210 |
+| [Generative.ExplanatoryInfiniteBranches.completed_unbounded_successor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L219) | 219 |
+| [Generative.ExplanatoryInfiniteBranches.no_finite_test_defines_unbounded_successor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L222) | 222 |
+| [Generative.ExplanatoryInfiniteBranches.completed_successorCompact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L229) | 229 |
+| [Generative.ExplanatoryInfiniteBranches.completed_not_imageFinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L298) | 298 |
+
+Definitions and types:
+
+- `inductive` [Generative.ExplanatoryInfiniteBranches.Node](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L9) (L9)
+- `def` [Generative.ExplanatoryInfiniteBranches.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L15) (L15)
+- `def` [Generative.ExplanatoryInfiniteBranches.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L23) (L23)
+- `def` [Generative.ExplanatoryInfiniteBranches.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L27) (L27)
+- `def` [Generative.ExplanatoryInfiniteBranches.survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L124) (L124)
+- `def` [Generative.ExplanatoryInfiniteBranches.InfiniteRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L168) (L168)
+- `def` [Generative.ExplanatoryInfiniteBranches.UnboundedSuccessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L207) (L207)
+
+Contains 22 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Generative core and relational structure, all parts](../lean-declarations/core.md) · [part 2](../lean-declarations/core-part-2.md)
 

@@ -74,7 +74,7 @@ The saddle-node (fold) bifurcation: a stable and an unstable fixed point approac
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [FoldBifurcation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) | `Becoming.FoldBifurcation.foldStep_eq`, `Becoming.FoldBifurcation.foldStep_hasDerivAt_at`, `Becoming.FoldBifurcation.foldStep_rest_iff`, `Becoming.FoldBifurcation.fold_no_rest`, `Becoming.FoldBifurcation.fold_two_rests`, `Becoming.FoldBifurcation.fold_node_multiplier_iff`, `Becoming.FoldBifurcation.fold_rests_stability`, `Becoming.FoldBifurcation.foldStep_sub_sqrt`, `Becoming.FoldBifurcation.foldStep_add_sqrt`, `Becoming.FoldBifurcation.fold_node_draws_closer`, `Becoming.FoldBifurcation.fold_node_step_bound`, `Becoming.FoldBifurcation.fold_node_attracts`, `Becoming.FoldBifurcation.fold_saddle_pushes_away`, `Becoming.FoldBifurcation.fold_bottleneck`, `Becoming.FoldBifurcation.fold_bottleneck_exits` |
-| receipt | [fold-bifurcation-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json) | — |
+| receipt | [slowing-down-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json) | — |
 
 Aliases: `saddle-node normal form`, `the fold's bottleneck`, `Becoming.FoldBifurcation.fold_node_attracts`, `Becoming.FoldBifurcation.fold_bottleneck_exits`
 

@@ -11,56 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Generative core and relational structure, part 2 of 2
 
-<a id="module-1adaf59f3185"></a>
-
-<details>
-<summary>ExplanatoryInfiniteBranches.lean — 29 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean`
-
-Imports: `ExplanatoryCompactness`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryInfiniteBranches.after_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L34) | 34 |
-| [Generative.ExplanatoryInfiniteBranches.after_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L38) | 38 |
-| [Generative.ExplanatoryInfiniteBranches.after_endless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L42) | 42 |
-| [Generative.ExplanatoryInfiniteBranches.finite_approximates_endless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L46) | 46 |
-| [Generative.ExplanatoryInfiniteBranches.finite_model_agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L68) | 68 |
-| [Generative.ExplanatoryInfiniteBranches.root_after_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L82) | 82 |
-| [Generative.ExplanatoryInfiniteBranches.root_after_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L93) | 93 |
-| [Generative.ExplanatoryInfiniteBranches.roots_same_all_finite_tests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L106) | 106 |
-| [Generative.ExplanatoryInfiniteBranches.endless_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L128) | 128 |
-| [Generative.ExplanatoryInfiniteBranches.finite_survives_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L133) | 133 |
-| [Generative.ExplanatoryInfiniteBranches.no_finite_matches_endless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L142) | 142 |
-| [Generative.ExplanatoryInfiniteBranches.no_rooted_bisimulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L149) | 149 |
-| [Generative.ExplanatoryInfiniteBranches.countdown_not_successorCompact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L158) | 158 |
-| [Generative.ExplanatoryInfiniteBranches.no_infinite_run_from_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L171) | 171 |
-| [Generative.ExplanatoryInfiniteBranches.countdown_has_no_infinite_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L184) | 184 |
-| [Generative.ExplanatoryInfiniteBranches.completed_has_infinite_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L195) | 195 |
-| [Generative.ExplanatoryInfiniteBranches.finite_answers_do_not_determine_infinite_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L200) | 200 |
-| [Generative.ExplanatoryInfiniteBranches.countdown_no_unbounded_successor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L210) | 210 |
-| [Generative.ExplanatoryInfiniteBranches.completed_unbounded_successor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L219) | 219 |
-| [Generative.ExplanatoryInfiniteBranches.no_finite_test_defines_unbounded_successor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L222) | 222 |
-| [Generative.ExplanatoryInfiniteBranches.completed_successorCompact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L229) | 229 |
-| [Generative.ExplanatoryInfiniteBranches.completed_not_imageFinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L298) | 298 |
-
-Definitions and types:
-
-- `inductive` [Generative.ExplanatoryInfiniteBranches.Node](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L9) (L9)
-- `def` [Generative.ExplanatoryInfiniteBranches.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L15) (L15)
-- `def` [Generative.ExplanatoryInfiniteBranches.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L23) (L23)
-- `def` [Generative.ExplanatoryInfiniteBranches.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L27) (L27)
-- `def` [Generative.ExplanatoryInfiniteBranches.survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L124) (L124)
-- `def` [Generative.ExplanatoryInfiniteBranches.InfiniteRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L168) (L168)
-- `def` [Generative.ExplanatoryInfiniteBranches.UnboundedSuccessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInfiniteBranches.lean#L207) (L207)
-
-Contains 22 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
 <a id="module-3e255b443ce9"></a>
 
 <details>
@@ -2585,6 +2535,62 @@ Contains 9 textual `#print axioms` commands; their results belong to the origina
 
 </details>
 
+<a id="module-57b6e157df78"></a>
+
+<details>
+<summary>KolmogorovHalting.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean`
+
+Imports: `Mathlib.Computability.RE`, `KolmogorovPairing`, `Becoming.HaltingGap`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KolmogorovHalting.halts_iff_dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L33) | 33 |
+| [KolmogorovHalting.codeRun_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L37) | 37 |
+| [KolmogorovHalting.exists_diagonal_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L53) | 53 |
+| [KolmogorovHalting.eval_onDiagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L60) | 60 |
+| [KolmogorovHalting.codeRun_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L65) | 65 |
+| [KolmogorovHalting.codeRun_diagonal_halts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L72) | 72 |
+| [KolmogorovHalting.codeRun_diagonal_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L80) | 80 |
+| [KolmogorovHalting.codeRun_succ_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L90) | 90 |
+| [KolmogorovHalting.diagonal_halting_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L99) | 99 |
+| [KolmogorovHalting.diagonal_eval_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L104) | 104 |
+| [KolmogorovHalting.diagonal_not_computablePred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L112) | 112 |
+| [KolmogorovHalting.universal_halting_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L127) | 127 |
+| [KolmogorovHalting.universal_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L132) | 132 |
+| [KolmogorovHalting.universal_no_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L138) | 138 |
+| [KolmogorovHalting.exists_universal_halting_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L144) | 144 |
+
+Definitions and types:
+
+- `def` [KolmogorovHalting.onDiagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L57) (L57)
+- `def` [KolmogorovHalting.succAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L86) (L86)
+
+</details>
+
+<a id="module-6cdada0e9f52"></a>
+
+<details>
+<summary>KolmogorovPairing.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean`
+
+Imports: `KolmogorovCodes`, `Becoming.DescriptionPairing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KolmogorovPairing.primrec_word''](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L23) | 23 |
+| [KolmogorovPairing.exists_universal_word''](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L29) | 29 |
+| [KolmogorovPairing.chaitin_K_word''](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L36) | 36 |
+| [KolmogorovPairing.chaitin_K_word''_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L45) | 45 |
+
+</details>
+
 <a id="module-7de72fe3f5a0"></a>
 
 <details>
@@ -3393,21 +3399,6 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
-<a id="module-6bb27513d46a"></a>
-
-<details>
-<summary>ProbabilisticLearning.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean`
-
-Imports: `ProbabilisticLearning.Agnostic`, `ProbabilisticLearning.UpdatesKeepFree`, `ProbabilisticLearning.Hedge`, `ProbabilisticLearning.PosteriorConcentration`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-cc5f33b2c829"></a>
 
 <details>
@@ -3566,6 +3557,37 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 Imports: `Wall2QuantumGravityNoGo`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-daa761f686b4"></a>
+
+<details>
+<summary>FoldBifurcation.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean`
+
+Imports: `SlowingDown`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.FoldBifurcation.foldStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L45) | 45 |
+| [Becoming.FoldBifurcation.foldStep_hasDerivAt_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L48) | 48 |
+| [Becoming.FoldBifurcation.foldStep_rest_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L58) | 58 |
+| [Becoming.FoldBifurcation.fold_no_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L71) | 71 |
+| [Becoming.FoldBifurcation.fold_two_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L77) | 77 |
+| [Becoming.FoldBifurcation.fold_node_multiplier_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L98) | 98 |
+| [Becoming.FoldBifurcation.fold_rests_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L111) | 111 |
+| [Becoming.FoldBifurcation.foldStep_sub_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L132) | 132 |
+| [Becoming.FoldBifurcation.foldStep_add_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L139) | 139 |
+| [Becoming.FoldBifurcation.fold_node_draws_closer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L149) | 149 |
+| [Becoming.FoldBifurcation.fold_node_step_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L164) | 164 |
+| [Becoming.FoldBifurcation.fold_node_attracts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L182) | 182 |
+| [Becoming.FoldBifurcation.fold_saddle_pushes_away](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L233) | 233 |
+| [Becoming.FoldBifurcation.fold_bottleneck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L249) | 249 |
+| [Becoming.FoldBifurcation.fold_bottleneck_exits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L285) | 285 |
 
 </details>
 

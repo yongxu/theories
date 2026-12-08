@@ -83,9 +83,7 @@ Reading: the halting problem for partial recursive functions (Turing 1936; Kleen
 | proof | [DescriptionComplexity.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean) | `Becoming.DescriptionComplexity.Family`, `Becoming.DescriptionComplexity.FuelMonotone`, `Becoming.DescriptionComplexity.Computes`, `Becoming.DescriptionComplexity.Universal` |
 | provenance | [2026-11-30-go-on-to-what-stays-unproved.md](../../../../sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
-| receipt | [kolmogorov-halting-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json) | — |
 | receipt | [kolmogorov-codes-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json) | — |
-| receipt | [kolmogorov-pairing-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json) | — |
 
 Aliases: —
 

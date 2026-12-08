@@ -18,13 +18,13 @@
     "layer_counts": {
       "L0-universal": 1,
       "L1-L3-constructive": 83,
-      "L2-continuous": 16,
+      "L2-continuous": 15,
       "L3-operator": 4,
-      "bridges-domain": 44
+      "bridges-domain": 35
     },
-    "mathlib": 109,
+    "mathlib": 99,
     "non_mathlib": 39,
-    "total": 148
+    "total": 138
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,

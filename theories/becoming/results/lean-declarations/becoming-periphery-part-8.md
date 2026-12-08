@@ -4470,20 +4470,5 @@ Definitions and types:
 
 </details>
 
-<a id="module-101c9fdffc10"></a>
-
-<details>
-<summary>ScopeOrderFormation.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean`
-
-Imports: `ScopeOrderFormation.EndogenousOrder`, `ScopeOrderFormation.WideningAndFirewall`, `ScopeOrderFormation.CrossTrackPullback`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 7](../lean-declarations/becoming-periphery-part-7.md) · [part 9](../lean-declarations/becoming-periphery-part-9.md)
 

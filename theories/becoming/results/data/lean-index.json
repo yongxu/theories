@@ -35,10 +35,10 @@
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 733,
+      "becoming-periphery": 731,
       "becoming-ring": 20,
       "concern": 15,
-      "core": 193,
+      "core": 195,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -22395,7 +22395,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
       "sha256": "3618c7d4915be2f3e8cc9f973e5fb350d6a8c9c2755fa63b916c56e5a532ebfd",
       "role": "working-source",
-      "group": "becoming-periphery",
+      "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
@@ -22411,7 +22411,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
       "sha256": "05ffd3708291ee3743c4ad9ec9760d892da34f1882c879d3ccefce2cf201c771",
       "role": "working-source",
-      "group": "becoming-periphery",
+      "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
@@ -27097,7 +27097,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean",
       "sha256": "46120703bc59b742ad64d03d38e01c438be861b8aaf8e8d6521daa7449510f0f",
       "role": "working-source",
-      "group": "core",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -31568,7 +31568,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
       "sha256": "fe3c4de30a6731178aa47f0f51bec87b1e9656d8b04a7a738e5b27c85fafba8c",
       "role": "working-source",
-      "group": "becoming-periphery",
+      "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",

@@ -69,7 +69,7 @@ The consistent-learner bound follows Valiant (1984) and Blumer, Ehrenfeucht, Hau
 | proof | [VotedElimination.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean) | `Becoming.VotedElimination.survivors_first_moment` |
 | proof | [Agnostic.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean) | `ProbabilisticLearning.Agnostic.uniform_error_le`, `ProbabilisticLearning.Agnostic.erm_excess_probability_le`, `ProbabilisticLearning.Agnostic.copied_uniform_bound_fails` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
-| receipt | [agnostic-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json) | — |
+| receipt | [probabilistic-learning-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
 
 Aliases: `Becoming.SurvivingDraws.single_survives`

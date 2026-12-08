@@ -2099,6 +2099,21 @@ Definitions and types:
 
 </details>
 
+<a id="module-6bb27513d46a"></a>
+
+<details>
+<summary>ProbabilisticLearning.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean`
+
+Imports: `ProbabilisticLearning.Agnostic`, `ProbabilisticLearning.UpdatesKeepFree`, `ProbabilisticLearning.Hedge`, `ProbabilisticLearning.PosteriorConcentration`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-041ba36a8a76"></a>
 
 <details>

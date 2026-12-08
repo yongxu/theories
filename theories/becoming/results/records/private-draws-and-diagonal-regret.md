@@ -63,7 +63,7 @@ Freund and Schapire (1997) introduced Hedge. Cesa-Bianchi and Lugosi (2006, Theo
 | proof | [VotedElimination.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean) | `Becoming.VotedElimination.two_constant_wall` |
 | proof | [Hedge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean) | `ProbabilisticLearning.Hedge.diagonal_escape`, `ProbabilisticLearning.Hedge.expected_regret_le`, `ProbabilisticLearning.Hedge.mixed_regret_le`, `ProbabilisticLearning.Hedge.mixed_regret_le_sqrt`, `ProbabilisticLearning.Hedge.two_expert_range` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
-| receipt | [hedge-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/hedge-verification.json) | — |
+| receipt | [probabilistic-learning-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
 
 Aliases: `Becoming.VotedElimination.two_constant_wall`

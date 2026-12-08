@@ -66,7 +66,7 @@ The relation to freedom beyond the training record is a reading of the orthogona
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [UpdatesKeepFree.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean) | `ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal`, `ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal`, `ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal`, `ProbabilisticLearning.UpdatesKeepFree.coupled_difference`, `ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap`, `ProbabilisticLearning.UpdatesKeepFree.query_gap_upper`, `ProbabilisticLearning.UpdatesKeepFree.query_gap_attained`, `ProbabilisticLearning.UpdatesKeepFree.diagonal_preconditioner_moves_orthogonal`, `ProbabilisticLearning.UpdatesKeepFree.state_coefficient_separates_predictions`, `ProbabilisticLearning.UpdatesKeepFree.different_batches_separate_predictions`, `ProbabilisticLearning.UpdatesKeepFree.initial_velocity_moves_orthogonal` |
-| receipt | [updates-keep-free-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/updates-keep-free-verification.json) | — |
+| receipt | [probabilistic-learning-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 
 Aliases: `ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal`
