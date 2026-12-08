@@ -1,6 +1,68 @@
 const declaration=(id,kind,ty)=>({id,kind,ty:{tag:'NamedTy',id:ty},aliases:[{namespace:'glyph',spelling:id},{namespace:'ascii',spelling:id}],genus:null,head_interface:null,count_domain:null,gradable:false,changes_patient:false,theme:null,subject_views:[],endpoint:null,coord:null});
 
+export const wen3PresetNames=[
+ '文 3.0 · 域闭与对偶 (compress-v2 域.{u} + ⟨a,b⟩)',
+ '文 3.0 · 验界盲区律 (wen-becoming Modal/Firewall)',
+ '文 3.0 · 层间规约律 (wen-meta Wall-4 阶层自证)',
+];
+
 export const elabExamples={
+ '文 3.0 · 域闭与对偶 (compress-v2 域.{u} + ⟨a,b⟩)':`// Unified 文 3.0 (compress-v2): 域.{u} binder hoisting, implicit {...}, anonymous ⟨a, b⟩, 拆 destructuring
+序。
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v):Type (max u v) 曰 fst:A、snd:B。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 iff_refl (P:命):P↔P 证 确 ⟨(函 h=>h),(函 h=>h)⟩。
+域.{u} {S:Type u} (R:S→S→命) 曰 {
+  定 Box (P:S→命) (x:S):命 曰 凡 y:S,R x y→P y。
+  定 Closed (P:S→命):命 曰 凡 x:S,P x→Box R P x。
+  律 closed_iff_respects (P:S→命):Closed R P↔(凡 x y:S,R x y→P x→P y) 证
+    确 ⟨函 h x y r a=>h x a y r,函 h x a y r=>h x y r a⟩。
+  律 closed_and (P Q:S→命) (cp:Closed R P) (cq:Closed R Q):Closed R (函 (z:S)=>P z∧Q z) 证
+    入 x h y r、确 ⟨cp x (fstP h) y r,cq x (sndP h) y r⟩。
+}
+律 ParamIndep.pair_witness.{u,v} {D:Type u} {V:Type v} (l:D→V→命) (d:D) (v:V) (h:l d v):Exists (函 (p:Prod D V)=>l (Prod.fst p) (Prod.snd p)) 证
+  确 ⟨⟨d,v⟩,h⟩。`,
+ '文 3.0 · 验界盲区律 (wen-becoming Modal/Firewall)':`// Unified 文 3.0 (wen-becoming · 验界篇): FinitePrefixFirewall Modal/Firewall Theorems (验 ⊭ & 独 ⊭)
+序。
+愿 验界之向 曰 「有限前序永不能替无限未来签发永恒安全证书（验 ⊭）；纯动力学永不蕴含规范之愿（独 ⊭）。」。
+读 俗解 曰 「通过有限测试即永恒安全」。
+定 Box.{u} (S:Type u) (R:S→S→命) (P:S→命) (x:S):命 曰 凡 y:S,R x y→P y。
+定 Closed.{u} (S:Type u) (R:S→S→命) (P:S→命):命 曰 凡 x:S,P x→Box.{u} S R P x。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 agree_refutes_exact_classifier.{u} {U:Type u} (Agree:U→U→命) (TailProp:U→命) (u1 u2:U) (hAgree:Agree u1 u2) (hYes:TailProp u1) (hNo:~TailProp u2) (cert:U→命) (hClosed:Closed.{u} U Agree cert) :
+    ((凡 u:U,cert u→TailProp u)→~cert u1) ∧ (((凡 u:U,TailProp u→cert u)→cert u2) ∧ ~((凡 u:U,TailProp u→cert u) ∧ (凡 u:U,cert u→TailProp u))) 证
+  确 ⟨(函 hSound hc1=>hNo (hSound u2 (hClosed u1 hc1 u2 hAgree))),
+      ⟨(函 hComp=>hClosed u1 (hComp u1 hYes) u2 hAgree),
+       (函 hBoth=>hNo (sndP hBoth u2 (hClosed u1 (fstP hBoth u1 hYes) u2 hAgree)))⟩⟩。
+律 Closed.not_entails.{u} {S:Type u} (R:S→S→命) (P Target:S→命) (hClosed:Closed.{u} S R P) (hEntails:凡 u:S,P u→Target u) (u u0:S) (hRel:R u u0) (hFails:~Target u0) : ~P u 证
+  确 (函 hu=>hFails (hEntails u0 (hClosed u hu u0 hRel)))。`,
+ '文 3.0 · 层间规约律 (wen-meta Wall-4 阶层自证)':`// Unified 文 3.0 (wen-meta · Wall-4 阶层自证): Sort (u + 1) verifies Sort u without universe collapse (层内可闭，层间不封)
+序。
+愿 阶层之界 曰 「层内可闭，层间不封：高一宇宙之观察层校核低一宇宙之客体层。」。
+型 Exists.{u} (α:Sort u) (P:α→命):命 曰 mk (w:α) (h:P w)。
+型 StratifiedLayer.{u} : Sort (u + 1) 曰
+  mk (obj:Sort u) (valid:obj→命)。
+型 MiniTerm : Type 曰
+  tSort (u:数)、
+  tConst (id:数)、
+  tApp (f a:MiniTerm)。
+定 StratifiedLayer.obj.{u} (L:StratifiedLayer.{u}):Sort u 曰
+  StratifiedLayer.rec.{u, u + 1} (函 (_:StratifiedLayer.{u})=>Sort u) (函 (o:Sort u) (_:o→命)=>o) L。
+定 S1Layer : StratifiedLayer.{1} 曰
+  StratifiedLayer.mk.{1} MiniTerm (函 (_:MiniTerm)=>固)。
+律 wall4_soundness_stratified.{u} (L:StratifiedLayer.{u}) (x:StratifiedLayer.obj.{u} L)
+    (hMeta:StratifiedLayer.rec.{u, 1} (函 (_:StratifiedLayer.{u})=>命) (函 (o:Sort u) (v:o→命)=>凡 z:o,v z) L)
+    (hSound:非 (Exists.{1} MiniTerm (函 (_:MiniTerm)=>悖))) :
+    并 (非 (Exists.{1} MiniTerm (函 (_:MiniTerm)=>悖)))
+       (StratifiedLayer.rec.{u, 1} (函 (_:StratifiedLayer.{u})=>命) (函 (o:Sort u) (v:o→命)=>凡 z:o,v z) L) 证
+  确 ⟨hSound, hMeta⟩。
+律 wall4_s1_check (t:MiniTerm) :
+    并 (非 (Exists.{1} MiniTerm (函 (_:MiniTerm)=>悖)))
+       (StratifiedLayer.rec.{1, 1} (函 (_:StratifiedLayer.{1})=>命) (函 (o:Type) (v:o→命)=>凡 z:o,v z) S1Layer) 证
+  确 (wall4_soundness_stratified.{1} S1Layer t (函 (_:MiniTerm)=>固然) (函 (e:Exists.{1} MiniTerm (函 (_:MiniTerm)=>悖))=>Exists.rec.{1} MiniTerm (函 (_:MiniTerm)=>悖) (函 (_:Exists.{1} MiniTerm (函 (_:MiniTerm)=>悖))=>悖) (函 (_:MiniTerm) (hp:悖)=>hp) e))。`,
  '文 · 道律篇 (无花括号古文体)':`// WEN3 纯文言古典典范：无花括号、无分号、无竖线、无冒号，句读顿号与原生二十中文前奏写完归纳型、隐式其构、S1律与0公理Lean4导出
 序。
 
