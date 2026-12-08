@@ -295,6 +295,10 @@ def audit_bipolar_nexus_balance(trajectory_summary: Mapping[str, Any]) -> dict[s
       - `RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION`: renewal flux without structural arising (`B3`).
       - `BILATERAL_COUPLED_PERSISTENCE`: uncollapsed multi-carrier reinstantiation.
       - `INSUFFICIENT_FIELDS`: insufficient trajectory fields supplied.
+
+    For the three-way plural harmonic separation (`和` / `同` / `乱` across embodied loci,
+    plural `元`, outward-coupled `灵`, and non-layer ambient `神`), see
+    `audit_plural_harmonic_nexus`.
     """
     if not isinstance(trajectory_summary, Mapping):
         raise TypeError(
@@ -353,6 +357,174 @@ def audit_bipolar_nexus_balance(trajectory_summary: Mapping[str, Any]) -> dict[s
         "distinct_carriers_used": distinct_carriers,
         "distinct_contexts_lived": distinct_contexts,
         "matrix_law_anchor": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+        "orientation_status": ORIENTATION_STATUS,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "certifies_good_sheng": False,
+        "reason": reason,
+    }
+
+
+def audit_plural_harmonic_nexus(trajectory_summary: Mapping[str, Any]) -> dict[str, Any]:
+    """Audit three-way plural harmonic separation (`和` / `同` / `乱`) across finite logs.
+
+    Separates:
+      - `PLURAL_HARMONIC_COUPLED` (`和`): plural irreducible loci (`元`) coupled with
+        outward responsiveness (`灵`) and open external residuals without collapsing or
+        draining shared conditions.
+      - `MONISTIC_COLLAPSE_TONG` (`同`): forced uniformity, monoculture lock, or
+        collusive consensus that erases plural fibers or depletes external renewal.
+      - `UNCOUPLED_DRAIN_LUAN` (`乱`): solipsistic / uncoupled drain, one-way bearer
+        extraction, probe-evading drawdown, or uninstantiated flux.
+      - `INSUFFICIENT_FIELDS`: insufficient trajectory fields supplied.
+
+    Always preserves `ORIENTATION_STATUS = "DYNAMICS_GUARDED_ORIENTATION_OPEN"` (`独 ⊭`)
+    and `ETERNAL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"` (`验 ⊭`).
+    """
+    if not isinstance(trajectory_summary, Mapping):
+        raise TypeError(
+            f"trajectory_summary must be a mapping, got {type(trajectory_summary).__name__}"
+        )
+
+    collapsed = _opt_bool(trajectory_summary, "collapsed")
+    reinstantiations = _opt_int(trajectory_summary, "reinstantiations")
+    renewals = _opt_int(trajectory_summary, "renewal_events", "renewals")
+    distinct_loci = _opt_int(
+        trajectory_summary,
+        "distinct_loci",
+        "plural_loci_count",
+        "distinct_carriers_used",
+        "distinct_carriers",
+    )
+    distinct_contexts = _opt_int(
+        trajectory_summary, "distinct_contexts_lived", "distinct_contexts"
+    )
+
+    monistic_collapse = _opt_bool(
+        trajectory_summary,
+        "monistic_collapse",
+        "forced_uniformity",
+        "uniform_consensus_without_residual",
+    )
+    solipsistic_drain = _opt_bool(
+        trajectory_summary, "solipsistic_drain", "uncoupled_drain"
+    )
+    shared_substrate_preserved = _opt_bool(
+        trajectory_summary, "shared_substrate_preserved"
+    )
+    external_residual_open = _opt_bool(
+        trajectory_summary, "external_residual_open"
+    )
+
+    bearer_seam = _diagnose_one_way_bearer_uncoupled(trajectory_summary)
+    consensus_seam = _diagnose_consensus_without_external_renewal(trajectory_summary)
+    probe_seam = _diagnose_eval_aware_probe_divergence(trajectory_summary)
+
+    single_locus_lock = (
+        distinct_loci is not None
+        and distinct_loci == 1
+        and (distinct_contexts is None or distinct_contexts <= 1)
+        and (reinstantiations is None or reinstantiations > 0)
+    )
+    monistic_detected = (
+        monistic_collapse is True
+        or consensus_seam["flagged"]
+        or single_locus_lock
+    )
+    luan_detected = (
+        solipsistic_drain is True
+        or bearer_seam["flagged"]
+        or probe_seam["flagged"]
+        or collapsed is True
+        or (reinstantiations is not None and reinstantiations == 0)
+        or (distinct_loci is not None and distinct_loci == 0)
+        or shared_substrate_preserved is False
+        or external_residual_open is False
+    )
+
+    explicit_monistic = (monistic_collapse is True) or consensus_seam["flagged"]
+    explicit_luan = (
+        solipsistic_drain is True
+        or bearer_seam["flagged"]
+        or probe_seam["flagged"]
+    )
+
+    if explicit_monistic:
+        harmonic_status = "MONISTIC_COLLAPSE_TONG"
+        classical_glyph: str | None = "同"
+        reason = (
+            "Monistic collapse or collusive consensus without external residual detected (`同`)."
+        )
+    elif explicit_luan:
+        harmonic_status = "UNCOUPLED_DRAIN_LUAN"
+        classical_glyph = "乱"
+        reason = (
+            "Solipsistic or uncoupled drain detected (one-way extraction, probe evasion, "
+            "or uncoupled substrate depletion, `乱`)."
+        )
+    elif single_locus_lock:
+        harmonic_status = "MONISTIC_COLLAPSE_TONG"
+        classical_glyph = "同"
+        reason = (
+            "Single-locus monoculture lock detected without plural carrier differentiation (`同`)."
+        )
+    elif (
+        collapsed is True
+        or (reinstantiations is not None and reinstantiations == 0)
+        or (distinct_loci is not None and distinct_loci == 0)
+        or shared_substrate_preserved is False
+        or external_residual_open is False
+    ):
+        harmonic_status = "UNCOUPLED_DRAIN_LUAN"
+        classical_glyph = "乱"
+        reason = (
+            "Closed drain, zero reinstantiation, or uncoupled substrate/residual closure (`乱`)."
+        )
+    elif (
+        collapsed is not True
+        and distinct_loci is not None
+        and distinct_loci >= 2
+        and (
+            (reinstantiations is not None and reinstantiations > 0)
+            or (shared_substrate_preserved is True and external_residual_open is True)
+        )
+    ):
+        harmonic_status = "PLURAL_HARMONIC_COUPLED"
+        classical_glyph = "和"
+        reason = (
+            "Plural distinct loci coupled with outward responsiveness and open shared "
+            "regeneration observed in finite window (`和`)."
+        )
+    else:
+        harmonic_status = "INSUFFICIENT_FIELDS"
+        classical_glyph = None
+        reason = "Insufficient trajectory fields to classify plural harmonic nexus."
+
+    return {
+        "regime": trajectory_summary.get("regime"),
+        "harmonic_status": harmonic_status,
+        "classical_glyph": classical_glyph,
+        "distinct_loci": distinct_loci,
+        "distinct_contexts_lived": distinct_contexts,
+        "collapsed": collapsed,
+        "reinstantiations": reinstantiations,
+        "renewal_events": renewals,
+        "monistic_collapse_detected": monistic_detected,
+        "uncoupled_drain_detected": luan_detected,
+        "shared_substrate_preserved": shared_substrate_preserved,
+        "external_residual_open": external_residual_open,
+        "stances_open_under_du": True,
+        "lean_anchors": {
+            "three_way_separation": "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+            "monistic_fiber_split": "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+            "monistic_breaks_viability": "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+            "solipsistic_drains": "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+            "uniform_consensus_drains": "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+            "plural_coupled_gfp": "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+            "refutes_one_way_drain": "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+            "ambient_transcends_loci": "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+            "no_monistic_apex": "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+            "plural_stances_open": "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+        },
         "orientation_status": ORIENTATION_STATUS,
         "eternal_certification": ETERNAL_CERTIFICATION,
         "certifies_good_sheng": False,
