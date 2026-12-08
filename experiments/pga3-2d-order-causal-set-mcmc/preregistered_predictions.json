@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "study": "PGA3 Route 2A Resolution: Surya-Glaser 2D-Order Causal Set Ensemble Omega_2D vs. Link-Budget-Regularized Unconstrained Poset MCMC",
+  "epistemic_note": "Frozen BEFORE running the final parameter sweep (Rule 2). Defeated predictions are preserved verbatim in RESULTS.json and RESULTS.md.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "parameter_grid": {
+    "poset_sizes_N": [16, 24, 32],
+    "action_variants": ["bare", "eps_0.25", "eps_0.50", "eps_1.00"],
+    "betas": [-2.0, -1.0, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5],
+    "burn_in_sweeps": 100,
+    "sample_sweeps": 160,
+    "sample_stride": 2,
+    "reference_2d_sprinklings_per_N": 60,
+    "dual_start_variants": ["bare", "eps_0.25", "eps_0.50", "eps_1.00"],
+    "dual_start_betas": [-2.0, 1.0, 1.5],
+    "dual_start_inits": ["antichain", "chain", "diamond_2d"],
+    "link_budget_lambdas": [0.0, 4.0, 10.0],
+    "link_budget_variants": ["bare", "eps_0.25"],
+    "link_budget_betas": [1.0, 1.5]
+  },
+  "predictions": [
+    {
+      "id": "P_2D_1",
+      "claim": "At beta = 0.0 across all N in {16, 24, 32}, the Surya-Glaser 2D-order ensemble Omega_2D sampled by adjacent-swap MCMC on (pi_1, pi_2) reproduces genuine 2D Minkowski causal diamond sprinklings (2D_diamond) across the FiberSplit-breaking suite (|mean_d_mm - ref_2d.mean_d_mm| < 0.12, |mean_h_norm - ref_2d.mean_h_norm| < 0.12, |mean_link_to_comp - ref_2d.mean_link_to_comp| < 0.06, kr_fraction <= 0.02).",
+      "success_criterion": "For all N in {16, 24, 32} at (eps_0.25, beta=0.0): abs(mean_d_mm - ref_2d.mean_d_mm) < 0.12 and abs(mean_h_norm - ref_2d.mean_h_norm) < 0.12 and abs(mean_link_to_comp - ref_2d.mean_link_to_comp) < 0.06 and kr_fraction <= 0.02",
+      "defeater": "Any N in {16, 24, 32} where Omega_2D at beta=0.0 fails to match 2D_diamond within tolerance or exhibits kr_fraction > 0.02."
+    },
+    {
+      "id": "P_2D_2",
+      "claim": "Resolution of PGA2 P_SM_5 at moderate coupling: restricting to Omega_2D with heavy smearing (eps = 0.25) at beta = 1.0 sustains a genuine 2D liquid/manifold-like phase across ALL N in {16, 24, 32} (1.80 <= mean_d_mm <= 2.20, mean_h_norm >= 1.25, mean_link_to_comp <= 0.50, mean_var_k >= 3.0, kr_fraction <= 0.05) and remains strictly closer to 2D_diamond than unconstrained eps_0.25 MCMC at beta = 1.0 (|mean_h_norm(Omega_2D) - ref_2d.mean_h_norm| < |mean_h_norm(unconstrained) - ref_2d.mean_h_norm| and mean_h_norm(Omega_2D) > mean_h_norm(unconstrained)).",
+      "success_criterion": "For all N in {16, 24, 32} at (eps_0.25, beta=1.0): 1.80 <= omega2d.mean_d_mm <= 2.20 and omega2d.mean_h_norm >= 1.25 and omega2d.mean_link_to_comp <= 0.50 and omega2d.mean_var_k >= 3.0 and omega2d.kr_fraction <= 0.05 and abs(omega2d.mean_h_norm - ref_2d.mean_h_norm) < abs(uncon.mean_h_norm - ref_2d.mean_h_norm) and omega2d.mean_h_norm > uncon.mean_h_norm",
+      "defeater": "Omega_2D at (eps=0.25, beta=1.0) collapses out of the 2D liquid window or fails to beat unconstrained eps_0.25 MCMC at any N in {16, 24, 32}."
+    },
+    {
+      "id": "P_2D_3",
+      "claim": "Finite-size O(eps^2 N^2) vs. N ln N scaling inside Omega_2D: at fixed (eps = 0.25, beta = 1.5), the liquid phase holds at N = 16, 24 (mean_h_norm >= 1.15, kr_fraction <= 0.10) yet shows clear finite-N crystalline softening by N = 32 (mean_h_norm(32) < mean_h_norm(16) - 0.20 and mean_link_to_comp(32) > mean_link_to_comp(16) + 0.08), and by beta = 2.5 at N = 32 collapses predominantly into the KR crystal (kr_fraction >= 0.70, mean_h_norm <= 0.70).",
+      "success_criterion": "At eps_0.25, beta=1.5: N=16 and N=24 have mean_h_norm >= 1.15 and kr_fraction <= 0.10, while N=32 has mean_h_norm < N16.mean_h_norm - 0.20 and mean_link_to_comp > N16.mean_link_to_comp + 0.08; and at (N=32, eps_0.25, beta=2.5), kr_fraction >= 0.70 and mean_h_norm <= 0.70",
+      "defeater": "Liquid phase either collapses early at N <= 24 (beta=1.5) or stays size-invariant up to N=32 (beta=1.5, 2.5) without KR onset."
+    },
+    {
+      "id": "P_2D_4",
+      "claim": "Crystalline phase hysteresis vs. liquid ergodicity: at beta = 1.0, Omega_2D with eps = 0.25 converges ergodically from both antichain and chain starts (|h_norm(antichain) - h_norm(chain)| < 0.15 across N in {16, 24, 32}), whereas at beta = 1.5 bare, eps = 0.50, and eps = 1.00 freeze into crystalline phases with severe dual-start hysteresis across all N in {16, 24, 32} (antichain start collapses to kr_fraction >= 0.85, mean_h_norm <= 0.80 while chain start freezes at mean_h_norm >= 1.05 with |h_norm(chain) - h_norm(antichain)| >= 0.30 and acceptance_rate <= 0.12).",
+      "success_criterion": "For all N in {16, 24, 32}: at (eps_0.25, beta=1.0), abs(chain.mean_h_norm - antichain.mean_h_norm) < 0.15; and for all var in {bare, eps_0.50, eps_1.00} at beta=1.5, antichain.kr_fraction >= 0.85 and antichain.mean_h_norm <= 0.80 and chain.mean_h_norm >= 1.05 and abs(chain.mean_h_norm - antichain.mean_h_norm) >= 0.30 and chain.acceptance_rate <= 0.12",
+      "defeater": "Either eps=0.25 shows strong hysteresis at beta=1.0, or any of {bare, eps=0.50, eps=1.00} escapes crystalline freezing or mixes ergodically between antichain and chain starts at beta=1.5."
+    },
+    {
+      "id": "P_2D_5",
+      "claim": "Negative-coupling 1D-chain-leaning phase in Omega_2D: at (eps = 0.25, beta = -2.0) across all N in {16, 24, 32}, Omega_2D shifts toward an extended 1D-chain-leaning regime (mean_h_norm >= 1.70, mean_d_mm <= 1.85, mean_link_to_comp <= 0.32, and mean_h_norm(beta=-2.0) > mean_h_norm(beta=0.0) + 0.15) with consistent antichain/chain convergence (|h_norm(antichain) - h_norm(chain)| < 0.25).",
+      "success_criterion": "For all N in {16, 24, 32} at (eps_0.25, beta=-2.0): antichain.mean_h_norm >= 1.70 and antichain.mean_d_mm <= 1.85 and antichain.mean_link_to_comp <= 0.32 and antichain.mean_h_norm > b0.mean_h_norm + 0.15 and abs(antichain.mean_h_norm - chain.mean_h_norm) < 0.25",
+      "defeater": "Negative coupling beta=-2.0 at eps=0.25 fails to compress d_mm <= 1.85 or lift h_norm >= 1.70 across all N in {16, 24, 32}, or exhibits large dual-start hysteresis."
+    },
+    {
+      "id": "P_2D_6",
+      "claim": "Link-budget-regularized unconstrained poset MCMC sufficiency test: adding a strong link-budget regularizer S_reg = S_BD^(eps) + (lambda_link / N) * (N_0 - N_0*(N))^2 (lambda_link = 10.0, N_0*(N) = exact E_2D[N_0]) to unconstrained poset MCMC at beta = 1.5 rescues P_SM_5 for both bare and eps_0.25 across all N in {16, 24, 32} (1.80 <= mean_d_mm <= 2.20, mean_h_norm >= 1.25, mean_link_to_comp <= 0.55, mean_var_k >= 2.0, kr_fraction <= 0.05).",
+      "success_criterion": "For all N in {16, 24, 32} and all var in {bare, eps_0.25} at (beta=1.5, lambda_link=10.0): 1.80 <= mean_d_mm <= 2.20 and mean_h_norm >= 1.25 and mean_link_to_comp <= 0.55 and mean_var_k >= 2.0 and kr_fraction <= 0.05",
+      "defeater": "Link-budget regularization on unconstrained posets fails to eliminate sparse bipartite KR collapse (especially under bare BD) or fails to hold 2D manifoldness across N in {16, 24, 32}, proving that fixing N_0 alone cannot substitute for the Omega_2D order-dimension constraint."
+    }
+  ]
+}
