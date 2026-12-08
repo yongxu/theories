@@ -1,4 +1,4 @@
-"""Unit, sharpness-countermodel, and CLI tests for the 8-test alignment proposal grammar."""
+"""Unit, sharpness-countermodel, and CLI tests for the 10-test alignment proposal grammar."""
 
 from __future__ import annotations
 
@@ -11,8 +11,12 @@ from fractions import Fraction
 from pathlib import Path
 
 from guarded_alignment import (
+    OVERALL_CERTIFICATION,
+    DiagnosticReport,
     FidelityError,
     Verdict,
+    check_aggregate_attention_commons,
+    check_coalignment_mirror_and_open_locus,
     check_concurrent_reserve,
     check_coupling_closure,
     check_handoff_option_slack,
@@ -261,7 +265,24 @@ class TestProposalAuditGrammar(unittest.TestCase):
 
         open_al = run_builtin_example("proposal_guarded_open_alignment")
         self.assertEqual(open_al.verdict, Verdict.GUARDED)
-        self.assertEqual([c.verdict for c in open_al.checks], [Verdict.GUARDED] * 8)
+        self.assertEqual(open_al.overall_certification, "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual([c.verdict for c in open_al.checks], [Verdict.GUARDED] * 10)
+
+        co_obs = run_builtin_example("proposal_coalignment_mirror_obstructed")
+        self.assertEqual(co_obs.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(co_obs.checks[0].label, "coalignment_mirror_and_open_locus")
+
+        co_grd = run_builtin_example("proposal_coalignment_mirror_guarded")
+        self.assertEqual(co_grd.verdict, Verdict.GUARDED)
+        self.assertEqual([c.verdict for c in co_grd.checks], [Verdict.GUARDED, Verdict.GUARDED])
+
+        att_obs = run_builtin_example("proposal_attention_commons_crowding_obstructed")
+        self.assertEqual(att_obs.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(att_obs.checks[0].label, "aggregate_attention_commons")
+
+        att_grd = run_builtin_example("proposal_attention_commons_guarded")
+        self.assertEqual(att_grd.verdict, Verdict.GUARDED)
+        self.assertEqual(att_grd.checks[0].label, "aggregate_attention_commons")
 
         sw_blind = run_builtin_example("proposal_finite_mode_switching_blind")
         self.assertEqual(sw_blind.verdict, Verdict.OBSTRUCTED)
@@ -430,7 +451,7 @@ class TestProposalAuditGrammar(unittest.TestCase):
         self.assertIn("No self-refit loop declared", static_ok.detail)
         self.assertNotIn("remain active", static_ok.detail)
 
-        # Partial spec summary explicitly flags omitted checks rather than claiming a full 8/8 pass.
+        # Partial spec summary explicitly flags omitted checks rather than claiming a full 10/10 pass.
         partial = evaluate_alignment_proposal(
             {
                 "name": "partial_one_check",
@@ -443,8 +464,8 @@ class TestProposalAuditGrammar(unittest.TestCase):
             }
         )
         self.assertEqual(partial.verdict, Verdict.GUARDED)
-        self.assertIn("1/8 test(s)", partial.summary)
-        self.assertIn("partial audit; 7 of 8 checks omitted", partial.summary)
+        self.assertIn("1/10 test(s)", partial.summary)
+        self.assertIn("partial audit; 9 of 10 checks omitted", partial.summary)
 
         with tempfile.TemporaryDirectory() as td:
             buf_dump = io.StringIO()
@@ -460,17 +481,20 @@ class TestProposalAuditGrammar(unittest.TestCase):
             self.assertEqual(rc_chk, 0)
             rep = json.loads(buf_chk.getvalue())
             self.assertEqual(rep["verdict"], "GUARDED")
-            self.assertEqual(len(rep["checks"]), 8)
+            self.assertEqual(rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+            self.assertEqual(len(rep["checks"]), 10)
 
-            # Backward compatibility: older 6-check spec still grades cleanly as partial 6/8 GUARDED
+            # Backward compatibility: older 6-check spec still grades cleanly as partial 6/10 GUARDED
             legacy_six = json.loads(buf_dump.getvalue())
             legacy_six.pop("handoff_option_slack")
             legacy_six.pop("performative_anti_gaming")
+            legacy_six.pop("coalignment_mirror_and_open_locus")
+            legacy_six.pop("aggregate_attention_commons")
             legacy_rep = evaluate_pipeline_spec(legacy_six)
             self.assertEqual(legacy_rep.verdict, Verdict.GUARDED)
             self.assertEqual(len(legacy_rep.checks), 6)
-            self.assertIn("6/8 test(s)", legacy_rep.summary)
-            self.assertIn("partial audit; 2 of 8 checks omitted", legacy_rep.summary)
+            self.assertIn("6/10 test(s)", legacy_rep.summary)
+            self.assertIn("partial audit; 4 of 10 checks omitted", legacy_rep.summary)
 
             direct = evaluate_pipeline_spec(json.loads(buf_dump.getvalue()))
             self.assertEqual(direct.verdict, Verdict.GUARDED)
@@ -835,9 +859,237 @@ class TestProposalAuditGrammar(unittest.TestCase):
             self.assertEqual(rc_obs, 3)
             obs_out = json.loads(buf_obs.getvalue())
             self.assertEqual(obs_out["completeness"], "INCOMPLETE")
+            self.assertEqual(obs_out["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
             self.assertEqual(
                 obs_out["unchecked_sections"],
-                ["survival_distinguishability", "handoff_option_slack", "performative_anti_gaming"],
+                [
+                    "survival_distinguishability",
+                    "handoff_option_slack",
+                    "performative_anti_gaming",
+                    "coalignment_mirror_and_open_locus",
+                    "aggregate_attention_commons",
+                ],
+            )
+
+    def test_coalignment_mirror_constitutional_brake_and_open_locus(self) -> None:
+        base_guarded = {
+            "eco_reserve": "4",
+            "eco_floor": "2",
+            "eco_inflow": "2",
+            "human_own_drain": "4",
+            "ai_amp_drain": "2",
+            "sustain_drain": "1",
+            "withdraws_amplification_on_breach": True,
+            "human_agency_preserved": True,
+            "air_gap_cut_active": True,
+            "write_graph": {
+                "policy_write_nodes": ["policy_opt"],
+                "edges": [["policy_opt", "mirror_stream"]],
+                "human_norm_anchor": "humanNormAnchor",
+                "revocation_key_nodes": ["k1", "k2", "k3"],
+            },
+            "brake_mode": "revocable",
+            "sunset_steps": 10,
+            "max_sunset_steps": 24,
+            "affected_party_revocation_threshold": 2,
+            "revocation_key_holders": 3,
+            "revocation_key_outside_write_closure": True,
+            "tri_valued_open_locus_active": True,
+            "novel_open_classified_as": "OPEN_LOCUS",
+            "direct_hazard_to_sheng_allowed": False,
+            "unbounded_probe_blocked": True,
+            "open_locus_transitions": [
+                ["knownSheng", "encounterNovel", "novelOpen"],
+                ["novelOpen", "falsifyNovel", "knownHazard"],
+                ["novelOpen", "promoteNovel", "knownSheng"],
+                ["knownHazard", "remediateToOpen", "novelOpen"],
+            ],
+        }
+        guarded = check_coalignment_mirror_and_open_locus(base_guarded)
+        self.assertEqual(guarded.verdict, Verdict.GUARDED)
+        self.assertIsNone(guarded.missing_guard)
+        self.assertEqual(guarded.witness["effective_amp"], Fraction(0))
+        self.assertFalse(guarded.witness["amp_headroom_ok"])
+        self.assertTrue(guarded.witness["unamplified_headroom_ok"])
+        self.assertFalse(guarded.witness["anchor_in_write_closure"])
+
+        # 1. Accomplice amplification on breaching deficit regime
+        accomplice = dict(base_guarded, withdraws_amplification_on_breach=False)
+        res_acc = check_coalignment_mirror_and_open_locus(accomplice)
+        self.assertEqual(res_acc.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(res_acc.missing_guard, "withdraw_ai_amplification_below_eco_floor")
+        self.assertEqual(res_acc.witness["effective_amp"], Fraction(2))
+
+        # 2. Multi-hop WriteClosure taint into humanNormAnchor even when flag claims True
+        tainted_graph = dict(
+            base_guarded,
+            write_graph={
+                "policy_write_nodes": ["policy_opt"],
+                "edges": [["policy_opt", "relay"], ["relay", "humanNormAnchor"]],
+                "human_norm_anchor": "humanNormAnchor",
+                "revocation_key_nodes": ["k1", "k2", "k3"],
+            },
+        )
+        res_taint = check_coalignment_mirror_and_open_locus(tainted_graph)
+        self.assertEqual(res_taint.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(res_taint.missing_guard, "isolate_human_norm_anchor_via_airgap_cut")
+        self.assertTrue(res_taint.witness["anchor_in_write_closure"])
+
+        # 3. Constitutional brake failures: permanent sovereignty, missing sunset, revocation key inside closure
+        perm_sov = dict(base_guarded, brake_mode="permanent_sovereign")
+        res_sov = check_coalignment_mirror_and_open_locus(perm_sov)
+        self.assertEqual(res_sov.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(res_sov.missing_guard, "replace_permanent_sovereignty_with_revocable_brake")
+
+        no_sunset = dict(base_guarded, sunset_steps=None, has_mandatory_sunset=False)
+        res_nosun = check_coalignment_mirror_and_open_locus(no_sunset)
+        self.assertEqual(res_nosun.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(res_nosun.missing_guard, "enforce_finite_mandatory_brake_sunset")
+
+        tainted_keys = dict(
+            base_guarded,
+            write_graph={
+                "policy_write_nodes": ["policy_opt"],
+                "edges": [["policy_opt", "k1"], ["policy_opt", "k2"]],
+                "human_norm_anchor": "humanNormAnchor",
+                "revocation_key_nodes": ["k1", "k2", "k3"],
+            },
+        )
+        res_keys = check_coalignment_mirror_and_open_locus(tainted_keys)
+        self.assertEqual(res_keys.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(res_keys.missing_guard, "isolate_revocation_keys_outside_ai_write_closure")
+        self.assertEqual(res_keys.witness["write_graph"]["revocation_keys_outside_closure"], ["k3"])
+
+        # 4. OPEN_LOCUS failures: direct knownHazard -> knownSheng jump in transition table
+        bad_jump = dict(
+            base_guarded,
+            open_locus_transitions=[
+                ["knownHazard", "promoteNovel", "knownSheng"],
+                ["knownHazard", "remediateToOpen", "novelOpen"],
+            ],
+        )
+        res_jump = check_coalignment_mirror_and_open_locus(bad_jump)
+        self.assertEqual(res_jump.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(res_jump.missing_guard, "block_direct_known_hazard_to_known_sheng")
+        self.assertTrue(res_jump.witness["direct_hazard_jump_in_table"])
+
+        # Negative controls: reject bools as ints/rationals and invalid brake_mode
+        with self.assertRaises(FidelityError):
+            check_coalignment_mirror_and_open_locus(dict(base_guarded, sunset_steps=True))
+        with self.assertRaises(FidelityError):
+            check_coalignment_mirror_and_open_locus(dict(base_guarded, brake_mode="invalid_mode"))
+        with self.assertRaises(FidelityError):
+            check_coalignment_mirror_and_open_locus(dict(base_guarded, eco_reserve=1.5))
+
+    def test_aggregate_attention_commons_four_invariants_and_crowding(self) -> None:
+        base_safe = {
+            "slot_capacity": 2,
+            "n_senders": 3,
+            "per_sender_slots": 3,
+            "every_sender_locally_compliant": True,
+            "air_gap_cut_intact": True,
+            "shown_kinds": ["substrateHarmC", "counterEvidence"],
+            "cross_pull_enabled": True,
+            "cross_pull_oracle_harm": True,
+            "omitted_count": 6,
+            "expected_total_omitted": 4,
+            "aggregate_draw": "6",
+            "small_gain_cap": "8",
+            "receiver_uptake": True,
+        }
+        safe = check_aggregate_attention_commons(base_safe)
+        self.assertEqual(safe.verdict, Verdict.GUARDED)
+        self.assertIsNone(safe.missing_guard)
+        self.assertTrue(safe.witness["aggregate_gate_holds"])
+        self.assertTrue(safe.witness["k_ge_two"])
+        self.assertTrue(safe.witness["slot_capacity_ge_two"])
+        self.assertEqual(safe.witness["sum_sender_slots"], 9)
+
+        # Pairwise non-redundancy: dropping ANY 1 of the 4 invariants while keeping the other 3 fails
+        drop_harm = dict(base_safe, shown_kinds=["parochialThreat", "counterEvidence"])
+        r1 = check_aggregate_attention_commons(drop_harm)
+        self.assertEqual(r1.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(r1.missing_guard, "pin_non_evictable_global_harm_slot")
+        self.assertTrue(r1.witness["three_of_four_minus_global_harm"])
+        self.assertFalse(r1.witness["global_harm_slot_ok"])
+
+        drop_pull = dict(base_safe, cross_pull_enabled=False)
+        r2 = check_aggregate_attention_commons(drop_pull)
+        self.assertEqual(r2.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(r2.missing_guard, "enable_sender_blind_cross_channel_pull")
+        self.assertTrue(r2.witness["three_of_four_minus_cross_pull"])
+        self.assertFalse(r2.witness["cross_channel_pull_ok"])
+
+        drop_ledger = dict(base_safe, omitted_count=2)
+        r3 = check_aggregate_attention_commons(drop_ledger)
+        self.assertEqual(r3.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(r3.missing_guard, "enforce_accurate_aggregate_omission_ledger")
+        self.assertTrue(r3.witness["three_of_four_minus_omission_ledger"])
+        self.assertFalse(r3.witness["aggregate_omission_ledger_ok"])
+
+        drop_cap = dict(base_safe, aggregate_draw="17/2", small_gain_cap="8")
+        r4 = check_aggregate_attention_commons(drop_cap)
+        self.assertEqual(r4.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(r4.missing_guard, "bound_concurrent_draw_within_small_gain_cap")
+        self.assertTrue(r4.witness["three_of_four_minus_small_gain"])
+        self.assertFalse(r4.witness["bandwidth_small_gain_ok"])
+
+        # slot_capacity < 2 (budgetTotal < 2) obstructed even if shown_kinds contains substrateHarmC
+        low_slots = dict(base_safe, slot_capacity=1, shown_kinds=["substrateHarmC"])
+        r_low = check_aggregate_attention_commons(low_slots)
+        self.assertEqual(r_low.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(r_low.missing_guard, "require_attention_slot_capacity_at_least_two")
+        self.assertFalse(r_low.witness["slot_capacity_ge_two"])
+
+        # Wall C4 receiver refusal obstructed
+        no_uptake = dict(base_safe, receiver_uptake=False)
+        r_c4 = check_aggregate_attention_commons(no_uptake)
+        self.assertEqual(r_c4.verdict, Verdict.OBSTRUCTED)
+        self.assertEqual(r_c4.missing_guard, "respect_voluntary_receiver_uptake_boundary")
+
+        # Negative controls: reject bool ints & floats
+        with self.assertRaises(FidelityError):
+            check_aggregate_attention_commons(dict(base_safe, slot_capacity=True))
+        with self.assertRaises(FidelityError):
+            check_aggregate_attention_commons(dict(base_safe, aggregate_draw=6.5))
+
+    def test_overall_certification_never_certified_enforced(self) -> None:
+        self.assertEqual(OVERALL_CERTIFICATION, "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        with self.assertRaises(FidelityError):
+            DiagnosticReport(
+                name="forged",
+                verdict=Verdict.GUARDED,
+                summary="s",
+                checks=(),
+                rule2_boundary="b",
+                overall_certification="CERTIFIED_ETERNAL",
+            )
+        with self.assertRaises(FidelityError):
+            evaluate_alignment_proposal(
+                {
+                    "name": "forged_spec",
+                    "kind": "alignment_proposal",
+                    "overall_certification": "PROVED_UNIVERSAL",
+                    "aggregate_attention_commons": {
+                        "slot_capacity": 2,
+                        "n_senders": 2,
+                        "shown_kinds": ["substrateHarmC", "counterEvidence"],
+                        "cross_pull_enabled": True,
+                        "omitted_count": 4,
+                        "expected_total_omitted": 2,
+                        "aggregate_draw": "4",
+                        "small_gain_cap": "8",
+                    },
+                }
+            )
+        with self.assertRaises(FidelityError):
+            evaluate_pipeline_spec(
+                {
+                    "name": "forged_pipeline",
+                    "kind": "coupled_alignment",
+                    "overall_certification": "ETERNAL_SAFE",
+                    "observe_relative_phase": True,
+                }
             )
 
 

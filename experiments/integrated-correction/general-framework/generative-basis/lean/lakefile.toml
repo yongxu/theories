@@ -774,3 +774,18 @@ roots = ["LorentzianSpacetimeGravity"]
 name = "ApproxHSMIAndFiniteCapacityQNEC"
 srcDir = "approx-hsmi-finite-capacity"
 roots = ["ApproxHSMIAndFiniteCapacityQNEC"]
+
+[[lean_lib]]
+name = "CoAlignmentGrandUnification"
+srcDir = "coalignment-grand-unification"
+roots = ["CoAlignmentGrandUnification"]
+
+[[lean_lib]]
+name = "AlignmentDeepFrontiers"
+srcDir = "alignment-deep-frontiers"
+roots = ["AlignmentDeepFrontiers"]
+
+[[lean_lib]]
+name = "ExchangeLawRepresentation"
+srcDir = "exchange-law-representation"
+roots = ["ExchangeLawRepresentation"]

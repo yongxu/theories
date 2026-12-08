@@ -30,6 +30,7 @@ import DaoliGrammar.FormalChinese.ExecutableContract
 import DaoliGrammar.FormalChinese.XRayDichotomy
 import DaoliGrammar.FormalChinese.ExportedShowcases
 import DaoliGrammar.FormalChinese.Master
+import DaoliGrammar.ClassicalClosure
 
 /-!
 # DaoliGrammar — Unified `0`-Axiom `Init`-Only Grammar, Substrate & Contract Package

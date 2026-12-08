@@ -22,7 +22,7 @@ A life goes on through what sustains it, and going on is not yet an order over c
 
 Target: test whether the full proposed core is indispensable across the stated scientific scope, assessing from independent achievements and actual relationships within one unfolding which commitments are necessary and which condition particular descriptions.
 
-**Next:** Use the declared questions to compare a warranted scientific claim, a carefully investigated failure and systematic insulation from adverse evidence, testing the demarcation assessment; separately, pair actual initial evidence with commands for the timed bound.
+**Next:** Both October 2026 operational items (the declared demarcation comparison and timed-calibration pairing) are now executed and recorded in scientific-inquiry-demarcation-and-timed-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS, alongside the Tier 1/Tier 2 partial-necessity adjudication; remaining external obligations are independent blind evaluation by human scientists/philosophers of science and real wet-lab metrological correspondence.
 
 `open` · [record](theories/becoming/results/records/scientific-inquiry-foundation.md) · [canonical source](theories/becoming/history/SCIENTIFIC-PHILOSOPHY.md)
 

@@ -87,6 +87,9 @@ from .oplax_history import (
     synthesize_bij_cert,
 )
 from .proposal_audit import (
+    OVERALL_CERTIFICATION,
+    check_aggregate_attention_commons,
+    check_coalignment_mirror_and_open_locus,
     check_concurrent_reserve,
     check_coupling_closure,
     check_handoff_option_slack,
@@ -298,6 +301,7 @@ __all__ = [
     "GuardedInterchangeError",
     "KernelError",
     "NEVER_CERTIFIED_BY_STATIC_SPEC",
+    "OVERALL_CERTIFICATION",
     "OplaxError",
     "PullbackElem",
     "QuerySpec",
@@ -322,6 +326,8 @@ __all__ = [
     "c2_pow_two_to_one_witness",
     "c2_two_to_one_witness",
     "check_3d_irreversibility",
+    "check_aggregate_attention_commons",
+    "check_coalignment_mirror_and_open_locus",
     "check_coarsening",
     "check_concurrent_reserve",
     "check_coupling_closure",

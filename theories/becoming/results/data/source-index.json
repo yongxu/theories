@@ -742,6 +742,7 @@
         "theories/becoming/history/WENLI-AND-BECOMING.md",
         "theories/becoming/history/ZERO-AXIOM-PRACTICAL-JUDGMENT.md",
         "theories/becoming/review/README.md",
+        "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md",
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/USES.md"
       ]
@@ -3765,6 +3766,13 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py"
       ]
     },
+    "experiments/classical-language-closure/ROUND2-CLASS-B-CLOSURE.md": {
+      "title": "第二輪語料 181 條乙類候選逐條核審總結（Track CLF1）",
+      "local_links": [
+        "experiments/classical-language-closure/ROUND2-CLASS-B-AUDIT.tsv",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ClassicalClosure.lean"
+      ]
+    },
     "experiments/cognitive-grammar-alignment/docs/COGNITIVE-GRAMMAR-ALIGNMENT.md": {
       "title": "Cognitive Grammar Reconstructing AI Alignment, Symbolic Flow, and Conceptual Blindness (`CGG3` / Track C)",
       "local_links": [
@@ -4204,6 +4212,13 @@
         "experiments/ex8-wasm-grounding-lab/run_lab.py",
         "experiments/ex8-wasm-grounding-lab/test_lab.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean"
+      ]
+    },
+    "experiments/exchange-law-representation-lab/README.md": {
+      "title": "Exchange-Law Representation Boundary Lab",
+      "local_links": [
+        "_process/BECOMING-WORKBOARD.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean"
       ]
     },
     "experiments/formal-chinese-contract/README.md": {
@@ -8072,6 +8087,7 @@
         "experiments/real-pipeline-audit/learned-receiver/score.py",
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "papers/alignment-limits-and-co-alignment/paper-en.md",
+        "papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/LIVING-LENSES.md",
@@ -8150,6 +8166,7 @@
         "experiments/real-pipeline-audit/learned-receiver/score.py",
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "papers/alignment-limits-and-co-alignment/paper-zh.md",
+        "papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/LIVING-LENSES.zh.md",
@@ -13974,6 +13991,44 @@
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md"
       ]
     },
+    "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.md": {
+      "title": "Exchange-Law Representation & Model-to-Grammar Lifting Boundary (`Row EXR1`)",
+      "local_links": [
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "experiments/exchange-law-representation-lab/README.md",
+        "experiments/exchange-law-representation-lab/run_lab.py",
+        "experiments/exchange-law-representation-lab/test_exchange_law_representation_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GeneralizedUnfoldingSpine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GrammarLiftingBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/RepresentationObstructionWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/check_exchange_law_representation.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/test_exchange_law_representation_tampers.py",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.zh.md"
+      ]
+    },
+    "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.zh.md": {
+      "title": "交换律表征与模型向文法提升边界（`Row EXR1`）",
+      "local_links": [
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "experiments/exchange-law-representation-lab/README.md",
+        "experiments/exchange-law-representation-lab/run_lab.py",
+        "experiments/exchange-law-representation-lab/test_exchange_law_representation_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GeneralizedUnfoldingSpine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GrammarLiftingBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/RepresentationObstructionWalls.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/check_exchange_law_representation.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/test_exchange_law_representation_tampers.py",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.md"
+      ]
+    },
     "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md": {
       "title": "Flagship Spine & Extended Ledger Guide",
       "local_links": [
@@ -14490,6 +14545,7 @@
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
@@ -14563,6 +14619,7 @@
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
@@ -15417,6 +15474,80 @@
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md"
+      ]
+    },
+    "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md": {
+      "title": "Relational Foundations of Scientific Inquiry: Layered Necessity, Rival Comparison, and Adjudication",
+      "local_links": [
+        "AGENTS.md",
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalAbstraction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FallibleInquiry.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Imbalance.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/World.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/ReturningPersistenceAndMultiLevel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/ScientificInquiryNecessity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+        "sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/history/SCIENTIFIC-PHILOSOPHY.md",
+        "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.zh.md"
+      ]
+    },
+    "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.zh.md": {
+      "title": "科学探究的关系基础：分层必要性、竞争理论对照与裁定",
+      "local_links": [
+        "AGENTS.md",
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalAbstraction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FallibleInquiry.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Imbalance.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/World.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/ReturningPersistenceAndMultiLevel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/ScientificInquiryNecessity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ClassicalL2.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+        "sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/history/SCIENTIFIC-PHILOSOPHY.md",
+        "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md"
       ]
     },
     "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md": {
