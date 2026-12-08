@@ -1,7 +1,9 @@
 import OverlapGapGluing.LocalGlobalGluing
 import OverlapGapGluing.OverlapGapCore
+import OverlapGapGluing.ApproxGluingCore
 import OverlapGapGluing.XorSatJumpWall
 import OverlapGapGluing.QuantumLocalStabilityAndDepth
+import OverlapGapGluing.ApproximateGluingOplaxRG
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
 
@@ -50,7 +52,9 @@ Two proved non-entailments sit beside the picture.
 
 **What is not derived here.** That an actual algorithm, circuit or QAOA run meets the
 step-stability or cone premise with a given bound is a recognition, not a theorem. Nothing here
-bears on `P` versus `NP` beyond the two statements above.
+bears on `P` versus `NP` beyond the two statements above, and the approximate gluing / block-spin
+RG layer (`ApproxGluingCore`, `ApproximateGluingOplaxRG`) does not prove existence of a 4D
+continuum Yang–Mills mass gap as lattice spacing `a → 0`.
 -/
 
 namespace OverlapGapGluing
@@ -260,5 +264,13 @@ theorem ogp_obstruction_cannot_entail_p_ne_np :
   (Becoming.Kernel.Modal.paramIndep_of_dynamics (V := Bool) OGPLaw).cannot_entail
     (Target := fun b => b = true) (v := true) ogpWitnessParam_holds (v₀ := false)
     Bool.noConfusion
+
+/-- **Combined exact + approximate Oplax RG gluing synthesis (`ogp_three_layer_and_oplax_rg_unification`):**
+Pairs the exact three-layer OGP unification (`ThreeLayerUnification`) with the contracting
+multi-step Oplax RG approximate gluing law (`ApproximateGluingOplaxRG.OplaxRGGluingLaw`). -/
+theorem ogp_three_layer_and_oplax_rg_unification :
+    ThreeLayerUnification ∧
+      ApproximateGluingOplaxRG.OplaxRGGluingLaw ApproximateGluingOplaxRG.oplaxRGParamsWitness :=
+  ⟨ogp_three_layer_unification, ApproximateGluingOplaxRG.oplaxRGParamsWitness_holds⟩
 
 end OverlapGapGluing
