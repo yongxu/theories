@@ -1,14 +1,14 @@
 {
   "status": "passed",
-  "utc": "20261208T224747.299816Z",
+  "utc": "20261209T000911.036814Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "StatisticalLearningBounds",
   "python_optimize": true,
   "tampers_checked": true,
-  "tamper_count": 39,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224747.299816Z",
+  "tamper_count": 45,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T000911.036814Z",
   "bridge_module": "StatisticalLearningBounds",
   "compile_order": [
     "Becoming.Prelude",
@@ -320,6 +320,9 @@
     "CoAlignmentGrandUnification.NonScalarVetoPolicy",
     "AlignmentDeepFrontiers.NonConvexTrainingDynamics",
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition",
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
     "StatisticalLearningBounds"
   ],
   "source_paths": {
@@ -348,6 +351,8 @@
     "StatisticalLearningBounds.AttentionTrainingAndICL": "statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
     "StatisticalLearningBounds.LoRATangentAndNonlinearAblation": "statistical-learning-bounds/StatisticalLearningBounds/LoRATangentAndNonlinearAblation.lean",
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": "statistical-learning-bounds/StatisticalLearningBounds/AnisotropicSaddleAndImplicitCS1.lean",
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics": "statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean",
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase": "statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean",
     "StatisticalLearningBounds": "statistical-learning-bounds/StatisticalLearningBounds.lean"
   },
   "source_sha256": {
@@ -376,7 +381,9 @@
     "StatisticalLearningBounds.AttentionTrainingAndICL": "c259c94f1251caeb5f8a3e279d23ebe40227a9559aa810e55788c2b9e00cdcfc",
     "StatisticalLearningBounds.LoRATangentAndNonlinearAblation": "f98c92b8e7a3faeebd1d648823eefeb1f2151dbe88b7c0bd38dd14442ee11edd",
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": "c7b99634127a6dd5ae81a7f1a97868034d4a5f67eb647445bc61505649281d2b",
-    "StatisticalLearningBounds": "3e4508c601026b8accbfdf993efa32efa277a30d9faaef237c69e64127590601"
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics": "c21aa57a9678f71e6f92962e49553b9079b2bc42ef4f70220d3310e837e1d5e7",
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase": "c8d3171ef770eed160d3cdfc5612a788121cd77f8fcfc8f170cfc213b6a3fd1d",
+    "StatisticalLearningBounds": "85d6c09022d2e0a449fbd20cfe8c42fe848976c5f75957b5d7706c19c3eae8d2"
   },
   "transitive_import_artifact_paths": {
     "Becoming.Prelude": "becoming/Becoming/Prelude.lean",
@@ -662,7 +669,8 @@
     "OrderCondensation.MetaCaptureAndBoundaries": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
     "OrderCondensation": "order-condensation/OrderCondensation.lean",
     "CoAlignmentGrandUnification.NonScalarVetoPolicy": "coalignment-grand-unification/CoAlignmentGrandUnification/NonScalarVetoPolicy.lean",
-    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean"
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": "alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean"
   },
   "transitive_import_artifact_sha256": {
     "Becoming.Prelude": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
@@ -948,25 +956,26 @@
     "OrderCondensation.MetaCaptureAndBoundaries": "d5c715ff132705fa2ef4dd056f7f39d605b416d2a8867b64a6cc98a35df636ad",
     "OrderCondensation": "21f2548a993a2917484d34195a64e097adf3eb87c96f5491281406e9a8f7d5f2",
     "CoAlignmentGrandUnification.NonScalarVetoPolicy": "7a45b40f9d3eab9346eda1e62ab0c1ca34651afcbb7990257bdda4245cb0b2dc",
-    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": "c585c4e1fcc2d7cbda73fbb72d2047c801ced7b73ed869ab13ee3426c434f0fe"
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": "c585c4e1fcc2d7cbda73fbb72d2047c801ced7b73ed869ab13ee3426c434f0fe",
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": "3c00e86dab37c8112361aaa07b04fe4a1be8fb929e30f73d4062a7c19b94cd05"
   },
   "checker_sha256": {
-    "check_statistical_learning_bounds.py": "59fe383ee442ebe41497a5b5ecec3c56eac46e883e21d0947ed40386d403164d",
+    "check_statistical_learning_bounds.py": "cd536575f9057a2c762a857f97d1f7fef4f553d66af807e335ae2b4408088a0e",
     "module_checker.py": "805ba5443b9bf0dac5c63cab60671d04a5f4a2defeab3c28c86328d6c1c780ea",
     "check_becoming.py": "fbe680db6376a3eea8166a2167b5f31eb776b38f8c7be32df6eadafcf2d4cff2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "caa5742b5c3523fb15a40ef8e332d3bb9b8682a4",
+    "main": "3c3a5a50824f569627e089541b8befc90060d5b7",
     "copied": [
-      "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.lean",
-      "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lean",
+      "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.lean",
+      "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.lean",
       "StatisticalLearningBounds.lean",
       "check_statistical_learning_bounds.py"
     ]
   },
-  "scope": "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1, L2-statistical-learning over Mathlib): VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer variational l2-to-l1 identity & strict separation, Wall D off-span init via probabilistic-learning-backed generalization bounds, algorithmic uniform stability (Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and 2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank (deep linear layer balance conservation and depth-2 logistic mode exponential separation); ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and Becoming.Kernel.Modal.FiberSplit OOD blindness wall); EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous factorization breaking homogeneity/balance with exact flatness region, plus softening potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative independence Wall 4, and eos_SLB4Synthesis); ContinuousPACBayesAndCompression (continuous Catoni PAC-Bayes, Gaussian KL closed form, deep layer perturbation & spectral-margin PAC-Bayes, finite-code compression bounds, and flat vs. sharp non-vacuous witness); InformationTheoreticCMI (Xu-Raginsky MI bound, Steinke-Zakynthinou CMI <= m log 2 bound, and deterministic MI=top vs CMI<=log 2 wall); WidthFreeRademacherAndCovering (Ledoux-Talagrand contraction, GRS width-free peeling, dyadic Dudley chaining, Maurey L2,1 & BFT spectral covering bound, and exponential norm wall); FiniteStepSGDStability (HRS convex & nonconvex burn-in SGD stability and eta > 2/beta wall); NagarajanKolterWall (high-dimensional SGD twin-sample uniform-convergence vacuity wall and slb5_ThreeWallBoundarySynthesis); FiniteWidthNTKAndBenignOverfitting (matrix concentration, Weyl lambda_min & finite-width NTK trajectory/generalization bounds, benign overfitting excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); AttentionTrainingAndICL (Tarzanagh single-layer Softmax Attention-SVM score-gradient alignment, KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram FiberSplit impossibility wall); LoRATangentAndNonlinearAblation (explicit bilinear LoRA W_0 + B A tangent space rank <= 2r & Frobenius orthogonal complement, zero-init saddle wall, continuous balance conservation, finrank + Bessel rank-deficiency Frobenius lower bound >= (k - r) sigma_min^2, k-dim subspace & Frobenius matrix ablation Pareto walls for CONV2-H2, Rank-1 conjunctive ablation backlash for EX5-H2, and 3-XOR degree-<=2 orthogonality + cubic Omega(1/eps) saddle trap vs depth-sufficient countermodel for EX7-H3/CONV2-H3); AnisotropicSaddleAndImplicitCS1 (anisotropic SGD covariance strict-saddle exponential escape vs orthogonal-noise trapping, exact discrete Fokker-Planck generator O(eta^2) remainder without Brownian/Ito axioms, DiscreteGronwall finite-horizon L2 ODE shadowing + discrete Chernoff-Azuma & Mathlib HasCondSubgaussianMGF bridge + eta > 2/L breakdown, endogenous Woodworth Q_alpha <-> CS1 bidirectional care-cliff reversal, Lyu-Li eval-cue KKT local attractor + OOD FiberSplit for EX1-LLM G1b H1, and dual boundaries 验 ⊭ / 独 ⊭); and import-only root StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, and normative claims.",
+  "scope": "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7, L2-statistical-learning over Mathlib): VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer variational l2-to-l1 identity & strict separation, Wall D off-span init via probabilistic-learning-backed generalization bounds, algorithmic uniform stability (Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and 2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank (deep linear layer balance conservation and depth-2 logistic mode exponential separation); ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and Becoming.Kernel.Modal.FiberSplit OOD blindness wall); EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous factorization breaking homogeneity/balance with exact flatness region, plus softening potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative independence Wall 4, and eos_SLB4Synthesis); ContinuousPACBayesAndCompression (continuous Catoni PAC-Bayes, Gaussian KL closed form, deep layer perturbation & spectral-margin PAC-Bayes, finite-code compression bounds, and flat vs. sharp non-vacuous witness); InformationTheoreticCMI (Xu-Raginsky MI bound, Steinke-Zakynthinou CMI <= m log 2 bound, and deterministic MI=top vs CMI<=log 2 wall); WidthFreeRademacherAndCovering (Ledoux-Talagrand contraction, GRS width-free peeling, dyadic Dudley chaining, Maurey L2,1 & BFT spectral covering bound, and exponential norm wall); FiniteStepSGDStability (HRS convex & nonconvex burn-in SGD stability and eta > 2/beta wall); NagarajanKolterWall (high-dimensional SGD twin-sample uniform-convergence vacuity wall and slb5_ThreeWallBoundarySynthesis); FiniteWidthNTKAndBenignOverfitting (matrix concentration, Weyl lambda_min & finite-width NTK trajectory/generalization bounds, benign overfitting excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); AttentionTrainingAndICL (Tarzanagh single-layer Softmax Attention-SVM score-gradient alignment, KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram FiberSplit impossibility wall); LoRATangentAndNonlinearAblation (explicit bilinear LoRA W_0 + B A tangent space rank <= 2r & Frobenius orthogonal complement, zero-init saddle wall, continuous balance conservation, finrank + Bessel rank-deficiency Frobenius lower bound >= (k - r) sigma_min^2, k-dim subspace & Frobenius matrix ablation Pareto walls for CONV2-H2, Rank-1 conjunctive ablation backlash for EX5-H2, and 3-XOR degree-<=2 orthogonality + cubic Omega(1/eps) saddle trap vs depth-sufficient countermodel for EX7-H3/CONV2-H3); AnisotropicSaddleAndImplicitCS1 (anisotropic SGD covariance strict-saddle exponential escape vs orthogonal-noise trapping, exact discrete Fokker-Planck generator O(eta^2) remainder without Brownian/Ito axioms, DiscreteGronwall finite-horizon L2 ODE shadowing + discrete Chernoff-Azuma & Mathlib HasCondSubgaussianMGF bridge + eta > 2/L breakdown, endogenous Woodworth Q_alpha <-> CS1 bidirectional care-cliff reversal, Lyu-Li eval-cue KKT local attractor + OOD FiberSplit for EX1-LLM G1b H1, and dual boundaries 验 ⊭ / 独 ⊭); AdamWLayerNormResidualDynamics (decoupled AdamW EMA Cauchy-Schwarz step bound & absorbing L_inf box, Pre-RMSNorm scale invariance -> exact spherical rotational equilibrium eta_eff = sqrt(eta lam (2 - eta lam)) vs lambda=0 norm inflation, exponential decay of LoRA layer imbalance breaking GD conservation, 2-layer rank <= 2r vs 3-layer residual LoRA rank-3 breakdown & O(1/R) RMSNorm weak slow-harm suppression, GD L2 vs SignGD/AdamW L_inf endogenous CS1 bidirectional care-cliff reversal, and dual boundaries 验 ⊭ / 独 ⊭); DiscreteMetastabilityAndStaircase (zero-Ito finite-state Markov killed-dist dominance & Cheeger conductance bounds, exponential false-safety audit window, exact discrete birth-death Poisson hitting-time formula with matching Freidlin-Wentzell bounds & sharp limit log(T_beta(0))/beta -> Delta V, RLVR verifier-tilt exponential barrier collapse + FiberSplit, arbitrary-n Walsh-Fourier orthonormality, Abbe leap-1 staircase unlocking vs pure leap-k 3-XOR zero-gradient wall, and dual boundaries 验 ⊭ / 独 ⊭); and import-only root StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, and normative claims.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
@@ -2210,9 +2219,21 @@
         "utc": "20261208T222154.033013Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
       },
+      "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.log": {
+        "utc": "20261208T234500.768196Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T234500.768196Z"
+      },
+      "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.log": {
+        "utc": "20261208T234748.510313Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T234748.510313Z"
+      },
+      "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
       "StatisticalLearningBounds.log": {
-        "utc": "20261208T224159.418050Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
       },
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": {
         "utc": "20261208T114139.600421Z",
@@ -2414,6 +2435,22 @@
         "utc": "20261208T222154.033013Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
       },
+      "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsAxiomAudit.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
+      "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsSignatures.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
+      "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseAxiomAudit.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
+      "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseSignatures.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
@@ -2514,9 +2551,17 @@
         "utc": "20261208T222154.033013Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
       },
+      "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsEnvAudit.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
+      "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseEnvAudit.log": {
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
+      },
       "StatisticalLearningBoundsEnvAudit.log": {
-        "utc": "20261208T224159.418050Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+        "utc": "20261208T235246.115945Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T235246.115945Z"
       }
     },
     "keys": {
@@ -2829,7 +2874,10 @@
       "CoAlignmentGrandUnification.NonScalarVetoPolicy.log": "c8d6008fdec7bc3419abb01af3415d80137cdcd05b6df61245559127ef9fc226",
       "AlignmentDeepFrontiers.NonConvexTrainingDynamics.log": "84025582e360082c5c02bee94a4ddafb3c47b0d96cfd94f579ed1f00a74e864f",
       "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.log": "713d1cc405d650f3ad650f6ac402f92939ce8a497e9a276fa5868ecbeb32214d",
-      "StatisticalLearningBounds.log": "7010720503ffe3237e4c01a9f19fa61c7f7fc7bd12c722492178d4fb9a81fa0e",
+      "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.log": "2d12e9fa594047efcb7ae1fc03725bec03663387180e2931d136b981703991db",
+      "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.log": "f42f2d697ddd1707fb553e0a1f7548b75ff701f7d464ba894281a7e8dcd78221",
+      "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.log": "2712f12896b412190e672d2743cee73ffd9ca7c9dfff49eb251364eabd82b74b",
+      "StatisticalLearningBounds.log": "ce1f0da372e814f819054f66c12db5ac8cc4dfcd6d1c984ba0539e1ce7b8d2d3",
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": "ba00312ca7fa6864a679432d64979fc0e2d0d80d91f2a364214a821fd5f14836",
       "StatisticalLearningBounds_VCRademacherSignatures.log": "ec2bea576155f9ffa2c6aa23d60dab134b631425d57955867de5749653101d09",
       "StatisticalLearningBounds_PACBayesAxiomAudit.log": "9b08ce6ff59ae058ab0d5d1ab817ac2a2c357c927417f3908c924a8a6ec76f08",
@@ -2880,6 +2928,10 @@
       "StatisticalLearningBounds_LoRATangentAndNonlinearAblationSignatures.log": "75b3027067aa4e59a56dd4ca638d085f9dba77218df9d0e686465cee7b21b6b0",
       "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1AxiomAudit.log": "52a43eaada4e378c0d114b42e78c8fa90efc01d15caab1447b9d763e67fb9173",
       "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1Signatures.log": "e9812ec6a1724a47ee129dbfe7dccf66bc32f374aefd00f84c8b79dc83ef7ab8",
+      "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsAxiomAudit.log": "01810ca9f61786ddc940f9241b399c078e31f1ecdf763bdbfc27492b6e8c1608",
+      "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsSignatures.log": "8562a9d5b71a06c99c5573dad7516c39bfeeef9499d31147547f7bad6d668681",
+      "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseAxiomAudit.log": "b6f2720a3d35a51d572fb96d78de576940b2ed84d4e3ec9dc4dac23c35557ddb",
+      "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseSignatures.log": "9b6c4723c4959a6ef97dbd882f0a76441439347dd050868fae1eb6755f45037e",
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": "769c24387b08a845a794ba2e9041f269479549a307dff0f5c0c2b62ce3130781",
       "StatisticalLearningBounds_PACBayesEnvAudit.log": "869604fa4e779ef377c102c2b34ff40c884de1497600c57aea5259dd0bfecb42",
       "StatisticalLearningBounds_BanditBlindnessEnvAudit.log": "681cd436eece9e9b18677e619845b05e8f5c2c1c0b2ecbbe5ae0156b5f422c2b",
@@ -2905,12 +2957,14 @@
       "StatisticalLearningBounds_AttentionTrainingAndICLEnvAudit.log": "73e4e64abbcf825aef656806573d84e4cb46e8b642ee8c280caf81de67a7edb9",
       "StatisticalLearningBounds_LoRATangentAndNonlinearAblationEnvAudit.log": "09d51b076afcef932e1b477a52bd4f029f706f78ca5c71928d2df3ea0cf40f12",
       "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1EnvAudit.log": "4d59bf5dc29164122934d0288d68e28dd7fe273227d56c1cc7d9f067a9bd686f",
-      "StatisticalLearningBoundsEnvAudit.log": "c43123a3de45206fb2a7f9027bd02d1c5a7ed68977630d72ee638710be048da6"
+      "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsEnvAudit.log": "80aa3ab8dfe01e264cbc457bf8e9de1a7c9ff8844e898495131fd487feab735b",
+      "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseEnvAudit.log": "eeda8f51971a80dd87bf3930c7969f3e63a3303c625d496a5af9924a940441d1",
+      "StatisticalLearningBoundsEnvAudit.log": "7f419ab9ee0f1f3e8d7079a8eec1270ad4efbfe233c7807f93aaf5081a319bb1"
     },
     "seconds": {
-      "version.log": 0.051
+      "version.log": 0.257
     },
-    "wall_seconds": 1.281
+    "wall_seconds": 1.192
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -2923,16 +2977,10 @@
       "consequence-duality/dual-gluing-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
       "interface-bits/interface-bits-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -2951,15 +2999,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -2978,15 +3020,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3004,15 +3040,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3030,15 +3060,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3057,17 +3081,10 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
       "interface-bits/interface-bits-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/linear-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3086,16 +3103,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/linear-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3114,15 +3124,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3141,15 +3145,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3168,15 +3166,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3194,15 +3186,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3220,15 +3206,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3246,10 +3226,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3257,8 +3233,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3275,15 +3249,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3297,9 +3265,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3307,8 +3272,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -3318,9 +3281,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3328,8 +3288,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -3339,14 +3297,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -3428,8 +3381,6 @@
       "inquiry-root/sufficiency/runs/1791274724854453000/receipt.json",
       "inquiry-root/sufficiency/verification.json",
       "inquiry-root/sufficiency/whole-port-continuation-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
@@ -3484,8 +3435,6 @@
       "history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T130233.156038Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
@@ -3524,10 +3473,6 @@
       "deeper/renewal-recovery-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261013T094743.528770Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261013T102207.009826Z/verification.json",
@@ -3565,8 +3510,6 @@
       "history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T130233.156038Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3590,15 +3533,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3615,10 +3552,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3626,8 +3559,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3644,10 +3575,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3655,8 +3582,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3673,10 +3598,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3684,8 +3605,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3702,10 +3621,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3713,8 +3628,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3731,15 +3644,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3756,13 +3663,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -3777,13 +3680,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3800,13 +3699,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3823,13 +3718,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3846,8 +3737,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3855,8 +3744,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3873,8 +3760,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3882,8 +3767,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3900,8 +3783,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3909,8 +3790,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3927,8 +3806,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3936,8 +3813,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3954,13 +3829,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -3977,8 +3848,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -3986,8 +3855,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -4006,8 +3873,6 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4017,8 +3882,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4037,8 +3900,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -4046,8 +3907,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4062,13 +3921,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4083,13 +3938,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4104,8 +3955,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -4113,8 +3962,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4129,8 +3976,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -4138,8 +3983,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4154,13 +3997,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4175,13 +4014,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4195,7 +4030,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -4218,13 +4052,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
@@ -4239,7 +4069,6 @@
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -4254,7 +4083,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -4269,7 +4097,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -4307,13 +4134,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4329,13 +4152,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4350,8 +4169,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -4359,8 +4176,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4399,13 +4214,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4423,13 +4234,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4444,13 +4251,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4465,8 +4268,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4476,8 +4277,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4493,13 +4292,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4515,13 +4310,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4538,8 +4329,6 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4549,8 +4338,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4569,8 +4356,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4580,8 +4365,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4597,13 +4380,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4618,13 +4397,9 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "consequence-duality/dual-gluing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4640,8 +4415,6 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4651,8 +4424,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4670,13 +4441,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4690,13 +4457,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4710,13 +4473,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4730,12 +4489,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4750,12 +4506,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4770,12 +4523,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4789,7 +4539,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4799,8 +4548,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4816,12 +4563,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4836,7 +4580,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -4846,8 +4589,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4862,12 +4603,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4883,12 +4621,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4904,12 +4639,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4924,12 +4656,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -4954,8 +4683,6 @@
     ],
     "ProbabilityCore.FiniteProbKrylov": [
       "becoming-reals/becoming-reals-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
       "probability-core/probability-core-verification.json",
@@ -4965,8 +4692,6 @@
     ],
     "ProbabilityCore.DonskerVaradhan": [
       "becoming-reals/becoming-reals-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
       "probability-core/probability-core-verification.json"
@@ -5029,8 +4754,6 @@
     "Becoming.FreeEnergyCounting": [
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
-      "free-energy/free-energy-reals-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5040,7 +4763,6 @@
     ],
     "FreeEnergyReals": [
       "becoming-reals/becoming-reals-verification.json",
-      "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json"
@@ -5050,12 +4772,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5081,12 +4800,9 @@
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5102,8 +4818,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
@@ -5117,8 +4831,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
@@ -5157,8 +4869,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
@@ -5208,7 +4918,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -5218,8 +4927,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5231,12 +4938,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5247,7 +4951,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -5257,8 +4960,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5273,8 +4974,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5292,8 +4991,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5307,8 +5004,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5322,8 +5017,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -5349,8 +5042,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
@@ -5373,7 +5064,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/linear-blankets-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5381,8 +5071,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -5424,7 +5112,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -5434,8 +5121,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5462,12 +5147,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5493,7 +5175,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5627,7 +5308,6 @@
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5635,8 +5315,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5648,12 +5326,9 @@
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5664,12 +5339,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5680,7 +5352,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5693,7 +5364,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5707,7 +5377,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -5729,7 +5398,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -5749,7 +5417,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5775,12 +5442,9 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5794,7 +5458,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5810,7 +5473,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5826,7 +5488,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5834,8 +5495,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5848,7 +5507,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5868,7 +5526,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5884,7 +5541,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5904,7 +5560,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5920,7 +5575,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5940,7 +5594,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -5960,7 +5613,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5976,7 +5628,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
@@ -5991,12 +5642,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -6006,7 +5654,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -6016,8 +5663,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
@@ -6028,12 +5673,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -6043,12 +5685,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -6058,7 +5697,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -6066,8 +5704,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -6077,7 +5713,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -6087,8 +5722,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
@@ -6099,12 +5732,9 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -6114,7 +5744,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -6134,7 +5763,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -6153,7 +5781,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -6171,7 +5798,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
@@ -6187,7 +5813,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
@@ -6199,7 +5824,6 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
@@ -6229,8 +5853,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -6284,8 +5906,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -6943,6 +6563,9 @@
     ],
     "AlignmentDeepFrontiers.NonConvexTrainingDynamics": [
       "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
+    ],
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": [
+      "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
     ]
   },
   "mathlib_imports": {
@@ -7126,20 +6749,39 @@
       "Mathlib.Probability.Moments.SubGaussian",
       "Mathlib.Tactic"
     ],
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics": [
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Tactic"
+    ],
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase": [
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Order.Filter.AtTopBot.Field",
+      "Mathlib.Tactic"
+    ],
     "StatisticalLearningBounds": []
   },
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "tamper_suite": {
-    "tamper_count": 39,
-    "passed": 39,
+    "tamper_count": 45,
+    "passed": 45,
     "cases": [
       {
         "name": "olean_freshness",
         "kind": "olean_freshness",
         "passed": true,
-        "modules_checked": 26
+        "modules_checked": 28
       },
       {
         "name": "reject_sorry_in_vc_rademacher",
@@ -7365,6 +7007,42 @@
       },
       {
         "name": "neg_sgda_rich_destroys_cs1_in_regime_b",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "reject_sorry_in_adamw_residual",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('StatisticalLearningBounds.AdamWLayerNormResidualDynamics', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "reject_axiom_ito_in_metastability",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('StatisticalLearningBounds.DiscreteMetastabilityAndStaircase', 'Disallowed token or declaration keyword in source', 'axiom')"
+      },
+      {
+        "name": "neg_adamw_three_layer_rank_le_two",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_adamw_gd_preserves_care_in_regime_i",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_meta_rlvr_preserves_barrier",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_meta_pure_3xor_correlates_with_bit0",
         "kind": "lean_negative",
         "passed": true,
         "returncode": 1
@@ -15428,6 +15106,588 @@
       "kernel_checked": true
     },
     {
+      "module": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
+      "layer": "bridges-domain",
+      "theorems": 20,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwDecoupledStep"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwDecoupledTraj"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwEmaM"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwEmaV"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_emaV_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rev_geom_sum_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_ema_cauchy_schwarz_step_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_absorbing_linf_box_contraction"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_wd_overshoot_divergence_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_scale_invariant_radial_orthogonality"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rmsnorm_loss_scale_invariant"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_radial_orth_norm_recursion"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_scale_invariant_no_wd_norm_inflation"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_sgd_wd_rotational_equilibrium"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_normalized_step_rotational_equilibrium"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_lora_wd_balance_exponential_decay"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwPreRmsLoRABlock"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_two_layer_lora_rank_le_two_r"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_three_layer_residual_lora_breaks_2r_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_pre_rmsnorm_lora_nonhomogeneous_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rmsnorm_weak_signal_suppression_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_l2_vs_linf_pooling_ratios"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_vs_gd_endogenous_cs1_bidirectional_reversal"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwTrajectoryPrefix"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_finite_prefix_never_certifies"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.AdamWEquilibriumLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_dynamics_not_entails_normative"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwDecoupledStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwDecoupledTraj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwEmaM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwEmaV": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_emaV_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rev_geom_sum_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_ema_cauchy_schwarz_step_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_absorbing_linf_box_contraction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_wd_overshoot_divergence_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_scale_invariant_radial_orthogonality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rmsnorm_loss_scale_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_radial_orth_norm_recursion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_scale_invariant_no_wd_norm_inflation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_sgd_wd_rotational_equilibrium": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_normalized_step_rotational_equilibrium": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_lora_wd_balance_exponential_decay": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwPreRmsLoRABlock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_two_layer_lora_rank_le_two_r": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_three_layer_residual_lora_breaks_2r_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_pre_rmsnorm_lora_nonhomogeneous_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rmsnorm_weak_signal_suppression_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_l2_vs_linf_pooling_ratios": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_vs_gd_endogenous_cs1_bidirectional_reversal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamwTrajectoryPrefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_finite_prefix_never_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.AdamWEquilibriumLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_dynamics_not_entails_normative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 50,
+      "kernel_checked": true
+    },
+    {
+      "module": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
+      "layer": "bridges-domain",
+      "theorems": 16,
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.MetaMarkovChain"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.MetaIsStationary"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaKilledDist"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaSurvivalProb"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaExitProb"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaTruncExpHit"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaQuasiStationary"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaConductance"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_survival_step_drop"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_killed_dist_le_quasi_stationary"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_conductance_exit_prob_linear_upper"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_conductance_hitting_time_lower_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_gibbs_metastability_false_safety_horizon"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdEdgeBarrier"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdRightRate"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdLeftRate"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdHitTime"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_bd_hitTime_solves_poisson"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_freidlin_wentzell_matching_bounds_and_limit"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_rlvr_verifier_tilt_exponential_collapse"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_rlvr_double_well_fiber_split_witness"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBitSign"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaWalsh"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBoolMean"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaLeap"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_walsh_sq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_walsh_orthonormal"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_pure_k_parity_zero_low_order_gradient_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_sequential_leap1_unlocking"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaStair3Chain"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaStair3Idx"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_vs_pure_3xor_separation"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaAuditPrefix"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_finite_audit_horizon_never_certifies"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.MetaBarrierStaircaseLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_metastability_law_not_entails_normative"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.MetaMarkovChain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.MetaIsStationary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaKilledDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaSurvivalProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaExitProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaTruncExpHit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaQuasiStationary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaConductance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_survival_step_drop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_killed_dist_le_quasi_stationary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_conductance_exit_prob_linear_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_conductance_hitting_time_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_gibbs_metastability_false_safety_horizon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdEdgeBarrier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdRightRate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdLeftRate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBdHitTime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_bd_hitTime_solves_poisson": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_freidlin_wentzell_matching_bounds_and_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_rlvr_verifier_tilt_exponential_collapse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_rlvr_double_well_fiber_split_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBitSign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaWalsh": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaBoolMean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaLeap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_walsh_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_walsh_orthonormal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_pure_k_parity_zero_low_order_gradient_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_sequential_leap1_unlocking": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaStair3Chain": [
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaStair3Idx": [
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_vs_pure_3xor_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.metaAuditPrefix": [],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_finite_audit_horizon_never_certifies": [
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.MetaBarrierStaircaseLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_metastability_law_not_entails_normative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 97,
+      "kernel_checked": true
+    },
+    {
       "module": "StatisticalLearningBounds",
       "layer": "bridges-domain",
       "theorems": 0,
@@ -15441,6 +15701,7 @@
     "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AlignmentDeepFrontiers.CircuitDepthDeceptionWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AlignmentDeepFrontiers.ContinuousCompressionSpillover.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AlignmentDeepFrontiers.NonConvexRepresentationLag.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AlignmentDeepFrontiers.NonConvexTrainingDynamics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AlignmentReals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15722,13 +15983,16 @@
     "ScaleRenormalization.AxisRotationAndDuality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleRenormalization.PhaseTransitionAndRG.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleRenormalization.RenormalizationCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.lean": "c21aa57a9678f71e6f92962e49553b9079b2bc42ef4f70220d3310e837e1d5e7",
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.AlmostSureConsistency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.lean": "c7b99634127a6dd5ae81a7f1a97868034d4a5f67eb647445bc61505649281d2b",
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.AttentionTrainingAndICL.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.BanditBlindness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.ContinuousPACBayesAndCompression.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.DeepMatrixBalanceAndRank.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.lean": "c8d3171ef770eed160d3cdfc5612a788121cd77f8fcfc8f170cfc213b6a3fd1d",
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.EdgeOfStabilityWalls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.FiniteStepSGDStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -15738,7 +16002,6 @@
     "StatisticalLearningBounds.ImplicitBias.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.InformationTheoreticCMI.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.LazyRichPhaseTransition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lean": "f98c92b8e7a3faeebd1d648823eefeb1f2151dbe88b7c0bd38dd14442ee11edd",
     "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.log": "e345f8a3612ed06a1c3c49ade2cfb8ecbe9f17dc58767324d4c98e499bf6d164",
     "StatisticalLearningBounds.MaxMarginOptimizerGeometry.log": "7512b1cd139ccdd3516975d5e0d371239c94baa5a8f12681c45c86e1fba030f9",
@@ -15749,10 +16012,16 @@
     "StatisticalLearningBounds.UniformStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.VCRademacher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.WidthFreeRademacherAndCovering.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.lean": "3e4508c601026b8accbfdf993efa32efa277a30d9faaef237c69e64127590601",
+    "StatisticalLearningBounds.lean": "85d6c09022d2e0a449fbd20cfe8c42fe848976c5f75957b5d7706c19c3eae8d2",
     "StatisticalLearningBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBoundsEnvAudit.lean": "0c12320daf0f7f72fbcc4ec16b9f990e508d1b882844fb0373e2210b1743115b",
-    "StatisticalLearningBoundsEnvAudit.log": "3f5c5bd8ad0cb482326add8b56e52296a25003da8ab9bfc86d55af116e181c8c",
+    "StatisticalLearningBoundsEnvAudit.log": "b9a5ed78a74c903e2a0e2636833ef1fc07ec147b3913692869f7b91053fe3c96",
+    "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsAxiomAudit.lean": "e8570a8437183772322d3a7f2c44a302e157f2a456dc32901d506ec5f257a691",
+    "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsAxiomAudit.log": "0f3f5e16bd7e3104ed77a99d2f51b3cb6fe08ab89f5ea9478607abc61dff71be",
+    "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsEnvAudit.lean": "a497dafc15c23b8027437266cce248ec2bc43d6b8b039e9530c9376b77e63b00",
+    "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsEnvAudit.log": "f927835d10ded6fb1e9ff3f9518521c358285850d616ce2867f8566e9cd5a6c0",
+    "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsSignatures.lean": "f76582281e6f7d554b5a409c6712bccc111490d7a62443488cbf74ccf24c2285",
+    "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsSignatures.log": "cbf7f1d7452c16ac846e1a18d7e7ea4fccdae763e35b71cd0a64725ce5fee304",
     "StatisticalLearningBounds_AlmostSureConsistencyAxiomAudit.lean": "0aae2595bdbecce797da93be853b851b2f2e511434d0ddb851090880ea1105d9",
     "StatisticalLearningBounds_AlmostSureConsistencyAxiomAudit.log": "fbbc137df19dfe4c1ae3dcbcec8b73ca186a50db4ed8812de11a72ca8e8d7247",
     "StatisticalLearningBounds_AlmostSureConsistencyEnvAudit.lean": "a7dff23c4306db6846d02c18054600464c69c4199f52f77a06c404413d2e448b",
@@ -15789,6 +16058,12 @@
     "StatisticalLearningBounds_DeepMatrixBalanceAndRankEnvAudit.log": "4d8bdb28960422743e69f8820abedb25cbae0bff6dfb19ffee55e55d48ee3809",
     "StatisticalLearningBounds_DeepMatrixBalanceAndRankSignatures.lean": "f92762a0c97d376325dbfc189eb4498ef82016c02797a4d0255ccd172f2ae29e",
     "StatisticalLearningBounds_DeepMatrixBalanceAndRankSignatures.log": "7d7ad9668727db0cbee13f99054caa50f398e86e8111dacaf6a7d2f3d1eabf16",
+    "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseAxiomAudit.lean": "365c68be814131a3bcc48b9f93c978ec9baf342361cd1b490298294c68dd7db0",
+    "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseAxiomAudit.log": "fe21e3f67fa046666fa3dffd8c4935ec278d4a75709040867186beb829e3386d",
+    "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseEnvAudit.lean": "9b3c8cf3e53ff71ac17892e3496f4f6950ccd6f9d4d5759a5e993bab066b2f86",
+    "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseEnvAudit.log": "ae57fdb60fa89472dab7a078748a24617bbf3fb17dcf8aa81bb8ff5292bed794",
+    "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseSignatures.lean": "e54657af2100feae003c14ecd93fa4d878de0e03afb3dbe8a10f785138429f66",
+    "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseSignatures.log": "ab3dda30f90afd52c421b782ae520bf5bcb93048cf8f742801c736da6283dcb5",
     "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationAxiomAudit.lean": "0efdf76e2cf09e8a07221fdb8fc9bb19b14f3d71d40e4c2b0fa17a4090e04b7e",
     "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationAxiomAudit.log": "e096ccf55dab1b9b88112b30c2f1dfacbfef89e367be74f7ac422108f7734589",
     "StatisticalLearningBounds_EdgeOfStabilitySelfStabilizationEnvAudit.lean": "501c2ecbd468d875f4a70a4964f8ccc1dad2d11b3da65fa1f9dde43bd7f67aeb",
@@ -15903,7 +16178,7 @@
     "StatisticalLearningBounds_WidthFreeRademacherAndCoveringEnvAudit.log": "3616817848a11e5e311f79628bee969671e9edecae3c3f518ea9fcd0d60579fd",
     "StatisticalLearningBounds_WidthFreeRademacherAndCoveringSignatures.lean": "bbf6ba254d6957a4cdd0e9fc4804554cf0da9c299d4bd240290bc43527e25abe",
     "StatisticalLearningBounds_WidthFreeRademacherAndCoveringSignatures.log": "b0c93148fbed3e6e6b1f8928f1f7c7867929f02890825760c1bc71db2ac86bd5",
-    "check_statistical_learning_bounds.py": "59fe383ee442ebe41497a5b5ecec3c56eac46e883e21d0947ed40386d403164d",
+    "check_statistical_learning_bounds.py": "cd536575f9057a2c762a857f97d1f7fef4f553d66af807e335ae2b4408088a0e",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
