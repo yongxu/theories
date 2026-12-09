@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "study": "PGA5 Track 2: Lorentzian Causal-Set Path Integral (Exact Complex-Phase Partition Function, Sign-Problem Wall Scaling, and Smearing/Steepest-Descent Window)",
+  "epistemic_note": "Frozen BEFORE writing/running the full --write sweep (Rule 2). Defeated predictions are preserved verbatim in RESULTS.json and RESULTS.md.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "parameter_grid": {
+    "exact_sizes_N": [4, 5, 6, 7, 8],
+    "bruteforce_python_sizes_N": [4, 5],
+    "direct_labeled_c_sizes_N": [4, 5, 6, 7],
+    "inv_hbars": [0.2, 0.5, 1.0, 2.0, 1.5707963267948966],
+    "exp_a_variants": ["2D_bare", "2D_eps_0.25", "2D_eps_0.50", "4D_bare", "4D_eps_0.25", "4D_eps_0.50"],
+    "exp_b_sizes_N": [8, 12, 16, 24, 32],
+    "exp_b_inv_hbars": [0.05, 0.1, 0.2, 0.5, 1.0, 1.5707963267948966],
+    "exp_b_variants": ["2D_bare", "2D_eps_0.25", "4D_bare", "4D_eps_0.25"],
+    "exp_b_omega2d_samples": 100000,
+    "exp_b_unconstrained_chains": 16,
+    "exp_b_burn_in_sweeps": 80,
+    "exp_b_sweeps_per_chain": 6250,
+    "exp_b_sample_stride": 1,
+    "exp_c_exact_sizes_N": [6, 7, 8],
+    "exp_c_sampled_sizes_N": [12, 16, 24],
+    "exp_c_eps_values": [0.1, 0.25, 0.5],
+    "exp_c_steepest_descent_alphas": [0.0, 0.05, 0.25, 1.0],
+    "exp_c_inv_hbars": [0.5, 1.0, 1.5707963267948966],
+    "exp_c_sampled_per_ensemble": 2000
+  },
+  "predictions": [
+    {
+      "id": "P_LOR_1",
+      "claim": "The C99 128-bit bitmask + double complex kernel compiles with zero warnings under -Wall -Wextra -Werror, recovers exact OEIS A000112 unlabeled counts (16, 63, 318, 2045, 16999) and exact OEIS A001035 labeled poset counts (219, 4231, 130023, 6129859, 431723379) across N in {4, 5, 6, 7, 8}, matches pure-Python brute-force complex partition functions on N in {4, 5} to < 1e-13, and matches direct labeled C99 enumeration on N in {4, 5, 6, 7} to < 1e-12.",
+      "success_criterion": "All N in {4..8} OEIS unlabeled and labeled totals match exactly; max |Z_C - Z_Py| < 1e-13 across all (N in {4,5}, variant, 1/hbar); and max |Z_iso - Z_direct| < 1e-12 across all (N in {4,5,6,7}, variant, 1/hbar).",
+      "defeater": "Any OEIS count mismatch or complex partition function discrepancy >= 1e-13 (N in {4,5}) or >= 1e-12 (N in {6,7})."
+    },
+    {
+      "id": "P_LOR_2A",
+      "claim": "At strong coupling (1/hbar = beta = 2.0) across N in {6, 7, 8} under both 2D_bare and 4D_bare BDG, Euclidean exp(-beta * S_BD) assigns strictly higher normalized weight to height <= 3 KR-like posets (P_Euc(h <= 3)) than the Lorentzian complex-phase KR magnitude share |Z_KR| / (|Z_KR| + |Z_nonKR|).",
+      "success_criterion": "For all N in {6, 7, 8} and both variants in {2D_bare, 4D_bare} at coupling 2.0: euc_kr_h_le_3_prob > lor_kr_h_le_3_amp_share.",
+      "defeater": "Lorentzian complex-phase KR amplitude share equals or exceeds Euclidean KR probability at coupling 2.0 for any N in {6, 7, 8} in 2D_bare or 4D_bare."
+    },
+    {
+      "id": "P_LOR_2B",
+      "claim": "Pure Lorentzian complex-phase interference exp(i * S_BD / hbar) alone suppresses height in {2,3} KR posets strongly enough to invert combinatorial dominance in favor of manifold-like (height >= 4, height < N, 1.4 <= d_MM <= 4.6) posets across all N in {6, 7, 8} (|Z_manifold| > |Z_KR_h23|) for at least one (variant, 1/hbar) pair in the grid.",
+      "success_criterion": "There exists at least one variant in exp_a_variants and 1/hbar in inv_hbars such that for ALL N in {6, 7, 8}, |Z_manifold_like(N, hbar)| > |Z_KR_h23(N, hbar)|.",
+      "defeater": "Across every tested BDG variant and 1/hbar in {0.2, 0.5, 1.0, 2.0, pi/2}, height in {2,3} KR complex amplitude magnitude still exceeds or matches manifold-like amplitude magnitude at N = 8 (or fails to exceed it across N in {6, 7, 8}), showing pure phase interference alone does not rescue manifold-like dominance without additional dynamics/measure."
+    },
+    {
+      "id": "P_LOR_3A",
+      "claim": "Across N in {8, 12, 16, 24, 32} at 1/hbar in {0.2, 0.5} for both 2D_bare and 4D_bare, unconstrained posets exhibit strictly larger action variance Var(S_BD) than Omega_2D, and strictly smaller or equal average phase |<exp(i * S_BD / hbar)>_pq| (stronger sign cancellation).",
+      "success_criterion": "For all N in {8, 12, 16, 24, 32} and both {2D_bare, 4D_bare}: unconstrained Var(S_BD) > omega2d Var(S_BD), and at 1/hbar = 0.2 across all resolved N (above 3*sigma_MC), unconstrained |<exp(i*S/hbar)>_pq| < omega2d |<exp(i*S/hbar)>_pq|.",
+      "defeater": "Omega_2D exhibits larger action variance or stronger sign cancellation than unconstrained posets at any tested N in {8, 12, 16, 24, 32}."
+    },
+    {
+      "id": "P_LOR_3B",
+      "claim": "In the sign-problem exponential wall fit over N in {8, 12, 16, 24, 32}, unconstrained KR entropy produces a super-linear/quadratic sign-problem wall exponent: Var(S_BD) ~ N^alpha with alpha_unconstrained >= 1.50 (strictly exceeding alpha_omega2d) and resolved -ln|<exp(i * S_BD / hbar)>_pq| ~ N^gamma with gamma_unconstrained >= 1.20 > gamma_omega2d for 4D_bare (at 1/hbar = 0.05 or 0.1 where signal remains resolved above 3*sigma_MC).",
+      "success_criterion": "For 4D_bare: alpha_var_unconstrained >= 1.50 and alpha_var_unconstrained > alpha_var_omega2d; and for at least one resolved 1/hbar in {0.05, 0.1, 0.2} with >= 3 resolved N points, gamma_unconstrained >= 1.20 and gamma_unconstrained > gamma_omega2d.",
+      "defeater": "Unconstrained Var(S_BD) or -ln|<exp(i*S/hbar)>| scales sub-linearly/linearly (alpha < 1.50 or gamma < 1.20) or no more steeply than Omega_2D."
+    },
+    {
+      "id": "P_LOR_4A",
+      "claim": "Across exact N in {6, 7, 8} (unconstrained) and sampled N in {12, 16, 24} (both unconstrained and Omega_2D) at 1/hbar = 1.0, epsilon-smearing (eps in {0.1, 0.25, 0.5}) increases the phase-quenched effective sample fraction |<exp(i * S_BD^(eps) / hbar)>_pq|^2 relative to bare BDG in both 2D and 4D while preserving exact S -> -S sign-reversal symmetry.",
+      "success_criterion": "Exact sign-reversal residual ||Z(+S)| - |Z(-S)|| < 1e-13 across N in {6, 7, 8}; and for at least eps in {0.1, 0.25} at 1/hbar = 1.0, smeared |<exp(i*S/hbar)>_pq|^2 > bare |<exp(i*S/hbar)>_pq|^2 across all N in {6, 7, 8} (unconstrained) and N in {12, 16, 24} (unconstrained and Omega_2D) for both 2D and 4D.",
+      "defeater": "Smearing fails to improve effective sample fraction over bare BDG at 1/hbar = 1.0 or breaks S -> -S magnitude symmetry."
+    },
+    {
+      "id": "P_LOR_4B",
+      "claim": "Discrete steepest-descent phase damping w_SD(C) = exp(-alpha * <|Delta S|^2>_Hasse / hbar^2) * exp(i * S_BD(C) / hbar) (alpha = 0.25, 1/hbar = 1.0) preserves exact S -> -S symmetry (no Euclidean sign flip) AND strictly suppresses KR (2 <= height <= 3) relative to height >= 3 diamond-like posets (increasing |Z_diamond| / |Z_KR_h23| over undamped alpha = 0.0) across exact N in {6, 7, 8} and sampled N in {12, 16, 24} for 4D_bare and 4D_eps_0.25.",
+      "success_criterion": "Exact S -> -S magnitude symmetry residual < 1e-13; and for both 4D_bare and 4D_eps_0.25 at 1/hbar = 1.0, alpha = 0.25 yields strictly larger |Z_diamond_ge3| / |Z_KR_h23| (on exact N in {6, 7, 8}) and larger mean damping ratio <w_mag>_diamond / <w_mag>_KR (on sampled N in {12, 16, 24}) than alpha = 0.0.",
+      "defeater": "Discrete steepest-descent phase damping fails to suppress KR relative to diamond-like posets (or instead suppresses diamonds more than KR) in 4D_bare or 4D_eps_0.25."
+    }
+  ]
+}
