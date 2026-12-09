@@ -3,29 +3,41 @@
 
 export const TRUST_BADGE_META = {
   VERIFIED_S1_DUAL_KERNEL: {
-    zh: 'S1 双核已验',
-    en: 'S1 Dual-Kernel Verified',
+    zh: '双核已验（形式骨架 S1）',
+    en: 'Dual-Kernel Verified (S1)',
     tone: 'ok',
-    explain: '结构结论基于原生骨架文（L1），经有限枚举、可重放归约或可验证书，并由独立双核复算通过。',
+    explain: '结论基于您核对确认的原生条件骨架，经本机两套独立内核复算通过（改 1 比特即拒收）。',
   },
   COUNTEREXAMPLE_EVAL_VERIFIED: {
     zh: '反例已由文核验真',
     en: 'Counterexample Verified by Wen Evaluator',
     tone: 'warn',
-    explain: '分离或精化反例见证 σ* 已由零可信基膨胀的自举求值核直接代入验证成立。',
+    explain: '反例情境 σ* 已由本机求值核直接代入验证成立，无需额外信任。',
   },
   SMT_ATTESTED_UNCERTIFIED: {
-    zh: 'SMT 已验·未双核签收',
+    zh: '符号求解已验·未双核签收',
     en: 'SMT Attested · Uncertified',
     tone: 'warn',
-    explain: '由符号求解器给出不可满足判定，但尚未转化为可独立重放的双核证书，绝不冒充 S1 双核签收。',
+    explain: '由符号求解器给出不可满足判定，但尚未转化为可独立重放的双核证书，绝不冒充双核签收。',
   },
   S2_UNTRUSTED_SKETCH: {
-    zh: 'S2 骨架草案·需人核对',
-    en: 'S2 Untrusted Sketch · Human Check Required',
+    zh: '自然语言映射需人核对（S2 草案）',
+    en: 'Prose Mapping Requires Human Check (S2)',
     tone: 's2',
-    explain: '自由自然语言到算子骨架的归约永远可错（验 ⊭）；请先核对上方骨架文是否忠实于原意。',
+    explain: '自然语言翻译到条件骨架的过程永远可能有偏差（验 ⊭）；请先核对上方骨架文是否忠实于原意。',
   },
+};
+
+export const PLAIN_PRESET_TITLES = {
+  GV01_jieze_vs_rl_proxy_drain: '竭泽而渔 ⇄ AI 强化学习掏空底座（异名同实）',
+  GV02_grab_stable_pine_vs_bird: '悬崖古松 vs 飞鸟：“抓则稳”（同名异实）',
+  GV03_single_vs_multi_agent_shared_bay: '单机合规 vs 多主体并发海湾（换境失效）',
+  GV04_strict_refinement_intact_anchored_chain: '抓完好固着铁索 ⊑ 抓则稳（补全省略前提）',
+  GV05_co_instantiates_law_two_lakes_vs_probe_aliasing: '双湖盲区 × 模型探针混叠（同属只看摘要致盲）',
+  GV06_co_instantiates_law_mobius_vs_crossed_kpi: '莫比乌斯环 × 交叉考核失真（同属局部合规整体冲突）',
+  GV07_normative_open_locus_s3: '跨代代价分担（价值取舍 · 机器不代裁）',
+  GV08_unmapped_yet_ru_and_prose_ceiling: '水能载舟与未知词「如」（保留未知 · 不猜填）',
+  GV09_vacuity_bot_iso_bot_trap: '空壳矛盾陷阱（拒绝把两堆矛盾判成同构）',
 };
 
 export const VERDICT_META = {
@@ -52,10 +64,10 @@ export const VERDICT_META = {
   },
   FIBER_SPLIT_HOMONYM: {
     glyph: '缺',
-    zh: '同名异实 · 裂纤分叉',
+    zh: '同名异实 · 隐含前提分叉',
     en: 'Fiber-Split Homonym',
     tone: 'bad',
-    summary: '表层用词相同或高度重合，但底下隐含变量把情境撕成不相容纤维，不可混为一谈。',
+    summary: '表层用词相同或高度重合，但底下隐含变量把情境撕成两条相反分支，不可混为一谈。',
   },
   CO_INSTANTIATES_LAW: {
     glyph: '律',
@@ -401,7 +413,7 @@ export const FALLBACK_PARENT_LAWS = [
 export const MOTHER_SCRIPTURE_CHAPTERS = [
   {
     id: 'ch1_modal',
-    title_zh: '卷一 · 观盲与域闭（商影不可辨律）',
+    title_zh: '卷一 · 观盲律（为什么只看摘要必然失明）',
     title_en: 'Book I · Modal Closure & Quotient Blindness',
     summary_zh: '证明凡只经固定关系或有损摘要读取世界的判据，必对同纤维内的差异失明。',
     summary_en: 'Proves that any classifier factored through a fixed relation or lossy summary cannot separate states colliding in the same fiber.',

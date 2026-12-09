@@ -295,6 +295,46 @@ body {
   line-height: 1.45;
 }
 
+.lw-inline-link {
+  margin-top: .2rem;
+  padding: .24rem .55rem;
+  border: 1px solid var(--lw-border-hi);
+  border-radius: 4px;
+  background: var(--lw-jade-bg);
+  color: var(--lw-jade);
+  font-size: .76rem;
+  text-align: left;
+}
+
+.lw-inline-link:hover {
+  background: #1d3c30;
+}
+
+.lw-laws-toggle {
+  font-size: .8rem;
+  padding: .36rem .72rem;
+}
+
+.lw-laws-drawer {
+  margin-bottom: .9rem;
+  padding: .8rem .95rem;
+  border: 1px solid var(--lw-border);
+  border-radius: 8px;
+  background: var(--lw-surface);
+}
+
+.lw-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .6rem;
+}
+
+.lw-preset-more {
+  font-size: .82rem;
+  padding: .4rem .72rem;
+  border-style: dashed;
+}
+
 .lw-submode-bar {
   display: flex;
   align-items: center;

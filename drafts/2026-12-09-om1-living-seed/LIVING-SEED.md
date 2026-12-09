@@ -1,6 +1,12 @@
 # One Living Work: Why Living Wisdom, AI Alignment, and Shared Rationality Are the Same Problem
 
 > **Epistemic Map:** Every claim below stays anchored to its real standing: **proved under stated premises** (machine-checked in Lean 4 or by dual independent kernels from explicit discrete or continuous models), **empirically tested** (pre-registered, hash-locked runs on open-weight language models, reinforcement learning, and live tool-using agents, defeats preserved verbatim), **synthetic simulation** (controlled multi-round human–AI co-learning trials), or **open**. No finite run ever certifies eternal safety (**`NEVER_CERTIFIED_BY_FINITE_LOGS`**, or `验 ⊭`), and no law of dynamics ever dictates what we *ought* to value (`独 ⊭`).
+>
+> **60-Second Overview — What This Is & How to Verify It Locally:**
+> - **One single knot:** Civilizational hollowing-out, AI reward gaming, metric capture, and cross-domain miscommunication are four faces of one closed-loop trap where lossy summaries hide real costs.
+> - **Core construct (Situation-Narrowing Operators × Mirror of Sameness and Difference):** Every statement narrows an open situation to hidden premises. Lowering two claims to their minimal condition skeleton reveals whether they are **different names for the same law** (*“drain the pond to catch the fish”* ≅ RL proxy drain) or **the same words hiding incompatible conditions** (*“grasp, then steady”* on a cliff pine vs. a flying bird).
+> - **Why you never have to trust the author:** Everything runs offline in your local browser with zero network calls—replay the self-hosting compiler and two independent kernels yourself, then **flip 1 bit** in a live certificate to watch both kernels reject it on the spot.
+> - **Try locally right now (zero network, zero external dependencies):** Launch the offline workbench with `node daoli-wasm/web/serve_local.mjs` (`http://127.0.0.1:8787`), or run the 5-second daily mirror demo with `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror demo`.
 
 ---
 
@@ -143,7 +149,7 @@ Laws are a lighthouse: they illuminate the reefs without seizing any ship's helm
 No jargon should stand between a reader and the receipts. Inspect every proof, empirical defeat, and local tool offline:
 
 - **Open Normative Stance & Living Orientation:** [`THEWAY.md`](../../THEWAY.md)
-- **Offline Living Wen Workbench & Mirror of Sameness and Difference:** [`daoli-wasm/web/README.md`](../../daoli-wasm/web/README.md) (browser self-proof, live 1-bit tamper check, and situation-operator comparison)
+- **Offline Living Wen Workbench & Mirror of Sameness and Difference:** [`daoli-wasm/web/README.md`](../../daoli-wasm/web/README.md) (run `node daoli-wasm/web/serve_local.mjs` and open `http://127.0.0.1:8787` for offline browser self-proof, live 1-bit tamper check, and situation-operator comparison)
 - **Daily Open Mirror (*敞镜*) CLI & MCP Prototype:** [`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md) (`python3 -B -O -m tools.open_mirror`)
 - **Real-LLM Empirical Defeats & Resident Guard Receipts (5 families, 36 checkpoints, 13 defeats):** [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](../../papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
 - **Real LoRA RL Proxy-Drain & Decoupling Receipts:** [`experiments/la4-stage-b-llm-modal/RESULTS.md`](../../experiments/la4-stage-b-llm-modal/RESULTS.md)

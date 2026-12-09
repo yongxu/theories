@@ -214,8 +214,23 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     renderSelfProofTimeline(box, selfProof);
     assertNoInlineStyle(box);
     const t2 = collectText(box);
-    assert.match(t2, /全链本地离线自证通过/);
+    if (selfProof.all_native_wasm) {
+      assert.match(t2, /全链本地离线自证通过（全部零外部导入 WASM 沙箱实跑）/);
+    } else {
+      assert.match(t2, /4\/5 步零导入 WASM 沙箱通过 \+ 1\/5 步参考核回退/);
+      assert.doesNotMatch(t2, /全部 5 步计算均在您本机浏览器的零外部导入 WebAssembly 沙箱内完成/);
+    }
     assert.match(t2, /wen-stage2 == wen-stage3/);
+
+    // Also verify all-native WASM banner renders cleanly when all 5 steps are native WASM
+    renderSelfProofTimeline(box, {
+      ...selfProof,
+      all_native_wasm: true,
+      wasm_native_count: 5,
+      fallback_count: 0,
+      steps: selfProof.steps.map((s) => ({ ...s, fallback: false, wasm_native: true, status_label: s.id === 'wen_sitop_replay' ? 'SELF-HOSTED PASS' : s.status_label })),
+    });
+    assert.match(collectText(box), /全链本地离线自证通过（全部零外部导入 WASM 沙箱实跑）/);
 
     renderScriptureChapter(box, MOTHER_SCRIPTURE_CHAPTERS[0], 'zh', { showCore7: true, core7Text: c7Out.core7_asm });
     assertNoInlineStyle(box);

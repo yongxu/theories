@@ -143,7 +143,7 @@ export async function runSitopCompare({
             trust_badge: effectiveBadge,
             skeleton_trust_badge: rawBadge,
             layer_badges: cmpRes.layer_badges || { prose_to_sketch: sketchOrigin, skeleton_relation: rawBadge },
-            engine_label: 'wen-sitop.wasm（自举文核）',
+            engine_label: '本机自举文核 wen-sitop.wasm（改 1 比特即拒收）',
             overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
             ...dcertInfo,
           };
@@ -278,7 +278,7 @@ export async function runSitopCompare({
     matched_laws: matchedLaws,
     dropped_terms: droppedTerms,
     consensus_4q: consensus4q,
-    engine_label: '双核锚定 · 差分参考模式',
+    engine_label: '本机双核离线复算（改 1 比特即拒收）',
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
     normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
     ...dcertInfo,
@@ -419,6 +419,8 @@ export async function runSelfProofChain({
           id: 'wen_sitop_replay',
           title: '步骤 2 · 情境算子自举核重放（wen-sitop.wasm）',
           ok,
+          fallback: false,
+          wasm_native: true,
           status_label: ok ? 'SELF-HOSTED PASS' : 'FAIL',
           ms: Math.round(nowMs() - s0),
           detail: `wen-sitop.wasm 现场重放通过（零浮点、0 导入；空壳 ⊥ ≅ ⊥ 拒判 VACUOUS_CONFLICT；存耗器 3 步击穿→退${compileParityNote}）。`,
@@ -433,13 +435,15 @@ export async function runSelfProofChain({
           const r = decodeJson(cggInvoke(17, JSON.stringify({ text: '抓则稳', context: '登危崖，见铁索' })));
           fallbackOk = Boolean(r?.ok && r?.verdict?.kind === 'DingV');
           detail = fallbackOk
-            ? 'wen-sitop.wasm 尚未打包进当前 dist/；已自动执行情境反推参考核现场重放（「登危崖，见铁索，抓则稳」→ 定 · 信息未擦除=true）。'
+            ? '当前预览包尚未打包 wen-sitop.wasm；已诚实回退至同源参考核现场重放（「登危崖，见铁索，抓则稳」→ 定 · 信息未擦除=true）。'
             : '情境反推参考核重放失败。';
         }
         steps.push({
           id: 'wen_sitop_replay',
           title: '步骤 2 · 情境算子核重放（wen-sitop.wasm）',
           ok: fallbackOk,
+          fallback: true,
+          wasm_native: false,
           status_label: fallbackOk ? 'FALLBACK PASS' : 'PENDING',
           ms: Math.round(nowMs() - s0),
           detail,
@@ -537,8 +541,13 @@ export async function runSelfProofChain({
   }
 
   const ok = steps.every((s) => s.ok);
+  const fallbackCount = steps.filter((s) => s.fallback).length;
+  const wasmNativeCount = steps.filter((s) => s.ok && !s.fallback).length;
   return {
     ok,
+    all_native_wasm: ok && fallbackCount === 0,
+    wasm_native_count: wasmNativeCount,
+    fallback_count: fallbackCount,
     total_ms: Math.round(nowMs() - tStart),
     steps,
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',

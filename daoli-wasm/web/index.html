@@ -3,7 +3,7 @@
 <body>
 <header class="lw-header">
   <div class="lw-brand-group">
-    <a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>活文工作台<small>情境收窄算子 · 同异之镜 · 双核自证</small></span></a>
+    <a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>活文工作台<small>离线可验 · 改 1 比特即拒收</small></span></a>
   </div>
   <nav class="lw-nav" aria-label="主工作台三屏">
     <button type="button" class="lw-nav-btn" id="nav-screen-mirror" data-living-screen="screen-mirror" aria-selected="true">一 · 问境与同异之镜</button>
@@ -12,7 +12,7 @@
   </nav>
   <div class="lw-hdr-right">
     <button type="button" id="mode-toggle-audit" class="lw-mode-toggle" aria-pressed="false">专业审计模式 / Audit Workbench</button>
-    <span class="lw-offline-pill">本地离线 · 零外联 · 零导入</span>
+    <span class="lw-offline-pill">本地离线 · 零联网 · 零外部依赖</span>
   </div>
 </header>
 
@@ -25,11 +25,12 @@
         <div>
           <p class="eyebrow">屏一 · 问境得理与同异之镜</p>
           <h1 class="lw-hero-title">万物皆是“收窄情境”的算子</h1>
-          <p class="lw-hero-sub">放进一句话，反推出它未说出口的隐含前提；对照两段跨时代、跨学科的表达，照出它们究竟是<em>异名同实</em>，还是<em>同名异实</em>。</p>
+          <p class="lw-hero-sub">每说一句话，本质上都在把敞开的现实收窄到某些隐含前提里。把两段跨时代、跨学科的表达拆回最小条件骨架，立刻照出它们究竟是<em>异名同实</em>，还是<em>同名异实</em>。</p>
         </div>
         <div class="lw-boundary-strip">
           <span><strong>验 ⊭</strong> 有限校验永不替现实签发永恒安全证书</span>
           <span><strong>独 ⊭</strong> 结构规律照亮暗礁，永不替生命立心</span>
+          <button type="button" id="lw-jump-tamper-proof" class="lw-inline-link">不想轻信作者？去「二 · 自证之经」亲手改 1 比特试毒 →</button>
         </div>
       </div>
 
@@ -40,10 +41,12 @@
         </div>
         <div id="lw-parent-laws" class="lw-law-strip"></div>
       </div>
+      <div id="lw-parent-laws-drawer" class="lw-laws-drawer" hidden></div>
 
       <!-- 双表达比对：同异之镜 -->
       <div id="lw-compare-pane">
         <div id="lw-compare-presets" class="lw-preset-strip" aria-label="精选跨时代对照样例"></div>
+        <div id="lw-compare-presets-extra" class="lw-preset-strip" aria-label="更多对照样例" hidden></div>
 
         <div class="lw-dual-grid">
           <div class="lw-card">
@@ -65,7 +68,7 @@
         <div class="lw-control-bar">
           <label class="lw-origin-check">
             <input type="checkbox" id="lw-origin-l1">
-            <span>我已核对上方骨架文，按原生骨架文（L1）送交双核复算（取消勾选则严守 S2 映射标注）</span>
+            <span>我已核对上方骨架文，按原生骨架文（跳过自然语言猜测）送交独立双核复算</span>
           </label>
           <button type="button" id="lw-run-compare" class="primary">立即照见同异</button>
         </div>
@@ -98,10 +101,10 @@
         <div>
           <p class="eyebrow">屏二 · 自证之经</p>
           <h1 class="lw-hero-title">一卷在浏览器里当场自证的《文理母经》</h1>
-          <p class="lw-hero-sub">不必轻信任何声明：一键在您本机的零导入沙箱里重跑<em>编译器自编译不动点</em>、<em>情境算子核</em>、<em>异构双核互验</em>、<em>高阶元证与对角缝</em>，并亲手注入 <em>1 比特篡改</em> 看它被当场拒收。</p>
+          <p class="lw-hero-sub">不必轻信任何声明：一键在您本机的零联网沙箱里重跑<em>编译器自编译不动点</em>、<em>情境算子核</em>、<em>两个独立内核互验</em>、<em>高一阶元证与对角缝</em>，还可以<strong>亲手翻转 1 比特</strong>看它被当场拒收。</p>
         </div>
         <div class="lw-boundary-strip">
-          <span><strong>不自封</strong> 把对角线间隙与 Sort (u+1) 阶层写进经文</span>
+          <span><strong>不自封</strong> 把对角线不可说尽定理与高阶分层写进经文</span>
           <span><strong>双核锚</strong> 冻结 Rust 核 × 自举文核 独立互验</span>
         </div>
       </div>
@@ -109,12 +112,16 @@
       <div class="lw-selfproof-hero">
         <div class="lw-band-hdr">
           <div>
-            <div class="lw-band-kicker">一键现场 3 秒离线全链自证</div>
+            <div class="lw-band-kicker">一键现场离线全链自证</div>
             <h2 class="lw-sec-title">5 步实跑全链路（全部本机执行 · 零伪造）</h2>
           </div>
-          <button type="button" id="lw-run-selfproof" class="primary">运行全链离线自证</button>
+          <div class="lw-action-row">
+            <button type="button" id="lw-run-selfproof" class="primary">运行全链离线自证</button>
+            <button type="button" id="lw-screen2-tamper-btn" class="quiet lw-tamper-btn">亲手翻转 1 比特试毒</button>
+          </div>
         </div>
-        <p class="lw-band-note">依次实测：① 自举编译器比特不动点（wen-stage2 == wen-stage3）· ② 情境算子自举核（wen-sitop.wasm）· ③ 冻结 Rust 核 × 自举文核双核复算 · ④ 高阶元证 Sort (u+1) + Diagonal.gap_unsaid · ⑤ 1 比特篡改与污点偷渡双核拦截。</p>
+        <p class="lw-band-note">依次实测：① 自举编译器比特不动点（wen-stage2 == wen-stage3）· ② 情境算子核重放（wen-sitop.wasm）· ③ 冻结 Rust 核 × 自举文核双核复算 · ④ 高一阶元证（Sort (u+1)）与对角缝（Diagonal.gap_unsaid）· ⑤ 1 比特篡改与污点偷渡双核拦截。</p>
+        <div id="lw-screen2-tamper-slot" class="lw-tamper-slot" hidden></div>
         <div id="lw-selfproof-output" aria-live="polite"></div>
       </div>
 
@@ -176,10 +183,10 @@
     </label>
     <label class="lw-fb-field">
       <span>卡在哪个词或哪一步？</span>
-      <input type="text" id="lw-fb-friction" class="lw-fb-input" placeholder="例如：纤维分裂 / 局境守卫">
+      <input type="text" id="lw-fb-friction" class="lw-fb-input" placeholder="例如：条件骨架 / 换境重开">
     </label>
     <label class="lw-fb-field">
-      <span>尚未覆盖的真实情境（unmapped_edge）</span>
+      <span>尚未覆盖的真实两难情境（导出字段 unmapped_edge）</span>
       <input type="text" id="lw-fb-unmapped" class="lw-fb-input" placeholder="输入您最想比对或反推的一句现实两难">
     </label>
     <label class="lw-fb-field">

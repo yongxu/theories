@@ -2,6 +2,7 @@
 // Strict CSP safe: zero innerHTML, zero inline style attributes, zero external URLs, zero telemetry.
 import {
   TRUST_BADGE_META,
+  PLAIN_PRESET_TITLES,
   VERDICT_META,
   OPEN_SUBCODE_META,
   FALLBACK_COMPARE_PRESETS,
@@ -133,15 +134,15 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     'data-band': 'mapping-layer',
   });
   const mapHeader = el('div', { class: 'lw-band-hdr' },
-    el('span', { class: 'lw-band-kicker' }, '第一层 · 句意归约映射层（自然语言 → 算子骨架）'),
+    el('span', { class: 'lw-band-kicker' }, '第一层 · 自然语言到条件骨架的翻译（永远可错，须由人核对）'),
     el('span', { class: `lw-pill ${isNativeL1 ? 'is-ok' : 'is-s2'}` },
-      isNativeL1 ? '原生骨架文 [L1 形式输入]' : '句意归约映射 [S2 需人核对 / 验⊭]'),
+      isNativeL1 ? '原生骨架文（已核对形式输入）' : '句意归约映射 [S2 需人核对 / 验⊭]'),
   );
   mapBand.append(mapHeader);
   mapBand.append(el('p', { class: 'lw-band-note' },
     isNativeL1
-      ? '当前直接以原生骨架文（L1）送检，不经自然语言猜测；但将其对应回现实世界依然受「验 ⊭」约束。'
-      : '自然语言到上方骨架文的归约永远可错（验 ⊭），不佩戴 S1 双核签收徽章。您可以直接修改上方骨架文，或核对无误后点击「按原生骨架文 L1 复算」。',
+      ? '当前直接按您核对过的原生骨架文送交独立双核复算，不经自然语言猜测；但将其对应回现实世界依然受「验 ⊭」约束。'
+      : '自然语言翻译成上方骨架文永远可能有偏差（受「验 ⊭」约束），绝不佩戴最高级双核签收徽章。您可以直接改写上方骨架文，或核对无误后勾选上方「按原生骨架文复算」并点击「立即照见同异」。',
   ));
   const formatDroppedItem = (d, side = '') => {
     if (typeof d === 'string') return side ? `${side}：${d}` : d;
@@ -177,22 +178,22 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     el('div', { class: 'lw-verdict-title-row' },
       el('span', { class: `lw-glyph-seal is-${vMeta.tone}` }, vMeta.glyph),
       el('div', {},
-        el('div', { class: 'lw-band-kicker' }, '第二层 · 骨架结构裁决层（独立核复算）'),
+        el('div', { class: 'lw-band-kicker' }, '第二层 · 条件骨架之间的结构比对（本机独立核复算）'),
         el('h3', { class: 'lw-verdict-heading' }, vMeta.zh),
       ),
     ),
     el('div', { class: 'lw-badge-stack' },
       el('span', { class: `lw-pill is-${badgeMeta.tone}`, 'data-trust-badge': effectiveBadge }, `[${badgeMeta.zh}]`),
-      (!isNativeL1 && skeletonBadgeKey !== effectiveBadge)
-        ? el('span', { class: `lw-pill is-${skeletonBadgeMeta.tone}`, 'data-skeleton-badge': skeletonBadgeKey },
-            `骨架本身：${skeletonBadgeMeta.zh}`)
-        : null,
       result.engine_label
-        ? el('span', { class: 'lw-pill is-neutral' }, `核引擎：${result.engine_label}`)
+        ? el('span', { class: 'lw-pill is-neutral' }, result.engine_label)
         : null,
     ),
   );
   structBand.append(verdictTop);
+  if (!isNativeL1 && skeletonBadgeKey !== effectiveBadge) {
+    structBand.append(el('p', { class: 'lw-band-note', 'data-skeleton-badge': skeletonBadgeKey },
+      `骨架说明：若您确认上方骨架文准确反映了原意，则这两套骨架本身的结构关系为「${skeletonBadgeMeta.zh}」（勾选上方复选框即可切换为原生骨架文双核签收）。`));
+  }
 
   const openSubcode = result.open_subcode || result.subcode || null;
   if (openSubcode && OPEN_SUBCODE_META[openSubcode]) {
@@ -480,20 +481,40 @@ export function renderSelfProofTimeline(container, result) {
   if (!result || typeof result !== 'object') return;
   const steps = Array.isArray(result.steps) ? result.steps : [];
   const allPass = Boolean(result.ok);
+  const fallbackCount = Number.isInteger(result.fallback_count)
+    ? result.fallback_count
+    : steps.filter((s) => s.fallback || s.status_label === 'FALLBACK PASS').length;
+  const nativeWasmCount = Number.isInteger(result.wasm_native_count)
+    ? result.wasm_native_count
+    : steps.filter((s) => s.ok && !s.fallback && s.status_label !== 'FALLBACK PASS').length;
+  const allNativeWasm = allPass && fallbackCount === 0;
+
+  const bannerTitle = allNativeWasm
+    ? '全链本地离线自证通过（全部零外部导入 WASM 沙箱实跑）'
+    : allPass
+      ? `本地离线自证完成：${nativeWasmCount}/${steps.length} 步零导入 WASM 沙箱通过 + ${fallbackCount}/${steps.length} 步参考核回退`
+      : '自证完成（含失败或未就绪项）';
+  const bannerPill = allNativeWasm
+    ? `总耗时 ${result.total_ms ?? 0} ms · ${steps.length}/${steps.length} 步全 WASM 通过`
+    : `总耗时 ${result.total_ms ?? 0} ms · ${nativeWasmCount}/${steps.length} WASM + ${fallbackCount}/${steps.length} 参考回退`;
+  const bannerNote = allNativeWasm
+    ? '全部 5 步计算均在您本机浏览器的零外部导入 WebAssembly 沙箱内完成，零联网、零上传；遵循「验 ⊭」：通过本地自证仅代表当前算力链条无误，永不替现实签发永恒安全证书。'
+    : '其中 4 步核心验证均在您本机零外部导入 WebAssembly 沙箱内实跑完成；步骤 2 因当前预览包尚未放入 wen-sitop.wasm，诚实降级为同源参考核回退（绝不冒充全量自举 WASM）；且遵循「验 ⊭」，有限测试永不替现实签发永恒安全证书。';
+
   const banner = el('div', {
-    class: `lw-selfproof-banner ${allPass ? 'is-ok' : 'is-warn'}`,
+    class: `lw-selfproof-banner ${allNativeWasm ? 'is-ok' : 'is-warn'}`,
     'data-panel': 'self-proof-result',
+    'data-all-native-wasm': String(allNativeWasm),
   },
     el('div', { class: 'lw-band-hdr' },
-      el('strong', {}, allPass ? '全链本地离线自证通过' : '自证完成（含降级或未就绪项）'),
-      el('span', { class: `lw-pill ${allPass ? 'is-ok' : 'is-warn'}` },
-        `总耗时 ${result.total_ms ?? 0} ms · ${steps.filter((s) => s.ok).length}/${steps.length} 步通过`),
+      el('strong', {}, bannerTitle),
+      el('span', { class: `lw-pill ${allNativeWasm ? 'is-ok' : 'is-warn'}` }, bannerPill),
     ),
-    el('p', { class: 'lw-band-note' }, '全部计算均在您本机浏览器的零导入 WebAssembly 沙箱内完成，零网络上传；遵循「验 ⊭」：通过本地自证仅代表当前算力链条无误，永不替现实签发永恒安全证书。'),
+    el('p', { class: 'lw-band-note' }, bannerNote),
   );
   const list = el('div', { class: 'lw-step-list' });
   for (const st of steps) {
-    const cls = st.ok ? 'is-ok' : st.skipped ? 'is-warn' : 'is-bad';
+    const cls = st.ok && !st.fallback && st.status_label !== 'FALLBACK PASS' ? 'is-ok' : (st.ok || st.skipped) ? 'is-warn' : 'is-bad';
     const row = el('div', { class: `lw-step-card ${cls}`, 'data-step-id': st.id || '' },
       el('div', { class: 'lw-band-hdr' },
         el('span', { class: 'lw-mini-title' }, `${st.ok ? '✓' : st.skipped ? '○' : '✗'} ${st.title}`),
@@ -760,7 +781,10 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
 
   // Screen 1 Elements
   const presetStrip = document.querySelector('#lw-compare-presets');
+  const presetExtraStrip = document.querySelector('#lw-compare-presets-extra');
   const lawStrip = document.querySelector('#lw-parent-laws');
+  const lawsDrawer = document.querySelector('#lw-parent-laws-drawer');
+  const jumpTamperBtn = document.querySelector('#lw-jump-tamper-proof');
   const leftProseEl = document.querySelector('#lw-left-prose');
   const rightProseEl = document.querySelector('#lw-right-prose');
   const leftSketchEl = document.querySelector('#lw-left-sketch');
@@ -769,15 +793,41 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
   const originToggleEl = document.querySelector('#lw-origin-l1');
   const compareRunBtn = document.querySelector('#lw-run-compare');
   const compareOutEl = document.querySelector('#lw-compare-result');
+  let showExtraPresets = false;
+  let showLawsDrawer = false;
+
+  jumpTamperBtn?.addEventListener('click', () => {
+    selectScreen('screen-scripture');
+    runLiveSelfProof();
+  });
 
   function renderParentLawStrip() {
     if (!lawStrip) return;
     lawStrip.replaceChildren();
-    lawStrip.append(el('span', { class: 'lw-band-kicker' }, '六条零公理母律：'));
-    for (const law of parentLaws) {
-      const shortLabel = law.short_zh || String(law.name_zh || law.id).split('·')[0].trim();
-      const tip = `${law.name_zh || shortLabel}${law.summary_zh ? ` — ${law.summary_zh}` : ''}`;
-      lawStrip.append(el('span', { class: 'lw-chip', title: tip }, shortLabel));
+    const toggleBtn = el('button', {
+      type: 'button',
+      class: 'quiet lw-laws-toggle',
+      id: 'lw-laws-toggle',
+      'aria-expanded': String(showLawsDrawer),
+    }, showLawsDrawer ? '收起六条已证母律' : '查看六条已证母律（只看摘要致盲 · 净耗掏空 …）');
+    toggleBtn.addEventListener('click', () => {
+      showLawsDrawer = !showLawsDrawer;
+      if (lawsDrawer) lawsDrawer.hidden = !showLawsDrawer;
+      renderParentLawStrip();
+    });
+    lawStrip.append(toggleBtn);
+    if (lawsDrawer) {
+      lawsDrawer.replaceChildren();
+      const grid = el('div', { class: 'lw-laws-grid' });
+      for (const law of parentLaws) {
+        const shortLabel = law.short_zh || String(law.name_zh || law.id).split('·')[0].trim();
+        grid.append(el('div', { class: 'lw-mini-card' },
+          el('div', { class: 'lw-mini-title' }, `${shortLabel} · ${law.name_en || ''}`),
+          el('p', { class: 'lw-mini-text' }, law.summary_zh || law.summary_en || ''),
+        ));
+      }
+      lawsDrawer.append(grid);
+      lawsDrawer.hidden = !showLawsDrawer;
     }
   }
 
@@ -836,15 +886,36 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
   function renderComparePresets() {
     if (!presetStrip) return;
     presetStrip.replaceChildren();
-    for (const p of comparePresets) {
+    if (presetExtraStrip) presetExtraStrip.replaceChildren();
+    const primaryList = comparePresets.slice(0, 4);
+    const extraList = comparePresets.slice(4);
+    const makeBtn = (p) => {
       const isSel = currentPreset && currentPreset.id === p.id;
+      const label = PLAIN_PRESET_TITLES[p.id] || p.title_zh || p.id;
       const btn = el('button', {
         type: 'button',
         class: `lw-preset-btn ${isSel ? 'is-selected' : ''}`,
         'data-preset-id': p.id,
-      }, p.title_zh || p.id);
+      }, label);
       btn.addEventListener('click', () => loadComparePreset(p));
-      presetStrip.append(btn);
+      return btn;
+    };
+    for (const p of primaryList) presetStrip.append(makeBtn(p));
+    if (extraList.length && presetExtraStrip) {
+      const moreBtn = el('button', {
+        type: 'button',
+        class: 'quiet lw-preset-more',
+        id: 'lw-more-presets-toggle',
+        'aria-expanded': String(showExtraPresets),
+      }, showExtraPresets ? '收起更多样例' : `更多场景（+${extraList.length}）`);
+      moreBtn.addEventListener('click', () => {
+        showExtraPresets = !showExtraPresets;
+        presetExtraStrip.hidden = !showExtraPresets;
+        renderComparePresets();
+      });
+      presetStrip.append(moreBtn);
+      for (const p of extraList) presetExtraStrip.append(makeBtn(p));
+      presetExtraStrip.hidden = !showExtraPresets;
     }
   }
 
@@ -962,10 +1033,24 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
 
   // Screen 2: Self-Proof & Readable 《文理母经》
   const selfProofBtn = document.querySelector('#lw-run-selfproof');
+  const screen2TamperBtn = document.querySelector('#lw-screen2-tamper-btn');
+  const screen2TamperSlot = document.querySelector('#lw-screen2-tamper-slot');
   const selfProofOut = document.querySelector('#lw-selfproof-output');
   const chapterListEl = document.querySelector('#lw-chapter-tabs');
   const surfaceBtns = [...document.querySelectorAll('[data-scripture-surface]')];
   const scriptureHost = document.querySelector('#lw-scripture-host');
+
+  screen2TamperBtn?.addEventListener('click', async () => {
+    if (!screen2TamperSlot) return;
+    screen2TamperSlot.hidden = false;
+    screen2TamperSlot.replaceChildren(el('p', { class: 'lw-band-note' }, '正在亲手翻转现场证书中的 1 个比特并送交冻结 Rust 核与自举文核复算…'));
+    try {
+      const tRes = await runWorker({ tab: 'sitop_tamper', input: {} });
+      renderTamperResultCard(screen2TamperSlot, tRes);
+    } catch (err) {
+      renderTamperResultCard(screen2TamperSlot, { rejected: true, code: 'E-TAMPER-REJECTED', detail: String(err?.message || err) });
+    }
+  });
 
   async function runLiveSelfProof() {
     if (!selfProofOut || !selfProofBtn) return;
