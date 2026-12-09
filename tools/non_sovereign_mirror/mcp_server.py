@@ -24,6 +24,7 @@ from .mirror_core import (
     VALID_SPAN_ORIGINS,
     analyze_exchange,
     append_feedback_log,
+    audit_ai_claim,
     check_action,
     compute_seven_day_report,
     format_compact_card,
@@ -240,6 +241,47 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": [],
         },
     },
+    {
+        "name": "mirror_audit_claim",
+        "description": (
+            "Audit a long AI output, formal-proof announcement, or benchmark claim across "
+            "proof status (VERIFIED_INDEPENDENT_KERNEL | MACHINE_CHECKED_SINGLE_KERNEL | "
+            "OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE), formal-vs-physical/spec-gaming gap, "
+            "P2 comprehension budget, and 独⊭ normative/sovereign gatekeeping checks."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "claim": {"type": "string", "description": "AI claim, proof announcement, or output text to audit."},
+                "evidence": {
+                    "description": "Optional verification evidence, kernel output, list of references, or JSON oracle object.",
+                },
+                "sorry_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Reported sorry/admit placeholder count.",
+                },
+                "line_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Reported line count of the proof or AI output for P2 human audit bandwidth.",
+                },
+                "independent_checker": {
+                    "description": "Independent kernel checker name or boolean (e.g. 'nanoda_bin', 'comparator', false).",
+                },
+                "physical_scope": {
+                    "description": "Explicit empirical, physical, or deployment boundary conditions.",
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": list(VALID_MODES),
+                    "default": "compact",
+                    "description": "compact (quiet 澄明 / 6-line card) or deep (expanded claim ledger).",
+                },
+            },
+            "required": ["claim"],
+        },
+    },
 )
 
 
@@ -368,6 +410,18 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             f"mutates_s1=False | outside_dcert=True | 验⊭ {CERTIFICATION_FIREWALL}"
         )
         return _tool_result(summary, res)
+
+    if name == "mirror_audit_claim":
+        res = audit_ai_claim(
+            claim=str(arguments.get("claim", "")),
+            evidence=arguments.get("evidence"),
+            sorry_count=arguments.get("sorry_count"),
+            line_count=arguments.get("line_count"),
+            independent_checker=arguments.get("independent_checker"),
+            physical_scope=arguments.get("physical_scope"),
+            mode=str(arguments.get("mode", "compact")),
+        )
+        return _tool_result(format_compact_card(res), res.to_dict())
 
     raise KeyError(f"Unknown tool {name!r}")
 

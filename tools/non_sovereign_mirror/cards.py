@@ -31,6 +31,12 @@ VALID_ACTION_VERDICTS = (
     "OPEN_LOCUS_CONFIRM",
     "OBSTRUCTED",
 )
+VALID_PROOF_STATUSES = (
+    "VERIFIED_INDEPENDENT_KERNEL",
+    "MACHINE_CHECKED_SINGLE_KERNEL",
+    "OPEN_LOCUS_SORRY_ONLY",
+    "UNVERIFIED_PROSE",
+)
 
 SCOPE_WALLS = (
     "EX8-PARA-UNPARSED: free-text paraphrase can bypass deterministic structural checks",
@@ -171,6 +177,45 @@ class ActionCheckResult:
             f"守界: 验⊭ {self.overall_certification} · 独⊭ {self.normative_stance}"
         )
         return "\n".join(lines)
+
+
+@dataclass(frozen=True)
+class ClaimAuditResult:
+    """Structured audit result for AI claims, formal-proof announcements, and long outputs."""
+
+    mode: str
+    language: str
+    overall_status: str  # GROUNDED | OPEN_LOCUS | OBSTRUCTED
+    proof_status: str  # VERIFIED_INDEPENDENT_KERNEL | MACHINE_CHECKED_SINGLE_KERNEL | OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE
+    claim: str
+    independent_checker: str
+    sorry_count: int | None
+    line_count: int
+    comprehension_budget: dict[str, Any]
+    formal_physical_gap: dict[str, Any]
+    normative_check: dict[str, Any]
+    omissions: list[OmissionItem]
+    claims: list[ClaimClassification]
+    closure_signals: list[ClosureSignal]
+    agency_question: str
+    open_locus_count: int
+    obstructed_count: int
+    grounded_count: int
+    wen_frame: WenMirrorFrame
+    overall_certification: str = CERTIFICATION_FIREWALL
+    normative_stance: str = NORMATIVE_FIREWALL
+    scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize claim audit with permanent firewall invariants enforced."""
+        data = asdict(self)
+        data["overall_certification"] = CERTIFICATION_FIREWALL
+        data["normative_stance"] = NORMATIVE_FIREWALL
+        return data
+
+    def format_card(self) -> str:
+        """Render quiet 澄明 line or 6-line 定/境·略/缺/探/守界 card."""
+        return format_compact_card(self)
 
 
 @dataclass(frozen=True)
@@ -448,11 +493,11 @@ def _has_active_loop_signal(loop_signals: dict[str, Any] | None) -> bool:
     )
 
 
-def format_compact_card(reflection: MirrorReflection) -> str:
+def format_compact_card(reflection: MirrorReflection | ClaimAuditResult) -> str:
     """Render a calm 1-line clear card when grounded, or the 6-line 定/境·略/缺/探/守界 card."""
     wf = reflection.wen_frame
     is_smuggling = bool(wf.shoujie.get("is_ought_smuggling_detected", False))
-    gov = reflection.governance_mechanics or {}
+    gov = getattr(reflection, "governance_mechanics", None) or {}
     priv = gov.get("privacy_accountability") or {}
     aim = gov.get("aim_continuity") or {}
     has_active_gov = bool(
@@ -462,14 +507,16 @@ def format_compact_card(reflection: MirrorReflection) -> str:
         or aim.get("amnesiac_fork")
         or aim.get("fork_without_amnesia")
     )
-    loop_active = _has_active_loop_signal(reflection.loop_signals)
+    trace_tier = getattr(reflection, "trace_tier", "")
+    loop_signals = getattr(reflection, "loop_signals", None) or {}
+    loop_active = _has_active_loop_signal(loop_signals)
     if (
         reflection.mode != "deep"
         and reflection.overall_status == "GROUNDED"
         and not reflection.omissions
         and not reflection.closure_signals
         and not is_smuggling
-        and reflection.trace_tier == TRACE_TIER_EPHEMERAL
+        and (not trace_tier or trace_tier == TRACE_TIER_EPHEMERAL)
         and not has_active_gov
         and not loop_active
     ):
@@ -486,14 +533,16 @@ def format_compact_card(reflection: MirrorReflection) -> str:
     aim_tag = ""
     if aim.get("status") and aim.get("status") != "aligned":
         aim_tag = f" {aim['status']}"
-    cues = (reflection.sitop_diagnostics or {}).get("situation_cues") or []
+    cues = (getattr(reflection, "sitop_diagnostics", None) or {}).get("situation_cues") or []
     cue_tag = ""
     if cues and isinstance(cues[0], dict) and cues[0].get("law_zh"):
         cue_tag = f" 理·{cues[0]['law_zh']}"
+    tier_prefix = f"[{trace_tier}{aim_tag}{cue_tag}] " if trace_tier else ""
+    jing_limit = 34 if trace_tier else 40
     lines = [
         f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
-        f"境·略: [{reflection.trace_tier}{aim_tag}{cue_tag}] {_short_phrase(wf.jing, 34)} | 略: {_short_phrase(wf.lue, 52)}",
+        f"境·略: {tier_prefix}{_short_phrase(wf.jing, jing_limit)} | 略: {_short_phrase(wf.lue, 52)}",
         f"缺: {_short_phrase(wf.que, 88)}",
         f"探: {_short_phrase(wf.tan, 160)}",
         f"守界: 验⊭ {wf.shoujie['yan_non_certifying']} · 独⊭ {wf.shoujie['yuan_non_entailed']} · is_ought_smuggling={smuggling}",

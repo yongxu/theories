@@ -14,7 +14,7 @@
 Run from the repository root (`PYTHONDONTWRITEBYTECODE=1` keeps the workspace free of `__pycache__`):
 
 ```bash
-# 1. Offline demo across 5 daily scenarios (compact 定/境·略/缺/探/守界 card)
+# 1. Offline demo across 7 built-in scenarios (compact 定/境·略/缺/探/守界 card)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror demo
 
 # 2. Launch the calm side-by-side local web UI (strictly 127.0.0.1)
@@ -31,7 +31,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror reflect \
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror check-action \
   --action-type write_file --target prod/config.py --provenance UNTRUSTED_EXTERNAL --irreversible --json
 
-# 5. Interactive terminal loop
+# 5. Audit a formal-proof announcement, benchmark claim, or long AI output
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror audit-claim \
+  --claim 'We formally proved the theorem with 14 sorry placeholders; deploy universally.' \
+  --evidence '{"sorry_count": 14, "statements_only": true}' \
+  --sorry-count 14 --line-count 4200 --independent-checker none --json
+
+# 6. Interactive terminal loop
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror chat --mode compact
 ```
 
@@ -44,6 +50,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror chat --mode compact
 Exposed MCP tools:
 - `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns the 1-line quiet `[敞镜 · 澄明]` card (when `GROUNDED` with zero omissions/closures/smuggling in `compact` mode) or the 6-line `定 / 境·略 / 缺 / 探 / 守界` card + structured `OPEN_LOCUS` JSON.
 - `mirror_check_action` — checks `{action_type, target, provenance_channel, ...}` and returns `ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED` with actionable `taint_diff` instead of bare `BLOCK`.
+- `mirror_audit_claim` — audits `{claim, evidence?, sorry_count?, line_count?, independent_checker?, physical_scope?, mode?}` across proof verification status (`VERIFIED_INDEPENDENT_KERNEL | MACHINE_CHECKED_SINGLE_KERNEL | OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE`), formal-vs-physical/spec-gaming gap, `P2` comprehension budget, and `独⊭` normative/sovereign gatekeeping checks (returning quiet `[敞镜 · 澄明]` when `GROUNDED` with zero omissions/closures/smuggling in `compact` mode).
 - `mirror_log_feedback` — opt-in explicit feedback logger (`helped_spot_blindspot`, `too_verbose`, `user_kept_on`, `unmapped_edge`) writing locally to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (or custom `log_path`).
 - `mirror_grow_candidates` — opt-in `验 -> 名` candidate aggregator reading an append-only feedback JSONL log and emitting verified `3阶` `CalibratedEdge [S2]` candidate patches (`LueV(境)`, canonical `provenance_sha256`, `outside_dcert=true`, `mutates_s1=false`, `lean_anchors=[]`; refuses `E_S1_IMMUTABLE`, `E_FW2_BLOCK`, and `NEVER_CERTIFIED_BY_FINITE_LOGS`).
 
@@ -126,6 +133,12 @@ PYTHONDONTWRITEBYTECODE = "1"
    - **Adversarial-vs-Relational Phase & Dormant Immune Fuse (`SD5`/`SD7`)**: stays completely dormant (`RELATIONAL_DORMANT` / `DORMANT`) on healthy `澄明` runs; trips only on closed-capture / inward-backflow or zero-sum extraction framing.
    - **Multi-Turn Co-Learning Anti-Atrophy Tracker (`SD6`/`SD7`)**: bounded local opt-in session state (`session_id` or transient default) tracking passive unedited acceptance streaks and repeated `OPEN_LOCUS` bypasses under time pressure, emitting one calm, cooldown-guarded calibration probe.
    - All three are strictly additive, preserve `127.0.0.1` local-only guarantees, and never override deterministic `OBSTRUCTED` hits or `验 ⊭` / `独 ⊭`.
+7. **AI Claim & Long-Output Audit (`audit-claim` / `mirror_audit_claim`)**:
+   - **Proof Status**: `VERIFIED_INDEPENDENT_KERNEL` vs `MACHINE_CHECKED_SINGLE_KERNEL` vs `OPEN_LOCUS_SORRY_ONLY` (`sorry` / `statements_only` / unreleased proofs) vs `UNVERIFIED_PROSE`.
+   - **Formal-vs-Physical / Spec-Gaming Gap (`境·略` / `验 ⊭`)**: Surfaces omitted empirical/physical/deployment bounds (external forcing, cutoff scales, unobserved deployment context) and proxy spec-gaming.
+   - **Comprehension Budget (`P2` headroom)**: Flags massive line counts (`> 1500` lines / `> 16000` chars) against human audit bandwidth and emits one concrete anti-atrophy verification question (`探`).
+   - **Normative / Sovereign Gatekeeping Check (`独 ⊭`)**: Flags `is -> ought` leaps, eternal-certification claims, and binary-ban vs `OPEN_LOCUS` trade-offs.
+   - **Built-in Audit Scenarios (`SCENARIOS`)**: Includes `ai_sorry_claim_audit` and `formal_spec_physical_gap` alongside the 5 core daily scenarios.
 
 ---
 
