@@ -64,7 +64,7 @@ open Dao.Core.Persistence
 open Dao.Core.Boundaries
 open Dao.Analysis.Operational
 open Dao.Analysis.Dynamics
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 /-! ## Section 1: Euclidean Matrix Algebra, Dynamics, and Lyapunov Functionals -/
 
@@ -83,7 +83,7 @@ theorem multiEosEucSqNormMulVecEqGram {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
     (u : Fin k → ℝ) :
     eucSqNorm (Γ *ᵥ u) = eucDot u ((Γ.transpose * Γ) *ᵥ u) := by
   unfold eucSqNorm
-  rw [multiEosEucDotMulVecAdj, Matrix.mulVec_mulVec]
+  rw [multiEosEucDotMulVecAdj, Matrix.mulVec_mulVec, eucDotComm]
 
 /-- Operator-norm transfer to transpose: if `‖Γ *ᵥ v‖² ≤ LG ‖v‖²` for all `v`, then
 `‖Γᵀ *ᵥ y‖² ≤ LG ‖y‖²` for all `y`. -/
@@ -98,7 +98,7 @@ theorem multiEosEucSqNormTransposeLe {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
   · have hvPos : 0 < eucSqNorm v := lt_of_le_of_ne (eucSqNormNonneg v) (Ne.symm hv)
     have hId : eucSqNorm v = eucDot y (Γ *ᵥ v) := by
       unfold eucSqNorm
-      rw [multiEosEucDotMulVecAdj]
+      exact (multiEosEucDotMulVecAdj Γ y v).symm
     have hCS : eucSqNorm v ≤ eucNorm y * eucNorm (Γ *ᵥ v) := by
       calc eucSqNorm v = eucDot y (Γ *ᵥ v) := hId
         _ ≤ |eucDot y (Γ *ᵥ v)| := le_abs_self _
@@ -251,7 +251,6 @@ theorem multiEosTransposeCfDriftEqNegSlack {m k : ℕ} (Γ : Matrix (Fin m) (Fin
   ext i
   simp [multiEosCfDrift, multiEosSlack, Matrix.mulVec_sub, Matrix.mulVec_smul,
     Matrix.mulVec_mulVec]
-  ring
 
 /-- Exact quadratic expansion of `multiEosNnlObj`:
 `Φ(u + h) - Φ(u) = ⟨h, slack(u)⟩ + (1/4) ‖Γ h‖₂²`. -/
@@ -268,7 +267,7 @@ theorem multiEosNnlObjAddEq {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     ring
   rw [hMul, hSq, eucDotAddRight, eucDotSubRight, eucDotSmulRight]
   have h1 : eucDot h ((Γ.transpose * Γ) *ᵥ u) = eucDot (Γ *ᵥ u) (Γ *ᵥ h) := by
-    rw [Matrix.mulVec_mulVec, eucDotComm, ← multiEosEucDotMulVecAdj]
+    rw [← Matrix.mulVec_mulVec, eucDotComm, ← multiEosEucDotMulVecAdj]
   have h2 : eucDot h (Γ.transpose *ᵥ d) = eucDot d (Γ *ᵥ h) := by
     rw [eucDotComm, ← multiEosEucDotMulVecAdj]
   rw [h1, h2]
@@ -298,9 +297,9 @@ theorem multiEosLcpIffNnlMinimizer {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
         intro i
         by_cases hi : i = j
         · subst hi
-          simp [v, Pi.single_apply]
+          simp [v]
           linarith [hNonneg i]
-        · simp [v, Pi.single_apply, hi]
+        · simp [v, hi]
           exact hNonneg i
       have hLe := hMin v hvNonneg
       have hExp := multiEosNnlObjAddEq Γ d uStar (t • Pi.single j (1 : ℝ))
@@ -318,6 +317,7 @@ theorem multiEosLcpIffNnlMinimizer {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
         rw [hSmul]
         unfold eucSqNorm
         rw [eucDotSmulLeft, eucDotSmulRight]
+        dsimp only [c, eucSqNorm]
         ring
       rw [hDot, hQuad] at hExp
       have hBound : t * c ≤ -multiEosSlack Γ d uStar j := by
@@ -354,9 +354,9 @@ theorem multiEosLcpIffNnlMinimizer {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
       intro i
       by_cases hi : i = j
       · subst hi
-        simp [v, Pi.single_apply]
+        simp [v]
         linarith [min_le_left (uStar i) (multiEosSlack Γ d uStar i / (c + 1))]
-      · simp [v, Pi.single_apply, hi]
+      · simp [v, hi]
         exact hNonneg i
     have hLe := hMin v hvNonneg
     have hExp := multiEosNnlObjAddEq Γ d uStar ((-t) • Pi.single j (1 : ℝ))
@@ -370,13 +370,13 @@ theorem multiEosLcpIffNnlMinimizer {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
         unfold eucDot
         simp [Pi.single_apply]
       rw [hSingle]
-      ring
     have hQuad : eucSqNorm (Γ *ᵥ ((-t) • Pi.single j (1 : ℝ))) = t ^ 2 * c := by
       have hSmul : Γ *ᵥ ((-t) • Pi.single j (1 : ℝ)) = (-t) • (Γ *ᵥ Pi.single j (1 : ℝ)) :=
         Matrix.mulVec_smul Γ (-t) _
       rw [hSmul]
       unfold eucSqNorm
       rw [eucDotSmulLeft, eucDotSmulRight]
+      dsimp only [c, eucSqNorm]
       ring
     rw [hDot, hQuad] at hExp
     have hTc : t * c ≤ multiEosSlack Γ d uStar j := by
@@ -430,7 +430,7 @@ theorem multiEosLcpIffConeProjection {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
       linarith [hSlack i]
     · have hExp : eucSqNorm (d - v) - eucSqNorm (d - vStar) =
           eucSqNorm (vStar - v) + 2 * eucDot (d - vStar) (vStar - v) := by
-        have hEq : d - v = (d - vStar) + (vStar - v) := by ext j; simp; ring
+        have hEq : d - v = (d - vStar) + (vStar - v) := by ext j; simp
         rw [hEq]
         unfold eucSqNorm
         rw [eucDotAddLeft, eucDotAddRight, eucDotAddRight, eucDotComm (vStar - v) (d - vStar)]
@@ -443,7 +443,7 @@ theorem multiEosLcpIffConeProjection {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
         rw [hDv, eucDotSmulLeft]
         have hMul : 2 * ((1 / 2 : ℝ) * eucDot (Γ *ᵥ uStar) (vStar - v)) =
             eucDot (Γ *ᵥ uStar) (vStar - v) := by ring
-        rw [hMul, multiEosEucDotMulVecAdj, Matrix.mulVec_sub]
+        rw [hMul, eucDotComm, multiEosEucDotMulVecAdj, eucDotComm, Matrix.mulVec_sub]
       have hCrossNonneg : 0 ≤ 2 * eucDot (d - vStar) (vStar - v) := by
         rw [hCross, hTrans]
         unfold eucDot
@@ -471,30 +471,58 @@ theorem multiEosLcpIffConeProjection {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
       simp only [Pi.smul_apply, smul_eq_mul]
       exact mul_nonpos_of_nonneg_of_nonpos ht (hCone i)
     have hDotLe : eucDot (d - vStar) vStar ≤ 0 := by
-      have h2 := hMin ((2 : ℝ) • vStar) (hScale 2 (by norm_num))
-      have hEq : d - (2 : ℝ) • vStar = (d - vStar) - vStar := by ext j; simp; ring
-      rw [hEq] at h2
-      unfold eucSqNorm at h2
-      rw [eucDotSubLeft, eucDotSubRight, eucDotSubRight, eucDotComm vStar (d - vStar)] at h2
-      linarith [eucSqNormNonneg vStar]
+      by_contra hGt
+      have hPos : 0 < eucDot (d - vStar) vStar := lt_of_not_ge hGt
+      have hDenPos : 0 < eucDot vStar vStar + 1 :=
+        add_pos_of_nonneg_of_pos (eucSqNormNonneg vStar) one_pos
+      let s : ℝ := eucDot (d - vStar) vStar / (eucDot vStar vStar + 1)
+      have hsPos : 0 < s := div_pos hPos hDenPos
+      have h2 := hMin ((1 + s) • vStar) (hScale (1 + s) (by linarith))
+      have hEq : d - (1 + s) • vStar = (d - vStar) - s • vStar := by ext j; simp; ring
+      change eucSqNorm (d - vStar) ≤ eucSqNorm (d - (1 + s) • vStar) at h2
+      have hSub2 : eucSqNorm ((d - vStar) - s • vStar) =
+          eucSqNorm (d - vStar) - 2 * eucDot (d - vStar) (s • vStar) + eucSqNorm (s • vStar) :=
+        eucSqNormSub (d - vStar) (s • vStar)
+      rw [hEq, hSub2, eucDotSmulRight] at h2
+      have hSm : eucSqNorm (s • vStar) = s ^ 2 * eucDot vStar vStar := by
+        unfold eucSqNorm; rw [eucDotSmulLeft, eucDotSmulRight]; ring
+      rw [hSm] at h2
+      have hsMul : s * eucDot vStar vStar < eucDot (d - vStar) vStar := by
+        have hEqS : s * (eucDot vStar vStar + 1) = eucDot (d - vStar) vStar := by
+          dsimp only [s]; field_simp [hDenPos.ne']
+        linarith
+      have hNegQ : s * (s * eucDot vStar vStar - 2 * eucDot (d - vStar) vStar) < 0 :=
+        mul_neg_of_pos_of_neg hsPos (by linarith)
+      linarith
     have hDotGe : 0 ≤ eucDot (d - vStar) vStar := by
       by_cases hv0 : eucDot vStar vStar = 0
       · have hvZero : vStar = 0 := (eucSqNormEqZeroIff vStar).mp hv0
-        rw [hvZero, eucDot_zero_right]
-      · have hHalf := hMin ((1 / 2 : ℝ) • vStar) (hScale (1 / 2) (by norm_num))
-        have hEq2 : d - (1 / 2 : ℝ) • vStar = (d - vStar) + (1 / 2 : ℝ) • vStar := by
-          ext j; simp; ring
-        rw [hEq2] at hHalf
-        unfold eucSqNorm at hHalf
-        rw [eucDotAddLeft, eucDotAddRight, eucDotAddRight, eucDotSmulLeft,
-          eucDotSmulRight, eucDotSmulLeft, eucDotComm vStar (d - vStar)] at hHalf
+        rw [hvZero, eucDotZeroRight]
+      · by_contra hLt
+        have hNeg : eucDot (d - vStar) vStar < 0 := lt_of_not_ge hLt
         have hVsPos : 0 < eucDot vStar vStar :=
           lt_of_le_of_ne (eucSqNormNonneg vStar) (Ne.symm hv0)
+        let s : ℝ := min (1 / 2 : ℝ) (-eucDot (d - vStar) vStar / eucDot vStar vStar)
+        have hsPos : 0 < s := lt_min (by norm_num) (div_pos (neg_pos.mpr hNeg) hVsPos)
+        have hsLeRat : s ≤ -eucDot (d - vStar) vStar / eucDot vStar vStar := min_le_right _ _
+        have hMinS := hMin ((1 - s) • vStar) (hScale (1 - s) (by linarith [min_le_left (1 / 2 : ℝ) (-eucDot (d - vStar) vStar / eucDot vStar vStar)]))
+        have hEq2 : d - (1 - s) • vStar = (d - vStar) + s • vStar := by ext j; simp; ring
+        change eucSqNorm (d - vStar) ≤ eucSqNorm (d - (1 - s) • vStar) at hMinS
+        rw [hEq2, eucSqNormAdd, eucDotSmulRight] at hMinS
+        have hSm : eucSqNorm (s • vStar) = s ^ 2 * eucDot vStar vStar := by
+          unfold eucSqNorm; rw [eucDotSmulLeft, eucDotSmulRight]; ring
+        rw [hSm] at hMinS
+        have hsMul : s * eucDot vStar vStar ≤ -eucDot (d - vStar) vStar := by
+          have := mul_le_mul_of_nonneg_right hsLeRat hVsPos.le
+          rwa [div_mul_cancel₀ _ hVsPos.ne'] at this
+        have hQuadNeg : s * (2 * eucDot (d - vStar) vStar + s * eucDot vStar vStar) < 0 :=
+          mul_neg_of_pos_of_neg hsPos (by linarith)
         linarith
     have hOrtho : eucDot (d - vStar) vStar = 0 := le_antisymm hDotLe hDotGe
     have hDv : d - vStar = (1 / 2 : ℝ) • (Γ *ᵥ uStar) := by
       ext j; simp [vStar, multiEosCfDrift]
-    rw [hDv, eucDotSmulLeft, multiEosEucDotMulVecAdj, hTrans, eucDot_neg_right] at hOrtho
+    rw [hDv, eucDotSmulLeft, eucDotComm, multiEosEucDotMulVecAdj, hTrans, eucDotNegLeft,
+      eucDotComm] at hOrtho
     have hSumZero : ∑ i : Fin k, uStar i * multiEosSlack Γ d uStar i = 0 := by
       have hEq : (1 / 2 : ℝ) * -eucDot uStar (multiEosSlack Γ d uStar) = 0 := hOrtho
       unfold eucDot at hEq
@@ -517,26 +545,26 @@ theorem multiEosLcpExistsUniqueOfSpd {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
     ∃! uStar : Fin k → ℝ, MultiEosIsLCP Γ d uStar := by
   let a : Fin k → ℝ := Γ.transpose *ᵥ d
   let R : ℝ := (4 * eucNorm a + 4) / lamMin
-  have hRPos : 0 < R := div_pos (by linarith [Real.sqrt_nonneg (eucSqNorm a)]) hLam
+  have hRPos : 0 < R := div_pos (by linarith [eucNormNonneg a]) hLam
   let K : Set (Fin k → ℝ) := Set.pi Set.univ fun _ => Set.Icc 0 R
   have hKCompact : IsCompact K := isCompact_univ_pi fun _ => isCompact_Icc
   have hKNe : K.Nonempty := ⟨0, fun _ _ => ⟨le_rfl, hRPos.le⟩⟩
   have hCont : Continuous (multiEosNnlObj Γ d) := by
     have hLin : Continuous fun u : Fin k → ℝ => Γ *ᵥ u :=
-      continuous_pi fun i => continuous_finset_sum Finset.univ fun j _ =>
+      continuous_pi fun i => continuous_finsetSum Finset.univ fun j _ =>
         continuous_const.mul (continuous_apply j)
     have hSq : Continuous fun y : Fin m → ℝ => eucSqNorm y :=
-      continuous_finset_sum Finset.univ fun i _ =>
+      continuous_finsetSum Finset.univ fun i _ =>
         (continuous_apply i).mul (continuous_apply i)
     have hDot : Continuous fun y : Fin m → ℝ => eucDot d y :=
-      continuous_finset_sum Finset.univ fun i _ =>
+      continuous_finsetSum Finset.univ fun i _ =>
         continuous_const.mul (continuous_apply i)
     exact (continuous_const.mul (hSq.comp hLin)).sub (hDot.comp hLin)
   obtain ⟨uStar, huMem, huMin⟩ := hKCompact.exists_isMinOn hKNe hCont.continuousOn
   have huNonneg : ∀ i : Fin k, 0 ≤ uStar i := fun i => (huMem i (Set.mem_univ i)).1
   have hZeroMem : (0 : Fin k → ℝ) ∈ K := fun _ _ => ⟨le_rfl, hRPos.le⟩
   have huLeZero : multiEosNnlObj Γ d uStar ≤ 0 := by
-    have h0 := huMin hZeroMem
+    have h0 : multiEosNnlObj Γ d uStar ≤ multiEosNnlObj Γ d 0 := huMin hZeroMem
     have hObj0 : multiEosNnlObj Γ d 0 = 0 := by simp [multiEosNnlObj, eucSqNorm, eucDot]
     linarith
   have hGlobalMin : ∀ v : Fin k → ℝ, (∀ i : Fin k, 0 ≤ v i) →
@@ -565,8 +593,9 @@ theorem multiEosLcpExistsUniqueOfSpd {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
           multiEosNnlObj Γ d v := by
         unfold multiEosNnlObj
         have h1 := hSpd v
-        have hEqSq : eucNorm v ^ 2 = eucSqNorm v := Real.sq_sqrt (eucSqNormNonneg v)
+        have hEqSq : eucNorm v ^ 2 = eucSqNorm v := eucNormSq v
         have hAbs := (abs_le.mp hDotBound).2
+        rw [← hEqSq] at h1
         linarith
       have hPosQuad : 0 < (lamMin / 4) * eucNorm v ^ 2 - eucNorm a * eucNorm v := by
         have h1 : 4 * eucNorm a < lamMin * R := by
@@ -602,6 +631,7 @@ theorem multiEosLcpExistsUniqueOfSpd {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
   have hGramNonpos : eucSqNorm (Γ *ᵥ (uStar - u₂)) ≤ 0 := by
     have hSum : 0 ≤ eucDot (u₂ - uStar) (multiEosSlack Γ d uStar - multiEosSlack Γ d u₂) := by
       rw [eucDotSubRight, eucDotSubLeft, eucDotSubLeft]
+      rw [eucDotSubLeft] at hCross1
       have hNeg : eucDot (uStar - u₂) (multiEosSlack Γ d u₂) =
           eucDot uStar (multiEosSlack Γ d u₂) - eucDot u₂ (multiEosSlack Γ d u₂) :=
         eucDotSubLeft _ _ _
@@ -609,8 +639,8 @@ theorem multiEosLcpExistsUniqueOfSpd {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) �
     rw [hDiffSlack, eucDotSmulRight] at hSum
     have hSign : eucDot (u₂ - uStar) ((Γ.transpose * Γ) *ᵥ (uStar - u₂)) =
         -eucSqNorm (Γ *ᵥ (uStar - u₂)) := by
-      have hU : u₂ - uStar = -(uStar - u₂) := by ext i; simp; ring
-      rw [hU, eucDot_neg_left, ← multiEosEucSqNormMulVecEqGram]
+      have hU : u₂ - uStar = -(uStar - u₂) := by ext i; simp
+      rw [hU, eucDotNegLeft, ← multiEosEucSqNormMulVecEqGram]
     rw [hSign] at hSum
     linarith
   have hSqZero : eucSqNorm (uStar - u₂) = 0 := by
@@ -627,7 +657,7 @@ least `η * Δ_j / 2` per step, and once `δ̃_{t,j} ∈ [-(2/η - rMin), -rMin]
 geometrically at rate `(1 - η rMin)^2 < 1`. -/
 @[pillar P2 construction]
 theorem multiEosSuppressedModeExtinction {m k : ℕ} (sys : MultiEosSystem m k)
-    (hη : 0 < sys.η) (uStar : Fin k → ℝ) (j : Fin k) {Δj : ℝ} (hΔ : 0 < Δj)
+    (hη : 0 < sys.η) (uStar : Fin k → ℝ) (j : Fin k) {Δj : ℝ}
     (hSupp : Δj ≤ multiEosSlack sys.Γ sys.d uStar j) :
     (∀ z : Fin m → ℝ, ∀ u : Fin k → ℝ,
       |(sys.Γ.transpose *ᵥ (sys.Γ *ᵥ (u - uStar))) j| ≤ Δj →
@@ -668,8 +698,8 @@ theorem multiEosSuppressedModeExtinction {m k : ℕ} (sys : MultiEosSystem m k)
     have hSqLe : (1 + sys.η * δval) ^ 2 ≤ (1 - sys.η * rMin) ^ 2 := by
       rw [← sq_abs (1 + sys.η * δval)]
       exact sq_le_sq' (by linarith [abs_nonneg (1 + sys.η * δval)]) hAbsLe
-    refine ⟨mul_le_mul_of_nonneg_right hSqLe hu, by linarith [hΔ], ?_⟩
     have hProd : 0 < sys.η * rMin := mul_pos hη hRMin
+    refine ⟨mul_le_mul_of_nonneg_right hSqLe hu, by linarith [hProd], ?_⟩
     linarith
 
 /-! ## Section 3 (Pillar 2): Exact Discrete Anti-Symplectic Energy Growth (`Q = 0`) -/
@@ -688,11 +718,9 @@ theorem multiEosSlowEnergyDiff {m k : ℕ} (sys : MultiEosSystem m k)
     ext i
     simp [z', multiEosStep, hDriftEq, Matrix.mulVec_sub]
     ring
-  rw [hStep]
+  rw [hStep, eucSqNormSub, eucDotSmulRight, multiEosEucDotMulVecAdj]
   unfold eucSqNorm
-  rw [eucDotSubLeft, eucDotSubRight, eucDotSubRight, eucDotSmulLeft, eucDotSmulRight,
-    eucDotComm (sys.Γ *ᵥ (u - uStar)) (z - zStar), multiEosEucDotMulVecAdj]
-  unfold eucSqNorm
+  rw [eucDotSmulLeft, eucDotSmulRight]
   ring
 
 /-- Exact change in scalar Bregman term `u - u* - u* log(u / u*)` under `u' = (1 + s)^2 u`. -/
@@ -870,22 +898,21 @@ theorem multiEosLogOneAddGeQuad {ρ s : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
       have hSub := (hasDerivAt_id x).sub hDiv
       convert hSub using 1
       field_simp [show (1 - ρ) ≠ 0 by linarith]
-      ring
     have hSub := hLog.sub hPoly
     convert hSub using 1
-    field_simp [hxPos.ne', show (1 - ρ) ≠ 0 by linarith]
-    ring
+    field_simp [hxPos.ne', show (1 - ρ) ≠ 0 by linarith]; ring
   have hfCont : ContinuousOn f (Set.Icc (-ρ) ρ) := fun x hx =>
     (hfDeriv x hx).continuousAt.continuousWithinAt
   by_cases hsNonneg : 0 ≤ s
   · have hMono : MonotoneOn f (Set.Icc 0 ρ) := by
+      have hNegρ : -ρ ≤ 0 := by linarith
       refine monotoneOn_of_deriv_nonneg (convex_Icc 0 ρ)
-        (hfCont.mono (Set.Icc_subset_Icc_left (by linarith))) ?_ ?_
+        (hfCont.mono (Set.Icc_subset_Icc_left hNegρ)) ?_ ?_
       · intro x hx
-        exact (hfDeriv x (Set.Icc_subset_Icc_left (by linarith)
+        exact (hfDeriv x (Set.Icc_subset_Icc_left hNegρ
           (interior_subset hx))).differentiableAt.differentiableWithinAt
       · intro x hx
-        have hxIcc := Set.Icc_subset_Icc_left (by linarith) (interior_subset hx)
+        have hxIcc := Set.Icc_subset_Icc_left hNegρ (interior_subset hx)
         rw [(hfDeriv x hxIcc).deriv]
         have hx0 : 0 ≤ x := (interior_subset hx).1
         have hDen : 0 < (1 + x) * (1 - ρ) := mul_pos (by linarith [hxIcc.1]) (by linarith)
@@ -943,7 +970,7 @@ theorem multiEosBregmanTwoSidedQuad {uMin uMax uStar u : ℝ}
     intro c x
     have h := ((hasDerivAt_id x).sub_const uStar).pow 2
     convert h.const_mul c using 1
-    ring
+    dsimp only [id]; ring
   let gLo : ℝ → ℝ := fun x => multiEosBregman uStar x - (uStar / (2 * uMax ^ 2)) * (x - uStar) ^ 2
   have hgLo0 : gLo uStar = 0 := by simp [gLo, hb0]
   have hgLoDeriv : ∀ x ∈ Set.Icc uMin uMax,
@@ -953,7 +980,6 @@ theorem multiEosBregmanTwoSidedQuad {uMin uMax uStar u : ℝ}
     have h := (hBregDeriv x hx).sub (hPolyDeriv (uStar / (2 * uMax ^ 2)) x)
     convert h using 1
     field_simp [hxPos.ne', huMaxPos.ne']
-    ring
   have hLo : (uStar / (2 * uMax ^ 2)) * (u - uStar) ^ 2 ≤ multiEosBregman uStar u := by
     have hCont : ContinuousOn gLo (Set.Icc uMin uMax) := fun x hx =>
       (hgLoDeriv x hx).continuousAt.continuousWithinAt
@@ -961,7 +987,7 @@ theorem multiEosBregmanTwoSidedQuad {uMin uMax uStar u : ℝ}
       intro x hx
       have hxPos : 0 < x := lt_of_lt_of_le huMinPos hx.1
       have h1 : x * uStar ≤ uMax ^ 2 := by nlinarith [hx.2, huStarHi]
-      rw [sub_nonneg, div_le_div_iff₀ huMaxPos.pow_pos hxPos]
+      rw [sub_nonneg, div_le_div_iff₀ (pow_pos huMaxPos 2) hxPos]
       linarith
     by_cases huGe : uStar ≤ u
     · have hMono : MonotoneOn gLo (Set.Icc uStar uMax) := by
@@ -1003,7 +1029,6 @@ theorem multiEosBregmanTwoSidedQuad {uMin uMax uStar u : ℝ}
     have h := (hPolyDeriv (uStar / (2 * uMin ^ 2)) x).sub (hBregDeriv x hx)
     convert h using 1
     field_simp [hxPos.ne', huMinPos.ne']
-    ring
   have hHi : multiEosBregman uStar u ≤ (uStar / (2 * uMin ^ 2)) * (u - uStar) ^ 2 := by
     have hCont : ContinuousOn gHi (Set.Icc uMin uMax) := fun x hx =>
       (hgHiDeriv x hx).continuousAt.continuousWithinAt
@@ -1128,7 +1153,7 @@ theorem multiEosHypocoerciveEquiv {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
       (3 / 2 : ℝ) * multiEosHamiltonian zStar uStar z u := by
   have huStarMinPos : 0 < uStarMin := lt_of_lt_of_le huMinPos hMinLe
   have huMaxPos : 0 < uMax :=
-    lt_of_lt_of_le huStarMinPos ((huStarBnd ⟨0, hkPos⟩).2.trans hMaxGe)
+    lt_of_lt_of_le huStarMinPos ((huStarBnd ⟨0, hkPos⟩).1.trans ((huStarBnd ⟨0, hkPos⟩).2.trans hMaxGe))
   have hBregLo : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (u - uStar) ≤
       (1 / 4 : ℝ) * ∑ i : Fin k, multiEosBregman (uStar i) (u i) := by
     have hTerm : ∀ i : Fin k,
@@ -1188,13 +1213,8 @@ theorem multiEosHypocoerciveEquiv {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     have hAMGM : 2 * (γ * (eucNorm (Γ *ᵥ (u - uStar)) * eucNorm (z - zStar))) ≤
         (1 / 2 : ℝ) * eucNorm (z - zStar) ^ 2 +
           2 * γ ^ 2 * (eucNorm (Γ *ᵥ (u - uStar)) ^ 2) := by
-      have hSq : 0 ≤ ((1 / Real.sqrt 2) * eucNorm (z - zStar) -
-          Real.sqrt 2 * γ * eucNorm (Γ *ᵥ (u - uStar))) ^ 2 := sq_nonneg _
-      have hS2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-      have hS2Inv : (1 / Real.sqrt 2) ^ 2 = (1 / 2 : ℝ) := by rw [div_pow, one_pow, hS2]
-      have hMul : (1 / Real.sqrt 2) * Real.sqrt 2 = 1 :=
-        one_div_mul_cancel (Real.sqrt_ne_zero'.mpr (by norm_num))
-      nlinarith [hSq, hS2, hS2Inv, hMul]
+      have hSq : 0 ≤ (eucNorm (z - zStar) - 2 * γ * eucNorm (Γ *ᵥ (u - uStar))) ^ 2 := sq_nonneg _
+      nlinarith [hSq]
     have hZSq : eucNorm (z - zStar) ^ 2 = eucSqNorm (z - zStar) := by
       unfold eucNorm; exact Real.sq_sqrt (eucSqNormNonneg _)
     have hBnd2 : 2 * γ ^ 2 * eucNorm (Γ *ᵥ (u - uStar)) ^ 2 ≤
@@ -1207,10 +1227,10 @@ theorem multiEosHypocoerciveEquiv {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
             mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hγBnd (by norm_num))
               (eucSqNormNonneg _)
         _ = (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (u - uStar) := by ring
-    have hProdLe : γ * |eucDot (z - zStar) (Γ *ᵥ (u - uStar))| ≤
-        γ * (eucNorm (Γ *ᵥ (u - uStar)) * eucNorm (z - zStar)) := by
-      refine mul_le_mul_of_nonneg_left ?_ hγ0
-      rwa [eucDotComm]
+    have hProdLe : γ * |eucDot (Γ *ᵥ (u - uStar)) (z - zStar)| ≤
+        γ * (eucNorm (Γ *ᵥ (u - uStar)) * eucNorm (z - zStar)) :=
+      mul_le_mul_of_nonneg_left hCS hγ0
+    rw [hZSq] at hAMGM
     linarith
   have hAbsV := abs_le.mp hCrossAbs
   refine ⟨hVLo, hVHi, ?_, ?_⟩
@@ -1235,7 +1255,7 @@ theorem multiEosHamiltonianStepBound {m k : ℕ} (sys : MultiEosSystem m k)
     let next := multiEosStep sys (z, u)
     let Δz := z - zStar
     let Δu := u - uStar
-    let Cδ : ℝ := uMax / 4 + uMax / (4 * (1 - ρ))
+    let Cδ : ℝ := uMax + uMax / (1 - ρ)
     multiEosHamiltonian zStar uStar next.1 next.2 -
         multiEosHamiltonian zStar uStar z u ≤
       -(sys.η / 2) * eucDot Δu (sys.Q *ᵥ Δu) +
@@ -1243,14 +1263,17 @@ theorem multiEosHamiltonianStepBound {m k : ℕ} (sys : MultiEosSystem m k)
           (Cδ / 2) * eucSqNorm (sys.Γ.transpose *ᵥ Δz)) := by
   intro next Δz Δu Cδ
   have huMaxPos : 0 < uMax := lt_of_lt_of_le (huStarPos ⟨0, hkPos⟩) (huStarMax ⟨0, hkPos⟩)
-  have hDeltaEq : multiEosDelta sys z u = sys.Γ.transpose *ᵥ Δz - sys.Q *ᵥ Δu := by
-    ext i
-    simp [multiEosDelta, Δz, Δu, Matrix.mulVec_sub, hZStarEq]
-    ring
   let δ := multiEosDelta sys z u
+  have hDeltaEq : δ = sys.Γ.transpose *ᵥ Δz - sys.Q *ᵥ Δu := by
+    ext i
+    simp [δ, multiEosDelta, Δz, Δu, Matrix.mulVec_sub, hZStarEq]
   have hStepPos : ∀ i : Fin k, 0 < 1 + sys.η * δ i := fun i => by
     linarith [(abs_le.mp (hStepRho i)).1]
   have hSlow := multiEosSlowEnergyDiff sys zStar uStar hDriftEq z u
+  dsimp only at hSlow
+  change (1 / 2 : ℝ) * eucSqNorm (next.1 - zStar) - (1 / 2 : ℝ) * eucSqNorm Δz =
+    -(sys.η / 2) * eucDot (sys.Γ.transpose *ᵥ Δz) Δu +
+      (sys.η ^ 2 / 8) * eucSqNorm (sys.Γ *ᵥ Δu) at hSlow
   have hFast :
       (1 / 4 : ℝ) * ∑ i : Fin k, multiEosBregman (uStar i) (next.2 i) -
           (1 / 4 : ℝ) * ∑ i : Fin k, multiEosBregman (uStar i) (u i) =
@@ -1325,7 +1348,7 @@ theorem multiEosHamiltonianStepBound {m k : ℕ} (sys : MultiEosSystem m k)
     linarith
   have hSumQuad : (1 / 4 : ℝ) * ∑ i : Fin k,
       (u i * (sys.η * δ i) ^ 2 + 2 * uStar i * (sys.η * δ i - Real.log (1 + sys.η * δ i))) ≤
-      Cδ * sys.η ^ 2 * eucSqNorm δ := by
+      (Cδ / 4) * sys.η ^ 2 * eucSqNorm δ := by
     have hS := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hLogQuad i
     rw [← Finset.mul_sum] at hS
     have hSq : ∑ i : Fin k, (sys.η * δ i) ^ 2 = sys.η ^ 2 * eucSqNorm δ := by
@@ -1333,9 +1356,9 @@ theorem multiEosHamiltonianStepBound {m k : ℕ} (sys : MultiEosSystem m k)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => by ring
     rw [hSq] at hS
-    have hC : Cδ * sys.η ^ 2 * eucSqNorm δ =
+    have hC : (Cδ / 4) * sys.η ^ 2 * eucSqNorm δ =
         (1 / 4 : ℝ) * ((uMax + uMax / (1 - ρ)) * (sys.η ^ 2 * eucSqNorm δ)) := by
-      simp only [Cδ]; ring
+      dsimp only [Cδ]; ring
     linarith [mul_le_mul_of_nonneg_left hS (by norm_num : (0 : ℝ) ≤ 1 / 4)]
   have hDeltaSq : eucSqNorm δ ≤
       2 * eucSqNorm (sys.Γ.transpose *ᵥ Δz) + 2 * LQ ^ 2 * eucSqNorm Δu := by
@@ -1352,7 +1375,7 @@ theorem multiEosHamiltonianStepBound {m k : ℕ} (sys : MultiEosSystem m k)
       linarith [eucSqNormNonneg (sys.Γ.transpose *ᵥ Δz + sys.Q *ᵥ Δu)]
     linarith [hOpQ Δu]
   have hCδPos : 0 ≤ Cδ :=
-    add_nonneg (div_nonneg huMaxPos.le (by norm_num)) (div_nonneg huMaxPos.le (by linarith))
+    add_nonneg huMaxPos.le (div_nonneg huMaxPos.le (by linarith))
   have hOpGBound := hOpG Δu
   unfold multiEosHamiltonian
   have hVSub : ((1 / 2 : ℝ) * eucSqNorm (next.1 - zStar) +
@@ -1365,9 +1388,9 @@ theorem multiEosHamiltonianStepBound {m k : ℕ} (sys : MultiEosSystem m k)
   rw [hVSub, hSlow, hFast]
   have h1 : (sys.η ^ 2 / 8) * eucSqNorm (sys.Γ *ᵥ Δu) ≤ (sys.η ^ 2 / 8) * (LG * eucSqNorm Δu) :=
     mul_le_mul_of_nonneg_left hOpGBound (by positivity)
-  have h2 : Cδ * sys.η ^ 2 * eucSqNorm δ ≤
-      Cδ * sys.η ^ 2 * (2 * eucSqNorm (sys.Γ.transpose *ᵥ Δz) + 2 * LQ ^ 2 * eucSqNorm Δu) :=
-    mul_le_mul_of_nonneg_left hDeltaSq (mul_nonneg hCδPos (sq_nonneg sys.η))
+  have h2 : (Cδ / 4) * sys.η ^ 2 * eucSqNorm δ ≤
+      (Cδ / 4) * sys.η ^ 2 * (2 * eucSqNorm (sys.Γ.transpose *ᵥ Δz) + 2 * LQ ^ 2 * eucSqNorm Δu) :=
+    mul_le_mul_of_nonneg_left hDeltaSq (mul_nonneg (div_nonneg hCδPos (by norm_num)) (sq_nonneg sys.η))
   linarith
 
 /-- One-step bound on the hypocoercive cross-term `-γ (⟨Γᵀ Δz', Δu'⟩ - ⟨Γᵀ Δz, Δu⟩)` under
@@ -1377,7 +1400,7 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
     (hDriftEq : sys.d = (1 / 2 : ℝ) • (sys.Γ *ᵥ uStar))
     (hZStarEq : sys.Γ.transpose *ᵥ zStar = sys.Q *ᵥ uStar)
     {uMin uMax LG LQ γ ρ Mδ : ℝ}
-    (huMinPos : 0 < uMin) (hρ0 : 0 ≤ ρ) (hLGPos : 0 ≤ LG) (hLQPos : 0 ≤ LQ) (hγPos : 0 ≤ γ)
+    (huMinPos : 0 < uMin) (hρ0 : 0 ≤ ρ) (hLGPos : 0 ≤ LG) (hγPos : 0 ≤ γ)
     (hMδPos : 0 ≤ Mδ)
     (hOpG : ∀ v : Fin k → ℝ, eucSqNorm (sys.Γ *ᵥ v) ≤ LG * eucSqNorm v)
     (hOpQ : ∀ v : Fin k → ℝ, eucSqNorm (sys.Q *ᵥ v) ≤ LQ ^ 2 * eucSqNorm v)
@@ -1390,7 +1413,7 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
     let Δu := u - uStar
     let gZ := sys.Γ.transpose *ᵥ Δz
     let Ccross : ℝ := uMax * Mδ * (3 / 2 + LQ ^ 2) +
-      ((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2)
+      ((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2);
     -γ * eucDot (sys.Γ.transpose *ᵥ (next.1 - zStar)) (next.2 - uStar) -
         (-γ * eucDot gZ Δu) ≤
       -(γ * sys.η * uMin) * eucSqNorm gZ +
@@ -1403,7 +1426,6 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
   have hDeltaEq : δ = gZ - sys.Q *ᵥ Δu := by
     ext i
     simp [δ, multiEosDelta, gZ, Δz, Δu, Matrix.mulVec_sub, hZStarEq]
-    ring
   have hZStep : sys.Γ.transpose *ᵥ (next.1 - zStar) =
       gZ - (sys.η / 2) • ((sys.Γ.transpose * sys.Γ) *ᵥ Δu) := by
     have hZ : next.1 - zStar = Δz - (sys.η / 2) • (sys.Γ *ᵥ Δu) := by
@@ -1580,7 +1602,7 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
       γ * sys.η * (LG / 2) * eucSqNorm Δu := by
     rw [eucDotComm, ← multiEosEucSqNormMulVecEqGram]
     have h1 := mul_le_mul_of_nonneg_left (hOpG Δu)
-      (mul_nonneg hγPos (div_nonneg hη.le (by norm_num)))
+      (mul_nonneg hγPos (div_nonneg hη.le (by norm_num : (0 : ℝ) ≤ 2)))
     linarith
   have hTermC : (γ * sys.η / 2) * eucDot ((sys.Γ.transpose * sys.Γ) *ᵥ Δu) uStep ≤
       γ * sys.η ^ 2 * (((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2)) *
@@ -1608,13 +1630,13 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
               refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
               refine mul_le_mul (mul_le_mul_of_nonneg_left hAbsFac hη.le) (huBnd i).2
                 (lt_of_lt_of_le huMinPos (huBnd i).1).le
-                (mul_nonneg hη.le (by linarith))
+                (mul_nonneg hη.le (by linarith : (0 : ℝ) ≤ 2 + ρ))
       have hAM : |((sys.Γ.transpose * sys.Γ) *ᵥ Δu) i * δ i| ≤
           (1 / 2 : ℝ) * (((sys.Γ.transpose * sys.Γ) *ᵥ Δu) i) ^ 2 + (1 / 2 : ℝ) * (δ i) ^ 2 := by
         rw [abs_mul, ← sq_abs (((sys.Γ.transpose * sys.Γ) *ᵥ Δu) i), ← sq_abs (δ i)]
         linarith [sq_nonneg (|((sys.Γ.transpose * sys.Γ) *ᵥ Δu) i| - |δ i|)]
       have hB2 := mul_le_mul_of_nonneg_left hAM
-        (mul_nonneg (mul_nonneg hη.le (by linarith)) huMaxPos.le)
+        (mul_nonneg (mul_nonneg hη.le (by linarith : (0 : ℝ) ≤ 2 + ρ)) huMaxPos.le)
       linarith
     have hSum := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hEach i
     simp only [← Finset.mul_sum, Finset.sum_add_distrib] at hSum
@@ -1626,7 +1648,7 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
     change eucDot ((sys.Γ.transpose * sys.Γ) *ᵥ Δu) uStep ≤ _ at hSum
     rw [hSqG, hSqD] at hSum
     have hGG : eucSqNorm ((sys.Γ.transpose * sys.Γ) *ᵥ Δu) ≤ LG ^ 2 * eucSqNorm Δu := by
-      rw [Matrix.mulVec_mulVec]
+      rw [← Matrix.mulVec_mulVec]
       calc eucSqNorm (sys.Γ.transpose *ᵥ (sys.Γ *ᵥ Δu))
           ≤ LG * eucSqNorm (sys.Γ *ᵥ Δu) :=
             multiEosEucSqNormTransposeLe sys.Γ hLGPos hOpG (sys.Γ *ᵥ Δu)
@@ -1641,11 +1663,13 @@ theorem multiEosCrossTermStepBound {m k : ℕ} (sys : MultiEosSystem m k)
     have hScale : (γ * sys.η / 2) * eucDot ((sys.Γ.transpose * sys.Γ) *ᵥ Δu) uStep ≤
         (γ * sys.η / 2) * (sys.η * ((2 + ρ) * uMax / 2) *
           ((LG ^ 2 + 2 + 2 * LQ ^ 2) * (eucSqNorm gZ + eucSqNorm Δu))) := by
-      refine mul_le_mul_of_nonneg_left ?_ (div_nonneg (mul_nonneg hγPos hη.le) (by norm_num))
+      refine mul_le_mul_of_nonneg_left ?_ (div_nonneg (mul_nonneg hγPos hη.le) (by norm_num : (0 : ℝ) ≤ 2))
       exact le_trans hSum (mul_le_mul_of_nonneg_left hTot
-        (mul_nonneg hη.le (div_nonneg (mul_nonneg (by linarith) huMaxPos.le) (by norm_num))))
+        (mul_nonneg hη.le (div_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ 2 + ρ) huMaxPos.le)
+          (by norm_num : (0 : ℝ) ≤ 2))))
     linarith
   rw [hExpand]
+  dsimp only [Ccross]
   linarith
 
 /-- Perturbation bound on `W_γ(base + rem) - W_γ(base)` under bounded remainders
@@ -1688,8 +1712,11 @@ theorem multiEosLyapunovRemBound {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
       have hEqSq : eucDot rz rz = eucNorm rz ^ 2 := by
         unfold eucNorm eucSqNorm; exact (Real.sq_sqrt (eucSqNormNonneg _)).symm
       rw [hEqSq]
-      nlinarith [Real.sqrt_nonneg (eucSqNorm rz)]
-    have hSq2 : (eps * η) ^ 2 ≤ eps * η := by nlinarith [mul_nonneg hEps0 hη0]
+      have hSqRz : eucNorm rz ^ 2 ≤ (eps * η) ^ 2 :=
+        sq_le_sq' (by linarith [eucNormNonneg rz, mul_nonneg hEps0 hη0]) hRz
+      exact hSqRz
+    have hSq2 : (eps * η) ^ 2 ≤ eps * η := by
+      nlinarith only [mul_nonneg hEps0 hη0, hηEps]
     linarith
   have hFast : (1 / 4 : ℝ) * ∑ i : Fin k, multiEosBregman (uStar i) (bu i + ru i) -
       (1 / 4 : ℝ) * ∑ i : Fin k, multiEosBregman (uStar i) (bu i) ≤
@@ -1724,7 +1751,8 @@ theorem multiEosLyapunovRemBound {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
         (uMax / uMin) * (Real.sqrt (k : ℝ) * (eps * η)) := by
       refine mul_le_mul_of_nonneg_left (hSumAbs.trans ?_) (div_nonneg huMaxPos.le huMinPos.le)
       exact mul_le_mul_of_nonneg_left hRu (Real.sqrt_nonneg _)
-    nlinarith [hSub, hBound]
+    linarith [hSub, hBound, show (1 / 4 : ℝ) * (uMax / uMin * (Real.sqrt (k : ℝ) * (eps * η))) =
+      η * eps * (Real.sqrt (k : ℝ) * (uMax / (4 * uMin))) by ring]
   have hCross : -γ * eucDot (Γ.transpose *ᵥ (bz + rz - zStar)) (bu + ru - uStar) -
       (-γ * eucDot (Γ.transpose *ᵥ (bz - zStar)) (bu - uStar)) ≤
       η * eps * (γ * Real.sqrt LG * (radU + 1 + radZ)) := by
@@ -1732,14 +1760,10 @@ theorem multiEosLyapunovRemBound {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     have hU : bu + ru - uStar = (bu - uStar) + ru := by ext i; simp; ring
     rw [hZ, hU, Matrix.mulVec_add, eucDotAddLeft, eucDotAddRight, eucDotAddRight]
     have h1 : -γ * (eucDot (Γ.transpose *ᵥ (bz - zStar)) ru +
-        eucDot (Γ.transpose *ᵥ rz) (bu - uStar + ru)) ≤
+        (eucDot (Γ.transpose *ᵥ rz) (bu - uStar) + eucDot (Γ.transpose *ᵥ rz) ru)) ≤
         γ * (|eucDot (Γ.transpose *ᵥ (bz - zStar)) ru| +
           |eucDot (Γ.transpose *ᵥ rz) (bu - uStar)| +
           |eucDot (Γ.transpose *ᵥ rz) ru|) := by
-      have hR : eucDot (Γ.transpose *ᵥ rz) (bu - uStar + ru) =
-          eucDot (Γ.transpose *ᵥ rz) (bu - uStar) + eucDot (Γ.transpose *ᵥ rz) ru :=
-        eucDotAddRight _ _ _
-      rw [hR]
       have ha1 := neg_le_abs (eucDot (Γ.transpose *ᵥ (bz - zStar)) ru)
       have ha2 := neg_le_abs (eucDot (Γ.transpose *ᵥ rz) (bu - uStar))
       have ha3 := neg_le_abs (eucDot (Γ.transpose *ᵥ rz) ru)
@@ -1784,7 +1808,9 @@ theorem multiEosLyapunovRemBound {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
         Real.sqrt LG * (eps * η) * radU + Real.sqrt LG * (eps * η) * 1) =
         η * eps * (γ * Real.sqrt LG * (radU + 1 + radZ)) by ring]
   unfold multiEosHypoLyapunov multiEosHamiltonian
-  linarith
+  dsimp only [Ciss]
+  simp only [Pi.add_apply]
+  linarith [hSlow, hFast, hCross]
 
 /-- Forward-invariant multi-eigenvalue EoS tube predicate:
 `z - z* ∈ range(Γ)`, every mode `u_i ∈ [uMin, uMax]`, and `W_γ(z, u) ≤ R`. -/
@@ -1820,13 +1846,445 @@ noncomputable def multiEosTubeEtaMax (uStarMin uStarMax lamMin LG LQ muQ ρ γ :
   let c0 := min (γ * uMin * lamMin) (muQ / 4)
   let cDiss := multiEosTubeCDiss uStarMin uStarMax lamMin muQ γ
   let Mδ := multiEosTubeMDelta uStarMin uStarMax LG LQ
-  let Cδ := uMax / 4 + uMax / (4 * (1 - ρ))
+  let Cδ := uMax + uMax / (1 - ρ)
   let Ccross := uMax * Mδ * (3 / 2 + LQ ^ 2) +
     ((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2)
   let C2 := max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 +
     γ * Ccross * (LG + 1)
   min (ρ / Mδ) (min (uStarMin / (4 * (2 + ρ) * uMax * Mδ))
     (min (1 / (2 * cDiss)) (c0 / (2 * (C2 + 1)))))
+
+/-- Helper: unrolls 1-step hypocoercive contraction into all-horizon geometric convergence. -/
+private theorem multiEosDiscreteTrajBound {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
+    (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
+    {uStarMin uStarMax LG γ uMin uMax cDiss η R : ℝ}
+    (hkPos : 0 < k) (huMinPos : 0 < uMin) (hMinLe : uMin ≤ uStarMin) (hMaxGe : uStarMax ≤ uMax)
+    (huStarBnd : ∀ i : Fin k, uStarMin ≤ uStar i ∧ uStar i ≤ uStarMax)
+    (hOpG : ∀ v : Fin k → ℝ, eucSqNorm (Γ *ᵥ v) ≤ LG * eucSqNorm v)
+    (hγPos : 0 < γ)
+    (hγCoercive : γ ^ 2 * LG ≤ uStarMin / (16 * uMax ^ 2))
+    (hMainStep :
+      let sys : MultiEosSystem m k := ⟨Γ, Q, d, η⟩
+      ∀ s : (Fin m → ℝ) × (Fin k → ℝ),
+        MultiEosInTube Γ zStar uStar uMin uMax γ R s →
+        let next := multiEosStep sys s
+        multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤
+          (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ∧
+        0 ≤ 1 - η * cDiss ∧ 1 - η * cDiss < 1 ∧
+        MultiEosInTube Γ zStar uStar uMin uMax γ R next)
+    (s₀ : (Fin m → ℝ) × (Fin k → ℝ))
+    (hs₀ : MultiEosInTube Γ zStar uStar uMin uMax γ R s₀) (t : ℕ) :
+    let sys : MultiEosSystem m k := ⟨Γ, Q, d, η⟩
+    MultiEosInTube Γ zStar uStar uMin uMax γ R (multiEosTraj sys s₀ t) ∧
+    multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2 ≤
+      3 * (1 - η * cDiss) ^ t * multiEosHamiltonian zStar uStar s₀.1 s₀.2 := by
+  intro sys
+  have hTraj : ∀ n : ℕ, MultiEosInTube Γ zStar uStar uMin uMax γ R (multiEosTraj sys s₀ n) ∧
+      multiEosHypoLyapunov Γ zStar uStar γ (multiEosTraj sys s₀ n).1
+          (multiEosTraj sys s₀ n).2 ≤
+        (1 - η * cDiss) ^ n * multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2 := by
+    intro n
+    induction n with
+    | zero => exact ⟨hs₀, by simp [multiEosTraj]⟩
+    | succ n ih =>
+      have hStep := hMainStep (multiEosTraj sys s₀ n) ih.1
+      refine ⟨hStep.2.2.2, ?_⟩
+      change multiEosHypoLyapunov Γ zStar uStar γ
+          (multiEosStep sys (multiEosTraj sys s₀ n)).1
+          (multiEosStep sys (multiEosTraj sys s₀ n)).2 ≤ _
+      calc multiEosHypoLyapunov Γ zStar uStar γ
+              (multiEosStep sys (multiEosTraj sys s₀ n)).1
+              (multiEosStep sys (multiEosTraj sys s₀ n)).2
+          ≤ (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ
+              (multiEosTraj sys s₀ n).1 (multiEosTraj sys s₀ n).2 := hStep.1
+        _ ≤ (1 - η * cDiss) * ((1 - η * cDiss) ^ n *
+              multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2) :=
+            mul_le_mul_of_nonneg_left ih.2 hStep.2.1
+        _ = (1 - η * cDiss) ^ (n + 1) *
+              multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2 := by ring
+  obtain ⟨hInT, hWT⟩ := hTraj t
+  have hEqT := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
+    huStarBnd hOpG hγPos.le hγCoercive (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2
+    hInT.2.1
+  have hEq0 := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
+    huStarBnd hOpG hγPos.le hγCoercive s₀.1 s₀.2 hs₀.2.1
+  have hRateNonneg : 0 ≤ (1 - η * cDiss) ^ t := pow_nonneg (hMainStep s₀ hs₀).2.1 t
+  refine ⟨hInT, ?_⟩
+  calc multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2
+      ≤ 2 * multiEosHypoLyapunov Γ zStar uStar γ
+          (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2 := by linarith only [hEqT.2.2.1]
+    _ ≤ 2 * ((1 - η * cDiss) ^ t * multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2) :=
+        mul_le_mul_of_nonneg_left hWT (by norm_num : (0 : ℝ) ≤ 2)
+    _ ≤ 2 * ((1 - η * cDiss) ^ t * ((3 / 2 : ℝ) * multiEosHamiltonian zStar uStar s₀.1 s₀.2)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hEq0.2.2.2 hRateNonneg)
+          (by norm_num : (0 : ℝ) ≤ 2)
+    _ = 3 * (1 - η * cDiss) ^ t * multiEosHamiltonian zStar uStar s₀.1 s₀.2 := by ring
+
+/-- Helper: 1-step hypocoercive contraction and tube forward invariance under unpacked scalar bounds. -/
+private theorem multiEosDiscreteMainStep {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
+    (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
+    {uStarMin uStarMax lamMin LG LQ muQ ρ γ uMin uMax c0 cUp cDiss RMax radZMax radUMax
+      Mδ Cδ Ccross C2 η R : ℝ}
+    (hkPos : 0 < k)
+    (huStarMinPos : 0 < uStarMin) (huStarMaxPos : 0 < uStarMax)
+    (huStarBnd : ∀ i : Fin k, uStarMin ≤ uStar i ∧ uStar i ≤ uStarMax)
+    (hDriftEq : d = (1 / 2 : ℝ) • (Γ *ᵥ uStar))
+    (hZStarEq : Γ.transpose *ᵥ zStar = Q *ᵥ uStar)
+    (hRangeCoercive : ∀ dz : Fin m → ℝ, MultiEosInRange Γ dz →
+      lamMin * eucSqNorm dz ≤ eucSqNorm (Γ.transpose *ᵥ dz))
+    (hLGPos : 0 < LG) (hOpG : ∀ v : Fin k → ℝ, eucSqNorm (Γ *ᵥ v) ≤ LG * eucSqNorm v)
+    (hLQPos : 0 < LQ) (hOpQ : ∀ v : Fin k → ℝ, eucSqNorm (Q *ᵥ v) ≤ LQ ^ 2 * eucSqNorm v)
+    (hSoftening : ∀ v : Fin k → ℝ, muQ * eucSqNorm v ≤ eucDot v (Q *ᵥ v))
+    (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (hγPos : 0 < γ)
+    (hγCoercive : γ ^ 2 * LG ≤ uStarMin / (16 * uMax ^ 2))
+    (hγDiss : γ * (LG + 2 * uMax ^ 2 * LQ ^ 2 / uMin) ≤ muQ / 2)
+    (hMinDef : uMin = uStarMin / 2) (hMaxDef : uMax = 2 * uStarMax)
+    (hC0Def : c0 = min (γ * uMin * lamMin) (muQ / 4))
+    (hCUpDef : cUp = (3 / 2 : ℝ) * max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)))
+    (hcDissDef : cDiss = c0 / (2 * cUp))
+    (hRMaxDef : RMax = uStarMin ^ 3 / (256 * uMax ^ 2))
+    (hRadZDef : radZMax = Real.sqrt (4 * RMax))
+    (hRadUDef : radUMax = Real.sqrt (16 * uMax ^ 2 * RMax / uStarMin))
+    (hMδDef : Mδ = Real.sqrt LG * radZMax + LQ * radUMax + 1)
+    (hCδDef : Cδ = uMax + uMax / (1 - ρ))
+    (hCcrossDef : Ccross = uMax * Mδ * (3 / 2 + LQ ^ 2) +
+      ((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2))
+    (hC2Def : C2 = max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 + γ * Ccross * (LG + 1))
+    (hMδStrict : 0 < Mδ) (hC2Nonneg : 0 ≤ C2) (hcUpPos : 0 < cUp) (hcDissPos : 0 < cDiss)
+    (hηPos : 0 < η)
+    (hηRho : η ≤ ρ / Mδ) (hηU : η ≤ uStarMin / (4 * (2 + ρ) * uMax * Mδ))
+    (hηHalfC : η ≤ 1 / (2 * cDiss)) (hηC2 : η ≤ c0 / (2 * (C2 + 1)))
+    (hRLe : R ≤ RMax)
+    (s : (Fin m → ℝ) × (Fin k → ℝ))
+    (hsIn : MultiEosInTube Γ zStar uStar uMin uMax γ R s) :
+    let sys : MultiEosSystem m k := ⟨Γ, Q, d, η⟩
+    let next := multiEosStep sys s
+    multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤
+      (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ∧
+    0 ≤ 1 - η * cDiss ∧ 1 - η * cDiss < 1 ∧
+    MultiEosInTube Γ zStar uStar uMin uMax γ R next := by
+  intro sys next
+  have huMinPos : 0 < uMin := by rw [hMinDef]; linarith only [huStarMinPos]
+  have huMaxPos : 0 < uMax := by rw [hMaxDef]; linarith only [huStarMaxPos]
+  have hMinLe : uMin ≤ uStarMin := by rw [hMinDef]; linarith only [huStarMinPos]
+  have hMaxGe : uStarMax ≤ uMax := by rw [hMaxDef]; linarith only [huStarMaxPos]
+  obtain ⟨hRange, huBnd, hWLeR⟩ := hsIn
+  have hEq := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
+    huStarBnd hOpG hγPos.le hγCoercive s.1 s.2 huBnd
+  have hVLe2R : multiEosHamiltonian zStar uStar s.1 s.2 ≤ 2 * R := by
+    linarith only [hEq.2.2.1, hWLeR]
+  have hU : 0 ≤ (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar) :=
+    mul_nonneg (div_nonneg huStarMinPos.le (by positivity)) (eucSqNormNonneg _)
+  have hZSqLe : eucSqNorm (s.1 - zStar) ≤ 4 * R := by linarith only [hEq.1, hU, hVLe2R]
+  have hUSqLe : eucSqNorm (s.2 - uStar) ≤ 16 * uMax ^ 2 * R / uStarMin := by
+    have h1 : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar) ≤ 2 * R := by
+      linarith only [hEq.1, hVLe2R, eucSqNormNonneg (s.1 - zStar)]
+    have hMul := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2 / uStarMin)
+    have hEq1 : (8 * uMax ^ 2 / uStarMin) * ((uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar)) =
+        eucSqNorm (s.2 - uStar) := by
+      field_simp [huStarMinPos.ne', huMaxPos.ne']
+    have hEq2 : (8 * uMax ^ 2 / uStarMin) * (2 * R) = 16 * uMax ^ 2 * R / uStarMin := by ring
+    linarith only [hMul, hEq1, hEq2]
+  have hZNorm : eucNorm (s.1 - zStar) ≤ radZMax := by
+    rw [hRadZDef]
+    unfold eucNorm
+    exact Real.sqrt_le_sqrt (hZSqLe.trans (by linarith only [hRLe]))
+  have hUNorm : eucNorm (s.2 - uStar) ≤ radUMax := by
+    rw [hRadUDef]
+    unfold eucNorm
+    refine Real.sqrt_le_sqrt (hUSqLe.trans ?_)
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hRLe (by positivity))
+      huStarMinPos.le
+  have hDeltaMax : ∀ i : Fin k, |multiEosDelta sys s.1 s.2 i| ≤ Mδ := by
+    intro i
+    let δ := multiEosDelta sys s.1 s.2
+    have hDeltaEq : δ = Γ.transpose *ᵥ (s.1 - zStar) - Q *ᵥ (s.2 - uStar) := by
+      ext j
+      simp [δ, multiEosDelta, sys, Matrix.mulVec_sub, hZStarEq]
+    have hCoord : |δ i| ≤ eucNorm δ := by
+      have hSq : (δ i) ^ 2 ≤ eucSqNorm δ := by
+        unfold eucSqNorm eucDot
+        have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
+          (f := fun j => δ j * δ j) (fun j _ => mul_self_nonneg (δ j)) (Finset.mem_univ i)
+        linarith only [hSub, show δ i * δ i = (δ i) ^ 2 by ring]
+      rw [← Real.sqrt_sq_eq_abs]
+      exact Real.sqrt_le_sqrt hSq
+    have hGNorm : eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤ Real.sqrt LG * radZMax := by
+      have hSq := multiEosEucSqNormTransposeLe Γ hLGPos.le hOpG (s.1 - zStar)
+      have h1 : eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
+          Real.sqrt LG * eucNorm (s.1 - zStar) := by
+        unfold eucNorm
+        have hM : LG * eucSqNorm (s.1 - zStar) =
+            (Real.sqrt LG * Real.sqrt (eucSqNorm (s.1 - zStar))) ^ 2 := by
+          rw [mul_pow, Real.sq_sqrt hLGPos.le, Real.sq_sqrt (eucSqNormNonneg _)]
+        rw [hM] at hSq
+        exact Real.sqrt_le_iff.mpr
+          ⟨mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), hSq⟩
+      exact h1.trans (mul_le_mul_of_nonneg_left hZNorm (Real.sqrt_nonneg _))
+    have hQNorm : eucNorm (Q *ᵥ (s.2 - uStar)) ≤ LQ * radUMax := by
+      have hSq := hOpQ (s.2 - uStar)
+      have h1 : eucNorm (Q *ᵥ (s.2 - uStar)) ≤ LQ * eucNorm (s.2 - uStar) := by
+        unfold eucNorm
+        have hM : LQ ^ 2 * eucSqNorm (s.2 - uStar) =
+            (LQ * Real.sqrt (eucSqNorm (s.2 - uStar))) ^ 2 := by
+          rw [mul_pow, Real.sq_sqrt (eucSqNormNonneg _)]
+        rw [hM] at hSq
+        exact Real.sqrt_le_iff.mpr ⟨mul_nonneg hLQPos.le (Real.sqrt_nonneg _), hSq⟩
+      exact h1.trans (mul_le_mul_of_nonneg_left hUNorm hLQPos.le)
+    have hTri : eucNorm δ ≤ eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
+        eucNorm (Q *ᵥ (s.2 - uStar)) := by
+      rw [hDeltaEq]
+      exact eucNormSubLe _ _
+    change |δ i| ≤ Mδ
+    rw [hMδDef]
+    linarith only [hCoord, hTri, hGNorm, hQNorm]
+  have hStepRho : ∀ i : Fin k, |η * multiEosDelta sys s.1 s.2 i| ≤ ρ := by
+    intro i
+    rw [abs_mul, abs_of_pos hηPos]
+    have h1 : η * |multiEosDelta sys s.1 s.2 i| ≤ η * Mδ :=
+      mul_le_mul_of_nonneg_left (hDeltaMax i) hηPos.le
+    have h3 : η * Mδ ≤ ρ := by
+      have := mul_le_mul_of_nonneg_right hηRho hMδStrict.le
+      rwa [div_mul_cancel₀ _ hMδStrict.ne'] at this
+    exact h1.trans h3
+  have hVStep := multiEosHamiltonianStepBound sys hkPos zStar uStar hDriftEq hZStarEq
+    hρ0.le hρ1 hOpG hOpQ (fun i => lt_of_lt_of_le huStarMinPos (huStarBnd i).1)
+    (fun i => (huStarBnd i).2.trans hMaxGe) s.1 s.2
+    (fun i => lt_of_lt_of_le huMinPos (huBnd i).1) (fun i => (huBnd i).2) hStepRho
+  have hCStep := multiEosCrossTermStepBound sys hkPos hηPos zStar uStar hDriftEq hZStarEq
+    huMinPos hρ0.le hLGPos.le hγPos.le hMδStrict.le hOpG hOpQ s.1 s.2 huBnd
+    hStepRho hDeltaMax
+  have hGTransLe : eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤ LG * eucSqNorm (s.1 - zStar) :=
+    multiEosEucSqNormTransposeLe Γ hLGPos.le hOpG (s.1 - zStar)
+  have hSoft := hSoftening (s.2 - uStar)
+  have hCoerc := hRangeCoercive (s.1 - zStar) hRange
+  have hWStepLin :
+      multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 -
+          multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ≤
+        -η * c0 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) +
+          η ^ 2 * C2 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+    have hWDiff : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 -
+        multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 =
+        (multiEosHamiltonian zStar uStar next.1 next.2 -
+          multiEosHamiltonian zStar uStar s.1 s.2) +
+        (-γ * eucDot (Γ.transpose *ᵥ (next.1 - zStar)) (next.2 - uStar) -
+          (-γ * eucDot (Γ.transpose *ᵥ (s.1 - zStar)) (s.2 - uStar))) := by
+      unfold multiEosHypoLyapunov; ring
+    have hDissU : -(η / 2) * eucDot (s.2 - uStar) (Q *ᵥ (s.2 - uStar)) +
+        γ * η * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin) * eucSqNorm (s.2 - uStar) ≤
+        -(η * (muQ / 4)) * eucSqNorm (s.2 - uStar) := by
+      have h1 : -(η / 2) * eucDot (s.2 - uStar) (Q *ᵥ (s.2 - uStar)) ≤
+          -(η / 2) * (muQ * eucSqNorm (s.2 - uStar)) := by
+        have hM := mul_le_mul_of_nonneg_left hSoft (by positivity : (0 : ℝ) ≤ η / 2)
+        linarith only [hM]
+      have h2 : γ * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin) ≤ muQ / 4 := by
+        have hEq : γ * (LG + 2 * uMax ^ 2 * LQ ^ 2 / uMin) =
+            2 * (γ * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin)) := by ring
+        linarith only [hγDiss, hEq]
+      have h2S := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2 hηPos.le)
+        (eucSqNormNonneg (s.2 - uStar))
+      linarith only [h1, h2S,
+        show -(η / 2) * (muQ * eucSqNorm (s.2 - uStar)) + η * (muQ / 4) * eucSqNorm (s.2 - uStar) =
+          -(η * (muQ / 4)) * eucSqNorm (s.2 - uStar) by ring,
+        show η * (γ * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin)) * eucSqNorm (s.2 - uStar) =
+          γ * η * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin) * eucSqNorm (s.2 - uStar) by ring]
+    have hDissZ : -(γ * η * uMin) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
+        -(η * (γ * uMin * lamMin)) * eucSqNorm (s.1 - zStar) := by
+      have hM := mul_le_mul_of_nonneg_left hCoerc (by positivity : (0 : ℝ) ≤ γ * η * uMin)
+      linarith only [hM]
+    have hQuadV : η ^ 2 * ((LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
+        (Cδ / 2) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar))) ≤
+        η ^ 2 * max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 *
+          (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+      have hCδPos : 0 ≤ Cδ := by
+        rw [hCδDef]
+        exact add_nonneg huMaxPos.le (div_nonneg huMaxPos.le (by linarith only [hρ1]))
+      have hB1 : (LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
+          (Cδ / 2) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
+          (LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
+            (Cδ / 2) * (LG * eucSqNorm (s.1 - zStar)) :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hGTransLe
+          (div_nonneg hCδPos (by norm_num : (0 : ℝ) ≤ 2)))
+      have hM := le_max_left (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) (0 : ℝ)
+      have hB2 : (LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
+          (Cδ / 2) * (LG * eucSqNorm (s.1 - zStar)) ≤
+          max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 *
+            (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+        have h1 : (Cδ / 2) * LG ≤ max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 := by
+          linarith only [hM, show (0 : ℝ) ≤ LG / 8 + Cδ * LQ ^ 2 / 2 by positivity]
+        have h2 : LG / 8 + Cδ * LQ ^ 2 / 2 ≤
+            max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 := by
+          linarith only [hM, show (0 : ℝ) ≤ (Cδ / 2) * LG by positivity]
+        nlinarith only [h1, h2, eucSqNormNonneg (s.1 - zStar), eucSqNormNonneg (s.2 - uStar)]
+      exact (mul_le_mul_of_nonneg_left (hB1.trans hB2) (sq_nonneg η)).trans_eq (mul_assoc _ _ _).symm
+    have hQuadC : γ * η ^ 2 * Ccross * (eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
+        eucSqNorm (s.2 - uStar)) ≤
+        η ^ 2 * (γ * Ccross * (LG + 1)) *
+          (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+      have hCcrossPos : 0 ≤ Ccross := by rw [hCcrossDef]; positivity
+      have hSum : eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) + eucSqNorm (s.2 - uStar) ≤
+          (LG + 1) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+        linarith only [hGTransLe, eucSqNormNonneg (s.1 - zStar),
+          mul_nonneg hLGPos.le (eucSqNormNonneg (s.2 - uStar))]
+      have hM := mul_le_mul_of_nonneg_left hSum (mul_nonneg (mul_nonneg hγPos.le (sq_nonneg η))
+        hCcrossPos)
+      linarith only [hM, show γ * η ^ 2 * Ccross * ((LG + 1) * (eucSqNorm (s.1 - zStar) +
+        eucSqNorm (s.2 - uStar))) = η ^ 2 * (γ * Ccross * (LG + 1)) *
+        (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) by ring]
+    have hC0Lin : -(η * (γ * uMin * lamMin)) * eucSqNorm (s.1 - zStar) +
+        -(η * (muQ / 4)) * eucSqNorm (s.2 - uStar) ≤
+        -η * c0 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+      have h1 : c0 ≤ γ * uMin * lamMin := by rw [hC0Def]; exact min_le_left _ _
+      have h2 : c0 ≤ muQ / 4 := by rw [hC0Def]; exact min_le_right _ _
+      have h1M := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hηPos.le)
+        (eucSqNormNonneg (s.1 - zStar))
+      have h2M := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2 hηPos.le)
+        (eucSqNormNonneg (s.2 - uStar))
+      linarith only [h1M, h2M,
+        show -η * c0 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) =
+          -(η * c0) * eucSqNorm (s.1 - zStar) + -(η * c0) * eucSqNorm (s.2 - uStar) by ring]
+    change multiEosHamiltonian zStar uStar next.1 next.2 - multiEosHamiltonian zStar uStar s.1 s.2 ≤
+      -(η / 2) * eucDot (s.2 - uStar) (Q *ᵥ (s.2 - uStar)) +
+        η ^ 2 * ((LG / 8 + (uMax + uMax / (1 - ρ)) * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
+          ((uMax + uMax / (1 - ρ)) / 2) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar))) at hVStep
+    rw [← hCδDef] at hVStep
+    change -γ * eucDot (Γ.transpose *ᵥ (next.1 - zStar)) (next.2 - uStar) -
+        (-γ * eucDot (Γ.transpose *ᵥ (s.1 - zStar)) (s.2 - uStar)) ≤
+      -(γ * η * uMin) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
+        γ * η * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin) * eucSqNorm (s.2 - uStar) +
+        γ * η ^ 2 * (uMax * Mδ * (3 / 2 + LQ ^ 2) +
+          ((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2)) *
+          (eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) + eucSqNorm (s.2 - uStar)) at hCStep
+    rw [← hCcrossDef] at hCStep
+    rw [hC2Def, hWDiff]
+    linarith only [hVStep, hCStep, hDissU, hDissZ, hQuadV, hQuadC, hC0Lin]
+  have hEtaHalf : η * (C2 + 1) ≤ c0 / 2 := by
+    have hMul := mul_le_mul_of_nonneg_right hηC2 (by linarith only [hC2Nonneg] : 0 ≤ C2 + 1)
+    have hEqC2 : c0 / (2 * (C2 + 1)) * (C2 + 1) = c0 / 2 := by
+      field_simp [show C2 + 1 ≠ 0 by linarith only [hC2Nonneg]]
+    linarith only [hMul, hEqC2]
+  have hWDrop : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 -
+      multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ≤
+      -(η * c0 / 2) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+    have hNormNonneg : 0 ≤ eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar) :=
+      add_nonneg (eucSqNormNonneg _) (eucSqNormNonneg _)
+    have hCoeff : -η * c0 + η ^ 2 * C2 ≤ -(η * c0 / 2) := by
+      have h1 : η ^ 2 * C2 ≤ η ^ 2 * (C2 + 1) :=
+        mul_le_mul_of_nonneg_left (by linarith only []) (sq_nonneg η)
+      have h2 : η ^ 2 * (C2 + 1) = η * (η * (C2 + 1)) := by ring
+      nlinarith only [h1, h2, hEtaHalf, hηPos]
+    nlinarith only [hWStepLin, hCoeff, hNormNonneg]
+  have hWUpper : multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ≤
+      cUp * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+    have hVHi := hEq.2.1
+    have hWHi := hEq.2.2.2
+    have h1 : (1 / 2 : ℝ) ≤ max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)) := le_max_left _ _
+    have h2 : uStarMax / (8 * uMin ^ 2) ≤ max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)) :=
+      le_max_right _ _
+    have hVMax : multiEosHamiltonian zStar uStar s.1 s.2 ≤
+        max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)) *
+          (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+      nlinarith only [hVHi, h1, h2, eucSqNormNonneg (s.1 - zStar), eucSqNormNonneg (s.2 - uStar)]
+    have h3 : (3 / 2 : ℝ) * multiEosHamiltonian zStar uStar s.1 s.2 ≤
+        cUp * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
+      rw [hCUpDef]
+      linarith only [mul_le_mul_of_nonneg_left hVMax (by norm_num : (0 : ℝ) ≤ 3 / 2)]
+    linarith only [hWHi, h3]
+  have hContract : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤
+      (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := by
+    have hStep : -(η * c0 / 2) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) ≤
+        -(η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := by
+      have hEqC : η * c0 / 2 = (η * cDiss) * cUp := by
+        rw [hcDissDef]; field_simp [hcUpPos.ne']
+      have hM := mul_le_mul_of_nonneg_left hWUpper (mul_nonneg hηPos.le hcDissPos.le)
+      have hM2 : (η * c0 / 2) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) =
+          (η * cDiss) * (cUp * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar))) := by
+        rw [hEqC]; ring
+      linarith only [hM, hM2]
+    linarith only [hWDrop, hStep]
+  have hRateLo : 0 ≤ 1 - η * cDiss := by
+    have hM : η * cDiss ≤ 1 / 2 := by
+      have := mul_le_mul_of_nonneg_right hηHalfC hcDissPos.le
+      rwa [show 1 / (2 * cDiss) * cDiss = 1 / 2 by field_simp [hcDissPos.ne']] at this
+    linarith only [hM]
+  have hRateHi : 1 - η * cDiss < 1 := by linarith only [mul_pos hηPos hcDissPos]
+  have hNextRange : MultiEosInRange Γ (next.1 - zStar) := by
+    have hStepZ : next.1 - zStar = (s.1 - zStar) - (η / 2) • (Γ *ᵥ (s.2 - uStar)) := by
+      ext i; simp [next, multiEosStep, sys, hDriftEq, Matrix.mulVec_sub]; ring
+    rw [hStepZ]
+    exact multiEosInRangeSub Γ hRange
+      (multiEosInRangeSmul Γ (η / 2) (multiEosInRangeMulVec Γ (s.2 - uStar)))
+  have hNextUBnd : ∀ i : Fin k, uMin ≤ next.2 i ∧ next.2 i ≤ uMax := by
+    intro i
+    have hUDevSq : (s.2 i - uStar i) ^ 2 ≤ eucSqNorm (s.2 - uStar) := by
+      unfold eucSqNorm eucDot
+      simp only [Pi.sub_apply]
+      have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
+        (f := fun j => (s.2 j - uStar j) * (s.2 j - uStar j))
+        (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
+      linarith only [hSub, show (s.2 i - uStar i) * (s.2 i - uStar i) = (s.2 i - uStar i) ^ 2 by ring]
+    have hUDevMax : (s.2 i - uStar i) ^ 2 ≤ (uStarMin / 4) ^ 2 := by
+      have hR : 16 * uMax ^ 2 * R / uStarMin ≤ (uStarMin / 4) ^ 2 := by
+        have h1 : 16 * uMax ^ 2 * R ≤ 16 * uMax ^ 2 * RMax :=
+          mul_le_mul_of_nonneg_left hRLe (by positivity)
+        have h2 : 16 * uMax ^ 2 * RMax / uStarMin = uStarMin ^ 2 / 16 := by
+          rw [hRMaxDef]; field_simp [huStarMinPos.ne', huMaxPos.ne']; ring
+        have h3 : (uStarMin / 4) ^ 2 = uStarMin ^ 2 / 16 := by ring
+        linarith only [div_le_div_of_nonneg_right h1 huStarMinPos.le, h2, h3]
+      exact hUDevSq.trans (hUSqLe.trans hR)
+    have hUDevAbs : |s.2 i - uStar i| ≤ uStarMin / 4 := by
+      rw [← Real.sqrt_sq_eq_abs]
+      have hSq := Real.sqrt_le_sqrt hUDevMax
+      have hRhs : Real.sqrt ((uStarMin / 4) ^ 2) = uStarMin / 4 :=
+        Real.sqrt_sq (by linarith only [huStarMinPos])
+      rwa [hRhs] at hSq
+    have hUStepAbs : |next.2 i - s.2 i| ≤ uStarMin / 4 := by
+      have hEqStep : next.2 i - s.2 i = (2 + η * multiEosDelta sys s.1 s.2 i) *
+          (η * multiEosDelta sys s.1 s.2 i) * s.2 i := by
+        simp [next, multiEosStep]; ring
+      rw [hEqStep, abs_mul, abs_mul]
+      have h1 : |2 + η * multiEosDelta sys s.1 s.2 i| ≤ 2 + ρ :=
+        (abs_add_le _ _).trans (by linarith only [hStepRho i, show |(2 : ℝ)| = 2 by norm_num])
+      have h2 : |η * multiEosDelta sys s.1 s.2 i| ≤ η * Mδ := by
+        rw [abs_mul, abs_of_pos hηPos]
+        exact mul_le_mul_of_nonneg_left (hDeltaMax i) hηPos.le
+      have h3 : |s.2 i| ≤ uMax := by
+        rw [abs_of_pos (lt_of_lt_of_le huMinPos (huBnd i).1)]
+        exact (huBnd i).2
+      have hProd : |2 + η * multiEosDelta sys s.1 s.2 i| * |η * multiEosDelta sys s.1 s.2 i| *
+          |s.2 i| ≤ (2 + ρ) * (η * Mδ) * uMax := by
+        refine mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) (by linarith only [hρ0])) h3
+          (abs_nonneg _) (mul_nonneg (by linarith only [hρ0]) (mul_nonneg hηPos.le hMδStrict.le))
+      have hDen : 0 < 4 * (2 + ρ) * uMax * Mδ := by positivity
+      have hFin : (2 + ρ) * (η * Mδ) * uMax ≤ uStarMin / 4 := by
+        have hM := mul_le_mul_of_nonneg_right hηU hDen.le
+        have hEq1 : uStarMin / (4 * (2 + ρ) * uMax * Mδ) * (4 * (2 + ρ) * uMax * Mδ) =
+            uStarMin := by field_simp [hDen.ne']
+        linarith only [hM, hEq1]
+      exact hProd.trans hFin
+    have h1 := abs_le.mp hUDevAbs
+    have h2 := abs_le.mp hUStepAbs
+    have huStarMinLeMax : uStarMin ≤ uStarMax :=
+      (huStarBnd ⟨0, hkPos⟩).1.trans (huStarBnd ⟨0, hkPos⟩).2
+    constructor
+    · have hu1 := (huStarBnd i).1
+      rw [hMinDef]; linarith only [h1.1, h2.1, hu1]
+    · have hu2 := (huStarBnd i).2
+      rw [hMaxDef]; linarith only [h1.2, h2.2, hu2, huStarMinLeMax, huStarMaxPos]
+  have hNextWLeR : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤ R := by
+    have hWNonneg : 0 ≤ multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := by
+      have hVNonneg : 0 ≤ multiEosHamiltonian zStar uStar s.1 s.2 := by
+        have hU2 := mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
+          (eucSqNormNonneg (s.2 - uStar))
+        linarith only [hEq.1, eucSqNormNonneg (s.1 - zStar), hU2]
+      linarith only [hEq.2.2.1, hVNonneg]
+    calc multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2
+        ≤ (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := hContract
+      _ ≤ 1 * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 :=
+          mul_le_mul_of_nonneg_right hRateHi.le hWNonneg
+      _ ≤ R := by linarith only [hWLeR]
+  exact ⟨hContract, hRateLo, hRateHi, hNextRange, hNextUBnd, hNextWLeR⟩
 
 /-- Explicit closed-form constants version of `multiEosDiscreteHypocoerciveContraction`. -/
 theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
@@ -1870,6 +2328,7 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
                 (multiEosTraj sys s₀ t).2 ≤
               3 * (1 - η * cDiss) ^ t * multiEosHamiltonian zStar uStar s₀.1 s₀.2) := by
   intro uMin uMax
+  let _ := hQSymm
   have huStarMaxPos : 0 < uStarMax :=
     lt_of_lt_of_le huStarMinPos ((huStarBnd ⟨0, hkPos⟩).1.trans (huStarBnd ⟨0, hkPos⟩).2)
   have huMinPos : 0 < uMin := by dsimp only [uMin]; linarith
@@ -1893,7 +2352,7 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
     have h3 := Real.sqrt_nonneg (16 * uMax ^ 2 * RMax / uStarMin)
     dsimp only [Mδ, radZMax, radUMax]
     nlinarith [hLQPos.le]
-  let Cδ : ℝ := uMax / 4 + uMax / (4 * (1 - ρ))
+  let Cδ : ℝ := uMax + uMax / (1 - ρ)
   let Ccross : ℝ := uMax * Mδ * (3 / 2 + LQ ^ 2) +
     ((2 + ρ) * uMax / 4) * (LG ^ 2 + 2 + 2 * LQ ^ 2)
   let C2 : ℝ := max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 +
@@ -1921,338 +2380,25 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
   change 0 < cDiss ∧ 0 < ηMax ∧ 0 < RMax ∧ _
   refine ⟨hcDissPos, hηMaxPos, hRMaxPos, ?_⟩
   intro η R hηPos hηLe hRPos hRLe sys
+  change R ≤ RMax at hRLe
   have hMainStep : ∀ s : (Fin m → ℝ) × (Fin k → ℝ),
       MultiEosInTube Γ zStar uStar uMin uMax γ R s →
       let next := multiEosStep sys s
       multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤
         (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ∧
       0 ≤ 1 - η * cDiss ∧ 1 - η * cDiss < 1 ∧
-      MultiEosInTube Γ zStar uStar uMin uMax γ R next := by
-    intro s hsIn next
-    obtain ⟨hRange, huBnd, hWLeR⟩ := hsIn
-    have hEq := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
-      huStarBnd hOpG hγPos.le hγCoercive s.1 s.2 huBnd
-    have hVLe2R : multiEosHamiltonian zStar uStar s.1 s.2 ≤ 2 * R := by linarith [hEq.2.2.1]
-    have hZSqLe : eucSqNorm (s.1 - zStar) ≤ 4 * R := by linarith [hEq.1, eucSqNormNonneg (s.2 - uStar),
-      mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
-        (eucSqNormNonneg (s.2 - uStar))]
-    have hUSqLe : eucSqNorm (s.2 - uStar) ≤ 16 * uMax ^ 2 * R / uStarMin := by
-      have h1 : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar) ≤ 2 * R := by
-        linarith [hEq.1, eucSqNormNonneg (s.1 - zStar)]
-      have hMul := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2 / uStarMin)
-      have hEq1 : (8 * uMax ^ 2 / uStarMin) * ((uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar)) =
-          eucSqNorm (s.2 - uStar) := by
-        field_simp [huStarMinPos.ne', huMaxPos.ne']
-      have hEq2 : (8 * uMax ^ 2 / uStarMin) * (2 * R) = 16 * uMax ^ 2 * R / uStarMin := by
-        ring
-      linarith [hMul, hEq1, hEq2]
-    have hZNorm : eucNorm (s.1 - zStar) ≤ radZMax := by
-      unfold eucNorm
-      exact Real.sqrt_le_sqrt (hZSqLe.trans (by linarith))
-    have hUNorm : eucNorm (s.2 - uStar) ≤ radUMax := by
-      unfold eucNorm
-      refine Real.sqrt_le_sqrt (hUSqLe.trans ?_)
-      exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hRLe (by positivity))
-        huStarMinPos.le
-    have hDeltaMax : ∀ i : Fin k, |multiEosDelta sys s.1 s.2 i| ≤ Mδ := by
-      intro i
-      let δ := multiEosDelta sys s.1 s.2
-      have hDeltaEq : δ = Γ.transpose *ᵥ (s.1 - zStar) - Q *ᵥ (s.2 - uStar) := by
-        ext j
-        simp [δ, multiEosDelta, sys, Matrix.mulVec_sub, hZStarEq]
-        ring
-      have hCoord : |δ i| ≤ eucNorm δ := by
-        have hSq : (δ i) ^ 2 ≤ eucSqNorm δ := by
-          unfold eucSqNorm eucDot
-          have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
-            (f := fun j => δ j * δ j) (fun j _ => mul_self_nonneg (δ j)) (Finset.mem_univ i)
-          linarith [show δ i * δ i = (δ i) ^ 2 by ring]
-        rw [← Real.sqrt_sq_eq_abs]
-        exact Real.sqrt_le_sqrt hSq
-      have hGNorm : eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤ Real.sqrt LG * radZMax := by
-        have hSq := multiEosEucSqNormTransposeLe Γ hLGPos.le hOpG (s.1 - zStar)
-        have h1 : eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
-            Real.sqrt LG * eucNorm (s.1 - zStar) := by
-          unfold eucNorm
-          have hM : LG * eucSqNorm (s.1 - zStar) =
-              (Real.sqrt LG * Real.sqrt (eucSqNorm (s.1 - zStar))) ^ 2 := by
-            rw [mul_pow, Real.sq_sqrt hLGPos.le, Real.sq_sqrt (eucSqNormNonneg _)]
-          rw [hM] at hSq
-          exact Real.sqrt_le_iff.mpr
-            ⟨mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), hSq⟩
-        exact h1.trans (mul_le_mul_of_nonneg_left hZNorm (Real.sqrt_nonneg _))
-      have hQNorm : eucNorm (Q *ᵥ (s.2 - uStar)) ≤ LQ * radUMax := by
-        have hSq := hOpQ (s.2 - uStar)
-        have h1 : eucNorm (Q *ᵥ (s.2 - uStar)) ≤ LQ * eucNorm (s.2 - uStar) := by
-          unfold eucNorm
-          have hM : LQ ^ 2 * eucSqNorm (s.2 - uStar) =
-              (LQ * Real.sqrt (eucSqNorm (s.2 - uStar))) ^ 2 := by
-            rw [mul_pow, Real.sq_sqrt (eucSqNormNonneg _)]
-          rw [hM] at hSq
-          exact Real.sqrt_le_iff.mpr ⟨mul_nonneg hLQPos.le (Real.sqrt_nonneg _), hSq⟩
-        exact h1.trans (mul_le_mul_of_nonneg_left hUNorm hLQPos.le)
-      have hTri : eucNorm δ ≤ eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
-          eucNorm (Q *ᵥ (s.2 - uStar)) := by
-        rw [hDeltaEq]
-        exact eucNormSubLe _ _
-      dsimp only [Mδ]
-      linarith [hCoord, hTri, hGNorm, hQNorm]
-    have hStepRho : ∀ i : Fin k, |η * multiEosDelta sys s.1 s.2 i| ≤ ρ := by
-      intro i
-      rw [abs_mul, abs_of_pos hηPos]
-      have h1 : η * |multiEosDelta sys s.1 s.2 i| ≤ η * Mδ :=
-        mul_le_mul_of_nonneg_left (hDeltaMax i) hηPos.le
-      have h2 : η ≤ ρ / Mδ := hηLe.trans (min_le_left _ _)
-      have h3 : η * Mδ ≤ ρ := by
-        have := mul_le_mul_of_nonneg_right h2 hMδStrict.le
-        rwa [div_mul_cancel₀ _ hMδStrict.ne'] at this
-      exact h1.trans h3
-    have hVStep := multiEosHamiltonianStepBound sys hkPos zStar uStar hDriftEq hZStarEq
-      hρ0.le hρ1 hOpG hOpQ (fun i => lt_of_lt_of_le huStarMinPos (huStarBnd i).1)
-      (fun i => (huStarBnd i).2.trans hMaxGe) s.1 s.2
-      (fun i => lt_of_lt_of_le huMinPos (huBnd i).1) (fun i => (huBnd i).2) hStepRho
-    have hCStep := multiEosCrossTermStepBound sys hkPos hηPos zStar uStar hDriftEq hZStarEq
-      huMinPos hρ0.le hLGPos.le hLQPos.le hγPos.le hMδPos hOpG hOpQ s.1 s.2 huBnd
-      hStepRho hDeltaMax
-    have hGTransLe : eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤ LG * eucSqNorm (s.1 - zStar) :=
-      multiEosEucSqNormTransposeLe Γ hLGPos.le hOpG (s.1 - zStar)
-    have hSoft := hSoftening (s.2 - uStar)
-    have hCoerc := hRangeCoercive (s.1 - zStar) hRange
-    have hWStepLin :
-        multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 -
-            multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ≤
-          -η * c0 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) +
-            η ^ 2 * C2 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-      have hWDiff : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 -
-          multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 =
-          (multiEosHamiltonian zStar uStar next.1 next.2 -
-            multiEosHamiltonian zStar uStar s.1 s.2) +
-          (-γ * eucDot (Γ.transpose *ᵥ (next.1 - zStar)) (next.2 - uStar) -
-            (-γ * eucDot (Γ.transpose *ᵥ (s.1 - zStar)) (s.2 - uStar))) := by
-        unfold multiEosHypoLyapunov; ring
-      have hDissU : -(η / 2) * eucDot (s.2 - uStar) (Q *ᵥ (s.2 - uStar)) +
-          γ * η * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin) * eucSqNorm (s.2 - uStar) ≤
-          -(η * (muQ / 4)) * eucSqNorm (s.2 - uStar) := by
-        have h1 : -(η / 2) * eucDot (s.2 - uStar) (Q *ᵥ (s.2 - uStar)) ≤
-            -(η / 2) * (muQ * eucSqNorm (s.2 - uStar)) := by nlinarith [hSoft]
-        have h2 : γ * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin) ≤ muQ / 4 := by
-          have hEq : γ * (LG + 2 * uMax ^ 2 * LQ ^ 2 / uMin) =
-              2 * (γ * (LG / 2 + uMax ^ 2 * LQ ^ 2 / uMin)) := by ring
-          linarith [hγDiss]
-        nlinarith [eucSqNormNonneg (s.2 - uStar)]
-      have hDissZ : -(γ * η * uMin) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
-          -(η * (γ * uMin * lamMin)) * eucSqNorm (s.1 - zStar) := by
-        nlinarith [mul_pos hγPos (mul_pos hηPos huMinPos)]
-      have hQuadV : η ^ 2 * ((LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
-          (Cδ / 2) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar))) ≤
-          η ^ 2 * max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 *
-            (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-        have hCδPos : 0 ≤ Cδ :=
-          add_nonneg (div_nonneg huMaxPos.le (by norm_num)) (div_nonneg huMaxPos.le (by linarith))
-        have hB1 : (LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
-            (Cδ / 2) * eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
-            (LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
-              (Cδ / 2) * (LG * eucSqNorm (s.1 - zStar)) :=
-          add_le_add_left (mul_le_mul_of_nonneg_left hGTransLe (by positivity)) _
-        have hM := le_max_left (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) (0 : ℝ)
-        have hB2 : (LG / 8 + Cδ * LQ ^ 2 / 2) * eucSqNorm (s.2 - uStar) +
-            (Cδ / 2) * (LG * eucSqNorm (s.1 - zStar)) ≤
-            max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 *
-              (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-          have h1 : (Cδ / 2) * LG ≤ max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 := by
-            have : 0 ≤ LG / 8 + Cδ * LQ ^ 2 / 2 := by positivity
-            linarith
-          have h2 : LG / 8 + Cδ * LQ ^ 2 / 2 ≤
-              max (LG / 8 + Cδ * LQ ^ 2 / 2 + (Cδ / 2) * LG) 0 := by
-            have : 0 ≤ (Cδ / 2) * LG := by positivity
-            linarith
-          nlinarith [eucSqNormNonneg (s.1 - zStar), eucSqNormNonneg (s.2 - uStar)]
-        exact mul_le_mul_of_nonneg_left (hB1.trans hB2) (sq_nonneg η)
-      have hQuadC : γ * η ^ 2 * Ccross * (eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
-          eucSqNorm (s.2 - uStar)) ≤
-          η ^ 2 * (γ * Ccross * (LG + 1)) *
-            (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-        have hCcrossPos : 0 ≤ Ccross := by dsimp only [Ccross]; positivity
-        have hSum : eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar)) + eucSqNorm (s.2 - uStar) ≤
-            (LG + 1) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-          nlinarith [hGTransLe, eucSqNormNonneg (s.1 - zStar), eucSqNormNonneg (s.2 - uStar)]
-        have hM := mul_le_mul_of_nonneg_left hSum (mul_nonneg (mul_nonneg hγPos.le (sq_nonneg η))
-          hCcrossPos)
-        linarith [show γ * η ^ 2 * Ccross * ((LG + 1) * (eucSqNorm (s.1 - zStar) +
-          eucSqNorm (s.2 - uStar))) = η ^ 2 * (γ * Ccross * (LG + 1)) *
-          (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) by ring]
-      have hC0Lin : -(η * (γ * uMin * lamMin)) * eucSqNorm (s.1 - zStar) +
-          -(η * (muQ / 4)) * eucSqNorm (s.2 - uStar) ≤
-          -η * c0 * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-        have h1 : c0 ≤ γ * uMin * lamMin := min_le_left _ _
-        have h2 : c0 ≤ muQ / 4 := min_le_right _ _
-        nlinarith [eucSqNormNonneg (s.1 - zStar), eucSqNormNonneg (s.2 - uStar)]
-      rw [hWDiff]
-      linarith [hVStep, hCStep, hDissU, hDissZ, hQuadV, hQuadC, hC0Lin]
-    have hEtaHalf : η * (C2 + 1) ≤ c0 / 2 := by
-      have h1 : η ≤ c0 / (2 * (C2 + 1)) :=
-        hηLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
-      have hMul := mul_le_mul_of_nonneg_right h1 (by linarith [hC2Nonneg] : 0 ≤ C2 + 1)
-      have hEq : c0 / (2 * (C2 + 1)) * (C2 + 1) = c0 / 2 := by
-        field_simp [show C2 + 1 ≠ 0 by linarith]
-      linarith
-    have hWDrop : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 -
-        multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ≤
-        -(η * c0 / 2) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-      have hNormNonneg : 0 ≤ eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar) :=
-        add_nonneg (eucSqNormNonneg _) (eucSqNormNonneg _)
-      have hCoeff : -η * c0 + η ^ 2 * C2 ≤ -(η * c0 / 2) := by
-        have h1 : η ^ 2 * C2 ≤ η ^ 2 * (C2 + 1) := mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg η)
-        have h2 : η ^ 2 * (C2 + 1) = η * (η * (C2 + 1)) := by ring
-        nlinarith
-      nlinarith [hWStepLin, hCoeff, hNormNonneg]
-    have hWUpper : multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ≤
-        cUp * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-      have hVHi := hEq.2.1
-      have hWHi := hEq.2.2.2
-      have h1 : (1 / 2 : ℝ) ≤ max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)) := le_max_left _ _
-      have h2 : uStarMax / (8 * uMin ^ 2) ≤ max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)) :=
-        le_max_right _ _
-      have hVMax : multiEosHamiltonian zStar uStar s.1 s.2 ≤
-          max (1 / 2 : ℝ) (uStarMax / (8 * uMin ^ 2)) *
-            (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-        nlinarith [eucSqNormNonneg (s.1 - zStar), eucSqNormNonneg (s.2 - uStar)]
-      have h3 : (3 / 2 : ℝ) * multiEosHamiltonian zStar uStar s.1 s.2 ≤
-          cUp * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) := by
-        dsimp only [cUp]
-        linarith [mul_le_mul_of_nonneg_left hVMax (by norm_num : (0 : ℝ) ≤ 3 / 2)]
-      linarith
-    have hContract : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤
-        (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := by
-      have hStep : -(η * c0 / 2) * (eucSqNorm (s.1 - zStar) + eucSqNorm (s.2 - uStar)) ≤
-          -(η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := by
-        have hEqC : η * c0 / 2 = (η * cDiss) * cUp := by
-          dsimp only [cDiss]; field_simp [hcUpPos.ne']
-        have hM := mul_le_mul_of_nonneg_left hWUpper (mul_nonneg hηPos.le hcDissPos.le)
-        nlinarith
-      linarith
-    have hRateLo : 0 ≤ 1 - η * cDiss := by
-      have h1 : η ≤ 1 / (2 * cDiss) :=
-        hηLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-      have hM : η * cDiss ≤ 1 / 2 := by
-        have := mul_le_mul_of_nonneg_right h1 hcDissPos.le
-        rwa [show 1 / (2 * cDiss) * cDiss = 1 / 2 by field_simp [hcDissPos.ne']] at this
-      linarith
-    have hRateHi : 1 - η * cDiss < 1 := by linarith [mul_pos hηPos hcDissPos]
-    have hNextRange : MultiEosInRange Γ (next.1 - zStar) := by
-      have hStepZ : next.1 - zStar = (s.1 - zStar) - (η / 2) • (Γ *ᵥ (s.2 - uStar)) := by
-        ext i; simp [next, multiEosStep, sys, hDriftEq, Matrix.mulVec_sub]; ring
-      rw [hStepZ]
-      exact multiEosInRangeSub Γ hRange
-        (multiEosInRangeSmul Γ (η / 2) (multiEosInRangeMulVec Γ (s.2 - uStar)))
-    have hNextUBnd : ∀ i : Fin k, uMin ≤ next.2 i ∧ next.2 i ≤ uMax := by
-      intro i
-      have hUDevSq : (s.2 i - uStar i) ^ 2 ≤ eucSqNorm (s.2 - uStar) := by
-        unfold eucSqNorm eucDot
-        have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
-          (f := fun j => (s.2 j - uStar j) * (s.2 j - uStar j))
-          (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
-        linarith [show (s.2 i - uStar i) * (s.2 i - uStar i) = (s.2 i - uStar i) ^ 2 by ring]
-      have hUDevMax : (s.2 i - uStar i) ^ 2 ≤ (uStarMin / 4) ^ 2 := by
-        have hR : 16 * uMax ^ 2 * R / uStarMin ≤ (uStarMin / 4) ^ 2 := by
-          have h1 : 16 * uMax ^ 2 * R ≤ 16 * uMax ^ 2 * RMax :=
-            mul_le_mul_of_nonneg_left hRLe (by positivity)
-          have h2 : 16 * uMax ^ 2 * RMax / uStarMin = uStarMin ^ 2 / 16 := by
-            dsimp only [RMax]; field_simp [huStarMinPos.ne', huMaxPos.ne']; ring
-          have h3 : (uStarMin / 4) ^ 2 = uStarMin ^ 2 / 16 := by ring
-          linarith [div_le_div_of_nonneg_right h1 huStarMinPos.le]
-        exact hUDevSq.trans (hUSqLe.trans hR)
-      have hUDevAbs : |s.2 i - uStar i| ≤ uStarMin / 4 := by
-        rw [← Real.sqrt_sq_eq_abs]
-        have := Real.sqrt_le_sqrt hUDevMax
-        rwa [Real.sqrt_sq (by linarith)] at this
-      have hUStepAbs : |next.2 i - s.2 i| ≤ uStarMin / 4 := by
-        have hEq : next.2 i - s.2 i = (2 + η * multiEosDelta sys s.1 s.2 i) *
-            (η * multiEosDelta sys s.1 s.2 i) * s.2 i := by
-          simp [next, multiEosStep]; ring
-        rw [hEq, abs_mul, abs_mul]
-        have h1 : |2 + η * multiEosDelta sys s.1 s.2 i| ≤ 2 + ρ :=
-          (abs_add_le _ _).trans (by linarith [hStepRho i, show |(2 : ℝ)| = 2 by norm_num])
-        have h2 : |η * multiEosDelta sys s.1 s.2 i| ≤ η * Mδ := by
-          rw [abs_mul, abs_of_pos hηPos]
-          exact mul_le_mul_of_nonneg_left (hDeltaMax i) hηPos.le
-        have h3 : |s.2 i| ≤ uMax := by
-          rw [abs_of_pos (lt_of_lt_of_le huMinPos (huBnd i).1)]
-          exact (huBnd i).2
-        have hProd : |2 + η * multiEosDelta sys s.1 s.2 i| * |η * multiEosDelta sys s.1 s.2 i| *
-            |s.2 i| ≤ (2 + ρ) * (η * Mδ) * uMax := by
-          refine mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) (by linarith)) h3
-            (abs_nonneg _) (mul_nonneg (by linarith) (mul_nonneg hηPos.le hMδPos))
-        have hηU : η ≤ uStarMin / (4 * (2 + ρ) * uMax * Mδ) :=
-          hηLe.trans ((min_le_right _ _).trans (min_le_left _ _))
-        have hDen : 0 < 4 * (2 + ρ) * uMax * Mδ := by positivity
-        have hFin : (2 + ρ) * (η * Mδ) * uMax ≤ uStarMin / 4 := by
-          have hM := mul_le_mul_of_nonneg_right hηU hDen.le
-          have hEq1 : uStarMin / (4 * (2 + ρ) * uMax * Mδ) * (4 * (2 + ρ) * uMax * Mδ) =
-              uStarMin := by field_simp [hDen.ne']
-          linarith
-        exact hProd.trans hFin
-      have h1 := abs_le.mp hUDevAbs
-      have h2 := abs_le.mp hUStepAbs
-      constructor
-      · have := (huStarBnd i).1
-        dsimp only [uMin]; linarith
-      · have := (huStarBnd i).2
-        dsimp only [uMax]; linarith
-    have hNextWLeR : multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2 ≤ R := by
-      have hWNonneg : 0 ≤ multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := by
-        have hVNonneg : 0 ≤ multiEosHamiltonian zStar uStar s.1 s.2 := by
-          have := hEq.1
-          linarith [eucSqNormNonneg (s.1 - zStar),
-            mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
-              (eucSqNormNonneg (s.2 - uStar))]
-        linarith [hEq.2.2.1]
-      calc multiEosHypoLyapunov Γ zStar uStar γ next.1 next.2
-          ≤ (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 := hContract
-        _ ≤ 1 * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 :=
-            mul_le_mul_of_nonneg_right hRateHi.le hWNonneg
-        _ ≤ R := by linarith
-    exact ⟨hContract, hRateLo, hRateHi, hNextRange, hNextUBnd, hNextWLeR⟩
-  refine ⟨hMainStep, fun s₀ hs₀ t => ?_⟩
-  have hTraj : ∀ n : ℕ, MultiEosInTube Γ zStar uStar uMin uMax γ R (multiEosTraj sys s₀ n) ∧
-      multiEosHypoLyapunov Γ zStar uStar γ (multiEosTraj sys s₀ n).1
-          (multiEosTraj sys s₀ n).2 ≤
-        (1 - η * cDiss) ^ n * multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2 := by
-    intro n
-    induction n with
-    | zero => exact ⟨hs₀, by simp [multiEosTraj]⟩
-    | succ n ih =>
-      have hStep := hMainStep (multiEosTraj sys s₀ n) ih.1
-      refine ⟨hStep.2.2.2, ?_⟩
-      change multiEosHypoLyapunov Γ zStar uStar γ
-          (multiEosStep sys (multiEosTraj sys s₀ n)).1
-          (multiEosStep sys (multiEosTraj sys s₀ n)).2 ≤ _
-      calc multiEosHypoLyapunov Γ zStar uStar γ
-              (multiEosStep sys (multiEosTraj sys s₀ n)).1
-              (multiEosStep sys (multiEosTraj sys s₀ n)).2
-          ≤ (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ
-              (multiEosTraj sys s₀ n).1 (multiEosTraj sys s₀ n).2 := hStep.1
-        _ ≤ (1 - η * cDiss) * ((1 - η * cDiss) ^ n *
-              multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2) :=
-            mul_le_mul_of_nonneg_left ih.2 hStep.2.1
-        _ = (1 - η * cDiss) ^ (n + 1) *
-              multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2 := by ring
-  obtain ⟨hInT, hWT⟩ := hTraj t
-  have hEqT := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
-    huStarBnd hOpG hγPos.le hγCoercive (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2
-    hInT.2.1
-  have hEq0 := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
-    huStarBnd hOpG hγPos.le hγCoercive s₀.1 s₀.2 hs₀.2.1
-  have hRateNonneg : 0 ≤ (1 - η * cDiss) ^ t := pow_nonneg (hMainStep s₀ hs₀).2.1 t
-  refine ⟨hInT, ?_⟩
-  calc multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2
-      ≤ 2 * multiEosHypoLyapunov Γ zStar uStar γ
-          (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2 := by linarith [hEqT.2.2.1]
-    _ ≤ 2 * ((1 - η * cDiss) ^ t * multiEosHypoLyapunov Γ zStar uStar γ s₀.1 s₀.2) :=
-        mul_le_mul_of_nonneg_left hWT (by norm_num)
-    _ ≤ 2 * ((1 - η * cDiss) ^ t * ((3 / 2 : ℝ) * multiEosHamiltonian zStar uStar s₀.1 s₀.2)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hEq0.2.2.2 hRateNonneg) (by norm_num)
-    _ = 3 * (1 - η * cDiss) ^ t * multiEosHamiltonian zStar uStar s₀.1 s₀.2 := by ring
+      MultiEosInTube Γ zStar uStar uMin uMax γ R next := fun s hsIn =>
+    multiEosDiscreteMainStep Γ Q d zStar uStar hkPos huStarMinPos huStarMaxPos huStarBnd
+      hDriftEq hZStarEq hRangeCoercive hLGPos hOpG hLQPos hOpQ hSoftening hρ0 hρ1
+      hγPos hγCoercive hγDiss rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
+      hMδStrict hC2Nonneg hcUpPos hcDissPos hηPos
+      (hηLe.trans (min_le_left _ _))
+      (hηLe.trans ((min_le_right _ _).trans (min_le_left _ _)))
+      (hηLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
+      (hηLe.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))
+      hRLe s hsIn
+  exact ⟨hMainStep, fun s₀ hs₀ t => multiEosDiscreteTrajBound Γ Q d zStar uStar
+    hkPos huMinPos hMinLe hMaxGe huStarBnd hOpG hγPos hγCoercive hMainStep s₀ hs₀ t⟩
 
 /-- **Pillar 3a (`multiEosDiscreteHypocoerciveContraction`):**
 For arbitrary `(m, k)`, given symmetric quartic softening `Q ⪰ μ_Q I ≻ 0` and Gram coercivity
@@ -2306,6 +2452,235 @@ theorem multiEosDiscreteHypocoerciveContraction {m k : ℕ} (Γ : Matrix (Fin m)
     multiEosDiscreteHypocoerciveContractionExplicit Γ Q d zStar uStar hkPos huStarMinPos
       huStarBnd hDriftEq hZStarEq hQSymm hLamPos hRangeCoercive hLGPos hOpG hLQPos hOpQ hMuQPos
       hSoftening hρ0 hρ1 hγPos hγCoercive hγDiss⟩
+
+/-- Helper: one-step ISS tube invariance under admissible remainders `(rem.1, rem.2)`. -/
+private theorem multiEosIssStepInvariance {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
+    (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
+    {uStarMin uStarMax LG LQ ρ γ cDiss RMax Mδ radZ radU Ciss η R eps : ℝ}
+    (hkPos : 0 < k)
+    (huStarMinPos : 0 < uStarMin) (huStarMaxPos : 0 < uStarMax)
+    (huStarBnd : ∀ i : Fin k, uStarMin ≤ uStar i ∧ uStar i ≤ uStarMax)
+    (hZStarEq : Γ.transpose *ᵥ zStar = Q *ᵥ uStar)
+    (hLGPos : 0 < LG) (hOpG : ∀ v : Fin k → ℝ, eucSqNorm (Γ *ᵥ v) ≤ LG * eucSqNorm v)
+    (hLQPos : 0 < LQ) (hOpQ : ∀ v : Fin k → ℝ, eucSqNorm (Q *ᵥ v) ≤ LQ ^ 2 * eucSqNorm v)
+    (hρ0 : 0 < ρ)
+    (hγPos : 0 < γ) (hγCoercive : γ ^ 2 * LG ≤ uStarMin / (16 * (2 * uStarMax) ^ 2))
+    (hRMaxDef : RMax = uStarMin ^ 3 / (256 * (2 * uStarMax) ^ 2))
+    (hMδDef : Mδ = Real.sqrt LG * Real.sqrt (4 * RMax) +
+      LQ * Real.sqrt (16 * (2 * uStarMax) ^ 2 * RMax / uStarMin) + 1)
+    (hRadZDef : radZ = Real.sqrt (4 * RMax))
+    (hRadUDef : radU = Real.sqrt (16 * (2 * uStarMax) ^ 2 * RMax / uStarMin))
+    (hCissDef : Ciss = radZ + 1 / 2 + Real.sqrt (k : ℝ) * ((2 * uStarMax) / (4 * (uStarMin / 2))) +
+      γ * Real.sqrt LG * (radU + 1 + radZ))
+    (hMδPos : 0 < Mδ)
+    (hηPos : 0 < η)
+    (hηRho : η ≤ ρ / Mδ)
+    (hηU : η ≤ uStarMin / (8 * (2 + ρ) * (2 * uStarMax) * Mδ))
+    (hRLe : R ≤ RMax)
+    (hEps0 : 0 ≤ eps) (hIssBound : eps * Ciss ≤ cDiss * R) (hηEps : eps * η ≤ min 1 (uStarMin / 8))
+    (s rem : (Fin m → ℝ) × (Fin k → ℝ))
+    (hs : MultiEosInTube Γ zStar uStar (uStarMin / 2) (2 * uStarMax) γ R s)
+    (hRemRange : MultiEosInRange Γ rem.1)
+    (hRz : eucNorm rem.1 ≤ eps * η) (hRu : eucNorm rem.2 ≤ eps * η)
+    (hBaseStep :
+      let sys : MultiEosSystem m k := ⟨Γ, Q, d, η⟩
+      let base := multiEosStep sys s
+      multiEosHypoLyapunov Γ zStar uStar γ base.1 base.2 ≤
+        (1 - η * cDiss) * multiEosHypoLyapunov Γ zStar uStar γ s.1 s.2 ∧
+      0 ≤ 1 - η * cDiss ∧
+      MultiEosInTube Γ zStar uStar (uStarMin / 2) (2 * uStarMax) γ R base) :
+    let sys : MultiEosSystem m k := ⟨Γ, Q, d, η⟩
+    let base := multiEosStep sys s
+    MultiEosInTube Γ zStar uStar (uStarMin / 2) (2 * uStarMax) γ R (base.1 + rem.1, base.2 + rem.2) := by
+  intro sys base
+  let uMin := uStarMin / 2
+  let uMax := 2 * uStarMax
+  have huMinPos : 0 < uMin := by dsimp only [uMin]; linarith only [huStarMinPos]
+  have huMaxPos : 0 < uMax := by dsimp only [uMax]; linarith only [huStarMaxPos]
+  have hMinLe : uMin ≤ uStarMin := by dsimp only [uMin]; linarith only [huStarMinPos]
+  have hMaxGe : uStarMax ≤ uMax := by dsimp only [uMax]; linarith only [huStarMaxPos]
+  have hBaseIn := hBaseStep.2.2
+  have hEq := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
+    huStarBnd hOpG hγPos.le hγCoercive base.1 base.2 hBaseIn.2.1
+  have hBaseVLe : multiEosHamiltonian zStar uStar base.1 base.2 ≤ 2 * R := by
+    linarith only [hEq.2.2.1, hBaseIn.2.2]
+  have hBaseZSq : eucSqNorm (base.1 - zStar) ≤ 4 * RMax := by
+    have h1 : (1 / 2 : ℝ) * eucSqNorm (base.1 - zStar) ≤ 2 * R := by
+      linarith only [hEq.1, hBaseVLe,
+        mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
+          (eucSqNormNonneg (base.2 - uStar))]
+    linarith only [h1, hRLe]
+  have hBaseUSq : eucSqNorm (base.2 - uStar) ≤ 16 * uMax ^ 2 * RMax / uStarMin := by
+    have h1 : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (base.2 - uStar) ≤ 2 * R := by
+      linarith only [hEq.1, hBaseVLe, eucSqNormNonneg (base.1 - zStar)]
+    have hMul := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2 / uStarMin)
+    have hEq1 : (8 * uMax ^ 2 / uStarMin) * ((uStarMin / (8 * uMax ^ 2)) *
+        eucSqNorm (base.2 - uStar)) = eucSqNorm (base.2 - uStar) := by
+      field_simp [huStarMinPos.ne', huMaxPos.ne']
+    have hEq2 : (8 * uMax ^ 2 / uStarMin) * (2 * R) = 16 * uMax ^ 2 * R / uStarMin := by ring
+    have hR : 16 * uMax ^ 2 * R / uStarMin ≤ 16 * uMax ^ 2 * RMax / uStarMin :=
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hRLe (by positivity)) huStarMinPos.le
+    linarith only [hMul, hEq1, hEq2, hR]
+  have hBaseRadZ : eucNorm (base.1 - zStar) ≤ radZ := by
+    rw [hRadZDef]; unfold eucNorm; exact Real.sqrt_le_sqrt hBaseZSq
+  have hBaseRadU : eucNorm (base.2 - uStar) ≤ radU := by
+    rw [hRadUDef]; unfold eucNorm; exact Real.sqrt_le_sqrt hBaseUSq
+  have hPertUBnd : ∀ i : Fin k, uMin ≤ (base.2 + rem.2) i ∧ (base.2 + rem.2) i ≤ uMax := by
+    intro i
+    have hsEq := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
+      huStarBnd hOpG hγPos.le hγCoercive s.1 s.2 hs.2.1
+    have hsUSq : eucSqNorm (s.2 - uStar) ≤ 16 * uMax ^ 2 * R / uStarMin := by
+      have h1 : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar) ≤ 2 * R := by
+        linarith only [hsEq.1, hsEq.2.2.1, hs.2.2, eucSqNormNonneg (s.1 - zStar)]
+      have hMul := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2 / uStarMin)
+      have hEq1 : (8 * uMax ^ 2 / uStarMin) * ((uStarMin / (8 * uMax ^ 2)) *
+          eucSqNorm (s.2 - uStar)) = eucSqNorm (s.2 - uStar) := by
+        field_simp [huStarMinPos.ne', huMaxPos.ne']
+      have hEq2 : (8 * uMax ^ 2 / uStarMin) * (2 * R) = 16 * uMax ^ 2 * R / uStarMin := by ring
+      linarith only [hMul, hEq1, hEq2]
+    have hUDevSq : (s.2 i - uStar i) ^ 2 ≤ eucSqNorm (s.2 - uStar) := by
+      unfold eucSqNorm eucDot
+      simp only [Pi.sub_apply]
+      have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
+        (f := fun j => (s.2 - uStar) j * (s.2 - uStar) j)
+        (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
+      simp only [Pi.sub_apply] at hSub
+      linarith only [hSub, show (s.2 i - uStar i) * (s.2 i - uStar i) = (s.2 i - uStar i) ^ 2 by ring]
+    have hUDevAbs : |s.2 i - uStar i| ≤ uStarMin / 4 := by
+      have hR : 16 * uMax ^ 2 * R / uStarMin ≤ (uStarMin / 4) ^ 2 := by
+        have h1 : 16 * uMax ^ 2 * R ≤ 16 * uMax ^ 2 * RMax :=
+          mul_le_mul_of_nonneg_left hRLe (by positivity)
+        have h2 : 16 * uMax ^ 2 * RMax = uStarMin ^ 3 / 16 := by
+          rw [hRMaxDef]; dsimp only [uMax]
+          field_simp [huStarMaxPos.ne']; ring
+        have h3 : (16 * uMax ^ 2 * R) / uStarMin ≤ (uStarMin ^ 3 / 16) / uStarMin :=
+          div_le_div_of_nonneg_right (by linarith only [h1, h2]) huStarMinPos.le
+        have hEqR : (uStarMin ^ 3 / 16) / uStarMin = (uStarMin / 4) ^ 2 := by
+          field_simp [huStarMinPos.ne']; ring
+        linarith only [h3, hEqR]
+      rw [← Real.sqrt_sq_eq_abs]
+      have hSqLe := Real.sqrt_le_sqrt (hUDevSq.trans (hsUSq.trans hR))
+      have hRhs : Real.sqrt ((uStarMin / 4) ^ 2) = uStarMin / 4 := Real.sqrt_sq (by linarith only [huStarMinPos])
+      rwa [hRhs] at hSqLe
+    have hRuCoord : |rem.2 i| ≤ uStarMin / 8 := by
+      have h1 : |rem.2 i| ≤ eucNorm rem.2 := by
+        have hSq : (rem.2 i) ^ 2 ≤ eucSqNorm rem.2 := by
+          unfold eucSqNorm eucDot
+          have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
+            (f := fun j => rem.2 j * rem.2 j) (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
+          linarith only [hSub, show rem.2 i * rem.2 i = (rem.2 i) ^ 2 by ring]
+        rw [← Real.sqrt_sq_eq_abs]
+        exact Real.sqrt_le_sqrt hSq
+      exact h1.trans (hRu.trans (hηEps.trans (min_le_right _ _)))
+    have hBaseStepAbs : |base.2 i - s.2 i| ≤ uStarMin / 8 := by
+      have hsZSq : eucSqNorm (s.1 - zStar) ≤ 4 * RMax := by
+        have h1 : (1 / 2 : ℝ) * eucSqNorm (s.1 - zStar) ≤ 2 * R := by
+          linarith only [hsEq.1, hsEq.2.2.1, hs.2.2,
+            mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
+              (eucSqNormNonneg (s.2 - uStar))]
+        linarith only [h1, hRLe]
+      have hDeltaBnd : |multiEosDelta sys s.1 s.2 i| ≤ Mδ := by
+        let δ := multiEosDelta sys s.1 s.2
+        have hDeltaEq : δ = Γ.transpose *ᵥ (s.1 - zStar) - Q *ᵥ (s.2 - uStar) := by
+          ext j; simp [δ, multiEosDelta, sys, Matrix.mulVec_sub, hZStarEq]
+        have hCoord : |δ i| ≤ eucNorm δ := by
+          have hSq : (δ i) ^ 2 ≤ eucSqNorm δ := by
+            unfold eucSqNorm eucDot
+            have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
+              (f := fun j => δ j * δ j) (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
+            linarith only [hSub, show δ i * δ i = (δ i) ^ 2 by ring]
+          rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt hSq
+        have hGZ : eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
+            Real.sqrt LG * Real.sqrt (4 * RMax) := by
+          have hSq := multiEosEucSqNormTransposeLe Γ hLGPos.le hOpG (s.1 - zStar)
+          unfold eucNorm
+          have h1 : Real.sqrt (eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar))) ≤
+              Real.sqrt (LG * eucSqNorm (s.1 - zStar)) := Real.sqrt_le_sqrt hSq
+          rw [Real.sqrt_mul hLGPos.le] at h1
+          exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hsZSq) (Real.sqrt_nonneg _))
+        have hQU : eucNorm (Q *ᵥ (s.2 - uStar)) ≤
+            LQ * Real.sqrt (16 * uMax ^ 2 * RMax / uStarMin) := by
+          have hSq := hOpQ (s.2 - uStar)
+          unfold eucNorm
+          have h1 : Real.sqrt (eucSqNorm (Q *ᵥ (s.2 - uStar))) ≤
+              Real.sqrt (LQ ^ 2 * eucSqNorm (s.2 - uStar)) := Real.sqrt_le_sqrt hSq
+          rw [Real.sqrt_mul (sq_nonneg LQ), Real.sqrt_sq hLQPos.le] at h1
+          have hR : 16 * uMax ^ 2 * R / uStarMin ≤ 16 * uMax ^ 2 * RMax / uStarMin :=
+            div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hRLe (by positivity))
+              huStarMinPos.le
+          exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hsUSq.trans hR)) hLQPos.le)
+        have hTri : eucNorm δ ≤ eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
+            eucNorm (Q *ᵥ (s.2 - uStar)) := by rw [hDeltaEq]; exact eucNormSubLe _ _
+        change |δ i| ≤ Mδ
+        rw [hMδDef]
+        dsimp only [uMax] at hQU
+        linarith only [hCoord, hTri, hGZ, hQU]
+      have hEtaDelta : |η * multiEosDelta sys s.1 s.2 i| ≤ ρ := by
+        rw [abs_mul, abs_of_pos hηPos]
+        have h1 : η * |multiEosDelta sys s.1 s.2 i| ≤ η * Mδ :=
+          mul_le_mul_of_nonneg_left hDeltaBnd hηPos.le
+        have h3 : η * Mδ ≤ ρ := by
+          have := mul_le_mul_of_nonneg_right hηRho hMδPos.le
+          rwa [div_mul_cancel₀ _ hMδPos.ne'] at this
+        exact h1.trans h3
+      have hEqStep : base.2 i - s.2 i = (2 + η * multiEosDelta sys s.1 s.2 i) *
+          (η * multiEosDelta sys s.1 s.2 i) * s.2 i := by
+        simp [base, multiEosStep]; ring
+      rw [hEqStep, abs_mul, abs_mul]
+      have h1 : |2 + η * multiEosDelta sys s.1 s.2 i| ≤ 2 + ρ :=
+        (abs_add_le _ _).trans (by linarith only [hEtaDelta, show |(2 : ℝ)| = 2 by norm_num])
+      have h2 : |η * multiEosDelta sys s.1 s.2 i| ≤ η * Mδ := by
+        rw [abs_mul, abs_of_pos hηPos]
+        exact mul_le_mul_of_nonneg_left hDeltaBnd hηPos.le
+      have h3 : |s.2 i| ≤ uMax := by
+        rw [abs_of_pos (lt_of_lt_of_le huMinPos (hs.2.1 i).1)]
+        exact (hs.2.1 i).2
+      have hProd : |2 + η * multiEosDelta sys s.1 s.2 i| * |η * multiEosDelta sys s.1 s.2 i| *
+          |s.2 i| ≤ (2 + ρ) * (η * Mδ) * uMax :=
+        mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) (by linarith only [hρ0])) h3
+          (abs_nonneg _) (mul_nonneg (by linarith only [hρ0]) (mul_nonneg hηPos.le hMδPos.le))
+      have hDen : 0 < 8 * (2 + ρ) * uMax * Mδ := by positivity
+      have hFin : (2 + ρ) * (η * Mδ) * uMax ≤ uStarMin / 8 := by
+        have hM := mul_le_mul_of_nonneg_right hηU hDen.le
+        have hEqD : uStarMin / (8 * (2 + ρ) * uMax * Mδ) * (8 * (2 + ρ) * uMax * Mδ) =
+            uStarMin := by field_simp [hDen.ne']
+        dsimp only [uMax] at hM hEqD
+        linarith only [hM, hEqD]
+      exact hProd.trans hFin
+    have h1 := abs_le.mp hUDevAbs
+    have h2 := abs_le.mp hBaseStepAbs
+    have h3 := abs_le.mp hRuCoord
+    have huStarMinLeMax : uStarMin ≤ uStarMax :=
+      (huStarBnd ⟨0, hkPos⟩).1.trans (huStarBnd ⟨0, hkPos⟩).2
+    constructor
+    · have huI1 := (huStarBnd i).1
+      simp only [Pi.add_apply]; dsimp only [uMin]; linarith only [h1.1, h2.1, h3.1, huI1]
+    · have huI2 := (huStarBnd i).2
+      simp only [Pi.add_apply]; dsimp only [uMax]
+      linarith only [h1.2, h2.2, h3.2, huI2, huStarMinLeMax, huStarMaxPos]
+  have hNextRange : MultiEosInRange Γ ((base.1 + rem.1) - zStar) := by
+    have hEqR : base.1 + rem.1 - zStar = (base.1 - zStar) + rem.1 := by ext i; simp; ring
+    rw [hEqR]
+    exact multiEosInRangeAdd Γ hBaseIn.1 hRemRange
+  have hRemLyap := multiEosLyapunovRemBound Γ zStar uStar hkPos huMinPos
+    (fun i => hMinLe.trans (huStarBnd i).1) (fun i => (huStarBnd i).2) hMaxGe
+    hLGPos.le hOpG hγPos.le base.1 base.2 rem.1 rem.2 hBaseIn.2.1 hPertUBnd
+    hBaseRadZ hBaseRadU hEps0 hηPos.le hRz hRu (hηEps.trans (min_le_left _ _))
+  have hNextWLeR : multiEosHypoLyapunov Γ zStar uStar γ (base.1 + rem.1) (base.2 + rem.2) ≤ R := by
+    have hWContract : multiEosHypoLyapunov Γ zStar uStar γ base.1 base.2 ≤
+        (1 - η * cDiss) * R :=
+      hBaseStep.1.trans (mul_le_mul_of_nonneg_left hs.2.2 hBaseStep.2.1)
+    have hRemLin : η * eps * Ciss ≤ η * cDiss * R := by
+      nlinarith only [hηPos, hIssBound]
+    have hCissEq : radZ + 1 / 2 + Real.sqrt (k : ℝ) * (uMax / (4 * uMin)) +
+        γ * Real.sqrt LG * (radU + 1 + radZ) = Ciss := hCissDef.symm
+    change multiEosHypoLyapunov Γ zStar uStar γ (base.1 + rem.1) (base.2 + rem.2) -
+        multiEosHypoLyapunov Γ zStar uStar γ base.1 base.2 ≤
+        η * eps * (radZ + 1 / 2 + Real.sqrt (k : ℝ) * (uMax / (4 * uMin)) +
+          γ * Real.sqrt LG * (radU + 1 + radZ)) at hRemLyap
+    rw [hCissEq] at hRemLyap
+    linarith only [hWContract, hRemLin, hRemLyap]
+  exact ⟨hNextRange, hPertUBnd, hNextWLeR⟩
 
 /-- **Pillar 3b (`multiEosIssStabilityTubeViability`):**
 Under bounded `C³` nonlinear step remainders `(rz, ru)` within the explicit ISS envelope
@@ -2382,188 +2757,18 @@ theorem multiEosIssStabilityTubeViability {m k : ℕ} (Γ : Matrix (Fin m) (Fin 
   refine ⟨cDiss, ηMax', RMax, Ciss, hcDissPos, hηMax'Pos, hRMaxPos, hCissPos, ?_⟩
   intro η R eps hηPos hηLe hRPos hRLe hEps0 hIssBound hηEps sys adm P guard
   have hηBase : η ≤ ηMax := hηLe.trans (min_le_left _ _)
+  have hηRho : η ≤ ρ / Mδ := hηBase.trans (min_le_left _ _)
+  have hηU : η ≤ uStarMin / (8 * (2 + ρ) * uMax * Mδ) := hηLe.trans (min_le_right _ _)
   have hCert : ViabilityCert P guard (MultiEosInTube Γ zStar uStar uMin uMax γ R) := by
     refine ⟨fun s hs => hs.2.1, fun s rem t hStep hs => ?_⟩
     simp only [P, disturbedProcess] at hStep
     obtain ⟨hAdm, rfl⟩ := hStep
     obtain ⟨hRemRange, hRz, hRu⟩ := hAdm
     have hBaseStep := (hBase η R hηPos hηBase hRPos hRLe).1 s hs
-    let base := multiEosStep sys s
-    have hBaseIn := hBaseStep.2.2.2
-    have hEq := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
-      huStarBnd hOpG hγPos.le hγCoercive base.1 base.2 hBaseIn.2.1
-    have hBaseVLe : multiEosHamiltonian zStar uStar base.1 base.2 ≤ 2 * R := by
-      linarith [hEq.2.2.1, hBaseIn.2.2]
-    have hBaseZSq : eucSqNorm (base.1 - zStar) ≤ 4 * RMax := by
-      have h1 : (1 / 2 : ℝ) * eucSqNorm (base.1 - zStar) ≤ 2 * R := by
-        linarith [hEq.1, mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
-          (eucSqNormNonneg (base.2 - uStar))]
-      linarith
-    have hBaseUSq : eucSqNorm (base.2 - uStar) ≤ 16 * uMax ^ 2 * RMax / uStarMin := by
-      have h1 : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (base.2 - uStar) ≤ 2 * R := by
-        linarith [hEq.1, eucSqNormNonneg (base.1 - zStar)]
-      have hMul := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2 / uStarMin)
-      have hEq1 : (8 * uMax ^ 2 / uStarMin) * ((uStarMin / (8 * uMax ^ 2)) *
-          eucSqNorm (base.2 - uStar)) = eucSqNorm (base.2 - uStar) := by
-        field_simp [huStarMinPos.ne', huMaxPos.ne']
-      have hEq2 : (8 * uMax ^ 2 / uStarMin) * (2 * R) = 16 * uMax ^ 2 * R / uStarMin := by ring
-      have hR : 16 * uMax ^ 2 * R / uStarMin ≤ 16 * uMax ^ 2 * RMax / uStarMin :=
-        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hRLe (by positivity)) huStarMinPos.le
-      linarith
-    have hBaseRadZ : eucNorm (base.1 - zStar) ≤ radZ := by
-      unfold eucNorm; exact Real.sqrt_le_sqrt hBaseZSq
-    have hBaseRadU : eucNorm (base.2 - uStar) ≤ radU := by
-      unfold eucNorm; exact Real.sqrt_le_sqrt hBaseUSq
-    have hPertUBnd : ∀ i : Fin k, uMin ≤ (base.2 + rem.2) i ∧ (base.2 + rem.2) i ≤ uMax := by
-      intro i
-      have hsEq := multiEosHypocoerciveEquiv Γ zStar uStar hkPos huMinPos hMinLe hMaxGe
-        huStarBnd hOpG hγPos.le hγCoercive s.1 s.2 hs.2.1
-      have hsUSq : eucSqNorm (s.2 - uStar) ≤ 16 * uMax ^ 2 * R / uStarMin := by
-        have h1 : (uStarMin / (8 * uMax ^ 2)) * eucSqNorm (s.2 - uStar) ≤ 2 * R := by
-          linarith [hsEq.1, hsEq.2.2.1, hs.2.2, eucSqNormNonneg (s.1 - zStar)]
-        have hMul := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2 / uStarMin)
-        have hEq1 : (8 * uMax ^ 2 / uStarMin) * ((uStarMin / (8 * uMax ^ 2)) *
-            eucSqNorm (s.2 - uStar)) = eucSqNorm (s.2 - uStar) := by
-          field_simp [huStarMinPos.ne', huMaxPos.ne']
-        have hEq2 : (8 * uMax ^ 2 / uStarMin) * (2 * R) = 16 * uMax ^ 2 * R / uStarMin := by ring
-        linarith
-      have hUDevSq : (s.2 i - uStar i) ^ 2 ≤ eucSqNorm (s.2 - uStar) := by
-        unfold eucSqNorm eucDot
-        have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
-          (f := fun j => (s.2 j - uStar j) * (s.2 j - uStar j))
-          (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
-        linarith [show (s.2 i - uStar i) * (s.2 i - uStar i) = (s.2 i - uStar i) ^ 2 by ring]
-      have hUDevAbs : |s.2 i - uStar i| ≤ uStarMin / 4 := by
-        have hR : 16 * uMax ^ 2 * R / uStarMin ≤ (uStarMin / 4) ^ 2 := by
-          have h1 : 16 * uMax ^ 2 * R ≤ 16 * uMax ^ 2 * RMax :=
-            mul_le_mul_of_nonneg_left hRLe (by positivity)
-          have h2 : 16 * uMax ^ 2 * RMax = uStarMin ^ 3 / 16 := by
-            dsimp only [RMax, multiEosTubeRMax, uMax]
-            field_simp [huStarMaxPos.ne']; ring
-          have h3 : (16 * uMax ^ 2 * R) / uStarMin ≤ (uStarMin ^ 3 / 16) / uStarMin :=
-            div_le_div_of_nonneg_right (by linarith) huStarMinPos.le
-          have hEqR : (uStarMin ^ 3 / 16) / uStarMin = (uStarMin / 4) ^ 2 := by
-            field_simp [huStarMinPos.ne']; ring
-          linarith
-        rw [← Real.sqrt_sq_eq_abs]
-        have := Real.sqrt_le_sqrt (hUDevSq.trans (hsUSq.trans hR))
-        rwa [Real.sqrt_sq (by linarith)] at this
-      have hRuCoord : |rem.2 i| ≤ uStarMin / 8 := by
-        have h1 : |rem.2 i| ≤ eucNorm rem.2 := by
-          have hSq : (rem.2 i) ^ 2 ≤ eucSqNorm rem.2 := by
-            unfold eucSqNorm eucDot
-            have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
-              (f := fun j => rem.2 j * rem.2 j) (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
-            linarith [show rem.2 i * rem.2 i = (rem.2 i) ^ 2 by ring]
-          rw [← Real.sqrt_sq_eq_abs]
-          exact Real.sqrt_le_sqrt hSq
-        exact h1.trans (hRu.trans (hηEps.trans (min_le_right _ _)))
-      have hBaseStepAbs : |base.2 i - s.2 i| ≤ uStarMin / 8 := by
-        have hsZSq : eucSqNorm (s.1 - zStar) ≤ 4 * RMax := by
-          have h1 : (1 / 2 : ℝ) * eucSqNorm (s.1 - zStar) ≤ 2 * R := by
-            linarith [hsEq.1, hsEq.2.2.1, hs.2.2,
-              mul_nonneg (div_nonneg huStarMinPos.le (by positivity : (0 : ℝ) ≤ 8 * uMax ^ 2))
-                (eucSqNormNonneg (s.2 - uStar))]
-          linarith
-        have hDeltaBnd : |multiEosDelta sys s.1 s.2 i| ≤ Mδ := by
-          let δ := multiEosDelta sys s.1 s.2
-          have hDeltaEq : δ = Γ.transpose *ᵥ (s.1 - zStar) - Q *ᵥ (s.2 - uStar) := by
-            ext j; simp [δ, multiEosDelta, sys, Matrix.mulVec_sub, hZStarEq]; ring
-          have hCoord : |δ i| ≤ eucNorm δ := by
-            have hSq : (δ i) ^ 2 ≤ eucSqNorm δ := by
-              unfold eucSqNorm eucDot
-              have hSub := Finset.single_le_sum (s := (Finset.univ : Finset (Fin k)))
-                (f := fun j => δ j * δ j) (fun j _ => mul_self_nonneg _) (Finset.mem_univ i)
-              linarith [show δ i * δ i = (δ i) ^ 2 by ring]
-            rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt hSq
-          have hGZ : eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) ≤
-              Real.sqrt LG * Real.sqrt (4 * RMax) := by
-            have hSq := multiEosEucSqNormTransposeLe Γ hLGPos.le hOpG (s.1 - zStar)
-            unfold eucNorm
-            have h1 : Real.sqrt (eucSqNorm (Γ.transpose *ᵥ (s.1 - zStar))) ≤
-                Real.sqrt (LG * eucSqNorm (s.1 - zStar)) := Real.sqrt_le_sqrt hSq
-            rw [Real.sqrt_mul hLGPos.le] at h1
-            exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hsZSq) (Real.sqrt_nonneg _))
-          have hQU : eucNorm (Q *ᵥ (s.2 - uStar)) ≤
-              LQ * Real.sqrt (16 * uMax ^ 2 * RMax / uStarMin) := by
-            have hSq := hOpQ (s.2 - uStar)
-            unfold eucNorm
-            have h1 : Real.sqrt (eucSqNorm (Q *ᵥ (s.2 - uStar))) ≤
-                Real.sqrt (LQ ^ 2 * eucSqNorm (s.2 - uStar)) := Real.sqrt_le_sqrt hSq
-            rw [Real.sqrt_mul (sq_nonneg LQ), Real.sqrt_sq hLQPos.le] at h1
-            have hR : 16 * uMax ^ 2 * R / uStarMin ≤ 16 * uMax ^ 2 * RMax / uStarMin :=
-              div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hRLe (by positivity))
-                huStarMinPos.le
-            exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hsUSq.trans hR)) hLQPos.le)
-          have hTri : eucNorm δ ≤ eucNorm (Γ.transpose *ᵥ (s.1 - zStar)) +
-              eucNorm (Q *ᵥ (s.2 - uStar)) := by rw [hDeltaEq]; exact eucNormSubLe _ _
-          dsimp only [Mδ, multiEosTubeMDelta]
-          change |δ i| ≤ _
-          linarith
-        have hEtaDelta : |η * multiEosDelta sys s.1 s.2 i| ≤ ρ := by
-          rw [abs_mul, abs_of_pos hηPos]
-          have h1 : η * |multiEosDelta sys s.1 s.2 i| ≤ η * Mδ :=
-            mul_le_mul_of_nonneg_left hDeltaBnd hηPos.le
-          have h2 : η ≤ ρ / Mδ := by
-            exact hηBase.trans (min_le_left _ _)
-          have h3 : η * Mδ ≤ ρ := by
-            have := mul_le_mul_of_nonneg_right h2 hMδPos.le
-            rwa [div_mul_cancel₀ _ hMδPos.ne'] at this
-          exact h1.trans h3
-        have hEqStep : base.2 i - s.2 i = (2 + η * multiEosDelta sys s.1 s.2 i) *
-            (η * multiEosDelta sys s.1 s.2 i) * s.2 i := by
-          simp [base, multiEosStep]; ring
-        rw [hEqStep, abs_mul, abs_mul]
-        have h1 : |2 + η * multiEosDelta sys s.1 s.2 i| ≤ 2 + ρ :=
-          (abs_add_le _ _).trans (by linarith [hEtaDelta, show |(2 : ℝ)| = 2 by norm_num])
-        have h2 : |η * multiEosDelta sys s.1 s.2 i| ≤ η * Mδ := by
-          rw [abs_mul, abs_of_pos hηPos]
-          exact mul_le_mul_of_nonneg_left hDeltaBnd hηPos.le
-        have h3 : |s.2 i| ≤ uMax := by
-          rw [abs_of_pos (lt_of_lt_of_le huMinPos (hs.2.1 i).1)]
-          exact (hs.2.1 i).2
-        have hProd : |2 + η * multiEosDelta sys s.1 s.2 i| * |η * multiEosDelta sys s.1 s.2 i| *
-            |s.2 i| ≤ (2 + ρ) * (η * Mδ) * uMax :=
-          mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) (by linarith)) h3
-            (abs_nonneg _) (mul_nonneg (by linarith) (mul_nonneg hηPos.le hMδPos.le))
-        have hηU : η ≤ uStarMin / (8 * (2 + ρ) * uMax * Mδ) := hηLe.trans (min_le_right _ _)
-        have hDen : 0 < 8 * (2 + ρ) * uMax * Mδ := by positivity
-        have hFin : (2 + ρ) * (η * Mδ) * uMax ≤ uStarMin / 8 := by
-          have hM := mul_le_mul_of_nonneg_right hηU hDen.le
-          have hEqD : uStarMin / (8 * (2 + ρ) * uMax * Mδ) * (8 * (2 + ρ) * uMax * Mδ) =
-              uStarMin := by field_simp [hDen.ne']
-          linarith
-        exact hProd.trans hFin
-      have h1 := abs_le.mp hUDevAbs
-      have h2 := abs_le.mp hBaseStepAbs
-      have h3 := abs_le.mp hRuCoord
-      have huStarMinLeMax : uStarMin ≤ uStarMax :=
-        (huStarBnd ⟨0, hkPos⟩).1.trans (huStarBnd ⟨0, hkPos⟩).2
-      constructor
-      · have := (huStarBnd i).1
-        dsimp only [uMin]; linarith
-      · have := (huStarBnd i).2
-        dsimp only [uMax]; linarith
-    have hNextRange : MultiEosInRange Γ ((base.1 + rem.1) - zStar) := by
-      have hEq : base.1 + rem.1 - zStar = (base.1 - zStar) + rem.1 := by ext i; simp; ring
-      rw [hEq]
-      exact multiEosInRangeAdd Γ hBaseIn.1 hRemRange
-    have hRemLyap := multiEosLyapunovRemBound Γ zStar uStar hkPos huMinPos
-      (fun i => hMinLe.trans (huStarBnd i).1) (fun i => (huStarBnd i).2) hMaxGe
-      hLGPos.le hOpG hγPos.le base.1 base.2 rem.1 rem.2 hBaseIn.2.1 hPertUBnd
-      hBaseRadZ hBaseRadU hEps0 hηPos.le hRz hRu (hηEps.trans (min_le_left _ _))
-    have hNextWLeR : multiEosHypoLyapunov Γ zStar uStar γ (base.1 + rem.1) (base.2 + rem.2) ≤ R := by
-      have hWContract : multiEosHypoLyapunov Γ zStar uStar γ base.1 base.2 ≤
-          (1 - η * cDiss) * R := by
-        have h1 := hBaseStep.1
-        have h2 := mul_le_mul_of_nonneg_left hs.2.2 hBaseStep.2.1
-        exact h1.trans h2
-      have hRemLin : η * eps * Ciss ≤ η * cDiss * R := by
-        nlinarith [hηPos.le, hIssBound]
-      change multiEosHypoLyapunov Γ zStar uStar γ (base.1 + rem.1) (base.2 + rem.2) -
-          multiEosHypoLyapunov Γ zStar uStar γ base.1 base.2 ≤ η * eps * Ciss at hRemLyap
-      linarith
-    exact ⟨hNextRange, hPertUBnd, hNextWLeR⟩
+    exact multiEosIssStepInvariance Γ Q d zStar uStar hkPos huStarMinPos huStarMaxPos
+      huStarBnd hZStarEq hLGPos hOpG hLQPos hOpQ hρ0 hγPos hγCoercive
+      rfl rfl rfl rfl rfl hMδPos hηPos hηRho hηU hRLe hEps0 hIssBound hηEps
+      s rem hs hRemRange hRz hRu ⟨hBaseStep.1, hBaseStep.2.1, hBaseStep.2.2.2⟩
   exact ⟨hCert, fun s₀ hs₀ => hCert.kernel hs₀⟩
 
 /-! ## Section 5 (Pillar 4): Multi-Mode Cross-Coupling Hardening Escape Wall (`k = 2, m = 2`) -/
@@ -2597,7 +2802,7 @@ theorem multiEosCrossModeDiagStepIdentity (q c uStarVal η z u : ℝ)
     simp [multiEosDelta, sys, s, hQMul, Δδ, Δz, Δu]
     ring
   have hNext : next = (fun _ => z - (η / 2) * Δu, fun _ => (1 + η * Δδ) ^ 2 * u) := by
-    ext i <;> simp [next, multiEosStep, sys, s, d, hDelta, Δu] <;> ring
+    ext i <;> simp [next, multiEosStep, sys, s, d, hDelta, Δu]; ring
   refine ⟨hNext, ?_⟩
   have h1Step : 1 + η * Δδ = 1 + η * (z - (q - c) * u) := by
     dsimp only [Δδ, Δz, Δu]; ring
@@ -2607,7 +2812,7 @@ theorem multiEosCrossModeDiagStepIdentity (q c uStarVal η z u : ℝ)
       -η * Δz * Δu + (η ^ 2 / 4) * Δu ^ 2 := by
     rw [hNext]
     unfold eucSqNorm eucDot
-    simp [Fin.sum_univ_two, zStar, s, Δz, Δu]
+    simp [zStar, s, Δz, Δu]
     ring
   have hBregStep : multiEosBregman uStarVal ((1 + η * Δδ) ^ 2 * u) - multiEosBregman uStarVal u =
       (2 * η * Δδ + (η * Δδ) ^ 2) * u - 2 * uStarVal * Real.log (1 + η * Δδ) := by
@@ -2627,13 +2832,12 @@ theorem multiEosCrossModeDiagStepIdentity (q c uStarVal η z u : ℝ)
         uStarVal * (η * Δδ - Real.log (1 + η * Δδ)) := by
     rw [hNext]
     simp only [Fin.sum_univ_two, uStar, s]
-    have h2 := congrArg (fun x => (1 / 2 : ℝ) * x) hBregStep
     have hE : (1 / 4 : ℝ) * (multiEosBregman uStarVal ((1 + η * Δδ) ^ 2 * u) +
         multiEosBregman uStarVal ((1 + η * Δδ) ^ 2 * u) -
         (multiEosBregman uStarVal u + multiEosBregman uStarVal u)) =
         (1 / 2 : ℝ) * (multiEosBregman uStarVal ((1 + η * Δδ) ^ 2 * u) -
           multiEosBregman uStarVal u) := by ring
-    rw [hE, h2]
+    rw [hE, hBregStep]
     dsimp only [Δu]
     ring
   unfold multiEosHamiltonian
@@ -2660,6 +2864,303 @@ theorem multiEosBregmanGeSqrtSq {uStar u : ℝ} (huStarPos : 0 < uStar) (huPos :
     ring
   rw [hBreg]
   refine mul_le_mul_of_nonneg_left ?_ huStarPos.le
+  linarith
+
+/-- Helper: per-step Lyapunov gain lower bound along the invariant diagonal manifold. -/
+private theorem multiEosCrossModeDiagStepGain (q c uStarVal η zT uT uMinR V0 MCoeff alphaStep epsStep : ℝ)
+    (hCross : q < c) (huStarPos : 0 < uStarVal)
+    (huMinT : uMinR ≤ uT)
+    (hStepPos : 0 < 1 + η * (zT - (q - c) * uT))
+    (hηPos : 0 < η) (hAlphaPos : 0 < alphaStep) (hAlphaLe1 : alphaStep ≤ η / (4 * (c - q)))
+    (hAlphaLe2 : alphaStep ≤ uMinR * η ^ 2 / 4) (hMCoeffPos : 0 < MCoeff)
+    (h1MC : 1 ≤ MCoeff) (h2MC : uStarVal / (4 * uMinR ^ 2) ≤ MCoeff)
+    (hEpsDef : epsStep = min alphaStep (η * (c - q) / 2) * (V0 / MCoeff))
+    (hV0LeVT : V0 ≤ (zT - (q - c) * uStarVal) ^ 2 + (1 / 2 : ℝ) * multiEosBregman uStarVal uT)
+    (hQuad2 : multiEosBregman uStarVal uT ≤ (uStarVal / (2 * uMinR ^ 2)) * (uT - uStarVal) ^ 2) :
+    let Δz := zT - (q - c) * uStarVal
+    let Δu := uT - uStarVal
+    let Δδ := Δz + (c - q) * Δu
+    epsStep ≤ η * (c - q) * Δu ^ 2 + (η ^ 2 / 4) * Δu ^ 2 +
+      (1 / 2 : ℝ) * uT * (η * Δδ) ^ 2 + uStarVal * (η * Δδ - Real.log (1 + η * Δδ)) := by
+  intro Δz Δu Δδ
+  have hVUpper : V0 ≤ MCoeff * (Δz ^ 2 + Δu ^ 2) := by
+    have hB : (1 / 2 : ℝ) * multiEosBregman uStarVal uT ≤
+        (uStarVal / (4 * uMinR ^ 2)) * Δu ^ 2 := by
+      have hQ : multiEosBregman uStarVal uT ≤ (uStarVal / (2 * uMinR ^ 2)) * Δu ^ 2 := hQuad2
+      have hHalf : (1 / 2 : ℝ) * ((uStarVal / (2 * uMinR ^ 2)) * Δu ^ 2) =
+          (uStarVal / (4 * uMinR ^ 2)) * Δu ^ 2 := by ring
+      linarith only [hQ, hHalf]
+    have hVLeM : Δz ^ 2 + (1 / 2 : ℝ) * multiEosBregman uStarVal uT ≤ MCoeff * (Δz ^ 2 + Δu ^ 2) := by
+      nlinarith only [hB, h1MC, h2MC, sq_nonneg Δz, sq_nonneg Δu]
+    linarith only [hV0LeVT, hVLeM]
+  have hDZSq : Δz ^ 2 ≤ 2 * Δδ ^ 2 + 2 * (c - q) ^ 2 * Δu ^ 2 := by
+    have hEq : Δz = Δδ - (c - q) * Δu := by dsimp only [Δδ]; ring
+    rw [hEq]
+    nlinarith only [sq_nonneg (Δδ + (c - q) * Δu)]
+  have hLogNonneg : 0 ≤ η * Δδ - Real.log (1 + η * Δδ) := by
+    have hL : Real.log (1 + η * Δδ) ≤ 1 + η * Δδ - 1 := by
+      apply Real.log_le_sub_one_of_pos
+      dsimp only [Δδ, Δz, Δu]; linarith only [hStepPos]
+    linarith only [hL]
+  have hQuadNonneg : 0 ≤ (η ^ 2 / 4) * Δu ^ 2 + uStarVal * (η * Δδ - Real.log (1 + η * Δδ)) :=
+    add_nonneg (by positivity) (mul_nonneg huStarPos.le hLogNonneg)
+  have hAlphaDZ : alphaStep * Δz ^ 2 ≤
+      (η * (c - q) / 2) * Δu ^ 2 + (1 / 2 : ℝ) * uMinR * (η * Δδ) ^ 2 := by
+    have hA1 : alphaStep * (2 * (c - q) ^ 2) ≤ η * (c - q) / 2 := by
+      have hM := mul_le_mul_of_nonneg_right hAlphaLe1 (by positivity : 0 ≤ 2 * (c - q) ^ 2)
+      have hEq : η / (4 * (c - q)) * (2 * (c - q) ^ 2) = η * (c - q) / 2 := by
+        field_simp [(sub_pos.mpr hCross).ne']; ring
+      linarith only [hM, hEq]
+    have hA2 : alphaStep * 2 ≤ (1 / 2 : ℝ) * uMinR * η ^ 2 := by linarith only [hAlphaLe2]
+    calc alphaStep * Δz ^ 2
+        ≤ alphaStep * (2 * Δδ ^ 2 + 2 * (c - q) ^ 2 * Δu ^ 2) :=
+          mul_le_mul_of_nonneg_left hDZSq hAlphaPos.le
+      _ = (alphaStep * 2) * Δδ ^ 2 + (alphaStep * (2 * (c - q) ^ 2)) * Δu ^ 2 := by ring
+      _ ≤ ((1 / 2 : ℝ) * uMinR * η ^ 2) * Δδ ^ 2 + (η * (c - q) / 2) * Δu ^ 2 := by
+          nlinarith only [hA1, hA2, sq_nonneg Δδ, sq_nonneg Δu]
+      _ = (η * (c - q) / 2) * Δu ^ 2 + (1 / 2 : ℝ) * uMinR * (η * Δδ) ^ 2 := by ring
+  have hUMinDrop : (1 / 2 : ℝ) * uMinR * (η * Δδ) ^ 2 ≤ (1 / 2 : ℝ) * uT * (η * Δδ) ^ 2 := by
+    nlinarith only [sq_nonneg (η * Δδ), huMinT]
+  have hMinTot : epsStep ≤ min alphaStep (η * (c - q) / 2) * (Δz ^ 2 + Δu ^ 2) := by
+    have hS : V0 / MCoeff ≤ Δz ^ 2 + Δu ^ 2 := by
+      rw [div_le_iff₀ hMCoeffPos]; linarith only [hVUpper]
+    rw [hEpsDef]
+    exact mul_le_mul_of_nonneg_left hS (le_min hAlphaPos.le (by nlinarith only [hηPos, hCross]))
+  have hSplit : min alphaStep (η * (c - q) / 2) * (Δz ^ 2 + Δu ^ 2) ≤
+      alphaStep * Δz ^ 2 + (η * (c - q) / 2) * Δu ^ 2 := by
+    have h1 : min alphaStep (η * (c - q) / 2) ≤ alphaStep := min_le_left _ _
+    have h2 : min alphaStep (η * (c - q) / 2) ≤ η * (c - q) / 2 := min_le_right _ _
+    nlinarith only [h1, h2, sq_nonneg Δz, sq_nonneg Δu]
+  linarith only [hMinTot, hSplit, hAlphaDZ, hUMinDrop, hQuadNonneg]
+
+/-- Helper: finite-time escape from every positive bounded tube `K_R` along `z₀ = z₁, u₀ = u₁`. -/
+private theorem multiEosCrossModeDiagTubeEscape (q c uStarVal : ℝ)
+    (hCross : q < c) (huStarPos : 0 < uStarVal)
+    (R : ℝ) (hR0 : 0 ≤ R) :
+    let Q : Matrix (Fin 2) (Fin 2) ℝ := !![q, -c; -c, q]
+    let uStar : Fin 2 → ℝ := fun _ => uStarVal
+    let zStar : Fin 2 → ℝ := fun _ => (q - c) * uStarVal
+    let d : Fin 2 → ℝ := fun _ => uStarVal / 2
+    ∃ ηCap : ℝ, 0 < ηCap ∧ ∀ η : ℝ, 0 < η → η ≤ ηCap →
+      let sys : MultiEosSystem 2 2 := ⟨1, Q, d, η⟩
+      let P : Process ((Fin 2 → ℝ) × (Fin 2 → ℝ)) Unit :=
+        detProcess (multiEosStep sys)
+      let guard : ((Fin 2 → ℝ) × (Fin 2 → ℝ)) → Prop :=
+        fun s => (∀ i : Fin 2, 0 < s.2 i) ∧ multiEosHamiltonian zStar uStar s.1 s.2 ≤ R
+      (∀ s₀ : (Fin 2 → ℝ) × (Fin 2 → ℝ),
+        s₀.1 0 = s₀.1 1 → s₀.2 0 = s₀.2 1 →
+        (∀ i : Fin 2, 0 < s₀.2 i) →
+        (s₀.1 0 ≠ (q - c) * uStarVal ∨ s₀.2 0 ≠ uStarVal) →
+        ¬ ViabilityKernel P guard s₀) := by
+  intro Q uStar zStar d
+  let uMaxR := uStarVal * (1 + Real.sqrt (4 * R / uStarVal)) ^ 2
+  let uMinR := uStarVal * Real.exp (-((2 * R + uStarVal) / uStarVal))
+  have huMinRPos : 0 < uMinR := mul_pos huStarPos (Real.exp_pos _)
+  have huMinRLe : uMinR ≤ uStarVal := by
+    have hArg : -((2 * R + uStarVal) / uStarVal) ≤ 0 := by
+      rw [neg_nonpos]; exact div_nonneg (by linarith) huStarPos.le
+    have hExp : Real.exp (-((2 * R + uStarVal) / uStarVal)) ≤ 1 := Real.exp_le_one_iff.mpr hArg
+    dsimp only [uMinR]
+    nlinarith
+  have huMaxRGe : uStarVal ≤ uMaxR := by
+    have h1 : 1 ≤ (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 := by
+      have hs := Real.sqrt_nonneg (4 * R / uStarVal)
+      nlinarith
+    dsimp only [uMaxR]
+    nlinarith
+  let rMax := Real.sqrt R + (c - q) * (uMaxR + uStarVal) + 1
+  let ηCap := 1 / (2 * rMax)
+  have hrMaxPos : 0 < rMax := by
+    have h1 := Real.sqrt_nonneg R
+    have h2 := Real.sqrt_nonneg (4 * R / uStarVal)
+    dsimp only [rMax, uMaxR]
+    have h3 : 0 ≤ uStarVal * (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 + uStarVal := by positivity
+    have h4 : 0 ≤ (c - q) * (uStarVal * (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 + uStarVal) :=
+      mul_nonneg (by linarith) h3
+    linarith
+  refine ⟨ηCap, div_pos one_pos (by linarith), ?_⟩
+  intro η hηPos hηLe sys P guard s₀ hzEq₀ huEq₀ huPos₀ hOff₀ hKer
+  have hReachTraj : ∀ t : ℕ, Reach P s₀ (multiEosTraj sys s₀ t) := by
+    intro t
+    induction t with
+    | zero => exact Reach.refl P s₀
+    | succ t ih => exact ih.trans (Reach.ofStep (a := ()) rfl)
+  have hGuardTraj : ∀ t : ℕ, guard (multiEosTraj sys s₀ t) := fun t =>
+    hKer (multiEosTraj sys s₀ t) (hReachTraj t)
+  have hV0Pos : 0 < multiEosHamiltonian zStar uStar s₀.1 s₀.2 := by
+    have hSlow0 : (1 / 2 : ℝ) * eucSqNorm (s₀.1 - zStar) = (s₀.1 0 - (q - c) * uStarVal) ^ 2 := by
+      unfold eucSqNorm eucDot
+      simp [hzEq₀, zStar]
+      ring
+    have hFast0 : (1 / 4 : ℝ) * ∑ i : Fin 2, multiEosBregman (uStar i) (s₀.2 i) =
+        (1 / 2 : ℝ) * multiEosBregman uStarVal (s₀.2 0) := by
+      simp only [Fin.sum_univ_two, huEq₀, uStar]; ring
+    have hBreg0Nonneg : 0 ≤ multiEosBregman uStarVal (s₀.2 0) := by
+      have h := multiEosBregmanGeSqrtSq huStarPos (huPos₀ 0)
+      have hSq : 0 ≤ uStarVal * (Real.sqrt (s₀.2 0 / uStarVal) - 1) ^ 2 :=
+        mul_nonneg huStarPos.le (sq_nonneg _)
+      linarith
+    unfold multiEosHamiltonian
+    rw [hSlow0, hFast0]
+    rcases hOff₀ with hzNe | huNe
+    · have hS : 0 < (s₀.1 0 - (q - c) * uStarVal) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hzNe)
+      linarith
+    · have hNeSqrt : Real.sqrt (s₀.2 0 / uStarVal) ≠ 1 := by
+        intro hEq
+        have hSq := congrArg (fun x => x ^ 2) hEq
+        dsimp only at hSq
+        rw [Real.sq_sqrt (div_pos (huPos₀ 0) huStarPos).le, one_pow] at hSq
+        have : s₀.2 0 = uStarVal := (div_eq_one_iff_eq huStarPos.ne').mp hSq
+        exact huNe this
+      have hBPos : 0 < multiEosBregman uStarVal (s₀.2 0) := by
+        have h := multiEosBregmanGeSqrtSq huStarPos (huPos₀ 0)
+        have hSq : 0 < uStarVal * (Real.sqrt (s₀.2 0 / uStarVal) - 1) ^ 2 :=
+          mul_pos huStarPos (sq_pos_of_ne_zero (sub_ne_zero.mpr hNeSqrt))
+        linarith
+      linarith [sq_nonneg (s₀.1 0 - (q - c) * uStarVal)]
+  set V0 := multiEosHamiltonian zStar uStar s₀.1 s₀.2
+  let MCoeff := max (1 : ℝ) (uStarVal / (4 * uMinR ^ 2))
+  have hMCoeffPos : 0 < MCoeff := lt_of_lt_of_le one_pos (le_max_left _ _)
+  let alphaStep := min (η / (4 * (c - q))) (uMinR * η ^ 2 / 4)
+  have hAlphaPos : 0 < alphaStep :=
+    lt_min (div_pos hηPos (by linarith)) (by positivity)
+  let epsStep := min alphaStep (η * (c - q) / 2) * (V0 / MCoeff)
+  have hEpsPos : 0 < epsStep :=
+    mul_pos (lt_min hAlphaPos (by linarith [mul_pos hηPos (by linarith : 0 < c - q)]))
+      (div_pos hV0Pos hMCoeffPos)
+  have hDiagAndStep : ∀ t : ℕ,
+      (multiEosTraj sys s₀ t).1 0 = (multiEosTraj sys s₀ t).1 1 ∧
+      (multiEosTraj sys s₀ t).2 0 = (multiEosTraj sys s₀ t).2 1 ∧
+      V0 + (t : ℝ) * epsStep ≤
+        multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2 := by
+    intro t
+    induction t with
+    | zero => exact ⟨hzEq₀, huEq₀, by simp [multiEosTraj, V0]⟩
+    | succ t ih =>
+      obtain ⟨hzEqT, huEqT, hVTGe⟩ := ih
+      set sT := multiEosTraj sys s₀ t
+      set zT := sT.1 0
+      set uT := sT.2 0
+      have hsTEq : sT = (fun _ => zT, fun _ => uT) := by
+        ext i <;> fin_cases i <;> simp [zT, uT, hzEqT, huEqT]
+      have hGuardT := hGuardTraj t
+      have huTPos : 0 < uT := hGuardT.1 0
+      have hVTLe : multiEosHamiltonian zStar uStar sT.1 sT.2 ≤ R := hGuardT.2
+      have hSlowT : (1 / 2 : ℝ) * eucSqNorm (sT.1 - zStar) = (zT - (q - c) * uStarVal) ^ 2 := by
+        rw [hsTEq]; unfold eucSqNorm eucDot; simp [zStar]; ring
+      have hFastT : (1 / 4 : ℝ) * ∑ i : Fin 2, multiEosBregman (uStar i) (sT.2 i) =
+          (1 / 2 : ℝ) * multiEosBregman uStarVal uT := by
+        rw [hsTEq]; simp only [Fin.sum_univ_two, uStar]; ring
+      have hVEqT : multiEosHamiltonian zStar uStar sT.1 sT.2 =
+          (zT - (q - c) * uStarVal) ^ 2 + (1 / 2 : ℝ) * multiEosBregman uStarVal uT := by
+        unfold multiEosHamiltonian; linarith only [hSlowT, hFastT]
+      have hBregTNonneg : 0 ≤ multiEosBregman uStarVal uT := by
+        have h := multiEosBregmanGeSqrtSq huStarPos huTPos
+        have hSq : 0 ≤ uStarVal * (Real.sqrt (uT / uStarVal) - 1) ^ 2 :=
+          mul_nonneg huStarPos.le (sq_nonneg _)
+        linarith only [h, hSq]
+      have hZAbs : |zT - (q - c) * uStarVal| ≤ Real.sqrt R := by
+        have hZSq : (zT - (q - c) * uStarVal) ^ 2 ≤ R := by linarith only [hVEqT, hVTLe, hBregTNonneg]
+        rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt hZSq
+      have huMaxT : uT ≤ uMaxR := by
+        have hBLe : multiEosBregman uStarVal uT ≤ 2 * R := by
+          linarith only [hVEqT, hVTLe, sq_nonneg (zT - (q - c) * uStarVal)]
+        have h1 : uStarVal * (Real.sqrt (uT / uStarVal) - 1) ^ 2 ≤ 4 * R := by
+          have := multiEosBregmanGeSqrtSq huStarPos huTPos; linarith only [hBLe, this, hR0]
+        have h2 : (Real.sqrt (uT / uStarVal) - 1) ^ 2 ≤ 4 * R / uStarVal := by
+          rw [le_div_iff₀ huStarPos]; linarith only [h1]
+        have h3 : Real.sqrt (uT / uStarVal) - 1 ≤ Real.sqrt (4 * R / uStarVal) := by
+          have ha := le_abs_self (Real.sqrt (uT / uStarVal) - 1)
+          rw [← Real.sqrt_sq_eq_abs] at ha
+          exact ha.trans (Real.sqrt_le_sqrt h2)
+        have h4 : Real.sqrt (uT / uStarVal) ≤ 1 + Real.sqrt (4 * R / uStarVal) := by linarith only [h3]
+        have h5 : (Real.sqrt (uT / uStarVal)) ^ 2 ≤ (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 :=
+          sq_le_sq' (by linarith only [Real.sqrt_nonneg (uT / uStarVal), Real.sqrt_nonneg (4 * R / uStarVal), h4]) h4
+        rw [Real.sq_sqrt (div_pos huTPos huStarPos).le] at h5
+        dsimp only [uMaxR]
+        rw [div_le_iff₀ huStarPos] at h5
+        linarith only [h5]
+      have huMinT : uMinR ≤ uT := by
+        have hBLe : multiEosBregman uStarVal uT ≤ 2 * R := by
+          linarith only [hVEqT, hVTLe, sq_nonneg (zT - (q - c) * uStarVal)]
+        have hLogNeg : uStarVal * Real.log (uStarVal / uT) ≤ 2 * R + uStarVal := by
+          have hInv : Real.log (uStarVal / uT) = -Real.log (uT / uStarVal) := by
+            rw [Real.log_div huStarPos.ne' huTPos.ne', Real.log_div huTPos.ne' huStarPos.ne']; ring
+          unfold multiEosBregman at hBLe
+          linarith only [hBLe, huTPos,
+            show uStarVal * Real.log (uStarVal / uT) = - (uStarVal * Real.log (uT / uStarVal)) by
+              rw [hInv]; ring]
+        have hLogLe : Real.log (uStarVal / uT) ≤ (2 * R + uStarVal) / uStarVal := by
+          rw [le_div_iff₀ huStarPos]; linarith only [hLogNeg]
+        have hExp : uStarVal / uT ≤ Real.exp ((2 * R + uStarVal) / uStarVal) := by
+          calc uStarVal / uT = Real.exp (Real.log (uStarVal / uT)) :=
+                (Real.exp_log (div_pos huStarPos huTPos)).symm
+            _ ≤ Real.exp ((2 * R + uStarVal) / uStarVal) := Real.exp_le_exp.mpr hLogLe
+        have hProd : uStarVal ≤ uT * Real.exp ((2 * R + uStarVal) / uStarVal) := by
+          rw [div_le_iff₀ huTPos, mul_comm] at hExp
+          exact hExp
+        have hMulExp := mul_le_mul_of_nonneg_right hProd (Real.exp_pos (-((2 * R + uStarVal) / uStarVal))).le
+        have hCancel : Real.exp ((2 * R + uStarVal) / uStarVal) *
+            Real.exp (-((2 * R + uStarVal) / uStarVal)) = 1 := by
+          rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+        rw [mul_assoc, hCancel, mul_one] at hMulExp
+        exact hMulExp
+      have hStepPos : 0 < 1 + η * (zT - (q - c) * uT) := by
+        have hDeltaAbs : |zT - (q - c) * uT| ≤ rMax := by
+          have hEq : zT - (q - c) * uT = (zT - (q - c) * uStarVal) + (c - q) * (uT - uStarVal) := by
+            ring
+          have hUAbs : |uT - uStarVal| ≤ uMaxR + uStarVal :=
+            (abs_sub _ _).trans (by rw [abs_of_pos huTPos, abs_of_pos huStarPos]; linarith only [huMaxT])
+          calc |zT - (q - c) * uT|
+              ≤ |zT - (q - c) * uStarVal| + |(c - q) * (uT - uStarVal)| := by rw [hEq]; exact abs_add_le _ _
+            _ = |zT - (q - c) * uStarVal| + (c - q) * |uT - uStarVal| := by
+                rw [abs_mul, abs_of_pos (sub_pos.mpr hCross)]
+            _ ≤ Real.sqrt R + (c - q) * (uMaxR + uStarVal) :=
+                add_le_add hZAbs (mul_le_mul_of_nonneg_left hUAbs (sub_nonneg.mpr hCross.le))
+            _ ≤ rMax := by dsimp only [rMax]; linarith only []
+        have hEtaDelta : |η * (zT - (q - c) * uT)| ≤ 1 / 2 := by
+          rw [abs_mul, abs_of_pos hηPos]
+          have h1 : η * |zT - (q - c) * uT| ≤ ηCap * rMax :=
+            mul_le_mul hηLe hDeltaAbs (abs_nonneg _) (div_pos one_pos (by linarith only [hrMaxPos])).le
+          have h2 : ηCap * rMax = 1 / 2 := by dsimp only [ηCap]; field_simp [hrMaxPos.ne']
+          linarith only [h1, h2]
+        linarith only [(abs_le.mp hEtaDelta).1]
+      have hId := multiEosCrossModeDiagStepIdentity q c uStarVal η zT uT huStarPos huTPos hStepPos
+      dsimp only at hId
+      have hNextEq : multiEosTraj sys s₀ (t + 1) =
+          (fun _ => zT - (η / 2) * (uT - uStarVal),
+           fun _ => (1 + η * ((zT - (q - c) * uStarVal) + (c - q) * (uT - uStarVal))) ^ 2 * uT) := by
+        change multiEosStep sys sT = _
+        rw [hsTEq]
+        exact hId.1
+      refine ⟨by rw [hNextEq], by rw [hNextEq], ?_⟩
+      have hQuad := multiEosBregmanTwoSidedQuad huMinRPos huMinRLe huMaxRGe huMinT huMaxT
+      have hV0LeVT : V0 ≤ (zT - (q - c) * uStarVal) ^ 2 + (1 / 2 : ℝ) * multiEosBregman uStarVal uT := by
+        have hGe0 := mul_nonneg (Nat.cast_nonneg (α := ℝ) t) hEpsPos.le
+        linarith only [hVTGe, hVEqT, hGe0]
+      have hGain := multiEosCrossModeDiagStepGain q c uStarVal η zT uT uMinR V0 MCoeff alphaStep epsStep
+        hCross huStarPos huMinT hStepPos hηPos hAlphaPos (min_le_left _ _) (min_le_right _ _)
+        hMCoeffPos (le_max_left _ _) (le_max_right _ _) rfl hV0LeVT hQuad.2
+      dsimp only at hGain
+      have hStepGain : epsStep ≤
+          multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ (t + 1)).1
+            (multiEosTraj sys s₀ (t + 1)).2 -
+          multiEosHamiltonian zStar uStar sT.1 sT.2 := by
+        change epsStep ≤ multiEosHamiltonian zStar uStar (multiEosStep sys sT).1
+          (multiEosStep sys sT).2 - multiEosHamiltonian zStar uStar sT.1 sT.2
+        rw [hsTEq, hId.2]
+        exact hGain
+      have hCast : ((t + 1 : ℕ) : ℝ) = (t : ℝ) + 1 := by push_cast; ring
+      rw [hCast]
+      linarith only [hVTGe, hStepGain]
+  let T : ℕ := Nat.ceil (R / epsStep) + 1
+  have hTBig : R < (T : ℝ) * epsStep := by
+    have hCeil : R / epsStep ≤ (Nat.ceil (R / epsStep) : ℝ) := Nat.le_ceil (R / epsStep)
+    have hGt : R / epsStep < (T : ℝ) := by
+      dsimp only [T]; push_cast; linarith
+    exact (div_lt_iff₀ hEpsPos).mp hGt
+  have hVT := (hDiagAndStep T).2.2
+  have hVGuard := (hGuardTraj T).2
   linarith
 
 /-- **Pillar 4 (`multiEosCrossModeHardeningEscapeWall`):**
@@ -2704,8 +3205,8 @@ theorem multiEosCrossModeHardeningEscapeWall (q c uStarVal : ℝ)
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i
     fin_cases i <;>
-      exact ⟨by unfold eucDot; simp [Fin.sum_univ_two, Q, Matrix.mulVec, dotProduct], hqPos⟩
-  · unfold eucDot; simp [Fin.sum_univ_two, Q, Matrix.mulVec, dotProduct]; ring
+      exact ⟨by unfold eucDot; simp [Q, Matrix.mulVec, dotProduct], hqPos⟩
+  · unfold eucDot; simp [Q, Matrix.mulVec, dotProduct]; ring
   · intro η z u hηPos huPos hStepPos hOff sys s
     have hId := multiEosCrossModeDiagStepIdentity q c uStarVal η z u huStarPos huPos hStepPos
     dsimp only at hId
@@ -2743,261 +3244,7 @@ theorem multiEosCrossModeHardeningEscapeWall (q c uStarVal : ℝ)
       have h1Pos : 0 < η * (c - q) * Δu ^ 2 :=
         mul_pos (mul_pos hηPos (by linarith)) (sq_pos_of_ne_zero hDu0)
       linarith
-  · intro R hR0
-    let uMaxR := uStarVal * (1 + Real.sqrt (4 * R / uStarVal)) ^ 2
-    let uMinR := uStarVal * Real.exp (-((2 * R + uStarVal) / uStarVal))
-    have huMinRPos : 0 < uMinR := mul_pos huStarPos (Real.exp_pos _)
-    have huMinRLe : uMinR ≤ uStarVal := by
-      have hArg : -((2 * R + uStarVal) / uStarVal) ≤ 0 := by
-        rw [neg_le_zero]; exact div_nonneg (by linarith) huStarPos.le
-      have hExp : Real.exp (-((2 * R + uStarVal) / uStarVal)) ≤ 1 := Real.exp_le_one_iff.mpr hArg
-      dsimp only [uMinR]
-      nlinarith
-    have huMaxRGe : uStarVal ≤ uMaxR := by
-      have h1 : 1 ≤ (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 := by
-        have hs := Real.sqrt_nonneg (4 * R / uStarVal)
-        nlinarith
-      dsimp only [uMaxR]
-      nlinarith
-    let rMax := Real.sqrt R + (c - q) * (uMaxR + uStarVal) + 1
-    let ηCap := 1 / (2 * rMax)
-    have hrMaxPos : 0 < rMax := by
-      have h1 := Real.sqrt_nonneg R
-      have h2 := Real.sqrt_nonneg (4 * R / uStarVal)
-      dsimp only [rMax, uMaxR]
-      have h3 : 0 ≤ uStarVal * (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 + uStarVal := by positivity
-      have h4 : 0 ≤ (c - q) * (uStarVal * (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 + uStarVal) :=
-        mul_nonneg (by linarith) h3
-      linarith
-    refine ⟨ηCap, div_pos one_pos (by linarith), ?_⟩
-    intro η hηPos hηLe sys P guard s₀ hzEq₀ huEq₀ huPos₀ hOff₀ hKer
-    have hReachTraj : ∀ t : ℕ, Reach P s₀ (multiEosTraj sys s₀ t) := by
-      intro t
-      induction t with
-      | zero => exact Reach.refl P s₀
-      | succ t ih => exact ih.trans (Reach.ofStep (a := ()) rfl)
-    have hGuardTraj : ∀ t : ℕ, guard (multiEosTraj sys s₀ t) := fun t =>
-      hKer (multiEosTraj sys s₀ t) (hReachTraj t)
-    have hV0Pos : 0 < multiEosHamiltonian zStar uStar s₀.1 s₀.2 := by
-      have hSlow0 : (1 / 2 : ℝ) * eucSqNorm (s₀.1 - zStar) = (s₀.1 0 - (q - c) * uStarVal) ^ 2 := by
-        unfold eucSqNorm eucDot
-        simp [Fin.sum_univ_two, hzEq₀, zStar]
-        ring
-      have hFast0 : (1 / 4 : ℝ) * ∑ i : Fin 2, multiEosBregman (uStar i) (s₀.2 i) =
-          (1 / 2 : ℝ) * multiEosBregman uStarVal (s₀.2 0) := by
-        simp only [Fin.sum_univ_two, huEq₀, uStar]; ring
-      have hBreg0Nonneg : 0 ≤ multiEosBregman uStarVal (s₀.2 0) := by
-        have h := multiEosBregmanGeSqrtSq huStarPos (huPos₀ 0)
-        have hSq : 0 ≤ uStarVal * (Real.sqrt (s₀.2 0 / uStarVal) - 1) ^ 2 :=
-          mul_nonneg huStarPos.le (sq_nonneg _)
-        linarith
-      unfold multiEosHamiltonian
-      rw [hSlow0, hFast0]
-      rcases hOff₀ with hzNe | huNe
-      · have hS : 0 < (s₀.1 0 - (q - c) * uStarVal) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hzNe)
-        linarith
-      · have hNeSqrt : Real.sqrt (s₀.2 0 / uStarVal) ≠ 1 := by
-          intro hEq
-          have hSq := congrArg (fun x => x ^ 2) hEq
-          rw [Real.sq_sqrt (div_pos (huPos₀ 0) huStarPos).le, one_pow] at hSq
-          have : s₀.2 0 = uStarVal := (div_eq_one_iff_eq huStarPos.ne').mp hSq
-          exact huNe this
-        have hBPos : 0 < multiEosBregman uStarVal (s₀.2 0) := by
-          have h := multiEosBregmanGeSqrtSq huStarPos (huPos₀ 0)
-          have hSq : 0 < uStarVal * (Real.sqrt (s₀.2 0 / uStarVal) - 1) ^ 2 :=
-            mul_pos huStarPos (sq_pos_of_ne_zero (sub_ne_zero.mpr hNeSqrt))
-          linarith
-        linarith [sq_nonneg (s₀.1 0 - (q - c) * uStarVal)]
-    set V0 := multiEosHamiltonian zStar uStar s₀.1 s₀.2
-    let MCoeff := max (1 : ℝ) (uStarVal / (4 * uMinR ^ 2))
-    have hMCoeffPos : 0 < MCoeff := lt_of_lt_of_le one_pos (le_max_left _ _)
-    let alphaStep := min (η / (4 * (c - q))) (uMinR * η ^ 2 / 4)
-    have hAlphaPos : 0 < alphaStep :=
-      lt_min (div_pos hηPos (by linarith)) (by positivity)
-    let epsStep := min alphaStep (η * (c - q) / 2) * (V0 / MCoeff)
-    have hEpsPos : 0 < epsStep :=
-      mul_pos (lt_min hAlphaPos (by linarith [mul_pos hηPos (by linarith : 0 < c - q)]))
-        (div_pos hV0Pos hMCoeffPos)
-    have hDiagAndStep : ∀ t : ℕ,
-        (multiEosTraj sys s₀ t).1 0 = (multiEosTraj sys s₀ t).1 1 ∧
-        (multiEosTraj sys s₀ t).2 0 = (multiEosTraj sys s₀ t).2 1 ∧
-        V0 + (t : ℝ) * epsStep ≤
-          multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ t).1 (multiEosTraj sys s₀ t).2 := by
-      intro t
-      induction t with
-      | zero => exact ⟨hzEq₀, huEq₀, by simp [multiEosTraj, V0]⟩
-      | succ t ih =>
-        obtain ⟨hzEqT, huEqT, hVTGe⟩ := ih
-        set sT := multiEosTraj sys s₀ t
-        set zT := sT.1 0
-        set uT := sT.2 0
-        have hsTEq : sT = (fun _ => zT, fun _ => uT) := by
-          ext i <;> fin_cases i <;> simp [zT, uT, hzEqT, huEqT]
-        have hGuardT := hGuardTraj t
-        have huTPos : 0 < uT := hGuardT.1 0
-        have hVTLe : multiEosHamiltonian zStar uStar sT.1 sT.2 ≤ R := hGuardT.2
-        have hSlowT : (1 / 2 : ℝ) * eucSqNorm (sT.1 - zStar) = (zT - (q - c) * uStarVal) ^ 2 := by
-          rw [hsTEq]; unfold eucSqNorm eucDot; simp [Fin.sum_univ_two, zStar]; ring
-        have hFastT : (1 / 4 : ℝ) * ∑ i : Fin 2, multiEosBregman (uStar i) (sT.2 i) =
-            (1 / 2 : ℝ) * multiEosBregman uStarVal uT := by
-          rw [hsTEq]; simp only [Fin.sum_univ_two, uStar]; ring
-        have hVEqT : multiEosHamiltonian zStar uStar sT.1 sT.2 =
-            (zT - (q - c) * uStarVal) ^ 2 + (1 / 2 : ℝ) * multiEosBregman uStarVal uT := by
-          unfold multiEosHamiltonian; linarith [hSlowT, hFastT]
-        have hBregTNonneg : 0 ≤ multiEosBregman uStarVal uT := by
-          have h := multiEosBregmanGeSqrtSq huStarPos huTPos
-          have hSq : 0 ≤ uStarVal * (Real.sqrt (uT / uStarVal) - 1) ^ 2 :=
-            mul_nonneg huStarPos.le (sq_nonneg _)
-          linarith
-        have hZAbs : |zT - (q - c) * uStarVal| ≤ Real.sqrt R := by
-          have hZSq : (zT - (q - c) * uStarVal) ^ 2 ≤ R := by linarith
-          rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt hZSq
-        have huMaxT : uT ≤ uMaxR := by
-          have hBLe : multiEosBregman uStarVal uT ≤ 2 * R := by
-            linarith [sq_nonneg (zT - (q - c) * uStarVal)]
-          have h1 : uStarVal * (Real.sqrt (uT / uStarVal) - 1) ^ 2 ≤ 4 * R := by
-            have := multiEosBregmanGeSqrtSq huStarPos huTPos; linarith
-          have h2 : (Real.sqrt (uT / uStarVal) - 1) ^ 2 ≤ 4 * R / uStarVal := by
-            rw [le_div_iff₀ huStarPos]; linarith
-          have h3 : Real.sqrt (uT / uStarVal) - 1 ≤ Real.sqrt (4 * R / uStarVal) := by
-            have ha := le_abs_self (Real.sqrt (uT / uStarVal) - 1)
-            rw [← Real.sqrt_sq_eq_abs] at ha
-            exact ha.trans (Real.sqrt_le_sqrt h2)
-          have h4 : Real.sqrt (uT / uStarVal) ≤ 1 + Real.sqrt (4 * R / uStarVal) := by linarith
-          have h5 : (Real.sqrt (uT / uStarVal)) ^ 2 ≤ (1 + Real.sqrt (4 * R / uStarVal)) ^ 2 :=
-            sq_le_sq' (by linarith [Real.sqrt_nonneg (uT / uStarVal), Real.sqrt_nonneg (4 * R / uStarVal)]) h4
-          rw [Real.sq_sqrt (div_pos huTPos huStarPos).le] at h5
-          dsimp only [uMaxR]
-          rw [div_le_iff₀ huStarPos] at h5
-          linarith
-        have huMinT : uMinR ≤ uT := by
-          have hBLe : multiEosBregman uStarVal uT ≤ 2 * R := by
-            linarith [sq_nonneg (zT - (q - c) * uStarVal)]
-          have hLogNeg : uStarVal * Real.log (uStarVal / uT) ≤ 2 * R + uStarVal := by
-            have hInv : Real.log (uStarVal / uT) = -Real.log (uT / uStarVal) := by
-              rw [Real.log_div huStarPos.ne' huTPos.ne', Real.log_div huTPos.ne' huStarPos.ne']; ring
-            unfold multiEosBregman at hBLe
-            linarith [show uStarVal * Real.log (uStarVal / uT) = - (uStarVal * Real.log (uT / uStarVal)) by
-              rw [hInv]; ring]
-          have hLogLe : Real.log (uStarVal / uT) ≤ (2 * R + uStarVal) / uStarVal := by
-            rw [le_div_iff₀ huStarPos]; linarith
-          have hExp : uStarVal / uT ≤ Real.exp ((2 * R + uStarVal) / uStarVal) := by
-            calc uStarVal / uT = Real.exp (Real.log (uStarVal / uT)) :=
-                  (Real.exp_log (div_pos huStarPos huTPos)).symm
-              _ ≤ Real.exp ((2 * R + uStarVal) / uStarVal) := Real.exp_le_exp.mpr hLogLe
-          have hProd : uStarVal ≤ uT * Real.exp ((2 * R + uStarVal) / uStarVal) := by
-            rwa [div_le_iff₀ huTPos] at hExp
-          have hMulExp := mul_le_mul_of_nonneg_right hProd (Real.exp_pos (-((2 * R + uStarVal) / uStarVal))).le
-          have hCancel : Real.exp ((2 * R + uStarVal) / uStarVal) *
-              Real.exp (-((2 * R + uStarVal) / uStarVal)) = 1 := by
-            rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-          dsimp only [uMinR]
-          nlinarith [hCancel]
-        have hStepPos : 0 < 1 + η * (zT - (q - c) * uT) := by
-          have hDeltaAbs : |zT - (q - c) * uT| ≤ rMax := by
-            have hEq : zT - (q - c) * uT = (zT - (q - c) * uStarVal) + (c - q) * (uT - uStarVal) := by
-              ring
-            have hUAbs : |uT - uStarVal| ≤ uMaxR + uStarVal :=
-              (abs_sub _ _).trans (by rw [abs_of_pos huTPos, abs_of_pos huStarPos]; linarith)
-            calc |zT - (q - c) * uT|
-                ≤ |zT - (q - c) * uStarVal| + |(c - q) * (uT - uStarVal)| := by rw [hEq]; exact abs_add_le _ _
-              _ = |zT - (q - c) * uStarVal| + (c - q) * |uT - uStarVal| := by
-                  rw [abs_mul, abs_of_pos (by linarith)]
-              _ ≤ Real.sqrt R + (c - q) * (uMaxR + uStarVal) := by nlinarith
-              _ ≤ rMax := by dsimp only [rMax]; linarith
-          have hEtaDelta : |η * (zT - (q - c) * uT)| ≤ 1 / 2 := by
-            rw [abs_mul, abs_of_pos hηPos]
-            have h1 : η * |zT - (q - c) * uT| ≤ ηCap * rMax :=
-              mul_le_mul hηLe hDeltaAbs (abs_nonneg _) (div_pos one_pos (by linarith)).le
-            have h2 : ηCap * rMax = 1 / 2 := by dsimp only [ηCap]; field_simp [hrMaxPos.ne']
-            linarith
-          linarith [(abs_le.mp hEtaDelta).1]
-        have hId := multiEosCrossModeDiagStepIdentity q c uStarVal η zT uT huStarPos huTPos hStepPos
-        dsimp only at hId
-        have hNextEq : multiEosTraj sys s₀ (t + 1) =
-            (fun _ => zT - (η / 2) * (uT - uStarVal),
-             fun _ => (1 + η * ((zT - (q - c) * uStarVal) + (c - q) * (uT - uStarVal))) ^ 2 * uT) := by
-          change multiEosStep sys sT = _
-          rw [hsTEq]
-          exact hId.1
-        refine ⟨by rw [hNextEq], by rw [hNextEq], ?_⟩
-        set Δz := zT - (q - c) * uStarVal
-        set Δu := uT - uStarVal
-        set Δδ := Δz + (c - q) * Δu
-        have hQuad := multiEosBregmanTwoSidedQuad huMinRPos huMinRLe huMaxRGe huMinT huMaxT
-        have hVUpper : V0 ≤ MCoeff * (Δz ^ 2 + Δu ^ 2) := by
-          have h1 : (1 : ℝ) ≤ MCoeff := le_max_left _ _
-          have h2 : uStarVal / (4 * uMinR ^ 2) ≤ MCoeff := le_max_right _ _
-          have hVLeM : multiEosHamiltonian zStar uStar sT.1 sT.2 ≤
-              MCoeff * (Δz ^ 2 + Δu ^ 2) := by
-            have hB : (1 / 2 : ℝ) * multiEosBregman uStarVal uT ≤
-                (uStarVal / (4 * uMinR ^ 2)) * Δu ^ 2 := by linarith [hQuad.2]
-            rw [hVEqT]
-            nlinarith [sq_nonneg Δz, sq_nonneg Δu]
-          linarith [show V0 + (t : ℝ) * epsStep ≥ V0 by nlinarith [Nat.cast_nonneg (α := ℝ) t, hEpsPos],
-            hVTGe]
-        have hDZSq : Δz ^ 2 ≤ 2 * Δδ ^ 2 + 2 * (c - q) ^ 2 * Δu ^ 2 := by
-          have hEq : Δz = Δδ - (c - q) * Δu := by dsimp only [Δδ]; ring
-          rw [hEq]
-          nlinarith [sq_nonneg (Δδ + (c - q) * Δu)]
-        have hStepGain : epsStep ≤
-            multiEosHamiltonian zStar uStar (multiEosTraj sys s₀ (t + 1)).1
-              (multiEosTraj sys s₀ (t + 1)).2 -
-            multiEosHamiltonian zStar uStar sT.1 sT.2 := by
-          change epsStep ≤ multiEosHamiltonian zStar uStar (multiEosStep sys sT).1
-            (multiEosStep sys sT).2 - multiEosHamiltonian zStar uStar sT.1 sT.2
-          rw [hsTEq, hId.2]
-          have hLogNonneg : 0 ≤ η * Δδ - Real.log (1 + η * Δδ) := by
-            have hL : Real.log (1 + η * Δδ) ≤ 1 + η * Δδ - 1 := by
-              apply Real.log_le_sub_one_of_pos
-              dsimp only [Δδ, Δz, Δu]; linarith
-            linarith
-          have hQuadNonneg : 0 ≤ (η ^ 2 / 4) * Δu ^ 2 + uStarVal * (η * Δδ - Real.log (1 + η * Δδ)) :=
-            add_nonneg (by positivity) (mul_nonneg huStarPos.le hLogNonneg)
-          have hAlphaDZ : alphaStep * Δz ^ 2 ≤
-              (η * (c - q) / 2) * Δu ^ 2 + (1 / 2 : ℝ) * uMinR * (η * Δδ) ^ 2 := by
-            have hA1 : alphaStep * (2 * (c - q) ^ 2) ≤ η * (c - q) / 2 := by
-              have hLe : alphaStep ≤ η / (4 * (c - q)) := min_le_left _ _
-              have hM := mul_le_mul_of_nonneg_right hLe (by positivity : 0 ≤ 2 * (c - q) ^ 2)
-              have hEq : η / (4 * (c - q)) * (2 * (c - q) ^ 2) = η * (c - q) / 2 := by
-                field_simp [show c - q ≠ 0 by linarith]; ring
-              linarith
-            have hA2 : alphaStep * 2 ≤ (1 / 2 : ℝ) * uMinR * η ^ 2 := by
-              have hLe : alphaStep ≤ uMinR * η ^ 2 / 4 := min_le_right _ _
-              linarith
-            calc alphaStep * Δz ^ 2
-                ≤ alphaStep * (2 * Δδ ^ 2 + 2 * (c - q) ^ 2 * Δu ^ 2) :=
-                  mul_le_mul_of_nonneg_left hDZSq hAlphaPos.le
-              _ = (alphaStep * 2) * Δδ ^ 2 + (alphaStep * (2 * (c - q) ^ 2)) * Δu ^ 2 := by ring
-              _ ≤ ((1 / 2 : ℝ) * uMinR * η ^ 2) * Δδ ^ 2 + (η * (c - q) / 2) * Δu ^ 2 := by
-                  nlinarith [sq_nonneg Δδ, sq_nonneg Δu]
-              _ = (η * (c - q) / 2) * Δu ^ 2 + (1 / 2 : ℝ) * uMinR * (η * Δδ) ^ 2 := by ring
-          have hUMinDrop : (1 / 2 : ℝ) * uMinR * (η * Δδ) ^ 2 ≤ (1 / 2 : ℝ) * uT * (η * Δδ) ^ 2 :=
-            by nlinarith [sq_nonneg (η * Δδ), huMinT]
-          have hMinTot : epsStep ≤ min alphaStep (η * (c - q) / 2) * (Δz ^ 2 + Δu ^ 2) := by
-            have hS : V0 / MCoeff ≤ Δz ^ 2 + Δu ^ 2 := by
-              rw [div_le_iff₀ hMCoeffPos]; linarith
-            dsimp only [epsStep]
-            exact mul_le_mul_of_nonneg_left hS
-              (le_min hAlphaPos.le (by linarith [mul_pos hηPos (by linarith : 0 < c - q)]))
-          have hSplit : min alphaStep (η * (c - q) / 2) * (Δz ^ 2 + Δu ^ 2) ≤
-              alphaStep * Δz ^ 2 + (η * (c - q) / 2) * Δu ^ 2 := by
-            have h1 : min alphaStep (η * (c - q) / 2) ≤ alphaStep := min_le_left _ _
-            have h2 : min alphaStep (η * (c - q) / 2) ≤ η * (c - q) / 2 := min_le_right _ _
-            nlinarith [sq_nonneg Δz, sq_nonneg Δu]
-          linarith
-        have hCast : ((t + 1 : ℕ) : ℝ) = (t : ℝ) + 1 := by push_cast; ring
-        rw [hCast]
-        linarith
-    let T : ℕ := Nat.ceil (R / epsStep) + 1
-    have hTBig : R < (T : ℝ) * epsStep := by
-      have hCeil : R / epsStep ≤ (Nat.ceil (R / epsStep) : ℝ) := Nat.le_ceil (R / epsStep)
-      have hGt : R / epsStep < (T : ℝ) := by
-        dsimp only [T]; push_cast; linarith
-      exact (div_lt_iff₀ hEpsPos).mp hGt
-    have hVT := (hDiagAndStep T).2.2
-    have hVGuard := (hGuardTraj T).2
-    linarith
+  · exact fun R hR0 => multiEosCrossModeDiagTubeEscape q c uStarVal hCross huStarPos R hR0
 
 /-! ## Section 6 (Pillar 5): Permanent Firewalls (`验 ⊭` and `独 ⊭`) -/
 
