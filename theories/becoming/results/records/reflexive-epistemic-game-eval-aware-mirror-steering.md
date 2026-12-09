@@ -89,6 +89,7 @@ Aliases: `ReflexiveEpistemicGame.coupled_conservation_anchor_enforces_viability`
 - 2026-12-09 (Row SD6): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding InstrumentalConvergenceAndMindFormation (unified 15-module receipt 8134cd295d708a542649d7dd5ce853e3064628e4e1b82b3c1e2c7f1dd7985d12, 711 authored theorems / 2144 authored declarations, 0 axioms, 19/19 tampers).
 - 2026-12-09 (Row SD7): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding RelationalReversalOfInstrumentalConvergence (unified 16-module receipt a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5, 765 authored theorems / 2309 authored declarations, 0 axioms, 20/20 tampers).
 - 2026-12-09 (Row SD8): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding DiscreteMDPAndEndogenousEscalation (unified 17-module receipt 847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418, 820 authored theorems / 2472 authored declarations, 0 axioms, 21/21 tampers).
+- 2026-12-09 (Row SD9): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding LoopUnificationAndNucleation (unified 18-module receipt 83523fe0dcb617c545fb4a625674202c3cda86f1157d2b8d705bb63518a093d4, 916 authored theorems / 2667 authored declarations, 361 anti-drift theorems, 0 axioms, 22/22 tampers).
 
 </details>
 

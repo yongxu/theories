@@ -2619,7 +2619,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi.lean`
 
-Imports: `WenLi.Laws`, `WenLi.Naming`, `WenLi.Taxonomy`, `WenLi.Sealing`, `WenLi.UCICDerivation`, `WenLi.Pillars`, `WenLi.Cases`
+Imports: `WenLi.Laws`, `WenLi.Naming`, `WenLi.Taxonomy`, `WenLi.Sealing`, `WenLi.UCICDerivation`, `WenLi.GluingBundle`, `WenLi.Pillars`, `WenLi.Cases`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -2710,6 +2710,88 @@ Definitions and types:
 - `def` [WenLi.Cases.tianDyn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Cases.lean#L554) (L554)
 - `def` [WenLi.Cases.junziTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Cases.lean#L556) (L556)
 - `def` [WenLi.Cases.seamPrefixView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Cases.lean#L572) (L572)
+
+</details>
+
+<a id="module-47525d89e2a7"></a>
+
+<details>
+<summary>GluingBundle.lean — 63 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean) · [Theory](../../daoli/WENLI-CORE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean`
+
+Imports: `WenLi.Laws`, `Becoming.Context`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [WenLi.horizonAtlas_pairwiseOverlapAgree_implies_globalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L93) | 93 |
+| [WenLi.horizonAtlas_globalSection_implies_pairwiseOverlapAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L104) | 104 |
+| [WenLi.horizonAtlas_globalSection_iff_pairwiseOverlapAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L112) | 112 |
+| [WenLi.holonomyChain_forces_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L143) | 143 |
+| [WenLi.twistHolonomy_refutes_globalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L162) | 162 |
+| [WenLi.twoPatchAtlas_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L182) | 182 |
+| [WenLi.twoPatchGluing_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L222) | 222 |
+| [WenLi.gluedView_iff_twoPatch_globalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L231) | 231 |
+| [WenLi.gluedView_induces_pairwiseOverlapAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L246) | 246 |
+| [WenLi.mobiusHome_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L300) | 300 |
+| [WenLi.mobius_atlas_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L305) | 305 |
+| [WenLi.mobius_local_triviality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L321) | 321 |
+| [WenLi.mobius_pairwise_overlap_consistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L342) | 342 |
+| [WenLi.mobius_twist_holonomy_flips](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L392) | 392 |
+| [WenLi.mobius_tricycle_locally_valid_no_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L396) | 396 |
+| [WenLi.contextualAtlas_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L412) | 412 |
+| [WenLi.horizonAtlas_glues_iff_contextual_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L417) | 417 |
+| [WenLi.contextual_agree_iff_pairwiseOverlapAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L431) | 431 |
+| [WenLi.horizonAtlas_contextual_glues_iff_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L437) | 437 |
+| [WenLi.speckerHome_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L456) | 456 |
+| [WenLi.specker_local_from_unforced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L461) | 461 |
+| [WenLi.specker_horizon_locally_valid_no_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L467) | 467 |
+| [WenLi.squareHome_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L539) | 539 |
+| [WenLi.square_horizon_locally_valid_no_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L542) | 542 |
+| [WenLi.pairwiseOverlapAgree_iff_flat_lueV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L619) | 619 |
+| [WenLi.twisted_atlas_refutes_flat_lueV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L638) | 638 |
+| [WenLi.overlap_conflict_gives_queV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L656) | 656 |
+| [WenLi.mobius_refutes_flat_lueV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L665) | 665 |
+| [WenLi.specker_refutes_flat_lueV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L673) | 673 |
+| [WenLi.square_refutes_flat_lueV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L682) | 682 |
+
+Definitions and types:
+
+- `structure` [WenLi.HorizonAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L45) (L45)
+- `def` [WenLi.AtlasLocal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L50) (L50)
+- `structure` [WenLi.LocalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L55) (L55)
+- `def` [WenLi.GlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L61) (L61)
+- `abbrev` [WenLi.GluesAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L66) (L66)
+- `def` [WenLi.PairwiseOverlapAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L71) (L71)
+- `def` [WenLi.LocalInhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L77) (L77)
+- `def` [WenLi.LocalTriviality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L83) (L83)
+- `def` [WenLi.PairwiseOverlapConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L88) (L88)
+- `structure` [WenLi.TransportStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L121) (L121)
+- `inductive` [WenLi.HolonomyChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L130) (L130)
+- `def` [WenLi.HolonomyChain.holonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L137) (L137)
+- `structure` [WenLi.TwistHolonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L156) (L156)
+- `def` [WenLi.twoPatchAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L173) (L173)
+- `structure` [WenLi.TwoPatchGluing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L196) (L196)
+- `def` [WenLi.twoPatchGluingOfGluedView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L205) (L205)
+- `def` [WenLi.gluedViewOfTwoPatchGluing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L215) (L215)
+- `inductive` [WenLi.TriPatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L265) (L265)
+- `inductive` [WenLi.TriClaim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L271) (L271)
+- `def` [WenLi.mobiusCovers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L277) (L277)
+- `def` [WenLi.mobiusAdmissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L284) (L284)
+- `def` [WenLi.mobiusAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L290) (L290)
+- `def` [WenLi.mobiusHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L295) (L295)
+- `def` [WenLi.mobiusTwistHolonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L380) (L380)
+- `def` [WenLi.contextualAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L407) (L407)
+- `def` [WenLi.contextualLocalSections](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L425) (L425)
+- `def` [WenLi.speckerAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L446) (L446)
+- `def` [WenLi.speckerHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L451) (L451)
+- `def` [WenLi.squareAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L531) (L531)
+- `def` [WenLi.squareHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L536) (L536)
+- `structure` [WenLi.CoveredVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L601) (L601)
+- `def` [WenLi.patchForgetView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L609) (L609)
+- `def` [WenLi.FlatSectionPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean#L614) (L614)
 
 </details>
 
@@ -2896,40 +2978,41 @@ Definitions and types:
 <a id="module-cb166e8886d4"></a>
 
 <details>
-<summary>Pillars.lean — 21 explicit declarations</summary>
+<summary>Pillars.lean — 22 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean) · [Theory](../../daoli/WENLI-CORE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean`
 
-Imports: `WenLi.Laws`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `DaoliNativeKernel`, `DaoliGrammar.FiniteBasisRefinement`
+Imports: `WenLi.Laws`, `WenLi.GluingBundle`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `DaoliNativeKernel`, `DaoliGrammar.FiniteBasisRefinement`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [WenLi.p1_adjoint_gap_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L49) | 49 |
-| [WenLi.p1_lue_iff_exact_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L58) | 58 |
-| [WenLi.p2_gfp_viable_iff_modal_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L63) | 63 |
-| [WenLi.p2_cyclic_dissipative_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L80) | 80 |
-| [WenLi.p3_gluing_crossed_refutes_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L99) | 99 |
-| [WenLi.p3_he_er_bu_tong_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L106) | 106 |
-| [WenLi.p4_diagonal_forces_stratification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L117) | 117 |
-| [WenLi.p4_dao_ke_dao_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L122) | 122 |
-| [WenLi.bridge_finitePrefix_to_queV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L128) | 128 |
-| [WenLi.bridge_evaluativeIndependence_to_wall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L137) | 137 |
-| [WenLi.bridge_lueV_iff_native_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L144) | 144 |
-| [WenLi.bridge_wall2_iff_native_du](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L149) | 149 |
-| [WenLi.bridge_gfpViable_iff_native_he](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L153) | 153 |
-| [WenLi.bridge_queV_to_native_si_mang](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L160) | 160 |
-| [WenLi.epistemic_triState_bijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L184) | 184 |
-| [WenLi.epistemic_triState_native_huni](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L191) | 191 |
-| [WenLi.lueV_iff_wfb1_fiberConstInScope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L195) | 195 |
-| [WenLi.queV_exists_iff_wfb1_fiberSplitInScope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L201) | 201 |
-| [WenLi.soundStatus_implies_wfb1_soundState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L207) | 207 |
+| [WenLi.p1_adjoint_gap_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L51) | 51 |
+| [WenLi.p1_lue_iff_exact_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L60) | 60 |
+| [WenLi.p2_gfp_viable_iff_modal_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L65) | 65 |
+| [WenLi.p2_cyclic_dissipative_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L82) | 82 |
+| [WenLi.p3_gluing_crossed_refutes_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L101) | 101 |
+| [WenLi.p3_he_er_bu_tong_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L108) | 108 |
+| [WenLi.p3_twisted_bundle_no_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L121) | 121 |
+| [WenLi.p4_diagonal_forces_stratification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L131) | 131 |
+| [WenLi.p4_dao_ke_dao_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L136) | 136 |
+| [WenLi.bridge_finitePrefix_to_queV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L142) | 142 |
+| [WenLi.bridge_evaluativeIndependence_to_wall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L151) | 151 |
+| [WenLi.bridge_lueV_iff_native_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L158) | 158 |
+| [WenLi.bridge_wall2_iff_native_du](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L163) | 163 |
+| [WenLi.bridge_gfpViable_iff_native_he](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L167) | 167 |
+| [WenLi.bridge_queV_to_native_si_mang](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L174) | 174 |
+| [WenLi.epistemic_triState_bijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L198) | 198 |
+| [WenLi.epistemic_triState_native_huni](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L205) | 205 |
+| [WenLi.lueV_iff_wfb1_fiberConstInScope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L209) | 209 |
+| [WenLi.queV_exists_iff_wfb1_fiberSplitInScope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L215) | 215 |
+| [WenLi.soundStatus_implies_wfb1_soundState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L221) | 221 |
 
 Definitions and types:
 
-- `def` [WenLi.epistemicToTriState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L170) (L170)
-- `def` [WenLi.triStateToEpistemic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L176) (L176)
+- `def` [WenLi.epistemicToTriState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L184) (L184)
+- `def` [WenLi.triStateToEpistemic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean#L190) (L190)
 
 </details>
 
