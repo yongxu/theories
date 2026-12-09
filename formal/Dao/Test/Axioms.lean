@@ -7,14 +7,15 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all 11 `Dao.Core` modules plus the 3
+Enforces the `0`-axiom `Init`-only contract across all 14 `Dao.Core` modules plus the 3
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all 5 `Dao.Analysis`
+`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all 6 `Dao.Analysis`
 modules and the 7 Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory module
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
-   `Boundaries`, `SituationOperator`, `Witnesses`), every analysis module
-   (`Operational`, `Probability`, `Dynamics`, `Synthesis`), every `0`-axiom domain module
+   `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
+   `Witnesses`), every analysis module
+   (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
@@ -226,6 +227,81 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.SituationOperator.compareVerdictEquivFiberSplit' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.SituationOperator.compareVerdictEquivFiberSplit
 
+-- `Dao.Core.SurgicalIntervention`
+/-- info: 'Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff
+
+/-- info: 'Dao.Core.SurgicalIntervention.horizontalRwIsomorphismIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SurgicalIntervention.horizontalRwIsomorphismIff
+
+/-- info: 'Dao.Core.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient
+
+/-- info: 'Dao.Core.SurgicalIntervention.globalActionNotEntailsModularIsolation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SurgicalIntervention.globalActionNotEntailsModularIsolation
+
+/-- info: 'Dao.Core.SurgicalIntervention.noExtraneousRootsIffInjective' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SurgicalIntervention.noExtraneousRootsIffInjective
+
+-- `Dao.Core.GroupFactorization`
+/-- info: 'Dao.Core.GroupFactorization.onGroupKernelFactorization' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.onGroupKernelFactorization
+
+/-- info: 'Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu
+
+/-- info: 'Dao.Core.GroupFactorization.guiUniversalFactor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.guiUniversalFactor
+
+/-- info: 'Dao.Core.GroupFactorization.coimLiftThirdIso' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.coimLiftThirdIso
+
+/-- info: 'Dao.Core.GroupFactorization.writeIsolatedShuTransfersLaw' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.writeIsolatedShuTransfersLaw
+
+/-- info: 'Dao.Core.GroupFactorization.readoutIsolatedOfModularWriteIsolated' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.readoutIsolatedOfModularWriteIsolated
+
+/-- info: 'Dao.Core.GroupFactorization.ambientSidechannelRefutesNaiveShuTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.ambientSidechannelRefutesNaiveShuTransfer
+
+/-- info: 'Dao.Core.GroupFactorization.scaleAddNotDeterminedByOrderWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.GroupFactorization.scaleAddNotDeterminedByOrderWitness
+
+-- `Dao.Core.ScaleUnit`
+/-- info: 'Dao.Core.ScaleUnit.coupledZiWriteIsolatedLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.coupledZiWriteIsolatedLift
+
+/-- info: 'Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts
+
+/-- info: 'Dao.Core.ScaleUnit.zenoDyadicDrawInfiniteRunWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.zenoDyadicDrawInfiniteRunWitness
+
+/-- info: 'Dao.Core.ScaleUnit.ziCoherenceIffYunNoSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.ziCoherenceIffYunNoSplit
+
+/-- info: 'Dao.Core.ScaleUnit.yunSplitBreaksMacroZi' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.yunSplitBreaksMacroZi
+
+/-- info: 'Dao.Core.ScaleUnit.staticShieldingIffTwoLevelClosed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.staticShieldingIffTwoLevelClosed
+
+/-- info: 'Dao.Core.ScaleUnit.verticalShieldedVsLeakedSplitWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.verticalShieldedVsLeakedSplitWitness
+
+/-- info: 'Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection
+
+/-- info: 'Dao.Core.ScaleUnit.ziComposeEmergesMacroZi' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.ziComposeEmergesMacroZi
+
+/-- info: 'Dao.Core.ScaleUnit.ziVerticalTwoStageIteration' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.ziVerticalTwoStageIteration
+
+/-- info: 'Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection
+
 -- `Dao.Core.Witnesses`
 /-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Witnesses.twoLakeFishery
@@ -307,6 +383,31 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Analysis.Synthesis.winningBeliefIffSafePolicy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Synthesis.winningBeliefIffSafePolicy
+
+-- `Dao.Analysis.QuantitativeLift` (Lift 1: `0`-axiom `Init`-level; Lift 2: standard Mathlib axioms)
+/-- info: 'Dao.Analysis.QuantitativeLift.boolScale' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.boolScale
+
+/-- info: 'Dao.Analysis.QuantitativeLift.discreteDist' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.discreteDist
+
+/-- info: 'Dao.Analysis.QuantitativeLift.pullDist' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.pullDist
+
+/-- info: 'Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.liftOneConservativeEmbedding
+
+/-- info: 'Dao.Analysis.QuantitativeLift.liftOnePullbackNatural' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.liftOnePullbackNatural
+
+/-- info: 'Dao.Analysis.QuantitativeLift.stochCopyNotNaturalWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.stochCopyNotNaturalWitness
+
+/-- info: 'Dao.Analysis.QuantitativeLift.epsQuotientTStepTvBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.epsQuotientTStepTvBound
+
+/-- info: 'Dao.Analysis.QuantitativeLift.concreteEtaStarPhaseWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.concreteEtaStarPhaseWitness
 
 /-! ## 3. Flagship `#guard_msgs in #print axioms` Checks Across Zero-Axiom Domain Modules -/
 
@@ -634,12 +735,16 @@ run_cmd do
     `Dao.Core.Openness,
     `Dao.Core.Boundaries,
     `Dao.Core.SituationOperator,
+    `Dao.Core.SurgicalIntervention,
+    `Dao.Core.GroupFactorization,
+    `Dao.Core.ScaleUnit,
     `Dao.Core.Witnesses,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
     `Dao.Analysis.Dynamics,
     `Dao.Analysis.Synthesis,
+    `Dao.Analysis.QuantitativeLift,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,
@@ -786,7 +891,8 @@ run_cmd do
     "Dao.Analysis.Operational.",
     "Dao.Analysis.Probability.",
     "Dao.Analysis.Dynamics.",
-    "Dao.Analysis.Synthesis."
+    "Dao.Analysis.Synthesis.",
+    "Dao.Analysis.QuantitativeLift."
   ]
   for pref in analysisPrefixes do
     unless pillarLines.any (fun l => (l.splitOn pref).length ≥ 2) do

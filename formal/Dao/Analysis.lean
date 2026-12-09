@@ -2,6 +2,7 @@ import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
 import Dao.Analysis.Synthesis
+import Dao.Analysis.QuantitativeLift
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -18,4 +19,8 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
 - `Dao.Analysis.Synthesis`: anytime-valid Ville inequality, Donsker–Varadhan exponential barrier
   crossing, Wald–Chernoff sequential detection bounds, APS self-generation fixed point, and
   partial-observation belief synthesis.
+- `Dao.Analysis.QuantitativeLift`: concentric two-lift architecture — `0`-axiom ordered-scale
+  enrichment (Lift 1) vs. finite Markov kernel enrichment (Lift 2: copy non-naturality,
+  Chapman–Kolmogorov vs. idempotent max-product, `ε`-approximate quotients & `ε = 0` exact collapse,
+  annealed Ville reserve radius `η* = e^μ - 1`, and dual non-entailment boundaries).
 -/

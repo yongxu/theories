@@ -10,6 +10,7 @@
 | 文档 | 语言 | 内容 |
 | :--- | :---: | :--- |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言（Flagship Essay）**：万物皆情境收窄算子、同异之镜、AI 对齐与敞明灯塔的完整双语叙事 |
+| [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | **道之本理 · 完整思想与数学本体（100% 收束正本）**：纯非二元四律（`境·衡·迭·格`）、`14` 原子 + 四壁 `理·验·愿·闻`、`子 ↔ 蕴` 跨尺度自相似、`归∘契∘属`、两阶同心量化提升与 [`../formal/`](../formal/) 全量锚点 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱母结构（观盲 · 存耗 · 合阻 · 展开）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | **多特征值 EoS 锥投影与亚矫顽稳定管**：非渐近 `k`-模态 EoS 收缩、纯三次发散、交叉硬化壁垒与 PyTorch 实证对照 |
