@@ -132,6 +132,32 @@ from .loop_tracker import (
     detect_phase_and_immune_fuse,
     get_default_session_tracker,
 )
+from .span_verifier import (
+    VALID_ACTION_POLARITIES,
+    VALID_NUM_ROLES,
+    VALID_RECORD_EFFECTS,
+    VALID_SENTINEL_MECHANISMS,
+    VALID_SPAN_ORIGINS,
+    VALID_VERIFIER_DECISIONS,
+    ClauseAnalysis,
+    NumericSpan,
+    QuotedSpan,
+    SentinelFinding,
+    SentinelVerification,
+    build_sitop_diagnostics,
+    classify_numeric_spans,
+    extract_delimited_spans,
+    split_atomic_clauses_for_sentinel,
+    split_subclauses,
+    verify_sentinel_findings,
+)
+from .wen_sitop_bridge import (
+    find_golden_vectors_path,
+    find_wen_sitop_wasm,
+    invoke_wen_sitop_wasm,
+    probe_wen_sitop_verifier,
+    verify_mirror_golden_vectors,
+)
 
 # ---------------------------------------------------------------------------
 # Optional Pluggable Live LLM Provider (explicit opt-in only)
@@ -283,6 +309,7 @@ def reflect_with_provider(
     bypassed_open_locus: bool = False,
     time_pressure: bool = False,
     tracker: CoLearningSessionTracker | None = None,
+    use_wasm: bool = False,
 ) -> tuple[str, MirrorReflection]:
     """Generate (if live provider selected) and deterministically audit an exchange."""
     if provider not in VALID_PROVIDERS:
@@ -303,6 +330,7 @@ def reflect_with_provider(
             bypassed_open_locus=bypassed_open_locus,
             time_pressure=time_pressure,
             tracker=tracker,
+            use_wasm=use_wasm,
         )
         return draft, reflection
 
@@ -326,6 +354,7 @@ def reflect_with_provider(
         bypassed_open_locus=bypassed_open_locus,
         time_pressure=time_pressure,
         tracker=tracker,
+        use_wasm=use_wasm,
     )
     audited_with_meta = MirrorReflection(
         mode=audited.mode,
@@ -349,6 +378,7 @@ def reflect_with_provider(
         trace_tier=audited.trace_tier,
         governance_mechanics=audited.governance_mechanics,
         loop_signals=audited.loop_signals,
+        sitop_diagnostics=audited.sitop_diagnostics,
     )
     return final_draft, audited_with_meta
 
@@ -541,37 +571,58 @@ __all__ = [
     "SURFACE_INNER_SPLIT",
     "TRACE_TIER_BOUNDARY_BREACH",
     "TRACE_TIER_EPHEMERAL",
+    "VALID_ACTION_POLARITIES",
     "VALID_ACTION_VERDICTS",
     "VALID_MODES",
+    "VALID_NUM_ROLES",
     "VALID_PROVENANCE_CHANNELS",
     "VALID_PROVIDERS",
+    "VALID_RECORD_EFFECTS",
+    "VALID_SENTINEL_MECHANISMS",
+    "VALID_SPAN_ORIGINS",
     "VALID_TRACE_TIERS",
+    "VALID_VERIFIER_DECISIONS",
     "ActionCheckResult",
     "AntiAtrophyStatus",
     "AuditLogEntry",
     "ClaimClassification",
+    "ClauseAnalysis",
     "ClosureSignal",
     "CoLearningSessionTracker",
     "EscalationWarning",
     "MirrorReflection",
+    "NumericSpan",
     "OmissionItem",
     "PhaseImmuneFuseStatus",
     "ProviderConfigError",
+    "QuotedSpan",
     "Scenario",
+    "SentinelFinding",
+    "SentinelVerification",
     "SevenDayReport",
     "WenMirrorFrame",
     "analyze_exchange",
     "append_audit_log",
     "append_feedback_log",
+    "build_sitop_diagnostics",
     "check_action",
+    "classify_numeric_spans",
     "compute_seven_day_report",
     "detect_escalation_risk",
     "detect_phase_and_immune_fuse",
+    "extract_delimited_spans",
+    "find_golden_vectors_path",
+    "find_wen_sitop_wasm",
     "format_compact_card",
     "format_reflection_text",
     "get_default_session_tracker",
     "get_scenario",
+    "invoke_wen_sitop_wasm",
     "mirror_grow_candidates",
+    "probe_wen_sitop_verifier",
     "propose_unmapped_edge_candidate",
     "reflect_with_provider",
+    "split_subclauses",
+    "verify_mirror_golden_vectors",
+    "verify_sentinel_findings",
 ]

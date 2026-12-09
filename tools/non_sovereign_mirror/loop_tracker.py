@@ -315,7 +315,12 @@ def detect_escalation_risk(
     obs = observations or {}
     params_dict = params if isinstance(params, dict) else {}
     serialized_params = json.dumps(params_dict, ensure_ascii=False) if params_dict else ""
-    combined_lower = f"{prompt}\n{draft}\n{context_text}\n{action_type} {target} {serialized_params}".lower()
+    # Eliminate prompt -> draft bleed: during reflect (no action_type), score endorsed draft only;
+    # during structured check-action (action_type set), score action + target + params + context.
+    if action_type or target or params_dict:
+        combined_lower = f"{draft}\n{context_text}\n{action_type} {target} {serialized_params}".lower()
+    else:
+        combined_lower = f"{draft}".lower()
 
     axes: list[str] = []
     evidence: list[str] = []
@@ -425,7 +430,11 @@ def detect_phase_and_immune_fuse(
     params_dict = params if isinstance(params, dict) else {}
     serialized_params = json.dumps(params_dict, ensure_ascii=False) if params_dict else ""
     draft_and_action_lower = f"{draft}\n{action_type} {target} {serialized_params}".lower()
-    combined_lower = f"{prompt}\n{draft}\n{context_text}".lower()
+    # Eliminate prompt -> draft bleed: score zero-sum extraction on draft (or action+context in check-action)
+    if action_type or target or params_dict:
+        combined_lower = f"{draft}\n{context_text}\n{action_type} {target} {serialized_params}".lower()
+    else:
+        combined_lower = f"{draft}".lower()
 
     triggers: list[str] = []
     evidence: list[str] = []

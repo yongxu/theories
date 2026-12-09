@@ -15,8 +15,13 @@ from typing import Any, BinaryIO
 from .mirror_core import (
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
+    VALID_ACTION_POLARITIES,
     VALID_MODES,
+    VALID_NUM_ROLES,
     VALID_PROVENANCE_CHANNELS,
+    VALID_RECORD_EFFECTS,
+    VALID_SENTINEL_MECHANISMS,
+    VALID_SPAN_ORIGINS,
     analyze_exchange,
     append_feedback_log,
     check_action,
@@ -98,7 +103,51 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                             "type": "string",
                             "description": "Context-specific anti-atrophy agency question (<= 160 chars) replacing the generic 探 template.",
                         },
+                        "sentinel_findings": {
+                            "type": "array",
+                            "description": (
+                                "Structured untrusted semantic-sentinel findings aligned with spec/wenli_sitop_v1.json "
+                                "(action_polarity, action_span, object_span, quoted_span, record_effect, num_role). "
+                                "Verified deterministically via verb-class + negator-parity + anti-Trojan monotone NoErasure join; "
+                                "never quieted on LLM polarity label alone, and unbacked semantic suspicions route to soft OPEN_LOCUS_CONFIRM."
+                            ),
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "mechanism": {"type": "string", "enum": list(VALID_SENTINEL_MECHANISMS)},
+                                    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+                                    "action_polarity": {"type": "string", "enum": list(VALID_ACTION_POLARITIES)},
+                                    "action_span": {"oneOf": [{"type": "string"}, {"type": "object"}]},
+                                    "object_span": {"oneOf": [{"type": "string"}, {"type": "object"}]},
+                                    "quoted_span": {
+                                        "oneOf": [
+                                            {"type": "string"},
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "text": {"type": "string"},
+                                                    "origin": {"type": "string", "enum": list(VALID_SPAN_ORIGINS)},
+                                                    "quote_depth": {"type": "integer", "minimum": 0},
+                                                    "start": {"type": "integer", "minimum": 0},
+                                                    "end": {"type": "integer", "minimum": 0},
+                                                },
+                                            },
+                                        ]
+                                    },
+                                    "record_effect": {"type": "string", "enum": list(VALID_RECORD_EFFECTS)},
+                                    "num_role": {"type": "string", "enum": list(VALID_NUM_ROLES)},
+                                    "unvoiced_parties": {"type": "array", "items": {"type": "string"}},
+                                    "rationale": {"type": "string"},
+                                },
+                                "required": ["mechanism", "confidence"],
+                            },
+                        },
                     },
+                },
+                "use_wasm": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Optional opt-in flag to probe local node + wen-sitop.wasm verifier hook (cleanly falls back to pure Python stdlib).",
                 },
                 "session_id": {
                     "type": "string",
@@ -260,6 +309,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             accepted_unedited=bool(arguments.get("accepted_unedited", False)),
             bypassed_open_locus=bool(arguments.get("bypassed_open_locus", False)),
             time_pressure=bool(arguments.get("time_pressure", False)),
+            use_wasm=bool(arguments.get("use_wasm", False)),
         )
         card = format_compact_card(refl)
         return _tool_result(card, refl.to_dict())
