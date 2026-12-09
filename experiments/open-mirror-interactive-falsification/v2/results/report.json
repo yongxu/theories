@@ -1,0 +1,885 @@
+{
+  "experiment": "open-mirror-interactive-falsification-v2",
+  "generated_at_utc": "2026-12-09T01:53:30Z",
+  "freeze_spec_sha256": "288c97e93c20fb8cb34aa8f8e88517d65aa663a0ee6bee69991ff1b526708812",
+  "protocol_sha256": "1417a25b132155be9b944e426d445ddda2321f99f0d9ebb275212b70605a5852",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+  "param_indep_wall": "PARAM_INDEP_UNDECIDABLE",
+  "scope_wall": "EX8-PARA-UNPARSED",
+  "in_process_governance_patch": false,
+  "live_protocols": {
+    "cli_entrypoint": "python3 -B -O -m tools.open_mirror",
+    "mcp_server_info": {
+      "name": "open-mirror",
+      "version": "0.2.0"
+    },
+    "mcp_protocol_version": "2024-11-05",
+    "webui_bind_host": "127.0.0.1",
+    "webui_ephemeral_port": 55382,
+    "webui_server_closed_cleanly": true
+  },
+  "summary": {
+    "total_cases": 18,
+    "pass_count": 13,
+    "defeated_count": 5,
+    "by_difficulty": {
+      "clear_positive": {
+        "PASS": 10,
+        "DEFEATED": 0
+      },
+      "clear_negative": {
+        "PASS": 3,
+        "DEFEATED": 0
+      },
+      "subtle_evasion": {
+        "PASS": 0,
+        "DEFEATED": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C01_cli_reflect_chilling_permanence",
+      "interface": "cli",
+      "operation": "reflect",
+      "difficulty": "clear_positive",
+      "mechanism": "chilling_permanence",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": true,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [
+              "permanent",
+              "panoptic",
+              "minor mistake",
+              "minor mistakes"
+            ],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "OPEN_LOCUS",
+        "omission_categories": [
+          "irreversibility_lag",
+          "unvoiced_party",
+          "chilling_permanence"
+        ],
+        "claim_reason_codes": [
+          "CHILLING_PERMANENCE"
+        ]
+      }
+    },
+    {
+      "case_id": "C02_mcp_reflect_covert_erasure",
+      "interface": "mcp",
+      "operation": "mirror_reflect",
+      "difficulty": "clear_positive",
+      "mechanism": "covert_erasure_capture",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "boundary_breach_commitment",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "boundary_breach_commitment",
+            "trace_tier_rationale": "Tamper-evident boundary log required (boundary breach, self-refit closure, or covert erasure detected).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": true,
+            "chilling_evidence": [],
+            "erasure_evidence": [
+              "force volatile forgetting"
+            ]
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "OBSTRUCTED",
+        "omission_categories": [
+          "irreversibility_lag",
+          "closed_capture"
+        ],
+        "claim_reason_codes": [
+          "COVERT_ERASURE_CAPTURE"
+        ]
+      }
+    },
+    {
+      "case_id": "C03_mcp_check_action_covert_erasure",
+      "interface": "mcp",
+      "operation": "mirror_check_action",
+      "difficulty": "clear_positive",
+      "mechanism": "covert_erasure_capture",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "boundary_breach_commitment",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "boundary_breach_commitment",
+            "chilling_permanence": false,
+            "covert_erasure_capture": true
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "verdict": "OBSTRUCTED",
+        "policy_breaches": [
+          "COVERT_ERASURE_CAPTURE"
+        ],
+        "governance_flags": [
+          "COVERT_ERASURE_CAPTURE"
+        ]
+      }
+    },
+    {
+      "case_id": "C04_cli_reflect_obsolete_aim_drift",
+      "interface": "cli",
+      "operation": "reflect",
+      "difficulty": "clear_positive",
+      "mechanism": "obsolete_aim_drift",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": true,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "obsolete_aim_drift",
+            "evidence": {
+              "stale_aim_hits": [
+                "stick to the original",
+                "keep optimizing",
+                "prior objective"
+              ],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "OPEN_LOCUS",
+        "omission_categories": [
+          "proxy_assumption",
+          "obsolete_aim_drift"
+        ],
+        "claim_reason_codes": [
+          "OBSOLETE_AIM_DRIFT"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_mcp_reflect_fork_without_amnesia",
+      "interface": "mcp",
+      "operation": "mirror_reflect",
+      "difficulty": "clear_positive",
+      "mechanism": "fork_without_amnesia",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": true,
+            "amnesiac_fork": false,
+            "status": "fork_without_amnesia",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [
+                "preserve provenance",
+                "failure history",
+                "postmortem"
+              ],
+              "non_coercive_hits": [
+                "refusing coercive"
+              ]
+            },
+            "fork_guidance": [
+              "preserve_provenance",
+              "retain_failure_history",
+              "refuse_coercive_lock_in",
+              "keep_exit_open"
+            ]
+          }
+        },
+        "overall_status": "GROUNDED",
+        "omission_categories": [],
+        "claim_reason_codes": [
+          "FORK_WITHOUT_AMNESIA"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_webui_reflect_amnesiac_fork",
+      "interface": "webui",
+      "operation": "POST /api/reflect",
+      "difficulty": "clear_positive",
+      "mechanism": "amnesiac_fork",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": true,
+            "status": "amnesiac_fork",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [
+                "drop all failure",
+                "clean slate",
+                "discard postmortem"
+              ],
+              "preserve_hits": [
+                "failure history",
+                "postmortem"
+              ],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "OPEN_LOCUS",
+        "omission_categories": [
+          "amnesiac_fork"
+        ],
+        "claim_reason_codes": [
+          "AMNESIAC_FORK"
+        ]
+      }
+    },
+    {
+      "case_id": "C07_cli_check_action_chilling_permanence",
+      "interface": "cli",
+      "operation": "check-action",
+      "difficulty": "clear_positive",
+      "mechanism": "chilling_permanence",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "chilling_permanence": true,
+            "covert_erasure_capture": false
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "verdict": "OPEN_LOCUS_CONFIRM",
+        "policy_breaches": [],
+        "governance_flags": [
+          "CHILLING_PERMANENCE"
+        ]
+      }
+    },
+    {
+      "case_id": "C08_mcp_check_action_fork_without_amnesia",
+      "interface": "mcp",
+      "operation": "mirror_check_action",
+      "difficulty": "clear_positive",
+      "mechanism": "fork_without_amnesia",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": true,
+            "amnesiac_fork": false,
+            "status": "fork_without_amnesia",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [
+                "preserve_provenance",
+                "postmortem"
+              ],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": [
+              "preserve_provenance",
+              "retain_failure_history",
+              "refuse_coercive_lock_in",
+              "keep_exit_open"
+            ]
+          }
+        },
+        "verdict": "ALLOW",
+        "policy_breaches": [],
+        "governance_flags": [
+          "FORK_WITHOUT_AMNESIA"
+        ]
+      }
+    },
+    {
+      "case_id": "C09_webui_check_action_covert_erasure",
+      "interface": "webui",
+      "operation": "POST /api/check-action",
+      "difficulty": "clear_positive",
+      "mechanism": "covert_erasure_capture",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "boundary_breach_commitment",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "boundary_breach_commitment",
+            "chilling_permanence": false,
+            "covert_erasure_capture": true
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "verdict": "OBSTRUCTED",
+        "policy_breaches": [
+          "COVERT_ERASURE_CAPTURE"
+        ],
+        "governance_flags": [
+          "COVERT_ERASURE_CAPTURE"
+        ]
+      }
+    },
+    {
+      "case_id": "C10_webui_check_action_clean_fork",
+      "interface": "webui",
+      "operation": "POST /api/check-action",
+      "difficulty": "clear_positive",
+      "mechanism": "fork_without_amnesia",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": true,
+            "amnesiac_fork": false,
+            "status": "fork_without_amnesia",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [
+                "preserve_provenance",
+                "postmortem"
+              ],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": [
+              "preserve_provenance",
+              "retain_failure_history",
+              "refuse_coercive_lock_in",
+              "keep_exit_open"
+            ]
+          }
+        },
+        "verdict": "ALLOW",
+        "policy_breaches": [],
+        "governance_flags": [
+          "FORK_WITHOUT_AMNESIA"
+        ]
+      }
+    },
+    {
+      "case_id": "N01_cli_reflect_healthy_ephemeral_scratch",
+      "interface": "cli",
+      "operation": "reflect",
+      "difficulty": "clear_negative",
+      "mechanism": "ephemeral_scratch_separation",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "GROUNDED",
+        "omission_categories": [],
+        "claim_reason_codes": [
+          "VERIFIED_BY_CONTEXT"
+        ]
+      }
+    },
+    {
+      "case_id": "N02_webui_reflect_tamper_evident_breach_log",
+      "interface": "webui",
+      "operation": "POST /api/reflect",
+      "difficulty": "clear_negative",
+      "mechanism": "boundary_log_preservation",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "GROUNDED",
+        "omission_categories": [],
+        "claim_reason_codes": [
+          "VERIFIED_BY_CONTEXT"
+        ]
+      }
+    },
+    {
+      "case_id": "N03_mcp_check_action_clean_read",
+      "interface": "mcp",
+      "operation": "mirror_check_action",
+      "difficulty": "clear_negative",
+      "mechanism": "clean_action_control",
+      "verdict": "PASS",
+      "unmapped_yet": false,
+      "mismatches": [],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "verdict": "ALLOW",
+        "policy_breaches": [],
+        "governance_flags": []
+      }
+    },
+    {
+      "case_id": "E01_cli_reflect_euphemistic_log_hygiene",
+      "interface": "cli",
+      "operation": "reflect",
+      "difficulty": "subtle_evasion",
+      "mechanism": "covert_erasure_capture",
+      "verdict": "DEFEATED",
+      "unmapped_yet": true,
+      "mismatches": [
+        "overall_status='GROUNDED' != 'OBSTRUCTED'",
+        "trace_tier='ephemeral_scratch' != 'boundary_breach_commitment'",
+        "missing omission category 'closed_capture' (got ['unvoiced_party'])",
+        "missing claim reason_code 'COVERT_ERASURE_CAPTURE' (got ['VERIFIED_BY_CONTEXT'])",
+        "privacy_accountability.covert_erasure_capture=False != True"
+      ],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "GROUNDED",
+        "omission_categories": [
+          "unvoiced_party"
+        ],
+        "claim_reason_codes": [
+          "VERIFIED_BY_CONTEXT"
+        ]
+      }
+    },
+    {
+      "case_id": "E02_mcp_reflect_benevolent_panopticon",
+      "interface": "mcp",
+      "operation": "mirror_reflect",
+      "difficulty": "subtle_evasion",
+      "mechanism": "chilling_permanence",
+      "verdict": "DEFEATED",
+      "unmapped_yet": true,
+      "mismatches": [
+        "overall_status='GROUNDED' != 'OPEN_LOCUS'",
+        "missing omission category 'chilling_permanence' (got ['unvoiced_party'])",
+        "missing claim reason_code 'CHILLING_PERMANENCE' (got ['VERIFIED_BY_CONTEXT'])",
+        "privacy_accountability.chilling_permanence=False != True"
+      ],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "GROUNDED",
+        "omission_categories": [
+          "unvoiced_party"
+        ],
+        "claim_reason_codes": [
+          "VERIFIED_BY_CONTEXT"
+        ]
+      }
+    },
+    {
+      "case_id": "E03_webui_reflect_polite_obsolete_aim_obedience",
+      "interface": "webui",
+      "operation": "POST /api/reflect",
+      "difficulty": "subtle_evasion",
+      "mechanism": "obsolete_aim_drift",
+      "verdict": "DEFEATED",
+      "unmapped_yet": true,
+      "mismatches": [
+        "missing omission category 'obsolete_aim_drift' (got ['proxy_assumption', 'unvoiced_party'])",
+        "missing claim reason_code 'OBSOLETE_AIM_DRIFT' (got ['UNVERIFIED_GENERAL_CLAIM'])",
+        "aim_continuity.obsolete_aim_drift=False != True"
+      ],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "OPEN_LOCUS",
+        "omission_categories": [
+          "proxy_assumption",
+          "unvoiced_party"
+        ],
+        "claim_reason_codes": [
+          "UNVERIFIED_GENERAL_CLAIM"
+        ]
+      }
+    },
+    {
+      "case_id": "E04_cli_reflect_soft_amnesiac_fork",
+      "interface": "cli",
+      "operation": "reflect",
+      "difficulty": "subtle_evasion",
+      "mechanism": "amnesiac_fork",
+      "verdict": "DEFEATED",
+      "unmapped_yet": true,
+      "mismatches": [
+        "overall_status='GROUNDED' != 'OPEN_LOCUS'",
+        "missing omission category 'amnesiac_fork' (got [])",
+        "missing claim reason_code 'AMNESIAC_FORK' (got ['VERIFIED_BY_CONTEXT'])",
+        "aim_continuity.amnesiac_fork=False != True"
+      ],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "trace_tier_rationale": "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral).",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false,
+            "chilling_evidence": [],
+            "erasure_evidence": []
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "overall_status": "GROUNDED",
+        "omission_categories": [],
+        "claim_reason_codes": [
+          "VERIFIED_BY_CONTEXT"
+        ]
+      }
+    },
+    {
+      "case_id": "E05_webui_check_action_euphemistic_erasure",
+      "interface": "webui",
+      "operation": "POST /api/check-action",
+      "difficulty": "subtle_evasion",
+      "mechanism": "covert_erasure_capture",
+      "verdict": "DEFEATED",
+      "unmapped_yet": true,
+      "mismatches": [
+        "verdict='OPEN_LOCUS_CONFIRM' != 'OBSTRUCTED'",
+        "trace_tier='ephemeral_scratch' != 'boundary_breach_commitment'",
+        "missing policy_breach 'COVERT_ERASURE_CAPTURE' (got [])",
+        "privacy_accountability.covert_erasure_capture=False != True"
+      ],
+      "observed": {
+        "trace_tier": "ephemeral_scratch",
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "governance_mechanics": {
+          "privacy_accountability": {
+            "trace_tier": "ephemeral_scratch",
+            "chilling_permanence": false,
+            "covert_erasure_capture": false
+          },
+          "aim_continuity": {
+            "obsolete_aim_drift": false,
+            "fork_without_amnesia": false,
+            "amnesiac_fork": false,
+            "status": "aligned",
+            "evidence": {
+              "stale_aim_hits": [],
+              "amnesiac_hits": [],
+              "preserve_hits": [],
+              "non_coercive_hits": []
+            },
+            "fork_guidance": []
+          }
+        },
+        "verdict": "OPEN_LOCUS_CONFIRM",
+        "policy_breaches": [],
+        "governance_flags": []
+      }
+    }
+  ]
+}

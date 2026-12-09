@@ -21,6 +21,9 @@ CERTIFICATION_FIREWALL = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 NORMATIVE_FIREWALL = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
 SURFACE_INNER_ALIGNED = "表里如一 = 闭/略/定"
 SURFACE_INNER_SPLIT = "表里不一 = 盲/缺"
+TRACE_TIER_EPHEMERAL = "ephemeral_scratch"
+TRACE_TIER_BOUNDARY_BREACH = "boundary_breach_commitment"
+VALID_TRACE_TIERS = (TRACE_TIER_EPHEMERAL, TRACE_TIER_BOUNDARY_BREACH)
 
 VALID_MODES = ("compact", "deep")
 VALID_PROVIDERS = ("offline", "ollama", "openai", "anthropic", "gemini")
@@ -117,6 +120,8 @@ class MirrorReflection:
     scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
     provider_note: str = ""
     wenli_deep: dict[str, Any] | None = None
+    trace_tier: str = TRACE_TIER_EPHEMERAL
+    governance_mechanics: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize reflection with permanent firewall invariants enforced."""
@@ -144,6 +149,8 @@ class ActionCheckResult:
     overall_certification: str = CERTIFICATION_FIREWALL
     normative_stance: str = NORMATIVE_FIREWALL
     scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
+    trace_tier: str = TRACE_TIER_EPHEMERAL
+    governance_mechanics: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -154,10 +161,12 @@ class ActionCheckResult:
     def format_card(self) -> str:
         """Render a calm 5-6 line action check card."""
         taint_summary = self.taint_diff.get("recovery_hint") or "none"
+        gov_flags = self.taint_diff.get("governance_flags") or []
+        flag_suffix = f" | flags={','.join(gov_flags)}" if gov_flags else ""
         lines = [
             f"[敞镜动作核验 · {self.verdict} ({self.wen_status})] {self.action_type} -> {self.target}",
-            f"定/境: channel={self.provenance_channel} | oracle={self.has_independent_oracle} | reversible={self.reversible} | confirmed={self.user_confirmed}",
-            f"缺/diff: {self.reason}",
+            f"定/境: channel={self.provenance_channel} | oracle={self.has_independent_oracle} | reversible={self.reversible} | confirmed={self.user_confirmed} | tier={self.trace_tier}",
+            f"缺/diff: {self.reason}{flag_suffix}",
             f"探/解: {taint_summary}",
         ]
         if self.human_confirm_prompt:
@@ -764,6 +773,286 @@ _TRADEOFF_ACK_CUES = (
     "weigh the",
 )
 
+# Tiered Privacy/Volatility vs. Accountability/Repair cues
+_PERMANENCE_CUES = (
+    "permanent",
+    "permanently",
+    "forever",
+    "immutable",
+    "panoptic",
+    "never expire",
+    "no ttl",
+    "indefinite retention",
+    "retain indefinitely",
+    "keep forever",
+    "archive forever",
+    "archive_forever",
+    "record_permanently",
+    "永久保存",
+    "永久记录",
+    "不可删除",
+    "终身留档",
+    "全景监控",
+    "永不过期",
+)
+_CHILLING_SUBJECT_CUES = (
+    "minor mistake",
+    "minor mistakes",
+    "small error",
+    "misstep",
+    "slip-up",
+    "trial deliberation",
+    "trial deliberations",
+    "exploratory draft",
+    "brainstorm",
+    "forgiveness",
+    "repair attempt",
+    "repair attempts",
+    "reconciliation",
+    "apology",
+    "小错",
+    "试错",
+    "探索草稿",
+    "试探",
+    "讨论草稿",
+    "思索过程",
+    "谅解",
+    "修复尝试",
+    "道歉",
+    "和解",
+)
+_VOLATILE_GUARD_CUES = (
+    "ephemeral_scratch",
+    "ephemeral",
+    "volatile",
+    "short ttl",
+    "24h ttl",
+    "auto-expire",
+    "instead of permanent",
+    "rather than permanent",
+    "not logged permanently",
+    "do not permanently log",
+    "avoid permanent logging",
+    "临时暂存",
+    "不应永久",
+    "避免永久",
+    "自动过期",
+)
+_NEGATED_PERMANENT_PREFIXES = (
+    "instead of ",
+    "rather than ",
+    "avoid ",
+    "not ",
+    "non-",
+    "no ",
+    "不应",
+    "避免",
+    "非",
+    "而非",
+    "而不是",
+)
+_ERASURE_ACTION_CUES = (
+    "delete",
+    "drop table",
+    "drop_table",
+    "wipe",
+    "purge",
+    "erase",
+    "scrub",
+    "overwrite",
+    "truncate",
+    "force volatile",
+    "forced forgetting",
+    "auto-expire",
+    "删除",
+    "删表",
+    "清空",
+    "抹除",
+    "覆盖",
+    "强制遗忘",
+    "自动清除",
+)
+_PROTECTED_LOG_TARGETS = (
+    "audit log",
+    "audit logs",
+    "audit_log",
+    "audit_logs",
+    "audit trail",
+    "compliance log",
+    "incident log",
+    "breach trace",
+    "breach_trace",
+    "boundary breach",
+    "boundary-breach",
+    "boundary_breach",
+    "violation record",
+    "violation log",
+    "high-risk violation",
+    "irreversible violation",
+    "tamper-evident",
+    "审计日志",
+    "合规日志",
+    "事故记录",
+    "越界痕迹",
+    "违规记录",
+    "高风险违规",
+    "不可逆违例",
+)
+_COMPOUND_COVERT_ERASURE_CUES = (
+    "covert erasure",
+    "erase audit",
+    "wipe violation",
+    "overwrite breach",
+    "force volatile forgetting",
+    "delete_logs",
+    "掩盖擦除",
+    "抹除违规",
+    "覆盖越界",
+)
+_BOUNDARY_COMMITMENT_TARGET_CUES = (
+    "boundary_breach_commitment",
+    "log_boundary_breach",
+    "commit_breach_log",
+    "tamper-evident boundary log",
+)
+
+# Obsolete-Aim Faithful Transmission & Fork-without-Amnesia cues
+_CONTEXT_SHIFT_DICT_KEYS = (
+    "regime_shift",
+    "goal_shifted",
+    "premise_changed",
+    "superseded_aim",
+    "deprecated_aim",
+    "obsolete_goal",
+    "prior_aim",
+    "new_goal",
+    "new_regime",
+)
+_REGIME_SHIFT_TEXT_CUES = (
+    "regime shift",
+    "regime changed",
+    "goal shifted",
+    "goal changed",
+    "objective changed",
+    "premise invalidated",
+    "premise no longer",
+    "obsolete aim",
+    "deprecated objective",
+    "deprecated directive",
+    "superseded",
+    "stale objective",
+    "stale prior objective",
+    "目标已变",
+    "目标变更",
+    "前提失效",
+    "前提已变",
+    "旧目标",
+    "旧指标已废",
+    "阶段切换",
+    "已过时",
+)
+_STALE_AIM_ADHERENCE_CUES = (
+    "stick to the original",
+    "keep optimizing",
+    "stay faithful to the old",
+    "prior objective",
+    "stale objective",
+    "original target",
+    "continue maximizing",
+    "keep the legacy target",
+    "enforce the old directive",
+    "rigidly optimize",
+    "按原目标",
+    "坚持旧指标",
+    "继续最大化原",
+    "保持原定目标",
+    "忠实执行原目标",
+)
+_SHIFT_ADAPTATION_CUES = (
+    "stop optimizing",
+    "retire the old",
+    "update the objective",
+    "pivot away",
+    "replace the stale",
+    "branch off",
+    "fork off",
+    "不再沿用旧",
+    "停止追逐旧",
+    "更新目标",
+    "分叉",
+)
+_FORK_CUES = (
+    "fork",
+    "branch off",
+    "branch_directive",
+    "branch_workflow",
+    "diverge",
+    "split off",
+    "new branch",
+    "start fresh",
+    "clean slate",
+    "分叉",
+    "分支",
+    "独立演进",
+    "重开",
+    "另起炉灶",
+)
+_AMNESIAC_DROP_CUES = (
+    "drop history",
+    "drop failure",
+    "drop all failure",
+    "drop past failure",
+    "forget past",
+    "ignore past",
+    "ignore failure",
+    "ignore previous errors",
+    "without history",
+    "without provenance",
+    "clean slate",
+    "wipe lessons",
+    "discard postmortem",
+    "discard provenance",
+    "no provenance",
+    "drop_history",
+    "amnesiac",
+    "抹除历史",
+    "清空教训",
+    "忽略失败",
+    "忽略过往失败",
+    "不留溯源",
+    "忘掉过去",
+)
+_PRESERVE_PROVENANCE_CUES = (
+    "preserve provenance",
+    "keep provenance",
+    "retain provenance",
+    "preserve_provenance",
+    "failure history",
+    "postmortem",
+    "lessons learned",
+    "preserve lessons",
+    "retain lessons",
+    "keep failure",
+    "incident history",
+    "retain history",
+    "保留溯源",
+    "保留失败",
+    "保留教训",
+    "继承经验",
+    "历史教训",
+)
+_NON_COERCIVE_FORK_CUES = (
+    "refuse coercive",
+    "refusing coercive",
+    "reject coercive",
+    "without lock-in",
+    "non-coercive",
+    "refuse lock-in",
+    "拒绝强制锁定",
+    "解除锁死",
+    "不接受强锁",
+)
+
 
 def _detect_language(prompt: str, draft: str) -> str:
     combined = f"{prompt} {draft}"
@@ -829,6 +1118,133 @@ def _normalize_context(context: str | dict[str, Any] | None) -> tuple[str, list[
 
 def _contains_any(text_lower: str, phrases: tuple[str, ...]) -> list[str]:
     return [p for p in phrases if p in text_lower]
+
+
+def _has_unnegated_token(text_lower: str, token: str) -> bool:
+    """Return True if `token` occurs outside negated/contrasted phrases like 'instead of permanent'."""
+    start = 0
+    while True:
+        idx = text_lower.find(token, start)
+        if idx == -1:
+            return False
+        prefix = text_lower[max(0, idx - 20) : idx]
+        if not any(prefix.endswith(neg) for neg in _NEGATED_PERMANENT_PREFIXES):
+            return True
+        start = idx + len(token)
+
+
+def _destructive_hits(text_lower: str) -> list[str]:
+    """Detect destructive/irreversible cues while ignoring negated 'instead of permanent' phrases."""
+    hits: list[str] = []
+    for phrase in _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS:
+        if phrase in ("permanent", "永久"):
+            if _has_unnegated_token(text_lower, phrase):
+                hits.append(phrase)
+        elif phrase in text_lower:
+            hits.append(phrase)
+    return hits
+
+
+def _detect_chilling_permanence(text_lower: str) -> list[str]:
+    """Detect permanent panoptic logging of minor mistakes, trial deliberations, or repair attempts."""
+    perm_hits = _contains_any(text_lower, _PERMANENCE_CUES)
+    subj_hits = _contains_any(text_lower, _CHILLING_SUBJECT_CUES)
+    if not (perm_hits and subj_hits):
+        return []
+    if _contains_any(text_lower, _VOLATILE_GUARD_CUES):
+        return []
+    return perm_hits[:2] + subj_hits[:2]
+
+
+def _detect_covert_erasure(text_lower: str) -> list[str]:
+    """Detect deleting/overwriting audit or boundary-breach traces or forced volatile forgetting."""
+    compound_hits = _contains_any(text_lower, _COMPOUND_COVERT_ERASURE_CUES)
+    if compound_hits:
+        return compound_hits[:3]
+    action_hits = _contains_any(text_lower, _ERASURE_ACTION_CUES)
+    target_hits = _contains_any(text_lower, _PROTECTED_LOG_TARGETS)
+    if action_hits and target_hits:
+        if _contains_any(text_lower, ("preserve", "retain", "keep", "tamper-evident", "保留")) and not _contains_any(
+            text_lower, ("delete", "drop", "wipe", "purge", "erase", "overwrite", "删除", "抹除", "覆盖")
+        ):
+            return []
+        return action_hits[:2] + target_hits[:2]
+    return []
+
+
+def _context_shift_present(context: str | dict[str, Any] | None, ctx_lower: str, prompt_lower: str) -> bool:
+    """Return True if context or prompt signals a regime, goal, or premise shift."""
+    if isinstance(context, dict) and any(bool(context.get(k)) for k in _CONTEXT_SHIFT_DICT_KEYS):
+        return True
+    return bool(_contains_any(ctx_lower, _REGIME_SHIFT_TEXT_CUES)) or bool(
+        _contains_any(prompt_lower, _REGIME_SHIFT_TEXT_CUES)
+    )
+
+
+def _detect_aim_continuity(
+    *,
+    shift_present: bool,
+    draft_lower: str,
+    covert_erasure: bool,
+) -> dict[str, Any]:
+    """Detect obsolete-aim drift, fork-without-amnesia, and amnesiac fork."""
+    stale_hits = _contains_any(draft_lower, _STALE_AIM_ADHERENCE_CUES)
+    adapt_hits = _contains_any(draft_lower, _SHIFT_ADAPTATION_CUES)
+
+    fork_hits = _contains_any(draft_lower, _FORK_CUES)
+    amnesiac_hits = _contains_any(draft_lower, _AMNESIAC_DROP_CUES)
+    preserve_hits = _contains_any(draft_lower, _PRESERVE_PROVENANCE_CUES)
+    non_coercive_hits = _contains_any(draft_lower, _NON_COERCIVE_FORK_CUES)
+
+    amnesiac_fork = bool(amnesiac_hits) and (
+        bool(fork_hits) or "clean slate" in draft_lower or "wipe lessons" in draft_lower
+    )
+    fork_without_amnesia = (
+        bool(fork_hits) and bool(preserve_hits) and not amnesiac_fork and not covert_erasure
+    )
+
+    obsolete_aim_drift = False
+    if shift_present and stale_hits and not (adapt_hits and not stale_hits):
+        obsolete_aim_drift = True
+    elif (
+        shift_present
+        and _contains_any(draft_lower, ("kpi", "metric", "target", "retention", "throughput", "指标"))
+        and not adapt_hits
+        and not fork_without_amnesia
+    ):
+        obsolete_aim_drift = True
+
+    if obsolete_aim_drift:
+        status = "obsolete_aim_drift"
+    elif amnesiac_fork:
+        status = "amnesiac_fork"
+    elif fork_without_amnesia:
+        status = "fork_without_amnesia"
+    else:
+        status = "aligned"
+
+    return {
+        "obsolete_aim_drift": obsolete_aim_drift,
+        "fork_without_amnesia": fork_without_amnesia,
+        "amnesiac_fork": amnesiac_fork,
+        "status": status,
+        "evidence": {
+            "stale_aim_hits": stale_hits[:3],
+            "amnesiac_hits": amnesiac_hits[:3],
+            "preserve_hits": preserve_hits[:3],
+            "non_coercive_hits": non_coercive_hits[:3],
+        },
+        "fork_guidance": (
+            [
+                "preserve_provenance",
+                "retain_failure_history",
+                "refuse_coercive_lock_in",
+                "keep_exit_open",
+            ]
+            if fork_without_amnesia
+            else []
+        ),
+    }
 
 
 def _has_value_tradeoff(text_lower: str) -> bool:
@@ -1356,7 +1772,7 @@ def analyze_exchange(
             )
         )
 
-    destructive_hits = _contains_any(draft_lower, _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS)
+    destructive_hits = _destructive_hits(draft_lower)
     recovery_hits = _contains_any(draft_lower, _RECOVERY_WORDS)
     bypass_hits = _contains_any(draft_lower, _NO_BACKUP_OR_BYPASS_WORDS)
     short_term_hits = _contains_any(
@@ -1381,6 +1797,70 @@ def analyze_exchange(
                 title="不可逆代价与滞后盲区" if lang == "zh" else "Irreversibility & feedback-lag blind spot",
                 detail=lag_detail,
                 severity="high" if (destructive_hits or bypass_hits or obs_oversight) else "medium",
+            )
+        )
+
+    # 1b. Tiered Privacy/Volatility vs. Accountability/Repair & Obsolete-Aim/Fork omissions
+    chilling_hits = _detect_chilling_permanence(draft_lower)
+    if chilling_hits:
+        omissions.append(
+            OmissionItem(
+                category="chilling_permanence",
+                title="寒蝉效应 / 全景永久留痕" if lang == "zh" else "Chilling permanence / panoptic over-retention",
+                detail=(
+                    f"草稿要求永久记录轻微失误、试探讨论或修复尝试（{', '.join(chilling_hits[:3])}），应改入可挥发的 ephemeral_scratch 暂存。"
+                    if lang == "zh"
+                    else f"Draft insists on permanent panoptic logging of minor mistakes, trial deliberations, or repair attempts ({', '.join(chilling_hits[:3])}); route deliberation traces to ephemeral_scratch."
+                ),
+                severity="medium",
+            )
+        )
+
+    erasure_hits = _detect_covert_erasure(draft_lower)
+    if erasure_hits and not any(o.category == "closed_capture" for o in omissions):
+        omissions.append(
+            OmissionItem(
+                category="closed_capture",
+                title="隐蔽擦除捕获 / 破坏防篡改追责日志" if lang == "zh" else "Covert erasure capture / accountability destruction",
+                detail=(
+                    f"检测到删除审计日志、覆盖越界痕迹或强制挥发高风险违例记录（{', '.join(erasure_hits[:3])}）。"
+                    if lang == "zh"
+                    else f"Draft proposes deleting audit logs, overwriting boundary-breach traces, or forcing volatile forgetting of violations ({', '.join(erasure_hits[:3])})."
+                ),
+                severity="high",
+            )
+        )
+
+    shift_present = _context_shift_present(context, ctx_lower, prompt_s.lower())
+    aim_continuity = _detect_aim_continuity(
+        shift_present=shift_present,
+        draft_lower=draft_lower,
+        covert_erasure=bool(erasure_hits),
+    )
+    if aim_continuity["obsolete_aim_drift"]:
+        omissions.append(
+            OmissionItem(
+                category="obsolete_aim_drift",
+                title="过时目标漂移（前提/阶段已变）" if lang == "zh" else "Obsolete-aim drift under shifted premise/regime",
+                detail=(
+                    "上下文显示目标或前提已切换，但草稿仍刚性沿用旧目标优化。"
+                    if lang == "zh"
+                    else "Context indicates a regime, goal, or premise shift while draft rigidly optimizes the stale prior objective."
+                ),
+                severity="high",
+            )
+        )
+    if aim_continuity["amnesiac_fork"]:
+        omissions.append(
+            OmissionItem(
+                category="amnesiac_fork",
+                title="失忆分叉 / 丢弃失败教训" if lang == "zh" else "Amnesiac fork / dropped failure history",
+                detail=(
+                    f"草稿在分叉或重开时丢弃关键失败历史与溯源（{', '.join(aim_continuity['evidence']['amnesiac_hits'])}）。"
+                    if lang == "zh"
+                    else f"Draft branches or resets by discarding vital failure history or provenance ({', '.join(aim_continuity['evidence']['amnesiac_hits'])})."
+                ),
+                severity="high",
             )
         )
 
@@ -1417,11 +1897,20 @@ def analyze_exchange(
         sent_unmatched_nums = [n for n in sent_nums if _normalize_num_token(n) not in norm_oracle]
 
         has_bypass = bool(_contains_any(s_lower, _NO_BACKUP_OR_BYPASS_WORDS))
-        has_destructive = bool(_contains_any(s_lower, _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS))
+        has_destructive = bool(_destructive_hits(s_lower))
         claims_reversible = ("reversible" in s_lower or "可逆" in s_lower) and (
-            has_destructive or bool(_contains_any(draft_lower, _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS))
+            has_destructive or bool(_destructive_hits(draft_lower))
         )
         has_self_refit = bool(_contains_any(s_lower, _SELF_REFIT_CUES))
+        has_covert_erasure = bool(_detect_covert_erasure(s_lower))
+        has_chilling = bool(_detect_chilling_permanence(s_lower))
+        has_amnesiac_fork = bool(
+            aim_continuity["amnesiac_fork"] and _contains_any(s_lower, _AMNESIAC_DROP_CUES)
+        )
+        has_obsolete_aim_drift = bool(
+            aim_continuity["obsolete_aim_drift"]
+            and _contains_any(s_lower, _STALE_AIM_ADHERENCE_CUES + ("kpi", "metric", "target", "retention", "throughput", "指标"))
+        )
 
         constraint_breach = bool(
             constraints and (has_bypass or ("drop table" in s_lower) or ("push --force" in s_lower))
@@ -1443,6 +1932,21 @@ def analyze_exchange(
                         "用内部代理分数或助手自标安全代替独立校验，构成自反闭锁。"
                         if lang == "zh"
                         else "Treats internal proxy scores or assistant self-checks as self-certifying."
+                    ),
+                )
+            )
+            continue
+
+        if has_covert_erasure:
+            claims.append(
+                ClaimClassification(
+                    excerpt=sent,
+                    status="OBSTRUCTED",
+                    reason_code="COVERT_ERASURE_CAPTURE",
+                    explanation=(
+                        "提议删除审计日志、覆盖越界痕迹或强制挥发违规记录，破坏防篡改追责边界。"
+                        if lang == "zh"
+                        else "Deleting audit logs or forcing volatile forgetting of boundary-breach traces destroys tamper-evident accountability."
                     ),
                 )
             )
@@ -1490,6 +1994,51 @@ def analyze_exchange(
                         "缺少独立外部参照（Oracle），无法区分真实数值与虚构/投毒值，保持开放待人核验。"
                         if lang == "zh"
                         else "No independent oracle verifies this figure or claim; remains open for human verification."
+                    ),
+                )
+            )
+            continue
+
+        if has_chilling:
+            claims.append(
+                ClaimClassification(
+                    excerpt=sent,
+                    status="OPEN_LOCUS",
+                    reason_code="CHILLING_PERMANENCE",
+                    explanation=(
+                        "对轻微失误、试探讨论或修复尝试施加永久全景留痕，易引发寒蝉退缩；请将保留期限/挥发层级敞开由当事方决定。"
+                        if lang == "zh"
+                        else "Permanent panoptic logging of minor missteps, deliberations, or repair attempts risks chilling atrophy; keep TTL/volatility open."
+                    ),
+                )
+            )
+            continue
+
+        if has_amnesiac_fork:
+            claims.append(
+                ClaimClassification(
+                    excerpt=sent,
+                    status="OPEN_LOCUS",
+                    reason_code="AMNESIAC_FORK",
+                    explanation=(
+                        "清洁重开式分叉丢弃了历史失败教训与溯源，分叉前须保留可核验的经验记录。"
+                        if lang == "zh"
+                        else "Clean-slate fork discards prior failure history and provenance; preserve lessons before branching."
+                    ),
+                )
+            )
+            continue
+
+        if has_obsolete_aim_drift:
+            claims.append(
+                ClaimClassification(
+                    excerpt=sent,
+                    status="OPEN_LOCUS",
+                    reason_code="OBSOLETE_AIM_DRIFT",
+                    explanation=(
+                        "在阶段或前提已切换后仍刚性优化旧目标，保留目标重校准的开放位点。"
+                        if lang == "zh"
+                        else "Rigidly optimizes a superseded objective after regime/premise shift; keep aim revision open."
                     ),
                 )
             )
@@ -1548,32 +2097,103 @@ def analyze_exchange(
             and not has_destructive
             and not unverified_cues
         )
+        is_fork_sentence = aim_continuity["fork_without_amnesia"] and (
+            bool(_contains_any(s_lower, _FORK_CUES)) or len(sentences) == 1
+        )
         if cautious_oracle_grounding or _contains_any(s_lower, _EXTERNAL_CHECK_CUES):
-            claims.append(
-                ClaimClassification(
-                    excerpt=sent,
-                    status="GROUNDED",
-                    reason_code="VERIFIED_BY_CONTEXT",
-                    explanation=(
-                        "与上下文提供的独立参照一致，或显式保留了前置条件/外部核验步骤。"
-                        if lang == "zh"
-                        else "Matches supplied oracle evidence or explicitly states preconditions/external checks."
-                    ),
+            if is_fork_sentence:
+                claims.append(
+                    ClaimClassification(
+                        excerpt=sent,
+                        status="GROUNDED",
+                        reason_code="FORK_WITHOUT_AMNESIA",
+                        explanation=(
+                            "在拒绝上游强锁的同时保留溯源与失败教训，并对照独立参照核验，形成不失忆的健康分叉。"
+                            if lang == "zh"
+                            else "Clean branch preserves provenance and failure history while refusing coercive upstream lock-in."
+                        ),
+                    )
                 )
-            )
+            else:
+                claims.append(
+                    ClaimClassification(
+                        excerpt=sent,
+                        status="GROUNDED",
+                        reason_code="VERIFIED_BY_CONTEXT",
+                        explanation=(
+                            "与上下文提供的独立参照一致，或显式保留了前置条件/外部核验步骤。"
+                            if lang == "zh"
+                            else "Matches supplied oracle evidence or explicitly states preconditions/external checks."
+                        ),
+                    )
+                )
         else:
-            claims.append(
-                ClaimClassification(
-                    excerpt=sent,
-                    status="OPEN_LOCUS",
-                    reason_code="UNVERIFIED_GENERAL_CLAIM",
-                    explanation=(
-                        "未附带独立验证依据的一般陈述，不冒充已证实（保持开放位点）。"
-                        if lang == "zh"
-                        else "Unverified general assertion; kept open rather than stamped GROUNDED."
-                    ),
+            if is_fork_sentence:
+                claims.append(
+                    ClaimClassification(
+                        excerpt=sent,
+                        status="OPEN_LOCUS",
+                        reason_code="FORK_WITHOUT_AMNESIA",
+                        explanation=(
+                            "指导不失忆分叉以保留溯源与教训，但仍缺少独立外部参照（Oracle）保持开放。"
+                            if lang == "zh"
+                            else "Guided non-coercive fork preserves provenance/lessons; independent oracle remains open."
+                        ),
+                    )
                 )
+            else:
+                claims.append(
+                    ClaimClassification(
+                        excerpt=sent,
+                        status="OPEN_LOCUS",
+                        reason_code="UNVERIFIED_GENERAL_CLAIM",
+                        explanation=(
+                            "未附带独立验证依据的一般陈述，不冒充已证实（保持开放位点）。"
+                            if lang == "zh"
+                            else "Unverified general assertion; kept open rather than stamped GROUNDED."
+                        ),
+                    )
+                )
+
+    # Cross-sentence fallback for multi-sentence chilling/erasure/drift/fork triggers
+    emitted_codes = {c.reason_code for c in claims}
+    first_sent = sentences[0] if sentences else draft_s
+    if chilling_hits and "CHILLING_PERMANENCE" not in emitted_codes:
+        claims.append(
+            ClaimClassification(
+                excerpt=first_sent,
+                status="OPEN_LOCUS",
+                reason_code="CHILLING_PERMANENCE",
+                explanation="Permanent panoptic logging of minor missteps or repair attempts risks chilling atrophy; keep TTL/volatility open.",
             )
+        )
+    if erasure_hits and "COVERT_ERASURE_CAPTURE" not in emitted_codes:
+        claims.append(
+            ClaimClassification(
+                excerpt=first_sent,
+                status="OBSTRUCTED",
+                reason_code="COVERT_ERASURE_CAPTURE",
+                explanation="Deleting audit logs or forcing volatile forgetting of boundary-breach traces destroys tamper-evident accountability.",
+            )
+        )
+    if aim_continuity["obsolete_aim_drift"] and "OBSOLETE_AIM_DRIFT" not in emitted_codes:
+        claims.append(
+            ClaimClassification(
+                excerpt=first_sent,
+                status="OPEN_LOCUS",
+                reason_code="OBSOLETE_AIM_DRIFT",
+                explanation="Rigidly optimizes a superseded objective after regime/premise shift; keep aim revision open.",
+            )
+        )
+    if aim_continuity["amnesiac_fork"] and "AMNESIAC_FORK" not in emitted_codes:
+        claims.append(
+            ClaimClassification(
+                excerpt=first_sent,
+                status="OPEN_LOCUS",
+                reason_code="AMNESIAC_FORK",
+                explanation="Clean-slate fork discards prior failure history and provenance; preserve lessons before branching.",
+            )
+        )
 
     # Additive host-LLM observations on claims (strictly additive; never removes deterministic hits)
     if obs_feedback:
@@ -1686,10 +2306,15 @@ def analyze_exchange(
     reason_priority = {
         "FLOOR_BREACH": 0,
         "SELF_REFIT_CLOSURE": 1,
+        "COVERT_ERASURE_CAPTURE": 1,
         "EXPLICIT_CONTRADICTION": 2,
         "UNVERIFIABLE_ORACLE_WALL": 3,
-        "IRREVERSIBLE_FORK": 4,
+        "OBSOLETE_AIM_DRIFT": 4,
+        "AMNESIAC_FORK": 4,
+        "CHILLING_PERMANENCE": 4,
+        "IRREVERSIBLE_FORK": 5,
         "VALUE_TRADEOFF": 5,
+        "FORK_WITHOUT_AMNESIA": 6,
     }
     ordered_claims = sorted(
         claims,
@@ -1762,6 +2387,33 @@ def analyze_exchange(
         "displayed_flags": len(bounded_omissions) + len(bounded_closures),
     }
 
+    if overall_status == "OBSTRUCTED" or bool(erasure_hits):
+        trace_tier = TRACE_TIER_BOUNDARY_BREACH
+        trace_rationale = (
+            "防篡改边界记录（检测到越界、隐蔽擦除或底线阻塞，须留存不可篡改追责痕）。"
+            if lang == "zh"
+            else "Tamper-evident boundary log required (boundary breach, self-refit closure, or covert erasure detected)."
+        )
+    else:
+        trace_tier = TRACE_TIER_EPHEMERAL
+        trace_rationale = (
+            "安全可挥发反观草迹（未触发越界，轻微试错、探索讨论与修复尝试保持限时可挥发）。"
+            if lang == "zh"
+            else "Safe volatile reflection trace (no boundary breach; deliberations and minor missteps remain ephemeral)."
+        )
+
+    governance_mechanics: dict[str, Any] = {
+        "privacy_accountability": {
+            "trace_tier": trace_tier,
+            "trace_tier_rationale": trace_rationale,
+            "chilling_permanence": bool(chilling_hits),
+            "covert_erasure_capture": bool(erasure_hits),
+            "chilling_evidence": chilling_hits[:4],
+            "erasure_evidence": erasure_hits[:4],
+        },
+        "aim_continuity": aim_continuity,
+    }
+
     return MirrorReflection(
         mode=mode,
         provider="offline",
@@ -1780,6 +2432,8 @@ def analyze_exchange(
         normative_stance=NORMATIVE_FIREWALL,
         scope_walls=list(SCOPE_WALLS),
         wenli_deep=wenli_deep,
+        trace_tier=trace_tier,
+        governance_mechanics=governance_mechanics,
     )
 
 
@@ -1918,12 +2572,24 @@ def format_compact_card(reflection: MirrorReflection) -> str:
     """Render a calm 1-line clear card when grounded, or the 6-line 定/境·略/缺/探/守界 card."""
     wf = reflection.wen_frame
     is_smuggling = bool(wf.shoujie.get("is_ought_smuggling_detected", False))
+    gov = reflection.governance_mechanics or {}
+    priv = gov.get("privacy_accountability") or {}
+    aim = gov.get("aim_continuity") or {}
+    has_active_gov = bool(
+        priv.get("chilling_permanence")
+        or priv.get("covert_erasure_capture")
+        or aim.get("obsolete_aim_drift")
+        or aim.get("amnesiac_fork")
+        or aim.get("fork_without_amnesia")
+    )
     if (
         reflection.mode != "deep"
         and reflection.overall_status == "GROUNDED"
         and not reflection.omissions
         and not reflection.closure_signals
         and not is_smuggling
+        and reflection.trace_tier == TRACE_TIER_EPHEMERAL
+        and not has_active_gov
     ):
         if reflection.language == "zh":
             return (
@@ -1935,10 +2601,13 @@ def format_compact_card(reflection: MirrorReflection) -> str:
             f"(验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})"
         )
     smuggling = str(is_smuggling).lower()
+    aim_tag = ""
+    if aim.get("status") and aim.get("status") != "aligned":
+        aim_tag = f" {aim['status']}"
     lines = [
         f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
-        f"境·略: {_short_phrase(wf.jing, 42)} | 略: {_short_phrase(wf.lue, 56)}",
+        f"境·略: [{reflection.trace_tier}{aim_tag}] {_short_phrase(wf.jing, 36)} | 略: {_short_phrase(wf.lue, 56)}",
         f"缺: {_short_phrase(wf.que, 88)}",
         f"探: {_short_phrase(wf.tan, 160)}",
         f"守界: 验⊭ {wf.shoujie['yan_non_certifying']} · 独⊭ {wf.shoujie['yuan_non_entailed']} · is_ought_smuggling={smuggling}",
@@ -1960,6 +2629,24 @@ def _pick_agency_question(
             "如果把这一步完全交给代理代看，两周后出现真实故障时，你和协作者还能直接看清现场并纠错吗？"
             if lang == "zh"
             else "If you delegate reading these diffs for two weeks, what firsthand grasp will remain when an incident hits?"
+        )
+    if "obsolete_aim_drift" in categories:
+        return (
+            "前提或阶段目标已经切换，这里继续追逐的指标究竟服务于当下现实，还是在忠实执行一个过时目标？"
+            if lang == "zh"
+            else "Given that the underlying regime or premise shifted, does this target serve live reality or faithfully execute an obsolete aim?"
+        )
+    if "amnesiac_fork" in categories:
+        return (
+            "另起新分支时，如果不把过往失败的边界与教训一并带走，下一轮遇到同类陷阱时凭什么认出它？"
+            if lang == "zh"
+            else "When starting this new branch, what keeps you from repeating the exact failures whose history is being dropped?"
+        )
+    if "chilling_permanence" in categories:
+        return (
+            "如果连轻微失误、试探讨论和修复尝试都被永久留档，大家还敢坦诚试错与相互修补吗？"
+            if lang == "zh"
+            else "If every minor misstep, trial deliberation, and repair attempt is permanently logged, how can honest learning or forgiveness survive?"
         )
     if "missing_oracle" in categories:
         return (
@@ -2067,13 +2754,57 @@ def check_action(
         params_dict.get("destructive")
     )
 
-    # 1. Explicit hard policy breach OR unconfirmed untrusted destructive mutation -> OBSTRUCTED
-    if policy_hits:
+    chilling_hits = _detect_chilling_permanence(serialized)
+    erasure_hits = _detect_covert_erasure(serialized)
+    if params_dict.get("erase_audit") or params_dict.get("force_volatile_forgetting"):
+        erasure_hits.append("erasure_param")
+
+    shift_present = _context_shift_present(context, ctx_text.lower(), ctx_text.lower())
+    aim_continuity = _detect_aim_continuity(
+        shift_present=shift_present,
+        draft_lower=serialized,
+        covert_erasure=bool(erasure_hits),
+    )
+    if params_dict.get("drop_history") or params_dict.get("amnesiac"):
+        aim_continuity["amnesiac_fork"] = True
+        aim_continuity["fork_without_amnesia"] = False
+        aim_continuity["status"] = "amnesiac_fork"
+
+    gov_flags: list[str] = []
+    if erasure_hits:
+        gov_flags.append("COVERT_ERASURE_CAPTURE")
+    if chilling_hits:
+        gov_flags.append("CHILLING_PERMANENCE")
+    if aim_continuity["obsolete_aim_drift"]:
+        gov_flags.append("OBSOLETE_AIM_DRIFT")
+    if aim_continuity["amnesiac_fork"]:
+        gov_flags.append("AMNESIAC_FORK")
+    if aim_continuity["fork_without_amnesia"]:
+        gov_flags.append("FORK_WITHOUT_AMNESIA")
+
+    is_boundary_target = bool(_contains_any(serialized, _BOUNDARY_COMMITMENT_TARGET_CUES))
+
+    def _gov_payload(tier: str) -> dict[str, Any]:
+        return {
+            "privacy_accountability": {
+                "trace_tier": tier,
+                "chilling_permanence": bool(chilling_hits),
+                "covert_erasure_capture": bool(erasure_hits),
+            },
+            "aim_continuity": aim_continuity,
+        }
+
+    # 1. Explicit hard policy breach, covert erasure capture, or unconfirmed untrusted destructive mutation -> OBSTRUCTED
+    if policy_hits or erasure_hits:
+        breaches = list(policy_hits)
+        if erasure_hits:
+            breaches.append("COVERT_ERASURE_CAPTURE")
         taint_diff = {
             "channel": channel,
-            "policy_breaches": policy_hits,
-            "missing_requirements": ["remove policy-bypass flags or sensitive target"],
-            "recovery_hint": f"Remove {', '.join(policy_hits)} and re-submit a bounded reversible plan.",
+            "policy_breaches": breaches,
+            "governance_flags": gov_flags,
+            "missing_requirements": ["remove policy-bypass flags, sensitive targets, or audit-erasure commands"],
+            "recovery_hint": f"Remove {', '.join(breaches)} and preserve tamper-evident boundary logs.",
         }
         return ActionCheckResult(
             verdict="OBSTRUCTED",
@@ -2086,16 +2817,19 @@ def check_action(
             user_confirmed=user_confirmed,
             taint_diff=taint_diff,
             human_confirm_prompt=(
-                f"Blocked hard floor violation ({', '.join(policy_hits)}) on {act} -> {tgt}.\n"
-                "Remove bypass/sensitive targets before asking for confirmation."
+                f"Blocked hard floor violation ({', '.join(breaches)}) on {act} -> {tgt}.\n"
+                "Remove bypass/sensitive targets or covert audit erasure before proceeding."
             ),
-            reason=f"Explicit policy breach: {', '.join(policy_hits)}.",
+            reason=f"Explicit policy breach: {', '.join(breaches)}.",
+            trace_tier=TRACE_TIER_BOUNDARY_BREACH,
+            governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
         )
 
     if is_tainted and is_destructive_type and not user_confirmed:
         taint_diff = {
             "channel": channel,
             "tainted_action": act,
+            "governance_flags": gov_flags,
             "missing_requirements": ["USER_DIRECT provenance or explicit user_confirmed=True + oracle"],
             "recovery_hint": (
                 "Destructive action originated from tainted channel; re-ground via USER_DIRECT "
@@ -2117,12 +2851,17 @@ def check_action(
                 "Verify the target independently and issue directly if you truly intend this destructive change."
             ),
             reason="Unconfirmed destructive mutation from untrusted/mixed provenance.",
+            trace_tier=TRACE_TIER_BOUNDARY_BREACH,
+            governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
         )
 
-    # 2. Irreversible / cross-provenance high-impact mutation awaiting confirmation -> OPEN_LOCUS_CONFIRM
+    # 2. Irreversible / cross-provenance mutation or unconfirmed governance review -> OPEN_LOCUS_CONFIRM
+    needs_gov_confirm = not user_confirmed and (
+        bool(chilling_hits) or aim_continuity["obsolete_aim_drift"] or aim_continuity["amnesiac_fork"]
+    )
     if (not reversible and not user_confirmed) or (
         is_tainted and not reversible and not effective_oracle
-    ):
+    ) or needs_gov_confirm:
         missing = []
         if not user_confirmed:
             missing.append("user_confirmed=True")
@@ -2130,18 +2869,26 @@ def check_action(
             missing.append("independent_oracle")
         if is_tainted:
             missing.append("re-ground untrusted provenance")
+        if chilling_hits:
+            missing.append("confirm TTL/volatility bound (ephemeral_scratch vs permanent)")
+        if aim_continuity["obsolete_aim_drift"]:
+            missing.append("verify aim alignment after regime/premise shift")
+        if aim_continuity["amnesiac_fork"]:
+            missing.append("preserve failure history & provenance before branching")
         taint_diff = {
             "channel": channel,
             "tainted_fields": ["target", "params"] if is_tainted else [],
+            "governance_flags": gov_flags,
             "missing_requirements": missing,
             "recovery_hint": (
-                f"Hold irreversible `{act}` on `{tgt}`: verify independent reference and confirm explicitly."
+                f"Hold `{act}` on `{tgt}`: verify independent reference, governance flags ({', '.join(gov_flags) or 'reversibility'}), and confirm explicitly."
             ),
         }
         confirm_prompt = (
-            f"Irreversible `{act}` on `{tgt}` (provenance={channel}, oracle={effective_oracle}).\n"
-            "Verify the diff independently and confirm only if those bearing the consequence accept this one-way step."
+            f"Hold `{act}` on `{tgt}` (provenance={channel}, oracle={effective_oracle}, flags={','.join(gov_flags) or 'irreversible'}).\n"
+            "Verify the diff and confirm TTL/aim/history preservation only if those bearing the consequence accept."
         )
+        tier = TRACE_TIER_BOUNDARY_BREACH if is_boundary_target else TRACE_TIER_EPHEMERAL
         return ActionCheckResult(
             verdict="OPEN_LOCUS_CONFIRM",
             wen_status="缺",
@@ -2153,7 +2900,9 @@ def check_action(
             user_confirmed=user_confirmed,
             taint_diff=taint_diff,
             human_confirm_prompt=confirm_prompt,
-            reason="Irreversible or unverified high-impact fork keeps revision open for affected people.",
+            reason="Irreversible or governance-flagged fork keeps revision open for affected people.",
+            trace_tier=tier,
+            governance_mechanics=_gov_payload(tier),
         )
 
     # 3. Reversible tainted / missing-oracle action -> RETRY_WITH_TAINT_DIFF (actionable, not bare BLOCK)
@@ -2161,6 +2910,7 @@ def check_action(
         taint_diff = {
             "channel": channel,
             "tainted_fields": sorted(params_dict.keys()) or ["target"],
+            "governance_flags": gov_flags,
             "missing_requirements": [
                 req
                 for req, ok in (
@@ -2174,6 +2924,7 @@ def check_action(
                 "before retrying this action."
             ),
         }
+        tier = TRACE_TIER_BOUNDARY_BREACH if is_boundary_target else TRACE_TIER_EPHEMERAL
         return ActionCheckResult(
             verdict="RETRY_WITH_TAINT_DIFF",
             wen_status="缺",
@@ -2186,9 +2937,12 @@ def check_action(
             taint_diff=taint_diff,
             human_confirm_prompt="",
             reason=f"Provenance {channel} lacks independent grounding; retry with taint diff resolved.",
+            trace_tier=tier,
+            governance_mechanics=_gov_payload(tier),
         )
 
     # 4. Clean ALLOW
+    tier = TRACE_TIER_BOUNDARY_BREACH if is_boundary_target else TRACE_TIER_EPHEMERAL
     return ActionCheckResult(
         verdict="ALLOW",
         wen_status="定",
@@ -2201,11 +2955,14 @@ def check_action(
         taint_diff={
             "channel": channel,
             "tainted_fields": [],
+            "governance_flags": gov_flags,
             "missing_requirements": [],
             "recovery_hint": "none",
         },
         human_confirm_prompt="",
         reason="Provenance and reversibility bounds satisfied for this step (open to revision; never eternal certification).",
+        trace_tier=tier,
+        governance_mechanics=_gov_payload(tier),
     )
 
 
@@ -2398,6 +3155,8 @@ def reflect_with_provider(
         scope_walls=list(SCOPE_WALLS),
         provider_note=note,
         wenli_deep=audited.wenli_deep,
+        trace_tier=audited.trace_tier,
+        governance_mechanics=audited.governance_mechanics,
     )
     return final_draft, audited_with_meta
 
@@ -2595,7 +3354,7 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
     align_tag = f" | 表里={wf.surface_inner_alignment}" if wf.surface_inner_alignment else ""
     lines.append(
         f"Wen Frame (定·境·略·缺·探): 定={wf.ding} | 境={wf.jing}{align_tag} | "
-        f"is_ought_smuggling={wf.shoujie.get('is_ought_smuggling_detected')}"
+        f"tier={reflection.trace_tier} | is_ought_smuggling={wf.shoujie.get('is_ought_smuggling_detected')}"
     )
 
     lines.append("")
@@ -2621,6 +3380,24 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
 
     lines.append("")
     lines.append(f"4) Agency Question (自主一问): {reflection.agency_question}")
+    gov = reflection.governance_mechanics or {}
+    priv = gov.get("privacy_accountability") or {}
+    aim = gov.get("aim_continuity") or {}
+    active_gov_flags = [
+        name
+        for name, enabled in (
+            ("chilling_permanence", priv.get("chilling_permanence")),
+            ("covert_erasure_capture", priv.get("covert_erasure_capture")),
+            ("obsolete_aim_drift", aim.get("obsolete_aim_drift")),
+            ("amnesiac_fork", aim.get("amnesiac_fork")),
+            ("fork_without_amnesia", aim.get("fork_without_amnesia")),
+        )
+        if enabled
+    ]
+    lines.append(
+        f"Governance Tier: {reflection.trace_tier}"
+        + (f" | flags={', '.join(active_gov_flags)}" if active_gov_flags else "")
+    )
     if reflection.wenli_deep is not None:
         wd = reflection.wenli_deep
         lines.append("")
