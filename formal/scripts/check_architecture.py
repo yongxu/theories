@@ -15,6 +15,9 @@ from pathlib import Path
 WAVE_SEGMENT_RE = re.compile(
     r"(Frontier|Deep|Grand|Unification|Tier|Item\d|CFP\d|Closure|Remaining|V2)"
 )
+README_BANNED_WAVE_RE = re.compile(
+    r"\b(?:TRG1|AF[1-5]|V1P[1-3]|RTP[1-8]|DAO[1-3]|K(?:1[0-2]|[1-9]))\b|619/139"
+)
 SESSION_PREFIX_RE = re.compile(r"^[a-z]{2,5}\d*_")
 CORE_FORBIDDEN_RE = re.compile(r"\b(sorry|admit|axiom|native_decide|unsafe)\b")
 CORE_REPR_RE = re.compile(r"\bderiving\b[^\n]*\bRepr\b")
@@ -331,19 +334,35 @@ def check_theway(repo_root: Path, errors: list[str]) -> None:
             errors.append(f"THEWAY.md:{lineno}: forbidden axiom command reference in THEWAY.md")
 
 
-def find_core_cycle(core_adj: dict[str, list[tuple[str, str, int]]]) -> tuple[list[str], str, int] | None:
+def check_readme(formal_dir: Path, phase: int, errors: list[str]) -> None:
+    if phase < 3:
+        return
+    readme = formal_dir / "README.md"
+    if not readme.exists():
+        errors.append("formal/README.md:1: missing formal/README.md required when phase >= 3")
+        return
+
+    lines = readme.read_text(encoding="utf-8", errors="replace").splitlines()
+    for lineno, line in enumerate(lines, start=1):
+        for match in README_BANNED_WAVE_RE.finditer(line):
+            errors.append(
+                f"formal/README.md:{lineno}: banned wave code '{match.group(0)}' in README"
+            )
+
+
+def find_module_cycle(adj: dict[str, list[tuple[str, str, int]]]) -> tuple[list[str], str, int] | None:
     state: dict[str, int] = {}  # 0=unvisited, 1=visiting, 2=done
     stack: list[str] = []
 
     def dfs(node: str) -> tuple[list[str], str, int] | None:
         state[node] = 1
         stack.append(node)
-        for nxt, rel_path, lineno in sorted(core_adj.get(node, ()), key=lambda item: item[0]):
+        for nxt, rel_path, lineno in sorted(adj.get(node, ()), key=lambda item: item[0]):
             nxt_state = state.get(nxt, 0)
             if nxt_state == 1:
                 idx = stack.index(nxt)
                 return stack[idx:] + [nxt], rel_path, lineno
-            if nxt_state == 0 and nxt in core_adj:
+            if nxt_state == 0 and nxt in adj:
                 found = dfs(nxt)
                 if found is not None:
                     return found
@@ -351,12 +370,16 @@ def find_core_cycle(core_adj: dict[str, list[tuple[str, str, int]]]) -> tuple[li
         state[node] = 2
         return None
 
-    for mod in sorted(core_adj):
+    for mod in sorted(adj):
         if state.get(mod, 0) == 0:
             found = dfs(mod)
             if found is not None:
                 return found
     return None
+
+
+def find_core_cycle(core_adj: dict[str, list[tuple[str, str, int]]]) -> tuple[list[str], str, int] | None:
+    return find_module_cycle(core_adj)
 
 
 def main() -> int:
@@ -375,6 +398,7 @@ def main() -> int:
     meta = layers.get("meta", {})
     phase = int(meta.get("phase", 1))
     bridge_suffixes = list(meta.get("one_way_bridge_suffixes", ["Mechanistic", "Substrate"]))
+    zero_axiom_modules = set(meta.get("zero_axiom_modules", []))
     ranks_cfg = layers.get("ranks", [])
     test_prefixes = list(layers.get("test", {}).get("prefixes", ["Dao.Test"]))
 
@@ -393,8 +417,9 @@ def main() -> int:
 
     all_rank_prefixes = list(prefix_to_rank.keys())
 
-    # 1. THEWAY.md 0-anchor firewall check
+    # 1. THEWAY.md 0-anchor firewall check & Phase >= 3 formal/README.md wave-code ban
     check_theway(repo_root, errors)
+    check_readme(formal_dir, phase, errors)
 
     dao_dir = formal_dir / "Dao"
 
@@ -419,11 +444,12 @@ def main() -> int:
                 if fname.endswith(".lean"):
                     lean_files.append(Path(dirpath) / fname)
 
-    core_adj: dict[str, list[tuple[str, str, int]]] = {}
+    all_adj: dict[str, list[tuple[str, str, int]]] = {}
 
     for lean_file in lean_files:
         rel_path = lean_file.relative_to(repo_root).as_posix()
         mod_name = module_name_from_path(formal_dir, lean_file)
+        is_zero_axiom_mod = mod_name in zero_axiom_modules
 
         # Banned wave module path segments
         for seg in mod_name.split("."):
@@ -444,8 +470,7 @@ def main() -> int:
                 f"{rel_path}:1: module '{mod_name}' is outside configured rank and test prefixes in formal/layers.toml"
             )
 
-        if importer_rank == 0:
-            core_adj.setdefault(mod_name, [])
+        all_adj.setdefault(mod_name, [])
 
         raw_text = lean_file.read_text(encoding="utf-8", errors="replace")
         scrubbed = scrub_lean_comments_and_strings(raw_text)
@@ -482,10 +507,15 @@ def main() -> int:
                             f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in init_only rank {importer_rank} "
                             f"module '{mod_name}' (only Init, Dao.Core.*, and strictly scoped Lean are allowed)"
                         )
+                    elif is_zero_axiom_mod:
+                        errors.append(
+                            f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in zero-axiom module '{mod_name}' "
+                            "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
+                        )
                     continue
 
                 if top == "Lean":
-                    if not (is_test or mod_name in allow_lean_in):
+                    if is_zero_axiom_mod or not (is_test or mod_name in allow_lean_in):
                         errors.append(
                             f"{rel_path}:{lineno}: forbidden 'Lean' import '{imp}' in '{mod_name}' "
                             f"(allowed only in {sorted(allow_lean_in)} and Dao.Test.*)"
@@ -499,6 +529,8 @@ def main() -> int:
                 imp_is_test = match_prefix(imp, test_prefixes) is not None
                 imp_prefix = match_prefix(imp, all_rank_prefixes)
                 imp_rank = prefix_to_rank[imp_prefix] if imp_prefix is not None else None
+
+                all_adj.setdefault(mod_name, []).append((imp, rel_path, lineno))
 
                 if is_test:
                     continue
@@ -521,25 +553,52 @@ def main() -> int:
                             f"{rel_path}:{lineno}: Rank 0 Core module '{mod_name}' cannot import '{imp}' "
                             f"(rank {imp_rank}); only Init, Dao.Core.*, and Lean in Dao.Core.Meta are allowed"
                         )
-                    else:
-                        core_adj[mod_name].append((imp, rel_path, lineno))
                 elif importer_rank is not None:
                     if imp_rank > importer_rank:
                         errors.append(
                             f"{rel_path}:{lineno}: rank violation: '{mod_name}' (rank {importer_rank}) "
                             f"cannot import '{imp}' (rank {imp_rank})"
                         )
-                    elif importer_rank == 2 and imp_rank == 2:
-                        rank2_cfg = rank_cfg_by_num.get(2, {})
-                        if rank2_cfg.get("forbid_cross_import_unless_bridge", False):
-                            if imp_prefix != matched_rank_prefix:
-                                has_bridge = any(
-                                    imp.endswith("." + suf) for suf in bridge_suffixes
+                    else:
+                        if is_zero_axiom_mod:
+                            if not (imp_rank == 0 or (imp in zero_axiom_modules and imp_rank <= importer_rank)):
+                                errors.append(
+                                    f"{rel_path}:{lineno}: zero-axiom module '{mod_name}' cannot import '{imp}' "
+                                    "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
                                 )
-                                if not has_bridge:
+                        if importer_rank == 2 and imp_rank == 2:
+                            rank2_cfg = rank_cfg_by_num.get(2, {})
+                            if rank2_cfg.get("forbid_cross_import_unless_bridge", False):
+                                if imp_prefix != matched_rank_prefix:
+                                    has_bridge = any(
+                                        imp.endswith("." + suf) for suf in bridge_suffixes
+                                    )
+                                    if not has_bridge:
+                                        errors.append(
+                                            f"{rel_path}:{lineno}: cross-domain Rank 2 import '{imp}' from "
+                                            f"'{mod_name}' requires one-way bridge suffix {bridge_suffixes}"
+                                        )
+                        if importer_rank == 3 and imp_rank == 2:
+                            is_importer_bridge = any(
+                                mod_name.endswith("." + suf) for suf in bridge_suffixes
+                            )
+                            if not (is_importer_bridge or mod_name == matched_rank_prefix):
+                                errors.append(
+                                    f"{rel_path}:{lineno}: Rank 3 module '{mod_name}' cannot import Rank 2 module '{imp}' "
+                                    f"(only barrel '{matched_rank_prefix}' or bridge suffixes {bridge_suffixes} may import Rank 2)"
+                                )
+                        if importer_rank == 3 and imp_rank == 3:
+                            is_imp_bridge = any(
+                                imp.endswith("." + suf) for suf in bridge_suffixes
+                            )
+                            if is_imp_bridge:
+                                is_importer_bridge = any(
+                                    mod_name.endswith("." + suf) for suf in bridge_suffixes
+                                )
+                                if not (mod_name == matched_rank_prefix or is_importer_bridge):
                                     errors.append(
-                                        f"{rel_path}:{lineno}: cross-domain Rank 2 import '{imp}' from "
-                                        f"'{mod_name}' requires one-way bridge suffix {bridge_suffixes}"
+                                        f"{rel_path}:{lineno}: non-bridge Rank 3 module '{mod_name}' cannot import Rank 3 "
+                                        f"bridge module '{imp}' (prevents transitive Rank 2 leakage)"
                                     )
 
         # Banned session declaration prefixes
@@ -552,7 +611,7 @@ def main() -> int:
                     )
                     break
 
-        # Core & Analysis purity check (formal/Dao/Core*, formal/Dao/Analysis*)
+        # Purity check across ALL Dao.* modules + Repr check on Core and zero_axiom_modules
         is_core_file = (
             lean_file == (dao_dir / "Core.lean")
             or (dao_dir / "Core") in lean_file.parents
@@ -561,18 +620,18 @@ def main() -> int:
             lean_file == (dao_dir / "Analysis.lean")
             or (dao_dir / "Analysis") in lean_file.parents
         )
-        if is_core_file or is_analysis_file:
-            label = "Core" if is_core_file else "Analysis"
-            for lineno, line in enumerate(scrubbed.splitlines(), start=1):
-                for match in CORE_FORBIDDEN_RE.finditer(line):
-                    errors.append(
-                        f"{rel_path}:{lineno}: forbidden {label} token '{match.group(1)}'"
-                    )
-                if is_core_file and CORE_REPR_RE.search(line):
-                    errors.append(
-                        f"{rel_path}:{lineno}: forbidden 'deriving Repr' in Core "
-                        "(leaks propext; use BEq/DecidableEq)"
-                    )
+        label = "Core" if is_core_file else ("Analysis" if is_analysis_file else "Dao")
+        for lineno, line in enumerate(scrubbed.splitlines(), start=1):
+            for match in CORE_FORBIDDEN_RE.finditer(line):
+                errors.append(
+                    f"{rel_path}:{lineno}: forbidden {label} token '{match.group(1)}'"
+                )
+            if (is_core_file or is_zero_axiom_mod) and CORE_REPR_RE.search(line):
+                scope = "Core" if is_core_file else f"zero-axiom module '{mod_name}'"
+                errors.append(
+                    f"{rel_path}:{lineno}: forbidden 'deriving Repr' in {scope} "
+                    "(leaks propext; use BEq/DecidableEq)"
+                )
 
         # Domain-free hygiene check for Dao.Analysis* (identifiers, types, fields, comments/docstrings)
         if is_analysis_file:
@@ -592,12 +651,12 @@ def main() -> int:
                             )
                             break
 
-    # 4. Acyclic Dao.Core.* DAG check
-    cycle_info = find_core_cycle(core_adj)
+    # 4. Acyclic Dao.* DAG check
+    cycle_info = find_module_cycle(all_adj)
     if cycle_info is not None:
         cycle_path, rel_path, lineno = cycle_info
         errors.append(
-            f"{rel_path}:{lineno}: cyclic import in Dao.Core: {' -> '.join(cycle_path)}"
+            f"{rel_path}:{lineno}: cyclic import in Dao: {' -> '.join(cycle_path)}"
         )
 
     if errors:

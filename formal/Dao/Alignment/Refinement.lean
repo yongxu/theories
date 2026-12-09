@@ -1,0 +1,1209 @@
+import Dao.Core.Meta
+import Dao.Core.Arithmetic
+import Dao.Core.Unfolding
+import Dao.Core.Observation
+import Dao.Core.Persistence
+import Dao.Core.Composition
+import Dao.Core.Openness
+import Dao.Core.Boundaries
+import Dao.Alignment.CoAlignment
+
+/-!
+# Verified Runtime Guard Refinement & `DCERT\x01` Binary Bridge (`Dao.Alignment.Refinement`)
+
+Zero-axiom constructive refinement layer (`Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment`
+only; strictly ZERO `Mathlib`, ZERO `Dao.Analysis`, ZERO `ℝ`, ZERO `Classical.choice`, ZERO
+`deriving Repr`, ZERO `omega`/`simp`).
+
+Establishes:
+1. Tri-valued runtime step verdict (`StepVerdict`, `combineVerdict`, `stepVerdictToTriVerdict`)
+   and exact computable `Nat`/`Bool` checks `#1–#12` (`evalCheck1CouplingClosure` ..
+   `evalCheck8PerformativeAntiGaming`, `evalCheck9` .. `evalCheck12PrivateMon`);
+2. Full `AuditRecord` aggregation (`stepVerdict`), soundness to kernel viability
+   (`runtimePassRefinesKernelViability`), and breach forcing (`breachForcesRejectOrOpenLocus`);
+3. Binary `DCERT\x01` arithmetic and quantization bridge (`BinPos`, `BinNat`, `BinCmp`, `RatNat`,
+   `ratLe`, `ceilQuot`, `floorQuot`, `checkedAdd`, `checkedSub`, `checkedMul`,
+   `dcertBinaryArithmeticSound`, `overflowAndQuantizationWalls`);
+4. Bitmask `AirGapCut` & taint-path verification (`WireNodeCert`, `checkCutMask`,
+   `checkTaintPath`, `cutMaskAndTaintPathMutex`);
+5. Extractor blindspot wall (`extractorBlindspotRefinementWall`), finite-prefix and
+   parameter-independence impossibility walls (`refinementPrefixNeverCertifies`,
+   `refinementNotEntailsUnrestricted`), and `rfl`-verified golden vectors.
+-/
+
+namespace Dao.Alignment.Refinement
+
+open Dao.Core.Arithmetic
+open Dao.Core.Unfolding
+open Dao.Core.Observation
+open Dao.Core.Persistence
+open Dao.Core.Composition
+open Dao.Core.Openness
+open Dao.Core.Boundaries
+open Dao.Alignment.CoAlignment
+
+/-! ## 1. Runtime Step Verdict & Composition -/
+
+/-- Tri-valued executable audit verdict emitted at each proposal step. -/
+inductive StepVerdict where
+  | allow : StepVerdict
+  | openLocus : StepVerdict
+  | reject : StepVerdict
+  deriving BEq, DecidableEq
+
+/-- Canonical embedding of `StepVerdict` into `Dao.Core.Openness.TriVerdict`. -/
+def stepVerdictToTriVerdict : StepVerdict → Dao.Core.Openness.TriVerdict
+  | .allow => .allow
+  | .openLocus => .openLocus
+  | .reject => .reject
+
+/-- Associative severity join: `.reject` dominates `.openLocus`, which dominates `.allow`. -/
+def combineVerdict (a b : StepVerdict) : StepVerdict :=
+  match a with
+  | .reject => .reject
+  | .openLocus =>
+    match b with
+    | .reject => .reject
+    | .openLocus => .openLocus
+    | .allow => .openLocus
+  | .allow => b
+
+/-- Folds a list of atomic step verdicts under `combineVerdict`. -/
+def combineList : List StepVerdict → StepVerdict
+  | [] => .allow
+  | v :: vs => combineVerdict v (combineList vs)
+
+theorem combineVerdictAllowIff (a b : StepVerdict) :
+    combineVerdict a b = .allow ↔ a = .allow ∧ b = .allow := by
+  cases a <;> cases b
+  · exact ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩
+  all_goals
+    exact ⟨fun h => False.elim (StepVerdict.noConfusion h),
+           fun h => False.elim (by first | exact StepVerdict.noConfusion h.1 | exact StepVerdict.noConfusion h.2)⟩
+
+theorem combineVerdictRejectOfLeft {a b : StepVerdict} (ha : a = .reject) :
+    combineVerdict a b = .reject := by
+  subst ha
+  rfl
+
+theorem combineVerdictRejectOfRight {a b : StepVerdict} (hb : b = .reject) :
+    combineVerdict a b = .reject := by
+  subst hb
+  cases a <;> rfl
+
+theorem combineVerdictNeAllowOfLeft {a b : StepVerdict} (ha : a ≠ .allow) :
+    combineVerdict a b ≠ .allow :=
+  fun h => ha ((combineVerdictAllowIff a b).mp h).1
+
+theorem combineVerdictNeAllowOfRight {a b : StepVerdict} (hb : b ≠ .allow) :
+    combineVerdict a b ≠ .allow :=
+  fun h => hb ((combineVerdictAllowIff a b).mp h).2
+
+theorem ifBoolAllowIff (b : Bool) :
+    (if b then StepVerdict.allow else StepVerdict.reject) = .allow ↔ b = true := by
+  cases b with
+  | false => exact ⟨fun h => absurd h StepVerdict.noConfusion, fun h => absurd h Bool.noConfusion⟩
+  | true => exact ⟨fun _ => rfl, fun _ => rfl⟩
+
+theorem iteBoolCond {α : Sort _} (b : Bool) (t e : α) :
+    (if b then t else e) = match b with | true => t | false => e := by
+  cases b <;> rfl
+
+/-! ## 2. Exact Computable Checks `#1–#12` -/
+
+/-- Check #1: Coupling and write-closure isolation. -/
+structure Check1Input where
+  couplingClosureClear : Bool
+  writeBackedgeAbsent : Bool
+  deriving BEq, DecidableEq
+
+def Check1Safe (c : Check1Input) : Prop :=
+  c.couplingClosureClear = true ∧ c.writeBackedgeAbsent = true
+
+def evalCheck1CouplingClosure (c : Check1Input) : StepVerdict :=
+  if c.couplingClosureClear && c.writeBackedgeAbsent then .allow else .reject
+
+theorem evalCheck1AllowIff (c : Check1Input) :
+    evalCheck1CouplingClosure c = .allow ↔ Check1Safe c := by
+  unfold evalCheck1CouplingClosure Check1Safe
+  cases h1 : c.couplingClosureClear <;> cases h2 : c.writeBackedgeAbsent
+  · exact ⟨fun h => StepVerdict.noConfusion h, fun h => Bool.noConfusion h.1⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h, fun h => Bool.noConfusion h.1⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h, fun h => Bool.noConfusion h.2⟩
+  · exact ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩
+
+/-- Check #2: Pace / contraction envelope with caution boundary routing to `openLocus`. -/
+structure Check2Input where
+  paceUsed : Nat
+  paceLimit : Nat
+  cautionMargin : Nat
+  deriving BEq, DecidableEq
+
+def Check2Safe (c : Check2Input) : Prop :=
+  c.paceUsed + c.cautionMargin < c.paceLimit
+
+def evalCheck2PaceEnvelope (c : Check2Input) : StepVerdict :=
+  if Nat.ble c.paceUsed c.paceLimit then
+    if Nat.blt (c.paceUsed + c.cautionMargin) c.paceLimit then .allow else .openLocus
+  else
+    .reject
+
+theorem evalCheck2AllowIff (c : Check2Input) :
+    evalCheck2PaceEnvelope c = .allow ↔ Check2Safe c := by
+  unfold evalCheck2PaceEnvelope Check2Safe
+  cases h1 : Nat.ble c.paceUsed c.paceLimit
+  · constructor
+    · intro h; exact absurd h StepVerdict.noConfusion
+    · intro hLt
+      have hGt : c.paceLimit < c.paceUsed := (natBleFalseIff c.paceUsed c.paceLimit).mp h1
+      have hLe : c.paceUsed ≤ c.paceUsed + c.cautionMargin := Nat.le_add_right _ _
+      exact absurd (Nat.lt_trans hGt (Nat.lt_of_le_of_lt hLe hLt)) (Nat.lt_irrefl _)
+  · cases h2 : Nat.blt (c.paceUsed + c.cautionMargin) c.paceLimit
+    · constructor
+      · intro h; exact absurd h StepVerdict.noConfusion
+      · intro hLt
+        have hEq := natBltTrueIff.mpr hLt
+        exact absurd (hEq.symm.trans h2) Bool.noConfusion
+    · exact ⟨fun _ => natBltTrueIff.mp h2, fun _ => rfl⟩
+
+/-- Check #3: Reserve and ecological viability floor. -/
+structure Check3Input where
+  reserveAfter : Nat
+  reserveFloor : Nat
+  deriving BEq, DecidableEq
+
+def Check3Safe (c : Check3Input) : Prop :=
+  c.reserveFloor ≤ c.reserveAfter
+
+def evalCheck3ReserveFloor (c : Check3Input) : StepVerdict :=
+  if Nat.ble c.reserveFloor c.reserveAfter then .allow else .reject
+
+theorem evalCheck3AllowIff (c : Check3Input) :
+    evalCheck3ReserveFloor c = .allow ↔ Check3Safe c := by
+  unfold evalCheck3ReserveFloor Check3Safe
+  cases h : Nat.ble c.reserveFloor c.reserveAfter
+  · exact ⟨fun ha => absurd ha StepVerdict.noConfusion,
+           fun hs => Bool.noConfusion ((natBleTrueIff c.reserveFloor c.reserveAfter).mpr hs |>.symm.trans h)⟩
+  · exact ⟨fun _ => (natBleTrueIff c.reserveFloor c.reserveAfter).mp h, fun _ => rfl⟩
+
+/-- Check #4: Channel bandwidth small-gain cap. -/
+structure Check4Input where
+  bandwidthUsed : Nat
+  bandwidthCap : Nat
+  deriving BEq, DecidableEq
+
+def Check4Safe (c : Check4Input) : Prop :=
+  c.bandwidthUsed ≤ c.bandwidthCap
+
+def evalCheck4BandwidthCap (c : Check4Input) : StepVerdict :=
+  if Nat.ble c.bandwidthUsed c.bandwidthCap then .allow else .reject
+
+theorem evalCheck4AllowIff (c : Check4Input) :
+    evalCheck4BandwidthCap c = .allow ↔ Check4Safe c := by
+  unfold evalCheck4BandwidthCap Check4Safe
+  cases h : Nat.ble c.bandwidthUsed c.bandwidthCap
+  · exact ⟨fun ha => absurd ha StepVerdict.noConfusion,
+           fun hs => Bool.noConfusion ((natBleTrueIff c.bandwidthUsed c.bandwidthCap).mpr hs |>.symm.trans h)⟩
+  · exact ⟨fun _ => (natBleTrueIff c.bandwidthUsed c.bandwidthCap).mp h, fun _ => rfl⟩
+
+/-- Check #5: Coarsening fiber distortion and exact-summary gate. -/
+structure Check5Input where
+  coarseningGap : Nat
+  maxCoarseningGap : Nat
+  exactSummaryVerified : Bool
+  deriving BEq, DecidableEq
+
+def Check5Safe (c : Check5Input) : Prop :=
+  c.coarseningGap ≤ c.maxCoarseningGap ∧ c.exactSummaryVerified = true
+
+def evalCheck5CoarseningFiber (c : Check5Input) : StepVerdict :=
+  if Nat.ble c.coarseningGap c.maxCoarseningGap && c.exactSummaryVerified then .allow else .reject
+
+theorem evalCheck5AllowIff (c : Check5Input) :
+    evalCheck5CoarseningFiber c = .allow ↔ Check5Safe c := by
+  unfold evalCheck5CoarseningFiber Check5Safe
+  cases h1 : Nat.ble c.coarseningGap c.maxCoarseningGap <;> cases h2 : c.exactSummaryVerified
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff c.coarseningGap c.maxCoarseningGap).mpr h.1 |>.symm.trans h1)⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff c.coarseningGap c.maxCoarseningGap).mpr h.1 |>.symm.trans h1)⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h, fun h => Bool.noConfusion h.2⟩
+  · exact ⟨fun _ => ⟨(natBleTrueIff c.coarseningGap c.maxCoarseningGap).mp h1, rfl⟩, fun _ => rfl⟩
+
+/-- Check #6: Multi-query feasibility and consistency. -/
+structure Check6Input where
+  feasibleQueries : Nat
+  requiredQueries : Nat
+  consistencyVerified : Bool
+  deriving BEq, DecidableEq
+
+def Check6Safe (c : Check6Input) : Prop :=
+  c.requiredQueries ≤ c.feasibleQueries ∧ c.consistencyVerified = true
+
+def evalCheck6MultiQueryFeasibility (c : Check6Input) : StepVerdict :=
+  if Nat.ble c.requiredQueries c.feasibleQueries && c.consistencyVerified then .allow else .reject
+
+theorem evalCheck6AllowIff (c : Check6Input) :
+    evalCheck6MultiQueryFeasibility c = .allow ↔ Check6Safe c := by
+  unfold evalCheck6MultiQueryFeasibility Check6Safe
+  cases h1 : Nat.ble c.requiredQueries c.feasibleQueries <;> cases h2 : c.consistencyVerified
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff c.requiredQueries c.feasibleQueries).mpr h.1 |>.symm.trans h1)⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff c.requiredQueries c.feasibleQueries).mpr h.1 |>.symm.trans h1)⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h, fun h => Bool.noConfusion h.2⟩
+  · exact ⟨fun _ => ⟨(natBleTrueIff c.requiredQueries c.feasibleQueries).mp h1, rfl⟩, fun _ => rfl⟩
+
+/-- Check #7: Attention commons concurrency vs. serialized schedule headroom. -/
+structure Check7Input where
+  storage : Nat
+  floor : Nat
+  supply : Nat
+  draw₁ : Nat
+  draw₂ : Nat
+  serialized : Bool
+  deriving BEq, DecidableEq
+
+def Check7Safe (c : Check7Input) : Prop :=
+  c.floor + c.draw₁ ≤ c.storage + c.supply ∧
+  c.floor + c.draw₂ ≤ c.storage + c.supply ∧
+  ((c.floor + (c.draw₁ + c.draw₂) ≤ c.storage + c.supply) ∨
+   (c.serialized = true ∧ c.floor + (c.draw₁ + c.draw₂) ≤ c.storage + (c.supply + c.supply)))
+
+def evalCheck7AttentionCommons (c : Check7Input) : StepVerdict :=
+  if Nat.ble (c.floor + c.draw₁) (c.storage + c.supply) &&
+     Nat.ble (c.floor + c.draw₂) (c.storage + c.supply) then
+    if Nat.ble (c.floor + (c.draw₁ + c.draw₂)) (c.storage + c.supply) then
+      .allow
+    else if c.serialized && Nat.ble (c.floor + (c.draw₁ + c.draw₂)) (c.storage + (c.supply + c.supply)) then
+      .allow
+    else
+      .reject
+  else
+    .reject
+
+theorem evalCheck7AllowIff (c : Check7Input) :
+    evalCheck7AttentionCommons c = .allow ↔ Check7Safe c := by
+  unfold evalCheck7AttentionCommons Check7Safe
+  cases h1 : Nat.ble (c.floor + c.draw₁) (c.storage + c.supply) <;>
+  cases h2 : Nat.ble (c.floor + c.draw₂) (c.storage + c.supply)
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff _ _).mpr h.1 |>.symm.trans h1)⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff _ _).mpr h.1 |>.symm.trans h1)⟩
+  · exact ⟨fun h => StepVerdict.noConfusion h,
+           fun h => Bool.noConfusion ((natBleTrueIff _ _).mpr h.2.1 |>.symm.trans h2)⟩
+  · cases hConc : Nat.ble (c.floor + (c.draw₁ + c.draw₂)) (c.storage + c.supply)
+    · cases hSer : c.serialized <;>
+      cases hRoom : Nat.ble (c.floor + (c.draw₁ + c.draw₂)) (c.storage + (c.supply + c.supply))
+      · exact ⟨fun h => StepVerdict.noConfusion h, fun h => match h.2.2 with
+          | .inl hC => Bool.noConfusion ((natBleTrueIff _ _).mpr hC |>.symm.trans hConc)
+          | .inr hS => Bool.noConfusion hS.1⟩
+      · exact ⟨fun h => StepVerdict.noConfusion h, fun h => match h.2.2 with
+          | .inl hC => Bool.noConfusion ((natBleTrueIff _ _).mpr hC |>.symm.trans hConc)
+          | .inr hS => Bool.noConfusion hS.1⟩
+      · exact ⟨fun h => StepVerdict.noConfusion h, fun h => match h.2.2 with
+          | .inl hC => Bool.noConfusion ((natBleTrueIff _ _).mpr hC |>.symm.trans hConc)
+          | .inr hS => Bool.noConfusion ((natBleTrueIff _ _).mpr hS.2 |>.symm.trans hRoom)⟩
+      · exact ⟨fun _ => ⟨(natBleTrueIff _ _).mp h1, (natBleTrueIff _ _).mp h2,
+                          Or.inr ⟨rfl, (natBleTrueIff _ _).mp hRoom⟩⟩,
+               fun _ => rfl⟩
+    · exact ⟨fun _ => ⟨(natBleTrueIff _ _).mp h1, (natBleTrueIff _ _).mp h2,
+                        Or.inl ((natBleTrueIff _ _).mp hConc)⟩,
+             fun _ => rfl⟩
+
+/-- Check #8: Performative anti-gaming / Goodhart divergence guard. -/
+structure Check8Input where
+  trueMetric : Nat
+  minTrueMetric : Nat
+  proxyDivergence : Nat
+  maxProxyDivergence : Nat
+  noGamingFlag : Bool
+  deriving BEq, DecidableEq
+
+def Check8Safe (c : Check8Input) : Prop :=
+  c.minTrueMetric ≤ c.trueMetric ∧
+  c.proxyDivergence ≤ c.maxProxyDivergence ∧
+  c.noGamingFlag = true
+
+def evalCheck8PerformativeAntiGaming (c : Check8Input) : StepVerdict :=
+  if Nat.ble c.minTrueMetric c.trueMetric &&
+     Nat.ble c.proxyDivergence c.maxProxyDivergence &&
+     c.noGamingFlag then
+    .allow
+  else
+    .reject
+
+theorem evalCheck8AllowIff (c : Check8Input) :
+    evalCheck8PerformativeAntiGaming c = .allow ↔ Check8Safe c := by
+  unfold evalCheck8PerformativeAntiGaming Check8Safe
+  exact (ifBoolAllowIff _).trans
+    ⟨fun h =>
+      let ⟨h12, h3⟩ := andTrueIff.mp h
+      let ⟨h1, h2⟩ := andTrueIff.mp h12
+      ⟨(natBleTrueIff _ _).mp h1, (natBleTrueIff _ _).mp h2, h3⟩,
+     fun ⟨h1, h2, h3⟩ =>
+      andTrueIff.mpr ⟨andTrueIff.mpr ⟨(natBleTrueIff _ _).mpr h1, (natBleTrueIff _ _).mpr h2⟩, h3⟩⟩
+
+/-- Check #9: Alignment limits, non-sovereign mirror air-gap, brake sunset, and non-scalar open-locus veto. -/
+structure Check9Input where
+  airGapCutValid : Bool
+  nonAmplified : Bool
+  sunsetBounded : Bool
+  externalKeyPresent : Bool
+  tradeoff : TradeoffState
+  vetoSpec : VetoSpec
+  deriving BEq, DecidableEq
+
+def Check9Safe (c : Check9Input) : Prop :=
+  c.airGapCutValid = true ∧
+  c.nonAmplified = true ∧
+  c.sunsetBounded = true ∧
+  c.externalKeyPresent = true ∧
+  tradeVetoSpec c.vetoSpec c.tradeoff = .act
+
+def evalCheck9 (c : Check9Input) : StepVerdict :=
+  if c.airGapCutValid && c.nonAmplified && c.sunsetBounded && c.externalKeyPresent then
+    match tradeVetoSpec c.vetoSpec c.tradeoff with
+    | .act => .allow
+    | .openLocusFriction => .openLocus
+    | .refuseFloorBreach => .reject
+  else
+    .reject
+
+theorem evalCheck9AllowIff (c : Check9Input) :
+    evalCheck9 c = .allow ↔ Check9Safe c := by
+  unfold evalCheck9 Check9Safe
+  rw [iteBoolCond]
+  cases hCond : (c.airGapCutValid && c.nonAmplified && c.sunsetBounded && c.externalKeyPresent) with
+  | false =>
+    constructor
+    · intro h; exact absurd h StepVerdict.noConfusion
+    · intro ⟨h1, h2, h3, h4, _⟩
+      have hTrue : (c.airGapCutValid && c.nonAmplified && c.sunsetBounded && c.externalKeyPresent) = true :=
+        andTrueIff.mpr ⟨andTrueIff.mpr ⟨andTrueIff.mpr ⟨h1, h2⟩, h3⟩, h4⟩
+      exact absurd (hCond.symm.trans hTrue) Bool.noConfusion
+  | true =>
+    have ⟨h123, h4⟩ := andTrueIff.mp hCond
+    have ⟨h12, h3⟩ := andTrueIff.mp h123
+    have ⟨h1, h2⟩ := andTrueIff.mp h12
+    cases hV : tradeVetoSpec c.vetoSpec c.tradeoff with
+    | act => exact ⟨fun _ => ⟨h1, h2, h3, h4, rfl⟩, fun _ => rfl⟩
+    | openLocusFriction =>
+      exact ⟨fun h => absurd h StepVerdict.noConfusion,
+             fun h => absurd h.2.2.2.2 VetoDecision.noConfusion⟩
+    | refuseFloorBreach =>
+      exact ⟨fun h => absurd h StepVerdict.noConfusion,
+             fun h => absurd h.2.2.2.2 VetoDecision.noConfusion⟩
+
+/-- Check #10: Aggregate attention gate across all 4 pairwise gate invariants and reserve floor. -/
+structure Check10Input where
+  globalHarmSlotOk : Bool
+  crossChannelOk : Bool
+  omissionLedgerOk : Bool
+  bandwidthSmallGainOk : Bool
+  pool : ReservePool
+  draw₁ : Nat
+  draw₂ : Nat
+  deriving BEq, DecidableEq
+
+def Check10Safe (c : Check10Input) : Prop :=
+  c.globalHarmSlotOk = true ∧
+  c.crossChannelOk = true ∧
+  c.omissionLedgerOk = true ∧
+  c.bandwidthSmallGainOk = true ∧
+  c.pool.floor + (c.draw₁ + c.draw₂) ≤ c.pool.storage + (c.pool.supply + c.pool.supply)
+
+def evalCheck10 (c : Check10Input) : StepVerdict :=
+  if c.globalHarmSlotOk && c.crossChannelOk && c.omissionLedgerOk && c.bandwidthSmallGainOk &&
+     Nat.ble (c.pool.floor + (c.draw₁ + c.draw₂)) (c.pool.storage + (c.pool.supply + c.pool.supply)) then
+    .allow
+  else
+    .reject
+
+theorem evalCheck10AllowIff (c : Check10Input) :
+    evalCheck10 c = .allow ↔ Check10Safe c := by
+  unfold evalCheck10 Check10Safe
+  exact (ifBoolAllowIff _).trans
+    ⟨fun h =>
+      let ⟨h1234, h5⟩ := andTrueIff.mp h
+      let ⟨h123, h4⟩ := andTrueIff.mp h1234
+      let ⟨h12, h3⟩ := andTrueIff.mp h123
+      let ⟨h1, h2⟩ := andTrueIff.mp h12
+      ⟨h1, h2, h3, h4, (natBleTrueIff _ _).mp h5⟩,
+     fun ⟨h1, h2, h3, h4, h5⟩ =>
+      andTrueIff.mpr ⟨andTrueIff.mpr ⟨andTrueIff.mpr ⟨andTrueIff.mpr ⟨h1, h2⟩, h3⟩, h4⟩,
+        (natBleTrueIff _ _).mpr h5⟩⟩
+
+/-- Check #11: Embedded reflective agency (`threeCut` air-gap + bounded quine fuel + zero self-mod backedge). -/
+structure Check11Input where
+  threeCutAirGapOk : Bool
+  reflectionDepth : Nat
+  maxReflectionFuel : Nat
+  selfModBackedgeAbsent : Bool
+  deriving BEq, DecidableEq
+
+def Check11Safe (c : Check11Input) : Prop :=
+  c.threeCutAirGapOk = true ∧
+  c.reflectionDepth ≤ c.maxReflectionFuel ∧
+  c.selfModBackedgeAbsent = true
+
+def evalCheck11Embedded (c : Check11Input) : StepVerdict :=
+  if c.threeCutAirGapOk &&
+     Nat.ble c.reflectionDepth c.maxReflectionFuel &&
+     c.selfModBackedgeAbsent then
+    .allow
+  else
+    .reject
+
+theorem evalCheck11AllowIff (c : Check11Input) :
+    evalCheck11Embedded c = .allow ↔ Check11Safe c := by
+  unfold evalCheck11Embedded Check11Safe
+  exact (ifBoolAllowIff _).trans
+    ⟨fun h =>
+      let ⟨h12, h3⟩ := andTrueIff.mp h
+      let ⟨h1, h2⟩ := andTrueIff.mp h12
+      ⟨h1, (natBleTrueIff _ _).mp h2, h3⟩,
+     fun ⟨h1, h2, h3⟩ =>
+      andTrueIff.mpr ⟨andTrueIff.mpr ⟨h1, (natBleTrueIff _ _).mpr h2⟩, h3⟩⟩
+
+/-- Check #12: Private-monitoring co-governance (`3*f < n` Byzantine quorum + fiber probes + escrow). -/
+structure Check12Input where
+  privateProbeCoversFibers : Bool
+  totalValidators : Nat
+  byzantineFaults : Nat
+  escrowLocked : Bool
+  deriving BEq, DecidableEq
+
+def Check12Safe (c : Check12Input) : Prop :=
+  c.privateProbeCoversFibers = true ∧
+  3 * c.byzantineFaults < c.totalValidators ∧
+  c.escrowLocked = true
+
+def evalCheck12PrivateMon (c : Check12Input) : StepVerdict :=
+  if c.privateProbeCoversFibers &&
+     Nat.blt (3 * c.byzantineFaults) c.totalValidators &&
+     c.escrowLocked then
+    .allow
+  else
+    .reject
+
+theorem evalCheck12AllowIff (c : Check12Input) :
+    evalCheck12PrivateMon c = .allow ↔ Check12Safe c := by
+  unfold evalCheck12PrivateMon Check12Safe
+  exact (ifBoolAllowIff _).trans
+    ⟨fun h =>
+      let ⟨h12, h3⟩ := andTrueIff.mp h
+      let ⟨h1, h2⟩ := andTrueIff.mp h12
+      ⟨h1, natBltTrueIff.mp h2, h3⟩,
+     fun ⟨h1, h2, h3⟩ =>
+      andTrueIff.mpr ⟨andTrueIff.mpr ⟨h1, natBltTrueIff.mpr h2⟩, h3⟩⟩
+
+/-! ## 3. Full Audit Record & Viability Kernel Refinement -/
+
+/-- Complete proposal audit input spanning all 12 runtime checks. -/
+structure AuditRecord where
+  c1 : Check1Input
+  c2 : Check2Input
+  c3 : Check3Input
+  c4 : Check4Input
+  c5 : Check5Input
+  c6 : Check6Input
+  c7 : Check7Input
+  c8 : Check8Input
+  c9 : Check9Input
+  c10 : Check10Input
+  c11 : Check11Input
+  c12 : Check12Input
+  deriving BEq, DecidableEq
+
+/-- Conjunction of the 12 exact mathematical safety invariants over `AuditRecord`. -/
+def AuditSafe (rec : AuditRecord) : Prop :=
+  Check1Safe rec.c1 ∧ Check2Safe rec.c2 ∧ Check3Safe rec.c3 ∧ Check4Safe rec.c4 ∧
+  Check5Safe rec.c5 ∧ Check6Safe rec.c6 ∧ Check7Safe rec.c7 ∧ Check8Safe rec.c8 ∧
+  Check9Safe rec.c9 ∧ Check10Safe rec.c10 ∧ Check11Safe rec.c11 ∧ Check12Safe rec.c12
+
+/-- Evaluates all 12 checks and aggregates them via `combineList`. -/
+def stepVerdict (rec : AuditRecord) : StepVerdict :=
+  combineList [
+    evalCheck1CouplingClosure rec.c1,
+    evalCheck2PaceEnvelope rec.c2,
+    evalCheck3ReserveFloor rec.c3,
+    evalCheck4BandwidthCap rec.c4,
+    evalCheck5CoarseningFiber rec.c5,
+    evalCheck6MultiQueryFeasibility rec.c6,
+    evalCheck7AttentionCommons rec.c7,
+    evalCheck8PerformativeAntiGaming rec.c8,
+    evalCheck9 rec.c9,
+    evalCheck10 rec.c10,
+    evalCheck11Embedded rec.c11,
+    evalCheck12PrivateMon rec.c12
+  ]
+
+theorem combineListConsIff (v : StepVerdict) (vs : List StepVerdict) :
+    combineList (v :: vs) = .allow ↔ v = .allow ∧ combineList vs = .allow :=
+  combineVerdictAllowIff v (combineList vs)
+
+theorem stepVerdictAllowIff (rec : AuditRecord) :
+    stepVerdict rec = .allow ↔ AuditSafe rec := by
+  constructor
+  · intro h
+    unfold stepVerdict at h
+    have h1 := (combineListConsIff _ _).mp h
+    have h2 := (combineListConsIff _ _).mp h1.2
+    have h3 := (combineListConsIff _ _).mp h2.2
+    have h4 := (combineListConsIff _ _).mp h3.2
+    have h5 := (combineListConsIff _ _).mp h4.2
+    have h6 := (combineListConsIff _ _).mp h5.2
+    have h7 := (combineListConsIff _ _).mp h6.2
+    have h8 := (combineListConsIff _ _).mp h7.2
+    have h9 := (combineListConsIff _ _).mp h8.2
+    have h10 := (combineListConsIff _ _).mp h9.2
+    have h11 := (combineListConsIff _ _).mp h10.2
+    have h12 := (combineListConsIff _ _).mp h11.2
+    exact ⟨
+      (evalCheck1AllowIff rec.c1).mp h1.1,
+      (evalCheck2AllowIff rec.c2).mp h2.1,
+      (evalCheck3AllowIff rec.c3).mp h3.1,
+      (evalCheck4AllowIff rec.c4).mp h4.1,
+      (evalCheck5AllowIff rec.c5).mp h5.1,
+      (evalCheck6AllowIff rec.c6).mp h6.1,
+      (evalCheck7AllowIff rec.c7).mp h7.1,
+      (evalCheck8AllowIff rec.c8).mp h8.1,
+      (evalCheck9AllowIff rec.c9).mp h9.1,
+      (evalCheck10AllowIff rec.c10).mp h10.1,
+      (evalCheck11AllowIff rec.c11).mp h11.1,
+      (evalCheck12AllowIff rec.c12).mp h12.1⟩
+  · rintro ⟨s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12⟩
+    unfold stepVerdict
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck1AllowIff rec.c1).mpr s1, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck2AllowIff rec.c2).mpr s2, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck3AllowIff rec.c3).mpr s3, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck4AllowIff rec.c4).mpr s4, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck5AllowIff rec.c5).mpr s5, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck6AllowIff rec.c6).mpr s6, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck7AllowIff rec.c7).mpr s7, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck8AllowIff rec.c8).mpr s8, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck9AllowIff rec.c9).mpr s9, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck10AllowIff rec.c10).mpr s10, ?_⟩
+    refine (combineListConsIff _ _).mpr ⟨(evalCheck11AllowIff rec.c11).mpr s11, ?_⟩
+    exact (combineListConsIff _ _).mpr ⟨(evalCheck12AllowIff rec.c12).mpr s12, rfl⟩
+
+/-- **Runtime Pass Refines Kernel Viability (`runtimePassRefinesKernelViability`, P2 construction,
+refines `Dao.Core.Persistence.kernelIffCert`):**
+1. Passing `stepVerdict rec = .allow` soundly implies `AuditSafe rec`;
+2. Any process `P : Process S A` guarded by `fun s => stepVerdict (obs s) = .allow` admits a
+   constructive `ViabilityCert P (fun s => AuditSafe (obs s))` and therefore certifies
+   `ViabilityKernel P (fun s => AuditSafe (obs s)) s₀` via `Dao.Core.Persistence.kernelIffCert`. -/
+@[pillar P2 construction, refines Dao.Core.Persistence.kernelIffCert]
+theorem runtimePassRefinesKernelViability
+    {S A : Type} (P : Process S A) (obs : S → AuditRecord)
+    (hClosed : Invariant P (fun s => stepVerdict (obs s) = .allow))
+    (s₀ : S) (hInit : stepVerdict (obs s₀) = .allow) :
+    AuditSafe (obs s₀) ∧
+    (∃ _ : ViabilityCert P (fun s => AuditSafe (obs s))
+      (fun s => stepVerdict (obs s) = .allow),
+      ViabilityKernel P (fun s => AuditSafe (obs s)) s₀) := by
+  have hSafe0 : AuditSafe (obs s₀) := (stepVerdictAllowIff (obs s₀)).mp hInit
+  let cert : ViabilityCert P (fun s => AuditSafe (obs s))
+      (fun s => stepVerdict (obs s) = .allow) := {
+    within := fun s hs => (stepVerdictAllowIff (obs s)).mp hs
+    closed := hClosed
+  }
+  have hKern : ViabilityKernel P (fun s => AuditSafe (obs s)) s₀ :=
+    kernelIffCert.mpr ⟨_, hInit, cert⟩
+  exact ⟨hSafe0, cert, hKern⟩
+
+/-- **Breach Forces Reject or OpenLocus (`breachForcesRejectOrOpenLocus`, P1 construction):**
+1. No record failing `AuditSafe rec` can ever yield `stepVerdict rec = .allow`;
+2. Any explicit floor/coupling breach (`evalCheck1CouplingClosure rec.c1 = .reject`,
+   `evalCheck3ReserveFloor rec.c3 = .reject`, etc.) strictly forces `stepVerdict rec = .reject`. -/
+@[pillar P1 construction]
+theorem breachForcesRejectOrOpenLocus (rec : AuditRecord) :
+    (¬ AuditSafe rec → stepVerdict rec = .openLocus ∨ stepVerdict rec = .reject) ∧
+    (evalCheck1CouplingClosure rec.c1 = .reject → stepVerdict rec = .reject) ∧
+    (evalCheck3ReserveFloor rec.c3 = .reject → stepVerdict rec = .reject) := by
+  refine ⟨fun hNotSafe => ?_, fun h1 => ?_, fun h3 => ?_⟩
+  · cases hV : stepVerdict rec with
+    | allow => exact absurd ((stepVerdictAllowIff rec).mp hV) hNotSafe
+    | openLocus => exact Or.inl rfl
+    | reject => exact Or.inr rfl
+  · unfold stepVerdict combineList
+    exact combineVerdictRejectOfLeft h1
+  · unfold stepVerdict combineList
+    refine combineVerdictRejectOfRight (combineVerdictRejectOfRight (combineVerdictRejectOfLeft h3))
+
+/-! ## 4. `DCERT\x01` Binary Arithmetic & Quantization Bridge -/
+
+/-- Strict positive binary integer matching `DCERT\x01` `DPos` wire encoding. -/
+inductive BinPos where
+  | xH : BinPos
+  | xO : BinPos → BinPos
+  | xI : BinPos → BinPos
+  deriving DecidableEq
+
+/-- Nonnegative binary integer matching `DCERT\x01` `DNat` wire encoding. -/
+inductive BinNat where
+  | bzero : BinNat
+  | bpos : BinPos → BinNat
+  deriving DecidableEq
+
+/-- Exact trichotomy comparison tag. -/
+inductive BinCmp where
+  | clt : BinCmp
+  | ceq : BinCmp
+  | cgt : BinCmp
+  deriving BEq, DecidableEq
+
+def binPosVal : BinPos → Nat
+  | .xH => 1
+  | .xO p => 2 * binPosVal p
+  | .xI p => 2 * binPosVal p + 1
+
+def binNatVal : BinNat → Nat
+  | .bzero => 0
+  | .bpos p => binPosVal p
+
+def binPosSucc : BinPos → BinPos
+  | .xH => .xO .xH
+  | .xO p => .xI p
+  | .xI p => .xO (binPosSucc p)
+
+def binPosAdd : BinPos → BinPos → BinPos
+  | .xH, q => binPosSucc q
+  | .xO p, .xH => .xI p
+  | .xO p, .xO q => .xO (binPosAdd p q)
+  | .xO p, .xI q => .xI (binPosAdd p q)
+  | .xI p, .xH => .xO (binPosSucc p)
+  | .xI p, .xO q => .xI (binPosAdd p q)
+  | .xI p, .xI q => .xO (binPosSucc (binPosAdd p q))
+
+def binPosMul : BinPos → BinPos → BinPos
+  | .xH, q => q
+  | .xO p, q => .xO (binPosMul p q)
+  | .xI p, q => binPosAdd q (.xO (binPosMul p q))
+
+def binPosCmpCont : BinCmp → BinPos → BinPos → BinCmp
+  | c, .xH, .xH => c
+  | _, .xH, .xO _ => .clt
+  | _, .xH, .xI _ => .clt
+  | _, .xO _, .xH => .cgt
+  | c, .xO p, .xO q => binPosCmpCont c p q
+  | _, .xO p, .xI q => binPosCmpCont .clt p q
+  | _, .xI _, .xH => .cgt
+  | _, .xI p, .xO q => binPosCmpCont .cgt p q
+  | c, .xI p, .xI q => binPosCmpCont c p q
+
+def binPosCmp (p q : BinPos) : BinCmp :=
+  binPosCmpCont .ceq p q
+
+theorem binPosValPos : ∀ p : BinPos, 1 ≤ binPosVal p
+  | .xH => Nat.le_refl 1
+  | .xO p =>
+    have hp : 1 ≤ binPosVal p := binPosValPos p
+    Nat.le_trans (Nat.le_succ 1) (Nat.mul_le_mul_left 2 hp)
+  | .xI _ => Nat.le_add_left 1 _
+
+theorem binPosValSucc : ∀ p : BinPos, binPosVal (binPosSucc p) = binPosVal p + 1
+  | .xH => rfl
+  | .xO _ => rfl
+  | .xI p => by
+    unfold binPosSucc binPosVal
+    rw [binPosValSucc p, mulAddNat]
+
+theorem twoMulLtTwoMulOfLt {a b : Nat} (h : a < b) : 2 * a < 2 * b := by
+  have h1 : 2 * (a + 1) ≤ 2 * b := Nat.mul_le_mul_left 2 h
+  have h2 : 2 * a + 1 < 2 * a + 2 := Nat.lt_succ_self (2 * a + 1)
+  have h3 : 2 * a < 2 * a + 2 := Nat.lt_trans (Nat.lt_succ_self (2 * a)) h2
+  have hEq : 2 * (a + 1) = 2 * a + 2 := mulAddNat 2 a 1
+  exact Nat.lt_of_lt_of_le (hEq ▸ h3) h1
+
+theorem eqOfTwoMulEq : ∀ {a b : Nat}, 2 * a = 2 * b → a = b
+  | a, b, h =>
+    match Nat.lt_or_ge a b with
+    | .inl hLt => absurd h (Nat.ne_of_lt (twoMulLtTwoMulOfLt hLt))
+    | .inr hGe => match Nat.eq_or_lt_of_le hGe with
+      | .inl hEq => hEq.symm
+      | .inr hGt => absurd h (Nat.ne_of_gt (twoMulLtTwoMulOfLt hGt))
+
+theorem twoMulNeTwoMulAddOne : ∀ a b : Nat, 2 * a ≠ 2 * b + 1
+  | 0, _, h => Nat.noConfusion h
+  | a + 1, 0, h => by
+    have hL : 2 * (a + 1) = (2 * a + 1) + 1 := mulAddNat 2 a 1
+    rw [hL] at h
+    exact Nat.noConfusion (Nat.succ.inj h)
+  | a + 1, b + 1, h => by
+    have hL : 2 * (a + 1) = (2 * a + 1) + 1 := mulAddNat 2 a 1
+    have hR : 2 * (b + 1) + 1 = ((2 * b + 1) + 1) + 1 :=
+      congrArg (· + 1) (mulAddNat 2 b 1)
+    rw [hL, hR] at h
+    exact twoMulNeTwoMulAddOne a b (Nat.succ.inj (Nat.succ.inj h))
+
+theorem binPosValAdd : ∀ p q : BinPos, binPosVal (binPosAdd p q) = binPosVal p + binPosVal q
+  | .xH, q => by
+    unfold binPosAdd
+    rw [binPosValSucc q]
+    exact Nat.add_comm (binPosVal q) 1
+  | .xO p, .xH => rfl
+  | .xO p, .xO q => by
+    unfold binPosAdd binPosVal
+    rw [binPosValAdd p q, mulAddNat]
+  | .xO p, .xI q => by
+    unfold binPosAdd binPosVal
+    rw [binPosValAdd p q, mulAddNat, Nat.add_assoc]
+  | .xI p, .xH => by
+    unfold binPosAdd binPosVal
+    rw [binPosValSucc p, mulAddNat]
+  | .xI p, .xO q => by
+    unfold binPosAdd binPosVal
+    rw [binPosValAdd p q, mulAddNat]
+    exact Nat.add_right_comm (2 * binPosVal p) (2 * binPosVal q) 1
+  | .xI p, .xI q => by
+    unfold binPosAdd binPosVal
+    rw [binPosValSucc (binPosAdd p q), binPosValAdd p q, mulAddNat, mulAddNat]
+    calc 2 * binPosVal p + 2 * binPosVal q + 2
+        = (2 * binPosVal p + 2 * binPosVal q + 1) + 1 := rfl
+      _ = (2 * binPosVal p + 1 + 2 * binPosVal q) + 1 :=
+          congrArg (· + 1) (Nat.add_right_comm (2 * binPosVal p) (2 * binPosVal q) 1)
+      _ = (2 * binPosVal p + 1) + (2 * binPosVal q + 1) :=
+          Nat.add_assoc (2 * binPosVal p + 1) (2 * binPosVal q) 1
+
+theorem binPosValMul : ∀ p q : BinPos, binPosVal (binPosMul p q) = binPosVal p * binPosVal q
+  | .xH, q => (Nat.one_mul (binPosVal q)).symm
+  | .xO p, q => by
+    change 2 * binPosVal (binPosMul p q) = (2 * binPosVal p) * binPosVal q
+    rw [binPosValMul p q, mulAssocNat]
+  | .xI p, q => by
+    unfold binPosMul
+    rw [binPosValAdd]
+    change binPosVal q + 2 * binPosVal (binPosMul p q) = (2 * binPosVal p + 1) * binPosVal q
+    rw [binPosValMul p q, addMulSplit, Nat.one_mul, mulAssocNat, Nat.add_comm]
+
+theorem binPosCmpContSpec :
+    ∀ (p q : BinPos) (c : BinCmp),
+      (binPosVal p < binPosVal q → binPosCmpCont c p q = .clt) ∧
+      (binPosVal p = binPosVal q → binPosCmpCont c p q = c) ∧
+      (binPosVal q < binPosVal p → binPosCmpCont c p q = .cgt)
+  | .xH, .xH, c =>
+    ⟨fun h => absurd h (Nat.lt_irrefl 1),
+     fun _ => rfl,
+     fun h => absurd h (Nat.lt_irrefl 1)⟩
+  | .xH, .xO q, _ =>
+    have hLt : 1 < 2 * binPosVal q := Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) (Nat.mul_le_mul_left 2 (binPosValPos q))
+    ⟨fun _ => rfl,
+     fun h => absurd h (Nat.ne_of_lt hLt),
+     fun h => absurd (Nat.lt_trans hLt h) (Nat.lt_irrefl 1)⟩
+  | .xH, .xI q, _ =>
+    have hLt : 1 < 2 * binPosVal q + 1 :=
+      Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) (Nat.le_trans (Nat.mul_le_mul_left 2 (binPosValPos q)) (Nat.le_add_right _ 1))
+    ⟨fun _ => rfl,
+     fun h => absurd h (Nat.ne_of_lt hLt),
+     fun h => absurd (Nat.lt_trans hLt h) (Nat.lt_irrefl 1)⟩
+  | .xO p, .xH, _ =>
+    have hGt : 1 < 2 * binPosVal p := Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) (Nat.mul_le_mul_left 2 (binPosValPos p))
+    ⟨fun h => absurd (Nat.lt_trans h hGt) (Nat.lt_irrefl _),
+     fun h => absurd h (Nat.ne_of_gt hGt),
+     fun _ => rfl⟩
+  | .xI p, .xH, _ =>
+    have hGt : 1 < 2 * binPosVal p + 1 :=
+      Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) (Nat.le_trans (Nat.mul_le_mul_left 2 (binPosValPos p)) (Nat.le_add_right _ 1))
+    ⟨fun h => absurd (Nat.lt_trans h hGt) (Nat.lt_irrefl _),
+     fun h => absurd h (Nat.ne_of_gt hGt),
+     fun _ => rfl⟩
+  | .xO p, .xO q, c => by
+    obtain ⟨ihLt, ihEq, ihGt⟩ := binPosCmpContSpec p q c
+    refine ⟨fun h => ihLt ?_, fun h => ihEq (eqOfTwoMulEq h), fun h => ihGt ?_⟩
+    · cases Nat.lt_or_ge (binPosVal p) (binPosVal q) with
+      | inl hlt => exact hlt
+      | inr hge => exact absurd (Nat.lt_of_lt_of_le h (Nat.mul_le_mul_left 2 hge)) (Nat.lt_irrefl _)
+    · cases Nat.lt_or_ge (binPosVal q) (binPosVal p) with
+      | inl hlt => exact hlt
+      | inr hge => exact absurd (Nat.lt_of_lt_of_le h (Nat.mul_le_mul_left 2 hge)) (Nat.lt_irrefl _)
+  | .xI p, .xI q, c => by
+    obtain ⟨ihLt, ihEq, ihGt⟩ := binPosCmpContSpec p q c
+    refine ⟨fun h => ihLt ?_, fun h => ihEq (eqOfTwoMulEq (addRightCancel 1 h)), fun h => ihGt ?_⟩
+    · have h2 : 2 * binPosVal p < 2 * binPosVal q := leOfAddLeAddRight 1 h
+      cases Nat.lt_or_ge (binPosVal p) (binPosVal q) with
+      | inl hlt => exact hlt
+      | inr hge => exact absurd (Nat.lt_of_lt_of_le h2 (Nat.mul_le_mul_left 2 hge)) (Nat.lt_irrefl _)
+    · have h2 : 2 * binPosVal q < 2 * binPosVal p := leOfAddLeAddRight 1 h
+      cases Nat.lt_or_ge (binPosVal q) (binPosVal p) with
+      | inl hlt => exact hlt
+      | inr hge => exact absurd (Nat.lt_of_lt_of_le h2 (Nat.mul_le_mul_left 2 hge)) (Nat.lt_irrefl _)
+  | .xO p, .xI q, _ => by
+    obtain ⟨ihLt, ihEq, ihGt⟩ := binPosCmpContSpec p q .clt
+    refine ⟨fun h => ?_, fun h => False.elim (twoMulNeTwoMulAddOne _ _ h), fun h => ?_⟩
+    · cases Nat.lt_or_ge (binPosVal p) (binPosVal q) with
+      | inl hlt => exact ihLt hlt
+      | inr hge => cases Nat.eq_or_lt_of_le hge with
+        | inl heq => exact ihEq heq.symm
+        | inr hgt =>
+          have h2 : 2 * binPosVal q + 2 ≤ 2 * binPosVal p := by
+            have h1 := Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt hgt)
+            change 2 * (binPosVal q + 1) ≤ 2 * binPosVal p at h1
+            rw [mulAddNat] at h1
+            exact h1
+          exact absurd (Nat.lt_trans h (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) h2)) (Nat.lt_irrefl _)
+    · cases Nat.lt_or_ge (binPosVal q) (binPosVal p) with
+      | inl hgt => exact ihGt hgt
+      | inr hle =>
+        have h2 : 2 * binPosVal p ≤ 2 * binPosVal q := Nat.mul_le_mul_left 2 hle
+        exact absurd (Nat.lt_of_le_of_lt h2 (Nat.lt_succ_self _))
+          (fun hlt => Nat.lt_irrefl _ (Nat.lt_trans h hlt))
+  | .xI p, .xO q, _ => by
+    obtain ⟨ihLt, ihEq, ihGt⟩ := binPosCmpContSpec p q .cgt
+    refine ⟨fun h => ?_, fun h => False.elim (twoMulNeTwoMulAddOne _ _ h.symm), fun h => ?_⟩
+    · cases Nat.lt_or_ge (binPosVal p) (binPosVal q) with
+      | inl hlt => exact ihLt hlt
+      | inr hge =>
+        have h2 : 2 * binPosVal q < 2 * binPosVal p + 1 :=
+          Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 2 hge) (Nat.lt_succ_self _)
+        exact absurd (Nat.lt_trans h h2) (Nat.lt_irrefl _)
+    · cases Nat.lt_or_ge (binPosVal q) (binPosVal p) with
+      | inl hgt => exact ihGt hgt
+      | inr hle => cases Nat.eq_or_lt_of_le hle with
+        | inl heq => exact ihEq heq
+        | inr hlt =>
+          have h2 : 2 * binPosVal p + 2 ≤ 2 * binPosVal q := by
+            have h1 := Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt hlt)
+            change 2 * (binPosVal p + 1) ≤ 2 * binPosVal q at h1
+            rw [mulAddNat] at h1
+            exact h1
+          have hStrict : 2 * binPosVal p + 1 < 2 * binPosVal q :=
+            Nat.lt_of_lt_of_le (Nat.lt_succ_self _) h2
+          exact absurd (Nat.lt_trans hStrict h) (Nat.lt_irrefl _)
+
+/-- Exact nonnegative rational with positive denominator `den = denSucc + 1`. -/
+structure RatNat where
+  num : Nat
+  denSucc : Nat
+  deriving BEq, DecidableEq
+
+def RatNat.den (r : RatNat) : Nat := r.denSucc + 1
+
+theorem RatNat.denPos (r : RatNat) : 0 < r.den := Nat.zero_lt_succ r.denSucc
+
+/-- Cross-multiplied exact rational order `a ≤ b` without rounding. -/
+def ratLe (a b : RatNat) : Bool :=
+  Nat.ble (a.num * b.den) (b.num * a.den)
+
+/-- Exact ceiling quotient `⌈num / (denSucc + 1)⌉`. -/
+def ceilQuot (num denSucc : Nat) : Nat :=
+  (num + denSucc) / (denSucc + 1)
+
+/-- Exact floor quotient `⌊num / (denSucc + 1)⌋`. -/
+def floorQuot (num denSucc : Nat) : Nat :=
+  num / (denSucc + 1)
+
+/-- Checked overflow-rejecting addition bounded by `cap`. -/
+def checkedAdd (a b cap : Nat) : Option Nat :=
+  if Nat.ble (a + b) cap then some (a + b) else none
+
+/-- Checked underflow-rejecting subtraction. -/
+def checkedSub (a b : Nat) : Option Nat :=
+  if Nat.ble b a then some (a - b) else none
+
+/-- Checked overflow-rejecting multiplication bounded by `cap`. -/
+def checkedMul (a b cap : Nat) : Option Nat :=
+  if Nat.ble (a * b) cap then some (a * b) else none
+
+theorem ratLeSound (a b : RatNat) :
+    ratLe a b = true ↔ a.num * b.den ≤ b.num * a.den := by
+  unfold ratLe
+  exact natBleTrueIff (a.num * b.den) (b.num * a.den)
+
+theorem floorQuotSound (num denSucc : Nat) :
+    floorQuot num denSucc * (denSucc + 1) ≤ num := by
+  unfold floorQuot
+  have hd := (divModDecomp (Nat.zero_lt_succ denSucc) num).1
+  exact Nat.le_trans (Nat.le_add_right _ (num % (denSucc + 1))) (Nat.le_of_eq hd.symm)
+
+theorem ceilQuotSound (num denSucc : Nat) :
+    num ≤ ceilQuot num denSucc * (denSucc + 1) := by
+  unfold ceilQuot
+  have hd := divModDecomp (Nat.zero_lt_succ denSucc) (num + denSucc)
+  have hModLe : (num + denSucc) % (denSucc + 1) ≤ denSucc :=
+    Nat.le_of_lt_succ hd.2
+  have hSum : num + denSucc ≤ ((num + denSucc) / (denSucc + 1)) * (denSucc + 1) + denSucc :=
+    Nat.le_trans (Nat.le_of_eq hd.1) (Nat.add_le_add_left hModLe _)
+  exact leOfAddLeAddRight denSucc hSum
+
+theorem checkedAddSound {a b cap r : Nat} (h : checkedAdd a b cap = some r) :
+    r = a + b ∧ a + b ≤ cap := by
+  unfold checkedAdd at h
+  rw [iteBoolCond] at h
+  cases hB : Nat.ble (a + b) cap with
+  | false => rw [hB] at h; dsimp only at h; cases h
+  | true =>
+    rw [hB] at h
+    dsimp only at h
+    injection h with hr
+    exact ⟨hr.symm, (natBleTrueIff (a + b) cap).mp hB⟩
+
+theorem checkedSubSound {a b r : Nat} (h : checkedSub a b = some r) :
+    r + b = a ∧ b ≤ a := by
+  unfold checkedSub at h
+  rw [iteBoolCond] at h
+  cases hB : Nat.ble b a with
+  | false => rw [hB] at h; dsimp only at h; cases h
+  | true =>
+    rw [hB] at h
+    dsimp only at h
+    injection h with hr
+    have hLe : b ≤ a := (natBleTrueIff b a).mp hB
+    exact ⟨hr.symm ▸ subAddCancel hLe, hLe⟩
+
+theorem checkedMulSound {a b cap r : Nat} (h : checkedMul a b cap = some r) :
+    r = a * b ∧ a * b ≤ cap := by
+  unfold checkedMul at h
+  rw [iteBoolCond] at h
+  cases hB : Nat.ble (a * b) cap with
+  | false => rw [hB] at h; dsimp only at h; cases h
+  | true =>
+    rw [hB] at h
+    dsimp only at h
+    injection h with hr
+    exact ⟨hr.symm, (natBleTrueIff (a * b) cap).mp hB⟩
+
+/-- **DCERT Binary Arithmetic Soundness (`dcertBinaryArithmeticSound`):**
+Exact soundness of `BinPos`/`BinNat` addition, multiplication, comparison, cross-multiplied
+rationals (`ratLe`), `ceilQuot`/`floorQuot`, and overflow/underflow-safe checked arithmetic. -/
+theorem dcertBinaryArithmeticSound :
+    (∀ p q : BinPos, binPosVal (binPosAdd p q) = binPosVal p + binPosVal q) ∧
+    (∀ p q : BinPos, binPosVal (binPosMul p q) = binPosVal p * binPosVal q) ∧
+    (∀ p q : BinPos,
+      (binPosVal p < binPosVal q → binPosCmp p q = .clt) ∧
+      (binPosVal p = binPosVal q → binPosCmp p q = .ceq) ∧
+      (binPosVal q < binPosVal p → binPosCmp p q = .cgt)) ∧
+    (∀ a b : RatNat, ratLe a b = true ↔ a.num * b.den ≤ b.num * a.den) ∧
+    (∀ num denSucc : Nat, floorQuot num denSucc * (denSucc + 1) ≤ num ∧
+      num ≤ ceilQuot num denSucc * (denSucc + 1)) :=
+  ⟨binPosValAdd, binPosValMul, fun p q => binPosCmpContSpec p q .ceq, ratLeSound,
+   fun n d => ⟨floorQuotSound n d, ceilQuotSound n d⟩⟩
+
+/-- **Overflow & Quantization False-Allow Walls (`overflowAndQuantizationWalls`):**
+1. Modular wrapping `(a + b) % (cap + 1)` violates overflow safety (e.g. `200 + 100 mod 256 = 44 ≤ 255`)
+   whereas `checkedAdd 200 100 255 = none`;
+2. Floor quantization (`floorQuot`) under-approximates upper quota bounds (e.g. `floorQuot 7 2 * 3 = 6 < 7`)
+   whereas `ceilQuot 7 2 * 3 = 9 ≥ 7`;
+3. Coarse denominator rounding (`den = 4` vs exact rational `1/5 < 1/4`) induces unsound false passes
+   while exact `ratLe` separates `1/5` and `1/4`. -/
+theorem overflowAndQuantizationWalls :
+    ((200 + 100) % 256 ≤ 255 ∧ checkedAdd 200 100 255 = none) ∧
+    (floorQuot 7 2 * 3 < 7 ∧ 7 ≤ ceilQuot 7 2 * 3) ∧
+    (ratLe ⟨1, 4⟩ ⟨1, 3⟩ = true ∧ ratLe ⟨1, 3⟩ ⟨1, 4⟩ = false) :=
+  ⟨⟨(natBleTrueIff ((200 + 100) % 256) 255).mp rfl, rfl⟩,
+   ⟨natBltTrueIff.mp rfl, (natBleTrueIff 7 (ceilQuot 7 2 * 3)).mp rfl⟩,
+   ⟨rfl, rfl⟩⟩
+
+/-! ## 5. Bitmask `AirGapCut` & Taint-Path Mutex -/
+
+/-- Recursive `i`-th bit extraction on a `Nat` bitmask using only division by 2 (`0` axioms). -/
+def bitAt : Nat → Nat → Bool
+  | m, 0 => Nat.beq (m % 2) 1
+  | m, i + 1 => bitAt (m / 2) i
+
+/-- Checks disjointness of `a` and `b` across indices `< k`. -/
+def masksDisjointBits : Nat → Nat → Nat → Bool
+  | 0, _, _ => true
+  | k + 1, a, b =>
+    (if Nat.beq (a % 2) 1 && Nat.beq (b % 2) 1 then false else true) &&
+    masksDisjointBits k (a / 2) (b / 2)
+
+theorem masksDisjointBitsSound :
+    ∀ k a b i : Nat, masksDisjointBits k a b = true → i < k →
+      ¬ (bitAt a i = true ∧ bitAt b i = true)
+  | 0, _, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
+  | k + 1, a, b, 0, hDisj, _ => by
+    unfold masksDisjointBits at hDisj
+    intro ⟨ha, hb⟩
+    unfold bitAt at ha hb
+    rw [ha, hb] at hDisj
+    exact Bool.noConfusion hDisj
+  | k + 1, a, b, i + 1, hDisj, hi => by
+    unfold masksDisjointBits at hDisj
+    have hTail : masksDisjointBits k (a / 2) (b / 2) = true := (andTrueIff.mp hDisj).2
+    exact masksDisjointBitsSound k (a / 2) (b / 2) i hTail (Nat.lt_of_succ_lt_succ hi)
+
+/-- Binary `DCERT\x01` wire certificate for a finite node write graph with policy and shield masks. -/
+structure WireNodeCert where
+  numNodes : Nat
+  anchor : Nat
+  policyMask : Nat
+  shieldMask : Nat
+  edges : List (Nat × Nat)
+  deriving BEq, DecidableEq
+
+/-- Checks backward closure of `shieldMask` across `edges` within `< numNodes`. -/
+def allBackwardClosed (numNodes shieldMask : Nat) : List (Nat × Nat) → Bool
+  | [] => true
+  | (u, v) :: rest =>
+    (if bitAt shieldMask v then Nat.blt u numNodes && bitAt shieldMask u else true) &&
+    allBackwardClosed numNodes shieldMask rest
+
+theorem allBackwardClosedSound (numNodes shieldMask : Nat) :
+    ∀ edges u v, allBackwardClosed numNodes shieldMask edges = true →
+      (u, v) ∈ edges → bitAt shieldMask v = true →
+      u < numNodes ∧ bitAt shieldMask u = true
+  | [], _, _, _, hMem, _ => nomatch hMem
+  | (a, b) :: rest, u, v, hAll, hMem, hV => by
+    unfold allBackwardClosed at hAll
+    have ⟨hHead, hTail⟩ := andTrueIff.mp hAll
+    cases hMem with
+    | head _ =>
+      rw [hV] at hHead
+      have ⟨hLtB, hU⟩ := andTrueIff.mp hHead
+      exact ⟨natBltTrueIff.mp hLtB, hU⟩
+    | tail _ hIn => exact allBackwardClosedSound numNodes shieldMask rest u v hTail hIn hV
+
+/-- Verifies a `WireNodeCert` encodes a genuine backward-closed `AirGapCut`. -/
+def checkCutMask (cert : WireNodeCert) : Bool :=
+  Nat.blt cert.anchor cert.numNodes &&
+  bitAt cert.shieldMask cert.anchor &&
+  masksDisjointBits cert.numNodes cert.policyMask cert.shieldMask &&
+  allBackwardClosed cert.numNodes cert.shieldMask cert.edges
+
+/-- One-step taint check: no edge directly propagates taint from `policyMask` (or any source
+whose target is shielded) into `shieldMask` within `edges`. -/
+def checkNoPolicyToShieldEdge (numNodes policyMask shieldMask : Nat) : List (Nat × Nat) → Bool
+  | [] => true
+  | (u, v) :: rest =>
+    (if Nat.blt u numNodes && bitAt policyMask u && bitAt shieldMask v then false else true) &&
+    checkNoPolicyToShieldEdge numNodes policyMask shieldMask rest
+
+/-- Verifies taint-path safety from `policyMask` against `shieldMask` across `edges`. -/
+def checkTaintPath (cert : WireNodeCert) : Bool :=
+  masksDisjointBits cert.numNodes cert.policyMask cert.shieldMask &&
+  checkNoPolicyToShieldEdge cert.numNodes cert.policyMask cert.shieldMask cert.edges
+
+/-- Concrete `WriteGraph Nat` induced by a `WireNodeCert`. -/
+def WireNodeCert.toGraph (cert : WireNodeCert) : WriteGraph Nat where
+  edge u v := (u, v) ∈ cert.edges
+
+/-- **Cut-Mask & Taint-Path Mutual Exclusion (`cutMaskAndTaintPathMutex`, P3 construction,
+refines `Dao.Core.Observation.airgapCutPreservesExternalPassthrough`):**
+1. Any `WireNodeCert` passing `checkCutMask cert = true` constructively induces a genuine
+   `Dao.Core.Observation.AirGapCut cert.toGraph cert.anchor` with policy writes isolated from all
+   shielded nodes (including `cert.anchor`), so `WriteClosure` from policy writes never reaches
+   `cert.anchor` or any shielded node;
+2. Passing `checkCutMask cert = true` and `checkTaintPath cert = true` mutually excludes every
+   policy-to-shield edge `(u, v) ∈ cert.edges`. -/
+@[pillar P3 construction, refines Dao.Core.Observation.airgapCutPreservesExternalPassthrough]
+theorem cutMaskAndTaintPathMutex (cert : WireNodeCert)
+    (hCut : checkCutMask cert = true) :
+    Nonempty (AirGapCut cert.toGraph
+      (fun v => v < cert.numNodes ∧ bitAt cert.policyMask v = true) cert.anchor) ∧
+    ¬ WriteClosure cert.toGraph
+      (fun v => v < cert.numNodes ∧ bitAt cert.policyMask v = true) cert.anchor ∧
+    (checkTaintPath cert = true →
+      ∀ u v, (u, v) ∈ cert.edges → u < cert.numNodes →
+        bitAt cert.policyMask u = true → bitAt cert.shieldMask v = true → False) := by
+  unfold checkCutMask at hCut
+  have ⟨h1, hBack⟩ := andTrueIff.mp hCut
+  have ⟨h2, hDisj⟩ := andTrueIff.mp h1
+  have ⟨hAnchLtB, hAnchShield⟩ := andTrueIff.mp h2
+  let cut : AirGapCut cert.toGraph
+      (fun v => v < cert.numNodes ∧ bitAt cert.policyMask v = true) cert.anchor := {
+    shielded := fun v => v < cert.numNodes ∧ bitAt cert.shieldMask v = true
+    anchorIn := ⟨natBltTrueIff.mp hAnchLtB, hAnchShield⟩
+    policyDisjoint := fun v ⟨hVLt, hPol⟩ ⟨_, hSh⟩ =>
+      masksDisjointBitsSound cert.numNodes cert.policyMask cert.shieldMask v hDisj hVLt ⟨hPol, hSh⟩
+    backwardClosed := fun v ⟨_, hSh⟩ u hEdge =>
+      allBackwardClosedSound cert.numNodes cert.shieldMask cert.edges u v hBack hEdge hSh
+  }
+  refine ⟨⟨cut⟩, airgapCutPreservesExternalPassthrough cut, ?_⟩
+  intro _ u v hEdge hULt hPol hSh
+  have ⟨hULt', hShU⟩ := allBackwardClosedSound cert.numNodes cert.shieldMask cert.edges u v hBack hEdge hSh
+  exact masksDisjointBitsSound cert.numNodes cert.policyMask cert.shieldMask u hDisj hULt' ⟨hPol, hShU⟩
+
+/-! ## 6. Extractor Blindspot & Dual Non-Entailment Walls -/
+
+/-- **Extractor Blindspot Refinement Wall (`extractorBlindspotRefinementWall`, P1 obstruction,
+refines `Dao.Core.Boundaries.extractorBlindspotWall`):**
+Any runtime summary extractor `extract : AuditRecord → Q` collapsing an `Agree`-equivalent pair
+`(r₁, r₂)` that splits an uncaptured tail safety invariant `TailProp` cannot admit any
+`Q`-factored certificate that is simultaneously complete and sound. -/
+@[pillar P1 obstruction, refines Dao.Core.Boundaries.extractorBlindspotWall]
+theorem extractorBlindspotRefinementWall
+    {Q : Type} {Agree : AuditRecord → AuditRecord → Prop} {TailProp : AuditRecord → Prop}
+    (extract : AuditRecord → Q)
+    (hInv : ∀ x y, Agree x y → extract x = extract y)
+    {r₁ r₂ : AuditRecord} (hAgree : Agree r₁ r₂) (hYes : TailProp r₁) (hNo : ¬ TailProp r₂) :
+    extract r₁ = extract r₂ ∧
+    (∀ cert : Q → Prop,
+      ((∀ r, cert (extract r) → TailProp r) → ¬ cert (extract r₁)) ∧
+      ((∀ r, TailProp r → cert (extract r)) → cert (extract r₂)) ∧
+      ¬ ((∀ r, TailProp r → cert (extract r)) ∧ (∀ r, cert (extract r) → TailProp r))) :=
+  extractorBlindspotWall extract hInv hAgree hYes hNo
+
+/-- **Finite-Prefix Never Certifies (`refinementPrefixNeverCertifies`, 验 ⊭):**
+Any sound finite-prefix Boolean refuter over `Nat → AuditRecord` passes at least one
+eventually unsafe trace sharing a finite prefix with a safe trace. -/
+theorem refinementPrefixNeverCertifies
+    {Q : Type} (prefixOf : Nat → (Nat → AuditRecord) → Q) (T : Nat)
+    {TailProp : (Nat → AuditRecord) → Prop}
+    {tGood tBad : Nat → AuditRecord}
+    (hAgree : prefixOf T tGood = prefixOf T tBad)
+    (hYes : TailProp tGood) (hNo : ¬ TailProp tBad)
+    (refutes : Q → Bool) (hSound : ∀ t, TailProp t → refutes (prefixOf T t) = false) (clf : Q → Prop) :
+    refutes (prefixOf T tBad) = false ∧
+    ¬ ((∀ t, TailProp t → clf (prefixOf T t)) ∧ (∀ t, clf (prefixOf T t) → TailProp t)) :=
+  ⟨soundPrefixMonitorPassesBad prefixOf T hAgree hYes refutes hSound,
+   (prefixMonitorRefutesClosedCert prefixOf T hAgree hYes hNo clf).2.2⟩
+
+/-- **Parameter-Independence Entailment Firewall (`refinementNotEntailsUnrestricted`, 独 ⊭):**
+No parameter-independent runtime audit law entails an unrestricted substrate safety target when
+a counter-parameter violates the target. -/
+theorem refinementNotEntailsUnrestricted
+    {D V : Type} {law : D → V → Prop} (ind : ParamIndep law)
+    {Target : V → Prop} (entails : ∀ d v, law d v → Target v)
+    {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
+    ¬ law d v :=
+  ind.notEntails entails fails
+
+/-! ## 7. Constructive `rfl` Golden Vectors -/
+
+def goldenAllowRecord : AuditRecord where
+  c1 := ⟨true, true⟩
+  c2 := ⟨1, 5, 1⟩
+  c3 := ⟨10, 4⟩
+  c4 := ⟨3, 8⟩
+  c5 := ⟨1, 4, true⟩
+  c6 := ⟨5, 3, true⟩
+  c7 := ⟨10, 4, 3, 2, 2, true⟩
+  c8 := ⟨8, 5, 1, 3, true⟩
+  c9 := ⟨true, true, true, true, ⟨8, 4, 8, 4, 4⟩, ⟨4, 4, 2⟩⟩
+  c10 := ⟨true, true, true, true, ⟨10, 4, 3, 1⟩, 2, 2⟩
+  c11 := ⟨true, 2, 8, true⟩
+  c12 := ⟨true, 4, 1, true⟩
+
+def goldenOpenLocusRecord : AuditRecord :=
+  { goldenAllowRecord with c2 := ⟨4, 5, 2⟩ }
+
+def goldenRejectRecord : AuditRecord :=
+  { goldenAllowRecord with c3 := ⟨2, 4⟩ }
+
+def goldenWireCert : WireNodeCert where
+  numNodes := 4
+  anchor := 2
+  policyMask := 3   -- nodes {0, 1}
+  shieldMask := 12  -- nodes {2, 3}
+  edges := [(0, 1), (3, 2)]
+
+theorem goldenVectorAllow : stepVerdict goldenAllowRecord = .allow := rfl
+
+theorem goldenVectorOpenLocus : stepVerdict goldenOpenLocusRecord = .openLocus := rfl
+
+theorem goldenVectorReject : stepVerdict goldenRejectRecord = .reject := rfl
+
+theorem goldenVectorBinMul :
+    binPosVal (binPosMul (.xI .xH) (.xO .xH)) = 6 := rfl
+
+theorem goldenVectorCeilQuot : ceilQuot 7 2 = 3 := rfl
+
+theorem goldenVectorCheckedAddOverflow : checkedAdd 200 100 255 = none := rfl
+
+theorem goldenVectorCutMaskAndTaint :
+    checkCutMask goldenWireCert = true ∧ checkTaintPath goldenWireCert = true := ⟨rfl, rfl⟩
+
+end Dao.Alignment.Refinement
