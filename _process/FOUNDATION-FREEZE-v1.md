@@ -116,3 +116,14 @@ python3 -B tools/research/check_foundation_freeze.py --strict-post-surgery
 # Unit tests under Python -O (verifying zero assert-stripping dependence)
 python3 -B -O -m unittest tools/research/tests/test_foundation_freeze.py -v
 ```
+
+---
+
+## Formal v1.0 Freeze Certification Snapshot (2026-12-09)
+
+Certified atop converged `main @ 7795f5572a5c` (prior to `FRZ1`, `HC-TRAIN-233`, `leanprover/lean4:v4.30.0-rc2`) with zero deferred formalization or subtraction debt:
+
+- **Tier A (0-Axiom Core Spine):** `becoming-verification.json` (`utc: 20261209T080937.195194Z`, `status: passed`, `core_compiles_from_prelude: true`) — **`625` closure modules / `602` core modules, `28,638` theorems, `40,793` declarations, `0` authored axioms, `0` sorry** (following `Joint Step C` `LegacyPrelude` retirement + `SUB3` Wave 2 `Becoming/Optimum.lean` 6-submodule split).
+- **Tier B (Layered Periphery):** `periphery-manifest.json` reports **`139/139` active entries (`94` Mathlib + `45` non-Mathlib; `89` `L1-L3-constructive`, `33` `bridges-domain`, `12` `L2-continuous`, `4` `L3-operator`, `1` `L0-universal`), `0` stale receipts, `0` tampers owed, `0` SCC package cycles**, duplicate-theorem ratchets clean (`158/178` & `14/16`, `0` violations across `138` checked / `44` `Init`-only packages), plus standalone `formal/Dao/{Core,Analysis,Learning,Alignment}` (`DAO1`–`DAO3`, `check_architecture.py` exit `0`, `verify_sitop_wire_parity.py` `26/26`).
+- **Tier C (Runtime, Audit & Corpus Gates):** `audit_final_form.py --strict-fronts` & `check_foundation_freeze.py --strict-post-surgery` both `ok: true` — **`700` runtime tests (`512` unit + `188` e2e), `37/37` papers PASS, `825` registered records, `223` active experiment directories (`176` registered trials in `TESTS.md`), `0` broken links, `0` front discrepancies, `0` DW hits**, and completion criteria `K1`–`K7` all met (`0` findings).
+- **Explicit Scope & Boundary (`验 ⊭`, `独 ⊭`, Rule 2):** Post-formal empirical labs and live evaluations (`EMP1`) remain outside Formal v1.0 scope. Every formal result remains bounded by **`验 ⊭`** (finite observation never certifies future horizons), **`独 ⊭`** (`ParamIndep` dynamical non-entailment of normative choice or the step of invariance; explicit stance held in [`THEWAY.md`](../THEWAY.md)), and **`AGENTS.md` Rule 2** (`unmapped_yet` empirical falsifiability).
