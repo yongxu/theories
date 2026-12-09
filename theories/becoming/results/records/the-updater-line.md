@@ -27,7 +27,7 @@
 ## Conditions
 
 - Supplied: the networks, profiles, recurrence constants, selection law and tasks; the two update rules, the cycle and the unit draws of the carrier history (four source units a cycle, four stock units to maintain, two to install); exact reference readings at 0 and 1, the drift and noise bounds and a nonzero first gain.
-- Ages count local changes, not seconds; recall margins are how far a response lies beyond zero in its pattern's sign.
+- Ages count local changes, not seconds; recall margins are how far a response exceeds zero in its pattern's sign.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show

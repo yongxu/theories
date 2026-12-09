@@ -92,7 +92,7 @@ In “Truth exist” Ren wrote: “There is a set of universal invariations, tha
   - Output: One common condition makes every system the whole.
   - Input: Flow.unrestricted_iff_presupposed_of_common and Clearing.system_presupposition.
   - Preserved conditions: None. [Feedback.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean)
-- **formal-reuse**: [feeding-closure](feeding-closure.md). Reuses Clearing.dweller_beyond: the dweller lies beyond the clearer's feeding closure.
+- **formal-reuse**: [feeding-closure](feeding-closure.md). Reuses Clearing.dweller_beyond: the dweller falls outside the clearer's feeding closure.
   - Output: The dweller beyond the clearer's closure.
   - Input: Clearing.without_invariance, without_standpoint_invariance and with_fixed_boundary.
   - Preserved conditions: None. [Interdependence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Interdependence.lean)

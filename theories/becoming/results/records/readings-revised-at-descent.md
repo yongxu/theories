@@ -51,7 +51,7 @@ Canonical source: [ReadingsSpread.lean](../../../../experiments/integrated-corre
 <a id="next--下一步"></a>
 ## Next
 
-Readings whose acts are themselves revised by what returns, so that how an act comes to read what it reads is on the model, and the share read off cohorts shown blind beyond the closure.
+Readings whose acts are themselves revised by what returns, so that how an act comes to depend on what couples into it is on the model, and the share formed from cohorts is shown indifferent to differences outside the closure.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

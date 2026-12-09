@@ -5,7 +5,7 @@
 
 `what-a-set-point-optimum-does-beyond` · **recorded-checked** · theorem · F04 · [record](what-a-set-point-optimum-does-beyond.json) · [register](../../../../RESULTS.md)
 
-> Where an eligible outcome reaches its set point, every optimum of a nearing order stands there, the class asking nothing more of what lies beyond; below it the order rises and drains; the draw at it is the shortfall with the loss; holders losing together more than a condition is given end it.
+> Where an eligible outcome reaches its set point, every optimum of a nearing order stands there, the class placing no requirement on conditions outside the set-point family; below it the order rises and drains; the draw at it is the shortfall with the loss; holders losing together more than a condition is given end it.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -22,7 +22,7 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 6. Where the levels are, for each of several optimizers, an optimum among the outcomes eligible to it of an order nearing the set point on its family, one of those outcomes standing at the set point, the levels stand at the set point on every family the optimizers' families cover. (`Becoming.Optimum.mutual_atSetPoint`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-7. Where an eligible outcome stands at the set point, an outcome is an optimum of some nearing order exactly where it is eligible and at the set point (near-definitional), and every optimum of every nearing order stands beyond at the least level among the eligible outcomes at the set point exactly where those all stand alike beyond: the class asks nothing of what lies beyond. (`Becoming.Optimum.optima_iff`, `Becoming.Optimum.least_at_iff`)
+7. Where an eligible outcome stands at the set point, an outcome is an optimum of some nearing order exactly where it is eligible and at the set point (near-definitional), and every optimum of every nearing order stands beyond at the least level among the eligible outcomes at the set point exactly where those all stand alike beyond: the class places no requirement on conditions outside the set-point family. (`Becoming.Optimum.optima_iff`, `Becoming.Optimum.least_at_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 8. The order by distance with the beyond counted after (nearer first, then more beyond in total) is nearing; where an eligible outcome stands at the set point, every optimum of it stands there and leaves the beyond, in total, at least where every eligible outcome at the set point does (near-definitional), and with one condition beyond meets a need there exactly where some such outcome does. (`Becoming.Optimum.byGapThen`, `Becoming.Optimum.byGapThen_nearing`, `Becoming.Optimum.counted_after_most`, `Becoming.Optimum.counted_after_keeps_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -75,7 +75,7 @@
 
 - That an agent's preferences form a nearing order: they do where strictly single-peaked at each observed condition, each peak independent; a tolerance band around the set point is not one, nor is a best level depending on other conditions.
 - Any probability, surprisal, expected free energy or precision: active inference's preferences, prior beliefs over outcomes, are read as a nearing order at the high-precision limit.
-- That a set point protects what lies beyond: in a witness where a step can lose what it takes, the order by distance has the draining step among its optima beside the keeping one; what protects is the choice among equal optima. Witness: `Becoming.Optimum.Topped.nearing_either`.
+- That a set point protects conditions outside the set-point family: in a witness where a step can lose what it takes, the order by distance has the draining step among its optima beside the keeping one; what protects is the choice among equal optima. Witness: `Becoming.Optimum.Topped.nearing_either`.
 - The quantilizer bound: a choice drawn from a base distribution over the ways of reaching the set point would inherit it (Taylor 2016); that is a reading, not proved here.
 - Anything over a horizon or under noise: every law is of one step or of supplied courses, and deterministic; under noise a set point on later states makes reserves worth holding, so a rising drive on stores can return.
 - Which optimum is taken where several stand at the set point; the optima where none reaches it and some stand above, or in an exchange at or above it beyond the witnesses.

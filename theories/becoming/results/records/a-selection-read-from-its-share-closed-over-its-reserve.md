@@ -90,7 +90,7 @@ On the map this is where the meta-attractor's lock meets what it draws on: close
   - Preserved conditions: Raises, ReadsShare for hE, favouring kept upward, a locked start. [RuleCapture.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean)
 - **formal-reuse**: [closed-capture](closed-capture.md). Calls ClosedCapture's joined course: course_share calls join_course (the share and rule on the joined course are the share's own), and course_drains and course_from call beyond_carried with the lock as the region and the reserve as the condition carried beyond the share.
   - Output: On the joined course, share and rule as on the share's own course, and a region the share's own turn keeps carrying a condition beyond the share.
-  - Input: The reserve as what lies beyond the share, stepped by its plant under the rule in force.
+  - Input: The reserve as the condition outside the share, stepped by its plant under the rule in force.
   - Preserved conditions: The reading before the loss is read does not read the reserve; the carried condition holds under each favouring rule. [ClosedCapture.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean)
 - **formal-reuse**: [open-interface-composition-and-replacement](open-interface-composition-and-replacement.md). The selection is an OpenComposition component with its reserve hidden by hide; compose_reserve_kernel calls close_contract_viable at the composed contract of a given contract and reserveContract.
   - Output: A closed process of composed components with contracts keeps the closed guard.

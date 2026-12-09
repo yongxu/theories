@@ -388,7 +388,7 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "af6f1f5b38d22d6e965b3a0a5ac54f7193b0d40bd1e4c4fcc2ac4ce53749219d"
+      "sha256": "f1fe7bb281a157caddcfe06ddd939315e2ca16b497e037ce4142332893ca9345"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

@@ -41,7 +41,7 @@ Canonical source: [PoolCourse.lean](../../../../experiments/integrated-correctio
 <a id="next--下一步"></a>
 ## Next
 
-Pools whose recruitment reads part of what lies beyond; a pool whose rule and members are both formed through what it reads (with ClosedCapture and MA2); an independent review.
+Pools whose recruitment depends on part of what is outside the share; a pool whose rule and members are both formed through what couples into it (with ClosedCapture and MA2); an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

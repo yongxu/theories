@@ -5,16 +5,16 @@
 
 `readings-within-what-they-read` · **recorded-checked** · theorem · F01 · [record](readings-within-what-they-read.json) · [register](../../../../RESULTS.md)
 
-> Over inhabited types with values' equality decided, some family of readings indexed by what it reads is complete exactly where nothing differs; where a map moves every value, completing it is an unfolding incomplete at every step, not returning, held by no finite stock; the liar has no still value.
+> Over inhabited types with values' equality decided, some family of readings indexed by its own domain is complete exactly where nothing differs; where a map moves every value, completing it is an unfolding incomplete at every step, not returning, held by no finite stock; the liar has no still value.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. For any family ψ : A → A → B of readings indexed by what it reads and any likeness of values, a member says a reading g where its value is alike with g's at every argument, and the gap of a map f is x ↦ f (ψ x x). Where f moves every value, none alike with its image, no member says the gap. (`Becoming.Diagonal.Says`, `Becoming.Diagonal.gap`, `Becoming.Diagonal.Moves`, `Becoming.Diagonal.gap_unsaid`)
+1. For any family ψ : A → A → B of readings indexed by its own domain and any likeness of values, a member says a reading g where its value is alike with g's at every argument, and the gap of a map f is x ↦ f (ψ x x). Where f moves every value, none alike with its image, no member says the gap. (`Becoming.Diagonal.Says`, `Becoming.Diagonal.gap`, `Becoming.Diagonal.Moves`, `Becoming.Diagonal.gap_unsaid`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. A family saying every reading gives every map f some value b alike with f b; with likeness transitive, a member saying g says every reading alike with g at each argument. (`Becoming.Diagonal.fixed_of_complete`, `Becoming.Diagonal.Says.congr`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. No claim is equivalent to its negation, so no family of claims indexed by what it reads says every reading, none saying x ↦ ¬ ψ x x, and no frame whose claims are its own configurations realizes with them every pattern of claims about them. (`Becoming.Diagonal.moves_not`, `Becoming.Diagonal.claims_incomplete`, `Becoming.Diagonal.claims_gap`, `Becoming.Frame.self_incomplete`)
+3. No claim is equivalent to its negation, so no family of claims indexed by its own domain says every reading, none saying x ↦ ¬ ψ x x, and no frame whose claims are its own configurations realizes with them every pattern of claims about them. (`Becoming.Diagonal.moves_not`, `Becoming.Diagonal.claims_incomplete`, `Becoming.Diagonal.claims_gap`, `Becoming.Frame.self_incomplete`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. For values compared by equality: a family saying every reading makes every value equal to b where equality with b is decided; where all values are equal and A and B have elements, some family says every reading; with equality of values decided and A and B inhabited, some family says every reading exactly where all values are equal. (`Becoming.Diagonal.alike_of_complete`, `Becoming.Diagonal.complete_of_alike`, `Becoming.Diagonal.complete_iff_alike`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
