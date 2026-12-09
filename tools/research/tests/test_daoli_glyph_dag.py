@@ -735,7 +735,7 @@ class DaoliGlyphDagTests(unittest.TestCase):
                 "tag": "L1-core",
                 "role": "invariant",
                 "def_expr": "际之内",
-                "module": "becoming/Becoming/Optimum.lean",
+                "module": "becoming/Becoming/Optimum/Base.lean",
                 "anchors": ["Room"],
                 "premise_note": "tamper test",
                 "semantic_status": "name_checked_only",

@@ -82,7 +82,7 @@ flowchart TD
 | 9 | **内** | `invariant` | R4·代理与交互 | 28 | **110** | `becoming/Becoming/Blanket.lean`: `internal_through_blanket` | 边界之内隐态或内部结构。*马尔可夫毯内向拓扑原语* |
 | 10 | **量** | `invariant` | R2·量度与储耗 | 21 | **107** | `becoming/Becoming/Amounts.lean`: `Amounts, losses_within` | 满足单调可加性的定量数额。*离散资源、损失与规模度量原语* |
 | 11 | **律** | `invariant` | R3·信息与通道 | 32 | **106** | `becoming/Becoming/Kernel/Modal.lean`: `ParamIndep` | 支配演化的动力学规则/定律（law）。*系统转移规律（形式理域（理）定理不直接决定应然）* |
-| 12 | **失** | `invariant` | R2·量度与储耗 | 22 | **95** | `becoming/Becoming/Optimum.lean`: `optima_lack_iff` | 失去、缺失或误差损失（lack / loss）。*不可逆缺失或检出误差原语* |
+| 12 | **失** | `invariant` | R2·量度与储耗 | 22 | **95** | `becoming/Becoming/Optimum/Base.lean`: `optima_lack_iff` | 失去、缺失或误差损失（lack / loss）。*不可逆缺失或检出误差原语* |
 | 13 | **限** | `invariant` | R2·量度与储耗 | 44 | **94** | `becoming/Becoming/GuardHorizon.lean`: `Viable, viable_iff_every_horizon` | 有界视界、门槛上限或三限截止。*有限时间视界与临界上界原语* |
 | 14 | **读** | `invariant` | R3·信息与通道 | 29 | **81** | `becoming/Becoming/Unread.lean`: `read, twin_selected` | 接口实际读取坐标或观测提取。*一切可观测量化与重读前提原语* |
 | 15 | **分** | `invariant` | R1·关系与界隔 | 29 | **72** | `operational-space/OperationalSpace/Classicality.lean`: `IsSeparableState` | 等价切分、局域可分或纤维拆分。*划分与分解之几何原语* |
@@ -254,7 +254,7 @@ flowchart TD
 | **简** | `projection` ← `算 指 言` | L2·连续诊断与信息下界 | **简** := `能算出一态之至小有限指言` | `出(1)` `态(0)` `指(0)` `算(3)` `言(0)` `限(0)` | 0 | `description-complexity/KolmogorovPairing.lean`: `chaitin_K_word'', chaitin_K_word''_closed`；Kolmogorov/Chaitin 最短程序描述复杂度（不可完全可计算） |
 | **挽** | `construction` ⚔ `失 逝` | L3·量子算子与古典桥 | **挽** := `由逆渠而再返先态以减熵差之失` | `减(1)` `失(0)` `差(3)` `态(0)` `渠(3)` `熵(0)` `返(2)` `逆(1)` | 1 | `quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean`: `bayesRecover, classical_bayes_petz_recovery_bound, kl_zero_exact_reversibility`；Petz / 贝叶斯恢复映射：ΔKL=0 时精确可逆（Pinsker–Petz 实证反例需警惕） |
 | **斜** | `projection` ← `分 同 际` | L3·量子算子与古典桥 | **斜** := `不入单分同态而有两分互际者` | `入(0)` `分(0)` `单(3)` `同(0)` `态(0)` `际(0)` | 0 | `quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean`: `diagonal_iff_classical, commute_basisProj_iff_offDiag_zero`；密度矩阵非对角量子相干项（离对角零即精确嵌入古典分布） |
-| **压** | `invariant` | 储耗与余量 | **压** := `依界上升序至极凡界外有高于其可立之态皆减至至小底` | `减(1)` `升(1)` `外(1)` `序(0)` `底(3)` `态(0)` `极(3)` `界(0)` `立(1)` `高(1)` | 0 | `becoming/Becoming/Optimum.lean`: `Room, least_of_room`；外延压底定理（Optimum.least_of_room）：若序随族 ds 上升（Rising）且可行集满足可让空间（Room ds rest eligible），则任何前沿极优态在界外条件上必压至可行最小值（Least） |
+| **压** | `invariant` | 储耗与余量 | **压** := `依界上升序至极凡界外有高于其可立之态皆减至至小底` | `减(1)` `升(1)` `外(1)` `序(0)` `底(3)` `态(0)` `极(3)` `界(0)` `立(1)` `高(1)` | 0 | `becoming/Becoming/Optimum/Base.lean`: `Room, least_of_room`；外延压底定理（Optimum.least_of_room）：若序随族 ds 上升（Rising）且可行集满足可让空间（Room ds rest eligible），则任何前沿极优态在界外条件上必压至可行最小值（Least） |
 | **枯** | `invariant` | 储耗与余量 | **枯** := `耗常逾补而累至储尽于底` | `储(0)` `尽(1)` `常(2)` `底(3)` `累(3)` `耗(0)` `补(0)` `逾(2)` | 3 | `becoming/Becoming/UnifiedDrawdown.lean`: `family_deficit_ends_within, deficit_bounded_within`；耗逾补则有限期必枯；须以耗<补逆转前提 |
 | **震** | `invariant` | 储耗与余量 | **震** := `单步从外至而非小之大耗或逾界` | `单(3)` `外(1)` `步(0)` `界(0)` `耗(0)` `逾(2)` | 0 | `becoming/Becoming/Joint.lean`: `shock_in_the_step`；步内突发冲击（Shock）：小增益仅防渐进不防超大突震 |
 | **定** | `invariant` | 关系与模态 | **定** := `虽有小变而态序仍同于先` | `仍(1)` `变(3)` `同(0)` `序(0)` `态(0)` | 1 | `becoming/Becoming/Kernel/Modal.lean`: `gfp_step_viability`；Tier B1 通用过程：核稳不移（与 CWM P01/K3 交连） |
@@ -581,7 +581,7 @@ flowchart TD
 
 | 回归基底字 | 标准复合词承载 | 保留 Lean 锚点 |
 | :---: | :---: | :--- |
-| **间** | **`裕间 / 余地`** | `generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean:subalgebraHeadroom`, `becoming/Becoming/Optimum.lean:Room` |
+| **间** | **`裕间 / 余地`** | `generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean:subalgebraHeadroom`, `becoming/Becoming/Optimum/Base.lean:Room` |
 | **中** | **`中界`** | `generative-viability/GenerativeViability/CoreComposition.lean:boundary_sweet_spot_sandwich` |
 | **实** | **`有限实`** | `becoming/Becoming/Experiment.lean:Takes`, `becoming/Becoming/Experiment.lean:fixes_of_takes` |
 | **随** | **`随流`** | `constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean:IsNonnegSupermartingale`, `constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean:kt_jeffreys_eprocess_anytime_valid` |

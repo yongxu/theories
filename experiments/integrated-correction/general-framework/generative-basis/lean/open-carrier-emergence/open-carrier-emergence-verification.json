@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "utc": "20261209T054735.764165Z",
+  "utc": "20261209T081243.782375Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "architecture_layer": "L1-L3-constructive",
   "package": "OpenCarrierEmergence",
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 16,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T054735.764165Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T081243.782375Z",
   "bridge_module": "OpenCarrierEmergence",
   "compile_order": [
     "RelationalRenewal",
@@ -168,6 +168,12 @@
     "Becoming.SelectionReach",
     "Becoming.DrawnBeyond",
     "Becoming.Frontier",
+    "Becoming.Optimum.Base",
+    "Becoming.Optimum.Exchange",
+    "Becoming.Optimum.MultiTaker",
+    "Becoming.Optimum.LevelsAndCourses",
+    "Becoming.Optimum.Horizon",
+    "Becoming.Optimum.StandingLaws",
     "Becoming.Optimum",
     "Becoming.CoupledDrawers",
     "Becoming.Learnable",
@@ -417,6 +423,12 @@
     "Becoming.SelectionReach": "becoming/Becoming/SelectionReach.lean",
     "Becoming.DrawnBeyond": "becoming/Becoming/DrawnBeyond.lean",
     "Becoming.Frontier": "becoming/Becoming/Frontier.lean",
+    "Becoming.Optimum.Base": "becoming/Becoming/Optimum/Base.lean",
+    "Becoming.Optimum.Exchange": "becoming/Becoming/Optimum/Exchange.lean",
+    "Becoming.Optimum.MultiTaker": "becoming/Becoming/Optimum/MultiTaker.lean",
+    "Becoming.Optimum.LevelsAndCourses": "becoming/Becoming/Optimum/LevelsAndCourses.lean",
+    "Becoming.Optimum.Horizon": "becoming/Becoming/Optimum/Horizon.lean",
+    "Becoming.Optimum.StandingLaws": "becoming/Becoming/Optimum/StandingLaws.lean",
     "Becoming.Optimum": "becoming/Becoming/Optimum.lean",
     "Becoming.CoupledDrawers": "becoming/Becoming/CoupledDrawers.lean",
     "Becoming.Learnable": "becoming/Becoming/Learnable.lean",
@@ -645,7 +657,13 @@
     "Becoming.SelectionReach": "ffdcb719035419d76280f7070d5b222085efbaff2d1262c8b08beddcd8929958",
     "Becoming.DrawnBeyond": "d5b54808e028116c0181ba26056b383ad011a8b6f927b6dbc3e7d7d57fff5112",
     "Becoming.Frontier": "bf3ecf28d3d7dd5b196ff64a69e1a8cfc7fcd329c7c35732aa77f650c6648525",
-    "Becoming.Optimum": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578",
+    "Becoming.Optimum.Base": "5c0ee0003d0d7d26851ababb2326cb492a3741f61ceb67da2f0418967dc43fab",
+    "Becoming.Optimum.Exchange": "5d2ec3ef8c8e086a2d3dc591198c6674d85816dcc573a749faf38f3f5eff300f",
+    "Becoming.Optimum.MultiTaker": "1a3ac2f319974c87deedbfa65bf48e839d8d0a140247f3f649b10805fc26e2bd",
+    "Becoming.Optimum.LevelsAndCourses": "3c94fc1473077d13d0f3185147abb74b90485cd7085d9734059210adc7c8810b",
+    "Becoming.Optimum.Horizon": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56",
+    "Becoming.Optimum.StandingLaws": "aac3d0a8a82efb4fe0222524c1fd26d4761d27bb250f122531a4a0a4e5012dbf",
+    "Becoming.Optimum": "c5201c536b0d81a3a57a0e124e8848c728ef99d36547ccc937fa7f374a78482c",
     "Becoming.CoupledDrawers": "65cbaea5abaf7f5476d98236d979f3f8da294f30359755e8d9708b78ebd8cc3e",
     "Becoming.Learnable": "c84bc7f764ed3be27cd64140685fafa1939cef4e5e0376a747ac7b10696434a2",
     "Becoming.LimitVerification": "95e8eb619b9e504e23e251477b4baf34c8b02743028f35b02689950ab17b8c1a",
@@ -718,14 +736,22 @@
   "checker_sha256": {
     "check_open_carrier_emergence.py": "803829cf8bcc16c8a85ee089e204a840bb9c6092424697918b00192c4138d5cd",
     "module_checker.py": "805ba5443b9bf0dac5c63cab60671d04a5f4a2defeab3c28c86328d6c1c780ea",
-    "check_becoming.py": "fbe680db6376a3eea8166a2167b5f31eb776b38f8c7be32df6eadafcf2d4cff2",
+    "check_becoming.py": "22a09f87b3d22dc56fb5e5a85f4b5c03405b6cdeb12ec7bc4f99d50b17739a96",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "af2c45d731759bb53469646d2b8f2e0d989405ec",
+    "main": "420e534d26b21ff5471991c759764c7f443c0278",
     "copied": [
-      "OpenCarrierEmergence.RenewalRichness.lean"
+      "Becoming.Optimum.Base.lean",
+      "Becoming.Optimum.Exchange.lean",
+      "Becoming.Optimum.Horizon.lean",
+      "Becoming.Optimum.LevelsAndCourses.lean",
+      "Becoming.Optimum.MultiTaker.lean",
+      "Becoming.Optimum.StandingLaws.lean",
+      "Becoming.Optimum.lean",
+      "OpenCarrierEmergence.RenewalRichness.lean",
+      "check_becoming.py"
     ]
   },
   "scope": "OpenCarrierEmergence (Frontier G1, strictly 0-axiom Init-only L1 package): CarrierDynamics (time-varying open carriers, birth/split/merge, split-allocation conservation, conservative OpenWidens recovering Becoming.Growth), MultiAgentHistory (structural bounded-window HistoryPolicy, universal lag-<d lockstep wall, lineage score emergence, ProbeHeadroomCert Modal.Gfp, split dilution vs joint pooling respecting DissipativeOpen.Network.pooled_le), RenewalRichness (subtraction-free OpenFloorSafe, cross-added surplus, relRichness, relabeling invariance without funext, injective monotonicity, turnover vs churn, mixed (2,1) vs (1,2) incompleteness), Firewall (Type 0 run codes, one-way newborn dependent wall, ParamIndep.cannot_entail_dep & ScopeDynamics.scopeLaw_cannot_entail_unrestricted, mixed trade-off non-entailment), Witnesses (Type 0 master witness + 4 sharp countermodel walls), and import-only root OpenCarrierEmergence. Outside the formalism: empirical correspondence, finite-prefix-to-eternal certification (Rule 2), and normative standing claims (Firewall 2 preserved).",
@@ -734,17 +760,17 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "OpenCarrierEmergence.RenewalRichness.log",
+      "OpenCarrierEmergence.MultiAgentHistory.log",
       "OpenCarrierEmergence.Firewall.log",
       "OpenCarrierEmergence.Witnesses.log",
       "OpenCarrierEmergence.log",
-      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log",
-      "OpenCarrierEmergence_RenewalRichnessSignatures.log",
+      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log",
+      "OpenCarrierEmergence_MultiAgentHistorySignatures.log",
       "OpenCarrierEmergence_FirewallAxiomAudit.log",
       "OpenCarrierEmergence_FirewallSignatures.log",
       "OpenCarrierEmergence_WitnessesAxiomAudit.log",
       "OpenCarrierEmergence_WitnessesSignatures.log",
-      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log",
+      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log",
       "OpenCarrierEmergence_FirewallEnvAudit.log",
       "OpenCarrierEmergence_WitnessesEnvAudit.log",
       "OpenCarrierEmergenceEnvAudit.log"
@@ -1382,13 +1408,37 @@
         "utc": "20261208T204818.933419Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
+      "Becoming.Optimum.Base.log": {
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
+      },
+      "Becoming.Optimum.Exchange.log": {
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
+      },
+      "Becoming.Optimum.MultiTaker.log": {
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
+      },
+      "Becoming.Optimum.LevelsAndCourses.log": {
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
+      },
+      "Becoming.Optimum.Horizon.log": {
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
+      },
+      "Becoming.Optimum.StandingLaws.log": {
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
+      },
       "Becoming.Optimum.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.CoupledDrawers.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.Learnable.log": {
         "utc": "20261208T204818.933419Z",
@@ -1423,12 +1473,12 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
       "Becoming.SetPointOptimum.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.JointKeeping.log": {
         "utc": "20261208T204818.933419Z",
@@ -1455,8 +1505,8 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
       "Becoming.AdaptiveLoops.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.WayStepCore.log": {
         "utc": "20261208T204818.933419Z",
@@ -1575,32 +1625,32 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
       "Becoming.TurningInTime.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.WayUnderARule.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.ReadingsPersist.log": {
         "utc": "20261208T204818.933419Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
       "Becoming.LineOnAStock.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.Stock.log": {
         "utc": "20261208T204818.933419Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
       "Becoming.StockFlowBridge.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.ScopeDynamics.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
       "Becoming.PolyCompositionCore.log": {
         "utc": "20261208T204818.933419Z",
@@ -1655,12 +1705,12 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
       },
       "Becoming.EndogenousOrder.log": {
-        "utc": "20261208T204818.933419Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+        "utc": "20261209T080937.195194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261209T080937.195194Z"
       },
-      "OpenCarrierEmergence.MultiAgentHistory.log": {
-        "utc": "20261209T010743.073468Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      "OpenCarrierEmergence.RenewalRichness.log": {
+        "utc": "20261209T054735.764165Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T054735.764165Z"
       },
       "OpenCarrierEmergence_CarrierDynamicsAxiomAudit.log": {
         "utc": "20261209T010743.073468Z",
@@ -1670,21 +1720,21 @@
         "utc": "20261209T010743.073468Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
       },
-      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": {
-        "utc": "20261209T010743.073468Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": {
+        "utc": "20261209T054735.764165Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T054735.764165Z"
       },
-      "OpenCarrierEmergence_MultiAgentHistorySignatures.log": {
-        "utc": "20261209T010743.073468Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      "OpenCarrierEmergence_RenewalRichnessSignatures.log": {
+        "utc": "20261209T054735.764165Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T054735.764165Z"
       },
       "OpenCarrierEmergence_CarrierDynamicsEnvAudit.log": {
         "utc": "20261209T010743.073468Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
       },
-      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": {
-        "utc": "20261209T010743.073468Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": {
+        "utc": "20261209T054735.764165Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T054735.764165Z"
       }
     },
     "keys": {
@@ -1846,8 +1896,14 @@
       "Becoming.SelectionReach.log": "24f6e80136827612944e9ef4082e3a76098664b4361d465343a3694fd687713d",
       "Becoming.DrawnBeyond.log": "74f68f3af81b2f0ddd52646329bf35970caf8cba9593b266dfc535605490e4b9",
       "Becoming.Frontier.log": "2e926ef46232f2babb8398eb7050f4248fed84eb9c58d613fe304f439dbc245f",
-      "Becoming.Optimum.log": "7d91aef950343c1a900d899414cc260c67a4540ca96a61ea2ff968e6f51c14b9",
-      "Becoming.CoupledDrawers.log": "d73032704290c9d8ab77172d574fe4373d2357566d1c33f11e059ea06fdf1800",
+      "Becoming.Optimum.Base.log": "4acc665d20bd53f73912681444b3f3cf98eb51a559a053095b2bb42b6864b22f",
+      "Becoming.Optimum.Exchange.log": "676efc8f936d15b076cad24f59e6b2f5a0c4fa6447b8d04b007d7afeddb2ead7",
+      "Becoming.Optimum.MultiTaker.log": "ddeb4bfb66df319a1dead4ec485e864aa8409c609f8700635cb052ac9a696776",
+      "Becoming.Optimum.LevelsAndCourses.log": "c94042c177b9bf3085e975b7caab98b0cfb8aefebcce92087ea8fb407f903ae2",
+      "Becoming.Optimum.Horizon.log": "d20aca4b3c1b60977806ba41f52da7a197c308d6bdf63ccf1c7682d891cf528e",
+      "Becoming.Optimum.StandingLaws.log": "f8199353a5c858a301bc130d565142a2070a72a5cefad3df8b68580f2f45ca8b",
+      "Becoming.Optimum.log": "31d6f12d746fe0db114edc5ff7275fab9b4cffe861b7a600c17c915a6f89c227",
+      "Becoming.CoupledDrawers.log": "515a0621038357d2b2ebb0b85cf57ef8c01154111d926aea682860d953909d92",
       "Becoming.Learnable.log": "cade3a20fecd079716bf62a3ca7fe6ac0feda783bcf86db1841bf492ce5cb895",
       "Becoming.LimitVerification.log": "bd52b339b0308a7f82c19d53719cff504e65d76b40333343b83901df4a5de4d6",
       "Becoming.LearnableRuns.log": "59dfb5dd5ef8530e0a1b0550053fed1445ce40292d049936bc0da074c70c5b72",
@@ -1856,15 +1912,15 @@
       "Becoming.JointPlans.log": "c951f6286a70a19b29113ccbbe387bce1d3cb5ab248d42c9ae03cd5d4edae298",
       "Becoming.Exclusion.log": "42707daf1d67ae15e4283c1818fa04548e2f806853077ba9d61a7b9cabf0d504",
       "Becoming.Regulation.log": "e39c1fc6579e9c41d4510d0d72556421fb193c2890476ec21d4d24bc92f1445f",
-      "Becoming.SetPointOptimum.log": "8918e818a88a2e7c9b542dab0a3f742276b3e277e5f1923836cf038f188a8c62",
-      "Becoming.FreeEnergyGuarantees.log": "b8f707d8a03cb3970678e2964b02126807a4a2c3941da5f61d8cc0f0af3257f2",
+      "Becoming.SetPointOptimum.log": "e23c73eaea9f80bde1a1b9f342d62ea68f014ff000571754d6e0219fcd67679e",
+      "Becoming.FreeEnergyGuarantees.log": "ea21f29eddc9bf3814487eefc9ad7113e11b42f28fe6a6969e743f51c4ffa2db",
       "Becoming.JointKeeping.log": "06533fd8f8ca81a1834859323376116f9bc234ea797f440e381a7e9e161ee3a5",
       "Becoming.Composition.log": "fa65cb8deeaafcc57149f1a813942f8db511f688058d5bb34653500a0e948e22",
       "Becoming.Pace.log": "bc0e9baac65b1ffb90e510dfd5db3dd7c26c3b9e49d834908b0ec45ba7bdc400",
       "Becoming.Sampling.log": "829db504a6c9aa41b4155c1cff503493c5d40383e3bb1f980c2d82b4fbbb50b6",
       "Becoming.MultiScaleViability.log": "de0121af280b537177e5c2efa2cf73a10f5fc8dd419513dc90bf05b365f6c3f9",
       "Becoming.OpenComposition.log": "6e020160c59dfa7ea620131f82641dbe7a0d3bce9f393d5bcca996c0685e13ce",
-      "Becoming.AdaptiveLoops.log": "778ec0ff138ca45d903c1d398f90fb751adaeb4723d22bb3fcde15b2fa1e478b",
+      "Becoming.AdaptiveLoops.log": "4dce3c216ef188d9e4b68c44c87865b68efd9e856c34437b57d50a2c05e843e3",
       "Becoming.WayStepCore.log": "d0ce359e1fb24a65d3648216645875b0ac3af20ccc35d10f3010e4464ce89510",
       "Becoming.StockFlowCore.log": "2e78638a81a2d90b11842c40f42b834f44d85dc65ccfb718f636b6a91c6e5de8",
       "Becoming.Assurance.log": "2913b0feffbfcb269601bb915a4e914fb69044566cfe3f941d10de8030d0b1fc",
@@ -1894,13 +1950,13 @@
       "Becoming.PersistingChoices.log": "c23c774d97ca0b81b592b9aa69067b376bcfff0d66ddf2e9d75b138c220e1a64",
       "Becoming.ConditionInTime.log": "ff3c54d1ad735e442dbe29203dc9c0bd2b0210503e66c8304f1a57e39a05508b",
       "Becoming.ReadOffInTime.log": "a7e06bff01709b9c9ca8981139b675e8b6966284f9bc7f806d0bd2772736a368",
-      "Becoming.TurningInTime.log": "ef3e875392a504fb80ba8f43050cbc59d4963646cb4e5e40c3d41f152dab9c69",
-      "Becoming.WayUnderARule.log": "f8c1d6d758f27659025585d62bfd62b5808d7e274010352ecdd963ed05c744d9",
+      "Becoming.TurningInTime.log": "64c8470deed133e3fccd6ba717fdc4b46418b25865bb9b8b027c7bb43bc8fddb",
+      "Becoming.WayUnderARule.log": "4b333c8843d79258000e8188de147247a9cf2abde6f72a9b9001adae05845492",
       "Becoming.ReadingsPersist.log": "9e1e249da7d3ab6ae32d090d6f3a6698b45e07206a7687afd7c54353c6461b10",
-      "Becoming.LineOnAStock.log": "e6eeafaeb8e153a0fd4be59546651b3304e11bb9655cc0cd0f7516bd32517827",
+      "Becoming.LineOnAStock.log": "60ab097ea919338ac0ddc255f665ebb8b66ab4accb23e07947043fe7012a1cac",
       "Becoming.Stock.log": "92eec680d0d24bdee95ad947658daad4cb3059edd85693de18b8502fcd1484a8",
-      "Becoming.StockFlowBridge.log": "3298721b56db2e33a3d7f627a14aa2ebb519d974ad9c10dae449c81efeab3c82",
-      "Becoming.ScopeDynamics.log": "8583251b5beb5e2b90c3772124b32ae758efc8b6d5ed62e87b51838c26794a01",
+      "Becoming.StockFlowBridge.log": "f0ff55689117138d2744e0cc40cb56abd4c719d93622aca0c1485c893344cfe8",
+      "Becoming.ScopeDynamics.log": "9dfb6eeb10e2a0567db7d8058769eb217fa1ff923f2afff080dc99046e73838f",
       "Becoming.PolyCompositionCore.log": "86ce67213e5be9031fe4ca74fb23fd3b83189df4ae84bf44a5c9bd611b34f941",
       "Becoming.ContingentPlans.log": "753387085290f4c287fe368e9fbd2022507bfcd53ac7e247231596092f67441f",
       "Becoming.Actuation.log": "d13a5027bb8635f7490b168cd8e03907f7303b3dbded477dd9f5d1826fe796e6",
@@ -1914,47 +1970,47 @@
       "Becoming.Lifting.log": "794dda6cbdc654857500a70809ae786cf681e5065c1f240adad240543b9cd1a8",
       "Becoming.PremiseWitnesses.log": "9a7084f12e0aa47c66d9c2eb3561899d18a02b9115305303f988ac37a98d8ac6",
       "Becoming.RoutesToC.log": "1b0dfb0f2766b8f90c33128ef055ec9e1376685214e6439eb6c9eefedbc0e50b",
-      "Becoming.EndogenousOrder.log": "a14aefe32f2cf7341cbd0ef35891852541caa25ca56134f499717f61b6098cf7",
-      "OpenCarrierEmergence.MultiAgentHistory.log": "4c72e4ffebb9de45aafe235334a0b99b43cd5c8dfbaee4dbd1c602936fc627b6",
+      "Becoming.EndogenousOrder.log": "968747f39037be09256172081b68f267aacc19e1c10b21643ce60b16cb9988d3",
+      "OpenCarrierEmergence.MultiAgentHistory.log": "ccce1253d3ca8620701b234584e79f23548acff5133bf718b5549cb1fe1d4aae",
       "OpenCarrierEmergence.RenewalRichness.log": "1454ffd1afae1b91676e4063efdb6db859e0b7fdb09385e32a3db09109d992ff",
-      "OpenCarrierEmergence.Firewall.log": "a7fc8a2cb5db5d355cef4fc518f00253a4ae25d8859fc5b2d467eb562fb84a5d",
-      "OpenCarrierEmergence.Witnesses.log": "4c92283624da53d59a42fafa32246fa1b1ef61ae3d9c7f0d7de5082e42dae8be",
-      "OpenCarrierEmergence.log": "46e3a569d0a9e9ba45c2fd9ed41b36a6eae49c9d2c86e1803e227c79e03f38b6",
+      "OpenCarrierEmergence.Firewall.log": "1d3ee878e6be2d8b8fee82d8cbb05d8697a6955f66a841ca7867629114478f3d",
+      "OpenCarrierEmergence.Witnesses.log": "bad85ba6caa7a59767af5f76cb1c7e75af59f39f5e0fb9e9b06932d00c320c4a",
+      "OpenCarrierEmergence.log": "59eb3473b7fce45decea382454f03351386442f0ee8e64037fd0788c425b00c4",
       "OpenCarrierEmergence_CarrierDynamicsAxiomAudit.log": "22215d324607f2c65c1382da5aa740a77bfabab604748d0e8b7605171ca5f237",
       "OpenCarrierEmergence_CarrierDynamicsSignatures.log": "ac38dfc0342038a24b93319c4af1ece4f473cd39a67aea672f446af541258c37",
-      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": "e007352da57b8015524ddda2d7317bad31bb1264e6324f1d057462c355b3aeac",
-      "OpenCarrierEmergence_MultiAgentHistorySignatures.log": "50042ef5c1cc20e89a23a65eaa49847c142747203f77f0f2be10e74b127229e1",
+      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": "7459d2330946e0b53cf4050d3fb350caa3fd2fa2b5525e2eab0c02cafd19017f",
+      "OpenCarrierEmergence_MultiAgentHistorySignatures.log": "6281f0e060872ce0a76cfe4b9cc6b7b72266075d8462e571499454c29bcecf4c",
       "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": "c775635c21286209d4dd4860f3151e191cf7abb527c78bf7119416e3959b3ab2",
       "OpenCarrierEmergence_RenewalRichnessSignatures.log": "2e4c630294da072911376296bccc179586d65b9bd1944505ae6d3599f04c020f",
-      "OpenCarrierEmergence_FirewallAxiomAudit.log": "356e6d3a0334d72ac357d57e6b5befb903acab6d9f143bd23eb4840dc81b4727",
-      "OpenCarrierEmergence_FirewallSignatures.log": "98e003a414249bc4cb7a8641b4dcc4a8d8ad903dfb1b7b8891a8e2ee2c955ece",
-      "OpenCarrierEmergence_WitnessesAxiomAudit.log": "214e9a85b534bd5f1976712138c6f4b5bd58a772bf02707099356d3c61556f63",
-      "OpenCarrierEmergence_WitnessesSignatures.log": "963aecd7083cb97bb2b954a588819d60fd49438849c86eddbab13aeed366d576",
+      "OpenCarrierEmergence_FirewallAxiomAudit.log": "1549b0885a81bb1dc40eb8574b74bb40df4ef36f0c2d1f975ea85fa4124ce2b0",
+      "OpenCarrierEmergence_FirewallSignatures.log": "c480f89b9f8faee34b4b7c25d726ad971c44b2cc8a4f1980083f8147974cc125",
+      "OpenCarrierEmergence_WitnessesAxiomAudit.log": "9e81506217d73c5ad784a038ca3d51b49f9f5cc198f9bc4f76c383d61c32b836",
+      "OpenCarrierEmergence_WitnessesSignatures.log": "82e13a850c16fdf08b1e09aab05a486763cf1176f04e1ef3c96f145ac3da783d",
       "OpenCarrierEmergence_CarrierDynamicsEnvAudit.log": "8006118804859deef3fe6ab555e2409fdc092bfb214b1c16942931874eb2447d",
-      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": "362ddd9fc03ae9617311ff0d244d9b52d23efaa88761a66c6b077cbe70572a77",
+      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": "04a85af23fd510261582328d1322d1734dfa30bb3045e4c47c577134423310ea",
       "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": "e86b936ccc262b8e83ab53b4ba66d9bfad3ef68d673df2505f3912689ee21309",
-      "OpenCarrierEmergence_FirewallEnvAudit.log": "c3cde0a9a7bd3dd5dae3fa9d4611a18cdd8765a2228185a0586a02057c20e05d",
-      "OpenCarrierEmergence_WitnessesEnvAudit.log": "76aed1240ca1ffee26d627d163e0283bc7c2c578234ac6d8ce588669453a37d7",
-      "OpenCarrierEmergenceEnvAudit.log": "5b721efbd19a11f68212a3b9c71db41c1ae4001b1ecfdabbd0e7d8e1ff138fbe"
+      "OpenCarrierEmergence_FirewallEnvAudit.log": "ccf48acea4b5c3cdd2a693ab8e890203952d2dfee0aa2e4aa14d641424e35bac",
+      "OpenCarrierEmergence_WitnessesEnvAudit.log": "57f257a344e14ce8fc6bee6dac643fe99815c982ec499a07c9cf4033ed2e8b1e",
+      "OpenCarrierEmergenceEnvAudit.log": "bc2367bb4e7643c7363907d6aafb56a19167dd2664530bca36f21a93614cee1d"
     },
     "seconds": {
-      "version.log": 0.05,
-      "OpenCarrierEmergence.RenewalRichness.log": 0.91,
-      "OpenCarrierEmergence.Firewall.log": 0.46,
-      "OpenCarrierEmergence.Witnesses.log": 0.653,
-      "OpenCarrierEmergence.log": 0.283,
-      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": 0.285,
-      "OpenCarrierEmergence_RenewalRichnessSignatures.log": 0.259,
-      "OpenCarrierEmergence_FirewallAxiomAudit.log": 0.263,
-      "OpenCarrierEmergence_FirewallSignatures.log": 0.251,
-      "OpenCarrierEmergence_WitnessesAxiomAudit.log": 0.299,
-      "OpenCarrierEmergence_WitnessesSignatures.log": 0.28,
-      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": 1.005,
-      "OpenCarrierEmergence_FirewallEnvAudit.log": 1.118,
-      "OpenCarrierEmergence_WitnessesEnvAudit.log": 1.165,
-      "OpenCarrierEmergenceEnvAudit.log": 1.129
+      "version.log": 0.149,
+      "OpenCarrierEmergence.MultiAgentHistory.log": 1.261,
+      "OpenCarrierEmergence.Firewall.log": 1.133,
+      "OpenCarrierEmergence.Witnesses.log": 2.413,
+      "OpenCarrierEmergence.log": 0.813,
+      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": 0.822,
+      "OpenCarrierEmergence_MultiAgentHistorySignatures.log": 1.024,
+      "OpenCarrierEmergence_FirewallAxiomAudit.log": 0.598,
+      "OpenCarrierEmergence_FirewallSignatures.log": 1.203,
+      "OpenCarrierEmergence_WitnessesAxiomAudit.log": 0.849,
+      "OpenCarrierEmergence_WitnessesSignatures.log": 1.034,
+      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": 7.122,
+      "OpenCarrierEmergence_FirewallEnvAudit.log": 6.218,
+      "OpenCarrierEmergence_WitnessesEnvAudit.log": 3.309,
+      "OpenCarrierEmergenceEnvAudit.log": 3.256
     },
-    "wall_seconds": 5.64
+    "wall_seconds": 17.175
   },
   "inherited_receipts": {
     "RelationalRenewal": [
@@ -4626,17 +4682,33 @@
       "symbolic-flow/symbolic-flow-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
-    "Becoming.Optimum": [
-      "alignment-reals/alignment-reals-verification.json",
-      "becoming-reals/becoming-reals-verification.json",
+    "Becoming.Optimum.Base": [
       "becoming/becoming-verification.json",
-      "cat-closure/cat-closure-verification.json",
-      "frontier-b/frontier-b-verification.json",
-      "human-ai-colearning/human-ai-colearning-verification.json",
-      "info-theory-closure/info-theory-closure-verification.json",
-      "moving-feature-cone/moving-feature-cone-verification.json",
-      "quantitative-transfer/quantitative-transfer-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json"
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Optimum.Exchange": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Optimum.MultiTaker": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Optimum.LevelsAndCourses": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Optimum.Horizon": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Optimum.StandingLaws": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Optimum": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
     ],
     "Becoming.CoupledDrawers": [
       "alignment-reals/alignment-reals-verification.json",
@@ -6579,6 +6651,19 @@
     "Becoming.OpenComposition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OpeningCarrier.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Openness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.Base.lean": "5c0ee0003d0d7d26851ababb2326cb492a3741f61ceb67da2f0418967dc43fab",
+    "Becoming.Optimum.Base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.Exchange.lean": "5d2ec3ef8c8e086a2d3dc591198c6674d85816dcc573a749faf38f3f5eff300f",
+    "Becoming.Optimum.Exchange.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.Horizon.lean": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56",
+    "Becoming.Optimum.Horizon.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.LevelsAndCourses.lean": "3c94fc1473077d13d0f3185147abb74b90485cd7085d9734059210adc7c8810b",
+    "Becoming.Optimum.LevelsAndCourses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.MultiTaker.lean": "1a3ac2f319974c87deedbfa65bf48e839d8d0a140247f3f649b10805fc26e2bd",
+    "Becoming.Optimum.MultiTaker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.StandingLaws.lean": "aac3d0a8a82efb4fe0222524c1fd26d4761d27bb250f122531a4a0a4e5012dbf",
+    "Becoming.Optimum.StandingLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Optimum.lean": "c5201c536b0d81a3a57a0e124e8848c728ef99d36547ccc937fa7f374a78482c",
     "Becoming.Optimum.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OwnClass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Pace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6708,6 +6793,7 @@
     "OpenCarrierEmergence_WitnessesSignatures.lean": "91f2f98e52524d2f702c5df6fd0b2bea80cbcf15ab57b281167fe7fac97cd962",
     "OpenCarrierEmergence_WitnessesSignatures.log": "6828af72de81d02f531df7383ab6b76ae189aa5a55247e75df4f62728c561f79",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check_becoming.py": "22a09f87b3d22dc56fb5e5a85f4b5c03405b6cdeb12ec7bc4f99d50b17739a96",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

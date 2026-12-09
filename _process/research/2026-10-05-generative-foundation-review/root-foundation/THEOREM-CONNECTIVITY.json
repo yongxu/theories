@@ -1,10 +1,10 @@
 {
- "commit": "4fade619cf0544f25cf12c1bbbced746ea010976",
+ "commit": "76b0c76149bcd7c5aa08ba9e6462553e45826bf1",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261209T004433.949859Z",
+ "core_receipt_at_commit": "20261209T080937.195194Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 619,
- "constants": 91852,
+ "tracked_modules": 625,
+ "constants": 91867,
  "spine_theorems": 28564,
  "base": {
   "Process family": [
@@ -850,10 +850,6 @@
    11,
    18
   ],
-  "Becoming.Optimum": [
-   11,
-   509
-  ],
   "Becoming.CountedCodes": [
    11,
    32
@@ -1158,6 +1154,10 @@
    5,
    42
   ],
+  "Becoming.Optimum.Base": [
+   5,
+   27
+  ],
   "Becoming.FaultEnvelopes": [
    5,
    21
@@ -1229,6 +1229,10 @@
   "Becoming.MatchedCourses": [
    4,
    33
+  ],
+  "Becoming.Optimum.StandingLaws": [
+   4,
+   173
   ],
   "Becoming.Description": [
    4,
@@ -1433,6 +1437,10 @@
   "Becoming.Selection": [
    2,
    70
+  ],
+  "Becoming.Optimum.LevelsAndCourses": [
+   2,
+   78
   ],
   "Becoming.LoopReturn": [
    2,
@@ -1693,7 +1701,7 @@
  },
  "rings": {
   "core": {
-   "modules": 596,
+   "modules": 602,
    "theorems": 27379,
    "apart": 6087,
    "classes": {

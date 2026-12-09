@@ -395,6 +395,12 @@ import Becoming.PairFlow
 import Becoming.PairChance
 import Becoming.JointDraw
 import Becoming.Optimum
+import Becoming.Optimum.Base
+import Becoming.Optimum.Exchange
+import Becoming.Optimum.MultiTaker
+import Becoming.Optimum.LevelsAndCourses
+import Becoming.Optimum.Horizon
+import Becoming.Optimum.StandingLaws
 import Becoming.OptimumSeason
 import Becoming.CoupledDrawers
 import Becoming.SetPointOptimum

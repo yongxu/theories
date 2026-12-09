@@ -436,7 +436,7 @@
   {
     "audit_id": "P2.4",
     "declaration": "Becoming.Optimum.least_of_room",
-    "file": "becoming/Becoming/Optimum.lean",
+    "file": "becoming/Becoming/Optimum/Base.lean",
     "line": 610,
     "kind": "theorem",
     "axioms": [],
