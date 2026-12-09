@@ -298,6 +298,17 @@ fn step_tactic(
             Ok(vec![])
         }
         STactic::Unify(lhs, rhs) => {
+            if let crate::ast::SExpr::Hole(Some(tag)) = lhs {
+                if tag == "__wenli5_symm__" {
+                    return symm_tactic(ectx, goal, None);
+                }
+                if tag == "__wenli5_symm_arg__" {
+                    return symm_tactic(ectx, goal, Some(rhs));
+                }
+                if tag == "__wenli5_trans__" {
+                    return trans_tactic(ectx, goal, rhs);
+                }
+            }
             let (l_t, l_ty, _) = ectx.infer(&mut goal.ctx, lhs, 0)?;
             let (r_t, _) = ectx.check(&mut goal.ctx, rhs, &l_ty, &goal.eff, 0)?;
             ectx.unify_with_levels(&mut goal.ctx, &l_t, &r_t, 0)?;
@@ -4644,4 +4655,170 @@ fn contradict_tactic(
         target: false_ty,
         eff: goal.eff,
     }])
+}
+
+fn goal_as_deq(
+    ectx: &mut ElabContext<'_>,
+    goal: &Goal,
+    tactic_name: &str,
+) -> Result<(ConstId, ConstId, ConstId, Box<[Level]>, Box<[TaintEffect]>, ETerm, ETerm, ETerm), ElabError> {
+    let Some((eq_id, refl_id)) = ectx.find_eq_inductive() else {
+        return Err(ElabError::TacticFailed(format!(
+            "{} failed: no equality inductive in scope",
+            tactic_name
+        )));
+    };
+    let DeclKind::Inductive(eq_info) = &ectx.state.env.get(eq_id).unwrap().kind else {
+        unreachable!();
+    };
+    let eq_rec_id = eq_info.rec_id;
+    let norm = eterm_whnf(ectx.state, &goal.ctx, &goal.target, 0)?;
+    let (head, args) = unfold_eterm_apps(&norm);
+    let ETerm::Const(cid, eq_lvls, eq_effs) = head else {
+        return Err(ElabError::TacticFailed(format!(
+            "{} failed: goal {:?} is not an equality",
+            tactic_name, norm
+        )));
+    };
+    if *cid != eq_id || args.len() != 3 {
+        return Err(ElabError::TacticFailed(format!(
+            "{} failed: goal {:?} is not an equality",
+            tactic_name, norm
+        )));
+    }
+    Ok((
+        eq_id,
+        refl_id,
+        eq_rec_id,
+        eq_lvls.clone(),
+        eq_effs.clone(),
+        args[0].clone(),
+        args[1].clone(),
+        args[2].clone(),
+    ))
+}
+
+/// `对称` / `对称 h`: `DEq A a b` -> `DEq A b a` via `build_sym_eq_term`.
+fn symm_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    arg: Option<&crate::ast::SExpr>,
+) -> Result<Vec<Goal>, ElabError> {
+    let (eq_id, refl_id, eq_rec_id, eq_lvls, eq_effs, carrier_ty, goal_lhs, goal_rhs) =
+        goal_as_deq(ectx, &goal, "对称 / symm")?;
+    let swapped_ty = mk_eterm_apps(
+        ETerm::Const(eq_id, eq_lvls.clone(), eq_effs.clone()),
+        vec![carrier_ty.clone(), goal_rhs.clone(), goal_lhs.clone()],
+    );
+    if let Some(pf_expr) = arg {
+        let (pf_t, pf_eff) = ectx.check(&mut goal.ctx, pf_expr, &swapped_ty, &goal.eff, 0)?;
+        if !pf_eff.le_taint(&goal.eff) {
+            return Err(ElabError::TaintDrop(String::from(
+                "对称 witness taint exceeds goal effect",
+            )));
+        }
+        let sol = build_sym_eq_term(
+            eq_id,
+            refl_id,
+            eq_rec_id,
+            &eq_lvls,
+            &eq_effs,
+            &carrier_ty,
+            &goal_rhs,
+            &goal_lhs,
+            &pf_eff,
+            pf_t,
+        );
+        ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+        return Ok(vec![]);
+    }
+    let sub_m = ectx
+        .state
+        .fresh_meta(&goal.ctx, swapped_ty.clone(), goal.eff.clone());
+    let ETerm::Meta(sub_id, _) = sub_m else {
+        unreachable!();
+    };
+    let sol = build_sym_eq_term(
+        eq_id,
+        refl_id,
+        eq_rec_id,
+        &eq_lvls,
+        &eq_effs,
+        &carrier_ty,
+        &goal_rhs,
+        &goal_lhs,
+        &goal.eff,
+        sub_m,
+    );
+    ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+    Ok(vec![Goal {
+        meta_id: sub_id,
+        ctx: goal.ctx,
+        target: swapped_ty,
+        eff: goal.eff,
+    }])
+}
+
+/// `传递 mid`: splits `DEq A a c` into `DEq A a mid` and `DEq A mid c` via `build_eq_trans_term`.
+fn trans_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    mid_expr: &crate::ast::SExpr,
+) -> Result<Vec<Goal>, ElabError> {
+    let (eq_id, _refl_id, eq_rec_id, eq_lvls, eq_effs, carrier_ty, goal_lhs, goal_rhs) =
+        goal_as_deq(ectx, &goal, "传递 / trans")?;
+    let (mid_t, mid_eff) = ectx.check(&mut goal.ctx, mid_expr, &carrier_ty, &goal.eff, 0)?;
+    if !mid_eff.le_taint(&goal.eff) {
+        return Err(ElabError::TaintDrop(String::from(
+            "传递 midpoint taint exceeds goal effect",
+        )));
+    }
+    let left_ty = mk_eterm_apps(
+        ETerm::Const(eq_id, eq_lvls.clone(), eq_effs.clone()),
+        vec![carrier_ty.clone(), goal_lhs.clone(), mid_t.clone()],
+    );
+    let right_ty = mk_eterm_apps(
+        ETerm::Const(eq_id, eq_lvls.clone(), eq_effs.clone()),
+        vec![carrier_ty.clone(), mid_t.clone(), goal_rhs.clone()],
+    );
+    let m1 = ectx
+        .state
+        .fresh_meta(&goal.ctx, left_ty.clone(), goal.eff.clone());
+    let ETerm::Meta(m1_id, _) = m1 else {
+        unreachable!();
+    };
+    let m2 = ectx
+        .state
+        .fresh_meta(&goal.ctx, right_ty.clone(), goal.eff.clone());
+    let ETerm::Meta(m2_id, _) = m2 else {
+        unreachable!();
+    };
+    let sol = build_eq_trans_term(
+        eq_id,
+        eq_rec_id,
+        &eq_lvls,
+        &eq_effs,
+        &carrier_ty,
+        &goal_lhs,
+        &mid_t,
+        &goal_rhs,
+        &goal.eff,
+        m1,
+        m2,
+    );
+    ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+    Ok(vec![
+        Goal {
+            meta_id: m1_id,
+            ctx: goal.ctx.clone(),
+            target: left_ty,
+            eff: goal.eff.clone(),
+        },
+        Goal {
+            meta_id: m2_id,
+            ctx: goal.ctx,
+            target: right_ty,
+            eff: goal.eff,
+        },
+    ])
 }
