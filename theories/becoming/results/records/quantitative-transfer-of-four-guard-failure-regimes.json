@@ -294,7 +294,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/quantitative-transfer-verification.json",
       "role": "receipt",
-      "sha256": "647e1955a29aac3db3f411d397c82417baa2cb63d1b6f62aa9edfc2d892c0f49",
+      "sha256": "1f8e6ef7a98703c6dedfedc2563eb8743a2eaa48aeb393422057df7ae36a5aa5",
       "declarations": []
     }
   ],

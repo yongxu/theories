@@ -179,7 +179,7 @@
     "en": "The exact penalty: a penalty beyond the value of a constraint makes the constrained optimum an unconstrained one (Zangwill 1967), here a lump-sum coupling whose threshold is the value gap itself; the yield given up by managing a prey for its predators' needs (May and others 1979; Pikitch and others 2012); impact penalties, whose coefficient trades task reward against side effects (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the gap is exact for every renewal law bounded by r and by q at or above the need, the thresholds cover every order rising with the worth and are attained on both sides, and the break is a law of the dependence web. Reading: what keeping forgoes is no fixed sum; where the need lies above every level of greatest renewal it grows with the horizon, so far-sight outweighs every coupling fixed in total.",
     "zh": "精确罚函数：超过约束之值的罚使受约束的最优成为无约束的最优（Zangwill 1967），此处为整体耦合，其阈值即值差本身；为捕食者的需要管理猎物所放弃的产量（May 等 1979；Pikitch 等 2012）；影响惩罚，其系数在任务回报与副作用之间权衡（Krakovna 等 2019；Turner、Hadfield-Menell 与 Tadepalli 2020）。在脊柱上，值差对每个以 r 为界、在所需之上以 q 为界的更新之律都精确，阈值覆盖每个随该值升高之序并在两侧都取得，打破是依存网的律。读法：保持所放弃者不是固定之数；所需高于每个最大更新的水平时它随视野增长，故远见胜过每个总量固定的耦合。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
   "aliases": [
     "keeping forgoes the renewal at the need",
     "what keeping a dependence forgoes over a horizon",
@@ -211,7 +211,7 @@
           "en": "Each step leaving at most the level with what is given; a renewal law bounded by r.",
           "zh": "每步所留不超过水平加所给；以 r 为界的更新之律。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     },
     {
@@ -234,7 +234,7 @@
           "en": "An order rising with the worth across the horizon.",
           "zh": "随视野内该值升高之序。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     }
   ],
@@ -277,7 +277,17 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Optimum.drawnAt",
+        "Becoming.Optimum.level_add_drawn_of_within",
+        "Becoming.Optimum.sub_le_sub_right_of_le"
+      ],
+      "sha256": "3c94fc1473077d13d0f3185147abb74b90485cd7085d9734059210adc7c8810b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Flow.Balances.drawnAt_eq",
@@ -307,7 +317,6 @@
         "Becoming.Optimum.continued_kept_frontier",
         "Becoming.Optimum.continued_le",
         "Becoming.Optimum.continued_open",
-        "Becoming.Optimum.drawnAt",
         "Becoming.Optimum.drawnAt_le_of",
         "Becoming.Optimum.drawnOver",
         "Becoming.Optimum.drawn_add_shortfall_after_up_to",
@@ -332,11 +341,9 @@
         "Becoming.Optimum.keeping_le_most",
         "Becoming.Optimum.keeps_or_below",
         "Becoming.Optimum.keeps_or_drops",
-        "Becoming.Optimum.level_add_drawn_of_within",
         "Becoming.Optimum.lt_of_forgone_below",
         "Becoming.Optimum.lt_of_forgone_beyond",
         "Becoming.Optimum.open_le_most",
-        "Becoming.Optimum.sub_le_sub_right_of_le",
         "Becoming.Optimum.sum_add_shortfall",
         "Becoming.Optimum.sum_add_shortfall_up_to",
         "Becoming.Optimum.sum_eq_of_eq",
@@ -347,7 +354,7 @@
         "Becoming.Web.frontier_keeps",
         "Becoming.Web.frontier_keeps_above"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
@@ -435,15 +442,22 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.LevelsAndCourses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Horizon",
       "success_pointer": "/status",
       "success_value": "passed"
     },

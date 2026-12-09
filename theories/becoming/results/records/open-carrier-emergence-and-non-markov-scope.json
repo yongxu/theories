@@ -202,7 +202,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "430072fdaedd4a5e64d4e0ed5c8324bb25043783545357e0701345f44cbfdb49"
+      "sha256": "698d8b32c0176931544a2a11f0aff4785bd9b02cb03224796df8a11313f2ea87"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/check_open_carrier_emergence.py",

@@ -8,13 +8,13 @@
 
 ## 1. Zero-Axiom Core Topology (`Becoming/`, `Init`-only)
 
-- **Receipt UTC:** `20261209T004433.949859Z` (`leanprover/lean4:v4.30.0-rc2`)
-- **Total `Becoming.*` files:** `616` (`488,481` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `135` · **1-importer leaves:** `132`
+- **Receipt UTC:** `20261209T080937.195194Z` (`leanprover/lean4:v4.30.0-rc2`)
+- **Total `Becoming.*` files:** `622` (`488,547` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `135` · **1-importer leaves:** `133`
 
 | Logical Layer | Files | Role in `Seeing the Way` |
 |---|---:|---|
 | `mother_kernel` | `25` | `Becoming.Kernel.*` + high-fan-in (`>= 19` importers) structural hubs |
-| `core_developments` | `438` | Mid-tier theorems & multi-step relational machinery |
+| `core_developments` | `444` | Mid-tier theorems & multi-step relational machinery |
 | `bridges_and_adapters` | `9` | Thin adapters & cross-carrier connectors |
 | `witnesses_and_instances` | `37` | Sharpness counterexamples, finite plants, runs, and witnesses |
 | `standalone_unmapped_yet` | `106` | Independent zero-importer domain developments preserved under Rule 2 |
@@ -70,7 +70,6 @@
 
 | Monolith Core Files (`>= 3,500` LOC) | LOC | Record Bindings | Source |
 |---|---:|---:|---|
-| `Becoming.Optimum` | `9,578` | `18` | [Optimum.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean) |
 | `Becoming.Weightings` | `6,462` | `11` | [Weightings.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean) |
 | `Becoming.Counting` | `5,061` | `6` | [Counting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counting.lean) |
 | `Becoming.EndogenousDetectionRace` | `4,668` | `1` | [EndogenousDetectionRace.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean) |

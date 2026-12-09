@@ -111,7 +111,7 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             self.assertIn(mod, core.KERNEL, f"{mod} missing from check_becoming.KERNEL")
             self.assertIn(mod, core.CORE, f"{mod} missing from check_becoming.CORE")
             self.assertEqual(len(index.get(mod, [])), 1, f"{mod} must resolve uniquely in module_index")
-        self.assertEqual(len(core.CORE), 596, f"Expected 596 CORE modules, got {len(core.CORE)}")
+        self.assertEqual(len(core.CORE), 602, f"Expected 602 CORE modules, got {len(core.CORE)}")
         kernel_closure = core.closure(index, core.KERNEL)
         self.assertEqual(
             sorted(kernel_closure),

@@ -87,7 +87,7 @@ BASELINE_UNALIASED_HIJACK_RESIDUALS: dict[str, tuple[str, str]] = {
     "跃": ("随", "随流"),
 }
 
-BASELINE_NAME_CHECKED_ONLY_MAX = 202
+BASELINE_NAME_CHECKED_ONLY_MAX = 200
 BASELINE_UNUSED_IN_DERIVED_MAX = 113
 BASELINE_FORMAL_CWM_OVERLAP = frozenset({
     "正", "义",
@@ -115,7 +115,7 @@ LEAN_ANCHOR_PROOFS: list[tuple[str, str, str]] = [
     ("becoming/Becoming/Kernel/Modal.lean", "def Gfp", "S → Prop"),
     ("quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean", "theorem quantum_classical_equiv_iff_subsingleton", "Subsingleton n"),
     ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "def tierB_li", "∃ x, P x"),
-    ("becoming/Becoming/Optimum.lean", "def Room", "Exceeds ds o'' o"),
+    ("becoming/Becoming/Optimum/Base.lean", "def Room", "Exceeds ds o'' o"),
     ("constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean", "def IsNonnegSupermartingale", "∑ o : Obs, (K h).w o * M (o :: h) ≤ M h"),
     ("constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean", "theorem anytime_ville_inequality", "treeProb K (crossed M (1 / α)) [] T ≤ α"),
     ("quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean", "theorem l3_no_faithful_qubit_pair_broadcasting", "thirdMixture zeroQubit plusState"),
@@ -434,7 +434,7 @@ class DaoliGlyphSemanticsRatchetTests(unittest.TestCase):
         errs_use = audit_glyph_semantics(bad_new_use, LEAN_BASE)["errors"]
         self.assertTrue(any("New uncatalogued common-word use of '随'" in e for e in errs_use), errs_use)
 
-        # 7. Increasing name_checked_only count above baseline 202
+        # 7. Increasing name_checked_only count above baseline 200
         bad_nco = copy.deepcopy(base)
         bad_nco["derived"].append({
             "char": "测测测"[0] if False else "讬",

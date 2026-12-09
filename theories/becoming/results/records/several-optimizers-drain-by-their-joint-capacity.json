@@ -95,7 +95,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
       "detail": {
         "en": "restrained: the first taker takes nothing and the second draws, leaving a unit at the source; it is no mutual best response, whatever the listings (Optimum.TwoTakers.restrained_not_mutual).",
         "zh": "restrained：第一个取者不取，第二个汲取，源留一个单位；无论列表如何，它都不是相互最优回应（Optimum.TwoTakers.restrained_not_mutual）。"
@@ -122,7 +122,7 @@
     "en": "The tragedy of the commons (Hardin 1968), open access (Gordon 1954) and the overappropriation of common-pool resource games (Ostrom, Gardner and Walker 1994), in the limit where the condition couples into no optimizer: the drain is the whole joint capacity. Reading: a commons none of its users couples into is drained by the sum of their capacities, whether they act each alone or together; what keeps it is a coupling into it or a lowered capacity, which the rules, monitoring and graduated sanctions Ostrom (1990) found communities use can supply, those means themselves not modelled here; over a horizon a coupling for each step met keeps it, among drawers in turn, only where it reaches the need, and drawing at once with no pivotal drawer the drain stays perfect at every coupling.",
     "zh": "公地悲剧（Hardin 1968）、开放进入（Gordon 1954）与公共池塘资源博弈的过度占用（Ostrom、Gardner 与 Walker 1994），在该条件不耦合进任何优化者的极限：抽干是全部合计容量。读法：其使用者都不耦合入的公地，被它们的容量之和抽干，不论各自独行还是一起；保住它的是耦合入它或降低容量，Ostrom（1990）发现社群所用的规则、监督与分级制裁可以提供这两者，这些手段本身此处没有建模；在视野上，对轮流的抽取者，需要每被满足一步的耦合只在不低于需要时保住它，同时抽取而无关键抽取者时抽尽在每个耦合下仍完美。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
   "aliases": [
     "several optimizers drain by their joint capacity",
     "a mutual best response beyond",
@@ -153,7 +153,7 @@
           "en": "Each optimizer's lists apart without repetition, its family holding a condition.",
           "zh": "每个优化者的列表分开且无重复，其族含一个条件。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean"
       }
     },
     {
@@ -219,7 +219,17 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Optimum.Drain.storeOrder",
+        "Becoming.Optimum.Drain.storeOrder_rising",
+        "Becoming.Optimum.Rising"
+      ],
+      "sha256": "5c0ee0003d0d7d26851ababb2326cb492a3741f61ceb67da2f0418967dc43fab"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Flow.ActsWithin",
@@ -229,12 +239,20 @@
         "Becoming.Flow.restTaken",
         "Becoming.Optimum.Above.full",
         "Becoming.Optimum.Drain.before",
-        "Becoming.Optimum.Drain.storeOrder",
-        "Becoming.Optimum.Drain.storeOrder_rising",
         "Becoming.Optimum.Drain.store_source_distinct",
+        "Becoming.Optimum.above_nothing",
+        "Becoming.Optimum.optimum_beyond",
+        "Becoming.sub_lt_self_iff",
+        "Becoming.total_split"
+      ],
+      "sha256": "5d2ec3ef8c8e086a2d3dc591198c6674d85816dcc573a749faf38f3f5eff300f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
+      "role": "proof",
+      "declarations": [
         "Becoming.Optimum.MutualBest",
         "Becoming.Optimum.MutualBest.full",
-        "Becoming.Optimum.Rising",
         "Becoming.Optimum.TwoTakers.Member",
         "Becoming.Optimum.TwoTakers.capOf",
         "Becoming.Optimum.TwoTakers.drained",
@@ -254,18 +272,14 @@
         "Becoming.Optimum.TwoTakers.restrained_not_mutual",
         "Becoming.Optimum.TwoTakers.takers",
         "Becoming.Optimum.TwoTakers.within_slack_jointly_below",
-        "Becoming.Optimum.above_nothing",
         "Becoming.Optimum.alone",
         "Becoming.Optimum.alone_self",
         "Becoming.Optimum.mutual_as_one",
         "Becoming.Optimum.mutual_beyond",
         "Becoming.Optimum.mutual_lowers_iff",
-        "Becoming.Optimum.optimum_beyond",
-        "Becoming.Web.mutual_broken_iff_capacity",
-        "Becoming.sub_lt_self_iff",
-        "Becoming.total_split"
+        "Becoming.Web.mutual_broken_iff_capacity"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "1a3ac2f319974c87deedbfa65bf48e839d8d0a140247f3f649b10805fc26e2bd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
@@ -356,15 +370,29 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Base",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Exchange",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.MultiTaker",
       "success_pointer": "/status",
       "success_value": "passed"
     },
