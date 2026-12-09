@@ -9,7 +9,7 @@
 | Step | Time | What You Verify Directly |
 |---|---:|---|
 | [Step 0](#step-0-3-min--palomar-thin-challenge--provenance-matrix) | ~3 min | `0`-import, `≤100`-line [Challenge.lean](../../../palomar/Challenge.lean) (`12` core theorems) checked `0`-axiom against `Solution.lean` (`verify_palomar.py`) + classical vs. original [PROVENANCE.md](PROVENANCE.md) matrix |
-| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`619` closure / `596` core / `40,776` decls / `28,622` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
+| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`619` closure / `596` core / `40,793` decls / `28,638` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
 | [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`139/139`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`10` checks, `20` examples, `13` stylised proposals) + unified `tools/daoli.py`, Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `512` core unit + `188` E2E = `700` tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
@@ -53,8 +53,8 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261208T000344.430853Z`, `prelude_only= True`.
-- `closure= 619`, `core= 596`, `decls= 40776`, `thms= 28622`, and `authored_axioms= 0`.
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261209T004433.949859Z`, `prelude_only= True`.
+- `closure= 619`, `core= 596`, `decls= 40793`, `thms= 28638`, and `authored_axioms= 0`.
 - `generated_axiom_entries= 469` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
 - *(Optional, outside the 60-minute window)*: to rebuild all `619` closure modules (`596` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../../MAP.md#check-the-proofs-yourself).
 

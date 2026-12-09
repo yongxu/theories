@@ -4,7 +4,7 @@
 
 *本版落后于英文版：它依 2026 年 12 月 9 日的[英文版](README.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
 
-> **2026 年 12 月增量与分流说明：** 本审查包各专题卷宗基于 2026 年 11 月快照撰写（含 `11 月 23–25 日`增补）。截至 2026 年 12 月 9 日，形式主干已增至 `619` 闭包（`596` 核心、`28,622` 条定理）+ `139/139` 个算析拓域模块（`94` Mathlib + `45` 非 Mathlib）、`36/36` 篇本地论文、`825` 项登记结果，且 `Unified Wen 3.0`（`WEN6` `M0–M5`）已完成 `9/9` L0 核 `374` 条 `0`-公理 `↔` 桥与 `293` 条 Wall-4 元定理自证；对齐护轨器为 `10` 项检查、`512` 项核心单元 + `188` 项端到端 = `700` 项 `-O` 测试；`CANONICAL-MAP.md` 已于 12 月 7 日归档（实时拓扑与收口全景请看 [KERNEL.zh.md](../KERNEL.zh.md)、[KERNEL-INDEX.md](../results/KERNEL-INDEX.md)、[经纬活镜](../LIVING-LENSES.zh.md) 与 [终态收敛总图](../topics/FINAL-FORM-CONVERGENCE.zh.md)）；[`THEWAY.md`](../../../THEWAY.md) 为 2026 年 12 月 6 日凝练版，11 月 27 日初版归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)。**当前状态：** 尚无外部独立人工审查记录（`STATUS: AWAITING_EXTERNAL_HUMAN_REVIEW`），外部审稿邀请与盲审回传模板见 [`EXTERNAL-COLD-READ-INVITATION.zh.md`](EXTERNAL-COLD-READ-INVITATION.zh.md)。
+> **2026 年 12 月增量与分流说明：** 本审查包各专题卷宗基于 2026 年 11 月快照撰写（含 `11 月 23–25 日`增补）。截至 2026 年 12 月 9 日，形式主干已增至 `619` 闭包（`596` 核心、`28,638` 条定理）+ `139/139` 个算析拓域模块（`94` Mathlib + `45` 非 Mathlib）、`36/36` 篇本地论文、`825` 项登记结果，且 `Unified Wen 3.0`（`WEN6` `M0–M5`）已完成 `9/9` L0 核 `374` 条 `0`-公理 `↔` 桥与 `293` 条 Wall-4 元定理自证；对齐护轨器为 `10` 项检查、`512` 项核心单元 + `188` 项端到端 = `700` 项 `-O` 测试；`CANONICAL-MAP.md` 已于 12 月 7 日归档（实时拓扑与收口全景请看 [KERNEL.zh.md](../KERNEL.zh.md)、[KERNEL-INDEX.md](../results/KERNEL-INDEX.md)、[经纬活镜](../LIVING-LENSES.zh.md) 与 [终态收敛总图](../topics/FINAL-FORM-CONVERGENCE.zh.md)）；[`THEWAY.md`](../../../THEWAY.md) 为 2026 年 12 月 6 日凝练版，11 月 27 日初版归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)。**当前状态：** 尚无外部独立人工审查记录（`STATUS: AWAITING_EXTERNAL_HUMAN_REVIEW`），外部审稿邀请与盲审回传模板见 [`EXTERNAL-COLD-READ-INVITATION.zh.md`](EXTERNAL-COLD-READ-INVITATION.zh.md)。
 
 从[自己熟悉的领域](#请审什么)选一条来看。定理用到的前提，正文有没有遗漏？回到古文的上下文，这样读还讲得通吗？两种解释都说得通时，怎样的观察能分出高下？每份材料都列出可供核对的原文、证明或观测。只答一条也欢迎。
 
@@ -12,7 +12,7 @@
 
 | 域 / 桥面 | 直接入口 | 所持内容（以二不推 `⊭` 隔断） |
 |---|---|---|
-| **1. 理（形式推演，`⊢`）** | [形式数学核](../KERNEL.zh.md) | 严格限定在明示 Lean 4 模型内证明：`619` 闭包（`596` 核心）`0` 公理 `Init` 模块（`28,622` 条定理），以及 `139/139` `v4.30.0-rc2` 算析拓域模块（`94` Mathlib + `45` 非 Mathlib；含 `OpenOntology`、`OpenConcern`、`CoAlignmentGrandUnification`、`AlignmentDeepFrontiers` 等）。 |
+| **1. 理（形式推演，`⊢`）** | [形式数学核](../KERNEL.zh.md) | 严格限定在明示 Lean 4 模型内证明：`619` 闭包（`596` 核心）`0` 公理 `Init` 模块（`28,638` 条定理），以及 `139/139` `v4.30.0-rc2` 算析拓域模块（`94` Mathlib + `45` 非 Mathlib；含 `OpenOntology`、`OpenConcern`、`CoAlignmentGrandUnification`、`AlignmentDeepFrontiers` 等）。 |
 | **2. 用（实证与工程，`▷`）** | [检验（`TESTS.zh.md`）](../../../TESTS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) | 跨过**模世之界**（`验 ⊭`：有限不证成永恒，失败前置公开）的真实系统与试界场；对齐护轨器（`tools/daoli.py`，`10` 项检查 / `512` 项核心单元 + `188` 项端到端 = `700` 项 `-O` 测试）与 `B1`–`B5`、`WE1-PNG`、`EX1`–`EX9` 试界场。 |
 | **3. 向〔生〕（开放伦理立向，`∅_dyn`）** | [《道》（`THEWAY.md`）](../../../THEWAY.md) | **2026 年 12 月 6 日凝练版（2026 年 11 月 27 日开篇往来初版归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)），隔着已证「律义之界」（`ParamIndep.not_entails`，零条 Lean 定理锚点）置于动力学之旁——是一项开放的伦理提议（生生），非数学定理或玄学。** |
 | **4. 公（公共桥面，`⇄`）** | [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [标准术语](../../../TERMINOLOGY.md) | 无执宰者（`无主 / 自协`）的跨传统与双语索引（`1,187` 条对照试读），严格遵循 `Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`。 |

@@ -12,7 +12,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 599 | 27,865 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 599 | 27,869 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 20 | 1,187 |
 | [Becoming active periphery](lean-declarations/becoming-periphery.md) | 866 | 18,994 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |

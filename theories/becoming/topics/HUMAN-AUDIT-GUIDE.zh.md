@@ -11,7 +11,7 @@
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
 | [第零步](#step-0) | 约 3 分钟 | 零导入、`≤100` 行极简挑战接口 [Challenge.lean](../../../palomar/Challenge.lean)（`12` 条核心定理）对 `Solution.lean` 的零公理核验（`verify_palomar.py`）+ 经典先例／原创新意／失败边界 [PROVENANCE.zh.md](PROVENANCE.zh.md) |
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`619` 闭包／`596` 核心／`40,776` 声明／`28,622` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`619` 闭包／`596` 核心／`40,793` 声明／`28,638` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`139/139`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`10` 项检查、`20` 示例、`13` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `512` 项核心单元 + `188` 项端到端 = `700` 项测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
@@ -57,8 +57,8 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261208T000344.430853Z`、`prelude_only= True`。
-- `closure= 619`、`core= 596`、`decls= 40776`、`thms= 28622`，且 `authored_axioms= 0`。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261209T004433.949859Z`、`prelude_only= True`。
+- `closure= 619`、`core= 596`、`decls= 40793`、`thms= 28638`，且 `authored_axioms= 0`。
 - `generated_axiom_entries= 469`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
 - *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `619` 个闭包模块（`596` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../../MAP.md#check-the-proofs-yourself)。
 
