@@ -344,10 +344,12 @@ function computePlan(opts) {
         f.startsWith("daoli-wasm/wen-meta/") ||
         f.startsWith("daoli-wasm/wen-core/") ||
         f.startsWith("daoli-wasm/wen-ideal/") ||
+        f.startsWith("daoli-wasm/wen-li/") ||
         f.startsWith("daoli-wasm/wen-equivalence/") ||
         ((f.startsWith("daoli-wasm/tests/test_wen6_") ||
           f.startsWith("daoli-wasm/tests/test_wen7_") ||
-          f.startsWith("daoli-wasm/tests/test_wen8_")) &&
+          f.startsWith("daoli-wasm/tests/test_wen8_") ||
+          f.startsWith("daoli-wasm/tests/test_wen9_")) &&
           f.endsWith(".mjs"))
       ) {
         selectedStages.add("24");
@@ -1006,6 +1008,13 @@ if (activeStages.has("24")) {
     "24u. WFB2 文基自述.wen -> FiniteBasisRefinementEquiv static/WASM gate (--no-lean)",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-becoming/verify_wfb1.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24v. WENLI1-5 文理 self-verification gate (6 proof modules + 37 tampers + 文理执核 + stage2==stage3)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-li/verify_wen_li_self.py"],
     repoRoot,
     wen6InnerEnv,
   );

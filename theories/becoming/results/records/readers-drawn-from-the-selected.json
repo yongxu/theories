@@ -179,7 +179,7 @@
       "interface": {
         "output": {
           "en": "A rule read monotonically from the share locks, and stays locked, from a locked configuration.",
-          "zh": "从份额单调读出的规则自锁定构形起锁定并保持。"
+          "zh": "自份额单调所得的更新自锁定构形起保持不变并延续。"
         },
         "input": {
           "en": "The pool, shown to read the share; the agreement of rule in force and rule read at a reading step.",
@@ -313,7 +313,7 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "b8fe9a7ab9eb9e4b8fc20775589a23355ac8a0050899370243eddd3b6edd023f"
+      "sha256": "0baa05cd242dffe92d0b32eb2a570bd306d46fbe3dcb45f02afd2aedbe380adf"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.md",

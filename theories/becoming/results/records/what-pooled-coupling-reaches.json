@@ -28,8 +28,8 @@
       ]
     },
     {
-      "en": "With the rest of the exchange fixed and balance on what the closure couples into, where every member of a part lies beyond a pool's coupling closure, each formation within it couples the levels with and without the part alike at every step, and every selection through the pooled coupling of any group within it selects them alike; Flow.unselected_beyond_coupling_all, the law of one formation's closure, is proved as the case of the pool of that formation.",
-      "zh": "其余交换固定、并在闭包所耦合入者上平衡时，一个部分的每个成员都在一组的耦合闭包之外，则闭包内每个形成在每一步都把有与无此部分的水平耦合得无别，经闭包内任一组合起来之耦合的每个选择都把它们选得相同；一个形成之闭包的律 Flow.unselected_beyond_coupling_all 作为该形成之池的情形证明。",
+      "en": "With the rest of the exchange fixed and balance on what the closure couples into, where every member of a part falls outside a pool's coupling closure, each formation within it couples the levels with and without the part alike at every step, and every selection through the pooled coupling of any group within it selects them alike; Flow.unselected_beyond_coupling_all, the law of one formation's closure, is proved as the case of the pool of that formation.",
+      "zh": "其余交换固定、并在闭包所耦合入者上平衡时，一个部分的每个成员都在一组的耦合闭包所不及之处，则闭包内每个形成在每一步都把有与无此部分的水平耦合得无别，经闭包内任一组合起来之耦合的每个选择都把它们选得相同；一个形成之闭包的律 Flow.unselected_beyond_coupling_all 作为该形成之池的情形证明。",
       "declarations": [
         "Becoming.Flow.uncoupled_beyond_pool",
         "Becoming.Flow.unselected_beyond_pool",
@@ -80,8 +80,8 @@
       ]
     },
     {
-      "en": "Under the same conditions, a formation that couples the two flows apart up to a step lies beyond the pool's coupling closure. A formation whose admission the act changes at a step is one: its admission there is a selection through the pooled coupling of every group holding it, from that step on, and of no group within the closure at any step.",
-      "zh": "在同样的条件下，到某步为止经其耦合使两条流有别的形成在这组的耦合闭包之外。接纳在某步被动作改变的形成就是这样的形成：它在那一步的接纳，从那一步起是经每个含有它的组合起来之耦合的选择，在任何一步都不是经闭包内任何组的选择。",
+      "en": "Under the same conditions, a formation that couples the two flows apart up to a step falls outside the pool's coupling closure. A formation whose admission the act changes at a step is one: its admission there is a selection through the pooled coupling of every group holding it, from that step on, and of no group within the closure at any step.",
+      "zh": "在同样的条件下，到某步为止经其耦合使两条流有别的形成在这组的耦合闭包所不及之处。接纳在某步被动作改变的形成就是这样的形成：它在那一步的接纳，从那一步起是经每个含有它的组合起来之耦合的选择，在任何一步都不是经闭包内任何组的选择。",
       "declarations": [
         "Becoming.Flow.apart_beyond_pool",
         "Becoming.Flow.act_selected_by_pool"
@@ -89,14 +89,14 @@
     },
     {
       "en": "With a list holding exactly a pool's members and each member's coupling of the two flows decided, a pool separating them has a member that couples them apart, lying beyond the acting pool's coupling closure.",
-      "zh": "一个列表恰列出一组的成员、每个成员对两条流的耦合已判定时，分开两者的组有一个经其耦合使它们有别的成员，它在行动之组的耦合闭包之外。",
+      "zh": "一个列表恰列出一组的成员、每个成员对两条流的耦合已判定时，分开两者的组有一个经其耦合使它们有别的成员，它在行动之组的耦合闭包所不及之处。",
       "declarations": [
         "Becoming.Flow.separating_member_beyond"
       ]
     },
     {
-      "en": "In Clearing the source and the dweller follow one law reading no level in both worlds, and the clearer's act differs only beyond its coupling closure. So the pool of the clearer and its source selects the two worlds alike at every step, the dweller lies beyond the clearer's closure, and every pool holding the dweller separates them by its admission at the third step, as no pool within it does.",
-      "zh": "Clearing 中，来源与栖居者在两个世界中遵从一个不读任何水平的律，清除者的动作只在其耦合闭包之外不同。所以清除者与其来源这一组在每一步都把清除的与不清除的世界选得相同，栖居者在清除者的闭包之外，每个含有栖居者的组以栖居者在第三步的接纳分开它们，而该闭包内没有哪个组如此。",
+      "en": "In Clearing the source and the dweller follow one law reading no level in both worlds, and the clearer's act differs only outside its coupling closure. So the pool of the clearer and its source selects the two worlds alike at every step, the dweller falls outside the clearer's closure, and every pool holding the dweller separates them by its admission at the third step, as no pool within it does.",
+      "zh": "Clearing 中，来源与栖居者在两个世界中遵从一个不读任何水平的律，清除者的动作只在其耦合闭包所不及之处不同。所以清除者与其来源这一组在每一步都把清除的与不清除的世界选得相同，栖居者在清除者的闭包之外，每个含有栖居者的组以栖居者在第三步的接纳分开它们，而该闭包内没有哪个组如此。",
       "declarations": [
         "Becoming.Clearing.restLaw",
         "Becoming.Clearing.restLaw_through",
@@ -172,7 +172,7 @@
   },
   "correspondence": {
     "en": "The chapter's section 7.4, restated by M1 on 18 October 2026, read \"alignment for all is pooled coupling across intelligences\" as an open Interpretation, adopted on 19 October 2026 by its place in one account (DELEGATED-CHOICES D45), and section 7.3 bounded pooled coupling only for a pool within one formation's coupling closure (Flow.unselected_beyond_coupling_all). Ren, 18 October 2026: \"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\" and \"please make your own pareto frontier decisions, and push the frontier\"; the AI chose the item. Reading (adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): no pool, however wide, selects what its own joint act does beyond its joint coupling closure; that is selected only through formations beyond it that couple the difference apart, such as those whose support the act changes.",
-    "zh": "本章第 7.4 节由 M1 于 2026年10月18日重述，把“alignment for all is pooled coupling across intelligences”作为开放的 读法（2026年10月19日以其在一个说明中的位置采用，DELEGATED-CHOICES D45）；第 7.3 节只对一个形成耦合闭包之内的组界定合起来的耦合（Flow.unselected_beyond_coupling_all）。Ren，2026年10月18日：\"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\"，以及\"please make your own pareto frontier decisions, and push the frontier\"；此项由 AI 选定。读法（以理论第 7 节的范围在一个说明中采用，DELEGATED-CHOICES D45）：没有哪个组，无论多宽，选出它自身合起来的动作在其合起来的耦合闭包之外所做的；那只经闭包之外、经其耦合使差别有别的形成被选出，例如支持被此动作改变的形成。"
+    "zh": "本章第 7.4 节由 M1 于 2026年10月18日重述，把“alignment for all is pooled coupling across intelligences”作为开放的 读法（2026年10月19日以其在一个说明中的位置采用，DELEGATED-CHOICES D45）；第 7.3 节只对一个形成耦合闭包之内的组界定合起来的耦合（Flow.unselected_beyond_coupling_all）。Ren，2026年10月18日：\"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\"，以及\"please make your own pareto frontier decisions, and push the frontier\"；此项由 AI 选定。读法（以理论第 7 节的范围在一个说明中采用，DELEGATED-CHOICES D45）：没有哪个组，无论多宽，选出它自身合起来的动作在其合起来的耦合闭包所不及之处所做的；那只经闭包之外、经其耦合使差别有别的形成被选出，例如支持被此动作改变的形成。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPool.lean",
   "aliases": [

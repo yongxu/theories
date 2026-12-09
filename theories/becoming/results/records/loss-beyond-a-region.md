@@ -5,7 +5,7 @@
 
 `loss-beyond-a-region` · **recorded-checked** · theorem · F01 · [record](loss-beyond-a-region.json) · [register](../../../../RESULTS.md)
 
-> Compared over nested regions of formations, the smaller the region the more lies beyond it, and nothing lies beyond the whole. The clearer, active and supported at every step, closes nothing within itself and the source feeding its resource, and from step two on closes the dweller beyond them.
+> Compared over nested regions of formations, the smaller the region the more falls outside it, and nothing falls outside the whole. The clearer, active and supported at every step, closes nothing within itself and the source feeding its resource, and from step two on closes the dweller beyond them.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -14,9 +14,9 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. Inclusion is admission within the whole at every step, and exactly admission within every region at every step at once: a region's comparison takes the region as an input, while the whole's takes no boundary as an input. (`Becoming.Web.Includes`, `Becoming.Web.includes_iff_within_whole`, `Becoming.Web.includes_iff_within_every`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. What holds within a region holds within every region inside it; what is lost beyond a region is lost beyond every region inside it: the smaller the region, the more lies beyond it. (`Becoming.Web.AdmitsWithin.narrow`, `Becoming.Web.LosesBeyond.narrow`)
+3. What holds within a region holds within every region inside it; what is lost outside a region is lost outside every region inside it: the smaller the region, the more falls outside it. (`Becoming.Web.AdmitsWithin.narrow`, `Becoming.Web.LosesBeyond.narrow`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-4. Nothing lies beyond the whole, and what holds within the whole at a step leaves nothing lost beyond any region at that step: with the whole as the region there is no loss beyond to speak of. (`Becoming.Web.not_losesBeyond_whole`, `Becoming.Web.AdmitsWithin.not_losesBeyond`)
+4. Nothing falls outside the whole, and what holds within the whole at a step leaves nothing lost outside any region at that step: with the whole as the region there is nothing outside it to lose. (`Becoming.Web.not_losesBeyond_whole`, `Becoming.Web.AdmitsWithin.not_losesBeyond`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. Within one formation, what holds is its own admission by l wherever l′ admits it. (`Becoming.Web.admitsWithin_self`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -61,7 +61,7 @@ Compare regions with dependence step by step and in temporal order; model how a 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Of levels Ren wrote: “i think it should be the whole, and a weaker version is within the system that one is in, then the self. not saying this is what life does, but what's good for being generative, and the self is a cognitive model which can not justify itself without some sort of "belief"”. The AI had said that only dynamics that do not degenerate can continue indefinitely, and corrected this in the conversation: it holds for the whole and for a formation's own conditions, not for every part, with a free rider as the counterexample. Clearing.loses_beyond is that counterexample in form: the clearer continues within its dependence and closes the dweller beyond it. A reading (the argument here, adopted on Ren's delegation): regions of formations read as the self, the system one is in and the whole; that the smaller the region, the more lies beyond it gives Ren's order, whole, system, self, as an order of the criteria by strength, with no axiom; nothing lies beyond the whole, so for the whole continuing and not degenerating coincide. The whole here is the region of all formations of a web; by Ren's second confirmed reading the actual whole is never any center's model of it and is never fully represented. The reading and the names are the AI's.
+Of levels Ren wrote: “i think it should be the whole, and a weaker version is within the system that one is in, then the self. not saying this is what life does, but what's good for being generative, and the self is a cognitive model which can not justify itself without some sort of "belief"”. The AI had said that only dynamics that do not degenerate can continue indefinitely, and corrected this in the conversation: it holds for the whole and for a formation's own conditions, not for every part, with a free rider as the counterexample. Clearing.loses_beyond is that counterexample in form: the clearer continues within its dependence and closes the dweller beyond it. A reading (the argument here, adopted on Ren's delegation): regions of formations read as the self, the system one is in and the whole; that the smaller the region, the more falls outside it gives Ren's order, whole, system, self, as an order of the criteria by strength, with no axiom; nothing falls outside the whole, so for the whole continuing and not degenerating coincide. The whole here is the region of all formations of a web; by Ren's second confirmed reading the actual whole is never any center's model of it and is never fully represented. The reading and the names are the AI's.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies

@@ -238,12 +238,12 @@
       "relation": "interpretive",
       "detail": {
         "en": "Support is the counterpart of Interference.unseen: a weighting adds nothing where possibility has nothing, while possibility cannot see a cancellation.",
-        "zh": "支撑是 Interference.unseen 的对应：权重不在可能性一无所有处添加什么，可能性则看不见相消。"
+        "zh": "支撑是 Interference.unseen 的对应：权重不在可能性一无所有处添加什么，可能性则不区分相消。"
       },
       "interface": {
         "output": {
           "en": "Possibility read from signed counts cannot see a cancellation.",
-          "zh": "由有符号计数读出的可能性看不见相消。"
+          "zh": "由有符号计数所得的可能性不显相消。"
         },
         "input": {
           "en": "The other side of the bound: support for weightings vanishing off a possibility.",

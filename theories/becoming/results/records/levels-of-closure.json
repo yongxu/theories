@@ -16,7 +16,7 @@
   "laws": [
     {
       "zh": "区域对一个关系封闭，是指成员与之有此关系者都是成员；g 在 f 对此关系的闭包之内，是指含 f 的每个封闭区域都含 g。闭包自反、可传递，含 f 与之有此关系者，随关系增大，在对称关系下对称，闭包之内的不与闭包之外的有此关系。",
-      "en": "A region is closed under a relation when whatever a member bears the relation to is a member; g lies within f's closure under the relation when every closed region holding f holds g. The closure is reflexive and transitive, holds what f bears the relation to, grows with the relation, is symmetric under a symmetric relation, and nothing within it bears the relation to what lies beyond it.",
+      "en": "A region is closed under a relation when whatever a member bears the relation to is a member; g lies within f's closure under the relation when every closed region holding f holds g. The closure is reflexive and transitive, holds what f bears the relation to, grows with the relation, is symmetric under a symmetric relation, and nothing within it bears the relation to what falls outside it.",
       "declarations": [
         "Becoming.ClosedUnder",
         "Becoming.WithinClosure",
@@ -87,7 +87,7 @@
     },
     {
       "zh": "每个包含都可以是严格的。营养级联 Trophic 中，两个流都平衡，只有活跃者给予与取用，活动需要支持；狼群不向任何条件给予，在森林的供给闭包之外、影响闭包之内，远处的形成在森林的系统之外。",
-      "en": "Each inclusion can be strict. In Trophic, a trophic cascade, both flows balance, only active formations give and take, and activity needs support; the wolves give to nothing, lying beyond the forest's feeding closure and within its influence closure, and a formation far off lies beyond the forest's system.",
+      "en": "Each inclusion can be strict. In Trophic, a trophic cascade, both flows balance, only active formations give and take, and activity needs support; the wolves give to nothing, lying beyond the forest's feeding closure and within its influence closure, and a formation far off falls outside the forest's system.",
       "declarations": [
         "Becoming.Trophic.mediates",
         "Becoming.Trophic.near_closed"
@@ -108,7 +108,7 @@
     },
     {
       "zh": "没有任何东西与一个条件交换时，依存于它的两个形成共享一个系统，而前者不受后者影响，后者在前者的影响闭包之外。",
-      "en": "Where nothing exchanges with a condition, two formations depending on it share a system, while the first is not affected by the second and the second lies beyond the first's influence closure.",
+      "en": "Where nothing exchanges with a condition, two formations depending on it share a system, while the first is not affected by the second and the second falls outside the first's influence closure.",
       "declarations": [
         "Becoming.Static.shares_unaffected"
       ]
@@ -285,7 +285,7 @@
         },
         "input": {
           "zh": "Clearing.alongDependence_closed：栖居者在清除者的影响闭包之外。",
-          "en": "Clearing.alongDependence_closed: the dweller lies beyond the clearer's influence closure."
+          "en": "Clearing.alongDependence_closed: the dweller falls outside the clearer's influence closure."
         },
         "conditions": {
           "zh": "无。",

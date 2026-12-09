@@ -31,7 +31,7 @@
 ## Does not show
 
 - That any actual reading skips a step at which a selector requires something: the built case puts the requirement at a step the reading skips. Witness: `Becoming.Missed.within_fine_beyond_coarse`.
-- The converse: that a part every selection read at the coarser steps selects alike lies beyond the closure read there.
+- The converse: that a part every selection read at the coarser steps selects alike falls outside the closure read there.
 - Anything of a reading that does not start at step 0, of scores, or of what a group's or a pool's selections reach at a coarser step.
 - That the built case meets activity needing support or only active relata taking: its selector gives across the step at which its own requirement is unmet, the rest of the exchange being fixed. Witness: `Becoming.Missed.coarse_blind`.
 - Anything of a rule set again from the share it favours, of the pace of a reading or of a turn in time.

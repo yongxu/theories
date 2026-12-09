@@ -11,7 +11,7 @@
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Revision at descent is the reading loop's update across a step, and a reading's share moves by Price's equation with revision as its transmission term; spread by selection needs what feeds the carriers and, read off the slots standing, is blind beyond the lines' coupling closure.",
-    "zh": "传承时之修订即读之环跨一步之更新；读法之份额依 Price 方程而动，修订为其传递项；依选择之传布需养其携者者，读自所立之位时不见系之耦合闭包之外。"
+    "zh": "传承时之修订即读之环跨一步之更新；读法之份额依 Price 方程而动，修订为其传递项；依选择之传布需养其携者者，读自所立之位时不见系之耦合闭包所不及之处。"
   },
   "laws": [
     {
@@ -63,7 +63,7 @@
     },
     {
       "en": "Read off the slots standing, the share selects no reading beyond the lines' coupling closure: under Bound's premises, with every listed slot within the closure and its own standing coupled into it, the listed slots standing and carrying any region are as many at every step in the one course as in the other.",
-      "zh": "读自所立之位，份额不选系之耦合闭包之外之读法：在 Bound 之前提下，所列之位皆在闭包内、其自身之立耦合入之，则每一步中所立且携任一区域之所列之位，在一程与另一程中一样多。",
+      "zh": "读自所立之位，份额不选系之耦合闭包所不及之读法：在 Bound 之前提下，所列之位皆在闭包内、其自身之立耦合入之，则每一步中所立且携任一区域之所列之位，在一程与另一程中一样多。",
       "declarations": [
         "Becoming.standingCount",
         "Becoming.standingCount_unselected"
@@ -131,7 +131,7 @@
     "zh": "纯核心，公理报告为空；叶模块。诸律皆近于定义，见证于给定之诸代上计算。另一模型之读者对照本记录及其所在冷读诸陈述（见研究目录 READER）。"
   },
   "next_delta": {
-    "en": "Readings whose acts are themselves revised by what returns, so that how an act comes to read what it reads is on the model, and the share read off cohorts shown blind beyond the closure.",
+    "en": "Readings whose acts are themselves revised by what returns, so that how an act comes to depend on what couples into it is on the model, and the share formed from cohorts is shown indifferent to differences outside the closure.",
     "zh": "其举本身依所返者而修订之读法，使举如何成其所读者在模型之上；并证读自诸代之份额不见闭包之外。"
   },
   "correspondence": {

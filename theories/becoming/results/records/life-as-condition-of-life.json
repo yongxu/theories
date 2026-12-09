@@ -291,7 +291,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correspondence.lean",
       "detail": {
-        "zh": "不承担自身时，直接的关系看不见：Mutualism.apart 中蜜蜂与花各自只依存于对方，共同参与与相互作用都不连通（apart_not_connected、apart_not_interacting），尽管两者都体现（apart_embodied）：估值只经由共同的条件关联事件，体现本身不进入估值，只有承担自身把体现的关系项的活动接到汲取它的事件上。",
+        "zh": "不承担自身时，直接的关系不入估值：Mutualism.apart 中蜜蜂与花各自只依存于对方，共同参与与相互作用都不连通（apart_not_connected、apart_not_interacting），尽管两者都体现（apart_embodied）：估值只经由共同的条件关联事件，体现本身不进入估值，只有承担自身把体现的关系项的活动接到汲取它的事件上。",
         "en": "Without self-bearing the direct relation is invisible: in Mutualism.apart, where each of the bee and the flower depends only on the other, neither co-participation nor interaction connects them (apart_not_connected, apart_not_interacting), though both are embodied (apart_embodied): the valuations relate events only through a shared condition, so embodiment itself does not enter them, and only a self-dependence ties the embodied relatum's activity to the events drawing on it."
       }
     },

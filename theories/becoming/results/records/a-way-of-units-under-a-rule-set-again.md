@@ -38,7 +38,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That any actual selection, reward, judge, market or training run meets these premises, or that what it reads is a share of this kind.
+- That any actual selection, reward, judge, market or training run meets these premises, or that what couples into it is a share of this kind.
 - A response of a selection derived: the only response in it is that a unit whose need is unmet leaves nothing. That reaches the rule through a share and a reading that are both given.
 - Units that add to what they rest on: no unit here adds to the stock, and the going on it finds is a configuration that holds.
 - A bound on either step, or a condition on the model's numbers that says which outcome comes. In the two courses one unit of one need decides it. Witness: `Becoming.WayUnderARule.NeedTwentySix.ends_untested`.

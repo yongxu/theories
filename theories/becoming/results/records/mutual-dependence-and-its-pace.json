@@ -142,7 +142,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MutualDependence.lean",
       "detail": {
-        "en": "Sharing conditions throughout is not mutual dependence: in the clearer's web every system is the whole, while the dweller lies beyond the clearer's influence closure (Clearing.shares_not_mutual).",
+        "en": "Sharing conditions throughout is not mutual dependence: in the clearer's web every system is the whole, while the dweller falls outside the clearer's influence closure (Clearing.shares_not_mutual).",
         "zh": "处处共享条件不是相互依存：在清除者的网中每个系统都是整体，而栖居者在清除者的影响闭包之外（Clearing.shares_not_mutual）。"
       },
       "declarations": [
@@ -429,7 +429,7 @@
     {
       "path": "theories/becoming/topics/OPENING.md",
       "role": "provenance",
-      "sha256": "831c20284a0a5d6f507d9f1591a03afca4bd2a95dd9dbefdeea8b1857aac70f7"
+      "sha256": "5262d2e9b0f447ab0bb5a30ecab4ad8243fe323c6b211f5be00fa735b6318b37"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-10-19-entangled-mutual-dependence.md",

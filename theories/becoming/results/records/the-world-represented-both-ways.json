@@ -15,7 +15,7 @@
   },
   "laws": [
     {
-      "en": "A one-to-one correspondence of carriers («一一对应», with its inverse and composite) carries R to R' where the image of R along it is R' («谓» («像» e.to R) R'), exactly where two things are related exactly where their images are («对应之像»); read back and pointwise, the inverse carries back, composites carry the composite, and every relation on the second carrier is the image of what it reads back.",
+      "en": "A one-to-one correspondence of carriers («一一对应», with its inverse and composite) carries R to R' where the image of R along it is R' («谓» («像» e.to R) R'), exactly where two things are related exactly where their images are («对应之像»); read back and pointwise, the inverse carries back, composites carry the composite, and every relation on the second carrier is the image of its inverse pullback.",
       "zh": "一一对应（«一一对应»，及其逆与合成）携 R 至 R'，当 R 沿之之像为 R'（«谓» («像» e.to R) R'），恰当二者相关恰当其像相关（«对应之像»）；逐点与回读之，逆对应携回，合成携合成，第二载体上每一关系为其回读者之像。",
       "declarations": [
         "Becoming.«一一对应»",
@@ -609,7 +609,7 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "cf908d4bfbc398a8d504320aeeaf1adc9e0d217878a3db018a6946f3ad70dbc9"
+      "sha256": "a7ae6f35221971964e1f670c8deef22b72ca72ce6d7dc5f96c647799dfadbfca"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

@@ -1,33 +1,58 @@
-# `daoli-wasm` — Seeing the Way (见道) Phase 4 WASM Micro-Kernel & Self-Hosting Compiler
+# `daoli-wasm` — Seeing the Way (见道) WASM Micro-Kernel, Self-Hosting Compiler & Classical「文」Stack
 
-> **Status**: Active implementation on branch `antigravity/prc4-wasm-bootstrap-20261203` (Board Row `PRC4`, order `131`).
-> **Architecture Spec**: [`DESIGN.md`](DESIGN.md) (`v2.0`, audit-closed across 29 findings from 3 parallel `gpt-6.2-astra/high` audits).
+> **Status**: Landed on `main` across Phase 4A/4B (`PRC4`) + `WEN1–WEN9` + `WFB2` + `WENLI1–WENLI5` (frozen `daoli_kernel_wasm.wasm`: `178,251 B`, SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`, `0` imports).
+> **Canonical Architecture & Specs**: [`DESIGN.md`](DESIGN.md) (Phase 4 WASM spec) · [`WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`](WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) (unified `L0–L5` self-verification & four-generation map) · [`theories/becoming/daoli/WENLI-CORE.zh.md`](../theories/becoming/daoli/WENLI-CORE.zh.md) · [`wen-li/WENLI-SELF-VERIFICATION-REPORT.md`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md)
 
-## Architecture Overview
+## Architecture Overview (Rust Crates & Self-Hosted WASM)
 
-1. **`crates/daoli-kernel`** (`#![no_std]`, `extern crate alloc`, `#![forbid(unsafe_code)]`, zero external crates):
-   - Independent `Daoli-μCIC` micro-kernel (permanent dual-referee TCB, never replaced by self-hosting).
-   - Complete symbolic universe level algebra (`0, succ, max, imax, param`), Firewall-2 taint lattice without `Ord` traps, strict normalized positivity, Lean-4-aligned `Prop` subsingleton elimination, total-only logical environment (`partial` exiled), explicit continuation-frame traversal/WHNF under shared `KernelBudget`, `"DCERT\x01"` root-bound binary certificates, and `0`-axiom `Init`-only Lean 4 export.
-2. **`crates/daoli-kernel-wasm`** (`cdylib`, pure `wasm32-unknown-unknown`, zero WASI imports, `<512 KiB`):
-   - Zero-WASI buffer ABI (one `memory` export and three functions: `daoli_alloc`, `daoli_reset`, `daoli_invoke`).
-3. **`crates/daoli-core`** *(Phase 4A Step 4)*:
-   - Exact base-$2^{30}$ `BigNat`/`Rat`, lossless Stage -1 v4 Role-Typed ADT envelope (`PRC1` + `PRC2` + `PRC3`), Tri-Surface `文` ⇄ Chinese Native Skeleton ⇄ `EN ASCII`, 3-valued Target B polynomial + CDCL SAT witness engine, Target C `行/监` + `FB4` 4-observable monitor.
-4. **`crates/daoli-stage0`** & **`crates/daoli-stage0-wasm`** *(Phase 4A Step 5)*:
-   - Typed relevance erasure, `Wen-ANF` with checked `anf_eff`, DAG-forwarding Dual Arena, explicit continuation frames, deterministic 9-section `wasm32` emitter (MVP + `tail-call` profiles), offline browser playground (`web/`).
-5. **`wen-compiler/`** *(Phase 4B Step 6A)*:
-   - The executable 文 compiler rebuilds itself byte for byte. K-ATK-15 changes both the compiler metadata and the executed output of a program it compiles. [Step 6A receipt and reproduction commands](STEP6A.md)
-6. **Compiler proofs** *(Phase 4B Step 6B)*. Pinned Lean and the independent kernel replay taint preservation, three-surface round trip and finite-witness certificate soundness on their formalized fragments. [Proof domains, executable checks and Step 6B receipt](STEP6B.md)
+1. **`crates/daoli-kernel`** (`#![no_std]`, `extern crate alloc`, `#![forbid(unsafe_code)]`, zero external crates) & **`crates/daoli-kernel-wasm`** (`178,251 B`, pure `wasm32-unknown-unknown`, zero imports):
+   - Independent `Daoli-μCIC` micro-kernel (permanent frozen dual-referee TCB anchor, never replaced by self-hosting).
+   - Complete symbolic universe level algebra (`0, succ, max, imax, param`), Firewall-2 taint lattice without `Ord` traps, strict normalized positivity, Lean-4-aligned `Prop` subsingleton elimination, total-only logical environment (`partial` exiled), explicit continuation-frame traversal/WHNF under shared `KernelBudget`, `"DCERT\x01"` root-bound binary certificates, and `0`-axiom `Init`-only Lean 4 export (`op 2` / `op 6`).
+2. **`crates/daoli-goal`** (`#![no_std]`, `#![forbid(unsafe_code)]`, zero `daoli-elab` dependency):
+   - Independent Unified Classical Wen 3.0 header/goal decoder producing `goal_origin === "daoli-goal"` frames for kernel root-equivalence checking.
+3. **`crates/daoli-elab`** & **`crates/daoli-elab-wasm`** (non-TCB producer):
+   - Three-surface elaborator, LCF tactic engine (`引/施/确/分/归/算/化/得/链/推`), module-graph reachable-cone pruning (`compile_module_graph`), `op 5`/`op 6` budget controls, `op 7` `fiber_ir` SealGate lowering, and `op 8` `slot_dispatch`.
+4. **`crates/daoli-core`**, **`crates/daoli-stage0`**, **`crates/daoli-smt`**, **`cgg/daoli-cgg`**:
+   - Exact `BigNat`/`Rat`, lossless envelope, CDCL/polynomial witnesses (`daoli-smt`), typed relevance erasure + `Wen-ANF` + deterministic `wasm32` emitter (`daoli-stage0`), compositional glyph/slot CGG + `Op 17` abducer (`daoli-cgg`), and offline browser playground ([`web/`](web/index.html)) — see [`STEP4.md`](STEP4.md).
+5. **`wen-compiler/` & `wen-kernel/`** *(Self-hosted WASM binaries)*:
+   - [`wen-compiler/`](wen-compiler/main.wen): Bit-exact self-hosting compiler (`wen-stage2.wasm == wen-stage3.wasm`, `112,967 B`, `0` imports, `0` floats; [Step 6A receipt](STEP6A.md)).
+   - [`wen-kernel/`](wen-kernel/bundle.mjs): Minimal LCF `wen-kernel.wasm` written in Unified Wen 3.0 (`194,449 B`, `0` imports, `0` floats), verified differentially against frozen `daoli_kernel_wasm.wasm`.
+6. **Compiler soundness & Wall-4 proofs**:
+   - [`proofs/KernelSoundness.lean`](proofs/KernelSoundness.lean) & [`STEP6B.md`](STEP6B.md), extended by [`wen-meta/`](wen-meta/verify_m4.py) (`6/6` Wall-4 `Sort (u+1)` over `Sort u` modules, `293` live `0`-axiom Lean theorems).
 
-Step 4 implementation, ABI, wire additions and verification receipts: [STEP4.md](STEP4.md).
+## Four-Generation Wen Stack & Directory Guide
 
-## Verify the release
+Each landed Wen directory under `daoli-wasm/` holds a distinct, non-overlapping role verified by automated gates:
 
-From the repository root, run all 13 stages with Node 23.11.0, the local Rust WASM target, Python 3.11 and Lean 4.30.0-rc2. The differential stage reads the latest Phase 3 cases and import manifest from the sibling `prc1-compiler` worktree, the frozen `767fc52789` grammar from `prc2-zh-grammar`, and the landed projection and FB4 data from this repository.
+| Directory | Milestone | Role & Entry Point | Key Verified Scope |
+|---|---|---|---|
+| **`wen-li/`** | `WENLI1–WENLI5` | **Canonical converged entry**: purified `文理` 4 laws (`境·衡·迭·格` + `表/里`), 28-glyph × 19-slot orthogonal atlas mirror, self-hosted `文理执核.wen` ([`verify_wen_li_self.py`](wen-li/verify_wen_li_self.py)) | `6/6` `daoli-goal` `S1` modules (`146` source `律` / `222` exported `0`-ax Lean thms), `37/37` tampers, `文理执核.wen` `7,818 B` WASM; see [`WENLI-SELF-VERIFICATION-REPORT.md`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md) & [`SLOT-FIBER-OPERATOR-ATLAS.zh.md`](../theories/becoming/daoli/SLOT-FIBER-OPERATOR-ATLAS.zh.md) |
+| **`wen-core/`** | `WEN7` | **Generative 4-pillar L0 core**: zero-duplication [`素序.wen`](wen-core/素序.wen) + `45` irreducible mother laws + [`素核总纲.wen`](wen-core/素核总纲.wen) + `8` domain folds [`导/`](wen-core/导/验界导.wen) ([`verify_wen_core.py`](wen-core/verify_wen_core.py)) | `15/15` modules `< 16 MiB`, `361 → 28` cone pruning, `210/210` cross-module swap rejections, `220` live `0`-ax `↔` bridges; see [`WEN-CORE-COMPRESSION-REPORT.md`](wen-core/WEN-CORE-COMPRESSION-REPORT.md) |
+| **`wen-ideal/`** | `WEN8` + `WEN9` | **Ideal Wen surface & MDL workshop**: `34`-primitive `B_0` mapping, AST/DAG MDL compressor, `(定\|略\|缺\|探)` omission frontend, `P4` `SeamLoop` probe, `6` showcase essays [`篇章/`](wen-ideal/篇章/缝环简篇.wen) | `193,813 → 50,161` DAG nodes (`140` verified abstractions), `guitu_registry.json`, `wen-refine`; see [`IDEAL-WEN-ARCHITECTURE.zh.md`](wen-ideal/IDEAL-WEN-ARCHITECTURE.zh.md) & [`MDL-COMPRESSION-REPORT.md`](wen-ideal/MDL-COMPRESSION-REPORT.md) |
+| **`wen-becoming/`** | `WEN6` + `WFB2` | **Exhaustive L0 theorem mirror archive**: full theorem-by-theorem parity baseline + [`文基自述.wen`](wen-becoming/文基自述.wen) (`FiniteBasisRefinement`) | `373/373` Init-only `Becoming.Kernel.*` targets (`374` `↔` bridges in [`wen-equivalence/`](wen-equivalence/check_wen_equivalence.py)) + `29/29` `WFB2` bridges |
+| **`wen-meta/`** | `WEN6` M4 | **Wall-4 stratified self-proofs** (`Sort (u+1)` over `Sort u`) ([`verify_m4.py`](wen-meta/verify_m4.py)) | `6/6` modules, `293` live `0`-ax Lean theorems, `6/6` dual-kernel tamper probes |
+| **`wen-kernel/` & `wen-compiler/`** | `WEN5` + `WEN6` | **Self-hosted WASM binaries & differential harnesses** | `wen-stage2 == stage3` (`112,967 B`), `wen-kernel.wasm` (`194,449 B`), `K-ATK-15` negative suite |
+
+## Verify the Release
+
+From the repository root, run the fast offline self-verification gates (`EXACT_LEAN=0`, zero Lean processes) or the full seal suite (includes live Lean `4.30.0-rc2` zero-axiom replay):
 
 ```sh
-export PATH="$HOME/.cargo/bin:$PATH" CARGO_BUILD_JOBS=2
-/opt/homebrew/Cellar/node/23.11.0/bin/node daoli-wasm/tests/run_all.mjs
+# Fast Stage 24 Wen self-verification suite (WEN5-WEN9, WFB2, WENLI1-5, zero Lean)
+EXACT_LEAN=0 node --no-maglev daoli-wasm/tests/run_all.mjs --only 24
+
+# Fast full inner tier (zero Lean)
+EXACT_LEAN=0 node --no-maglev daoli-wasm/tests/run_all.mjs --tier inner
+
+# Standalone core & WenLi verifiers (zero Lean)
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-core/verify_wen_core.py --no-lean
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-li/verify_wen_li_self.py
+
+# Full seal tier (builds/checks everything including live Lean 4.30.0-rc2 replay)
+node --no-maglev daoli-wasm/tests/run_all.mjs --tier all
 ```
+
+*(For `--plan` inspection or incremental CI runs, see [`tests/run_all.mjs`](tests/run_all.mjs) and `tools/research/tests/test_daoli_wasm_runner.py`.)*
 
 ## Python WASM backend
 
@@ -46,8 +71,8 @@ The single-shot bridge uses Python's standard library and Node 23's built-in WAS
 Compile and export diagnostics raise `ValueError`. The transport preserves UTF-8, binary certificates and integer precision. Stage 2 uses op 4 for native tail calls, op 1 for MVP output, op 2 for its ANF audit and op 3 for metadata.
 
 ```sh
-PYTHONPATH=daoli-wasm python3 -B -O -c 'from bridge import compile_wen; print(len(compile_wen("函 main() -> i64 { 返 42; }", compiler="stage2")))'
-python3 -B -O -m unittest discover -s daoli-wasm/bridge -p 'test_*.py'
+PYTHONPATH=daoli-wasm PYTHONDONTWRITEBYTECODE=1 python3 -B -O -c 'from bridge import compile_wen; print(len(compile_wen("函 main() -> i64 { 返 42; }", compiler="stage2")))'
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s daoli-wasm/bridge -p 'test_*.py'
 ```
 
 Core WASM op 4 accepts `mode: "ville"` with exact rational observations. For the landed FB4 trace, `bet_fraction` is the fraction of the maximum nonnegative stake, so the coefficient multiplying `x - mu0` is `bet_fraction / mu0`. Pass `coefficient` to specify that multiplier directly. The response reports wealth and the zero-based index of the first crossing.

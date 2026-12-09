@@ -10,7 +10,7 @@
   "family": "F07",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Read as each center's closure under a relation, significance is the continuation condition exactly where every closure is the whole; two distinct centers break it on a relation with no cycle; and where a center's own closure lies within its coupling closure, what lies beyond has none from it.",
+    "en": "Read as each center's closure under a relation, significance is the continuation condition exactly where every closure is the whole; two distinct centers break it on a relation with no cycle; and where a center's own closure lies within its coupling closure, what falls outside has none from it.",
     "zh": "读作各中心在某关系下的闭包时，意义恰在每个闭包皆为整体处是延续条件；在无环关系上两个不同中心使其不成立；沿每个中心之自身闭包在其耦合闭包内时，闭包外者从它无意义。"
   },
   "laws": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "en": "Where a center's own closure lies within its coupling closure, what lies beyond the coupling closure has no significance from its standpoint at any step, and the significance is a rival. So along every relation within coupling in (whatever is related to a formation exchanges with a condition coupled into it), and along affecting at a center whose acts return.",
+      "en": "Where a center's own closure lies within its coupling closure, what falls outside the coupling closure has no significance from its standpoint at any step, and the significance is a rival. So along every relation within coupling in (whatever is related to a formation exchanges with a condition coupled into it), and along affecting at a center whose acts return.",
       "zh": "中心之自身闭包在其耦合闭包之内时，耦合闭包外者在任何一步从其立场皆无意义，该意义是对手。故沿每个在经耦合入者受影响之内的关系（凡相关者都与耦合入它的条件交换），及沿「影响」于其举回返的中心处皆然。",
       "declarations": [
         "Becoming.Flow.ownClosure_rival_of_within",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "en": "Witness. In Clearing the dweller exchanges with nothing, so in the clearing flow it lies beyond the clearer's coupling closure for every coupling by level: every relation within coupling in leaves it out and the condition fails. Along affecting the clearer's own closure holds it, so its own closure is not within its coupling closure there.",
-      "zh": "见证。Clearing 中栖居者不与任何东西交换，故在清除之流中无论经水平如何耦合都在清除者耦合闭包之外：每个在耦合入之内的关系都把它排除，条件不成立。沿「影响」清除者的自身闭包含有它，故沿「影响」其自身闭包不在其耦合闭包之内。",
+      "en": "Witness. In Clearing the dweller exchanges with nothing, so in the clearing flow it falls outside the clearer's coupling closure for every coupling by level: every relation within coupling in leaves it out and the condition fails. Along affecting the clearer's own closure holds it, so its own closure is not within its coupling closure there.",
+      "zh": "见证。Clearing 中栖居者不与任何东西交换，故在清除之流中无论经水平如何耦合都在清除者耦合闭包所不及之处：每个在耦合入之内的关系都把它排除，条件不成立。沿「影响」清除者的自身闭包含有它，故沿「影响」其自身闭包不在其耦合闭包之内。",
       "declarations": [
         "Becoming.Clearing.dweller_beyond_every_coupling",
         "Becoming.Clearing.couplingIn_leaves_dweller"
@@ -56,7 +56,7 @@
       "zh": "第二律：关系无环，且两个立场的中心不同。"
     },
     {
-      "en": "The third law: a flow, a web and a coupling by level; the center's own closure lies within its coupling closure (given by a relation within coupling in, or by the center's acts returning along affecting), and something lies beyond it.",
+      "en": "The third law: a flow, a web and a coupling by level; the center's own closure lies within its coupling closure (given by a relation within coupling in, or by the center's acts returning along affecting), and something falls outside it.",
       "zh": "第三律：一个流、一个网与经水平的耦合；中心之自身闭包在其耦合闭包之内（由在经耦合入者受影响之内的关系，或中心之举沿「影响」回返而得），且有东西在其外。"
     }
   ],
@@ -87,7 +87,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean",
       "detail": {
         "en": "Against the reading that significance held as an own closure along a relation within coupling in reaches the whole: in Clearing the dweller exchanges with nothing, lies in the clearing flow beyond the clearer's coupling closure for every coupling by level, and has no significance from the clearer along any such relation, while it lies within the clearer's reach (Clearing.dweller_beyond_every_coupling, Clearing.couplingIn_leaves_dweller).",
-        "zh": "反对这一读法：沿在经耦合入者受影响之内的关系、作为自身闭包持有的意义及于整体。Clearing 中栖居者不与任何东西交换，在清除之流中对一切经水平的耦合皆在清除者耦合闭包之外，沿任何这样的关系从清除者皆无意义，而它在清除者所及之内（Clearing.dweller_beyond_every_coupling、Clearing.couplingIn_leaves_dweller）。"
+        "zh": "反对这一读法：沿在经耦合入者受影响之内的关系、作为自身闭包持有的意义及于整体。Clearing 中栖居者不与任何东西交换，在清除之流中对一切经水平的耦合皆在清除者耦合闭包所不及之处，沿任何这样的关系从清除者皆无意义，而它在清除者所及之内（Clearing.dweller_beyond_every_coupling、Clearing.couplingIn_leaves_dweller）。"
       }
     }
   ],

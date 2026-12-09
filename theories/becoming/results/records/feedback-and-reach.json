@@ -46,7 +46,7 @@
     },
     {
       "zh": "影响闭包之外的不与闭包成员所依存的条件交换，所以成员都在影响闭包之外的部分到达不了闭包之内，闭包之内的每个形成在每步有部分时被支持，恰当无部分的水平接纳它：部分在闭包之外终结的，在闭包之内都不显出。",
-      "en": "Nothing beyond a formation's influence closure exchanges with a condition a member depends on, so a part whose members all lie beyond it reaches nothing within it, and each formation within it is supported with the part exactly where the levels without the part admit it, at every step: whatever the part ends beyond the closure shows nowhere within it.",
+      "en": "Nothing beyond a formation's influence closure exchanges with a condition a member depends on, so a part whose members all fall outside it reaches nothing within it, and each formation within it is supported with the part exactly where the levels without the part admit it, at every step: whatever the part ends beyond the closure shows nowhere within it.",
       "declarations": [
         "Becoming.Flow.AffectedBy",
         "Becoming.Flow.WithinInfluence",
@@ -96,7 +96,7 @@
     },
     {
       "zh": "成员在一个对影响封闭的区域之内的部分只到达区域之内；所及闭包与系统都是这样的区域，成员都在系统之外的部分到达不了系统之内。",
-      "en": "What a part whose members lie within a region closed under affecting reaches lies within the region; the reach closure and the system are such regions, and a part whose members all lie beyond a system reaches nothing within it.",
+      "en": "What a part whose members lie within a region closed under affecting reaches lies within the region; the reach closure and the system are such regions, and a part whose members all fall outside a system reaches nothing within it.",
       "declarations": [
         "Becoming.Flow.Affects",
         "Becoming.Flow.WithinReach",

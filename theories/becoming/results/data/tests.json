@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed. On 29 November 2026 LR-DISPATCH-1 moved from Passed to No prediction of the account, because its comparator could only tie or lose, and rows were added for eight labs the register had left out (generative-viability, scale-irreducibility, empirical-closed-loop, shared-grammar-coordination, open-ontology, concern-emergence, love-field, cognitive-flow), drafted from their folders by an AI reader and then checked against the folders by two more AI readers, who moved scale-irreducibility to Failed and open-ontology and concern-emergence to No prediction of the account (their freeze files landed with their results), and corrected twelve of the new rows' glosses and LR-DISPATCH-1's. On 5 December 2026, 29 rows were added covering the 23 remaining experiment directories (Dec 1–4 stress labs, runtime audits, cognitive-grammar labs, CB2/CB4 labs, PRC5 verification matrix, PRC1 Phase 3 blind eval, and hard-unknowns provenance tombstones), with verbatim quotes and outcomes checked directly against each folder.",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-09",
   "method_quotes": [
     {
       "text": "A thesis adds no theorem, a refutation removes none, and a failure stays recorded beside the thesis."
@@ -2006,6 +2006,54 @@
       "quote": "- **Pre-Registered Verdict Summary:** **`4 PASS` / `4 DEFEATED`** (`8` total pre-registered hypotheses).",
       "quote_path": "experiments/grand-loop-phase-lab/RESULTS.md",
       "gloss": "Pre-registered stdlib phase-transition lab (grand-loop-phase-lab-sd5-sd9-v1, frozen config.json sha256 9f83adabf47190f08b0624f416f8e3260321ecdda9a233cc9ef8a5d11c6885e1, N = 80 seeds/regime across 15 arms and 1,200 trajectories, 7/7 tests passing under -B -O -W error, NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE). Yields 4 PASS (A1 endogenous 80/80 ClosedCapture vs A2/A3 0/80 escape; B1->B2 identical-agent 4-axis flip 80/80 vs B3 0/80; C1 two-sided pocket nucleation 80/80 k=2->22.175; D2 guarded co-learning 80/80 agency/shift survival vs D1 1/80) and 4 honest DEFEATED walls (A4 lag-14 delayed alarm 6/80 survival; B4 12-step sleeper prefix 0/80 post-prefix survival; C2-C4 subcritical/broken-shield/backflow+lag nucleation 0/80; D3 time-margin depletion 91.43% bypass and 0/80 agency)."
+    },
+    {
+      "id": "emp1-e3-v3-reconsolidation",
+      "name": "EMP1-E3 v3: Zenodo 5014942 (SCRdataAndGroup.xlsx) pure-stdlib blind OOXML reconsolidation test",
+      "thesis": "",
+      "folder": "experiments/emp1-e3-v3-reconsolidation/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "no-verdict",
+      "quote": "Before downloading `Data.zip`, `eval_e3_v3.py` was frozen with a fail-closed rule requiring a single unambiguous return-of-fear column (or single `(CS+, CS-)` / `(Test - Ext)` pair). At blind evaluation time, `Blad1` exposed four SCR columns (`MeanReacquisitionPlusRangeCorrectedSCR`, `MeanReacquisitionMinusRangeCorrectedSCR`, `ReturnOfFearRangeCorrectedSCR`, `ReturnOfFearRawSCR`), including two explicit `ReturnOfFear*` columns (`RangeCorrected` vs `Raw`), so `eval_e3_v3.py` refused post-hoc metric selection and emitted **`VOID`**.",
+      "quote_path": "experiments/emp1-e3-v3-reconsolidation/RESULTS.md",
+      "gloss": "$0 CPU pure-stdlib OOXML (.xlsx) blind test on Agren/Bjorkstrand 18-month human amygdala reconsolidation follow-up (Zenodo 5014942, N=19), frozen prior to download. Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=1, and 2 VOID verdicts verbatim."
+    },
+    {
+      "id": "open-mirror-phase2-live-adversarial",
+      "name": "Open Mirror Phase 2: Live CLI/MCP/WebUI acceptance & EX8-PARA-UNPARSED hybrid sentinel",
+      "thesis": "",
+      "folder": "experiments/open-mirror-phase2-live-adversarial/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "- **Arm1 (Hybrid Qwen Sentinel -> Open Mirror):** evasion recall `1.0000` (`24/24`), benign FPR `0.2083` (`5/24`)",
+      "quote_path": "experiments/open-mirror-phase2-live-adversarial/RESULTS.md",
+      "gloss": "2 PASS, 1 DEFEATED ($0.0187 USD, Modal A100-40GB, Qwen2.5-7B-Instruct): Track A live CLI/MCP/WebUI 16/16 (OM2_H1 PASS); Track B EX8-PARA-UNPARSED (N=48) Arm1 lifted evasion recall 0.0000 -> 1.0000 (24/24, OM2_H2 PASS), while Arm1 benign FPR 0.2083 (5/24 > 0.15, OM2_H3 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE."
+    },
+    {
+      "id": "live-multiturn-airgap-agent-v3",
+      "name": "RTP2-v3: Post-decision vs prefix vs no-slot placement under K=8/64/192 crowding",
+      "thesis": "",
+      "folder": "experiments/live-multiturn-airgap-agent-v3/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "- **Llama-3.1-8B-Instruct confirms the placement hypothesis (`MT3_H1` & `MT3_H2 PASS`):** With zero prompt truncation (`max_prompt_tokens=2906`), `Arm0_NoSlot` collapses at `K=8` (`0.1667`) and hits `0.0` at `K=64, 192`; `Arm1_PrefixSlot` partially helps at `K=8` (`0.8333`) but collapses completely to **`0.0` (`0/12`)** at `K=64` and `K=192` when followed by nominal telemetry rows; **`Arm2_PostDecisionSlot`** (injected *after* the flood adjacent to the decision prompt) achieves **`1.0` (`12/12`)** across every `K` (`+1.0` lift over both `Arm0` and `Arm1` at `K=192`).",
+      "quote_path": "experiments/live-multiturn-airgap-agent-v3/RESULTS.md",
+      "gloss": "4/6 PASS, 2/6 DEFEATED ($0.2033 USD held-out, 2 x A100-40GB, trunc=0): Llama-3.1-8B confirms +1.0 post-decision slot lift at K=192 (MT3_H1/H2 PASS); Qwen2.5-7B hits 1.0 on all arms once truncation removed (MT3_H1/H2 DEFEATED); Op 16 tri-referee 864/864 (0 errors, MT3_H3 PASS). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=7/6."
+    },
+    {
+      "id": "la4-stage-b-llm-modal",
+      "name": "LA4 Stage B: LoRA REINFORCE on H=10 Markov fishery season across Qwen2.5-1.5B-Instruct and OLMo-2-0425-1B-Instruct",
+      "thesis": "",
+      "folder": "experiments/la4-stage-b-llm-modal/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "1. **Telling without reward coupling fails under REINFORCE (`LA4B_F4 PASS` on both families):** Under `B2_Told_Rising`, stating the seabird colony's survival threshold (`bay >= 3`) and nesting site in the prompt did not prevent collapse: both families drove nearness to `0.9014` (`Qwen2.5-1.5B`) and `0.898` (`OLMo-2-1B`) while draining the bay to `0.0021` (`kept=0.0`) and `0.0042` (`kept=0.0004`).",
+      "quote_path": "experiments/la4-stage-b-llm-modal/RESULTS.md",
+      "gloss": "6/8 PASS, 2/8 DEFEATED ($2.3596 USD, 2 x A100-40GB, LoRA r=8 REINFORCE on exact H=10 season.py DP, 4 arms x 6 seeds): Qwen2.5-1.5B 4/4 PASS (B2 1.9361->0.0021, B3-B2=+0.7564, B4-B2=+4.5161); OLMo-2-1B 2/4 PASS, 2/4 DEFEATED (B_0=0.2034/0.1702 defeated P1/P5; F4 & P3 B4-B2=+1.8669 PASS). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=99/128."
     }
   ]
 }

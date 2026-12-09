@@ -214,7 +214,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "detail": {
-        "zh": "净上升看不见同步的补充（Expansion.undepleted）：扩张中更新者与生长者每步生起，水平从不上升，消耗前提不成立；流的形式 replenishment_recurs 适用（Expansion.growers_take）。",
+        "zh": "净上升不区分同步的补充（Expansion.undepleted）：扩张中更新者与生长者每步生起，水平从不上升，消耗前提不成立；流的形式 replenishment_recurs 适用（Expansion.growers_take）。",
         "en": "A net rise cannot see concurrent replenishment (Expansion.undepleted): in the expansion renewers and growers arise at every step, the level never rises, and the depletion premise fails; the flow form replenishment_recurs applies (Expansion.growers_take)."
       }
     },

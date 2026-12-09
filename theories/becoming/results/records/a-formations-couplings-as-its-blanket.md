@@ -101,7 +101,7 @@ The principle defines a thing by its Markov blanket (Friston 2013, 2019; Kirchho
 - **formal-reuse**: [open-interface-composition-and-replacement](open-interface-composition-and-replacement.md). Option 2 B4-B5 bridges reuse OpenComposition (OpenComponent, hide, closedStep, Blind/Widened witnesses) to internalize blankets and exhibit lumped-blindness vs widening.
 - related, not a proved adapter: [hexagram-arrangements-and-laws](hexagram-arrangements-and-laws.md). Hexagram.runsOrder_reads: a line-by-line reading of a law the same at every step refuted, the same kind of witness as ReadsExternal.
 - related, not a proved adapter: [the-blanket-at-a-steady-state](the-blanket-at-a-steady-state.md). The blanket's statistical form; this record states the coupling form's existence and when it constrains.
-- related, not a proved adapter: [what-the-existence-claim-forbids](what-the-existence-claim-forbids.md). The existence claim's weighting form, which forbids only with a weighting fixed apart from the course; the coupling form is refuted under a sparse partition fixed apart from the family, a degenerate reading refuting no family whose law is determined.
+- related, not a proved adapter: [what-the-existence-claim-forbids](what-the-existence-claim-forbids.md). The existence claim's weighting form, which excludes only with a weighting fixed apart from the course; the coupling form is refuted under a sparse partition fixed apart from the family, a degenerate reading refuting no family whose law is determined.
 
 **Used by:** [active-inquiry-deadline-cascade-and-blankets](active-inquiry-deadline-cascade-and-blankets.md)
 

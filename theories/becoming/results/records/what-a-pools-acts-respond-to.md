@@ -87,7 +87,7 @@ The chapter's section 7.4 read that what any member's acts do beyond its own cou
 - **formal-reuse**: [comparison-where-the-rest-responds](comparison-where-the-rest-responds.md). Reuses Flow.WithinResponse, Flow.RespondsThroughCoupling, Flow.withinResponse_iff_coupling, Flow.alike_beyond_response and Flow.exchange_alike_beyond_response; the delta states that a pool meets a part's responsive reach exactly where the part meets the pool's closure, and that a pool beyond the reach does not respond.
   - Output: A part's responsive reach, and confinement beyond it.
   - Input: The same reach met by a pool exactly where the part meets the pool's closure.
-  - Preserved conditions: The response premise, supplied or given by a law reading through coupling; balance on what lies beyond the reach; the same formations present; a common start there. [Response.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Response.lean)
+  - Preserved conditions: The response premise, supplied or given by a law reading through coupling; balance on what falls outside the reach; the same formations present; a common start there. [Response.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Response.lean)
 - **formal-reuse**: [timely-response-necessity](timely-response-necessity.md). Reuses TimedResponse.ReachedBy and TimedResponse.coupling_alike_before; the delta states it for every member of a pool and its pooled selections.
   - Output: No difference before ordered propagation reaches what a formation couples into.
   - Input: No response of any member of a pool before then.

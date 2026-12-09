@@ -44,7 +44,7 @@
 
 - The step of invariance itself, or the self's presupposition: both are hypotheses. Whether the presupposition is held de se of a self drawn along a relation narrower than being related at all is open.
 - Which formations are centers, or that every formation is one: "what wants its continuation" is read as the centers, and the reading is the AI's (D59).
-- That gaining what the narrower scope retains is better, or that losing what lies beyond it is worse: scope is fixed here, and a result that ranks courses states the order its theorem takes.
+- That gaining what the narrower scope retains is better, or that losing what falls outside it is worse: scope is fixed here, and a result that ranks courses states the order its theorem takes.
 - A right or a duty: Gewirth's step from a needed good to a claim on others has no counterpart; significance is from a standpoint and claims nothing of anyone.
 - **Counterexample:** Chain: three formations under two relations, where the presupposition along every relation one at a time leaves the third outside and the one along being related at all includes it (Chain.every_not_related); Clearing, where the narrower scope retains and the condition loses (Clearing.centers_retain_yet_loses). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean)
 

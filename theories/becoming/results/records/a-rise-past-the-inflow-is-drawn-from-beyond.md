@@ -51,7 +51,7 @@ The inflow read off a law of exchange rather than supplied with the flow; which 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading: an open whole is not exempt from drawing on what lies beyond what couples in; only the part of a rise that its inflow covers need not come from beyond.
+Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading: an open whole is not exempt from drawing on conditions uncoupled into its selection; only the part of a rise that its inflow covers need not come from outside what couples in.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies

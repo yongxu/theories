@@ -5,12 +5,12 @@
 
 `a-pool-read-off-the-course` · **recorded-checked** · theorem · F01 · [record](a-pool-read-off-the-course.json) · [register](../../../../RESULTS.md)
 
-> Where the rule is read through a pool whose readers of what lies beyond the share are present only where the course leaves them, a lock read off the share is kept along every stretch whose reading steps read as the share-readers do and whose share does not fall; closed, it stays closed.
+> Where the update rule is formed through a pool whose indicators of conditions outside the share are present only where the course leaves them, a lock formed from the share is kept along every stretch whose update steps match the share-indicators and whose share does not fall; closed, it stays closed.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. Where no reader of what lies beyond the share is present, the rule read is the share-readers' rule, read off the share alone; two such configurations alike in share give one rule read, whatever lies beyond. (`Becoming.PoolFromCourse.ReadsThroughPresent`, `Becoming.PoolFromCourse.read_absent`)
+1. Where no indicator of conditions outside the share is present, the update rule is the share-indicators' rule, determined by the share alone; two such configurations alike in share give the same update rule, whatever stands outside the share. (`Becoming.PoolFromCourse.ReadsThroughPresent`, `Becoming.PoolFromCourse.read_absent`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. One turn keeps a lock read off the share where the share does not fall and the rule read, if the step reads, is the share-readers': the one-step lock law applied at the two shares the step joins. So the lock is kept along a stretch whose reading steps read so and whose share falls at no step, and is left only along a stretch containing a reading step read otherwise or a step not keeping the share. (`Becoming.PoolFromCourse.twoShares`, `Becoming.PoolFromCourse.turn_locked_at`, `Becoming.PoolFromCourse.rule_after`, `Becoming.PoolFromCourse.locked_step`, `Becoming.PoolFromCourse.locked_along`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -21,8 +21,8 @@
 ## Conditions
 
 - Discrete steps.
-- The two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.
-- Where a reader of what lies beyond is present is a supplied predicate on the configuration; that the rule read is the share-readers' where none is, and that none is brought back, are supplied.
+- The two-level course with a fixed schedule of update steps; the fast configuration as the pair of the share and the part outside the share.
+- Whether an indicator of conditions outside the share is present is a supplied predicate on the configuration; that the update rule matches the share-indicators' where none is present, and that none is brought back, are supplied.
 - The share-readers' rule is monotone in the share, and favouring is kept upward.
 - For closed staying closed: the selection raises the share under every favouring rule on the whole configuration.
 

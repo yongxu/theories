@@ -20,7 +20,7 @@
 3. **5-Stage Cognitive Abstraction Tower & Classical Chinese `AB/BA` Asymmetry:**
    `生 → 生长 → 生长规律 → 规律的演化 → 演化规律` checks at strictly ascending orders `[0, 1, 2, 3, 4]`; asymmetric `AB/BA` compounds (`蜜蜂`/`蜂蜜`, `牛奶`/`奶牛`) enforce Construction Uniqueness (`|parses| = 1`).
 4. **Live Cognition (`Op 6`) & Shared-Context Pragmatics (`Op 7`):**
-   - `Op 6` ([`live_ctx.rs`](../../../daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs)): Splits merged blind pairs upon surprise witnesses, emits deterministic `cgg-rb-v1:` rollback tokens, and forbids erasing `OBL_FIREWALL1_NO_ETERNAL` or `OBL_FIREWALL2_NO_ENTAILS`.
+   - `Op 6` ([`live_ctx.rs`](../../../daoli-wasm/cgg/daoli-cgg/src/live_ctx.rs)): Splits merged blind pairs upon surprise witnesses, emits deterministic `cgg-rb-v1:` rollback tokens, and excludes erasing `OBL_FIREWALL1_NO_ETERNAL` or `OBL_FIREWALL2_NO_ENTAILS`.
    - `Op 7` ([`pragmatics.rs`](../../../daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs)): Uses `#![no_std]` zero-float exact rationals (`Rat`) for `SharedContext` transitions over all 7 `SpeechAct`s (`Assert`, `Ask`, `Commit`, `Warn`, `RepairZhige`, `Challenge`, `OfferS5`), context-drift gating, grim-trigger vs `止戈` reopening, `私探` facade separation, `MetricConcept` `VDPI` transport verification, and hard Dual Firewall isolation.
 
 ---

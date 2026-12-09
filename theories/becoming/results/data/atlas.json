@@ -19915,7 +19915,7 @@
      "record": "selection-through-couplings",
      "index": 2,
      "text": {
-      "zh": "耦合闭包之外的不见另设 Flow.uncoupled_beyond_coupling 的条件：其余交换固定（扣留的部分，WithheldLevels）；平衡只在耦合入耦合闭包成员的条件上逐步假设（Flow.BalancesOn）；部分的每个成员都在耦合闭包之外。",
+      "zh": "耦合闭包所不及的不见另设 Flow.uncoupled_beyond_coupling 的条件：其余交换固定（扣留的部分，WithheldLevels）；平衡只在耦合入耦合闭包成员的条件上逐步假设（Flow.BalancesOn）；部分的每个成员都在耦合闭包所不及之处。",
       "en": "Blindness beyond the coupling closure further assumes the conditions of Flow.uncoupled_beyond_coupling: the rest of the exchange fixed (a part withheld, WithheldLevels); balance assumed only on the conditions coupled into members of the coupling closure, at each step (Flow.BalancesOn); every member of the part beyond the coupling closure."
      }
     },
@@ -20051,7 +20051,7 @@
      "record": "route-b-universal-form-closed",
      "index": 3,
      "text": {
-      "en": "The third law: a flow, a web and a coupling by level; the center's own closure lies within its coupling closure (given by a relation within coupling in, or by the center's acts returning along affecting), and something lies beyond it.",
+      "en": "The third law: a flow, a web and a coupling by level; the center's own closure lies within its coupling closure (given by a relation within coupling in, or by the center's acts returning along affecting), and something falls outside it.",
       "zh": "第三律：一个流、一个网与经水平的耦合；中心之自身闭包在其耦合闭包之内（由在经耦合入者受影响之内的关系，或中心之举沿「影响」回返而得），且有东西在其外。"
      }
     },
@@ -22117,7 +22117,7 @@
      "record": "closed-capture",
      "index": 1,
      "text": {
-      "en": "No axiom. Each statement names its hypotheses: Unread (neither the next share nor the rule read reads what lies beyond); Accrues (each step adds at least one beyond); RuleCapture's Raises, ReadsShare and favouring kept upward; a locked start; for the readings, the reading formed monotonically from the share (ReadsShare on mind) and the rule read monotonically from the reading and the share.",
+      "en": "No axiom. Each statement names its hypotheses: Unread (neither the next share nor the update depends on what is outside the share); Accrues (each step adds at least one beyond); RuleCapture's Raises, ReadsShare and favouring kept upward; a locked start; for the readings, the reading formed monotonically from the share (ReadsShare on mind) and the rule read monotonically from the reading and the share.",
       "zh": "不加公理。各陈述列出其假设：Unread（下一份额与读出的规则都不读份额之外者）；Accrues（每步在份额之外至少加一）；RuleCapture 的 Raises、ReadsShare 与向上保持的偏向；锁定的起点；对读法，读法由份额单调形成（mind 上的 ReadsShare），规则由读法与份额单调读出。"
      }
     },
@@ -26208,7 +26208,7 @@
      "record": "a-pool-read-off-the-course",
      "index": 2,
      "text": {
-      "en": "The two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.",
+      "en": "The two-level course with a fixed schedule of update steps; the fast configuration as the pair of the share and the part outside the share.",
       "zh": "带固定读步之两层进程；快构形为份额与其外者。"
      }
     },
@@ -26216,7 +26216,7 @@
      "record": "a-pool-read-off-the-course",
      "index": 3,
      "text": {
-      "en": "Where a reader of what lies beyond is present is a supplied predicate on the configuration; that the rule read is the share-readers' where none is, and that none is brought back, are supplied.",
+      "en": "Whether an indicator of conditions outside the share is present is a supplied predicate on the configuration; that the update rule matches the share-indicators' where none is present, and that none is brought back, are supplied.",
       "zh": "读份额之外者何处在，为构形上所给之谓词；无读者在处所读即份额读者之规则、且无读者复召，皆为所给。"
      }
     },
@@ -26872,7 +26872,7 @@
      "record": "selection-through-couplings",
      "index": 2,
      "text": {
-      "zh": "耦合闭包之外的不见另设 Flow.uncoupled_beyond_coupling 的条件：其余交换固定（扣留的部分，WithheldLevels）；平衡只在耦合入耦合闭包成员的条件上逐步假设（Flow.BalancesOn）；部分的每个成员都在耦合闭包之外。",
+      "zh": "耦合闭包所不及的不见另设 Flow.uncoupled_beyond_coupling 的条件：其余交换固定（扣留的部分，WithheldLevels）；平衡只在耦合入耦合闭包成员的条件上逐步假设（Flow.BalancesOn）；部分的每个成员都在耦合闭包所不及之处。",
       "en": "Blindness beyond the coupling closure further assumes the conditions of Flow.uncoupled_beyond_coupling: the rest of the exchange fixed (a part withheld, WithheldLevels); balance assumed only on the conditions coupled into members of the coupling closure, at each step (Flow.BalancesOn); every member of the part beyond the coupling closure."
      }
     }
@@ -72858,7 +72858,7 @@
      "record": "the-updater-line",
      "index": 2,
      "text": {
-      "en": "Ages count local changes, not seconds; recall margins are how far a response lies beyond zero in its pattern's sign.",
+      "en": "Ages count local changes, not seconds; recall margins are how far a response exceeds zero in its pattern's sign.",
       "zh": "年龄计局部改变，不是秒；回忆余量是回应在其模式之号上超出零的距离。"
      }
     }

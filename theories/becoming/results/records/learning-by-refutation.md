@@ -72,7 +72,7 @@ Canonical source: [Learning.lean](../../../../experiments/integrated-correction/
 <a id="next--下一步"></a>
 ## Next
 
-State learning where the values through the map are themselves not decided, give its probabilistic reading, and prove the instance theorem joining the diagonal course to the gap of a family of readings within what it reads.
+State learning where the values through the map are themselves not decided, give its probabilistic reading, and prove the instance theorem joining the diagonal course to the gap of a family of readings indexed within its own domain (`readings-within-what-they-read`).
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

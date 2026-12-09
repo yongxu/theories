@@ -223,7 +223,7 @@
     "zh": "机器检查：becoming-checks 下的核心回执（check_becoming.py，各记 Lean 4.29.1）绑定 Becoming.Learning（20261028T061626.538602Z）、Becoming.Recurrence、Becoming.Testing 与 Becoming.Prelude 的当前字节，见证明绑定；所引声明公理报告皆空，核心只用 Lean 前导可编译。作者反审见整合文档；无独立审查。"
   },
   "next_delta": {
-    "en": "State learning where the values through the map are themselves not decided, give its probabilistic reading, and prove the instance theorem joining the diagonal course to the gap of a family of readings within what it reads.",
+    "en": "State learning where the values through the map are themselves not decided, give its probabilistic reading, and prove the instance theorem joining the diagonal course to the gap of a family of readings indexed within its own domain (`readings-within-what-they-read`).",
     "zh": "陈述经映射的值本身不可判定时的学习，给出其概率读法，并证明把对角历程接到“在所读之中的读法族”之缺口的实例定理。"
   },
   "correspondence": {

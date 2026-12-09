@@ -78,7 +78,7 @@
     },
     {
       "en": "Impact measures: a penalty on reach against an inaction baseline; own widening widens the whole exactly within others' margins, which an own-set measure does not read; adds a penalty computable from the agent's information.",
-      "zh": "影响度量：相对于不作为基线对所及的惩罚；自身扩大恰在他者余量之内扩大整体，只读自身集合的度量读不到它；所加的是可由行动者信息计算的惩罚。",
+      "zh": "影响度量：相对于不作为基线对所及的惩罚；自身扩大恰在他者余量之内扩大整体，只依赖自身集合的度量区分不出这一增量；所加的是可由行动者信息计算的惩罚。",
       "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md#282-alignment-approaches-under-the-selection-laws-ap1"
     },
     {
@@ -269,7 +269,7 @@
       "id": "capture-through-the-rule",
       "detail": {
         "en": "A rule revised from the share it selects locks.",
-        "zh": "按其所选份额修订的规则会锁定。"
+        "zh": "按其所选份额修订的回路保持自锁。"
       }
     },
     {

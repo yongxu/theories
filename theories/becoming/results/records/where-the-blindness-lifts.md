@@ -12,7 +12,7 @@
 
 1. Two histories are selected alike by every selection read off a group's continuations exactly when they admit every member alike at every step, and by every selection read off its couplings exactly when they are alike through every member's couplings at every step, the latter from the law at each step. Where a member's continuation differs, the class of the first history is such a selection and separates them. (`Becoming.Web.ContinuationClass`, `Becoming.Web.continuationClass_reads`, `Becoming.Web.readOffContinuations_alike_iff`, `Becoming.Web.readOffCouplings_alike_iff`, `Becoming.Web.separates_continuations`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-2. Witnesses, the loss coupled in. In Clearing the selection that the dweller is admitted at every step, read off the clearer's and the dweller's continuations, holds in the spared world only, and none read off the clearer's alone separates the two; with the habitat gauged by the clearer, one read off its couplings does, while in the clearing flow the dweller stays beyond its coupling closure. (`Becoming.Clearing.clearerOrDweller`, `Becoming.Clearing.turned_by_dweller_read`, `Becoming.Clearing.habitatGauge`, `Becoming.Clearing.turned_by_habitat_gauge`)
+2. Witnesses, the loss coupled in. In Clearing the selection that the dweller is admitted at every step, read off the clearer's and the dweller's continuations, holds in the spared world only, and none read off the clearer's alone separates the two; with the habitat gauged by the clearer, one read off its couplings does, while in the clearing flow the dweller stays outside its coupling closure. (`Becoming.Clearing.clearerOrDweller`, `Becoming.Clearing.turned_by_dweller_read`, `Becoming.Clearing.habitatGauge`, `Becoming.Clearing.turned_by_habitat_gauge`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
 3. A failed candidate kept: coupling the dweller in turns the joint selection against its loss. That the dweller is ended is read off the same continuations and holds only in the cleared world. (`Becoming.Clearing.read_not_direction`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
@@ -37,21 +37,21 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Near-definitional: the class of a history is a selection read off what it reads; with the selection-side law it gives the condition under which the blindness lifts. Written by an AI; a reader of another model read the statements cold against this record and its home.
+Pure core, axiom report empty; a leaf. Near-definitional: the class of a history is a selection through what couples into it; with the selection-side law it gives the condition under which the blindness lifts. Written by an AI; a reader of another model read the statements cold against this record and its home.
 
 Canonical source: [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Joined to AJ's models of who reads: a reader whose couplings carry the loss, drawn from beyond the shapers' couplings, read in a model where the shaping changes what the rule reads, so that capture and accountable revision are told apart on the flow.
+Joined to AJ's models of who reads: a reader whose couplings carry the loss, drawn from beyond the shapers' couplings, read in a model where the shaping changes what couples into the rule, so that capture and accountable revision are told apart on the flow.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading: the first condition of generative alignment asks that where shaping the rule is selected by what comes back to the shapers, the rule still reads what lies beyond their share so that a loss there can turn it; AJ's models take what the rule reads from the readers' premise. On the flow that premise is this law: the rule reads the loss where the dweller, or the condition its continuation depends on, couples into a reader. Ostrom's third design principle, that most of those affected by the rules take part in changing them (1990), has this shape; the account adds that coupling in leaves the direction open.
+Reading: the first condition of generative alignment asks that where shaping the rule is selected by what comes back to the shapers, the rule still depends on conditions outside their share so that a loss there can turn it; AJ's models take what couples into the rule from the readers' premise. On the flow that premise is this law: the rule reads the loss where the dweller, or the condition its continuation depends on, couples into a reader. Ostrom's third design principle, that most of those affected by the rules take part in changing them (1990), has this shape; the account adds that coupling in leaves the direction open.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -64,11 +64,11 @@ Reading: the first condition of generative alignment asks that where shaping the
   - Output: Likeness through the couplings.
   - Input: The classes and witnesses.
   - Preserved conditions: None. [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
-- **formal-reuse**: [route-b-universal-form-closed](route-b-universal-form-closed.md). Reuses that the dweller lies beyond the clearer's coupling closure for every coupling by level (Clearing.dweller_beyond_every_coupling).
+- **formal-reuse**: [route-b-universal-form-closed](route-b-universal-form-closed.md). Reuses that the dweller falls outside the clearer's coupling closure for every coupling by level (Clearing.dweller_beyond_every_coupling).
   - Output: The dweller beyond the coupling closure.
   - Input: The gauge witness.
   - Preserved conditions: The witness. [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
-- related, not a proved adapter: [readers-drawn-from-the-selected](readers-drawn-from-the-selected.md). What the rule reads taken from the readers' premise; here the flow-level form of reading a loss.
+- related, not a proved adapter: [readers-drawn-from-the-selected](readers-drawn-from-the-selected.md). What couples into the rule taken from the readers' premise; here the flow-level form of sensitivity to a loss.
 - related, not a proved adapter: [shaping-the-rule-selected-by-what-comes-back](shaping-the-rule-selected-by-what-comes-back.md). Capture: shaping selected by what comes back to the shapers.
 - related, not a proved adapter: [loss-read-in-time-by-the-others](loss-read-in-time-by-the-others.md). Reading the loss in time, the second condition.
 

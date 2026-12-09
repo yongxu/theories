@@ -79,7 +79,7 @@
 
 ### 2.4 明示排除在核心必要覆盖之外的智慧面向（`E1`–`E4`）
 
-- **E1 规范终极立向（`独 ⊭`）：** 是否采用 `向〔生〕`、`Unrestricted`（将非互惠单向受影响者纳入关切）、跨期贴现率或风险态度，均不能由动力学律强行推出（`stance_invariant_dynamics_necessitates_param_indep`、`careKeepsFloorsOnlyEnablingSurvivesExit_witness`、`crux_all_effects_iff_step_of_invariance`）。跨文明账本中 **`373` 条 `normative` + `54` 条 `mixed` 分歧**正落在这一边界之外，[`THEWAY.md`](../../../THEWAY.md) 对此保持公开立场而非伪装成定理。
+- **E1 规范终极立向（`独 ⊭`）：** 是否采用 `向〔生〕`、`Unrestricted`（将非互惠单向受影响者纳入关切）、跨期贴现率或风险态度，均不能由动力学律强行推出（`stance_invariant_dynamics_necessitates_param_indep`、`careKeepsFloorsOnlyEnablingSurvivesExit_witness`、`crux_all_effects_iff_step_of_invariance`）。跨文明账本中 **`373` 条 `normative` + `54` 条 `mixed` 分歧**正属动力学律推出所不及，[`THEWAY.md`](../../../THEWAY.md) 对此保持公开立场而非伪装成定理。
 - **E2 第一人称观照、静默、审美与恩典：** 非生产性的当下安宁、放下执着、审美意境与神恩赐予不以“增加未来行动产出”为正当性门槛（[`CORE-CONSTRAINT-AND-WISDOM.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md) §§12, 18, 27）。`Becoming.Ranking.Pause.pause_ranked_below` 精确展示了“把延续仅按主动事件计数”会将静息排在持续活动之后，从而暴露活动计数读法对观照静默内容的遗漏。
 - **E3 具体历史与传记形成路径：** 不同的内部学习、试错、顿悟或生活事件序列，可以导出完全相同的对外接合界面与后继可能（`ExplanatoryHistoryInterfaces.different_histories_same_required_interface`；§§20, 28）。除非某项智慧归属专门追问“此人究竟凭何具体史实/根据取得把握”，否则核心接合结构不规定唯一的传记或心理获取途径。
 - **E4 开放的动力学经验前沿与对应义务（`unmapped_yet`）：** [`frontier.md`](../results/wisdom/pages/frontier.md) 仍有 **`237` 条开放动力学连接（`183 unproved-dynamics + 54 mixed`，横跨 `35` 种语言）** 尚待形式化（如三代奢侈腐化周期、多签自修宪瓶颈、生态滞后承载率、记忆衰退链等），另有 `1` 条因版权文本未达而诚实标为 `unclassified`（`s-abrahamic-hallaq`）；且任何现实系统是否满足任何 Tier 1 定理前件，永远属于规则 2 的经验对应义务，永不由形式证明自动担保。

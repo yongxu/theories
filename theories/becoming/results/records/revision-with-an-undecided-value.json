@@ -87,7 +87,7 @@
       ]
     },
     {
-      "en": "No map monotone in information moves every value; the run of a monotone map from the undecided value rests from its first step, so the diagonal's gap needs a map that is not monotone; a family of three-valued readings within what it reads is still incomplete.",
+      "en": "No map monotone in information moves every value; the run of a monotone map from the undecided value rests from its first step, so the diagonal's gap needs a map that is not monotone; a family of three-valued readings indexed over its own members is still incomplete.",
       "zh": "对信息序单调的映射都不移动每个值；单调映射从未定值出发的运行从第一步起停住，所以对角线的缺口需要不单调的映射；在所读之中的三值读法族仍不完备。",
       "declarations": [
         "Becoming.Undecided.monotone_fixed",

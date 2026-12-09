@@ -69,7 +69,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- The step of invariance where it is still needed: what lies beyond every center's closure, and each center counting from another's standpoint beyond its part as a condition.
+- The step of invariance where it is still needed: what is outside every center's closure, and each center counting from another's standpoint outside its part as a condition.
 - That actual centers depend on one another, or that the alternatives to a condition they all need could not together give what each step demands: both are empirical.
 - That the self is drawn along feeding or need rather than a narrower relation: that reading is argued, and the de se question stays open outside the common closure.
 - What the class's continuation is owed when there are copies: the law says which members are reached, and no significance of a single formation states the class. Witness: `Becoming.Copies.two_copies`.
@@ -124,7 +124,7 @@ The ecological Self (Næss 1987): self-concern for a self drawn widely is care f
   - Preserved conditions: The common condition depended on and exchanged with, or required and given to at one step. [Weightings.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean)
 - related, not a proved adapter: [mutual-dependence-and-its-pace](mutual-dependence-and-its-pace.md). The whole-world case: on a mutually dependent or mutually fed flow, read across all steps, significance bounded by each center's closure is the continuation condition (read in time, it cannot hold over every step; read from some step on, it holds exactly where, from any formation at any step, every formation is reached at some later step, through exchanges and each one's going on: the-condition-in-time); here only the centers need depend on one another.
 - related, not a proved adapter: [presupposition-scopes](presupposition-scopes.md). The two scopes of the presupposition; here the narrow scope, held de se, is the wide one within the centers' common closure.
-- related, not a proved adapter: [loss-beyond-a-region](loss-beyond-a-region.md). What lies beyond every center's closure, as Clearing's dweller does, is left to the step.
+- related, not a proved adapter: [loss-beyond-a-region](loss-beyond-a-region.md). What is outside every center's closure, as Clearing's dweller is, is left to the step.
 - related, not a proved adapter: [what-self-concern-alone-ranks](what-self-concern-alone-ranks.md). The same route's order: what self-concern alone ranks, given the scope fixed here.
 
 **Used by:** [need-and-feeding-read-with-time](need-and-feeding-read-with-time.md) · [standpoints-read-off-a-flow](standpoints-read-off-a-flow.md)
