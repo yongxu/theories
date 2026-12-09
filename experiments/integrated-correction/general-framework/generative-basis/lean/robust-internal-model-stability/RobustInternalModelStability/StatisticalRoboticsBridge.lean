@@ -207,7 +207,7 @@ theorem cbf_actuator_saturation_wall {uMax : ℝ} (huMax : 0 ≤ uMax) :
           alpha_nonneg := zero_le_one
           alpha_le_one := le_rfl
           cbf_decay := fun _ _ hadm hx => by
-            simp only [sub_self, zero_mul, id_eq]
+            simp only [sub_self, zero_mul, id_eq] at hx ⊢
             linarith [hadm.2, hx] }
       Becoming.Viability.Kernel (cbfProcess safeSys) (fun x => 0 ≤ x) x₀ ∧
       ∃ r : Becoming.Run (cbfSatProcess uMax d), r.state 0 = x₀ ∧ ∀ t : ℕ, 0 ≤ r.state t) ∧
