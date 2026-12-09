@@ -6,9 +6,9 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261209T011833.995208Z",
+  "utc": "20261209T031113.816490Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2 + DMF1`) across nine zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates; `WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` paired with headroom, cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with wide-coupled shock survival while preserving `独 ⊭`; `AntiScalingReversal` proving scaling reversal on separable one-way bearers vs. capacity-invariant retention via substrate entanglement or escrow, with insufficient-escrow and captured-arbiter `FiberSplit` walls; `AntiGoodhartWisdom` proving `FiberSplit` blindness of discourse-only audits vs. consequence-bound commitment + private counterfactual probing, with leaked-schedule and cheap-commit walls; `SafeRaceTransition` proving unilateral pioneer ruin, exact critical-mass coalition survival, and tipping cascade dominance, with subcritical and unverified free-rider collapse walls; `CruxDeepClosureBridge` uniting all four deep-closure pillars under `CruxDeepClosureLaw` while preserving `独 ⊭`; `DeNovoVetoAndNucleation` proving de novo veto coordinate identification on unfactored `UndifferentiatedSubstrate` with entanglement/scalar-collapse failure walls and teacher-free clustered nucleation vs. well-mixed/zero-exploration/high-noise walls; and `OpenMirrorGovernanceMechanics` proving tiered scoped mirror repair-liveness + anti-capture separation vs. panoptic chill/volatile capture walls and fork-without-amnesia vs. obsolete-aim/amnesiac collapse) plus import-only root barrel `EndogenousOrderEscape.lean`. Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models; continuous neural gradient training (Gap 2) remains held in `EMP1` without heavy CPU runs (Rule 2); delayed ruin, latent bypass, off-probe betrayal, latent coalition defection, post-horizon basin melt, and delayed covert capture past horizon `T` stay prefix-indistinguishable (`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, viable escape corridors, bistable nucleation, and tiered open-mirror mechanics never entail inner sincerity, self-sacrifice below `kCrit`, or canonical final aims (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2 + DMF1 + IEO1`) across eleven zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates; `WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` paired with headroom, cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with wide-coupled shock survival while preserving `独 ⊭`; `AntiScalingReversal` proving scaling reversal on separable one-way bearers vs. capacity-invariant retention via substrate entanglement or escrow, with insufficient-escrow and captured-arbiter `FiberSplit` walls; `AntiGoodhartWisdom` proving `FiberSplit` blindness of discourse-only audits vs. consequence-bound commitment + private counterfactual probing, with leaked-schedule and cheap-commit walls; `SafeRaceTransition` proving unilateral pioneer ruin, exact critical-mass coalition survival, and tipping cascade dominance, with subcritical and unverified free-rider collapse walls; `CruxDeepClosureBridge` uniting all four deep-closure pillars under `CruxDeepClosureLaw` while preserving `独 ⊭`; `DeNovoVetoAndNucleation` proving de novo veto coordinate identification on unfactored `UndifferentiatedSubstrate` with entanglement/scalar-collapse failure walls and teacher-free clustered nucleation vs. well-mixed/zero-exploration/high-noise walls; `OpenMirrorGovernanceMechanics` proving tiered scoped mirror repair-liveness + anti-capture separation vs. panoptic chill/volatile capture walls and fork-without-amnesia vs. obsolete-aim/amnesiac collapse; `IterativeStructureIdentification` proving non-circular Learning/Understanding/Insight separation from a blind start over 4-channel feedback and pair-probe recovery of `c₀ + c₁ > 0` entanglement alongside `k`-way entanglement blindspot and scalar-feedback erasure walls; and `SelfIteratingOrderMembraneLoop` proving de novo reflexive `(M_t, ⪯_t, B_t)` bootstrap, `OPEN_LOCUS` regime-shift recovery, and multi-agent residual co-iteration beating unilateral collapse alongside early-extinction and misidentification dogma-lockin walls) plus import-only root barrel `EndogenousOrderEscape.lean`. Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models; continuous neural gradient training (Gap 2) remains held in `EMP1` without heavy CPU runs (Rule 2); delayed ruin, latent bypass, off-probe betrayal, latent coalition defection, post-horizon basin melt, delayed covert capture, and `(k-1)`-blind `k`-way parity entanglement past horizon `T` stay prefix-indistinguishable (`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, viable escape corridors, bistable nucleation, tiered open-mirror mechanics, and self-iterating causal identification never entail inner sincerity, self-sacrifice below `kCrit`, or canonical final aims (`独 ⊭`).",
   "source_paths": {
     "EndogenousOrderEscape.EmergentVetoGenesis": "endogenous-order-escape/EndogenousOrderEscape/EmergentVetoGenesis.lean",
     "EndogenousOrderEscape.WallTrapEscapeDynamics": "endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean",
@@ -19,6 +19,8 @@
     "EndogenousOrderEscape.CruxDeepClosureBridge": "endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean",
     "EndogenousOrderEscape.DeNovoVetoAndNucleation": "endogenous-order-escape/EndogenousOrderEscape/DeNovoVetoAndNucleation.lean",
     "EndogenousOrderEscape.OpenMirrorGovernanceMechanics": "endogenous-order-escape/EndogenousOrderEscape/OpenMirrorGovernanceMechanics.lean",
+    "EndogenousOrderEscape.IterativeStructureIdentification": "endogenous-order-escape/EndogenousOrderEscape/IterativeStructureIdentification.lean",
+    "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop": "endogenous-order-escape/EndogenousOrderEscape/SelfIteratingOrderMembraneLoop.lean",
     "EndogenousOrderEscape": "endogenous-order-escape/EndogenousOrderEscape.lean"
   },
   "source_sha256": {
@@ -31,7 +33,9 @@
     "EndogenousOrderEscape.CruxDeepClosureBridge": "42e869f89eb818866d2c6196ce975a579ea9026d19715a824bc82fc8bd38ca1a",
     "EndogenousOrderEscape.DeNovoVetoAndNucleation": "339c54c7c18a25cad81d1acc0881cee5cdae2be651791c940f8d609c51516bcc",
     "EndogenousOrderEscape.OpenMirrorGovernanceMechanics": "4f5747f4fb0dd2837758f028fce4c6084965177d6d5a758c3e5b79c69d98efbd",
-    "EndogenousOrderEscape": "e62e5f9160e632834afd9ed849cee6a368b2d9c178599c9112d0b44f6ddbc73f"
+    "EndogenousOrderEscape.IterativeStructureIdentification": "4047858791cfc871829c86e294af7f9a5a5263b99d805b1d317397e8040097d2",
+    "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop": "647af12ae76266153c0f4e2cec888e9919633c48a49566380d2245ec58207f26",
+    "EndogenousOrderEscape": "b27dcf4af57cdddeff2bfc03189be1448e25a168a61f197cf32a33bdde9f02c8"
   },
   "modules": [
     {
@@ -4240,9 +4244,1973 @@
       }
     },
     {
+      "module": "EndogenousOrderEscape.IterativeStructureIdentification",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/IterativeStructureIdentification.lean",
+      "sha256": "4047858791cfc871829c86e294af7f9a5a5263b99d805b1d317397e8040097d2",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation",
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 609,
+      "total_env_constants": 171,
+      "authored_theorem_count": 34,
+      "authored_def_and_type_count": 96,
+      "compiler_helper_count": 41,
+      "authored_theorems": {
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_blindModel_accepts_all": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_blind_learning_always_predicts_viable": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_bool_not_or_iff": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual_ge_succ": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_delayedBreachSignalTrace_unsafe": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_dogma_lock_blocks_reidentification": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_faithful": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_00": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_01": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_10": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_11": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_supportMask_false": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledSurv_pos_iff": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_eval_indep": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_general_pair_probe_recovers": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_identificationLaw_inhabited": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_insight_induces_veto_guarded_order": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_insight_membrane_gates_predatory_framing": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit_preserves_structure": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_listMap_congr": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_modelViable_iff": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_order_k_entanglement_blindspot_wall": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairCheck_iff": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairProbeBool_true_iff": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_pair_probe_recovers_entangled_pair": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_prefix_noncertification": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_scalar_feedback_erases_residual_wall": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_soloCheck_iff": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_stepResidual_eq_one": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_unbounded_residual_triggers_reidentification": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_congr": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_flip_at": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xor_not_left": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xor_not_right": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.IterativeStructureIdentification.HasPairDrop": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.HasPairDropAt": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal._sizeOf_1": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal._sizeOf_inst": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.casesOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.delayedSubstrateSignal": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.immediateYield": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.mk._flat_ctor": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.mk.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.partnerFeedback": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.predictionResidual": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.recOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane._sizeOf_1": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane._sizeOf_inst": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.casesOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.mk._flat_ctor": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.mk.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.openLocus": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.partnerGate": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.recOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.substratePass": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState._sizeOf_1": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState._sizeOf_inst": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.casesOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.mk._flat_ctor": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.mk.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.openLocusUnsealed": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.pairMask": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.recOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.supportMask": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.threshold": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.weights": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance._sizeOf_1": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance._sizeOf_inst": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.casesOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.ctorElim": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.ctorElimType": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.descriptiveIdentificationOnly.elim": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.noConfusion": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.normativelyEndorsed.elim": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.recOn": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_IdentificationLaw": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_blindModel": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_breachSignalSample": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual._sunfold": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual._unsafe_rec": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual_ge_succ._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_delayedBreachSignalTrace": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecoveredModel": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_feedbackWarningFree": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_filterSignal": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_goodSignalSample": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_goodSignalTrace": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_insightMembrane": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_insightOrder": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd._sunfold": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd._unsafe_rec": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_kWayParitySurv": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit._sunfold": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit._unsafe_rec": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit_preserves_structure._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningStep": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_listMap_congr._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_modelViable": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_modelViableBool": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairCheck": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairProbeBool": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_reidentifyGate": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_scalarFeedbackSum": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_soloCheck": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_soloProbeBool": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_stepResidual": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_subCoordProj": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_traceSignalSafe": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_understandingStep": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_unshieldedMembrane": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xor": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin._sunfold": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin._unsafe_rec": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_congr._f": [],
+        "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_flip_at._f": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_blindModel_accepts_all",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_blind_learning_always_predicts_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_bool_not_or_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual_ge_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_delayedBreachSignalTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_dogma_lock_blocks_reidentification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_faithful",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_00",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_01",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_10",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_pairMask_11",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecovered_supportMask_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledSurv_pos_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_general_pair_probe_recovers",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_identificationLaw_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_insight_induces_veto_guarded_order",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_insight_membrane_gates_predatory_framing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit_preserves_structure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_listMap_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_modelViable_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_order_k_entanglement_blindspot_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairCheck_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairProbeBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_pair_probe_recovers_entangled_pair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_prefix_noncertification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_scalar_feedback_erases_residual_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_soloCheck_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_stepResidual_eq_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_unbounded_residual_triggers_reidentification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_flip_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xor_not_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xor_not_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.HasPairDrop",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.HasPairDropAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.delayedSubstrateSignal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.immediateYield",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.partnerFeedback",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.predictionResidual",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.openLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.partnerGate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.substratePass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.openLocusUnsealed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.pairMask",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.supportMask",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.threshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.weights",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.descriptiveIdentificationOnly.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.normativelyEndorsed.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_EpistemicNormativeStance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_IdentificationLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_blindModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_breachSignalSample",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_cumResidual_ge_succ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_delayedBreachSignalTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_entangledRecoveredModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_feedbackWarningFree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_filterSignal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_goodSignalSample",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_goodSignalTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_insightMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_insightOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_isOdd._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_kWayParitySurv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit_preserves_structure._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_listMap_congr._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_modelViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_modelViableBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairCheck",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_pairProbeBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_reidentifyGate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_scalarFeedbackSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_soloCheck",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_soloProbeBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_stepResidual",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_subCoordProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_traceSignalSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_understandingStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_unshieldedMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_congr._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.IterativeStructureIdentification.isi_xorFin_flip_at._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiFeedbackSignal.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiMembrane.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.IterativeStructureIdentification.IsiModelState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/SelfIteratingOrderMembraneLoop.lean",
+      "sha256": "647af12ae76266153c0f4e2cec888e9919633c48a49566380d2245ec58207f26",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "Becoming.Viability",
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation",
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.IterativeStructureIdentification",
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics",
+        "EndogenousOrderEscape.SafeRaceTransition",
+        "EndogenousOrderEscape.WallTrapEscapeDynamics",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 613,
+      "total_env_constants": 279,
+      "authored_theorem_count": 45,
+      "authored_def_and_type_count": 137,
+      "compiler_helper_count": 97,
+      "authored_theorems": {
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ofNat_ctorIdx": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_bootstrap_reaches_shielded": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ceil_div_lt_of_lt_mul": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ceil_div_mul_ge": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_de_novo_feedback_loop_bootstraps_wide_order_and_membrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_delay_phase_keeps_blind": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_div_lt_implies_headroom_lt": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_dogma_lockin_orbit": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_dogma_lockin_step": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_early_extinction_wall": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_feedback_loop_not_entails_unrestricted": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_finite_prefix_never_certifies": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_progress": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_step": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_upper": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_lateCollapseTrace_unsafe": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_le_add_sub_gen": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_loop_law_inhabited": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_master_synthesis": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_misidentification_dogma_lockin_wall": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_multi_agent_mirror_coiteration_beats_unilateral_extinction": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_locus_revision_survives_regime_shift": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_shift_persists": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_add": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_baseSupply": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_corruptSignal": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_effRate": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_env_eq": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_feedbackDelay": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_floor_const": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_predatoryDrain": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_requiredInsights": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_succ_start": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_time": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_pre_insight_unshielded": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_premature_corrupt_locks": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_reserve_lower_bound": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sealed_loop_frozen": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_shielded_invariant_preserved": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_shielded_persists_from": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_step_decay_of_lt": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sub_lt_floor_of_sub_lt": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sub_mul_step": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_decay_bound": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_exact_upper": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState._sizeOf_1": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState._sizeOf_inst": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.baseSupply": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.casesOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.corruptSignal": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.delayedReflux": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.feedbackDelay": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.idRate": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.mk._flat_ctor": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.mk.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.partnerChannelActive": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.partnerSignalGain": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.predatoryDrain": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.recOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.regimeEpoch": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.requiredInsights": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.shiftAt": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.shiftedEpoch": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.time": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopLaw": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState._sizeOf_1": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState._sizeOf_inst": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.casesOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.chanA": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.chanB": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.floor": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.membrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.mk._flat_ctor": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.mk.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.model": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.order": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.proxy": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.recOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.reserve": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.stepCount": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMasterSynthesisHolds": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane._sizeOf_1": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane._sizeOf_inst": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.blocksPredatory": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.casesOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.mk._flat_ctor": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.mk.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.openLocus": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.recOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.shieldWidth": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel._sizeOf_1": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel._sizeOf_inst": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.casesOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.dogmaLocked": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.falseBeliefLocked": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.identifiedPredators": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.identifiedSustainers": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.learnedEpoch": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.mk._flat_ctor": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.mk.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.recOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.regimeVersion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode._sizeOf_1": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode._sizeOf_inst": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.casesOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ctorElim": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ctorElimType": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.myopicProxy.elim": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.noConfusion": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ofNat": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.recOn": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.wideVetoGuarded.elim": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.blindModel": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomEnvState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomEnvState.decEq": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomLoopState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomLoopState.decEq": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomMembrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomMembrane.decEq": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomModel": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomModel.decEq": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomOrderMode": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomEnvState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomEnvState.repr": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomLoopState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomLoopState.repr": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomMembrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomMembrane.repr": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomModel": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomModel.repr": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomOrderMode": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomOrderMode.repr": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.myopicOrder": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomActiveEpoch": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomBuildTriad": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomCollapseDeadline": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomCollapseState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomEffRate": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomEvalOrder": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomForeverViable": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomGoodState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomGoodTrace": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomIdSteps": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomInitLoop": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomLateCollapseTrace": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomObs": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomObserveFeedback": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit._sunfold": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit._unsafe_rec": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomSealMembrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomShieldActive": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomShieldedInvariant": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomStep": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomToBareState": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomToIsiMembrane": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomUpdateTriad": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_delay_phase_keeps_blind._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_dogma_lockin_orbit._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_progress._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_upper._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_shift_persists._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_add._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_env_eq._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_floor_const._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_succ_start._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_reserve_lower_bound._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sealed_loop_frozen._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_shielded_persists_from._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_decay_bound._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_exact_upper._f": [],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.unshieldedMembrane": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_bootstrap_reaches_shielded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ceil_div_lt_of_lt_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ceil_div_mul_ge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_de_novo_feedback_loop_bootstraps_wide_order_and_membrane",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_delay_phase_keeps_blind",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_div_lt_implies_headroom_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_dogma_lockin_orbit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_dogma_lockin_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_early_extinction_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_feedback_loop_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_progress",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_upper",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_lateCollapseTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_le_add_sub_gen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_loop_law_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_master_synthesis",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_misidentification_dogma_lockin_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_multi_agent_mirror_coiteration_beats_unilateral_extinction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_locus_revision_survives_regime_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_shift_persists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_baseSupply",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_corruptSignal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_effRate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_env_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_feedbackDelay",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_floor_const",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_predatoryDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_requiredInsights",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_succ_start",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_time",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_pre_insight_unshielded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_premature_corrupt_locks",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_reserve_lower_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sealed_loop_frozen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_shielded_invariant_preserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_shielded_persists_from",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_step_decay_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sub_lt_floor_of_sub_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sub_mul_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_decay_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_exact_upper",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.baseSupply",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.corruptSignal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.delayedReflux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.feedbackDelay",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.idRate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.partnerChannelActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.partnerSignalGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.predatoryDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.regimeEpoch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.requiredInsights",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.shiftAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.shiftedEpoch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.time",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.chanA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.chanB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.membrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.model",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.order",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.proxy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.stepCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMasterSynthesisHolds",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.blocksPredatory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.openLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.shieldWidth",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.dogmaLocked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.falseBeliefLocked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.identifiedPredators",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.identifiedSustainers",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.learnedEpoch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.regimeVersion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.myopicProxy.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomOrderMode.wideVetoGuarded.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.blindModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomEnvState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomEnvState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomLoopState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomLoopState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomMembrane.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomModel.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instDecidableEqSiomOrderMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomEnvState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomEnvState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomLoopState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomLoopState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomMembrane.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomModel.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomOrderMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.instReprSiomOrderMode.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.myopicOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomActiveEpoch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomBuildTriad",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomCollapseDeadline",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomCollapseState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomEffRate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomEvalOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomForeverViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomGoodState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomGoodTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomIdSteps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomInitLoop",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomLateCollapseTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomObserveFeedback",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomSealMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomShieldActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomShieldedInvariant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomToBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomToIsiMembrane",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siomUpdateTriad",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_delay_phase_keeps_blind._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_dogma_lockin_orbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_progress._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_ident_phase_upper._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_shift_persists._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_add._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_env_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_floor_const._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_orbit_succ_start._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_reserve_lower_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_sealed_loop_frozen._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_shielded_persists_from._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_decay_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_unshielded_exact_upper._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.unshieldedMembrane",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomEnvState.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomLoopState.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomMembrane.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.SiomModel.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "EndogenousOrderEscape",
       "file": "endogenous-order-escape/EndogenousOrderEscape.lean",
-      "sha256": "e62e5f9160e632834afd9ed849cee6a368b2d9c178599c9112d0b44f6ddbc73f",
+      "sha256": "b27dcf4af57cdddeff2bfc03189be1448e25a168a61f197cf32a33bdde9f02c8",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
@@ -4252,14 +6220,16 @@
         "EndogenousOrderEscape.CruxDeepClosureBridge",
         "EndogenousOrderEscape.DeNovoVetoAndNucleation",
         "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.IterativeStructureIdentification",
         "EndogenousOrderEscape.OpenMirrorGovernanceMechanics",
         "EndogenousOrderEscape.SafeRaceTransition",
+        "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop",
         "EndogenousOrderEscape.UnifiedGenesisBridge",
         "EndogenousOrderEscape.WallTrapEscapeDynamics",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 616,
+      "transitive_import_count": 618,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -4271,6 +6241,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 176,
-  "total_authored_declarations": 644
+  "total_authored_theorems": 255,
+  "total_authored_declarations": 956
 }
