@@ -3680,7 +3680,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 8,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4145,7 +4145,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2",
