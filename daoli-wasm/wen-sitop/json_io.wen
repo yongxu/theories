@@ -1,0 +1,460 @@
+// Deterministic zero-float JSON lexer/parser/serializer & UTF-8 helpers for wen-sitop.
+// Written cleanly in wen-compiler (stage2) idiomatic tail-recursive style.
+
+型 StrList { NilStr; ConsStr(head:Bytes, tail:StrList); }
+型 IntList { NilInt; ConsInt(head:i64, tail:IntList); }
+型 IntPair { PairI(fst:i64, snd:i64); }
+型 StrPair { PairS(fst:Bytes, snd:Bytes); }
+
+型 JsonVal {
+  JNull;
+  JBool(val:i64);
+  JInt(val:i64);
+  JStr(val:Bytes);
+  JArr(items:JsonList);
+  JObj(fields:JsonFields);
+  JErr(code:Bytes);
+}
+型 JsonList { NilJ; ConsJ(head:JsonVal, tail:JsonList); }
+型 JsonFields { NilJF; ConsJF(key:Bytes, val:JsonVal, rest:JsonFields); }
+型 JParseRes { JPOk(val:JsonVal, nextPos:i64); JPErr(code:Bytes, pos:i64); }
+型 JArrParseRes { JAPOk(items:JsonList, nextPos:i64); JAPErr(code:Bytes, pos:i64); }
+型 JObjParseRes { JOPOk(fields:JsonFields, nextPos:i64); JOPErr(code:Bytes, pos:i64); }
+
+函 revStrList(xs:StrList, acc:StrList) -> StrList {
+  返 配 xs { NilStr => acc; ConsStr(h, t) => revStrList(t, ConsStr(h, acc)); };
+}
+
+函 lenStrList(xs:StrList) -> i64 {
+  返 配 xs { NilStr => 0; ConsStr(h, t) => add(1, lenStrList(t)); };
+}
+
+函 strListContains(xs:StrList, target:Bytes) -> i64 {
+  返 配 xs {
+    NilStr => 0;
+    ConsStr(h, t) => 若(bytes.eq(h, target), 1, strListContains(t, target));
+  };
+}
+
+函 strListIndex(xs:StrList, target:Bytes, idx:i64) -> i64 {
+  返 配 xs {
+    NilStr => -1;
+    ConsStr(h, t) => 若(bytes.eq(h, target), idx, strListIndex(t, target, add(idx, 1)));
+  };
+}
+
+函 strListNth(xs:StrList, idx:i64) -> Bytes {
+  返 配 xs {
+    NilStr => "";
+    ConsStr(h, t) => 若(eq(idx, 0), h, strListNth(t, sub(idx, 1)));
+  };
+}
+
+函 revJsonList(xs:JsonList, acc:JsonList) -> JsonList {
+  返 配 xs { NilJ => acc; ConsJ(h, t) => revJsonList(t, ConsJ(h, acc)); };
+}
+
+函 revJsonFields(xs:JsonFields, acc:JsonFields) -> JsonFields {
+  返 配 xs { NilJF => acc; ConsJF(k, v, r) => revJsonFields(r, ConsJF(k, v, acc)); };
+}
+
+函 lenJsonList(xs:JsonList) -> i64 {
+  返 配 xs { NilJ => 0; ConsJ(h, t) => add(1, lenJsonList(t)); };
+}
+
+// ---------- Byte & Integer Helpers ----------
+
+函 isNeg(x:i64) -> i64 {
+  返 shr(x, 63);
+}
+
+函 isNonNeg(x:i64) -> i64 {
+  返 eq(shr(x, 63), 0);
+}
+
+函 sLt(a:i64, b:i64) -> i64 {
+  令 m = shl(1, 63);
+  返 lt(xor(a, m), xor(b, m));
+}
+
+函 sLe(a:i64, b:i64) -> i64 {
+  令 m = shl(1, 63);
+  返 le(xor(a, m), xor(b, m));
+}
+
+函 sAbs(x:i64) -> i64 {
+  返 若(isNeg(x), sub(0, x), x);
+}
+
+函 sDiv(a:i64, b:i64) -> i64 {
+  返 若(eq(b, 0), 0, {
+    令 q = div(sAbs(a), sAbs(b));
+    返 若(eq(isNeg(a), isNeg(b)), q, sub(0, q));
+  });
+}
+
+函 sRem(a:i64, b:i64) -> i64 {
+  返 若(eq(b, 0), 0, {
+    令 r = rem(sAbs(a), sAbs(b));
+    返 若(isNeg(a), sub(0, r), r);
+  });
+}
+
+函 jSatSub(a:i64, b:i64) -> i64 {
+  返 若(sLt(a, b), 0, sub(a, b));
+}
+
+函 jMax(a:i64, b:i64) -> i64 {
+  返 若(sLt(a, b), b, a);
+}
+
+函 jMin(a:i64, b:i64) -> i64 {
+  返 若(sLt(a, b), a, b);
+}
+
+函 jSafeByte(s:Bytes, i:i64) -> i64 {
+  返 若(and(isNonNeg(i), lt(i, bytes.len(s))), bytes.get(s, i), -1);
+}
+
+函 jStartsAt(s:Bytes, pos:i64, pat:Bytes) -> i64 {
+  令 plen = bytes.len(pat);
+  令 slen = bytes.len(s);
+  返 若(or(isNeg(pos), or(lt(slen, pos), lt(sub(slen, pos), plen))), 0, bytes.eq(bytes.slice(s, pos, plen), pat));
+}
+
+函 jContains(s:Bytes, pat:Bytes) -> i64 {
+  返 jFindFrom(s, pat, 0);
+}
+
+函 jFindFrom(s:Bytes, pat:Bytes, pos:i64) -> i64 {
+  令 plen = bytes.len(pat);
+  令 slen = bytes.len(s);
+  返 若(eq(plen, 0), 1, jFindLoop(s, pat, plen, slen, pos));
+}
+
+函 jFindLoop(s:Bytes, pat:Bytes, plen:i64, slen:i64, pos:i64) -> i64 {
+  返 若(or(isNeg(pos), or(lt(slen, pos), lt(sub(slen, pos), plen))), 0,
+    若(jStartsAt(s, pos, pat), 1, jFindLoop(s, pat, plen, slen, add(pos, 1))));
+}
+
+函 pushDecPosLoop(v:Vec, n:i64) -> Vec {
+  令 p = 若(lt(n, 10), v, pushDecPosLoop(v, div(n, 10)));
+  返 vec.push(p, add(48, rem(n, 10)));
+}
+
+函 pushInt(v:Vec, n:i64) -> Vec {
+  返 若(isNeg(n), pushDecPosLoop(vec.push(v, 45), sub(0, n)), pushDecPosLoop(v, n));
+}
+
+函 intToBytes(n:i64) -> Bytes {
+  返 vec.bytes(pushInt(vec.new(24), n));
+}
+
+函 hexNibbleS(n:i64) -> i64 {
+  返 若(lt(n, 10), add(48, n), add(87, n));
+}
+
+函 pushJsonEscapedLoop(out:Vec, s:Bytes, i:i64, len:i64) -> Vec {
+  返 若(eq(i, len), out, {
+    令 c = bytes.get(s, i);
+    令 next = 若(eq(c, 34), vec.append(out, "\\\""),
+      若(eq(c, 92), vec.append(out, "\\\\"),
+      若(eq(c, 10), vec.append(out, "\\n"),
+      若(eq(c, 13), vec.append(out, "\\r"),
+      若(eq(c, 9), vec.append(out, "\\t"),
+      若(lt(c, 32), vec.push(vec.push(vec.append(out, "\\u00"), hexNibbleS(shr(c, 4))), hexNibbleS(and(c, 15))),
+        vec.push(out, c)))))));
+    返 pushJsonEscapedLoop(next, s, add(i, 1), len);
+  });
+}
+
+函 pushJsonQuoted(out:Vec, s:Bytes) -> Vec {
+  返 vec.push(pushJsonEscapedLoop(vec.push(out, 34), s, 0, bytes.len(s)), 34);
+}
+
+// ---------- Strict JSON Parser (0 floats) ----------
+
+函 jSkipWs(s:Bytes, i:i64, len:i64) -> i64 {
+  返 若(le(len, i), i, {
+    令 c = bytes.get(s, i);
+    返 若(or(eq(c, 32), or(eq(c, 10), or(eq(c, 13), eq(c, 9)))),
+      jSkipWs(s, add(i, 1), len), i);
+  });
+}
+
+函 jHexVal(c:i64) -> i64 {
+  返 若(and(le(48, c), le(c, 57)), sub(c, 48),
+    若(and(le(97, c), le(c, 102)), add(10, sub(c, 97)),
+    若(and(le(65, c), le(c, 70)), add(10, sub(c, 65)), -1)));
+}
+
+函 jPushUtf8Cp(v:Vec, cp:i64) -> Vec {
+  返 若(lt(cp, 128), vec.push(v, cp),
+    若(lt(cp, 2048), vec.push(vec.push(v, or(192, shr(cp, 6))), or(128, and(cp, 63))),
+      vec.push(vec.push(vec.push(v, or(224, shr(cp, 12))),
+        or(128, and(shr(cp, 6), 63))), or(128, and(cp, 63)))));
+}
+
+函 jParseUnicode(s:Bytes, i:i64, len:i64, v:Vec, depth:i64) -> JParseRes {
+  返 若(lt(sub(len, i), 4), JPErr("E-JSON:UNICODE", i), {
+    令 d0 = jHexVal(bytes.get(s, i));
+    令 d1 = jHexVal(bytes.get(s, add(i, 1)));
+    令 d2 = jHexVal(bytes.get(s, add(i, 2)));
+    令 d3 = jHexVal(bytes.get(s, add(i, 3)));
+    返 若(or(isNeg(d0), or(isNeg(d1), or(isNeg(d2), isNeg(d3)))),
+      JPErr("E-JSON:HEX", i), {
+        令 cp = or(shl(d0, 12), or(shl(d1, 8), or(shl(d2, 4), d3)));
+        返 jParseStrLoop(s, add(i, 4), len, jPushUtf8Cp(v, cp), depth);
+      });
+  });
+}
+
+函 jParseStrLoop(s:Bytes, i:i64, len:i64, v:Vec, depth:i64) -> JParseRes {
+  返 若(le(len, i), JPErr("E-JSON:STR-EOF", i), {
+    令 c = bytes.get(s, i);
+    返 若(eq(c, 34), JPOk(JStr(vec.bytes(v)), add(i, 1)),
+      若(eq(c, 92), {
+        返 若(le(len, add(i, 1)), JPErr("E-JSON:ESC-EOF", i), {
+          令 e = bytes.get(s, add(i, 1));
+          返 若(eq(e, 34), jParseStrLoop(s, add(i, 2), len, vec.push(v, 34), depth),
+            若(eq(e, 92), jParseStrLoop(s, add(i, 2), len, vec.push(v, 92), depth),
+            若(eq(e, 47), jParseStrLoop(s, add(i, 2), len, vec.push(v, 47), depth),
+            若(eq(e, 110), jParseStrLoop(s, add(i, 2), len, vec.push(v, 10), depth),
+            若(eq(e, 114), jParseStrLoop(s, add(i, 2), len, vec.push(v, 13), depth),
+            若(eq(e, 116), jParseStrLoop(s, add(i, 2), len, vec.push(v, 9), depth),
+            若(eq(e, 117), jParseUnicode(s, add(i, 2), len, v, depth),
+              JPErr("E-JSON:BAD-ESC", i))))))));
+        });
+      },
+      若(lt(c, 32), JPErr("E-JSON:CTRL-CHAR", i),
+        jParseStrLoop(s, add(i, 1), len, vec.push(v, c), depth))));
+  });
+}
+
+函 jParseNumLoop(s:Bytes, i:i64, len:i64, neg:i64, digits:i64, acc:i64) -> JParseRes {
+  返 若(le(len, i), 若(digits, JPOk(JInt(若(neg, sub(0, acc), acc)), i), JPErr("E-JSON:NUM", i)), {
+    令 c = bytes.get(s, i);
+    返 若(and(le(48, c), le(c, 57)),
+      jParseNumLoop(s, add(i, 1), len, neg, add(digits, 1), add(mul(acc, 10), sub(c, 48))),
+      若(or(eq(c, 46), or(eq(c, 101), eq(c, 69))),
+        JPErr("E-NO-FLOATS", i),
+        若(digits, JPOk(JInt(若(neg, sub(0, acc), acc)), i), JPErr("E-JSON:NUM", i))));
+  });
+}
+
+函 jParseVal(s:Bytes, i:i64, len:i64, depth:i64) -> JParseRes {
+  返 若(lt(64, depth), JPErr("E-JSON:DEPTH", i), {
+    令 p = jSkipWs(s, i, len);
+    返 若(le(len, p), JPErr("E-JSON:EOF", p), {
+      令 c = bytes.get(s, p);
+      返 若(eq(c, 34), jParseStrLoop(s, add(p, 1), len, vec.new(32), add(depth, 1)),
+        若(eq(c, 123), jParseObjStart(s, add(p, 1), len, add(depth, 1)),
+        若(eq(c, 91), jParseArrStart(s, add(p, 1), len, add(depth, 1)),
+        若(jStartsAt(s, p, "true"), JPOk(JBool(1), add(p, 4)),
+        若(jStartsAt(s, p, "false"), JPOk(JBool(0), add(p, 5)),
+        若(jStartsAt(s, p, "null"), JPOk(JNull, add(p, 4)),
+        若(eq(c, 45), jParseNumLoop(s, add(p, 1), len, 1, 0, 0),
+        若(and(le(48, c), le(c, 57)), jParseNumLoop(s, p, len, 0, 0, 0),
+          JPErr("E-JSON:TOKEN", p)))))))));
+    });
+  });
+}
+
+函 jParseArrStart(s:Bytes, i:i64, len:i64, depth:i64) -> JParseRes {
+  令 p = jSkipWs(s, i, len);
+  返 若(le(len, p), JPErr("E-JSON:ARR-EOF", p),
+    若(eq(bytes.get(s, p), 93), JPOk(JArr(NilJ), add(p, 1)),
+      配 jParseArrItems(s, p, len, NilJ, depth) {
+        JAPErr(code, ep) => JPErr(code, ep);
+        JAPOk(items, np) => JPOk(JArr(revJsonList(items, NilJ)), np);
+      }));
+}
+
+函 jParseArrItems(s:Bytes, i:i64, len:i64, acc:JsonList, depth:i64) -> JArrParseRes {
+  返 配 jParseVal(s, i, len, depth) {
+    JPErr(code, ep) => JAPErr(code, ep);
+    JPOk(v, np) => {
+      令 p = jSkipWs(s, np, len);
+      返 若(le(len, p), JAPErr("E-JSON:ARR-EOF", p), {
+        令 c = bytes.get(s, p);
+        返 若(eq(c, 93), JAPOk(ConsJ(v, acc), add(p, 1)),
+          若(eq(c, 44), jParseArrItems(s, add(p, 1), len, ConsJ(v, acc), depth),
+            JAPErr("E-JSON:ARR-SEP", p)));
+      });
+    };
+  };
+}
+
+函 jParseObjStart(s:Bytes, i:i64, len:i64, depth:i64) -> JParseRes {
+  令 p = jSkipWs(s, i, len);
+  返 若(le(len, p), JPErr("E-JSON:OBJ-EOF", p),
+    若(eq(bytes.get(s, p), 125), JPOk(JObj(NilJF), add(p, 1)),
+      配 jParseObjItems(s, p, len, NilJF, depth) {
+        JOPErr(code, ep) => JPErr(code, ep);
+        JOPOk(fs, np) => JPOk(JObj(revJsonFields(fs, NilJF)), np);
+      }));
+}
+
+函 jParseObjItems(s:Bytes, i:i64, len:i64, acc:JsonFields, depth:i64) -> JObjParseRes {
+  令 p0 = jSkipWs(s, i, len);
+  返 配 jParseVal(s, p0, len, depth) {
+    JPErr(code, ep) => JOPErr(code, ep);
+    JPOk(kv, p1) => 配 kv {
+        JStr(key) => {
+          令 p2 = jSkipWs(s, p1, len);
+          返 若(le(len, p2), JOPErr("E-JSON:COLON", p2),
+            若(eq(eq(bytes.get(s, p2), 58), 0), JOPErr("E-JSON:COLON", p2),
+              配 jParseVal(s, add(p2, 1), len, depth) {
+                JPErr(code, ep) => JOPErr(code, ep);
+                JPOk(vv, p3) => {
+                  令 p4 = jSkipWs(s, p3, len);
+                  返 若(le(len, p4), JOPErr("E-JSON:OBJ-EOF", p4), {
+                    令 c = bytes.get(s, p4);
+                    返 若(eq(c, 125), JOPOk(ConsJF(key, vv, acc), add(p4, 1)),
+                      若(eq(c, 44), jParseObjItems(s, add(p4, 1), len, ConsJF(key, vv, acc), depth),
+                        JOPErr("E-JSON:OBJ-SEP", p4)));
+                  });
+                };
+              }));
+        };
+        JNull => JOPErr("E-JSON:KEY-STR", p0);
+        JBool(vb) => JOPErr("E-JSON:KEY-STR", p0);
+        JInt(vn) => JOPErr("E-JSON:KEY-STR", p0);
+        JArr(va) => JOPErr("E-JSON:KEY-STR", p0);
+        JObj(vo) => JOPErr("E-JSON:KEY-STR", p0);
+        JErr(ve) => JOPErr("E-JSON:KEY-STR", p0);
+    };
+  };
+}
+
+函 jParse(s:Bytes) -> JsonVal {
+  令 len = bytes.len(s);
+  返 配 jParseVal(s, 0, len, 0) {
+    JPErr(code, ep) => JErr(code);
+    JPOk(v, np) => {
+      令 tail = jSkipWs(s, np, len);
+      返 若(eq(tail, len), v, JErr("E-JSON:TRAILING"));
+    };
+  };
+}
+
+// ---------- JsonVal Accessors ----------
+
+函 jField(v:JsonVal, key:Bytes) -> JsonVal {
+  返 配 v {
+    JObj(fs) => jFieldLoop(fs, key);
+    JNull => JNull;
+    JBool(vb) => JNull;
+    JInt(vn) => JNull;
+    JStr(vs) => JNull;
+    JArr(va) => JNull;
+    JErr(ve) => JNull;
+  };
+}
+
+函 jFieldLoop(fs:JsonFields, key:Bytes) -> JsonVal {
+  返 配 fs {
+    NilJF => JNull;
+    ConsJF(k, val, rest) => 若(bytes.eq(k, key), val, jFieldLoop(rest, key));
+  };
+}
+
+函 jAsStr(v:JsonVal, fallback:Bytes) -> Bytes {
+  返 配 v {
+    JStr(s) => s;
+    JNull => fallback;
+    JBool(vb) => fallback;
+    JInt(vn) => fallback;
+    JArr(va) => fallback;
+    JObj(vo) => fallback;
+    JErr(ve) => fallback;
+  };
+}
+
+函 jAsInt(v:JsonVal, fallback:i64) -> i64 {
+  返 配 v {
+    JInt(n) => n;
+    JNull => fallback;
+    JBool(vb) => fallback;
+    JStr(vs) => fallback;
+    JArr(va) => fallback;
+    JObj(vo) => fallback;
+    JErr(ve) => fallback;
+  };
+}
+
+函 jAsBool(v:JsonVal, fallback:i64) -> i64 {
+  返 配 v {
+    JBool(b) => b;
+    JNull => fallback;
+    JInt(vn) => fallback;
+    JStr(vs) => fallback;
+    JArr(va) => fallback;
+    JObj(vo) => fallback;
+    JErr(ve) => fallback;
+  };
+}
+
+函 jAsArr(v:JsonVal) -> JsonList {
+  返 配 v {
+    JArr(xs) => xs;
+    JNull => NilJ;
+    JBool(vb) => NilJ;
+    JInt(vn) => NilJ;
+    JStr(vs) => NilJ;
+    JObj(vo) => NilJ;
+    JErr(ve) => NilJ;
+  };
+}
+
+函 jAsStrList(v:JsonVal) -> StrList {
+  返 revStrList(jCollectStrList(jAsArr(v), NilStr), NilStr);
+}
+
+函 jCollectStrList(xs:JsonList, acc:StrList) -> StrList {
+  返 配 xs {
+    NilJ => acc;
+    ConsJ(h, t) => 配 h {
+      JStr(s) => jCollectStrList(t, ConsStr(s, acc));
+      JNull => jCollectStrList(t, acc);
+      JBool(vb) => jCollectStrList(t, acc);
+      JInt(vn) => jCollectStrList(t, acc);
+      JArr(va) => jCollectStrList(t, acc);
+      JObj(vo) => jCollectStrList(t, acc);
+      JErr(ve) => jCollectStrList(t, acc);
+    };
+  };
+}
+
+函 bytesToInt(s:Bytes, fallback:i64) -> i64 {
+  令 len = bytes.len(s);
+  返 若(eq(len, 0), fallback, {
+    令 neg = eq(bytes.get(s, 0), 45);
+    令 start = 若(neg, 1, 0);
+    返 若(le(len, start), fallback, bytesToIntLoop(s, start, len, neg, 0, fallback));
+  });
+}
+
+函 bytesToIntLoop(s:Bytes, i:i64, len:i64, neg:i64, acc:i64, fallback:i64) -> i64 {
+  返 若(le(len, i), 若(neg, sub(0, acc), acc), {
+    令 c = bytes.get(s, i);
+    返 若(and(le(48, c), le(c, 57)),
+      bytesToIntLoop(s, add(i, 1), len, neg, add(mul(acc, 10), sub(c, 48)), fallback),
+      fallback);
+  });
+}
+
+函 fnv1aHash(s:Bytes, i:i64, h:i64) -> i64 {
+  返 若(le(bytes.len(s), i), h,
+    fnv1aHash(s, add(i, 1), i32.mul(i32.xor(h, bytes.get(s, i)), 16777619)));
+}
+
+函 pushHex32Loop(out:Vec, h:i64, shift:i64) -> Vec {
+  返 若(isNeg(shift), out,
+    pushHex32Loop(vec.push(out, hexNibbleS(and(shr(h, shift), 15))), h, sub(shift, 4)));
+}
+
+函 hashHexStr(s:Bytes) -> Bytes {
+  令 h = fnv1aHash(s, 0, 2166136261);
+  返 vec.bytes(pushHex32Loop(vec.new(12), h, 28));
+}

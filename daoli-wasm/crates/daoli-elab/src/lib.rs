@@ -16,10 +16,12 @@ extern crate alloc;
 pub mod ast;
 pub mod bundle;
 pub mod cgg_hooks;
+pub mod core7_print;
 pub mod elab;
 pub mod error;
 pub mod fiber_ir;
 pub mod module_graph;
+pub mod sitop_s1_seal;
 pub mod slot_dispatch;
 pub mod smt_bridge;
 pub mod surface;
@@ -28,6 +30,8 @@ pub mod unify;
 pub mod wall_suite;
 
 pub use bundle::{compile_and_verify, module_uses_m53, CompiledProof};
+pub use core7_print::{render_dcert_core7, render_term_core7, CORE7_GLYPHS};
+pub use sitop_s1_seal::{escape_goal_ident, seal_sitop_s1_json, SitopSealError, SitopSealedProof};
 pub use elab::{elaborate_module_ext, ImportSeed, TcRegistry, MAX_INSTANCE_DEPTH};
 pub use fiber_ir::{
     DebtSlot, DebtTelescope, EpistemicStatus, FiberError, FiberMode, FiberReport, FiberUnit,

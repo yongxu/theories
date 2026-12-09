@@ -1,0 +1,157 @@
+// Core Situation Abducer (op=5) aligned with spec/wenli_sitop_v1.json::AbduceResult.
+// Enforces NoErasure discharge, 格 taint propagation (S1/S2/S3/U), 移境 guard reopening,
+// and 继而 cascade into StepRetired (退).
+
+型 DischargedItem { DisAt(slot:Bytes, witness:Bytes, rule:Bytes); }
+型 DischargedList { NilDis; ConsDis(head:DischargedItem, tail:DischargedList); }
+
+函 revDisList(xs:DischargedList, acc:DischargedList) -> DischargedList {
+  返 配 xs { NilDis => acc; ConsDis(h, t) => revDisList(t, ConsDis(h, acc)); };
+}
+
+函 carriersHaveCausalRole(cs:CarrierList, rolePat:Bytes) -> i64 {
+  返 配 cs {
+    NilCar => 0;
+    ConsCar(h, t) => 配 h { CarrierAt(id, lbl, srt, role, st, obs, a) =>
+      若(bytes.eq(role, rolePat), 1, carriersHaveCausalRole(t, rolePat)); };
+  };
+}
+
+函 opsHaveB0Op(os:OpList, bopPat:Bytes) -> i64 {
+  返 配 os {
+    NilOp => 0;
+    ConsOp(h, t) => 配 h { OpAt(id, bop, gl, s, d, pol, reff, st, gr, ce, rt, ts) =>
+      若(or(bytes.eq(bop, bopPat), bytes.eq(gl, bopPat)), 1, opsHaveB0Op(t, bopPat)); };
+  };
+}
+
+函 joinStratum(a:Bytes, b:Bytes) -> Bytes {
+  返 若(or(bytes.eq(a, "U"), bytes.eq(b, "U")), "U",
+    若(or(bytes.eq(a, "S3"), bytes.eq(b, "S3")), "S3",
+    若(or(bytes.eq(a, "S2"), bytes.eq(b, "S2")), "S2", "S1")));
+}
+
+函 opsMaxStratum(os:OpList, cur:Bytes) -> Bytes {
+  返 配 os {
+    NilOp => cur;
+    ConsOp(h, t) => 配 h { OpAt(id, bop, gl, s, d, pol, reff, st, gr, ce, rt, ts) =>
+      opsMaxStratum(t, joinStratum(cur, st)); };
+  };
+}
+
+型 ShiftGuardsRes { SGR(guards:GuardList, reopened:i64, reopenedScope:Bytes); }
+
+函 shiftGuardsForHorizon(gs:GuardList, targetH:Bytes, acc:GuardList, reopened:i64, rScope:Bytes) -> ShiftGuardsRes {
+  返 配 gs {
+    NilGuard => SGR(revGuards(acc, NilGuard), reopened, rScope);
+    ConsGuard(h, t) => 配 h { GuardAt(sc, pr, invB, rq, invH, ah, closed, mk, ml) => {
+      令 hitInv = strListContains(invH, targetH);
+      令 diffScope = and(bytes.len(targetH), eq(bytes.eq(sc, targetH), 0));
+      令 breaks = and(closed, or(hitInv, diffScope));
+      令 ng = GuardAt(sc, pr, invB, 若(breaks, 1, rq), invH,
+        若(bytes.len(targetH), targetH, ah), 若(breaks, 0, closed), mk, ml);
+      令 rSc2 = 若(and(breaks, eq(bytes.len(rScope), 0)), sc, rScope);
+      返 shiftGuardsForHorizon(t, targetH, ConsGuard(ng, acc), add(reopened, breaks), rSc2);
+    }; };
+  };
+}
+
+函 retireStepIfSet(rs:RetiredList, stepTarget:Bytes) -> RetiredList {
+  返 若(eq(bytes.len(stepTarget), 0), rs,
+    ConsRet(RetAt(stepTarget, "继而", ConsStr(stepTarget, NilStr)), rs));
+}
+
+型 AbduceOut { AbduceOutAt(graph:SitopGraph, discharged:DischargedList); }
+
+函 runAbduce(g:SitopGraph, shiftTo:Bytes, retireTarget:Bytes) -> AbduceOut {
+  返 配 g {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) => {
+      令 rs1 = retireStepIfSet(rs, retireTarget);
+      返 配 shiftGuardsForHorizon(gs, shiftTo, NilGuard, 0, "") { SGR(gs1, reopened, rScope) => {
+        令 hasObs = opsHaveB0Op(os, "OBSERVE");
+        令 hasSub = carriersHaveCausalRole(cs, "Substrate");
+        令 hasSup = opsHaveB0Op(os, "REPLENISH");
+        令 hasDrain = opsHaveB0Op(os, "DRAIN");
+        令 dis1 = 若(and(hasObs, hasSub),
+          ConsDis(DisAt("substrate_carrier", "底座已在情境内显式绑定", "NoErasure"), NilDis), NilDis);
+        令 ds1 = 若(and(hasDrain, eq(hasSup, 0)),
+          ConsDebt(DebtAt("?missing_replenish", "MISSING_PREMISE", "补>=耗", mk, ml, NilStr, 1, 0, JNull, "missing_supply_or_boundary"), ds), ds);
+        令 ds2 = 若(lt(0, reopened),
+          ConsDebt(DebtAt(bytes.concat("?horizon_shift:", rScope), "MISSING_PREMISE", "LueV(境)", "yan", 0, NilStr, 1, 0, JNull, "guard_invalidated_on_shift"), ds1), ds1);
+        令 baseS = 若(or(bytes.eq(mk, "yuan"), bytes.eq(mk, "S3")), "S3",
+          若(or(bytes.eq(mk, "du"), bytes.eq(mk, "U")), "U",
+          若(or(bytes.eq(mk, "yan"), or(bytes.eq(mk, "S2"), hs2)), "S2", "S1")));
+        令 maxS = opsMaxStratum(os, baseS);
+        令 newMk = 若(bytes.eq(maxS, "U"), "du",
+          若(bytes.eq(maxS, "S3"), "yuan",
+          若(or(bytes.eq(maxS, "S2"), lt(0, lenGuards(gs1))), "yan", "li")));
+        令 newMl = 若(bytes.eq(newMk, "li"), ml, 0);
+        令 newMs = modeStratumOf(newMk, newMl);
+        令 newHs2 = or(hs2, or(bytes.eq(newMk, "yan"), lt(0, lenGuards(gs1))));
+        令 hasDebts = or(lt(0, lenDebts(ds2)), or(lt(0, lenStrList(unm)), lt(0, lenStrList(forks))));
+        令 hasRet = lt(0, lenRetired(rs1));
+        令 newFk = 若(bytes.eq(fk, "FalseV"), "FalseV",
+          若(bytes.eq(fk, "EmptyV"), "EmptyV",
+          若(hasRet, "StepRetired",
+          若(or(hasDebts, lt(0, reopened)), "QueV",
+          若(lt(0, lenGuards(gs1)), "LueV", "DingV")))));
+        令 newEp = 若(or(bytes.eq(newFk, "FalseV"), bytes.eq(newFk, "DingV")), "定",
+          若(bytes.eq(newFk, "LueV"), "略", "缺"));
+        令 ng = GraphAt(uid, newMk, newMl, newMs, newEp, newFk, qLvl, aLvl, unm, gs1, rs1, ds2, forks,
+          newHs2, apc, fsch, so, ssw, cs, os, cstrs, drps, "");
+        返 AbduceOutAt(ng, revDisList(dis1, NilDis));
+      }; };
+    };
+  };
+}
+
+函 pushDischargedJson(out:Vec, d:DischargedItem) -> Vec {
+  返 配 d { DisAt(sl, wt, rl) => {
+    令 v0 = pushJsonQuoted(vec.append(out, "{\"slot\":"), sl);
+    令 v1 = pushJsonQuoted(vec.append(v0, ",\"witness\":"), wt);
+    返 vec.push(pushJsonQuoted(vec.append(v1, ",\"rule\":"), rl), 125);
+  }; };
+}
+
+函 pushDischargedArr(out:Vec, xs:DischargedList, idx:i64) -> Vec {
+  返 配 xs {
+    NilDis => out;
+    ConsDis(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushDischargedArr(pushDischargedJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 buildConsensus4Q(q1:Bytes, q2:Bytes, q3:StrList, s1Path:Bytes, s2Path:Bytes, s3Path:Bytes) -> Vec {
+  令 v0 = pushJsonQuoted(vec.append(vec.new(256), "{\"q1_same_or_split\":"), q1);
+  令 v1 = pushJsonQuoted(vec.append(v0, ",\"q2_situation_complete\":"), q2);
+  令 v2 = pushStrArr(vec.append(v1, ",\"q3_missing_or_unvoiced\":"), q3, 0);
+  令 v3 = pushJsonQuoted(vec.append(v2, ",\"q4_verification_path\":{\"s1_structural\":"), s1Path);
+  令 v4 = pushJsonQuoted(vec.append(v3, ",\"s2_empirical_falsifier\":"), s2Path);
+  返 vec.append(pushJsonQuoted(vec.append(v4, ",\"s3_normative_owner\":"), s3Path), "}}");
+}
+
+函 abduceGraphJson(g:SitopGraph, shiftTo:Bytes, retireTarget:Bytes) -> Bytes {
+  返 配 g {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
+      若(bytes.len(err), vec.bytes(graphToJsonVec(vec.new(64), g)),
+      配 runAbduce(g, shiftTo, retireTarget) { AbduceOutAt(ng, dis) =>
+        配 ng {
+          GraphAt(uid2, mk2, ml2, ms2, ep2, fk2, ql2, al2, unm2, gs2, rs2, ds2, fks2, hs22, apc2, fs2, so2, ssw2, cs2, os2, ct2, dr2, e2) => {
+            令 complete = 若(bytes.eq(ep2, "定"), "定：关键前提齐备",
+              若(bytes.eq(ep2, "略"), "略：依赖局境守卫，移境则重缺", "缺：尚有未定前提或被收回之步"));
+            令 c4q = buildConsensus4Q("待与对照骨架合参", complete, unm2,
+              "S1 骨架交由 daoli-elab + 双微核验证", "S2 守卫须在真实边界测伪（验⊭）", "S3 规范立向归承受后果者（独⊭）");
+            令 o0 = vec.append(vec.new(256), "{\"schema\":\"wenli-sitop-abduce-v1\",\"graph\":");
+            令 o1 = graphToJsonVec(o0, ng);
+            令 o2 = vec.push(pushDebtsArr(vec.append(o1, ",\"debts\":["), ds2, 0), 93);
+            令 o3 = vec.push(pushDischargedArr(vec.append(o2, ",\"discharged\":["), dis, 0), 93);
+            令 o4 = vec.push(pushRetsArr(vec.append(o3, ",\"retired_steps\":["), rs2, 0), 93);
+            令 o5 = vec.append(vec.append(o4, ",\"consensus_4q\":"), vec.bytes(c4q));
+            返 vec.bytes(vec.push(o5, 125));
+          };
+        };
+      });
+  };
+}

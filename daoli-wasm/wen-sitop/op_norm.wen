@@ -1,0 +1,181 @@
+// Layer-1 Algebraic Normalizer (op=3) aligned with spec/wenli_sitop_v1.json::NormalizeResult.
+// Emits exact {"schema":"wenli-sitop-normalize-v1","norm_graph":...,"rewrite_trace":[...]}.
+
+型 RewriteStep {
+  RStepAt(stepIdx:i64, rule:Bytes, targetId:Bytes, beforeHash:Bytes, afterHash:Bytes);
+}
+型 RewriteList { NilRStep; ConsRStep(head:RewriteStep, tail:RewriteList); }
+
+函 revRewriteList(xs:RewriteList, acc:RewriteList) -> RewriteList {
+  返 配 xs { NilRStep => acc; ConsRStep(h, t) => revRewriteList(t, ConsRStep(h, acc)); };
+}
+
+函 bytesLt(a:Bytes, b:Bytes) -> i64 {
+  返 bytesLtLoop(a, b, 0, bytes.len(a), bytes.len(b));
+}
+
+函 bytesLtLoop(a:Bytes, b:Bytes, i:i64, la:i64, lb:i64) -> i64 {
+  返 若(and(eq(i, la), eq(i, lb)), 0,
+    若(eq(i, la), 1,
+    若(eq(i, lb), 0, {
+      令 ca = bytes.get(a, i);
+      令 cb = bytes.get(b, i);
+      返 若(eq(ca, cb), bytesLtLoop(a, b, add(i, 1), la, lb), lt(ca, cb));
+    })));
+}
+
+函 strListSorted(xs:StrList) -> StrList {
+  返 配 xs {
+    NilStr => NilStr;
+    ConsStr(h, t) => insertSortedStr(h, strListSorted(t));
+  };
+}
+
+函 insertSortedStr(x:Bytes, xs:StrList) -> StrList {
+  返 配 xs {
+    NilStr => ConsStr(x, NilStr);
+    ConsStr(h, t) => 若(bytesLt(x, h), ConsStr(x, xs), ConsStr(h, insertSortedStr(x, t)));
+  };
+}
+
+函 opHashStr(op:OpEdge) -> Bytes {
+  返 hashHexStr(vec.bytes(pushOpJson(vec.new(128), op)));
+}
+
+函 normOneOpEdge(op:OpEdge) -> OpEdge {
+  返 配 op { OpAt(id, bop, gl, src, dst, pol, reff, st, gref, cexpr, rate, tstep) => {
+    令 polN = normPolarity(pol);
+    令 comm = or(bytes.eq(bop, "EQ"), or(bytes.eq(bop, "AND"), or(bytes.eq(bop, "OR"), bytes.eq(bop, "GLUE"))));
+    令 isDblNeg = and(bytes.eq(polN, "PREVENTING"), bytes.eq(bop, "NOT"));
+    令 bop2 = 若(isDblNeg, "KEEP", 若(bytes.eq(gl, "际"), "STEP", bop));
+    令 gl2 = 若(isDblNeg, "定", 若(bytes.eq(gl, "际"), "迭", gl));
+    令 pol2 = 若(isDblNeg, "ENACTING", polN);
+    令 src2 = 若(comm, strListSorted(src), src);
+    令 dst2 = 若(comm, strListSorted(dst), dst);
+    返 OpAt(id, bop2, gl2, src2, dst2, pol2, reff, st, gref, cexpr, rate, tstep);
+  }; };
+}
+
+函 opEdgeKeyEq(a:OpEdge, b:OpEdge) -> i64 {
+  返 配 a { OpAt(id1, bop1, g1, s1, d1, p1, r1, st1, gr1, ce1, rt1, ts1) =>
+    配 b { OpAt(id2, bop2, g2, s2, d2, p2, r2, st2, gr2, ce2, rt2, ts2) =>
+      and(bytes.eq(bop1, bop2),
+      and(bytes.eq(p1, p2),
+      and(bytes.eq(st1, st2),
+      and(strListEq(s1, s2), strListEq(d1, d2))))); }; };
+}
+
+函 strListEq(a:StrList, b:StrList) -> i64 {
+  返 配 a {
+    NilStr => 配 b { NilStr => 1; ConsStr(bh, bt) => 0; };
+    ConsStr(ah, at) => 配 b {
+      NilStr => 0;
+      ConsStr(bh, bt) => 若(bytes.eq(ah, bh), strListEq(at, bt), 0);
+    };
+  };
+}
+
+函 opListHasKey(xs:OpList, target:OpEdge) -> i64 {
+  返 配 xs {
+    NilOp => 0;
+    ConsOp(h, t) => 若(opEdgeKeyEq(h, target), 1, opListHasKey(t, target));
+  };
+}
+
+// Sort carriers lexicographically by id and ops by (temporalStep, id) for canonical round-trip!
+函 carrierIdOf(c:Carrier) -> Bytes { 返 配 c { CarrierAt(id, l, s, r, st, o, a) => id; }; }
+函 insertSortedCarrier(x:Carrier, xs:CarrierList) -> CarrierList {
+  返 配 xs {
+    NilCar => ConsCar(x, NilCar);
+    ConsCar(h, t) => 若(bytesLt(carrierIdOf(x), carrierIdOf(h)), ConsCar(x, xs), ConsCar(h, insertSortedCarrier(x, t)));
+  };
+}
+函 sortCarriers(xs:CarrierList) -> CarrierList {
+  返 配 xs { NilCar => NilCar; ConsCar(h, t) => insertSortedCarrier(h, sortCarriers(t)); };
+}
+
+函 opSortLt(a:OpEdge, b:OpEdge) -> i64 {
+  返 配 a { OpAt(id1, bop1, g1, s1, d1, p1, r1, st1, gr1, ce1, rt1, ts1) =>
+    配 b { OpAt(id2, bop2, g2, s2, d2, p2, r2, st2, gr2, ce2, rt2, ts2) => {
+      令 t1 = 若(isNeg(ts1), 0, ts1);
+      令 t2 = 若(isNeg(ts2), 0, ts2);
+      返 若(eq(t1, t2), bytesLt(id1, id2), lt(t1, t2));
+    }; }; };
+}
+函 insertSortedOp(x:OpEdge, xs:OpList) -> OpList {
+  返 配 xs {
+    NilOp => ConsOp(x, NilOp);
+    ConsOp(h, t) => 若(opSortLt(x, h), ConsOp(x, xs), ConsOp(h, insertSortedOp(x, t)));
+  };
+}
+函 sortOps(xs:OpList) -> OpList {
+  返 配 xs { NilOp => NilOp; ConsOp(h, t) => insertSortedOp(h, sortOps(t)); };
+}
+
+型 NormRes { NormResAt(ops:OpList, trace:RewriteList); }
+
+函 normOpsLoop(xs:OpList, stepIdx:i64, accOps:OpList, accTr:RewriteList) -> NormRes {
+  返 配 xs {
+    NilOp => NormResAt(sortOps(accOps), revRewriteList(accTr, NilRStep));
+    ConsOp(h, t) => {
+      令 nh = normOneOpEdge(h);
+      令 hBefore = opHashStr(h);
+      令 hAfter = opHashStr(nh);
+      令 isObsDup = 配 nh { OpAt(id, bop, g, s, d, p, r, st, gr, ce, rt, ts) =>
+        and(or(bytes.eq(bop, "OBSERVE"), bytes.eq(bop, "KEEP")), opListHasKey(accOps, nh)); };
+      令 changed = eq(bytes.eq(hBefore, hAfter), 0);
+      令 opId = 配 h { OpAt(id, bop, g, s, d, p, r, st, gr, ce, rt, ts) => id; };
+      令 tr1 = 若(changed, ConsRStep(RStepAt(stepIdx, "CANON_OP_POLARITY_AND_ARGS", opId, hBefore, hAfter), accTr), accTr);
+      令 nextIdx = 若(changed, add(stepIdx, 1), stepIdx);
+      令 tr2 = 若(isObsDup, ConsRStep(RStepAt(nextIdx, "IDEMPOTENT_OBSERVE_DEDUP", opId, hAfter, "00000000"), tr1), tr1);
+      令 nextIdx2 = 若(isObsDup, add(nextIdx, 1), nextIdx);
+      令 nextOps = 若(isObsDup, accOps, ConsOp(nh, accOps));
+      返 normOpsLoop(t, nextIdx2, nextOps, tr2);
+    };
+  };
+}
+
+函 normalizeGraph(g:SitopGraph) -> SitopGraph {
+  返 配 g {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
+      若(bytes.len(err), g, 配 normOpsLoop(os, 0, NilOp, NilRStep) { NormResAt(nos, tr) =>
+        GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw,
+          sortCarriers(cs), nos, cstrs, drps, ""); });
+  };
+}
+
+函 pushRewriteStepJson(out:Vec, rs:RewriteStep) -> Vec {
+  返 配 rs { RStepAt(idx, rule, tid, bh, ah) => {
+    令 v0 = pushInt(vec.append(out, "{\"step_index\":"), idx);
+    令 v1 = pushJsonQuoted(vec.append(v0, ",\"rule\":"), rule);
+    令 v2 = 若(bytes.len(tid), pushJsonQuoted(vec.append(v1, ",\"target_id\":"), tid), v1);
+    令 v3 = pushJsonQuoted(vec.append(v2, ",\"before_hash\":"), bh);
+    返 vec.push(pushJsonQuoted(vec.append(v3, ",\"after_hash\":"), ah), 125);
+  }; };
+}
+
+函 pushRewriteTraceArr(out:Vec, xs:RewriteList, idx:i64) -> Vec {
+  返 配 xs {
+    NilRStep => out;
+    ConsRStep(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushRewriteTraceArr(pushRewriteStepJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 normalizeJson(v:JsonVal) -> Bytes {
+  令 g0 = graphFromJson(v);
+  返 配 g0 {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
+      若(bytes.len(err), vec.bytes(graphToJsonVec(vec.new(64), g0)),
+      配 normOpsLoop(os, 0, NilOp, NilRStep) { NormResAt(nos, tr) => {
+        令 ng = GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw,
+          sortCarriers(cs), nos, cstrs, drps, "");
+        令 o0 = vec.append(vec.new(256), "{\"schema\":\"wenli-sitop-normalize-v1\",\"norm_graph\":");
+        令 o1 = graphToJsonVec(o0, ng);
+        令 o2 = vec.push(pushRewriteTraceArr(vec.append(o1, ",\"rewrite_trace\":["), tr, 0), 93);
+        返 vec.bytes(vec.push(o2, 125));
+      }; });
+  };
+}
