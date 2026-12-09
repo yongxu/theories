@@ -548,6 +548,45 @@ class TestReflexiveEpistemicGameTampers(unittest.TestCase):
                 checker.scan_source(bad_p, checker.CORE_FORBIDDEN_IMPORTS)
 
 
+    def test_22_sd9_loop_unification_and_nucleation_registered_and_tamper_rejected(self) -> None:
+        mod = "ReflexiveEpistemicGame.LoopUnificationAndNucleation"
+        key_thm = f"{mod}.grand_loop_unification_master_theorem"
+        specs_by_mod = {s["mod"]: s for s in checker.MODULE_SPECS}
+        self.assertIn(mod, specs_by_mod)
+        spec = specs_by_mod[mod]
+        self.assertIn(key_thm, spec["expected"])
+        self.assertIn(f"{mod}.nucleation_canonical_loop6_witness", spec["expected"])
+        self.assertIn(f"{mod}.sd6_to_sd8_deterministic_specialization", spec["expected"])
+        self.assertIn(f"{mod}.sd7_to_sd8_four_axis_mdp_bridge", spec["expected"])
+        self.assertIn(
+            "ReflexiveEpistemicGame.reflexive_grand_loop_unification_witness",
+            specs_by_mod["ReflexiveEpistemicGame"]["expected"],
+        )
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.is_file())
+        checker.scan_source(src_path, checker.CORE_FORBIDDEN_IMPORTS)
+
+        lean_files = []
+        for s in checker.MODULE_SPECS:
+            p = checker.LEAN_ROOT / s["rel"]
+            text = p.read_text(encoding="utf-8")
+            if s["mod"] == mod:
+                text = text.replace("grand_loop_unification_master_theorem", "tampered_sd9_thm")
+            lean_files.append((s["rel"], text))
+        with self.assertRaisesRegex(
+            RuntimeError,
+            r"Expected theorems missing.*grand_loop_unification_master_theorem",
+        ):
+            checker.check_anti_drift_on_package(lean_files)
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            src_text = src_path.read_text(encoding="utf-8")
+            bad_p = Path(td) / "LoopUnificationTamper.lean"
+            bad_p.write_text(src_text + "\ndef nucleation_pocket_budget : Nat := 0\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
+                checker.scan_source(bad_p, checker.CORE_FORBIDDEN_IMPORTS)
+
+
 if __name__ == "__main__":
     import argparse
 

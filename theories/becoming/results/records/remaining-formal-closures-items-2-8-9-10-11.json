@@ -426,23 +426,23 @@
         "RemainingFormalClosures.remaining_formal_closures_dual_boundaries",
         "RemainingFormalClosures.remaining_formal_closures_master_synthesis"
       ],
-      "sha256": "1550280b4697e83535687c9567837d61cfb168198672fc0534ca333967f834c0"
+      "sha256": "7d4f5356fa96dc3c040c7f4d74a6533d2b351df2923de1e5e633ec12e1252d86"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/remaining-formal-closures-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "8ae5a768d7577be8f3065b0e6aa1ff8b2e60e1aad7510e5e0f54f90b5c06b346"
+      "sha256": "dbf8234a041510c968b83f26dd5f9e7cb1f96336d7f079d9fc4c5ec07be28ae5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/check_remaining_formal_closures.py",
       "role": "integration",
-      "sha256": "17d0b7f2a086fdda374ea3c83dd0dd91ad67966964d83ddc527471234ab24860"
+      "sha256": "4622461223146b662dde5f2c150073bdc49c630b327b0960aab4efad87320c0a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/test_remaining_formal_closures_tampers.py",
       "role": "provenance",
-      "sha256": "7e4311a478aa09c0cf5e25107d0c09bcb9bed7292888e3236211d62298d15681"
+      "sha256": "f19793017c8f445e76c492ef40c03e3f6d9b065b091ec86ee23de60a41a694ea"
     },
     {
       "path": "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",

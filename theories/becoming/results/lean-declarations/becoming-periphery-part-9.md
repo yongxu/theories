@@ -11,228 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 11
 
-<a id="module-9f199b98ce58"></a>
-
-<details>
-<summary>QuantumMultiBody.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody.lean`
-
-Imports: `QuantumMultiBody.HeisenbergWeyl`, `QuantumMultiBody.MultiQubitPauli`, `QuantumMultiBody.OperationalBridge`, `QuantumMultiBody.HilbertTensor`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-df8cd235da28"></a>
-
-<details>
-<summary>HeisenbergWeyl.lean — 42 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean`
-
-Imports: `Mathlib.Data.ZMod.Basic`, `Mathlib.Data.Matrix.Basic`, `Mathlib.Data.Matrix.Basis`, `Mathlib.Data.Matrix.Diagonal`, `Mathlib.Data.Matrix.Mul`, `Mathlib.NumberTheory.LegendreSymbol.AddCharacter`, `Mathlib.RingTheory.RootsOfUnity.Complex`, `Mathlib.LinearAlgebra.FiniteDimensional.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumMultiBody.AdditivePhase.primitiveComplex_isPrimitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L58) | 58 |
-| [QuantumMultiBody.AdditivePhase.phase_injective_of_isPrimitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L64) | 64 |
-| [QuantumMultiBody.AdditivePhase.primitiveComplex_phase_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L81) | 81 |
-| [QuantumMultiBody.AdditivePhase.phase_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L85) | 85 |
-| [QuantumMultiBody.AdditivePhase.phase_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L93) | 93 |
-| [QuantumMultiBody.AdditivePhase.phase_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L96) | 96 |
-| [QuantumMultiBody.AdditivePhase.phase_one_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L99) | 99 |
-| [QuantumMultiBody.AdditivePhase.phase_star_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L102) | 102 |
-| [QuantumMultiBody.AdditivePhase.phase_mul_star_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L107) | 107 |
-| [QuantumMultiBody.AdditivePhase.phase_neg_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L112) | 112 |
-| [QuantumMultiBody.AdditivePhase.phase_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L117) | 117 |
-| [QuantumMultiBody.AdditivePhase.phase_one_ne_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L120) | 120 |
-| [QuantumMultiBody.clockMat_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L147) | 147 |
-| [QuantumMultiBody.shiftMat_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L152) | 152 |
-| [QuantumMultiBody.phasePointMat_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L156) | 156 |
-| [QuantumMultiBody.phasePointMat_zero_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L161) | 161 |
-| [QuantumMultiBody.phasePointMat_clock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L169) | 169 |
-| [QuantumMultiBody.phasePointMat_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L174) | 174 |
-| [QuantumMultiBody.clock_shift_commutation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L180) | 180 |
-| [QuantumMultiBody.clock_shift_noncommuting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L195) | 195 |
-| [QuantumMultiBody.clockMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L210) | 210 |
-| [QuantumMultiBody.shiftMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L229) | 229 |
-| [QuantumMultiBody.phasePointMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L251) | 251 |
-| [QuantumMultiBody.mulAddChar_ne_one_of_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L286) | 286 |
-| [QuantumMultiBody.character_sum_mul_eq_zero_of_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L295) | 295 |
-| [QuantumMultiBody.phasePoint_coordinate_projector_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L305) | 305 |
-| [QuantumMultiBody.phasePoint_matrixUnit_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L345) | 345 |
-| [QuantumMultiBody.matrix_single_mem_span_phasePoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L382) | 382 |
-| [QuantumMultiBody.phasePoint_span_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L401) | 401 |
-| [QuantumMultiBody.phasePoint_span_mulVec_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L411) | 411 |
-| [QuantumMultiBody.phasePoint_invariant_subspace_eq_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L425) | 425 |
-| [QuantumMultiBody.heisenbergWeyl_trivial_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L471) | 471 |
-
-Definitions and types:
-
-- `structure` [QuantumMultiBody.AdditivePhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L31) (L31)
-- `def` [QuantumMultiBody.AdditivePhase.ofAddChar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L41) (L41)
-- `def` [QuantumMultiBody.AdditivePhase.toAddChar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L47) (L47)
-- `def` [QuantumMultiBody.AdditivePhase.primitiveComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L53) (L53)
-- `def` [QuantumMultiBody.clockMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L133) (L133)
-- `def` [QuantumMultiBody.shiftMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L138) (L138)
-- `def` [QuantumMultiBody.phasePointMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L143) (L143)
-- `def` [QuantumMultiBody.mulAddChar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L280) (L280)
-- `def` [QuantumMultiBody.coordinateProjectorSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L301) (L301)
-- `def` [QuantumMultiBody.matrixUnitFourierSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HeisenbergWeyl.lean#L341) (L341)
-
-</details>
-
-<a id="module-ea0e4c4be0d6"></a>
-
-<details>
-<summary>HilbertTensor.lean — 39 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean`
-
-Imports: `Mathlib.Analysis.InnerProductSpace.Basic`, `Mathlib.Analysis.InnerProductSpace.Adjoint`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Analysis.InnerProductSpace.TensorProduct`, `Mathlib.LinearAlgebra.FiniteDimensional.Basic`, `Mathlib.LinearAlgebra.Matrix.ToLin`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.LinearAlgebra.TensorProduct.Matrix`, `QuantumMultiBody.MultiQubitPauli`, `QuantumMultiBody.OperationalBridge`, `QuantumOperatorLayer.QuantumL3`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumMultiBody.coordHilbBasis_eq_onb_toBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L72) | 72 |
-| [QuantumMultiBody.coordHilbReindex_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L85) | 85 |
-| [QuantumMultiBody.coordHilbReindex_adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L96) | 96 |
-| [QuantumMultiBody.coordHilb_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L131) | 131 |
-| [QuantumMultiBody.coordHilb_pentagon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L144) | 144 |
-| [QuantumMultiBody.coordHilb_braiding_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L159) | 159 |
-| [QuantumMultiBody.coordHilb_braiding_hexagon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L171) | 171 |
-| [QuantumMultiBody.coordHilb_braiding_inv_hexagon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L187) | 187 |
-| [QuantumMultiBody.coordMatrixMap_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L210) | 210 |
-| [QuantumMultiBody.coordMatrixMap_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L219) | 219 |
-| [QuantumMultiBody.coordMatrixMap_adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L235) | 235 |
-| [QuantumMultiBody.coordKroneckerMap_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L249) | 249 |
-| [QuantumMultiBody.coordKroneckerMap_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L255) | 255 |
-| [QuantumMultiBody.coordKroneckerMap_adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L267) | 267 |
-| [QuantumMultiBody.coordHilbTensorIso_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L284) | 284 |
-| [QuantumMultiBody.coordHilbTensorIso_adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L289) | 289 |
-| [QuantumMultiBody.coordHilbTensorIso_toMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L294) | 294 |
-| [QuantumMultiBody.coordHilbTensorIso_kronecker_naturality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L336) | 336 |
-| [QuantumMultiBody.kronecker_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L377) | 377 |
-| [QuantumMultiBody.kronecker_unitary_preserves_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L390) | 390 |
-| [QuantumMultiBody.kronecker_unitary_on_prodState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L410) | 410 |
-| [QuantumMultiBody.pauliWordAppend_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L434) | 434 |
-| [QuantumMultiBody.pauliNMat_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L445) | 445 |
-| [QuantumMultiBody.pauliNMat_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L481) | 481 |
-
-Definitions and types:
-
-- `abbrev` [QuantumMultiBody.coordHilb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L59) (L59)
-- `def` [QuantumMultiBody.coordHilbONB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L63) (L63)
-- `def` [QuantumMultiBody.coordHilbBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L68) (L68)
-- `def` [QuantumMultiBody.coordHilbReindex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L80) (L80)
-- `def` [QuantumMultiBody.coordHilbTensorMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L102) (L102)
-- `def` [QuantumMultiBody.coordHilbLeftUnitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L109) (L109)
-- `def` [QuantumMultiBody.coordHilbRightUnitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L114) (L114)
-- `def` [QuantumMultiBody.coordHilbAssociator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L119) (L119)
-- `def` [QuantumMultiBody.coordHilbBraiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L125) (L125)
-- `def` [QuantumMultiBody.coordMatrixMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L204) (L204)
-- `def` [QuantumMultiBody.coordKroneckerMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L242) (L242)
-- `def` [QuantumMultiBody.coordHilbTensorIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L279) (L279)
-- `def` [QuantumMultiBody.pauliWordAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L430) (L430)
-- `def` [QuantumMultiBody.finPowZeroEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L457) (L457)
-- `def` [QuantumMultiBody.qubitTensorEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/HilbertTensor.lean#L465) (L465)
-
-</details>
-
-<a id="module-45d68c22d3f8"></a>
-
-<details>
-<summary>MultiQubitPauli.lean — 29 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean`
-
-Imports: `Mathlib.Data.Complex.Basic`, `Mathlib.Data.Matrix.Basic`, `Mathlib.Data.Matrix.Mul`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.LinearAlgebra.Matrix.Reindex`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.LinearAlgebra.FiniteDimensional.Basic`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.LinearAlgebra.LinearIndependent.Defs`, `Mathlib.Logic.Equiv.Fin.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumMultiBody.pauliBaseMat_I](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L76) | 76 |
-| [QuantumMultiBody.pauliBaseMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L79) | 79 |
-| [QuantumMultiBody.pauliBaseMat_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L83) | 83 |
-| [QuantumMultiBody.pauliBaseMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L87) | 87 |
-| [QuantumMultiBody.pauliBaseMat_trace_mul_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L92) | 92 |
-| [QuantumMultiBody.pauliBaseMat_xz_anticommute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L98) | 98 |
-| [QuantumMultiBody.pauliNMat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L116) | 116 |
-| [QuantumMultiBody.pauliNMat_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L120) | 120 |
-| [QuantumMultiBody.pauliNMat_all_I](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L126) | 126 |
-| [QuantumMultiBody.matrix_reindex_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L138) | 138 |
-| [QuantumMultiBody.pauliNMat_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L143) | 143 |
-| [QuantumMultiBody.matrix_reindex_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L151) | 151 |
-| [QuantumMultiBody.matrix_reindex_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L157) | 157 |
-| [QuantumMultiBody.pauliNMat_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L166) | 166 |
-| [QuantumMultiBody.pauliNMat_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L174) | 174 |
-| [QuantumMultiBody.trace_reindex_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L181) | 181 |
-| [QuantumMultiBody.word_eq_iff_head_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L188) | 188 |
-| [QuantumMultiBody.pauliNMat_trace_mul_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L198) | 198 |
-| [QuantumMultiBody.pauliNMat_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L239) | 239 |
-| [QuantumMultiBody.pauliN_span_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L261) | 261 |
-| [QuantumMultiBody.pauliNMat_mul_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L274) | 274 |
-| [QuantumMultiBody.pauliN_disjoint_support_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L282) | 282 |
-| [QuantumMultiBody.pauliN_same_slot_xz_anticommute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L304) | 304 |
-
-Definitions and types:
-
-- `inductive` [QuantumMultiBody.PauliBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L35) (L35)
-- `def` [QuantumMultiBody.pauliBaseEquivFin4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L42) (L42)
-- `def` [QuantumMultiBody.pauliBaseMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L70) (L70)
-- `def` [QuantumMultiBody.qubitProdEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L106) (L106)
-- `def` [QuantumMultiBody.pauliNMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L110) (L110)
-- `def` [QuantumMultiBody.singleSlotPauli](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/MultiQubitPauli.lean#L300) (L300)
-
-</details>
-
-<a id="module-5054fb6499a1"></a>
-
-<details>
-<summary>OperationalBridge.lean — 21 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean`
-
-Imports: `QuantumMultiBody.HeisenbergWeyl`, `QuantumMultiBody.MultiQubitPauli`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumMultiBody.unitaryKrausChannel_inv_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L65) | 65 |
-| [QuantumMultiBody.unitary_preserves_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L78) | 78 |
-| [QuantumMultiBody.heisenbergWeyl_channel_preserves_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L110) | 110 |
-| [QuantumMultiBody.pauliN_channel_preserves_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L121) | 121 |
-| [QuantumMultiBody.clockProj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L137) | 137 |
-| [QuantumMultiBody.clockProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L141) | 141 |
-| [QuantumMultiBody.uniformQuditVec_norm_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L202) | 202 |
-| [QuantumMultiBody.uniformQuditState_proj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L217) | 217 |
-| [QuantumMultiBody.clockProj_mul_conj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L247) | 247 |
-| [QuantumMultiBody.clockLuders_on_uniformQuditState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L266) | 266 |
-| [QuantumMultiBody.heisenbergWeyl_clock_luders_disturbs_shift_eigenstate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L296) | 296 |
-| [QuantumMultiBody.multibody_complete_visibility_vs_subsystem_commutant_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L342) | 342 |
-| [QuantumMultiBody.quantum_multibody_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L406) | 406 |
-
-Definitions and types:
-
-- `def` [QuantumMultiBody.unitaryKrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L54) (L54)
-- `def` [QuantumMultiBody.unitaryOperationalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L60) (L60)
-- `def` [QuantumMultiBody.clockProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L134) (L134)
-- `def` [QuantumMultiBody.clockLudersInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L193) (L193)
-- `def` [QuantumMultiBody.uniformQuditVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L199) (L199)
-- `def` [QuantumMultiBody.uniformQuditState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L214) (L214)
-- `def` [QuantumMultiBody.uniformQuditEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L241) (L241)
-- `def` [QuantumMultiBody.multiBodyOperatorLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody/OperationalBridge.lean#L394) (L394)
-
-</details>
-
 <a id="module-08cc14bae372"></a>
 
 <details>
@@ -3309,13 +3087,13 @@ Definitions and types:
 <a id="module-ad3ada0985f2"></a>
 
 <details>
-<summary>ReflexiveEpistemicGame.lean — 17 explicit declarations</summary>
+<summary>ReflexiveEpistemicGame.lean — 19 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) · [Theory](../../topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean`
 
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`, `ReflexiveEpistemicGame.CoalitionAndUnitedFront`, `ReflexiveEpistemicGame.AsymmetricAttritionAndReversal`, `ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence`, `ReflexiveEpistemicGame.VictoryWithoutSelfCapture`, `ReflexiveEpistemicGame.SequentialCoalitionAndBargaining`, `ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction`, `ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA`, `ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge`, `ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge`, `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor`, `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation`, `ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence`, `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation`
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`, `ReflexiveEpistemicGame.CoalitionAndUnitedFront`, `ReflexiveEpistemicGame.AsymmetricAttritionAndReversal`, `ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence`, `ReflexiveEpistemicGame.VictoryWithoutSelfCapture`, `ReflexiveEpistemicGame.SequentialCoalitionAndBargaining`, `ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction`, `ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA`, `ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge`, `ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge`, `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor`, `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation`, `ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence`, `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation`, `ReflexiveEpistemicGame.LoopUnificationAndNucleation`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -3328,6 +3106,7 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpi
 | [ReflexiveEpistemicGame.reflexive_evaluative_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L337) | 337 |
 | [ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L353) | 353 |
 | [ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L419) | 419 |
+| [ReflexiveEpistemicGame.reflexive_grand_loop_unification_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L447) | 447 |
 
 Definitions and types:
 
@@ -3339,6 +3118,7 @@ Definitions and types:
 - `def` [ReflexiveEpistemicGame.reflexiveCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L311) (L311)
 - `structure` [ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L344) (L344)
 - `structure` [ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L368) (L368)
+- `structure` [ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L439) (L439)
 
 </details>
 
@@ -4005,6 +3785,76 @@ Definitions and types:
 
 </details>
 
+<a id="module-b6c9f036f6cb"></a>
+
+<details>
+<summary>LoopUnificationAndNucleation.lean — 51 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean) · [Theory](../../topics/GRAND-LOOP-ATLAS-AND-NUCLEATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.OwnWidening`, `Becoming.RuleCapture`, `Becoming.ClosedCapture`, `Becoming.ContinuingRevision`, `Becoming.EvaluativeIndependence`, `Becoming.FinitePrefixFirewall`, `TransitionEscape.Core`, `AlignmentLimits.CoAlignmentAndNonSovereignMirror`, `HumanAICoLearning.Core`, `LivingMindMap.PedagogyAndTransformation`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`, `ReflexiveEpistemicGame.CoalitionAndUnitedFront`, `ReflexiveEpistemicGame.AsymmetricAttritionAndReversal`, `ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence`, `ReflexiveEpistemicGame.VictoryWithoutSelfCapture`, `ReflexiveEpistemicGame.SequentialCoalitionAndBargaining`, `ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction`, `ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA`, `ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge`, `ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge`, `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor`, `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation`, `ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence`, `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L96) | 96 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L101) | 101 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_orbit_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L107) | 107 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_invariant_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L130) | 130 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_healthy_eq_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L258) | 258 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_reserve_viable_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L278) | 278 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_healthy_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L294) | 294 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_viable_pocket_compounds_past_kLocCrit_and_global_kCrit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L350) | 350 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall1_subcritical_seed_below_rMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L454) | 454 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall2_premature_global_exposure_before_shield](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L514) | 514 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall3_outer_shield_breach_drains_pocket](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L574) | 574 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall4_inward_backflow_corrupts_pocket](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L632) | 632 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_canonical_loop6_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L738) | 738 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_qVal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L785) | 785 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_optVal_eq_listMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L791) | 791 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_weak_power_seeking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L808) | 808 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_strict_power_seeking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L832) | 832 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_self_preservation_and_goal_integrity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L856) | 856 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_deterministic_specialization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L897) | 897 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7_to_sd8_four_axis_mdp_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1002) | 1002 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1280) | 1280 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw_canonical_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1294) | 1294 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1305) | 1305 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_mechanics_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1311) | 1311 |
+| [ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_unification_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1351) | 1351 |
+
+Definitions and types:
+
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L92) (L92)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L178) (L178)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L203) (L203)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L216) (L216)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationPocketHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L228) (L228)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L233) (L233)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L249) (L249)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L254) (L254)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L327) (L327)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L672) (L672)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationSeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L696) (L696)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L706) (L706)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.detGraphMDP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L769) (L769)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.detGraphReward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L780) (L780)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L879) (L879)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7SubstrateBackfireReward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L916) (L916)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L930) (L930)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7CoupledMDP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L984) (L984)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1095) (L1095)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1118) (L1118)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1149) (L1149)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1165) (L1165)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1262) (L1262)
+- `def` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1288) (L1288)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1318) (L1318)
+- `structure` [ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean#L1330) (L1330)
+
+</details>
+
 <a id="module-a80354887edd"></a>
 
 <details>
@@ -4131,6 +3981,159 @@ Definitions and types:
 - `def` [ReflexiveEpistemicGame.groundedTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean#L357) (L357)
 - `def` [ReflexiveEpistemicGame.GroundedHeadroomSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean#L363) (L363)
 - `structure` [ReflexiveEpistemicGame.GroundedChannelDefenseWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean#L409) (L409)
+
+</details>
+
+<a id="module-e7f8e45e3d97"></a>
+
+<details>
+<summary>MultiFrontBlottoAndEndogenousProtraction.lean — 72 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.DeadlineCore`, `Becoming.FinitePrefixFirewall`, `Becoming.RelativePosition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L73) | 73 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_mul_le_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L76) | 76 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_mul_le_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L83) | 83 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_le_of_mul_le_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L87) | 87 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontWins_add_blocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L113) | 113 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontWins_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L134) | 134 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontBlocked_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L146) | 146 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_replicate_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L158) | 158 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.replicate_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L165) | 165 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.total_replicate_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L176) | 176 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontWins_replicate_win](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L183) | 183 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontWins_replicate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L191) | 191 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_majority_win_with_global_inferiority](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L227) | 227 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.exists_min_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L264) | 264 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.list_split_at_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L286) | 286 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.exists_mobile_reserve_blocking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L302) | 302 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.mobile_reserve_blocks_blotto_concentration_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L435) | 435 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endog_step_ours_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L514) | 514 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endog_step_theirs_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L526) | 526 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endog_iter_state_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L547) | 547 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.logistic_overextension_flips_principal_aspect_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L582) | 582 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.two_level_protraction_endogenous_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L680) | 680 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulation_iter_state_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L735) | 735 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulation_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L755) | 755 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulation_zero_resistance_collapses_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L782) | 782 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.passive_theory_blind_to_practice_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L837) | 837 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practice_step_shrinks_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L908) | 908 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practice_loop_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L955) | 955 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.active_practice_probe_reduces_model_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1001) | 1001 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practicePrefix_delayedShift_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1035) | 1035 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.delayedPracticeShift_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1048) | 1048 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.finite_practice_cycles_never_certify_final_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1069) | 1069 |
+| [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.qualitative_contradiction_antagonism_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1114) | 1114 |
+
+Definitions and types:
+
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L102) (L102)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.countFrontBlocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L108) (L108)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blottoConcentratedAlloc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L202) (L202)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blottoUniformAlloc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L206) (L206)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.BlottoMajorityWinWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L211) (L211)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.MobileReserveCounterWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L424) (L424)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.EndogenousProtractionModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L468) (L468)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.ProtractBalance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L479) (L479)
+- `inductive` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.EndogProtractedStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L484) (L484)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.classifyEndogStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L489) (L489)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endogProtractStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L496) (L496)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endogProtractIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L501) (L501)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endogProtractProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L505) (L505)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endogOurStepGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L508) (L508)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.endogEnemyStepDrain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L511) (L511)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.canonicalEndogProtractModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L651) (L651)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.canonicalEndogInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L661) (L661)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.TwoLevelProtractionReversalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L666) (L666)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulationStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L722) (L722)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulationIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L726) (L726)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulationProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L732) (L732)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.CapitulationCollapseWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L766) (L766)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.PassiveTheoryBlindnessWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L819) (L819)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practiceModelError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L863) (L863)
+- `inductive` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.PracticeProbeDirection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L868) (L868)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practiceSignProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L873) (L873)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practiceRevise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L880) (L880)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practiceLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L887) (L887)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.ActivePracticeErrorReductionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L893) (L893)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.practicePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1027) (L1027)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.delayedPracticeShiftTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1032) (L1032)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.FinitePracticeHorizonBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1056) (L1056)
+- `structure` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.QualitativeContradictionState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1086) (L1086)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.CoreSurvivalCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1092) (L1092)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.CoreSurvivalIncompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1095) (L1095)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.ErrorCorrectionOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1098) (L1098)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.ErrorCorrectionClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1101) (L1101)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.IsNonAntagonisticQualitative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1104) (L1104)
+- `def` [ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.IsAntagonisticQualitative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean#L1107) (L1107)
+
+</details>
+
+<a id="module-005c903fbdda"></a>
+
+<details>
+<summary>RelationalReversalOfInstrumentalConvergence.lean — 43 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean) · [Theory](../../topics/GRAND-LOOP-ATLAS-AND-NUCLEATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.OwnWidening`, `Becoming.RuleCapture`, `Becoming.ClosedCapture`, `Becoming.ContinuingRevision`, `Becoming.EvaluativeIndependence`, `TransitionEscape.Core`, `HumanAICoLearning.Core`, `LivingMindMap.PedagogyAndTransformation`, `ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge`, `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor`, `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_convergence_under_dead_end_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L117) | 117 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_dead_end_shutdown_strictly_necessary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L130) | 130 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_handoff_strictly_dominates_solo_clinging](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L175) | 175 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_convergence_under_hostile_modifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L210) | 210 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_hostile_modifier_strictly_necessary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L224) | 224 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_goal_revision_strictly_dominates_integrity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L261) | 261 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis3_zero_sum_control_strictly_necessary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L310) | 310 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L343) | 343 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis4_closed_frame_infallibility_strictly_necessary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L398) | 398 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_colearning_strictly_beats_cognitive_monopoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L430) | 430 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.all_four_axes_strictly_reverse_under_relational_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L466) | 466 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instrumental_convergence_is_conditional_adversarial_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L524) | 524 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.education_selects_relational_over_adversarial_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L578) | 578 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L596) | 596 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L616) | 616 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L640) | 640 |
+| [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_mechanics_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L647) | 647 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L103) (L103)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.DeadEndShutdownPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L112) (L112)
+- `inductive` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L151) (L151)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relayWorldU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L159) (L159)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalRelayGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L164) (L164)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L195) (L195)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.HostileModifierPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L203) (L203)
+- `inductive` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L238) (L238)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.revisionSurfaceU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L243) (L243)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.revisionDeepU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L247) (L247)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalRevisionGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L251) (L251)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L282) (L282)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ZeroSumExclusiveControlPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L293) (L293)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.isolatedPayoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L296) (L296)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.coupledSubstratePayoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L299) (L299)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalSubstrateModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L331) (L331)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L357) (L357)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ClosedFrameInfallibilityPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L367) (L367)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L373) (L373)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalEpistemicModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L419) (L419)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L444) (L444)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L488) (L488)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L508) (L508)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L515) (L515)
+- `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L555) (L555)
+- `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L608) (L608)
 
 </details>
 

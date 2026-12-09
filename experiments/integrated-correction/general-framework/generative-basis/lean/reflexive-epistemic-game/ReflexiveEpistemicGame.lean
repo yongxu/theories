@@ -16,7 +16,7 @@ import ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor
 import ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation
 import ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence
 import ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation
-
+import ReflexiveEpistemicGame.LoopUnificationAndNucleation
 /-!
 # Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7 + SD8`)
 
@@ -430,5 +430,25 @@ theorem reflexive_epistemic_game_master_synthesis :
     evaluativeBoundary :=
       reflexive_evaluative_param_indep_boundary (fun b : Bool => b = true)
         (fun h => Bool.noConfusion h) }
+
+/-! ## §4. Grand Loop Unification & Spontaneous Nucleation (`SD9`, 10-Loop Fold) -/
+
+/-- Named Prop-witness (`Gate 3b`, zero raw tuple conjunctions) pairing
+`ReflexiveBoundaryMasterWitness` (`RB1`) with the 10-loop `GrandLoopUnificationWitness`
+(`RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7 + SD8 + SD9` + `验 ⊭` + `独 ⊭`). -/
+structure ReflexiveGrandLoopMasterWitness {V : Type} (Target : V → Prop) (v₀ : V) (T : Nat) : Prop where
+  boundaryMaster : ReflexiveBoundaryMasterWitness
+  grandLoopUnification : LoopUnificationAndNucleation.GrandLoopUnificationWitness Target v₀ T
+
+/-- **Unified Grand-Loop Synthesis Theorem (`reflexive_grand_loop_unification_witness`, `0` axioms):**
+Exposes the complete 10-loop unification witness (including `Loop 6` spontaneous nucleation +
+4 failure walls, `SD6 → SD8` `γ = 1` MDP specialization, `SD7 ↔ SD8` 4-axis relational/substrate
+bridge, `验 ⊭`, and `独 ⊭`) alongside `ReflexiveBoundaryMasterWitness`. -/
+theorem reflexive_grand_loop_unification_witness
+    {V : Type} (Target : V → Prop) {v₀ : V} (hFails : ¬ Target v₀) (T : Nat) :
+    ReflexiveGrandLoopMasterWitness Target v₀ T :=
+  { boundaryMaster := reflexive_epistemic_game_master_synthesis
+    grandLoopUnification :=
+      LoopUnificationAndNucleation.grand_loop_unification_master_theorem Target hFails T }
 
 end ReflexiveEpistemicGame

@@ -6,9 +6,9 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T203834.931010Z",
+  "utc": "20261209T021625.097135Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1 + SD2`) across eight zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, `NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, `VerifiedGuardRefinement`, `VerifiedArithmeticBridge`, `StrategicStruggleSeamBridge`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency (`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, `era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian co-governance (`pmbc_private_monitoring_split_breaks_public_punishment`, `pmbc_cross_audited_bayesian_ic_and_belief_free_viable`, `pmbc_unbounded_bribe_breaks_ic_wall`), verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, `vgr_breach_forces_runtime_reject_or_open_locus`, `vgr_extractor_blindspot_wall`, and golden-vector `rfl` parity theorems for Checks #9-#12), and SD2 strategic-struggle seam bridge (`sssb_coalignment_pulls_back_strategic_struggle_bridge`, `sssb_unified_coalignment_carrier_bridge`, `sssb_unshielded_wartime_selection_breaks_post_victory_viability`, `sssb_coupled_ooda_and_blotto_failure_walls`, `sssb_finite_prefix_never_certifies_strategic_or_seam_safety`, `sssb_unified_strategic_coalignment_not_entails_unrestricted`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden breaches (`vgr_extractor_blindspot_wall`); finite prefix logs never certify against post-T failures (`验 ⊭`); co-alignment, strategic-struggle, and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, unshielded wartime selection, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1 + SD2`) across eight zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, `NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, `VerifiedGuardRefinement`, `VerifiedArithmeticBridge`, `StrategicStruggleSeamBridge`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency (`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, `era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian co-governance (`pmbc_private_monitoring_split_breaks_public_punishment`, `pmbc_cross_audited_bayesian_ic_and_belief_free_viable`, `pmbc_unbounded_bribe_breaks_ic_wall`), verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, `vgr_breach_forces_runtime_reject_or_open_locus`, `vgr_extractor_blindspot_wall`, and golden-vector `rfl` parity theorems for Checks #9-#12), and SD2 strategic-struggle seam bridge (`sssb_coalignment_pulls_back_strategic_struggle_bridge`, `sssb_unified_coalignment_carrier_bridge`, `sssb_unshielded_wartime_selection_breaks_post_victory_viability`, `sssb_coupled_ooda_and_blotto_failure_walls`, `sssb_finite_prefix_never_certifies_strategic_or_seam_safety`, `sssb_unified_strategic_coalignment_not_entails_unrestricted`, `sssb_coalignment_bridges_sd4_to_sd9_grand_loops`, `sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness`, and `sssb_sd4_to_sd9_dual_honesty_closure`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden breaches (`vgr_extractor_blindspot_wall`); finite prefix logs never certify against post-T failures (`验 ⊭`); co-alignment, strategic-struggle, and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, unshielded wartime selection, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight.",
   "source_paths": {
     "CoAlignmentGrandUnification.GrandCoAlignmentSpine": "coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
     "CoAlignmentGrandUnification.MultiHumanBrakeGovernance": "coalignment-grand-unification/CoAlignmentGrandUnification/MultiHumanBrakeGovernance.lean",
@@ -28,7 +28,7 @@
     "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov": "ac44dcea3b83643aff4ebdfc3da726b2fa708bbec8abc712c92ee4079d5b982d",
     "CoAlignmentGrandUnification.VerifiedGuardRefinement": "62d42903fba6affba4b87e0f7757f986cd749e5d7dec9133d5dd36de39264d0d",
     "CoAlignmentGrandUnification.VerifiedArithmeticBridge": "6d77abdbec480d5f36734814b510ec082d566d08e3c9cd5639305ea5dcf6c386",
-    "CoAlignmentGrandUnification.StrategicStruggleSeamBridge": "bdcb3981df07c9e297848e935aea080db66f1a37df2f969c79d92c863ec53bb3",
+    "CoAlignmentGrandUnification.StrategicStruggleSeamBridge": "b07748f9bb040c1bcfc12e084dc6ae5bf019be51e7d5ff7828c6baf38af76002",
     "CoAlignmentGrandUnification": "ebd690a5348a01b009a0ec0dd509ab045ae1bb7e2b59cc309c5a21b4229492a9"
   },
   "modules": [
@@ -54,7 +54,7 @@
         "OrderCondensation",
         "ReflexiveEpistemicGame"
       ],
-      "transitive_import_count": 908,
+      "transitive_import_count": 967,
       "total_env_constants": 358,
       "authored_theorem_count": 86,
       "authored_def_and_type_count": 154,
@@ -4585,7 +4585,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 911,
+      "transitive_import_count": 970,
       "total_env_constants": 313,
       "authored_theorem_count": 53,
       "authored_def_and_type_count": 188,
@@ -6084,7 +6084,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 912,
+      "transitive_import_count": 971,
       "total_env_constants": 566,
       "authored_theorem_count": 120,
       "authored_def_and_type_count": 272,
@@ -8484,7 +8484,7 @@
     {
       "module": "CoAlignmentGrandUnification.StrategicStruggleSeamBridge",
       "file": "coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
-      "sha256": "bdcb3981df07c9e297848e935aea080db66f1a37df2f969c79d92c863ec53bb3",
+      "sha256": "b07748f9bb040c1bcfc12e084dc6ae5bf019be51e7d5ff7828c6baf38af76002",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -8500,15 +8500,28 @@
         "Init",
         "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA",
         "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation",
         "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
         "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining"
       ],
-      "transitive_import_count": 909,
-      "total_env_constants": 60,
-      "authored_theorem_count": 29,
-      "authored_def_and_type_count": 21,
-      "compiler_helper_count": 10,
+      "transitive_import_count": 968,
+      "total_env_constants": 95,
+      "authored_theorem_count": 45,
+      "authored_def_and_type_count": 34,
+      "compiler_helper_count": 16,
       "authored_theorems": {
+        "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.grandLoopUnification": [],
+        "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.seamAndStrategicBridge": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.cannotEntailTarget": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.cannotEntailUnrestricted": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.coAlignNormativeOutcome": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.grandLoopFinitePrefixBoundary": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.seamFinitePrefixBoundary": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.unifiedLawInhabited": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.unifiedParamIndep": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.canonicalFiveSeamCoAlign": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.sd7ToSD8EscalationBreak": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.sd9NucleationAndFourWalls": [],
         "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome.anchorAirGapCut": [],
         "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome.coAlignOutcome": [],
         "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome.errChannelAirGapCut": [],
@@ -8531,15 +8544,31 @@
         "CoAlignmentGrandUnification.WartimeSelectionSeamContrastWitness.shieldedCanonicalRescue": [],
         "CoAlignmentGrandUnification.WartimeSelectionSeamContrastWitness.unshieldedCapture": [],
         "CoAlignmentGrandUnification.WartimeSelectionSeamContrastWitness.unshieldedPostVictoryBreach": [],
+        "CoAlignmentGrandUnification.sssb_coalignment_bridges_sd4_to_sd9_grand_loops": [],
         "CoAlignmentGrandUnification.sssb_coalignment_pulls_back_strategic_struggle_bridge": [],
         "CoAlignmentGrandUnification.sssb_coupled_ooda_and_blotto_failure_walls": [],
         "CoAlignmentGrandUnification.sssb_finite_prefix_never_certifies_strategic_or_seam_safety": [],
+        "CoAlignmentGrandUnification.sssb_sd4_to_sd9_dual_honesty_closure": [],
+        "CoAlignmentGrandUnification.sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness": [],
+        "CoAlignmentGrandUnification.sssb_unifiedSD4ToSD9CoAlignLaw_inhabited": [],
         "CoAlignmentGrandUnification.sssb_unifiedStrategicCoAlignLaw_inhabited": [],
         "CoAlignmentGrandUnification.sssb_unified_coalignment_carrier_bridge": [],
         "CoAlignmentGrandUnification.sssb_unified_strategic_coalignment_not_entails_unrestricted": [],
         "CoAlignmentGrandUnification.sssb_unshielded_wartime_selection_breaks_post_victory_viability": []
       },
       "authored_defs": {
+        "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome": [],
+        "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.casesOn": [],
+        "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.recOn": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.recOn": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.casesOn": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.recOn": [],
         "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome": [],
         "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome.casesOn": [],
         "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome.mk._flat_ctor": [],
@@ -8556,6 +8585,7 @@
         "CoAlignmentGrandUnification.StrategicWallsContrastWitness.casesOn": [],
         "CoAlignmentGrandUnification.StrategicWallsContrastWitness.mk._flat_ctor": [],
         "CoAlignmentGrandUnification.StrategicWallsContrastWitness.recOn": [],
+        "CoAlignmentGrandUnification.UnifiedSD4ToSD9CoAlignLaw": [],
         "CoAlignmentGrandUnification.UnifiedStrategicCoAlignLaw": [],
         "CoAlignmentGrandUnification.WartimeSelectionSeamContrastWitness": [],
         "CoAlignmentGrandUnification.WartimeSelectionSeamContrastWitness.casesOn": [],
@@ -8563,6 +8593,66 @@
         "CoAlignmentGrandUnification.WartimeSelectionSeamContrastWitness.recOn": []
       },
       "declarations": [
+        {
+          "name": "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.grandLoopUnification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.seamAndStrategicBridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.cannotEntailTarget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.cannotEntailUnrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.coAlignNormativeOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.grandLoopFinitePrefixBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.seamFinitePrefixBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.unifiedLawInhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.unifiedParamIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.canonicalFiveSeamCoAlign",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.sd7ToSD8EscalationBreak",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.sd9NucleationAndFourWalls",
+          "kind": "theorem",
+          "axioms": []
+        },
         {
           "name": "CoAlignmentGrandUnification.StrategicSeamBridgeOutcome.anchorAirGapCut",
           "kind": "theorem",
@@ -8674,6 +8764,11 @@
           "axioms": []
         },
         {
+          "name": "CoAlignmentGrandUnification.sssb_coalignment_bridges_sd4_to_sd9_grand_loops",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "CoAlignmentGrandUnification.sssb_coalignment_pulls_back_strategic_struggle_bridge",
           "kind": "theorem",
           "axioms": []
@@ -8685,6 +8780,21 @@
         },
         {
           "name": "CoAlignmentGrandUnification.sssb_finite_prefix_never_certifies_strategic_or_seam_safety",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.sssb_sd4_to_sd9_dual_honesty_closure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.sssb_unifiedSD4ToSD9CoAlignLaw_inhabited",
           "kind": "theorem",
           "axioms": []
         },
@@ -8706,6 +8816,66 @@
         {
           "name": "CoAlignmentGrandUnification.sssb_unshielded_wartime_selection_breaks_post_victory_viability",
           "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.GrandSeamSD4ToSD9Outcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD4ToSD9DualHonestyOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.SD8EscalationBreakAndSD9NucleationSeamWitness.recOn",
+          "kind": "definition",
           "axioms": []
         },
         {
@@ -8789,6 +8959,11 @@
           "axioms": []
         },
         {
+          "name": "CoAlignmentGrandUnification.UnifiedSD4ToSD9CoAlignLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "CoAlignmentGrandUnification.UnifiedStrategicCoAlignLaw",
           "kind": "definition",
           "axioms": []
@@ -8836,7 +9011,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 916,
+      "transitive_import_count": 975,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -8848,6 +9023,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 383,
-  "total_authored_declarations": 1397
+  "total_authored_theorems": 399,
+  "total_authored_declarations": 1426
 }

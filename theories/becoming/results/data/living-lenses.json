@@ -337,7 +337,7 @@
       "mathlib_count": 9,
       "verified_pillar_coverage": {
         "P1": 21,
-        "P2": 20,
+        "P2": 21,
         "P3": 17,
         "P4": 17
       },
@@ -3493,7 +3493,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 17,
+      "file_count": 18,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3680,7 +3680,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 8,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3798,12 +3798,14 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 6,
+      "file_count": 8,
       "direct_pillars": [
-        "P1"
+        "P1",
+        "P2"
       ],
       "transitive_pillars": [
-        "P1"
+        "P1",
+        "P2"
       ],
       "periphery_deps": []
     },
@@ -4145,7 +4147,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4237,7 +4239,7 @@
       "role": "transverse-bridge",
       "lens": "T-common-ground",
       "fan_in": 0,
-      "file_count": 8,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",

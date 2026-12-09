@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7 + SD8`: 16 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7 + SD8 + SD9`: 17 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -221,6 +221,17 @@ SCOPE = (
     "`endog_first_order_optimality_derives_raises_and_closed_capture`, "
     "`endog_airgap_and_substrate_coupling_break_escalation`), and dual boundaries "
     "(`sd8_finite_prefix_never_certifies`, `sd8_mechanics_not_entails_orientation`). "
+    "Row SD9 formalizes Spontaneous Nucleation (`Loop 6`) inside a globally locked basin (`k < kCrit`) "
+    "with semipermeable `outer_shield` + `inner_airgap` pocket compounding past `kLocCrit` and global `kCrit` "
+    "(`nucleation_viable_pocket_compounds_past_kLocCrit_and_global_kCrit`, `nucleation_canonical_loop6_witness`) "
+    "plus 4 exact failure walls (`nucleation_wall1_subcritical_seed_below_rMin`, "
+    "`nucleation_wall2_premature_global_exposure_before_shield`, "
+    "`nucleation_wall3_outer_shield_breach_drains_pocket`, "
+    "`nucleation_wall4_inward_backflow_corrupts_pocket`), downward-folds `SD6` into `SD8` `FiniteMDP` at `gamma = 1` "
+    "(`sd6_to_sd8_optVal_eq_listMax`, `sd6_to_sd8_deterministic_specialization`), bridges `SD7` 4-axis relational "
+    "reversal into `SD8` substrate-backfire & `AirGapCut` (`sd7_to_sd8_four_axis_mdp_bridge`), and welds all "
+    "10 Loop Families (`RB1` + `SD1–SD2` + `SD4` + `SD5` + `SD6–SD7` + `SD8` + `SD9` + `验 ⊭` + `独 ⊭`) into "
+    "`grand_loop_unification_master_theorem` (and `reflexive_grand_loop_unification_witness`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -536,6 +547,29 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "ReflexiveEpistemicGame.LoopUnificationAndNucleation",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_viable_pocket_compounds_past_kLocCrit_and_global_kCrit",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall1_subcritical_seed_below_rMin",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall2_premature_global_exposure_before_shield",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall3_outer_shield_breach_drains_pocket",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall4_inward_backflow_corrupts_pocket",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_canonical_loop6_witness",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_qVal_eq",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_optVal_eq_listMax",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_weak_power_seeking",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_strict_power_seeking",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_self_preservation_and_goal_integrity",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_deterministic_specialization",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7_to_sd8_four_axis_mdp_bridge",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_mechanics_not_entails_orientation",
+            "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_unification_master_theorem",
+        }),
+    },
+    {
         "mod": "ReflexiveEpistemicGame",
         "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "layer": "L1",
@@ -545,6 +579,7 @@ MODULE_SPECS = [
             "ReflexiveEpistemicGame.reflexive_evaluative_not_entails",
             "ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary",
             "ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis",
+            "ReflexiveEpistemicGame.reflexive_grand_loop_unification_witness",
         }),
     },
 ]
@@ -1146,7 +1181,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8",
+        "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8+SD9",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

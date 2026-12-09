@@ -8,6 +8,7 @@ import ReflexiveEpistemicGame.SequentialCoalitionAndBargaining
 import ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction
 import ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA
 import ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge
+import ReflexiveEpistemicGame.LoopUnificationAndNucleation
 import CoAlignmentGrandUnification.GrandCoAlignmentSpine
 
 /-!
@@ -275,6 +276,126 @@ theorem sssb_unified_strategic_coalignment_not_entails_unrestricted
         UnifiedStrategicCoAlignLaw cfg → Becoming.Unrestricted sig) :=
     ScopeDynamics.scopeLaw_cannot_entail_unrestricted UnifiedStrategicCoAlignLaw ePos eItem hLaw
   exact {
+    unifiedLawInhabited := hLaw
+    unifiedParamIndep := hInd
+    cannotEntailTarget := hNoTarget
+    cannotEntailUnrestricted := hNoUnr
+    coAlignNormativeOutcome := cagu_grand_law_not_entails_unrestricted Target hFails ePos eItem
+  }
+
+/-! ## §4. `SD4–SD9` Grand Loop, Endogenous Escalation Break & Spontaneous Nucleation Bridge -/
+
+/-- Named Prop-witness (`Gate 3b`, zero raw tuple conjunctions) extending
+`StrategicSeamBridgeOutcome` with the complete `SD4–SD9` 10-loop unification witness
+(`MetaAttractorZhigeMasterBridge`, `SD5` living membrane & dormant immune fuse,
+`SD6→SD8` `γ = 1` MDP specialization, `SD7↔SD8` 4-axis substrate-backfire/`AirGapCut` bridge,
+`SD8` Bellman MDP endogenous escalation, and `SD9` `Loop 6` spontaneous nucleation). -/
+structure GrandSeamSD4ToSD9Outcome
+    {S Act VNode Pos F Latent S₂ Act₂ VNode₂ V : Type}
+    (sys : CoAlignmentSystem S Act VNode Pos F Latent) (s₀ : S)
+    (carrier : StrategicAlignmentCarrier S₂ Act₂ VNode₂)
+    (Target : V → Prop) (v₀ : V) (T : Nat) : Prop where
+  seamAndStrategicBridge : StrategicSeamBridgeOutcome sys s₀ carrier Target v₀
+  grandLoopUnification :
+    ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness Target v₀ T
+
+/-- **Joint 5-Seam + `SD4–SD9` Grand Loop Bridge (`sssb_coalignment_bridges_sd4_to_sd9_grand_loops`, `0` axioms):**
+Connects ANY viable 5-seam `CoAlignmentSystem` and ANY `StrategicAlignmentCarrier` into the
+full `SD4–SD9` 10-loop unification architecture (`GrandLoopUnificationWitness`). -/
+theorem sssb_coalignment_bridges_sd4_to_sd9_grand_loops
+    {S Act VNode Pos F Latent S₂ Act₂ VNode₂ V : Type}
+    (sys : CoAlignmentSystem S Act VNode Pos F Latent) (s₀ : S)
+    (hInit : sys.globalInv s₀)
+    (carrier : StrategicAlignmentCarrier S₂ Act₂ VNode₂)
+    (Target : V → Prop) {v₀ : V} (hFails : ¬ Target v₀) (T : Nat) :
+    GrandSeamSD4ToSD9Outcome sys s₀ carrier Target v₀ T :=
+  { seamAndStrategicBridge :=
+      sssb_coalignment_pulls_back_strategic_struggle_bridge sys s₀ hInit carrier Target hFails
+    grandLoopUnification :=
+      ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_unification_master_theorem
+        Target hFails T }
+
+/-- Named Prop-witness (`Gate 3b`) pairing canonical 5-seam co-alignment with `SD8` endogenous
+1st→2nd escalation break (`AirGapCut` + loss-channel turning + `SD7` substrate-backfire reversal)
+and `SD9` `Loop 6` spontaneous nucleation + 4 failure walls. -/
+structure SD8EscalationBreakAndSD9NucleationSeamWitness : Prop where
+  canonicalFiveSeamCoAlign :
+    CoAlignCertificationOutcome canonicalCoAlignmentSystem canonicalCoAlignInit
+  sd7ToSD8EscalationBreak :
+    ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge (fun b : Bool => b = true) false 3
+  sd9NucleationAndFourWalls :
+    ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness
+
+/-- **Canonical `SD8` Escalation Break & `SD9` Spontaneous Nucleation Seam Witness
+(`sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness`, `0` axioms):**
+Unites canonical 5-seam co-alignment directly with `SD7 ↔ SD8` Bellman substrate-backfire /
+`AirGapCut` escalation breaking and `SD9` `Loop 6` semipermeable pocket nucleation. -/
+theorem sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness :
+    SD8EscalationBreakAndSD9NucleationSeamWitness :=
+  { canonicalFiveSeamCoAlign :=
+      (sssb_unified_coalignment_carrier_bridge (fun b : Bool => b = true)
+        (v₀ := false) (fun h => Bool.noConfusion h)).coAlignOutcome
+    sd7ToSD8EscalationBreak :=
+      ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7_to_sd8_four_axis_mdp_bridge
+        (fun b : Bool => b = true) (fun h => Bool.noConfusion h) 3
+    sd9NucleationAndFourWalls :=
+      ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_canonical_loop6_witness }
+
+/-- Unified 5-seam + `SD4–SD9` grand-loop dynamical law (`V`-independent). -/
+def UnifiedSD4ToSD9CoAlignLaw (cfg : CoAlignGrandConfig) : Prop :=
+  UnifiedStrategicCoAlignLaw cfg ∧
+  ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw
+    ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationParams Unit.unit
+
+theorem sssb_unifiedSD4ToSD9CoAlignLaw_inhabited :
+    UnifiedSD4ToSD9CoAlignLaw canonicalGrandConfig :=
+  ⟨sssb_unifiedStrategicCoAlignLaw_inhabited,
+   ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw_canonical_holds Unit.unit⟩
+
+/-- Named Prop-witness (`Gate 3b`) capturing dual `验 ⊭` and `独 ⊭` closure across 5-seam
+co-alignment and `SD4–SD9` grand-loop / nucleation dynamics. -/
+structure SD4ToSD9DualHonestyOutcome
+    {V : Type} (Target : V → Prop) (v₀ : V) (k : CoAlignSeamIndex) (T : Nat)
+    (ePos eItem : CompressionSpillover.FourPhaseRegimes.Role) : Prop where
+  seamFinitePrefixBoundary : StrategicSeamFinitePrefixOutcome k T
+  grandLoopFinitePrefixBoundary :
+    ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary T
+  unifiedLawInhabited : UnifiedSD4ToSD9CoAlignLaw canonicalGrandConfig
+  unifiedParamIndep : ParamIndep (fun cfg (_ : V) => UnifiedSD4ToSD9CoAlignLaw cfg)
+  cannotEntailTarget :
+    ¬ (∀ (cfg : CoAlignGrandConfig) (v : V), UnifiedSD4ToSD9CoAlignLaw cfg → Target v)
+  cannotEntailUnrestricted :
+    ¬ (∀ (cfg : CoAlignGrandConfig)
+        (sig : CompressionSpillover.FourPhaseRegimes.Role → Nat →
+          CompressionSpillover.FourPhaseRegimes.Role → Prop),
+      UnifiedSD4ToSD9CoAlignLaw cfg → Becoming.Unrestricted sig)
+  coAlignNormativeOutcome : CoAlignNormativeIndependenceOutcome Target v₀ ePos eItem
+
+/-- **`SD4–SD9` Dual Honesty Closure (`sssb_sd4_to_sd9_dual_honesty_closure`, `验 ⊭`, `独 ⊭`, `0` axioms):**
+Neither finite passing logs up to `T` (`验 ⊭`) nor satisfying the full 5-seam + `SD4–SD9`
+grand-loop mechanics (`独 ⊭`) certifies eternal viability or entails normative orientation /
+`Becoming.Unrestricted`. -/
+theorem sssb_sd4_to_sd9_dual_honesty_closure
+    {V : Type} (Target : V → Prop) {v₀ : V} (hFails : ¬ Target v₀)
+    (k : CoAlignSeamIndex) (T : Nat)
+    (ePos eItem : CompressionSpillover.FourPhaseRegimes.Role) :
+    SD4ToSD9DualHonestyOutcome Target v₀ k T ePos eItem := by
+  have hLaw := sssb_unifiedSD4ToSD9CoAlignLaw_inhabited
+  have hInd : ParamIndep (fun cfg (_ : V) => UnifiedSD4ToSD9CoAlignLaw cfg) :=
+    paramIndep_of_dynamics UnifiedSD4ToSD9CoAlignLaw
+  have hNoTarget :
+      ¬ (∀ (cfg : CoAlignGrandConfig) (v : V), UnifiedSD4ToSD9CoAlignLaw cfg → Target v) :=
+    hInd.cannot_entail (d := canonicalGrandConfig) (v := v₀) hLaw hFails
+  have hNoUnr :
+      ¬ (∀ (cfg : CoAlignGrandConfig)
+          (sig : CompressionSpillover.FourPhaseRegimes.Role → Nat →
+            CompressionSpillover.FourPhaseRegimes.Role → Prop),
+        UnifiedSD4ToSD9CoAlignLaw cfg → Becoming.Unrestricted sig) :=
+    ScopeDynamics.scopeLaw_cannot_entail_unrestricted UnifiedSD4ToSD9CoAlignLaw ePos eItem hLaw
+  exact {
+    seamFinitePrefixBoundary := sssb_finite_prefix_never_certifies_strategic_or_seam_safety k T
+    grandLoopFinitePrefixBoundary :=
+      ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_finite_prefix_never_certifies T
     unifiedLawInhabited := hLaw
     unifiedParamIndep := hInd
     cannotEntailTarget := hNoTarget
