@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """End-to-end WenLi (`文理`) Self-Verification Harness (`verify_wen_li_self.py`).
 
-Verifies all 6 WenLi `.wen` artifacts inside `daoli-wasm/wen-li/` with ZERO Lean processes
+Verifies all 7 WenLi `.wen` artifacts inside `daoli-wasm/wen-li/` with ZERO Lean processes
 (`EXACT_LEAN=0`), ZERO Python `assert` statements (`python3 -B -O` safe), and ZERO hardcoded
 user paths (prebuilt `.wasm` artifacts discovered via `daoli-wasm/web/dist/` with fallback
 to `git rev-parse --git-common-dir` parent `daoli-wasm/web/dist/`):
 
-  1) Triangle Verification on all 5 Classical Wen 3.0 proof modules
-     (`文理四律.wen`, `文理七子.wen`, `文理名树.wen`, `文理合阻.wen`, `文理总纲.wen`):
+  1) Triangle Verification on all 6 Classical Wen 3.0 proof modules
+     (`文理四律.wen`, `文理七子.wen`, `文理名树.wen`, `文理合阻.wen`, `文理多纤.wen`, `文理总纲.wen`):
      - `daoli_elab_wasm.wasm`: `verdict === "PROVED_VERIFIED"`, `goal_origin === "daoli-goal"`, `S1` clean
      - Frozen Rust `daoli_kernel_wasm.wasm` (`178,251 B`, SHA-256 `18a4c3069ffa82d0...`)
      - Self-hosted `wen-kernel.wasm` (`op 1` & `op 2` 100% byte-identical 0-axiom Lean 4 export)
-  2) Negative Tamper Suite (7 distinct tamper classes + 20 pairwise cross-module goal swaps):
+  2) Negative Tamper Suite (7 distinct tamper classes + 30 pairwise cross-module goal swaps):
      swapped goal, bad checksum, corrupted goal frame, S2 offer, S3 offer, U taint,
      and unsorted non-canonical offer set — confirming BOTH kernels reject 100%.
   3) Executable `文理执核.wen` self-compilation via `wen-stage2.wasm`:
@@ -52,7 +52,8 @@ PROOF_MODULES = [
     {"entry": "文理七子", "file": "文理七子.wen", "required_imports": ["文理四律"]},
     {"entry": "文理名树", "file": "文理名树.wen", "required_imports": ["文理四律"]},
     {"entry": "文理合阻", "file": "文理合阻.wen", "required_imports": ["文理四律"]},
-    {"entry": "文理总纲", "file": "文理总纲.wen", "required_imports": ["文理四律", "文理七子", "文理名树", "文理合阻"]},
+    {"entry": "文理多纤", "file": "文理多纤.wen", "required_imports": ["文理四律"]},
+    {"entry": "文理总纲", "file": "文理总纲.wen", "required_imports": ["文理四律", "文理七子", "文理名树", "文理合阻", "文理多纤"]},
 ]
 EXEC_MODULE = "文理执核.wen"
 

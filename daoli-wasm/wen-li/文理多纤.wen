@@ -1,0 +1,288 @@
+// 《文理多纤》—— 句法槽位纤维互斥、如字四槽（裸如成缺）、境同态（LueV/GfpViable 迁移）与所/者伴随
+引 文理四律;
+
+// ============================================================================
+// 1. 基础 Option 及其单射引理、SlotSpec、SlotFiberDisjoint 与 SlotDecoderExact
+// ============================================================================
+型 Option.{u} (α:Type u) : Type u 曰 none、some (val:α)。
+
+定 option_isSome.{u} {α:Type u} (o:Option.{u} α) : 命 曰
+  Option.rec.{u,1} α (函 (_:Option.{u} α)=>命) 悖 (函 (_:α)=>固) o。
+
+定 option_getD.{u} {α:Type u} (d:α) (o:Option.{u} α) : α 曰
+  Option.rec.{u,succ u} α (函 (_:Option.{u} α)=>α) d (函 (x:α)=>x) o。
+
+律 option_some_inj.{u} {α:Type u} {a b:α} (h:Option.some.{u} α a = Option.some.{u} α b) : a = b 证
+  确 (@eq_congr.{u,u} (Option.{u} α) α (@option_getD.{u} α a)
+    (Option.some.{u} α a) (Option.some.{u} α b) h)。
+
+律 option_some_ne_none.{u} {α:Type u} {a:α} (h:Option.some.{u} α a = Option.none.{u} α) : 悖 证
+  确 (@eq_subst.{u} (Option.{u} α) (@option_isSome.{u} α)
+    (Option.some.{u} α a) (Option.none.{u} α) h 固然)。
+
+构 SlotSpec.{u,v,w} (Entry:Type u) (Slot:Type v) (Op:Type w) : Type (max u (max v w)) 曰
+  slotOf:Entry→Slot、opOf:Entry→Op、active:Entry→命。
+
+定 SlotFiberDisjoint.{u,v,w} {Entry:Type u} {Slot:Type v} {Op:Type w}
+    (spec:SlotSpec.{u,v,w} Entry Slot Op) : 命 曰
+  ∀ (e1 e2:Entry), spec.active e1 → spec.active e2 → spec.slotOf e1 = spec.slotOf e2 → spec.opOf e1 = spec.opOf e2。
+
+定 SlotDecoderExact.{u,v,w} {Entry:Type u} {Slot:Type v} {Op:Type w}
+    (spec:SlotSpec.{u,v,w} Entry Slot Op) (decode:Slot→Option.{w} Op) : 命 曰
+  ∀ (e:Entry), spec.active e → decode (spec.slotOf e) = Option.some.{w} Op (spec.opOf e)。
+
+定 slotAtlas_decodeOfPick.{u,v,w} {Entry:Type u} {Slot:Type v} {Op:Type w}
+    (spec:SlotSpec.{u,v,w} Entry Slot Op) (pick:Slot→Option.{u} Entry) (s:Slot) : Option.{w} Op 曰
+  Option.rec.{u,succ w} Entry (函 (_:Option.{u} Entry)=>Option.{w} Op)
+    (Option.none.{w} Op) (函 (e:Entry)=>Option.some.{w} Op (spec.opOf e)) (pick s)。
+
+律 slotDecoder_exact_iff_disjoint.{u,v,w} {Entry:Type u} {Slot:Type v} {Op:Type w}
+    (spec:SlotSpec.{u,v,w} Entry Slot Op) (pick:Slot→Option.{u} Entry)
+    (hPick:∀ e:Entry, spec.active e →
+      @Exists.{succ u} Entry (函 (e':Entry)=>
+        spec.active e' ∧ (spec.slotOf e' = spec.slotOf e ∧ pick (spec.slotOf e) = Option.some.{u} Entry e'))) :
+    SlotDecoderExact.{u,v,w} spec (@slotAtlas_decodeOfPick.{u,v,w} Entry Slot Op spec pick) ↔
+    SlotFiberDisjoint.{u,v,w} spec 证
+  施 并证、
+  入 hDec e1 e2 h1 h2 hSlot、
+  确 (@option_some_inj.{w} Op (spec.opOf e1) (spec.opOf e2)
+    (@eq_trans.{w} (Option.{w} Op)
+      (Option.some.{w} Op (spec.opOf e1))
+      (@slotAtlas_decodeOfPick.{u,v,w} Entry Slot Op spec pick (spec.slotOf e1))
+      (Option.some.{w} Op (spec.opOf e2))
+      (@eq_symm.{w} (Option.{w} Op)
+        (@slotAtlas_decodeOfPick.{u,v,w} Entry Slot Op spec pick (spec.slotOf e1))
+        (Option.some.{w} Op (spec.opOf e1))
+        (hDec e1 h1))
+      (@eq_subst.{v} Slot
+        (函 (s:Slot)=>@slotAtlas_decodeOfPick.{u,v,w} Entry Slot Op spec pick s = Option.some.{w} Op (spec.opOf e2))
+        (spec.slotOf e2) (spec.slotOf e1)
+        (@eq_symm.{v} Slot (spec.slotOf e1) (spec.slotOf e2) hSlot)
+        (hDec e2 h2))))、
+  入 hDisj e he、
+  拆 (hPick e he) 曰 ⟨e',he',hSlot',hPk⟩、
+  确 (@eq_trans.{w} (Option.{w} Op)
+    (@slotAtlas_decodeOfPick.{u,v,w} Entry Slot Op spec pick (spec.slotOf e))
+    (Option.some.{w} Op (spec.opOf e'))
+    (Option.some.{w} Op (spec.opOf e))
+    (@eq_congr.{u,w} (Option.{u} Entry) (Option.{w} Op)
+      (Option.rec.{u,succ w} Entry (函 (_:Option.{u} Entry)=>Option.{w} Op)
+        (Option.none.{w} Op) (函 (x:Entry)=>Option.some.{w} Op (spec.opOf x)))
+      (pick (spec.slotOf e)) (Option.some.{u} Entry e') hPk)
+    (@eq_congr.{w,w} Op (Option.{w} Op) (Option.some.{w} Op)
+      (spec.opOf e') (spec.opOf e) (hDisj e' e he' he hSlot')))。
+
+律 sameSlot_collision_refutes_decoder.{u,v,w} {Entry:Type u} {Slot:Type v} {Op:Type w}
+    (spec:SlotSpec.{u,v,w} Entry Slot Op) {e1 e2:Entry}
+    (h1:spec.active e1) (h2:spec.active e2)
+    (hSameSlot:spec.slotOf e1 = spec.slotOf e2) (hDiffOp:~(spec.opOf e1 = spec.opOf e2)) :
+    ~@Exists.{succ (max v w)} (Slot→Option.{w} Op) (函 (dec:Slot→Option.{w} Op)=>SlotDecoderExact.{u,v,w} spec dec) 证
+  入 hEx、拆 hEx 曰 ⟨dec,hDec⟩、
+  确 (hDiffOp (@option_some_inj.{w} Op (spec.opOf e1) (spec.opOf e2)
+    (@eq_trans.{w} (Option.{w} Op)
+      (Option.some.{w} Op (spec.opOf e1))
+      (dec (spec.slotOf e1))
+      (Option.some.{w} Op (spec.opOf e2))
+      (@eq_symm.{w} (Option.{w} Op) (dec (spec.slotOf e1)) (Option.some.{w} Op (spec.opOf e1)) (hDec e1 h1))
+      (@eq_subst.{v} Slot (函 (s:Slot)=>dec s = Option.some.{w} Op (spec.opOf e2))
+        (spec.slotOf e2) (spec.slotOf e1)
+        (@eq_symm.{v} Slot (spec.slotOf e1) (spec.slotOf e2) hSameSlot)
+        (hDec e2 h2)))))。
+
+// ============================================================================
+// 2. 如字四槽（RuSlot / RuOp）形式化与裸「如」忘槽成缺（QueV）
+// ============================================================================
+型 RuSlot : 型 曰 condHead、relPred、exemplarHead、adverbMod。
+型 RuOp : 型 曰 supposeHorizon、horizonMorphism、exemplarWitness、fidelityMatch。
+
+定 ruSlotOf (op:RuOp) : RuSlot 曰
+  RuOp.rec.{1} (函 (_:RuOp)=>RuSlot)
+    RuSlot.condHead RuSlot.relPred RuSlot.exemplarHead RuSlot.adverbMod op。
+
+定 ruDecode (s:RuSlot) : Option.{0} RuOp 曰
+  RuSlot.rec.{1} (函 (_:RuSlot)=>Option.{0} RuOp)
+    (Option.some.{0} RuOp RuOp.supposeHorizon)
+    (Option.some.{0} RuOp RuOp.horizonMorphism)
+    (Option.some.{0} RuOp RuOp.exemplarWitness)
+    (Option.some.{0} RuOp RuOp.fidelityMatch)
+    s。
+
+定 ruOpTag (op:RuOp) (target:RuOp) : 命 曰
+  RuOp.rec.{1} (函 (_:RuOp)=>命)
+    (RuOp.rec.{1} (函 (_:RuOp)=>命) 固 悖 悖 悖 target)
+    (RuOp.rec.{1} (函 (_:RuOp)=>命) 悖 固 悖 悖 target)
+    (RuOp.rec.{1} (函 (_:RuOp)=>命) 悖 悖 固 悖 target)
+    (RuOp.rec.{1} (函 (_:RuOp)=>命) 悖 悖 悖 固 target)
+    op。
+
+定 ruSlotTag (s:RuSlot) (target:RuSlot) : 命 曰
+  RuSlot.rec.{1} (函 (_:RuSlot)=>命)
+    (RuSlot.rec.{1} (函 (_:RuSlot)=>命) 固 悖 悖 悖 target)
+    (RuSlot.rec.{1} (函 (_:RuSlot)=>命) 悖 固 悖 悖 target)
+    (RuSlot.rec.{1} (函 (_:RuSlot)=>命) 悖 悖 固 悖 target)
+    (RuSlot.rec.{1} (函 (_:RuSlot)=>命) 悖 悖 悖 固 target)
+    s。
+
+定 ruSpec : SlotSpec.{0,0,0} RuOp RuSlot RuOp 曰
+  @SlotSpec.mk.{0,0,0} RuOp RuSlot RuOp ruSlotOf (函 (x:RuOp)=>x) (函 (_:RuOp)=>固)。
+
+律 ruSlot_inj {e1 e2:RuOp} (h:ruSlotOf e1 = ruSlotOf e2) : e1 = e2 证
+  确 (RuOp.rec.{0} (函 (x1:RuOp)=>∀ x2:RuOp, ruSlotOf x1 = ruSlotOf x2 → x1 = x2)
+    (函 x2=>RuOp.rec.{0} (函 (y:RuOp)=>RuSlot.condHead = ruSlotOf y → RuOp.supposeHorizon = y)
+      (函 _=>@自同.{1} RuOp RuOp.supposeHorizon)
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.condHead) RuSlot.condHead RuSlot.relPred hs 固然))
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.condHead) RuSlot.condHead RuSlot.exemplarHead hs 固然))
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.condHead) RuSlot.condHead RuSlot.adverbMod hs 固然))
+      x2)
+    (函 x2=>RuOp.rec.{0} (函 (y:RuOp)=>RuSlot.relPred = ruSlotOf y → RuOp.horizonMorphism = y)
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.relPred) RuSlot.relPred RuSlot.condHead hs 固然))
+      (函 _=>@自同.{1} RuOp RuOp.horizonMorphism)
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.relPred) RuSlot.relPred RuSlot.exemplarHead hs 固然))
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.relPred) RuSlot.relPred RuSlot.adverbMod hs 固然))
+      x2)
+    (函 x2=>RuOp.rec.{0} (函 (y:RuOp)=>RuSlot.exemplarHead = ruSlotOf y → RuOp.exemplarWitness = y)
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.exemplarHead) RuSlot.exemplarHead RuSlot.condHead hs 固然))
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.exemplarHead) RuSlot.exemplarHead RuSlot.relPred hs 固然))
+      (函 _=>@自同.{1} RuOp RuOp.exemplarWitness)
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.exemplarHead) RuSlot.exemplarHead RuSlot.adverbMod hs 固然))
+      x2)
+    (函 x2=>RuOp.rec.{0} (函 (y:RuOp)=>RuSlot.adverbMod = ruSlotOf y → RuOp.fidelityMatch = y)
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.adverbMod) RuSlot.adverbMod RuSlot.condHead hs 固然))
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.adverbMod) RuSlot.adverbMod RuSlot.relPred hs 固然))
+      (函 hs=>exfalso_thm (@eq_subst.{0} RuSlot (ruSlotTag RuSlot.adverbMod) RuSlot.adverbMod RuSlot.exemplarHead hs 固然))
+      (函 _=>@自同.{1} RuOp RuOp.fidelityMatch)
+      x2)
+    e1 e2 h)。
+
+律 ruSlot_fiber_disjoint : SlotFiberDisjoint.{0,0,0} ruSpec 证
+  入 e1 e2 _ _ hSlot、确 (@ruSlot_inj e1 e2 hSlot)。
+
+律 ruSlot_dispatch_exact : SlotDecoderExact.{0,0,0} ruSpec ruDecode 证
+  入 e _、
+  确 (RuOp.rec.{0} (函 (x:RuOp)=>ruDecode (ruSlotOf x) = Option.some.{0} RuOp x)
+    (@自同.{1} (Option.{0} RuOp) (Option.some.{0} RuOp RuOp.supposeHorizon))
+    (@自同.{1} (Option.{0} RuOp) (Option.some.{0} RuOp RuOp.horizonMorphism))
+    (@自同.{1} (Option.{0} RuOp) (Option.some.{0} RuOp RuOp.exemplarWitness))
+    (@自同.{1} (Option.{0} RuOp) (Option.some.{0} RuOp RuOp.fidelityMatch))
+    e)。
+
+定 bareRuView : View.{0,0} RuOp Unit 曰
+  @View.mk.{0,0} RuOp Unit (函 (_:RuOp)=>Unit.star)。
+
+定 slottedRuView : View.{0,0} RuOp RuSlot 曰
+  @View.mk.{0,0} RuOp RuSlot ruSlotOf。
+
+定 isSupposeRu (op:RuOp) : 命 曰 op = RuOp.supposeHorizon。
+
+律 bare_ru_forgetting_slot_creates_queV :
+    (QueV.{0,0} bareRuView isSupposeRu Unit.star ∧ ~LueV.{0,0} bareRuView isSupposeRu) ∧
+    (∀ P:RuOp→命, LueV.{0,0} slottedRuView P) 证
+  确 (令 hQ : QueV.{0,0} bareRuView isSupposeRu Unit.star :=
+        ⟨@Exists.mk.{1} RuOp (函 (op:RuOp)=>Unit.star = Unit.star ∧ isSupposeRu op)
+          RuOp.supposeHorizon ⟨@自同.{1} Unit Unit.star, @自同.{1} RuOp RuOp.supposeHorizon⟩,
+         @Exists.mk.{1} RuOp (函 (op:RuOp)=>Unit.star = Unit.star ∧ ~isSupposeRu op)
+          RuOp.horizonMorphism ⟨@自同.{1} Unit Unit.star,
+            (函 heq=>@eq_subst.{0} RuOp (ruOpTag RuOp.horizonMorphism) RuOp.horizonMorphism RuOp.supposeHorizon heq 固然)⟩⟩、
+      ⟨⟨hQ, (函 hL=>@lueV_not_queV.{0,0} RuOp Unit bareRuView isSupposeRu Unit.star hL hQ)⟩,
+       (函 P op1 hp1 op2 hAg=>@eq_subst.{0} RuOp P op1 op2 (@ruSlot_inj op1 op2 hAg) hp1)⟩)。
+
+// ============================================================================
+// 3. 新解锁算子语义：境同态 HorizonMorphism (LueV / GfpViable 迁移) 与 所 ⊣ 之 伴随
+// ============================================================================
+型 HorizonMorphism.{u,v,w} (S1:Type u) (O1:Type v) (S2:Type u) (O2:Type w)
+    (v1:View.{u,v} S1 O1) (R1:S1→S1→命) (v2:View.{u,w} S2 O2) (R2:S2→S2→命) :
+    Type (max u (max v w)) 曰
+  mk (mapS:S1→S2) (mapO:O1→O2)
+     (viewComm:∀ x:S1, @View.proj.{u,w} S2 O2 v2 (mapS x) = mapO (@View.proj.{u,v} S1 O1 v1 x))
+     (stepSim:∀ x y:S1, R1 x y → R2 (mapS x) (mapS y))。
+
+定 HorizonMorphism.mapS.{u,v,w} {S1:Type u} {O1:Type v} {S2:Type u} {O2:Type w}
+    {v1:View.{u,v} S1 O1} {R1:S1→S1→命} {v2:View.{u,w} S2 O2} {R2:S2→S2→命}
+    (f:HorizonMorphism.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2) : S1→S2 曰
+  @HorizonMorphism.rec.{u,v,w,succ u} S1 O1 S2 O2 v1 R1 v2 R2
+    (函 (_:HorizonMorphism.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2)=>S1→S2)
+    (函 (ms:S1→S2) (mo:O1→O2) (_:∀ x:S1, @View.proj.{u,w} S2 O2 v2 (ms x) = mo (@View.proj.{u,v} S1 O1 v1 x)) (_:∀ x y:S1, R1 x y → R2 (ms x) (ms y))=>ms)
+    f。
+
+律 sim_morphism_preserves_lueV.{u,v,w} {S1:Type u} {O1:Type v} {S2:Type u} {O2:Type w}
+    {v1:View.{u,v} S1 O1} {R1:S1→S1→命} {v2:View.{u,w} S2 O2} {R2:S2→S2→命}
+    (f:HorizonMorphism.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2) {P2:S2→命} (hLue:LueV.{u,w} v2 P2) :
+    LueV.{u,v} v1 (函 (x:S1)=>P2 (@HorizonMorphism.mapS.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2 f x)) 证
+  确 (@HorizonMorphism.rec.{u,v,w,0} S1 O1 S2 O2 v1 R1 v2 R2
+    (函 (m:HorizonMorphism.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2)=>
+      LueV.{u,v} v1 (函 (x:S1)=>P2 (@HorizonMorphism.mapS.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2 m x)))
+    (函 (ms:S1→S2) (mo:O1→O2)
+        (hComm:∀ x:S1, @View.proj.{u,w} S2 O2 v2 (ms x) = mo (@View.proj.{u,v} S1 O1 v1 x))
+        (_:∀ x y:S1, R1 x y → R2 (ms x) (ms y))
+        (x:S1) (hx:P2 (ms x)) (y:S1) (hAg:ViewAgree.{u,v} v1 x y)=>
+      hLue (ms x) hx (ms y)
+        (@eq_trans.{w} O2
+          (@View.proj.{u,w} S2 O2 v2 (ms x))
+          (mo (@View.proj.{u,v} S1 O1 v1 x))
+          (@View.proj.{u,w} S2 O2 v2 (ms y))
+          (hComm x)
+          (@eq_trans.{w} O2
+            (mo (@View.proj.{u,v} S1 O1 v1 x))
+            (mo (@View.proj.{u,v} S1 O1 v1 y))
+            (@View.proj.{u,w} S2 O2 v2 (ms y))
+            (@eq_congr.{v,w} O1 O2 mo (@View.proj.{u,v} S1 O1 v1 x) (@View.proj.{u,v} S1 O1 v1 y) hAg)
+            (@eq_symm.{w} O2 (@View.proj.{u,w} S2 O2 v2 (ms y)) (mo (@View.proj.{u,v} S1 O1 v1 y)) (hComm y)))))
+    f)。
+
+律 sim_morphism_preserves_gfpViable.{u,v,w} {S1:Type u} {O1:Type v} {S2:Type u} {O2:Type w}
+    {v1:View.{u,v} S1 O1} {R1:S1→S1→命} {v2:View.{u,w} S2 O2} {R2:S2→S2→命}
+    (f:HorizonMorphism.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2) {guard2:S2→命} {s:S1}
+    (hViable:GfpViable.{u} R2 guard2 (@HorizonMorphism.mapS.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2 f s)) :
+    GfpViable.{u} R1 (函 (x:S1)=>guard2 (@HorizonMorphism.mapS.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2 f x)) s 证
+  确 (@HorizonMorphism.rec.{u,v,w,0} S1 O1 S2 O2 v1 R1 v2 R2
+    (函 (m:HorizonMorphism.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2)=>
+      GfpViable.{u} R2 guard2 (@HorizonMorphism.mapS.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2 m s) →
+      GfpViable.{u} R1 (函 (x:S1)=>guard2 (@HorizonMorphism.mapS.{u,v,w} S1 O1 S2 O2 v1 R1 v2 R2 m x)) s)
+    (函 (ms:S1→S2) (mo:O1→O2)
+        (_:∀ x:S1, @View.proj.{u,w} S2 O2 v2 (ms x) = mo (@View.proj.{u,v} S1 O1 v1 x))
+        (hStep:∀ x y:S1, R1 x y → R2 (ms x) (ms y))
+        (hv:GfpViable.{u} R2 guard2 (ms s))=>
+      ex_elim hv (函 I2 hp=>
+        @Exists.mk.{succ u} (S1→命)
+          (函 (I:S1→命)=>I s ∧ ((∀ x:S1, I x → guard2 (ms x)) ∧ Closed.{u} R1 I))
+          (函 (x:S1)=>I2 (ms x))
+          ⟨fstP hp, ⟨(函 x hx=>fstP (sndP hp) (ms x) hx), (函 x hx y hR=>sndP (sndP hp) (ms x) hx (ms y) (hStep x y hR))⟩⟩))
+    f hViable)。
+
+型 ZheSlice.{u} (Inner:Type u) (A:Inner→命) : Type u 曰
+  mk (val:Inner) (prop:A val)。
+
+定 ZheSlice.val.{u} {Inner:Type u} {A:Inner→命} (x:ZheSlice.{u} Inner A) : Inner 曰
+  ZheSlice.rec.{u,succ u} Inner A (函 (_:ZheSlice.{u} Inner A)=>Inner) (函 (e:Inner) (_:A e)=>e) x。
+
+定 SuoImage.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) (b:Outer) : 命 曰
+  SigmaV.{u,v} v A b。
+
+律 suo_image_adj_pullback.{u,v} {Inner:Type u} {Outer:Type v}
+    (v:View.{u,v} Inner Outer) (A:Inner→命) (Q:Outer→命) :
+    (∀ b:Outer, SuoImage.{u,v} v A b → Q b) ↔
+    (∀ x:ZheSlice.{u} Inner A, pullback.{u,v} v Q (@ZheSlice.val.{u} Inner A x)) 证
+  施 并证、
+  入 h x、
+  确 (ZheSlice.rec.{u,0} Inner A
+    (函 (z:ZheSlice.{u} Inner A)=>pullback.{u,v} v Q (@ZheSlice.val.{u} Inner A z))
+    (函 (e:Inner) (he:A e)=>
+      fstP (@sigmaV_adj_pullback.{u,v} Inner Outer v A Q) h e he)
+    x)、
+  入 h、
+  确 (sndP (@sigmaV_adj_pullback.{u,v} Inner Outer v A Q)
+    (函 e he=>h (@ZheSlice.mk.{u} Inner A e he)))。
+
+// ============================================================================
+// 4. 文理多纤总束（SlotFiberDisjoint + 如字四槽 + 境同态 + 所⊣之伴随）
+// ============================================================================
+律 文理多纤总束 :
+    (SlotFiberDisjoint.{0,0,0} ruSpec ∧ SlotDecoderExact.{0,0,0} ruSpec ruDecode) ∧
+    ((QueV.{0,0} bareRuView isSupposeRu Unit.star ∧ ~LueV.{0,0} bareRuView isSupposeRu) ∧
+     (∀ P:RuOp→命, LueV.{0,0} slottedRuView P)) 证
+  确 (令 _:=@slotDecoder_exact_iff_disjoint.{0,0,0}、
+      令 _:=@sameSlot_collision_refutes_decoder.{0,0,0}、
+      令 _:=@sim_morphism_preserves_lueV.{0,0,0}、
+      令 _:=@sim_morphism_preserves_gfpViable.{0,0,0}、
+      令 _:=@suo_image_adj_pullback.{0,0}、
+      ⟨⟨ruSlot_fiber_disjoint, ruSlot_dispatch_exact⟩, bare_ru_forgetting_slot_creates_queV⟩)。

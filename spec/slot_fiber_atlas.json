@@ -1,0 +1,1183 @@
+{
+  "schema_version": "wenli-slot-fiber-atlas-v1",
+  "description": "Canonical Single-Source-of-Truth (SSOT) syntactic-slot fiber atlas across 28 core polymorphic Chinese glyphs (13 structural function words + 10 content/noun-verb operators + 5 CP1/FW2 boundary words). Separates surface polymorphism into orthogonal syntactic slots and enforces FW2 (S3/U forbid_lean_anchors=true, lean_anchors=[]). Zero floats.",
+  "syntactic_slot_enum": [
+    "CondHead",
+    "RelPred",
+    "ExemplarHead",
+    "AdverbMod",
+    "TypeAnn",
+    "TransformTarget",
+    "BearerSlot",
+    "ProjField",
+    "AnaphorObj",
+    "SubjPredNom",
+    "ClauseJoin",
+    "ReflexiveSource",
+    "DeclHead",
+    "TacticHead",
+    "RegisterTag",
+    "ActionVerb",
+    "CarrierNoun",
+    "DomainOp",
+    "NormativeHead"
+  ],
+  "syntactic_slots": {
+    "CondHead": {
+      "id": "CondHead",
+      "zh": "假设条件头",
+      "desugar_role": "Supposition or conditional horizon premise binder"
+    },
+    "RelPred": {
+      "id": "RelPred",
+      "zh": "关系谓词槽",
+      "desugar_role": "Binary relational predicate or structural morphism"
+    },
+    "ExemplarHead": {
+      "id": "ExemplarHead",
+      "zh": "举例见证头",
+      "desugar_role": "Existential exemplar or witness introduction"
+    },
+    "AdverbMod": {
+      "id": "AdverbMod",
+      "zh": "状语修饰槽",
+      "desugar_role": "Adverbial manner, fidelity, or modal qualifier"
+    },
+    "TypeAnn": {
+      "id": "TypeAnn",
+      "zh": "型注归属槽",
+      "desugar_role": "Type ascription, copula, or dependent refinement binder"
+    },
+    "TransformTarget": {
+      "id": "TransformTarget",
+      "zh": "化转目标槽",
+      "desugar_role": "Target state or result form of a transition"
+    },
+    "BearerSlot": {
+      "id": "BearerSlot",
+      "zh": "承载工具槽",
+      "desugar_role": "Instrument, context locus, or source bearer argument"
+    },
+    "ProjField": {
+      "id": "ProjField",
+      "zh": "投影字段槽",
+      "desugar_role": "Horizon field projection or structural accessor"
+    },
+    "AnaphorObj": {
+      "id": "AnaphorObj",
+      "zh": "回指宾语槽",
+      "desugar_role": "Anaphoric bound variable object reference"
+    },
+    "SubjPredNom": {
+      "id": "SubjPredNom",
+      "zh": "名物化定界槽",
+      "desugar_role": "Comprehension nominalization (SuoImage / ZheSlice)"
+    },
+    "ClauseJoin": {
+      "id": "ClauseJoin",
+      "zh": "句间连结槽",
+      "desugar_role": "Inter-clausal logical, sequential, or causal connective"
+    },
+    "ReflexiveSource": {
+      "id": "ReflexiveSource",
+      "zh": "反身源起槽",
+      "desugar_role": "Reflexive diagonal self-reference or initial source"
+    },
+    "DeclHead": {
+      "id": "DeclHead",
+      "zh": "声明领衔槽",
+      "desugar_role": "Top-level module or definition declaration head"
+    },
+    "TacticHead": {
+      "id": "TacticHead",
+      "zh": "策略证明头",
+      "desugar_role": "LCF proof tactic command head"
+    },
+    "RegisterTag": {
+      "id": "RegisterTag",
+      "zh": "语域标尺槽",
+      "desugar_role": "Epistemic stratum or isolation register tag"
+    },
+    "ActionVerb": {
+      "id": "ActionVerb",
+      "zh": "能动谓词槽",
+      "desugar_role": "Active transformation, intervention, or operational verb"
+    },
+    "CarrierNoun": {
+      "id": "CarrierNoun",
+      "zh": "载体名词槽",
+      "desugar_role": "Domain carrier, measure, or entity noun"
+    },
+    "DomainOp": {
+      "id": "DomainOp",
+      "zh": "域算子槽",
+      "desugar_role": "Domain-level formal operator or combinator"
+    },
+    "NormativeHead": {
+      "id": "NormativeHead",
+      "zh": "规范立向头",
+      "desugar_role": "Stratum S3 normative stance or ethical offer head (forbids Lean anchors)"
+    }
+  },
+  "glyph_groups": {
+    "structural_13": ["如", "以", "为", "之", "而", "所", "者", "于", "自", "则", "即", "乃", "故"],
+    "content_10": ["生", "定", "观", "度", "量", "节", "衡", "界", "化", "行"],
+    "cp1_fw2_5": ["当", "常", "用", "引", "反"]
+  },
+  "glyphs": {
+    "如": {
+      "glyph": "如",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_如",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "CondHead",
+          "sense_id": "ru.cond_suppose",
+          "stratum": "S1",
+          "operator": "SupposeHorizon",
+          "desugar_kind": "suppose_frame",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SupposeHorizon", "WenLi.suppose_horizon_discharge_iff"],
+          "example_zh": "如前境已明，则可封理。"
+        },
+        {
+          "slot": "RelPred",
+          "sense_id": "ru.rel_sim",
+          "stratum": "S1",
+          "operator": "HorizonMorphism",
+          "desugar_kind": "sim_morphism",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.HorizonMorphism", "WenLi.sim_morphism_preserves_lueV"],
+          "example_zh": "表如其里，乃得不盲。"
+        },
+        {
+          "slot": "ExemplarHead",
+          "sense_id": "ru.exemplar_witness",
+          "stratum": "S1",
+          "operator": "ExemplarWitness",
+          "desugar_kind": "sigma_witness",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SigmaV", "WenLi.dingV_implies_sigmaV"],
+          "example_zh": "案例甚众，如古松、飞鸟。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "ru.adverb_fidelity",
+          "stratum": "S1",
+          "operator": "FidelityMatch",
+          "desugar_kind": "ding_correspondence",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DingV", "WenLi.dingV_noErasure"],
+          "example_zh": "如实观之，不以略代定。"
+        }
+      ]
+    },
+    "以": {
+      "glyph": "以",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_以",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "BearerSlot",
+          "sense_id": "yi.bearer_instrument",
+          "stratum": "S1",
+          "operator": "InstrumentMap",
+          "desugar_kind": "instrument_arg",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.View", "WenLi.pullback"],
+          "example_zh": "以粗境观细态。"
+        },
+        {
+          "slot": "CondHead",
+          "sense_id": "yi.cond_because",
+          "stratum": "S1",
+          "operator": "PremiseGround",
+          "desugar_kind": "premise_because",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DingV", "WenLi.StepReach"],
+          "example_zh": "以其无补而有耗，故必竭。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "yi.verb_use_take",
+          "stratum": "S1",
+          "operator": "SelectCarrier",
+          "desugar_kind": "carrier_take",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ViewInhabited"],
+          "example_zh": "以实证为基。"
+        },
+        {
+          "slot": "ClauseJoin",
+          "sense_id": "yi.join_purpose",
+          "stratum": "S1",
+          "operator": "GoalPurposeJoin",
+          "desugar_kind": "purpose_seq",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepCarries"],
+          "example_zh": "设探针以消缺。"
+        }
+      ]
+    },
+    "为": {
+      "glyph": "为",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_为",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "TransformTarget",
+          "sense_id": "wei.target_become",
+          "stratum": "S1",
+          "operator": "TransitionTarget",
+          "desugar_kind": "state_transition",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepReach", "WenLi.StepRetired"],
+          "example_zh": "过限则化为退态。"
+        },
+        {
+          "slot": "TypeAnn",
+          "sense_id": "wei.type_copula",
+          "stratum": "S1",
+          "operator": "TypeAscription",
+          "desugar_kind": "type_ascription",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ModeEffect", "WenLi.SoundStatus"],
+          "example_zh": "此律为理层定证。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "wei.verb_act_do",
+          "stratum": "S1",
+          "operator": "DoIntervene",
+          "desugar_kind": "action_step",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.InterveneVsObserve", "WenLi.intervene_vs_observe_fiber_split"],
+          "example_zh": "有所为则改后继之境。"
+        },
+        {
+          "slot": "RelPred",
+          "sense_id": "wei.rel_role_as",
+          "stratum": "S1",
+          "operator": "RoleAsRel",
+          "desugar_kind": "putative_role",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ViewAgree", "WenLi.HorizonAtlas"],
+          "example_zh": "以局部截面为全局，则堕于扭转。"
+        }
+      ]
+    },
+    "之": {
+      "glyph": "之",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_之",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ProjField",
+          "sense_id": "zhi.proj_field",
+          "stratum": "S1",
+          "operator": "FieldProjection",
+          "desugar_kind": "sigma_refine_proj",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.View.proj", "WenLi.pullback"],
+          "example_zh": "境之投影，去粗存表。"
+        },
+        {
+          "slot": "AnaphorObj",
+          "sense_id": "zhi.anaphor_obj",
+          "stratum": "S1",
+          "operator": "AnaphorRef",
+          "desugar_kind": "bound_var_ref",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.descentTransport"],
+          "example_zh": "观之不盲，而后定之。"
+        },
+        {
+          "slot": "TypeAnn",
+          "sense_id": "zhi.type_genitive",
+          "stratum": "S1",
+          "operator": "GenitiveRefine",
+          "desugar_kind": "dependent_sigma",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SigmaV", "WenLi.DebtTel"],
+          "example_zh": "理层之证，不可杂验。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "zhi.op_reach_go",
+          "stratum": "S1",
+          "operator": "StepTransitionTo",
+          "desugar_kind": "directed_step",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepReach"],
+          "example_zh": "由初态之终态，皆须守卫。"
+        }
+      ]
+    },
+    "而": {
+      "glyph": "而",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_而",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ClauseJoin",
+          "sense_id": "er.join_seq_conj",
+          "stratum": "S1",
+          "operator": "SeqConjunction",
+          "desugar_kind": "conj_seq",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepCarries", "WenLi.StepRetired"],
+          "example_zh": "局皆可成而全局无截。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "er.mod_manner",
+          "stratum": "S1",
+          "operator": "AdverbialLink",
+          "desugar_kind": "manner_modify",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.LueV"],
+          "example_zh": "越界而观，必见纤裂。"
+        },
+        {
+          "slot": "CondHead",
+          "sense_id": "er.cond_assuming",
+          "stratum": "S1",
+          "operator": "ConcessiveCond",
+          "desugar_kind": "hypothetical_if",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SupposeHorizon"],
+          "example_zh": "器而无补，必致耗竭。"
+        }
+      ]
+    },
+    "所": {
+      "glyph": "所",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_所",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "SubjPredNom",
+          "sense_id": "suo.nom_image",
+          "stratum": "S1",
+          "operator": "SuoImage",
+          "desugar_kind": "image_comprehension",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SuoImage", "WenLi.suo_image_adj_pullback"],
+          "example_zh": "境之所及，皆在其纤维中。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "suo.op_locus_place",
+          "stratum": "S1",
+          "operator": "FiberLocus",
+          "desugar_kind": "fiber_locus",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SigmaV", "WenLi.ViewInhabited"],
+          "example_zh": "所居之片，局域皆平。"
+        }
+      ]
+    },
+    "者": {
+      "glyph": "者",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_者",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "SubjPredNom",
+          "sense_id": "zhe.nom_slice",
+          "stratum": "S1",
+          "operator": "ZheSlice",
+          "desugar_kind": "subtype_comprehension",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ZheSlice", "WenLi.suo_image_adj_pullback"],
+          "example_zh": "守卫者存，失衡者亡。"
+        },
+        {
+          "slot": "CondHead",
+          "sense_id": "zhe.topic_cond",
+          "stratum": "S1",
+          "operator": "TopicFrame",
+          "desugar_kind": "topic_binder",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.PiV"],
+          "example_zh": "言理者，必明其界。"
+        }
+      ]
+    },
+    "于": {
+      "glyph": "于",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_于",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "BearerSlot",
+          "sense_id": "yu.loc_context",
+          "stratum": "S1",
+          "operator": "ContextLoc",
+          "desugar_kind": "context_index",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.HorizonAtlas", "WenLi.LocalSection"],
+          "example_zh": "截面立于局域，未必合于全局。"
+        },
+        {
+          "slot": "RelPred",
+          "sense_id": "yu.rel_compare",
+          "stratum": "S1",
+          "operator": "OrderCompare",
+          "desugar_kind": "order_relation",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StrictQuote", "WenLi.RefinesView"],
+          "example_zh": "细境精于粗境。"
+        }
+      ]
+    },
+    "自": {
+      "glyph": "自",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_自",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ReflexiveSource",
+          "sense_id": "zi.reflexive_self",
+          "stratum": "S1",
+          "operator": "ReflexiveDiag",
+          "desugar_kind": "diagonal_self",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ge_diagonal_po_ge", "WenLi.strictQuote_irrefl"],
+          "example_zh": "同层不可自称。"
+        },
+        {
+          "slot": "BearerSlot",
+          "sense_id": "zi.source_from",
+          "stratum": "S1",
+          "operator": "SourceOrigin",
+          "desugar_kind": "source_origin",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepReach"],
+          "example_zh": "自初态发，历步不破。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "zi.mod_spontaneous",
+          "stratum": "S1",
+          "operator": "AutonomousStep",
+          "desugar_kind": "unforced_auto",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.LocalTriviality"],
+          "example_zh": "边界既通，流自相续。"
+        }
+      ]
+    },
+    "则": {
+      "glyph": "则",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_则",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ClauseJoin",
+          "sense_id": "ze.join_then",
+          "stratum": "S1",
+          "operator": "ImpliesThen",
+          "desugar_kind": "implication_then",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SupposeHorizon", "WenLi.PiV"],
+          "example_zh": "表同而里异，则生缺裂。"
+        },
+        {
+          "slot": "RelPred",
+          "sense_id": "ze.rel_norm_pattern",
+          "stratum": "S1",
+          "operator": "LawPattern",
+          "desugar_kind": "law_rule",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.Closed"],
+          "example_zh": "万物之则，各守其分。"
+        }
+      ]
+    },
+    "即": {
+      "glyph": "即",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_即",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ClauseJoin",
+          "sense_id": "ji.join_immediate_then",
+          "stratum": "S1",
+          "operator": "DirectImplies",
+          "desugar_kind": "iff_or_then",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.lueV_iff_closed"],
+          "example_zh": "略于此境，即闭于同表。"
+        },
+        {
+          "slot": "TypeAnn",
+          "sense_id": "ji.copula_eq",
+          "stratum": "S1",
+          "operator": "DefinitionalEq",
+          "desugar_kind": "def_eq",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ViewAgree"],
+          "example_zh": "精摘即略。"
+        }
+      ]
+    },
+    "乃": {
+      "glyph": "乃",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_乃",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ClauseJoin",
+          "sense_id": "nai.join_consequent",
+          "stratum": "S1",
+          "operator": "NecessaryConsequent",
+          "desugar_kind": "consequent_then",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.queV_debt_probe_discharges"],
+          "example_zh": "探针既落，乃得定证。"
+        },
+        {
+          "slot": "TypeAnn",
+          "sense_id": "nai.copula_ident",
+          "stratum": "S1",
+          "operator": "CopulaIdentify",
+          "desugar_kind": "ident_copula",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DingV"],
+          "example_zh": "此乃表里如一之态。"
+        }
+      ]
+    },
+    "故": {
+      "glyph": "故",
+      "group": "structural_13",
+      "bare_fallback": "unmapped_yet:?op_故",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ClauseJoin",
+          "sense_id": "gu.join_therefore",
+          "stratum": "S1",
+          "operator": "ThereforeEntail",
+          "desugar_kind": "therefore_qed",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.twistHolonomy_refutes_globalSection"],
+          "example_zh": "绕环翻其奇偶，故无全局截面。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "gu.noun_reason_cause",
+          "stratum": "S1",
+          "operator": "CausalPremise",
+          "desugar_kind": "premise_reason",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.Footprint"],
+          "example_zh": "求其故而得依赖足迹。"
+        }
+      ]
+    },
+    "生": {
+      "glyph": "生",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_生",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ActionVerb",
+          "sense_id": "sheng.verb_generate",
+          "stratum": "S1",
+          "operator": "GfpGenerate",
+          "desugar_kind": "coinductive_step",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.GfpViable"],
+          "example_zh": "通流相生，则后继不绝。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "sheng.noun_viability",
+          "stratum": "S1",
+          "operator": "ViabilityCarrier",
+          "desugar_kind": "viable_state",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.gfpViable_iff_all_reachable_safe"],
+          "example_zh": "护其生而计不可逆之耗。"
+        },
+        {
+          "slot": "NormativeHead",
+          "sense_id": "sheng.norm_shengsheng",
+          "stratum": "S3",
+          "operator": "ShengShengOrientation",
+          "desugar_kind": "normative_offer_sheng",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "example_zh": "向〔生〕：令生生之道常敞。"
+        }
+      ]
+    },
+    "定": {
+      "glyph": "定",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_定",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "DomainOp",
+          "sense_id": "ding.op_dingv",
+          "stratum": "S1",
+          "operator": "DingVJudgment",
+          "desugar_kind": "ding_status",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DingV", "WenLi.dingV_noErasure"],
+          "example_zh": "纤维非空且全守，判为定。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "ding.verb_fix_decide",
+          "stratum": "S1",
+          "operator": "DischargeProbe",
+          "desugar_kind": "probe_fix",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.queV_debt_probe_discharges"],
+          "example_zh": "以探针定未决之缺。"
+        },
+        {
+          "slot": "DeclHead",
+          "sense_id": "ding.decl_def",
+          "stratum": "S1",
+          "operator": "DefDecl",
+          "desugar_kind": "decl_def",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.EpistemicStatus.ding"],
+          "example_zh": "定 表里如一 (x:态) : 命 曰 ..."
+        }
+      ]
+    },
+    "观": {
+      "glyph": "观",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_观",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ActionVerb",
+          "sense_id": "guan.verb_observe",
+          "stratum": "S1",
+          "operator": "ObserveProj",
+          "desugar_kind": "passive_observe",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.View.proj", "WenLi.InterveneVsObserve"],
+          "example_zh": "仅观其表，不动其里。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "guan.noun_horizon",
+          "stratum": "S1",
+          "operator": "HorizonView",
+          "desugar_kind": "view_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.View"],
+          "example_zh": "换观则裂，移境重缺。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "guan.op_empirical_inspect",
+          "stratum": "S2",
+          "operator": "EmpiricalInspect",
+          "desugar_kind": "s2_observe_monitor",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ModeBase.yan"],
+          "example_zh": "用观实测，不逾有穷之界。"
+        }
+      ]
+    },
+    "度": {
+      "glyph": "度",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_度",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "du.noun_scale_degree",
+          "stratum": "S1",
+          "operator": "HorizonScale",
+          "desugar_kind": "scale_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StrictQuote", "WenLi.ModeBase"],
+          "example_zh": "各安其度，不僭上层。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "du.verb_measure_cross",
+          "stratum": "S1",
+          "operator": "MeasureTransfer",
+          "desugar_kind": "horizon_transfer",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.HorizonMorphism"],
+          "example_zh": "度其边界，以验同态。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "du.op_empirical_gauge",
+          "stratum": "S2",
+          "operator": "CalibratedGauge",
+          "desugar_kind": "s2_calibrated_gauge",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.LueV"],
+          "example_zh": "于有穷窗度其耗损。"
+        }
+      ]
+    },
+    "量": {
+      "glyph": "量",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_量",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "liang.noun_quantity",
+          "stratum": "S1",
+          "operator": "MeasureCarrier",
+          "desugar_kind": "quantity_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.debtTelDepth"],
+          "example_zh": "储耗之量，以整比计。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "liang.verb_quantify",
+          "stratum": "S1",
+          "operator": "QuantifyDebt",
+          "desugar_kind": "measure_op",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DebtTel"],
+          "example_zh": "量其缺债之深，乃知探阶。"
+        }
+      ]
+    },
+    "节": {
+      "glyph": "节",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_节",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "jie.noun_node_period",
+          "stratum": "S1",
+          "operator": "CycleSegment",
+          "desugar_kind": "patch_node",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.HorizonAtlas"],
+          "example_zh": "三环之节，局平而合扭。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "jie.verb_regulate_restrict",
+          "stratum": "S1",
+          "operator": "RestrictStep",
+          "desugar_kind": "horizon_restrict",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.RefinesView"],
+          "example_zh": "节其所取，则退可止。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "jie.op_boundary_clamp",
+          "stratum": "S1",
+          "operator": "StepClamp",
+          "desugar_kind": "step_clamp",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepCarries"],
+          "example_zh": "节度相协，不至枯竭。"
+        }
+      ]
+    },
+    "衡": {
+      "glyph": "衡",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_衡",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "DomainOp",
+          "sense_id": "heng.op_adjoint_clamp",
+          "stratum": "S1",
+          "operator": "AdjointClamp",
+          "desugar_kind": "adjoint_triple",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.sigmaV_adj_pullback", "WenLi.pullback_adj_piV"],
+          "example_zh": "律二曰衡：Σ ⊣ p* ⊣ Π。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "heng.noun_balance",
+          "stratum": "S1",
+          "operator": "BalanceInvariant",
+          "desugar_kind": "equilibrium_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DingV"],
+          "example_zh": "失其衡则表里相违。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "heng.verb_weigh_adjudicate",
+          "stratum": "S1",
+          "operator": "AdjudicateFiber",
+          "desugar_kind": "fiber_adjudicate",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SoundStatus"],
+          "example_zh": "衡之以三态，定略缺明。"
+        }
+      ]
+    },
+    "界": {
+      "glyph": "界",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_界",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "jie_bound.noun_boundary",
+          "stratum": "S1",
+          "operator": "BoundarySurface",
+          "desugar_kind": "boundary_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.GluedView", "WenLi.HorizonAtlas"],
+          "example_zh": "二片交界，局可相合。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "jie_bound.verb_partition",
+          "stratum": "S1",
+          "operator": "PartitionHorizon",
+          "desugar_kind": "fiber_partition",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.View"],
+          "example_zh": "界分四壁，不相混越。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "jie_bound.op_firewall_wall",
+          "stratum": "S1",
+          "operator": "FirewallBoundary",
+          "desugar_kind": "wall_separation",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.wall1_prefix_split_refutes_eternal_cert", "WenLi.wall2_forgetVal_split_refutes_normative_entailment"],
+          "example_zh": "验与愿之间，有不可推之界。"
+        }
+      ]
+    },
+    "化": {
+      "glyph": "化",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_化",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ActionVerb",
+          "sense_id": "hua.verb_transform",
+          "stratum": "S1",
+          "operator": "StateTransform",
+          "desugar_kind": "state_evolve",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepReach", "WenLi.StepRetired"],
+          "example_zh": "旧证随步而化为退。"
+        },
+        {
+          "slot": "TacticHead",
+          "sense_id": "hua.tac_simp",
+          "stratum": "S1",
+          "operator": "SimpTactic",
+          "desugar_kind": "tactic_simp",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.descentTransport"],
+          "example_zh": "证 化简、确 自同。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "hua.noun_evolution",
+          "stratum": "S1",
+          "operator": "TransformCarrier",
+          "desugar_kind": "morphism_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.HorizonMorphism"],
+          "example_zh": "生生之化，不落死闭。"
+        }
+      ]
+    },
+    "行": {
+      "glyph": "行",
+      "group": "content_10",
+      "bare_fallback": "unmapped_yet:?op_行",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "ActionVerb",
+          "sense_id": "xing.verb_execute_walk",
+          "stratum": "S2",
+          "operator": "ExecuteBoundedRun",
+          "desugar_kind": "empirical_run",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ModeBase.yan"],
+          "example_zh": "行有穷实测，验其所失。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "xing.noun_trajectory",
+          "stratum": "S1",
+          "operator": "TraceCarrier",
+          "desugar_kind": "trace_path",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.prefixView", "WenLi.StepReach"],
+          "example_zh": "观其行迹，不离所守。"
+        },
+        {
+          "slot": "DeclHead",
+          "sense_id": "xing.decl_exec_block",
+          "stratum": "S1",
+          "operator": "ExecBlockHead",
+          "desugar_kind": "exec_block",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepCarries"],
+          "example_zh": "行 { 令 x := 初态; ... }"
+        }
+      ]
+    },
+    "当": {
+      "glyph": "当",
+      "group": "cp1_fw2_5",
+      "bare_fallback": "meta_fork",
+      "same_slot_meta_fork": true,
+      "senses": [
+        {
+          "slot": "CondHead",
+          "sense_id": "dang.cond_when_horizon",
+          "stratum": "S1",
+          "operator": "WhenAtHorizon",
+          "desugar_kind": "temporal_when_s1",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SupposeHorizon", "WenLi.View"],
+          "example_zh": "当此境时，表里相协。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "dang.mod_matching_s1",
+          "stratum": "S1",
+          "operator": "HorizonMatch",
+          "desugar_kind": "matching_state_s1",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.DingV"],
+          "example_zh": "理当其位（结构相符）。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "dang.mod_ought_s3",
+          "stratum": "S3",
+          "operator": "NormativeOughtMod",
+          "desugar_kind": "normative_ought_s3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "example_zh": "[S3] 当如是护生（独 ⊭）。"
+        },
+        {
+          "slot": "NormativeHead",
+          "sense_id": "dang.norm_ought_s3",
+          "stratum": "S3",
+          "operator": "NormativeOught",
+          "desugar_kind": "normative_offer_s3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "example_zh": "[S3] 当护生命与未来敞开（独 ⊭）。"
+        }
+      ]
+    },
+    "常": {
+      "glyph": "常",
+      "group": "cp1_fw2_5",
+      "bare_fallback": "meta_fork",
+      "same_slot_meta_fork": true,
+      "senses": [
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "chang.noun_invariant_s1",
+          "stratum": "S1",
+          "operator": "DynamicInvariant",
+          "desugar_kind": "closed_invariant_s1",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.Closed", "WenLi.GfpViable"],
+          "example_zh": "守常不渝，即闭包不变。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "chang.mod_always_s1",
+          "stratum": "S1",
+          "operator": "AlwaysInvariant",
+          "desugar_kind": "always_invariant_s1",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.LueV", "WenLi.gfpViable_iff_all_reachable_safe"],
+          "example_zh": "常存其守卫（可达皆真）。"
+        },
+        {
+          "slot": "AdverbMod",
+          "sense_id": "chang.mod_conventional_s3",
+          "stratum": "S3",
+          "operator": "PrescriptiveNormMod",
+          "desugar_kind": "normative_convention_s3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "example_zh": "[S3] 伦理常道，非动力学所可推。"
+        },
+        {
+          "slot": "NormativeHead",
+          "sense_id": "chang.norm_constant_s3",
+          "stratum": "S3",
+          "operator": "NormativeConstant",
+          "desugar_kind": "normative_offer_s3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "example_zh": "[S3] 常守生生之愿。"
+        }
+      ]
+    },
+    "用": {
+      "glyph": "用",
+      "group": "cp1_fw2_5",
+      "bare_fallback": "unmapped_yet:?op_用",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "RegisterTag",
+          "sense_id": "yong.reg_contact_s2",
+          "stratum": "S2",
+          "operator": "RegisterContact",
+          "desugar_kind": "register_s2_contact",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ModeBase.yan"],
+          "example_zh": "用 ▷ 经验实测与对齐护轨。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "yong.verb_apply_use",
+          "stratum": "S1",
+          "operator": "ApplyOperator",
+          "desugar_kind": "op_apply",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.InterveneVsObserve"],
+          "example_zh": "用此探针以验边界。"
+        },
+        {
+          "slot": "CarrierNoun",
+          "sense_id": "yong.noun_utility",
+          "stratum": "S1",
+          "operator": "OperationalUse",
+          "desugar_kind": "use_carrier",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ModeEffect"],
+          "example_zh": "体用不二而层次分明。"
+        }
+      ]
+    },
+    "引": {
+      "glyph": "引",
+      "group": "cp1_fw2_5",
+      "bare_fallback": "unmapped_yet:?op_引",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "DeclHead",
+          "sense_id": "yin.decl_import",
+          "stratum": "S1",
+          "operator": "ModuleImport",
+          "desugar_kind": "decl_import",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.ModeHom"],
+          "example_zh": "引 文理四律;"
+        },
+        {
+          "slot": "TacticHead",
+          "sense_id": "yin.tac_intro",
+          "stratum": "S1",
+          "operator": "IntroTactic",
+          "desugar_kind": "tactic_intro",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.PiV"],
+          "example_zh": "证 引 h、确 h。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "yin.verb_induce_cite",
+          "stratum": "S1",
+          "operator": "InduceWitness",
+          "desugar_kind": "induce_step",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.SigmaV"],
+          "example_zh": "引例为证，显其纤维非空。"
+        },
+        {
+          "slot": "RegisterTag",
+          "sense_id": "yin.reg_untrusted_quote_u",
+          "stratum": "U",
+          "operator": "UntrustedReadingQuote",
+          "desugar_kind": "reading_quote_u",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "example_zh": "[U] 引外部文本解读，与 S1 隔离。"
+        }
+      ]
+    },
+    "反": {
+      "glyph": "反",
+      "group": "cp1_fw2_5",
+      "bare_fallback": "unmapped_yet:?op_反",
+      "same_slot_meta_fork": false,
+      "senses": [
+        {
+          "slot": "TacticHead",
+          "sense_id": "fan.tac_contradict",
+          "stratum": "S1",
+          "operator": "ContradictionTactic",
+          "desugar_kind": "tactic_contradict",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.FalseV", "WenLi.EmptyV"],
+          "example_zh": "证 反 h。"
+        },
+        {
+          "slot": "DomainOp",
+          "sense_id": "fan.op_bnot_converse",
+          "stratum": "S1",
+          "operator": "BoolNotConverse",
+          "desugar_kind": "converse_bnot",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.MobiusTriCycle"],
+          "example_zh": "绕环一周而反其极。"
+        },
+        {
+          "slot": "ActionVerb",
+          "sense_id": "fan.verb_reflect_reverse",
+          "stratum": "S1",
+          "operator": "ReflectReverse",
+          "desugar_kind": "reverse_step",
+          "forbid_lean_anchors": false,
+          "lean_anchors": ["WenLi.StepRetired"],
+          "example_zh": "观其反流，乃知阻滞。"
+        }
+      ]
+    }
+  }
+}

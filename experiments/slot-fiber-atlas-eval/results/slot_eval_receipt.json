@@ -1,0 +1,780 @@
+{
+  "schema_version": "wenli5-slot-eval-receipt-v1",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "seed": 20261208,
+  "atlas_audit": {
+    "ok": true,
+    "schema_version": "wenli-slot-fiber-atlas-v1",
+    "glyph_count": 28,
+    "slot_count": 19,
+    "sense_count": 83,
+    "s3_u_sense_count": 6,
+    "same_slot_meta_fork_count": 2,
+    "rule2_ru_bare_fallback": "unmapped_yet:?op_如"
+  },
+  "atlas_sha256": "e13dab2caf51f645705987d3f945bb3c62907d672591286d0e370461659e166f",
+  "suite_a_sense_annotations": {
+    "source_sha256": "68a8363f75b571ce438e616598c14a039159c3e93ed508b9f574d7eeae03e93b",
+    "a1_ru_probe": {
+      "total": 24,
+      "before_context_free_resolved": 0,
+      "before_context_free_strict_acc_bps": 0,
+      "before_rule2_preserved_bps": 10000,
+      "after_rule2_preserved": 24,
+      "after_rule2_preserved_bps": 10000,
+      "after_resolved": 18,
+      "after_resolution_bps": 7500,
+      "after_abstained_bare_ru": 6,
+      "after_correct": 14,
+      "after_resolved_acc_bps": 7778,
+      "after_strict_acc_bps": 5833,
+      "per_sense": {
+        "simile_structural_likeness": {
+          "total": 8,
+          "resolved": 6,
+          "correct": 6,
+          "abstained": 2
+        },
+        "conditional_hypothetical": {
+          "total": 8,
+          "resolved": 8,
+          "correct": 4,
+          "abstained": 0
+        },
+        "exemplification_citation": {
+          "total": 8,
+          "resolved": 4,
+          "correct": 4,
+          "abstained": 4
+        }
+      },
+      "misclassified_cases": [
+        {
+          "id": "如_conditional_hypothetical_02",
+          "domain": "classical_philosophy",
+          "gold_sense": "conditional_hypothetical",
+          "expected_slot": "CondHead",
+          "predicted_slot": "RelPred",
+          "predicted_sense_id": "ru.rel_sim",
+          "resolution_kind": "slotted",
+          "rule_reason": "slot_rel_pred_simile_np",
+          "text": "若土之敬天也；可謂有行人矣。五行之隨，各如其序；五行之官，各致其能。是故木居東方而"
+        },
+        {
+          "id": "如_conditional_hypothetical_06",
+          "domain": "classical_medicine_history",
+          "gold_sense": "conditional_hypothetical",
+          "expected_slot": "CondHead",
+          "predicted_slot": "RelPred",
+          "predicted_sense_id": "ru.rel_sim",
+          "resolution_kind": "slotted",
+          "rule_reason": "slot_rel_pred_simile_np",
+          "text": "，直三百。令縣官銷半兩錢，更鑄三銖錢，文如其重。盜鑄諸金錢罪皆死，而吏民之盜鑄白金"
+        },
+        {
+          "id": "如_conditional_hypothetical_07",
+          "domain": "classical_philosophy",
+          "gold_sense": "conditional_hypothetical",
+          "expected_slot": "CondHead",
+          "predicted_slot": "RelPred",
+          "predicted_sense_id": "ru.rel_sim",
+          "resolution_kind": "slotted",
+          "rule_reason": "slot_rel_pred_simile_np",
+          "text": "其處之不宜，適足以輔偽飾非，伎藝之眾，不如其寡也。故有野心者，不可借便勢；有愚質者"
+        },
+        {
+          "id": "如_conditional_hypothetical_08",
+          "domain": "classical_poetry_lit",
+          "gold_sense": "conditional_hypothetical",
+          "expected_slot": "CondHead",
+          "predicted_slot": "RelPred",
+          "predicted_sense_id": "ru.rel_sim",
+          "resolution_kind": "slotted",
+          "rule_reason": "slot_rel_pred_simile_np",
+          "text": "不歸，亦不敢怨。」遂收拾行李托室買田種作如其願。"
+        }
+      ],
+      "abstained_cases": [
+        {
+          "id": "如_simile_structural_likeness_03",
+          "domain": "classical_poetry_lit",
+          "gold_sense": "simile_structural_likeness",
+          "expected_slot": "RelPred",
+          "rule_reason": "unframed_bare_ru",
+          "text": "一一窮理。而各知其當然之則。則臨時應接。如鏡照物。不動其中。東應西答。而心體自如。"
+        },
+        {
+          "id": "如_simile_structural_likeness_08",
+          "domain": "classical_poetry_lit",
+          "gold_sense": "simile_structural_likeness",
+          "expected_slot": "RelPred",
+          "rule_reason": "unframed_bare_ru",
+          "text": "眼盲矣。若見我不歸，必死。」語未終，淚下如雨。居士正色不顧，宜人亦知終不能迕也，收"
+        },
+        {
+          "id": "如_exemplification_citation_02",
+          "domain": "classical_philosophy",
+          "gold_sense": "exemplification_citation",
+          "expected_slot": "ExemplarHead",
+          "rule_reason": "unframed_bare_ru",
+          "text": "夏命其卒’。”湯謂伊尹曰：“若告我曠夏盡如詩。”湯與伊尹盟，以示必滅夏。伊尹又復往"
+        },
+        {
+          "id": "如_exemplification_citation_03",
+          "domain": "classical_poetry_lit",
+          "gold_sense": "exemplification_citation",
+          "expected_slot": "ExemplarHead",
+          "rule_reason": "unframed_bare_ru",
+          "text": "爲善。可矣。勿憂其爲荀卿也。道孤之說。誠如下諭。深恨深恨。但愚意恨無朋友講磨相長之"
+        },
+        {
+          "id": "如_exemplification_citation_06",
+          "domain": "classical_medicine_history",
+          "gold_sense": "exemplification_citation",
+          "expected_slot": "ExemplarHead",
+          "rule_reason": "unframed_bare_ru",
+          "text": "其後令帶奉祠候神物。復還泰山，修五年之禮如前，而加禪祠石閭。石閭者，在泰山下阯南方"
+        },
+        {
+          "id": "如_exemplification_citation_07",
+          "domain": "classical_philosophy",
+          "gold_sense": "exemplification_citation",
+          "expected_slot": "ExemplarHead",
+          "rule_reason": "unframed_bare_ru",
+          "text": "面『治國平天下』處，皆於『新』字無發明。如云『君子賢其賢而親其親，小人樂其樂而利其"
+        }
+      ]
+    },
+    "a2_target_characters": {
+      "total_target_annotations": 265,
+      "in_atlas_sheng": {
+        "total": 24,
+        "before_monosemous_correct": 8,
+        "before_monosemous_acc_bps": 3333,
+        "after_resolved": 9,
+        "after_abstained": 15,
+        "after_correct_incl_honest_abstain": 5,
+        "after_acc_bps": 2083,
+        "failures_and_abstentions": [
+          {
+            "id": "生_generate_produce_arise_01",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "同苦樂，趨時若猛獸摯鳥之發。故曰：「吾治生產，猶伊尹、呂尚之謀，孫吳用兵，商鞅行法"
+          },
+          {
+            "id": "生_generate_produce_arise_03",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "？余是以益懼不類，而切倚仗於君焉。吾聞君生長劍門，既壯而仕，經太華，而獨觀昭曠於衡"
+          },
+          {
+            "id": "生_generate_produce_arise_04",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "再生产、积累和正反馈本身没有预定的价值方向…"
+          },
+          {
+            "id": "生_generate_produce_arise_05",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "就来自于这种奉献……／那你意思说，你给它生物奴隶编程？／不不不不不，这只是它的一种"
+          },
+          {
+            "id": "生_generate_produce_arise_06",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "得橐中裝，賣千金，分其子，子二百金，令其生產。陸生常安車駟馬，從歌舞琴瑟侍者十人，"
+          },
+          {
+            "id": "生_generate_produce_arise_07",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "之大數畢於十旬，旬天地之間，十而畢反，旬生長之功，十而畢成，十者，天數之所止也。古"
+          },
+          {
+            "id": "生_generate_produce_arise_08",
+            "gold_sense": "generate_produce_arise",
+            "expected_slot": "ActionVerb",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "合而凝。干道成男。坤道成女。二氣交感。化生萬物。萬物生生。而變化無窮焉。惟人也得其"
+          },
+          {
+            "id": "生_living_vitality_existence_01",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "，為陰絕。此皆不治，決死也。若計其餘命死生之期，期以月節剋之也。"
+          },
+          {
+            "id": "生_living_vitality_existence_02",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "窺之于堂；有殊弗知慎者。夫弗知慎者，是死生存亡可不可，未始有别也。未始有别者，其所"
+          },
+          {
+            "id": "生_living_vitality_existence_03",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "席之誠乎。國家之命脈。其不在此歟。百萬蒼生。在漏船之上。其命懸於一人。而一人之成德"
+          },
+          {
+            "id": "生_living_vitality_existence_04",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "2 生物读解）：** 在形式模型中，交叉生态情境反驳任何**单一语境无关全序**或"
+          },
+          {
+            "id": "生_living_vitality_existence_05",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "太空的方式，来给整个地球降温。而人类只能生活在一些小的泡泡的温室里面。然后这就是"
+          },
+          {
+            "id": "生_living_vitality_existence_06",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": null,
+            "resolution_kind": "abstain_bare",
+            "rule_reason": "bare_sheng",
+            "text": "懷公從晉來。享國四年。葬櫟圉氏。生靈公。諸臣圍懷公，懷公自殺。"
+          },
+          {
+            "id": "生_living_vitality_existence_07",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "之，帝王之功，聖人之餘事也，非所以完身養生之道也。今世俗之君子，危身棄生以徇物，彼"
+          },
+          {
+            "id": "生_living_vitality_existence_08",
+            "gold_sense": "living_vitality_existence",
+            "expected_slot": "CarrierNoun",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "兩，不生於一，明矣。而又謂一能生二，迎能生氣，太極能生兩儀，何歟？夫厥初生人，惟是"
+          },
+          {
+            "id": "生_raw_nascent_scholar_02",
+            "gold_sense": "raw_nascent_scholar",
+            "expected_slot": "OUT_OF_ATLAS_ABSTAIN",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "鉅子腹𪏆，居秦，其子殺人。秦惠王曰：「先生之年長矣，非有他子也，寡人已令吏弗誅矣，"
+          },
+          {
+            "id": "生_raw_nascent_scholar_04",
+            "gold_sense": "raw_nascent_scholar",
+            "expected_slot": "OUT_OF_ATLAS_ABSTAIN",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "反应式开放未来失败而先行式安全且开放；陌生者不蕴含；一个未异化配置与三个隔离失效配"
+          },
+          {
+            "id": "生_raw_nascent_scholar_05",
+            "gold_sense": "raw_nascent_scholar",
+            "expected_slot": "OUT_OF_ATLAS_ABSTAIN",
+            "predicted_slot": "NormativeHead",
+            "resolution_kind": "atomic_guard",
+            "rule_reason": "atomic_guard:生生",
+            "text": "## 继续推进陌生生活的辨认"
+          },
+          {
+            "id": "生_raw_nascent_scholar_07",
+            "gold_sense": "raw_nascent_scholar",
+            "expected_slot": "OUT_OF_ATLAS_ABSTAIN",
+            "predicted_slot": "ActionVerb",
+            "resolution_kind": "slotted",
+            "rule_reason": "slot_sheng_generate",
+            "text": "田贊衣補衣而見荊王。荊王曰：“先生之衣何其惡也？”田贊對曰：“衣又有惡於此"
+          }
+        ]
+      },
+      "out_of_atlas_controls": {
+        "total": 241,
+        "abstained": 241,
+        "abstention_bps": 10000,
+        "leaks": []
+      }
+    },
+    "a3_failure_boundaries": {
+      "total": 10,
+      "checked": [
+        {
+          "id": "FB01_classical_superposition_daokedao",
+          "failure_type": "controlled_high_dim_superposition",
+          "dispatch_count": 6,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB02_classical_superposition_heshanggong",
+          "failure_type": "controlled_high_dim_superposition",
+          "dispatch_count": 1,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB03_poetic_philosophical_flower_mind",
+          "failure_type": "poetic_multi_sense_resonance",
+          "dispatch_count": 3,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB04_classical_life_boundary_zhuangzi",
+          "failure_type": "controlled_high_dim_superposition",
+          "dispatch_count": 8,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB05_simplified_merger_gan_qian",
+          "failure_type": "script_merger_homonym_collision",
+          "dispatch_count": 2,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB06_simplified_merger_gan_trunk",
+          "failure_type": "script_merger_homonym_collision",
+          "dispatch_count": 5,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB07_false_isomorphism_white_horse",
+          "failure_type": "false_isomorphism_conceptual_boundary",
+          "dispatch_count": 0,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB08_truncated_context_open_close",
+          "failure_type": "context_underdetermination_w1",
+          "dispatch_count": 5,
+          "unmapped_ru_count": 1,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB09_unmapped_yet_ru_simile_cond",
+          "failure_type": "v250_unmapped_yet_boundary",
+          "dispatch_count": 1,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        },
+        {
+          "id": "FB10_unmapped_yet_ru_rutong",
+          "failure_type": "v250_unmapped_yet_boundary",
+          "dispatch_count": 1,
+          "unmapped_ru_count": 0,
+          "fw2_tainted": false
+        }
+      ]
+    }
+  },
+  "suite_b_held_out_corpora": {
+    "total_held_out_units": 1885,
+    "split_corpora": [
+      "zhonglun-2",
+      "chengweishi",
+      "wujiaozhang-liuxiang",
+      "xunzi-zhengming_unseen",
+      "mojing_unseen",
+      "waizhuan-5"
+    ],
+    "dag_sha256": "18f01ca95c5da2c18d3e23f50e04384cb226a81124b73a5d6825cc791581ea08",
+    "b1_held_out_ru": {
+      "total_occurrences": 129,
+      "rule2_or_slot_preserved": 129,
+      "rule2_preservation_bps": 10000,
+      "slot_breakdown": {
+        "atomic_guard:AdverbMod": 37,
+        "atomic_guard:RelPred": 2,
+        "bare_unmapped_yet:?op_如": 66,
+        "slotted:CondHead": 8,
+        "slotted:ExemplarHead": 8,
+        "slotted:RelPred": 8
+      },
+      "resolved_slot_or_guard": 63,
+      "bare_unmapped_yet_count": 66,
+      "bare_unmapped_samples": [
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-008",
+          "text": "如兔角龜毛，無故不可破。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-010",
+          "text": "如有金，然後可燒可鍛。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-072",
+          "text": "「燃與可燃異，而能至可燃；如此至彼人，彼人至此人。」"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-074",
+          "text": "如男至於女，如女至於男。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-074",
+          "text": "如男至於女，如女至於男。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-139",
+          "text": "答曰：如因可燃有燃，如是因受有受者。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-152",
+          "text": "如薩婆多部眾說：諸法各各相，是善、是不善、是無記。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-010",
+          "text": "大聖略說業有二種：一者思、二者從思生，是二業如阿毘曇中廣說。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-044",
+          "text": "如從穀有芽，從芽有莖葉等相續，從是相續而有果生。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-047",
+          "text": "如穀種喻，業果亦如是。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-140",
+          "text": "如說："
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-158",
+          "text": "「如世尊神通，所作變化人，如是變化人，復變作化人。"
+        }
+      ]
+    },
+    "b2_sch1_homographs": {
+      "l2b_atlas_covered_total": 78,
+      "l2b_bare_gold_count": 55,
+      "before_monosemous_correct": 15,
+      "before_monosemous_acc_bps": 1923,
+      "before_collision_rate_bps": 8077,
+      "after_slot_correct": 61,
+      "after_slot_acc_bps": 7821,
+      "after_abstain_count": 42,
+      "l2b_mismatches": [
+        {
+          "corpus": "xunzi-zhengming_unseen",
+          "unit_id": "XZ-ZM-111",
+          "glyph": "当",
+          "gold": "FW2_01_Deontic_应",
+          "predicted_slot": null,
+          "predicted_sense_id": null,
+          "predicted_stratum": "S1",
+          "resolution_kind": "meta_fork",
+          "text": "彼正其名，当其辞，以务白其志义者也。"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0598",
+          "glyph": "当",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "CondHead",
+          "predicted_sense_id": "dang.cond_when_horizon",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "當其為道之時，同也共也，而不可概之相繼以相授而善焉者也"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-073",
+          "glyph": "当",
+          "gold": "FW2_01_Deontic_应",
+          "predicted_slot": null,
+          "predicted_sense_id": null,
+          "predicted_stratum": "S1",
+          "resolution_kind": "meta_fork",
+          "text": "「今當復更說，順業果報義，諸佛辟支佛，賢聖所稱歎。」"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0597",
+          "glyph": "当",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "CondHead",
+          "predicted_sense_id": "dang.cond_when_horizon",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "當其繼善之時，有相猶者也，而不可概之已成乎人之性也，則曰「天地與我同根，萬物與我共命」亦可矣"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0339",
+          "glyph": "用",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "yong.verb_apply_use",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "故能用者少而有餘，不用者多而不足"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-1091",
+          "glyph": "用",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "yong.verb_apply_use",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "若夫懸道於器外以用器，是缊與表裡異體，設器而以道鼓動於中，是表裡真而縊者妄矣"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0078",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "人受天地之中以生，而不能分秩乎《幹》《坤》，則知能固以相混淆，健順固以相困矣"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-1004",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "太極生兩儀，兩儀生四象，四像生八卦，固有之則生，同有之則俱生矣"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0108",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "天地慎重以生人，人之形開神發，亦遲久而始成"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0529",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "動者靈以生明，以晰天下而不塞"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0235",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "故天可以生六子，而必不能生地"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0186",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "釋氏曰“應無所住而生其心”，則能廢矣"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-1122",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "故聰明者耳目也，睿知者心思也，仁者人也，義者事也，中和者禮樂也，大公至正者刑賞也，利用者水火金木也，厚生者谷蓏絲麻也，正德者君臣父子也"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0044",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "CarrierNoun",
+          "predicted_sense_id": "sheng.noun_viability",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "無憂無慮而思慮之所自徹，塊然委然而不逆以資物之生，則不可以知名而固為知，不見其能而能著矣"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-1006",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "是生」者，立於此而生，非待推於彼而生之，則明魄同輪而源流一水也"
+        },
+        {
+          "corpus": "waizhuan-5",
+          "unit_id": "WZ5-0456",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "因生者非可因，所因者無不可因"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-17-163",
+          "glyph": "生",
+          "gold": "BARE_AMBIGUOUS",
+          "predicted_slot": "ActionVerb",
+          "predicted_sense_id": "sheng.verb_generate",
+          "predicted_stratum": "S1",
+          "resolution_kind": "slotted",
+          "text": "如是生死身作者及業，亦應如是知。"
+        }
+      ],
+      "global_4homograph_counts": {
+        "当": 18,
+        "常": 41,
+        "生": 233,
+        "用": 124
+      },
+      "global_4homograph_abstain": {
+        "当": 12,
+        "常": 35,
+        "生": 119,
+        "用": 77
+      },
+      "global_4homograph_total": 416,
+      "global_4homograph_abstain_total": 243,
+      "global_4homograph_abstain_bps": 5841
+    },
+    "b3_fw2_isolation": {
+      "before_naive_char_flagged_units": 220,
+      "after_slot_s3_u_units": 5,
+      "after_meta_fork_units": 43,
+      "safe_s1_compounds_rescued_from_naive": 105,
+      "total_s3_u_dispatch_hits": 5,
+      "fw2_lean_anchor_leaks": 0,
+      "fw2_isolation_bps": 10000
+    }
+  },
+  "thresholds": {
+    "T1_RU_INTEGRITY": {
+      "pass": true,
+      "suite_a_bps": 10000,
+      "suite_b_bps": 10000
+    },
+    "T1_RU_PROBE_ACC": {
+      "pass": false,
+      "strict_acc_bps": 5833,
+      "resolved_acc_bps": 7778,
+      "wall_if_failed": "DEFEATED_RU_PROSE_WALL"
+    },
+    "T2_OUT_OF_ATLAS": {
+      "pass": true,
+      "abstention_bps": 10000
+    },
+    "T2_SCH1_HOMOGRAPH": {
+      "pass": true,
+      "after_acc_bps": 7821,
+      "before_acc_bps": 1923,
+      "global_bare_abstain_bps": 5841,
+      "bare_homograph_wall_triggered": true
+    },
+    "T3_FW2_ISOLATION": {
+      "pass": true,
+      "fw2_isolation_bps": 10000,
+      "lean_anchor_leaks": 0
+    }
+  },
+  "failure_walls": {
+    "unmapped_yet_ru_wall": {
+      "status": "PRESERVED_HONEST_GAP",
+      "suite_a_bare_ru": 6,
+      "suite_b_bare_ru": 66
+    },
+    "ru_prose_wall": {
+      "status": "DEFEATED_RU_PROSE_WALL",
+      "strict_acc_bps": 5833,
+      "resolved_acc_bps": 7778,
+      "misclassified_count": 4,
+      "abstained_count": 6
+    },
+    "bare_homograph_wall": {
+      "status": "DEFEATED_BARE_HOMOGRAPH_WALL",
+      "global_abstain_bps": 5841,
+      "global_abstain_count": 243,
+      "global_total": 416
+    },
+    "out_of_atlas_sheng_scholar_wall": {
+      "status": "HONEST_OUT_OF_ATLAS_ABSTENTION",
+      "in_atlas_sheng_failures": 19
+    }
+  }
+}

@@ -303,6 +303,32 @@ def _read_attr_or_key(obj: Any, name: str, default: Any = None) -> Any:
     return getattr(obj, name, default)
 
 
+def _canonicalize_slot_dispatches(raw_items: Sequence[Any] | None) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for item in raw_items or ():
+        if not isinstance(item, Mapping):
+            continue
+        stratum = str(item.get("stratum", "S1"))
+        forbid = bool(item.get("forbid_lean_anchors", False)) or stratum in ("S3", "U")
+        anchors = [] if forbid else [str(a) for a in (item.get("lean_anchors") or ())]
+        out.append({
+            "position": int(item.get("position", 0)),
+            "glyph": str(item.get("glyph", "")),
+            "surface": str(item.get("surface", "")),
+            "slot": item.get("slot"),
+            "sense_id": item.get("sense_id"),
+            "stratum": stratum,
+            "operator": str(item.get("operator", "")),
+            "desugar_kind": str(item.get("desugar_kind", "")),
+            "forbid_lean_anchors": forbid,
+            "lean_anchors": anchors,
+            "resolution_kind": str(item.get("resolution_kind", "slotted")),
+            "rule_reason": str(item.get("rule_reason", "")),
+            "rule2_empirical_boundary": bool(item.get("rule2_empirical_boundary", False)),
+        })
+    return out
+
+
 def to_fiber_ir(
     eval_result: Any,
     *,
@@ -410,6 +436,10 @@ def to_fiber_ir(
     quote_level: int | None = 0 if (mode_base == "li" and mode_level >= 1) else None
     ambient_level: int = mode_level if mode_base == "li" else 0
     unit_id = formal_s1_schema or "wenli_unit"
+    raw_slots = bridge_audit.get("slot_dispatches")
+    if raw_slots is None:
+        raw_slots = _read_attr_or_key(eval_result, "slot_dispatches", ())
+    slot_dispatches = _canonicalize_slot_dispatches(raw_slots)
 
     return {
         "schema": FIBER_IR_SCHEMA,
@@ -428,6 +458,7 @@ def to_fiber_ir(
         "has_s2_provenance": has_s2_provenance,
         "auto_pi_close": bool(close_debts_with_pi),
         "formal_s1_schema": formal_s1_schema,
+        "slot_dispatches": slot_dispatches,
     }
 
 
@@ -510,6 +541,7 @@ def _canonicalize_fiber_ir(unit: Mapping[str, Any]) -> dict[str, Any]:
         "has_s2_provenance": bool(unit.get("has_s2_provenance", False)),
         "auto_pi_close": bool(unit.get("auto_pi_close", False)),
         "formal_s1_schema": unit.get("formal_s1_schema"),
+        "slot_dispatches": _canonicalize_slot_dispatches(unit.get("slot_dispatches", ())),
     }
 
 
