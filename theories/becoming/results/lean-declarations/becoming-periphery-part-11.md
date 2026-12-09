@@ -11,6 +11,41 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 11 of 11
 
+<a id="module-27c14d1c7238"></a>
+
+<details>
+<summary>Witnesses.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean`
+
+Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.VitalitySpectrum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.Witnesses.renewal_without_classUnceasing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L29) | 29 |
+| [StructuralRecurrence.Witnesses.dynamics_not_entails_wanting_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L50) | 50 |
+| [StructuralRecurrence.Witnesses.isEvenNat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L81) | 81 |
+| [StructuralRecurrence.Witnesses.isEvenNat_two_mul_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L85) | 85 |
+| [StructuralRecurrence.Witnesses.memoryless_writeback_diverse_lives_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L119) | 119 |
+| [StructuralRecurrence.Witnesses.activeAgree_preserving_truncated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L165) | 165 |
+| [StructuralRecurrence.Witnesses.truncated_not_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L172) | 172 |
+| [StructuralRecurrence.Witnesses.finite_prefix_cannot_certify_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L185) | 185 |
+
+Definitions and types:
+
+- `inductive` [StructuralRecurrence.Witnesses.WantChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L43) (L43)
+- `inductive` [StructuralRecurrence.Witnesses.PairCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L65) (L65)
+- `def` [StructuralRecurrence.Witnesses.isEvenNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L71) (L71)
+- `def` [StructuralRecurrence.Witnesses.altContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L78) (L78)
+- `def` [StructuralRecurrence.Witnesses.preservingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L91) (L91)
+- `def` [StructuralRecurrence.Witnesses.drainingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L102) (L102)
+- `def` [StructuralRecurrence.Witnesses.ActiveAgreeUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L154) (L154)
+- `def` [StructuralRecurrence.Witnesses.truncatedAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L158) (L158)
+
+</details>
+
 <a id="module-bb5aa3867ba2"></a>
 
 <details>

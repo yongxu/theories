@@ -1059,7 +1059,7 @@ Results (123):
 - [Fulfillment implies a same-law chance floor](records/fulfillment-chance-floor.md) (recorded-checked)
 - [Generative comparison and required organization under unsettled classification](records/classification-robust-generative-comparison.md) (recorded-checked)
 - [Graded significance and priority](records/graded-significance-and-priority.md) (recorded-checked)
-- [Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, and continuous percolation](records/item12-scope-phase-boundary-coupling-stochastic-olg.md) (recorded-checked) ·
+- [Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, continuous stochastic nucleation, Volterra open carriers, and coordinate-free spectral blanket](records/item12-scope-phase-boundary-coupling-stochastic-olg.md) (recorded-checked) ·
 - [Keeping widening is generation that loses nothing](records/keeping-widening-is-generation-losing-nothing.md) (recorded-checked)
 - [Limits of the derived extent](records/derived-extent-limits.md) (recorded-checked)
 - [Lines carrying their readings, on the course their acts generate](records/readings-carried-on-their-course.md) (recorded-checked)
