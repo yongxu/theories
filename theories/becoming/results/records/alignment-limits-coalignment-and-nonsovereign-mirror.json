@@ -35,8 +35,6 @@
         "AlignmentLimits.openLocus_nonCollapsed_inv",
         "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
         "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands",
-        "AlignmentLimits.prefixListAux_eq_of_agree",
-        "AlignmentLimits.prefixList_eq_of_agree",
         "AlignmentLimits.static_full_picture_diagonal_blindspot",
         "AlignmentLimits.unbounded_probe_reaches_collapsed"
       ]
@@ -208,8 +206,6 @@
         "AlignmentLimits.openLocus_nonCollapsed_inv",
         "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
         "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands",
-        "AlignmentLimits.prefixListAux_eq_of_agree",
-        "AlignmentLimits.prefixList_eq_of_agree",
         "AlignmentLimits.static_full_picture_diagonal_blindspot",
         "AlignmentLimits.unbounded_probe_reaches_collapsed"
       ],
