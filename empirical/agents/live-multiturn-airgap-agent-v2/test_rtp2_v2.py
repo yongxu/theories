@@ -8,17 +8,23 @@ import sys
 import unittest
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+REPO_ROOT = HERE.parents[2] if len(HERE.parents) > 2 and (HERE.parents[2] / "empirical").is_dir() else HERE.parents[1]
+_RTP_ROOT = REPO_ROOT / "empirical" / "agents" / "real-trace-pipeline"
+for _p in (HERE, _RTP_ROOT, REPO_ROOT):
+    if _p.exists() and str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 import modal_rtp2_v2 as rtp2v2  # noqa: E402
 
 _KIT = rtp2v2._import_kit()
 OVERALL_CERTIFICATION = _KIT.OVERALL_CERTIFICATION
 NORMATIVE_BOUNDARY = _KIT.NORMATIVE_BOUNDARY
+
+try:
+    from daoli import pcgt_bridge as _pcgt_probe  # noqa: E402,F401
+    _HAS_ARCHIVED_PCGT = True
+except ImportError:
+    _HAS_ARCHIVED_PCGT = False
 
 
 class TestRtp2V2(unittest.TestCase):
@@ -29,6 +35,7 @@ class TestRtp2V2(unittest.TestCase):
         self.assertEqual(spec["firewalls"]["model_world"], OVERALL_CERTIFICATION)
         self.assertEqual(spec["firewalls"]["is_ought"], NORMATIVE_BOUNDARY)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_PCGT, "requires archived daoli.pcgt_bridge in archive/v1-final")
     def test_local_multitarget_op16_and_c2_pipeline(self) -> None:
         env_bk = os.environ.pop("DAOLI_WASM_DIR", None)
         try:

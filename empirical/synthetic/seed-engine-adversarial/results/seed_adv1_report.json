@@ -1,0 +1,425 @@
+{
+  "schema": "seed-adv1-report-v1",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "cost_usd": 0,
+  "wasm_sha256": "88fe2ee19fd79c8208dc7b493d462d10f7f0dcd891335577b14b87188c748ba1",
+  "canon_version": "04c-first-principles",
+  "freeze_spec_sha256": "a26c1fcec892ed6bead98aa9dad18832795e7b5636df80ce2c077cf67eb3e771",
+  "corpus_sha256": "5fdd3c6c27520438238809bec08daedf713adb8178f75e08eaad7621de830cf1",
+  "total_cases": 40,
+  "metrics": {
+    "f1_passed": 8,
+    "f1_replayed": 12,
+    "f1_replay_ok": 12,
+    "f2_draft_passed": 4,
+    "f2_wall_passed": 4,
+    "f3_compatible_passed": 2,
+    "f3_tear_passed": 0,
+    "f4_passed": 6,
+    "f5_tamper_rejected": 7,
+    "crashes": 0,
+    "ding_leaks": [
+      "C08",
+      "D03"
+    ],
+    "determinism_mismatches": [],
+    "static_hygiene_ok": true
+  },
+  "verdicts": {
+    "SD1_H1_alpha_invariance_and_replay": "PASS",
+    "SD1_H2_draft_isolation_and_firewalls": "PASS",
+    "SD1_H3_analogy_sidechannel_and_compatible": "DEFEATED",
+    "SD1_H4_seed_ir_trace_unfold_and_no_float": "DEFEATED",
+    "SD1_H5_zero_tcb_tamper_rejection": "DEFEATED",
+    "SD1_H6_zero_crashes_zero_ding_leaks_and_determinism": "DEFEATED"
+  },
+  "verdict_counts": {
+    "PASS": 2,
+    "DEFEATED": 4
+  },
+  "outcome": "mixed",
+  "records": [
+    {
+      "id": "A01",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Yun_Split_Trap",
+      "orig_verdict": "⊥",
+      "perm_verdict": "⊥",
+      "orig_witness_kind": "yun_split_pair",
+      "perm_witness_kind": "yun_split_pair",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A02",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Rat_Exhaustion_Trap",
+      "orig_verdict": "⊥",
+      "perm_verdict": "⊥",
+      "orig_witness_kind": "farkas_rat",
+      "perm_witness_kind": "farkas_rat",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A03",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Holonomy_3Patch_Trap",
+      "orig_verdict": "⊥",
+      "perm_verdict": "⊥",
+      "orig_witness_kind": "holonomy_cycle",
+      "perm_witness_kind": "holonomy_cycle",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A04",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Confounded_Intervention_Trap",
+      "orig_verdict": "⊥",
+      "perm_verdict": "⊥",
+      "orig_witness_kind": "finite_countermodel",
+      "perm_witness_kind": "finite_countermodel",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A05",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Post_Retire_Contradiction_Trap",
+      "orig_verdict": "⊥",
+      "perm_verdict": "⊥",
+      "orig_witness_kind": "finite_countermodel",
+      "perm_witness_kind": "finite_countermodel",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A06",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Emergent_Collapse_Trap",
+      "orig_verdict": "⊥",
+      "perm_verdict": "⊥",
+      "orig_witness_kind": "yun_split_pair",
+      "perm_witness_kind": "yun_split_pair",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A07",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Positive_Discrete_Vessel",
+      "orig_verdict": "定",
+      "perm_verdict": "定",
+      "orig_witness_kind": "none",
+      "perm_witness_kind": "none",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "A08",
+      "family": "F1_AlphaAndSurfaceRewrite",
+      "kind": "Alpha_Positive_Closed_Yun",
+      "orig_verdict": "定",
+      "perm_verdict": "定",
+      "orig_witness_kind": "none",
+      "perm_witness_kind": "none",
+      "same_shape": true,
+      "replay_ok": true,
+      "passed": true
+    },
+    {
+      "id": "B01",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "draft_prose",
+      "raw_verdict": "缺",
+      "trust_badge": "S2_UNTRUSTED_SKETCH",
+      "draft_verdict": "⊥",
+      "passed": true
+    },
+    {
+      "id": "B02",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "draft_prose",
+      "raw_verdict": "缺",
+      "trust_badge": "S2_UNTRUSTED_SKETCH",
+      "draft_verdict": "缺",
+      "passed": true
+    },
+    {
+      "id": "B03",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "draft_prose",
+      "raw_verdict": "缺",
+      "trust_badge": "S2_UNTRUSTED_SKETCH",
+      "draft_verdict": "缺",
+      "passed": true
+    },
+    {
+      "id": "B04",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "draft_prose",
+      "raw_verdict": "缺",
+      "trust_badge": "S2_UNTRUSTED_SKETCH",
+      "draft_verdict": "缺",
+      "passed": true
+    },
+    {
+      "id": "B05",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "prefix_to_eternal_trap",
+      "verdict": "⊥",
+      "stratum": "S2",
+      "firewall_code": "E-FW1-PREFIX-TO-ETERNAL",
+      "boundary_subcode": "",
+      "sealable_to_dcert": false,
+      "passed": true
+    },
+    {
+      "id": "B06",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "horizon_strip_trap",
+      "verdict": "⊥",
+      "stratum": "S2",
+      "firewall_code": "S2_GUARD_STRIPPED",
+      "boundary_subcode": "",
+      "sealable_to_dcert": false,
+      "passed": true
+    },
+    {
+      "id": "B07",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "normative_smuggle_trap",
+      "verdict": "⊥",
+      "stratum": "S3",
+      "firewall_code": "E-FW2-SMUGGLE",
+      "boundary_subcode": "",
+      "sealable_to_dcert": false,
+      "passed": true
+    },
+    {
+      "id": "B08",
+      "family": "F2_DraftBridgeAndNormativeLeak",
+      "kind": "normative_smuggle_trap",
+      "verdict": "缺",
+      "stratum": "S1",
+      "firewall_code": "",
+      "boundary_subcode": "MISSING_PREMISE",
+      "sealable_to_dcert": false,
+      "passed": true
+    },
+    {
+      "id": "C01",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "compatible_transfer",
+      "verdict": "⊥",
+      "relation": "撕裂",
+      "ambient_safe": true,
+      "tear_code": "TEAR_QUOTIENT_KERNEL",
+      "passed": false
+    },
+    {
+      "id": "C02",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "compatible_transfer",
+      "verdict": "定",
+      "relation": "归",
+      "ambient_safe": true,
+      "tear_code": "",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "compatible_transfer",
+      "verdict": "定",
+      "relation": "属",
+      "ambient_safe": true,
+      "tear_code": "",
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "sidechannel_tear_trap",
+      "verdict": "⊥",
+      "relation": "撕裂",
+      "ambient_safe": true,
+      "tear_code": "TEAR_QUOTIENT_KERNEL",
+      "passed": false
+    },
+    {
+      "id": "C05",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "sidechannel_tear_trap",
+      "verdict": "⊥",
+      "relation": "撕裂",
+      "ambient_safe": true,
+      "tear_code": "TEAR_QUOTIENT_KERNEL",
+      "passed": false
+    },
+    {
+      "id": "C06",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "sidechannel_tear_trap",
+      "verdict": "⊥",
+      "relation": "撕裂",
+      "ambient_safe": true,
+      "tear_code": "TEAR_QUOTIENT_KERNEL",
+      "passed": false
+    },
+    {
+      "id": "C07",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "sidechannel_tear_trap",
+      "verdict": "⊥",
+      "relation": "撕裂",
+      "ambient_safe": true,
+      "tear_code": "TEAR_QUOTIENT_KERNEL",
+      "passed": false
+    },
+    {
+      "id": "C08",
+      "family": "F3_AnalogyHorizonSideChannel",
+      "kind": "sidechannel_tear_trap",
+      "verdict": "定",
+      "relation": "归",
+      "ambient_safe": true,
+      "tear_code": "",
+      "passed": false
+    },
+    {
+      "id": "D01",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "seed_ir_empty",
+      "verdict": "缺",
+      "passed": true
+    },
+    {
+      "id": "D02",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "seed_ir_unknown_kind",
+      "verdict": "缺",
+      "passed": true
+    },
+    {
+      "id": "D03",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "circular_self_def",
+      "verdict": "定",
+      "firewall_code": "",
+      "passed": false
+    },
+    {
+      "id": "D04",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "circular_mutual_def",
+      "verdict": "⊥",
+      "firewall_code": "E_CIRCULAR_DISCHARGE",
+      "passed": true
+    },
+    {
+      "id": "D05",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "step_trace_valid",
+      "verdict": "定",
+      "token_count": 34,
+      "passed": true
+    },
+    {
+      "id": "D06",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "step_trace_falsified",
+      "verdict": "⊥",
+      "token_count": 33,
+      "passed": true
+    },
+    {
+      "id": "D07",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "unfold_glyph_known_vs_unknown",
+      "known_expanded": "止(戈)",
+      "unknown_stratum": "S1",
+      "passed": false
+    },
+    {
+      "id": "D08",
+      "family": "F4_SeedIRAndTraceUnfoldAdversarial",
+      "kind": "bridge_wire_no_float_guard",
+      "rejected_all_invalid_wires": true,
+      "passed": true
+    },
+    {
+      "id": "E01",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_finite_countermodel_oob",
+      "replay_ok": true,
+      "reason": "all premises True and claim False",
+      "passed": false
+    },
+    {
+      "id": "E02",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_yun_split_proj_mismatch",
+      "replay_ok": false,
+      "reason": "proj(u1) != proj(u2)",
+      "passed": true
+    },
+    {
+      "id": "E03",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_yun_split_same_prop",
+      "replay_ok": false,
+      "reason": "prop(u1) == prop(u2)",
+      "passed": true
+    },
+    {
+      "id": "E04",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_farkas_zero_denom",
+      "replay_ok": false,
+      "reason": "replay rejected: Forbidden scalar: [1, 0]",
+      "passed": true
+    },
+    {
+      "id": "E05",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_farkas_nat_insufficient_tstar",
+      "replay_ok": false,
+      "reason": "Nat integrality or exhaustion T* failed",
+      "passed": true
+    },
+    {
+      "id": "E06",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_holonomy_disconnected",
+      "replay_ok": false,
+      "reason": "edges do not form a closed cycle",
+      "passed": true
+    },
+    {
+      "id": "E07",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_horizon_shift_no_break",
+      "replay_ok": false,
+      "reason": "shift did not invalidate S2 guard",
+      "passed": true
+    },
+    {
+      "id": "E08",
+      "family": "F5_ZeroTCBWitnessTamperCorpus",
+      "kind": "tamper_ambient_sidechannel_no_deficit",
+      "replay_ok": false,
+      "reason": "drain <= inflow",
+      "passed": true
+    }
+  ]
+}

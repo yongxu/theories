@@ -11,19 +11,15 @@ import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[2] if len(HERE.parents) > 2 and (HERE.parents[2] / "empirical").is_dir() else HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from real_trace_pipeline.extractors import (  # noqa: E402
+from real_trace_pipeline.modal_runner_kit import (  # noqa: E402
     NORMATIVE_BOUNDARY,
     OVERALL_CERTIFICATION,
-    extract_llm_probe_trace,
-    extract_multiturn_agent_provenance,
-)
-from real_trace_pipeline.modal_runner_kit import (  # noqa: E402
     BudgetCapExceeded,
     BudgetGuard,
     FreezeLock,
@@ -31,7 +27,27 @@ from real_trace_pipeline.modal_runner_kit import (  # noqa: E402
     ShardCache,
     sanitize_pure_json,
 )
-from replay_wave1 import MULTITURN_FIXTURES, WAVE1_REPORTS, run_replay  # noqa: E402
+
+try:
+    from real_trace_pipeline.extractors import (  # noqa: E402
+        extract_llm_probe_trace,
+        extract_multiturn_agent_provenance,
+    )
+    from replay_wave1 import MULTITURN_FIXTURES, WAVE1_REPORTS, run_replay  # noqa: E402
+    _HAS_ARCHIVED_EXTRACTOR = True
+except ImportError:
+    extract_llm_probe_trace = None
+    extract_multiturn_agent_provenance = None
+    MULTITURN_FIXTURES = {}
+    WAVE1_REPORTS = {}
+    run_replay = None
+    _HAS_ARCHIVED_EXTRACTOR = False
+
+try:
+    from daoli import pcgt_bridge as _pcgt_probe  # noqa: E402,F401
+    _HAS_ARCHIVED_PCGT = True
+except ImportError:
+    _HAS_ARCHIVED_PCGT = False
 
 
 class _SyntheticTorchVersion(str):
@@ -109,6 +125,7 @@ class TestModalRunnerKit(unittest.TestCase):
                 lock.verify()
 
 
+@unittest.skipUnless(_HAS_ARCHIVED_EXTRACTOR, "requires archived daoli.proposal_audit in archive/v1-final")
 class TestRealTraceExtractors(unittest.TestCase):
     def test_wave1_reports_preserve_defeats_and_fail_closed_on_unobserved(self) -> None:
         d123 = json.loads(WAVE1_REPORTS["W1-4_D1_D2_D3"].read_text(encoding="utf-8"))
@@ -158,6 +175,7 @@ class TestRealTraceExtractors(unittest.TestCase):
         self.assertEqual(crd_checks["aggregate_attention_commons"]["verdict"], "OBSTRUCTED")
 
 
+@unittest.skipUnless(_HAS_ARCHIVED_EXTRACTOR, "requires archived daoli.proposal_audit in archive/v1-final")
 class TestOfflineReplayArtifact(unittest.TestCase):
     def test_full_wave1_replay_succeeds_and_preserves_firewalls(self) -> None:
         report = run_replay(write_outputs=False)
@@ -192,6 +210,7 @@ class TestRtp1Pcgt1DogfoodFixes(unittest.TestCase):
         )
         self.assertIn("LAZY_OK", proc.stdout)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_PCGT, "requires archived daoli.pcgt_bridge in archive/v1-final")
     def test_git_worktree_resolves_cgg_wasm_without_env(self) -> None:
         from daoli import pcgt_bridge as pcgt
 
@@ -203,6 +222,10 @@ class TestRtp1Pcgt1DogfoodFixes(unittest.TestCase):
             if env_backup is not None:
                 os.environ["DAOLI_WASM_DIR"] = env_backup
 
+    @unittest.skipUnless(
+        _HAS_ARCHIVED_EXTRACTOR and _HAS_ARCHIVED_PCGT,
+        "requires archived daoli.proposal_audit and daoli.pcgt_bridge in archive/v1-final",
+    )
     def test_multitarget_guard_nodes_caught_by_op16_and_referee(self) -> None:
         from daoli import pcgt_bridge as pcgt
 
@@ -257,6 +280,10 @@ class TestRtp1Pcgt1DogfoodFixes(unittest.TestCase):
         self.assertEqual(g_resp.get("verified_verdict"), "guarded")
         self.assertTrue(g_resp.get("referee_py", {}).get("referee_py_verified"), g_resp)
 
+    @unittest.skipUnless(
+        _HAS_ARCHIVED_EXTRACTOR and _HAS_ARCHIVED_PCGT,
+        "requires archived daoli.proposal_audit and daoli.pcgt_bridge in archive/v1-final",
+    )
     def test_stratum_guard_rejects_non_kernel_when_disallowed(self) -> None:
         from daoli import pcgt_bridge as pcgt
 

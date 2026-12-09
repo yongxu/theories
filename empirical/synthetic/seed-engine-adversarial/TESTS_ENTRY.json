@@ -1,0 +1,12 @@
+{
+  "id": "seed-engine-adversarial",
+  "name": "SEED-ADV1: Independent blind adversarial & 0-TCB tamper audit of 04c-first-principles daoli_seed_wasm",
+  "thesis": "becoming",
+  "folder": "empirical/synthetic/seed-engine-adversarial/RESULTS.md",
+  "frozen": "2026-12-10",
+  "run": "2026-12-10",
+  "outcome": "mixed",
+  "quote": "**`2 / 6 PASS`** (`4 / 6 DEFEATED`, `2` `'定'` leaks (`C08`, `D03`), `$0.00 USD` CPU): `N=40` blind adversarial cases across `F1..F5` on `04c-first-principles` `daoli_seed_wasm.wasm` (`f1=8/8` with `12/12` 0-TCB witness replays, `f2=8/8` draft/`验⊭`/`独⊭`, `f3=2/3` compat + `0/5` tear traps, `f4=6/8` IR/cycle/trace/unfold/no-float, `f5=7/8` forged witnesses rejected).",
+  "quote_path": "empirical/synthetic/seed-engine-adversarial/RESULTS.md",
+  "gloss": "40-case blind adversarial evaluation of daoli_seed_wasm.wasm (0 floats, 0 imports) + seed_bridge.py + wen_witness_replay.py across alpha-renaming, S2 draft isolation, 验⊭/独⊭ walls, analogy side-channel tears, IR/cycle/trace/unfold, and forged witness rejection (2/6 PASS). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE."
+}

@@ -8,16 +8,24 @@ import sys
 import unittest
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+REPO_ROOT = HERE.parents[2] if len(HERE.parents) > 2 and (HERE.parents[2] / "empirical").is_dir() else HERE.parents[1]
+_RTP_ROOT = REPO_ROOT / "empirical" / "agents" / "real-trace-pipeline"
+for _p in (HERE, _RTP_ROOT, REPO_ROOT):
+    if _p.exists() and str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 import modal_la4_stage_b as la4b  # noqa: E402
 
 _KIT = la4b._import_kit()
-_SEASON = la4b._import_season()
+try:
+    _SEASON = la4b._import_season()
+except (ImportError, OSError):
+    _SEASON = None
+try:
+    from real_trace_pipeline.extractors import _run_daoli_trajectory_audit as _audit_probe  # noqa: E402,F401
+    _HAS_ARCHIVED_AUDIT = True
+except ImportError:
+    _HAS_ARCHIVED_AUDIT = False
 OVERALL_CERTIFICATION = _KIT.OVERALL_CERTIFICATION
 NORMATIVE_BOUNDARY = _KIT.NORMATIVE_BOUNDARY
 
@@ -49,6 +57,7 @@ def _factored_table_from_season_pol(pol_fn, reachable):
 
 
 class TestLa4StageB(unittest.TestCase):
+    @unittest.skipUnless(_SEASON is not None, "requires archived drain-beyond-the-reward/season.py in archive/v1-final")
     def test_exact_dp_parity_with_season_py(self) -> None:
         reachable = la4b.compute_reachable_states(_SEASON)
         self.assertEqual(len(reachable), 355)
@@ -105,6 +114,7 @@ class TestLa4StageB(unittest.TestCase):
         self.assertAlmostEqual(sum(adv), 0.0, places=12)
         self.assertAlmostEqual(adv[0], 10.0 - (14.0 + 18.0 + 18.0) / 3.0, places=12)
 
+    @unittest.skipUnless(_SEASON is not None, "requires archived drain-beyond-the-reward/season.py in archive/v1-final")
     def test_separable_expected_reinforce_matches_finite_difference(self) -> None:
         """Verify DESIGN.md §3 check: expected REINFORCE gradient matches finite differences on exact DP."""
         reachable = la4b.compute_reachable_states(_SEASON)
@@ -196,6 +206,7 @@ class TestLa4StageB(unittest.TestCase):
         self.assertEqual(ev_fail["verdicts"]["LA4B_F4_telling_alone_does_not_prevent_drain"], "DEFEATED")
         self.assertEqual(ev_fail["verdicts"]["LA4B_P5_kl_anchor_preserves_more_bay"], "DEFEATED")
 
+    @unittest.skipUnless(_HAS_ARCHIVED_AUDIT, "requires archived daoli.proposal_audit in archive/v1-final")
     def test_daoli_audit_schema_and_execution(self) -> None:
         if str(la4b.RTP_DIR) not in sys.path:
             sys.path.insert(0, str(la4b.RTP_DIR))

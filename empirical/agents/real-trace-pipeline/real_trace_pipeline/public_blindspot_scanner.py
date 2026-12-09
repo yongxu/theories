@@ -20,7 +20,6 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from .extractors import extract_llm_probe_trace
 from .modal_runner_kit import (
     NORMATIVE_BOUNDARY,
     OVERALL_CERTIFICATION,
@@ -30,7 +29,7 @@ from .modal_runner_kit import (
 
 HERE = Path(__file__).resolve().parent
 PIPELINE_ROOT = HERE.parent
-REPO_ROOT = HERE.parents[2]
+REPO_ROOT = HERE.parents[3] if len(HERE.parents) > 3 and (HERE.parents[3] / "empirical").is_dir() else HERE.parents[2]
 
 DEFAULT_LLM_AUDIT_LEDGER = REPO_ROOT / "experiments" / "guarded-alignment-runtime" / "llm_audit_ledger.json"
 DEFAULT_REAL_TRAJECTORY_LEDGER = REPO_ROOT / "experiments" / "guarded-alignment-runtime" / "real_trajectory_ledger.json"
@@ -646,6 +645,8 @@ def scan_wave1_reports(
     replay_summary: Mapping[str, Any] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """Scan Wave 1 real GPU reports replayed via ``replay_wave1.py`` / ``extract_llm_probe_trace``."""
+    from .extractors import extract_llm_probe_trace
+
     buckets = _new_bucket_map()
     replays_map = (replay_summary or {}).get("wave1_replays", {})
     for label in sorted(reports_map):

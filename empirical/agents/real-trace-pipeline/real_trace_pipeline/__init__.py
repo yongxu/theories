@@ -20,6 +20,8 @@ from .failure_triage import (
 )
 from .modal_runner_kit import (
     DEFAULT_MODAL_RATES,
+    NORMATIVE_BOUNDARY,
+    OVERALL_CERTIFICATION,
     BudgetCapExceeded,
     BudgetGuard,
     FreezeLock,
@@ -29,8 +31,6 @@ from .modal_runner_kit import (
 )
 
 _EXTRACTOR_EXPORTS: frozenset[str] = frozenset({
-    "OVERALL_CERTIFICATION",
-    "NORMATIVE_BOUNDARY",
     "extract_llm_probe_trace",
     "extract_multiturn_agent_provenance",
 })

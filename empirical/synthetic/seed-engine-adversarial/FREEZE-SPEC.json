@@ -1,0 +1,14 @@
+{
+  "schema": "seed-adv1-freeze-v1",
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  },
+  "code_sha256": {
+    "PROTOCOL.md": "e0736794a1296ada78aed5ca5440feddbda5978a44e2a4db13de98466be7cd1b",
+    "build_seed_adv1_corpus.py": "a44808b488692e839887df16232b86f520be80dd7af5567608312ec1081098e8",
+    "seed_adv1_corpus.json": "50e99bfea7d216c7a10478e48764603d8205ed4584d09496d4088087b09f9c7b",
+    "run_seed_adv1.py": "0d41143574c04ef041364a2a673065b2d2b010bb2b291e16e460447ee95e3665"
+  },
+  "spec_payload_sha256": "a26c1fcec892ed6bead98aa9dad18832795e7b5636df80ce2c077cf67eb3e771"
+}

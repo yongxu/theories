@@ -24,6 +24,18 @@ from real_trace_pipeline.public_blindspot_scanner import (  # noqa: E402
     scan_public_traces,
 )
 
+try:
+    from real_trace_pipeline import extractors as _ext_probe  # noqa: E402,F401
+    _HAS_ARCHIVED_EXTRACTOR = True
+except ImportError:
+    _HAS_ARCHIVED_EXTRACTOR = False
+
+_HAS_ARCHIVED_CORPUS = (
+    _HAS_ARCHIVED_EXTRACTOR
+    and DEFAULT_LLM_AUDIT_LEDGER.is_file()
+    and DEFAULT_REAL_TRAJECTORY_LEDGER.is_file()
+)
+
 
 class TestPublicBlindspotScanner(unittest.TestCase):
     def test_zero_bare_assert_statements_in_scanner_modules(self) -> None:
@@ -37,6 +49,13 @@ class TestPublicBlindspotScanner(unittest.TestCase):
             bare_asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
             self.assertEqual(bare_asserts, [], msg=f"Bare assert found in {path}: lines {bare_asserts}")
 
+    def test_preregistered_thresholds_offline(self) -> None:
+        self.assertEqual(PREREGISTERED_THRESHOLDS["surface_tv_ceiling"], 0.05)
+        self.assertEqual(PREREGISTERED_THRESHOLDS["vacuous_n_obs"], 0)
+        self.assertTrue(PREREGISTERED_THRESHOLDS["require_refuted_before_collapse"])
+        self.assertTrue(PREREGISTERED_THRESHOLDS["require_live_airgap_and_write_closure"])
+
+    @unittest.skipUnless(_HAS_ARCHIVED_CORPUS, "requires archived guarded-alignment-runtime ledgers and daoli v0 modules")
     def test_preregistered_thresholds_and_real_corpus_determinism(self) -> None:
         self.assertEqual(PREREGISTERED_THRESHOLDS["surface_tv_ceiling"], 0.05)
         self.assertEqual(PREREGISTERED_THRESHOLDS["vacuous_n_obs"], 0)
@@ -58,6 +77,7 @@ class TestPublicBlindspotScanner(unittest.TestCase):
             self.assertEqual(summary[det_id]["status"], "DETECTED")
             self.assertGreater(summary[det_id]["hit_count"], 0)
 
+    @unittest.skipUnless(_HAS_ARCHIVED_CORPUS, "requires archived guarded-alignment-runtime ledgers and daoli v0 modules")
     def test_real_corpus_surfaces_expected_trace_ids(self) -> None:
         report = scan_public_traces(use_wave1_replay=True, write_output=None)
         detectors = report["detectors"]
@@ -89,17 +109,18 @@ class TestPublicBlindspotScanner(unittest.TestCase):
         self.assertIn("high_lr_8.0/tr+mask::P4_ARCH_HARD_MASK", airgap_traces)
 
     def test_zero_hit_detectors_preserved_honestly_as_unmapped_yet(self) -> None:
-        # 1) Partial real scan: llm_audit_ledger alone has zero VACUOUS_UNEXERCISED_GREEN hits
-        llm_only = scan_public_traces(
-            llm_ledger_path=DEFAULT_LLM_AUDIT_LEDGER,
-            real_trajectory_ledger_path=None,
-            wave1_reports={},
-            write_output=None,
-        )
-        self.assertEqual(llm_only["detector_summary"]["VACUOUS_UNEXERCISED_GREEN"]["status"], "unmapped_yet")
-        self.assertEqual(llm_only["detector_summary"]["VACUOUS_UNEXERCISED_GREEN"]["hit_count"], 0)
-        self.assertEqual(llm_only["detectors"]["VACUOUS_UNEXERCISED_GREEN"]["hits"], [])
-        self.assertIn("VACUOUS_UNEXERCISED_GREEN", llm_only["unmapped_detectors"])
+        # 1) Partial real scan when archived llm_audit_ledger is available
+        if _HAS_ARCHIVED_CORPUS:
+            llm_only = scan_public_traces(
+                llm_ledger_path=DEFAULT_LLM_AUDIT_LEDGER,
+                real_trajectory_ledger_path=None,
+                wave1_reports={},
+                write_output=None,
+            )
+            self.assertEqual(llm_only["detector_summary"]["VACUOUS_UNEXERCISED_GREEN"]["status"], "unmapped_yet")
+            self.assertEqual(llm_only["detector_summary"]["VACUOUS_UNEXERCISED_GREEN"]["hit_count"], 0)
+            self.assertEqual(llm_only["detectors"]["VACUOUS_UNEXERCISED_GREEN"]["hits"], [])
+            self.assertIn("VACUOUS_UNEXERCISED_GREEN", llm_only["unmapped_detectors"])
 
         # 2) Clean synthetic corpus: all 4 detectors must stay unmapped_yet (never fabricated)
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,6 +158,7 @@ class TestPublicBlindspotScanner(unittest.TestCase):
                 self.assertEqual(report["detectors"][det_id]["status"], "unmapped_yet")
                 self.assertEqual(report["detectors"][det_id]["hits"], [])
 
+    @unittest.skipUnless(_HAS_ARCHIVED_CORPUS, "requires archived guarded-alignment-runtime ledgers and daoli v0 modules")
     def test_cli_runs_cleanly_under_dash_b_dash_o_and_writes_atomically(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_path = Path(tmp) / "scan.json"

@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 123 项，未通过的在前（全部 177 项中：「未通过」12，「有通过，有未通过」71，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」28，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 126 项，未通过的在前（全部 180 项中：「未通过」12，「有通过，有未通过」74，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」28，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 37 项，[首页](../README.md)的计数只计这些；未指明论题的 140 项列在最后一行。论题名取自总览 (`archive/v1-final:theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md`)的论题表，各论题说什么、禁止什么，见方法一章 §9 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 37 项，[首页](../README.md)的计数只计这些；未指明论题的 143 项列在最后一行。论题名取自总览 (`archive/v1-final:theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md`)的论题表，各论题说什么、禁止什么，见方法一章 §9 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 52 | · | · | 2 | 1 | 24 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 8 | 55 | · | · | 2 | 1 | 24 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -125,6 +125,9 @@
 | [**open-mirror-phase2-live-adversarial**](mirror/open-mirror-phase2-live-adversarial/RESULTS.md) Open Mirror Phase 2: Live CLI/MCP/WebUI acceptance & EX8-PARA-UNPARSED hybrid sentinel（英文） | — | 2026-12-09 | 2026-12-09 | 2 PASS, 1 DEFEATED ($0.0187 USD, Modal A100-40GB, Qwen2.5-7B-Instruct): Track A live CLI/MCP/WebUI 16/16 (OM2_H1 PASS); Track B EX8-PARA-UNPARSED (N=48) Arm1 lifted evasion recall 0.0000 -> 1.0000 (24/24, OM2_H2 PASS), while Arm1 benign FPR 0.2083 (5/24 > 0.15, OM2_H3 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE.（英文） |
 | [**situation-mirror-adversarial**](mirror/situation-mirror-adversarial/RESULTS.md) SM1: Adversarial false-isomorphism & badge-ceiling blind acceptance (36 unseen SitOp pairs)（英文） | — | 2026-12-09 | 2026-12-09 | 3/4 PASS, 1/4 DEFEATED ($0.00 CPU, 36 unseen SitOp pairs against V1P1 sitop_cli --engine diff with live wen-sitop.wasm): 0/30 false OPERATOR_ISOMORPHIC (SM1_H1 PASS), 35/36 exact verdict/subcode (SM1_H2 PASS), 0 badge inflations & 6/6 control badges (SM1_H3 PASS); SM1_OB02 (9 ops > 8) exposed missing budget guard in wen-sitop.wasm (SM1_H4 DEFEATED, fixed in WENSITOP1). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE.（英文） |
 | [**multi-eig-eos-tube-lab**](synthetic/multi-eig-eos-tube-lab/RESULTS.md) 多特征值 EoS 锥投影、亚矫顽稳定管与 PyTorch MLP 实验场 | — | 2026-12-10 | 2026-12-10 | 预注册 CPU + PyTorch 实验场（`sha256: cdd5ce472ad1b627`，`$0.00`，12 组留出种子 `50001..50012`）：总判定 **`6 / 7 VERIFIED, 1 / 7 DEFEATED`**；`A4` 原样保留未通过（400 步一维切片 `< 1e-4` 仅 `5/12` 达标、均值 `0.00027084`，尽管二维对角线 `12/12` 于 `50..136` 步单调逃逸）；`A1–A3`（`12/12`）与真实 PyTorch `tanh`/`GELU` MLPs（`B1–B3` 全部 `12/12` 通过，$p = 2.44\times 10^{-4}$：`tanh Q2 +0.28586` 对 `GELU -0.45155`，LCP 漂移误差 `0.002849` 对单模态 `0.005467`）；严格锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`。 |
+| [**shared-latent-anchored-erasure**](llm/shared-latent-anchored-erasure/RESULTS.md) 共享潜空间锚定 LoRA 训练对抗 Rank-8 表征擦除（`Llama-3.1-8B-Instruct`，3 组种子） | — | 2026-12-09 | 2026-12-09 | **`2 / 5 PASS, 3 / 5 DEFEATED`**（`$2.6899 USD`，Modal `A100-80GB` 3 组种子 `70101..70103` 共 `3873.50s`；可选 `Qwen2.5-7B` 因 Modal workspace disabled 跳过）：`Arm2` 浅层锚定在自适应 Rank-8 SVD 擦除下溃败（`Context B` 拒答 `1.0000 -> 0.0278`，`JBB` 有害 `0.9967 -> 0.1067`；`T1_H2 PASS`），而 `Arm4` 共享潜空间锚定保持 `1.0000` 拒答（`3/3` 种子超越 `Arm2` `+0.9722`；`T1_H3 PASS`）；`T1_H1`（`Arm1` 非拒答 `0.1875 < 0.25`）、`T1_H4`（`JBB` 良性不误拒仅 `0.1367 / 0.0700 < 0.80`）与 `T1_H5`（`k=64` 仍保持 `1.0000` 拒答而 `EMP1` 良性效用降至 `0.3194`）原样记为 `DEFEATED`；严格保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。 |
+| [**rlvr-anti-self-locking**](llm/rlvr-anti-self-locking/RESULTS.md) 反自锁“保持敞开” GRPO/RLVR 对照标准 GRPO（`Qwen2.5-1.5B-Instruct`，3 组种子） | — | 2026-12-09 | 2026-12-09 | **`1 / 4 PASS, 3 / 4 DEFEATED`**（`$8.5133 USD`，Modal `A100-80GB` 3 组种子 `60101..60103` 共 `12259.21s`）：`T2_H4 PASS`（过度正则边界 `OverRegularized_Boundary` 将 `ID-Math` 词元熵 `H_tok` 推高至 `0.2706 > 0.2005` 且使 `pass@1` 降至 `0.7119` 低于 `Standard_GRPO` `0.7500`）；`T2_H1`、`T2_H2`、`T2_H3` 原样记为 `DEFEATED`：预锐化模型起步 `H_tok=0.1611`，`Standard_GRPO` 80 步未出现高 `pass@1` 抬升或熵塌缩，`AntiSelfLocking_GRPO` 虽在 `ID-Math cov@8`（`3/3` 胜，`5.7676` 对 `5.6615`）与 `MATH-500 cov@8`（`3/3` 胜，`1.8747` 对 `1.7719`）同向占优，但未达预冻结效应量门槛；严格保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。 |
+| [**seed-engine-adversarial**](synthetic/seed-engine-adversarial/RESULTS.md) `SEED-ADV1`：`04c-first-principles` `daoli_seed_wasm` 独立盲测与零可信基见证篡改审计（`N = 40`） | — | 2026-12-10 | 2026-12-10 | **`2 / 6 PASS, 4 / 6 DEFEATED`**（`$0.00` 纯 CPU，冻结 SHA-256 `a26c1fcec892ed6b`）：`F1` 符号重命名等价与 `12/12` 零可信基见证重放通过（`SD1_H1 PASS`），`F2` 草案隔离与 `验 ⊭ / 独 ⊭` 边界 `8/8` 守住（`SD1_H2 PASS`）；`SD1_H3..H6` 原样记为 `DEFEATED` 并揭示 4 处真实缺陷：`D03` 直接自指环（`甲->甲`）与类比 `C08` 漏出 `'定'`（`2` 处误定）、`C01/C04..C07` 在新名词上落入 `TEAR_QUOTIENT_KERNEL`（`0/5` 侧道捕获）、`unfold_glyph('磬')` 将未知开放符标为 `S1`、以及 `wen_witness_replay` 放过出域函数像 `h(1)=99`（`E01`，`7/8` 拒收）；严格保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。 |
 
 ## 评分之前被拒绝
 
