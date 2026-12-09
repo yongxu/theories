@@ -130799,6 +130799,166 @@
     "thesis-or-method": 0,
     "reading": 2
    }
+  },
+  {
+   "id": "cxg-tech-philosophy-diagnostic",
+   "domain": "modern-philosophy",
+   "title": {
+    "en": "Philosophy of technology and diagnostic inquiry",
+    "zh": "技术哲学与诊断探究"
+   },
+   "kind": "domain",
+   "summary": {
+    "en": "Twenty-eight propositions across ten traditions of philosophy of technology and diagnostic inquiry (Heidegger, Ellul, Illich, Langdon Winner, Don Ihde, Stiegler, Simondon on technical objects, Duhem-Quine, C.S. Peirce, and Herbert Simon), synthesized from AI knowledge without verbatim source files checked in-repo (basis: recalled, source_basis: ai-knowledge). The live account credits only Herbert Simon (satisficing in 08-METHOD and what-a-set-point-optimum-does-beyond; public prediction in a-prediction-read-by-what-it-predicts) and names Quine once in 08-METHOD Item 12; Simondon's earlier Individuation thesis is mapped in r-modern-philosophy, which explicitly left technical objects unmapped. Across the 28 readings, structural agreement with checked laws (agreement_of: law) holds only on narrower discrete/coupling forms: Illich's enabling vs possessive support split and radical monopoly, Winner's asymmetric infrastructural lock-in, Ihde's magnification-reduction quotient blindness, Simondon's open-machine sensitivity vs closed capture, Duhem-Quine's finite-prefix non-isolation, Peirce's fallibilism against finite-prefix and self-certification limits, and Simon's lag/margin bounds under bounded inquiry. Scope conditions distinguish Ellul's autonomous technique, Illich's counterproductivity, Winner's politics of design, Stiegler's tertiary retention and cognitive atrophy, Simondon's technical milieu, Quinean belief-web revision, Peircean abduction, and Simon's satisficing and near-decomposability from universal claims. Genuine divergence is preserved wherever thinkers assert epochal ontology of Being (Heidegger), deterministic technical monism (Ellul), lived phenomenological intentionality (Ihde), therapeutic pharmakon ethics (Stiegler), or synergistic concretization (Simondon); Peirce's infinite-limit convergence of inquiry stands as a contrary-reading against finite-prefix firewalls, closed capture, and overlap-gap barriers.",
+    "zh": "本读录从技术哲学与诊断探究的十个传统/思想家（海德格尔、埃吕尔、伊利奇、朗登·温纳、唐·伊德、斯蒂格勒、西蒙栋技术客体论、迪昂–奎因、皮尔士与赫伯特·西蒙）提炼二十八条命题，均基于 AI 知识回忆而未核对仓库原文（basis: recalled, source_basis: ai-knowledge）。现行本论仅具名征引西蒙（08-METHOD 与 what-a-set-point-optimum-does-beyond 中的满足化，及 a-prediction-read-by-what-it-predicts 中的公开预言）并在 08-METHOD 第 12 项提及一次奎因；西蒙栋的个体化论已在 r-modern-philosophy 映射，该组明确留出技术客体未读。二十八条比对中，仅在较窄的离散/耦合结构上与已核查定理达成相合（agreement_of: law）：伊利奇的赋能与占有式依附分离及激进垄断、温纳的非对称基础设施锁定、伊德的放大–缩减商盲区、西蒙栋开放机器的外部敏感性与封闭捕获、迪昂–奎因的有穷前缀不可孤立证伪、皮尔士可错论与有穷前缀/自证边界，以及西蒙受限探究的滞后与余量约束。对埃吕尔技术自主性、伊利奇反生产力、温纳人工物政治性、斯蒂格勒第三持留与认知萎缩、西蒙栋技术境域、奎因信念网修正、皮尔士溯因及西蒙满足化与近可分解性则给出定域条件。凡涉及存在论时代天命（海德格尔）、决定论技术一元论（埃吕尔）、生活世界现象学意向性（伊德）、药毒治疗伦理（斯蒂格勒）及协同具体化（西蒙栋）之处皆严格保留相分；皮尔士无限极限趋同律在有穷前缀防火墙（验 ⊭）、封闭捕获与重叠间隙阻障下立为反读。"
+   },
+   "not_mapped": [
+    {
+     "en": "Simondon's L'individuation à la lumière des notions de forme et d'information (1958)",
+     "why": "Already mapped across four entries in tradition/modern-philosophy (r-modern-philosophy); this group maps his Du mode d'existence des objets techniques (1958), which r-modern-philosophy explicitly left out."
+    },
+    {
+     "en": "Heidegger's Being and Time tool-analysis (ready-to-hand / present-at-hand)",
+     "why": "Focused here on the later technology and thinking essays (Gestell, Bestand, danger/saving power, calculative vs meditative thinking) rather than fundamental ontology in Being and Time."
+    },
+    {
+     "en": "Actor-Network Theory (Latour), Feenberg's critical theory of technology, and Dewey's instrumentalism",
+     "why": "Outside the ten specified thinkers/frameworks of this pass; left unmapped rather than thinly summarized."
+    },
+    {
+     "en": "Popperian falsificationism and formal Bayesian confirmation theory",
+     "why": "Popper is already noted in r-modern-philosophy's absent list and 08 §9; diagnostic inquiry here covers Duhem-Quine holism, Peircean abduction/fallibilism, and Simon's bounded rationality."
+    },
+    {
+     "en": "Simon's administrative behavior, organizational routines, and empirical chess chunking studies",
+     "why": "Focused on bounded rationality, satisficing vs optimizing, and near-decomposability; organizational sociology lies outside this pass."
+    }
+   ],
+   "read": [
+    "No primary source text for these ten thinkers is stored in-repo for this pass: every source statement is recalled from AI knowledge (basis: recalled, source_basis: ai-knowledge).",
+    "theories/becoming/chapters/01-ROOT.md, 02-MAP.md, 03-KNOWING.md, 05-COLLECTIVES.md, 07-SIGNIFICANCE.md, 08-METHOD.md (checked sections for P1-P4, Item 12 Quine/Simon references, and Two Non-Entailments)",
+    "theories/becoming/results/records/*.json for all cited P1-P4 and 二不推 targets (closed-capture, selection-through-couplings, where-a-reading-locks, what-readings-fix-of-the-unread, reading-an-answer-through-a-summary, readings-within-what-they-read, universal-process-kernel-and-classicality-separations, represented-boundary-against-dependence, shaping-the-rule-selected-by-what-comes-back, margin-of-a-regime, active-inquiry-deadline-cascade-and-blankets, the-cost-of-acting-on-old-readings, when-to-inquire-and-when-to-respond, a-balanced-margin-runs-out-in-time, continued-change-needs-openness, bipolar-open-tower-four-layer-and-four-wall-cone, non-possessive-support, gluing-by-dual-witnesses, overlap-gap-gluing-and-step-stability, open-ontology-and-scale-condensation, open-carrier-emergence-and-non-markov-scope, endogenous-discovery-and-open-feature-emergence, living-language-dynamics-coevolution-and-open-lexicon, what-a-finite-stretch-verifies, a-history-read-off-its-finite-stretches, what-the-dynamics-leave-open, evaluative-independence-universal, what-a-set-point-optimum-does-beyond, what-a-course-chosen-through-its-model-does-not-test, what-an-optimum-does-beyond-what-couples-in, self-reference-does-not-certify-itself)",
+    "theories/becoming/results/wisdom/passes/r-modern-philosophy/read.json and links.jsonl (to avoid duplicating Simondon Individuation entries)"
+   ],
+   "skimmed": [
+    "theories/becoming/topics/COLLECTIVE-DIRECTION.md (§6 situationality) and theories/becoming/review/SCIENCES.md (Simon/satisficing mentions)",
+    "theories/becoming/results/wisdom/passes/r-psychology-alignment-logic/read.json and r-systems-cybernetics/read.json (schema and register conventions)"
+   ],
+   "searched": [
+    "Word-boundary regex search across theories/becoming/{chapters,topics,review,results/records,results/wisdom/passes}, ONE-PAGE.md, and GLOSSARY.md for Heidegger, Gestell, Ellul, Illich, convivial, Langdon Winner, Ihde, postphenomenology, Stiegler, pharmakon, tertiary retention, proletarianization, Simondon, concretization, technical milieu, Duhem, Quine, Peirce, abduction, Herbert Simon, bounded rationality, satisficing, and near-decomposability"
+   ],
+   "coverage": {
+    "present": [
+     {
+      "what": "Herbert Simon (1955) satisficing / aspiration-level plateau and Simon (1954) public prediction",
+      "where": "theories/becoming/chapters/08-METHOD.md#known-results",
+      "extent": "Named in 08-METHOD lines 602 and 615, review/SCIENCES.md, and records what-a-set-point-optimum-does-beyond and a-prediction-read-by-what-it-predicts; bounded rationality and near-decomposability are not mapped by name."
+     },
+     {
+      "what": "Quine mentioned once in Item 12",
+      "where": "theories/becoming/chapters/08-METHOD.md#open-programme",
+      "extent": "Single parenthetical citation '验 ⊭ + Quine/Löb' at 08-METHOD line 836; Duhem-Quine holistic underdetermination of auxiliary hypotheses is not mapped as a mechanism."
+     },
+     {
+      "what": "Simondon on individuation (not technical objects)",
+      "where": "theories/becoming/results/wisdom/passes/r-modern-philosophy/sayings.jsonl",
+      "extent": "Four entries in r-modern-philosophy covering L'individuation (1958); technical milieu, concretization, and open machine were explicitly marked absent there."
+     }
+    ],
+    "absent": [
+     {
+      "en": "Heidegger (Gestell, standing-reserve, danger/saving power, calculative vs meditative thinking): zero hits in live chapters, topics, review, or records.",
+      "searched": [
+       "Heidegger",
+       "Gestell"
+      ]
+     },
+     {
+      "en": "Jacques Ellul (la technique, autonomy, self-augmentation): zero word-boundary hits in live account.",
+      "searched": [
+       "Ellul"
+      ]
+     },
+     {
+      "en": "Ivan Illich (Tools for Conviviality, convivial tools, radical monopoly, counterproductivity): zero hits in live account.",
+      "searched": [
+       "Illich",
+       "convivial"
+      ]
+     },
+     {
+      "en": "Langdon Winner (Do Artifacts Have Politics?, infrastructural lock-in): zero hits in live account (earlier matches on 'winner' refer to winner-takes-all dynamics).",
+      "searched": [
+       "Langdon Winner"
+      ]
+     },
+     {
+      "en": "Don Ihde (postphenomenology, embodiment/hermeneutic/alterity/background relations, magnification-reduction, multistability): zero hits in live account.",
+      "searched": [
+       "Ihde",
+       "postphenomenolog"
+      ]
+     },
+     {
+      "en": "Bernard Stiegler (pharmakon, tertiary retention, proletarianization / cognitive atrophy): zero hits in live account.",
+      "searched": [
+       "Stiegler",
+       "pharmakon",
+       "tertiary retention",
+       "proletarianiz"
+      ]
+     },
+     {
+      "en": "Simondon on technical objects (technical milieu, concretization, open machine): zero hits in live account.",
+      "searched": [
+       "technical milieu",
+       "concretization"
+      ]
+     },
+     {
+      "en": "Duhem and C.S. Peirce (holistic falsification attribution, abduction, fallibilism, community of inquiry): zero hits in live account (Peirce appears only in history/HUIGEN.md and history/SCIENTIFIC-PHILOSOPHY.md).",
+      "searched": [
+       "Duhem",
+       "Peirce",
+       "abducti"
+      ]
+     },
+     {
+      "en": "Herbert Simon's near-decomposability: zero hits in live account (appears only in history/PLURAL-SYSTEMS-AND-CORRECTION.md and history/SYSTEMS-COMPLEXITY-CHAOS.md).",
+      "searched": [
+       "near-decomposab"
+      ]
+     }
+    ]
+   },
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ],
+   "source": "theories/becoming/chapters/08-METHOD.md",
+   "entries": 28,
+   "by_carried": {
+    "carried": 0,
+    "carried-in-part": 2,
+    "changed": 0,
+    "history-only": 0,
+    "not-carried": 0,
+    "fresh-reading": 26
+   },
+   "by_relation": {
+    "agreement": 8,
+    "scope": 10,
+    "divergence": 9,
+    "contrary-reading": 1
+   },
+   "by_agreement_of": {
+    "law": 8,
+    "thesis-or-method": 0,
+    "reading": 0
+   }
   }
  ],
  "correspondences": [
@@ -223786,6 +223946,2413 @@
    },
    "source_adds": {
     "en": "Classical ethical-institutional critique of arbitrary intent-prosecution (诛心之论) and moral cultivation phenomenology."
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-heidegger-gestell",
+   "name": {
+    "en": "Heidegger: Gestell (enframing) and standing-reserve",
+    "zh": "海德格尔：座架（Gestell）与持存物（Bestand）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "M. Heidegger, \"The Question Concerning Technology\" (\"Die Frage nach der Technik\", 1954)",
+    "locator": "Vorträge und Aufsätze; section on Gestell and Bestand (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Modern technology is not merely a neutral instrument; it is Gestell (enframing), a mode of revealing that challenges forth nature and human beings alike to stand ready as calculable, orderable standing-reserve (Bestand).",
+    "zh": "现代技术并非纯粹中立的工具，而是座架（Gestell）——一种解蔽方式，它促逼自然与人一并处于可计算、可调度的持存物（Bestand）状态。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "The structural shadow of Gestell appears in P1: selection through couplings treats the world solely along what registers in its selector, and under closed capture every level reads only that share while unread conditions drain. Yet Heidegger makes an ontological-epochal claim about how Being sends itself as destining, whereas the formal laws model coupling closures on discrete histories and leave ontological destining and value judgments open (独 ⊭).",
+    "zh": "座架的结构投影可见于 P1：通过耦合进行的选择只依其选择子所登记之物待世界，而在封闭捕获下每一层都只读该份额、对未读条件视而不见。但海德格尔作的是关于存在天命与时代解蔽的本体论断定，形式规律仅刻画离散历史上的耦合闭包，对存在天命与价值裁断保持开放（独 ⊭）。"
+   },
+   "targets": [
+    {
+     "record": "selection-through-couplings",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-selection-through-couplings",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (World): every selection through a selector’s couplings is blind beyond the coupling closure when the rest is fixed.",
+      "zh": "定理（World）：经由选择子耦合的选择，在其余条件固定时对耦合闭包之外盲目。"
+     },
+     "standing": {
+      "record": "selection-through-couplings",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (any type): where the rule and how it is read depend only on the share, an unread loss grows without unlocking the loop.",
+      "zh": "定理（任意类型）：当规则与读法皆仅由份额决定时，未读损失再大也不解锁闭环。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-the-dynamics-leave-open",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open",
+     "part": "二不推 · 独",
+     "role": "limit",
+     "says": {
+      "en": "Theorem (any type): dynamics-only laws never entail significance or normative orientation (独 ⊭).",
+      "zh": "定理（任意类型）：纯动力学规律永不蕴涵意义或规范取向（独 ⊭）。"
+     },
+     "standing": {
+      "record": "what-the-dynamics-leave-open",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact closure conditions (`ReadsShare`, coupling blindness) showing when an ordering loop misses what lies outside its couplings without invoking an epochal history of Being.",
+    "zh": "给出在何种耦合与份额封闭条件下系统对外部失明的精确条件，无需预设存在史时代论。"
+   },
+   "source_adds": {
+    "en": "Gestell as an epochal destining of Being (Geschick), ontological truth as unconcealment (aletheia), and the existential reduction of things to Bestand.",
+    "zh": "作为存在天命的座架、作为去蔽的本体论真理，以及存在者被化约为持存物的存在论诊断。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-heidegger-saving-power",
+   "name": {
+    "en": "Heidegger: danger and the saving power",
+    "zh": "海德格尔：危险之处亦生救渡之力"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "M. Heidegger, \"The Question Concerning Technology\" (\"Die Frage nach der Technik\", 1954)",
+    "locator": "Closing discussion citing Hölderlin on danger and the saving power (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Because Gestell threatens to block all other ways of revealing, it is the supreme danger; yet precisely in the essence of technology—not as an instrument to be tweaked, but as a mode of revealing—grows the saving power.",
+    "zh": "座架因威胁遮蔽一切其余解蔽方式而是最高危险；但恰在技术的本质（作为解蔽方式而非可微调工具）之中，生长出救渡之力。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "Both accounts agree that tuning inside a locked instrumental frame leaves the lock intact. However, they diverge sharply on how release occurs: in P1/P2, closed capture never generates its own exit from within `ReadsShare`—unlocking requires a reading or law sensitive to conditions outside the share, whereas Heidegger expects a poetic-ontological turn arising from contemplating the essence of the danger itself.",
+    "zh": "双方都认为只在被锁定的工具框架内微调无法打破闭锁。但对出路机制相分明显：P1/P2 证明在份额封闭内闭环永不自解，必须引入份额之外的读法或耦合；海德格尔则寄望于从对技术本质的沉思中生发存在论转向。"
+   },
+   "targets": [
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (any type): within closed capture a change of reading absorbed by the share stays locked; leaving requires a change of law reading beyond the share.",
+      "zh": "定理：在封闭捕获中份额吸收的读法变更仍锁死；脱锁须改变读法以触及份额之外。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "where-a-reading-locks",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-where-a-reading-locks",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: a region of readings fixed and closed under revision locks unless outside variation or uncaptured carriers remain.",
+      "zh": "定理：在修正下封闭固定的读法区域会锁死，除非保留外部变异或未捕获载体。"
+     },
+     "standing": {
+      "record": "where-a-reading-locks",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Constructive exit separation: specifying which dropped premise or external coupling breaks a lock.",
+    "zh": "构造性地指明哪条前提失效或何种外部耦合可打开闭锁。"
+   },
+   "source_adds": {
+    "en": "Hölderlinian poetic-historical destiny and the claim that the saving power grows from the essence of danger itself.",
+    "zh": "荷尔德林式的诗意历史天命，以及救渡之力自危险本质内部生长之说。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-heidegger-calculative-meditative",
+   "name": {
+    "en": "Heidegger: calculative vs. meditative thinking",
+    "zh": "海德格尔：计算之思与沉思（Gelassenheit）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "M. Heidegger, Discourse on Thinking (Gelassenheit, 1959)",
+    "locator": "\"Memorial Address\", contrast of rechnendes Denken and besinnliches Denken (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Calculative thinking races from one plan and representation to the next without stopping to ponder meaning; meditative thinking (Gelassenheit, releasement toward things) dwells with what shows itself without forcing it into prior plans.",
+    "zh": "计算之思不断从一个筹划与表象奔向下一个，无暇沉思意义；沉思（泰然任之）则在事物面前驻留而不强迫其就范于预设筹划。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "Calculative flattening resembles reading only through merged summaries (`reading-an-answer-through-a-summary`) and evaluating within closed representations (`readings-within-what-they-read`). Yet meditative releasement is an existential and normative posture of dwelling, which formal dynamics neither model nor entail (`evaluative-independence-universal`, 独 ⊭).",
+    "zh": "计算之思的扁平化接近“仅通过合并摘要作答”（`reading-an-answer-through-a-summary`）与在封闭表征内评估（`readings-within-what-they-read`）。但沉思与泰然任之是存在论与规范性姿态，纯动力学既不刻画亦不蕴涵之（独 ⊭）。"
+   },
+   "targets": [
+    {
+     "record": "reading-an-answer-through-a-summary",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (any type): a judge reading only through a summary cannot distinguish states merged by that summary.",
+      "zh": "定理：只通过摘要读取状态的判别者无法区分被摘要合并的状态。"
+     },
+     "standing": {
+      "record": "reading-an-answer-through-a-summary",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "readings-within-what-they-read",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-readings-within-what-they-read",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: readings formed inside what they read remain invariant across unobserved differences.",
+      "zh": "定理：在所读之物内部形成的读法对未被观察的差异保持不变。"
+     },
+     "standing": {
+      "record": "readings-within-what-they-read",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "evaluative-independence-universal",
+     "part": "二不推 · 独",
+     "role": "limit",
+     "says": {
+      "en": "Theorem: parameter-independent dynamics laws never entail normative attitudes or stances (独 ⊭).",
+      "zh": "定理：参数无关的动力学规律永不蕴涵规范态度或立场（独 ⊭）。"
+     },
+     "standing": {
+      "record": "evaluative-independence-universal",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact quotient-blindness theorems separating summary-level equivalence from fine distinctions.",
+    "zh": "商盲区定理精确刻画摘要等价与精细差异的分离。"
+   },
+   "source_adds": {
+    "en": "Gelassenheit as existential openness to mystery and non-willing dwelling.",
+    "zh": "作为向奥秘敞开、非意愿式驻留的泰然任之。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-ellul-technique-autonomy",
+   "name": {
+    "en": "Ellul: autonomy of la technique",
+    "zh": "埃吕尔：技术的自主性（la technique）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "J. Ellul, The Technological Society (La Technique ou l'Enjeu du siècle, 1954)",
+    "locator": "ch. 2, \"The Characterology of Technique\", autonomy (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "La technique—the totality of rationally arrived-at methods having absolute efficiency in every field—becomes an autonomous system answering only to its own technical criteria rather than external human ends.",
+    "zh": "“技术”（在一切领域追求绝对效率的理性方法总体）成为一个自主系统，只服从自身效率标准而非外部人类目的。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "In P1, a selection rule becomes self-referentially autonomous when both the rule and its readers depend monotonically on the share (`closed-capture`) and rule-shapers recoup their drag (`shaping-the-rule-selected-by-what-comes-back`). The theorems scope Ellul’s claim: autonomy is not a universal law of all technical systems, but holds precisely under `ReadsShare` and `c ≤ s`; outside those premises, unread noise, drift, or uncaptured readers break the loop.",
+    "zh": "在 P1 中，当规则与读法均单调依赖于所选份额（`closed-capture`）且规则塑造者能收回代价（`c ≤ s`）时，选择规则确实会形成自指自主闭环。但定理界定了埃吕尔命题的适用域：自主性并非技术系统的普遍宿命，仅在上述封闭前提下成立；一旦出现份额外读取、漂移或未捕获读法，闭环即被打破。"
+   },
+   "targets": [
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (any type): under ReadsShare, the loop becomes self-sustaining and impervious to unread losses.",
+      "zh": "定理：在 ReadsShare 前提下，闭环自持且对未读损失免疫。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "shaping-the-rule-selected-by-what-comes-back",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (counts): rule-shapers dominate iff private return covers cost (`c ≤ s`).",
+      "zh": "定理（计数）：仅当私有回报覆盖成本（`c ≤ s`）时塑造规则者占优。"
+     },
+     "standing": {
+      "record": "shaping-the-rule-selected-by-what-comes-back",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact threshold (`c ≤ s`) and closure premises (`ReadsShare`) demarcating when autonomous capture locks vs. fails.",
+    "zh": "给出自主捕获锁死与失效的精确阈值（`c ≤ s`）及封闭前提（`ReadsShare`）。"
+   },
+   "source_adds": {
+    "en": "Sociological characterization of modern efficiency criteria unifying state, economy, and human techniques.",
+    "zh": "将国家、经济与人文技术统一于现代效率准则的社会学刻画。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-ellul-self-augmentation",
+   "name": {
+    "en": "Ellul: self-augmentation and technical closure",
+    "zh": "埃吕尔：技术的自我增殖与全域闭合"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "J. Ellul, The Technological Society (1954); The Technological System (1977)",
+    "locator": "ch. 2, self-augmentation and universalism of technique (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Technique grows irreversibly by self-augmentation: every technical problem breeds further technical solutions in an accelerating, self-closing web that leaves no non-technical remainder outside it.",
+    "zh": "技术通过自我增殖不可逆地扩张：每个技术问题都催生更多技术手段，形成自我封闭的加速网络，不再允许任何非技术外部存在。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "Self-augmentation without external renewal runs directly into P2 and P4 bounds: balanced margins run out in time (`a-balanced-margin-runs-out-in-time`), continued activity requires openness to external inflows (`continued-change-needs-openness`), and `OpenOntology` proves that no fixed finite carrier or observational plant closes over an open unfolding (`open-ontology-and-scale-condensation`). Thus total technical closure cannot sustain unbounded expansion.",
+    "zh": "缺乏外部补给的自我增殖在 P2 与 P4 下受严格限制：守恒余量终将耗尽（`a-balanced-margin-runs-out-in-time`），持续演化需要对外开放（`continued-change-needs-openness`），且 `OpenOntology` 证明没有任何固定有限载体或观测分割能闭合全部展开（`open-ontology-and-scale-condensation`）。因此技术系统无法实现既无限增殖又全域闭合。"
+   },
+   "targets": [
+    {
+     "record": "a-balanced-margin-runs-out-in-time",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: on balanced unit-step courses, any finite reserve margin above need is exhausted in time.",
+      "zh": "定理：在均衡单位步过程上，任何有限安全余量终将随时间耗竭。"
+     },
+     "standing": {
+      "record": "a-balanced-margin-runs-out-in-time",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "continued-change-needs-openness",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-continued-change-needs-openness",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (World): a finite closed balanced system cannot sustain unbounded non-repeating change.",
+      "zh": "定理（World）：有限封闭守恒系统不能维持无尽的非重复变化。"
+     },
+     "standing": {
+      "record": "continued-change-needs-openness",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "open-ontology-and-scale-condensation",
+     "part": "P4",
+     "role": "limit",
+     "says": {
+      "en": "Theorem: diagonal and tower extensions exceed every fixed finite carrier capacity and observational partition.",
+      "zh": "定理：对角与塔层扩展超越任何固定有限载体容量与观测划分。"
+     },
+     "standing": {
+      "record": "open-ontology-and-scale-condensation",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Conservation and open-ontology theorems separating unsustainable self-referential churn from genuine external renewal.",
+    "zh": "以守恒边界与开放本体论定理区分不可持续的自指空转与真实外部更新。"
+   },
+   "source_adds": {
+    "en": "Historical sociology of irreversible, self-propelling technological proliferation.",
+    "zh": "技术不可逆自驱动扩张的历史社会学叙事。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-ellul-monism-no-neutrality",
+   "name": {
+    "en": "Ellul: technical monism and impotence of external morality",
+    "zh": "埃吕尔：技术一元论与外部道德失灵"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "J. Ellul, The Technological Society (1954)",
+    "locator": "ch. 2, technical monism and elimination of moral judgment (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Because means and ends fuse into one technical whole (monism), external moral criteria cannot steer technique from outside; technique treats moral objections only as technical inefficiencies to be engineered around.",
+    "zh": "因手段与目的融为一体（技术一元论），外部道德标准无法从外部驾驭技术；技术只把道德异议视为待优化的技术低效问题。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "Ellul captures the blindness of a selector to whatever does not couple into its objective (`selection-through-couplings`), yet diverges twice from the formal framework. First, Firewall 2 (`what-the-dynamics-leave-open`, 独 ⊭) proves that dynamics never absorb or settle normative grounds: an ignored normative demand is uncoupled, not refuted or rendered impossible. Second, coupling blindness is contingent on selector design, not a metaphysical fate ruling out re-coupling.",
+    "zh": "埃吕尔敏锐看到选择子对未接入目标之物失明（`selection-through-couplings`），但与本论在两处相分：其一，律义之界（`what-the-dynamics-leave-open`，独 ⊭）证明动力学永不吞并或消解规范根据——未被计入不等于被否定；其二，耦合盲区取决于选择子构造，而非宿命式不可重耦。"
+   },
+   "targets": [
+    {
+     "record": "selection-through-couplings",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-selection-through-couplings",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: selection acts identically across differences outside what couples into its selector.",
+      "zh": "定理：选择对未接入选择子的差异一视同仁。"
+     },
+     "standing": {
+      "record": "selection-through-couplings",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-the-dynamics-leave-open",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open",
+     "part": "二不推 · 独",
+     "role": "limit",
+     "says": {
+      "en": "Theorem: no dynamics-only law entails or closes normative significance (独 ⊭).",
+      "zh": "定理：没有任何纯动力学规律能蕴涵或封闭规范意义（独 ⊭）。"
+     },
+     "standing": {
+      "record": "what-the-dynamics-leave-open",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Formal separation between uncoupled selector blindness (P1) and normative independence (`独 ⊭`).",
+    "zh": "将耦合盲区（P1）与规范独立性（`独 ⊭`）在形式上严格分开。"
+   },
+   "source_adds": {
+    "en": "Sociological claim that technical civilization eliminates external moral governance.",
+    "zh": "关于技术文明消除外部道德治理的社会学断定。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-illich-convivial-tools",
+   "name": {
+    "en": "Illich: convivial vs. manipulative tools",
+    "zh": "伊利奇：共融工具（convivial）与操纵性工具"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "I. Illich, Tools for Conviviality (1973)",
+    "locator": "ch. 2, \"Convivial Reconstruction\" (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Convivial tools give each person the greatest opportunity to enrich the environment with the fruits of their own vision and autonomous action without controlling others; manipulative tools turn users into dependent clients of an industrial apparatus.",
+    "zh": "共融工具赋予人自主施展与丰富环境的余地而不宰制他人；操纵性工具则把使用者变成对工业机器与专家系统的依附客体。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "In L1 (`non-possessive-support`), enabling support and possessive capture agree along one coupled reserve orbit yet split sharply upon unilateral exit (`possessive_vs_enabling_coupled_reserve_fiber_split`), and indispensable retainers crash dependents on exit whereas self-effacing handoffs preserve autonomy (`indispensability_trap_vs_self_effacing_handoff`, `openInterface_preserves_internal_autonomy`). This reproduces Illich’s structural distinction between enabling tools and dependency-creating apparatuses, while leaving his political ideals of joyful austerity outside the theorem.",
+    "zh": "在 L1（`non-possessive-support`）中，赋能式支撑与占有式捕获在耦合轨道上完全重合，却在单方退出时发生纤维分裂（`possessive_vs_enabling_coupled_reserve_fiber_split`）；不可替代的支配者会在退出时导致崩塌，而自退交接则保持自主性（`indispensability_trap_vs_self_effacing_handoff`）。这在结构上严格重现伊利奇对共融工具与操纵性工具的区分，而其政治与审美理想仍属源文本溢出部分。"
+   },
+   "targets": [
+    {
+     "record": "non-possessive-support",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L1 zero-axiom): enabling support separates from possessive indispensability traps on exit and preserves internal autonomy.",
+      "zh": "定理（L1 零公理）：赋能支撑在退出时与占有式不可替代陷阱分离，并保持内部自主。"
+     },
+     "standing": {
+      "record": "non-possessive-support",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (L1): plural substrate-coupled coupling preserves open viability against asymmetric capture or collusive uniformity.",
+      "zh": "定理（L1）：多元基底耦合相比单向捕获或合谋均一化更能维持开放存续。"
+     },
+     "standing": {
+      "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Constructive fiber-split proof showing why coupled performance metrics cannot distinguish convivial enabling from possessive lock-in until exit is tested.",
+    "zh": "构造性纤维分裂证明：仅看耦合期表现无法区分共融赋能与占有式依附，唯有退出测试能分离二者。"
+   },
+   "source_adds": {
+    "en": "Normative ideal of joyful austerity, participatory democracy, and historical critique of industrial professions.",
+    "zh": "关于节制之乐、参与式民主及对现代专业垄断历史批判的规范立场。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-illich-radical-monopoly",
+   "name": {
+    "en": "Illich: radical monopoly",
+    "zh": "伊利奇：激进垄断（radical monopoly）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "I. Illich, Tools for Conviviality (1973)",
+    "locator": "ch. 3, \"The Multiple Balance\", section on radical monopoly (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Radical monopoly occurs when an industrial product or compulsory infrastructure crowds out non-market, self-directed capacities (such as walking displaced by highways), leaving people unable to satisfy basic needs without buying into the monopoly.",
+    "zh": "当某种工业产品或强制性基础设施挤出非市场、自主的能力（如高速公路挤出步行能力），使人无法不依赖该体系而满足基本需要时，即构成激进垄断。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "Radical monopoly matches the conjunction of reading fixation (`where-a-reading-locks`), rule-shaping capture (`shaping-the-rule-selected-by-what-comes-back`), and assimilation/indispensability collapse (`non-possessive-support`: `assimilation_collapses_while_plurality_survives`), where replacing diverse local modes with one compulsory channel leaves dependents below floor when the channel fails or excludes them.",
+    "zh": "激进垄断对应读法固定（`where-a-reading-locks`）、规则塑造捕获（`shaping-the-rule-selected-by-what-comes-back`）与同化坍缩（`non-possessive-support`：`assimilation_collapses_while_plurality_survives`）的组合：用单一强制通道取代多元自主路径，致使依赖者在失灵或被排除时跌破底线。"
+   },
+   "targets": [
+    {
+     "record": "where-a-reading-locks",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-where-a-reading-locks",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: once all standing carriers share a fixed reading closed under revision, alternative practices vanish unless held outside.",
+      "zh": "定理：一旦所有现存载体皆持封闭固定的读法，替代实践即被抹除。"
+     },
+     "standing": {
+      "record": "where-a-reading-locks",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "shaping-the-rule-selected-by-what-comes-back",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: shapers entrench the rule that returns cost-covering advantage to them.",
+      "zh": "定理：规则塑造者会固着回报覆盖代价的规则。"
+     },
+     "standing": {
+      "record": "shaping-the-rule-selected-by-what-comes-back",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "non-possessive-support",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (L1): imposing a coarser homogeneous code destroys headroom while plurality survives.",
+      "zh": "定理（L1）：强加单一粗糙编码耗尽余量，而多元共存得以存续。"
+     },
+     "standing": {
+      "record": "non-possessive-support",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact arithmetic conditions for when homogeneous assimilation collapses reserve headroom vs. plural coexistence.",
+    "zh": "给出同化式垄断何时耗尽余量、多元路径如何保持余量的精确算术条件。"
+   },
+   "source_adds": {
+    "en": "Legal, spatial, and cultural crowding-out of vernacular self-reliance across transport, schooling, and medicine.",
+    "zh": "交通、教育与医疗中对乡土自持能力的法律与空间排挤。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-illich-counterproductivity",
+   "name": {
+    "en": "Illich: second-watershed counterproductivity",
+    "zh": "伊利奇：第二分水岭与反生产力（counterproductivity）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "I. Illich, Tools for Conviviality (1973); Medical Nemesis (1975)",
+    "locator": "ch. 1, \"Two Watersheds\" (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Beyond a first watershed where a tool successfully cures a need, crossing a second scale threshold makes the institution systematically counterproductive—producing the very illness, congestion, or ignorance it claims to remedy.",
+    "zh": "跨过有效解决需求的第一分水岭后，若越过第二尺度阈值，制度与技术会转为系统性反生产力——反而制造它本欲消除的疾病、拥堵或无知。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "P2 gives exact conditions for threshold reversal: when an institution optimizes along a coupled family while omitting dependent requirements (`represented-boundary-against-dependence`), when draws exceed regime renewal (`margin-of-a-regime`), or when an optimum with room drains what lies beyond (`what-an-optimum-does-beyond-what-couples-in`). This scopes Illich’s two-watershed pattern: reversal is conditional on omitted dependencies and headroom deficits rather than an inevitable law of all scale growth.",
+    "zh": "P2 给出阈值反转的精确条件：当表征边界遗漏实际依赖（`represented-boundary-against-dependence`）、消耗越过体制更新余量（`margin-of-a-regime`），或有余地的最优化压低耦合之外时（`what-an-optimum-does-beyond-what-couples-in`），系统便自我拆台。这界定了伊利奇第二分水岭的适用域：反生产力源自遗漏依赖与余量赤字，而非一切尺度增长的必然宿命。"
+   },
+   "targets": [
+    {
+     "record": "represented-boundary-against-dependence",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-represented-boundary-against-dependence",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (World): omitting a required condition causes one’s own draw to undermine one’s own support.",
+      "zh": "定理（World）：遗漏必要条件会使自身汲取反过来摧毁自身支撑。"
+     },
+     "standing": {
+      "record": "represented-boundary-against-dependence",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "margin-of-a-regime",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-margin-of-a-regime",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: once draw crosses the point of no return above regime renewal, support collapses.",
+      "zh": "定理：当汲取越过更新余量的不归点，支撑即告崩溃。"
+     },
+     "standing": {
+      "record": "margin-of-a-regime",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-an-optimum-does-beyond-what-couples-in",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: optimizing a partial family with room pushes everything outside the family to its lowest bound.",
+      "zh": "定理：在有余地时优化局部族会将族外一切压至最低界。"
+     },
+     "standing": {
+      "record": "what-an-optimum-does-beyond-what-couples-in",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Distinguishes omitted-requirement self-undermining (`Omitted.loses_own`) from regime-renewal margin thresholds.",
+    "zh": "区分遗漏依赖自毁与体制更新余量阈值两类不同反转机制。"
+   },
+   "source_adds": {
+    "en": "Historical-institutional diagnosis of iatrogenesis and paradoxical institutional scale across modern sectors.",
+    "zh": "对现代医疗医源性损害与制度悖论的历史制度诊断。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-winner-artifacts-politics",
+   "name": {
+    "en": "Winner: artifacts have politics",
+    "zh": "温纳：人工物具有政治性"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "L. Winner, \"Do Artifacts Have Politics?\" (Daedalus 109(1), 1980)",
+    "locator": "pp. 121-136, two ways technical arrangements embody politics (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Technical artifacts are not neutral vessels awaiting political use; they embody political arrangements both when deliberately designed to include/exclude groups and when inherently linked to centralized or decentralized forms of authority.",
+    "zh": "技术人工物并非等待政治使用的中立容器；无论是被有意设计来排斥或规训特定群体，还是结构性地要求集中或分散权威，器物本身即固化了政治安排。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "P1 captures the structural mechanism: every interface and coupling architecture filters what differences can be registered (`selection-through-couplings`), and designers or winners who shape the rule lock in asymmetric returns (`shaping-the-rule-selected-by-what-comes-back`). The scope limit is `独 ⊭` (`what-the-dynamics-leave-open`): coupling geometry encodes selective bias and constraint, while political legitimacy, justice, and democratic accountability belong to normative evaluation outside bare dynamics.",
+    "zh": "P1 刻画其结构机制：接口与耦合架构本身筛选何种差异得以被登记（`selection-through-couplings`），而规则塑造者可借此锁定非对称回报（`shaping-the-rule-selected-by-what-comes-back`）。其边界在于 `独 ⊭`（`what-the-dynamics-leave-open`）：耦合结构编码了选择偏置与约束，但政治正当性与正义仍属动力学之外的规范评价。"
+   },
+   "targets": [
+    {
+     "record": "selection-through-couplings",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-selection-through-couplings",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: what a selector registers is fixed by its coupling structure; everything uncoupled is invisible to it.",
+      "zh": "定理：选择子所见由其耦合结构决定，未耦合之物对其隐形。"
+     },
+     "standing": {
+      "record": "selection-through-couplings",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "shaping-the-rule-selected-by-what-comes-back",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-shaping-the-rule-selected-by-what-comes-back",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: actors able to shape selection rules lock advantage when private return covers cost.",
+      "zh": "定理：能塑造选择规则者在回报覆盖成本时锁定优势。"
+     },
+     "standing": {
+      "record": "shaping-the-rule-selected-by-what-comes-back",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-the-dynamics-leave-open",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open",
+     "part": "二不推 · 独",
+     "role": "limit",
+     "says": {
+      "en": "Theorem: dynamics-only models do not settle political justice or normative legitimacy (独 ⊭).",
+      "zh": "定理：纯动力学模型不裁决政治正义或规范正当性（独 ⊭）。"
+     },
+     "standing": {
+      "record": "what-the-dynamics-leave-open",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Separates formal coupling-encoded asymmetry from normative legitimacy claims (`独 ⊭`).",
+    "zh": "严格区分耦合编码的非对称性与规范正当性判断（`独 ⊭`）。"
+   },
+   "source_adds": {
+    "en": "Historical-political case studies (such as bridge heights, mechanical harvesters, and nuclear governance) and democratic theory of technology.",
+    "zh": "关于桥梁限高、机械收割机、核能治理等历史案例与技术民主理论。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-winner-infrastructural-lockin",
+   "name": {
+    "en": "Winner: infrastructural lock-in and unequal bearing",
+    "zh": "温纳：基础设施锁定与非对称代价承担"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "L. Winner, \"Do Artifacts Have Politics?\" (1980); The Whale and the Reactor (1986)",
+    "locator": "On durable physical-institutional commitments and asymmetric social bearing (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Once built into concrete, law, and habit, large sociotechnical infrastructures freeze choices across generations and distribute maintenance burdens, risks, and exclusions asymmetrically onto groups excluded from design.",
+    "zh": "大型社会技术基础设施一旦固化为实体工程、法规与习惯，便跨代冻结选择空间，并将风险、维护代价与排斥非对称地转嫁给未参与设计者。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "This aligns with three checked laws: under `closed-capture`, losses outside the rule’s share accumulate without triggering revision; under `represented-boundary-against-dependence`, an arrangement covering its own requirements can still undermine uncounted dependents; and `bipolar-open-tower-four-layer-and-four-wall-cone` (`PluralHarmonicNexus` / `solipsistic_agency_drains_shared_substrate`) proves that one-sided capture drains a shared substrate while remaining distinct from plural substrate-coupled coexistence.",
+    "zh": "此命题与三条已核查定理相合：`closed-capture` 表明份额之外的损失累积而不触发规则修正；`represented-boundary-against-dependence` 表明守住自身条件的边界仍可削弱他人支撑；`bipolar-open-tower-four-layer-and-four-wall-cone` 证明单边捕获会掏空共享基底并耗竭依存者。"
+   },
+   "targets": [
+    {
+     "record": "represented-boundary-against-dependence",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-represented-boundary-against-dependence",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (World): a boundary covering one formation’s own requirements can still undermine another formation’s support.",
+      "zh": "定理（World）：覆盖自身所需条件的边界仍可破坏他者支撑。"
+     },
+     "standing": {
+      "record": "represented-boundary-against-dependence",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: unread losses outside the share grow indefinitely without unlocking the captured rule.",
+      "zh": "定理：份额之外的未读损失可无限增长而不打破捕获闭环。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (L1): one-sided substrate-blind capture drains shared substrate viability while plural responsive coupling preserves it.",
+      "zh": "定理（L1）：单边无视余量的捕获耗空共享基底，多元响应式耦合则维持之。"
+     },
+     "standing": {
+      "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact separation between one-sided capture, collusive uniformity, and substrate-coupled plural viability (`plural_harmony_three_way_separation`).",
+    "zh": "精确分离单边捕获、合谋均一与基底耦合多元共存三类结构。"
+   },
+   "source_adds": {
+    "en": "Material durability of physical/legal infrastructures and normative demands for participatory technological citizenship.",
+    "zh": "物理与法律基础设施的物质惯性以及参与式技术公民权诉求。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-ihde-embodiment-hermeneutic",
+   "name": {
+    "en": "Ihde: four human-technology-world relations",
+    "zh": "伊德：人—技术—世界四重关系（具身/诠释/它异/背景）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "D. Ihde, Technology and the Lifeworld (1990)",
+    "locator": "ch. 5, \"Program One: A Phenomenology of Technics\" (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Human experience is mediated through four structural relations with instruments: embodiment (glasses worn as transparent extension), hermeneutic (reading a gauge or text), alterity (interacting with technology as quasi-other), and background (ambient climate/grid conditioning experience unnoticed).",
+    "zh": "人的经验通过四类基本结构与技术中介相连：具身关系（如透明延伸感官的眼镜）、诠释关系（读取仪表或文本）、它异关系（将技术视为准他者互动）以及背景关系（在后台悄然塑形环境）。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "While P1 and P4 model observation-factored policies, endogenous discovery of probe coordinates, and distinctions between classical and non-commuting readouts (`readings-within-what-they-read`, `universal-process-kernel-and-classicality-separations`, `endogenous-discovery-and-open-feature-emergence`), Ihde analyzes first-person intentionality, perceptual transparency, and lifeworld background—phenomenological categories absent from discrete state-transition kernels.",
+    "zh": "P1 与 P4 虽刻画依赖观测的策略、内生探针坐标发现以及经典/非对易读取分离，但伊德分析的是第一人称意向性、知觉透明性与生活世界背景——这些现象学范畴在离散状态转移核中并无对应。"
+   },
+   "targets": [
+    {
+     "record": "readings-within-what-they-read",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-readings-within-what-they-read",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: formal readings act as maps inside the represented unfolding, blind to distinctions outside their readout.",
+      "zh": "定理：形式读法在所读展开内部运作，对读数外差异失明。"
+     },
+     "standing": {
+      "record": "readings-within-what-they-read",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "universal-process-kernel-and-classicality-separations",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: separates classical, observational-quotient, and non-commutative readout layers.",
+      "zh": "定理：分离经典、观测商与非对易读取层。"
+     },
+     "standing": {
+      "record": "universal-process-kernel-and-classicality-separations",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "endogenous-discovery-and-open-feature-emergence",
+     "part": "P4",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: active probing synthesizes grounded coordinates from action-observation histories.",
+      "zh": "定理：主动探针从行动—观测历史中内生合成锚定坐标。"
+     },
+     "standing": {
+      "record": "endogenous-discovery-and-open-feature-emergence",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Formal separation of passive observational quotients vs. active probing and non-commuting instrument disturbance.",
+    "zh": "形式区分被动观测商、主动探针与非对易仪器扰动。"
+   },
+   "source_adds": {
+    "en": "Husserlian/Merleau-Pontyan intentional arcs, bodily transparency, and experiential alterity/background.",
+    "zh": "现象学意向弧、身体透明性以及经验层面的它异与背景质感。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-ihde-magnification-reduction",
+   "name": {
+    "en": "Ihde: magnification-reduction structure of mediation",
+    "zh": "伊德：技术中介的放大—缩减结构"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "D. Ihde, Technics and Praxis (1979); Technology and the Lifeworld (1990)",
+    "locator": "Invariant structure of technological mediation (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Technological mediation is never neutral: every instrument simultaneously magnifies certain features of the world into foreground salience while reducing or screening out others.",
+    "zh": "技术中介绝非中性：任何工具在将世界某些特征放大到前景的同时，必然缩减或遮蔽另一些维度。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "This agrees directly with P1’s quotient-blindness theorems: a readout or summary (`reading-an-answer-through-a-summary`) fixes exact answers only where merged states agree and erases intra-fiber differences, while `what-readings-fix-of-the-unread` proves that lumping forces twins sharing a lump to receive identical predictions. What magnifies one observable quotient structurally blinds the observer to the collapsed fiber.",
+    "zh": "这与 P1 的商盲区定理直接相合：经由摘要或粗粒化读数的判别者必然把同一纤维内的不同状态一视同仁（`reading-an-answer-through-a-summary`），且在分块诱导下对同块未读时刻强制给出相同预测（`what-readings-fix-of-the-unread`）。放大某一可观测商，在结构上必然伴随对被合并纤维的缩减与盲区。"
+   },
+   "targets": [
+    {
+     "record": "reading-an-answer-through-a-summary",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (any type): any readout factoring through a summary cannot separate states merged by that summary.",
+      "zh": "定理：任何通过摘要过滤的读法皆无法分离被摘要合并的状态。"
+     },
+     "standing": {
+      "record": "reading-an-answer-through-a-summary",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-readings-fix-of-the-unread",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-what-readings-fix-of-the-unread",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: selection through a lumping forces twins sharing a lump to agree on every reading.",
+      "zh": "定理：通过粗分块的选择强制同块孪生状态在一切读法上取值一致。"
+     },
+     "standing": {
+      "record": "what-readings-fix-of-the-unread",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact necessary-and-sufficient conditions (`exactReadout_iff_rel_respects`) for when a summary loses no distinction, plus L3 non-commuting probe disturbance.",
+    "zh": "给出摘要何时无损的充要条件，以及 L3 非对易探针的额外扰动代价。"
+   },
+   "source_adds": {
+    "en": "Phenomenological analysis of sensory salience, perceptual focus, and embodied habituation.",
+    "zh": "知觉突显、感知聚焦与身体习惯化的现象学分析。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-ihde-multistability",
+   "name": {
+    "en": "Ihde: multistability of technical artifacts",
+    "zh": "伊德：技术人工物的多重稳定性（multistability）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "D. Ihde, Technology and the Lifeworld (1990); Postphenomenology and Technoscience (2009)",
+    "locator": "Multistability across cultural and practical contexts (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Because no artifact determines a single fixed use, one material configuration admits multiple stable trajectories and meanings across different cultural practices and bodily enactments, though not arbitrarily anything.",
+    "zh": "因没有人工物能唯一决定单一用法，同一物质构造在不同文化实践与身体操演中可呈现出多种稳定轨道与意义（虽非任意）。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "In P4, `open-carrier-emergence-and-non-markov-scope` proves that identical local carrier webs and update rules branch into distinct stable regimes depending on history-policy window and relabeling, and `living-language-dynamics-coevolution-and-open-lexicon` models provisional open morphisms across communities. However, Ihde’s multistability concerns cultural-hermeneutic sedimentations and bodily variation, whereas the formal models treat discrete relabelings and symbolic co-lexicalization.",
+    "zh": "在 P4 中，`open-carrier-emergence-and-non-markov-scope` 证明同一底层载体网可随历史策略窗口与重标定走向不同稳态，`living-language-dynamics-coevolution-and-open-lexicon` 刻画跨社群的临时开放态射。但伊德的多重稳定性聚焦于文化诠释沉淀与身体操演差异，与形式离散模型相分。"
+   },
+   "targets": [
+    {
+     "record": "open-carrier-emergence-and-non-markov-scope",
+     "part": "P4",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: identical discrete carriers admit multiple inequivalent emergent histories and relabeling-invariant regimes.",
+      "zh": "定理：相同离散载体可产生多重不等价的涌现历史与重标定不变体制。"
+     },
+     "standing": {
+      "record": "open-carrier-emergence-and-non-markov-scope",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "living-language-dynamics-coevolution-and-open-lexicon",
+     "part": "P4",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: open-lexicon communities sustain provisional reversible mappings without a single fixed arbiter.",
+      "zh": "定理：开放词表社群可在无单一固定仲裁者下维持可逆临时映射。"
+     },
+     "standing": {
+      "record": "living-language-dynamics-coevolution-and-open-lexicon",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact relabeling invariance (`RenewalWebIso`) and lag-window separation bounds.",
+    "zh": "精确的重标定不变性与滞后窗口分离界。"
+   },
+   "source_adds": {
+    "en": "Cross-cultural perceptual variability and bodily-hermeneutic multistability of artifacts.",
+    "zh": "人工物的跨文化知觉变异与身体—诠释学多重稳定性。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-stiegler-pharmakon",
+   "name": {
+    "en": "Stiegler: technology as pharmakon (cure and poison)",
+    "zh": "斯蒂格勒：作为药与毒（pharmakon）的技术"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "B. Stiegler, What Makes Life Worth Living: On Pharmacology (2010; trans. 2013)",
+    "locator": "ch. 1, \"The Pharmacology of the Spirit\" (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Every technical exteriorization is intrinsically a pharmakon—simultaneously poison (inducing dependency, short-circuiting attention and memory) and cure (constituting the very condition of culture, care, and transindividuation)—demanding ongoing therapeutic practices.",
+    "zh": "一切技术外化本质上都是药毒同源（pharmakon）：既可为毒（诱发依附、短路注意与记忆），又可为药（构成文化、照料与跨个体化的条件），因此要求持续的药理照料实践。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "Stiegler’s structural insight—that one coupled support orbit can host either enabling or dependency—parallels `non-possessive-support` (`possessive_vs_enabling_coupled_reserve_fiber_split`), where identical coupled behavior splits at exit. Yet Stiegler builds a therapeutic and normative pharmacology of care and desire, whereas `evaluative-independence-universal` (`独 ⊭`) holds that formal dynamics leave normative care and therapeutic orientation open.",
+    "zh": "斯蒂格勒关于同一外化技术既可赋能又可致依附的结构洞见，平行于 `non-possessive-support` 中耦合期不可分而在退出处分裂的纤维定理。但斯蒂格勒建构的是关于照料与欲望的规范药理学，而 `evaluative-independence-universal`（独 ⊭）标明形式动力学对规范照料保持开放。"
+   },
+   "targets": [
+    {
+     "record": "non-possessive-support",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L1): possessive capture and enabling support agree on coupled reserve trajectories yet split on exit.",
+      "zh": "定理（L1）：占有式捕获与赋能支撑在耦合轨线上重合，而在退出时分裂。"
+     },
+     "standing": {
+      "record": "non-possessive-support",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (L1): plural responsive coupling preserves viability whereas one-sided capture drains shared substrates.",
+      "zh": "定理（L1）：多元响应耦合维持存续，单边捕获掏空共享基底。"
+     },
+     "standing": {
+      "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "evaluative-independence-universal",
+     "part": "二不推 · 独",
+     "role": "limit",
+     "says": {
+      "en": "Theorem: formal dynamics laws do not entail normative care or evaluative stances (独 ⊭).",
+      "zh": "定理：形式动力学规律不蕴涵规范照料或评价立场（独 ⊭）。"
+     },
+     "standing": {
+      "record": "evaluative-independence-universal",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Proves the impossibility of distinguishing cure-like enabling from poison-like dependence purely from coupled reserve metrics prior to exit testing.",
+    "zh": "证明在退出测试前仅靠耦合储备指标无法分辨赋能之药与依附之毒。"
+   },
+   "source_adds": {
+    "en": "Pharmacological therapeutics, libidinal economy of attention, and Derridean-Simondonian critique of culture.",
+    "zh": "技术药理学治疗实践、注意力的力比多经济学与文化批判。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-stiegler-tertiary-retention",
+   "name": {
+    "en": "Stiegler: epiphylogenesis and tertiary retention",
+    "zh": "斯蒂格勒：外遗传（epiphylogenesis）与第三持留"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "B. Stiegler, Technics and Time, vol. 1 (1994) and vol. 3 (2001)",
+    "locator": "Epiphylogenesis and tertiary retention conditioning primary/secondary retention (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Human memory is shaped by tertiary retention—exteriorized technical traces (tools, writing, archives, digital media)—which transmit past experience outside genetics and retroactively select what individuals perceive and recall.",
+    "zh": "人类记忆受“第三持留”（工具、文字、档案与数字媒介等外化技术痕迹）塑形；它绕开基因传递经验，并反过来筛选个体当下的感知与回忆。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "P4’s `open-carrier-emergence-and-non-markov-scope` models non-Markov history policies whose finite memory window decides which branches can be separated (`historyPolicy_lockstep`, `delay3Policy_succeeds`) and lineage-carried obligations across carrier turnover (`IsMerge.inherits_obligation`); `endogenous-discovery-and-open-feature-emergence` adds history-driven coordinate acquisition. This scopes tertiary retention to discrete policy windows and carrier inheritance, omitting Husserlian time-consciousness.",
+    "zh": "P4 的 `open-carrier-emergence-and-non-markov-scope` 刻画了决定分支可辨别性的非马尔可夫历史策略窗口及跨载体合并的义务继承；`endogenous-discovery-and-open-feature-emergence` 刻画历史驱动的坐标获取。这将第三持留定域为离散历史策略与载体继承机制，未包含胡塞尔式内时间意识现象学。"
+   },
+   "targets": [
+    {
+     "record": "open-carrier-emergence-and-non-markov-scope",
+     "part": "P4",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: non-Markov history policies and carrier merges carry past structural constraints across carrier turnover.",
+      "zh": "定理：非马尔可夫历史策略与载体合并将过往结构约束跨载体延续。"
+     },
+     "standing": {
+      "record": "open-carrier-emergence-and-non-markov-scope",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "endogenous-discovery-and-open-feature-emergence",
+     "part": "P4",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: history-driven suffix splitting synthesizes new grounded observational coordinates.",
+      "zh": "定理：历史驱动的后缀分裂合成新的锚定观测坐标。"
+     },
+     "standing": {
+      "record": "endogenous-discovery-and-open-feature-emergence",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact window-length lockstep bounds (`lag_window_lockstep_wall`) and allocation-conservation across carrier splits/merges.",
+    "zh": "给出历史窗口长度锁步界及载体分裂/合并的分配守恒律。"
+   },
+   "source_adds": {
+    "en": "Husserlian primary/secondary/tertiary retention triad and paleoanthropological epiphylogenesis.",
+    "zh": "胡塞尔式第一/第二/第三持留三元结构与古人类学外遗传论。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-stiegler-proletarianization",
+   "name": {
+    "en": "Stiegler: proletarianization and cognitive atrophy",
+    "zh": "斯蒂格勒：无产阶级化与认知/实践能力萎缩"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "B. Stiegler, For a New Critique of Political Economy (2010); Taking Care of Youth (2010)",
+    "locator": "Proletarianization as loss of savoir-faire and savoir-vivre via automatisms (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Proletarianization is the systematic loss of practical know-how (savoir-faire) and art of living (savoir-vivre) when automated technical systems exteriorize and short-circuit human judgment, leaving agents unable to act or evaluate once the apparatus stops.",
+    "zh": "无产阶级化是指当自动化技术系统将人类判断外化并短路时，主体丧失实践技艺（savoir-faire）与生活技艺（savoir-vivre），一旦装置停摆便无法自主行动或评判。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "Scoped formal counterparts hold in `non-possessive-support` (`indispensability_trap_vs_self_effacing_handoff`: dependence on a non-substitutable retainer crashes upon handoff/exit) and `active-inquiry-deadline-cascade-and-blankets` (`exploration_untaken_silence_collapse`, `passive_exploit_crashes`: foregoing active probing in favor of passive mimicry or cascade alarms collapses headroom when regimes shift). Beyond these discrete headroom and exit conditions, Stiegler’s cultural diagnosis of consumer hyperindustrialization lies outside the theorems.",
+    "zh": "其定域形式对应见于 `non-possessive-support`（依赖不可替代照料者在交接/退出时崩塌）与 `active-inquiry-deadline-cascade-and-blankets`（放弃主动探询而依赖被动利用或级联警报会在状态偏移时崩溃）。超出离散余量与退出条件之外的消费社会文化诊断不在定理覆盖内。"
+   },
+   "targets": [
+    {
+     "record": "non-possessive-support",
+     "anchor": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L1): indispensability traps cause dependent collapse upon carer withdrawal, unlike self-effacing handoffs.",
+      "zh": "定理（L1）：不可替代陷阱导致依附者在撤离时崩溃，有别于自退式交接。"
+     },
+     "standing": {
+      "record": "non-possessive-support",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "active-inquiry-deadline-cascade-and-blankets",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L1): passive exploitation without active probing hits untaken silence and deadline collapse.",
+      "zh": "定理（L1）：不作主动探询的被动利用遭遇未探询沉默与期限崩溃。"
+     },
+     "standing": {
+      "record": "active-inquiry-deadline-cascade-and-blankets",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: closed loops absorb readings into the captured share without registering external loss.",
+      "zh": "定理：封闭环把读法吸收到既有份额中而不登记外部损失。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Quantifies the probe-margin sandwich and exact deadline obstructions separating recoverable probing from collapse.",
+    "zh": "量化主动探询余量夹心与区分可恢复探询和崩溃的精确期限障碍。"
+   },
+   "source_adds": {
+    "en": "Political economy of cognitive/affective deskilling and attention capture by hyperindustrial media.",
+    "zh": "认知与情感去技能化及超工业媒介注意力捕获的政治经济学分析。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-simondon-technical-milieu",
+   "name": {
+    "en": "Simondon: technical object and associated milieu",
+    "zh": "西蒙栋：技术客体与关联境域（milieu associé）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "G. Simondon, Du mode d'existence des objets techniques (1958)",
+    "locator": "Part I ch. 2, \"Évolution de la réalité technique\", associated milieu (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "A concrete technical object is not self-contained; it survives and functions only by conditioning and being conditioned by an associated milieu (e.g., thermal, fluid, or electromagnetic environment) in a recurrent causal loop.",
+    "zh": "具体的技术客体并非自足孤立物；它唯有与一个“关联境域”（如热力、流体或电磁环境）构成相互制约、彼此维续的循环因果环，才能稳定存在与运转。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "In P2, `represented-boundary-against-dependence` formalizes the exact dependency condition: renewal over a represented region keeps activity only where the region covers the conditions the formation actually participates in, and omitting a required condition causes the formation’s own draw to destroy its support. `open-carrier-emergence-and-non-markov-scope` adds carrier renewal across open exchanges. This scopes Simondon’s associated milieu to dependency-covering conditions, without modeling his energetic-ontogenetic invention of technical ensembles.",
+    "zh": "在 P2 中，`represented-boundary-against-dependence` 精确刻画了依赖覆盖条件：表征区域唯有覆盖实际参与的依赖条件方能维续支撑，遗漏条件则导致自身汲取摧毁自身。`open-carrier-emergence-and-non-markov-scope` 补足开放交换下的载体更新。这将关联境域定域为依赖覆盖条件，未形式化其技术群体发生学。"
+   },
+   "targets": [
+    {
+     "record": "represented-boundary-against-dependence",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-represented-boundary-against-dependence",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (World): renewal holds at a step where the region covers required dependencies; omitting one loses own support.",
+      "zh": "定理（World）：当表征区域覆盖所需依赖时更新成立；遗漏则丧失自身支撑。"
+     },
+     "standing": {
+      "record": "represented-boundary-against-dependence",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "open-carrier-emergence-and-non-markov-scope",
+     "part": "P4",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: open carrier webs preserve renewal invariants across birth, split, and merge transitions.",
+      "zh": "定理：开放载体网在诞生、分裂与合并跃迁中保持更新不变量。"
+     },
+     "standing": {
+      "record": "open-carrier-emergence-and-non-markov-scope",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact boundary between self-undermining omission (`Omitted.loses_own`) and dependency-covering renewal.",
+    "zh": "精确刻画遗漏自毁（`Omitted.loses_own`）与依赖覆盖更新的边界。"
+   },
+   "source_adds": {
+    "en": "Techno-geographical mediation (such as the Guimbal turbine) and recurrent causal conditioning of natural and technical milieus.",
+    "zh": "技术—地理中介实例（如甘巴尔水轮机）及自然与技术境域的循环发生学。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-simondon-concretization",
+   "name": {
+    "en": "Simondon: concretization vs. abstract hypertrophy",
+    "zh": "西蒙栋：具体化（concretization）与抽象肥大（hypertrophy）"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "G. Simondon, Du mode d'existence des objets techniques (1958)",
+    "locator": "Part I ch. 1, \"Genèse de l'objet technique\", concretization and hypertrophy (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Technical evolution moves from abstract objects (separate parts solving isolated tasks with mutual interference) toward concrete objects in which each structure becomes overdetermined to serve multiple synergistic functions; adding ad-hoc patches without integration yields abstract hypertrophy.",
+    "zh": "技术演化从各部件孤立拼凑且彼此掣肘的“抽象客体”走向各结构协同兼职的“具体客体”；若不改构而只叠加补丁，便陷入脆弱的“抽象肥大”。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "divergence",
+   "agreement_of": null,
+   "reading": {
+    "en": "In P2/P3, `bipolar-open-tower-four-layer-and-four-wall-cone` proves that four draw walls (coarse, interface, lag, pooled) must fit simultaneously inside reserve headroom or any single wall breaches viability, and `overlap-gap-gluing-and-step-stability` characterizes when local contexts contradict global sections. While these capture the fragility of uncoordinated constraints (abstract hypertrophy), the formal core has no law of positive functional synergy or multi-role overdetermination (concretization).",
+    "zh": "P2/P3 中，`bipolar-open-tower-four-layer-and-four-wall-cone` 证明四壁消耗必须同时落入余量锥内否则单壁即溃，`overlap-gap-gluing-and-step-stability` 刻画局部语境不能粘合为全局截面。这些虽捕捉了“抽象肥大”式冲突之脆弱，但形式核心并无关于正协同或结构兼职具体化的规律。"
+   },
+   "targets": [
+    {
+     "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L1): survival requires all four wall draws to fit headroom simultaneously; single-wall breach breaks viability.",
+      "zh": "定理（L1）：存续要求四壁消耗同时满足余量；任一单壁破缺即溃。"
+     },
+     "standing": {
+      "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "overlap-gap-gluing-and-step-stability",
+     "part": "P3",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: locally consistent constraints fail to glue globally when parity/context obstructions persist.",
+      "zh": "定理：存在奇偶或语境阻障时局部一致约束无法全局粘合。"
+     },
+     "standing": {
+      "record": "overlap-gap-gluing-and-step-stability",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Constructive single-wall breach witnesses and cohomological/parity gluing obstructions.",
+    "zh": "给出单壁破缺构造性见证与局部—全局粘合阻障。"
+   },
+   "source_adds": {
+    "en": "Positive functional synergy, internal resonance, and morphological convergence of mature technical lineages.",
+    "zh": "成熟技术谱系中的正协同、内部共振与形态学趋同。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-simondon-open-machine",
+   "name": {
+    "en": "Simondon: open machine vs. closed automaton",
+    "zh": "西蒙栋：开放机器与封闭自动机"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "G. Simondon, Du mode d'existence des objets techniques (1958)",
+    "locator": "Introduction & Part I ch. 1, margin of indeterminacy and open machines (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "True technical perfection is not rigid automatism—which seals a machine inside predetermined routines—but a high margin of indeterminacy that keeps the machine open and sensitive to external information and human orchestration.",
+    "zh": "真正的技术完善并非僵硬的自动机封闭（把机器锁死在预设例程中），而是保有“不确定性余量”，使机器对外部信息与人类协调保持开放与敏感。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "Directly aligned with P1, P2, and P4 laws: `open-ontology-and-scale-condensation` proves `open_ontology_universal_non_sealing` and shows that fixed observational/carrier capacity misses distinctions at larger stages unless open extensions remain admissible, while `closed-capture` and `continued-change-needs-openness` prove that closed, uncoupled loops cannot register outside losses or sustain continued change.",
+    "zh": "与 P1、P2、P4 定理直接相合：`open-ontology-and-scale-condensation` 证明开放本体论永不封口（`open_ontology_universal_non_sealing`）且固定观测容量必在更大阶段失明；`closed-capture` 与 `continued-change-needs-openness` 证明封闭失敏环既无法登记外部损失亦不能维持持续更新。"
+   },
+   "targets": [
+    {
+     "record": "open-ontology-and-scale-condensation",
+     "part": "P4",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: admissible handoffs preserve obligations while keeping non-sealing extensions open against fixed-capacity blindness.",
+      "zh": "定理：容许交接在保持源义务的同时维持不封口扩展，避免固定容量盲区。"
+     },
+     "standing": {
+      "record": "open-ontology-and-scale-condensation",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: closed loops reading only their own share ignore arbitrary losses outside.",
+      "zh": "定理：只读自身份额的封闭环忽略外部任意增长的损失。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "continued-change-needs-openness",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-continued-change-needs-openness",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: sustained change requires open boundaries rather than closed recurrence.",
+      "zh": "定理：持续变化需要开放边界而非封闭复现。"
+     },
+     "standing": {
+      "record": "continued-change-needs-openness",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Separates anchored non-sealing extensions (which reject wireheading) from unanchored floor collapse.",
+    "zh": "区分带锚定约束的不封口扩展（拒绝篡改底线）与无锚定的底线崩溃。"
+   },
+   "source_adds": {
+    "en": "Human beings as coordinators/conductors among open technical ensembles rather than masters or appendages.",
+    "zh": "人作为开放技术群体之间的协调者与指挥者而非主宰或附庸的定位。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-duhem-quine-holistic-test",
+   "name": {
+    "en": "Duhem-Quine: holistic testing of hypothesis bundles",
+    "zh": "迪昂–奎因：假说群的整体检验与不可孤立证伪"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "P. Duhem, The Aim and Structure of Physical Theory (1906); W. V. O. Quine, \"Two Dogmas of Empiricism\" (1951)",
+    "locator": "Duhem Part II ch. 6 §2; Quine §6 (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "An empirical test never confronts a single isolated hypothesis in a vacuum; it tests a whole conjunctive bundle of theory, auxiliary assumptions, and measuring instruments, so a failed prediction shows error in the bundle without uniquely localizing it.",
+    "zh": "经验检验从不孤立面对单一假说，而是检验由理论、辅助假定与测量仪器共同构成的整体束；预测失败只表明整体束有误，却不能唯一指认错在何处。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "Agrees in discrete form with `what-a-finite-stretch-verifies` (验 ⊭: every reading decomposes into its verifiable hull plus a remainder no finite stretch refutes) and `what-a-course-chosen-through-its-model-does-not-test` (two worlds remain observationally indistinguishable along every act-answer pair they share, leaving candidate components underdetermined). As in Duhem, finite observations refute only the active joint configuration, not an isolated premise alone.",
+    "zh": "在离散形式上与 `what-a-finite-stretch-verifies`（验 ⊭：每个读法分解为可检验壳与任何有限前缀不可证伪之余项）及 `what-a-course-chosen-through-its-model-does-not-test`（两世界在相同行动—回应链上不可分辨，候选组件保持欠定）相合。有穷观测仅否证联合配置，不能孤立定位单一假说。"
+   },
+   "targets": [
+    {
+     "record": "what-a-finite-stretch-verifies",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-what-a-finite-stretch-verifies",
+     "part": "二不推 · 验",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (any type): finite stretches verify open classes only; every reading carries a remainder no finite stretch refutes (验 ⊭).",
+      "zh": "定理（任意类型）：有限延展仅检验开类；每个读法都带有有限延展无法证伪的余项（验 ⊭）。"
+     },
+     "standing": {
+      "record": "what-a-finite-stretch-verifies",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-a-course-chosen-through-its-model-does-not-test",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-what-a-course-chosen-through-its-model-does-not-test",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: worlds agreeing on every action-observation step remain indistinguishable to the formation.",
+      "zh": "定理：在每个行动—观测步一致的两个世界对主体不可分辨。"
+     },
+     "standing": {
+      "record": "what-a-course-chosen-through-its-model-does-not-test",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "a-history-read-off-its-finite-stretches",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-a-history-read-off-its-finite-stretches",
+     "part": "二不推 · 验",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: histories sharing every finite prefix cannot be separated by finite evidence.",
+      "zh": "定理：共享一切有限前缀的历史无法被有限证据分离。"
+     },
+     "standing": {
+      "record": "a-history-read-off-its-finite-stretches",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Topological exactness (`Open classes = verifiable`, `FinitePrefixFirewall`) and constructive indistinguishability criteria across act-observation courses.",
+    "zh": "给出可检验类的拓扑充要刻画与跨行动—观测轨迹的不可分辨准则。"
+   },
+   "source_adds": {
+    "en": "Historical-scientific analysis of experimental apparatus calibration and physical theory holism.",
+    "zh": "科学史上实验仪器校准与物理学整体论的哲学分析。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-duhem-quine-attribution-and-revision",
+   "name": {
+    "en": "Duhem-Quine: underdetermination of web-of-belief revision",
+    "zh": "迪昂–奎因：信念网修正的欠决定性"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "W. V. O. Quine, \"Two Dogmas of Empiricism\" (1951)",
+    "locator": "§6, \"Empiricism without the Dogmas\" (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Any statement in the web of belief can be held true come what may if we make drastic enough adjustments elsewhere in the system; experience underdetermines which auxiliary or core node ought to be revised.",
+    "zh": "只要在信念网其余部分作足够剧烈的调整，网中任何命题都可不论经验如何而维持为真；经验本身不足以唯一决定应修正哪一辅助或核心节点。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "08-METHOD Item 12 cites `验 ⊭ + Quine/Löb`. Formally, `gluing-by-dual-witnesses` and `what-readings-fix-of-the-unread` show exact structural bounds on revision: when local context constraints fail to glue (nonzero obstruction witness), no re-assignment inside the fixed algebra saves global consistency, and within a fixed lumping, revising one hypothesis forces agreement across the entire lump. Thus revision freedom is real up to structural gluing/lumping obstructions, scoping Quine’s unrestricted \"come what may\" claim.",
+    "zh": "08-METHOD 第 12 项曾提及 `验 ⊭ + Quine/Löb`。形式上，`gluing-by-dual-witnesses` 与 `what-readings-fix-of-the-unread` 给出修正自由度的精确结构边界：一旦存在非零粘合对偶见证，固定代数内无任何局部重赋可挽救全局一致性；在固定分块内，改写一处即牵连整块。因而“无论如何皆可维持”须受结构粘合与商空间限制。"
+   },
+   "targets": [
+    {
+     "record": "gluing-by-dual-witnesses",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-gluing-by-dual-witnesses",
+     "part": "P3",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: local context assignments glue globally iff no dual linear/character obstruction witness exists.",
+      "zh": "定理：局部语境赋值能全局粘合当且仅当不存在对偶阻障见证。"
+     },
+     "standing": {
+      "record": "gluing-by-dual-witnesses",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-readings-fix-of-the-unread",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-what-readings-fix-of-the-unread",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: changing a reading inside a lump shifts every twin sharing that lump.",
+      "zh": "定理：同一分块内修改读法必然牵动共享该块的一切状态。"
+     },
+     "standing": {
+      "record": "what-readings-fix-of-the-unread",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-a-finite-stretch-verifies",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-what-a-finite-stretch-verifies",
+     "part": "二不推 · 验",
+     "role": "limit",
+     "says": {
+      "en": "Theorem: finite stretches never uniquely close the remainder (验 ⊭).",
+      "zh": "定理：有限延展永不能唯一封闭余项（验 ⊭）。"
+     },
+     "standing": {
+      "record": "what-a-finite-stretch-verifies",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Dual obstruction witnesses pinpointing when no re-weighting inside a model can rescue consistency, plus diagnostic triage separation.",
+    "zh": "用对偶阻障见证精确标定何时模型内任何调参皆无法自洽，并支撑归因分诊。"
+   },
+   "source_adds": {
+    "en": "Epistemic holism, rejection of the analytic-synthetic distinction, and pragmatic conservatism of minimal mutilation.",
+    "zh": "认识论整体论、对分析—综合二分的拒斥及最小改动原则。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-peirce-abduction",
+   "name": {
+    "en": "Peirce: abduction (retroductive hypothesis formation)",
+    "zh": "皮尔士：溯因推理（abduction）与假说生成"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "C. S. Peirce, Harvard Lectures on Pragmatism (1903); \"A Neglected Argument\" (1908)",
+    "locator": "CP 5.189 (abductive inference schema) and CP 6.469 (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Abduction is the only logical operation that introduces any new idea: confronted with a surprising anomaly C, one posits an explanatory hypothesis A under which C would follow as a matter of course, thereby launching inquiry.",
+    "zh": "溯因是唯一引入新观念的推理形式：面对令人惊异的反常现象 C，提出一个使 C 成为理所当然结果的解释假说 A，从而开启进一步检验与探究。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "In P4 and P2, `endogenous-discovery-and-open-feature-emergence` formalizes oracle-free synthesis of new observational coordinates from anomalous suffix splits (`endogenous_splitting_synthesizes_feasible_coord`) and counterfactual probing separating mimics, while `when-to-inquire-and-when-to-respond` bounds when probing pays against action deadlines. This scopes Peirce’s abduction to discrete history-splitting and probe-margin geometry, without modeling creative semantic insight or instinctual guessing.",
+    "zh": "在 P4 与 P2 中，`endogenous-discovery-and-open-feature-emergence` 形式化了从反常后缀分裂中无预言机地合成新观测坐标及主动探针辨伪；`when-to-inquire-and-when-to-respond` 刻画何时探询优于立即行动的期限权衡。这将皮尔士溯因定域为离散历史分裂与探询余量几何，未刻画直觉猜想与创造性语义洞察。"
+   },
+   "targets": [
+    {
+     "record": "endogenous-discovery-and-open-feature-emergence",
+     "part": "P4",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: action-suffix splitting and active counterfactual probing synthesize new grounded coordinates when fixed distinctions fail.",
+      "zh": "定理：当固定区分失效时，行动后缀分裂与反事实探针合成新的锚定坐标。"
+     },
+     "standing": {
+      "record": "endogenous-discovery-and-open-feature-emergence",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "when-to-inquire-and-when-to-respond",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-when-to-inquire-and-when-to-respond",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: balances the cost of delaying response to inquire against acting under unresolved risk.",
+      "zh": "定理：刻画延迟作答以探询与在未决风险下立即行动之间的代价边界。"
+     },
+     "standing": {
+      "record": "when-to-inquire-and-when-to-respond",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Wald-Chernoff discovery speed walls (`discovery_too_slow_impossibility_wall`) and relabeling-invariant coordinate synthesis.",
+    "zh": "给出发现速度不可行墙（Wald-Chernoff 界）及重标定不变的坐标合成。"
+   },
+   "source_adds": {
+    "en": "Peircean phenomenology of surprise, musement, and natural instinct for guessing.",
+    "zh": "关于惊异感、沉思以及人类猜想本能的皮尔士现象学。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-peirce-fallibilism",
+   "name": {
+    "en": "Peirce: fallibilism and anti-foundationalist self-correction",
+    "zh": "皮尔士：可错论与无绝对基础的自我修正"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "C. S. Peirce, \"The Scientific Attitude and Fallibilism\" (c. 1897); \"Questions Concerning Certain Faculties\" (1868)",
+    "locator": "CP 1.141-175 and CP 5.213-263 (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Knowledge has no infallible Cartesian starting points or self-evident intuitions; every belief stands open to revision by future experience, and rationality rests on a self-correcting method rather than indubitable foundations.",
+    "zh": "知识没有任何不可错的笛卡尔式起点或自明直觉；一切信念都向未来经验的修正敞开，理性立足于可自我修正的探究方法而非不可怀疑的基础。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "Directly aligned with Firewall 1 (`what-a-finite-stretch-verifies`, 验 ⊭: no finite stretch certifies universal truth or refutes non-open remainders) and `self-reference-does-not-certify-itself` (no closed self-referential loop certifies its own adequacy without external premise discharge). Both reject infallible foundations while grounding revisability in explicit structural limits.",
+    "zh": "与模世之界（`what-a-finite-stretch-verifies`，验 ⊭：没有任何有限延展能签发永恒安全证书或消除余项）及 `self-reference-does-not-certify-itself`（封闭自指不能自证其充分性）直接相合。双方皆拒斥不可错基础，并将可修正性扎根于明确的结构边界。"
+   },
+   "targets": [
+    {
+     "record": "what-a-finite-stretch-verifies",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-what-a-finite-stretch-verifies",
+     "part": "二不推 · 验",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (any type): finite observations never certify eternal validity (验 ⊭).",
+      "zh": "定理（任意类型）：有限观测永不证成永恒有效（验 ⊭）。"
+     },
+     "standing": {
+      "record": "what-a-finite-stretch-verifies",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "self-reference-does-not-certify-itself",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-self-reference-does-not-certify-itself",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: self-reference alone cannot certify its own criterion without external conditions.",
+      "zh": "定理：无外部条件时自指本身不能证成自身判准。"
+     },
+     "standing": {
+      "record": "self-reference-does-not-certify-itself",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Formal topological and type-theoretic limits showing why finite prefixes and closed self-reference fail certification.",
+    "zh": "以拓扑与类型论定理精确刻画有限前缀与封闭自指何以无法自证。"
+   },
+   "source_adds": {
+    "en": "Pragmatic maxim, synechism (doctrine of continuity), and anti-Cartesian critique of introspection.",
+    "zh": "实用主义准则、连续论（synechism）及对内省主义的反笛卡尔批判。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-peirce-community-of-inquiry",
+   "name": {
+    "en": "Peirce: community of inquiry and long-run convergence",
+    "zh": "皮尔士：探究共同体与长程极限趋同"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "C. S. Peirce, \"How to Make Our Ideas Clear\" (1878); \"Some Consequences of Four Incapacities\" (1868)",
+    "locator": "CP 5.407 and CP 5.311 (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Truth is the opinion fated to be ultimately agreed upon by all who investigate persistently in an unlimited community of inquiry, and reality is what that long-run convergence represents.",
+    "zh": "真理是无限探究共同体持续探究终究必然达成一致的意见，实在即是该长程极限趋同所表征的对象。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "contrary-reading",
+   "agreement_of": null,
+   "reading": {
+    "en": "Read as a universal claim, long-run convergence is blocked by three proved obstructions: under `a-history-read-off-its-finite-stretches` (验 ⊭), histories sharing every finite stretch remain indistinguishable at every finite stage; under `closed-capture`, a captured community locks onto its own share and never converges toward uncaptured reality; and under `overlap-gap-gluing-and-step-stability`, local step-stable search hits overlap-gap traps without global jumps. Convergence holds only under explicit openness, gluing, and probe-margin conditions.",
+    "zh": "若作普遍必然律读，长程趋同在三条已证阻障前受阻：`a-history-read-off-its-finite-stretches`（验 ⊭）表明共享一切有限前缀的历史在任何有穷阶段皆不可分；`closed-capture` 表明被捕获共同体锁死于既有份额而不趋向未捕获真实；`overlap-gap-gluing-and-step-stability` 表明步态稳定局部搜索受困于重叠间隙。趋同仅在显式开放、可粘合与探询余量条件下局部成立。"
+   },
+   "targets": [
+    {
+     "record": "a-history-read-off-its-finite-stretches",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-a-history-read-off-its-finite-stretches",
+     "part": "二不推 · 验",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: finite-prefix equivalence leaves distinct limiting histories unseparated at every finite step.",
+      "zh": "定理：有限前缀等价使不同极限历史在一切有限步保持未分离。"
+     },
+     "standing": {
+      "record": "a-history-read-off-its-finite-stretches",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "closed-capture",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-closed-capture",
+     "part": "P1",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: closed-capture communities lock permanently onto the share unless external readings intervene.",
+      "zh": "定理：封闭捕获共同体除非引入外部读法，否则永久锁死于份额内。"
+     },
+     "standing": {
+      "record": "closed-capture",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "overlap-gap-gluing-and-step-stability",
+     "part": "P3",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: step-stable local inquiry traps in overlap gaps while global jumps succeed.",
+      "zh": "定理：步态稳定的局部探究受困于重叠间隙，唯有全局跳跃能跨越。"
+     },
+     "standing": {
+      "record": "overlap-gap-gluing-and-step-stability",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Constructive countermodels showing stable consensus on a false/incomplete share and OGP local traps.",
+    "zh": "给出在虚假或残缺份额上达成稳定共识以及重叠间隙局部陷阱的构造性反例。"
+   },
+   "source_adds": {
+    "en": "Regulative hope of an unlimited community of inquiry as a normative ideal of scientific method.",
+    "zh": "作为科学方法范导性理想的无限探究共同体之希望。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-simon-bounded-rationality",
+   "name": {
+    "en": "Simon: bounded rationality and attention/computation limits",
+    "zh": "西蒙：有限理性与注意力/计算限度"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "H. A. Simon, \"A Behavioral Model of Rational Choice\" (1955); The Sciences of the Artificial (1969/1996)",
+    "locator": "Bounded attention, computational cost, and stale-information limits (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Real agents operate under severe limits of information, attention, and computation; rational choice must therefore be studied as procedural adaptation under deadlines and coarse models rather than omniscient utility maximization.",
+    "zh": "现实主体受限于信息、注意力与计算资源；因此理性必须被理解为在期限与粗糙模型约束下的程序性适应，而非全知效用最大化。"
+   },
+   "quote": null,
+   "carried": "carried-in-part",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "Agrees in discrete form with P1/P2 inquiry-margin laws: `the-cost-of-acting-on-old-readings` bounds worst-case error from reading staleness, `active-inquiry-deadline-cascade-and-blankets` proves deadline impossibilities and coupling-distance lag obstructions (`limit_passive_delay_obstruction`, `exploration_deadline_impossibility`), and `when-to-inquire-and-when-to-respond` sets the exact timing trade-off. The account credits Simon (1955) in `08-METHOD` for satisficing and Simon (1954) for public prediction, while leaving procedural heuristics and cognitive psychology unmodeled.",
+    "zh": "与 P1/P2 探询余量定理在离散形式上相合：`the-cost-of-acting-on-old-readings` 界定依据陈旧读法行动的最坏误差；`active-inquiry-deadline-cascade-and-blankets` 证明期限不可能性与耦合延迟障碍；`when-to-inquire-and-when-to-respond` 给出探询与行动的精确时机边界。本论在 `08-METHOD` 征引了西蒙（1955）与（1954），而启发式搜索与认知心理学细节留在源文本侧。"
+   },
+   "targets": [
+    {
+     "record": "the-cost-of-acting-on-old-readings",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-the-cost-of-acting-on-old-readings",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: bounds the minimum worst-case error incurred when acting on stale readings.",
+      "zh": "定理：界定依据滞后读法行动所招致的最小最坏误差。"
+     },
+     "standing": {
+      "record": "the-cost-of-acting-on-old-readings",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "active-inquiry-deadline-cascade-and-blankets",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L1): establishes inquiry-margin sandwich and deadline/lag impossibilities for bounded explorers.",
+      "zh": "定理（L1）：建立受限探询者的余量夹心与期限/延迟不可能性。"
+     },
+     "standing": {
+      "record": "active-inquiry-deadline-cascade-and-blankets",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "when-to-inquire-and-when-to-respond",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-when-to-inquire-and-when-to-respond",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: characterizes when delaying response to inquire improves survival over immediate action.",
+      "zh": "定理：刻画何时延迟作答以探询优于立即行动。"
+     },
+     "standing": {
+      "record": "when-to-inquire-and-when-to-respond",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact Nat margin sandwiches (`exploration_margin_sandwich_viable`), delay obstructions, and cascade capture walls.",
+    "zh": "给出精确自然数余量夹心、延迟障碍与级联捕获墙。"
+   },
+   "source_adds": {
+    "en": "Procedural rationality, heuristic search in problem spaces, and empirical psychology of bounded attention.",
+    "zh": "程序理性、问题空间启发式搜索与有限注意力的经验心理学。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-simon-satisficing",
+   "name": {
+    "en": "Simon: satisficing vs. global optimizing",
+    "zh": "西蒙：满足化（satisficing）与全局最优化"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "H. A. Simon, \"A Behavioral Model of Rational Choice\" (Quarterly Journal of Economics 69, 1955)",
+    "locator": "Aspiration-level threshold and stopping rule (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Rather than searching exhaustively for a global optimum, bounded agents set an aspiration threshold and accept the first alternative that meets or exceeds it (satisficing), adjusting aspirations dynamically as search succeeds or fails.",
+    "zh": "有限理性主体不穷尽搜索全局最优，而是设定抱负阈值，一旦遇到达到或超过阈值的方案即止步采纳（满足化），并随成败动态调整抱负水平。"
+   },
+   "quote": null,
+   "carried": "carried-in-part",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "Explicitly credited in `08-METHOD` and `what-a-set-point-optimum-does-beyond`: set-point/aspiration orders (`Optimum.Drain.satisficingThen`) form a plateau once the threshold is met, neither automatically draining nor automatically protecting what lies beyond the coupled family—protection on the plateau depends on how ties among equal optima are broken. Thus satisficing avoids unbounded optimization drains only when tie-breaking does not select a draining path, and dynamic aspiration adaptation is not modeled.",
+    "zh": "本论在 `08-METHOD` 与 `what-a-set-point-optimum-does-beyond` 中明确征引西蒙（1955）：设定点/抱负阈值序（`satisficingThen`）在达标处形成平台，既不必然压低亦不自动保护耦合族之外的条件——平台上是否保护取决于同最优选项间的选择。本论未形式化抱负水平的动态调适。"
+   },
+   "targets": [
+    {
+     "record": "what-a-set-point-optimum-does-beyond",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-what-a-set-point-optimum-does-beyond",
+     "part": "P2",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: set-point optima form a plateau at the target that places no requirement on conditions outside the set-point family.",
+      "zh": "定理：设定点最优在达标处形成平台，对族外条件不施保护要求。"
+     },
+     "standing": {
+      "record": "what-a-set-point-optimum-does-beyond",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "what-an-optimum-does-beyond-what-couples-in",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-what-an-optimum-does-beyond-what-couples-in",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem (`satisficing_either`): an order rising only to a target neither forces drain nor forces keeping at the plateau.",
+      "zh": "定理（`satisficing_either`）：仅升至目标的序既不必然压低亦不必然保护。"
+     },
+     "standing": {
+      "record": "what-an-optimum-does-beyond-what-couples-in",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "anchor": "theories/becoming/chapters/08-METHOD.md#known-results",
+     "part": "08 §8",
+     "role": "neighbour",
+     "says": {
+      "en": "Credits Simon (1955) satisficing alongside Taylor (2016) quantilizers as neighbours, not containments.",
+      "zh": "将西蒙（1955）满足化与 Taylor（2016）温和优化并列为近邻而非包含。"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Exact separation (`satisficingThen_keeps` vs. drain witnesses) showing tie-breaking at the plateau decides external impact.",
+    "zh": "精确分离平台处的护持与汲取见证，表明平局打破方式决定外部后果。"
+   },
+   "source_adds": {
+    "en": "Sequential search order, dynamic aspiration adjustment, and empirical organizational decision rules.",
+    "zh": "序贯搜索顺序、抱负水平动态调整与组织决策经验规律。"
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
+   "id": "cx-techdiag-simon-near-decomposability",
+   "name": {
+    "en": "Simon: near-decomposability of complex hierarchies",
+    "zh": "西蒙：复杂层级系统的近可分解性"
+   },
+   "domain": "modern-philosophy",
+   "group": "cxg-tech-philosophy-diagnostic",
+   "source": {
+    "work": "H. A. Simon, \"The Architecture of Complexity\" (Proc. Amer. Phil. Soc. 106, 1962); The Sciences of the Artificial (1969/1996)",
+    "locator": "Hierarchy, near-decomposability, and timescale separation (from memory)",
+    "basis": "ai-knowledge"
+   },
+   "sense": {
+    "en": "Complex adaptive systems are overwhelmingly nearly decomposable hierarchies: short-run dynamics are dominated by dense intra-subsystem couplings while weak inter-subsystem couplings govern slow long-run macro behavior across timescales.",
+    "zh": "复杂适应系统多呈“近可分解层级”结构：短期动力学主要由子系统内部高强度耦合主导，而子系统间的弱耦合在更慢的时间尺度上决定宏观行为。"
+   },
+   "quote": null,
+   "carried": "fresh-reading",
+   "relation": "scope",
+   "agreement_of": null,
+   "reading": {
+    "en": "P3 and P4 provide exact mathematical scope conditions for near-decomposability: `open-ontology-and-scale-condensation` (`ContinuousCondensation`: `fastSlow_exact_decay_to_manifold`, `leakage_excess_escapes_tube_witness`) proves when fast-slow scale separation yields contractive macro tubes and when excessive inter-module leakage breaks the tube; `overlap-gap-gluing-and-step-stability` bounds local light-cone modularity (`disjoint_balls_of_far`, `manhattanDist_merge_requires_linear_time`); and `bipolar-open-tower-four-layer-and-four-wall-cone` bounds interface/pooled draw walls.",
+    "zh": "P3 与 P4 为近可分解性给出精确数学定域条件：`open-ontology-and-scale-condensation` 中的快慢尺度凝聚定理证明何时弱泄漏维持宏观收缩管、何时泄漏越界逃逸；`overlap-gap-gluing-and-step-stability` 界定局部光锥模块化范围；`bipolar-open-tower-four-layer-and-four-wall-cone` 界定接口与汇总消耗四壁。"
+   },
+   "targets": [
+    {
+     "record": "open-ontology-and-scale-condensation",
+     "part": "P4",
+     "role": "carries",
+     "says": {
+      "en": "Theorem (L2): fast-slow scale separation induces contractive macro condensation iff cross-fiber leakage stays within bounds.",
+      "zh": "定理（L2）：仅当跨纤维泄漏在界内时快慢尺度分离导出收缩宏观凝聚。"
+     },
+     "standing": {
+      "record": "open-ontology-and-scale-condensation",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "overlap-gap-gluing-and-step-stability",
+     "part": "P3",
+     "role": "carries",
+     "says": {
+      "en": "Theorem: bounded light cones keep distant modules independent up to linear-time merge horizons.",
+      "zh": "定理：有界光锥在线性时间合并视界内保持远距模块独立。"
+     },
+     "standing": {
+      "record": "overlap-gap-gluing-and-step-stability",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+     "part": "P2",
+     "role": "neighbour",
+     "says": {
+      "en": "Theorem: interface and pooled draws break hierarchy viability whenever they breach the four-wall headroom cone.",
+      "zh": "定理：接口与汇总消耗一旦突破四壁余量锥即破坏层级存续。"
+     },
+     "standing": {
+      "record": "bipolar-open-tower-four-layer-and-four-wall-cone",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Sharp leakage-excess countermodels and non-contractive fast-mode counterexamples breaking naive timescale separation.",
+    "zh": "给出突破朴素时间尺度分离的泄漏越界与非收缩快模态反例。"
+   },
+   "source_adds": {
+    "en": "Evolutionary \"watchmaker\" parable (Tempus and Hora) and empirical ubiquity of hierarchical organization.",
+    "zh": "演化“制表匠”寓言（Tempus 与 Hora）及层级组织在经验自然界中的普遍性论证。"
    },
    "absence": null,
    "same_as": null,

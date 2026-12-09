@@ -8862,8 +8862,10 @@
         "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/OPENING.md",
+        "theories/becoming/topics/PRACTICAL-METHODOLOGY.zh.md",
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/USES.md",
+        "theories/becoming/topics/USES.zh.md",
         "tools/research/completion.py"
       ]
     },
@@ -16241,6 +16243,25 @@
         "experiments/polytime-oversight-lab/run_pto_lab.py",
         "experiments/polytime-oversight-lab/test_pto_lab.py",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ]
+    },
+    "theories/becoming/topics/PRACTICAL-METHODOLOGY.zh.md": {
+      "title": "观境·诊病·行动方法论（五步活循）",
+      "local_links": [
+        "AGENTS.md",
+        "README.zh.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "drafts/2026-12-09-dir6-living-wen-lighthouse/LIVING-WEN-OPERATORS-AND-V1-ROADMAP.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
+        "theories/becoming/topics/USES.zh.md",
+        "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.zh.md"
       ]
     },
     "theories/becoming/topics/PROVENANCE.md": {
