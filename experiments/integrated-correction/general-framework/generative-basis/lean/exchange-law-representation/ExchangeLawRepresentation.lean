@@ -7,6 +7,7 @@ import ExchangeLawRepresentation.GeneralizedUnfoldingSpine
 import ExchangeLawRepresentation.GrammarLiftingBoundary
 import ExchangeLawRepresentation.OrderedScaleLifting
 import ExchangeLawRepresentation.CausalConeSelectionBarrier
+import ExchangeLawRepresentation.AdjointLiftTower
 
 /-!
 # ExchangeLawRepresentation — Exchange-Law Representation & Model-to-Grammar Lifting Boundary (`Row EXR1`)
@@ -55,6 +56,15 @@ Item 1 / `theory-of-becoming-foundation`:
      `unexcluded_beyond_coupling`, `apart_only_downstream`, `act_courses_unselected`) directly onto
      `RelationalUnfolding.edge` causal cones via `Kernel.Modal.Closed` (free of `Nat` time and
      finite `present`), instantiated across Walls 1, 2, 4, and 5.
+7. **`ExchangeLawRepresentation.AdjointLiftTower`:**
+   - Constructive P4 Adjoint-Lift Tower (`AdjointLift`, `LiftTower`) breaking base representation
+     blindness via back-projected product guards (`adjoint_lift_breaks_base_fiberSplit`,
+     `adjoint_lift_restores_exact_viability_cert`, `scaleTwin_adjoint_lift_breaks_blindness`),
+     iterative tower refinement (`liftTower_refines_fibers`,
+     `liftTower_monotone_distinguishing_power`, `diagTower_never_closes`), sharp uncoupled-lift
+     counterexample (`uncoupled_lift_preserves_fiberSplit_wall`), and explicit `验 ⊭` / `独 ⊭`
+     boundaries (`finite_prefix_cannot_certify_lift_completeness`,
+     `adjoint_lift_cannot_entail_normative`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive `Init`-only characterizations, sharp countermodels,
@@ -89,6 +99,7 @@ open ExchangeLawRepresentation.GeneralizedUnfoldingSpine
 open ExchangeLawRepresentation.GrammarLiftingBoundary
 open ExchangeLawRepresentation.OrderedScaleLifting
 open ExchangeLawRepresentation.CausalConeSelectionBarrier
+open ExchangeLawRepresentation.AdjointLiftTower
 
 set_option genInjectivity false in
 /-- Master synthesis witness jointly uniting the representation slice, all six obstruction walls,
@@ -119,6 +130,11 @@ structure ExchangeLawRepresentationMasterWitness : Prop where
   causalConeBarrier :
     (∀ m : Nat, ¬ CausalCone wall1Unfolding (some (m + 1)) none) ∧
     (∀ c : TriangleContext, ¬ CausalCone (contextualConeUnfolding c) (outsideTriangleVar c) (contextVars c).1)
+  adjointLiftTower :
+    AdjointLiftBreakWitness scaleLedgerLift stepZeroBalancedViable ∧
+    FiberSplit uncoupledSkeletonLift.liftedObs stepZeroBalancedViable ∧
+    (∀ x y : Nat, diagLiftTower.stageObs 1 x = diagLiftTower.stageObs 1 y →
+      diagLiftTower.stageObs 0 x = diagLiftTower.stageObs 0 y)
 
 /-- **Master Synthesis Theorem (`exchangeLawRepresentationMasterWitness_holds`):**
 Constructs an explicit `0`-axiom witness jointly realizing all six submodules of
@@ -151,6 +167,10 @@ theorem exchangeLawRepresentationMasterWitness_holds :
         (fun _ ha _ hab => absurd hab.1 ha.2)
         ⟨option_some_ne_none, option_some_succ_ne_zero (m := m)⟩).1 rfl,
      wall5_outside_not_in_cone⟩
+  adjointLiftTower :=
+    ⟨scaleTwin_adjoint_lift_breaks_blindness.1,
+     uncoupled_vs_coupled_scaleTwin_contrast.1,
+     liftTower_refines_fibers diagLiftTower (Nat.le_succ 0)⟩
 
 /-- Joint `验 ⊭` and `独 ⊭` boundary theorem across `ExchangeLawRepresentation`. -/
 theorem exchange_law_representation_dual_boundaries (T : Nat)

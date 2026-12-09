@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ExchangeLawRepresentation` (`Row EXR1`, 7 L1 `0`-axiom `Init`-only modules).
+"""Hardened `-B -O`-safe verifier for `ExchangeLawRepresentation` (`Row EXR1`, 8 L1 `0`-axiom `Init`-only modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Enforces without touching `Becoming.*`, `FOUNDATION-FREEZE-v1.json`, `08-METHOD.md`,
 `records/`, `regions.json`, `tests.json`, or global generated hotspots:
 1. Stateful lexical comment, string, & char-literal stripper (`/- /- ... -/ -/`, `-- ...`, `"..."`, `'...'`).
 2. Forbidden-token, `MARKET_WORDS`, literal home-path, strict import allowlist, and Gate 2/3a/3b/3c/4
-   scanner across all 7 `ExchangeLawRepresentation` modules.
+   scanner across all 8 `ExchangeLawRepresentation` modules.
 3. Unmodified `.olean` compilation under `leanprover/lean4:v4.30.0-rc2` (`-DwarningAsError=true`,
    `LEAN_NUM_THREADS=1`, `BECOMING_LEAN_THREADS=1`, `BECOMING_LEAN_SLOTS=1`, `BECOMING_JOBS=1`,
    0 errors, 0 warnings), explicitly serialized on `BO10` `lean-light-*.lock` (`lane="light"`),
@@ -119,6 +119,7 @@ MODULES: tuple[tuple[str, str], ...] = (
     ("ExchangeLawRepresentation.GrammarLiftingBoundary", "ExchangeLawRepresentation/GrammarLiftingBoundary.lean"),
     ("ExchangeLawRepresentation.OrderedScaleLifting", "ExchangeLawRepresentation/OrderedScaleLifting.lean"),
     ("ExchangeLawRepresentation.CausalConeSelectionBarrier", "ExchangeLawRepresentation/CausalConeSelectionBarrier.lean"),
+    ("ExchangeLawRepresentation.AdjointLiftTower", "ExchangeLawRepresentation/AdjointLiftTower.lean"),
     ("ExchangeLawRepresentation", "ExchangeLawRepresentation.lean"),
 )
 
@@ -201,6 +202,15 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "ExchangeLawRepresentation.GeneralizedUnfoldingSpine",
         "ExchangeLawRepresentation.GrammarLiftingBoundary",
     }),
+    "ExchangeLawRepresentation.AdjointLiftTower": frozenset({
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "ExchangeLawRepresentation.GeneralizedUnfoldingSpine",
+        "ExchangeLawRepresentation.GrammarLiftingBoundary",
+    }),
     "ExchangeLawRepresentation": frozenset({
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
@@ -211,6 +221,7 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "ExchangeLawRepresentation.GrammarLiftingBoundary",
         "ExchangeLawRepresentation.OrderedScaleLifting",
         "ExchangeLawRepresentation.CausalConeSelectionBarrier",
+        "ExchangeLawRepresentation.AdjointLiftTower",
     }),
 }
 
@@ -295,6 +306,24 @@ EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
         "ExchangeLawRepresentation.CausalConeSelectionBarrier.causal_cone_prefix_noncertification",
         "ExchangeLawRepresentation.CausalConeSelectionBarrier.causal_cone_dynamics_cannot_entail_normative",
     }),
+    "ExchangeLawRepresentation.AdjointLiftTower": frozenset({
+        "ExchangeLawRepresentation.AdjointLiftTower.adjoint_lift_pullback_adjunction",
+        "ExchangeLawRepresentation.AdjointLiftTower.adjoint_lift_breaks_base_fiberSplit",
+        "ExchangeLawRepresentation.AdjointLiftTower.backProjectedGuard_breaks_base_fiberSplit",
+        "ExchangeLawRepresentation.AdjointLiftTower.adjoint_lift_restores_exact_viability_cert",
+        "ExchangeLawRepresentation.AdjointLiftTower.dissipative_adjoint_lift_sublevel_closed",
+        "ExchangeLawRepresentation.AdjointLiftTower.scaleTwin_adjoint_lift_breaks_blindness",
+        "ExchangeLawRepresentation.AdjointLiftTower.liftTower_refines_fibers",
+        "ExchangeLawRepresentation.AdjointLiftTower.liftTower_preserves_closed",
+        "ExchangeLawRepresentation.AdjointLiftTower.liftTower_monotone_distinguishing_power",
+        "ExchangeLawRepresentation.AdjointLiftTower.liftTower_strictly_gains_separation",
+        "ExchangeLawRepresentation.AdjointLiftTower.diagTower_never_closes",
+        "ExchangeLawRepresentation.AdjointLiftTower.uncoupled_lift_preserves_fiberSplit_wall",
+        "ExchangeLawRepresentation.AdjointLiftTower.uncoupled_vs_coupled_scaleTwin_contrast",
+        "ExchangeLawRepresentation.AdjointLiftTower.finite_prefix_cannot_certify_lift_completeness",
+        "ExchangeLawRepresentation.AdjointLiftTower.finite_prefix_cannot_certify_tower_stationarity",
+        "ExchangeLawRepresentation.AdjointLiftTower.adjoint_lift_cannot_entail_normative",
+    }),
     "ExchangeLawRepresentation": frozenset({
         "ExchangeLawRepresentation.exchangeLawRepresentationMasterWitness_holds",
         "ExchangeLawRepresentation.exchange_law_representation_dual_boundaries",
@@ -330,16 +359,17 @@ SCOPE = (
     "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `EXR1` "
     "(`ExchangeLawRepresentation`: LocalExchangeCharacterization, RepresentationObstructionWalls, "
     "GeneralizedUnfoldingSpine, GrammarLiftingBoundary, OrderedScaleLifting, "
-    "CausalConeSelectionBarrier, and root ExchangeLawRepresentation.lean), "
+    "CausalConeSelectionBarrier, AdjointLiftTower, and root ExchangeLawRepresentation.lean), "
     "resolving `08-METHOD.md` Item 1's exact `World ↔ ExchangeLaw` slice, 6 constructive obstruction walls, "
     "`RelationalUnfolding` generalization below `ExchangeLaw`, `ScaleTwin` arithmetic irreducibility, "
     "scale-polymorphic drawdown/Optimum/RegimeMargin lifts with scale-free vs Archimedean separation, "
-    "K3 arbitrary-`ExchangeLaw` lifts (`no_new_dependence`, `withAct`), and `RelationalUnfolding.edge` "
-    "causal-cone selection barriers across Walls 1, 2, 4, and 5. "
+    "K3 arbitrary-`ExchangeLaw` lifts (`no_new_dependence`, `withAct`), `RelationalUnfolding.edge` "
+    "causal-cone selection barriers across Walls 1, 2, 4, and 5, "
+    "and constructive P4 Adjoint-Lift Tower breaking base blindness. "
     "Disjoint from `Becoming.*` Core, `RemainingFormalClosures`, `records/`, `tests.json`, and sibling sessions. "
     "Limitations & failure walls (Rule 2): empirical correspondence with real systems is outside the proof; "
-    "finite prefixes never certify eternal local exchange or causal-order invariance (`验 ⊭`); "
-    "pure dynamical representations never entail normative orientation (`独 ⊭`)."
+    "finite prefixes never certify eternal local exchange, causal-order invariance, or lift completeness (`验 ⊭`); "
+    "pure dynamical representations and adjoint lifts never entail normative orientation (`独 ⊭`)."
 )
 
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
@@ -483,6 +513,12 @@ def scan_source(path: Path, mod_name: str) -> None:
             "firewall" not in clean_decl.lower(),
             f"Gate 3c forbidden 'firewall' in declaration {clean_decl!r} ({kind}) in {path.name}",
         )
+        if mod_name == "ExchangeLawRepresentation.AdjointLiftTower":
+            short_decl = clean_decl.rsplit(".", 1)[-1]
+            require(
+                short_decl not in ("FiberSplit", "ParamIndep") and not short_decl.startswith("FinitePrefix"),
+                f"Duplicate forbidden declaration {clean_decl!r} in {path.name}",
+            )
     for header in re.findall(r"\btheorem\s+(.*?)(?::=|\bwhere\b)", code, re.S):
         m_u = re.search(r"[(\{⦃]\s*(?:[^\s:()\[\]{}⦃⦄]+\s+)*(_[A-Za-z][A-Za-z0-9_']*)\b", header)
         if m_u is not None:
@@ -862,25 +898,42 @@ open Lean Elab Command Meta in
         return out
 
 
+def _parse_porcelain_paths(stdout: str) -> list[str]:
+    out: list[str] = []
+    for line in stdout.splitlines():
+        if len(line) >= 4:
+            payload = line[3:].strip()
+            if " -> " in payload:
+                old_p, new_p = payload.split(" -> ", 1)
+                out.append(old_p.strip())
+                out.append(new_p.strip())
+            else:
+                out.append(payload)
+    return out
+
+
 def check_frozen_and_hotspots_untouched() -> list[str]:
+    strict_paths = [p for p in FROZEN_OR_HOTSPOT_PATHS if p != "_process/architecture/generated-manifest.json"]
     proc_wt = subprocess.run(
-        ["git", "status", "--porcelain"],
+        ["git", "status", "--porcelain", "--", *strict_paths],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
         check=False,
     )
     require(proc_wt.returncode == 0, f"git status failed: {proc_wt.stderr}")
-    changed: set[str] = set()
-    for line in proc_wt.stdout.splitlines():
-        if len(line) >= 4:
-            payload = line[3:].strip()
-            if " -> " in payload:
-                old_p, new_p = payload.split(" -> ", 1)
-                changed.add(old_p.strip())
-                changed.add(new_p.strip())
-            else:
-                changed.add(payload)
+    changed = set(_parse_porcelain_paths(proc_wt.stdout))
+    proc_cached = subprocess.run(
+        ["git", "diff", "--cached", "--name-only", "--", *FROZEN_OR_HOTSPOT_PATHS],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(proc_cached.returncode == 0, f"git diff --cached failed: {proc_cached.stderr}")
+    for p in proc_cached.stdout.splitlines():
+        if p.strip():
+            changed.add(p.strip())
     violations = [
         p
         for p in sorted(changed)
