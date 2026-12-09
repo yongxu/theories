@@ -11,55 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 11
 
-<a id="module-dc33490521de"></a>
-
-<details>
-<summary>EpistemicConcernUnification.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification.lean`
-
-Imports: `EpistemicConcernUnification.ObservedScopeTruncation`, `EpistemicConcernUnification.SubRankAblationGeometry`, `EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall`, `EpistemicConcernUnification.UnificationCapstone`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-129d6f2a56e0"></a>
-
-<details>
-<summary>DormantFiberAndTwoSidedDegreeWall.lean — 15 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean`
-
-Imports: `RealDynamics.FrobeniusResidual`, `FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_blackbox_blind_yet_lowrank_activatable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L90) | 90 |
-| [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_encoder_activates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L122) | 122 |
-| [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormant_fiber_fin3_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L134) | 134 |
-| [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2_low_degree_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L218) | 218 |
-| [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.two_sided_degree_d_blindness_vs_learning_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L392) | 392 |
-
-Definitions and types:
-
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.repSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L60) (L60)
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.rawGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L64) (L64)
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.encodedMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L68) (L68)
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.dormantDelta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L73) (L73)
-- `structure` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.DormantActivationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L78) (L78)
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Bipolar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L174) (L174)
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L178) (L178)
-- `def` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.conj2Coeffs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L182) (L182)
-- `structure` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.Conj2LowDegreeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L190) (L190)
-- `structure` [EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall.TwoSidedDegreeWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/DormantFiberAndTwoSidedDegreeWall.lean#L201) (L201)
-
-</details>
-
 <a id="module-bc00f2bf1e94"></a>
 
 <details>
@@ -4393,6 +4344,102 @@ Definitions and types:
 - `def` [InfiniteDimOperational.actRightHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/InfiniteDimNoBroadcasting.lean#L1148) (L1148)
 - `def` [InfiniteDimOperational.l2ProdState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/InfiniteDimNoBroadcasting.lean#L1199) (L1199)
 - `def` [InfiniteDimOperational.l2PlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/InfiniteDimNoBroadcasting.lean#L1216) (L1216)
+
+</details>
+
+<a id="module-60d76c2adf32"></a>
+
+<details>
+<summary>MeasureAndCStarBase.lean — 77 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean`
+
+Imports: `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan`, `Mathlib.Probability.Kernel.Composition.MeasureComp`, `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic`, `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order`, `Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap`, `Mathlib.Analysis.InnerProductSpace.l2Space`, `Mathlib.Tactic`, `OperationalSpace.Base`, `OperationalSpace.InfiniteDim`, `OperationalSpace.SimplexBase`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [InfiniteDimOperational.NormedBaseSpace.isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L67) | 67 |
+| [InfiniteDimOperational.signedMeasureTrace_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L82) | 82 |
+| [InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L129) | 129 |
+| [InfiniteDimOperational.signedMeasure_isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L179) | 179 |
+| [InfiniteDimOperational.toSignedMeasure_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L202) | 202 |
+| [InfiniteDimOperational.kernelAct_eq_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L211) | 211 |
+| [InfiniteDimOperational.kernelAct_toSignedMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L234) | 234 |
+| [InfiniteDimOperational.kernelAct_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L243) | 243 |
+| [InfiniteDimOperational.kernelAct_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L264) | 264 |
+| [InfiniteDimOperational.kernelAct_smul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L276) | 276 |
+| [InfiniteDimOperational.kernelAct_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L299) | 299 |
+| [InfiniteDimOperational.kernelAct_maps_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L315) | 315 |
+| [InfiniteDimOperational.markovKernel_comp_univ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L324) | 324 |
+| [InfiniteDimOperational.kernelAct_preserves_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L330) | 330 |
+| [InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L355) | 355 |
+| [InfiniteDimOperational.probabilityMeasure_markovKernel_tv_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L364) | 364 |
+| [InfiniteDimOperational.vectorMeasure_finset_sum_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L391) | 391 |
+| [InfiniteDimOperational.finiteToSignedMeasure_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L401) | 401 |
+| [InfiniteDimOperational.signedMeasureToFinite_finiteToSignedMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L414) | 414 |
+| [InfiniteDimOperational.finiteToSignedMeasure_signedMeasureToFinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L423) | 423 |
+| [InfiniteDimOperational.signedMeasure_finite_simplex_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L447) | 447 |
+| [InfiniteDimOperational.isCStarNonneg_iff_exists_star_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L498) | 498 |
+| [InfiniteDimOperational.isCStarNonneg_star_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L504) | 504 |
+| [InfiniteDimOperational.isCStarNonneg_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L508) | 508 |
+| [InfiniteDimOperational.isCStarNonneg_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L511) | 511 |
+| [InfiniteDimOperational.isCStarLE_iff_sub_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L514) | 514 |
+| [InfiniteDimOperational.isCStarNonneg_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L520) | 520 |
+| [InfiniteDimOperational.isCStarNonneg_smul_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L526) | 526 |
+| [InfiniteDimOperational.isCStarLE_star_mul_norm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L533) | 533 |
+| [InfiniteDimOperational.algebraMap_real_eq_complex_smul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L539) | 539 |
+| [InfiniteDimOperational.isPositiveFunctional_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L549) | 549 |
+| [InfiniteDimOperational.isPositiveFunctional_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L554) | 554 |
+| [InfiniteDimOperational.isPositiveFunctional_smul_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L563) | 563 |
+| [InfiniteDimOperational.positive_functional_hermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L574) | 574 |
+| [InfiniteDimOperational.positive_functional_cauchy_schwarz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L605) | 605 |
+| [InfiniteDimOperational.positive_functional_norm_eq_apply_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L694) | 694 |
+| [InfiniteDimOperational.positive_functional_compress_of_proj_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L731) | 731 |
+| [InfiniteDimOperational.CStarHermSpan.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L786) | 786 |
+| [InfiniteDimOperational.CStarHermSpan.val_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L831) | 831 |
+| [InfiniteDimOperational.CStarHermSpan.val_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L834) | 834 |
+| [InfiniteDimOperational.CStarHermSpan.val_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L837) | 837 |
+| [InfiniteDimOperational.CStarHermSpan.val_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L840) | 840 |
+| [InfiniteDimOperational.CStarHermSpan.val_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L843) | 843 |
+| [InfiniteDimOperational.CStarHermSpan.norm_def](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L846) | 846 |
+| [InfiniteDimOperational.cstarTrace_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L864) | 864 |
+| [InfiniteDimOperational.cstar_norm_le_baseSeminorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L885) | 885 |
+| [InfiniteDimOperational.cstarBaseNormSpace_isSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L903) | 903 |
+| [InfiniteDimOperational.cstarHermSpan_im_eq_zero_of_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L908) | 908 |
+| [InfiniteDimOperational.cstar_effect_diff_le_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L918) | 918 |
+| [InfiniteDimOperational.starAlgHom_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L974) | 974 |
+| [InfiniteDimOperational.UnitalPositiveMap.pullback_isPositive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1012) | 1012 |
+| [InfiniteDimOperational.cstar_unital_positive_baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1047) | 1047 |
+| [InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1064) | 1064 |
+
+Definitions and types:
+
+- `structure` [InfiniteDimOperational.NormedBaseSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L62) (L62)
+- `def` [InfiniteDimOperational.signedMeasureTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L76) (L76)
+- `def` [InfiniteDimOperational.signedMeasureBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L88) (L88)
+- `def` [InfiniteDimOperational.probabilityMeasureToState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L112) (L112)
+- `def` [InfiniteDimOperational.signedMeasureDiracState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L122) (L122)
+- `def` [InfiniteDimOperational.kernelAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L197) (L197)
+- `def` [InfiniteDimOperational.kernelActLinear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L308) (L308)
+- `def` [InfiniteDimOperational.markovKernelPositiveUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L345) (L345)
+- `def` [InfiniteDimOperational.finiteToSignedMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L376) (L376)
+- `def` [InfiniteDimOperational.signedMeasureToFinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L385) (L385)
+- `def` [InfiniteDimOperational.IsCStarNonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L490) (L490)
+- `def` [InfiniteDimOperational.IsCStarLE](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L495) (L495)
+- `def` [InfiniteDimOperational.IsPositiveFunctional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L546) (L546)
+- `def` [InfiniteDimOperational.cstarHermSpanSubmodule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L757) (L757)
+- `structure` [InfiniteDimOperational.CStarHermSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L782) (L782)
+- `def` [InfiniteDimOperational.CStarHermSpan.ofPositive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L850) (L850)
+- `def` [InfiniteDimOperational.cstarTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L855) (L855)
+- `def` [InfiniteDimOperational.cstarBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L870) (L870)
+- `def` [InfiniteDimOperational.cstarNormedBaseSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L897) (L897)
+- `structure` [InfiniteDimOperational.UnitalPositiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L967) (L967)
+- `def` [InfiniteDimOperational.starAlgHomToUnitalPositiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1000) (L1000)
+- `def` [InfiniteDimOperational.UnitalPositiveMap.pullbackUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1020) (L1020)
+- `abbrev` [InfiniteDimOperational.L2Nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1056) (L1056)
+- `abbrev` [InfiniteDimOperational.BoundedOpL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean#L1059) (L1059)
 
 </details>
 

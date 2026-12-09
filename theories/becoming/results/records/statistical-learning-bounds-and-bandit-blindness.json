@@ -149,7 +149,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "3e4508c601026b8accbfdf993efa32efa277a30d9faaef237c69e64127590601"
+      "sha256": "85d6c09022d2e0a449fbd20cfe8c42fe848976c5f75957b5d7706c19c3eae8d2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
@@ -209,12 +209,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "3eabbe19aed66161be409a85aaf6e74cd5a699953fb9a968e9a15239eec432c4"
+      "sha256": "cc1242fdd2d2121fbfab1d835b7732af62d64adc62427de722bac93e1890eec9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/check_statistical_learning_bounds.py",
       "role": "integration",
-      "sha256": "59fe383ee442ebe41497a5b5ecec3c56eac46e883e21d0947ed40386d403164d"
+      "sha256": "cd536575f9057a2c762a857f97d1f7fef4f553d66af807e335ae2b4408088a0e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/test_statistical_learning_bounds_tampers.py",
@@ -224,7 +224,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/tampers.json",
       "role": "provenance",
-      "sha256": "411dec256cf6d8c90a425c497f370e3edca27582aa0d51764ecfde6b7153a197"
+      "sha256": "c899f3f83a6c36aaceb55cb18c57ab24cfc55714d09ea794464b37da11cb364d"
     }
   ],
   "proof_bindings": [

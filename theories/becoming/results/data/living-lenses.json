@@ -2664,7 +2664,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 26,
+      "file_count": 28,
       "direct_pillars": [
         "P1",
         "P2"
