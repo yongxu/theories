@@ -50,6 +50,6 @@
 
 ---
 
-## 三、上游文档协同状态（`07-SIGNIFICANCE.md`、`08-METHOD.md`、`OPEN-QUESTIONS.md`）
+## 三、上游文档协同状态（`07-SIGNIFICANCE.md`、`DEC-2026-CLOSURES-APPENDIX.md`、`08-METHOD.md`、`OPEN-QUESTIONS.md`）
 
-[`07-SIGNIFICANCE.md`](../chapters/07-SIGNIFICANCE.md)（总论题、`§4`、`§4.7` 第三行已接 `effectClosed_satisfies_p2_split` 与三区间重构、`What this chapter does not show` 及 `Open`）已在严守 `check_dossiers.py` 引文锁定的前提下完成直接升级，并与 `HC-TRAIN-204` 对 [`08-METHOD.md`](../chapters/08-METHOD.md#open-items-ranked)（第 12 项）及 [`OPEN-QUESTIONS.md`](../../../OPEN-QUESTIONS.md) 的同步形成零冲突互补。当下真正敞开的实质前沿收束为：实证层面（在真实生物、社会与不同规模 LLM 上检验 MDL 压缩溢出与能力缩放反转）、非马尔可夫/无坐标系从头涌现、真人与敞镜日常实践，以及不可消去的 `独 ⊭` / `验 ⊭` 边界。
+[`07-SIGNIFICANCE.md`](../chapters/07-SIGNIFICANCE.md)（`§4`、`§4.7` 第三行已接 `effectClosed_satisfies_p2_split` 与三区间重构、`What this chapter does not show` 及 `Open`——同时保持首行总论题与全部 `check_dossiers.py` 锁定引文原封不动以维持 `source_drift = 0`）、[`DEC-2026-CLOSURES-APPENDIX.md#item-12-dec-2026`](../results/DEC-2026-CLOSURES-APPENDIX.md#item-12-dec-2026) 以及本综述现已同步更新，并与 `HC-TRAIN-204` 合入主线的 [`08-METHOD.md`](../chapters/08-METHOD.md#open-items-ranked)（第 12 项）及 [`OPEN-QUESTIONS.md`](../../../OPEN-QUESTIONS.md) 形成零漂移、零冲突互补。当下真正敞开的实质前沿收束为：实证层面（在真实生物、社会与不同规模 LLM 上检验 MDL 压缩溢出与能力缩放反转）、非马尔可夫/无坐标系从头涌现、真人与敞镜日常实践，以及不可消去的 `独 ⊭` / `验 ⊭` 边界。
