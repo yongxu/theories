@@ -1,0 +1,17 @@
+{
+  "schema": "om2-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "04e89b637475d02929127ab54ffe1cf6cc73c0c4b1c0b4190bfff529547eaf1d",
+    "modal_mirror_p2.py": "af188e0c5695958436beed06290c9c9baaf4db497b1218f8d63b55e494fb59d1"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  },
+  "metadata": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "track_a_n": 16,
+    "track_b_n": 48,
+    "max_usd": 1.5
+  }
+}
