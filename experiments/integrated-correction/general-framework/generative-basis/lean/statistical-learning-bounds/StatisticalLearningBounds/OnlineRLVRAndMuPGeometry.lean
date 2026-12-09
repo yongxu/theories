@@ -8,6 +8,7 @@ import StatisticalLearningBounds.EdgeOfStabilitySelfStabilization
 import StatisticalLearningBounds.FlatnessStability
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Order.Filter.AtTopBot.Field
@@ -107,8 +108,8 @@ noncomputable def rlvrMultIter {U : Type*} (S : Finset U) (π₀ r : U → ℝ) 
   | 0 => π₀
   | t + 1 => rlvrMultStep S (rlvrMultIter S π₀ r η t) r η
 
-/-- Bernoulli inequality on `[0, 1]`: `1 - k * x ≤ (1 - x)^k` for `0 ≤ x ≤ 1`. -/
-theorem rlvr_bernoulli_ineq {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (k : ℕ) :
+/-- Bernoulli inequality on `(-∞, 1]`: `1 - k * x ≤ (1 - x)^k` for `x ≤ 1`. -/
+theorem rlvr_bernoulli_ineq {x : ℝ} (hx1 : x ≤ 1) (k : ℕ) :
     1 - (k : ℝ) * x ≤ (1 - x) ^ k := by
   induction k with
   | zero =>
@@ -123,10 +124,10 @@ theorem rlvr_bernoulli_ineq {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (k : ℕ) 
 
 /-- Union-bound upper estimate for `pass@k`: `rlvrPassK B π k ≤ k * ∑_{u ∈ B} π(u)`. -/
 theorem rlvr_passK_le_mul {U : Type*} (B : Finset U) (π : U → ℝ)
-    (h0 : 0 ≤ ∑ u ∈ B, π u) (h1 : ∑ u ∈ B, π u ≤ 1) (k : ℕ) :
+    (h1 : ∑ u ∈ B, π u ≤ 1) (k : ℕ) :
     rlvrPassK B π k ≤ (k : ℝ) * ∑ u ∈ B, π u := by
   unfold rlvrPassK
-  have hBern := rlvr_bernoulli_ineq h0 h1 k
+  have hBern := rlvr_bernoulli_ineq h1 k
   linarith
 
 /-- Self-contained Finset sum split along `V ⊆ S`: `∑_{u ∈ V} f u + ∑_{v ∈ S \ V} f v = ∑_{u ∈ S} f u`. -/
@@ -347,7 +348,7 @@ theorem rlvr_entropy_collapse_under_zero_kl {U : Type*} [DecidableEq U] (S V B :
   have hExpDecay :
       Filter.Tendsto (fun t : ℕ => Real.exp (-(t : ℝ) * η * δ)) Filter.atTop (nhds 0) := by
     have hRate : 0 < η * δ := mul_pos hη hδ
-    have hComp : Filter.Tendsto (fun t : ℕ => Real.exp (-((t : ℝ) * (η * δ))))
+    have hComp : Filter.Tendsto (fun t : ℕ => Real.exp (-((η * δ) * (t : ℝ))))
         Filter.atTop (nhds 0) :=
       Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_natCast_atTop_atTop.const_mul_atTop hRate)
     refine hComp.congr (fun t => ?_)
@@ -434,7 +435,7 @@ theorem rlvr_entropy_collapse_under_zero_kl {U : Type*} [DecidableEq U] (S V B :
         rlvrPassK B (π t) k ≤
           ((k : ℝ) * ∑ u ∈ B, π₀ u / π₀ u₀) * Real.exp (-(t : ℝ) * η * δ) := by
       filter_upwards with t
-      have hk := rlvr_passK_le_mul B (π t) (hBNonneg t) (hBLeOne t) k
+      have hk := rlvr_passK_le_mul B (π t) (hBLeOne t) k
       have hMul := mul_le_mul_of_nonneg_left (hBLe t) (Nat.cast_nonneg k)
       linarith
     have hUpLim :
@@ -455,7 +456,7 @@ and bounded reward `r u ∈ [r_min, r_max]`:
    for all `k ≥ 1`;
 4. Whenever `S` has at least two distinct modes, Shannon entropy stays strictly positive
    `0 < rlvrShannonEntropy S qStar`. -/
-theorem rlvr_entropy_floor_preserves_coverage {U : Type*} (S B : Finset U)
+theorem rlvr_entropy_floor_preserves_coverage {U : Type*} [DecidableEq U] (S B : Finset U)
     (π_ref r : U → ℝ) {β r_min r_max : ℝ}
     (hπ : IsFullSupportPrior S π_ref) (hβ : 0 < β)
     (hR : ∀ u ∈ S, r_min ≤ r u ∧ r u ≤ r_max)
@@ -562,7 +563,7 @@ theorem rlvr_entropy_floor_preserves_coverage {U : Type*} (S B : Finset U)
         linarith [(hFloor u₂ hu₂).2]
       · have hPair : qStar u + qStar u₁ ≤ ∑ v ∈ S, qStar v := by
           have hSplit := Finset.add_sum_erase S qStar hu
-          have hMem : u₁ ∈ S.erase u := Finset.mem_erase.mpr ⟨h1, hu₁⟩
+          have hMem : u₁ ∈ S.erase u := Finset.mem_erase.mpr ⟨Ne.symm h1, hu₁⟩
           have hSingle := Finset.single_le_sum
             (fun v hv => (hFloor v (Finset.mem_erase.mp hv).2).2.le) hMem
           linarith
@@ -621,10 +622,9 @@ theorem rlvr_verifier_only_coverage_fiber_split_witness :
     (¬ ∃ d : ℝ → Prop, ∀ π, hasAltCoverage π ↔ d (pass1Proj π)) := by
   intro V B π_cov π_col pass1Proj hasAltCoverage
   have hP1Cov : pass1Proj π_cov = 1 := by
-    simp [pass1Proj, rlvrPass1, V, π_cov, Fin.sum_univ_two]
-    norm_num
+    simp [pass1Proj, rlvrPass1, V, π_cov]
   have hP1Col : pass1Proj π_col = 1 := by
-    simp [pass1Proj, rlvrPass1, V, π_col, Fin.sum_univ_two]
+    simp [pass1Proj, rlvrPass1, V, π_col]
   have hPKCov : rlvrPassK B π_cov 2 = 3 / 4 := by
     simp [rlvrPassK, B, π_cov]
     norm_num
@@ -696,15 +696,18 @@ theorem mup_output_hidden_abs {w : ℕ} (hw : 1 ≤ w) (a b c₁ η₀ e : ℝ) 
     |mupOutputHiddenContrib w a b c₁ η₀ e| =
       |η₀ * e| * (w : ℝ) ^ (1 - 2 * (a + b) - c₁) := by
   have hwPos : (0 : ℝ) < (w : ℝ) := by exact_mod_cast (by omega : 0 < w)
-  have hW1 : ((w : ℕ) : ℝ) = (w : ℝ) ^ (1 : ℝ) := (Real.rpow_one (w : ℝ)).symm
   have hPow :
       (w : ℝ) ^ (-a) * ((w : ℝ) * ((w : ℝ) ^ (-b) * ((w : ℝ) ^ (-c₁) *
           ((w : ℝ) ^ (-a) * (w : ℝ) ^ (-b))))) =
         (w : ℝ) ^ (1 - 2 * (a + b) - c₁) := by
-    rw [hW1]
-    simp only [← Real.rpow_add hwPos]
-    congr 1
-    ring
+    calc (w : ℝ) ^ (-a) * ((w : ℝ) * ((w : ℝ) ^ (-b) * ((w : ℝ) ^ (-c₁) *
+            ((w : ℝ) ^ (-a) * (w : ℝ) ^ (-b)))))
+        = (w : ℝ) ^ (1 : ℝ) * ((w : ℝ) ^ (-a) * (w : ℝ) ^ (-b) * (w : ℝ) ^ (-c₁) *
+            (w : ℝ) ^ (-a) * (w : ℝ) ^ (-b)) := by rw [Real.rpow_one]; ring
+      _ = (w : ℝ) ^ (1 - 2 * (a + b) - c₁) := by
+            simp only [← Real.rpow_add hwPos]
+            congr 1
+            ring
   have hEq :
       mupOutputHiddenContrib w a b c₁ η₀ e =
         -(η₀ * e) * (w : ℝ) ^ (1 - 2 * (a + b) - c₁) := by
@@ -725,14 +728,16 @@ theorem mup_output_readout_abs {w : ℕ} (hw : 1 ≤ w) (a c₂ η₀ e : ℝ) :
     |mupOutputReadoutContrib w a c₂ η₀ e| =
       |η₀ * e| * (w : ℝ) ^ (1 - 2 * a - c₂) := by
   have hwPos : (0 : ℝ) < (w : ℝ) := by exact_mod_cast (by omega : 0 < w)
-  have hW1 : ((w : ℕ) : ℝ) = (w : ℝ) ^ (1 : ℝ) := (Real.rpow_one (w : ℝ)).symm
   have hPow :
       (w : ℝ) ^ (-a) * ((w : ℝ) * ((w : ℝ) ^ (-c₂) * (w : ℝ) ^ (-a))) =
         (w : ℝ) ^ (1 - 2 * a - c₂) := by
-    rw [hW1]
-    simp only [← Real.rpow_add hwPos]
-    congr 1
-    ring
+    calc (w : ℝ) ^ (-a) * ((w : ℝ) * ((w : ℝ) ^ (-c₂) * (w : ℝ) ^ (-a)))
+        = (w : ℝ) ^ (1 : ℝ) * ((w : ℝ) ^ (-a) * (w : ℝ) ^ (-c₂) * (w : ℝ) ^ (-a)) := by
+            rw [Real.rpow_one]; ring
+      _ = (w : ℝ) ^ (1 - 2 * a - c₂) := by
+            simp only [← Real.rpow_add hwPos]
+            congr 1
+            ring
   have hEq :
       mupOutputReadoutContrib w a c₂ η₀ e =
         -(η₀ * e) * (w : ℝ) ^ (1 - 2 * a - c₂) := by
@@ -918,7 +923,7 @@ theorem mup_critical_exponents_unique {η₀ e c_lo c_hi a b c₁ c₂ : ℝ}
 /-! ## Section 3: Gap 4c — Block-Heterogeneous Hessian (`SGD` vs. `AdamW`/`Muon`) & 2-Mode EoS -/
 
 /-- Separable block-diagonal quadratic loss `(1/2) ∑_b L_b x_b²`. -/
-def hetBlockQuadLoss {m : ℕ} (L x : Fin m → ℝ) : ℝ :=
+noncomputable def hetBlockQuadLoss {m : ℕ} (L x : Fin m → ℝ) : ℝ :=
   (1 / 2 : ℝ) * ∑ b : Fin m, L b * (x b) ^ 2
 
 /-- Isotropic GD step on block `b`: `x_b' = (1 - η L_b) x_b`. -/
@@ -1005,7 +1010,7 @@ theorem sgd_heterogeneous_block_stagnation_wall {m : ℕ} (L x₀ : Fin m → �
       ε * |x₀ b_slow| ≤ |hetGdIter η L x₀ t b_slow| := by
     intro ε _ _ t ht
     have h2KLe1 : 2 / κ ≤ 1 := (div_le_one hKappaPos).mpr hKappa
-    have hBern := rlvr_bernoulli_ineq (div_nonneg (by norm_num) hKappaPos.le) h2KLe1 t
+    have hBern := rlvr_bernoulli_ineq h2KLe1 t
     have hMulLe : (t : ℝ) * (2 / κ) ≤ 1 - ε := by
       have h1 : (t : ℝ) * (2 / κ) ≤ (((1 - ε) / 2) * κ) * (2 / κ) :=
         mul_le_mul_of_nonneg_right ht (div_nonneg (by norm_num) hKappaPos.le)
@@ -1105,7 +1110,7 @@ theorem het_misestimated_noise_amplification_wall {m : ℕ} (L L_hat x₀ : Fin 
   have hDiv : ∀ M : ℝ, ∃ t : ℕ, M < |hetPrecondIter α L L_hat x₀ t b| := by
     intro M
     have hRate : 1 < Becoming.Representation.rate (1 - α * (L b / L_hat b)) := by
-      rw [gd_error_step_rate_eq_abs]
+      rw [StatisticalLearningBounds.FlatnessStability.gd_error_step_rate_eq_abs]
       exact hMultGt
     have hxPos : 0 < |x₀ b| := abs_pos.mpr hx₀
     obtain ⟨t, ht⟩ := Becoming.Representation.unbounded_of_one_lt hRate (M / |x₀ b|)
@@ -1149,7 +1154,7 @@ def eos2Hessian (S₁₀ S₂₀ : ℝ) (gS₁ gS₂ z : Fin 2 → ℝ) : Matrix
   Matrix.diagonal ![S₁₀ + eucDot gS₁ z, S₂₀ + eucDot gS₂ z]
 
 /-- Coupled 2-mode Central Flow drift with two independent mode variances `(σ₁², σ₂²)`. -/
-def eos2_coupledCentralFlowDrift {d : ℕ} (η : ℝ) (g gS₁ gS₂ : Fin d → ℝ)
+noncomputable def eos2_coupledCentralFlowDrift {d : ℕ} (η : ℝ) (g gS₁ gS₂ : Fin d → ℝ)
     (σ₁Sq σ₂Sq : ℝ) : Fin d → ℝ :=
   -(η • (g + ((1 / 2 : ℝ) * σ₁Sq) • gS₁ + ((1 / 2 : ℝ) * σ₂Sq) • gS₂))
 
@@ -1206,12 +1211,14 @@ theorem eos2_multi_eigenvalue_central_flow_breakdown {η S₁₀ S₂₀ : ℝ}
     simp [eucDot, e₀, e₁, Fin.sum_univ_two]
   have hEig0 : H *ᵥ e₀ = S₁₀ • e₀ := by
     ext i
+    dsimp only [H, eos2Hessian]
     rw [Matrix.mulVec_diagonal]
-    fin_cases i <;> simp [H, eos2Hessian, e₀, z₀, eucDot, Fin.sum_univ_two]
+    fin_cases i <;> simp [e₀, z₀, eucDot, Fin.sum_univ_two]
   have hEig1 : H *ᵥ e₁ = S₂₀ • e₁ := by
     ext i
+    dsimp only [H, eos2Hessian]
     rw [Matrix.mulVec_diagonal]
-    fin_cases i <;> simp [H, eos2Hessian, e₁, z₀, eucDot, Fin.sum_univ_two]
+    fin_cases i <;> simp [e₁, z₀, eucDot, Fin.sum_univ_two]
   have hMul1 : 2 < η * S₁₀ := by
     have hD := (div_lt_iff₀ hη).mp hS₁
     linarith [mul_comm S₁₀ η]
@@ -1250,13 +1257,11 @@ theorem eos2_multi_eigenvalue_central_flow_breakdown {η S₁₀ S₂₀ : ℝ}
           -(η * (-1 + (1 / 2 : ℝ) * σ₁Sq)) := by
       unfold eos2_coupledCentralFlowDrift eucDot
       simp [gS₁, g, gS₂, Fin.sum_univ_two]
-      ring
     have hD2 :
         eucDot gS₂ (eos2_coupledCentralFlowDrift η g gS₁ gS₂ σ₁Sq σ₂Sq) =
           -(η * (-1 + (1 / 2 : ℝ) * σ₂Sq)) := by
       unfold eos2_coupledCentralFlowDrift eucDot
       simp [gS₁, g, gS₂, Fin.sum_univ_two]
-      ring
     rw [hD1, hD2]
     constructor
     · rintro ⟨h1, h2⟩
