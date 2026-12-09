@@ -139,12 +139,12 @@
 
 ### 5.1 向下折叠（`SD6` + `SD7` + `SD8` + `SD9` → 统一 `ReflexiveEpistemicGame`）
 
-已在 `0`-公理 `Init`-only Lean 4 中完成静态实现与门禁审计（`swarm-lean-loops-b492534a` @ `431f6408b3aebc51e2f1ee2eabf9066fd559bb11`；**一期静态与 Gate 2/3a/3b/3c 全过；二期单线程 `-j 1` Lean 内核编译待 Light Slot B 放行**）：
-- **总包扫描（`check_reflexive_epistemic_game.py --static-only` PASS）：** 扫描 `18` 模块（`17` 子模块 + 根模块，`row: RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8+SD9`），`361` 静态扫描定理 / `846` 声明；`LoopUnificationAndNucleation.lean` SHA-256 `11c4c48c8ca59c92627d2ac5c67f72875e67cf4eba8a969c2183beac4dff8233`（`MODULE_SPECS` 登记 `16` 定理 + `8` 支撑引理）；`test_reflexive_epistemic_game_tampers.py --static-only -v` **`Ran 22 tests — OK (skipped=6)`**（含新增 `test_22`）。
+已在 `0`-公理 `Init`-only Lean 4 中完成 `-DwarningAsError=true`（`-j 1`）内核编译与防篡改全量核验（`459f10f01e0f1d76a82acfd542dab1c7c59c01e0`）：
+- **统一 `ReflexiveEpistemicGame` 收据（`check_reflexive_epistemic_game.py --with-tampers` 与 `--check-only` PASS）：** `18` 模块（`17` 子模块 + 根模块，`row: RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8+SD9`），`authored_axioms: []`，**`916` 顶层定理 / `2667` 声明**（`1751` 定义，`anti_drift_theorems: 361`），`tampers_checked: true`（`22/22` 含 `test_22`），收据 SHA-256 `83523fe0dcb617c545fb4a625674202c3cda86f1157d2b8d705bb63518a093d4`（`LoopUnificationAndNucleation.lean` SHA-256 `8b82bb75f81be3906934d7cc609badac0fb6336df6954f082e475688ba02dfe5`，模块内 `93` 顶层定理、`MODULE_SPECS` 登记 `16` 定理）。
 - **`SD6 → SD8`（`γ = 1` 确定性 `FiniteMDP` 特例折叠）：** `sd6_to_sd8_qVal_eq`、`sd6_to_sd8_optVal_eq_listMax`、`sd6_to_sd8_weak_power_seeking`、`sd6_to_sd8_strict_power_seeking`、`sd6_to_sd8_self_preservation_and_goal_integrity`、`sd6_to_sd8_deterministic_specialization`。
 - **`SD7 ↔ SD8` 四轴关系反转与底座/`AirGapCut` 桥梁：** `sd7_to_sd8_four_axis_mdp_bridge`。
 - **十族大回路统一主定理 + `验 ⊭` + `独 ⊭`：** `nucleation_finite_prefix_never_certifies`（`验 ⊭`）、`grandLoopDynamicsLaw_canonical_holds`、`grand_loop_param_indep`、`grand_loop_mechanics_not_entails_orientation`（`独 ⊭`）、`grand_loop_unification_master_theorem`，以及根模块总见证 `reflexive_grand_loop_unification_witness`（`ReflexiveGrandLoopMasterWitness`）。
-- **`CoAlignmentGrandUnification` 主线接榫扩展（`StrategicStruggleSeamBridge.lean`，SHA-256 `4e0b6e4ea7df6897da222c526d584d402ef43963cdaa07b81cb45336a338db1f`）：** `check_coalignment_grand_unification.py --static-only` PASS（`9` 模块、`225` 静态扫描定理 / `504` 声明）；`test_coalignment_grand_unification_tampers.py -v` **`22/22 OK`**；将 `SD4–SD9` 经 `sssb_coalignment_bridges_sd4_to_sd9_grand_loops`、`sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness`、`sssb_unifiedSD4ToSD9CoAlignLaw_inhabited` 与 `sssb_sd4_to_sd9_dual_honesty_closure` 接入主线。全仓静态门禁 `check_duplicate_theorems.py --check`（`0` 违例 / `0` 新增重名冲突）与 `test_anti_drift_gates`（`15/15 OK`）均 PASS。
+- **`CoAlignmentGrandUnification` 主线接榫扩展（`StrategicStruggleSeamBridge.lean`，SHA-256 `b07748f9bb040c1bcfc12e084dc6ae5bf019be51e7d5ff7828c6baf38af76002`）：** `check_coalignment_grand_unification.py --with-tampers` 与 `--check-only` PASS（`9` 模块、`authored_axioms: []`、**`399` 顶层定理 / `1426` 声明**、`22/22` 防篡改，收据 SHA-256 `a3fb8e7a2682cff751d90d9d331d1fc731619e9ba3860c1432b708f2e1d6bedb`）；将 `SD4–SD9` 经 `sssb_coalignment_bridges_sd4_to_sd9_grand_loops`、`sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness`、`sssb_unifiedSD4ToSD9CoAlignLaw_inhabited` 与 `sssb_sd4_to_sd9_dual_honesty_closure` 接入主线。全仓静态门禁 `check_duplicate_theorems.py --check`（`0` 违例 / `14/16` 基线）与 `test_anti_drift_gates`（`15/15 OK`）均 PASS。
 
 ### 5.2 预注册大回路相变实验台总账（`experiments/grand-loop-phase-lab/`，`用 ▷` × `验 ⊭`）
 
@@ -157,9 +157,9 @@
 | **C · 自发核成破局（`SD9`）** | `H_C1` **PASS**：`C1_healthy_semipermeable_pocket`（`k0 = 2 → kLocCrit = 4 → kCrit = 10`、`r0 = 4.2 >= rMin = 3.0`）实现 `80/80` 核成、终态均值 `k = 22.175`、`0/80` 腐化 | `H_C2_WALL` **DEFEATED**：`C2`（`< rMin`）`0/80` 核成；`C3` 外盾破裂仅 `5/80` 达 `kLocCrit`、`0/80` 核成；`C4` 内向反灌 + `obs_lag = 10` 录得 `80/80` 腐化、`0/80` 核成 |
 | **D · 共学防萎缩（`SD6`）** | `H_D1` **PASS**：`D2_guarded_bidirectional_colearning` 保持 `80/80` 自主性与 `80/80` 迁移存活，对照 `D1` 被动喂答仅 `1/80 = 0.0125` 自主性与 `0/80` 迁移存活 | `H_D2_WALL` **DEFEATED**：`D3_time_margin_depletion_collapse_wall`（`margin = 0.15`、`speed_mult = 2.5`）出现 `91.43%` 探针绕过、`0/80` 自主性与 `0/80` 迁移存活 |
 
-### 5.3 重构后 `Open Mirror` 运行期总账（`tools/non_sovereign_mirror/`，`用 ▷`）
+### 5.3 重构后 `Open Mirror` 运行期总账（`tools/non_sovereign_mirror/`，`用 ▷` — 于 `DMF1` 之后接续落地）
 
-已在 `swarm-mirror-refactor-72f16849` @ `9543d1a99ac39bdabb10818d79a4c4c752d6d5db` 核验（基于 `WENLI2` 后的 `main` `2271746db8`；纯 Python 3 标准库零第三方依赖，保持 `127.0.0.1` 纯本地回环，并与 `DMF1` `swarm-open-mirror-bridge-c3406d51` 正交兼容）：
+已在独立分支 `swarm-mirror-refactor-72f16849` @ `9543d1a99ac39bdabb10818d79a4c4c752d6d5db` 核验（已留存于 `refs/salvage/sd9-mirror-refactor-20261209`，基于 `WENLI2` 后的 `main` `2271746db8`；因 `DMF1` `order: 362` 优先入列，本轮 `SD9` 严守零冲突原则不改动 `tools/non_sovereign_mirror/`，待 `DMF1` 并入 `main` 后无冲突 rebase 跟进）：
 - **模块化拆分：** `detectors.py`、`action_gate.py`、`cards.py`、`loop_tracker.py` 拆出独立模块，同时保留 `mirror_core.py` 作为 100% 向后兼容外观门面（完整重导出 `main` 全部 `32` 个公开符号，`MISSING_EXPORTS: []`，并兼容 `WENLI2` `mirror_grow_candidates`）。
 - **增量 `SD5–SD9` 回路侦测：** `ESCALATION_LOOP_RISK`（`SD8`）、`RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED`（`SD5`/`SD7`）与有界 `CoLearningSessionTracker`（`max_sessions=64`，`SD6`/`SD7`），永不覆盖 `OBSTRUCTED` 或 `验 ⊭`/`独 ⊭`。
 - **单元测试（`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`）：** **`Ran 36 tests` — `OK`**（核验复跑 `1.694s` / 原跑 `2.496s`，零 `__pycache__`）。

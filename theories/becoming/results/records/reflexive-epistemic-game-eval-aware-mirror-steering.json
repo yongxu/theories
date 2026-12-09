@@ -236,23 +236,23 @@
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
       ],
-      "sha256": "2232af89aa5a454e7e537cb41f6d77222ead3281ea9da8250eb06ba9399323c2"
+      "sha256": "ecb0fe38f2eb93527235c45720eff2fa32c064af0d2420c0fc2320d1703980dc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418"
+      "sha256": "83523fe0dcb617c545fb4a625674202c3cda86f1157d2b8d705bb63518a093d4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
       "role": "integration",
-      "sha256": "d9c83a874ee3c0001a724611a431f181aa22992d6341e9418c32b5bf3790e142"
+      "sha256": "6eff83d5040fd6d7d0b9683fb5de5da88e657af4893a7d4e1612c9e37d41f03c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
       "role": "provenance",
-      "sha256": "b6c19cf7e4067cad71b13ad15294cba4196d3330b357c9792ca37e6120ef49bd"
+      "sha256": "bb26f6f5fa3e8fa65ae1861b6b36a7e808989837e4f853d68385fd0d94029647"
     },
     {
       "path": "experiments/live-gpu-resident-guard/RESULTS.md",
@@ -308,6 +308,9 @@
     },
     {
       "en": "2026-12-09 (Row SD8): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding DiscreteMDPAndEndogenousEscalation (unified 17-module receipt 847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418, 820 authored theorems / 2472 authored declarations, 0 axioms, 21/21 tampers)."
+    },
+    {
+      "en": "2026-12-09 (Row SD9): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding LoopUnificationAndNucleation (unified 18-module receipt 83523fe0dcb617c545fb4a625674202c3cda86f1157d2b8d705bb63518a093d4, 916 authored theorems / 2667 authored declarations, 361 anti-drift theorems, 0 axioms, 22/22 tampers)."
     }
   ]
 }
