@@ -8,7 +8,7 @@
   "kind": "target",
   "status": "open",
   "family": "F08",
-  "reviewed_at_utc": "2026-12-08T12:03:00+00:00",
+  "reviewed_at_utc": "2026-12-09T00:50:00+00:00",
   "statement": {
     "en": "Target: establish that the core’s common relations are indispensable across all wisdom under discussion, and thereby the foundational status of the whole core.",
     "zh": "目标：证明 core 的共同关系对所讨论的全部智慧不可省略，从而确立整个 core 的根基地位。"
@@ -1549,8 +1549,8 @@
     }
   ],
   "next_delta": {
-    "en": "Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus formal investigation of the 237 open dynamical links across 35 languages.",
-    "zh": "全核心普遍不可替代性已在 NEVER_CERTIFIED_BY_FINITE_LOGS 边界下于 wisdom-root-necessity-and-rival-assessment 裁定并收窄为 Tier 1 跨表示不变量、Tier 2 编码选择与明示排除域；余下工作为在独立跨厂商 CLI 与人类哲学专家下对 A01..A24 开展盲评，以及推进跨文明账本中横跨 35 种语言的 237 条开放动力学连接。"
+    "en": "Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus the deduplicated open dynamical frontier in `theories/becoming/results/wisdom/` (`682` raw divergence links = `379` normative `独 ⊭`, `78` metaphysical, `147` empirical-historical `验 ⊭`, `77` raw dynamics `open-mechanism` rows across `69` unique sayings -> `46` active sayings after subtracting `23` sayings already relinked in newer theorem passes, `1` withheld unclassified; plus `2` active non-superseded `no-counterpart` `open-mechanism` sayings = `48` combined active `open-mechanism` sayings across `16` languages; `0` untriaged after `sd1-triage.jsonl`, `8` remaining archival `recheck` items, `0` corrupt DjVu OCR remaining).",
+    "zh": "全核心普遍不可替代性已在 NEVER_CERTIFIED_BY_FINITE_LOGS 边界下于 wisdom-root-necessity-and-rival-assessment 裁定并收窄为 Tier 1 跨表示不变量、Tier 2 编码选择与明示排除域；余下工作为在独立跨厂商 CLI 与人类哲学专家下对 A01..A24 开展盲评，以及按引语级去重推进 `theories/becoming/results/wisdom/` 中的真实开放动力学前沿（当前 `682` 条原始分歧账本中：`379` 条属规范立向 `独 ⊭`、`78` 条属形上本体论、`147` 条属经验/历史断言 `验 ⊭`、`1` 条版权保留未分类，`77` 条原始 `open-mechanism` 行对应 `69` 条独立引语——扣除已在新近定理轮次重链覆盖的 `23` 条后实际剩 `46` 条未覆动力学引语，外加 `2` 条未覆 `no-counterpart` 开放机制共 **`48`** 条活跃未证动力学引语，实际分布在 `16` 种语言、`sd1-triage.jsonl` 补齐后 `0` 条未分类；另有 `8` 条馆藏 `recheck` 待补公版底本、`0` 条损坏 DjVu OCR 剩余）。"
   },
   "history": [
     {
@@ -1716,6 +1716,10 @@
     {
       "en": "2026-12-08 (WR1): Audited October foundational studies alongside November–December Lean modules (RelationalNecessity, EvaluativeLegitimacy, NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, EvaluativeIndependence) and the 611-link frontier.md ledger under EXACT_LEAN=0; rejected full-core universal indispensability in favor of a scoped Tier 1/Tier 2/Exclusion verdict, confronted all 5 mandated rival frameworks, and executed the pre-registered 12-dilemma cold-start blind lab recorded in wisdom-root-necessity-and-rival-assessment (3/5 passed, H1/H2 DEFEATED verbatim, NEVER_CERTIFIED_BY_FINITE_LOGS); target stays open awaiting independent cross-vendor/human panel evaluation and the 237 open dynamical links.",
       "zh": "2026-12-08（WR1）：在 EXACT_LEAN=0 下审计 10 月基础研究文稿、11–12 月 Lean 模块（RelationalNecessity、EvaluativeLegitimacy、NonPossessiveSupport、Item12ScopePhaseBoundary、DaoliGrammar/PluralClassicalGrammar、EvaluativeIndependence）及 611 条 frontier.md 账本；否决全核心普遍不可替代性并给出分层 Tier 1/Tier 2/排除域裁定，正面交锋全部 5 路竞争框架，执行预注册 12 困境冷启动盲测实验并记入 wisdom-root-necessity-and-rival-assessment（3/5 通过，H1/H2 逐字记为 DEFEATED，NEVER_CERTIFIED_BY_FINITE_LOGS）；总目标保持 open 以待独立跨厂商/人类专家评审及 237 条开放动力学连接。"
+    },
+    {
+      "en": "2026-12-09 (OM1 bookkeeping sync): Added saying-level deduplication in `tools/research/wisdom.py` (`_dedup_open_frontier`) and `frontier_triage/sd1-triage.jsonl` (`0` untriaged); replaced the stale Dec 6 `237` / `35` language summary in `next_delta` with the audited Dec 9 breakdown (`48` combined active `open-mechanism` sayings across `16` languages, `0` corrupt DjVu OCR, `8` archival `recheck` items).",
+      "zh": "2026-12-09（OM1 账目对齐）：在 `tools/research/wisdom.py` 新增引语级去重（`_dedup_open_frontier`）并补齐 `sd1-triage.jsonl`（`0` 未分类）；将 `next_delta` 中过时的 12 月 6 日 `237` / `35` 语种摘要更新为经核实的分层统计（共 `48` 条活跃未证开放机制引语、分布于 `16` 种语言、`0` 损坏 DjVu OCR、`8` 条待补馆藏 `recheck`）。"
     }
   ],
   "text_versions": [
