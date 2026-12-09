@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T115219.285575Z",
+  "utc": "20261209T054911.682645Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Stratum-1 Lean 4 formalization of Harmony, Beauty, Musical Incommensurability, and the Six-Word Boundary System (真·谐·和·好·美·善) across five zero-axiom Init-only L1 modules (HarmonyCore, TruthAndTimeCore, DiagonalStyleAndSublime, EmbodimentAndCraftCore, SixWordBoundaryFirewall) and two standard-Mathlib L2 dynamical modules (HarmonyPhaseTransitions, EntrainmentAndCraftPhase). Proves Pythagorean comma gluing obstruction, 12-TET minimax optimality vs wolf-fifth trade-offs, Luan/He/Tong/Kong-Zhi separations, anti-illusion OpenPort refutability, path-dependent cadence vs memoryless quotients, style aging He -> Tong, sublime three-way separation, Kuramoto entrainment vs bistable trust escape, and pairwise six-word boundary non-entailments against scalar proxy collapse. Limitations and failure walls: empirical aesthetic correspondence on live human corpora is not proved here (Rule 2 correspondence wall), finite passing observation prefixes never certify eternal premise satisfaction (Non-Entailment 1 / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative obligations (Non-Entailment 2 / 独 ⊭).",
@@ -21,7 +21,7 @@
     "HarmonyAesthetics": "harmony-aesthetics/HarmonyAesthetics.lean"
   },
   "source_sha256": {
-    "HarmonyAesthetics.HarmonyCore": "fef0e8c9c626501bd9099da2a69e9d48ecc19d683441df28b4917b33877bbfee",
+    "HarmonyAesthetics.HarmonyCore": "c9476b8d97b3b0e0f0ef79242a20f235f86352f06274bcc4eb9a87c41aca9243",
     "HarmonyAesthetics.TruthAndTimeCore": "f09a8ba16222fe377b067c7377759d0b7d31435142ad5f43c8260b1ae5dbba5d",
     "HarmonyAesthetics.DiagonalStyleAndSublime": "6498e53e3c832e10ea94f2cbaba2ceb6b1d191b85c0ca1b9943faa713819ed79",
     "HarmonyAesthetics.EmbodimentAndCraftCore": "55c28e037aaeee0408f275ffd23af76b60cbaad2271231e27c38278ca4ac04a0",
@@ -34,7 +34,7 @@
     {
       "module": "HarmonyAesthetics.HarmonyCore",
       "file": "harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean",
-      "sha256": "fef0e8c9c626501bd9099da2a69e9d48ecc19d683441df28b4917b33877bbfee",
+      "sha256": "c9476b8d97b3b0e0f0ef79242a20f235f86352f06274bcc4eb9a87c41aca9243",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -47,11 +47,11 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 687,
-      "total_env_constants": 212,
-      "authored_theorem_count": 45,
-      "authored_def_and_type_count": 94,
-      "compiler_helper_count": 73,
+      "transitive_import_count": 686,
+      "total_env_constants": 201,
+      "authored_theorem_count": 43,
+      "authored_def_and_type_count": 88,
+      "compiler_helper_count": 70,
       "authored_theorems": {
         "HarmonyAesthetics.HarmonicRegime.ofNat_ctorIdx": [],
         "HarmonyAesthetics.NegativeSpaceFrame.hFit": [],
@@ -82,8 +82,6 @@
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_map": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_finList": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_of_lt": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt_succ_false_eq": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.nat_add_sub_cancel_le": [],
@@ -168,12 +166,6 @@
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.list_map_map._f": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_finList._f": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem._f": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._f": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._sunfold": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._unsafe_rec": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq._f": [],
-        "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl._f": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._f": [],
         "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt._sunfold": [],
@@ -338,16 +330,6 @@
         },
         {
           "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.mem_map_of_mem",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl",
           "kind": "theorem",
           "axioms": []
         },
@@ -762,36 +744,6 @@
           "axioms": []
         },
         {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._sunfold",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq._unsafe_rec",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_eq._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBeq_refl._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
           "name": "_private.«harmony-aesthetics».HarmonyAesthetics.HarmonyCore.0.HarmonyAesthetics.natBlt",
           "kind": "definition",
           "axioms": []
@@ -917,7 +869,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 631,
+      "transitive_import_count": 632,
       "total_env_constants": 85,
       "authored_theorem_count": 6,
       "authored_def_and_type_count": 45,
@@ -1259,7 +1211,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 685,
+      "transitive_import_count": 684,
       "total_env_constants": 70,
       "authored_theorem_count": 5,
       "authored_def_and_type_count": 37,
@@ -1542,7 +1494,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 604,
+      "transitive_import_count": 605,
       "total_env_constants": 30,
       "authored_theorem_count": 2,
       "authored_def_and_type_count": 15,
@@ -1679,7 +1631,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 692,
+      "transitive_import_count": 691,
       "total_env_constants": 96,
       "authored_theorem_count": 15,
       "authored_def_and_type_count": 53,
@@ -2123,7 +2075,7 @@
         "Mathlib.Tactic",
         "OperationalSpace.WillemsDissipative"
       ],
-      "transitive_import_count": 5805,
+      "transitive_import_count": 5807,
       "total_env_constants": 16,
       "authored_theorem_count": 7,
       "authored_def_and_type_count": 2,
@@ -2309,7 +2261,7 @@
         "Mathlib.Tactic",
         "OpenConcern.ReplicatorThresholdsTheory"
       ],
-      "transitive_import_count": 5806,
+      "transitive_import_count": 5808,
       "total_env_constants": 15,
       "authored_theorem_count": 3,
       "authored_def_and_type_count": 5,
@@ -2473,7 +2425,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 5814,
+      "transitive_import_count": 5816,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -2485,6 +2437,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 83,
-  "total_authored_declarations": 334
+  "total_authored_theorems": 81,
+  "total_authored_declarations": 326
 }
