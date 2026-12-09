@@ -145,7 +145,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
-      "sha256": "6ac4be9ae4feffebedcb1284007013c9974dba9217d4abfd929d41eca26dd9ee",
+      "sha256": "ceea1a979ae1072657ee260ae7d03760cd0cf3bfe327cec562e7059becd54941",
       "declarations": []
     },
     {
@@ -163,7 +163,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "981d86894ad8fdffde501814b36dd8e5c0cfcaa8b0b92d29da36741c665897f1"
+      "sha256": "aedeb3ce1cca4430373b300c4e7f6f4f93b2fc00693752dd956b1bacddd272a4"
     }
   ],
   "proof_bindings": [

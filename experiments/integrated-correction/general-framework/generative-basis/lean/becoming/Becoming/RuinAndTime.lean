@@ -2,7 +2,7 @@ import Becoming.FreeEnergyCounting
 import Becoming.Typicality
 import Becoming.Loops
 import Becoming.ReadInTime
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Mean wealth and growth on a shared course
@@ -235,7 +235,7 @@ theorem mean_max (p q c a : Nat) (edge : q < p) (stake : a ≤ c) :
     · intro eq
       by_cases full : a = c
       · exact full
-      · have strict := Nat.mul_lt_mul_of_pos_right edge (SupportGated.sub_pos_of_lt (Nat.lt_of_le_of_ne stake full))
+      · have strict := Nat.mul_lt_mul_of_pos_right edge (Naturals.sub_pos_of_lt (Nat.lt_of_le_of_ne stake full))
         exact absurd eq (Nat.ne_of_lt (Nat.lt_of_lt_of_le (Nat.add_lt_add_left strict _)
           (Nat.le_of_eq split)))
     · intro full
@@ -263,7 +263,7 @@ theorem survives (c a : Nat) (reserve : a < c) : ∀ w, 0 < weight (c+a) (c-a) w
   | [] => Nat.zero_lt_one
   | true :: w => Nat.mul_pos (Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt (Nat.zero_le _) reserve)
       (Nat.le_add_right _ _)) (survives c a reserve w)
-  | false :: w => Nat.mul_pos (SupportGated.sub_pos_of_lt reserve) (survives c a reserve w)
+  | false :: w => Nat.mul_pos (Naturals.sub_pos_of_lt reserve) (survives c a reserve w)
 
 theorem scale_block (s p q u d : Nat) :
     s^(p+q) * G p q u d = G p q (s*u) (s*d) := by

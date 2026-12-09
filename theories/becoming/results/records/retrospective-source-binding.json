@@ -258,7 +258,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CrossSituational.lean",
       "role": "proof",
-      "sha256": "8aad76154d0d53b60f3fe17fbb40638c159e3fdce08ace9c22a9b048321bf0a2",
+      "sha256": "42ffd2b4e4fe2c54c85697f50cd9c24dc6785a6d0acd73f9de69c318927f3113",
       "declarations": [
         "Becoming.CrossSituational.resolves_explained_iff",
         "Becoming.CrossSituational.resolved_is_target",
@@ -292,7 +292,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
       "role": "proof",
-      "sha256": "394046f2f2e4b255ad78ca65b37fc16282c44870da8d7ef4dedcdbae32723913",
+      "sha256": "f703122172c361683fc9d9afe87b4354f84aeac59546ffd44fbc66fe0a26d5ed",
       "declarations": [
         "Becoming.Courses.run_resolves_explained_iff"
       ]
@@ -300,7 +300,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {

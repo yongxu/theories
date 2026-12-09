@@ -2,7 +2,7 @@ import Becoming.LineageRegions
 import Becoming.Continuation
 import Becoming.MutualDependence
 import Becoming.Population
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Regime, not level: what decides a lineage's region, and what the stock sets
@@ -917,7 +917,7 @@ theorem runDown_descended (s : Nat) :
         (Eq.subst
           (motive := fun j => (flow (runDown s)).DescendsAt (web (runDown s)) t j (holder t))
           (hk.trans (congrArg (fun b => !b) hp)).symm
-          (descends (runDown s) t (SupportGated.sub_pos_of_lt lt)))
+          (descends (runDown s) t (Naturals.sub_pos_of_lt lt)))
 
 /-- The run-down is in excess at each of its `s` steps: the pair gives up `s - t` and is given
 `s - (t + 1)`. -/
@@ -926,7 +926,7 @@ theorem runDown_excess (s : Nat) : ∀ k, k < s →
   fun k lt =>
     have lt' : 0 + k < s := Eq.subst (motive := fun u => u < s) (Nat.zero_add k).symm lt
     Nat.lt_of_le_of_lt (Nat.le_of_eq (replenishment_eq (runDown s) (0 + k)))
-      (Nat.lt_of_lt_of_le (Nat.pred_lt (Nat.ne_of_gt (SupportGated.sub_pos_of_lt lt')))
+      (Nat.lt_of_lt_of_le (Nat.pred_lt (Nat.ne_of_gt (Naturals.sub_pos_of_lt lt')))
         (Nat.le_of_eq (uptake_eq (runDown s) (0 + k)).symm))
 
 theorem pred_sign : ∀ a : Nat, Nat.pred a + sign a ≤ a

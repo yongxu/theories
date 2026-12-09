@@ -47,10 +47,10 @@
 {"name": "Becoming.UnitsOfSelection.Transported.lists", "uses": ["Becoming.Reproduction.total_bind", "Becoming.UnitsOfSelection.Relisted.of_eq", "Becoming.total_zero"]}
 {"name": "Becoming.UnitsOfSelection.Transported.no_unit", "uses": []}
 {"name": "Becoming.UnitsOfSelection.Transported.not_own", "uses": []}
-{"name": "Becoming.UnitsOfSelection.Transported.not_spent", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_own", "Becoming.UnitsOfSelection.Transported.composes", "Becoming.UnitsOfSelection.Transported.equal", "Becoming.UnitsOfSelection.Transported.exact_members", "Becoming.UnitsOfSelection.Transported.not_own", "Becoming.UnitsOfSelection.Transported.sized"]}
 {"name": "Becoming.UnitsOfSelection.Transported.sized", "uses": []}
 {"name": "Becoming.UnitsOfSelection.Transported.transmission", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_wholes", "Becoming.UnitsOfSelection.Composes.transmits_iff", "Becoming.UnitsOfSelection.Transported.composes", "Becoming.UnitsOfSelection.Transported.equal", "Becoming.UnitsOfSelection.Transported.equal_next", "Becoming.UnitsOfSelection.Transported.exact_members"]}
 {"name": "Becoming.UnitsOfSelection.Transported.within", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.UnitsOfSelection.flatMap_nil"]}
+{"name": "Becoming.UnitsOfSelection.Transported.within_unequal", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_own", "Becoming.UnitsOfSelection.Transported.composes", "Becoming.UnitsOfSelection.Transported.equal", "Becoming.UnitsOfSelection.Transported.exact_members", "Becoming.UnitsOfSelection.Transported.not_own", "Becoming.UnitsOfSelection.Transported.sized"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.composesE", "uses": ["Becoming.UnitsOfSelection.Relisted.of_eq", "Becoming.UnitsOfSelection.TwoListings.listsE", "Becoming.UnitsOfSelection.TwoListings.withinE"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.composesU", "uses": ["Becoming.UnitsOfSelection.Relisted.of_eq", "Becoming.UnitsOfSelection.TwoListings.listsU", "Becoming.UnitsOfSelection.TwoListings.withinU"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.derived", "uses": ["Becoming.UnitsOfSelection.TwoListings.first", "Becoming.UnitsOfSelection.TwoListings.link", "Becoming.UnitsOfSelection.composes_of_respecting", "Becoming.UnitsOfSelection.distinct_zero_one"]}
@@ -63,14 +63,14 @@
 {"name": "Becoming.UnitsOfSelection.TwoListings.listsU", "uses": ["Becoming.Reproduction.total_bind", "Becoming.UnitsOfSelection.Relisted.of_eq", "Becoming.total_zero"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.no_size", "uses": []}
 {"name": "Becoming.UnitsOfSelection.TwoListings.no_unit", "uses": []}
-{"name": "Becoming.UnitsOfSelection.TwoListings.own_verdict", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_own", "Becoming.UnitsOfSelection.TwoListings.composesE", "Becoming.UnitsOfSelection.TwoListings.equal", "Becoming.UnitsOfSelection.TwoListings.exact_members", "Becoming.UnitsOfSelection.TwoListings.sizedE", "Becoming.UnitsOfSelection.TwoListings.spent"]}
+{"name": "Becoming.UnitsOfSelection.TwoListings.own_verdict", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_own", "Becoming.UnitsOfSelection.TwoListings.composesE", "Becoming.UnitsOfSelection.TwoListings.equal", "Becoming.UnitsOfSelection.TwoListings.exact_members", "Becoming.UnitsOfSelection.TwoListings.sizedE", "Becoming.UnitsOfSelection.TwoListings.within_zero"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.sizedE", "uses": []}
-{"name": "Becoming.UnitsOfSelection.TwoListings.spent", "uses": []}
-{"name": "Becoming.UnitsOfSelection.TwoListings.transmission_unlike", "uses": ["Becoming.UnitsOfSelection.TwoListings.spent"]}
-{"name": "Becoming.UnitsOfSelection.TwoListings.unit_of_size", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_own", "Becoming.UnitsOfSelection.TwoListings.composesU", "Becoming.UnitsOfSelection.TwoListings.equal", "Becoming.UnitsOfSelection.TwoListings.exact_members", "Becoming.UnitsOfSelection.TwoListings.spent"]}
+{"name": "Becoming.UnitsOfSelection.TwoListings.transmission_unlike", "uses": ["Becoming.UnitsOfSelection.TwoListings.within_zero"]}
+{"name": "Becoming.UnitsOfSelection.TwoListings.unit_of_size", "uses": ["Becoming.UnitsOfSelection.Composes.raises_iff_own", "Becoming.UnitsOfSelection.TwoListings.composesU", "Becoming.UnitsOfSelection.TwoListings.equal", "Becoming.UnitsOfSelection.TwoListings.exact_members", "Becoming.UnitsOfSelection.TwoListings.within_zero"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.wholes_fall", "uses": []}
 {"name": "Becoming.UnitsOfSelection.TwoListings.withinE", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.UnitsOfSelection.flatMap_nil"]}
 {"name": "Becoming.UnitsOfSelection.TwoListings.withinU", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.UnitsOfSelection.flatMap_nil"]}
+{"name": "Becoming.UnitsOfSelection.TwoListings.within_zero", "uses": []}
 {"name": "Becoming.UnitsOfSelection.among_own", "uses": ["Becoming.UnitsOfSelection.among_own_ratio"]}
 {"name": "Becoming.UnitsOfSelection.among_own_ratio", "uses": ["Becoming.UnitsOfSelection.brood_count", "Becoming.UnitsOfSelection.concord_congr_on", "Becoming.UnitsOfSelection.concord_map", "Becoming.UnitsOfSelection.concord_scale", "Becoming.UnitsOfSelection.discord_congr_on", "Becoming.UnitsOfSelection.discord_map", "Becoming.UnitsOfSelection.discord_scale"]}
 {"name": "Becoming.UnitsOfSelection.brood_count", "uses": ["Becoming.Reproduction.born_flatMap", "Becoming.SelectionLevels.whole_length", "Becoming.UnitsOfSelection.Relisted.length", "Becoming.total_map"]}

@@ -20,7 +20,7 @@
 {"name": "Becoming.WayOfUnits.course_fixed", "uses": ["Becoming.LineOnAStock.course_fixed", "Becoming.WayOfUnits.course_unit", "Becoming.WayOfUnits.step_unit"]}
 {"name": "Becoming.WayOfUnits.course_twoWay", "uses": ["Becoming.WayOfUnits.after_twoWay", "Becoming.WayOfUnits.taken_twoWay"]}
 {"name": "Becoming.WayOfUnits.course_unit", "uses": ["Becoming.WayOfUnits.orbit_congr", "Becoming.WayOfUnits.step_unit"]}
-{"name": "Becoming.WayOfUnits.down_unit", "uses": ["Becoming.CrossSituational.mem_singleton"]}
+{"name": "Becoming.WayOfUnits.down_unit", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
 {"name": "Becoming.WayOfUnits.ends_while_net_goes", "uses": ["Becoming.WayOfUnits.mem_after_iff"]}
 {"name": "Becoming.WayOfUnits.firstUse_zero", "uses": []}
 {"name": "Becoming.WayOfUnits.first_kept", "uses": []}

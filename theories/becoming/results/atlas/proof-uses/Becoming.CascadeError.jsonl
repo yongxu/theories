@@ -23,7 +23,7 @@
 {"name": "Becoming.CascadeError.heard_closed", "uses": ["Becoming.CascadeError.wrong_closed", "Becoming.add_mul_split", "Becoming.mul_turn"]}
 {"name": "Becoming.CascadeError.heard_excess", "uses": ["Becoming.CascadeError.heard_closed", "Becoming.Naturals.sub_add_cancel", "Becoming.add_mul_split", "Becoming.add_right_cancel", "Becoming.mul_turn"]}
 {"name": "Becoming.CascadeError.heard_fair", "uses": ["Becoming.CascadeError.heard_excess"]}
-{"name": "Becoming.CascadeError.heard_floor", "uses": ["Becoming.CascadeError.heard_excess", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.CascadeError.heard_floor", "uses": ["Becoming.CascadeError.heard_excess", "Becoming.Naturals.sub_pos_of_lt"]}
 {"name": "Becoming.CascadeError.heard_ge_counted", "uses": ["Becoming.CascadeError.binom_middle", "Becoming.CascadeError.heard_step", "Becoming.JudgingTogether.jury_step", "Becoming.Naturals.mul_pow_eq", "Becoming.le_of_add_le_add_right", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
 {"name": "Becoming.CascadeError.heard_share", "uses": ["Becoming.CascadeError.expect_pairs", "Becoming.CascadeError.expect_succ", "Becoming.CascadeError.maj_of_fits", "Becoming.CascadeError.total_by_lead", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.whole_typical"]}
 {"name": "Becoming.CascadeError.heard_share_turns", "uses": ["Becoming.CascadeError.actsOf_turns", "Becoming.CascadeError.heard_share", "Becoming.ConditionalWeights.mass_congr"]}

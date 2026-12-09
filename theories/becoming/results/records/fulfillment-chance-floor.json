@@ -149,7 +149,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ChanceFloors.lean",
       "role": "proof",
-      "sha256": "56408e8ea6f41523e229b4719d10753cabb691b52ea40feb90d166fa547c0e54",
+      "sha256": "ddea0df83b35cb1b6576bcb8665cd5f484d9fc0b83ea334f9243989cca587676",
       "declarations": [
         "Becoming.ChanceFloors.fulfillment_gives_chance_floor",
         "Becoming.ChanceFloors.positive_chance_can_miss_due_protection",
@@ -205,7 +205,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
       "role": "proof",
-      "sha256": "394046f2f2e4b255ad78ca65b37fc16282c44870da8d7ef4dedcdbae32723913",
+      "sha256": "f703122172c361683fc9d9afe87b4354f84aeac59546ffd44fbc66fe0a26d5ed",
       "declarations": [
         "Becoming.Courses.claims_floor",
         "Becoming.Courses.claims_every_weighting_iff"
@@ -214,7 +214,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

@@ -33,7 +33,7 @@
 {"name": "Becoming.Branching.losing_loses", "uses": ["Becoming.Branching.trace_last"]}
 {"name": "Becoming.Branching.losing_not_returns", "uses": ["Becoming.Branching.SubProcess.reach", "Becoming.Branching.losing_sub"]}
 {"name": "Becoming.Branching.losing_sub", "uses": []}
-{"name": "Becoming.Branching.loss_passes_juncture", "uses": ["Becoming.Branching.loss_passes_juncture_from", "Becoming.Reach.refl"]}
+{"name": "Becoming.Branching.loss_passes_juncture", "uses": ["Becoming.Branching.returns_iff_reaches", "Becoming.reach_iff_withinClosure", "Becoming.withinClosure_of_trace", "Becoming.«失必经机»"]}
 {"name": "Becoming.Branching.loss_passes_juncture_decided", "uses": ["Becoming.Branching.loss_passes_juncture_decided_from", "Becoming.Reach.refl"]}
 {"name": "Becoming.Branching.loss_passes_juncture_decided_from", "uses": ["Becoming.Branching.step_back", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Generative.Trace.brecOn"]}
 {"name": "Becoming.Branching.loss_passes_juncture_from", "uses": ["Becoming.Branching.step_back", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Generative.Trace.brecOn"]}

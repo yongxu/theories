@@ -354,7 +354,7 @@
         "Becoming.Lasting.iter_region_iff_lasts",
         "Becoming.Lasting.kernel_iff_lasts_length"
       ],
-      "sha256": "0e5f014f4ceab265c38b0589b2367a8573088edc293246542ffb0229da65dc8c"
+      "sha256": "2cc38c0300460abe60f68b7d61c32f67c213317d1fdc662e52e6106981c1b623"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Parting.lean",
@@ -463,7 +463,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {
@@ -482,7 +482,7 @@
       "declarations": [
         "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"
       ],
-      "sha256": "b76a461d9ba673ecaf129212baeb18fd70b35de4acb439947a4d129fa2e2b62c"
+      "sha256": "864fcb7e553646cf5dc8bee16f9f1f06425aff30776ba695f2fc422107d3a0a5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/PredicateIteration.lean",

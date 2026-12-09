@@ -1129,6 +1129,40 @@ theorem one_amount {ps : List α} {w g z : α → Nat} {B β d : Nat} (line : �
       fun _ mem => nomatch mem
   ⟨breeding_balance comb all, additive_part_le comb all⟩
 
+/-- **The step Fisher's fundamental theorem takes from Fisher's identity.** For exact transmission
+across a step, Fisher's identity for the amount at `t` (with offspring number as the weight and
+denominator `d`) gives `d` times the size times the next total as `d` times the next size times the
+total with the amount's spread. -/
+theorem response_of_balance {G : Generations α} {t d : Nat}
+    (exact : Exact (G.family t) (G.kids t) (G.amount t) (G.amount (t + 1)))
+    (bal : d * G.concordAt t =
+      d * G.discordAt t + concord (G.family t) (G.amount t) (G.amount t)) :
+    d * (G.size t * G.sum (t + 1)) =
+      d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) := by
+  have step := G.mean_step t
+  unfold SelectionTerm.Generations.raisedAt SelectionTerm.Generations.loweredAt at step
+  rw [raised_exact exact, lowered_exact exact, Nat.mul_zero, Nat.zero_add, Nat.add_zero] at step
+  exact add_right_cancel _ (calc
+    d * (G.size t * G.sum (t + 1)) + d * G.discordAt t
+        = d * (G.size (t + 1) * G.sum t + G.concordAt t) :=
+          (Nat.left_distrib d _ _).symm.trans
+            (congrArg (d * ·) (step.trans
+              (congrArg (G.size (t + 1) * G.sum t + ·) (Nat.add_zero (G.concordAt t)))))
+    _ = d * (G.size (t + 1) * G.sum t) +
+          (d * G.discordAt t + concord (G.family t) (G.amount t) (G.amount t)) := by
+        rw [Nat.left_distrib]; exact congrArg (_ + ·) bal
+    _ = d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) +
+          d * G.discordAt t := by
+        rw [Nat.add_assoc, Nat.add_comm (d * G.discordAt t)])
+
+/-- The step from the response equation to the direction of the mean, stated once: where `d · X`
+is `d · Y` with `s` and `0 < d`, `Y ≤ X`, strictly exactly where `0 < s`. -/
+theorem rises_of_response {d X Y s : Nat} (positive : 0 < d) (same : d * X + 0 = d * Y + s) :
+    Y ≤ X ∧ (Y < X ↔ 0 < s) :=
+  ⟨le_of_mul_le_mul positive (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq same.symm)),
+    ⟨fun lt => (lt_iff_of_balance same).mp (Nat.mul_lt_mul_of_pos_left lt positive),
+      fun pos => Naturals.lt_of_mul_lt_mul_left ((lt_iff_of_balance same).mpr pos)⟩⟩
+
 /-- **Fisher's fundamental theorem with breeding values, counted.** Read the generations' amount
 at `t` as the breeding value (scaled by `d`, a two-sided combination of carried amounts satisfying
 their normal equations against offspring number at `t`), transmitted exactly across the step. Then
@@ -1143,23 +1177,8 @@ theorem response {G : Generations α} {t : Nat} {B d : Nat}
     (normal : ∀ z, z ∈ pos ++ neg →
       Normal (G.family t) (G.offspringNumber t) (G.amount t) d z.1) :
     d * (G.size t * G.sum (t + 1)) =
-      d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) := by
-  have step := G.mean_step t
-  unfold SelectionTerm.Generations.raisedAt SelectionTerm.Generations.loweredAt at step
-  rw [raised_exact exact, lowered_exact exact, Nat.mul_zero, Nat.zero_add, Nat.add_zero] at step
-  have bal := breeding_balance comb normal
-  exact add_right_cancel _ (calc
-    d * (G.size t * G.sum (t + 1)) + d * G.discordAt t
-        = d * (G.size (t + 1) * G.sum t + G.concordAt t) :=
-          (Nat.left_distrib d _ _).symm.trans
-            (congrArg (d * ·) (step.trans
-              (congrArg (G.size (t + 1) * G.sum t + ·) (Nat.add_zero (G.concordAt t)))))
-    _ = d * (G.size (t + 1) * G.sum t) +
-          (d * G.discordAt t + concord (G.family t) (G.amount t) (G.amount t)) := by
-        rw [Nat.left_distrib]; exact congrArg (_ + ·) bal
-    _ = d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) +
-          d * G.discordAt t := by
-        rw [Nat.add_assoc, Nat.add_comm (d * G.discordAt t)])
+      d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) :=
+  response_of_balance exact (breeding_balance comb normal)
 
 /-- So with a positive denominator the mean breeding value never falls across a step of exact
 transmission, and rises exactly where the breeding value varies. -/
@@ -1172,12 +1191,7 @@ theorem response_rises_iff {G : Generations α} {t : Nat} {B d : Nat}
     G.size (t + 1) * G.sum t ≤ G.size t * G.sum (t + 1) ∧
       (G.size (t + 1) * G.sum t < G.size t * G.sum (t + 1) ↔
         0 < concord (G.family t) (G.amount t) (G.amount t)) :=
-  have same : d * (G.size t * G.sum (t + 1)) + 0 =
-      d * (G.size (t + 1) * G.sum t) + concord (G.family t) (G.amount t) (G.amount t) :=
-    response exact comb normal
-  ⟨le_of_mul_le_mul positive (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq same.symm)),
-    ⟨fun lt => (lt_iff_of_balance same).mp (Nat.mul_lt_mul_of_pos_left lt positive),
-      fun pos => Naturals.lt_of_mul_lt_mul_left ((lt_iff_of_balance same).mpr pos)⟩⟩
+  rises_of_response positive (response exact comb normal)
 
 end Breeding
 

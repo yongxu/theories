@@ -330,12 +330,12 @@
         "Becoming.Weights.within_eq_sum_exactly",
         "Becoming.Weights.within_zero_eq_exactly"
       ],
-      "sha256": "25917f22086e1be000558d838966e2026c9defc3554e07aef086b6d100513585"
+      "sha256": "9acda46d1fec27a3640e479d09f5e32277bd7495bed9f317727094f23d39fc1b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
+      "sha256": "d65773a4592bd07bc2942b559242782e3f08d0e89bbaace823b21abfd6b55fc7",
       "declarations": [
         "Becoming.RouteTraces.nonzero_of_le"
       ]
@@ -407,7 +407,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {
@@ -416,7 +416,7 @@
       "declarations": [
         "Becoming.Hexagram.and_false_of_true"
       ],
-      "sha256": "6aa17b9482328928ff4f3b5b5086b5c150463563b36444172f7c94b4d7072202"
+      "sha256": "7fe3d67f26ebad810a034c8351ffe966c1e8a40518985a58866fb6e6e47bf89c"
     }
   ],
   "proof_bindings": [

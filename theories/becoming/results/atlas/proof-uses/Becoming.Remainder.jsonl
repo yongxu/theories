@@ -48,7 +48,7 @@
 {"name": "Becoming.responded_succ", "uses": []}
 {"name": "Becoming.responded_zero", "uses": []}
 {"name": "Becoming.responses_antitone", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.carried_eq_orderBelow_add", "Becoming.orderBelow_mono"]}
-{"name": "Becoming.responses_le_missBound", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.carried_eq_carriedWithin_add", "Becoming.carried_le_carriedWithin_add"]}
+{"name": "Becoming.responses_le_missBound", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.add_comm_of_interchange", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_of_eq", "Becoming.Kernel.DissipativeOpen.natOrderedScale_interchange", "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "Becoming.carried_eq_carriedWithin_add", "Becoming.carried_le_carriedWithin_add"]}
 {"name": "Becoming.responses_pos_iff", "uses": ["Becoming.carried_pos_iff", "Becoming.responded_pos_iff"]}
 {"name": "Becoming.settledFrom_zero_of_always", "uses": ["Becoming.CouplesAlways.recurs", "Becoming.couples_iff_couplesAt", "Becoming.couples_strengthsFrom_iff"]}
 {"name": "Becoming.unbounded_of_recurring_loop", "uses": ["Becoming.ConveyedThrough.coupledIntoBy", "Becoming.carriedWithin_lt_iff", "Becoming.carriedWithin_lt_of_recurring_loop"]}

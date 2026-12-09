@@ -260,7 +260,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "adc29bfc78ec372dcacb59b92faa9469fe5e3f1a05c5198dbe26ac032ed69896",
+      "sha256": "ed7bbd891e7acb9bc4b1202c0a96478c14971fca94ff471ae38ef901a3628437",
       "declarations": []
     }
   ],

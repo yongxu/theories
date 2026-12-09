@@ -53,7 +53,7 @@
 {"name": "Becoming.Pass.take_of_present", "uses": ["Becoming.Pass.at_self", "Becoming.Pass.present_holder"]}
 {"name": "Becoming.World.Embodied.arising", "uses": []}
 {"name": "Becoming.World.InAmounts.Enclosed.around_census", "uses": ["Becoming.World.InAmounts.Enclosed.around_not_not", "Becoming.mem_append_of_left", "Becoming.mem_append_of_right"]}
-{"name": "Becoming.World.InAmounts.Enclosed.around_not_not", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.World.InAmounts.Enclosed.around_not_not", "uses": ["Becoming.distinct_around_not_not"]}
 {"name": "Becoming.World.InAmounts.balance_total", "uses": ["Becoming.Amounts.le_of_eq", "Becoming.Amounts.le_trans", "Becoming.Amounts.totalOf_add", "Becoming.Amounts.totalOf_le"]}
 {"name": "Becoming.World.InAmounts.census_falls", "uses": ["Becoming.Amounts.le_trans", "Becoming.World.InAmounts.Enclosed.around_census", "Becoming.World.InAmounts.change_lowers", "Becoming.World.InAmounts.stock_census"]}
 {"name": "Becoming.World.InAmounts.census_still", "uses": ["Becoming.Amounts.le_trans", "Becoming.World.InAmounts.Enclosed.around_census", "Becoming.World.InAmounts.stock_census", "Becoming.World.InAmounts.stock_still"]}

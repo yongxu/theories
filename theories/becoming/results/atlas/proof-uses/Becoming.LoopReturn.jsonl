@@ -72,6 +72,6 @@
 {"name": "Becoming.LoopReturn.settles_within_exact", "uses": ["Becoming.LoopReturn.closes_within_exact"]}
 {"name": "Becoming.LoopReturn.stays_from_fixed", "uses": []}
 {"name": "Becoming.LoopReturn.sub_const_closes", "uses": ["Becoming.LoopReturn.orbit_sub_const", "Becoming.sub_eq_zero_of_le"]}
-{"name": "Becoming.LoopReturn.sub_const_open", "uses": ["Becoming.LoopReturn.orbit_sub_const", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.LoopReturn.sub_const_open", "uses": ["Becoming.LoopReturn.orbit_sub_const", "Becoming.Naturals.sub_pos_of_lt"]}
 {"name": "Becoming.LoopReturn.two_pow_succ_mul", "uses": ["Becoming.mul_assoc_nat"]}
 {"name": "Becoming.LoopReturn.whole_factors", "uses": ["Becoming.LoopReturn.lt_two_pow_mul", "Becoming.LoopReturn.one_pow", "Becoming.LoopReturn.orbit_scaling", "Becoming.LoopReturn.returnMap_scaling", "Becoming.Loops.pow_le_pow_base"]}

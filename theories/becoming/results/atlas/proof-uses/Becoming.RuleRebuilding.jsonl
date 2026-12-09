@@ -43,7 +43,7 @@
 {"name": "Becoming.RuleRebuilding.not_held_of_gone", "uses": []}
 {"name": "Becoming.RuleRebuilding.not_held_of_no_holder", "uses": []}
 {"name": "Becoming.RuleRebuilding.one_le_of_held_steady", "uses": ["Becoming.RuleRebuilding.sumL_replicate"]}
-{"name": "Becoming.RuleRebuilding.onward_steady", "uses": ["Becoming.RuleRebuilding.after_replicate", "Becoming.RuleRebuilding.keep_cons_replicate", "Becoming.RuleRebuilding.revised_none", "Becoming.RuleRebuilding.taught_members_pos", "Becoming.RuleRebuilding.teachers_mul", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.RuleRebuilding.onward_steady", "uses": ["Becoming.Naturals.sub_pos_of_lt", "Becoming.RuleRebuilding.after_replicate", "Becoming.RuleRebuilding.keep_cons_replicate", "Becoming.RuleRebuilding.revised_none", "Becoming.RuleRebuilding.taught_members_pos", "Becoming.RuleRebuilding.teachers_mul"]}
 {"name": "Becoming.RuleRebuilding.onward_strands", "uses": ["Becoming.RuleRebuilding.after_map_last", "Becoming.RuleRebuilding.keep_map", "Becoming.RuleRebuilding.revised_none", "Becoming.RuleRebuilding.taught_members_pos"]}
 {"name": "Becoming.RuleRebuilding.open_not_ends", "uses": ["Becoming.RuleRebuilding.not_ends", "Becoming.RuleRebuilding.sum_le_of_each"]}
 {"name": "Becoming.RuleRebuilding.reviseHeld_in", "uses": []}
@@ -77,7 +77,7 @@
 {"name": "Becoming.RuleRebuilding.taught_members_pos", "uses": []}
 {"name": "Becoming.RuleRebuilding.teachers_mul", "uses": ["Becoming.mul_assoc_nat"]}
 {"name": "Becoming.RuleRebuilding.within_door", "uses": ["Becoming.Naturals.sub_antitone", "Becoming.RuleRebuilding.teachers_mul", "Becoming.RuleRebuilding.within_teachers"]}
-{"name": "Becoming.RuleRebuilding.within_entrant", "uses": ["Becoming.RuleRebuilding.taught_members_pos", "Becoming.RuleRebuilding.within_teachers", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.RuleRebuilding.within_entrant", "uses": ["Becoming.Naturals.sub_pos_of_lt", "Becoming.RuleRebuilding.taught_members_pos", "Becoming.RuleRebuilding.within_teachers"]}
 {"name": "Becoming.RuleRebuilding.within_held", "uses": ["Becoming.RuleRebuilding.each_weaken", "Becoming.RuleRebuilding.sum_ge_of_each"]}
 {"name": "Becoming.RuleRebuilding.within_not_ends", "uses": ["Becoming.RuleRebuilding.not_ends", "Becoming.RuleRebuilding.within_take"]}
 {"name": "Becoming.RuleRebuilding.within_run", "uses": ["Becoming.RuleRebuilding.within_step"]}

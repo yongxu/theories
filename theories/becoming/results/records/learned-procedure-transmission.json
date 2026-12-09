@@ -279,7 +279,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Copying.lean",
       "role": "proof",
-      "sha256": "dbd0bc994535ce236ae9c4e8c46eb90672da19ca8ed02e162cb0fb5c23f578e0",
+      "sha256": "0e04336a8240200ab9f93abf775fb76db0d84d0fbaec7a480d70fac7dc8095c4",
       "declarations": [
         "Becoming.Copying.lineage_all_iff",
         "Becoming.Copying.batch"
@@ -334,7 +334,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {

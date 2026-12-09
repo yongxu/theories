@@ -1,7 +1,7 @@
 import Becoming.Joining
 import Becoming.Segmentation
 import Becoming.Witnesses
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Granularity: one unfolding read at a coarser grain
@@ -271,7 +271,7 @@ theorem outcomes_of_trace {P : Process S A}
     ∀ (word : List A) (s : S), ∃ l : List S, ∀ t, Trace P s word t ↔ t ∈ l
   | [], s => ⟨[s], fun _ =>
       ⟨fun path => Eq.subst (motive := fun x => x ∈ [s]) (trace_nil_iff.mp path) (.head []),
-       fun mem => Eq.subst (motive := fun x => Trace P s [] x) (CrossSituational.mem_singleton mem).symm
+       fun mem => Eq.subst (motive := fun x => Trace P s [] x) (ListTests.mem_singleton_iff.mp mem).symm
         (.nil s)⟩⟩
   | a :: rest, s => match outcomes s a with
     | ⟨first, listed⟩ => match Granularity.listed_through (R := fun m t => Trace P m rest t)
@@ -574,18 +574,18 @@ theorem Recipe.leads_iff_afterAny (F : Frame S A C) :
     ⟨fun ⟨_, same, holds⟩ =>
       ⟨φ, .head [], Eq.subst (motive := fun x => BranchingTest.Holds F x φ) same.symm holds⟩,
      fun ⟨_, mem, holds⟩ => ⟨s, rfl, Eq.subst (motive := fun ψ => BranchingTest.Holds F s ψ)
-        (CrossSituational.mem_singleton mem) holds⟩⟩
+        (ListTests.mem_singleton_iff.mp mem) holds⟩⟩
   | .move a, s, φ =>
     ⟨fun ⟨t, step, holds⟩ => ⟨.can a φ, .head [], t, step, holds⟩,
      fun ⟨_, mem, holds⟩ => Eq.subst (motive := fun ψ => BranchingTest.Holds F s ψ)
-        (CrossSituational.mem_singleton mem) holds⟩
+        (ListTests.mem_singleton_iff.mp mem) holds⟩
   | .guard g, s, φ =>
     ⟨fun ⟨_, ⟨same, passes⟩, holds⟩ =>
       ⟨.both g φ, .head [], passes,
         Eq.subst (motive := fun x => BranchingTest.Holds F x φ) same.symm holds⟩,
      fun ⟨_, mem, holds⟩ =>
       match Eq.subst (motive := fun ψ => BranchingTest.Holds F s ψ)
-          (CrossSituational.mem_singleton mem) holds with
+          (ListTests.mem_singleton_iff.mp mem) holds with
       | ⟨passes, holds'⟩ => ⟨s, ⟨rfl, passes⟩, holds'⟩⟩
   | .seq p q, s, φ =>
     ⟨fun ⟨t, ⟨m, first, second⟩, holds⟩ =>
@@ -669,12 +669,12 @@ theorem Recipe.outcomes {F : Frame S A C}
     ∀ (p : Recipe A C) (s : S), ∃ l : List S, ∀ t, Recipe.Leads F p s t ↔ t ∈ l
   | .skip, s => ⟨[s], fun _ =>
       ⟨fun same => Eq.subst (motive := fun x => x ∈ [s]) same (.head []),
-       fun mem => (CrossSituational.mem_singleton mem).symm⟩⟩
+       fun mem => (ListTests.mem_singleton_iff.mp mem).symm⟩⟩
   | .move a, s => outcomes s a
   | .guard φ, s => match decided s φ with
     | .inl passes => ⟨[s], fun _ =>
         ⟨fun ⟨same, _⟩ => Eq.subst (motive := fun x => x ∈ [s]) same (.head []),
-         fun mem => ⟨(CrossSituational.mem_singleton mem).symm, passes⟩⟩⟩
+         fun mem => ⟨(ListTests.mem_singleton_iff.mp mem).symm, passes⟩⟩⟩
     | .inr fails => ⟨[], fun _ => ⟨fun ⟨_, passes⟩ => absurd passes fails, fun mem => (nomatch mem)⟩⟩
   | .seq p q, s => match Recipe.outcomes outcomes decided p s with
     | ⟨first, listed⟩ => match Granularity.listed_through (R := fun m t => Recipe.Leads F q m t)

@@ -148,7 +148,7 @@ theorem lf_add_right_cancel {a b c : Nat} (h : a + c = b + c) : a = b := by
   exact h1
 
 theorem lf_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a :=
-  SupportGated.sub_pos_of_lt h
+  Naturals.sub_pos_of_lt h
 
 theorem lf_mul_lt_mul_left {p a b : Nat} (hp : 0 < p) (hab : a < b) : p * a < p * b := by
   cases p with

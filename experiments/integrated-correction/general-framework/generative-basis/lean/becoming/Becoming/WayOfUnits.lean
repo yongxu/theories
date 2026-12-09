@@ -1,6 +1,6 @@
 import Becoming.TurningInTime
 import Becoming.LineOnAStock
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # A way of units: a turn with no mark given
@@ -303,7 +303,7 @@ theorem along_unit {giving y : Nat → Nat} {hi : Nat} {w : List (Nat × Nat)} {
 
 /-- A kid of a unit that leaves itself needs no more than it (it is the unit). -/
 theorem down_unit : ∀ u v : Nat × Nat, v ∈ [u] → need v ≤ need u :=
-  fun _ _ m => Nat.le_of_eq (congrArg need (CrossSituational.mem_singleton m))
+  fun _ _ m => Nat.le_of_eq (congrArg need (ListTests.mem_singleton_iff.mp m))
 
 /-! ## 2. On lists and on steps -/
 

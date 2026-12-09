@@ -4,7 +4,7 @@ import Becoming.Undecided
 import Becoming.OplaxHistory
 import Becoming.Standpoints
 import Becoming.FinitePrefixFirewall
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Premise Recognition Envelope, Graded-Slack Safe Handoff, and Three-Class Refutability
@@ -326,7 +326,7 @@ theorem coarsening_gap_survives_misspec
     | .inr ge =>
       absurd (sub_eq_zero_of_le ge ▸ hGap : fineShift + coarseShift < 0) (Nat.not_lt_zero _)
   have hPosMargin : 0 < (empFine - empCoarse) - (fineShift + coarseShift) :=
-    SupportGated.sub_pos_of_lt hGap
+    Naturals.sub_pos_of_lt hGap
   have hChain : trueCoarse + (empFine - empCoarse) ≤ trueFine + (fineShift + coarseShift) := by
     calc trueCoarse + (empFine - empCoarse)
         ≤ (empCoarse + coarseShift) + (empFine - empCoarse) := Nat.add_le_add_right hCE _

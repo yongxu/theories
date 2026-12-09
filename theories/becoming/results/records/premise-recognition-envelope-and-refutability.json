@@ -150,7 +150,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "role": "proof",
-      "sha256": "d9824b3b3c317b21b922b28e0a6cb78780960768b75bdd2a533434f99c2405c5",
+      "sha256": "87768938c77909529310e6298b6363e03919a6912fa6704744c0aaef83447272",
       "declarations": [
         "Becoming.PremiseRecognition.MonitorSound",
         "Becoming.PremiseRecognition.PremiseClass",
@@ -199,7 +199,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {

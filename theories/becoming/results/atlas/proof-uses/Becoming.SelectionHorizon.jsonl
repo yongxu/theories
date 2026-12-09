@@ -38,10 +38,12 @@
 {"name": "Becoming.SelectionHorizon.bounded_gaps_of_threshold_band", "uses": ["Becoming.SelectionHorizon.band_forces_gaps", "Becoming.SelectionHorizon.long_gap_leaves_band"]}
 {"name": "Becoming.SelectionHorizon.carriers_gain", "uses": ["Becoming.Pace.paced_fast_succ", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.growth_from_steps", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.step_factor"]}
 {"name": "Becoming.SelectionHorizon.carriers_gain_in_gap", "uses": ["Becoming.Pace.paced_stretch", "Becoming.SelectionHorizon.carriers_gain"]}
-{"name": "Becoming.SelectionHorizon.deadline_budget", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.SelectionHorizon.deadline_bound", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.SelectionHorizon.deficit_cutAt_of_ends", "uses": ["Becoming.Kernel.FiniteCounting.CutAt.late_turn_fails", "Becoming.Kernel.FiniteCounting.CutAt.turn_in_time_iff", "Becoming.Kernel.FiniteCounting.cutAt_of_past", "Becoming.SelectionHorizon.deficit_while_met_ends", "Becoming.SelectionHorizon.met_before"]}
 {"name": "Becoming.SelectionHorizon.deficit_of_memberDraw", "uses": ["Becoming.total_split"]}
-{"name": "Becoming.SelectionHorizon.deficit_while_met_ends", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.Flow.family_deficit_while_met_below", "Becoming.Flow.gate_single", "Becoming.SelectionHorizon.deadline_budget"]}
-{"name": "Becoming.SelectionHorizon.drawDeadline_le_iff", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.SelectionHorizon.deadline_budget"]}
+{"name": "Becoming.SelectionHorizon.deficit_while_met_ends", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.Flow.family_deficit_while_met_below", "Becoming.Flow.gate_single", "Becoming.SelectionHorizon.deadline_bound"]}
+{"name": "Becoming.SelectionHorizon.drawDeadline_cutAt", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.add_le_of_le_sub", "Becoming.SelectionHorizon.deadline_bound"]}
+{"name": "Becoming.SelectionHorizon.drawDeadline_le_iff", "uses": ["Becoming.Kernel.FiniteCounting.CutAt.iff_lt", "Becoming.SelectionHorizon.drawDeadline_cutAt"]}
 {"name": "Becoming.SelectionHorizon.firstDrawStep_spec", "uses": ["Becoming.Naturals.lt_two_pow", "Becoming.firstWhere_before", "Becoming.firstWhere_found"]}
 {"name": "Becoming.SelectionHorizon.held_band", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.RuleShaping.orbit_held", "Becoming.RuleShaping.pow_pos_of_pos"]}
 {"name": "Becoming.SelectionHorizon.held_band_after_reading", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.RuleCapture.CarrierCounts.threshold_above", "Becoming.RuleCapture.CarrierCounts.threshold_below", "Becoming.RuleShaping.orbit_held", "Becoming.SelectionHorizon.side_after_reading", "Becoming.SelectionHorizon.threshold_property"]}

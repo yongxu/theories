@@ -461,21 +461,9 @@ theorem responsive_comparison {Pos : Type} {sig : Pos → Nat → Formation → 
   have law := balances.comparison_within_response responsive_balances (fun _ => rfl) start
     responds_through_coupling (sig := sig) (p := p)
     fun t g notBeyond => covers t g (stable g notBeyond)
-  have forest : web.Exceeds web.level responsiveWeb.level :=
-    ⟨2, .forest, fun c requires => match c, requires with
-      | .growth, _ => Nat.succ_le_succ (Nat.zero_le 1)
-      | .herd, no => nomatch no
-      | .den, no => (nomatch no),
-     fun admits => Nat.not_succ_le_zero 0 (admits .growth trivial)⟩
-  have deer : web.Exceeds responsiveWeb.level web.level :=
-    ⟨1, .deer, fun c requires => match c, requires with
-      | .growth, no => nomatch no
-      | .herd, _ => Nat.le_refl 1
-      | .den, no => (nomatch no),
-     fun admits => Nat.not_succ_le_zero 0 (admits .herd trivial)⟩
   ⟨law.1, law.2.1,
-   fun retains => (law.1.mp retains).not_exceeded deer,
-   fun retains => (law.2.1.mp retains).not_exceeded forest⟩
+   fun retains => (law.1.mp retains).not_exceeded responsive_deer_exceeds,
+   fun retains => (law.2.1.mp retains).not_exceeded responsive_forest_exceeds⟩
 
 end Trophic
 

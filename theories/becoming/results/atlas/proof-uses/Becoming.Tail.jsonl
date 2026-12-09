@@ -1,5 +1,13 @@
 {"name": "Becoming.ChangedByNoCondition.eq_of_agree_from", "uses": []}
 {"name": "Becoming.ChangedByNoCondition.of_agree_from", "uses": []}
+{"name": "Becoming.KripkeSeparation.MonoSeq.compat", "uses": []}
+{"name": "Becoming.KripkeSeparation.kripke_not_lpo", "uses": ["_private.Becoming.Tail.0.Becoming.KripkeSeparation.reach_true"]}
+{"name": "Becoming.KripkeSeparation.kripke_not_mp", "uses": ["_private.Becoming.Tail.0.Becoming.KripkeSeparation.reach_true"]}
+{"name": "Becoming.KripkeSeparation.kripke_not_mp_not_not", "uses": ["_private.Becoming.Tail.0.Becoming.KripkeSeparation.reach_true"]}
+{"name": "Becoming.KripkeSeparation.kripke_wlpo", "uses": ["Becoming.KripkeSeparation.MonoSeq.compat", "_private.Becoming.Tail.0.Becoming.KripkeSeparation.reach_true"]}
+{"name": "Becoming.KripkeSeparation.kripke_wlpo_not_implies_lpo", "uses": ["Becoming.KripkeSeparation.kripke_not_lpo", "Becoming.KripkeSeparation.kripke_wlpo"]}
+{"name": "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp", "uses": ["Becoming.KripkeSeparation.kripke_not_mp", "Becoming.KripkeSeparation.kripke_wlpo"]}
+{"name": "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp_not_not", "uses": ["Becoming.KripkeSeparation.kripke_not_mp_not_not", "Becoming.KripkeSeparation.kripke_wlpo"]}
 {"name": "Becoming.LPO.of_rule", "uses": ["Becoming.ListTests.false_of_not_true"]}
 {"name": "Becoming.Tail.add_eq", "uses": []}
 {"name": "Becoming.Tail.eq_zero_of_nonzero_false", "uses": []}
@@ -47,3 +55,5 @@
 {"name": "Becoming.wholeLaw_not_through_sensitive", "uses": ["Becoming.wholeLaw_not_sensitive"]}
 {"name": "Becoming.wholeLaw_reads_from", "uses": ["Becoming.ChangedByNoCondition.eq_of_agree_from"]}
 {"name": "Becoming.wholeLaw_through_from", "uses": ["Becoming.wholeLaw_reads_from"]}
+{"name": "Becoming.wlpoRule_iff_wlpo_and_choice", "uses": ["Becoming.WLPO.of_rule"]}
+{"name": "_private.Becoming.Tail.0.Becoming.KripkeSeparation.reach_true", "uses": []}

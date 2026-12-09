@@ -1,6 +1,6 @@
 import Becoming.Enough
 import Becoming.Change
-import Becoming.LegacyPrelude
+import Becoming.GrammarLaws
 
 /-!
 # Settling: when the runs of a process stop changing
@@ -250,7 +250,7 @@ theorem path_then {x y : S} {as : List A} (path : Trace P x as y) {N : Nat} {g :
       steps k (Eq.subst (motive := fun n => k < n) (Nat.zero_add N) lt)⟩
   | @cons s m _ a bs step _ ih =>
     exact match ih start with
-    | ⟨g', h', start', along, steps'⟩ => ⟨consSeq s g', consAct a h', rfl,
+    | ⟨g', h', start', along, steps'⟩ => ⟨consSeq s g', GrammarLaws.prepend a h', rfl,
         fun k => (congrArg (consSeq s g') (Nat.succ_add bs.length k)).trans (along k), fun
         | 0, _ => Eq.subst (motive := fun z => P.step s a z) start'.symm step
         | k + 1, lt => steps' k (Nat.lt_of_succ_lt_succ
@@ -268,7 +268,7 @@ theorem recurs_of_undoable {s x y : S} {a : A} (reach : Reach P s x) (step : P.s
     match Branching.trace_positions a back with
     | ⟨g, h, start, finish, steps⟩ =>
       have steps₁ : ∀ k, k < bs.length + 1 →
-          P.step (consSeq x g k) (consAct a h k) (consSeq x g (k + 1)) := fun
+          P.step (consSeq x g k) (GrammarLaws.prepend a h k) (consSeq x g (k + 1)) := fun
         | 0, _ => Eq.subst (motive := fun z => P.step x a z) start.symm step
         | k + 1, lt => steps k (Nat.lt_of_succ_lt_succ lt)
       match path_then path (g := consSeq x g) rfl steps₁ with

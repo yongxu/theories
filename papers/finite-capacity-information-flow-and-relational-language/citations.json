@@ -5,7 +5,7 @@
   "receipts": {
     "becoming": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "receipt_sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da"
+      "receipt_sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b"
     },
     "DiscreteCausalSpacetime": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
@@ -25,7 +25,7 @@
     },
     "DaoliGrammar": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "receipt_sha256": "21f0a6ddf0fda72d74081a9b3ba50cd14e78acd44e296bede03c9347e9515b57"
+      "receipt_sha256": "7ccc6582ce042a0b3e0a6c31b54d60863aa9f202761d25da816deb53e46348ac"
     },
     "AlignmentFrontiers": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",

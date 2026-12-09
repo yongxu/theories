@@ -207,7 +207,7 @@
         "Becoming.UnifiedDrawdown.restraintLoop",
         "Becoming.UnifiedDrawdown.restraintCert"
       ],
-      "sha256": "d88045e73fcf4db0f634e161a51ae3d2ce31fa976e66e46046568473aa18df5e"
+      "sha256": "a6950a734db4af1e5982d7a91d4e26e759fcab1872a44034d8a44ec945ec2194"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdownBridges.lean",
@@ -218,7 +218,7 @@
         "Becoming.UnifiedDrawdown.pooled_restraint_restores_viability",
         "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability"
       ],
-      "sha256": "d352077d5286105cca424c80b1036e68bfb35a9ef6183fd4fd9c39eda8bf0b87"
+      "sha256": "2d0825b23e683093a292b3fb0e5d3b4e0e33593a9005c30cd10491a953e9df61"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l1-l4-2026-11-24/NOTE.md",
@@ -228,7 +228,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

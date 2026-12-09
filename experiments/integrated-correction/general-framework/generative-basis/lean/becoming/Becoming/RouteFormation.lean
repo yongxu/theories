@@ -1,6 +1,6 @@
 import Becoming.CodeAcquisition
 import Becoming.Courses
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Route formation: building an operation from generic connectors and testing it on records
@@ -114,8 +114,8 @@ theorem programFor_operates (c : Code) : ∀ e, operate (programFor c) e = eval 
       (operate (programFor c) b) = (bif c.reversed then eval c b ++ eval c a else eval c a ++ eval c b)
     rw [programFor_operates c a, programFor_operates c b]
     cases c.reversed with
-    | false => exact congrArg (eval c a ++ ·) (TreeSearch.append_nil (eval c b))
-    | true => exact congrArg (eval c b ++ ·) (TreeSearch.append_nil (eval c a))
+    | false => exact congrArg (eval c a ++ ·) (ListTests.append_nil (eval c b))
+    | true => exact congrArg (eval c b ++ ·) (ListTests.append_nil (eval c a))
   | .twice a => by
     show operate (programFor c) a ++ operate (programFor c) a = eval c a ++ eval c a
     rw [programFor_operates c a]

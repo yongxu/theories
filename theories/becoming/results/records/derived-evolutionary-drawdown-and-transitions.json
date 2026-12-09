@@ -226,7 +226,7 @@
         "Becoming.EvolutionaryDrawdown.MajorTransitionWitness.integ_steps_check",
         "Becoming.EvolutionaryDrawdown.MajorTransitionWitness.transition_levels_shift"
       ],
-      "sha256": "0b9624b951adb439ee249d5aa84eaedf0d2dd6b28bb39c64195ff7fb0575af4e"
+      "sha256": "f43cc35f7b5c08fd6bbeec68e758fee95e55977989de814ee4f59faf975bbdc7"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u4-2026-11-24/NOTE.md",
@@ -236,7 +236,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

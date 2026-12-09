@@ -31,7 +31,7 @@
 {"name": "Becoming.Viability.kept_below_iff", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.below_closed", "Becoming.Viability.certificate_disturbed_iff"]}
 {"name": "Becoming.Viability.kernel_certificate", "uses": ["Becoming.Viability.kernel_iff_held", "Becoming.invariant_iff_closedUnder", "Becoming.«所闭之承在内»", "Becoming.«所闭之承闭»"]}
 {"name": "Becoming.Viability.kernel_detProcess_iff_iterMap", "uses": ["Becoming.Viability.reach_detProcess_iterMap", "Becoming.Viability.trace_detProcess_eq_iterMap"]}
-{"name": "Becoming.Viability.kernel_iff_certificate", "uses": ["Becoming.Viability.Certificate.kernel", "Becoming.Viability.kernel_certificate"]}
+{"name": "Becoming.Viability.kernel_iff_certificate", "uses": ["Becoming.Kernel.Modal.gfp_step_viability_iff_cert", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.kernel_iff_gfp"]}
 {"name": "Becoming.Viability.kernel_iff_gfp", "uses": ["Becoming.Kernel.Modal.gfp_step_viability"]}
 {"name": "Becoming.Viability.kernel_iff_held", "uses": ["Becoming.reach_iff_withinClosure"]}
 {"name": "Becoming.Viability.kernel_iff_iter", "uses": ["Becoming.Viability.kernel_iff_held", "Becoming.held_iff_iter"]}

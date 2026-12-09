@@ -5,7 +5,7 @@ import Becoming.Viability
 import Becoming.DownstreamFirewall
 import Becoming.Optimum
 import Becoming.CoreHelpers
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 import Becoming.Grammar
 import Becoming.OplaxHistory
 
@@ -521,7 +521,7 @@ theorem crossSupply_context_iff (u : List Nat) (i q : Nat) (hq : 0 < q) :
     cases Nat.lt_or_ge (getNat u i) q with
     | inr hGe => exact hGe
     | inl hLt =>
-        have hδ : 1 ≤ q - getNat u i := SupportGated.sub_pos_of_lt hLt
+        have hδ : 1 ≤ q - getNat u i := Naturals.sub_pos_of_lt hLt
         have hInv : ∀ t, run.rB_a t + t * (q - getNat u i) ≤ run.rB_a 0 := by
           intro t
           induction t with

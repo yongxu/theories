@@ -6,7 +6,7 @@ import Becoming.OpenComposition
 import Becoming.TurningInTime
 import Becoming.LineOnAStock
 import Becoming.CoreHelpers
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Evolutionary Drawdown: Derived Selection-to-Collapse, Multi-Site Exchange Bridges, and Compositional Transitions
@@ -759,7 +759,7 @@ theorem multiSite_overdraw_separation {st : Nat → (Ext → Nat) × S} {env : N
     exact congrArg ((((st tStar).1 kStar - H tStar kStar) + ·))
       (multiSiteFlow_given_site C G envDraw st env tStar kStar).symm
   have hDiscrepEq := StockFlowBridge.clampedStep_balance_discrepancy hStepStar
-  have hDiscrepPos : 0 < H tStar kStar - (st tStar).1 kStar := SupportGated.sub_pos_of_lt over
+  have hDiscrepPos : 0 < H tStar kStar - (st tStar).1 kStar := Naturals.sub_pos_of_lt over
   have hWebDiscrep : W.level (tStar + 1) (.site kStar) + L.taken tStar (.site kStar) =
       (W.level tStar (.site kStar) + L.given tStar (.site kStar)) + (H tStar kStar - (st tStar).1 kStar) := by
     change (st (tStar + 1)).1 kStar + L.taken tStar (.site kStar) = _
@@ -1910,7 +1910,7 @@ def safeContract : OpenComposition.InterfaceContract safeComp 1 where
     show (o false || o true) = true
     cases hw with
     | inl h => rw [h]; rfl
-    | inr h => rw [h]; exact ChanceFloors.or_true (o false)
+    | inr h => rw [h]; exact Bool.or_true (o false)
   eta_alarm_step s _ _ _ _ hPos := by
     show s - 1 < s
     match s, hPos with

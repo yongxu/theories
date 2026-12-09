@@ -1150,35 +1150,22 @@ theorem coupledCat_block_return (B : Nat) :
     have hPh0 : p₀.2.1.2 = false ∧ p₀.2.2.2 = false := match hEp with
       | .inl ⟨_, h1, h2⟩ => ⟨h1, h2⟩
       | .inr ⟨h1, _, _⟩ => absurd (hMod0.symm.trans h1) (Naturals.succ_ne_zero 0).symm
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
-    have hW2 : w.length = 2 := hLen.trans hTwo
-    cases hTr with
-    | nil => exact absurd hW2 (Naturals.succ_ne_zero 1).symm
-    | cons h₀ rest₁ =>
-      cases rest₁ with
-      | nil => exact absurd (Nat.succ.inj hW2) (Naturals.succ_ne_zero 0).symm
-      | cons h₁ rest₂ =>
-        cases rest₂ with
-        | nil =>
-          have hu₀1 : _ = false := h₀.1.2.1.trans hPh0.1
-          have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh0.2
-          have hu₀0 := h₀.1.2.2.2
-          rw [hu₀1, hu₀2] at hu₀0
-          have hs₀1 := h₀.2.2.1
-          have hs₀2 := h₀.2.2.2
-          rw [hu₀1] at hs₀1
-          rw [hu₀2] at hs₀2
-          have hu₁1 : _ = true := h₁.1.2.1.trans hs₀1.2
-          have hu₁2 : _ = true := h₁.1.2.2.1.trans hs₀2.2
-          have hu₁0 := h₁.1.2.2.2
-          rw [hu₁1, hu₁2] at hu₁0
-          dsimp [DissipativeOpen.OrderedScale.sum]
-          rw [hu₀0, hu₀1, hu₀2, hu₁0, hu₁1, hu₁2]
-          exact Nat.le_of_eq (Nat.zero_add (B + (B + B))).symm
-        | cons _ _ =>
-          exact absurd (Nat.succ.inj (Nat.succ.inj hW2)) (Naturals.succ_ne_zero _)
+    obtain ⟨_, _, _, rfl, h₀, h₁⟩ := trace_eq_two (hLen.trans (strideTwo_gap k)) hTr
+    have hu₀1 : _ = false := h₀.1.2.1.trans hPh0.1
+    have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh0.2
+    have hu₀0 := h₀.1.2.2.2
+    rw [hu₀1, hu₀2] at hu₀0
+    have hs₀1 := h₀.2.2.1
+    have hs₀2 := h₀.2.2.2
+    rw [hu₀1] at hs₀1
+    rw [hu₀2] at hs₀2
+    have hu₁1 : _ = true := h₁.1.2.1.trans hs₀1.2
+    have hu₁2 : _ = true := h₁.1.2.2.1.trans hs₀2.2
+    have hu₁0 := h₁.1.2.2.2
+    rw [hu₁1, hu₁2] at hu₁0
+    dsimp [DissipativeOpen.OrderedScale.sum]
+    rw [hu₀0, hu₀1, hu₀2, hu₁0, hu₁1, hu₁2]
+    exact Nat.le_of_eq (Nat.zero_add (B + (B + B))).symm
 
 theorem coupledCat_block_borrow (B : Nat) :
     ∀ k p₀ w u, coupledCatEpoch (strideTwo k) p₀ → w.length < strideTwo (k + 1) - strideTwo k →
@@ -1194,25 +1181,15 @@ theorem coupledCat_block_borrow (B : Nat) :
     have hPh0 : p₀.2.1.2 = false ∧ p₀.2.2.2 = false := match hEp with
       | .inl ⟨_, h1, h2⟩ => ⟨h1, h2⟩
       | .inr ⟨h1, _, _⟩ => absurd (hMod0.symm.trans h1) (Naturals.succ_ne_zero 0).symm
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
-    have hWLt : w.length < 2 := hTwo ▸ hLt
-    cases hTr with
-    | nil => exact Nat.zero_le (3 * B + 0)
-    | cons h₀ rest₁ =>
-      cases rest₁ with
-      | nil =>
-        have hu₀1 : _ = false := h₀.1.2.1.trans hPh0.1
-        have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh0.2
-        have hu₀0 := h₀.1.2.2.2
-        rw [hu₀1, hu₀2] at hu₀0
-        dsimp [DissipativeOpen.OrderedScale.sum]
-        rw [hu₀0, hu₀1, hu₀2]
-        exact Nat.le_of_eq (three_mul_eq_add B).symm
-      | cons _ _ =>
-        exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hWLt))
-          (Nat.not_succ_le_zero _)
+    rcases trace_lt_two (strideTwo_gap k ▸ hLt) hTr with ⟨rfl, rfl⟩ | ⟨_, rfl, h₀⟩
+    · exact Nat.zero_le (3 * B + 0)
+    · have hu₀1 : _ = false := h₀.1.2.1.trans hPh0.1
+      have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh0.2
+      have hu₀0 := h₀.1.2.2.2
+      rw [hu₀1, hu₀2] at hu₀0
+      dsimp [DissipativeOpen.OrderedScale.sum]
+      rw [hu₀0, hu₀1, hu₀2]
+      exact Nat.le_of_eq (three_mul_eq_add B).symm
 
 /-- Live infinite oscillating run of the coupled open composite `coupledCatD B` under
 `coupledCatAllowed B`, oscillating pooled storage `R ↔ R + 3 * B`. -/
@@ -1224,16 +1201,8 @@ def coupledOscRun (R B : Nat) : Run ((coupledCatD B).toProcess (coupledCatAllowe
     let b := !(Nat.beq (t % 2) 0)
     (((catBuf B).inRate b 0, (catBuf B).outRate b 0), (b, b))
   step t :=
-    match mod2_cases t with
-    | .inl hRem => by
-      have h1 : (t + 1) % 2 = 1 := succ_mod2_eq_one hRem
-      have hBeq0 : Nat.beq (t % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr hRem
-      have hBeq1 : Nat.beq ((t + 1) % 2) 0 = false := by
-        cases h : Nat.beq ((t + 1) % 2) 0 with
-        | false => rfl
-        | true =>
-          have hz : (t + 1) % 2 = 0 := CoreHelpers.natBeq_true_iff.mp h
-          exact absurd (h1.symm.trans hz) (Naturals.succ_ne_zero 0)
+    match mod2_beq_pair t with
+    | .inl ⟨_, hBeq0, hBeq1⟩ => by
       show ((coupledCatD B).toProcess (coupledCatAllowed B)).step
           (cond (Nat.beq (t % 2) 0) (R, ((0, false), (0, false))) (R + B, ((B, true), (B, true))))
           (((catBuf B).inRate (!(Nat.beq (t % 2) 0)) 0,
@@ -1243,15 +1212,7 @@ def coupledOscRun (R B : Nat) : Run ((coupledCatD B).toProcess (coupledCatAllowe
             (R + B, ((B, true), (B, true))))
       rw [hBeq0, hBeq1]
       exact coupledCat_step_even R B
-    | .inr hRem => by
-      have h0 : (t + 1) % 2 = 0 := succ_mod2_eq_zero hRem
-      have hBeq1 : Nat.beq (t % 2) 0 = false := by
-        cases h : Nat.beq (t % 2) 0 with
-        | false => rfl
-        | true =>
-          have hz : t % 2 = 0 := CoreHelpers.natBeq_true_iff.mp h
-          exact absurd (hRem.symm.trans hz) (Naturals.succ_ne_zero 0)
-      have hBeq0 : Nat.beq ((t + 1) % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr h0
+    | .inr ⟨_, hBeq1, hBeq0⟩ => by
       show ((coupledCatD B).toProcess (coupledCatAllowed B)).step
           (cond (Nat.beq (t % 2) 0) (R, ((0, false), (0, false))) (R + B, ((B, true), (B, true))))
           (((catBuf B).inRate (!(Nat.beq (t % 2) 0)) 0,
@@ -1301,72 +1262,63 @@ theorem coupledCat_two_step_exact_return (B : Nat) :
       Trace ((coupledCatD B).toProcess (coupledCatAllowed B)) p₀ w p' →
       (coupledCatD B).storage p' = (coupledCatD B).storage p₀ := by
   intro p₀ w p' hLen hTr
-  cases hTr with
-  | nil => exact absurd hLen (Naturals.succ_ne_zero 1).symm
-  | cons h₀ rest₁ =>
-    cases rest₁ with
-    | nil => exact absurd (Nat.succ.inj hLen) (Naturals.succ_ne_zero 0).symm
-    | cons h₁ rest₂ =>
-      cases rest₂ with
-      | nil =>
-        have hSync : p₀.2.1.2 = p₀.2.2.2 := h₀.1.1
-        cases hPh : p₀.2.1.2 with
-        | false =>
-          have hPh2 : p₀.2.2.2 = false := hSync.symm.trans hPh
-          have hu₀1 : _ = false := h₀.1.2.1.trans hPh
-          have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh2
-          have hu₀0 := h₀.1.2.2.2
-          rw [hu₀1, hu₀2] at hu₀0
-          have hs₀0 := h₀.2.1
-          have hs₀1 := h₀.2.2.1
-          have hs₀2 := h₀.2.2.2
-          rw [hu₀0] at hs₀0
-          rw [hu₀1] at hs₀1
-          rw [hu₀2] at hs₀2
-          have hu₁1 : _ = true := h₁.1.2.1.trans hs₀1.2
-          have hu₁2 : _ = true := h₁.1.2.2.1.trans hs₀2.2
-          have hu₁0 := h₁.1.2.2.2
-          rw [hu₁1, hu₁2] at hu₁0
-          have hs₁0 := h₁.2.1
-          have hs₁1 := h₁.2.2.1
-          have hs₁2 := h₁.2.2.2
-          rw [hu₁0] at hs₁0
-          rw [hu₁1] at hs₁1
-          rw [hu₁2] at hs₁2
-          have hEq0 : p'.1 = p₀.1 :=
-            add_right_cancel B ((hs₁0.trans (Nat.add_zero _)).trans (hs₀0.trans (Nat.add_zero _)))
-          have hEq1 : p'.2.1.1 = p₀.2.1.1 := add_right_cancel B (hs₁1.1.trans hs₀1.1)
-          have hEq2 : p'.2.2.1 = p₀.2.2.1 := add_right_cancel B (hs₁2.1.trans hs₀2.1)
-          rw [coupledCat_storage_eq, coupledCat_storage_eq, hEq0, hEq1, hEq2]
-        | true =>
-          have hPh2 : p₀.2.2.2 = true := hSync.symm.trans hPh
-          have hu₀1 : _ = true := h₀.1.2.1.trans hPh
-          have hu₀2 : _ = true := h₀.1.2.2.1.trans hPh2
-          have hu₀0 := h₀.1.2.2.2
-          rw [hu₀1, hu₀2] at hu₀0
-          have hs₀0 := h₀.2.1
-          have hs₀1 := h₀.2.2.1
-          have hs₀2 := h₀.2.2.2
-          rw [hu₀0] at hs₀0
-          rw [hu₀1] at hs₀1
-          rw [hu₀2] at hs₀2
-          have hu₁1 : _ = false := h₁.1.2.1.trans hs₀1.2
-          have hu₁2 : _ = false := h₁.1.2.2.1.trans hs₀2.2
-          have hu₁0 := h₁.1.2.2.2
-          rw [hu₁1, hu₁2] at hu₁0
-          have hs₁0 := h₁.2.1
-          have hs₁1 := h₁.2.2.1
-          have hs₁2 := h₁.2.2.2
-          rw [hu₁0] at hs₁0
-          rw [hu₁1] at hs₁1
-          rw [hu₁2] at hs₁2
-          have hEq0 : p'.1 = p₀.1 :=
-            (Nat.add_zero p'.1).symm.trans (hs₁0.trans (hs₀0.trans (Nat.add_zero p₀.1)))
-          have hEq1 : p'.2.1.1 = p₀.2.1.1 := hs₁1.1.trans hs₀1.1
-          have hEq2 : p'.2.2.1 = p₀.2.2.1 := hs₁2.1.trans hs₀2.1
-          rw [coupledCat_storage_eq, coupledCat_storage_eq, hEq0, hEq1, hEq2]
-      | cons _ _ =>
-        exact absurd (Nat.succ.inj (Nat.succ.inj hLen)) (Naturals.succ_ne_zero _)
+  obtain ⟨_, _, _, rfl, h₀, h₁⟩ := trace_eq_two hLen hTr
+  have hSync : p₀.2.1.2 = p₀.2.2.2 := h₀.1.1
+  cases hPh : p₀.2.1.2 with
+  | false =>
+    have hPh2 : p₀.2.2.2 = false := hSync.symm.trans hPh
+    have hu₀1 : _ = false := h₀.1.2.1.trans hPh
+    have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh2
+    have hu₀0 := h₀.1.2.2.2
+    rw [hu₀1, hu₀2] at hu₀0
+    have hs₀0 := h₀.2.1
+    have hs₀1 := h₀.2.2.1
+    have hs₀2 := h₀.2.2.2
+    rw [hu₀0] at hs₀0
+    rw [hu₀1] at hs₀1
+    rw [hu₀2] at hs₀2
+    have hu₁1 : _ = true := h₁.1.2.1.trans hs₀1.2
+    have hu₁2 : _ = true := h₁.1.2.2.1.trans hs₀2.2
+    have hu₁0 := h₁.1.2.2.2
+    rw [hu₁1, hu₁2] at hu₁0
+    have hs₁0 := h₁.2.1
+    have hs₁1 := h₁.2.2.1
+    have hs₁2 := h₁.2.2.2
+    rw [hu₁0] at hs₁0
+    rw [hu₁1] at hs₁1
+    rw [hu₁2] at hs₁2
+    have hEq0 : p'.1 = p₀.1 :=
+      add_right_cancel B ((hs₁0.trans (Nat.add_zero _)).trans (hs₀0.trans (Nat.add_zero _)))
+    have hEq1 : p'.2.1.1 = p₀.2.1.1 := add_right_cancel B (hs₁1.1.trans hs₀1.1)
+    have hEq2 : p'.2.2.1 = p₀.2.2.1 := add_right_cancel B (hs₁2.1.trans hs₀2.1)
+    rw [coupledCat_storage_eq, coupledCat_storage_eq, hEq0, hEq1, hEq2]
+  | true =>
+    have hPh2 : p₀.2.2.2 = true := hSync.symm.trans hPh
+    have hu₀1 : _ = true := h₀.1.2.1.trans hPh
+    have hu₀2 : _ = true := h₀.1.2.2.1.trans hPh2
+    have hu₀0 := h₀.1.2.2.2
+    rw [hu₀1, hu₀2] at hu₀0
+    have hs₀0 := h₀.2.1
+    have hs₀1 := h₀.2.2.1
+    have hs₀2 := h₀.2.2.2
+    rw [hu₀0] at hs₀0
+    rw [hu₀1] at hs₀1
+    rw [hu₀2] at hs₀2
+    have hu₁1 : _ = false := h₁.1.2.1.trans hs₀1.2
+    have hu₁2 : _ = false := h₁.1.2.2.1.trans hs₀2.2
+    have hu₁0 := h₁.1.2.2.2
+    rw [hu₁1, hu₁2] at hu₁0
+    have hs₁0 := h₁.2.1
+    have hs₁1 := h₁.2.2.1
+    have hs₁2 := h₁.2.2.2
+    rw [hu₁0] at hs₁0
+    rw [hu₁1] at hs₁1
+    rw [hu₁2] at hs₁2
+    have hEq0 : p'.1 = p₀.1 :=
+      (Nat.add_zero p'.1).symm.trans (hs₁0.trans (hs₀0.trans (Nat.add_zero p₀.1)))
+    have hEq1 : p'.2.1.1 = p₀.2.1.1 := hs₁1.1.trans hs₀1.1
+    have hEq2 : p'.2.2.1 = p₀.2.2.1 := hs₁2.1.trans hs₀2.1
+    rw [coupledCat_storage_eq, coupledCat_storage_eq, hEq0, hEq1, hEq2]
 
 theorem add_three_shift (a b c B : Nat) :
     a + B + (b + B + (c + B)) = a + (b + c) + (B + (B + B)) :=
@@ -1383,62 +1335,55 @@ theorem coupledCat_two_step_excursion (B : Nat) :
       Trace ((coupledCatD B).toProcess (coupledCatAllowed B)) p₀ w u →
       distNat ((coupledCatD B).storage u) ((coupledCatD B).storage p₀) ≤ 3 * B := by
   intro p₀ w u hLt hTr
-  cases hTr with
-  | nil =>
-    rw [distNat_self]
+  rcases trace_lt_two hLt hTr with ⟨rfl, rfl⟩ | ⟨_, rfl, h₀⟩
+  · rw [distNat_self]
     exact Nat.zero_le (3 * B)
-  | cons h₀ rest₁ =>
-    cases rest₁ with
-    | nil =>
-      have hSync : p₀.2.1.2 = p₀.2.2.2 := h₀.1.1
-      cases hPh : p₀.2.1.2 with
-      | false =>
-        have hPh2 : p₀.2.2.2 = false := hSync.symm.trans hPh
-        have hu₀1 : _ = false := h₀.1.2.1.trans hPh
-        have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh2
-        have hu₀0 := h₀.1.2.2.2
-        rw [hu₀1, hu₀2] at hu₀0
-        have hs₀0 := h₀.2.1
-        have hs₀1 := h₀.2.2.1
-        have hs₀2 := h₀.2.2.2
-        rw [hu₀0] at hs₀0
-        rw [hu₀1] at hs₀1
-        rw [hu₀2] at hs₀2
-        change u.1 + 0 = p₀.1 + B at hs₀0
-        have hStorU : (coupledCatD B).storage u = (coupledCatD B).storage p₀ + 3 * B := by
-          rw [coupledCat_storage_eq, coupledCat_storage_eq,
-            (Nat.add_zero u.1).symm.trans hs₀0, hs₀1.1, hs₀2.1, three_mul_eq_add B]
-          exact add_three_shift p₀.1 p₀.2.1.1 p₀.2.2.1 B
-        rw [hStorU]
-        unfold distNat
-        rw [sub_eq_zero_of_le (Nat.le_add_right _ (3 * B)), Nat.add_zero,
-          Naturals.add_sub_cancel_left]
-        exact Nat.le_refl (3 * B)
-      | true =>
-        have hPh2 : p₀.2.2.2 = true := hSync.symm.trans hPh
-        have hu₀1 : _ = true := h₀.1.2.1.trans hPh
-        have hu₀2 : _ = true := h₀.1.2.2.1.trans hPh2
-        have hu₀0 := h₀.1.2.2.2
-        rw [hu₀1, hu₀2] at hu₀0
-        have hs₀0 := h₀.2.1
-        have hs₀1 := h₀.2.2.1
-        have hs₀2 := h₀.2.2.2
-        rw [hu₀0] at hs₀0
-        rw [hu₀1] at hs₀1
-        rw [hu₀2] at hs₀2
-        change u.1 + B = p₀.1 + 0 at hs₀0
-        have hStorP : (coupledCatD B).storage u + 3 * B = (coupledCatD B).storage p₀ := by
-          rw [coupledCat_storage_eq, coupledCat_storage_eq,
-            (Nat.add_zero p₀.1).symm.trans hs₀0.symm, hs₀1.1.symm, hs₀2.1.symm, three_mul_eq_add B]
-          exact (add_three_shift u.1 u.2.1.1 u.2.2.1 B).symm
-        have hLe : (coupledCatD B).storage u ≤ (coupledCatD B).storage p₀ :=
-          Nat.le_trans (Nat.le_add_right _ (3 * B)) (Nat.le_of_eq hStorP)
-        unfold distNat
-        rw [sub_eq_zero_of_le hLe, Nat.zero_add, ← hStorP, Naturals.add_sub_cancel_left]
-        exact Nat.le_refl (3 * B)
-    | cons _ _ =>
-      exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLt))
-        (Nat.not_succ_le_zero _)
+  · have hSync : p₀.2.1.2 = p₀.2.2.2 := h₀.1.1
+    cases hPh : p₀.2.1.2 with
+    | false =>
+      have hPh2 : p₀.2.2.2 = false := hSync.symm.trans hPh
+      have hu₀1 : _ = false := h₀.1.2.1.trans hPh
+      have hu₀2 : _ = false := h₀.1.2.2.1.trans hPh2
+      have hu₀0 := h₀.1.2.2.2
+      rw [hu₀1, hu₀2] at hu₀0
+      have hs₀0 := h₀.2.1
+      have hs₀1 := h₀.2.2.1
+      have hs₀2 := h₀.2.2.2
+      rw [hu₀0] at hs₀0
+      rw [hu₀1] at hs₀1
+      rw [hu₀2] at hs₀2
+      change u.1 + 0 = p₀.1 + B at hs₀0
+      have hStorU : (coupledCatD B).storage u = (coupledCatD B).storage p₀ + 3 * B := by
+        rw [coupledCat_storage_eq, coupledCat_storage_eq,
+          (Nat.add_zero u.1).symm.trans hs₀0, hs₀1.1, hs₀2.1, three_mul_eq_add B]
+        exact add_three_shift p₀.1 p₀.2.1.1 p₀.2.2.1 B
+      rw [hStorU]
+      unfold distNat
+      rw [sub_eq_zero_of_le (Nat.le_add_right _ (3 * B)), Nat.add_zero,
+        Naturals.add_sub_cancel_left]
+      exact Nat.le_refl (3 * B)
+    | true =>
+      have hPh2 : p₀.2.2.2 = true := hSync.symm.trans hPh
+      have hu₀1 : _ = true := h₀.1.2.1.trans hPh
+      have hu₀2 : _ = true := h₀.1.2.2.1.trans hPh2
+      have hu₀0 := h₀.1.2.2.2
+      rw [hu₀1, hu₀2] at hu₀0
+      have hs₀0 := h₀.2.1
+      have hs₀1 := h₀.2.2.1
+      have hs₀2 := h₀.2.2.2
+      rw [hu₀0] at hs₀0
+      rw [hu₀1] at hs₀1
+      rw [hu₀2] at hs₀2
+      change u.1 + B = p₀.1 + 0 at hs₀0
+      have hStorP : (coupledCatD B).storage u + 3 * B = (coupledCatD B).storage p₀ := by
+        rw [coupledCat_storage_eq, coupledCat_storage_eq,
+          (Nat.add_zero p₀.1).symm.trans hs₀0.symm, hs₀1.1.symm, hs₀2.1.symm, three_mul_eq_add B]
+        exact (add_three_shift u.1 u.2.1.1 u.2.2.1 B).symm
+      have hLe : (coupledCatD B).storage u ≤ (coupledCatD B).storage p₀ :=
+        Nat.le_trans (Nat.le_add_right _ (3 * B)) (Nat.le_of_eq hStorP)
+      unfold distNat
+      rw [sub_eq_zero_of_le hLe, Nat.zero_add, ← hStorP, Naturals.add_sub_cancel_left]
+      exact Nat.le_refl (3 * B)
 
 /-- Pure-stride `LaxSim` for `coupledCatD B` using the **exact same** symmetric `SlackDist.nat`,
 **exact same** time-free storage-only `Epoch := fun _ _ => True`, and **exact same**
@@ -1460,21 +1405,15 @@ def coupledCat_stride_two_symmetric_laxSim (B : Nat) :
   ε := 0
   η := 3 * B
   sim_block k p₀ q r w p' _ _ hDist hLen hTr :=
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
     have hRet : (coupledCatD B).storage p' = (coupledCatD B).storage p₀ :=
-      coupledCat_two_step_exact_return B p₀ w p' (hLen.trans hTwo) hTr
+      coupledCat_two_step_exact_return B p₀ w p' (hLen.trans (strideTwo_gap k)) hTr
     ⟨(), q, rfl, trivial, by
       show distNat ((coupledCatD B).storage p') q ≤ r + 0
       rw [hRet, Nat.add_zero]
       exact hDist⟩
   excursion k p₀ q r w₁ u _ _ hDist hLt hTr :=
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
     have hExc : distNat ((coupledCatD B).storage u) ((coupledCatD B).storage p₀) ≤ 3 * B :=
-      coupledCat_two_step_excursion B p₀ w₁ u (hTwo ▸ hLt) hTr
+      coupledCat_two_step_excursion B p₀ w₁ u ((strideTwo_gap k) ▸ hLt) hTr
     Nat.le_trans (distNat_tri ((coupledCatD B).storage u) ((coupledCatD B).storage p₀) q)
       (Nat.le_trans (Nat.add_le_add hExc hDist) (Nat.le_of_eq (Nat.add_comm (3 * B) r)))
 

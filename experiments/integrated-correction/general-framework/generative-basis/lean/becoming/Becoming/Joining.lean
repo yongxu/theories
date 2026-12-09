@@ -1,5 +1,5 @@
 import Becoming.Likeness
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # Joining: fragments that join, read through what they join with
@@ -831,8 +831,8 @@ theorem LocallyFinite.outcomes {J : Joining F} (finite : J.LocallyFinite) :
       | .inr _ => ⟨fun step => (nomatch step), fun mem => nomatch mem⟩⟩
   | .inr e, .leave r => ⟨[.inl (e.at r)], fun t => match t with
       | .inl _ => ⟨fun at_r => by subst at_r; exact List.Mem.head [], fun mem =>
-          Sum.inl.inj (CrossSituational.mem_singleton mem)⟩
-      | .inr _ => ⟨fun step => (nomatch step), fun mem => nomatch CrossSituational.mem_singleton mem⟩⟩
+          Sum.inl.inj (ListTests.mem_singleton_iff.mp mem)⟩
+      | .inr _ => ⟨fun step => (nomatch step), fun mem => nomatch ListTests.mem_singleton_iff.mp mem⟩⟩
 
 /-- **Under excluded middle, where each fragment holds each role in listed occurrences, places are
 alike in their roles exactly where they pass the same branching tests.** -/
@@ -857,7 +857,7 @@ theorem common_refinement_of_em (em : ∀ p : Prop, Decided p) {J : Joining F} {
 /-- The joining read through retained references: a configuration keeps every fragment formed, a
 move names two of its slots, and its outcome appends a fragment the two join into. -/
 def retainedFrame (J : Joining F) : Frame (List F) (Nat × Nat) Empty :=
-  ⟨⟨fun xs ij ys => ∃ a b z, Copying.nth xs ij.1 = some a ∧ Copying.nth xs ij.2 = some b ∧ J a b z ∧
+  ⟨⟨fun xs ij ys => ∃ a b z, CoreHelpers.nth xs ij.1 = some a ∧ CoreHelpers.nth xs ij.2 = some b ∧ J a b z ∧
       ys = xs ++ [z]⟩, fun _ c => nomatch c⟩
 
 /-- **A retained configuration keeps what it had**: along every course it is extended, by one
@@ -920,7 +920,7 @@ theorem retained_codes_apart {J : Joining F} {π : List F → K}
 references has listed outcomes. -/
 theorem FiniteOutcomes.retained_outcomes {J : Joining F} (finite : J.FiniteOutcomes) :
     ∀ xs ij, ∃ l : List (List F), ∀ ys, J.retainedFrame.P.step xs ij ys ↔ ys ∈ l
-  | xs, (i, j) => match at_i : Copying.nth xs i, at_j : Copying.nth xs j with
+  | xs, (i, j) => match at_i : CoreHelpers.nth xs i, at_j : CoreHelpers.nth xs j with
     | some a, some b => match finite a b with
       | ⟨zs, listed⟩ => ⟨zs.map (fun z => xs ++ [z]), fun _ =>
         ⟨fun ⟨_, _, z, at_a, at_b, joined, formed⟩ => by

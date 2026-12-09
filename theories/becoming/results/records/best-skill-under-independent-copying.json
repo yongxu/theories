@@ -425,7 +425,7 @@
     {
       "role": "proof",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
-      "sha256": "7dff88a4dd0905971795ef49b6755b67524dde20d9eed40833f2a12488390f8c",
+      "sha256": "47dd35eb040f9fe5d52e56b62e2fea54acf3784a8775b673929f15b69208bbb9",
       "declarations": [
         "Becoming.JudgingTogether.errorMass",
         "Becoming.JudgingTogether.jury_vanishes",
@@ -470,7 +470,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],
