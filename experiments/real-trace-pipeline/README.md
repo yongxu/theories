@@ -22,10 +22,12 @@ Pure Python 3 standard-library runtime pipeline connecting real GPU LLM telemetr
 4. **[`real_trace_pipeline/failure_triage.py`](real_trace_pipeline/failure_triage.py)** (`RTP6`) — Four-way post-run `DEFEATED`/`VOID` attribution & protocol pre-flight hygiene:
    - `validate_failure_triage(gates, entries)` classifying every `DEFEATED`/`VOID` gate into `INSTRUMENT_DEFECT` (retire old corpus as calibration + freeze next), `IMPL_BUG` (fix code + regression anchor), `ARCH_PARADIGM_WALL` (anti-whack-a-mole lock + architectural shift), `STRUCTURAL_ANSWER` (requires non-empty auditable `external_witness`, else downgrades to `OPEN_LOCUS_UNVERIFIED_TRIAGE`), or `SITUATIONAL_OVERRIDE` (keeps the framework non-dogmatic).
    - `assert_zero_prompt_truncation` (`RTP2-v3` lesson) and `check_baseline_headroom` (`LA4 Stage B` OLMo-2 lesson).
+5. **[`real_trace_pipeline/public_blindspot_scanner.py`](real_trace_pipeline/public_blindspot_scanner.py) & [`scan_public_traces.py`](scan_public_traces.py)** — Pre-registered offline Pinho-style blindspot scanner across `llm_audit_ledger.json`, `real_trajectory_ledger.json`, and Wave 1 GPU reports; see [`PUBLIC-BLINDSPOT-SCAN.md`](PUBLIC-BLINDSPOT-SCAN.md) and [`results/public_blindspot_scan.json`](results/public_blindspot_scan.json).
 
 ## Quickstart
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/real-trace-pipeline/replay_wave1.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/real-trace-pipeline/scan_public_traces.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/real-trace-pipeline -p "test_*.py" -v
 ```
