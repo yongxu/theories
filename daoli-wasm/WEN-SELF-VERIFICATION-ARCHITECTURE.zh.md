@@ -2,7 +2,7 @@
 
 > **英文代号：** `Unified Wen 3.0 · Dual-Mirror Stack`（`WEN6` 史诗架构总纲）  
 > **上游契约：** [`_process/FULL-PICTURE-CONTRACT.md`](../_process/FULL-PICTURE-CONTRACT.md) §1.5 · [`DAOLI-WEN-FULL-MAP.zh.md`](../theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md) · [`DESIGN.md`](DESIGN.md) · [`STEP6A.md`](STEP6A.md) · [`STEP6B.md`](STEP6B.md) · [`README.md`](README.md) · [`tools/lean_to_dcert/README.md`](../tools/lean_to_dcert/README.md)  
-> **看板认领：** `_process/board/rows/WEN6.md`（任务行 `WEN6`）  
+> **看板闭环：** `_process/board/closed/WEN6.md`（已闭环合入），后续演进见 `WEN7` · `WEN8` · `WEN9` · `WFB2` · `WENLI1–5`（各闭环票据存于 `_process/board/closed/`）  
 > **境界与诚实声明（[`AGENTS.md`](../AGENTS.md) 规则 1、2）：** 本文区分 **(a) `HC-TRAIN-154` 实仓已核验基线** 与 **(b) `WEN6` `M0–M5` 设计契约**。任何有限测试与自举不动点均受 **`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 **`独 ⊭`**（`ParamIndep`）约束；零命中语料条目保持 `unmapped_yet`（`依然未知`，如 `如`），绝不妄断为 `死字`。
 
 ---
@@ -212,6 +212,30 @@
 - **零重复共享基底与四柱母核：** 共享数据类型与连接词（`Exists`/`Prod`/`List`/`Mem`/`Dec`/`Perm`/`Le`/`Process`/`Trace`/`eq_subst`/`da_*`）仅在 [`素序.wen`](wen-core/素序.wen)（`92` 行 / `83` 代码行）声明 **1 次**；Pillar 1 原语（`Box`/`Closed` 等）仅在 [`一观盲.wen`](wen-core/一观盲.wen)（`252` 行 / `227` 代码行）声明 **1 次**。四柱母核（[`一观盲.wen`](wen-core/一观盲.wen) `13`、[`二存耗.wen`](wen-core/二存耗.wen) `19`、[`三合阻.wen`](wen-core/三合阻.wen) `6` + [`三合阻下.wen`](wen-core/三合阻下.wen) `1`、[`四展开.wen`](wen-core/四展开.wen) `6`）共凝练 **`45` 条不可约母定律**，依 [`folding_map.json`](wen-core/folding_map.json) 映管全量 **`373` 条 `L0` 定理（`8.29x` 生成元比）**；`8` 个 [`导/*导.wen`](wen-core/导/验界导.wen) 领域折叠文件净缩减 `wen-core/` 总源码至 **`3,791` 行（`3,343` 代码行）**（对比 `wen-becoming/` `5,812 (5,172)` 行与 Lean 4 `L0+Prelude` `7,299 (4,945)` 行）。
 - **可达锥剪枝（Cone Pruning）与模块图编译：** 升级 `daoli-elab` / `daoli-goal` 模块图管线（[`compile_module_graph`](crates/daoli-elab-wasm/src/lib.rs)，每声明重置 `KernelBudget`，`daoli-elab-wasm` 暂存堆扩至 `256 MiB`，冻结 `daoli_kernel_wasm.wasm` 零改动），[`素核总纲.wen`](wen-core/素核总纲.wen) 导入 `361` 条声明经可达锥剪枝后仅剩 **`28` 条（`12.89x` 剪枝比，`dcert = 36,131 B`，`goal = 10,279 B`，`k1_alloc = 1.11 MiB`）**，导出 [`CoreSpineExport.lean`](wen-equivalence/WenCoreExport/CoreSpineExport.lean)。
 - **异构双核 + `210/210` 防篡改 + `220` 条实时 `0`-ax `↔` 桥：** [`verify_wen_core.py`](wen-core/verify_wen_core.py) 实测全 **`15/15`** 模块 `goal_origin === "daoli-goal"`、`stratum === "S1"`、`k1_alloc < 16 MiB`（最高 `导/限计导` `15.80 MiB`）、`daoli_kernel_wasm.wasm` × `wen-kernel.wasm` 字节级一致，且 **`210/210`（`15×14`）** 跨模块 `goal_dcert` 互换全部被双核拒绝；`BO10` 实时 Lean `4.30.0-rc2`（`-DwarningAsError=true`）全通 `CoreSpineExport.lean` + **`13/13` [`WenCoreEquiv/*.lean`](wen-equivalence/WenCoreEquiv/P1ModalEquiv.lean)**（**`220`** 条桥梁：`82 + 138`，`0` axioms / `0` `sorry` / `0` `propext`/`funext`/`simp`/`Mathlib`），并接入 [`run_all.mjs`](tests/run_all.mjs) Stage `24l–24m`（内环）与 `25f`（封印）。
+
+### 演进全图与四代目录收束（`WEN8` / `WEN9` / `WFB2` / `WENLI1–5`）
+
+在 `WEN6` 确立双镜三角底座、`WEN7` 完成四柱九域零重复折叠之后，全栈沿三条主线进一步向上收敛，形成各司其职而不冗余的四代工作格局（详目分别见各自专报告，此处仅作导航与分工收束）：
+
+1. **`WEN8` & `WEN9`（零噪声理想「文」· AST/DAG MDL 压缩 · `归图` 契约，[`daoli-wasm/wen-ideal/`](wen-ideal/IDEAL-WEN-ARCHITECTURE.zh.md)）：**
+   - 建立 `34` 原语 `B_0` 零冲突表面映射（[`b0_surface_mapping.json`](wen-ideal/b0_surface_mapping.json)）、AST/DAG 真实结构 MDL 压缩器（[`mdl_compressor.py`](wen-ideal/mdl_compressor.py)，语料全局 DAG 由 `193,813 → 50,161` 节点，习得并过双核验证 **`140`** 条抽象，[`MDL-COMPRESSION-REPORT.md`](wen-ideal/MDL-COMPRESSION-REPORT.md)）、`(定|略|缺|探)` 缺省前端与 `P4` `SeamLoop` 开放生长探针（[`open_growth_probe.wen`](wen-ideal/open_growth_probe.wen)）；
+   - `WEN9` 落地零 TCB 的 `e.field` 投影、隐式宇宙多态泛化、更强 `推`/`化`、`op 5`/`op 6` 预算扩展、`tools/daoli.py wen-refine`、Wall-3 外 [`spec/guitu_registry.json`](../spec/guitu_registry.json) 归图登记表及 `6` 篇零噪声展示篇章（[`篇章/`](wen-ideal/篇章/缝环简篇.wen)），接入 [`run_all.mjs`](tests/run_all.mjs) Stage `24n–24t` / `25g–25h`。
+2. **`WFB2`（有限基底精化自述，[`文基自述.wen`](wen-becoming/文基自述.wen)）：**
+   - 以古典「文」3.0 完成 **`29/29`** 有限基底精化定理自证并建立 `FiniteBasisRefinementEquiv` 零公理 `↔` 桥（[`verify_wfb1.py`](wen-becoming/verify_wfb1.py)，Stage `24u` / `25i`）。
+3. **`WENLI1–WENLI5`（`文理` 四律终极收束与 28 字 × 19 槽正交图谱，[`daoli-wasm/wen-li/`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md)）：**
+   - 将表层与内核进一步提纯为**四律（`境·衡·迭·格`）× 双面（`表/里`）**（详见 [`WENLI-CORE.zh.md`](../theories/becoming/daoli/WENLI-CORE.zh.md)）：在 `Init`-only Lean `WenLi` 包（`10` 模块 **`230`** 条 `0`-ax 定理）与 [`daoli-wasm/wen-li/`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md)（`6/6` `daoli-goal` `S1` 模块 **`146`** 条源码 `律` / **`222`** 条导出 `0`-ax Lean 定理 + **`37/37`** 双核篡改全拦 + 自举可执行 [`文理执核.wen`](wen-li/文理执核.wen) `7,818 B` WASM + `wen-stage2 == stage3` `112,967 B`）上双向闭合并向下证成四柱（`文理收四柱`）；
+   - 同步收束 `daoli-cgg Op 17` 溯因引擎、`daoli-elab` `fiber_ir`（`op=7`）与 `28` 字 × `19` 槽正交算子图谱（[`spec/slot_fiber_atlas.json`](../spec/slot_fiber_atlas.json)、[`SLOT-FIBER-OPERATOR-ATLAS.zh.md`](../theories/becoming/daoli/SLOT-FIBER-OPERATOR-ATLAS.zh.md)、[`slot_dispatch`](crates/daoli-elab/src/slot_dispatch.rs) `op=8`），并将 [`verify_wen_li_self.py`](wen-li/verify_wen_li_self.py) 接入 [`run_all.mjs`](tests/run_all.mjs) Stage `24v`。
+4. **四代目录分工与减法清理（[`AGENTS.md`](../AGENTS.md) 规则 4）：**
+
+| 目录 | 阶段 / 代际 | 在整体中的不可替代职责 | 对应总门禁 |
+| :--- | :--- | :--- | :--- |
+| [`wen-li/`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md) | `WENLI1–5` | **现行「文理」收束正门**：`境·衡·迭·格` 四律、7 构造子 μCIC 推导、28 字槽位图谱与可执行 `文理执核` | Stage `24v` / `verify_wen_li_self.py` |
+| [`wen-core/`](wen-core/WEN-CORE-COMPRESSION-REPORT.md) | `WEN7` | **零重复四柱生成核**：[`素序.wen`](wen-core/素序.wen) + `45` 不可约母律 + [`素核总纲.wen`](wen-core/素核总纲.wen) + `8` 领域折叠与 `220` 条 `↔` 桥 | Stage `24l–24m` / `25f` |
+| [`wen-ideal/`](wen-ideal/IDEAL-WEN-ARCHITECTURE.zh.md) | `WEN8–9` | **理想「文」与结构 MDL 工坊**：`B_0` 映射、AST/DAG MDL 压缩、`SeamLoop` 探针、`6` 篇零噪声短篇与 `归图` | Stage `24n–24t` / `25g–25h` |
+| [`wen-becoming/`](wen-becoming/M2A-BENCHMARK.md) | `WEN6` + `WFB2` | **全量定理逐条镜像基线**：`373/373` `Becoming.Kernel.*` + `29/29` `FiniteBasisRefinement` 完整 `0`-ax `↔` 档案 | Stage `24e–24h, 24u` / `25a–25c, 25i` |
+| [`wen-meta/`](wen-meta/verify_m4.py) & [`wen-kernel/`](wen-kernel/test_wen_kernel_diff.mjs) | `WEN6` M3–M4 | **Wall-4 `Sort (u+1)` 分层自证**（`6/6` 模块 `293` 定理）与**自举 `wen-kernel.wasm` 三角差分基准** | Stage `24c–24d, 24h` / `25d` |
+
+> **减法留痕：** 随 [`verify_wen_core.py`](wen-core/verify_wen_core.py) 合拢全部阶段核验，无仓内引用的过渡期脚本 `wen-core/check_p1p4.py` 与 `wen-core/check_p2p3.py` 已退场清理（完整历史留存于 git 历史与 `refs/salvage/`）。
 
 ---
 
