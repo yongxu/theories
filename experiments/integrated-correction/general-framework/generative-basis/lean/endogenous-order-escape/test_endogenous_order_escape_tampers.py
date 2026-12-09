@@ -310,6 +310,97 @@ class TestEndogenousOrderEscapeTampers(unittest.TestCase):
                     expected_theorems=frozenset({"omg_dummy", "tiered_scoped_mirror_enables_repair_and_blocks_capture"}),
                 )
 
+    def test_17_rejects_ieo1_submodule_tampers_and_verifies_module_specs(self) -> None:
+        mods = {spec["mod"] for spec in checker.MODULE_SPECS}
+        for req_mod in (
+            "EndogenousOrderEscape.IterativeStructureIdentification",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop",
+        ):
+            self.assertIn(req_mod, mods)
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            cases = [
+                ("IsiTamperImport.lean", "import Mathlib.Data.Nat.Basic\ntheorem isi_tamper : True := trivial\n", r"Forbidden import"),
+                ("IsiTamperLemma.lean", "lemma isi_bad : True := trivial\n", r"Forbidden token.*lemma"),
+                ("SiomTamperSorry.lean", "theorem siom_tamper : True := by sorry\n", r"Forbidden token.*sorry"),
+                ("SiomTamperFunext.lean", "theorem siom_fn : True := by funext\n", r"Forbidden token.*funext"),
+            ]
+            for fname, src, pat in cases:
+                p = Path(td) / fname
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
+
+    def test_18_rejects_ieo1_anti_drift_and_home_path_tampers(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "SiomHomeLeak.lean"
+            needle = "/" + "Users" + "/someone/ieo_secret\n"
+            p.write_text(f"-- {needle}theorem siom_ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Absolute home path"):
+                checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
+
+        bad_isi_unused = [("bad/BadIsi.lean", "theorem isi_unused (_hFake : Nat) : True := trivial\n")]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 2"):
+            checker.check_anti_drift_on_package(bad_isi_unused, enforce_expected=False)
+
+        bad_siom_fw = [
+            (
+                "bad/BadSiomFW.lean",
+                "theorem siom_bad_not_entails : ¬ (∀ (d : Nat) (b : Bool), (0 < d) → (b = true)) := sorry\n",
+            )
+        ]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 3a"):
+            checker.check_anti_drift_on_package(bad_siom_fw, enforce_expected=False)
+
+        bad_siom_tuple = [
+            ("bad/BadSiomTuple.lean", "theorem siom_bloated : True ∧ True ∧ True ∧ True := ⟨trivial, trivial, trivial, trivial⟩\n")
+        ]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 3b"):
+            checker.check_anti_drift_on_package(bad_siom_tuple, enforce_expected=False)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_19_rejects_missing_isi_expected_theorems(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingIsiThm.lean"
+            p.write_text("theorem isi_dummy : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                RuntimeError, r"Expected theorems missing.*isi_pair_probe_recovers_entangled_pair"
+            ):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingIsiThm",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"isi_dummy", "isi_pair_probe_recovers_entangled_pair"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_20_rejects_missing_siom_expected_theorems(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingSiomThm.lean"
+            p.write_text("theorem siom_dummy : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                RuntimeError,
+                r"Expected theorems missing.*siom_de_novo_feedback_loop_bootstraps_wide_order_and_membrane",
+            ):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingSiomThm",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({
+                        "siom_dummy",
+                        "siom_de_novo_feedback_loop_bootstraps_wide_order_and_membrane",
+                    }),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
