@@ -148,7 +148,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multiObserverQRFGluingLaw_holds",
-      "line": 116,
+      "line": 118,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Root MultiObserverQRFGluing unification law"
@@ -159,7 +159,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_nonperturbative_strong_qg",
-      "line": 206,
+      "line": 208,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Strong Wall 2 ParamIndep lock: perturbative/corridor QRF gluing never solves non-perturbative QG"
@@ -170,7 +170,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multi_observer_qrf_evaluative_non_entails",
-      "line": 266,
+      "line": 268,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Is-Ought ParamIndep boundary for multi-observer QRF dynamics"
