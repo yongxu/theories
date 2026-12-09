@@ -1,0 +1,12 @@
+{
+  "id": "emp1-e3-v3-reconsolidation",
+  "name": "EMP1-E3 v3: Zenodo 5014942 SCRdataAndGroup.xlsx blind 18-month reconsolidation vs extinction follow-up",
+  "thesis": "becoming",
+  "folder": "experiments/emp1-e3-v3-reconsolidation/RESULTS.md",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "outcome": "void",
+  "quote": "**Pre-Registered Blind: `0 PASS`, `0 DEFEATED`, `2 VOID`** (`E3v3_H1` and `E3v3_H2` both `VOID` verbatim): pure-stdlib `.xlsx` parser decoded `Data/SCRdataAndGroup/SCRdataAndGroup.xlsx` (`Blad1`, `N=19`, `6h` `n=10` vs `10min` `n=9`), where two competing `ReturnOfFear*` columns (`ReturnOfFearRangeCorrectedSCR` and `ReturnOfFearRawSCR`) triggered the frozen fail-closed `VOID` gate instead of post-hoc metric selection. Post-freeze non-blind inspection shows `6h > 10min` trends (`+0.21649` range-corrected, `p=0.070093`; `10min` `p_gt_0=0.934307`).",
+  "quote_path": "experiments/emp1-e3-v3-reconsolidation/RESULTS.md",
+  "gloss": "$0 CPU pure-stdlib OOXML (.xlsx) blind test on Agren/Bjorkstrand 18-month human amygdala reconsolidation follow-up (Zenodo 5014942), frozen prior to download. Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=1, and VOID verdicts verbatim."
+}
