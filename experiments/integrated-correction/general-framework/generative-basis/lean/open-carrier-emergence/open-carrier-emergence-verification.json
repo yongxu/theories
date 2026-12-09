@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "utc": "20261209T010743.073468Z",
+  "utc": "20261209T054735.764165Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "architecture_layer": "L1-L3-constructive",
   "package": "OpenCarrierEmergence",
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 16,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T054735.764165Z",
   "bridge_module": "OpenCarrierEmergence",
   "compile_order": [
     "RelationalRenewal",
@@ -254,7 +254,7 @@
   "source_sha256": {
     "OpenCarrierEmergence.CarrierDynamics": "9320d64a3d0617bb283ac5ef91b05f8e6c63182c096d1f3734a7848470c30aa0",
     "OpenCarrierEmergence.MultiAgentHistory": "49a86654f662feed53f20655351544189dc07a39dc07102950401d2f6f32135c",
-    "OpenCarrierEmergence.RenewalRichness": "5693d4e66d209b57b9bbae2cf8eb57da5acfa34f5ac12d6cea92579782479d73",
+    "OpenCarrierEmergence.RenewalRichness": "bd2692460396454bf4f82dea99f631d523a482236be14f4404f87c1140b0d77f",
     "OpenCarrierEmergence.Firewall": "a93400a492c976f1addbbd25dedd8f34e867a922e023f7815e4eb6fe8417f12c",
     "OpenCarrierEmergence.Witnesses": "c1081848c156e28b157e45ff6fe4e49c9a977ef8da19c9b8dd837478f1090ac5",
     "OpenCarrierEmergence": "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a"
@@ -723,35 +723,9 @@
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "1e921b7465b35e1e655c9af6031c0aff4e6b2378",
+    "main": "af2c45d731759bb53469646d2b8f2e0d989405ec",
     "copied": [
-      "Becoming.BoundedSignificance.lean",
-      "Becoming.Copying.lean",
-      "Becoming.CoreHelpers.lean",
-      "Becoming.CoupledDrawers.lean",
-      "Becoming.Courses.lean",
-      "Becoming.CrossSituational.lean",
-      "Becoming.Dissipation.lean",
-      "Becoming.Feedback.lean",
-      "Becoming.FreeEnergyGuarantees.lean",
-      "Becoming.GrammarLaws.lean",
-      "Becoming.Identification.lean",
-      "Becoming.InAmounts.lean",
-      "Becoming.Kernel.DissipativeOpen.lean",
-      "Becoming.Kernel.FiniteCounting.lean",
-      "Becoming.Lasting.lean",
-      "Becoming.Learning.lean",
-      "Becoming.MultiScaleViability.lean",
-      "Becoming.Optimum.lean",
-      "Becoming.Prelude.lean",
-      "Becoming.Reconfiguration.lean",
-      "Becoming.RegimeMargin.lean",
-      "Becoming.Reproduction.lean",
-      "Becoming.Response.lean",
-      "Becoming.Settling.lean",
-      "Becoming.Transactions.lean",
-      "Becoming.TreeSearch.lean",
-      "Becoming.Weightings.lean"
+      "OpenCarrierEmergence.RenewalRichness.lean"
     ]
   },
   "scope": "OpenCarrierEmergence (Frontier G1, strictly 0-axiom Init-only L1 package): CarrierDynamics (time-varying open carriers, birth/split/merge, split-allocation conservation, conservative OpenWidens recovering Becoming.Growth), MultiAgentHistory (structural bounded-window HistoryPolicy, universal lag-<d lockstep wall, lineage score emergence, ProbeHeadroomCert Modal.Gfp, split dilution vs joint pooling respecting DissipativeOpen.Network.pooled_le), RenewalRichness (subtraction-free OpenFloorSafe, cross-added surplus, relRichness, relabeling invariance without funext, injective monotonicity, turnover vs churn, mixed (2,1) vs (1,2) incompleteness), Firewall (Type 0 run codes, one-way newborn dependent wall, ParamIndep.cannot_entail_dep & ScopeDynamics.scopeLaw_cannot_entail_unrestricted, mixed trade-off non-entailment), Witnesses (Type 0 master witness + 4 sharp countermodel walls), and import-only root OpenCarrierEmergence. Outside the formalism: empirical correspondence, finite-prefix-to-eternal certification (Rule 2), and normative standing claims (Firewall 2 preserved).",
@@ -760,24 +734,16 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "OpenCarrierEmergence.CarrierDynamics.log",
-      "OpenCarrierEmergence.MultiAgentHistory.log",
       "OpenCarrierEmergence.RenewalRichness.log",
       "OpenCarrierEmergence.Firewall.log",
       "OpenCarrierEmergence.Witnesses.log",
       "OpenCarrierEmergence.log",
-      "OpenCarrierEmergence_CarrierDynamicsAxiomAudit.log",
-      "OpenCarrierEmergence_CarrierDynamicsSignatures.log",
-      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log",
-      "OpenCarrierEmergence_MultiAgentHistorySignatures.log",
       "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log",
       "OpenCarrierEmergence_RenewalRichnessSignatures.log",
       "OpenCarrierEmergence_FirewallAxiomAudit.log",
       "OpenCarrierEmergence_FirewallSignatures.log",
       "OpenCarrierEmergence_WitnessesAxiomAudit.log",
       "OpenCarrierEmergence_WitnessesSignatures.log",
-      "OpenCarrierEmergence_CarrierDynamicsEnvAudit.log",
-      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log",
       "OpenCarrierEmergence_RenewalRichnessEnvAudit.log",
       "OpenCarrierEmergence_FirewallEnvAudit.log",
       "OpenCarrierEmergence_WitnessesEnvAudit.log",
@@ -915,6 +881,10 @@
       "Becoming.Growth.log": {
         "utc": "20261208T204818.933419Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+      },
+      "OpenCarrierEmergence.CarrierDynamics.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
       },
       "Becoming.Kernel.PredicateIteration.log": {
         "utc": "20261208T204818.933419Z",
@@ -1687,6 +1657,34 @@
       "Becoming.EndogenousOrder.log": {
         "utc": "20261208T204818.933419Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261208T204818.933419Z"
+      },
+      "OpenCarrierEmergence.MultiAgentHistory.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      },
+      "OpenCarrierEmergence_CarrierDynamicsAxiomAudit.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      },
+      "OpenCarrierEmergence_CarrierDynamicsSignatures.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      },
+      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      },
+      "OpenCarrierEmergence_MultiAgentHistorySignatures.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      },
+      "OpenCarrierEmergence_CarrierDynamicsEnvAudit.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
+      },
+      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": {
+        "utc": "20261209T010743.073468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-carrier-emergence-checks/20261209T010743.073468Z"
       }
     },
     "keys": {
@@ -1918,53 +1916,45 @@
       "Becoming.RoutesToC.log": "1b0dfb0f2766b8f90c33128ef055ec9e1376685214e6439eb6c9eefedbc0e50b",
       "Becoming.EndogenousOrder.log": "a14aefe32f2cf7341cbd0ef35891852541caa25ca56134f499717f61b6098cf7",
       "OpenCarrierEmergence.MultiAgentHistory.log": "4c72e4ffebb9de45aafe235334a0b99b43cd5c8dfbaee4dbd1c602936fc627b6",
-      "OpenCarrierEmergence.RenewalRichness.log": "4c1d5a15a788cd02009a497a715ecfffd6ab761e8dbfb52d8285f35058a3e1a9",
-      "OpenCarrierEmergence.Firewall.log": "78e15e2d0f02cb828ded02d81d92be383f5a803ba8ae376a40d98ba774a1f520",
-      "OpenCarrierEmergence.Witnesses.log": "ee9a03d99160b4c6e962951597598319723f53cb18abe55bec8ee0c4a98a4c2e",
-      "OpenCarrierEmergence.log": "24effb02e9a4236898ebd19ae67f229573c21591886db3ea2aedb37ada2afd93",
+      "OpenCarrierEmergence.RenewalRichness.log": "1454ffd1afae1b91676e4063efdb6db859e0b7fdb09385e32a3db09109d992ff",
+      "OpenCarrierEmergence.Firewall.log": "a7fc8a2cb5db5d355cef4fc518f00253a4ae25d8859fc5b2d467eb562fb84a5d",
+      "OpenCarrierEmergence.Witnesses.log": "4c92283624da53d59a42fafa32246fa1b1ef61ae3d9c7f0d7de5082e42dae8be",
+      "OpenCarrierEmergence.log": "46e3a569d0a9e9ba45c2fd9ed41b36a6eae49c9d2c86e1803e227c79e03f38b6",
       "OpenCarrierEmergence_CarrierDynamicsAxiomAudit.log": "22215d324607f2c65c1382da5aa740a77bfabab604748d0e8b7605171ca5f237",
       "OpenCarrierEmergence_CarrierDynamicsSignatures.log": "ac38dfc0342038a24b93319c4af1ece4f473cd39a67aea672f446af541258c37",
       "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": "e007352da57b8015524ddda2d7317bad31bb1264e6324f1d057462c355b3aeac",
       "OpenCarrierEmergence_MultiAgentHistorySignatures.log": "50042ef5c1cc20e89a23a65eaa49847c142747203f77f0f2be10e74b127229e1",
-      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": "1085fec4c4f4eeb0ff5bb005ea35ebf8108124d65a1296ee1f656d366e8c48ea",
-      "OpenCarrierEmergence_RenewalRichnessSignatures.log": "7dd17599297d6fe434e2f7fbc6600247f864ca1a27e040078831a863a0ab0cdb",
-      "OpenCarrierEmergence_FirewallAxiomAudit.log": "159e1e350bbd223b5ad4b9b933cb31ac9f519ab1393473c19f3b85ea12558f13",
-      "OpenCarrierEmergence_FirewallSignatures.log": "b2e35e36bfdb94608b0b5ac51e20f60ff35bf7b265d830c0c085eb28790fd119",
-      "OpenCarrierEmergence_WitnessesAxiomAudit.log": "7a0c34011b792c039a19b1a52afc8d00ee3c4cad420b7200d21952aa2d0f79cb",
-      "OpenCarrierEmergence_WitnessesSignatures.log": "caa219d83c4a064118c2cb9956b74674bf70c11dfdb0af2876a052af9a856c1c",
+      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": "c775635c21286209d4dd4860f3151e191cf7abb527c78bf7119416e3959b3ab2",
+      "OpenCarrierEmergence_RenewalRichnessSignatures.log": "2e4c630294da072911376296bccc179586d65b9bd1944505ae6d3599f04c020f",
+      "OpenCarrierEmergence_FirewallAxiomAudit.log": "356e6d3a0334d72ac357d57e6b5befb903acab6d9f143bd23eb4840dc81b4727",
+      "OpenCarrierEmergence_FirewallSignatures.log": "98e003a414249bc4cb7a8641b4dcc4a8d8ad903dfb1b7b8891a8e2ee2c955ece",
+      "OpenCarrierEmergence_WitnessesAxiomAudit.log": "214e9a85b534bd5f1976712138c6f4b5bd58a772bf02707099356d3c61556f63",
+      "OpenCarrierEmergence_WitnessesSignatures.log": "963aecd7083cb97bb2b954a588819d60fd49438849c86eddbab13aeed366d576",
       "OpenCarrierEmergence_CarrierDynamicsEnvAudit.log": "8006118804859deef3fe6ab555e2409fdc092bfb214b1c16942931874eb2447d",
       "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": "362ddd9fc03ae9617311ff0d244d9b52d23efaa88761a66c6b077cbe70572a77",
-      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": "abaf6b420c6c3fc6d8ecac4f185be984da7c474ca822548b5bb29907fc05334f",
-      "OpenCarrierEmergence_FirewallEnvAudit.log": "e250ee080bc539729887912acda7b3529dd9a9ee4dcf54b6f22ecc9ffcdb7ce1",
-      "OpenCarrierEmergence_WitnessesEnvAudit.log": "9aecc9d619c8990ec837c979780f80749be4cb1c52e57d71f8bff9403bd7484a",
-      "OpenCarrierEmergenceEnvAudit.log": "b101a8ec7336af2a7fab4d26bb563a22670292f7ffbd986778f7e66efc6582f3"
+      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": "e86b936ccc262b8e83ab53b4ba66d9bfad3ef68d673df2505f3912689ee21309",
+      "OpenCarrierEmergence_FirewallEnvAudit.log": "c3cde0a9a7bd3dd5dae3fa9d4611a18cdd8765a2228185a0586a02057c20e05d",
+      "OpenCarrierEmergence_WitnessesEnvAudit.log": "76aed1240ca1ffee26d627d163e0283bc7c2c578234ac6d8ce588669453a37d7",
+      "OpenCarrierEmergenceEnvAudit.log": "5b721efbd19a11f68212a3b9c71db41c1ae4001b1ecfdabbd0e7d8e1ff138fbe"
     },
     "seconds": {
-      "version.log": 0.087,
-      "OpenCarrierEmergence.CarrierDynamics.log": 0.631,
-      "OpenCarrierEmergence.MultiAgentHistory.log": 0.67,
-      "OpenCarrierEmergence.RenewalRichness.log": 0.766,
-      "OpenCarrierEmergence.Firewall.log": 0.436,
-      "OpenCarrierEmergence.Witnesses.log": 0.591,
-      "OpenCarrierEmergence.log": 0.315,
-      "OpenCarrierEmergence_CarrierDynamicsAxiomAudit.log": 0.279,
-      "OpenCarrierEmergence_CarrierDynamicsSignatures.log": 0.32,
-      "OpenCarrierEmergence_MultiAgentHistoryAxiomAudit.log": 0.331,
-      "OpenCarrierEmergence_MultiAgentHistorySignatures.log": 0.386,
-      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": 0.271,
-      "OpenCarrierEmergence_RenewalRichnessSignatures.log": 0.32,
-      "OpenCarrierEmergence_FirewallAxiomAudit.log": 0.383,
-      "OpenCarrierEmergence_FirewallSignatures.log": 0.326,
-      "OpenCarrierEmergence_WitnessesAxiomAudit.log": 0.338,
-      "OpenCarrierEmergence_WitnessesSignatures.log": 0.401,
-      "OpenCarrierEmergence_CarrierDynamicsEnvAudit.log": 2.42,
-      "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": 1.281,
-      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": 1.116,
-      "OpenCarrierEmergence_FirewallEnvAudit.log": 1.243,
-      "OpenCarrierEmergence_WitnessesEnvAudit.log": 1.384,
-      "OpenCarrierEmergenceEnvAudit.log": 1.22
+      "version.log": 0.05,
+      "OpenCarrierEmergence.RenewalRichness.log": 0.91,
+      "OpenCarrierEmergence.Firewall.log": 0.46,
+      "OpenCarrierEmergence.Witnesses.log": 0.653,
+      "OpenCarrierEmergence.log": 0.283,
+      "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": 0.285,
+      "OpenCarrierEmergence_RenewalRichnessSignatures.log": 0.259,
+      "OpenCarrierEmergence_FirewallAxiomAudit.log": 0.263,
+      "OpenCarrierEmergence_FirewallSignatures.log": 0.251,
+      "OpenCarrierEmergence_WitnessesAxiomAudit.log": 0.299,
+      "OpenCarrierEmergence_WitnessesSignatures.log": 0.28,
+      "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": 1.005,
+      "OpenCarrierEmergence_FirewallEnvAudit.log": 1.118,
+      "OpenCarrierEmergence_WitnessesEnvAudit.log": 1.165,
+      "OpenCarrierEmergenceEnvAudit.log": 1.129
     },
-    "wall_seconds": 16.464
+    "wall_seconds": 5.64
   },
   "inherited_receipts": {
     "RelationalRenewal": [
@@ -2033,37 +2023,68 @@
     ],
     "Becoming.Prelude": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "consequence-duality/dual-gluing-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "interface-bits/interface-bits-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.CoreHelpers": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.FiniteCounting": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Grammar": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2150,14 +2171,24 @@
     ],
     "Becoming.Kernel.DissipativeOpen": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.Enriched": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2203,13 +2234,23 @@
     ],
     "Becoming.GrammarLaws": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Amounts": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2462,13 +2503,22 @@
     ],
     "Becoming.Dissipation": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Locality": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2541,13 +2591,22 @@
     ],
     "Becoming.InAmounts": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Space": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2764,11 +2823,20 @@
     ],
     "Becoming.Feedback": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Metaethics": [
       "becoming/becoming-verification.json",
@@ -2806,7 +2874,12 @@
     ],
     "Becoming.BoundedSignificance": [
       "becoming/becoming-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Recurrence": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3103,7 +3176,15 @@
     ],
     "Becoming.Reproduction": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming/becoming-verification.json"
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.SelectionLevels": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3130,7 +3211,12 @@
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Weightings": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Laws": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3376,11 +3462,20 @@
     ],
     "Becoming.Lasting": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Seeking": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3452,8 +3547,16 @@
     ],
     "Becoming.Settling": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
-      "regime/regime-reals-verification.json"
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.LastChange": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3487,8 +3590,16 @@
     ],
     "Becoming.RegimeMargin": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
-      "regime/regime-reals-verification.json"
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Withholding": [
       "becoming/becoming-verification.json",
@@ -3811,10 +3922,19 @@
     ],
     "Becoming.Response": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Counterfactual": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3983,10 +4103,19 @@
     ],
     "Becoming.Learning": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Description": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4006,10 +4135,19 @@
     ],
     "Becoming.Identification": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
       "projection-audit/projection-audit-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Distinguishing": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4490,11 +4628,26 @@
     ],
     "Becoming.Optimum": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming/becoming-verification.json"
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.CoupledDrawers": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming/becoming-verification.json"
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Learnable": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4637,7 +4790,14 @@
     ],
     "Becoming.FreeEnergyGuarantees": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming/becoming-verification.json"
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.JointKeeping": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4694,8 +4854,16 @@
     ],
     "Becoming.MultiScaleViability": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.OpenComposition": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4776,7 +4944,11 @@
       "universal-ethics/generative-capacity/retrodiction-instances-verification.json"
     ],
     "Becoming.Copying": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Segmentation": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4806,7 +4978,11 @@
       "universal-ethics/generative-capacity/machine-instances-verification.json"
     ],
     "Becoming.CrossSituational": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Readout": [
       "becoming/becoming-verification.json",
@@ -4818,7 +4994,11 @@
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Courses": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.IdentificationRuns": [
       "becoming/becoming-verification.json",
@@ -5037,7 +5217,12 @@
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
     "Becoming.TreeSearch": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.FaultEnvelopes": [
       "becoming/becoming-verification.json",
@@ -5056,6 +5241,8 @@
     ],
     "Becoming.Transactions": [
       "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261018T234635.457051Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
@@ -5063,10 +5250,18 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json"
     ],
     "Becoming.Reconfiguration": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.RelSpan": [
       "becoming/becoming-verification.json",
@@ -5717,7 +5912,7 @@
     {
       "module": "OpenCarrierEmergence.RenewalRichness",
       "layer": "L1-zero-axiom",
-      "theorems": 29,
+      "theorems": 30,
       "declarations": [
         {
           "kind": "theorem",
@@ -5842,6 +6037,10 @@
         {
           "kind": "theorem",
           "name": "OpenCarrierEmergence.surplusAtLeast_refl"
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenCarrierEmergence.cross_add_le_trans"
         },
         {
           "kind": "theorem",
@@ -5972,6 +6171,7 @@
         "OpenCarrierEmergence.SurplusAtLeast": [],
         "OpenCarrierEmergence.StrictSurplusAbove": [],
         "OpenCarrierEmergence.surplusAtLeast_refl": [],
+        "OpenCarrierEmergence.cross_add_le_trans": [],
         "OpenCarrierEmergence.surplusAtLeast_trans": [],
         "OpenCarrierEmergence.StructuralRenewalDominates": [],
         "OpenCarrierEmergence.StrictStructuralRenewalDominates": [],
@@ -5997,7 +6197,7 @@
         "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed": [],
         "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation": []
       },
-      "environment_constants": 213,
+      "environment_constants": 214,
       "kernel_checked": true
     },
     {
@@ -6254,7 +6454,6 @@
     "Becoming.BeyondCoupling.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Blanket.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Boundaries.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.BoundedSignificance.lean": "230959617c10e54cbc072a9be3ea0db91fc4f79a1e105dcf49cf05c5e14f3081",
     "Becoming.BoundedSignificance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Branching.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Bundles.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6273,18 +6472,13 @@
     "Becoming.ContingentPlans.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Continuation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ContinuedClasses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Copying.lean": "0e04336a8240200ab9f93abf775fb76db0d84d0fbaec7a480d70fac7dc8095c4",
     "Becoming.Copying.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.CoreHelpers.lean": "85a60841c00ff1424112a6de180d02cd6104d3f39d4a79d75c6a828820cf7953",
     "Becoming.CoreHelpers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Correspondence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Countdown.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Counterfactual.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.CoupledDrawers.lean": "65cbaea5abaf7f5476d98236d979f3f8da294f30359755e8d9708b78ebd8cc3e",
     "Becoming.CoupledDrawers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Courses.lean": "f703122172c361683fc9d9afe87b4354f84aeac59546ffd44fbc66fe0a26d5ed",
     "Becoming.Courses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.CrossSituational.lean": "42ffd2b4e4fe2c54c85697f50cd9c24dc6785a6d0acd73f9de69c318927f3113",
     "Becoming.CrossSituational.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.DeadlineCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Decidedness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6292,7 +6486,6 @@
     "Becoming.Descent.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Description.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Dissipation.lean": "bb9c94ec41c53e515ef5471d2259034f988b4b351f0f0cf5f52724edb463ed7d",
     "Becoming.Dissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Distinguishing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.DrawnBeyond.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6307,14 +6500,12 @@
     "Becoming.Experiment.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Extension.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FaultEnvelopes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Feedback.lean": "28d7d1f5e207e029b54de44b43481c3b64051b3e1b97363cbcdf0b5a6da36b52",
     "Becoming.Feedback.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FiniteCycles.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FinitePrefixFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FlowCenters.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.FreeEnergyGuarantees.lean": "c09d0a3e7eeb13eb9b69441f9690efc7c77ebdb8a672122ce4a5a8b68a1c2858",
     "Becoming.FreeEnergyGuarantees.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frequency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frontier.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6324,7 +6515,6 @@
     "Becoming.GrammarCases.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarCourse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarCrossing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.GrammarLaws.lean": "864fcb7e553646cf5dc8bee16f9f1f06425aff30776ba695f2fc422107d3a0a5",
     "Becoming.GrammarLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMapWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6340,12 +6530,10 @@
     "Becoming.HistoryLanguages.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Horizon.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Ideals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Identification.lean": "e16cec4b3a66cd3549699fbbd8588e9775a9ab5395657fa68d798ad715f4711a",
     "Becoming.Identification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.IdentificationRuns.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Identity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Imbalance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.InAmounts.lean": "7ee86892e6034dc9828f9ba21f3023704eb8ae36499d9041775012e237ceb35b",
     "Becoming.InAmounts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Inquiry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Integers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6357,22 +6545,18 @@
     "Becoming.Keeping.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.KeepingWidening.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.DissipativeOpen.lean": "efde22853e7e5efbeeea241bda5124569a8ac7fff54d74b5dbadc65bcbaf4435",
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Enriched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.FiniteCounting.lean": "79a51fa338af1b74f4f8c20602dcaffb676725d3aa28f171c4ea2bc8c7fd6faa",
     "Becoming.Kernel.FiniteCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.PredicateIteration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Labelled.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LastChange.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Lasting.lean": "2cc38c0300460abe60f68b7d61c32f67c213317d1fdc662e52e6106981c1b623",
     "Becoming.Lasting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LawAlongRun.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Laws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Learnable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LearnableRuns.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Learning.lean": "50e18380b1ac8904367eeb1a7ebf53fe1e72fd113718c6ad62c2ef0d22344384",
     "Becoming.Learning.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LearningRuns.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LevelsRelated.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6387,7 +6571,6 @@
     "Becoming.MapInstances.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Mechanism.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Metaethics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.MultiScaleViability.lean": "f785164c91f85f6dda415dac8218cd6a79853efbd5feae61cc0d6b15d47b35ed",
     "Becoming.MultiScaleViability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.MutualDependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Narrowing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6396,7 +6579,6 @@
     "Becoming.OpenComposition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OpeningCarrier.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Openness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Optimum.lean": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578",
     "Becoming.Optimum.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OwnClass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Pace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6409,7 +6591,6 @@
     "Becoming.PolyCompositionCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PoolFromCourse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Population.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Prelude.lean": "d65773a4592bd07bc2942b559242782e3f08d0e89bbaace823b21abfd6b55fc7",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PremiseWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Premises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6419,23 +6600,19 @@
     "Becoming.ReadingLoop.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ReadingsPersist.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Readout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Reconfiguration.lean": "9a68931724c282ee7ffdc1c0f9ccea4edc313f4ea6eea374d3737a481be84e23",
     "Becoming.Reconfiguration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.RecordExtension.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Recurrence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Refinement.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.RegimeMargin.lean": "8f4d7f4fa729686e2c25ecd3128947538a02934515475c46bfc4df3af2043d1c",
     "Becoming.RegimeMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Regions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Regulation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.RelSpan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Remainder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Renewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Reproduction.lean": "fed47d800eb39dd28a82274105ff4a9ebcddd34eccfc9a6c683a8d6f96272bd2",
     "Becoming.Reproduction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Reserve.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Resolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Response.lean": "32fef30e6eb55d692dc2ca2a56d08955eee5c4e6bdd49a82290cf0714be72061",
     "Becoming.Response.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Restoration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Retaining.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6459,7 +6636,6 @@
     "Becoming.SelectionReach.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.SelectionTerm.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.SetPointOptimum.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Settling.lean": "d0484a893b7d385806a02b2d0127f8a765da4a3b18dc0894c6bcd4f60092ab70",
     "Becoming.Settling.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ShownOrder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Significance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6471,10 +6647,8 @@
     "Becoming.Testing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Thresholds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.TimedResponse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Transactions.lean": "3f80fde1b7da4ac0a5ce98e9208a88e5cf8ee130d78f90c798897bcbf78051f7",
     "Becoming.Transactions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.TransformativeViability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.TreeSearch.lean": "6c4d84ae6cb8264912942b5938f2b9459ab195360e6f163609f357a6ef642d40",
     "Becoming.TreeSearch.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.TurningInTime.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Typicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6486,7 +6660,6 @@
     "Becoming.WayStepCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.WayUnderARule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Weighted.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Weightings.lean": "77e5d0e49820b01ff733cc02bdd069dc6e0d434d6c1a8c9ccdb1532e333d7268",
     "Becoming.Weightings.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Wholes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.WideningOnTheMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6498,6 +6671,7 @@
     "OpenCarrierEmergence.CarrierDynamics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenCarrierEmergence.Firewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenCarrierEmergence.MultiAgentHistory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OpenCarrierEmergence.RenewalRichness.lean": "bd2692460396454bf4f82dea99f631d523a482236be14f4404f87c1140b0d77f",
     "OpenCarrierEmergence.RenewalRichness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenCarrierEmergence.Witnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenCarrierEmergence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6521,12 +6695,12 @@
     "OpenCarrierEmergence_MultiAgentHistoryEnvAudit.log": "e0235a41c7b86b08e151526e44e29302bdd7cc6c9de0b4029a5a8f6e8a58ec1c",
     "OpenCarrierEmergence_MultiAgentHistorySignatures.lean": "ceaeb68b216e4859e0a7d6a424c5edd7aab03b8aa25705de5c9dc5b24ccd8e01",
     "OpenCarrierEmergence_MultiAgentHistorySignatures.log": "c2ec0b7d662775478677a12ce79c4b85fa659a7d2f0bd5db1d1cc32c7af5ca14",
-    "OpenCarrierEmergence_RenewalRichnessAxiomAudit.lean": "5884cd2812eb96bb8cb17d635834e93d388eecc9ed48d7ff9b5bee5ebda92245",
-    "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": "e8de2721c02cccd4c05bdfa29fc3fdc04b082c5653483b6096a49742a453175e",
+    "OpenCarrierEmergence_RenewalRichnessAxiomAudit.lean": "34bd6a1eca61ef338476f9c92f95209832a5e6a693dc8819a1592e2d340046bb",
+    "OpenCarrierEmergence_RenewalRichnessAxiomAudit.log": "1f604fc42a5df6695a56748a4d76ab8aeb9bbc5d104e9e520ebf8a2e33617114",
     "OpenCarrierEmergence_RenewalRichnessEnvAudit.lean": "8c6a22deb01ea484bbcf72d578c3a044e0678abc725b6c3cab41b92e47b594b0",
-    "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": "f6e5ce33bb23e7713db69d6c0020d78e33dd85a990e97ee1756f3b3ce310ef4e",
-    "OpenCarrierEmergence_RenewalRichnessSignatures.lean": "01f9db68b02f319b1aa46092b88efa3ebd7d67c1e3809df6886384f3de70dea0",
-    "OpenCarrierEmergence_RenewalRichnessSignatures.log": "a7549fb5e6d13ea7839338458052859d3c12c9fcb3783b9481117c22e205da85",
+    "OpenCarrierEmergence_RenewalRichnessEnvAudit.log": "e435f6c0ad8ddfb2c5b99a9b8b7029b6b5f42f33eb507949337d95fab6abdf28",
+    "OpenCarrierEmergence_RenewalRichnessSignatures.lean": "aca2bd013e58aeb50768a8d601ab507c6aa987ae0d4dcacb216e04aebfb04233",
+    "OpenCarrierEmergence_RenewalRichnessSignatures.log": "554906036ec8c97542d3d4961b8e1de18f695e0c28bc1d7fbe51ca7d702f9bc0",
     "OpenCarrierEmergence_WitnessesAxiomAudit.lean": "6e41ea4160ec926d0b3e5ade90af46309b9a2f84a7c534b9df7b187ff782b017",
     "OpenCarrierEmergence_WitnessesAxiomAudit.log": "96a4a52a7f8720002fa59353967432cf6a1dc2a24b6003816f0c0167d5ab223e",
     "OpenCarrierEmergence_WitnessesEnvAudit.lean": "b1c8907de81474fbaa9b27bef20ac2436688021e8236db0b5c216bf75c38bb67",

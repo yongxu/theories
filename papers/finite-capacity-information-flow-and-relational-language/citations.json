@@ -33,7 +33,7 @@
     },
     "HarmonyAesthetics": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
-      "receipt_sha256": "201f5ac182e27886860718c381890e87204ff26d1d3091593854e8ef43552d36"
+      "receipt_sha256": "65bc3aa61c73a85f2f24b85fb9b937986053512082ee4eb58459f90e11d3d7f7"
     }
   },
   "anchors": [

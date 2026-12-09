@@ -104,26 +104,10 @@ def parityAmounts : Amounts Bool :=
     (by intro a b; cases a <;> cases b <;> rfl)
     (by intro a; cases a <;> rfl)
 
-private def natBeq : Nat → Nat → Bool
-  | 0, 0 => true
-  | 0, _ + 1 => false
-  | _ + 1, 0 => false
-  | a + 1, b + 1 => natBeq a b
-
 private def natBlt : Nat → Nat → Bool
   | _, 0 => false
   | 0, _ + 1 => true
   | a + 1, b + 1 => natBlt a b
-
-private theorem natBeq_refl : ∀ n : Nat, natBeq n n = true
-  | 0 => rfl
-  | n + 1 => natBeq_refl n
-
-private theorem natBeq_eq : ∀ {a b : Nat}, natBeq a b = true → a = b
-  | 0, 0, _ => rfl
-  | _ + 1, 0, h => Bool.noConfusion h
-  | 0, _ + 1, h => Bool.noConfusion h
-  | a + 1, b + 1, h => congrArg Nat.succ (@natBeq_eq a b h)
 
 private theorem nat_lt_of_natBlt : ∀ {a b : Nat}, natBlt a b = true → a < b
   | 0, 0, h => Bool.noConfusion h
@@ -151,7 +135,7 @@ private theorem nat_sub_one_lt : ∀ {N : Nat}, 0 < N → N - 1 < N
   | 0, h => absurd h (Nat.lt_irrefl 0)
   | n + 1, _ => Nat.lt_succ_self n
 
-private def beqFin {N : Nat} (a b : Fin N) : Bool := natBeq a.val b.val
+private def beqFin {N : Nat} (a b : Fin N) : Bool := Nat.beq a.val b.val
 
 private def finList : (N : Nat) → List (Fin N)
   | 0 => []
@@ -198,11 +182,11 @@ private theorem beqFin_nextFin_eq_prevFin {N : Nat} (hN : 2 ≤ N) (k : Fin N) :
     by_cases hCmp : natBlt (k.val + 1) N = true
     · rw [if_pos hCmp]
       have hk1Lt : k.val + 1 < N := nat_lt_of_natBlt hCmp
-      have hNe : natBeq k.val (N - 1) = false := by
-        cases hEq : natBeq k.val (N - 1) with
+      have hNe : Nat.beq k.val (N - 1) = false := by
+        cases hEq : Nat.beq k.val (N - 1) with
         | false => rfl
         | true =>
-          have hkv : k.val = N - 1 := natBeq_eq hEq
+          have hkv : k.val = N - 1 := Nat.eq_of_beq_eq_true hEq
           have h0N : 0 < N := nat_pos_of_two_le hN
           cases N with
           | zero => exact absurd h0N (Nat.lt_irrefl 0)
@@ -217,7 +201,7 @@ private theorem beqFin_nextFin_eq_prevFin {N : Nat} (hN : 2 ≤ N) (k : Fin N) :
         | false => rfl
         | true => exact absurd hV hCmp
       have hkEq : k.val = N - 1 := natBlt_succ_false_eq k.isLt hF
-      rw [hkEq, natBeq_refl (N - 1)]
+      rw [hkEq, Becoming.beq_self (N - 1)]
       rfl
   | ⟨d + 1, hcLt⟩ => by
     dsimp [beqFin, prevFin]
@@ -227,11 +211,11 @@ private theorem beqFin_nextFin_eq_prevFin {N : Nat} (hN : 2 ≤ N) (k : Fin N) :
     · rw [if_pos hCmp]
       rfl
     · rw [if_neg hCmp]
-      have hdEqFalse : natBeq k.val d = false := by
-        cases hEq : natBeq k.val d with
+      have hdEqFalse : Nat.beq k.val d = false := by
+        cases hEq : Nat.beq k.val d with
         | false => rfl
         | true =>
-          have hkv : k.val = d := natBeq_eq hEq
+          have hkv : k.val = d := Nat.eq_of_beq_eq_true hEq
           have hdLt : k.val + 1 < N := by rw [hkv]; exact hcLt
           exact absurd (natBlt_of_lt hdLt) hCmp
       rw [hdEqFalse]

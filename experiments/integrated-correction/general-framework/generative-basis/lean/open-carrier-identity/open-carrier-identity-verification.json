@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T104830.030474Z",
+  "utc": "20261209T062031.852593Z",
   "frozen_and_hotspots_untouched": true,
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Rows `OCB1` + `OCB2` (`OpenCarrierIdentity`: SplitMergeLineage, IdentityPhaseBoundary, OpenCarrierWidening, MixedTradeoffScale, and root barrel OpenCarrierIdentity.lean), closing the open formal parts of `08-METHOD.md` Items 5 and 8. Formalizes arbitrary type-changing relational spans `CarrierStep C₁ C₂`, multi-step `LineageChain` / `LineageTrace`, birth/death/split/merge/chimeric recombination spans, exact `OrderedScale` reserve conservation (`weighted_span_reserve_conserved`, `weighted_chain_reserve_conserved`), split-tree unique-ancestor preservation vs. merge ambiguity (`unique_backward_section_iff_no_merge`), heterogeneous orbit coherence recovering `Becoming.World.fixed_iff` (`world_fixed_iff_from_conservation_span`), the sharp Identity Dissolution Wall (`symmetric_split_merge_dissolves_unique_provenance`, `identity_phase_boundary_witness_holds`), carrier-independent relational embeddings & `Modal.Closed` / `Viability.Certificate` pullback (`closed_preserved_under_pullback_widening`, `viability_certificate_pullback`), subtraction-free `RelationalTurnoverProfile` capacity widening (`faithfulCapacityEmbedding_mono`, `ProfileIso.invariants_eq`), the Mixed-Turnover Incomparability Wall (`heterogeneous_turnover_separates_widening_from_subset_inclusion`), the 3-axis non-scalar mixed-part tradeoff scale (`ThreeAxisLe`, `ThreeAxisStrict`), sharp mixed-part incomparability (`mixed_parts_incomparable_without_explicit_premise`), the `total_refutes_crossed_relations` anti-scalarity wall (`anti_scalarity_wall_holds`), explicit-premise iff & subset separation (`every_positive_tradeoff_strict_iff_pareto`, `tradeoffBetter_separated_from_subset_inclusion`), `验 ⊭` finite-prefix boundaries (`open_carrier_model_world_finite_prefix_boundary`, `mixed_tradeoff_model_world_boundary`), and `独 ⊭` evaluative boundaries (`open_carrier_evaluative_param_indep_boundary`, `mixed_tradeoff_evaluative_boundary`). Disjoint from `WG1` (`OpenCarrierEmergence`), `RB1`, `PV1`, `CS1`, `OC1`, `ISW1`, `IT12`, `KD1`, and `CFP9b`. Limitations & failure walls (Rule 2): empirical correspondence with biological lineages or engineered systems is outside the proof; finite prefixes or matched aggregate counts never certify eternal persistence (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); dynamics never entail normative orientation or tradeoff weights (`独 ⊭`).",
@@ -20,7 +20,7 @@
   "source_sha256": {
     "OpenCarrierIdentity.SplitMergeLineage": "8a10c94270568f24412958f1fd11168294ac798513fa45f759535cdf79558473",
     "OpenCarrierIdentity.IdentityPhaseBoundary": "d0d1e5a654ae8b0e9db338e3ab3aeed6ecbea8dfd48ea25292c370a55a88cae9",
-    "OpenCarrierIdentity.OpenCarrierWidening": "e99cd18cc3efba398a7489ae39a49a2c31494e96f79f1fafd8928e7e1ba5db2d",
+    "OpenCarrierIdentity.OpenCarrierWidening": "b52bc69305bcc8797f7c3980cea7752d4041bdca1c48d001fec3fe3fba13aaff",
     "OpenCarrierIdentity.MixedTradeoffScale": "4a3e87f8a012cc54f904f0f929a2a2e009979b9427aafcbe9607194d4836aa93",
     "OpenCarrierIdentity": "e60aeb31c900d7db40ae47b734ccf28a80eaf95dc2eb1700547c580033418252"
   },
@@ -458,7 +458,7 @@
     },
     "OpenCarrierIdentity.OpenCarrierWidening": {
       "file": "open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean",
-      "sha256": "e99cd18cc3efba398a7489ae39a49a2c31494e96f79f1fafd8928e7e1ba5db2d",
+      "sha256": "b52bc69305bcc8797f7c3980cea7752d4041bdca1c48d001fec3fe3fba13aaff",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only L1; zero transitive Mathlib; compiler helpers at most propext)",

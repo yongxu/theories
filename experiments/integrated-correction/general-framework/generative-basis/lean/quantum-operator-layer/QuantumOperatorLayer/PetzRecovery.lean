@@ -3426,7 +3426,7 @@ theorem klDiv_eq_zero_iff {U : Type*} [Fintype U]
     · rfl
     · rw [div_self hp0, Real.log_one, mul_zero]
 
-/-- Log-sum inequality on any `Finset U` via `Real.convexOn_mul_log.map_sum_le`. -/
+/-- Log-sum inequality on any `Finset U` (delegated to `ProbabilityCore.ClassicalRecovery.log_sum_ineq_finset`). -/
 theorem log_sum_ineq {U : Type*} (s : Finset U) (p q : U → ℝ)
     (hp : ∀ u ∈ s, 0 ≤ p u) (hq : ∀ u ∈ s, 0 ≤ q u)
     (hac : ∀ u ∈ s, 0 < p u → 0 < q u)
@@ -3436,7 +3436,6 @@ theorem log_sum_ineq {U : Type*} (s : Finset U) (p q : U → ℝ)
       ∑ u ∈ s, (if p u = 0 then 0 else p u * Real.log (p u / q u)) := by
   let P : ℝ := ∑ u ∈ s, p u
   let Q : ℝ := ∑ u ∈ s, q u
-  change (if P = 0 then 0 else P * Real.log (P / Q)) ≤ _
   by_cases hP0 : P = 0
   · rw [if_pos hP0]
     have hp_zero : ∀ u ∈ s, p u = 0 :=
@@ -3445,61 +3444,18 @@ theorem log_sum_ineq {U : Type*} (s : Finset U) (p q : U → ℝ)
       Finset.sum_eq_zero fun u hu => by rw [if_pos (hp_zero u hu)]
     rw [hsum0]
   · rw [if_neg hP0]
-    let s' : Finset U := s.filter (fun u => 0 < q u)
-    have hp_out : ∀ u ∈ s, u ∉ s' → p u = 0 := fun u hu hnot => by
-      have hq0 : q u = 0 := by
-        have hle : q u ≤ 0 := by
-          by_contra hlt
-          exact hnot (Finset.mem_filter.mpr ⟨hu, not_le.mp hlt⟩)
-        exact le_antisymm hle (hq u hu)
-      by_contra hpne
-      have hqpos := hac u hu (lt_of_le_of_ne (hp u hu) (Ne.symm hpne))
-      linarith
-    have hq_out : ∀ u ∈ s, u ∉ s' → q u = 0 := fun u hu hnot => by
-      have hle : q u ≤ 0 := by
-        by_contra hlt
-        exact hnot (Finset.mem_filter.mpr ⟨hu, not_le.mp hlt⟩)
-      exact le_antisymm hle (hq u hu)
-    have hP_eq : ∑ u ∈ s', p u = P :=
-      Finset.sum_subset (Finset.filter_subset _ s) hp_out
-    have hQ_eq : ∑ u ∈ s', q u = Q :=
-      Finset.sum_subset (Finset.filter_subset _ s) hq_out
-    have hRHS_eq : ∑ u ∈ s', (if p u = 0 then 0 else p u * Real.log (p u / q u)) =
-        ∑ u ∈ s, (if p u = 0 then 0 else p u * Real.log (p u / q u)) := by
-      refine Finset.sum_subset (Finset.filter_subset _ s) fun u hu hnot => ?_
-      rw [if_pos (hp_out u hu hnot)]
-    rw [← hRHS_eq]
-    have hw_nonneg : ∀ u ∈ s', 0 ≤ q u / Q := fun u hu =>
-      div_nonneg (hq u (Finset.mem_filter.mp hu).1) (le_of_lt hQ)
-    have hw_sum : ∑ u ∈ s', q u / Q = 1 := by
-      rw [← Finset.sum_div, hQ_eq, div_self (ne_of_gt hQ)]
-    have hz_mem : ∀ u ∈ s', p u / q u ∈ Set.Ici (0 : ℝ) := fun u hu =>
-      div_nonneg (hp u (Finset.mem_filter.mp hu).1) (le_of_lt (Finset.mem_filter.mp hu).2)
-    have hJensen := Real.convexOn_mul_log.map_sum_le hw_nonneg hw_sum hz_mem
-    simp only [smul_eq_mul] at hJensen
-    have hCenter : ∑ u ∈ s', (q u / Q) * (p u / q u) = P / Q := by
-      calc
-        ∑ u ∈ s', (q u / Q) * (p u / q u) = ∑ u ∈ s', p u / Q := by
-          refine Finset.sum_congr rfl fun u hu => ?_
-          have hqu : q u ≠ 0 := ne_of_gt (Finset.mem_filter.mp hu).2
-          field_simp [hqu]
-        _ = P / Q := by rw [← Finset.sum_div, hP_eq]
-    have hRHS_j : ∑ u ∈ s', (q u / Q) * ((p u / q u) * Real.log (p u / q u)) =
-        (∑ u ∈ s', (if p u = 0 then 0 else p u * Real.log (p u / q u))) / Q := by
-      rw [Finset.sum_div]
+    have h := ProbabilityCore.ClassicalRecovery.log_sum_ineq_finset s p q hp hq hac hQ
+    have hL : P * Real.log (P / Q) = P * (Real.log P - Real.log Q) := by
+      rw [Real.log_div hP0 (ne_of_gt hQ)]
+    have hR : ∑ u ∈ s, (if p u = 0 then 0 else p u * Real.log (p u / q u)) =
+        ∑ u ∈ s, p u * (Real.log (p u) - Real.log (q u)) := by
       refine Finset.sum_congr rfl fun u hu => ?_
-      have hqu : q u ≠ 0 := ne_of_gt (Finset.mem_filter.mp hu).2
-      by_cases hp0 : p u = 0
-      · simp [hp0]
-      · rw [if_neg hp0]
-        field_simp [hqu]
-    rw [hCenter, hRHS_j] at hJensen
-    have hMul := mul_le_mul_of_nonneg_right hJensen (le_of_lt hQ)
-    rw [div_mul_cancel₀ _ (ne_of_gt hQ)] at hMul
-    have hMul' : (P / Q * Real.log (P / Q)) * Q = P * Real.log (P / Q) := by
-      rw [mul_comm (P / Q), mul_assoc, div_mul_cancel₀ _ (ne_of_gt hQ), mul_comm]
-    rw [hMul'] at hMul
-    exact hMul
+      by_cases hpu : p u = 0
+      · simp [hpu]
+      · have hqu : q u ≠ 0 := (hac u hu (lt_of_le_of_ne (hp u hu) (Ne.symm hpu))).ne'
+        simp [hpu, Real.log_div hpu hqu]
+    rw [hL, hR]
+    exact h
 
 /-- Binary Pinsker inequality `2 (a - b)² ≤ D_KL(a ‖ b)` (delegated to `ProbabilityCore.ClassicalRecovery.binary_pinsker_ineq`). -/
 theorem binary_pinsker (a b : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1)

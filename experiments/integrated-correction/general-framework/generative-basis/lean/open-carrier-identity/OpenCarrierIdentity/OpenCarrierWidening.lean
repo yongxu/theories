@@ -514,33 +514,8 @@ theorem surplusAtLeast_trans {C₁ C₂ C₃ : Type}
     {P₁ : RelationalTurnoverProfile C₁} {P₂ : RelationalTurnoverProfile C₂}
     {P₃ : RelationalTurnoverProfile C₃}
     (h₂₁ : SurplusAtLeast P₂ P₁) (h₃₂ : SurplusAtLeast P₃ P₂) :
-    SurplusAtLeast P₃ P₁ := by
-  have hAdd :
-      (P₂.totalTakes + P₁.totalGives) + (P₃.totalTakes + P₂.totalGives) ≤
-      (P₁.totalTakes + P₂.totalGives) + (P₂.totalTakes + P₃.totalGives) :=
-    Nat.add_le_add h₂₁ h₃₂
-  have hL :
-      (P₂.totalTakes + P₁.totalGives) + (P₃.totalTakes + P₂.totalGives) =
-      (P₃.totalTakes + P₁.totalGives) + (P₂.totalTakes + P₂.totalGives) := by
-    calc (P₂.totalTakes + P₁.totalGives) + (P₃.totalTakes + P₂.totalGives)
-        = (P₂.totalTakes + P₃.totalTakes) + (P₁.totalGives + P₂.totalGives) :=
-            Nat.add_add_add_comm _ _ _ _
-      _ = (P₃.totalTakes + P₂.totalTakes) + (P₁.totalGives + P₂.totalGives) :=
-            congrArg (· + _) (Nat.add_comm _ _)
-      _ = (P₃.totalTakes + P₁.totalGives) + (P₂.totalTakes + P₂.totalGives) :=
-            Nat.add_add_add_comm _ _ _ _
-  have hR :
-      (P₁.totalTakes + P₂.totalGives) + (P₂.totalTakes + P₃.totalGives) =
-      (P₁.totalTakes + P₃.totalGives) + (P₂.totalTakes + P₂.totalGives) := by
-    calc (P₁.totalTakes + P₂.totalGives) + (P₂.totalTakes + P₃.totalGives)
-        = (P₁.totalTakes + P₂.totalTakes) + (P₂.totalGives + P₃.totalGives) :=
-            Nat.add_add_add_comm _ _ _ _
-      _ = (P₁.totalTakes + P₂.totalTakes) + (P₃.totalGives + P₂.totalGives) :=
-            congrArg (_ + ·) (Nat.add_comm _ _)
-      _ = (P₁.totalTakes + P₃.totalGives) + (P₂.totalTakes + P₂.totalGives) :=
-            Nat.add_add_add_comm _ _ _ _
-  rw [hL, hR] at hAdd
-  exact le_of_add_le_add_right (P₂.totalTakes + P₂.totalGives) hAdd
+    SurplusAtLeast P₃ P₁ :=
+  OpenCarrierEmergence.cross_add_le_trans h₂₁ h₃₂
 
 set_option genInjectivity false in
 /-- **Faithful relational capacity embedding** from `P₁` into `P₂` across heterogeneous carrier

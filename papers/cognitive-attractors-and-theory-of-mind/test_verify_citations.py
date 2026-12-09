@@ -71,8 +71,8 @@ class TestVerifyCitations(unittest.TestCase):
                 cits_tmp.write_text(json.dumps(fake_cits), encoding="utf-8")
 
                 paper_txt = orig_paper_path.read_text(encoding="utf-8").replace(
-                    "CognitiveAttractorsCore.lean#L298",
-                    "GhostNonexistent.lean#L298",
+                    "CognitiveAttractorsCore.lean#L283",
+                    "GhostNonexistent.lean#L283",
                 )
                 paper_tmp = td_p / "paper-zh.md"
                 paper_tmp.write_text(paper_txt, encoding="utf-8")

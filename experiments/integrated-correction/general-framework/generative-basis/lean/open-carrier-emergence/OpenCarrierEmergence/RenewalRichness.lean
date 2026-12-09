@@ -401,36 +401,29 @@ theorem surplusAtLeast_refl {Form Cond : Nat → Type} (R : RenewalWeb Form Cond
     SurplusAtLeast R R t :=
   Nat.le_refl _
 
+theorem cross_add_le_trans {a₁ b₁ a₂ b₂ a₃ b₃ : Nat}
+    (h₂₁ : a₂ + b₁ ≤ a₁ + b₂) (h₃₂ : a₃ + b₂ ≤ a₂ + b₃) :
+    a₃ + b₁ ≤ a₁ + b₃ := by
+  have hAdd : (a₂ + b₁) + (a₃ + b₂) ≤ (a₁ + b₂) + (a₂ + b₃) :=
+    Nat.add_le_add h₂₁ h₃₂
+  have hL : (a₂ + b₁) + (a₃ + b₂) = (a₃ + b₁) + (a₂ + b₂) := by
+    calc (a₂ + b₁) + (a₃ + b₂)
+        = (a₂ + a₃) + (b₁ + b₂) := Nat.add_add_add_comm _ _ _ _
+      _ = (a₃ + a₂) + (b₁ + b₂) := congrArg (· + _) (Nat.add_comm _ _)
+      _ = (a₃ + b₁) + (a₂ + b₂) := Nat.add_add_add_comm _ _ _ _
+  have hR : (a₁ + b₂) + (a₂ + b₃) = (a₁ + b₃) + (a₂ + b₂) := by
+    calc (a₁ + b₂) + (a₂ + b₃)
+        = (a₁ + a₂) + (b₂ + b₃) := Nat.add_add_add_comm _ _ _ _
+      _ = (a₁ + a₂) + (b₃ + b₂) := congrArg (_ + ·) (Nat.add_comm _ _)
+      _ = (a₁ + b₃) + (a₂ + b₂) := Nat.add_add_add_comm _ _ _ _
+  rw [hL, hR] at hAdd
+  exact le_of_add_le_add_right (a₂ + b₂) hAdd
+
 theorem surplusAtLeast_trans {Form₁ Cond₁ Form₂ Cond₂ Form₃ Cond₃ : Nat → Type}
     {R₁ : RenewalWeb Form₁ Cond₁} {R₂ : RenewalWeb Form₂ Cond₂} {R₃ : RenewalWeb Form₃ Cond₃}
     {t : Nat} (h₂₁ : SurplusAtLeast R₂ R₁ t) (h₃₂ : SurplusAtLeast R₃ R₂ t) :
-    SurplusAtLeast R₃ R₁ t := by
-  have hAdd :
-      (R₂.renewalTakes t + R₁.renewalGives t) + (R₃.renewalTakes t + R₂.renewalGives t) ≤
-      (R₁.renewalTakes t + R₂.renewalGives t) + (R₂.renewalTakes t + R₃.renewalGives t) :=
-    Nat.add_le_add h₂₁ h₃₂
-  have hL :
-      (R₂.renewalTakes t + R₁.renewalGives t) + (R₃.renewalTakes t + R₂.renewalGives t) =
-      (R₃.renewalTakes t + R₁.renewalGives t) + (R₂.renewalTakes t + R₂.renewalGives t) := by
-    calc (R₂.renewalTakes t + R₁.renewalGives t) + (R₃.renewalTakes t + R₂.renewalGives t)
-        = (R₂.renewalTakes t + R₃.renewalTakes t) + (R₁.renewalGives t + R₂.renewalGives t) :=
-            Nat.add_add_add_comm _ _ _ _
-      _ = (R₃.renewalTakes t + R₂.renewalTakes t) + (R₁.renewalGives t + R₂.renewalGives t) :=
-            congrArg (· + _) (Nat.add_comm _ _)
-      _ = (R₃.renewalTakes t + R₁.renewalGives t) + (R₂.renewalTakes t + R₂.renewalGives t) :=
-            Nat.add_add_add_comm _ _ _ _
-  have hR :
-      (R₁.renewalTakes t + R₂.renewalGives t) + (R₂.renewalTakes t + R₃.renewalGives t) =
-      (R₁.renewalTakes t + R₃.renewalGives t) + (R₂.renewalTakes t + R₂.renewalGives t) := by
-    calc (R₁.renewalTakes t + R₂.renewalGives t) + (R₂.renewalTakes t + R₃.renewalGives t)
-        = (R₁.renewalTakes t + R₂.renewalTakes t) + (R₂.renewalGives t + R₃.renewalGives t) :=
-            Nat.add_add_add_comm _ _ _ _
-      _ = (R₁.renewalTakes t + R₂.renewalTakes t) + (R₃.renewalGives t + R₂.renewalGives t) :=
-            congrArg (_ + ·) (Nat.add_comm _ _)
-      _ = (R₁.renewalTakes t + R₃.renewalGives t) + (R₂.renewalTakes t + R₂.renewalGives t) :=
-            Nat.add_add_add_comm _ _ _ _
-  rw [hL, hR] at hAdd
-  exact le_of_add_le_add_right (R₂.renewalTakes t + R₂.renewalGives t) hAdd
+    SurplusAtLeast R₃ R₁ t :=
+  cross_add_le_trans h₂₁ h₃₂
 
 /-- **Horizon-Bounded Structural Renewal Dominance (`StructuralRenewalDominates`):**
 On every step `t ≤ H` (finite horizon `H` honoring Rule 2 empirical humility), `R₂` is floor-safe
