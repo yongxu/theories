@@ -1,15 +1,15 @@
 # 《文理总纲》—— `文理`（`WenLi`）纯化四律（`境 · 衡 · 迭 · 格`）、表里投影、双边反 Cyc 构名树与八阶闭环
 
-[工作总纲](../../../AGENTS.md) · [现行术语对照](../../../TERMINOLOGY.md) · [项目方向](../../../_process/DIRECTION.md) · [公开立场 `THEWAY`](../../../THEWAY.md) · [实证与败绩 `TESTS`](../../../TESTS.md) · [形式内核 `KERNEL`](../KERNEL.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [字根图谱](DAOLI-GLYPH-ATLAS.zh.md) · [双镜自证架构](../../../daoli-wasm/WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [`WenLi` 零公理 Lean 包](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md) · [构名树 SSOT](../../../spec/wenli_naming_tree.json) · [文理引擎 `wenli_kernel.py`](../../../daoli/semantic_compiler/wenli_kernel.py) · [古典「文」自述篇](../../../daoli-wasm/examples/wen_living_canon/06_wenli_self_statement.wen) · [敞镜 `Open Mirror`](../../../tools/non_sovereign_mirror/README.md) · [原话存证](../../../sources/15-codex-theory-conversations/2026-12-09-wenli1-grand-convergence.md)
+[工作总纲](../../../AGENTS.md) · [现行术语对照](../../../TERMINOLOGY.md) · [项目方向](../../../_process/DIRECTION.md) · [公开立场 `THEWAY`](../../../THEWAY.md) · [实证与败绩 `TESTS`](../../../TESTS.md) · [形式内核 `KERNEL`](../KERNEL.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [字根图谱](DAOLI-GLYPH-ATLAS.zh.md) · [双镜自证架构](../../../daoli-wasm/WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [文理自证报告](../../../daoli-wasm/wen-li/WENLI-SELF-VERIFICATION-REPORT.md) · [`WenLi` 零公理 Lean 包](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md) · [构名树 SSOT](../../../spec/wenli_naming_tree.json) · [文理引擎 `wenli_kernel.py`](../../../daoli/semantic_compiler/wenli_kernel.py) · [经验生长引擎 `wenli_growth.py`](../../../daoli/semantic_compiler/wenli_growth.py) · [古典「文」自述篇](../../../daoli-wasm/examples/wen_living_canon/06_wenli_self_statement.wen) · [敞镜 `Open Mirror`](../../../tools/non_sovereign_mirror/README.md) · [原话存证](../../../sources/15-codex-theory-conversations/2026-12-09-wenli1-grand-convergence.md)
 
 > **地位、核验账本与边界声明（[`AGENTS.md`](../../../AGENTS.md) 规则 1、2）：**
 > 本文为 `WENLI1` 大合流唯一主干总纲，将早期并行原型 `DFIB1`、`WENFIB1`、`WENFIB2` 统一收束于本土命名 **`文理`（`WenLi`）**、**`表 / 里`** 与纯化四律 **`境 · 衡 · 迭 · 格`** 之下。文中每项结论均显式标定所处地位：
-> - **`[proved]`（0-公理机器证成）**：独立 `Init`-only Lean `4.30.0-rc2` 8 模块核心包 [`WenLi`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md)（直连 `Becoming.Kernel.*`、`DaoliUCIC.*`、`DaoliNativeKernel`、`DaoliGrammar.FiniteBasisRefinement`，零重复造轮）：**`166` 条定理、`126` 个定义、`35` 个类型（共 `327` 项）、`292/292` `#print axioms` 全为 `[]`、`-DwarningAsError=true` 零警告、`14/14` 负向篡改全拦**（见 [`wen-li-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/wen-li-verification.json)）。
+> - **`[proved]`（0-公理机器证成）**：独立 `Init`-only Lean `4.30.0-rc2` 8 模块核心包 [`WenLi`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md)（直连 `Becoming.Kernel.*`、`DaoliUCIC.*`、`DaoliNativeKernel`、`DaoliGrammar.FiniteBasisRefinement`，零重复造轮）：**`179` 条定理、`135` 个定义、`44` 个类型（共 `358` 项）、`314/314` `#print axioms` 全为 `[]`、`-DwarningAsError=true` 零警告、`14/14` 负向篡改全拦**（见 [`wen-li-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/wen-li-verification.json)）。
 > - **`[tested]`（实测通过）**：
->   1. 规范构名树 [`spec/wenli_naming_tree.json`](../../../spec/wenli_naming_tree.json) + 组合式文理引擎 [`wenli_kernel.py`](../../../daoli/semantic_compiler/wenli_kernel.py) + 回归套件 [`test_wenli_kernel.py`](../../../daoli/semantic_compiler/tests/test_wenli_kernel.py)：**`24/24` unittest 绿**（含 6 组核心案例、7 构造子 `ucic_seven_constructors` 完整性、全量负向闸门与双核实时封存）、`daoli_spec_gen.py --check` 绿；
+>   1. 规范构名树 [`spec/wenli_naming_tree.json`](../../../spec/wenli_naming_tree.json)（`42` 条 `WenLi.*` 锚点 **0 悬空**）+ 组合式文理引擎 [`wenli_kernel.py`](../../../daoli/semantic_compiler/wenli_kernel.py) + 回归套件 [`test_wenli_kernel.py`](../../../daoli/semantic_compiler/tests/test_wenli_kernel.py)：**`30/30` unittest 绿**（含 6 组核心案例、7 构造子 `ucic_seven_constructors` 完整性、DFIB1 对抗反例回归、`S3` 掩码预检、`chang_leaks` 分叉、`ModeBase.du` 隔离、作用域否定极性、非重言式封存与双核实时校验）、`daoli_spec_gen.py --check` 绿；
 >   2. 纯古文体 Unified Wen 3.0 + `WEN9` 自述篇 [`06_wenli_self_statement.wen`](../../../daoli-wasm/examples/wen_living_canon/06_wenli_self_statement.wen)：**`wen3_repl.mjs` 双镜三角实测通过**（`goal_origin: daoli-goal`，`dcert = 11436 B`，`goal = 5445 B`，冻结 Rust [`daoli-kernel`](../../../daoli-wasm/crates/daoli-kernel/src/term.rs) v1.1 `178,251 B` × 自举 `wen-kernel.wasm` `op1=true | op2=true`，导出 0-ax Lean 4）。
 > - **`[contract]`（工程契约 / 开放接线）**：[`tools/non_sovereign_mirror/`](../../../tools/non_sovereign_mirror/README.md) 敞镜可选 `--mode deep` 接线与 `unmapped_edge → 3阶 CalibratedEdge [S2]` 反馈提案；以及 `归图` 外部域（[`spec/guitu_registry.json`](../../../spec/guitu_registry.json)）隔离契约。
-> - **`[deferred L1–L3]`（明确延后地平线）**：`L1` 自编下沉 `daoli-elab`/`wen-compiler`、`L2` `wen-core/` 45 律全折叠与 `wen-meta/` 自证、`L3` 由真实敞镜日志按需生长 `3阶` 域节点，均留待真实使用反馈后自然生长，本文不做超前宣称。
+> - **`[horizon-2 WENLI2]`（`L1–L3` 二期实证落地）**：`L1` `daoli-elab` 原生 `体` 表层与 `E-OPEN-LOCUS`/Wall-4 卫生（`30/30`）；`L2` [`daoli-wasm/wen-li/`](../../../daoli-wasm/wen-li/WENLI-SELF-VERIFICATION-REPORT.md) 四份古典「文」3.0 证明模块（`122` 源码 `律`、`4/4` `daoli-goal` 双核 `165` 导出定理、`19/19` 篡改全拦）+ 可执行 `文理执核.wen`（`7,818 B` WASM、`6/6` 夹逼态 + `7/7` 悬崖用例）；`L3` [`wenli_growth.py`](../../../daoli/semantic_compiler/wenli_growth.py)（`5/5` 预注册盲测）+ 敞镜可选 `grow-candidates` / `mirror_grow_candidates`（`29/29`）。
 > - **核心立场——道理有对错，但无执宰：** **无执宰（Non-Sovereignty）绝不等于相对主义。** 同境矛盾（`⊥`）就是错，表同里异的商盲就是盲，无补耗散却幻想永存就是错，被现实反例击穿就是错；所谓「无执宰」，是指裁决对错的不是任何权威的私意，而是**任何人、任何机器皆可独立复验的结构、因果不变量与现实反例**；标出 **`缺`** 是诚实承认当前表层信息不足以裁断，必须等待补充或探验。
 > - **双不推硬界：** 任何有限机检永不签发永恒安全证书（**`验 ⊭`** / `NEVER_CERTIFIED_BY_FINITE_LOGS`），纯动力学规律永不推出规范立向（**`独 ⊭`** / [`THEWAY.md`](../../../THEWAY.md)）。
 
@@ -30,7 +30,7 @@
 
 ## 二、终极基岩：纯化四律（`境 · 衡 · 迭 · 格`）与共享类型契约 `[proved]`
 
-在核心内部，语言是**「无名之始」的纯匿名结构**（纯位置坐标与映射几何，不预先绑定任何汉字、英文字符串或词典前提）。以下四律已在 [`WenLi/Laws.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean) 零公理证成（`59` 条定理、`34` 个定义、`13` 个类型）：
+在核心内部，语言是**「无名之始」的纯匿名结构**（纯位置坐标与映射几何，不预先绑定任何汉字、英文字符串或词典前提）。以下四律已在 [`WenLi/Laws.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean) 零公理证成（`60` 条定理、`34` 个定义、`13` 个类型）：
 
 | 序号 | 原生单字 | 数学本质（[`WenLi/Laws.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean)） | 删去它会崩塌什么？ | 直接生出的核心结构 |
 | :-: | :---: | :--- | :--- | :--- |
@@ -151,13 +151,13 @@ flowchart TD
 
 ---
 
-## 六、七构造子 μCIC 自 `境 · 衡 · 迭 · 格` 推导与定字考 `[proved]` · **`已获 Ren 确认选用 (v1)`**
+## 六、七构造子 μCIC 自 `境 · 衡 · 迭 · 格` 的 CwF 解释与定字考 `[proved]` · **`已获 Ren 确认选用 (v1)`**
 
-冻结微核 [`DaoliUCIC.Term`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean) 的全部 7 个构造子（`sort`, `var`, `const`, `pi`, `lam`, `app`, `letIn`）并非外部拼接，而是 `境 · 衡 · 迭 · 格` 在离散理解范畴（comprehension telescope `Γ_n = (Γ_{n-1}.A_{n-1}) —p_{n-1}→ … → Γ_0 = 1`，展示映射 `displayView := ⟨Sigma.fst⟩`，右伴随 `p_A* ⊣ Π_{p_A}`）上的必然导出。
+冻结微核 [`DaoliUCIC.Term`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean) 的全部 7 个构造子（`sort`, `var`, `const`, `pi`, `lam`, `app`, `letIn`）与 `境 · 衡 · 迭 · 格` 在概念和结构上严丝合缝。诚实划界：`Laws.lean` 中的 `SigmaV ⊣ pullback ⊣ PiV` 作用在 `Sort 0`（`Prop`）；[`WenLi/UCICDerivation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean) 将该伴随结构提升至带证明相关性的 `Type u` 理解范畴（comprehension CwF：`TelExt`、`displayView`、`sectionMap`、`PiFam`、`piTranspose`、`piCounit`、`piApp`、`letSection`），在覆盖全部 7 种 `DaoliUCIC.Term` 形式的带类型核心片段 `TypedCoreCtx` / `TypedCoreTerm` 上证成语法到 CwF 语义的 `β`/`η`/`ζ` 健全性（`evalCoreTerm_beta_sound` / `evalCoreTerm_eta_sound` / `evalCoreTerm_zeta_sound`，`rfl`、0 公理、0 `funext`）及遗忘擦除 `TypedCoreTerm.toUCIC` 与无类型 `DaoliUCIC.Term` 上 7 分支无通配 `termLawOrigin` 的完全对齐，并以 `StepReach`（`迭`）初代数归纳律（`stepReach_ind` / `stepReach_ind_base` / `stepReach_ind_step`）锚定 `DeclKind.{inductive, ctor, recursor}`。完整的无类型 μCIC 类型检查器健全性仍保留在 [`DaoliUCIC.CarneiroSoundness`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/CarneiroSoundness.lean)，本模块不越界重复宣称。
 
-### 6.1 0-公理形式化推导（[`WenLi/UCICDerivation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean) `[proved]`）
+### 6.1 0-公理形式化 CwF 解释与 7 构造子桥（[`WenLi/UCICDerivation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean) `[proved]`）
 
-该模块零公理证成了全部 7 构造子的穷举归源（`termLawOrigin` 7 分支无通配、`all_seven_ucic_ctors_derived`、`lawOrigin_surjective`）、`CoreTerm` 7 构造子 `IsCleanS1Term` 闭性、定义级 `rfl` 归约律（`fibrational_beta`、`fibrational_eta`、`fibrational_zeta`、`fibrational_let_equals_beta`，0 `funext`），以及 `DeclKind` 归纳三元组（`.inductive / .ctor / .recursor`）归属于 `迭`（`declKind_inductive_triad_anchored_in_die`）：
+该模块零公理证成了 `Type u` 理解范畴定义级 `rfl` 归约律（`fibrational_beta`、`fibrational_eta`、`fibrational_zeta`、`fibrational_let_equals_beta`，0 `funext`）、带类型 7 构造子核心片段 `TypedCoreCtx` / `TypedCoreTerm` 的构造性 CwF 语义求值与 `β`/`η`/`ζ` 健全性（`evalCoreCtx`、`evalCoreTerm`、`TypedCoreTerm.toUCIC`、`typedCoreTerm_toUCIC_matches_origin`、`evalCoreTerm_beta_sound`、`evalCoreTerm_zeta_sound`）、无类型 `DaoliUCIC.Term` 的全部 7 构造子穷举归源（`termLawOrigin` 7 分支无通配、`all_seven_ucic_ctors_derived`、`lawOrigin_surjective`）与 `CoreTerm` `IsCleanS1Term` 闭性，以及 `StepReach` 初代数归纳律（`stepReach_ind`、`stepReach_ind_base`、`stepReach_ind_step`、`declKind_triad_realized_by_stepReach`）对 `DeclKind` 归纳三元组（`.inductive / .ctor / .recursor`）的锚定：
 
 1. **`sort (l : Level)` ← `格`**：载体位格 `体_ℓ`（`Sort ℓ`），受 `DaoliUCIC.Level` 与 `StrictQuote v n := v < n` 约束，底格 `体₀ = 命 = Prop`。
 2. **`var (i : Nat)` ← `境`**：沿语境望远镜 `Γ_n → … → Γ_{n-i}.A_i → A_i` 的迭代投影 `π_i`（`genericVar`）；`Term.rename / shift` 即沿弱化投影的拉回 `p*`。
@@ -191,11 +191,13 @@ flowchart TD
 1. **表里措辞对齐 + `--mode deep` 可选中文深度检视**：惰性调用 `wenli_kernel.evaluate_wenli`，把 `表里不一 = 盲/缺`、`表里如一 = 闭/略/定` 与依值欠债清晰呈现（不可用时优雅降级）；
 2. **`验 → 名` 活核生长入口**：`mirror_log_feedback` 捕获的 `unmapped_edge` 经 `propose_name_node_from_feedback` 生成 `3阶 CalibratedEdge [S2]` 候选记录（`status = "unmapped_yet_candidate"`，绝不改写 `S1` 或进入 `DCERT\x01`）。
 
-### 7.2 明确延后地平线（`[deferred L1–L3]`：「三自一延」）
+### 7.2 地平线二期（`WENLI2`：`L1–L3` 已落地实证与边界）
 
-- **`L1`（自编）**：将 `境·衡·迭·格` 与 `E-OPEN-LOCUS` 下沉进 `daoli-elab` Rust 表面语法 / `daoli-wasm/wen-compiler/*.wen` 并重跑 `wen-stage2 == stage3` 自举；
-- **`L2`（自述 / 自证）**：在 `.wen` 内把 `wen-core/` 45 律进一步折叠为四律组合子，并在 `wen-meta/`（`Sort (u+1)`）内证成 `文理核` 健全性与擦除定理；
-- **`L3`（延道）**：仅由真实敞镜 `unmapped_edge` 日志与预注册盲测（[`TESTS.md`](../../../TESTS.md)）按需生长 `细胞 / 市场` 等 `3阶` 域节点。
+在 `WENLI1` 基础上，`WENLI2` 已将原延后的 `L1 / L2 / L3` 三个切面逐一落地并保持全部硬边界（`验 ⊭`、`独 ⊭`、冻结内核 0 字节改动）：
+
+- **`L1`（表层对齐 `[tested]`）**：[`daoli-elab`](../../../daoli-wasm/crates/daoli-elab/src/surface.rs) 原生支持 Ren 确认的宇宙位格字 **`体`**（`体` / `体 0` / `体 u` / `体 (u + 1)` 对应 `Type`，对 `刚体`/`载体` 等复合标识符零碰撞，保留独立 `daoli-goal` 校验与 `E-OPEN-LOCUS` / Wall-4 诊断卫生，`cargo test -p daoli-elab` **`30/30`** 全绿）。
+- **`L2`（古典「文」双镜自证与自举可执行核 `[verified: dual-kernel WASM, EXACT_LEAN=0]`）**：详见 [`daoli-wasm/wen-li/WENLI-SELF-VERIFICATION-REPORT.md`](../../../daoli-wasm/wen-li/WENLI-SELF-VERIFICATION-REPORT.md) —— 4 份古典「文」3.0 证明模块（`文理四律.wen`、`文理七子.wen`、`文理名树.wen`、`文理总纲.wen`，共 **`122` 条源码 `律`** / `110` `定` / `38` `型/构`，`4/4` `daoli-goal` `S1`，含向下收四柱 `文理收四柱` 与 Wall-4 `Sort (u+1)` 分层自证）经冻结 Rust `daoli_kernel_wasm.wasm`（`178,251 B`）× 自举 `wen-kernel.wasm`（`194,449 B`）双核 `op 1 + op 2` 100% 字节一致导出 `165` 条 0-ax Lean 4 定理，**`19/19`** 负向篡改双核全拦，`wen-stage2 == stage3`（`112,967 B`）字节不动点一致；可执行 [`文理执核.wen`](../../../daoli-wasm/wen-li/文理执核.wen) 编译为 `7,818 B` 零导入零浮点 WASM，实测通过 `6/6` 认知夹逼态与 `7/7` 悬崖六案。
+- **`L3`（诚实 `验 → 名` 经验生长与反例裂分 `[tested]`）**：纯标准库 `-B -O` 模块 [`daoli/semantic_compiler/wenli_growth.py`](../../../daoli/semantic_compiler/wenli_growth.py) 与预注册盲测 [`test_wenli_growth.py`](../../../daoli/semantic_compiler/tests/test_wenli_growth.py)（**`5/5`**）按需读取追加式敞镜 `unmapped_edge` JSONL 日志（零预填 Cyc 常识袋），聚合生成带 `LueV(境)` 守卫与规范 `provenance_sha256` 的 `3阶 CalibratedEdge [S2]` 候选补丁（`outside_dcert = true`、`mutates_s1 = false`、`lean_anchors = []`）；硬闸门强制拦截 `E_S1_IMMUTABLE`、`E_FW2_BLOCK` 与 `NEVER_CERTIFIED_BY_FINITE_LOGS`，`apply_counterexample_split`（`shift_reopens_que`）在 `企鹅` 与市场机制漂移反例下将 `S2` 裂分为细化子境并永久留存失败账本（0 伤 `S1`）；并已作为可选 CLI `grow-candidates` 与 MCP 工具 `mirror_grow_candidates` 接入 [`tools/non_sovereign_mirror/`](../../../tools/non_sovereign_mirror/README.md)（**`29/29`** 绿，保留默认 0 依赖体验）。
 
 ### 7.3 必须直面的已知硬边界
 
@@ -207,7 +209,7 @@ flowchart TD
 
 ## 八、可复现验证命令与历史溯源
 
-- **0-公理 Lean 核心验证（`166` 定理 / `292/292` `#print axioms == []` / `14/14` 篡改全拦）：**
+- **0-公理 Lean 核心验证（`179` 定理 / `314/314` `#print axioms == []` / `14/14` 篡改全拦）：**
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/check_wen_li.py
   PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/test_wen_li_tampers.py

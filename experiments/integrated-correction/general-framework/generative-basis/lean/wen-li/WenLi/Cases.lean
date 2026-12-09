@@ -307,8 +307,10 @@ def flightlessBirdCalibratedEdge :
     exact Bool.noConfusion (hnf.symm.trans hF)
 
 structure PenguinSplitRecord : Prop where
-  /-- (1) Penguin counterexample splits S2 CalibratedEdge (`p_名("鸟") → 飞`) and reopens QueV. -/
-  reopensQue : ¬ LueV birdFliesCalibratedEdge.view cliffOntology.flying ∧
+  /-- (1) Penguin counterexample lies outside `flyingBirdScope`, splits `S2 CalibratedEdge`
+  (`p_名("鸟") → 飞`), and reopens `QueV`. -/
+  reopensQue : ¬ birdFliesCalibratedEdge.subScope .penguin ∧
+      ¬ LueV birdFliesCalibratedEdge.view cliffOntology.flying ∧
       QueV birdFliesCalibratedEdge.view cliffOntology.flying true
   /-- (2) S2 refines cleanly into flyingBirdScope vs flightlessBirdScope (`penguin ∈ flightlessBirdScope`). -/
   scopesRefined : flyingBirdScope .flyingBird ∧ flightlessBirdScope .penguin ∧
@@ -322,7 +324,7 @@ structure PenguinSplitRecord : Prop where
 theorem cliff_case5_penguin_splits_s2_zero_s1_breakage : PenguinSplitRecord where
   reopensQue :=
     calibratedEdge_shift_reopens_que birdFliesCalibratedEdge
-      (b := true) (ePos := .flyingBird) (eNeg := .penguin) rfl rfl rfl Bool.noConfusion
+      (b := true) (ePos := .flyingBird) (eNeg := .penguin) rfl rfl rfl rfl Bool.noConfusion
   scopesRefined :=
     ⟨rfl, ⟨rfl, rfl⟩,
      calibratedEdge_not_s1 birdFliesCalibratedEdge 0,

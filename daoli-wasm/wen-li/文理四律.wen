@@ -1,0 +1,612 @@
+// 《文理四律》—— 纯化四律（境·衡·迭·格）之古典「文」3.0 零公理形式内核（S1 洁净，daoli-goal 独立校验，双核零公理导出）
+序。
+
+// ============================================================================
+// 0. 基础逻辑、依赖对与自然数序算原语
+// ============================================================================
+型 Unit : 型 曰 star。
+型 Exists.{u} {α:Sort u} (P:α→命) : 命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v) : Type (max u v) 曰 fst:A、snd:B。
+型 Sigma.{u,v} (α:Type u) (β:α→Type v) : Type (max u v) 曰 mk (fst:α) (snd:β fst)。
+型 List.{u} (α:Type u) : Type u 曰 nil、cons (hd:α) (tl:List.{u} α)。
+型 Mem.{u} (α:Type u) (a:α) : List.{u} α→命 曰
+  head (tl:List.{u} α) : Mem.{u} α a (List.cons.{u} α a tl)、
+  tail (hd:α) (tl:List.{u} α) (h:Mem.{u} α a tl) : Mem.{u} α a (List.cons.{u} α hd tl)。
+型 Le (n:数) : 数→命 曰 refl : Le n n、step (m:数) (h:Le n m) : Le n (继 m)。
+定 Lt (a b:数) : 命 曰 Le (继 a) b。
+
+定 Sigma.fst.{u,v} {α:Type u} {β:α→Type v} (p:Sigma.{u,v} α β) : α 曰
+  Sigma.rec.{u,v,succ u} α β (函 (_:Sigma.{u,v} α β)=>α) (函 (a:α) (_:β a)=>a) p。
+
+定 Sigma.snd.{u,v} {α:Type u} {β:α→Type v} (p:Sigma.{u,v} α β) : β (Sigma.fst.{u,v} p) 曰
+  Sigma.rec.{u,v,succ v} α β (函 (q:Sigma.{u,v} α β)=>β (Sigma.fst.{u,v} q)) (函 (a:α) (b:β a)=>b) p。
+
+律 exfalso_thm {P:命} (h:悖) : P 证 反 h。
+律 fstP {A B:命} (h:A∧B) : A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B) : B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists.{u} P) (k:∀ w:α, P w → G) : G 证
+  拆 e 曰 ⟨w,h⟩、确 (k w h)。
+
+定 eq_subst.{u} {A:Type u} (P:A→命) {x y:A} (q:x=y) (hx:P x) : P y 曰
+  @同之归.{succ u,0} A x (函 (z:A) (_:x=z)=>P z) hx y q。
+定 eq_symm.{u} {A:Type u} {x y:A} (q:x=y) : y=x 曰
+  @eq_subst.{u} A (函 (z:A)=>z=x) x y q (@自同.{succ u} A x)。
+定 eq_trans.{u} {A:Type u} {x y z:A} (p:x=y) (q:y=z) : x=z 曰
+  @eq_subst.{u} A (函 (w:A)=>x=w) y z q p。
+定 eq_congr.{u,v} {A:Type u} {B:Type v} (f:A→B) {x y:A} (h:x=y) : f x = f y 曰
+  @eq_subst.{u} A (函 (z:A)=>f x = f z) x y h (@自同.{succ v} B (f x))。
+
+定 bool_isTrue (b:然否) : 命 曰 然否之归 (函 (_:然否)=>命) 悖 固 b。
+律 bool_false_ne_true (h:否 = 然) : 悖 证
+  确 (@eq_subst.{0} 然否 bool_isTrue 然 否 (@eq_symm.{0} 然否 否 然 h) 固然)。
+律 bool_true_ne_false (h:然 = 否) : 悖 证
+  确 (bool_false_ne_true (@eq_symm.{0} 然否 然 否 h))。
+
+定 nat_isZero (n:数) : 命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 nat_pred (n:数) : 数 曰 数之归 (函 (_:数)=>数) 零 (函 (k _:数)=>k) n。
+
+律 le_of_succ_le {n m:数} (h:Le (继 n) m) : Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n k) (Le.step n n (Le.refl n)) (函 k _ ih=>Le.step n k ih) m h)。
+定 le_trans {a b c:数} (h1:Le a b) (h2:Le b c) : Le a c 曰
+  Le.rec b (函 (z:数) (_:Le b z)=>Le a z) h1 (函 (m:数) (_:Le b m) (ih:Le a m)=>Le.step a m ih) c h2。
+律 le_zero (n:数) : Le 零 n 证
+  确 (数之归 (函 k=>Le 零 k) (Le.refl 零) (函 k ih=>Le.step 零 k ih) n)。
+律 le_succ_succ {n m:数} (h:Le n m) : Le (继 n) (继 m) 证
+  确 (Le.rec n (函 k _=>Le (继 n) (继 k)) (Le.refl (继 n)) (函 k _ ih=>Le.step (继 n) (继 k) ih) m h)。
+律 pred_le_of_succ_le {a b:数} (h:Le (继 a) (继 b)) : Le a b 证
+  确 (Le.rec (继 a) (函 k _=>Le a (nat_pred k)) (Le.refl a) (函 k hk _=>le_of_succ_le hk) (继 b) h)。
+律 not_lt_zero {n:数} (h:Lt n 零) : 悖 证
+  确 (Le.rec (继 n) (函 k _=>nat_isZero k → 悖) (函 hz=>hz) (函 _ _ _ hz=>hz) 零 h 固然)。
+律 not_succ_le_self (n:数) (h:Le (继 n) n) : 悖 证
+  确 (数之归 (函 k=>Le (继 k) k → 悖) not_lt_zero (函 k ih hs=>ih (pred_le_of_succ_le hs)) n h)。
+律 not_lt_of_ge {a b:数} (h:Le b a) : ~Lt a b 证
+  入 hlt、确 (not_succ_le_self a (le_trans hlt h))。
+
+定 da_zero (n:数) : 加 n 零 = n 曰
+  数之归 (函 (x:数)=>加 x 零 = x) (@自同.{1} 数 零)
+    (函 (k:数) (ih:加 k 零 = k)=>@eq_congr.{0,0} 数 数 (函 (m:数)=>继 m) (加 k 零) k ih) n。
+定 da_succ (n m:数) : 加 n (继 m) = 继 (加 n m) 曰
+  数之归 (函 (x:数)=>加 x (继 m) = 继 (加 x m)) (@自同.{1} 数 (继 m))
+    (函 (k:数) (ih:加 k (继 m) = 继 (加 k m))=>@eq_congr.{0,0} 数 数 (函 (u:数)=>继 u) (加 k (继 m)) (继 (加 k m)) ih) n。
+定 da_assoc (a b c:数) : 加 (加 a b) c = 加 a (加 b c) 曰
+  数之归 (函 (x:数)=>加 (加 x b) c = 加 x (加 b c)) (@自同.{1} 数 (加 b c))
+    (函 (k:数) (ih:加 (加 k b) c = 加 k (加 b c))=>@eq_congr.{0,0} 数 数 (函 (u:数)=>继 u) (加 (加 k b) c) (加 k (加 b c)) ih) a。
+定 da_comm (a b:数) : 加 a b = 加 b a 曰
+  数之归 (函 (x:数)=>加 x b = 加 b x) (@eq_symm.{0} 数 (加 b 零) b (da_zero b))
+    (函 (k:数) (ih:加 k b = 加 b k)=>@eq_trans.{0} 数 (继 (加 k b)) (继 (加 b k)) (加 b (继 k))
+      (@eq_congr.{0,0} 数 数 (函 (u:数)=>继 u) (加 k b) (加 b k) ih)
+      (@eq_symm.{0} 数 (加 b (继 k)) (继 (加 b k)) (da_succ b k))) a。
+定 da_le_add {a b c d:数} (h1:Le a b) (h2:Le c d) : Le (加 a c) (加 b d) 曰
+  @le_trans (加 a c) (加 b c) (加 b d)
+    (Le.rec a (函 (x:数) (_:Le a x)=>Le (加 a c) (加 x c)) (Le.refl (加 a c))
+      (函 (m:数) (_:Le a m) (ih:Le (加 a c) (加 m c))=>Le.step (加 a c) (加 m c) ih) b h1)
+    (Le.rec c (函 (y:数) (_:Le c y)=>Le (加 b c) (加 b y)) (Le.refl (加 b c))
+      (函 (m:数) (_:Le c m) (ih:Le (加 b c) (加 b m))=>
+        @eq_subst.{0} 数 (函 (z:数)=>Le (加 b c) z) (继 (加 b m)) (加 b (继 m))
+          (@eq_symm.{0} 数 (加 b (继 m)) (继 (加 b m)) (da_succ b m))
+          (Le.step (加 b c) (加 b m) ih)) d h2)。
+律 le_add_right (a b:数) : Le a (加 a b) 证
+  确 (@eq_subst.{0} 数 (函 z=>Le z (加 a b)) (加 a 零) a (da_zero a) (da_le_add (Le.refl a) (le_zero b)))。
+律 le_add_left (a b:数) : Le a (加 b a) 证
+  确 (@eq_subst.{0} 数 (Le a) (加 a b) (加 b a) (da_comm a b) (le_add_right a b))。
+
+// ============================================================================
+// 1. 律一【境】—— 表里投影 View、拉回 pullback、严格下降、细化与粘合（表里如一 / 不一）
+// ============================================================================
+构 View.{u,v} (Inner:Type u) (Outer:Type v) : Type (max u v) 曰 proj:Inner→Outer。
+
+定 ViewAgree.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (x y:Inner) : 命 曰
+  @View.proj.{u,v} Inner Outer v x = @View.proj.{u,v} Inner Outer v y。
+
+律 viewAgree_refl.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (x:Inner) :
+    ViewAgree.{u,v} v x x 证
+  确 (@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v x))。
+
+律 viewAgree_symm.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) {x y:Inner}
+    (h:ViewAgree.{u,v} v x y) : ViewAgree.{u,v} v y x 证
+  确 (@eq_symm.{v} Outer (@View.proj.{u,v} Inner Outer v x) (@View.proj.{u,v} Inner Outer v y) h)。
+
+律 viewAgree_trans.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) {x y z:Inner}
+    (h1:ViewAgree.{u,v} v x y) (h2:ViewAgree.{u,v} v y z) : ViewAgree.{u,v} v x z 证
+  确 (@eq_trans.{v} Outer (@View.proj.{u,v} Inner Outer v x) (@View.proj.{u,v} Inner Outer v y) (@View.proj.{u,v} Inner Outer v z) h1 h2)。
+
+定 pullback.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (Q:Outer→命) (e:Inner) : 命 曰
+  Q (@View.proj.{u,v} Inner Outer v e)。
+
+定 pullbackTy.{u,v,w} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Outer→Type w) (e:Inner) : Type w 曰
+  A (@View.proj.{u,v} Inner Outer v e)。
+
+定 pullbackTyTransport.{u,v,w} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer}
+    {A:Outer→Type w} {x y:Inner} (h:ViewAgree.{u,v} v x y) (a:pullbackTy.{u,v,w} v A x) :
+    pullbackTy.{u,v,w} v A y 曰
+  @同之归.{succ v, succ w} Outer (@View.proj.{u,v} Inner Outer v x)
+    (函 (b:Outer) (_:@View.proj.{u,v} Inner Outer v x = b)=>A b) a
+    (@View.proj.{u,v} Inner Outer v y) h。
+
+型 StrictDescent.{u,v,w} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→Type w) :
+    Type (max u (max v (succ w))) 曰
+  mk (baseFam:Outer→Type w) (eqAt:∀ e:Inner, A e = baseFam (@View.proj.{u,v} Inner Outer v e))。
+
+型 RefinesView.{u,v,w} {Inner:Type u} {Outer1:Type v} {Outer0:Type w}
+    (v1:View.{u,v} Inner Outer1) (v0:View.{u,w} Inner Outer0) : Type (max u (max v w)) 曰
+  mk (factor:Outer1→Outer0)
+     (comm:∀ e:Inner, factor (@View.proj.{u,v} Inner Outer1 v1 e) = @View.proj.{u,w} Inner Outer0 v0 e)。
+
+定 RefinesView.factor.{u,v,w} {Inner:Type u} {Outer1:Type v} {Outer0:Type w}
+    {v1:View.{u,v} Inner Outer1} {v0:View.{u,w} Inner Outer0}
+    (r:RefinesView.{u,v,w} v1 v0) : Outer1→Outer0 曰
+  @RefinesView.rec.{u,v,w,succ (max v w)} Inner Outer1 Outer0 v1 v0
+    (函 (_:RefinesView.{u,v,w} v1 v0)=>Outer1→Outer0)
+    (函 (f:Outer1→Outer0) (_:∀ e:Inner, f (@View.proj.{u,v} Inner Outer1 v1 e) = @View.proj.{u,w} Inner Outer0 v0 e)=>f) r。
+
+律 refinesView_preserves_viewAgree.{u,v,w} {Inner:Type u} {Outer1:Type v} {Outer0:Type w}
+    {v1:View.{u,v} Inner Outer1} {v0:View.{u,w} Inner Outer0}
+    (r:RefinesView.{u,v,w} v1 v0) {x y:Inner} (hEq:ViewAgree.{u,v} v1 x y) :
+    ViewAgree.{u,w} v0 x y 证
+  确 (@RefinesView.rec.{u,v,w,0} Inner Outer1 Outer0 v1 v0
+    (函 (_:RefinesView.{u,v,w} v1 v0)=>ViewAgree.{u,w} v0 x y)
+    (函 (f:Outer1→Outer0) (hc:∀ e:Inner, f (@View.proj.{u,v} Inner Outer1 v1 e) = @View.proj.{u,w} Inner Outer0 v0 e)=>
+      @eq_trans.{w} Outer0 (@View.proj.{u,w} Inner Outer0 v0 x) (f (@View.proj.{u,v} Inner Outer1 v1 x)) (@View.proj.{u,w} Inner Outer0 v0 y)
+        (@eq_symm.{w} Outer0 (f (@View.proj.{u,v} Inner Outer1 v1 x)) (@View.proj.{u,w} Inner Outer0 v0 x) (hc x))
+        (@eq_trans.{w} Outer0 (f (@View.proj.{u,v} Inner Outer1 v1 x)) (f (@View.proj.{u,v} Inner Outer1 v1 y)) (@View.proj.{u,w} Inner Outer0 v0 y)
+          (@eq_congr.{v,w} Outer1 Outer0 f (@View.proj.{u,v} Inner Outer1 v1 x) (@View.proj.{u,v} Inner Outer1 v1 y) hEq)
+          (hc y)))
+    r)。
+
+定 joinView.{u,v,w} {Inner:Type u} {Outer1:Type v} {Outer2:Type w}
+    (v1:View.{u,v} Inner Outer1) (v2:View.{u,w} Inner Outer2) : View.{u,max v w} Inner (Prod.{v,w} Outer1 Outer2) 曰
+  @View.mk.{u,max v w} Inner (Prod.{v,w} Outer1 Outer2)
+    (函 (e:Inner)=>@Prod.mk.{v,w} Outer1 Outer2 (@View.proj.{u,v} Inner Outer1 v1 e) (@View.proj.{u,w} Inner Outer2 v2 e))。
+
+型 GluedView.{u,v,w} {Inner1:Type u} {Inner2:Type v} {Outer:Type w}
+    (v1:View.{u,w} Inner1 Outer) (v2:View.{v,w} Inner2 Outer) : Type (max u v) 曰
+  mk (left:Inner1) (right:Inner2)
+     (glued:@View.proj.{u,w} Inner1 Outer v1 left = @View.proj.{v,w} Inner2 Outer v2 right)。
+
+定 Closed.{u} {S:Type u} (R:S→S→命) (P:S→命) : 命 曰
+  ∀ x:S, P x → ∀ y:S, R x y → P y。
+
+// 表里如一 / 表里不一（以 境 投影直接刻画）
+定 表里如一.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) : 命 曰
+  Closed.{u} (ViewAgree.{u,v} v) A。
+
+定 表里不一.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) : 命 曰
+  @Exists.{succ u} Inner (函 (x:Inner)=>@Exists.{succ u} Inner (函 (y:Inner)=>ViewAgree.{u,v} v x y ∧ (A x ∧ ~A y)))。
+
+// ============================================================================
+// 2. 律二【衡】—— 两翼伴随夹逼 Σ_v ⊣ v* ⊣ Π_v、三层认识态（定/略/缺/⊥）、逆变探与双壁
+// ============================================================================
+定 SigmaV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) (b:Outer) : 命 曰
+  @Exists.{succ u} Inner (函 (e:Inner)=>@View.proj.{u,v} Inner Outer v e = b ∧ A e)。
+
+定 PiV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) (b:Outer) : 命 曰
+  ∀ e:Inner, @View.proj.{u,v} Inner Outer v e = b → A e。
+
+律 sigmaV_adj_pullback.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer)
+    (A:Inner→命) (Q:Outer→命) :
+    (∀ b:Outer, SigmaV.{u,v} v A b → Q b) ↔ (∀ e:Inner, A e → pullback.{u,v} v Q e) 证
+  施 并证、
+  入 h e ha、确 (h (@View.proj.{u,v} Inner Outer v e) (@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer v x = @View.proj.{u,v} Inner Outer v e ∧ A x) e ⟨@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v e), ha⟩))、
+  入 h b hEx、拆 hEx 曰 ⟨e,he,ha⟩、
+  确 (@eq_subst.{v} Outer Q (@View.proj.{u,v} Inner Outer v e) b he (h e ha))。
+
+律 pullback_adj_piV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer)
+    (Q:Outer→命) (A:Inner→命) :
+    (∀ e:Inner, pullback.{u,v} v Q e → A e) ↔ (∀ b:Outer, Q b → PiV.{u,v} v A b) 证
+  施 并证、
+  入 h b hq e he、确 (h e (@eq_subst.{v} Outer Q b (@View.proj.{u,v} Inner Outer v e) (@eq_symm.{v} Outer (@View.proj.{u,v} Inner Outer v e) b he) hq))、
+  入 h e hq、确 (h (@View.proj.{u,v} Inner Outer v e) hq e (@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v e)))。
+
+型 EpistemicStatus : 型 曰 ding、lue、que。
+
+定 ViewInhabited.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (b:Outer) : 命 曰
+  SigmaV.{u,v} v (函 (_:Inner)=>固) b。
+
+定 EmptyV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (b:Outer) : 命 曰
+  ~ViewInhabited.{u,v} v b。
+
+定 DingV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) (b:Outer) : 命 曰
+  ViewInhabited.{u,v} v b ∧ PiV.{u,v} v A b。
+
+定 FalseV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) (b:Outer) : 命 曰
+  ViewInhabited.{u,v} v b ∧ ~SigmaV.{u,v} v A b。
+
+定 QueV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) (b:Outer) : 命 曰
+  SigmaV.{u,v} v A b ∧ SigmaV.{u,v} v (函 (e:Inner)=>~A e) b。
+
+定 LueV.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) : 命 曰
+  Closed.{u} (ViewAgree.{u,v} v) A。
+
+律 dingV_not_emptyV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hD:DingV.{u,v} v A b) : ~EmptyV.{u,v} v b 证
+  入 hE、确 (hE (fstP hD))。
+
+律 dingV_implies_sigmaV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hD:DingV.{u,v} v A b) : SigmaV.{u,v} v A b 证
+  拆 (fstP hD) 曰 ⟨e,he,_⟩、
+  确 (@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer v x = b ∧ A x) e ⟨he, sndP hD e he⟩)。
+
+律 dingV_not_falseV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hD:DingV.{u,v} v A b) : ~FalseV.{u,v} v A b 证
+  入 hF、确 (sndP hF (@dingV_implies_sigmaV.{u,v} Inner Outer v A b hD))。
+
+律 queV_implies_not_piV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hQ:QueV.{u,v} v A b) : ~PiV.{u,v} v A b 证
+  入 hPi、拆 (sndP hQ) 曰 ⟨e2,he2,hna2⟩、确 (hna2 (hPi e2 he2))。
+
+律 dingV_not_queV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hD:DingV.{u,v} v A b) : ~QueV.{u,v} v A b 证
+  入 hQ、确 (@queV_implies_not_piV.{u,v} Inner Outer v A b hQ (sndP hD))。
+
+律 falseV_not_queV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hF:FalseV.{u,v} v A b) : ~QueV.{u,v} v A b 证
+  入 hQ、确 (sndP hF (fstP hQ))。
+
+律 lueV_not_queV.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer} {A:Inner→命} {b:Outer}
+    (hL:LueV.{u,v} v A) : ~QueV.{u,v} v A b 证
+  入 hQ、拆 (fstP hQ) 曰 ⟨x,hx,hAx⟩、拆 (sndP hQ) 曰 ⟨y,hy,hnAy⟩、
+  确 (hnAy (hL x hAx y (@eq_trans.{v} Outer (@View.proj.{u,v} Inner Outer v x) b (@View.proj.{u,v} Inner Outer v y) hx (@eq_symm.{v} Outer (@View.proj.{u,v} Inner Outer v y) b hy))))。
+
+律 lueV_iff_sigma_implies_pi.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) :
+    LueV.{u,v} v A ↔ (∀ b:Outer, SigmaV.{u,v} v A b → PiV.{u,v} v A b) 证
+  施 并证、
+  入 hL b hS e2 he2、拆 hS 曰 ⟨e1,he1,ha1⟩、
+  确 (hL e1 ha1 e2 (@eq_trans.{v} Outer (@View.proj.{u,v} Inner Outer v e1) b (@View.proj.{u,v} Inner Outer v e2) he1 (@eq_symm.{v} Outer (@View.proj.{u,v} Inner Outer v e2) b he2)))、
+  入 h e1 ha1 e2 hEq、
+  确 (h (@View.proj.{u,v} Inner Outer v e1) (@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer v x = @View.proj.{u,v} Inner Outer v e1 ∧ A x) e1 ⟨@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v e1), ha1⟩) e2 (@eq_symm.{v} Outer (@View.proj.{u,v} Inner Outer v e1) (@View.proj.{u,v} Inner Outer v e2) hEq))。
+
+律 lueV_iff_exact_factor.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (A:Inner→命) :
+    LueV.{u,v} v A ↔ @Exists.{succ v} (Outer→命) (函 (Q:Outer→命)=>∀ e:Inner, A e ↔ pullback.{u,v} v Q e) 证
+  施 并证、
+  入 hL、施 (@Exists.mk.{succ v} (Outer→命) (函 (Q:Outer→命)=>∀ e:Inner, A e ↔ pullback.{u,v} v Q e) (SigmaV.{u,v} v A))、
+  入 e、施 并证、
+  入 ha、确 (@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer v x = @View.proj.{u,v} Inner Outer v e ∧ A x) e ⟨@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v e), ha⟩)、
+  入 hS、拆 hS 曰 ⟨e1,he1,ha1⟩、确 (hL e1 ha1 e he1)、
+  入 hEx e1 ha1 e2 hAg、拆 hEx 曰 ⟨Q,hEq⟩、
+  确 (sndP (hEq e2) (@eq_subst.{v} Outer Q (@View.proj.{u,v} Inner Outer v e1) (@View.proj.{u,v} Inner Outer v e2) hAg (fstP (hEq e1) ha1)))。
+
+律 queV_refutes_sound_cert.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer}
+    {A:Inner→命} {b:Outer} (hQ:QueV.{u,v} v A b) (C:Outer→命)
+    (hSound:∀ e:Inner, pullback.{u,v} v C e → A e) : ~C b 证
+  入 hCb、拆 (sndP hQ) 曰 ⟨e2,he2,hna2⟩、
+  确 (hna2 (hSound e2 (@eq_subst.{v} Outer C b (@View.proj.{u,v} Inner Outer v e2) (@eq_symm.{v} Outer (@View.proj.{u,v} Inner Outer v e2) b he2) hCb)))。
+
+律 queV_refutes_exact_cert.{u,v} {Inner:Type u} {Outer:Type v} {v:View.{u,v} Inner Outer}
+    {A:Inner→命} {b:Outer} (hQ:QueV.{u,v} v A b) (C:Outer→命) :
+    ~((∀ e:Inner, pullback.{u,v} v C e → A e) ∧ (∀ e:Inner, A e → pullback.{u,v} v C e)) 证
+  入 hPair、拆 hPair 曰 ⟨hSound,hComp⟩、拆 (fstP hQ) 曰 ⟨e1,he1,ha1⟩、
+  确 (@queV_refutes_sound_cert.{u,v} Inner Outer v A b hQ C hSound
+    (@eq_subst.{v} Outer C (@View.proj.{u,v} Inner Outer v e1) b he1 (hComp e1 ha1)))。
+
+律 refinesView_preserves_lueV.{u,v,w} {Inner:Type u} {Outer1:Type v} {Outer0:Type w}
+    {v1:View.{u,v} Inner Outer1} {v0:View.{u,w} Inner Outer0}
+    (r:RefinesView.{u,v,w} v1 v0) {A:Inner→命} (hL:LueV.{u,w} v0 A) : LueV.{u,v} v1 A 证
+  入 x hx y hEq、确 (hL x hx y (@refinesView_preserves_viewAgree.{u,v,w} Inner Outer1 Outer0 v1 v0 r x y hEq))。
+
+律 shift_reopens_que.{u,v} {Inner:Type u} {Outer':Type v} {v':View.{u,v} Inner Outer'}
+    {A:Inner→命} {b':Outer'}
+    (e1 e2:Inner) (h1:@View.proj.{u,v} Inner Outer' v' e1 = b') (h2:@View.proj.{u,v} Inner Outer' v' e2 = b')
+    (ha1:A e1) (hna2:~A e2) :
+    ~LueV.{u,v} v' A ∧ QueV.{u,v} v' A b' 证
+  确 (令 hQ : QueV.{u,v} v' A b' :=
+        ⟨@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer' v' x = b' ∧ A x) e1 ⟨h1, ha1⟩,
+         @Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer' v' x = b' ∧ ~A x) e2 ⟨h2, hna2⟩⟩、
+      ⟨(函 hL=>@lueV_not_queV.{u,v} Inner Outer' v' A b' hL hQ), hQ⟩)。
+
+律 tri_status_no_binary_collapse (encode:EpistemicStatus→然否) :
+    encode EpistemicStatus.ding = 否 ∨
+    (encode EpistemicStatus.que = 否 ∨
+     (encode EpistemicStatus.lue = 然 ∨
+      encode EpistemicStatus.ding = encode EpistemicStatus.que)) 证
+  确 (然否之归 (函 (b1:然否)=>encode EpistemicStatus.ding = b1 →
+        encode EpistemicStatus.ding = 否 ∨
+        (encode EpistemicStatus.que = 否 ∨
+         (encode EpistemicStatus.lue = 然 ∨
+          encode EpistemicStatus.ding = encode EpistemicStatus.que)))
+    (函 hd=>左择 hd)
+    (函 hd=>然否之归 (函 (b2:然否)=>encode EpistemicStatus.que = b2 →
+        encode EpistemicStatus.ding = 否 ∨
+        (encode EpistemicStatus.que = 否 ∨
+         (encode EpistemicStatus.lue = 然 ∨
+          encode EpistemicStatus.ding = encode EpistemicStatus.que)))
+      (函 hq=>右择 (左择 hq))
+      (函 hq=>右择 (右择 (右择 (@eq_trans.{0} 然否 (encode EpistemicStatus.ding) 然 (encode EpistemicStatus.que) hd (@eq_symm.{0} 然否 (encode EpistemicStatus.que) 然 hq)))))
+      (encode EpistemicStatus.que) (@自同.{1} 然否 (encode EpistemicStatus.que)))
+    (encode EpistemicStatus.ding) (@自同.{1} 然否 (encode EpistemicStatus.ding)))。
+
+// 逆变健全探（ProbeSubst：在否定位置下保持健全）
+型 ProbeSubst.{u,v} (Ctx' Ctx:Type u) (W':Ctx'→Type v) (W:Ctx→Type v) : Type (max u v) 曰
+  mk (mapCtx:Ctx'→Ctx) (mapWit:∀ c':Ctx', W' c' → W (mapCtx c'))。
+
+定 ProbeSubst.mapCtx.{u,v} {Ctx' Ctx:Type u} {W':Ctx'→Type v} {W:Ctx→Type v}
+    (θ:ProbeSubst.{u,v} Ctx' Ctx W' W) : Ctx'→Ctx 曰
+  ProbeSubst.rec.{u,v,succ u} Ctx' Ctx W' W
+    (函 (_:ProbeSubst.{u,v} Ctx' Ctx W' W)=>Ctx'→Ctx)
+    (函 (f:Ctx'→Ctx) (_:∀ c':Ctx', W' c' → W (f c'))=>f) θ。
+
+定 ProbeSubst.mapWit.{u,v} {Ctx' Ctx:Type u} {W':Ctx'→Type v} {W:Ctx→Type v}
+    (θ:ProbeSubst.{u,v} Ctx' Ctx W' W) (c':Ctx') (w':W' c') :
+    W (@ProbeSubst.mapCtx.{u,v} Ctx' Ctx W' W θ c') 曰
+  ProbeSubst.rec.{u,v,succ v} Ctx' Ctx W' W
+    (函 (p:ProbeSubst.{u,v} Ctx' Ctx W' W)=>W (@ProbeSubst.mapCtx.{u,v} Ctx' Ctx W' W p c'))
+    (函 (f:Ctx'→Ctx) (g:∀ x:Ctx', W' x → W (f x))=>g c' w') θ。
+
+律 debt_probe_sound_under_neg.{u,v} {Ctx' Ctx:Type u} {W':Ctx'→Type v} {W:Ctx→Type v}
+    (θ:ProbeSubst.{u,v} Ctx' Ctx W' W)
+    {P Q:∀ c:Ctx, W c → 命}
+    (hJudgment:∀ (c:Ctx) (w:W c), P c w → ~Q c w)
+    (c':Ctx') (w':W' c')
+    (hp:P (@ProbeSubst.mapCtx.{u,v} Ctx' Ctx W' W θ c') (@ProbeSubst.mapWit.{u,v} Ctx' Ctx W' W θ c' w')) :
+    ~Q (@ProbeSubst.mapCtx.{u,v} Ctx' Ctx W' W θ c') (@ProbeSubst.mapWit.{u,v} Ctx' Ctx W' W θ c' w') 证
+  确 (hJudgment (@ProbeSubst.mapCtx.{u,v} Ctx' Ctx W' W θ c') (@ProbeSubst.mapWit.{u,v} Ctx' Ctx W' W θ c' w') hp)。
+
+// Wall 1（验 ⊭）与 Wall 2（独 ⊭）作为 境 + 衡 投影裂纤推论
+定 ParamIndep.{u,v} {D:Type u} {V:Type v} (law:D→V→命) : 命 曰
+  ∀ (d:D) (v v':V), law d v → law d v'。
+
+定 forgetValView.{u,v} (D:Type u) (V:Type v) : View.{max u v, u} (Prod.{u,v} D V) D 曰
+  @View.mk.{max u v, u} (Prod.{u,v} D V) D (@Prod.fst.{u,v} D V)。
+
+律 wall2_forgetVal_iff_paramIndep.{u,v} {D:Type u} {V:Type v} (law:D→V→命) :
+    LueV.{max u v, u} (forgetValView.{u,v} D V) (函 (p:Prod.{u,v} D V)=>law (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p)) ↔
+    ParamIndep.{u,v} law 证
+  施 并证、
+  入 hL d v v' hdv、
+  确 (hL (@Prod.mk.{u,v} D V d v) hdv (@Prod.mk.{u,v} D V d v') (@自同.{succ u} D d))、
+  入 hInd p hp q hEq、
+  确 (@eq_subst.{u} D (函 (z:D)=>law z (@Prod.snd.{u,v} D V q)) (@Prod.fst.{u,v} D V p) (@Prod.fst.{u,v} D V q) hEq
+    (hInd (@Prod.fst.{u,v} D V p) (@Prod.snd.{u,v} D V p) (@Prod.snd.{u,v} D V q) hp))。
+
+律 wall1_prefix_split_refutes_eternal_cert.{u,v} {Tr:Type u} {Pref:Type v}
+    (prefView:View.{u,v} Tr Pref) {Eternal:Tr→命} {q0:Pref}
+    (hQ:QueV.{u,v} prefView Eternal q0) (C:Pref→命) :
+    ((∀ tr:Tr, pullback.{u,v} prefView C tr → Eternal tr) → ~C q0) ∧
+    ~((∀ tr:Tr, pullback.{u,v} prefView C tr → Eternal tr) ∧
+      (∀ tr:Tr, Eternal tr → pullback.{u,v} prefView C tr)) 证
+  确 ⟨@queV_refutes_sound_cert.{u,v} Tr Pref prefView Eternal q0 hQ C,
+      @queV_refutes_exact_cert.{u,v} Tr Pref prefView Eternal q0 hQ C⟩。
+
+// ============================================================================
+// 3. 律三【迭】—— 有限耗散器（储/耗/补 → 器必有毁）、双不动点（及 Lfp / 存 Gfp）与退场（退）
+// ============================================================================
+型 StepReach.{u} (S:Type u) (R:S→S→命) : S→S→命 曰
+  refl (s:S) : StepReach.{u} S R s s、
+  step (a b c:S) (hab:R a b) (hbc:StepReach.{u} S R b c) : StepReach.{u} S R a c。
+
+律 stepReach_trans.{u} {S:Type u} {R:S→S→命} {a b c:S}
+    (h1:StepReach.{u} S R a b) (h2:StepReach.{u} S R b c) : StepReach.{u} S R a c 证
+  确 (@StepReach.rec.{u} S R (函 (x y:S) (_:StepReach.{u} S R x y)=>StepReach.{u} S R y c → StepReach.{u} S R x c)
+    (函 (s:S) (h:StepReach.{u} S R s c)=>h)
+    (函 (x y z:S) (hxy:R x y) (_:StepReach.{u} S R y z) (ih:StepReach.{u} S R z c → StepReach.{u} S R y c) (hzc:StepReach.{u} S R z c)=>
+      @StepReach.step.{u} S R x y c hxy (ih hzc))
+    a b h1 h2)。
+
+定 GfpViable.{u} {S:Type u} (R:S→S→命) (guard:S→命) (s:S) : 命 曰
+  @Exists.{succ u} (S→命) (函 (I:S→命)=>I s ∧ ((∀ x:S, I x → guard x) ∧ Closed.{u} R I))。
+
+律 gfpViable_iff_all_reachable_safe.{u} {S:Type u} (R:S→S→命) (guard:S→命) (s:S) :
+    GfpViable.{u} R guard s ↔ (∀ t:S, StepReach.{u} S R s t → guard t) 证
+  施 并证、
+  入 hG t hReach、拆 hG 曰 ⟨I,hIs,hSub,hCl⟩、
+  确 (hSub t (@StepReach.rec.{u} S R (函 (x y:S) (_:StepReach.{u} S R x y)=>I x → I y)
+    (函 (x0:S) (hx:I x0)=>hx)
+    (函 (x y z:S) (hxy:R x y) (_:StepReach.{u} S R y z) (ih:I y → I z) (hx:I x)=>ih (hCl x hx y hxy))
+    s t hReach hIs))、
+  入 hAll、
+  施 (@Exists.mk.{succ u} (S→命) (函 (I:S→命)=>I s ∧ ((∀ x:S, I x → guard x) ∧ Closed.{u} R I))
+    (函 (x:S)=>∀ t:S, StepReach.{u} S R x t → guard t))、
+  确 ⟨hAll, ⟨(函 x hx=>hx x (@StepReach.refl.{u} S R x)), (函 x hx y hxy t hyt=>hx t (@StepReach.step.{u} S R x y t hxy hyt))⟩⟩。
+
+// 有限耗散器（储 / 耗 / 补）与器必有毁（无补正耗必于 储+1 步内败毁）
+构 Vessel : 型 曰 储:数、耗:数、补:数。
+
+定 vesselStep (q1 q2:Vessel) : 命 曰
+  Le (加 q2.储 q1.耗) (加 q1.储 q1.补)。
+
+律 vessel_unfed_step_decr (q1 q2:Vessel) (hStep:vesselStep q1 q2) (hZeroIn:q1.补 = 零) (hPosOut:Le (继 零) q1.耗) :
+    Le (继 q2.储) q1.储 证
+  确 (le_trans
+    (@eq_subst.{0} 数 (函 z=>Le z (加 q2.储 q1.耗)) (加 q2.储 (继 零)) (继 q2.储)
+      (@eq_trans.{0} 数 (加 q2.储 (继 零)) (继 (加 q2.储 零)) (继 q2.储)
+        (da_succ q2.储 零)
+        (@eq_congr.{0,0} 数 数 (函 u=>继 u) (加 q2.储 零) q2.储 (da_zero q2.储)))
+      (da_le_add (Le.refl q2.储) hPosOut))
+    (@eq_subst.{0} 数 (函 z=>Le (加 q2.储 q1.耗) z) (加 q1.储 q1.补) q1.储
+      (@eq_trans.{0} 数 (加 q1.储 q1.补) (加 q1.储 零) q1.储
+        (@eq_congr.{0,0} 数 数 (函 u=>加 q1.储 u) q1.补 零 hZeroIn)
+        (da_zero q1.储))
+      hStep))。
+
+律 vessel_unfed_bound (tr:数→Vessel)
+    (hRun:∀ t:数, vesselStep (tr t) (tr (继 t)))
+    (hZeroIn:∀ t:数, (tr t).补 = 零)
+    (hPosOut:∀ t:数, Le (继 零) (tr t).耗)
+    (n:数) : Le (加 n (tr n).储) (tr 零).储 证
+  确 (数之归 (函 k=>Le (加 k (tr k).储) (tr 零).储)
+    (Le.refl (tr 零).储)
+    (函 k ih=>
+      le_trans
+        (@eq_subst.{0} 数 (函 z=>Le z (加 k (tr k).储)) (加 k (继 (tr (继 k)).储)) (继 (加 k (tr (继 k)).储))
+          (da_succ k (tr (继 k)).储)
+          (da_le_add (Le.refl k) (vessel_unfed_step_decr (tr k) (tr (继 k)) (hRun k) (hZeroIn k) (hPosOut k))))
+        ih)
+    n)。
+
+律 qi_finite_dissipation_fails_unfed (tr:数→Vessel)
+    (hZeroIn:∀ t:数, (tr t).补 = 零)
+    (hPosOut:∀ t:数, Le (继 零) (tr t).耗) :
+    ~(∀ t:数, vesselStep (tr t) (tr (继 t))) 证
+  入 hRun、
+  确 (not_succ_le_self (tr 零).储
+    (le_trans (le_add_right (继 (tr 零).储) (tr (继 (tr 零).储)).储)
+      (vessel_unfed_bound tr hRun hZeroIn hPosOut (继 (tr 零).储))))。
+
+// 动态演进退场（退：StepRetired + Footprint 级联收回，零假 ⊥）
+型 StepRetired.{u} {State:Type u} (Step:State→State→命) (P:State→命) (s1 s2:State) : 命 曰
+  mk (wasTrue:P s1) (step:Step s1 s2) (retired:~P s2)。
+
+型 Footprint.{u} (State:Type u) (BaseP:State→命) : Type (succ u) 曰
+  mk (dep:State→命) (dependsOn:∀ s:State, dep s → BaseP s)。
+
+定 Footprint.dep.{u} {State:Type u} {BaseP:State→命} (fp:Footprint.{u} State BaseP) : State→命 曰
+  Footprint.rec.{u,succ u} State BaseP (函 (_:Footprint.{u} State BaseP)=>State→命) (函 (d:State→命) (_:∀ s:State, d s → BaseP s)=>d) fp。
+
+律 footprint_cascade_retire.{u} {State:Type u} {Step:State→State→命} {BaseP:State→命} {s1 s2:State}
+    (ret:StepRetired.{u} Step BaseP s1 s2) (fp:Footprint.{u} State BaseP)
+    (hDep1:Footprint.dep.{u} fp s1) :
+    StepRetired.{u} Step (Footprint.dep.{u} fp) s1 s2 证
+  拆 ret 曰 ⟨hWas,hSt,hRet⟩、
+  确 (Footprint.rec.{u,0} State BaseP
+    (函 (f:Footprint.{u} State BaseP)=>Footprint.dep.{u} f s1 → StepRetired.{u} Step (Footprint.dep.{u} f) s1 s2)
+    (函 (d:State→命) (hOn:∀ s:State, d s → BaseP s) (hd1:d s1)=>
+      StepRetired.mk.{u} Step d s1 s2 hd1 hSt (函 hd2=>hRet (hOn s2 hd2)))
+    fp hDep1)。
+
+律 stepRetired_refutes_closed.{u} {State:Type u} {Step:State→State→命} {P:State→命} {s1 s2:State}
+    (ret:StepRetired.{u} Step P s1 s2) : ~Closed.{u} Step P 证
+  入 hCl、拆 ret 曰 ⟨hWas,hSt,hRet⟩、确 (hRet (hCl s1 hWas s2 hSt))。
+
+律 step_overwrite_consistent :
+    @Exists.{1} (然否→然否→命) (函 (R:然否→然否→命)=>
+      @Exists.{1} (然否→命) (函 (P:然否→命)=>
+        StepRetired.{0} R P 否 然)) 证
+  确 ⟨(函 a b=>a = 否 ∧ b = 然), ⟨(函 b=>b = 否),
+      StepRetired.mk.{0} (函 a b=>a = 否 ∧ b = 然) (函 b=>b = 否) 否 然
+        (@自同.{1} 然否 否) ⟨@自同.{1} 然否 否, @自同.{1} 然否 然⟩ bool_true_ne_false⟩⟩。
+
+// ============================================================================
+// 4. 律四【格】—— ModeBase（理/验/愿/读）、StrictQuote (v < n) 与 Lawvere 对角（破格/出格）
+// ============================================================================
+型 ModeBase : 型 曰 li (n:数)、yan、yuan、du。
+
+型 ModeHom : ModeBase→ModeBase→命 曰
+  li_le {n1 n2:数} (hle:Le n1 n2) : ModeHom (ModeBase.li n1) (ModeBase.li n2)、
+  li_to_yan (n:数) : ModeHom (ModeBase.li n) ModeBase.yan、
+  yan_refl : ModeHom ModeBase.yan ModeBase.yan、
+  yuan_refl : ModeHom ModeBase.yuan ModeBase.yuan、
+  du_refl : ModeHom ModeBase.du ModeBase.du。
+
+律 modeHom_refl (m:ModeBase) : ModeHom m m 证
+  确 (ModeBase.rec.{0} (函 x=>ModeHom x x) (函 n=>ModeHom.li_le (Le.refl n)) ModeHom.yan_refl ModeHom.yuan_refl ModeHom.du_refl m)。
+
+律 no_yan_to_li (n:数) (h:ModeHom ModeBase.yan (ModeBase.li n)) : 悖 证
+  确 (ModeHom.rec (函 a b _=>
+      ModeBase.rec.{1} (函 _=>命) (函 _=>固)
+        (ModeBase.rec.{1} (函 _=>命) (函 _=>悖) 固 固 固 b)
+        固 固 a)
+    (函 _ _ _=>固然) (函 _=>固然) 固然 固然 固然 ModeBase.yan (ModeBase.li n) h)。
+
+律 no_li_to_yuan (n:数) (h:ModeHom (ModeBase.li n) ModeBase.yuan) : 悖 证
+  确 (ModeHom.rec (函 a b _=>
+      ModeBase.rec.{1} (函 _=>命)
+        (函 _=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 悖 固 b)
+        固 固 固 a)
+    (函 _ _ _=>固然) (函 _=>固然) 固然 固然 固然 (ModeBase.li n) ModeBase.yuan h)。
+
+律 no_yan_to_yuan (h:ModeHom ModeBase.yan ModeBase.yuan) : 悖 证
+  确 (ModeHom.rec (函 a b _=>
+      ModeBase.rec.{1} (函 _=>命) (函 _=>固)
+        (ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 悖 固 b)
+        固 固 a)
+    (函 _ _ _=>固然) (函 _=>固然) 固然 固然 固然 ModeBase.yan ModeBase.yuan h)。
+
+律 no_yuan_to_li (n:数) (h:ModeHom ModeBase.yuan (ModeBase.li n)) : 悖 证
+  确 (ModeHom.rec (函 a b _=>
+      ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固
+        (ModeBase.rec.{1} (函 _=>命) (函 _=>悖) 固 固 固 b)
+        固 a)
+    (函 _ _ _=>固然) (函 _=>固然) 固然 固然 固然 ModeBase.yuan (ModeBase.li n) h)。
+
+律 du_isolated_out {m:ModeBase} (h:ModeHom ModeBase.du m) : m = ModeBase.du 证
+  确 (ModeHom.rec (函 a b _=>a = ModeBase.du → b = ModeBase.du)
+    (函 n1 _ _ heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) (ModeBase.li n1) ModeBase.du heq 固然))
+    (函 n heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) (ModeBase.li n) ModeBase.du heq 固然))
+    (函 heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) ModeBase.yan ModeBase.du heq 固然))
+    (函 heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) ModeBase.yuan ModeBase.du heq 固然))
+    (函 _=>@自同.{1} ModeBase ModeBase.du)
+    ModeBase.du m h (@自同.{1} ModeBase ModeBase.du))。
+
+律 du_isolated_in {m:ModeBase} (h:ModeHom m ModeBase.du) : m = ModeBase.du 证
+  确 (ModeHom.rec (函 a b _=>b = ModeBase.du → a = ModeBase.du)
+    (函 _ n2 _ heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) (ModeBase.li n2) ModeBase.du heq 固然))
+    (函 _ heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) ModeBase.yan ModeBase.du heq 固然))
+    (函 heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) ModeBase.yan ModeBase.du heq 固然))
+    (函 heq=>exfalso_thm (@eq_subst.{0} ModeBase (函 x=>ModeBase.rec.{1} (函 _=>命) (函 _=>固) 固 固 悖 x) ModeBase.yuan ModeBase.du heq 固然))
+    (函 _=>@自同.{1} ModeBase ModeBase.du)
+    m ModeBase.du h (@自同.{1} ModeBase ModeBase.du))。
+
+定 StrictQuote (v n:数) : 命 曰 Lt v n。
+
+律 strictQuote_irrefl (n:数) : ~StrictQuote n n 证
+  入 h、确 (not_succ_le_self n h)。
+
+律 strictQuote_blocks_upward_or_same {v n:数} (hle:Le n v) : ~StrictQuote v n 证
+  确 (not_lt_of_ge hle)。
+
+律 ge_chu_ge_stratum_lift {v n:数} (hQ:StrictQuote v n) :
+    ModeHom (ModeBase.li v) (ModeBase.li n) ∧ ~(v = n) 证
+  确 ⟨ModeHom.li_le (le_of_succ_le hQ),
+      (函 heq=>not_succ_le_self v (@eq_subst.{0} 数 (Le (继 v)) n v (@eq_symm.{0} 数 v n heq) hQ))⟩。
+
+// Lawvere 对角（破格）：任何无不动点算子皆遗对角之隙
+定 Says.{u,v} (A:Type u) (B:Type v) (same:B→B→命) (ψ:A→A→B) (g:A→B) : 命 曰
+  @Exists.{succ u} A (函 (a:A)=>∀ x:A, same (ψ a x) (g x))。
+定 gap.{u,v} (A:Type u) (B:Type v) (f:B→B) (ψ:A→A→B) (x:A) : B 曰 f (ψ x x)。
+定 Moves.{v} (B:Type v) (same:B→B→命) (f:B→B) : 命 曰 ∀ b:B, ~same b (f b)。
+
+律 gap_unsaid.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B}
+    (moves:Moves.{v} B same f) (ψ:A→A→B) :
+    ~Says.{u,v} A B same ψ (gap.{u,v} A B f ψ) 证
+  入 hEx、确 (ex_elim hEx (函 a h=>moves (ψ a a) (h a)))。
+
+律 moves_not : Moves.{0} 命 (函 (P Q:命)=>P ↔ Q) (函 (P:命)=>~P) 证
+  入 P h、确 (令 np : ~P := (函 p=>fstP h p p)、np (sndP h np))。
+
+律 claims_gap.{u} {A:Type u} (φ:A→A→命) :
+    ~Says.{u,0} A 命 (函 (P Q:命)=>P ↔ Q) φ (函 (x:A)=>~φ x x) 证
+  确 (@gap_unsaid.{u,0} A 命 (函 (P Q:命)=>P ↔ Q) (函 (P:命)=>~P) moves_not φ)。
+
+律 ge_diagonal_po_ge.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B}
+    (moves:Moves.{v} B same f) (ψ:A→A→B) :
+    ~Says.{u,v} A B same ψ (gap.{u,v} A B f ψ) ∧
+    (∀ φ:A→A→命, ~Says.{u,0} A 命 (函 (P Q:命)=>P ↔ Q) φ (函 (x:A)=>~φ x x)) 证
+  确 ⟨@gap_unsaid.{u,v} A B same f moves ψ, (函 φ=>@claims_gap.{u} A φ)⟩。
+
+// ============================================================================
+// 5. 文理四律总束（全四律核心锚点，daoli-goal 独立校验，双核零公理导出）
+// ============================================================================
+律 文理四律总束 :
+    (∀ (Inner Outer:Type 0) (v:View.{0,0} Inner Outer) (A:Inner→命) (Q:Outer→命),
+      ((∀ b:Outer, SigmaV.{0,0} v A b → Q b) ↔ (∀ e:Inner, A e → pullback.{0,0} v Q e)) ∧
+      ((∀ e:Inner, pullback.{0,0} v Q e → A e) ↔ (∀ b:Outer, Q b → PiV.{0,0} v A b))) ∧
+    ((∀ (tr:数→Vessel), (∀ t:数, (tr t).补 = 零) → (∀ t:数, Le (继 零) (tr t).耗) →
+        ~(∀ t:数, vesselStep (tr t) (tr (继 t)))) ∧
+     (∀ (v n:数), StrictQuote v n → ModeHom (ModeBase.li v) (ModeBase.li n) ∧ ~(v = n))) 证
+  施 并证、
+  入 Inner Outer v A Q、
+  确 (令 _:=@Unit.star、令 _:=@Mem.head.{0}、令 _:=@pullbackTyTransport.{0,0,0}、
+      令 _:=@StrictDescent.mk.{0,0,0}、令 _:=@RefinesView.factor.{0,0,0}、
+      令 _:=@joinView.{0,0,0}、令 _:=@GluedView.mk.{0,0,0}、
+      令 _:=@viewAgree_refl.{0,0}、令 _:=@viewAgree_symm.{0,0}、令 _:=@viewAgree_trans.{0,0}、
+      令 _:=@表里如一.{0,0}、令 _:=@表里不一.{0,0}、
+      令 _:=@dingV_not_emptyV.{0,0}、令 _:=@dingV_not_falseV.{0,0}、
+      令 _:=@dingV_not_queV.{0,0}、令 _:=@falseV_not_queV.{0,0}、
+      令 _:=@lueV_not_queV.{0,0}、令 _:=@lueV_iff_sigma_implies_pi.{0,0}、
+      令 _:=@lueV_iff_exact_factor.{0,0}、令 _:=@refinesView_preserves_lueV.{0,0,0}、
+      令 _:=@shift_reopens_que.{0,0}、令 _:=@tri_status_no_binary_collapse、
+      令 _:=@debt_probe_sound_under_neg.{0,0}、
+      令 _:=@wall1_prefix_split_refutes_eternal_cert.{0,0}、
+      令 _:=@wall2_forgetVal_iff_paramIndep.{0,0}、
+      令 _:=@stepReach_trans.{0}、令 _:=@gfpViable_iff_all_reachable_safe.{0}、
+      令 _:=@footprint_cascade_retire.{0}、令 _:=@stepRetired_refutes_closed.{0}、
+      令 _:=@step_overwrite_consistent、
+      令 _:=@modeHom_refl、令 _:=@no_yan_to_li、令 _:=@no_li_to_yuan、
+      令 _:=@no_yan_to_yuan、令 _:=@no_yuan_to_li、
+      令 _:=@du_isolated_out、令 _:=@du_isolated_in、
+      令 _:=@strictQuote_irrefl、令 _:=@strictQuote_blocks_upward_or_same、
+      令 _:=@ge_diagonal_po_ge.{0,0}、
+      ⟨@sigmaV_adj_pullback.{0,0} Inner Outer v A Q,
+       @pullback_adj_piV.{0,0} Inner Outer v Q A⟩)、
+  施 并证、
+  入 tr hZ hP、确 (qi_finite_dissipation_fails_unfed tr hZ hP)、
+  入 v n hQ、确 (ge_chu_ge_stratum_lift hQ)。

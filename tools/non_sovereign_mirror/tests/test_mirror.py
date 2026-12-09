@@ -437,7 +437,13 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             self.assertEqual(responses[2]["result"], {})
             tool_names = [t["name"] for t in responses[3]["result"]["tools"]]
             self.assertEqual(
-                tool_names, ["mirror_reflect", "mirror_check_action", "mirror_log_feedback"]
+                tool_names,
+                [
+                    "mirror_reflect",
+                    "mirror_check_action",
+                    "mirror_log_feedback",
+                    "mirror_grow_candidates",
+                ],
             )
             refl_res = responses[4]["result"]["structuredContent"]
             self.assertEqual(refl_res["overall_status"], "OPEN_LOCUS")
@@ -475,7 +481,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 3)
+        self.assertEqual(len(parsed["result"]["tools"]), 4)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")
@@ -1101,6 +1107,83 @@ class WenLiIntegrationTests(unittest.TestCase):
 
         if before_bytes is not None:
             self.assertEqual(naming_tree_path.read_bytes(), before_bytes)
+
+    def test_grow_candidates_cli_mcp_and_stdlib_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fb_log = Path(tmp) / "grow_feedback.jsonl"
+            append_feedback_log(
+                fb_log,
+                helped_spot_blindspot=True,
+                unmapped_edge="细胞 -> 生命 @ 境:正常代谢",
+                note="day1 cell",
+                timestamp="2026-12-09T01:00:00Z",
+            )
+            append_feedback_log(
+                fb_log,
+                helped_spot_blindspot=True,
+                unmapped_edge="细胞 -> 生命 @ 境:正常代谢",
+                note="day2 cell",
+                timestamp="2026-12-10T01:00:00Z",
+            )
+            # Include a forbidden S1 mutation attempt to verify quarantine
+            with fb_log.open("a", encoding="utf-8") as fh:
+                fh.write(
+                    json.dumps(
+                        {
+                            "timestamp": "2026-12-10T02:00:00Z",
+                            "unmapped_edge": {"node_name": "非法", "target": "生命", "mutate_s1": True},
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+
+            # 1. CLI grow-candidates --json
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli.main(["grow-candidates", str(fb_log), "--min-occurrences", "2", "--json"])
+            self.assertEqual(rc, 0)
+            cli_data = json.loads(buf.getvalue())
+            self.assertEqual(cli_data["candidate_count"], 1)
+            self.assertEqual(cli_data["rejected_count"], 1)
+            self.assertEqual(cli_data["candidates"][0]["node_name"], "细胞")
+            self.assertEqual(cli_data["candidates"][0]["stratum"], "S2")
+            self.assertTrue(cli_data["candidates"][0]["outside_dcert"])
+            self.assertFalse(cli_data["candidates"][0]["mutates_s1"])
+            self.assertEqual(cli_data["candidates"][0]["lean_anchors"], [])
+            self.assertEqual(cli_data["rejected_records"][0]["error_code"], "E_S1_IMMUTABLE")
+            self.assertEqual(cli_data["overall_certification"], CERTIFICATION_FIREWALL)
+
+            # 2. MCP mirror_grow_candidates
+            resp = handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 202,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_grow_candidates",
+                        "arguments": {
+                            "log_path": str(fb_log),
+                            "min_occurrences": 2,
+                        },
+                    },
+                }
+            )
+            self.assertIsNotNone(resp)
+            sc = resp["result"]["structuredContent"]
+            self.assertEqual(sc["candidate_count"], 1)
+            self.assertEqual(sc["rejected_count"], 1)
+            self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
+
+            # 3. Pure-stdlib fallback when wenli_growth is unavailable
+            with mock.patch.object(mirror_core, "_load_wenli_growth", return_value=None):
+                fb_res = mirror_core.mirror_grow_candidates(fb_log, min_occurrences=2)
+            self.assertEqual(fb_res["engine"], "stdlib_fallback")
+            self.assertEqual(fb_res["candidate_count"], 1)
+            self.assertEqual(fb_res["rejected_count"], 1)
+            self.assertEqual(fb_res["rejected_records"][0]["error_code"], "E_S1_IMMUTABLE")
+            self.assertFalse(fb_res["mutates_s1"])
+            self.assertTrue(fb_res["outside_dcert"])
 
 
 if __name__ == "__main__":
