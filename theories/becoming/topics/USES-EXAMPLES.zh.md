@@ -5,6 +5,8 @@
 
 [English](USES-EXAMPLES.md) · [首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](USES.zh.md) · **实例** · [总览](THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](../chapters/README.md) · [古文（第六章）](../chapters/06-CLASSICAL-TEXTS.md) · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · [审查包](../review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 11 月 29 日的[英文版](USES-EXAMPLES.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *阅读时长：全页约 85–110 分钟，建议每次读一个案例；请先从[五分钟导读](USES.zh.md#why-this-matters)与[逐个领域的用途](USES.zh.md#field-by-field)开始。*
 
 *本页通向各章（第六章除外）与理论图的链接，都是英文页。*

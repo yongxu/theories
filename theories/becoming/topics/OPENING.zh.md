@@ -4,6 +4,8 @@
 
 [English](OPENING.md) · [首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](USES.zh.md) · [实例](USES-EXAMPLES.zh.md) · [总览](THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](../chapters/README.md) · [古文（第六章）](../chapters/06-CLASSICAL-TEXTS.md) · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · [审查包](../review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 11 月 29 日的[英文版](OPENING.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *正文约十九至二十五分钟读完，注释另约一小时零四分钟至一小时二十三分钟。*
 
 *本页译自[英文开篇](OPENING.md)，第一人称沿用原文。*
