@@ -83,7 +83,7 @@ open Item12ScopePhaseBoundary.ContinuousStochasticNucleation
 noncomputable def gibbsWeight {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ) (i : Fin (N + 1)) : ℝ :=
   Real.exp (-β * U i)
 
-theorem gibbsWeight_pos {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ) (i : Fin (N + 1)) :
+theorem markovGibbsWeight_pos {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ) (i : Fin (N + 1)) :
     0 < gibbsWeight β U i :=
   Real.exp_pos _
 

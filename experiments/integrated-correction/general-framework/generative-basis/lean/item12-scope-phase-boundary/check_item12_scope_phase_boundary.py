@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C` / `IT12E` / `IT12G`: 3 L1 0-axiom + 9 L2 Mathlib + root).
+"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H`: 3 L1 0-axiom + 13 L2 Mathlib + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -101,12 +101,14 @@ MARKET_WORDS = frozenset({
 FORBIDDEN_REDEF_NAMES = frozenset({"FiberSplit", "ParamIndep"})
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C` / `IT12E` / `IT12G`) "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H`) "
     "across three zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution`, "
-    "`OverlappingGenerationsCrux`, and `CruxAndInvarianceDissection`), nine standard-Mathlib L2 modules "
+    "`OverlappingGenerationsCrux`, and `CruxAndInvarianceDissection`), thirteen standard-Mathlib L2 modules "
     "(`StochasticOrderThreshold`, `ContinuousCouplingNetwork`, `StochasticMultiAgentPercolation`, "
     "`ContinuousOneWayFirewall`, `ContinuousSelfConcernGenesis`, `ContinuousNonBinaryCourseMenus`, "
-    "`ContinuousStochasticNucleation`, `ContinuousVolterraOpenCarriers`, and `CoordinateFreeSpectralBlanket`), "
+    "`ContinuousStochasticNucleation`, `ContinuousVolterraOpenCarriers`, `CoordinateFreeSpectralBlanket`, "
+    "`MicroscopicMarkovNucleation`, `CheegerAndPlasticityBifurcation`, `ContinuousTimeVolterraAndBranching`, "
+    "and `FirstPrinciplesToKernelBridge`), "
     "and root barrel (`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph "
     "persistence with the decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), "
     "assortative reciprocal lock threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / "
@@ -127,17 +129,26 @@ SCOPE = (
     "stochastic nucleation inside two-sided living noise window `(ε_min, ε_max)` with semipermeable membrane "
     "tension reduction vs frozen-`同` / chaos-`乱` / mean-field exposure collapse; non-Markovian Volterra "
     "delayed-echo collapse and finite-window `FiberSplit` impossibility vs exponential-kernel safe window "
-    "`W*` plus open-carrier birth/split/merge mass conservation vs split-dilution floor collapse; and "
+    "`W*` plus open-carrier birth/split/merge mass conservation vs split-dilution floor collapse; "
     "coordinate-free `Equiv.Perm V`-invariant spectral conductance, Markov-step leakage, centered-mode "
-    "Rayleigh bounds vs uniform-expander thermal dispersion impossibility, preserving `独 ⊭` "
+    "Rayleigh bounds vs uniform-expander thermal dispersion impossibility; microscopic reversible Metropolis "
+    "Markov chain on `Fin (N + 1)` deriving closed-form Poisson hitting times and Freidlin–Wentzell "
+    "Arrhenius bounds plus metastable living temperature window; full two-sided discrete Cheeger inequality "
+    "`(1/2) φ_W^2 <= λ₂ <= 2 φ_W`, lazy Markov `t`-step variance contraction/trapping, and endogenous "
+    "Hebbian plasticity symmetry-breaking vs thermal homogenization wall; `MeasureTheory.intervalIntegral` "
+    "continuous-time Volterra power-law collapse vs exponential-kernel `W*_cont` and Galton–Watson "
+    "branching proliferation vs renewal-gated floor preservation; and `L2 -> L1` Core Kernel bridges "
+    "(spectral `obsB` -> `Modal.Closed`/`FiberSplit`, continuous Volterra `W*_cont` -> `Modal.Gfp`/viability, "
+    "microscopic nucleation -> `ClosedCapture` escape), preserving `独 ⊭` "
     "(`EvaluativeIndependence.Independent` / `ParamIndep.cannot_entail`) and `验 ⊭` (`FinitePrefixFirewall`). "
-    "Limitations & failure walls: theorems hold only inside explicit discrete/continuous/stochastic "
+    "Limitations & failure walls: theorems hold only inside explicit discrete/continuous/stochastic/microscopic "
     "models and never establish Rule 2 empirical correspondence; finite passing traces never certify "
     "eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold under cheap severing "
     "(`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), terminal cutoff (`WALL_IT12_3`), bounded-drift "
     "hysteresis barriers, genesis failure walls (`WALL_G1..G3`), frozen/chaos/mean-field nucleation walls, "
-    "unbounded Volterra memory & split dilution, and uniform-expander mixing; and dynamics never entail "
-    "ethical choices toward `U_oneWay` (`独 ⊭`)."
+    "unbounded/power-law Volterra memory & ungated branching/split dilution, uniform-expander / thermal "
+    "homogenization mixing, `FiberSplit` positive conductance, and `ClosedCapture` unread/frozen lock; and "
+    "dynamics never entail ethical choices toward `U_oneWay` (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -550,6 +561,251 @@ MODULE_SPECS = [
             "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.spectral_blanket_evaluative_nonentailment",
             "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.coordinate_free_spectral_blanket_master",
             "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.fin4_spectral_blanket_master_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/MicroscopicMarkovNucleation.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.markovGibbsWeight_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.gibbsWeight_ratio",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.upRate_nonneg",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.downRate_nonneg",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.upRate_le_half",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.downRate_le_half",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.stayRate_nonneg",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.metropolisKernel_nonneg",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.metropolisKernel_sum_mul",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.metropolisKernel_row_sum",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.metropolisKernel_detailed_balance",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.metropolisKernel_gibbs_invariant",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactHittingTime_boundary",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.meanHittingTimeFrom_zero",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.meanHittingTimeFrom_boundary",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactEdgeIncrement_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.potentialStepSum_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.meanHittingTime_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactHittingTime_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.two_mul_meanHittingTime_le_exactHittingTime",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactHittingTime_diff_up",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactHittingTime_diff_down",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.meanHittingTimeFrom_diff_up",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.meanHittingTimeFrom_diff_down",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.upRate_mul_exactEdgeIncrement",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.downRate_mul_exactEdgeIncrement",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.sum_le_eq_one_add_sum_lt",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactHittingTime_solves_poisson",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactHittingTime_step_eq",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.meanHittingTimeFrom_solves_poisson",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.freidlin_wentzell_lower_bound",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.freidlin_wentzell_exact_lower_bound",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.freidlin_wentzell_upper_bound",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.sum_range_le_ite_one",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.two_mul_triangular_range_eq",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.freidlin_wentzell_exact_upper_bound",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.microEscapeRate_arrhenius_sandwich",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.exactMicroEscapeRate_arrhenius_sandwich",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.livingTempFloor_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.chaosTempThreshold_pos",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.metastable_timescale_separation",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.living_temp_window_sufficient",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.living_temp_window_nonempty_of_barrier_gap",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.frozen_wall_escape_trapped",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.frozen_wall_microEscape_tendsto_zero",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.chaos_wall_collapse_breaches",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.living_temp_window_iff_noise_window",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.markovTracePrefix_agree_before",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.markov_nucleation_finite_prefix_noncertification",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN2_fwd_low",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN2_fwd_high",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN2_fwd_edge_high",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN2_rev_low",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN2_rev_high",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN3_fwd_low",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN3_fwd_high",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN3_fwd_edge_high",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN3_rev_low",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concretePotentialN3_rev_high",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.thirty_two_le_exp_five",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.concreteMarkovN2Params_in_window",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.markov_nucleation_paramIndep_nonentailment",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.microscopic_markov_nucleation_master",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.microscopic_markov_concrete_n2_witness",
+            "Item12ScopePhaseBoundary.MicroscopicMarkovNucleation.microscopic_markov_concrete_n3_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/CheegerAndPlasticityBifurcation.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheegerConstant_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheegerConstant_le_one",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheegerConstant_le_conductance",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.le_cheegerConstant",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheegerConstant_ge_of_isExpander",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.exists_cheeger_minimizer",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.validCuts_nonempty_of_two_pos_deg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheegerConstant_permute_invariant",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.spectralGap_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.spectralGap_le_rayleigh",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.spectralGap_le_two_mul_cheegerConstant",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.exists_vol_median",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.mem_insertSorted",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.isNondec_cons",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.isNondec_mem_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.isNondec_insertSorted",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.foldr_insertSorted_nondec",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.mem_foldr_insertSorted",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.mem_sortedSqList",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.sortedSqList_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.sortedSqList_nondec",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.indSum_eq_zero_of_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.indSum_eq_sub",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.pairIndSum_eq_sub",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.pairIndSum_eq_zero_of_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.pairIndSum_add_symm",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.coareaVolSum_eq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.coareaCutSum_eq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_coarea_step",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_coarea_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.coarea_vol_lower_bound",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_nonneg_half_sq_le_dirichlet",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.dirichletEnergy_pos_neg_split_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.volNormSq_pos_neg_split_eq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.volNormSq_sub_const_ge",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_lower_bound",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.two_sided_discrete_cheeger_inequality",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.volInner_self_eq_volNormSq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyBilinear_eq_volInner_lazyStep",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyBilinear_self_eq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyBilinear_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyBilinear_sq_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.markovStep_orthogonal",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyStep_orthogonal",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_orthogonal",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyStep_volNormSq_contraction",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_volNormSq_decay",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_cheeger_exponential_mixing",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.obsB_lazyStep_sub_obsB",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyStep_bounds_unit",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_indSet_bounds_unit",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_indSet_obsB_lower",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.markovStep_const",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyStep_sub_const",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_sub_const",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.obsB_sub_const",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.vol_mul_obsB_sq_le_volNormSq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.lazyIter_centered_trapping_volNormSq",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.vol_eq_intraVol_add_cutFlux",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.plasticityStep_symm",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.plasticityStep_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.plasticityStep_permute",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.plasticityIter_closed_form",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.plasticityIter_symm",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.plasticityIter_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cutFlux_plasticityIter",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.intraVol_plasticityIter",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.vol_plasticityIter",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.conductance_plasticityIter_le",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.subcritical_plasticity_symmetry_breaking",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.supercritical_plasticity_anti_clustering",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.meanWeight_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.meanWeight_thermalHomogenizeStep",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.thermalHomogenizeIter_closed_form",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.thermalHomogenizeIter_symm",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.thermalHomogenizeIter_nonneg",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.thermalHomogenize_asymmetry_tendsto_zero",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.thermalHomogenize_destroys_blanket_wall",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.uniformKernel_perm_invariant",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.uniformKernel_meanWeight",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.uniformKernel_cheegerConstant",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.fin4_plasticity_bifurcation_values",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_bifurcation_finite_prefix_wall",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_bifurcation_evaluative_nonentailment",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.cheeger_and_plasticity_bifurcation_master",
+            "Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation.fin4_cheeger_and_plasticity_bifurcation_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousTimeVolterraAndBranching.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.apparentReserveCont_ge_of_instBalance",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.apparent_balance_collapse_cont_of_echo_exceeds",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawKernel_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawSafe_continuous",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawKernel_antitone_neg_monotoneOn",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawKernel_intervalIntegrable",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawKernel_tail_integral_eq",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawKernel_const_integral_eq",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawKernel_echo_lower_bound",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLawCollapseTime_pos",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLaw_matched_balance_collapse_at_time",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLaw_matched_balance_collapse_wall",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLaw_const_demand_collapse_witness",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_continuous",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_tail_integral_eq",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_tail_echo_le",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.volterraEchoCont_eq_truncated_add_tail",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.minSafeWindowCont_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.minSafeWindowCont_iff_tailBound_le",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_safe_truncation_restored",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_window_strict_optimality",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expKernelCont_safe_window_witness",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.tailRampHistory_continuous",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.tailRampHistory_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.contWindowProj_zero_eq_tailRamp",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.cont_nonMarkovian_truncation_fiberSplit",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.cont_nonMarkovian_monitor_impossibility",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.powerLaw_any_window_fiberSplit",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expectedCarriers_zero",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expectedCarriers_succ",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.expectedCarriers_pos",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.gwVariance_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.gwVariance_closed_form",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.critical_gwVariance_eq",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.subcritical_expectedCarriers_tendsto_zero",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.subcritical_gwVariance_tendsto_zero",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.supercritical_expectedCarriers_tendsto_atTop",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.supercritical_ungated_dilution_wall",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.renewalGatedCarriers_pos_and_le_cap",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.renewalGated_share_preserves_floor",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.supercritical_vs_renewalGated_dichotomy",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.contTracePrefix_agree_before",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.contVolterra_finite_prefix_wall",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.contVolterraBranching_evaluative_nonentailment",
+            "Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching.continuousTime_volterra_branching_master_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/FirstPrinciplesToKernelBridge.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.obsB_const_one",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.cutFlux_eq_zero_of_conductance_zero",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.zero_conductance_cut_edges_zero",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.zero_conductance_obsB_lazyStep_eq",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.zero_conductance_modal_closed_and_quotRel",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.positive_conductance_obsB_fiberSplit",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.fin4_spectral_quotient_bridge_witness",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.expKernelCont_safe_window_in_gfp_and_viability",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.powerLaw_collapse_breaches_gfp_and_viability",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.concrete_volterra_gfp_basin_witness",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.micro_temp_window_implies_cnt_living_noise_window",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.membrane_reduction_bridges_micro_and_cnt_windows",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.markov_nucleation_breaks_closed_capture_lock",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.pocketOrbit_innerAirgap_false",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.markov_pocket_viability_and_backflow_dichotomy",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.concrete_markov_closed_capture_escape_witness",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.canonicalFirstPrinciplesDyn_holds",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.first_principles_unified_evaluative_nonentailment",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.first_principles_prefix_noncertification_holds",
+            "Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge.first_principles_grand_unification_master",
         }),
     },
     {
@@ -1006,7 +1262,7 @@ def main() -> int:
     ap.add_argument(
         "--require-all",
         action="store_true",
-        help="In --static-only mode, require all 3 submodules + root barrel to exist on disk",
+        help="In --static-only mode, require all 16 submodules + root barrel to exist on disk",
     )
     args = ap.parse_args()
 
