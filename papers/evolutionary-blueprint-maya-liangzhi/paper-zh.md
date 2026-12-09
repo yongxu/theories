@@ -121,7 +121,7 @@
 语言与显性思维的本质是将连续、高维、具身的生命流压缩进离散的词项或指标商空间 $q : S \to Q$。
 
 - **定理 3.1（通用不可区分总线与扩充接口分离，`Becoming.Kernel.Modal.agree_refutes_closed_cert` & `widening_refines_separates`，`Modal.lean:133, 159`，`[]`）：** 对任意接口等价关系 `Agree`，只要存在一对在接口上不可区分却命运相反的状态（`Agree u₁ u₂ ∧ PropU u₁ ∧ ¬ PropU u₂`），则任何在 `Agree` 下封闭的判断或证书 `cert`，**不可能同时健全（sound）且完备（complete）**——它要么漏报可行的 $u_1$，要么误把会崩坏的 $u_2$ 当作安全。只有真正细化等价类、扩充耦合接口（`AgreeWide` 严格细化 `AgreeCoarse`），才可能将 $u_1$ 与 $u_2$ 分离（`widening_refines_separates`）。
-- **定理 3.2（选择只到达耦合进来者与优化压低未读维度，`Becoming.Flow.unselected_beyond_coupling` & `Becoming.Optimum.least_of_room`，`Selection.lean:345` & `Optimum.lean:610`，`[]`）：** 任何选择机制只对直接或间接耦合进它的变量敏感；当优化压力升高（`Rising`）、存在交换空间（`Room`）并到达需求前沿（`Frontier`）时，任何前沿最优解必然把所有未被读取的外部维度压到其允许的最低水平（`least_of_room`）。
+- **定理 3.2（选择只到达耦合进来者与优化压低未读维度，`Becoming.Flow.unselected_beyond_coupling` & `Becoming.Optimum.least_of_room`，`Selection.lean:345` & `Optimum/Base.lean:610`，`[]`）：** 任何选择机制只对直接或间接耦合进它的变量敏感；当优化压力升高（`Rising`）、存在交换空间（`Room`）并到达需求前沿（`Frontier`）时，任何前沿最优解必然把所有未被读取的外部维度压到其允许的最低水平（`least_of_room`）。
 - **定理 3.3（跨尺度贪心暗耗与干预性 Goodhart 坍塌，`Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift` & `Becoming.CausalGoodhartWitness.micro_boost_guardS_collapses`，`ScaleIrreducibility/Core.lean:1361` & `CausalAbstraction.lean:1656`，`[]`）：** 仅在低尺度 $k$ 上执行局部最优分配，会把恰恰用于撑开下一尺度 $(k+1)$ 区分度的余裕压榨为零，从而彻底堵死跨尺度提升；在 4 阶具体因果反例 `CausalGoodhartWitness` 中，当优化器对宏代理变量实施干预性增强（`boost`）时，微观隐性储备在第 2 步就已彻底归零坍塌，而宏观代理守卫 `guardQ (π s₂)` 在第 2 步依然显示“一切正常”（直到第 3 步宏指标才滞后崩塌）。
 
 **从数学到概念遮蔽（Stratum 2 桥接）：** 当系统用“成功”“正义”“安全”“理性”等高阶商标签替代具身反馈时，商盲与局部前沿优化结合起来，会把恰恰未被计入语言叙事的那部分情感连接、精力储备与他者处境暗耗至枯竭。
@@ -344,7 +344,7 @@
 | **P2.1** 商合异不可两全 | `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`becoming/Becoming/Kernel/Modal.lean:133`) | `[]` (`becoming`) | `Agree u₁ u₂ ∧ PropU u₁ ∧ ¬ PropU u₂`、在 `Agree` 下封闭的 `cert` | **S1 定理 / S2 语言商盲**：封闭摘要无法兼顾健全与完备 | 仅对严格通过该商封闭的判断成立（`EM1` 函数逼近泄漏可绕过） |
 | **P2.2** 扩充分离见证 | `Becoming.Kernel.Modal.widening_refines_separates` (`becoming/Becoming/Kernel/Modal.lean:162`) | `[]` (`becoming`) | `AgreeWide ⊆ AgreeCoarse`、粗商混淆分裂、宽商存在精确闭证 | **S1 定理 / S2 扩充路径**：扩充接口将分裂对重新分离 | 须真正消除混淆对，不能只加无效冗余特征 |
 | **P2.3** 选择止于耦合 | `Becoming.Flow.unselected_beyond_coupling` (`becoming/Becoming/Selection.lean:345`) | `[]` (`becoming`) | 保留部分不与任何被读取耦合链连通、且内部平衡 | **S1 定理**：选择对耦合盲区完全不敏感 | 若存在间接泄漏通道则不成立 |
-| **P2.4** 极界取未读之低 | `Becoming.Optimum.least_of_room` (`becoming/Becoming/Optimum.lean:610`) | `[]` (`becoming`) | `Rising`、`Room`、达到 `Frontier` | **S1 定理 / S2 代理暗耗**：前沿最优解将未读坐标压至合格最低值 | 若硬约束耗尽可交换空间 `Room` 则不适用 |
+| **P2.4** 极界取未读之低 | `Becoming.Optimum.least_of_room` (`becoming/Becoming/Optimum/Base.lean:610`) | `[]` (`becoming`) | `Rising`、`Room`、达到 `Frontier` | **S1 定理 / S2 代理暗耗**：前沿最优解将未读坐标压至合格最低值 | 若硬约束耗尽可交换空间 `Room` 则不适用 |
 | **P2.5** 贪心暗耗堵死升级 | `ScaleIrreducibility.greedy_scale_k_drain_blocks_lift` (`scale-irreducibility/ScaleIrreducibility/CoreCatalytic.lean:435`) | `[]` (`scale-irreducibility`) | 尺度 $k$ 上执行 `Optimum.least_of_room` | **S1 定理**：强迫 `oOpt true = 0` 彻底抹除尺度 $k+1$ 分隔器 | 说明局部优化可以摧毁跨尺度感知条件 |
 | **P2.6** 干预 Goodhart 坍塌 | `Becoming.CausalGoodhartWitness.micro_boost_guardS_collapses` (`becoming/Becoming/CausalAbstraction.lean:1656`) | `[]` (`becoming`) | 4 级 `(proxy, reserve)` 反例、`boost` 干预 | **S1 定理**：隐性储备第 2 步归零而宏守卫仍绿，第 3 步方崩 | 具体反例见证（伴随不可精确因果抽象结论） |
 | **P2.7** 基范数 DPI | `OperationalSpace.OperationalChannel.baseDist_dpi` (`operational-space/OperationalSpace/Base.lean:686`) | `Std 3` (`operational-space`) | `BaseNormSpace`、保正保单位线性通道 | **S1 定理**：一切合法加工通道不增基距离 | 不假设矩阵表示；适用于 L2 与 L3 统一框架 |

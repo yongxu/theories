@@ -621,7 +621,7 @@
     {
       "char": "失",
       "cluster": "R2·量度与储耗",
-      "module": "becoming/Becoming/Optimum.lean",
+      "module": "becoming/Becoming/Optimum/Base.lean",
       "anchors": [
         "optima_lack_iff"
       ],
@@ -629,7 +629,7 @@
       "premise_note": "不可逆缺失或检出误差原语",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Optimum.lean:676 optima_lack_iff (unavoidable deficiency / loss on non-dominated frontier)."
+      "semantic_audit_note": "Optimum/Base.lean:676 optima_lack_iff (unavoidable deficiency / loss on non-dominated frontier)."
     },
     {
       "char": "正",
@@ -1493,7 +1493,7 @@
       "char": "压",
       "tag": "储耗与余量",
       "def_expr": "依界上升序至极凡界外有高于其可立之态皆减至至小底",
-      "module": "becoming/Becoming/Optimum.lean",
+      "module": "becoming/Becoming/Optimum/Base.lean",
       "anchors": [
         "Room",
         "least_of_room"
@@ -1501,7 +1501,7 @@
       "premise_note": "外延压底定理（Optimum.least_of_room）：若序随族 ds 上升（Rising）且可行集满足可让空间（Room ds rest eligible），则任何前沿极优态在界外条件上必压至可行最小值（Least）",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Optimum.lean:560,610 Room & least_of_room; fixed wrong '耗增而间减' headroom gloss without citing 裕."
+      "semantic_audit_note": "Optimum/Base.lean:560,610 Room & least_of_room; fixed wrong '耗增而间减' headroom gloss without citing 裕."
     },
     {
       "char": "枯",
@@ -4585,7 +4585,7 @@
         "id": "B-04",
         "title": "4. 优化前沿暗耗",
         "zh": "有间而从读维升，极必减未读之维至底。",
-        "module": "becoming/Becoming/Optimum.lean",
+        "module": "becoming/Becoming/Optimum/Base.lean",
         "anchors": [
           "least_of_room"
         ]
@@ -7808,7 +7808,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "becoming/Becoming/Optimum.lean:least_of_room",
+        "becoming/Becoming/Optimum/Base.lean:least_of_room",
         "becoming/Becoming/Selection.lean:unselected_beyond_coupling"
       ],
       "mechanism_hooks": [],
@@ -8356,7 +8356,7 @@
         "daoli-l2/WisdomFirewallBifurcation.lean:dual_aspect_splitting"
       ],
       "mechanism_hooks": [
-        "becoming/Becoming/Optimum.lean:least_of_room"
+        "becoming/Becoming/Optimum/Base.lean:least_of_room"
       ],
       "homograph_note": "Tier-0 极核「义」为抽象评价参量槽位（`v : V`）；本条目明确区分机制「合分不害」与 规范立向（向〔生〕）伦理担当「大义」。",
       "residue": "“舍生取义”属 规范立向（向〔生〕）开放承诺，动力学永不强迫（not_entails）。"
@@ -9548,7 +9548,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "open-ontology/OpenOntology/CoreTheory.lean:open_ontology_universal_non_sealing",
-        "becoming/Becoming/Optimum.lean:least_of_room"
+        "becoming/Becoming/Optimum/Base.lean:least_of_room"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -9695,7 +9695,7 @@
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
-        "becoming/Becoming/Optimum.lean:least_of_room",
+        "becoming/Becoming/Optimum/Base.lean:least_of_room",
         "becoming/Becoming/Kernel/Modal.lean:exactSummary_iff_fibers"
       ],
       "mechanism_hooks": [],
@@ -9967,7 +9967,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/ClosedCapture.lean:lock_outlives_loss",
-        "becoming/Becoming/Optimum.lean:least_of_room"
+        "becoming/Becoming/Optimum/Base.lean:least_of_room"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -10969,7 +10969,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
-        "becoming/Becoming/Optimum.lean:least_of_room"
+        "becoming/Becoming/Optimum/Base.lean:least_of_room"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -11580,7 +11580,7 @@
       "eth_expr": "",
       "lean_anchors": [
         "becoming/Becoming/Kernel/Modal.lean:agree_refutes_closed_cert",
-        "becoming/Becoming/Optimum.lean:least_of_room"
+        "becoming/Becoming/Optimum/Base.lean:least_of_room"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
@@ -13375,7 +13375,7 @@
         "narrow_domain_sense": "安全余量 / 动态子代数余量 (Room / subalgebraHeadroom)",
         "preserved_anchors": [
           "generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean:subalgebraHeadroom",
-          "becoming/Becoming/Optimum.lean:Room"
+          "becoming/Becoming/Optimum/Base.lean:Room"
         ],
         "note": "Freed in v3.1.0 so '间' keeps its ordinary sense 'between'; headroom moves to 裕/余 and Optimum.Room to 余地."
       },

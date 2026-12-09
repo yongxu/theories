@@ -2932,9 +2932,9 @@
     },
     {
       "id": "Becoming.Optimum.last_before",
-      "module": "Becoming.Optimum",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
-      "line": 2591,
+      "module": "Becoming.Optimum.LevelsAndCourses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
+      "line": 391,
       "kind": "theorem",
       "axiom_profile": [],
       "status": "main",
@@ -2947,8 +2947,8 @@
     },
     {
       "id": "Becoming.Optimum.least_of_room",
-      "module": "Becoming.Optimum",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "module": "Becoming.Optimum.Base",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
       "line": 610,
       "kind": "theorem",
       "axiom_profile": [],
