@@ -5,6 +5,8 @@ import ExchangeLawRepresentation.LocalExchangeCharacterization
 import ExchangeLawRepresentation.RepresentationObstructionWalls
 import ExchangeLawRepresentation.GeneralizedUnfoldingSpine
 import ExchangeLawRepresentation.GrammarLiftingBoundary
+import ExchangeLawRepresentation.OrderedScaleLifting
+import ExchangeLawRepresentation.CausalConeSelectionBarrier
 
 /-!
 # ExchangeLawRepresentation — Exchange-Law Representation & Model-to-Grammar Lifting Boundary (`Row EXR1`)
@@ -41,6 +43,18 @@ Item 1 / `theory-of-becoming-foundation`:
      no `SkeletonEq`-closed certificate decides `Flow.Balances` or `Nat` threshold viability, paired
      with `WorldLawDecomposition` and mutual non-redundancy (`relational_skeleton_alone_insufficient`,
      `scale_ledger_alone_insufficient`).
+5. **`ExchangeLawRepresentation.OrderedScaleLifting`:**
+   - Lifts conservation-margin/drawdown, `Optimum` (`ScaleRising`, `ScaleRoom`, `ScaleMutualBest`),
+     and `RegimeMargin` threshold drain onto arbitrary `OrderedScale V`, separating scale-free
+     invariance (`dyadicOrderedScale` Zeno/halving) from `Nat` Archimedean finite-time exhaustion,
+     and closes K3-missed `Flow.no_new_dependence` (`World.withRest` / `ReadOffExchange` /
+     `ExchangeLaw`) and `Optimum` (`law.withAct`) lifts (`withAct_optimum_beyond`,
+     `withAct_mutual_beyond`, `withAct_course_lost_iff`).
+6. **`ExchangeLawRepresentation.CausalConeSelectionBarrier`:**
+   - Lifts coupling-blindness and counterfactual invariance (`unselected_beyond_coupling`,
+     `unexcluded_beyond_coupling`, `apart_only_downstream`, `act_courses_unselected`) directly onto
+     `RelationalUnfolding.edge` causal cones via `Kernel.Modal.Closed` (free of `Nat` time and
+     finite `present`), instantiated across Walls 1, 2, 4, and 5.
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive `Init`-only characterizations, sharp countermodels,
@@ -73,10 +87,13 @@ open ExchangeLawRepresentation.LocalExchangeCharacterization
 open ExchangeLawRepresentation.RepresentationObstructionWalls
 open ExchangeLawRepresentation.GeneralizedUnfoldingSpine
 open ExchangeLawRepresentation.GrammarLiftingBoundary
+open ExchangeLawRepresentation.OrderedScaleLifting
+open ExchangeLawRepresentation.CausalConeSelectionBarrier
 
 set_option genInjectivity false in
 /-- Master synthesis witness jointly uniting the representation slice, all six obstruction walls,
-the `RelationalUnfolding` generalization, and the `ScaleTwin` lifting boundary under `0` axioms. -/
+the `RelationalUnfolding` generalization, the `ScaleTwin` lifting boundary, `OrderedScaleLifting`,
+and `CausalConeSelectionBarrier` under `0` axioms. -/
 structure ExchangeLawRepresentationMasterWitness : Prop where
   balancedSlice :
     ClosedStepExchange [()] (fun _ => 1) (fun _ => 1) ∧
@@ -96,9 +113,15 @@ structure ExchangeLawRepresentationMasterWitness : Prop where
     scaleTwinBalanced.2.Balances scaleTwinBalanced.1 ∧
     ¬ scaleTwinUnbalanced.2.Balances scaleTwinUnbalanced.1 ∧
     ¬ supportTwinUnsupported.1.Dependent
+  orderedScaleLifting :
+    ArchimedeanScale natOrderedScale Nat.lt ∧
+    (∀ n : Nat, ¬ optDyadicLe (some (zenoLevel n)) (some (halvingChain 1)))
+  causalConeBarrier :
+    (∀ m : Nat, ¬ CausalCone wall1Unfolding (some (m + 1)) none) ∧
+    (∀ c : TriangleContext, ¬ CausalCone (contextualConeUnfolding c) (outsideTriangleVar c) (contextVars c).1)
 
 /-- **Master Synthesis Theorem (`exchangeLawRepresentationMasterWitness_holds`):**
-Constructs an explicit `0`-axiom witness jointly realizing all four modules of
+Constructs an explicit `0`-axiom witness jointly realizing all six submodules of
 `ExchangeLawRepresentation`. -/
 theorem exchangeLawRepresentationMasterWitness_holds :
     ExchangeLawRepresentationMasterWitness where
@@ -119,6 +142,15 @@ theorem exchangeLawRepresentationMasterWitness_holds :
      scaleTwinBalanced_balances,
      scaleTwinUnbalanced_not_balances,
      scale_ledger_alone_insufficient.2.2.2⟩
+  orderedScaleLifting :=
+    ⟨natOrderedScale_archimedean,
+     (dyadic_zeno_scale_free_invariance (some (halvingChain 0))).2.2⟩
+  causalConeBarrier :=
+    ⟨fun m hm =>
+      (hm (fun z => z ≠ none ∧ z ≠ some 0)
+        (fun _ ha _ hab => absurd hab.1 ha.2)
+        ⟨Option.noConfusion, fun h => Nat.succ_ne_zero m (Option.some.inj h)⟩).1 rfl,
+     wall5_outside_not_in_cone⟩
 
 /-- Joint `验 ⊭` and `独 ⊭` boundary theorem across `ExchangeLawRepresentation`. -/
 theorem exchange_law_representation_dual_boundaries (T : Nat)
