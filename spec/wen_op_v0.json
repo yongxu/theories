@@ -22,9 +22,13 @@
   },
   "reserved_invariants": {
     "zero_floats": true,
-    "fw2_dang_leak_preserved": true,
-    "forbidden_bare_tokens": {
-      "当": "FW2-DANG-LEAK: bare `当` forbidden; only `当且仅当` allowed."
+    "zero_lexical_ban_multifiber": true,
+    "forbidden_bare_tokens": {},
+    "multi_fiber_context_disambiguation": {
+      "principle": "Zero-lexical-ban multi-fiber context disambiguation (aligned with WENMF1): FW2 (独 ⊭) is enforced strictly at the semantic/taint layer (S3 forbid_lean_anchors=true, no S1 importing S3/U), NEVER by lexically banning surface characters such as `当`, `常`, `莫`, `欲`, `敢`, `应`, `宜`, `勿`.",
+      "when_iff": "`当且仅当` maps to `EQ`/`IFF` (`↔`) in S1.",
+      "compounds_preserved": ["当下", "当今", "担当", "稳当", "不透明", "数之归", "然否之归", "偏定"],
+      "bare_unbound_policy": "Unframed bare `当`/`常` are NOT lexically banned; without a resolving context fiber they stay honest `OPEN_LOCUS` / `MetaFork` (`缺`) rather than silently guessing or throwing a lexical ban error."
     },
     "rule2_unmapped_yet_glyphs": ["如"],
     "zero_collision_with_daoli_goal_and_b0": true,
