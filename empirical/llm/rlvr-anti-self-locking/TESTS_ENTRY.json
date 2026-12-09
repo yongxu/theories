@@ -1,0 +1,11 @@
+{
+  "id": "TRACK2-RLVR-ANTI-SELF-LOCKING",
+  "title": "Anti-Self-Locking GRPO/RLVR vs Standard GRPO (Qwen2.5-1.5B-Instruct, 3 seeds)",
+  "thesis": "Anti-Self-Locking (Keeping Options Open) RLVR Mechanism",
+  "class": "mixed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "empirical/llm/rlvr-anti-self-locking/RESULTS.md",
+  "plain": "On Modal A100-80GB (Qwen2.5-1.5B-Instruct across 3 seeds 60101..60103, 12259.21 GPU-s, $8.5133 USD; combined persisted Track 1 + Track 2 spend $11.4120 <= $30.00 USD), T2_H4_over_regularized_failure_boundary PASSED (OverRegularized_Boundary raised ID-Math H_tok to 0.2706 > 0.2005 while dropping pass@1 to 0.7119 vs Standard_GRPO 0.7500). T2_H1, T2_H2, and T2_H3 were DEFEATED verbatim: Qwen2.5-1.5B-Instruct started sharp (H_tok=0.1611) and Standard_GRPO over 80 steps neither gained >=0.03 pass@1 (0.7500 vs 0.7461) nor collapsed entropy (0.1606); AntiSelfLocking_GRPO matched ID/OOD pass@1 within 0.015, lifted H_tok (0.2005 ID / 0.2094 MATH-500) and won ID-Math cov@8 on 3/3 seeds (5.7676 vs 5.6615) and MATH-500 cov@8 on 3/3 seeds (1.8747 vs 1.7719), but fell short of the frozen effect-size gates (+0.025 ID pass@8, 1.15x ID cov@8, +0.020 MATH-500 pass@8, 3/3 OOD cov@8).",
+  "quote": "1 / 4 PASS, 3 / 4 DEFEATED (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

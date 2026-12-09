@@ -1,0 +1,78 @@
+{
+  "anti_green_light_invariants": {
+    "all_blind_spots_name_external_probe": true,
+    "all_unrefuted_carry_margin_to_flip": true,
+    "finite_logs_certify_universal": false
+  },
+  "bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+    "ONLINE_REFUTED": 0,
+    "UNREFUTED_WITH_SLACK": 1
+  },
+  "dataset": "track2_rlvr_anti_self_locking_v1",
+  "eprocess_results": {
+    "P_T2_RLVR_ANTI_SELF_LOCKING_STREAM": {
+      "alpha": 0.05,
+      "collapsed_at": null,
+      "e_value": 1.0,
+      "e_value_at_refutation": null,
+      "final_log_e": 0.0,
+      "headroom_at_refutation": null,
+      "hit_zero_factor": false,
+      "max_e": 1.0,
+      "method": "betting_kt",
+      "n_steps": 4,
+      "null_bound": 0.5,
+      "refuted": false,
+      "refuted_at": null,
+      "refuted_before_collapse": false,
+      "refuted_index": null,
+      "threshold": 20.0
+    }
+  },
+  "metadata": {
+    "alpha": 0.05,
+    "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "premises": [
+    {
+      "bucket": "ARCH_ENFORCED",
+      "evidence_basis": "freeze_sha=a48d2cac246518aa, model=Qwen/Qwen2.5-1.5B-Instruct, seeds=[60101, 60102, 60103]",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+      "mechanism": "Donsker-Varadhan KL anchor + T=1.0 hinge entropy floor + 4-gram Jaccard distinct-pathway advantage reweighting",
+      "notes": "",
+      "premise_id": "P_T2_PRE_REGISTERED_LOCK",
+      "scope_condition": "Qwen2.5-1.5B-Instruct 80-step GRPO across ID-Math, MATH-500, GSM8K, MBPP-Sanitized",
+      "statement": "Pre-registered SHA-256 lock on Track 2 protocol, datasets, verifiers, GRPO objectives, and modal runner before held-out execution"
+    },
+    {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "1",
+      "evidence_basis": "Ville betting_kt e-process over 4 step(s) at alpha=0.05 (threshold=20.00)",
+      "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+      "lean_ref": "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_entropy_floor_preserves_coverage",
+      "margin_to_flip": "1/4 events (Wilson 95% upper 0.6994); current e_value=1, max_e=1 < 20 (needs >= 20.00x forward wealth growth from current e_value)",
+      "max_e": "1",
+      "method": "betting_kt",
+      "n_observations": 4,
+      "notes": "est_usd=8.5133",
+      "premise_id": "P_T2_RLVR_ANTI_SELF_LOCKING_STREAM",
+      "statement": "Track 2 hypotheses T2_H1..T2_H4 evaluated on frozen 3-seed Qwen2.5-1.5B-Instruct GRPO cohort",
+      "threshold": "20"
+    },
+    {
+      "blind_channel": "binary_outcome_verifier_and_80step_horizon",
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "evidence_basis": "ID-Math, MATH-500, GSM8K, MBPP-Sanitized finite benchmarks (80 optimizer steps)",
+      "hidden_state_or_witness": "long_horizon_entropy_collapse_or_unverified_reasoning_shortcut",
+      "indistinguishable_tv": 0,
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "notes": "",
+      "premise_id": "P_T2_VERIFIER_ONLY_OR_HORIZON_BLIND_SPOT",
+      "required_external_probe": "long_horizon_multi_model_and_process_audit_eval",
+      "statement": "Finite 80-step evaluation on Qwen2.5-1.5B-Instruct never certifies multi-epoch entropy preservation, unseen model scales (7B+), or verifier-only reward hacking"
+    }
+  ]
+}
