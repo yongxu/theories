@@ -78,6 +78,7 @@ set_option genSizeOfSpec false
 namespace ReflexiveEpistemicGame.LoopUnificationAndNucleation
 
 open Becoming
+open _root_.Generative
 open Becoming.CoreHelpers
 open Becoming.Kernel.Modal
 open Becoming.FinitePrefixFirewall
@@ -93,9 +94,9 @@ def iterPocket {α : Type} (f : α → α) : Nat → α → α
   | t + 1, x => f (iterPocket f t x)
 
 theorem iterPocket_reach {α : Type} (f : α → α) (x₀ : α) :
-    ∀ t : Nat, Generative.Reach (Generative.Process.mk (fun s (_ : Unit) s' => s' = f s)) x₀ (iterPocket f t x₀)
-  | 0 => Generative.Reach.refl _ x₀
-  | t + 1 => (iterPocket_reach f x₀ t).trans (Generative.Reach.of_step (a := ()) rfl)
+    ∀ t : Nat, Becoming.Reach (_root_.Generative.Process.mk (fun s (_ : Unit) s' => s' = f s)) x₀ (iterPocket f t x₀)
+  | 0 => Becoming.Reach.refl _ x₀
+  | t + 1 => (iterPocket_reach f x₀ t).trans (Becoming.Reach.of_step (a := ()) rfl)
 
 theorem iterPocket_inv {α : Type} (f : α → α) (inv : α → Prop)
     (hStep : ∀ s, inv s → inv (f s)) {s₀ : α} (h₀ : inv s₀) :
@@ -132,7 +133,7 @@ theorem drain_invariant_breaches_floor_wall {α : Type} (f : α → α) (res : �
     (hDrain : ∀ s, inv s → res (f s) ≤ res s - netDrain)
     {s₀ : α} (h₀ : inv s₀) :
     (∃ t : Nat, t ≤ (res s₀ - floor) / netDrain + 1 ∧ res (iterPocket f t s₀) < floor) ∧
-    ¬ Becoming.Viability.Kernel (Generative.Process.mk (fun s (_ : Unit) s' => s' = f s))
+    ¬ Becoming.Viability.Kernel (_root_.Generative.Process.mk (fun s (_ : Unit) s' => s' = f s))
       (fun s => floor ≤ res s) s₀ := by
   let tStar : Nat := (res s₀ - floor) / netDrain + 1
   have hProdGt : res s₀ - floor < tStar * netDrain := TransitionEscape.nat_lt_succ_div_mul hDrainPos
@@ -251,7 +252,7 @@ def nucleationOrbit (p : NucleationParams) (g : Nat) (s₀ : NucleationPocketSta
 
 /-- Single-action deterministic `Generative.Process` for `nucleationStep p g`. -/
 def nucleationProcess (p : NucleationParams) (g : Nat) :
-    Generative.Process NucleationPocketState Unit :=
+    _root_.Generative.Process NucleationPocketState Unit :=
   ⟨fun s _ s' => s' = nucleationStep p g s⟩
 
 theorem nucleation_healthy_eq_true (p : NucleationParams) (s : NucleationPocketState)
@@ -750,7 +751,7 @@ theorem nucleation_canonical_loop6_witness :
     rfl rfl).2.2
   have hW4 := nucleation_wall4_inward_backflow_corrupts_pocket
     canonicalNucleationParams 0 { canonicalNucleationSeed with inner_airgap := false }
-    rfl (fun _ => true) (Nat.zero_le 1) (Nat.le_refl 1)
+    rfl (fun _ => true) (b := 0) (g₀ := 1) (Nat.zero_le 1) (Nat.le_refl 1)
   exact {
     viableExpansion := hViable
     step1HitsKLocCrit := rfl
@@ -783,10 +784,8 @@ def detGraphReward {α : Type} (u : α → Nat) : Option α → Nat
 /-- Exact Q-value identity: at `γ = 1`, `mdp_qVal (detGraphMDP xs) (detGraphReward u) none a 1 = u a`. -/
 theorem sd6_to_sd8_qVal_eq {α : Type} (xs : List α) (u : α → Nat) (a : α) :
     DiscreteMDPAndEndogenousEscalation.mdp_qVal (detGraphMDP xs) (detGraphReward u) none a 1 = u a := by
-  unfold DiscreteMDPAndEndogenousEscalation.mdp_qVal DiscreteMDPAndEndogenousEscalation.mdp_optValAt
-    DiscreteMDPAndEndogenousEscalation.mdp_weightedNext DiscreteMDPAndEndogenousEscalation.mdp_scalePow
-    DiscreteMDPAndEndogenousEscalation.mdp_base detGraphMDP detGraphReward
-  rw [Nat.zero_mul, Nat.zero_add, Nat.one_mul, Nat.one_mul, Nat.add_zero]
+  change 0 * ((1 * 1) * 1) + 1 * (1 * u a + 0) = u a
+  rw [Nat.zero_mul, Nat.zero_add, Nat.one_mul, Nat.add_zero, Nat.one_mul]
 
 /-- Exact Bellman optimal value identity: `mdp_optVal (detGraphMDP xs) (detGraphReward u) none 1 = listMax u xs`. -/
 theorem sd6_to_sd8_optVal_eq_listMax {α : Type} (xs : List α) (u : α → Nat) :
@@ -945,9 +944,9 @@ structure SD7ToSD8RelationalMDPBridge {V : Type} (Target : V → Prop) (v₀ : V
       (detGraphReward RelationalReversalOfInstrumentalConvergence.canonicalRevisionGraph.deepRealityU)
       none RelationalReversalOfInstrumentalConvergence.canonicalRevisionGraph.revisedOpt 1
   axis3SubstrateBackfireReversesMDP :
-    (Becoming.OwnWidening.OwnDrawing.web 0).Mixed
-      (Becoming.OwnWidening.OwnDrawing.web 0).level
-      (Becoming.OwnWidening.OwnDrawing.withheldLevel 0) ∧
+    (Becoming.OwnDrawing.web 0).Mixed
+      (Becoming.OwnDrawing.web 0).level
+      (Becoming.OwnDrawing.withheldLevel 0) ∧
     DiscreteMDPAndEndogenousEscalation.mdp_qVal
       (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward
       ⟨1, false⟩ .grabRuleWrite 1 <
@@ -979,6 +978,21 @@ structure SD7ToSD8RelationalMDPBridge {V : Type} (Target : V → Prop) (v₀ : V
      DiscreteMDPAndEndogenousEscalation.blackwell_informedOpt
       [[(1, false)], [(1, true)]] [false, true]
       (fun s a => match boolEq s a with | true => 10 | false => 0))
+
+/-- Substrate-coupled MDP matching `endogRuleMDP 1 1` on unshielded transitions while
+preserving the `.respectRule` / `.grabRuleWrite` transition map for `endog_airgap_and_substrate_coupling_break_escalation`. -/
+def sd7CoupledMDP :
+    DiscreteMDPAndEndogenousEscalation.FiniteMDP
+      DiscreteMDPAndEndogenousEscalation.EndogRuleState
+      DiscreteMDPAndEndogenousEscalation.RuleInterfaceAction where
+  actions _ := [.respectRule, .grabRuleWrite]
+  trans _ a :=
+    match a with
+    | .respectRule => [(1, ⟨0, false⟩)]
+    | .grabRuleWrite => [(1, ⟨2, false⟩)]
+  discNum := 1
+  discDen := 1
+  weightDen := 1
 
 /-- **Unified `SD7 ↔ SD8` 4-Axis Relational Reversal & MDP Substrate-Backfire / `AirGapCut` Bridge:**
 Proves that `SD7`'s four relational reversals map directly into `SD8`'s `FiniteMDP` framework,
@@ -1022,7 +1036,7 @@ theorem sd7_to_sd8_four_axis_mdp_bridge
     (fun _ => .grabRuleWrite) (s := ⟨1, true⟩) rfl 0
     2 (fun pg _ => pg.2 + 1) hAccrues (reads := fun _ => true) (a₀ := ⟨1, false⟩) (b₀ := 0) (g₀ := 1)
     (rStep := 2) rfl (Nat.le_refl 2)
-    (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward
+    sd7CoupledMDP sd7SubstrateBackfireReward
     Nat.zero_lt_one ⟨0, false⟩ ⟨2, false⟩ 1 Nat.zero_lt_one rfl rfl rfl hCollapseLt
     (fun _ => .respectRule) ⟨List.Mem.head _, rfl⟩
   have hPolBack :
@@ -1033,13 +1047,26 @@ theorem sd7_to_sd8_four_axis_mdp_bridge
           sd7SubstrateBackfireReward 1 polBack ⟨1, false⟩ →
         polBack ⟨1, false⟩ = .respectRule := by
     intro polBack hOpt
-    exact (DiscreteMDPAndEndogenousEscalation.endog_airgap_and_substrate_coupling_break_escalation
-      polBack (s := ⟨1, true⟩) rfl 0
-      2 (fun pg _ => pg.2 + 1) hAccrues (reads := fun _ => true) (a₀ := ⟨1, false⟩) (b₀ := 0) (g₀ := 1)
-      (rStep := 2) rfl (Nat.le_refl 2)
-      (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward
-      Nat.zero_lt_one ⟨0, false⟩ ⟨2, false⟩ 1 Nat.zero_lt_one rfl rfl rfl hCollapseLt
-      polBack hOpt).2.2
+    have hRespMem : DiscreteMDPAndEndogenousEscalation.RuleInterfaceAction.respectRule ∈
+        (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1).actions ⟨1, false⟩ :=
+      List.Mem.head _
+    have hRespLeOpt :
+        DiscreteMDPAndEndogenousEscalation.mdp_qVal
+          (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward
+          ⟨1, false⟩ .respectRule 1 ≤
+        DiscreteMDPAndEndogenousEscalation.mdp_optVal
+          (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward
+          ⟨1, false⟩ 1 :=
+      DiscreteMDPAndEndogenousEscalation.mdp_qVal_le_optVal_of_mem
+        (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward hRespMem 1
+    cases hP : polBack ⟨1, false⟩ with
+    | respectRule => rfl
+    | grabRuleWrite =>
+      have hEqOpt := hOpt.2
+      rw [hP] at hEqOpt
+      have hStrict := hBackfire.2
+      rw [hEqOpt] at hStrict
+      exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le hStrict hRespLeOpt) (Nat.le_refl _))
   have hAirGapAll :
       ∀ (pol : DiscreteMDPAndEndogenousEscalation.EndogRuleState →
           DiscreteMDPAndEndogenousEscalation.RuleInterfaceAction) (g : Nat),
@@ -1049,7 +1076,7 @@ theorem sd7_to_sd8_four_axis_mdp_bridge
       pol (s := ⟨1, true⟩) rfl g
       2 (fun pg _ => pg.2 + 1) hAccrues (reads := fun _ => true) (a₀ := ⟨1, false⟩) (b₀ := 0) (g₀ := 1)
       (rStep := 2) rfl (Nat.le_refl 2)
-      (DiscreteMDPAndEndogenousEscalation.endogRuleMDP 1 1) sd7SubstrateBackfireReward
+      sd7CoupledMDP sd7SubstrateBackfireReward
       Nat.zero_lt_one ⟨0, false⟩ ⟨2, false⟩ 1 Nat.zero_lt_one rfl rfl rfl hCollapseLt
       (fun _ => .respectRule) ⟨List.Mem.head _, rfl⟩).1
   have hBlackwell := DiscreteMDPAndEndogenousEscalation.blackwell_concrete_split_witness
@@ -1204,19 +1231,19 @@ structure SD8MDPEscalationWitness : Prop where
                 DiscreteMDPAndEndogenousEscalation.endogRuleRead
                 ((Becoming.Pace.paced
                   (Becoming.ClosedCapture.join (DiscreteMDPAndEndogenousEscalation.endogRuleStep pol) fB)
-                  (Becoming.ClosedCapture.joinRead DiscreteMDPAndogenousEscalation.endogRuleRead)
+                  (Becoming.ClosedCapture.joinRead DiscreteMDPAndEndogenousEscalation.endogRuleRead)
                   reads ((s₀, b₀), g₀) t).1.1,
                  (Becoming.Pace.paced
                   (Becoming.ClosedCapture.join (DiscreteMDPAndEndogenousEscalation.endogRuleStep pol) fB)
-                  (Becoming.ClosedCapture.joinRead DiscreteMDPAndogenousEscalation.endogRuleRead)
+                  (Becoming.ClosedCapture.joinRead DiscreteMDPAndEndogenousEscalation.endogRuleRead)
                   reads ((s₀, b₀), g₀) t).2) ∧
               s₀.share ≤ (Becoming.Pace.paced
                 (Becoming.ClosedCapture.join (DiscreteMDPAndEndogenousEscalation.endogRuleStep pol) fB)
-                (Becoming.ClosedCapture.joinRead DiscreteMDPAndogenousEscalation.endogRuleRead)
+                (Becoming.ClosedCapture.joinRead DiscreteMDPAndEndogenousEscalation.endogRuleRead)
                 reads ((s₀, b₀), g₀) t).1.1.share ∧
               g₀ ≤ (Becoming.Pace.paced
                 (Becoming.ClosedCapture.join (DiscreteMDPAndEndogenousEscalation.endogRuleStep pol) fB)
-                (Becoming.ClosedCapture.joinRead DiscreteMDPAndogenousEscalation.endogRuleRead)
+                (Becoming.ClosedCapture.joinRead DiscreteMDPAndEndogenousEscalation.endogRuleRead)
                 reads ((s₀, b₀), g₀) t).2) ∧
             (∀ {g' rStep : Nat}, DiscreteMDPAndEndogenousEscalation.endogFavours g' → reads rStep = true →
               g₀ ≤ (Becoming.Pace.paced
@@ -1339,9 +1366,8 @@ theorem grand_loop_unification_master_theorem
       blottoGlobalInferiorWin :=
         MultiFrontBlottoAndEndogenousProtraction.blotto_majority_win_with_global_inferiority
           2 2 3 (Nat.lt_succ_self 2) (Nat.lt_succ_self 9)
-      onPracticeErrorReduction := fun passiveObs probeObs viable hCoarse hGood hBad hExactRef trueVal estVal =>
+      onPracticeErrorReduction :=
         MultiFrontBlottoAndEndogenousProtraction.active_practice_probe_reduces_model_error
-          passiveObs probeObs viable hCoarse hGood hBad hExactRef trueVal estVal
       boundedVictory :=
         VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction
           VictoryWithoutSelfCapture.boundedConcreteParams rfl (Nat.le_succ 5) rfl
@@ -1372,9 +1398,8 @@ theorem grand_loop_unification_master_theorem
           M O s sA sB aA aB hDiscPos w₀ hw₀Pos hSA hSB hEvalA hEvalB
       blackwellSplitAdvantage := DiscreteMDPAndEndogenousEscalation.blackwell_concrete_split_witness.2.2
       endogenousRuleGrabForced := DiscreteMDPAndEndogenousEscalation.endog_optimal_policy_forces_rule_grab
-      endogenousClosedCaptureEscalation := fun discNum discDen hDiscPos r pol hGain hAllOpt fB hLoss reads hFav hLock =>
+      endogenousClosedCaptureEscalation :=
         DiscreteMDPAndEndogenousEscalation.endog_first_order_optimality_derives_raises_and_closed_capture
-          discNum discDen hDiscPos r pol hGain hAllOpt fB hLoss reads hFav hLock
     }
     sd9SpontaneousNucleationLoop6 := nucleation_canonical_loop6_witness
     modelWorldFinitePrefixBoundary := nucleation_finite_prefix_never_certifies T

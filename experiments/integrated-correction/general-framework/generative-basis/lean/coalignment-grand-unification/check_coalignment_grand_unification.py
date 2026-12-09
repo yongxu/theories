@@ -589,6 +589,14 @@ def ensure_upstream_olean(
     parts = mod_name.split(".")
     olean_path = shared_dir.joinpath(*parts).with_suffix(".olean")
     olean_path.parent.mkdir(parents=True, exist_ok=True)
+    for pb in prebuilt_dirs:
+        pkg_dir = pb / parts[0]
+        if pkg_dir.is_dir():
+            for sib in pkg_dir.rglob("*.olean"):
+                dst = shared_dir / parts[0] / sib.relative_to(pkg_dir)
+                if not dst.exists():
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.symlink_to(sib)
     comp = run_lean_cmd(
         ["-o", str(olean_path), str(src_path)],
         extra_lean_paths=[shared_dir, *prebuilt_dirs],
