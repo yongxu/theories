@@ -1,0 +1,32 @@
+{
+  "schema": "real-trace-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "2e6ec2f7f274f0aa09c46a33870c79a7e3edf3b550d272c9a02b065899cf8acd",
+    "datasets.py": "d091c1865d2fd4460a028cf63af45d7726ddff04698ce37f68ffb186ba7b662a",
+    "verifiers.py": "6914804ffa0128f92d5e4f22733f7f6f56e544f539ab1a2a346b69b0bfae475b",
+    "grpo_objectives.py": "b0c527e124d91de645702ac8b042591b4a7eedb7867de788bc1861913fea220e",
+    "modal_track2.py": "4ee6e437cda79d502a87524c8679169949473d3318c28ba74bc27f0e1bff5001"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  },
+  "metadata": {
+    "experiment_id": "track2_rlvr_anti_self_locking_v1",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "gpu_tier": "A100-80GB",
+    "budget_max_usd": 18.0,
+    "seeds": [
+      60101,
+      60102,
+      60103
+    ],
+    "arms": [
+      "Base_Instruct",
+      "Standard_GRPO",
+      "AntiSelfLocking_GRPO",
+      "OverRegularized_Boundary"
+    ],
+    "frozen_at_utc": "2026-12-09T20:24:12.590305+00:00"
+  }
+}
