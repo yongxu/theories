@@ -1,4 +1,4 @@
-"""Deterministic structural reflection engine for Non-Sovereign Mirror.
+"""Deterministic structural reflection engine for Open Mirror (敞镜).
 
 Pure Python 3 standard library only. Default mode makes zero network calls.
 """

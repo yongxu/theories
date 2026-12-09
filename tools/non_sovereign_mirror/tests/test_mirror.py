@@ -1,4 +1,4 @@
-"""Unit and integration tests for Non-Sovereign Mirror (zero network)."""
+"""Unit and integration tests for Open Mirror (敞镜) (zero network)."""
 
 from __future__ import annotations
 

@@ -716,7 +716,7 @@ def create_server(
     model: str | None = None,
     log_path: Path | None = None,
 ) -> ThreadingHTTPServer:
-    """Create a strictly loopback-bound HTTP server for Non-Sovereign Mirror."""
+    """Create a strictly loopback-bound HTTP server for Open Mirror (敞镜)."""
     bind_host = validate_loopback_host(host)
     handler = make_handler(provider=provider, model=model, log_path=log_path)
     return ThreadingHTTPServer((bind_host, int(port)), handler)
