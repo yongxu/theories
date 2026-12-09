@@ -459,8 +459,8 @@
       "name": "neg_eos2_single_mode_stabilizes_both",
       "kind": "lean_negative",
       "mode": "snippet",
-      "control": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry StatisticalLearningBounds.EdgeOfStabilitySelfStabilization StatisticalLearningBounds.MaxMarginOptimizerGeometry\nexample : 0 < eucDot (![0, 1] : Fin 2 → ℝ) (eos_centralFlowDrift 1 ![-1, -1] ![1, 0] 2) :=\n  ((eos2_multi_eigenvalue_central_flow_breakdown (η := 1) (S₁₀ := 3) (S₂₀ := 3) zero_lt_one (by norm_num) (by norm_num)).2.2.2.2.2.2.2.1 2).2\n",
-      "body": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry StatisticalLearningBounds.EdgeOfStabilitySelfStabilization StatisticalLearningBounds.MaxMarginOptimizerGeometry\nexample : eucDot (![0, 1] : Fin 2 → ℝ) (eos_centralFlowDrift 1 ![-1, -1] ![1, 0] 2) ≤ 0 := by\n  have h := ((eos2_multi_eigenvalue_central_flow_breakdown (η := 1) (S₁₀ := 3) (S₂₀ := 3) zero_lt_one (by norm_num) (by norm_num)).2.2.2.2.2.2.2.1 2).2\n  linarith\n"
+      "control": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry StatisticalLearningBounds.EdgeOfStabilitySelfStabilization StatisticalLearningBounds.MaxMarginOptimizerGeometry PassThrough\nexample : 0 < eucDot (![0, 1] : Fin 2 → ℝ) (eos_centralFlowDrift 1 ![-1, -1] ![1, 0] 2) :=\n  ((eos2_multi_eigenvalue_central_flow_breakdown (η := 1) (S₁₀ := 3) (S₂₀ := 3) zero_lt_one (by norm_num) (by norm_num)).2.2.2.2.2.2.2.1 2).2\n",
+      "body": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry StatisticalLearningBounds.EdgeOfStabilitySelfStabilization StatisticalLearningBounds.MaxMarginOptimizerGeometry PassThrough\nexample : eucDot (![0, 1] : Fin 2 → ℝ) (eos_centralFlowDrift 1 ![-1, -1] ![1, 0] 2) ≤ 0 := by\n  have h := ((eos2_multi_eigenvalue_central_flow_breakdown (η := 1) (S₁₀ := 3) (S₂₀ := 3) zero_lt_one (by norm_num) (by norm_num)).2.2.2.2.2.2.2.1 2).2\n  linarith\n"
     }
   ]
 }
