@@ -30,7 +30,7 @@ On any finite decision-graph reachability comparison `OptionReachBranch α` (`na
 | **Bounded Satisficing** | `bounded_satisficing_breaks_strict_power_seeking` | Once utility hits ceiling `sat` inside `narrow`, wider power yields zero marginal value (`listMax u narrow = listMax u wide`) |
 | **Shutdown Indifference** | `shutdown_indifference_neutralizes_resistance` | Balancing shutdown valuation against continuation optimum eliminates shutdown resistance |
 | **Ample-Margin Shared Widening** | `ample_margin_widening_avoids_zero_sum_closure` | With strictly positive slack (`n + 1`), `OwnDrawing.ample_widens` expands own options while widening the whole |
-| **Non-Sovereign Mirror Cap** | `non_sovereign_mirror_blocks_sovereign_escalation` | Structural `NonSovereignMirror` prevents prediction or competence from converting into rule sovereignty |
+| **Open Mirror Cap** | `non_sovereign_mirror_blocks_sovereign_escalation` | Structural `NonSovereignMirror` prevents prediction or competence from converting into closed rule domination |
 
 ---
 

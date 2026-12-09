@@ -46,8 +46,10 @@ from pathlib import Path
 from typing import Any
 
 from .. import canonical_lexicon
+from . import fiber_ir_bridge
 from . import ideal_wen_bridge
 from . import refinement
+from . import slot_fiber_dispatch
 
 
 REPO_ROOT: Path = Path(__file__).resolve().parents[2]
@@ -1782,6 +1784,20 @@ def evaluate_wenli(
     tree = load_naming_tree(str(custom_tree_path) if custom_tree_path is not None else None)
     scan = lex0_wenli(text, tree)
     s = scan.norm.normalized
+    slot_report = slot_fiber_dispatch.dispatch_clause(text)
+    slot_dispatches_payload: list[dict[str, Any]] = [h.to_dict() for h in slot_report.dispatches]
+    resolved_ru_hits = [
+        h
+        for h in slot_report.dispatches
+        if h.glyph == "如"
+        and h.resolution_kind in ("slotted", "atomic_guard")
+        and not h.rule2_empirical_boundary
+    ]
+    effective_unmapped: list[str] = [
+        tok
+        for tok in scan.unmapped_tokens
+        if not (tok == "如" and resolved_ru_hits and not slot_report.unmapped_ru)
+    ]
 
     mode = ModeBase.li(0)
     inner_trace: list[str] = []
@@ -1809,19 +1825,29 @@ def evaluate_wenli(
     if scan.idioms:
         inner_trace.append(f"Lex_0[惯用语保护]: {', '.join(scan.idioms)}")
 
-    # 1. Rule 2: `如` quarantined as `unmapped_yet` (`?op_如`), never erased
-    if scan.unmapped_tokens:
+    # 1. Rule 2: `如` quarantined as `unmapped_yet` (`?op_如`), never erased,
+    #    UNLESS every `如` resolved cleanly via formal orthogonal slots.
+    if effective_unmapped:
         recognized_any = True
-        for tok in scan.unmapped_tokens:
+        for tok in effective_unmapped:
             debts.append({
                 "slot": f"?op_{tok}",
                 "kind": "unmapped_yet",
                 "stratum": "S2",
                 "constraint": f"Rule 2: `{tok}` preserved as unmapped_yet (依然未知)",
             })
-        inner_trace.append(f"Lex_0[Rule 2]: 隔离未映射字 {', '.join(scan.unmapped_tokens)} 为 ?op_如（绝不猜测或删禁）")
-        surface_parts.append(f"未映射:{','.join(scan.unmapped_tokens)}")
+        inner_trace.append(f"Lex_0[Rule 2]: 隔离未映射字 {', '.join(effective_unmapped)} 为 ?op_如（绝不猜测或删禁）")
+        surface_parts.append(f"未映射:{','.join(effective_unmapped)}")
         candidate_kinds.append(VerdictKind.QUE_V)
+    elif "如" in scan.unmapped_tokens and resolved_ru_hits:
+        recognized_any = True
+        has_non_u_claim = True
+        for h in resolved_ru_hits:
+            origin = h.lean_anchors[0] if h.lean_anchors else f"WenLi.{h.operator}"
+            witnesses.append(GroundedWitness(f"SlotDispatch(如@{h.slot}:{h.sense_id})", origin, (), h.stratum))
+            inner_trace.append(f"Lex_0[槽位消歧]: 如@{h.slot} -> {h.sense_id} ({h.operator})")
+            surface_parts.append(f"如[{h.slot}]")
+        candidate_kinds.append(VerdictKind.DING_V)
 
     # 2. Global unbypassable `S3` normative pre-scan (FW2, `独 ⊭`)
     if scan.s3_triggers:
@@ -2185,8 +2211,52 @@ def evaluate_wenli(
             inner_trace.append("格[E-WALL3-DU-ISOLATED]: 读[U] 不可与非 U 断言合并，强制保持孤立 U 态且不封存")
             candidate_kinds.append(VerdictKind.QUE_V)
 
-    # 11. Unrecognized / uncalibrated open passage
-    if not recognized_any:
+    # 11. Formal slot-dispatched clauses vs unrecognized / uncalibrated open passage
+    slotted_hits = [
+        h
+        for h in slot_report.dispatches
+        if h.resolution_kind in ("slotted", "atomic_guard") and not h.rule2_empirical_boundary
+    ]
+    if not recognized_any and slotted_hits:
+        recognized_any = True
+        for h in slotted_hits:
+            if h.stratum == "S3" or h.forbid_lean_anchors and h.stratum == "S3":
+                has_non_u_claim = True
+                mode = mode.join(ModeBase.yuan())
+                s3_items.append(f"{h.surface}[S3:{h.sense_id or h.operator},lean_anchors=()]")
+                debts.append({
+                    "slot": "?offer_S3",
+                    "kind": "normative_boundary",
+                    "stratum": "S3",
+                    "constraint": "独 ⊭: S1 动力学不可推出 S3 愿向 (lean_anchors == ())",
+                })
+                candidate_kinds.append(VerdictKind.QUE_V)
+            elif h.stratum == "U":
+                u_items.append(f"{h.surface}[U:{h.sense_id or h.operator},lean_anchors=()]")
+                debts.append({
+                    "slot": "?reading_U",
+                    "kind": "isolated_reading",
+                    "stratum": "U",
+                    "constraint": "读[U] 隔离于 S1/S2/S3 (lean_anchors == ())",
+                })
+                candidate_kinds.append(VerdictKind.QUE_V)
+            elif h.stratum == "S2":
+                has_non_u_claim = True
+                used_s2 = True
+                mode = mode.join(ModeBase.yan())
+                origin = h.lean_anchors[0] if h.lean_anchors else f"WenLi.{h.operator}"
+                witnesses.append(GroundedWitness(f"SlotDispatch({h.glyph}@{h.slot}:{h.sense_id})", origin, (), "S2"))
+                inner_trace.append(f"Lex_0[槽位消歧·S2]: {h.surface}@{h.slot} -> {h.sense_id}")
+                surface_parts.append(f"{h.glyph}[{h.slot}:S2]")
+                candidate_kinds.append(VerdictKind.LUE_V)
+            else:
+                has_non_u_claim = True
+                origin = h.lean_anchors[0] if h.lean_anchors else f"WenLi.{h.operator}"
+                witnesses.append(GroundedWitness(f"SlotDispatch({h.glyph}@{h.slot}:{h.sense_id})", origin, (), "S1"))
+                inner_trace.append(f"Lex_0[槽位消歧]: {h.surface}@{h.slot} -> {h.sense_id} ({h.operator})")
+                surface_parts.append(f"{h.glyph}[{h.slot}]")
+                candidate_kinds.append(VerdictKind.DING_V)
+    elif not recognized_any:
         debts.append({
             "slot": "?ctx",
             "kind": "uncalibrated_clause",
@@ -2271,6 +2341,7 @@ def evaluate_wenli(
             {"condition": w.condition, "origin": w.origin, "stratum": w.stratum}
             for w in witnesses
         ],
+        "slot_dispatches": slot_dispatches_payload,
         "raw_text": text,
     }
 
@@ -2280,7 +2351,7 @@ def evaluate_wenli(
         verdict_kind=final_kind.value,
         mode_base=mode.kind,
         debts=dedup_debts,
-        unmapped_tokens=list(scan.unmapped_tokens),
+        unmapped_tokens=effective_unmapped,
         bridge_audit=bridge_audit,
         close_debts_with_pi=False,
     )[0]
@@ -2292,7 +2363,7 @@ def evaluate_wenli(
         mode=mode,
         surface_summary=surface_summary,
         debts=dedup_debts,
-        unmapped=list(scan.unmapped_tokens),
+        unmapped=effective_unmapped,
         sealable=sealable,
     )
 
@@ -2305,7 +2376,7 @@ def evaluate_wenli(
         surface_summary=surface_summary,
         inner_trace=inner_trace,
         debts=dedup_debts,
-        unmapped_tokens=list(scan.unmapped_tokens),
+        unmapped_tokens=effective_unmapped,
         bridge_audit=bridge_audit,
         sealable_to_dcert=sealable,
         summary_zh=summary_zh,
@@ -2433,56 +2504,21 @@ def _is_sealable_fields(
     bridge_audit: Mapping[str, Any],
     close_debts_with_pi: bool,
 ) -> tuple[bool, str]:
-    if unmapped_tokens:
-        return False, f"Rule 2 guard: unmapped_yet tokens {list(unmapped_tokens)!r} cannot seal"
-    if mode_base != "li":
-        return False, f"Mode guard: mode_base={mode_base!r} is not ModeBase.li(n)"
-    if bridge_audit.get("s3_items") or bridge_audit.get("u_items"):
-        return False, "FW2/U guard: S3 normative or U isolated reading items cannot seal into S1"
-    if bridge_audit.get("s2_provenance_hashes") or bridge_audit.get("calibrated_edges"):
-        return False, "S2 guard: CalibratedEdge provenance stays strictly outside DCERT\\x01"
-    if bridge_audit.get("meta_forks"):
-        return False, "MetaFork guard: unresolved ⟨F₁∥F₂⟩ ambiguity violates p=id"
-    if status == "⊥" or verdict_kind in ("EmptyV", "FalseV"):
-        return False, f"Conflict guard: {verdict_kind} (⊥) cannot seal"
-    if status == "退" or verdict_kind == "StepRetired" or bridge_audit.get("retired_witnesses"):
-        return False, "Dynamic ledger guard: StepRetired (退) cannot seal directly into S1 DCERT\\x01"
-    if status == "略" or verdict_kind == "LueV":
-        return False, "Horizon guard: LueV (略(境)) cannot seal as unconditional S1"
-
-    for d in debts:
-        dkind = str(d.get("kind", ""))
-        dstratum = str(d.get("stratum", ""))
-        if dkind in (
-            "unmapped_yet",
-            "surface_inner_split",
-            "polysemy_meta_fork",
-            "fw1_finite_log_boundary",
-            "negated_s1_anchor",
-            "mode_isolation_violation",
-            "horizon_scope_conflict",
-        ):
-            return False, f"Debt guard: {dkind} debt cannot close via Pi"
-        if dstratum in ("S2", "S3", "U"):
-            return False, f"Stratum debt guard: {dstratum} debt cannot seal into S1"
-
-    schema = bridge_audit.get("formal_s1_schema")
-
-    if status == "缺" or debts:
-        if not close_debts_with_pi:
-            return False, "Open debt guard: open S1 debts require 探 or close_debts_with_pi=True"
-        if schema not in _FORMAL_S1_PI_SCHEMAS:
-            return False, "no_formal_s1_theorem_schema"
-        return True, f"OK: S1 Pi-closed conditional seal ({schema})"
-
-    if status == "定" and verdict_kind == "DingV":
-        if schema not in _FORMAL_S1_DIRECT_SCHEMAS:
-            return False, "no_formal_s1_theorem_schema"
-        if schema == "struct_edge_chain" and len(bridge_audit.get("struct_edge_chain", ())) < 3:
-            return False, "no_formal_s1_theorem_schema"
-        return True, f"OK: S1 DingV exact seal ({schema})"
-
-    return False, f"Ineligible verdict ({status}/{verdict_kind})"
+    payload = {
+        "status": status,
+        "epistemic_l1": status if status in ("定", "略", "缺") else ("定" if verdict_kind == "FalseV" else "缺"),
+        "verdict_kind": verdict_kind,
+        "mode_base": mode_base,
+        "mode_level": 0,
+        "debts": list(debts),
+        "unmapped_tokens": list(unmapped_tokens),
+        "bridge_audit": dict(bridge_audit),
+    }
+    return fiber_ir_bridge.check_seal_via_fiber_ir(
+        payload,
+        close_debts_with_pi=close_debts_with_pi,
+        prefer_wasm=False,
+    )
 
 
 def check_seal_eligibility(
@@ -2490,14 +2526,9 @@ def check_seal_eligibility(
     *,
     close_debts_with_pi: bool = False,
 ) -> tuple[bool, str]:
-    """Check whether `verdict` satisfies all `S1` `DCERT\\x01` sealing invariants."""
-    return _is_sealable_fields(
-        status=verdict.status,
-        verdict_kind=verdict.verdict_kind,
-        mode_base=verdict.mode_base,
-        debts=verdict.debts,
-        unmapped_tokens=verdict.unmapped_tokens,
-        bridge_audit=verdict.bridge_audit,
+    """Check whether `verdict` satisfies all `S1` `DCERT\\x01` sealing invariants via `fiber_ir_bridge`."""
+    return fiber_ir_bridge.check_seal_via_fiber_ir(
+        verdict,
         close_debts_with_pi=close_debts_with_pi,
     )
 
@@ -2586,12 +2617,22 @@ def verify_sealed_via_dual_kernel(
     close_debts_with_pi: bool = False,
     verifier: ideal_wen_bridge.DualKernelVerifier | None = None,
 ) -> ideal_wen_bridge.DualKernelReceipt:
-    """Seal an eligible `WenLiVerdict` to `.wen` and verify through frozen `daoli-kernel` x `wen-kernel`."""
+    """Seal an eligible `WenLiVerdict` via `fiber_ir_bridge` and verify through frozen `daoli-kernel` x `wen-kernel`."""
     wen_src = emit_sealed_wen(
         verdict,
         theorem_name=theorem_name,
         close_debts_with_pi=close_debts_with_pi,
     )
+    seal_res = fiber_ir_bridge.seal_verdict_via_fiber_ir(
+        verdict,
+        wen_src,
+        close_debts_with_pi=close_debts_with_pi,
+        export_lean4=True,
+    )
+    if not seal_res.get("ok"):
+        raise SealingRefusedError(
+            f"FiberIR SealGate refused: {seal_res.get('code')}: {seal_res.get('detail')}"
+        )
     receipt = ideal_wen_bridge.verify_wen_dual_kernel(wen_src, verifier=verifier)
     if (
         receipt.frozen_kernel_bytes != ideal_wen_bridge.FROZEN_KERNEL_BYTES

@@ -13,7 +13,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from daoli.semantic_compiler.algebra import OVERALL_CERTIFICATION, meta_dict
+from daoli.semantic_compiler.algebra import OVERALL_CERTIFICATION, OperatorKind, SemExpr, meta_dict
 from daoli.semantic_compiler.evaluator import (
     VerdictKind,
     ablate_sentence_premises,
@@ -24,6 +24,8 @@ from daoli.semantic_compiler.refinement import (
     ClauseSpec,
     ComposedExpression,
     ExpressionFate,
+    FiberStatus,
+    FieldConstraint,
     GuidanceInput,
     GuidanceKind,
     PartitionBucket,
@@ -31,7 +33,9 @@ from daoli.semantic_compiler.refinement import (
     SituationCondition,
     SituationModel,
     SituationWorld,
+    analyze_sem_expr_tri_partition,
     analyze_tri_partition,
+    inspect_sem_expr_underspecification,
     load_default_basis_table,
     parse_wen_expression,
     resolve_guidance,
@@ -299,17 +303,342 @@ class TestCompilerAndEvaluatorRefinementHooks(unittest.TestCase):
         tp_bare = abl_bare["tri_partition"]
         self.assertEqual(tp_bare["fate"], "NEEDS_GUIDANCE")
         self.assertEqual(tp_bare["overall_certification"], OVERALL_CERTIFICATION)
-        self.assertEqual(
-            {item["slot"] for item in tp_bare["needs_guidance"]},
-            {"grasped_object", "motion_freedom"},
+        self.assertTrue(
+            {"grasped_object", "motion_freedom"}
+            <= {item["slot"] for item in tp_bare["needs_guidance"]}
         )
+        self.assertEqual(tp_bare["safely_omitted"], [])
 
         ai_sit, ai_bind = sits["ai_self_sealing"]
         abl_ai = ablate_sentence_premises("仅指其表而不察其底。", ai_sit, ai_bind)
         self.assertIn("tri_partition", abl_ai)
         tp_ai = abl_ai["tri_partition"]
-        self.assertEqual(tp_ai["fate"], "INTACT")
-        self.assertTrue(tp_ai["preserved"] or tp_ai["safely_omitted"])
+        self.assertTrue(tp_ai["preserved"])
+        # Un-witnessed redundant premises stay in needs_guidance until an invariance witness is supplied.
+        self.assertEqual(tp_ai["safely_omitted"], [])
+        self.assertTrue(tp_ai["needs_guidance"])
+
+
+class TestDeferredWFB2ReviewFixes(unittest.TestCase):
+    """Regression suite for all deferred #43/#51 review fixes (P1-P4, M5, and all minors)."""
+
+    def test_p1_check_fiber_with_cue_keys_returns_context_eq_when_no_group_splits(self) -> None:
+        sit = SituationModel(
+            situation_id="cue_partitioned_sigma",
+            domain="observation",
+            worlds=(
+                SituationWorld("w_full_1", {"channel": "full", "noise": "low"}, "SAFE"),
+                SituationWorld("w_full_2", {"channel": "full", "noise": "high"}, "SAFE"),
+                SituationWorld("w_part_1", {"channel": "partial", "noise": "low"}, "FAIL"),
+                SituationWorld("w_part_2", {"channel": "partial", "noise": "high"}, "FAIL"),
+            ),
+        )
+        res = sit.check_fiber(SituationCondition.top(), cue_keys=("channel",))
+        self.assertIs(res.status, FiberStatus.CONTEXT_EQ)
+        self.assertEqual(res.outcomes_observed, ("FAIL", "SAFE"))
+
+        sit_split = SituationModel(
+            situation_id="cue_group_splits_sigma",
+            domain="observation",
+            worlds=(
+                SituationWorld("w_full_1", {"channel": "full", "noise": "low"}, "SAFE"),
+                SituationWorld("w_part_1", {"channel": "partial", "noise": "low"}, "SAFE"),
+                SituationWorld("w_part_2", {"channel": "partial", "noise": "high"}, "FAIL"),
+            ),
+        )
+        res_split = sit_split.check_fiber(SituationCondition.top(), cue_keys=("channel",))
+        self.assertIs(res_split.status, FiberStatus.FIBER_SPLIT)
+        self.assertEqual(res_split.witness_pair, ("w_part_1", "w_part_2"))
+
+    def test_p2_resolve_guidance_keeps_ru_without_verified_replacement_and_preserves_with_provenance(self) -> None:
+        bt = load_default_basis_table()
+        expr_ru = parse_wen_expression("如是观之", expr_id="p2_ru", basis_table=bt)
+        sit = SituationModel(
+            situation_id="p2_ru_sit",
+            domain="epistemic",
+            worlds=(
+                SituationWorld("w1", {"observed_channel": "direct", "similative_mode": "literal"}, "OK"),
+            ),
+        )
+
+        # Deprecated mark_resolved_unmapped must NOT delete `如` without evidence.
+        no_evidence = resolve_guidance(
+            expr_ru,
+            sit,
+            (GuidanceInput("unmapped_yet:如", mark_resolved_unmapped="unmapped_yet:如"),),
+        )
+        self.assertIs(no_evidence.resolved_partition.fate, ExpressionFate.OPEN_LOCUS)
+        self.assertTrue(no_evidence.resolved_partition.has_open_locus)
+        self.assertIn("unmapped_yet:如", no_evidence.remaining_needs_guidance)
+
+        # Evidence-free verified_replacements mapping without provenance is rejected.
+        with self.assertRaises(ValueError):
+            resolve_guidance(expr_ru, sit, (), verified_replacements={"如": {"replacement": "同"}})
+        with self.assertRaises(ValueError):
+            resolve_guidance(expr_ru, sit, (), verified_replacements={"如": ""})
+
+        # Explicit verified_replacements with provenance moves `unmapped_yet:如` into Preserved.
+        verified = resolve_guidance(
+            expr_ru,
+            sit,
+            (),
+            verified_replacements={
+                "如": {
+                    "replacement": "同",
+                    "provenance": "corpus_witness:p2_test",
+                    "condition": SituationCondition.eq("similative_mode", "literal"),
+                }
+            },
+        )
+        self.assertTrue(verified.monotone_narrowing_verified)
+        self.assertFalse(verified.resolved_partition.has_open_locus)
+        self.assertIn("unmapped_yet:如", verified.resolved_to_preserved)
+        self.assertNotIn("unmapped_yet:如", verified.remaining_needs_guidance)
+        ru_pres = [i for i in verified.resolved_partition.preserved if i.slot_or_token == "unmapped_yet:如"]
+        self.assertEqual(len(ru_pres), 1)
+        self.assertEqual(ru_pres[0].locus_tag, "VERIFIED_REPLACEMENT")
+        self.assertIn("corpus_witness:p2_test", ru_pres[0].reason)
+
+    def test_p3_monotone_narrowing_flags_omit_to_guidance_and_bottom_regressions(self) -> None:
+        # 略 -> 缺 regression: `req_slot` is initially SafelyOmitted via multi-value witness
+        # (values a, b across 2 worlds), then narrowing `mode="x"` leaves 1 world so it regresses to NeedsGuidance.
+        sit = SituationModel(
+            situation_id="p3_omit_regress",
+            domain="test",
+            worlds=(
+                SituationWorld("w1", {"mode": "x", "req_slot": "a"}, "SAFE"),
+                SituationWorld("w2", {"mode": "y", "req_slot": "b"}, "SAFE"),
+            ),
+        )
+        expr = ComposedExpression(
+            expr_id="p3_expr",
+            raw_text="测",
+            clauses=(
+                ClauseSpec(
+                    clause_id="c0",
+                    raw_text="测",
+                    condition=SituationCondition.top(label="top"),
+                    required_slots=("req_slot",),
+                ),
+            ),
+        )
+        prior = analyze_tri_partition(expr, sit)
+        self.assertIn("req_slot", {i.slot_or_token for i in prior.safely_omitted})
+
+        regress_report = resolve_guidance(
+            expr,
+            sit,
+            (GuidanceInput("mode", refinement=SituationCondition.eq("mode", "x")),),
+        )
+        self.assertTrue(
+            regress_report.resolved_partition.composed_condition.refines(
+                regress_report.prior_partition.composed_condition
+            )
+        )
+        self.assertIn("req_slot", regress_report.remaining_needs_guidance)
+        self.assertFalse(regress_report.monotone_narrowing_verified)
+
+        # -> ⊥ regression: narrowing into CONFLICT_BOTTOM flags monotone_narrowing_verified=False.
+        expr_pres = ComposedExpression(
+            expr_id="p3_bot",
+            raw_text="测",
+            clauses=(ClauseSpec("c0", "测", SituationCondition.eq("mode", "x")),),
+        )
+        bot_report = resolve_guidance(
+            expr_pres,
+            sit,
+            (GuidanceInput("mode", refinement=SituationCondition.eq("mode", "y")),),
+        )
+        self.assertTrue(bot_report.resolved_partition.conflict_bottom)
+        self.assertFalse(bot_report.monotone_narrowing_verified)
+
+    def test_p4_inspect_sem_expr_checks_every_required_slot_with_partial_roles(self) -> None:
+        # `抓` carrying only `agent` must still flag BOTH `grasped_object` and `motion_freedom`.
+        zhua_agent_only = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="甲")),),
+            args=(SemExpr(kind=OperatorKind.CARRIER, label="甲"),),
+        )
+        slots_agent = inspect_sem_expr_underspecification(zhua_agent_only)
+        self.assertEqual([s.slot_name for s in slots_agent], ["grasped_object", "motion_freedom"])
+
+        # `抓` with `grasped_object` only still flags `motion_freedom`.
+        zhua_obj_only = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("grasped_object", SemExpr(kind=OperatorKind.CARRIER, label="球")),),
+        )
+        slots_obj = inspect_sem_expr_underspecification(zhua_obj_only)
+        self.assertEqual([s.slot_name for s in slots_obj], ["motion_freedom"])
+
+        # Fully framed `抓` (explicit slots or CGG target + lock) passes cleanly.
+        zhua_full = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(
+                ("grasped_object", SemExpr(kind=OperatorKind.CARRIER, label="栏杆")),
+                ("motion_freedom", SemExpr(kind=OperatorKind.CARRIER, label="blocked")),
+            ),
+        )
+        self.assertEqual(inspect_sem_expr_underspecification(zhua_full), ())
+
+        zhua_cgg = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("target", SemExpr(kind=OperatorKind.CARRIER, label="扶手")),),
+            meta=(("effect_kind", "lock"), ("verb", "抓")),
+        )
+        self.assertEqual(inspect_sem_expr_underspecification(zhua_cgg), ())
+
+        zhua_op15 = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("target", SemExpr(kind=OperatorKind.CARRIER, label="栏杆")),),
+            meta=(("fate", "INTACT"), ("graph_ops", ("add_edge:held_by", "restrict_transitions:free_move"))),
+        )
+        self.assertEqual(inspect_sem_expr_underspecification(zhua_op15), ())
+
+        zhua_op15_agent_only = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="甲")),),
+            meta=(("fate", "INTACT"), ("graph_ops", ("add_edge:held_by", "restrict_transitions:free_move"))),
+        )
+        self.assertEqual(
+            [s.slot_name for s in inspect_sem_expr_underspecification(zhua_op15_agent_only)],
+            ["grasped_object", "motion_freedom"],
+        )
+
+        tui_op15_external = SemExpr(
+            kind=OperatorKind.VERB_ACTION,
+            label="推",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="外")),),
+            meta=(("fate", "INTACT"),),
+        )
+        self.assertEqual(inspect_sem_expr_underspecification(tui_op15_external), ())
+
+        # `推` with only `agent` flags `pushed_object` and `push_direction`.
+        tui_agent_only = SemExpr(
+            kind=OperatorKind.VERB_ACTION,
+            label="推",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="甲")),),
+        )
+        self.assertEqual(
+            [s.slot_name for s in inspect_sem_expr_underspecification(tui_agent_only)],
+            ["pushed_object", "push_direction"],
+        )
+
+    def test_m5_scope_guard_never_demotes_needs_guidance_on_shift(self) -> None:
+        sigma_1 = SituationModel(
+            situation_id="s1_split",
+            domain="test",
+            worlds=(
+                SituationWorld("w1", {"k": "a", "aux": "x"}, "SAFE"),
+                SituationWorld("w2", {"k": "a", "aux": "y"}, "FAIL"),
+            ),
+        )
+        sigma_2 = SituationModel(
+            situation_id="s2_uniform",
+            domain="test",
+            worlds=(
+                SituationWorld("w3", {"k": "a", "aux": "x"}, "SAFE"),
+                SituationWorld("w4", {"k": "a", "aux": "y"}, "SAFE"),
+            ),
+        )
+        guard = ScopeGuard(sigma_1, SituationCondition.eq("k", "a"))
+        rec = guard.register_omission("aux")
+        self.assertIs(rec.status, PartitionBucket.NEEDS_GUIDANCE)
+
+        elevated = guard.transition_situation(sigma_2)
+        self.assertEqual(elevated, ())
+        self.assertIs(guard.records["aux"].status, PartitionBucket.NEEDS_GUIDANCE)
+
+    def test_minors_empty_singleton_refines_invariance_premises_and_shared_scope(self) -> None:
+        # Minor 1: [3,3] \ {3} == ⊥
+        fc_empty = FieldConstraint(min_val=3, max_val=3, excluded=frozenset({3}))
+        self.assertTrue(fc_empty.is_empty())
+        cond_empty = SituationCondition.bounds("n", min_val=3, max_val=3) & SituationCondition.neq("n", 3)
+        self.assertTrue(cond_empty.is_bottom)
+
+        # Minor 2: tightened FieldConstraint.refines
+        self.assertTrue(
+            FieldConstraint(min_val=3, max_val=3).refines(FieldConstraint(allowed=frozenset({3, 4})))
+        )
+        self.assertTrue(
+            FieldConstraint(min_val=5, max_val=10).refines(
+                FieldConstraint(min_val=0, max_val=10, excluded=frozenset({2}))
+            )
+        )
+        self.assertFalse(
+            FieldConstraint(min_val=5, max_val=10).refines(
+                FieldConstraint(min_val=0, max_val=10, excluded=frozenset({7}))
+            )
+        )
+        self.assertTrue(
+            FieldConstraint(min_val=3, max_val=10, excluded=frozenset({3})).refines(
+                FieldConstraint(min_val=3, min_inclusive=False, max_val=10)
+            )
+        )
+        self.assertTrue(
+            SituationCondition.eq("a", 1).refines(
+                SituationCondition(constraints=(("a", FieldConstraint(allowed=frozenset({1}))), ("b", FieldConstraint())))
+            )
+        )
+
+        # Minor 3: inspect_slot_invariance residual split (no unreachable branch)
+        sit_res = SituationModel(
+            situation_id="res_split",
+            domain="test",
+            worlds=(
+                SituationWorld("w1", {"slot": "same", "hidden": "1"}, "SAFE"),
+                SituationWorld("w2", {"slot": "same", "hidden": "2"}, "FAIL"),
+            ),
+        )
+        ok_slot, msg_slot, wit_slot = sit_res.inspect_slot_invariance("slot", SituationCondition.top())
+        self.assertFalse(ok_slot)
+        self.assertIn("residual FiberSplit", msg_slot)
+        self.assertEqual(wit_slot, ("w1", "w2"))
+
+        # Minor 4 & 5: needs_guidance: preserved + invariance_witnesses required for redundant_premises
+        tp_no_wit = analyze_sem_expr_tri_partition(
+            None,
+            redundant_premises=("r_unwitnessed",),
+            missing_premises=("needs_guidance:抓.extra_slot",),
+        )
+        self.assertEqual(tp_no_wit["fate"], "NEEDS_GUIDANCE")
+        self.assertEqual(tp_no_wit["safely_omitted"], [])
+        ng_slots = {item["slot"] for item in tp_no_wit["needs_guidance"]}
+        self.assertEqual(ng_slots, {"r_unwitnessed", "needs_guidance:抓.extra_slot"})
+
+        tp_with_wit = analyze_sem_expr_tri_partition(
+            None,
+            redundant_premises=("r_witnessed",),
+            invariance_witnesses={"r_witnessed": "fiber_constant_in_sigma"},
+        )
+        self.assertEqual(tp_with_wit["fate"], "INTACT")
+        self.assertEqual([i["slot"] for i in tp_with_wit["safely_omitted"]], ["r_witnessed"])
+
+        # Minor 6: shared scope (`local_frame_condition=None`) never triggers emergent split
+        sit_shared = SituationModel(
+            situation_id="shared_scope_sit",
+            domain="test",
+            worlds=(
+                SituationWorld("w1", {"a": 1, "b": 1}, "SAFE"),
+                SituationWorld("w2", {"a": 1, "b": 2}, "SAFE"),
+            ),
+        )
+        expr_shared = ComposedExpression(
+            expr_id="shared",
+            raw_text="甲合乙",
+            clauses=(
+                ClauseSpec("c1", "甲", SituationCondition.eq("a", 1)),
+                ClauseSpec("c2", "乙", SituationCondition.eq("b", 1)),
+            ),
+        )
+        res_shared = analyze_tri_partition(expr_shared, sit_shared)
+        self.assertFalse(res_shared.emergent_compositional_split)
+        self.assertIs(res_shared.fate, ExpressionFate.INTACT)
 
 
 if __name__ == "__main__":

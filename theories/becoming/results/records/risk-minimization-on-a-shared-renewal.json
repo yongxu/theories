@@ -348,7 +348,7 @@
         "Becoming.FreeEnergyGuarantees.firstMin_mem",
         "Becoming.FreeEnergyGuarantees.le_of_blt_false"
       ],
-      "sha256": "8e8aaae779f5440725c3dd37c90f251a1b0fbd1c1eb7c2dc175c6133684c14ee"
+      "sha256": "c09d0a3e7eeb13eb9b69441f9690efc7c77ebdb8a672122ce4a5a8b68a1c2858"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Exclusion.lean",
@@ -393,7 +393,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

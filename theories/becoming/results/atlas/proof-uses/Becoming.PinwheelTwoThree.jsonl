@@ -1,7 +1,7 @@
 {"name": "Becoming.PinwheelTwoThree.add_six_mod_three", "uses": ["Becoming.CoreHelpers.mod_add_self"]}
 {"name": "Becoming.PinwheelTwoThree.add_six_mod_two", "uses": ["Becoming.CoreHelpers.mod_add_self"]}
-{"name": "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap", "uses": []}
-{"name": "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.sub_lt_of_lt_add", "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap", "Becoming.PinwheelTwoThree.mul_six_add_mod_three", "Becoming.PinwheelTwoThree.mul_six_add_mod_two", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap", "uses": ["Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from"]}
+{"name": "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from", "uses": ["Becoming.TwoCycles.two_three_hit_from"]}
 {"name": "Becoming.PinwheelTwoThree.mul_six_add_mod_three", "uses": ["Becoming.PinwheelTwoThree.add_six_mod_three"]}
 {"name": "Becoming.PinwheelTwoThree.mul_six_add_mod_two", "uses": ["Becoming.PinwheelTwoThree.add_six_mod_two"]}
 {"name": "Becoming.PinwheelTwoThree.no_disjoint_periodic_two_three", "uses": ["Becoming.PinwheelTwoThree.coprime_phase_hits_overlap"]}

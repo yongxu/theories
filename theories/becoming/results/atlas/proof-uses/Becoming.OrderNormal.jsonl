@@ -1,10 +1,6 @@
-{"name": "Becoming.Commutes.append", "uses": []}
-{"name": "Becoming.Commutes.keeps", "uses": ["Becoming.swapAt_lt", "Becoming.swapAt_swapAt"]}
-{"name": "Becoming.Commutes.of_iff", "uses": []}
 {"name": "Becoming.Footprinted.counted_reorder", "uses": ["Becoming.Web.commute_census"]}
 {"name": "Becoming.Footprinted.decidesIdle_iff", "uses": ["Becoming.Footprinted.inList_iff", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.not_true_iff", "Becoming.bool_cases", "Becoming.not_eq_false_iff"]}
 {"name": "Becoming.Footprinted.inList_iff", "uses": ["Becoming.mem_cons_cases"]}
-{"name": "Becoming.Footprinted.independent_iff_commutes", "uses": ["Becoming.Commutes.of_iff", "Becoming.Footprinted.commute_contains", "Becoming.Footprinted.commute_joined"]}
 {"name": "Becoming.Footprinted.keeps_iff_orients", "uses": []}
 {"name": "Becoming.Footprinted.least_contains", "uses": ["Becoming.not_eq_false_iff"]}
 {"name": "Becoming.Footprinted.least_exists_iff", "uses": ["Becoming.Footprinted.least_contains", "Becoming.Footprinted.least_le", "Becoming.ListTests.not_true_iff", "Becoming.bool_cases"]}
@@ -21,7 +17,12 @@
 {"name": "Becoming.Footprinted.reorder_census", "uses": ["Becoming.EachStep.always", "Becoming.Footprinted.reorder_reorders", "Becoming.Reorders.census"]}
 {"name": "Becoming.Footprinted.reorder_determined", "uses": ["Becoming.Flow.SameExchange.symm", "Becoming.Flow.SameExchange.trans", "Becoming.Footprinted.converse_webs", "Becoming.Footprinted.reorder_before", "Becoming.Footprinted.reorder_contains", "Becoming.Footprinted.reorder_exchange", "Becoming.Footprinted.reorder_shows", "Becoming.Footprinted.reorder_touch", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Reindexes.identity", "Becoming.Web.SameAt.symm", "Becoming.Web.SameAt.trans", "Becoming.le_dest", "Becoming.origin_place", "Becoming.origin_within", "Becoming.place_origin"]}
 {"name": "Becoming.Footprinted.standing_reorder", "uses": ["Becoming.Web.commute_standingCensus"]}
-{"name": "Becoming.KeepsOrder.first_free", "uses": []}
+{"name": "Becoming.OneEndWhateverOrder.ThreeExchanges.Word.ofNat_ctorIdx", "uses": []}
+{"name": "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends", "uses": []}
+{"name": "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients", "uses": ["Becoming.Triple.decides", "Becoming.Triple.symm", "Becoming.normalForm_agree", "_private.Becoming.OrderNormal.0.Becoming.OneEndWhateverOrder.ThreeExchanges.word_reindexes"]}
+{"name": "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form", "uses": ["Becoming.Triple.decides", "Becoming.Triple.symm", "Becoming.normalForm_iff", "_private.Becoming.OrderNormal.0.Becoming.OneEndWhateverOrder.ThreeExchanges.word_reindexes"]}
+{"name": "Becoming.OneEndWhateverOrder.ThreeExchanges.step_rearranges", "uses": ["_private.Becoming.OrderNormal.0.Becoming.OneEndWhateverOrder.ThreeExchanges.three"]}
+{"name": "Becoming.OneEndWhateverOrder.one_end_of_earlier_rearrangements", "uses": ["Becoming.OneEndWhateverOrder.one_end_of_joinable_forks", "Becoming.OneEndWhateverOrder.terminating_of_rank", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.refl", "Becoming.agreeFrom_iff", "Becoming.normalForm_iff"]}
 {"name": "Becoming.OrderWorlds.commuted_rise_count", "uses": ["Becoming.Exchanged.rise_count", "Becoming.Web.Commuted.stock"]}
 {"name": "Becoming.OrderWorlds.complete_iff", "uses": ["Becoming.Footprinted.Joined.symm", "Becoming.complete_iff"]}
 {"name": "Becoming.OrderWorlds.halving_premises_iff", "uses": ["Becoming.Order.Halving.stutter", "Becoming.World.stutter_premises_iff"]}
@@ -33,6 +34,9 @@
 {"name": "Becoming.Orients.refl", "uses": []}
 {"name": "Becoming.Orients.symm", "uses": ["Becoming.lt_of_le_ne"]}
 {"name": "Becoming.Orients.trans", "uses": []}
+{"name": "Becoming.OrientsList.refl", "uses": []}
+{"name": "Becoming.OrientsList.symm", "uses": ["Becoming.posIn_inj"]}
+{"name": "Becoming.OrientsList.trans", "uses": []}
 {"name": "Becoming.Rearranges.orients", "uses": ["Becoming.commutes_orients"]}
 {"name": "Becoming.Rearranges.symm", "uses": ["Becoming.Orients.symm", "Becoming.Rearranges.orients", "Becoming.rearranges_iff"]}
 {"name": "Becoming.Rearranges.trans", "uses": ["Becoming.Orients.trans", "Becoming.Rearranges.orients", "Becoming.rearranges_iff"]}
@@ -62,28 +66,45 @@
 {"name": "Becoming.commutes_orients", "uses": ["Becoming.Commutes.keeps"]}
 {"name": "Becoming.complete_iff", "uses": ["Becoming.decides_of_complete", "Becoming.normalForm_complete"]}
 {"name": "Becoming.decides_of_complete", "uses": ["Becoming.agreeFrom_iff", "Becoming.lt_of_le_ne", "Becoming.pair_rearranges", "Becoming.pair_within", "Becoming.reindexes_of_within"]}
+{"name": "Becoming.distinctB_iff", "uses": ["Becoming.ListTests.and_true_iff", "Becoming.ListTests.contains_false_iff", "Becoming.ListTests.not_true_iff"]}
+{"name": "Becoming.earlierEquiv_unique_of_newman", "uses": ["Becoming.CoreHelpers.le_foldNatMax_of_mem", "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks", "Becoming.OneEndWhateverOrder.terminating_of_rank", "Becoming.OrientsList.symm", "Becoming.OrientsList.trans", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.refl", "Becoming.lexLT_trichotomy", "Becoming.mem_allPerms", "Becoming.orientsB_iff", "Becoming.polyRank_lt_of_lexLT", "Becoming.sameMembersB_iff"]}
+{"name": "Becoming.eraseOnce_spec", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.posIn_cons_eq", "Becoming.posIn_cons_ne"]}
 {"name": "Becoming.firstWhere_before", "uses": ["Becoming.cond_of_false", "Becoming.cond_of_true", "Becoming.lt_of_le_ne"]}
 {"name": "Becoming.firstWhere_congr", "uses": []}
 {"name": "Becoming.firstWhere_found", "uses": ["Becoming.cond_of_false", "Becoming.cond_of_true", "Becoming.lt_of_le_ne"]}
 {"name": "Becoming.firstWhere_ge", "uses": ["Becoming.cond_of_false", "Becoming.cond_of_true"]}
 {"name": "Becoming.freeAt_iff", "uses": ["Becoming.ListTests.and_true_iff", "Becoming.add_excess_of_le", "Becoming.apartBelow_iff"]}
 {"name": "Becoming.free_transfer", "uses": ["Becoming.freeAt_iff"]}
+{"name": "Becoming.lexLT_irrefl", "uses": ["Becoming.lexLT.eq_def"]}
+{"name": "Becoming.lexLT_of_least_diff", "uses": ["Becoming.lexLT.eq_def"]}
+{"name": "Becoming.lexLT_trichotomy", "uses": ["Becoming.lexLT.eq_def"]}
 {"name": "Becoming.listed_splice", "uses": ["Becoming.distinct_append", "Becoming.keep_distinct", "Becoming.mem_append_cases", "Becoming.mem_append_of_left", "Becoming.mem_append_of_right", "Becoming.mem_keep"]}
-{"name": "Becoming.lowered_keepsOrder", "uses": ["Becoming.Commutes.keeps", "Becoming.Footprinted.lowered_origin", "Becoming.place_origin"]}
-{"name": "Becoming.lowering_commutes", "uses": ["Becoming.swapAt_first", "Becoming.swapAt_of_lt"]}
 {"name": "Becoming.lowering_inside", "uses": []}
+{"name": "Becoming.mem_allPerms", "uses": ["Becoming.ListTests.length_append", "Becoming.ListTests.mem_append_iff", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_flatMap_iff", "Becoming.mem_remove", "_private.Becoming.OrderNormal.0.Becoming.mem_insertAtAll"]}
+{"name": "Becoming.minFreeList_spec", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.freeInList.eq_def", "_private.Becoming.OrderNormal.0.Becoming.minFreeAux_spec"]}
 {"name": "Becoming.next_spec", "uses": ["Becoming.Commutes.append", "Becoming.EachStep.append", "Becoming.Reindexes.comp", "Becoming.add_excess_of_le", "Becoming.freeAt_iff", "Becoming.lowering_commutes", "Becoming.lowering_inside", "Becoming.origin_append", "Becoming.origin_lowering_below", "Becoming.origin_lowering_top", "Becoming.pick_spec", "Becoming.reindexes_of_within"]}
-{"name": "Becoming.normalForm_agree", "uses": ["Becoming.normalForm_reindexes", "Becoming.normalSteps_agree"]}
+{"name": "Becoming.normalForm_agree", "uses": ["Becoming.normalForm_reindexes", "_private.Becoming.OrderNormal.0.Becoming.nfWord_agree"]}
 {"name": "Becoming.normalForm_complete", "uses": ["Becoming.normalForm_iff"]}
 {"name": "Becoming.normalForm_iff", "uses": ["Becoming.Orients.symm", "Becoming.Orients.trans", "Becoming.Rearranges.orients", "Becoming.normalForm_agree", "Becoming.normalForm_rearranges", "Becoming.rearranges_iff"]}
 {"name": "Becoming.normalForm_least", "uses": ["Becoming.Orients.symm", "Becoming.Orients.trans", "Becoming.Rearranges.orients", "Becoming.Reindexes.comp", "Becoming.commutes_orients", "Becoming.firstWhere_found", "Becoming.freeAt_iff", "Becoming.free_transfer", "Becoming.le_dest", "Becoming.next_spec", "Becoming.normalSteps_spec", "Becoming.normalSteps_stable", "Becoming.reindexes_of_within"]}
 {"name": "Becoming.normalForm_normal", "uses": ["Becoming.normalForm_iff", "Becoming.normalForm_rearranges", "Becoming.normalForm_reindexes"]}
 {"name": "Becoming.normalForm_rearranges", "uses": ["Becoming.normalSteps_spec"]}
 {"name": "Becoming.normalForm_reindexes", "uses": ["Becoming.Reindexes.comp", "Becoming.normalSteps_spec", "Becoming.reindexes_of_within"]}
-{"name": "Becoming.normalSteps_agree", "uses": ["Becoming.Orients.symm", "Becoming.Orients.trans", "Becoming.Reindexes.comp", "Becoming.bool_eq_of_iff", "Becoming.commutes_orients", "Becoming.firstWhere_congr", "Becoming.free_transfer", "Becoming.next_spec", "Becoming.normalSteps_spec", "Becoming.reindexes_of_within"]}
+{"name": "Becoming.normalListFuel_spec", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.eraseOnce_spec", "Becoming.minFreeList_spec", "Becoming.normalListFuel.eq_def"]}
+{"name": "Becoming.normalList_agree", "uses": ["Becoming.OrientsList.trans", "Becoming.earlierEquiv_unique_of_newman", "Becoming.normalList_least", "Becoming.normalList_orients", "Becoming.normalList_sameMembers"]}
+{"name": "Becoming.normalList_iff", "uses": ["Becoming.OrientsList.symm", "Becoming.OrientsList.trans", "Becoming.normalList_agree", "Becoming.normalList_orients", "Becoming.normalList_sameMembers"]}
+{"name": "Becoming.normalList_least", "uses": ["_private.Becoming.OrderNormal.0.Becoming.normalListFuel_least"]}
+{"name": "Becoming.normalList_normal", "uses": ["Becoming.normalList_agree", "Becoming.normalList_orients", "Becoming.normalList_sameMembers"]}
+{"name": "Becoming.normalList_orients", "uses": ["_private.Becoming.OrderNormal.0.Becoming.normalListFuel_orients"]}
+{"name": "Becoming.normalList_sameMembers", "uses": ["Becoming.normalListFuel_spec"]}
+{"name": "Becoming.normalSteps_agree", "uses": ["Becoming.le_dest", "Becoming.normalSteps_stable", "_private.Becoming.OrderNormal.0.Becoming.nfWord_agree"]}
 {"name": "Becoming.normalSteps_spec", "uses": ["Becoming.next_spec"]}
 {"name": "Becoming.normalSteps_stable", "uses": ["Becoming.next_spec", "Becoming.normalSteps_spec"]}
 {"name": "Becoming.not_eq_false_iff", "uses": []}
+{"name": "Becoming.nthNat_map_steps", "uses": []}
+{"name": "Becoming.nthNat_mem", "uses": []}
+{"name": "Becoming.nthNat_posIn", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.posIn.eq_def"]}
+{"name": "Becoming.orientsB_iff", "uses": ["Becoming.ListTests.all_true_iff", "Becoming.ListTests.and_true_iff", "Becoming.posIn_inj"]}
 {"name": "Becoming.origin_append", "uses": []}
 {"name": "Becoming.origin_lowering_below", "uses": ["Becoming.origin_place", "Becoming.place_lowering_outside"]}
 {"name": "Becoming.origin_lowering_top", "uses": ["Becoming.origin_place", "Becoming.place_lowering_top"]}
@@ -93,9 +114,27 @@
 {"name": "Becoming.pick_least", "uses": ["Becoming.firstWhere_before"]}
 {"name": "Becoming.pick_spec", "uses": ["Becoming.Reindexes.comp", "Becoming.firstWhere_found", "Becoming.firstWhere_ge", "Becoming.freeAt_iff", "Becoming.reindexes_of_within"]}
 {"name": "Becoming.place_within", "uses": ["Becoming.swapAt_within"]}
+{"name": "Becoming.polyRank_lt_of_lexLT", "uses": ["Becoming.lexLT.eq_def", "_private.Becoming.OrderNormal.0.Becoming.foldl_poly_lt"]}
+{"name": "Becoming.posIn_cons_eq", "uses": []}
+{"name": "Becoming.posIn_cons_ne", "uses": []}
+{"name": "Becoming.posIn_inj", "uses": ["Becoming.nthNat_posIn"]}
+{"name": "Becoming.posIn_lt_length", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.posIn.eq_def"]}
+{"name": "Becoming.posIn_nthNat", "uses": ["Becoming.nthNat.eq_def", "Becoming.nthNat_mem", "Becoming.posIn.eq_def"]}
 {"name": "Becoming.rearranges_iff", "uses": ["Becoming.Rearranges.orients", "Becoming.Reindexes.comp", "Becoming.Reindexes.symm", "Becoming.sorts_by"]}
 {"name": "Becoming.reindexes_of_within", "uses": ["Becoming.origin_place", "Becoming.origin_within", "Becoming.place_origin", "Becoming.place_within"]}
-{"name": "Becoming.sorts_by", "uses": ["Becoming.le_dest", "Becoming.sorts_step_by"]}
-{"name": "Becoming.sorts_by_iff", "uses": ["Becoming.Commutes.keeps", "Becoming.sorts_by"]}
-{"name": "Becoming.sorts_step_by", "uses": ["Becoming.Commutes.append", "Becoming.EachStep.append", "Becoming.EachStep.mono", "Becoming.Footprinted.lowered_place", "Becoming.Footprinted.lowered_reindexes", "Becoming.KeepsOrder.first_free", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.lowered_keepsOrder", "Becoming.lowering_commutes", "Becoming.lowering_within", "Becoming.origin_place", "Becoming.place_append", "Becoming.place_fixed", "Becoming.place_lowering_top"]}
+{"name": "Becoming.sameMembersB_iff", "uses": ["Becoming.ListTests.all_true_iff", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.contains_true_iff", "Becoming.beq_self", "Becoming.distinctB_iff"]}
 {"name": "Becoming.swapAt_within", "uses": ["Becoming.swapAt_away", "Becoming.swapAt_first", "Becoming.swapAt_second"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.OneEndWhateverOrder.ThreeExchanges.three", "uses": []}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.OneEndWhateverOrder.ThreeExchanges.word_reindexes", "uses": ["Becoming.reindexes_of_within"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.foldl_poly_lt", "uses": []}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.freeInList_iff", "uses": ["Becoming.ListTests.and_true_iff", "Becoming.ListTests.mem_cons_iff", "Becoming.freeInList.eq_def", "Becoming.posIn_cons_eq", "Becoming.posIn_cons_ne"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.mem_insertAtAll", "uses": ["Becoming.mem_map_of"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.minFreeAux_spec", "uses": ["Becoming.ListTests.and_true_iff", "Becoming.ListTests.mem_cons_iff", "_private.Becoming.OrderNormal.0.Becoming.freeInList_iff"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.nfWord_agree", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.Orients.trans", "Becoming.Rearranges.orients", "Becoming.add_sub_of_le", "Becoming.earlierEquiv_unique_of_newman", "Becoming.length_map", "Becoming.lexLT_irrefl", "Becoming.lexLT_of_least_diff", "Becoming.normalForm_least", "Becoming.normalForm_rearranges", "Becoming.normalForm_reindexes", "Becoming.nthNat_map_steps", "Becoming.nthNat_mem", "Becoming.nthNat_posIn", "Becoming.posIn_lt_length", "Becoming.posIn_nthNat", "Becoming.rearranges_iff", "Becoming.steps_distinct", "Becoming.steps_length", "Becoming.steps_mem", "Becoming.steps_of_within", "Becoming.steps_within", "_private.Becoming.OrderNormal.0.Becoming.orients_iff_orientsList", "_private.Becoming.OrderNormal.0.Becoming.posIn_map_steps", "_private.Becoming.OrderNormal.0.Becoming.sameMembers_map_steps", "_private.Becoming.OrderNormal.0.Becoming.sub_lt_left", "_private.Becoming.OrderNormal.0.Becoming.sub_lt_sub_r"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.normalListFuel_least", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.eraseOnce_spec", "Becoming.lexLT.eq_def", "Becoming.minFreeList_spec", "Becoming.normalListFuel.eq_def", "Becoming.posIn_cons_eq", "Becoming.posIn_cons_ne", "_private.Becoming.OrderNormal.0.Becoming.freeInList_iff"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.normalListFuel_orients", "uses": ["Becoming.eraseOnce_spec", "Becoming.minFreeList_spec", "Becoming.normalListFuel.eq_def", "Becoming.normalListFuel_spec", "Becoming.posIn_cons_eq", "Becoming.posIn_cons_ne", "_private.Becoming.OrderNormal.0.Becoming.freeInList_iff"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.orients_iff_orientsList", "uses": ["Becoming.add_sub_of_le", "Becoming.steps_mem", "Becoming.steps_of_within", "Becoming.steps_within", "_private.Becoming.OrderNormal.0.Becoming.posIn_map_steps", "_private.Becoming.OrderNormal.0.Becoming.sub_lt_sub_r"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.posIn_map_steps", "uses": ["Becoming.add_sub_of_le", "Becoming.length_map", "Becoming.nthNat_map_steps", "Becoming.posIn_nthNat", "Becoming.steps_length", "_private.Becoming.OrderNormal.0.Becoming.sameMembers_map_steps", "_private.Becoming.OrderNormal.0.Becoming.sub_lt_left"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.sameMembers_map_steps", "uses": ["Becoming.distinct_map_on", "Becoming.length_map", "Becoming.mem_map_of", "Becoming.preimage_of_mem_map", "Becoming.steps_distinct", "Becoming.steps_mem", "Becoming.steps_of_within", "Becoming.steps_within"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.sub_lt_left", "uses": ["Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.add_sub_of_le"]}
+{"name": "_private.Becoming.OrderNormal.0.Becoming.sub_lt_sub_r", "uses": ["Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.add_sub_of_le"]}

@@ -5,6 +5,7 @@ import Becoming.Relevance
 import Becoming.MoveFormation
 import Becoming.Optimum
 import Becoming.Response
+import Becoming.RootForms.Processes
 
 /-!
 # Root forms for free significance, part-formed processes, and relational parts of boundaries/optimum
@@ -57,26 +58,26 @@ universe u v w
 
 /-! ## Shared root witnesses (`Init`-only, zero amounts) -/
 
-/-- The region holding every point. -/
-def everywhere {α : Type u} : α → Prop := fun _ => True
+/-- The region holding every point (`Processes.everywhere`). -/
+abbrev everywhere {α : Type u} : α → Prop := @Processes.everywhere α
 
-/-- The empty region. -/
-def nowhere {α : Type u} : α → Prop := fun _ => False
+/-- The empty region (`Processes.nowhere`). -/
+abbrev nowhere {α : Type u} : α → Prop := @Processes.nowhere α
 
-/-- The relation holding everywhere. -/
-def allRel {α : Type u} : «际» α := fun _ _ => True
+/-- The relation holding everywhere (`Processes.allRel`). -/
+abbrev allRel {α : Type u} : «际» α := @Processes.allRel α
 
-/-- The empty relation. -/
-def noneRel {α : Type u} : «际» α := fun _ _ => False
+/-- The empty relation (`Processes.noneRel`). -/
+abbrev noneRel {α : Type u} : «际» α := @Processes.noneRel α
 
-/-- A process admitting every step. -/
-def allSteps {S : Type u} {A : Type v} : Process S A := ⟨fun _ _ _ => True⟩
+/-- A process admitting every step (`Processes.allSteps`). -/
+abbrev allSteps {S : Type u} {A : Type v} : Process S A := @Processes.allSteps S A
 
-/-- A process admitting no step. -/
-def noSteps {S : Type u} {A : Type v} : Process S A := ⟨fun _ _ _ => False⟩
+/-- A process admitting no step (`Processes.noSteps`). -/
+abbrev noSteps {S : Type u} {A : Type v} : Process S A := @Processes.noSteps S A
 
-/-- The constant map to `PUnit.unit`. -/
-def punitConst {α : Type u} : α → PUnit.{v + 1} := fun _ => PUnit.unit
+/-- The constant map to `PUnit.unit` (`Processes.punitConst`). -/
+abbrev punitConst {α : Type u} : α → PUnit.{v + 1} := @Processes.punitConst α
 
 /-- A process on `ULift Bool` that steps to `ULift.up a.down`. -/
 def copyActionStep : Process (ULift.{u} Bool) (ULift.{w} Bool) :=

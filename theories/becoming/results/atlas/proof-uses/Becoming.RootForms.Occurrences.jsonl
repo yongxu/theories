@@ -1,0 +1,49 @@
+{"name": "Becoming.RootForms.Occurrences.alive_draws_covers_false", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.alive_fails_draws", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.alive_fails_req", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.alive_on_images_iff", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.alive_on_images_iff.drawsCovers_needed", "uses": ["Becoming.RootForms.Occurrences.alive_fails_draws", "Becoming.RootForms.Occurrences.alive_on_images_iff", "Becoming.RootForms.Occurrences.alive_req_covers_vacuous"]}
+{"name": "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_drawsCovers", "uses": ["Becoming.RootForms.Occurrences.alive_fails_draws", "Becoming.RootForms.Occurrences.alive_req_covers_vacuous"]}
+{"name": "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_reqCovers", "uses": ["Becoming.RootForms.Occurrences.alive_draws_covers_false", "Becoming.RootForms.Occurrences.alive_fails_req"]}
+{"name": "Becoming.RootForms.Occurrences.alive_on_images_iff.reqCovers_needed", "uses": ["Becoming.RootForms.Occurrences.alive_draws_covers_false", "Becoming.RootForms.Occurrences.alive_fails_req", "Becoming.RootForms.Occurrences.alive_on_images_iff"]}
+{"name": "Becoming.RootForms.Occurrences.alive_req_covers_vacuous", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.alive_true", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.alive_needed", "uses": ["Becoming.RootForms.Occurrences.closed_step_reaches", "Becoming.RootForms.Occurrences.closed_vacuous_living", "Becoming.RootForms.Occurrences.held_false", "Becoming.RootForms.Occurrences.linked_all", "Becoming.RootForms.Occurrences.not_onlyFalse_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.closed_needed", "uses": ["Becoming.RootForms.Occurrences.alive_true", "Becoming.RootForms.Occurrences.closed_step_reaches", "Becoming.RootForms.Occurrences.held_false", "Becoming.RootForms.Occurrences.linked_all", "Becoming.RootForms.Occurrences.not_onlyFalse_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.held_needed", "uses": ["Becoming.RootForms.Occurrences.alive_true", "Becoming.RootForms.Occurrences.closed_step_reaches", "Becoming.RootForms.Occurrences.closed_vacuous_P", "Becoming.RootForms.Occurrences.linked_all", "Becoming.RootForms.Occurrences.not_nowhere_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.linked_needed", "uses": ["Becoming.RootForms.Occurrences.alive_true", "Becoming.RootForms.Occurrences.closed_step_reaches", "Becoming.RootForms.Occurrences.closed_vacuous_rel", "Becoming.RootForms.Occurrences.held_false", "Becoming.RootForms.Occurrences.not_onlyFalse_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_alive", "uses": ["Becoming.RootForms.Occurrences.closed_vacuous_living", "Becoming.RootForms.Occurrences.held_false", "Becoming.RootForms.Occurrences.linked_all", "Becoming.RootForms.Occurrences.not_onlyFalse_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_closed", "uses": ["Becoming.RootForms.Occurrences.alive_true", "Becoming.RootForms.Occurrences.held_false", "Becoming.RootForms.Occurrences.linked_all", "Becoming.RootForms.Occurrences.not_onlyFalse_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_held", "uses": ["Becoming.RootForms.Occurrences.alive_true", "Becoming.RootForms.Occurrences.closed_vacuous_P", "Becoming.RootForms.Occurrences.linked_all", "Becoming.RootForms.Occurrences.not_nowhere_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_linked", "uses": ["Becoming.RootForms.Occurrences.alive_true", "Becoming.RootForms.Occurrences.closed_vacuous_rel", "Becoming.RootForms.Occurrences.held_false", "Becoming.RootForms.Occurrences.not_onlyFalse_true"]}
+{"name": "Becoming.RootForms.Occurrences.closed_vacuous_P", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.closed_vacuous_living", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.closed_vacuous_rel", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.dependent_act_covers_false", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.dependent_fails_act", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.dependent_fails_req", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.dependent_on_images_iff", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.dependent_on_images_iff.actCovers_needed", "uses": ["Becoming.RootForms.Occurrences.dependent_fails_act", "Becoming.RootForms.Occurrences.dependent_on_images_iff", "Becoming.RootForms.Occurrences.dependent_req_covers_false"]}
+{"name": "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_actCovers", "uses": ["Becoming.RootForms.Occurrences.dependent_fails_act", "Becoming.RootForms.Occurrences.dependent_req_covers_false"]}
+{"name": "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_reqCovers", "uses": ["Becoming.RootForms.Occurrences.dependent_act_covers_false", "Becoming.RootForms.Occurrences.dependent_fails_req"]}
+{"name": "Becoming.RootForms.Occurrences.dependent_on_images_iff.reqCovers_needed", "uses": ["Becoming.RootForms.Occurrences.dependent_act_covers_false", "Becoming.RootForms.Occurrences.dependent_fails_req", "Becoming.RootForms.Occurrences.dependent_on_images_iff"]}
+{"name": "Becoming.RootForms.Occurrences.dependent_req_covers_false", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.descent_reaches_at_model", "uses": ["Becoming.RootForms.Occurrences.closed_step_reaches"]}
+{"name": "Becoming.RootForms.Occurrences.descent_reaches_certified", "uses": ["Becoming.Flow.descent_reaches"]}
+{"name": "Becoming.RootForms.Occurrences.held_false", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.linked_all", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.living_on_reaches_at_model", "uses": ["Becoming.RootForms.Occurrences.closed_step_reaches"]}
+{"name": "Becoming.RootForms.Occurrences.living_on_reaches_certified", "uses": ["Becoming.Web.living_on_reaches"]}
+{"name": "Becoming.RootForms.Occurrences.not_nowhere_true", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.not_onlyFalse_true", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.roles_alive_at_model", "uses": ["Becoming.RootForms.Occurrences.alive_on_images_iff"]}
+{"name": "Becoming.RootForms.Occurrences.roles_alive_certified", "uses": ["Becoming.Web.roles_alive"]}
+{"name": "Becoming.RootForms.Occurrences.roles_dependent_at_model", "uses": ["Becoming.RootForms.Occurrences.dependent_on_images_iff"]}
+{"name": "Becoming.RootForms.Occurrences.roles_dependent_certified", "uses": ["Becoming.Web.roles_dependent"]}
+{"name": "Becoming.RootForms.Occurrences.roles_supported_at_model", "uses": ["Becoming.RootForms.Occurrences.supported_on_image_iff"]}
+{"name": "Becoming.RootForms.Occurrences.roles_supported_certified", "uses": ["Becoming.Web.roles_supported"]}
+{"name": "Becoming.RootForms.Occurrences.supported_image_fails_whole", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.supported_on_image_iff", "uses": []}
+{"name": "Becoming.RootForms.Occurrences.supported_on_image_iff.covers_needed", "uses": ["Becoming.RootForms.Occurrences.supported_image_fails_whole", "Becoming.RootForms.Occurrences.supported_on_image_iff"]}
+{"name": "Becoming.RootForms.Occurrences.supported_on_image_iff.needs_covers", "uses": ["Becoming.RootForms.Occurrences.supported_image_fails_whole"]}

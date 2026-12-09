@@ -1,6 +1,6 @@
 import Becoming.JudgingTogether
 import Becoming.ReachedCascade
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Verdicts heard in turn leave the majority a floor of error (从众之误)
@@ -531,7 +531,7 @@ theorem heard_floor (p q m : Nat) (hq : 0 < q) (h : q < p) :
     q * q * (p + q) ^ (2 * m + 1) < (p * p + q * q) * heardError p q m := by
   rw [heard_excess p q m (Nat.le_of_lt h)]
   exact Nat.lt_add_of_pos_right (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (Nat.lt_trans hq h) hq)
-    (SupportGated.sub_pos_of_lt h)) (Nat.pow_pos (Nat.mul_pos (Nat.mul_pos (by decide) (Nat.lt_trans hq h)) hq)))
+    (Naturals.sub_pos_of_lt h)) (Nat.pow_pos (Nat.mul_pos (Nat.mul_pos (by decide) (Nat.lt_trans hq h)) hq)))
 
 /-- At equal weights the floor is reached: the share is one half at every odd size. -/
 theorem heard_fair (p m : Nat) :

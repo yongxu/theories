@@ -169,7 +169,7 @@
 {"name": "Becoming.Optimum.InTurn.kept_returns", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.le_dest", "Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.Optimum.InTurn.last_at_floor", "uses": ["Becoming.Optimum.InTurn.at_floor"]}
 {"name": "Becoming.Optimum.InTurn.later_same", "uses": ["Becoming.Optimum.InTurn.drawn_other_none"]}
-{"name": "Becoming.Optimum.InTurn.leaves_floor", "uses": ["Becoming.Optimum.InTurn.floor_of_less", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.Optimum.InTurn.leaves_floor", "uses": ["Becoming.Naturals.sub_pos_of_lt", "Becoming.Optimum.InTurn.floor_of_less"]}
 {"name": "Becoming.Optimum.InTurn.levels_through", "uses": ["Becoming.Optimum.InTurn.pass_through"]}
 {"name": "Becoming.Optimum.InTurn.pass_le", "uses": []}
 {"name": "Becoming.Optimum.InTurn.pass_through", "uses": ["Becoming.Optimum.InTurn.pass_zero"]}
@@ -455,7 +455,7 @@
 {"name": "Becoming.Optimum.transfer_above", "uses": ["Becoming.Naturals.le_sub_of_add_le"]}
 {"name": "Becoming.Optimum.transfer_exceeds", "uses": []}
 {"name": "Becoming.Optimum.valued_eq", "uses": []}
-{"name": "Becoming.Optimum.valued_most_iff", "uses": ["Becoming.Optimum.eq_of_add_eq_of_le", "Becoming.Optimum.most_left_iff", "Becoming.Optimum.mul_left_cancel_of_pos", "Becoming.Optimum.open_left_le_most", "Becoming.Optimum.valued_eq", "Becoming.Optimum.valued_of_most", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.Optimum.valued_most_iff", "uses": ["Becoming.Naturals.sub_pos_of_lt", "Becoming.Optimum.eq_of_add_eq_of_le", "Becoming.Optimum.most_left_iff", "Becoming.Optimum.mul_left_cancel_of_pos", "Becoming.Optimum.open_left_le_most", "Becoming.Optimum.valued_eq", "Becoming.Optimum.valued_of_most"]}
 {"name": "Becoming.Optimum.valued_of_most", "uses": ["Becoming.Optimum.valued_eq"]}
 {"name": "Becoming.Optimum.weighted_frontier", "uses": ["Becoming.Optimum.frontier_of_gainsMost", "Becoming.Optimum.gainsMost_of_greatest"]}
 {"name": "Becoming.Optimum.weighted_holding_frontier", "uses": ["Becoming.Optimum.holding_after", "Becoming.Optimum.holding_gains", "Becoming.Optimum.holding_open_at", "Becoming.Optimum.weighted_frontier"]}
@@ -499,7 +499,7 @@
 {"name": "Becoming.Web.lost_over", "uses": ["Becoming.Optimum.ends_within", "Becoming.Optimum.last_before", "Becoming.Optimum.level_stays_below", "Becoming.le_dest"]}
 {"name": "Becoming.Web.mutual_broken_iff_capacity", "uses": ["Becoming.Optimum.mutual_beyond"]}
 {"name": "Becoming.Web.mutual_course_lost", "uses": ["Becoming.Optimum.mutual_course_beyond", "Becoming.Web.lost_over"]}
-{"name": "Becoming.Web.optimum_broken_iff", "uses": ["Becoming.Optimum.least_of_room"]}
+{"name": "Becoming.Web.optimum_broken_iff", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le", "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "Becoming.Optimum.least_of_room"]}
 {"name": "Becoming.Web.optimum_broken_iff_capacity", "uses": ["Becoming.Optimum.optimum_beyond"]}
 {"name": "Becoming.Web.optimum_ends_beyond", "uses": ["Becoming.Web.optimum_broken_iff"]}
 {"name": "Becoming.Web.position_broken", "uses": ["Becoming.Optimum.InTurn.position_levels"]}

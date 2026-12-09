@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](LIVING-LENSES.md) · [形式数学核](KERNEL.zh.md) · [快速入门](topics/START-HERE.zh.md) · [现行术语](../../TERMINOLOGY.md) · [智慧内核](daoli/WISDOM-KERNEL.md) · [实验检验](../../TESTS.zh.md) · [研究方向](../../_process/DIRECTION.md)
 
-> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **138** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `139` 个包装包，不触碰核心哈希，只把真实结构照亮。
+> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **139** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `140` 个包装包，不触碰核心哈希，只把真实结构照亮。
 
 ## 1. 三扇门入口（按你的来意走进来）
 
@@ -43,7 +43,7 @@
 
 ## 4. 纬轴：开放情境棱镜（独见四底牌 + 公共桥面 `公 ⇄`）
 
-当前活跃 `periphery-manifest.json` 共 **138** 域：`spine=6` · `living-lens=120`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=8` · `archived-capstone=4` · `unmapped_yet=0`。
+当前活跃 `periphery-manifest.json` 共 **139** 域：`spine=6` · `living-lens=120`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=9` · `archived-capstone=4` · `unmapped_yet=0`。
 
 每一面活棱镜必须交出**四张底牌（独见剃刀）**：*(1) 本域真问 · (2) 不可约载体独见 · (3) 静态 `import` 实证所映母柱 · (4) 与主干相分及 `TESTS.md` 失败墙*。
 
@@ -59,7 +59,7 @@
 
 - **① 本域真问：** 无生命之物如何先长出边界屏蔽与自维持，再长出趋避、压缩泛化、以及从“看见损失”到“真正计入排序”的跃迁，同时始终守住律不推义？
 - **② 不可约载体独见：** 内生边界屏蔽（`物→生`）、载体分裂合并谱系、复制子分岔阈值、缩放逆泛化墙（`CS1`）与四墙包络（`BipolarOpenTower`）。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:21, P2:20, P3:17, P4:17`（覆盖域：`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `ExchangeLawRepresentation`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain` 等共 **21** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:21, P2:21, P3:17, P4:17`（覆盖域：`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `ExchangeLawRepresentation`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain` 等共 **21** 域）
 - **④ 相分与失败墙：** 面粉甲虫反驳试验（`UE31b`）以 `0.83` 对比 `0.004` 推翻了过粗三指标摘要；`CS1` 揭示容量扩大后反而出现“精准算计抛弃无回馈者”的逆泛化墙。
 - **直接入口：** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
@@ -95,11 +95,11 @@
 - **④ 相分与失败墙：** 零余量完美在微扰下即碎裂；随机冲击方差可把受控探索推过不可逆创伤线；`HA4` 证明高频探针混叠同样会击穿多环阻挫监视器。
 - **直接入口：** [Harmony & Six-Word Boundaries](results/records/harmony-aesthetics-and-six-word-boundaries.md) · [Aesthetic Mirror](results/records/aesthetic-mirror-frustration-and-cognitive-learning.md) · [Overlapping Boundaries](../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean)
 
-### 横贯一切的公共桥面：公共桥面与开放关系语言（`公 ⇄`）（`8` 域）
+### 横贯一切的公共桥面：公共桥面与开放关系语言（`公 ⇄`）（`9` 域）
 
 - **① 真问：** 数学家、工程师、艺术家与跨文明经典如何在同一张可核验底图上真正互相听懂，既不把活传统粗暴还原成形式公理，也不让自然语言在无核验下滑向空谈？
 - **② 独见介质：** 爱尔兰根跨载体结构基、`DaoliNativeKernel` 关系核、开放中文关系语义编译器（`daoli-wasm/`）、`28` 组跨文明 `CROSSWALK` 与可追溯铭文桥。
-- **③ 实扫所映母柱：** `P1:7, P2:6, P3:6, P4:7`（`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`, `WenLi`）
+- **③ 实扫所映母柱：** `P1:8, P2:7, P3:7, P4:8`（`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`, `WenLi`, `WenLiAbduce`）
 - **④ 相分与防火墙：** 编译器严格执行 `独 ⊭`（`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`）拒绝从定律偷渡命令；跨文明对读公开留存大量 `相分` 与 `相反` 条目，绝不强行合流。
 - **直接入口：** [`WISDOM-KERNEL.md`](daoli/WISDOM-KERNEL.md) · [`DAOLI-ROSETTA.md`](daoli/DAOLI-ROSETTA.md) · [`CROSSWALK.md`](results/atlas/CROSSWALK.md)
 

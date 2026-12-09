@@ -394,12 +394,66 @@ theorem succ_mod2_eq_zero {t : Nat} (h1 : t % 2 = 1) : (t + 1) % 2 = 0 := by
       _ = (t / 2 + 1) * 2 := (Nat.succ_mul (t / 2) 2).symm
   exact hNext ▸ mul2_mod2 (t / 2 + 1)
 
+theorem strideTwo_gap (k : Nat) : strideTwo (k + 1) - strideTwo k = 2 := by
+  unfold strideTwo
+  rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
+
 theorem mod2_cases (t : Nat) : t % 2 = 0 ∨ t % 2 = 1 := by
   have hLt := (CoreHelpers.div_mod_decomp (Nat.succ_pos 1) t).2
   match hRem : t % 2, hLt with
   | 0, _ => exact .inl rfl
   | 1, _ => exact .inr rfl
   | n + 2, h => exact absurd h (Nat.not_lt_of_ge (Nat.le_add_left 2 n))
+
+/-- Combined parity and `Nat.beq (· % 2) 0` reflection at `t` and `t + 1`. -/
+theorem mod2_beq_pair (t : Nat) :
+    (t % 2 = 0 ∧ Nat.beq (t % 2) 0 = true ∧ Nat.beq ((t + 1) % 2) 0 = false) ∨
+      (t % 2 = 1 ∧ Nat.beq (t % 2) 0 = false ∧ Nat.beq ((t + 1) % 2) 0 = true) :=
+  match mod2_cases t with
+  | .inl hRem =>
+    have h1 : (t + 1) % 2 = 1 := succ_mod2_eq_one hRem
+    have hBeq0 : Nat.beq (t % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr hRem
+    have hBeq1 : Nat.beq ((t + 1) % 2) 0 = false := by
+      cases h : Nat.beq ((t + 1) % 2) 0 with
+      | false => rfl
+      | true =>
+        exact absurd (h1.symm.trans (CoreHelpers.natBeq_true_iff.mp h)) (Naturals.succ_ne_zero 0)
+    .inl ⟨hRem, hBeq0, hBeq1⟩
+  | .inr hRem =>
+    have h0 : (t + 1) % 2 = 0 := succ_mod2_eq_zero hRem
+    have hBeq1 : Nat.beq (t % 2) 0 = false := by
+      cases h : Nat.beq (t % 2) 0 with
+      | false => rfl
+      | true =>
+        exact absurd (hRem.symm.trans (CoreHelpers.natBeq_true_iff.mp h)) (Naturals.succ_ne_zero 0)
+    have hBeq0 : Nat.beq ((t + 1) % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr h0
+    .inr ⟨hRem, hBeq1, hBeq0⟩
+
+/-- Unpack any length-2 `Trace` into its two elementary steps. -/
+theorem trace_eq_two {S : Type u} {A : Type v} {P : Process S A} {x₀ x' : S} {w : List A}
+    (hLen : w.length = 2) (hTr : Trace P x₀ w x') :
+    ∃ a₀ s₁ a₁, w = [a₀, a₁] ∧ P.step x₀ a₀ s₁ ∧ P.step s₁ a₁ x' := by
+  cases hTr with
+  | nil => exact absurd hLen (Naturals.succ_ne_zero 1).symm
+  | cons h₀ rest₁ =>
+    cases rest₁ with
+    | nil => exact absurd (Nat.succ.inj hLen) (Naturals.succ_ne_zero 0).symm
+    | cons h₁ rest₂ =>
+      cases rest₂ with
+      | nil => exact ⟨_, _, _, rfl, h₀, h₁⟩
+      | cons _ _ => exact absurd (Nat.succ.inj (Nat.succ.inj hLen)) (Naturals.succ_ne_zero _)
+
+/-- Unpack any `< 2`-length `Trace` into either empty or 1-step. -/
+theorem trace_lt_two {S : Type u} {A : Type v} {P : Process S A} {x₀ x' : S} {w : List A}
+    (hLt : w.length < 2) (hTr : Trace P x₀ w x') :
+    (w = [] ∧ x' = x₀) ∨ (∃ a₀, w = [a₀] ∧ P.step x₀ a₀ x') := by
+  cases hTr with
+  | nil => exact .inl ⟨rfl, rfl⟩
+  | cons h₀ rest₁ =>
+    cases rest₁ with
+    | nil => exact .inr ⟨_, rfl, h₀⟩
+    | cons _ _ =>
+      exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLt)) (Nat.not_succ_le_zero _)
 
 /-- Stride-2 phase epoch for `catBuf`: even steps at phase `false`, odd steps at phase `true`. -/
 def catEpoch (t : Nat) (x : Nat × Bool) : Prop :=
@@ -428,27 +482,15 @@ theorem catBuf_block_return (B : Nat) :
     have hPh0 : x₀.2 = false := match hEp with
       | .inl ⟨_, hF⟩ => hF
       | .inr ⟨h1, _⟩ => absurd (hMod0.symm.trans h1) (Naturals.succ_ne_zero 0).symm
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
-    have hW2 : w.length = 2 := hLen.trans hTwo
-    cases hTr with
-    | nil => exact absurd hW2 (Naturals.succ_ne_zero 1).symm
-    | cons h₀ rest₁ =>
-      cases rest₁ with
-      | nil => exact absurd (Nat.succ.inj hW2) (Naturals.succ_ne_zero 0).symm
-      | cons h₁ rest₂ =>
-        cases rest₂ with
-        | nil =>
-          have hu₀ : _ = false := h₀.1.symm.trans hPh0
-          have hu₁ : _ = true := h₁.1.symm.trans (by
-            have hs0 := h₀.2
-            rw [hu₀] at hs0
-            exact hs0.2)
-          rw [hu₀, hu₁]
-          exact Nat.le_of_eq ((Nat.add_zero B).trans (Nat.zero_add (B + 0)).symm)
-        | cons _ _ =>
-          exact absurd (Nat.succ.inj (Nat.succ.inj hW2)) (Naturals.succ_ne_zero _)
+    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := strideTwo_gap k
+    obtain ⟨_, _, _, rfl, h₀, h₁⟩ := trace_eq_two (hLen.trans hTwo) hTr
+    have hu₀ : _ = false := h₀.1.symm.trans hPh0
+    have hu₁ : _ = true := h₁.1.symm.trans (by
+      have hs0 := h₀.2
+      rw [hu₀] at hs0
+      exact hs0.2)
+    rw [hu₀, hu₁]
+    exact Nat.le_of_eq ((Nat.add_zero B).trans (Nat.zero_add (B + 0)).symm)
 
 theorem catBuf_block_borrow (B : Nat) :
     ∀ k x₀ w u, catEpoch (strideTwo k) x₀ → w.length < strideTwo (k + 1) - strideTwo k →
@@ -460,51 +502,25 @@ theorem catBuf_block_borrow (B : Nat) :
     have hPh0 : x₀.2 = false := match hEp with
       | .inl ⟨_, hF⟩ => hF
       | .inr ⟨h1, _⟩ => absurd (hMod0.symm.trans h1) (Naturals.succ_ne_zero 0).symm
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
-    have hWLt : w.length < 2 := hTwo ▸ hLt
-    cases hTr with
-    | nil => exact Nat.zero_le (B + 0)
-    | cons h₀ rest₁ =>
-      cases rest₁ with
-      | nil =>
-        have hu₀ : _ = false := h₀.1.symm.trans hPh0
-        rw [hu₀]
-        exact Nat.le_of_eq (Nat.add_zero B).symm
-      | cons _ _ =>
-        exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hWLt))
-          (Nat.not_succ_le_zero _)
+    rcases trace_lt_two (strideTwo_gap k ▸ hLt) hTr with ⟨rfl, rfl⟩ | ⟨_, rfl, h₀⟩
+    · exact Nat.zero_le (B + 0)
+    · have hu₀ : _ = false := h₀.1.symm.trans hPh0
+      rw [hu₀]
+      exact Nat.le_of_eq (Nat.add_zero B).symm
 
 /-- Live infinite oscillating run `R ↔ R + B` of `(catBuf B).toProcess catAllowed`. -/
 def oscRun (R B : Nat) : Run ((catBuf B).toProcess catAllowed) where
   state t := cond (Nat.beq (t % 2) 0) (R, false) (R + B, true)
   act t := !(Nat.beq (t % 2) 0)
   step t :=
-    match mod2_cases t with
-    | .inl hRem => by
-      have h1 : (t + 1) % 2 = 1 := succ_mod2_eq_one hRem
-      have hBeq0 : Nat.beq (t % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr hRem
-      have hBeq1 : Nat.beq ((t + 1) % 2) 0 = false := by
-        cases h : Nat.beq ((t + 1) % 2) 0 with
-        | false => rfl
-        | true =>
-          have hz : (t + 1) % 2 = 0 := CoreHelpers.natBeq_true_iff.mp h
-          exact absurd (h1.symm.trans hz) (Naturals.succ_ne_zero 0)
+    match mod2_beq_pair t with
+    | .inl ⟨_, hBeq0, hBeq1⟩ => by
       show catAllowed (cond (Nat.beq (t % 2) 0) (R, false) (R + B, true)) (!(Nat.beq (t % 2) 0)) ∧
         (catBuf B).step (cond (Nat.beq (t % 2) 0) (R, false) (R + B, true)) (!(Nat.beq (t % 2) 0))
           (cond (Nat.beq ((t + 1) % 2) 0) (R, false) (R + B, true))
       rw [hBeq0, hBeq1]
       exact ⟨rfl, rfl, rfl⟩
-    | .inr hRem => by
-      have h0 : (t + 1) % 2 = 0 := succ_mod2_eq_zero hRem
-      have hBeq1 : Nat.beq (t % 2) 0 = false := by
-        cases h : Nat.beq (t % 2) 0 with
-        | false => rfl
-        | true =>
-          have hz : t % 2 = 0 := CoreHelpers.natBeq_true_iff.mp h
-          exact absurd (hRem.symm.trans hz) (Naturals.succ_ne_zero 0)
-      have hBeq0 : Nat.beq ((t + 1) % 2) 0 = true := CoreHelpers.natBeq_true_iff.mpr h0
+    | .inr ⟨_, hBeq1, hBeq0⟩ => by
       show catAllowed (cond (Nat.beq (t % 2) 0) (R, false) (R + B, true)) (!(Nat.beq (t % 2) 0)) ∧
         (catBuf B).step (cond (Nat.beq (t % 2) 0) (R, false) (R + B, true)) (!(Nat.beq (t % 2) 0))
           (cond (Nat.beq ((t + 1) % 2) 0) (R, false) (R + B, true))
@@ -539,33 +555,24 @@ theorem catBuf_two_step_exact_return (B : Nat) :
       Trace ((catBuf B).toProcess catAllowed) x₀ w x' →
       x'.1 = x₀.1 := by
   intro x₀ w x' hLen hTr
-  cases hTr with
-  | nil => exact absurd hLen (Naturals.succ_ne_zero 1).symm
-  | cons h₀ rest₁ =>
-    cases rest₁ with
-    | nil => exact absurd (Nat.succ.inj hLen) (Naturals.succ_ne_zero 0).symm
-    | cons h₁ rest₂ =>
-      cases rest₂ with
-      | nil =>
-        cases hPh : x₀.2 with
-        | false =>
-          have hu₀ : _ = false := h₀.1.symm.trans hPh
-          have hs₀ := h₀.2
-          rw [hu₀] at hs₀
-          have hu₁ : _ = true := h₁.1.symm.trans hs₀.2
-          have hs₁ := h₁.2
-          rw [hu₁] at hs₁
-          exact add_right_cancel B (hs₁.1.trans hs₀.1)
-        | true =>
-          have hu₀ : _ = true := h₀.1.symm.trans hPh
-          have hs₀ := h₀.2
-          rw [hu₀] at hs₀
-          have hu₁ : _ = false := h₁.1.symm.trans hs₀.2
-          have hs₁ := h₁.2
-          rw [hu₁] at hs₁
-          exact hs₁.1.trans hs₀.1
-      | cons _ _ =>
-        exact absurd (Nat.succ.inj (Nat.succ.inj hLen)) (Naturals.succ_ne_zero _)
+  obtain ⟨_, _, _, rfl, h₀, h₁⟩ := trace_eq_two hLen hTr
+  cases hPh : x₀.2 with
+  | false =>
+    have hu₀ : _ = false := h₀.1.symm.trans hPh
+    have hs₀ := h₀.2
+    rw [hu₀] at hs₀
+    have hu₁ : _ = true := h₁.1.symm.trans hs₀.2
+    have hs₁ := h₁.2
+    rw [hu₁] at hs₁
+    exact add_right_cancel B (hs₁.1.trans hs₀.1)
+  | true =>
+    have hu₀ : _ = true := h₀.1.symm.trans hPh
+    have hs₀ := h₀.2
+    rw [hu₀] at hs₀
+    have hu₁ : _ = false := h₁.1.symm.trans hs₀.2
+    have hs₁ := h₁.2
+    rw [hu₁] at hs₁
+    exact hs₁.1.trans hs₀.1
 
 /-- Any legal prefix of length `< 2` of `catBuf B` from either phase (`false` or `true`) stays
 within symmetric distance `B` of starting storage (`distNat u.1 x₀.1 ≤ B`). -/
@@ -575,34 +582,27 @@ theorem catBuf_two_step_excursion (B : Nat) :
       Trace ((catBuf B).toProcess catAllowed) x₀ w u →
       distNat u.1 x₀.1 ≤ B := by
   intro x₀ w u hLt hTr
-  cases hTr with
-  | nil =>
-    rw [distNat_self]
+  rcases trace_lt_two hLt hTr with ⟨rfl, rfl⟩ | ⟨_, rfl, h₀⟩
+  · rw [distNat_self]
     exact Nat.zero_le B
-  | cons h₀ rest₁ =>
-    cases rest₁ with
-    | nil =>
-      cases hPh : x₀.2 with
-      | false =>
-        have hu₀ : _ = false := h₀.1.symm.trans hPh
-        have hs₀ := h₀.2
-        rw [hu₀] at hs₀
-        rw [hs₀.1]
-        unfold distNat
-        rw [sub_eq_zero_of_le (Nat.le_add_right x₀.1 B), Nat.add_zero,
-          Naturals.add_sub_cancel_left x₀.1 B]
-        exact Nat.le_refl B
-      | true =>
-        have hu₀ : _ = true := h₀.1.symm.trans hPh
-        have hs₀ := h₀.2
-        rw [hu₀] at hs₀
-        have hLe : _ ≤ x₀.1 := Nat.le_trans (Nat.le_add_right _ B) (Nat.le_of_eq hs₀.1)
-        unfold distNat
-        rw [sub_eq_zero_of_le hLe, Nat.zero_add, ← hs₀.1, Naturals.add_sub_cancel_left]
-        exact Nat.le_refl B
-    | cons _ _ =>
-      exact absurd (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLt))
-        (Nat.not_succ_le_zero _)
+  · cases hPh : x₀.2 with
+    | false =>
+      have hu₀ : _ = false := h₀.1.symm.trans hPh
+      have hs₀ := h₀.2
+      rw [hu₀] at hs₀
+      rw [hs₀.1]
+      unfold distNat
+      rw [sub_eq_zero_of_le (Nat.le_add_right x₀.1 B), Nat.add_zero,
+        Naturals.add_sub_cancel_left x₀.1 B]
+      exact Nat.le_refl B
+    | true =>
+      have hu₀ : _ = true := h₀.1.symm.trans hPh
+      have hs₀ := h₀.2
+      rw [hu₀] at hs₀
+      have hLe : _ ≤ x₀.1 := Nat.le_trans (Nat.le_add_right _ B) (Nat.le_of_eq hs₀.1)
+      unfold distNat
+      rw [sub_eq_zero_of_le hLe, Nat.zero_add, ← hs₀.1, Naturals.add_sub_cancel_left]
+      exact Nat.le_refl B
 
 /-- Pure-stride `LaxSim` for `catBuf B` using the **exact same** symmetric `SlackDist.nat`,
 **exact same** time-free `Epoch := fun _ _ => True`, and **exact same** `staticNatProcess` as
@@ -623,20 +623,14 @@ def catBuf_stride_two_symmetric_laxSim (B : Nat) :
   ε := 0
   η := B
   sim_block k x₀ q r w x' _ _ hDist hLen hTr :=
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
-    have hRet : x'.1 = x₀.1 := catBuf_two_step_exact_return B x₀ w x' (hLen.trans hTwo) hTr
+    have hRet : x'.1 = x₀.1 := catBuf_two_step_exact_return B x₀ w x' (hLen.trans (strideTwo_gap k)) hTr
     ⟨(), q, rfl, trivial, by
       show distNat x'.1 q ≤ r + 0
       rw [hRet, Nat.add_zero]
       exact hDist⟩
   excursion k x₀ q r w₁ u _ _ hDist hLt hTr :=
-    have hTwo : strideTwo (k + 1) - strideTwo k = 2 := by
-      unfold strideTwo
-      rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
     have hExc : distNat u.1 x₀.1 ≤ B :=
-      catBuf_two_step_excursion B x₀ w₁ u (hTwo ▸ hLt) hTr
+      catBuf_two_step_excursion B x₀ w₁ u ((strideTwo_gap k) ▸ hLt) hTr
     Nat.le_trans (distNat_tri u.1 x₀.1 q)
       (Nat.le_trans (Nat.add_le_add hExc hDist) (Nat.le_of_eq (Nat.add_comm B r)))
 

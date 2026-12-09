@@ -362,6 +362,33 @@ export const cggExamples={
  'Op 15 · 疏文 零与然否原生词 (INTACT)':'零加一，然否自同，固然不悖。',
 };
 
+export const wenliAbducePresets=[
+ '抓则稳',
+ '登危崖，见铁索，抓则稳',
+ '见飞鸟，抓则稳',
+ '见铁索，抓之，索断，乃坠',
+ '水能载舟，亦能覆舟',
+ '竭泽而渔，岂不获得，而明年无鱼',
+ '知止而后有定',
+ '天行健，君子以自强不息',
+ '假如抓则稳',
+ '水能载舟，亦能覆舟，故君当慎之',
+];
+
+export const wenliAbduceExamples={
+ '抓则稳 · 孤句缺位 (QueV 缺)':'抓则稳',
+ '登危崖，见铁索，抓则稳 · 跨句消解 (DingV 定)':'登危崖，见铁索，抓则稳',
+ '见飞鸟，抓则稳 · 物理冲突 (FalseV ⊥)':'见飞鸟，抓则稳',
+ '见铁索，抓之，索断，乃坠 · 态退级联 (StepRetired 退)':'见铁索，抓之，索断，乃坠',
+ '水能载舟，亦能覆舟 · 同体双极裂 (P1 观与盲)':'水能载舟，亦能覆舟',
+ '竭泽而渔，岂不获得，而明年无鱼 · 耗竭无补 (P2 存与耗)':'竭泽而渔，岂不获得，而明年无鱼',
+ '知止而后有定 · 序列精化 (refine/stepSeq)':'知止而后有定',
+ '天行健，君子以自强不息 · 愿层禁封 (S3 独 ⊭)':'天行健，君子以自强不息',
+ '假如抓则稳 · 依然未知 (Rule 2 如)':'假如抓则稳',
+ '水能载舟，亦能覆舟，故君当慎之 · 多义分叉与S3':'水能载舟，亦能覆舟，故君当慎之',
+ 'Context 跨句消解示例 (Context=登危崖，见铁索 | Text=抓则稳)':{text:'抓则稳',context:'登危崖，见铁索'},
+};
+
 export const smtExamples={
  'Exact Rational QF_LRA':{
   id:'smt_qf_lra_conservation',
@@ -442,6 +469,7 @@ export const examples={
  elab:elabExamples['文 · 道律篇 (无花括号古文体)'],
  smt:smtExamples['Exact Rational QF_LRA'],
  cgg:cggExamples['Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)'],
+ abduce:'抓则稳',
  surface:{source:'P',entry:'expr',scope:{declarations:[declaration('P','proposition','Prop'),declaration('Q','proposition','Prop')],facets:[],spellings:[],subtype_edges:[],topic:null,binder_default:{tag:'NamedTy',id:'Live'}}},
  referee:{model:{n:3,edges:[[0,1],[1,2]],predicate:[true,true,false]}},
  monitor:{kind:'FB4',observation_map:Object.fromEntries(['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(n=>[n,n])),premises:['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(observable=>({observable,max:1,status:'OBSERVED'})),trajectory:[{canaryDisagreement:0,witnessDivergence:0,auditLoad:0,writeCoupling:0},{canaryDisagreement:0,witnessDivergence:2,auditLoad:0,writeCoupling:0}]},

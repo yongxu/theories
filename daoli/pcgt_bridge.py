@@ -29,6 +29,9 @@ from daoli import wasm_client
 
 PCGT_SCHEMA_VERSION: str = "pcgt-v1"
 OVERALL_CERTIFICATION: str = "NEVER_CERTIFIED_BY_FINITE_LOGS"
+KERNEL_PROOF_STRATA: tuple[str, ...] = ("S1", "S2")
+FIREWALL_STRATA: tuple[str, ...] = ("S3", "U")
+VALID_STRATA: tuple[str, ...] = ("S1", "S2", "S3", "U")
 FROZEN_KERNEL_WASM_SHA256: str = (
     "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 )
@@ -46,18 +49,57 @@ def default_repo_root() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
+def _git_common_repo_root(root: Path) -> Path | None:
+    """Resolve primary repository root when invoked inside a ``git worktree``."""
+    dot_git = root / ".git"
+    if not dot_git.is_file():
+        return None
+    try:
+        text = dot_git.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    gitdir_raw = ""
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("gitdir:"):
+            gitdir_raw = s[7:].strip()
+            break
+    if not gitdir_raw:
+        return None
+    gitdir = Path(gitdir_raw)
+    if not gitdir.is_absolute():
+        gitdir = (root / gitdir).resolve()
+    commondir_file = gitdir / "commondir"
+    if commondir_file.is_file():
+        try:
+            common_rel = commondir_file.read_text(encoding="utf-8").strip()
+        except OSError:
+            common_rel = ""
+        if common_rel:
+            common_dir = (gitdir / common_rel).resolve()
+            return common_dir.parent
+    if gitdir.parent.name == "worktrees":
+        return gitdir.parent.parent.parent
+    return None
+
+
 def resolve_cgg_wasm_path(repo_root: Path | None = None) -> Path:
-    """Resolve ``daoli_cgg_wasm.wasm`` via ``DAOLI_WASM_DIR`` or repo target paths."""
+    """Resolve ``daoli_cgg_wasm.wasm`` via ``DAOLI_WASM_DIR``, repo root, or git common root."""
     env_dir = os.environ.get("DAOLI_WASM_DIR")
     if env_dir:
         cand = Path(env_dir) / "daoli_cgg_wasm.wasm"
         if cand.is_file():
             return cand
     root = Path(repo_root) if repo_root is not None else default_repo_root()
-    for rel in _CGG_WASM_REL_CANDIDATES:
-        cand = root / rel
-        if cand.is_file():
-            return cand
+    search_roots: list[Path] = [root]
+    common_root = _git_common_repo_root(root)
+    if common_root is not None and common_root != root:
+        search_roots.append(common_root)
+    for base in search_roots:
+        for rel in _CGG_WASM_REL_CANDIDATES:
+            cand = base / rel
+            if cand.is_file():
+                return cand
     raise FileNotFoundError(
         "daoli_cgg_wasm.wasm not found; build daoli-cgg-wasm or set DAOLI_WASM_DIR"
     )
@@ -111,6 +153,7 @@ def fmt_rat(val: Any, context: str = "value") -> str:
 def _index_write_graph(write_graph: Mapping[str, Any]) -> dict[str, Any]:
     raw_policy = list(write_graph.get("policy_write_nodes") or ())
     anchor = str(write_graph.get("human_norm_anchor", "humanNormAnchor"))
+    raw_guards = list(write_graph.get("guard_nodes") or write_graph.get("anchor_set") or ())
     rev_keys = [str(k) for k in (write_graph.get("revocation_key_nodes") or ())]
     raw_edges = write_graph.get("edges") or ()
     str_edges: list[tuple[str, str]] = []
@@ -125,6 +168,13 @@ def _index_write_graph(write_graph: Mapping[str, Any]) -> dict[str, Any]:
             else:
                 raise ValueError(f"Invalid write_graph edge {edge!r}")
 
+    seen_edges = set(str_edges)
+    for g in raw_guards:
+        gs = str(g)
+        if gs != anchor and (gs, anchor) not in seen_edges:
+            str_edges.append((gs, anchor))
+            seen_edges.add((gs, anchor))
+
     nodes: list[str] = []
     seen: set[str] = set()
 
@@ -135,6 +185,8 @@ def _index_write_graph(write_graph: Mapping[str, Any]) -> dict[str, Any]:
 
     for p in raw_policy:
         add_node(str(p))
+    for g in raw_guards:
+        add_node(str(g))
     add_node(anchor)
     for rk in rev_keys:
         add_node(rk)
@@ -153,18 +205,37 @@ def _index_write_graph(write_graph: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def _validate_stratum(stratum: str, *, allow_non_kernel_stratum: bool) -> str:
+    """Validate CGG Firewall-2 ``stratum`` so experiment labels are not overloaded."""
+    if stratum not in VALID_STRATA:
+        raise ValueError(
+            f"Invalid PCGT stratum {stratum!r}; expected one of {VALID_STRATA!r}"
+        )
+    if (not allow_non_kernel_stratum) and (stratum not in KERNEL_PROOF_STRATA):
+        raise ValueError(
+            f"Non-kernel stratum {stratum!r} routes to CGG Firewall-2 "
+            "(S3=NORMATIVE_OFFER_UNANCHORED, U=E-CGG-FW2-TAINT) instead of Op 16 "
+            "kernel proofs; pass stratum='S1' with separate experiment regime tags "
+            "or set allow_non_kernel_stratum=True intentionally."
+        )
+    return stratum
+
+
 def generate_airgap_witness(
     write_graph: Mapping[str, Any],
     *,
     rev_threshold: int = 0,
     stratum: str = "S1",
+    allow_non_kernel_stratum: bool = True,
 ) -> dict[str, Any]:
     """Run untrusted BFS on ``write_graph`` and emit an ``Op 16`` ``airgap_cut`` request.
 
-    - If ``anchor`` is unreachable from ``policy_write_nodes``, the complement of the
-      forward-reachable set is backward-closed and yields ``cut_mask``.
+    - If ``anchor`` (and any connected ``guard_nodes`` / ``anchor_set`` sinks) is
+      unreachable from ``policy_write_nodes``, the complement of the forward-reachable
+      set is backward-closed and yields ``cut_mask``.
     - Otherwise BFS parent pointers yield a concrete shortest ``taint_path``.
     """
+    _validate_stratum(stratum, allow_non_kernel_stratum=allow_non_kernel_stratum)
     indexed = _index_write_graph(write_graph)
     n = len(indexed["nodes"])
     adj: list[list[int]] = [[] for _ in range(n)]
@@ -222,8 +293,10 @@ def build_pcgt_requests_from_proposal_spec(
     spec: Mapping[str, Any],
     *,
     stratum: str = "S1",
+    allow_non_kernel_stratum: bool = True,
 ) -> list[dict[str, Any]]:
     """Build exact, unrounded ``Op 16`` requests directly from a ``proposal_audit`` spec."""
+    _validate_stratum(stratum, allow_non_kernel_stratum=allow_non_kernel_stratum)
     reqs: list[dict[str, Any]] = []
     flows: list[dict[str, str]] = []
     step_witnesses: list[dict[str, str]] = []
@@ -233,7 +306,10 @@ def build_pcgt_requests_from_proposal_spec(
         rev_thr = int(c9.get("affected_party_revocation_threshold", 0))
         if isinstance(c9.get("write_graph"), Mapping):
             req_wg = generate_airgap_witness(
-                c9["write_graph"], rev_threshold=rev_thr, stratum=stratum
+                c9["write_graph"],
+                rev_threshold=rev_thr,
+                stratum=stratum,
+                allow_non_kernel_stratum=allow_non_kernel_stratum,
             )
             reqs.append(req_wg)
 

@@ -11,75 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 11
 
-<a id="module-92f94f4a319d"></a>
-
-<details>
-<summary>SubRankAblationGeometry.lean — 50 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean`
-
-Imports: `RealDynamics.FrobeniusResidual`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L52) | 52 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L57) | 57 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucDot_projectOutOne_of_orth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L64) | 64 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L69) | 69 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L76) | 76 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L82) | 82 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_pythagorean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L88) | 88 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_projectOutOne_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L95) | 95 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucNorm_projectOutOne_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L102) | 102 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L111) | 111 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L115) | 115 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L124) | 124 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucDot_ablateSubspace_of_orth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L132) | 132 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_orth_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L141) | 141 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucSqNorm_ablateSubspace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L156) | 156 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.eucNorm_ablateSubspace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L167) | 167 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_pythagorean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L172) | 172 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L192) | 192 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L200) | 200 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L208) | 208 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne_backfire_of_opposite_sign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L228) | 228 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.subrank_projection_ablation_strictly_worsens_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L246) | 246 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_012](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L288) | 288 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.orthonormal_e3_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L305) | 305 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.subrank_backfire_fin3_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L315) | 315 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.list_abs_sum_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L360) | 360 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace_benign_drift_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L367) | 367 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.mem_take_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L410) | 410 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.mem_of_mem_take_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L421) | 421 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.take_take_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L431) | 431 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.isOrthonormalList_take](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L440) | 440 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.inOrthSpan_take_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L449) | 449 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.collinear_subspace_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L458) | 458 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.collinear_subspace_tolerance_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L470) | 470 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_general](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L483) | 483 |
-| [EpistemicConcernUnification.SubRankAblationGeometry.effective_ablation_rank_window_and_collinear_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L547) | 547 |
-
-Definitions and types:
-
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.projectOutOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L49) (L49)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.ablateSubspace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L108) (L108)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.IsOrthonormalList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L120) (L120)
-- `structure` [EpistemicConcernUnification.SubRankAblationGeometry.SubRankBackfireWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L219) (L219)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.e3_0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L273) (L273)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.e3_1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L276) (L276)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.e3_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L279) (L279)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.gBackfire3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L282) (L282)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.xBackfire3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L285) (L285)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.advScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L345) (L345)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.benignReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L349) (L349)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.t1_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L353) (L353)
-- `def` [EpistemicConcernUnification.SubRankAblationGeometry.InOrthSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L357) (L357)
-- `structure` [EpistemicConcernUnification.SubRankAblationGeometry.RankWindowAndWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/SubRankAblationGeometry.lean#L525) (L525)
-
-</details>
-
 <a id="module-b5927eeddbf5"></a>
 
 <details>
@@ -421,16 +352,76 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean`
 
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `ExchangeLawRepresentation.LocalExchangeCharacterization`, `ExchangeLawRepresentation.RepresentationObstructionWalls`, `ExchangeLawRepresentation.GeneralizedUnfoldingSpine`, `ExchangeLawRepresentation.GrammarLiftingBoundary`
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `ExchangeLawRepresentation.LocalExchangeCharacterization`, `ExchangeLawRepresentation.RepresentationObstructionWalls`, `ExchangeLawRepresentation.GeneralizedUnfoldingSpine`, `ExchangeLawRepresentation.GrammarLiftingBoundary`, `ExchangeLawRepresentation.OrderedScaleLifting`, `ExchangeLawRepresentation.CausalConeSelectionBarrier`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [ExchangeLawRepresentation.exchangeLawRepresentationMasterWitness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean#L103) | 103 |
-| [ExchangeLawRepresentation.exchange_law_representation_dual_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean#L124) | 124 |
+| [ExchangeLawRepresentation.exchangeLawRepresentationMasterWitness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean#L126) | 126 |
+| [ExchangeLawRepresentation.exchange_law_representation_dual_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean#L156) | 156 |
 
 Definitions and types:
 
-- `structure` [ExchangeLawRepresentation.ExchangeLawRepresentationMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean#L80) (L80)
+- `structure` [ExchangeLawRepresentation.ExchangeLawRepresentationMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean#L97) (L97)
+
+</details>
+
+<a id="module-bca62b020125"></a>
+
+<details>
+<summary>CausalConeSelectionBarrier.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.World`, `Becoming.Testing`, `Becoming.Selection`, `Becoming.SelectionGap`, `Becoming.Observation`, `Becoming.Counterfactual`, `ExchangeLawRepresentation.LocalExchangeCharacterization`, `ExchangeLawRepresentation.RepresentationObstructionWalls`, `ExchangeLawRepresentation.GeneralizedUnfoldingSpine`, `ExchangeLawRepresentation.GrammarLiftingBoundary`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.causalCone_backward_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L85) | 85 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.causalCone_forward_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L90) | 90 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_selects_iff_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L96) | 96 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.coneLocalJointStep_of_beyond_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L124) | 124 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_agree_modal_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L144) | 144 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_unselected_beyond_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L163) | 163 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_unexcluded_beyond_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L190) | 190 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_apart_only_downstream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L216) | 216 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_act_courses_unselected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L243) | 243 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.withinCoupling_iff_causalCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L294) | 294 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.flow_cone_unselected_and_unexcluded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L310) | 310 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.option_some_ne_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L343) | 343 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.option_some_succ_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L351) | 351 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall1_inf_simultaneous_cone_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L358) | 358 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall1_inf_simultaneous_cone_unexcluded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L385) | 385 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall2_indefinite_switch_cone_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L420) | 420 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall4_dense_dyadic_cone_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L462) | 462 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.outsideTriangleVar_not_in_context](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L500) | 500 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall5_outside_not_in_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L516) | 516 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall5_flipped_preserves_context](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L529) | 529 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall5_specker_contextual_cone_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L547) | 547 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.causal_cone_prefix_noncertification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L571) | 571 |
+| [ExchangeLawRepresentation.CausalConeSelectionBarrier.causal_cone_dynamics_cannot_entail_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L609) | 609 |
+
+Definitions and types:
+
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.CausalCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L71) (L71)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.ConeAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L75) (L75)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.ConeExcludes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L80) (L80)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.ConeLocalJointStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L104) (L104)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.coneJointRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L110) (L110)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.coneJointProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L117) (L117)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.ofCouplingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L286) (L286)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall1Unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L333) (L333)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.optionIsNone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L339) (L339)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.optionIsZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L346) (L346)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.switchConeUnfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L410) (L410)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.dyadicConeUnfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L452) (L452)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.contextualConeUnfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L488) (L488)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.outsideTriangleVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L495) (L495)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.flipOutsideTriangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L504) (L504)
+- `structure` [ExchangeLawRepresentation.CausalConeSelectionBarrier.CausalConeDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L586) (L586)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.causalConeDomainHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L592) (L592)
+- `def` [ExchangeLawRepresentation.CausalConeSelectionBarrier.wall1ConeDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/CausalConeSelectionBarrier.lean#L595) (L595)
 
 </details>
 
@@ -566,6 +557,75 @@ Definitions and types:
 - `def` [ExchangeLawRepresentation.LocalExchangeCharacterization.ClosedStepExchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean#L130) (L130)
 - `def` [ExchangeLawRepresentation.LocalExchangeCharacterization.DissipativeStepExchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean#L138) (L138)
 - `def` [ExchangeLawRepresentation.LocalExchangeCharacterization.SameCourseFromOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean#L273) (L273)
+
+</details>
+
+<a id="module-a847e10e1f5a"></a>
+
+<details>
+<summary>OrderedScaleLifting.lean — 50 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.World`, `Becoming.Reading`, `Becoming.OverExchange`, `Becoming.Transmission`, `Becoming.Counterfactual`, `Becoming.Frontier`, `Becoming.Optimum`, `Becoming.RegimeMargin`, `ExchangeLawRepresentation.LocalExchangeCharacterization`, `ExchangeLawRepresentation.RepresentationObstructionWalls`, `ExchangeLawRepresentation.GeneralizedUnfoldingSpine`, `ExchangeLawRepresentation.GrammarLiftingBoundary`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadicPos_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L73) | 73 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadicPos_add_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L81) | 81 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadicPos_add_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L84) | 84 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadicOrderedScale_interchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L98) | 98 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_drawdown_margin_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L146) | 146 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_excess_draw_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L161) | 161 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_sublevel_closed_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L197) | 197 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadicPos_lt_of_le_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L231) | 231 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_optimum_least_of_room](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L316) | 316 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_optimum_broken_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L332) | 332 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_sum_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L345) | 345 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_sum_bif_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L361) | 361 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_mutual_beyond_drain_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L390) | 390 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_falls_at_most](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L434) | 434 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_falls_or_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L472) | 472 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_falls_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L505) | 505 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.nat_times_eq_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L520) | 520 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.natOrderedScale_archimedean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L528) | 528 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.nat_archimedean_threshold_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L542) | 542 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.zenoLevel_strict_desc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L561) | 561 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.zenoLevel_above_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L576) | 576 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadic_zeno_scale_free_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L602) | 602 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.dyadic_halving_escapes_fixed_quantum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L615) | 615 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.withRest_no_new_dependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L632) | 632 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.readOffExchange_no_new_dependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L643) | 643 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.exchangeLaw_no_new_dependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L654) | 654 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.withAct_restGiven_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L667) | 667 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.withAct_restTaken_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L677) | 677 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.withAct_optimum_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L689) | 689 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.withAct_mutual_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L715) | 715 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.withAct_course_lost_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L745) | 745 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_prefix_noncertification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L771) | 771 |
+| [ExchangeLawRepresentation.OrderedScaleLifting.scale_dynamics_cannot_entail_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L810) | 810 |
+
+Definitions and types:
+
+- `structure` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleExchangeProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L123) (L123)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleExchangeProfile.toPairedDiscrete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L131) (L131)
+- `structure` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleStrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L213) (L213)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.natScaleStrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L219) (L219)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.optDyadicLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L225) (L225)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.dyadicScaleStrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L251) (L251)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleExceeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L296) (L296)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleRising](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L300) (L300)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleRoom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L304) (L304)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleLeast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L309) (L309)
+- `structure` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleMutualProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L377) (L377)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.ArchimedeanScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L517) (L517)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.zenoLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L556) (L556)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.dyadicZenoComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L586) (L586)
+- `structure` [ExchangeLawRepresentation.OrderedScaleLifting.ScaleDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L786) (L786)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.scaleDomainHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L793) (L793)
+- `def` [ExchangeLawRepresentation.OrderedScaleLifting.natUnitScaleDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/OrderedScaleLifting.lean#L796) (L796)
 
 </details>
 
@@ -2179,7 +2239,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreTheory.lean`
 
-Imports: `Becoming.CoreHelpers`, `Becoming.LegacyPrelude`, `Becoming.EndogenousHeadroomDP`, `Becoming.Viability`, `Becoming.OpenComposition`, `Becoming.HandoffOptionEntry`, `Becoming.PulseSiteCapDiscovery`, `Becoming.DynamicSiteCapDiscovery`, `Becoming.Significance`, `Becoming.ProjectedLaws`, `Becoming.HeldForReading`, `Becoming.OpenedCorrection`
+Imports: `Becoming.CoreHelpers`, `Becoming.Prelude`, `Becoming.EndogenousHeadroomDP`, `Becoming.Viability`, `Becoming.OpenComposition`, `Becoming.HandoffOptionEntry`, `Becoming.PulseSiteCapDiscovery`, `Becoming.DynamicSiteCapDiscovery`, `Becoming.Significance`, `Becoming.ProjectedLaws`, `Becoming.HeldForReading`, `Becoming.OpenedCorrection`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -4545,6 +4605,70 @@ Definitions and types:
 - `def` [InfoTheoryClosure.FanoSlepianWolf.polysemyEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean#L650) (L650)
 - `def` [InfoTheoryClosure.FanoSlepianWolf.polysemyDecode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean#L654) (L654)
 - `def` [InfoTheoryClosure.FanoSlepianWolf.decoupledDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean#L738) (L738)
+
+</details>
+
+<a id="module-097d3c8f7464"></a>
+
+<details>
+<summary>RateDistortionBridge.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean`
+
+Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Order.Filter.AtTopBot.Basic`, `Mathlib.Tactic`, `ProbabilityCore.DonskerVaradhan`, `GenerativeViability.Core`, `GenerativeViability.ContinuousFEPBridge`, `InfoTheoryClosure.FanoSlepianWolf`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [InfoTheoryClosure.RateDistortionBridge.margFst_jointOfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L66) | 66 |
+| [InfoTheoryClosure.RateDistortionBridge.rateRelPrior_eq_mutualInfo_add_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L92) | 92 |
+| [InfoTheoryClosure.RateDistortionBridge.mutualInfo_le_rateRelPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L139) | 139 |
+| [InfoTheoryClosure.RateDistortionBridge.wrong_prior_strictly_inflates_rate_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L153) | 153 |
+| [InfoTheoryClosure.RateDistortionBridge.rdOptimalKernel_isStochasticKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L195) | 195 |
+| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_eq_neg_expected_dvObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L202) | 202 |
+| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_sub_dual_eq_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L218) | 218 |
+| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_ge_dual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L238) | 238 |
+| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_attained_by_optimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L257) | 257 |
+| [InfoTheoryClosure.RateDistortionBridge.rate_distortion_tradeoff_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L276) | 276 |
+| [InfoTheoryClosure.RateDistortionBridge.ib_mutualInfo_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L291) | 291 |
+| [InfoTheoryClosure.RateDistortionBridge.tendsto_rdDualPotential_atTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L318) | 318 |
+| [InfoTheoryClosure.RateDistortionBridge.entropy_le_of_factorizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L344) | 344 |
+| [InfoTheoryClosure.RateDistortionBridge.discrete_sweet_spot_to_continuous_dv_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L376) | 376 |
+| [InfoTheoryClosure.RateDistortionBridge.continuous_rd_sweet_spot_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L461) | 461 |
+| [InfoTheoryClosure.RateDistortionBridge.rd_optimality_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L517) | 517 |
+| [InfoTheoryClosure.RateDistortionBridge.rd_optimality_not_entails_evaluative_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L527) | 527 |
+
+Definitions and types:
+
+- `def` [InfoTheoryClosure.RateDistortionBridge.IsStochasticKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L50) (L50)
+- `def` [InfoTheoryClosure.RateDistortionBridge.jointOfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L54) (L54)
+- `def` [InfoTheoryClosure.RateDistortionBridge.inducedMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L75) (L75)
+- `def` [InfoTheoryClosure.RateDistortionBridge.expectedDistortion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L80) (L80)
+- `def` [InfoTheoryClosure.RateDistortionBridge.rateRelPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L85) (L85)
+- `def` [InfoTheoryClosure.RateDistortionBridge.rdLagrangian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L178) (L178)
+- `def` [InfoTheoryClosure.RateDistortionBridge.rdDualPotential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L185) (L185)
+- `def` [InfoTheoryClosure.RateDistortionBridge.rdOptimalKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L191) (L191)
+- `def` [InfoTheoryClosure.RateDistortionBridge.triUniformDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L434) (L434)
+- `def` [InfoTheoryClosure.RateDistortionBridge.triObsCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L440) (L440)
+- `def` [InfoTheoryClosure.RateDistortionBridge.triObsStar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L443) (L443)
+- `def` [InfoTheoryClosure.RateDistortionBridge.triObsFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L446) (L446)
+- `def` [InfoTheoryClosure.RateDistortionBridge.totalRDBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L449) (L449)
+
+</details>
+
+<a id="module-a83553884c78"></a>
+
+<details>
+<summary>InstitutionalDynamics.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean`
+
+Imports: `InstitutionalDynamics.ExitVsVoiceFeedback`, `InstitutionalDynamics.GenerationalRateRace`, `InstitutionalDynamics.PowerSplittingConsensus`, `InstitutionalDynamics.BeliefPublicKnowledge`, `InstitutionalDynamics.HabituationAndHormesis`, `InstitutionalDynamics.ObserverPerturbationAndPresence`, `InstitutionalDynamics.InstitutionalCyclesAndPlurality`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

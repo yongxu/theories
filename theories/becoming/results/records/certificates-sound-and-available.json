@@ -230,7 +230,7 @@
         "Becoming.PooledEnvelopes.diagnosis_not_identifying",
         "Becoming.PooledEnvelopes.misleading_diagnosis_accepts_compromised"
       ],
-      "sha256": "8a031ecd354e6adef90cac2855fa01021042d63e232c25fe4e34399d46c3c2cc"
+      "sha256": "a5db46017b8edf33b0675a9815a0f88fa3675eb03a27ac41fd3c2f71340be819"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSearch.lean",
@@ -246,7 +246,7 @@
         "Becoming.TreeSearch.interrupted_pending",
         "Becoming.TreeSearch.found_without_complete_map"
       ],
-      "sha256": "83f962fac620f67a84ebd918b20959d928b6752c06f38c8b815a279d0e35a994"
+      "sha256": "6c4d84ae6cb8264912942b5938f2b9459ab195360e6f163609f357a6ef642d40"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/FaultTolerantCorrection.lean",
@@ -276,7 +276,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

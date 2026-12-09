@@ -37,5 +37,5 @@
 {"name": "Becoming.Withholding.waitsAll_withholding_stays_le", "uses": ["Becoming.Withholding.waitsAll_withholding_stays", "Becoming.le_dest"]}
 {"name": "Becoming.Withholding.withholding_absorbs", "uses": ["Becoming.Withholding.Within.mono", "Becoming.Withholding.waitsAll_closed"]}
 {"name": "Becoming.Withholding.withholding_returns", "uses": ["Becoming.Withholding.Chain.iterate", "Becoming.Withholding.answers_closed"]}
-{"name": "Becoming.Withholding.withholding_spreads", "uses": ["Becoming.Withholding.waitsAll_closed"]}
+{"name": "Becoming.Withholding.withholding_spreads", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Withholding.waitsAll_closed"]}
 {"name": "Becoming.Withholding.within_iff_withinSteps", "uses": ["Becoming.Withholding.chain_iff_steps"]}

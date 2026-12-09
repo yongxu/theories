@@ -3,5 +3,7 @@ import WenLi.Naming
 import WenLi.Taxonomy
 import WenLi.Sealing
 import WenLi.UCICDerivation
+import WenLi.GluingBundle
+import WenLi.SlotFiberAtlas
 import WenLi.Pillars
 import WenLi.Cases

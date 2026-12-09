@@ -16,8 +16,10 @@
 {"name": "Becoming.Reproduction.Breeding.excess_mul", "uses": ["Becoming.Flow.excess_zero_of_le", "Becoming.SelectionTerm.excess_add_left", "Becoming.le_dest"]}
 {"name": "Becoming.Reproduction.Breeding.normal_append", "uses": ["Becoming.mem_append_cases"]}
 {"name": "Becoming.Reproduction.Breeding.one_amount", "uses": ["Becoming.Reproduction.Breeding.additive_part_le", "Becoming.Reproduction.Breeding.breeding_balance", "Becoming.Reproduction.Breeding.normal_append"]}
-{"name": "Becoming.Reproduction.Breeding.response", "uses": ["Becoming.Reproduction.Breeding.breeding_balance", "Becoming.SelectionTerm.Generations.mean_step", "Becoming.SelectionTerm.lowered_exact", "Becoming.SelectionTerm.raised_exact", "Becoming.add_right_cancel"]}
-{"name": "Becoming.Reproduction.Breeding.response_rises_iff", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.Reproduction.Breeding.response", "Becoming.SelectionTerm.le_of_mul_le_mul", "Becoming.SelectionTerm.lt_iff_of_balance"]}
+{"name": "Becoming.Reproduction.Breeding.response", "uses": ["Becoming.Reproduction.Breeding.breeding_balance", "Becoming.Reproduction.Breeding.response_of_balance"]}
+{"name": "Becoming.Reproduction.Breeding.response_of_balance", "uses": ["Becoming.SelectionTerm.Generations.mean_step", "Becoming.SelectionTerm.lowered_exact", "Becoming.SelectionTerm.raised_exact", "Becoming.add_right_cancel"]}
+{"name": "Becoming.Reproduction.Breeding.response_rises_iff", "uses": ["Becoming.Reproduction.Breeding.response", "Becoming.Reproduction.Breeding.rises_of_response"]}
+{"name": "Becoming.Reproduction.Breeding.rises_of_response", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.SelectionTerm.le_of_mul_le_mul", "Becoming.SelectionTerm.lt_iff_of_balance"]}
 {"name": "Becoming.Reproduction.Breeding.same_move", "uses": []}
 {"name": "Becoming.Reproduction.Breeding.same_scale", "uses": []}
 {"name": "Becoming.Reproduction.Breeding.same_zero_plus", "uses": []}
@@ -30,7 +32,7 @@
 {"name": "Becoming.Reproduction.Flow.closed_not_exact", "uses": ["Becoming.Reproduction.Flow.closed_lineage_lowered", "Becoming.SelectionTerm.lowered_exact"]}
 {"name": "Becoming.Reproduction.Flow.last_reproducing", "uses": ["Becoming.Reproduction.search"]}
 {"name": "Becoming.Reproduction.Flow.lineage_ends", "uses": ["Becoming.Reproduction.Flow.reproducing_within", "Becoming.Reproduction.Generations.empty_from", "Becoming.between_of_mem_steps", "Becoming.le_dest", "Becoming.steps_ge", "Becoming.total_le"]}
-{"name": "Becoming.Reproduction.Flow.number_within_take", "uses": ["Becoming.Flow.DissipatesOn.takes_of_gives", "Becoming.Reproduction.Flow.born_le_given", "Becoming.Reproduction.exists_mem_of_length_pos", "Becoming.sign_le_one", "Becoming.sign_pos", "Becoming.total_le_of_support", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.Reproduction.Flow.number_within_take", "uses": ["Becoming.Flow.DissipatesOn.takes_of_gives", "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le", "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "Becoming.Reproduction.Flow.born_le_given", "Becoming.Reproduction.exists_mem_of_length_pos", "Becoming.sign_le_one", "Becoming.sign_pos", "Becoming.total_le_of_support", "Becoming.total_pos_of_mem"]}
 {"name": "Becoming.Reproduction.Flow.reproducing_le_takers", "uses": ["Becoming.Reproduction.Flow.takers_pos_of_born", "Becoming.SelectionTerm.Generations.born_eq", "Becoming.sign_le", "Becoming.sign_le_one"]}
 {"name": "Becoming.Reproduction.Flow.reproducing_within", "uses": ["Becoming.Flow.takers_within_on", "Becoming.Reproduction.Flow.reproducing_le_takers", "Becoming.between_of_mem_steps", "Becoming.total_le"]}
 {"name": "Becoming.Reproduction.Flow.takers_pos_of_born", "uses": ["Becoming.Flow.DissipatesOn.takes_of_gives", "Becoming.Reproduction.born_flatMap", "Becoming.Reproduction.exists_mem_of_length_pos", "Becoming.Reproduction.mem_flatMap_cases", "Becoming.sign_pos", "Becoming.total_pos_of_mem"]}

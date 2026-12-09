@@ -190,6 +190,32 @@
     "scale_twin_threshold_split": true,
     "support_twin_dependent_split": true
   },
+  "ordered_scale_lifting": {
+    "nat_archimedean_first_below": 7,
+    "nat_archimedean_bound": 26,
+    "dyadic_zeno_steps_checked": 33,
+    "dyadic_zeno_strictly_descending": true,
+    "dyadic_zeno_never_below_half": true,
+    "quantum_escapes_checked": 8,
+    "withAct_restGiven_invariant": true
+  },
+  "causal_cone_selection_barrier": {
+    "wall1_cone_blind_on_16_extra_sites": true,
+    "wall2_switch_cone_checks": [
+      {
+        "ctrl": false,
+        "cone_agree_on_ctrl": true,
+        "differs_downstream": true
+      },
+      {
+        "ctrl": true,
+        "cone_agree_on_ctrl": true,
+        "differs_downstream": true
+      }
+    ],
+    "wall4_dyadic_cone_blindness": true,
+    "wall5_specker_contextual_cone_invariance": true
+  },
   "dual_non_entailments": {
     "prefix_horizon_max_T": 32,
     "sampled_horizons": [
@@ -232,5 +258,5 @@
     "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
     "DYNAMICS_GUARDED_ORIENTATION_OPEN": true
   },
-  "results_sha256": "88f479ed7b7cdeae2b8384fb306f4a134923d0f2a06c2b449d9168da1ea3b722"
+  "results_sha256": "dba4af42fa8dd8d32d40d26d2d734597669111c4188be5ebb5e023a745d9b8dd"
 }

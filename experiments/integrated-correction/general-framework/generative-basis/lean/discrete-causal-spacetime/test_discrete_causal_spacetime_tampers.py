@@ -194,6 +194,22 @@ class TestDiscreteCausalSpacetimeTampers(unittest.TestCase):
                     expected_theorems=frozenset({"onlyOne", "discreteCausalSpacetimeLaw_holds"}),
                 )
 
+    def test_13_nonabelian_edge_phase_module_registered_and_scanned(self) -> None:
+        specs = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        mod_name = "DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation"
+        self.assertIn(mod_name, specs)
+        src_path = checker.LEAN_ROOT / specs[mod_name]["rel"]
+        self.assertTrue(src_path.is_file())
+        checker.scan_source(src_path, checker.CORE_FORBIDDEN_IMPORTS)
+        self.assertIn(
+            "DiscreteCausalSpacetime.nonabelian_edge_center_fiber_split",
+            specs[mod_name]["expected"],
+        )
+        self.assertIn(
+            "DiscreteCausalSpacetime.discreteCausalSpacetime_edge_phase_law_holds",
+            specs["DiscreteCausalSpacetime"]["expected"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

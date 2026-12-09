@@ -689,10 +689,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -842,10 +838,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -1058,13 +1050,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Junctures",
-      "Becoming.Labelled"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -1436,12 +1421,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Junctures"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -1639,12 +1618,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.GrammarLaws"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -1871,10 +1844,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -2277,12 +2246,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.RelativePosition"
-     ]
     }
    }
   },
@@ -2539,12 +2502,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Labelled"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -3081,12 +3038,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.PacedStock"
-     ]
     }
    }
   },
@@ -4427,12 +4378,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Optimum"
-     ]
     }
    }
   },
@@ -5246,12 +5191,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.PacedStock"
-     ]
     }
    }
   },
@@ -5571,10 +5510,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -5734,10 +5669,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -6104,10 +6035,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -6316,10 +6243,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -6980,10 +6903,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -7115,10 +7034,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -7331,10 +7246,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -7570,10 +7481,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -8110,12 +8017,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Reproduction"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -8431,12 +8332,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Drift"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -8766,10 +8661,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -9011,10 +8902,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -9299,10 +9186,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -9666,12 +9549,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Drift"
-     ]
     }
    }
   },
@@ -9953,10 +9830,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -10038,10 +9911,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -10307,10 +10176,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -10670,10 +10535,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -10859,10 +10720,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -11157,10 +11014,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -11631,13 +11484,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.RelativePosition",
-      "Becoming.SetPointOptimum"
-     ]
     }
    }
   },
@@ -11894,10 +11740,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -12166,10 +12008,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -12509,10 +12347,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -13165,14 +12999,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": [
-      "Becoming.SetPointOptimum"
-     ]
     }
    }
   },
@@ -13674,12 +13500,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.SetPointOptimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -14155,12 +13975,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -14592,12 +14406,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -14853,10 +14661,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -15092,12 +14896,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -15353,12 +15151,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -15985,12 +15777,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -16413,12 +16199,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -16970,14 +16750,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": [
-      "Becoming.UnifiedDrawdown"
-     ]
     }
    }
   },
@@ -17325,12 +17097,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -17845,7 +17611,7 @@
     }
    ],
    "uses_between_proofs": {
-    "read": 24,
+    "read": 25,
     "uses": [],
     "chains": [],
     "used_by": [
@@ -17898,26 +17664,13 @@
      }
     ],
     "not_read": {
-     "theorems_of_the_receipt_without_row": [
-      "Becoming.Flow.Balances.rise_drawn_from_beyond"
-     ],
+     "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": []
     },
     "no_row": {
-     "in_modules_behind": [
-      "Becoming.Flow.Balances.rise_drawn_from_beyond"
-     ],
+     "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.SelectionReach"
-     ],
-     "modules_through": [
-      "Becoming.Optimum",
-      "Becoming.SetPointOptimum"
-     ]
     }
    }
   },
@@ -18232,10 +17985,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -18468,10 +18217,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -18816,14 +18561,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.RelativePosition"
-     ],
-     "modules_through": [
-      "Becoming.Significance"
-     ]
     }
    }
   },
@@ -19220,14 +18957,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Flow"
-     ],
-     "modules_through": [
-      "Becoming.Amounts"
-     ]
     }
    }
   },
@@ -19505,10 +19234,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -19733,10 +19458,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -19990,14 +19711,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.OptimumSeason"
-     ],
-     "modules_through": [
-      "Becoming.Optimum"
-     ]
     }
    }
   },
@@ -21150,14 +20863,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Frame",
-      "Becoming.PoolResponse",
-      "Becoming.Testing"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -21416,10 +21121,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -21898,14 +21599,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.DeadlineCore"
-     ],
-     "modules_through": [
-      "Becoming.UnifiedDrawdown"
-     ]
     }
    }
   },
@@ -22068,10 +21761,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -22374,12 +22063,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.ClosedCapture"
-     ]
     }
    }
   },
@@ -22744,12 +22427,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ClosedCapture"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -23149,14 +22826,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ClosedCapture"
-     ],
-     "modules_through": [
-      "Becoming.EndogenousDetectionRace"
-     ]
     }
    }
   },
@@ -23631,10 +23300,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -24152,10 +23817,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -24658,12 +24319,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.ClosedCapture"
-     ]
     }
    }
   },
@@ -25007,10 +24662,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -25060,10 +24711,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -25107,10 +24754,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -25156,10 +24799,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -25387,10 +25026,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -25624,12 +25259,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ClosedCapture"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -26099,12 +25728,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.SharedCodes"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -26400,10 +26023,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -26490,10 +26109,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -27176,10 +26791,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -27526,10 +27137,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -27627,10 +27234,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -27681,10 +27284,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -28073,14 +27672,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ReadingLoop"
-     ],
-     "modules_through": [
-      "Becoming.HeldForReading"
-     ]
     }
    }
   },
@@ -28368,12 +27959,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.LumpedSeeking"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -28571,12 +28156,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.HeldForReading"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -28894,10 +28473,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -29198,16 +28773,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Testing"
-     ],
-     "modules_through": [
-      "Becoming.ActiveInquiryLoop",
-      "Becoming.ListingValuation",
-      "Becoming.ReadingLoop"
-     ]
     }
    }
   },
@@ -29506,13 +29071,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ReadingLoop",
-      "Becoming.Viability"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -29865,10 +29423,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -30162,10 +29716,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -30392,10 +29942,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -30554,10 +30100,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -30753,10 +30295,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -31136,12 +30674,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Learning"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -31425,12 +30957,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.ActiveInquiryLoop"
-     ]
     }
    }
   },
@@ -31650,10 +31176,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -32029,12 +31551,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Stock"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -32240,12 +31756,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Experiment"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -32514,10 +32024,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -32801,12 +32307,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.SharedCodes"
-     ]
     }
    }
   },
@@ -33078,12 +32578,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ListingValuation"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -33376,12 +32870,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Withholding"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -33669,10 +33157,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -34056,10 +33540,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -34462,10 +33942,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -34670,10 +34146,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -35033,10 +34505,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -35358,10 +34826,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -35531,10 +34995,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -35695,10 +35155,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -35751,10 +35207,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -35913,10 +35365,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -36127,10 +35575,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -36380,10 +35824,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -36639,10 +36079,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -36766,10 +36202,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -36911,10 +36343,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -37043,10 +36471,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -37246,10 +36670,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -37470,10 +36890,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -37740,12 +37156,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Withholding"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -37915,10 +37325,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -38269,12 +37675,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Labelled"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -38402,10 +37802,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -38538,12 +37934,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Junctures"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -38648,10 +38038,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -38789,10 +38175,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -38942,10 +38324,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -39423,12 +38801,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Flow"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -39648,12 +39020,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Entropy"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -39782,10 +39148,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -39931,10 +39293,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -40150,10 +39508,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -40497,14 +39851,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Closing"
-     ],
-     "modules_through": [
-      "Becoming.ActiveInquiryLoop"
-     ]
     }
    }
   },
@@ -40755,10 +40101,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -40966,13 +40308,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Amounts",
-      "Becoming.GrammarLaws"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -41177,10 +40512,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -41428,10 +40759,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -41957,10 +41284,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -42533,13 +41856,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Amounts",
-      "Becoming.Flow"
-     ]
     }
    }
   },
@@ -43135,10 +42451,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -43524,10 +42836,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -44291,15 +43599,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Counting"
-     ],
-     "modules_through": [
-      "Becoming.Flow",
-      "Becoming.Resolution"
-     ]
     }
    }
   },
@@ -44592,12 +43891,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Entropy"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -45153,12 +44446,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Resolution"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -45497,10 +44784,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -45929,14 +45212,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Amounts"
-     ],
-     "modules_through": [
-      "Becoming.Learning"
-     ]
     }
    }
   },
@@ -46094,10 +45369,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -46431,10 +45702,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -46719,10 +45986,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -47123,14 +46386,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Flow",
-      "Becoming.Identity",
-      "Becoming.Population"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -47620,12 +46875,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Population"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -47968,12 +47217,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.SharedCodes"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -48177,10 +47420,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -48407,10 +47646,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -48660,10 +47895,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -48908,10 +48139,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -49125,10 +48352,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -49617,10 +48840,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -49789,10 +49008,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -49962,10 +49177,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -50151,10 +49362,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -50271,10 +49478,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -50909,12 +50112,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -51346,10 +50543,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -51581,10 +50774,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -51779,10 +50968,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -52047,12 +51232,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Stock"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -52261,12 +51440,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Reproduction"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -52799,10 +51972,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -53253,16 +52422,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Flow",
-      "Becoming.Identity",
-      "Becoming.Population"
-     ],
-     "modules_through": [
-      "Becoming.Amounts"
-     ]
     }
    }
   },
@@ -53783,14 +52942,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Resolution"
-     ],
-     "modules_through": [
-      "Becoming.Amounts"
-     ]
     }
    }
   },
@@ -54094,10 +53245,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -54291,10 +53438,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -55013,13 +54156,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.JointKeeping",
-      "Becoming.Viability"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -55192,10 +54328,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -55333,10 +54465,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -55526,10 +54654,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -55757,10 +54881,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -55957,10 +55077,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -56343,10 +55459,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -56499,10 +55611,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -56994,10 +56102,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -57269,12 +56373,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Optimum"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -57526,12 +56624,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Evolution"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -57858,10 +56950,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -58357,10 +57445,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -58797,10 +57881,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -59241,10 +58321,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -59588,10 +58664,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -59954,10 +59026,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -60218,10 +59286,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -60506,15 +59570,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Labelled"
-     ],
-     "modules_through": [
-      "Becoming.Flow",
-      "Becoming.JointKeeping"
-     ]
     }
    }
   },
@@ -60710,10 +59765,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -60983,10 +60034,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -61286,12 +60333,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Weightings"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -61365,10 +60406,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -61442,10 +60479,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -61519,10 +60552,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -61808,10 +60837,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -62188,15 +61213,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.PacedStock"
-     ],
-     "modules_through": [
-      "Becoming.UnifiedDrawdown",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -62449,12 +61465,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -62675,13 +61685,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.OpenComposition",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -62815,10 +61818,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -63046,10 +62045,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -63341,15 +62336,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.OpenComposition"
-     ],
-     "modules_through": [
-      "Becoming.ActiveInquiryLoop",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -63662,13 +62648,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Optimum",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -63964,16 +62943,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.UnifiedDrawdown"
-     ],
-     "modules_through": [
-      "Becoming.OpenComposition",
-      "Becoming.Significance",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -64225,12 +63194,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Significance"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -64371,10 +63334,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -65113,17 +64072,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.ClosedCapture",
-      "Becoming.OpenComposition",
-      "Becoming.PacedStock",
-      "Becoming.Significance",
-      "Becoming.UnifiedDrawdown",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -65586,12 +64534,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -66177,13 +65119,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.ActiveInquiryLoop",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -66615,14 +65550,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.ActiveInquiryLoop"
-     ],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -67088,12 +66015,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Weightings"
-     ]
     }
    }
   },
@@ -67423,12 +66344,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -68545,14 +67460,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.ClosedCapture",
-      "Becoming.OpenComposition",
-      "Becoming.PacedStock"
-     ]
     }
    }
   },
@@ -68729,10 +67636,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -68879,10 +67782,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -69238,12 +68137,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -69492,10 +68385,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -69749,10 +68638,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -69947,10 +68832,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -70182,10 +69063,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -70677,14 +69554,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.EndogenousDetectionRace"
-     ],
-     "modules_through": [
-      "Becoming.ClosedCapture"
-     ]
     }
    }
   },
@@ -71025,12 +69894,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -71295,10 +70158,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -71547,10 +70406,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -71757,10 +70612,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -72095,13 +70946,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.EndogenousDetectionRace",
-      "Becoming.Significance"
-     ]
     }
    }
   },
@@ -72356,12 +71200,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.EndogenousDetectionRace"
-     ]
     }
    }
   },
@@ -72638,10 +71476,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -72896,13 +71730,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Significance",
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -73259,12 +72086,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -73461,10 +72282,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -73603,10 +72420,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -73742,10 +72555,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -73995,10 +72804,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -74149,10 +72954,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -74278,10 +73079,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -74447,10 +73244,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -74588,10 +73381,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -74736,10 +73525,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -74888,10 +73673,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -75015,10 +73796,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -75172,10 +73949,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -75357,10 +74130,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -75545,12 +74314,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -75662,10 +74425,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -75826,12 +74585,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -76001,10 +74754,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -76170,12 +74919,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Viability"
-     ]
     }
    }
   },
@@ -76362,10 +75105,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -76555,12 +75294,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [
-      "Becoming.Frame"
-     ],
-     "modules_through": []
     }
    }
   },
@@ -76676,10 +75409,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -76788,10 +75517,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -76897,12 +75622,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": [
-      "Becoming.Significance"
-     ]
     }
    }
   },
@@ -77099,10 +75818,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -77247,10 +75962,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -77413,10 +76124,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -77577,10 +76284,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -77760,10 +76463,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -77941,10 +76640,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78119,10 +76814,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78243,10 +76934,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78369,10 +77056,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78496,10 +77179,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78604,10 +77283,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78715,10 +77390,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78828,10 +77499,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -78926,10 +77593,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -79029,10 +77692,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -79138,10 +77797,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -79241,10 +77896,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -79351,10 +78002,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -79454,10 +78101,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   },
@@ -79560,10 +78203,6 @@
     "no_row": {
      "in_modules_behind": [],
      "other": []
-    },
-    "behind": {
-     "modules_here": [],
-     "modules_through": []
     }
    }
   }
@@ -224245,109 +222884,21 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "ae47bcf9a24726a7e266200bba12c2b7a5d53e9f",
-   "core_run": "20261205T111018.802869Z"
+   "commit": "4fade619cf0544f25cf12c1bbbced746ea010976",
+   "core_run": "20261209T004433.949859Z"
   },
-  "core_sources_sha256": "4f2c6668d935ac1b504f486270d40b2f479605a3ff9130d290d6e6218e19ee24",
+  "core_sources_sha256": "97fb37dc5a8763c2ccd5767f254d1a3446dc55f08a4df70dcc409cac8be19ef7",
   "counts": {
-   "modules": 612,
-   "theorems": 29180,
-   "uses_without_row": 124
+   "modules": 619,
+   "theorems": 29976,
+   "uses_without_row": 133
   },
   "counted": {
-   "modules": 612,
-   "theorems": 29180,
-   "uses_without_row": 124
+   "modules": 619,
+   "theorems": 29976,
+   "uses_without_row": 133
   },
-  "binds_receipt": false,
-  "modules_behind": [
-   "Becoming",
-   "Becoming.ActiveInquiryLoop",
-   "Becoming.Amounts",
-   "Becoming.AnsweredBreach",
-   "Becoming.Boundaries",
-   "Becoming.CatalyticDiagonal",
-   "Becoming.CatalyticOpenComposition",
-   "Becoming.CausalGrowth",
-   "Becoming.Change",
-   "Becoming.ClosedCapture",
-   "Becoming.Closing",
-   "Becoming.ConnectivityInstances",
-   "Becoming.Context",
-   "Becoming.Counting",
-   "Becoming.DeadlineCore",
-   "Becoming.DeliveryThroughBranches",
-   "Becoming.DescriptionComplexity",
-   "Becoming.Dispatch",
-   "Becoming.DivisionAcrossConditions",
-   "Becoming.Drift",
-   "Becoming.EndogenousDetectionRace",
-   "Becoming.Entropy",
-   "Becoming.Evolution",
-   "Becoming.Experiment",
-   "Becoming.Flow",
-   "Becoming.FoundedWholes",
-   "Becoming.FoundedWholesCases",
-   "Becoming.FoundedWholesLimits",
-   "Becoming.Frame",
-   "Becoming.GaleNetwork",
-   "Becoming.Gluing",
-   "Becoming.GrammarLaws",
-   "Becoming.HeldForReading",
-   "Becoming.Hysteresis",
-   "Becoming.Identity",
-   "Becoming.JointKeeping",
-   "Becoming.Junctures",
-   "Becoming.Kernel.DissipativeOpen",
-   "Becoming.Kernel.FiniteCounting",
-   "Becoming.Kernel.Modal",
-   "Becoming.Labelled",
-   "Becoming.Laws",
-   "Becoming.Learning",
-   "Becoming.LeftOfRenewal",
-   "Becoming.LineageInflow",
-   "Becoming.ListingValuation",
-   "Becoming.LumpedSeeking",
-   "Becoming.NeededParts",
-   "Becoming.OneEndWhateverOrder",
-   "Becoming.OpenComposition",
-   "Becoming.Optimum",
-   "Becoming.OptimumSeason",
-   "Becoming.OrderNormal",
-   "Becoming.PacedStock",
-   "Becoming.PinwheelTwoThree",
-   "Becoming.PoolResponse",
-   "Becoming.Population",
-   "Becoming.Premises",
-   "Becoming.Presence",
-   "Becoming.Quantum",
-   "Becoming.ReadingLoop",
-   "Becoming.RelativePosition",
-   "Becoming.Remainder",
-   "Becoming.Reproduction",
-   "Becoming.Resolution",
-   "Becoming.Reversal",
-   "Becoming.RootForms",
-   "Becoming.RootForms.BoundariesAndCensus",
-   "Becoming.RootForms.Connected",
-   "Becoming.RootForms.Occurrences",
-   "Becoming.RootForms.Persistence",
-   "Becoming.RootForms.Processes",
-   "Becoming.SelectionHorizon",
-   "Becoming.SelectionPace",
-   "Becoming.SelectionReach",
-   "Becoming.SetPointOptimum",
-   "Becoming.SharedCodes",
-   "Becoming.Significance",
-   "Becoming.StandpointReports",
-   "Becoming.Stock",
-   "Becoming.Tail",
-   "Becoming.Testing",
-   "Becoming.UnifiedDrawdown",
-   "Becoming.UnitsOfSelection",
-   "Becoming.Viability",
-   "Becoming.Weightings",
-   "Becoming.Withholding"
-  ]
+  "binds_receipt": true,
+  "modules_behind": []
  }
 }

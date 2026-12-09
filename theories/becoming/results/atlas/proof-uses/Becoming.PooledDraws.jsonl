@@ -26,7 +26,7 @@
 {"name": "Becoming.PooledDraws.classes_at", "uses": ["Becoming.PooledDraws.classes_above"]}
 {"name": "Becoming.PooledDraws.classes_pos", "uses": ["Becoming.ListTests.mem_map_iff"]}
 {"name": "Becoming.PooledDraws.close_class", "uses": ["Becoming.PooledDraws.class_whole", "Becoming.PooledDraws.close_of_not_deviates", "Becoming.SurvivingDraws.draw_support", "Becoming.length_map"]}
-{"name": "Becoming.PooledDraws.close_of_not_deviates", "uses": ["Becoming.ChanceFloors.or_true", "Becoming.Typicality.ones_add_zeros"]}
+{"name": "Becoming.PooledDraws.close_of_not_deviates", "uses": ["Becoming.Typicality.ones_add_zeros"]}
 {"name": "Becoming.PooledDraws.const_course", "uses": []}
 {"name": "Becoming.PooledDraws.copied_factor", "uses": ["Becoming.PooledDraws.losses_copies", "Becoming.PooledDraws.wins_copies"]}
 {"name": "Becoming.PooledDraws.copied_no_gain", "uses": ["Becoming.PooledDraws.bits_distinct", "Becoming.PooledDraws.copied_step", "Becoming.PooledDraws.survives_groups", "Becoming.RuinAndTime.allIn", "Becoming.SurvivingDraws.copied_event", "Becoming.SurvivingDraws.whole_draws"]}

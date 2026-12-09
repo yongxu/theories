@@ -347,13 +347,43 @@ class FieldConstraint:
                 return False
         return True
 
+    def is_vacuous(self) -> bool:
+        """Return True iff this constraint imposes no restriction (``⊤``)."""
+        return (
+            self.allowed is None
+            and not self.excluded
+            and self.min_val is None
+            and self.max_val is None
+        )
+
+    def _effective_singleton(self) -> frozenset[Any] | None:
+        """Return singleton ``{v}`` when bounds collapse to one exact point."""
+        if (
+            self.min_val is not None
+            and self.max_val is not None
+            and self.min_val == self.max_val
+            and self.min_inclusive
+            and self.max_inclusive
+        ):
+            if self.min_val in self.excluded:
+                return frozenset()
+            if self.allowed is not None and self.min_val not in self.allowed:
+                return frozenset()
+            return frozenset({self.min_val})
+        return None
+
     def is_empty(self) -> bool:
         """Return True iff this constraint is unsatisfiable (``⊥``)."""
         if self.min_val is not None and self.max_val is not None:
             if self.min_val > self.max_val:
                 return True
-            if self.min_val == self.max_val and not (self.min_inclusive and self.max_inclusive):
-                return True
+            if self.min_val == self.max_val:
+                if not (self.min_inclusive and self.max_inclusive):
+                    return True
+                if self.min_val in self.excluded:
+                    return True
+                if self.allowed is not None and self.min_val not in self.allowed:
+                    return True
         if self.allowed is not None:
             surviving = self.effective_allowed()
             if not surviving:
@@ -453,23 +483,29 @@ class FieldConstraint:
         s_eff = self.effective_allowed()
         if s_eff is not None:
             return all(other.matches_value(v) for v in s_eff)
+        s_singleton = self._effective_singleton()
+        if s_singleton is not None:
+            return all(other.matches_value(v) for v in s_singleton)
         if other.allowed is not None:
             return False
-        if not other.excluded.issubset(self.excluded):
-            return False
+        for ex in other.excluded:
+            if self.matches_value(ex):
+                return False
+        s_min_inc = self.min_inclusive and (self.min_val not in self.excluded)
+        s_max_inc = self.max_inclusive and (self.max_val not in self.excluded)
         if other.min_val is not None:
             if self.min_val is None:
                 return False
             if self.min_val < other.min_val:
                 return False
-            if self.min_val == other.min_val and self.min_inclusive and not other.min_inclusive:
+            if self.min_val == other.min_val and s_min_inc and not other.min_inclusive:
                 return False
         if other.max_val is not None:
             if self.max_val is None:
                 return False
             if self.max_val > other.max_val:
                 return False
-            if self.max_val == other.max_val and self.max_inclusive and not other.max_inclusive:
+            if self.max_val == other.max_val and s_max_inc and not other.max_inclusive:
                 return False
         return True
 
@@ -621,6 +657,8 @@ class SituationCondition:
             return False
         self_map = dict(self.constraints)
         for k, other_fc in other.constraints:
+            if other_fc.is_vacuous():
+                continue
             if k not in self_map:
                 return False
             if not self_map[k].refines(other_fc):
@@ -727,13 +765,15 @@ class SituationModel:
                             f"{w1.world_id}({w1.outcome}) vs {w2.world_id}({w2.outcome})"
                         ),
                     )
-            if len(outcomes) == 1:
-                return FiberAnalysis(
-                    status=FiberStatus.CONTEXT_EQ,
-                    matching_world_ids=world_ids,
-                    outcomes_observed=outcomes,
-                    detail=f"ContextEq holds across {len(matched)} worlds ({outcomes[0]})",
-                )
+            return FiberAnalysis(
+                status=FiberStatus.CONTEXT_EQ,
+                matching_world_ids=world_ids,
+                outcomes_observed=outcomes,
+                detail=(
+                    f"ContextEq holds across {len(matched)} worlds over "
+                    f"{len(by_cue)} cue group(s) {tuple(keys_to_group)!r}"
+                ),
+            )
 
         if len(outcomes) == 1:
             return FiberAnalysis(
@@ -792,16 +832,11 @@ class SituationModel:
                             f"slot '{slot}' splits fiber ({wa.outcome} vs {wb.outcome})",
                             (wa.world_id, wb.world_id),
                         )
-            by_slot: dict[Any, set[str]] = {}
-            for w in matched:
-                by_slot.setdefault(w.state.get(slot), set()).add(w.outcome)
-            if any(len(outs) > 1 for outs in by_slot.values()):
-                return (
-                    False,
-                    f"residual FiberSplit persists even after fixing '{slot}'",
-                    (w_first.world_id, w_other.world_id),
-                )
-            return True, f"slot '{slot}' constant within each fiber branch", None
+            return (
+                False,
+                f"residual FiberSplit persists even after fixing '{slot}'",
+                (w_first.world_id, w_other.world_id),
+            )
 
         if is_required_frame_slot and slot not in self.verified_invariant_slots and len(slot_values) < 2:
             return (
@@ -906,7 +941,29 @@ class ScopeGuard:
                     safe = False
                     reason = f"default condition for '{slot_name}' falsified in {new_situation.situation_id}"
 
-            if not safe and rec.status is PartitionBucket.SAFELY_OMITTED:
+            if rec.status is PartitionBucket.NEEDS_GUIDANCE:
+                # M5 (matching Lean `DaoliGrammar.FiniteBasisRefinement.revalidateOnShift`):
+                # never silently demote NEEDS_GUIDANCE -> SAFELY_OMITTED on a shift;
+                # resolution requires explicit `探` guidance.
+                preserved_reason = (
+                    rec.invalidation_reason
+                    or (
+                        f"NEEDS_GUIDANCE preserved across shift "
+                        f"({prev_id}->{new_situation.situation_id}); requires explicit 探 resolution"
+                    )
+                )
+                updated[slot_name] = OmissionRecord(
+                    slot_name=slot_name,
+                    default_condition=rec.default_condition,
+                    status=PartitionBucket.NEEDS_GUIDANCE,
+                    baseline_situation_id=rec.baseline_situation_id,
+                    current_situation_id=new_situation.situation_id,
+                    is_required_frame_slot=rec.is_required_frame_slot,
+                    elevated_from=rec.elevated_from,
+                    invalidation_reason=preserved_reason if safe else reason,
+                    witness_pair=rec.witness_pair if safe else witness,
+                )
+            elif not safe:
                 new_rec = OmissionRecord(
                     slot_name=slot_name,
                     default_condition=rec.default_condition,
@@ -920,18 +977,6 @@ class ScopeGuard:
                 )
                 elevated.append(new_rec)
                 updated[slot_name] = new_rec
-            elif not safe:
-                updated[slot_name] = OmissionRecord(
-                    slot_name=slot_name,
-                    default_condition=rec.default_condition,
-                    status=PartitionBucket.NEEDS_GUIDANCE,
-                    baseline_situation_id=rec.baseline_situation_id,
-                    current_situation_id=new_situation.situation_id,
-                    is_required_frame_slot=rec.is_required_frame_slot,
-                    elevated_from=rec.elevated_from,
-                    invalidation_reason=reason,
-                    witness_pair=witness,
-                )
             else:
                 updated[slot_name] = OmissionRecord(
                     slot_name=slot_name,
@@ -1053,7 +1098,13 @@ class TriPartitionResult:
 
 @dataclass(frozen=True, slots=True)
 class GuidanceInput:
-    """Live guidance update resolving a ``NeedsGuidance`` slot or locus."""
+    """Live guidance update resolving a ``NeedsGuidance`` slot or locus.
+
+    Note: ``mark_resolved_unmapped`` is retained solely as a deprecated no-op
+    compatibility parameter and NEVER deletes ``unmapped_yet`` entries; Rule 2
+    resolution requires an explicit ``verified_replacements`` mapping in
+    ``resolve_guidance``.
+    """
 
     target_slot: str
     refinement: SituationCondition | None = None
@@ -1090,12 +1141,23 @@ def _detect_emergent_split(
     composed_cond: SituationCondition,
     composed_fiber: FiberAnalysis,
 ) -> tuple[bool, tuple[str, ...], tuple[str, str] | None]:
-    """Detect when individual clauses are fiber-exact yet their composition splits."""
+    """Detect compositional fiber splits relative to caller-supplied local frames.
+
+    Under a shared scope (``local_frame_condition is None``), ``Ext_σ(c1 ⊓ c2)``
+    is a subset of each clause's extension ``Ext_σ(ci)``, so shared-scope
+    ``ContextEq`` is preserved under meet (``no_emergent_split_under_shared_scope``)
+    and this detector cannot fire. It fires strictly when clauses carry
+    caller-supplied ``local_frame_condition`` scopes (isolating single-clause
+    regimes) whose composition exits those local frames and requires the
+    scope join (``composition_requires_scope_join``).
+    """
     if composed_fiber.status is not FiberStatus.FIBER_SPLIT or len(expr.clauses) < 2:
         return False, (), None
 
     individually_exact = True
     for cl in expr.clauses:
+        # With local_frame_condition=None this checks cl.condition on the shared scope,
+        # where Ext_σ(composed_cond) ⊆ Ext_σ(cl.condition) prevents an emergent split.
         local_cond = cl.local_frame_condition if cl.local_frame_condition is not None else cl.condition
         cl_fiber = situation.check_fiber(local_cond)
         if cl_fiber.status is not FiberStatus.CONTEXT_EQ:
@@ -1112,13 +1174,111 @@ def _detect_emergent_split(
     return True, split_dims, composed_fiber.witness_pair
 
 
+def _normalize_verified_replacement(tok: str, entry: Any) -> tuple[str, SituationCondition | None]:
+    """Validate an explicit Rule-2 verified replacement entry with provenance.
+
+    Returns ``(provenance_reason, optional_condition)``. Rejects evidence-free
+    or placeholder entries (empty strings, dead-character markers, bottom or
+    vacuous conditions, or mappings lacking provenance).
+    """
+    _reject_float(entry, f"verified_replacements[{tok!r}]")
+    if entry is None or isinstance(entry, bool):
+        raise ValueError(f"verified_replacements[{tok!r}] requires explicit replacement and provenance")
+
+    if isinstance(entry, SituationCondition):
+        if entry.is_bottom:
+            raise ValueError(f"verified_replacements[{tok!r}] condition cannot be bottom (⊥)")
+        if not entry.constraints:
+            raise ValueError(f"verified_replacements[{tok!r}] condition cannot be vacuous (⊤)")
+        prov = entry.label or ",".join(entry.constrained_fields())
+        return (
+            f"Rule 2 verified replacement for '{tok}' via situational condition (provenance: {prov})",
+            entry,
+        )
+
+    if isinstance(entry, Mapping):
+        cond_val = entry.get("condition")
+        if cond_val is not None:
+            if not isinstance(cond_val, SituationCondition):
+                raise TypeError(f"verified_replacements[{tok!r}]['condition'] must be SituationCondition")
+            if cond_val.is_bottom or not cond_val.constraints:
+                raise ValueError(f"verified_replacements[{tok!r}]['condition'] must be non-empty and non-bottom")
+        repl_raw = entry.get("replacement") or entry.get("target") or entry.get("glyph")
+        prov_raw = entry.get("provenance") or entry.get("source") or entry.get("evidence") or entry.get("witness")
+        prov = str(prov_raw).strip() if prov_raw is not None else ""
+        if not prov:
+            raise ValueError(f"verified_replacements[{tok!r}] must include non-empty provenance/source/evidence")
+        repl = str(repl_raw).strip() if repl_raw is not None else ""
+        if not repl and cond_val is None:
+            raise ValueError(f"verified_replacements[{tok!r}] must include replacement or condition")
+        if any(bad in repl.lower() for bad in ("dead", "死字")):
+            raise ValueError(f"Rule 2 violation: dead-character marker forbidden in verified_replacements[{tok!r}]")
+        repl_desc = repl or (cond_val.label if cond_val is not None else "")
+        return (
+            f"Rule 2 verified replacement for '{tok}' -> '{repl_desc}' (provenance: {prov})",
+            cond_val,
+        )
+
+    if isinstance(entry, tuple) and len(entry) == 2:
+        repl_raw, prov_raw = entry
+        prov = str(prov_raw).strip() if prov_raw is not None else ""
+        if not prov:
+            raise ValueError(f"verified_replacements[{tok!r}] tuple must include non-empty provenance")
+        if isinstance(repl_raw, SituationCondition):
+            if repl_raw.is_bottom or not repl_raw.constraints:
+                raise ValueError(f"verified_replacements[{tok!r}] condition cannot be bottom or vacuous")
+            repl_desc = repl_raw.label or ",".join(repl_raw.constrained_fields())
+            return (
+                f"Rule 2 verified replacement for '{tok}' via '{repl_desc}' (provenance: {prov})",
+                repl_raw,
+            )
+        repl = str(repl_raw).strip() if repl_raw is not None else ""
+        if not repl or any(bad in repl.lower() for bad in ("dead", "死字")):
+            raise ValueError(f"verified_replacements[{tok!r}] tuple must include non-empty valid replacement")
+        return (
+            f"Rule 2 verified replacement for '{tok}' -> '{repl}' (provenance: {prov})",
+            None,
+        )
+
+    if isinstance(entry, str):
+        text = entry.strip()
+        if not text or any(bad in text.lower() for bad in ("dead", "死字")):
+            raise ValueError(f"verified_replacements[{tok!r}] string must be non-empty and not dead-character")
+        return (
+            f"Rule 2 verified replacement for '{tok}' (provenance: {text})",
+            None,
+        )
+
+    raise TypeError(
+        f"verified_replacements[{tok!r}] must be Mapping, (replacement, provenance) tuple, "
+        f"SituationCondition, or non-empty str; got {type(entry).__name__}"
+    )
+
+
+def _normalize_verified_replacements_map(
+    verified_replacements: Mapping[str, Any] | None,
+) -> dict[str, tuple[str, SituationCondition | None]]:
+    """Normalize and validate an explicit ``verified_replacements`` mapping."""
+    if not verified_replacements:
+        return {}
+    normalized: dict[str, tuple[str, SituationCondition | None]] = {}
+    for raw_key, entry in verified_replacements.items():
+        tok = str(raw_key).removeprefix("unmapped_yet:").strip()
+        if not tok:
+            raise ValueError("verified_replacements keys must be non-empty")
+        normalized[tok] = _normalize_verified_replacement(tok, entry)
+    return normalized
+
+
 def analyze_tri_partition(
     expr: ComposedExpression,
     situation: SituationModel,
     *,
     scope_guard: ScopeGuard | None = None,
+    verified_replacements: Mapping[str, Any] | None = None,
 ) -> TriPartitionResult:
     """Analyze ``expr`` under ``situation``, returning ``(preserved, safely_omitted, needs_guidance)``."""
+    norm_replacements = _normalize_verified_replacements_map(verified_replacements)
     composed_cond = _compose_conditions(expr)
     preserved_fields = set(composed_cond.constrained_fields())
     fiber = situation.check_fiber(composed_cond)
@@ -1154,10 +1314,24 @@ def analyze_tri_partition(
             )
 
     seen_guidance_keys: set[str] = {i.slot_or_token for i in guidance_items}
+    seen_preserved_keys: set[str] = {i.slot_or_token for i in preserved_items}
     for cl in expr.clauses:
         for tok in cl.unmapped_tokens:
-            has_open_locus = True
             key = f"unmapped_yet:{tok}"
+            if tok in norm_replacements:
+                prov_reason, _ = norm_replacements[tok]
+                if not conflict_bottom and key not in seen_preserved_keys:
+                    seen_preserved_keys.add(key)
+                    preserved_items.append(
+                        PartitionItem(
+                            slot_or_token=key,
+                            bucket=PartitionBucket.PRESERVED,
+                            locus_tag="VERIFIED_REPLACEMENT",
+                            reason=prov_reason,
+                        )
+                    )
+                continue
+            has_open_locus = True
             if key not in seen_guidance_keys:
                 seen_guidance_keys.add(key)
                 guidance_items.append(
@@ -1343,12 +1517,19 @@ def resolve_guidance(
     guidance_updates: Sequence[GuidanceInput],
     *,
     scope_guard: ScopeGuard | None = None,
+    verified_replacements: Mapping[str, Any] | None = None,
 ) -> GuidanceResolutionReport:
-    """Monotonically supply live guidance to resolve ``NeedsGuidance`` slots."""
+    """Monotonically supply live guidance to resolve ``NeedsGuidance`` slots.
+
+    Rule 2: ``unmapped_yet`` entries (such as ``如``) are NEVER deleted via
+    ``GuidanceInput.mark_resolved_unmapped``; they exit ``NeedsGuidance`` /
+    ``OPEN_LOCUS`` ONLY when an explicit ``verified_replacements`` mapping
+    with provenance moves them into ``Preserved``.
+    """
     prior_part = analyze_tri_partition(prior_expr, situation, scope_guard=scope_guard)
+    norm_replacements = _normalize_verified_replacements_map(verified_replacements)
 
     extra_cond = SituationCondition.top(label="guidance")
-    resolved_unmapped: set[str] = set()
     new_calibrated: dict[str, SituationCondition] = dict(situation.calibrated_idioms)
 
     for g in guidance_updates:
@@ -1358,33 +1539,19 @@ def resolve_guidance(
             idiom_name = g.target_slot.removeprefix("idiom_drift:")
             new_calibrated[idiom_name] = g.calibrated_idiom_condition
             extra_cond = extra_cond.meet(g.calibrated_idiom_condition)
-        if g.mark_resolved_unmapped is not None:
-            resolved_unmapped.add(g.mark_resolved_unmapped.removeprefix("unmapped_yet:"))
+        # Note: `g.mark_resolved_unmapped` is intentionally ignored (P2).
 
-    updated_clauses: list[ClauseSpec] = []
-    for cl in prior_expr.clauses:
-        remaining_unmapped = tuple(t for t in cl.unmapped_tokens if t not in resolved_unmapped)
-        updated_clauses.append(
-            ClauseSpec(
-                clause_id=cl.clause_id,
-                raw_text=cl.raw_text,
-                condition=cl.condition,
-                basis_glyphs=cl.basis_glyphs,
-                required_slots=cl.required_slots,
-                unmapped_tokens=remaining_unmapped,
-                idiom_drift_tokens=cl.idiom_drift_tokens,
-                fw2_normative_tokens=cl.fw2_normative_tokens,
-                local_frame_condition=cl.local_frame_condition,
-                joint_effect_condition=cl.joint_effect_condition,
-            )
-        )
+    present_unmapped = {tok for cl in prior_expr.clauses for tok in cl.unmapped_tokens}
+    for tok, (_prov_reason, repl_cond) in norm_replacements.items():
+        if tok in present_unmapped and repl_cond is not None:
+            extra_cond = extra_cond.meet(repl_cond)
 
     base_explicit = prior_expr.explicit_condition or SituationCondition.top()
     narrowed_explicit = base_explicit.meet(extra_cond)
     resolved_expr = ComposedExpression(
         expr_id=prior_expr.expr_id,
         raw_text=prior_expr.raw_text,
-        clauses=tuple(updated_clauses),
+        clauses=prior_expr.clauses,
         composition_op=prior_expr.composition_op,
         omitted_candidates=prior_expr.omitted_candidates,
         explicit_condition=narrowed_explicit,
@@ -1400,14 +1567,35 @@ def resolve_guidance(
         calibrated_idioms=new_calibrated,
     )
 
-    resolved_part = analyze_tri_partition(resolved_expr, updated_situation, scope_guard=scope_guard)
+    resolved_part = analyze_tri_partition(
+        resolved_expr,
+        updated_situation,
+        scope_guard=scope_guard,
+        verified_replacements=verified_replacements,
+    )
 
+    prior_pres = {i.slot_or_token for i in prior_part.preserved}
+    prior_omit = {i.slot_or_token for i in prior_part.safely_omitted}
+    prior_resolved = prior_pres | prior_omit
     prior_ng = {i.slot_or_token for i in prior_part.needs_guidance}
     new_pres = {i.slot_or_token for i in resolved_part.preserved}
     new_omit = {i.slot_or_token for i in resolved_part.safely_omitted}
     new_ng = tuple(i.slot_or_token for i in resolved_part.needs_guidance)
+    new_ng_set = set(new_ng)
+    new_resolved = new_pres | new_omit
 
-    monotone_ok = resolved_part.composed_condition.refines(prior_part.composed_condition)
+    cond_narrowed = resolved_part.composed_condition.refines(prior_part.composed_condition)
+    no_bottom_regression = not resolved_part.conflict_bottom
+    no_pres_regression = prior_pres <= new_pres
+    no_omit_to_ng_regression = not bool(prior_omit & new_ng_set)
+    resolved_monotone = prior_resolved <= new_resolved
+    monotone_ok = (
+        cond_narrowed
+        and no_bottom_regression
+        and no_pres_regression
+        and no_omit_to_ng_regression
+        and resolved_monotone
+    )
 
     return GuidanceResolutionReport(
         prior_partition=prior_part,
@@ -1783,6 +1971,79 @@ class NeedsGuidanceSlot:
         }
 
 
+_SLOT_ROLE_ALIASES: dict[str, frozenset[str]] = {
+    "grasped_object": frozenset({"grasped_object", "target", "patient", "object", "obj"}),
+    "motion_freedom": frozenset({"motion_freedom", "freedom", "constraint"}),
+    "pushed_object": frozenset({"pushed_object", "target", "patient", "object", "obj"}),
+    "push_direction": frozenset({"push_direction", "direction", "dir", "dst", "src"}),
+    "observed_channel": frozenset({"observed_channel", "channel", "observed", "target", "object", "patient", "obj"}),
+    "blinded_channel": frozenset({"blinded_channel", "channel", "target", "object", "patient", "obj"}),
+    "reserve_stock": frozenset({"reserve_stock", "stock", "target", "object", "subject"}),
+    "draw_rate": frozenset({"draw_rate", "rate", "amount", "target"}),
+    "reserve_buffer": frozenset({"reserve_buffer", "buffer", "target", "object"}),
+    "renewal_rate": frozenset({"renewal_rate", "rate", "amount", "target"}),
+    "harvest_rate": frozenset({"harvest_rate", "rate", "amount", "target"}),
+    "downstream_coupling": frozenset({"downstream_coupling", "coupling", "domain"}),
+}
+
+
+_DIRECTIONAL_LABELS: frozenset[str] = frozenset({"外", "内", "向外", "向内"})
+
+
+def _has_lock_motion_op(md: Mapping[str, Any]) -> bool:
+    if md.get("effect_kind") == "lock":
+        return True
+    graph_ops = md.get("graph_ops")
+    if isinstance(graph_ops, (list, tuple, set, frozenset)):
+        return any(
+            isinstance(op, str) and ("restrict_transitions:free_move" in op or "lock" in op)
+            for op in graph_ops
+        )
+    return False
+
+
+def _has_directional_push_agent(node: SemExpr) -> bool:
+    return any(
+        rk == "agent" and isinstance(rv, SemExpr) and rv.label in _DIRECTIONAL_LABELS
+        for rk, rv in node.roles
+    )
+
+
+def _is_frame_slot_satisfied(
+    node: SemExpr,
+    base_glyph: str,
+    slot_name: str,
+    md: Mapping[str, Any],
+) -> bool:
+    """Return True iff ``slot_name`` is explicitly witnessed on ``node``."""
+    role_keys = {k for k, _ in node.roles}
+    if slot_name in role_keys:
+        return True
+    md_val = md.get(slot_name)
+    if md_val is not None and md_val != "":
+        return True
+
+    aliases = _SLOT_ROLE_ALIASES.get(slot_name, frozenset())
+    if role_keys & aliases:
+        return True
+    for alias in aliases:
+        alias_val = md.get(alias)
+        if alias_val is not None and alias_val != "":
+            return True
+
+    if base_glyph == "抓" and slot_name == "motion_freedom":
+        if _has_lock_motion_op(md) and bool(role_keys & _SLOT_ROLE_ALIASES["grasped_object"]):
+            return True
+    elif base_glyph == "推" and slot_name == "push_direction":
+        if md.get("scope") in ("external", "self") or _has_directional_push_agent(node):
+            return True
+    elif base_glyph == "推" and slot_name == "pushed_object":
+        if _has_directional_push_agent(node):
+            return True
+
+    return False
+
+
 def inspect_sem_expr_underspecification(
     expr: SemExpr | None,
     *,
@@ -1790,10 +2051,10 @@ def inspect_sem_expr_underspecification(
 ) -> tuple[NeedsGuidanceSlot, ...]:
     """Inspect a hydrated ``SemExpr`` AST for known-glyph structural underspecification.
 
-    When a known compositional glyph (e.g. ``抓`` in ``抓则稳``) appears as a
-    bare action/intervention/observation node with neither explicit ``roles``
-    nor ``args``, emits explicit ``NeedsGuidanceSlot`` entries rather than
-    allowing the clause to pass falsely as ``INTACT``.
+    Checks every required structural frame slot individually even when
+    ``node.roles`` or ``node.args`` is non-empty (so e.g. ``抓`` carrying only
+    an ``agent`` role still flags missing ``grasped_object`` and
+    ``motion_freedom`` rather than passing falsely as ``INTACT``).
     """
     if expr is None:
         return ()
@@ -1811,11 +2072,14 @@ def inspect_sem_expr_underspecification(
         seen_ids.add(nid)
 
         if node.kind in _FRAME_INSPECTABLE_KINDS:
-            raw_label = str(meta_dict(node).get("verb") or node.label)
+            md = meta_dict(node)
+            raw_label = str(md.get("verb") or node.label)
             base_glyph = raw_label.split(":", 1)[1] if raw_label.startswith("causative:") else raw_label
             req_slots = frames.get(base_glyph)
-            if req_slots and not node.roles and not node.args:
+            if req_slots:
                 for slot_name in req_slots:
+                    if _is_frame_slot_satisfied(node, base_glyph, slot_name, md):
+                        continue
                     pair = (base_glyph, slot_name)
                     if pair not in seen_pairs:
                         seen_pairs.add(pair)
@@ -1827,7 +2091,7 @@ def inspect_sem_expr_underspecification(
                                 locus_tag="OPEN_LOCUS",
                                 reason=(
                                     f"Known glyph '{base_glyph}' omits required structural slot "
-                                    f"'{slot_name}' in bare clause; cannot certify INTACT"
+                                    f"'{slot_name}'; cannot certify INTACT"
                                 ),
                             )
                         )
@@ -1869,6 +2133,24 @@ def _collect_unmapped_sem_labels(expr: SemExpr | None) -> tuple[str, ...]:
     return tuple(found)
 
 
+def _normalize_invariance_witnesses(
+    invariance_witnesses: Mapping[str, Any] | Iterable[str] | None,
+) -> dict[str, Any]:
+    """Normalize explicit invariance witnesses for ``analyze_sem_expr_tri_partition``."""
+    if invariance_witnesses is None:
+        return {}
+    if isinstance(invariance_witnesses, (str, bytes)):
+        raise TypeError("invariance_witnesses must be a Mapping or non-string Iterable of premise names")
+    _reject_float(invariance_witnesses, "invariance_witnesses")
+    if isinstance(invariance_witnesses, Mapping):
+        witnessed: dict[str, Any] = {}
+        for k, v in invariance_witnesses.items():
+            if v is not None and v is not False and str(v).strip() != "":
+                witnessed[str(k)] = v
+        return witnessed
+    return {str(item): True for item in invariance_witnesses if str(item).strip()}
+
+
 def analyze_sem_expr_tri_partition(
     expr: SemExpr | None,
     *,
@@ -1876,14 +2158,19 @@ def analyze_sem_expr_tri_partition(
     essential_premises: Sequence[str] = (),
     redundant_premises: Sequence[str] = (),
     missing_premises: Sequence[str] = (),
+    invariance_witnesses: Mapping[str, Any] | Iterable[str] | None = None,
 ) -> dict[str, Any]:
     """Project a ``SemExpr`` evaluation/ablation onto the ``WFB1`` tri-partition.
 
     Returns a float-free dictionary with ``preserved``, ``safely_omitted``,
     ``needs_guidance``, ``fate``, and ``overall_certification``.
+    Redundant premises enter ``SafelyOmitted`` only when backed by an explicit
+    ``invariance_witnesses`` entry; un-witnessed redundant premises and
+    ``needs_guidance:``-prefixed missing premises remain in ``NeedsGuidance``.
     """
     underspec = inspect_sem_expr_underspecification(expr)
     unmapped = _collect_unmapped_sem_labels(expr)
+    witness_map = _normalize_invariance_witnesses(invariance_witnesses)
 
     preserved_list = [
         {
@@ -1893,18 +2180,31 @@ def analyze_sem_expr_tri_partition(
         }
         for p in essential_premises
     ]
-    safely_omitted_list = [
-        {
-            "slot": str(r),
-            "bucket": PartitionBucket.SAFELY_OMITTED.value,
-            "scope_situation": situation_name or "current_situation",
-            "reason": "redundant in current situation (subject to ScopeGuard invalidation on shift)",
-        }
-        for r in redundant_premises
-    ]
-
+    safely_omitted_list: list[dict[str, Any]] = []
     guidance_list: list[dict[str, Any]] = [slot.to_dict() for slot in underspec]
-    seen_guidance = {f"{item['glyph']}.{item['slot']}" for item in guidance_list}
+    seen_guidance: set[str] = {f"{item['glyph']}.{item['slot']}" for item in guidance_list}
+
+    for r in redundant_premises:
+        r_s = str(r)
+        if r_s in witness_map:
+            safely_omitted_list.append({
+                "slot": r_s,
+                "bucket": PartitionBucket.SAFELY_OMITTED.value,
+                "scope_situation": situation_name or "current_situation",
+                "invariance_witness": witness_map[r_s],
+                "reason": "redundant with explicit invariance witness (subject to ScopeGuard invalidation on shift)",
+            })
+        elif r_s not in seen_guidance:
+            seen_guidance.add(r_s)
+            guidance_list.append({
+                "glyph": "",
+                "slot": r_s,
+                "kind": GuidanceKind.STRUCTURAL_UNDERSPECIFICATION.value,
+                "fate": PartitionBucket.NEEDS_GUIDANCE.value,
+                "locus_tag": "OPEN_LOCUS",
+                "reason": "redundant premise lacks invariance witness; cannot route to SafelyOmitted",
+            })
+
     for tok in unmapped:
         key = f"unmapped_yet:{tok}"
         if key not in seen_guidance:
@@ -1919,10 +2219,15 @@ def analyze_sem_expr_tri_partition(
             })
     for mp in missing_premises:
         mp_s = str(mp)
-        if mp_s not in seen_guidance and not mp_s.startswith("needs_guidance:"):
+        normalized_mp = mp_s.removeprefix("needs_guidance:")
+        if mp_s not in seen_guidance and normalized_mp not in seen_guidance:
             seen_guidance.add(mp_s)
+            seen_guidance.add(normalized_mp)
+            glyph_part = ""
+            if mp_s.startswith("needs_guidance:") and "." in normalized_mp:
+                glyph_part = normalized_mp.split(".", 1)[0]
             guidance_list.append({
-                "glyph": "",
+                "glyph": glyph_part,
                 "slot": mp_s,
                 "kind": GuidanceKind.STRUCTURAL_UNDERSPECIFICATION.value,
                 "fate": PartitionBucket.NEEDS_GUIDANCE.value,

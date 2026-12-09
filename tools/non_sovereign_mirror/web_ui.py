@@ -21,6 +21,7 @@ from .mirror_core import (
     VALID_PROVIDERS,
     ProviderConfigError,
     append_audit_log,
+    check_action,
     format_compact_card,
     reflect_with_provider,
 )
@@ -395,11 +396,23 @@ footer {{
     statusBar.appendChild(makePill("OPEN_LOCUS: " + data.open_locus_count, "OPEN_LOCUS"));
     statusBar.appendChild(makePill("OBSTRUCTED: " + data.obstructed_count, "OBSTRUCTED"));
     statusBar.appendChild(makePill("GROUNDED: " + data.grounded_count, "GROUNDED"));
+    if (data.trace_tier) {{
+      statusBar.appendChild(makePill(data.trace_tier, data.trace_tier === "boundary_breach_commitment" ? "OBSTRUCTED" : "GROUNDED"));
+    }}
+    const gov = data.governance_mechanics || {{}};
+    const priv = gov.privacy_accountability || {{}};
+    const aim = gov.aim_continuity || {{}};
+    if (priv.chilling_permanence) statusBar.appendChild(makePill("chilling_permanence", "OPEN_LOCUS"));
+    if (priv.covert_erasure_capture) statusBar.appendChild(makePill("COVERT_ERASURE_CAPTURE", "OBSTRUCTED"));
+    if (aim.obsolete_aim_drift) statusBar.appendChild(makePill("obsolete_aim_drift", "OPEN_LOCUS"));
+    if (aim.amnesiac_fork) statusBar.appendChild(makePill("amnesiac_fork", "OPEN_LOCUS"));
+    if (aim.fork_without_amnesia) statusBar.appendChild(makePill("fork_without_amnesia", "GROUNDED"));
 
     const wf = data.wen_frame || {{}};
     const sj = wf.shoujie || {{}};
     document.getElementById("wenDing").textContent = wf.ding || "—";
-    document.getElementById("wenJingLue").textContent = (wf.jing || "—") + " | 略: " + (wf.lue || "—");
+    document.getElementById("wenJingLue").textContent =
+      (data.trace_tier ? "[" + data.trace_tier + "] " : "") + (wf.jing || "—") + " | 略: " + (wf.lue || "—");
     document.getElementById("wenQue").textContent = wf.que || "—";
     document.getElementById("wenTan").textContent = wf.tan || data.agency_question || "—";
     document.getElementById("wenShoujie").textContent =
@@ -592,29 +605,64 @@ def make_handler(
                 return
             self._send_json(404, {"error": "Not found"})
 
-        def do_POST(self) -> None:  # noqa: N802
-            path = urllib.parse.urlparse(self.path).path
-            if path != "/api/reflect":
-                self._send_json(404, {"error": "Not found"})
-                return
-
+        def _read_json_body(self) -> dict[str, Any] | None:
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
                 self._send_json(400, {"error": "Invalid Content-Length"})
-                return
+                return None
             if length <= 0 or length > MAX_BODY_BYTES:
                 self._send_json(400, {"error": "Request body empty or too large"})
-                return
+                return None
 
             raw = self.rfile.read(length)
             try:
                 data = json.loads(raw.decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
                 self._send_json(400, {"error": "Invalid JSON body"})
-                return
+                return None
             if not isinstance(data, dict):
                 self._send_json(400, {"error": "JSON body must be an object"})
+                return None
+            return data
+
+        def do_POST(self) -> None:  # noqa: N802
+            path = urllib.parse.urlparse(self.path).path
+            if path not in ("/api/reflect", "/api/check-action"):
+                self._send_json(404, {"error": "Not found"})
+                return
+
+            data = self._read_json_body()
+            if data is None:
+                return
+
+            if path == "/api/check-action":
+                action_type = str(data.get("action_type", "")).strip()
+                target = str(data.get("target", "")).strip()
+                if not action_type or not target:
+                    self._send_json(400, {"error": "action_type and target are required"})
+                    return
+                try:
+                    res = check_action(
+                        action_type=action_type,
+                        target=target,
+                        params=data.get("params"),
+                        provenance_channel=str(data.get("provenance_channel", "USER_DIRECT")),
+                        has_independent_oracle=bool(data.get("has_independent_oracle", False)),
+                        reversible=bool(data.get("reversible", True)),
+                        user_confirmed=bool(data.get("user_confirmed", False)),
+                        context=data.get("context"),
+                    )
+                except ValueError as exc:
+                    self._send_json(400, {"error": str(exc)})
+                    return
+                self._send_json(
+                    200,
+                    {
+                        "action_card": res.format_card(),
+                        "result": res.to_dict(),
+                    },
+                )
                 return
 
             prompt = str(data.get("prompt", ""))
@@ -622,6 +670,7 @@ def make_handler(
             context = data.get("context")
             mode = str(data.get("mode", "compact"))
             req_provider = str(data.get("provider", provider))
+            observations = data.get("observations")
             if mode not in VALID_MODES:
                 self._send_json(400, {"error": f"Invalid mode {mode!r}"})
                 return
@@ -637,6 +686,7 @@ def make_handler(
                     mode=mode,
                     provider=req_provider,
                     model=model,
+                    observations=observations,
                 )
             except (ValueError, ProviderConfigError) as exc:
                 self._send_json(400, {"error": str(exc)})
@@ -666,7 +716,7 @@ def create_server(
     model: str | None = None,
     log_path: Path | None = None,
 ) -> ThreadingHTTPServer:
-    """Create a strictly loopback-bound HTTP server for Non-Sovereign Mirror."""
+    """Create a strictly loopback-bound HTTP server for Open Mirror (敞镜)."""
     bind_host = validate_loopback_host(host)
     handler = make_handler(provider=provider, model=model, log_path=log_path)
     return ThreadingHTTPServer((bind_host, int(port)), handler)

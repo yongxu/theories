@@ -2,7 +2,7 @@ import Becoming.ConditionalWeights
 import Becoming.Narrowing
 import Becoming.Routes
 import Becoming.FinerTraces
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # How often the first fitting rule has low agreement
@@ -441,7 +441,7 @@ theorem copied_does_not_decay [DecidableEq X] (w : X → Nat) (xs : List X) (e :
 /-- Every in-range coordinate of a copied record has the source mass on every Boolean event. -/
 theorem copied_keeps_law [DecidableEq X] (w : X → Nat) (xs : List X) (e : X → Bool)
     (m : Nat) (i : Fin m) (d : Distinct xs) :
-    mass (draws xs m) (copyWeight w) (fun c => (Copying.nth c i.val).any (fun p => e p.1)) =
+    mass (draws xs m) (copyWeight w) (fun c => (CoreHelpers.nth c i.val).any (fun p => e p.1)) =
       mass xs w e := by
   cases m with
   | zero => exact absurd i.isLt (Nat.not_lt_zero _)
@@ -449,7 +449,7 @@ theorem copied_keeps_law [DecidableEq X] (w : X → Nat) (xs : List X) (e : X �
     rw [copied_event w xs d]
     apply mass_congr
     intro x
-    have read (k j : Nat) (lt : j < k) : Copying.nth (List.replicate k (x, ())) j = some (x, ()) := by
+    have read (k j : Nat) (lt : j < k) : CoreHelpers.nth (List.replicate k (x, ())) j = some (x, ()) := by
       induction k generalizing j with
       | zero => exact absurd lt (Nat.not_lt_zero j)
       | succ k ih =>

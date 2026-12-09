@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ExchangeLawRepresentation` (`Row EXR1`, 5 L1 `0`-axiom `Init`-only modules).
+"""Hardened `-B -O`-safe verifier for `ExchangeLawRepresentation` (`Row EXR1`, 7 L1 `0`-axiom `Init`-only modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Enforces without touching `Becoming.*`, `FOUNDATION-FREEZE-v1.json`, `08-METHOD.md`,
 `records/`, `regions.json`, `tests.json`, or global generated hotspots:
 1. Stateful lexical comment, string, & char-literal stripper (`/- /- ... -/ -/`, `-- ...`, `"..."`, `'...'`).
 2. Forbidden-token, `MARKET_WORDS`, literal home-path, strict import allowlist, and Gate 2/3a/3b/3c/4
-   scanner across all 5 `ExchangeLawRepresentation` modules.
+   scanner across all 7 `ExchangeLawRepresentation` modules.
 3. Unmodified `.olean` compilation under `leanprover/lean4:v4.30.0-rc2` (`-DwarningAsError=true`,
    `LEAN_NUM_THREADS=1`, `BECOMING_LEAN_THREADS=1`, `BECOMING_LEAN_SLOTS=1`, `BECOMING_JOBS=1`,
    0 errors, 0 warnings), explicitly serialized on `BO10` `lean-light-*.lock` (`lane="light"`),
@@ -117,6 +117,8 @@ MODULES: tuple[tuple[str, str], ...] = (
     ("ExchangeLawRepresentation.RepresentationObstructionWalls", "ExchangeLawRepresentation/RepresentationObstructionWalls.lean"),
     ("ExchangeLawRepresentation.GeneralizedUnfoldingSpine", "ExchangeLawRepresentation/GeneralizedUnfoldingSpine.lean"),
     ("ExchangeLawRepresentation.GrammarLiftingBoundary", "ExchangeLawRepresentation/GrammarLiftingBoundary.lean"),
+    ("ExchangeLawRepresentation.OrderedScaleLifting", "ExchangeLawRepresentation/OrderedScaleLifting.lean"),
+    ("ExchangeLawRepresentation.CausalConeSelectionBarrier", "ExchangeLawRepresentation/CausalConeSelectionBarrier.lean"),
     ("ExchangeLawRepresentation", "ExchangeLawRepresentation.lean"),
 )
 
@@ -165,6 +167,40 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.EvaluativeIndependence",
         "ExchangeLawRepresentation.GeneralizedUnfoldingSpine",
     }),
+    "ExchangeLawRepresentation.OrderedScaleLifting": frozenset({
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.World",
+        "Becoming.Reading",
+        "Becoming.OverExchange",
+        "Becoming.Transmission",
+        "Becoming.Counterfactual",
+        "Becoming.Frontier",
+        "Becoming.Optimum",
+        "Becoming.RegimeMargin",
+        "ExchangeLawRepresentation.LocalExchangeCharacterization",
+        "ExchangeLawRepresentation.RepresentationObstructionWalls",
+        "ExchangeLawRepresentation.GeneralizedUnfoldingSpine",
+        "ExchangeLawRepresentation.GrammarLiftingBoundary",
+    }),
+    "ExchangeLawRepresentation.CausalConeSelectionBarrier": frozenset({
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.World",
+        "Becoming.Testing",
+        "Becoming.Selection",
+        "Becoming.SelectionGap",
+        "Becoming.Observation",
+        "Becoming.Counterfactual",
+        "ExchangeLawRepresentation.LocalExchangeCharacterization",
+        "ExchangeLawRepresentation.RepresentationObstructionWalls",
+        "ExchangeLawRepresentation.GeneralizedUnfoldingSpine",
+        "ExchangeLawRepresentation.GrammarLiftingBoundary",
+    }),
     "ExchangeLawRepresentation": frozenset({
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
@@ -173,6 +209,8 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "ExchangeLawRepresentation.RepresentationObstructionWalls",
         "ExchangeLawRepresentation.GeneralizedUnfoldingSpine",
         "ExchangeLawRepresentation.GrammarLiftingBoundary",
+        "ExchangeLawRepresentation.OrderedScaleLifting",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier",
     }),
 }
 
@@ -218,6 +256,45 @@ EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
         "ExchangeLawRepresentation.GrammarLiftingBoundary.exchange_representation_cannot_entail_normative",
         "ExchangeLawRepresentation.GrammarLiftingBoundary.relational_unfolding_cannot_entail_unrestricted",
     }),
+    "ExchangeLawRepresentation.OrderedScaleLifting": frozenset({
+        "ExchangeLawRepresentation.OrderedScaleLifting.dyadicOrderedScale_interchange",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_drawdown_margin_le",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_excess_draw_margin",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_sublevel_closed_gfp",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_optimum_least_of_room",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_optimum_broken_iff",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_mutual_beyond_drain_le",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_falls_at_most",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_falls_within",
+        "ExchangeLawRepresentation.OrderedScaleLifting.nat_archimedean_threshold_drain",
+        "ExchangeLawRepresentation.OrderedScaleLifting.dyadic_zeno_scale_free_invariance",
+        "ExchangeLawRepresentation.OrderedScaleLifting.dyadic_halving_escapes_fixed_quantum",
+        "ExchangeLawRepresentation.OrderedScaleLifting.withRest_no_new_dependence",
+        "ExchangeLawRepresentation.OrderedScaleLifting.readOffExchange_no_new_dependence",
+        "ExchangeLawRepresentation.OrderedScaleLifting.exchangeLaw_no_new_dependence",
+        "ExchangeLawRepresentation.OrderedScaleLifting.withAct_optimum_beyond",
+        "ExchangeLawRepresentation.OrderedScaleLifting.withAct_mutual_beyond",
+        "ExchangeLawRepresentation.OrderedScaleLifting.withAct_course_lost_iff",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_prefix_noncertification",
+        "ExchangeLawRepresentation.OrderedScaleLifting.scale_dynamics_cannot_entail_normative",
+    }),
+    "ExchangeLawRepresentation.CausalConeSelectionBarrier": frozenset({
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.causalCone_backward_closed",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.causalCone_forward_closed",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_agree_modal_closed",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_unselected_beyond_coupling",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_unexcluded_beyond_coupling",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_apart_only_downstream",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.cone_act_courses_unselected",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.withinCoupling_iff_causalCone",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.flow_cone_unselected_and_unexcluded",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.wall1_inf_simultaneous_cone_blindness",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.wall2_indefinite_switch_cone_invariance",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.wall4_dense_dyadic_cone_blindness",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.wall5_specker_contextual_cone_invariance",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.causal_cone_prefix_noncertification",
+        "ExchangeLawRepresentation.CausalConeSelectionBarrier.causal_cone_dynamics_cannot_entail_normative",
+    }),
     "ExchangeLawRepresentation": frozenset({
         "ExchangeLawRepresentation.exchangeLawRepresentationMasterWitness_holds",
         "ExchangeLawRepresentation.exchange_law_representation_dual_boundaries",
@@ -252,9 +329,13 @@ L1_SEARCH_DIRS: tuple[Path, ...] = (
 SCOPE = (
     "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `EXR1` "
     "(`ExchangeLawRepresentation`: LocalExchangeCharacterization, RepresentationObstructionWalls, "
-    "GeneralizedUnfoldingSpine, GrammarLiftingBoundary, and root ExchangeLawRepresentation.lean), "
+    "GeneralizedUnfoldingSpine, GrammarLiftingBoundary, OrderedScaleLifting, "
+    "CausalConeSelectionBarrier, and root ExchangeLawRepresentation.lean), "
     "resolving `08-METHOD.md` Item 1's exact `World ↔ ExchangeLaw` slice, 6 constructive obstruction walls, "
-    "`RelationalUnfolding` generalization below `ExchangeLaw`, and `ScaleTwin` arithmetic irreducibility. "
+    "`RelationalUnfolding` generalization below `ExchangeLaw`, `ScaleTwin` arithmetic irreducibility, "
+    "scale-polymorphic drawdown/Optimum/RegimeMargin lifts with scale-free vs Archimedean separation, "
+    "K3 arbitrary-`ExchangeLaw` lifts (`no_new_dependence`, `withAct`), and `RelationalUnfolding.edge` "
+    "causal-cone selection barriers across Walls 1, 2, 4, and 5. "
     "Disjoint from `Becoming.*` Core, `RemainingFormalClosures`, `records/`, `tests.json`, and sibling sessions. "
     "Limitations & failure walls (Rule 2): empirical correspondence with real systems is outside the proof; "
     "finite prefixes never certify eternal local exchange or causal-order invariance (`验 ⊭`); "

@@ -1,3 +1,6 @@
+{"name": "Becoming.Commutes.append", "uses": []}
+{"name": "Becoming.Commutes.keeps", "uses": ["Becoming.swapAt_lt", "Becoming.swapAt_swapAt"]}
+{"name": "Becoming.Commutes.of_iff", "uses": []}
 {"name": "Becoming.EachStep.always", "uses": []}
 {"name": "Becoming.EachStep.append", "uses": []}
 {"name": "Becoming.EachStep.mono", "uses": []}
@@ -64,8 +67,9 @@
 {"name": "Becoming.Footprinted.converse", "uses": ["Becoming.Flow.SameExchange.symm", "Becoming.Flow.SameExchange.trans", "Becoming.Footprinted.converse_webs", "Becoming.Footprinted.reorder_exchange", "Becoming.Footprinted.sorts", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.le_dest", "Becoming.origin_place"]}
 {"name": "Becoming.Footprinted.converse_webs", "uses": ["Becoming.Footprinted.reorder_before", "Becoming.Footprinted.reorder_contains", "Becoming.Footprinted.reorder_shows", "Becoming.Footprinted.reorder_touch", "Becoming.Web.SameAt.symm", "Becoming.Web.SameAt.trans"]}
 {"name": "Becoming.Footprinted.disjoint", "uses": []}
-{"name": "Becoming.Footprinted.first_free", "uses": []}
-{"name": "Becoming.Footprinted.lowered_keeps", "uses": ["Becoming.Footprinted.Joined.symm", "Becoming.Footprinted.Precedes.lt", "Becoming.Footprinted.lowered_origin", "Becoming.Footprinted.precedes_place", "Becoming.Footprinted.reorder_joined", "Becoming.place_origin"]}
+{"name": "Becoming.Footprinted.first_free", "uses": ["Becoming.KeepsOrder.first_free"]}
+{"name": "Becoming.Footprinted.independent_iff_commutes", "uses": ["Becoming.Commutes.of_iff", "Becoming.Footprinted.commute_contains", "Becoming.Footprinted.commute_joined"]}
+{"name": "Becoming.Footprinted.lowered_keeps", "uses": ["Becoming.Footprinted.Joined.symm", "Becoming.Footprinted.independent_iff_commutes", "Becoming.Footprinted.reorder_joined", "Becoming.lowered_keepsOrder"]}
 {"name": "Becoming.Footprinted.lowered_origin", "uses": ["Becoming.place_lowering_outside", "Becoming.place_lowering_top", "Becoming.place_origin"]}
 {"name": "Becoming.Footprinted.lowered_place", "uses": ["Becoming.lt_of_le_ne", "Becoming.place_lowering_below", "Becoming.place_lowering_outside"]}
 {"name": "Becoming.Footprinted.lowered_reindexes", "uses": ["Becoming.Footprinted.lowered_origin", "Becoming.Footprinted.lowered_place", "Becoming.lt_of_le_ne", "Becoming.origin_place", "Becoming.place_origin"]}
@@ -86,13 +90,14 @@
 {"name": "Becoming.Footprinted.reorder_taking_iff", "uses": ["Becoming.Footprinted.commute_contains", "Becoming.Footprinted.commute_taking_iff"]}
 {"name": "Becoming.Footprinted.reorder_touch", "uses": []}
 {"name": "Becoming.Footprinted.reorder_transmits_iff", "uses": ["Becoming.Footprinted.commute_contains", "Becoming.Footprinted.commute_transmits_iff"]}
-{"name": "Becoming.Footprinted.sorts", "uses": ["Becoming.Footprinted.sorts_step", "Becoming.le_dest"]}
-{"name": "Becoming.Footprinted.sorts_iff", "uses": ["Becoming.Footprinted.Independent.keeps", "Becoming.Footprinted.sorts"]}
-{"name": "Becoming.Footprinted.sorts_step", "uses": ["Becoming.EachStep.append", "Becoming.EachStep.mono", "Becoming.Footprinted.Independent.append", "Becoming.Footprinted.first_free", "Becoming.Footprinted.lowered_keeps", "Becoming.Footprinted.lowered_place", "Becoming.Footprinted.lowered_reindexes", "Becoming.Footprinted.lowering_independent", "Becoming.Footprinted.reorder_contains", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.lowering_within", "Becoming.origin_place", "Becoming.place_append", "Becoming.place_fixed", "Becoming.place_lowering_top"]}
+{"name": "Becoming.Footprinted.sorts", "uses": ["Becoming.Footprinted.Joined.symm", "Becoming.Footprinted.independent_iff_commutes", "Becoming.sorts_by"]}
+{"name": "Becoming.Footprinted.sorts_iff", "uses": ["Becoming.Footprinted.Joined.symm", "Becoming.Footprinted.independent_iff_commutes", "Becoming.Footprinted.sorts", "Becoming.sorts_by_iff"]}
+{"name": "Becoming.Footprinted.sorts_step", "uses": ["Becoming.Commutes.of_iff", "Becoming.Footprinted.Joined.symm", "Becoming.Footprinted.independent_iff_commutes", "Becoming.Footprinted.lowering_independent", "Becoming.Footprinted.reorder_contains", "Becoming.Footprinted.reorder_joined", "Becoming.KeepsOrder.first_free", "Becoming.sorts_step_by"]}
 {"name": "Becoming.Footprinted.split", "uses": ["Becoming.Footprinted.disjoint"]}
 {"name": "Becoming.Footprinted.taking_of_shows", "uses": ["Becoming.Flow.SameExchange.mem", "Becoming.Footprinted.touched_of_mem"]}
 {"name": "Becoming.Footprinted.touched_of_mem", "uses": []}
 {"name": "Becoming.Footprinted.transmits_of_shows", "uses": ["Becoming.Flow.SameExchange.mem", "Becoming.Footprinted.touched_of_mem"]}
+{"name": "Becoming.KeepsOrder.first_free", "uses": []}
 {"name": "Becoming.Moved.at_first", "uses": ["Becoming.ne_first"]}
 {"name": "Becoming.Moved.at_last", "uses": ["Becoming.ne_last"]}
 {"name": "Becoming.Moved.away", "uses": ["Becoming.ne_succ_of_ne"]}
@@ -150,6 +155,8 @@
 {"name": "Becoming.cond_of_false", "uses": []}
 {"name": "Becoming.cond_of_true", "uses": []}
 {"name": "Becoming.eq_iff_of_sides", "uses": []}
+{"name": "Becoming.lowered_keepsOrder", "uses": ["Becoming.Commutes.keeps", "Becoming.Footprinted.lowered_origin", "Becoming.place_origin"]}
+{"name": "Becoming.lowering_commutes", "uses": ["Becoming.swapAt_first", "Becoming.swapAt_of_lt"]}
 {"name": "Becoming.lowering_within", "uses": []}
 {"name": "Becoming.lt_of_le_ne", "uses": []}
 {"name": "Becoming.moved_of_side", "uses": []}
@@ -163,6 +170,9 @@
 {"name": "Becoming.place_lowering_outside", "uses": ["Becoming.swapAt_away"]}
 {"name": "Becoming.place_lowering_top", "uses": ["Becoming.swapAt_second"]}
 {"name": "Becoming.place_origin", "uses": ["Becoming.swapAt_swapAt"]}
+{"name": "Becoming.sorts_by", "uses": ["Becoming.le_dest", "Becoming.sorts_step_by"]}
+{"name": "Becoming.sorts_by_iff", "uses": ["Becoming.Commutes.keeps", "Becoming.sorts_by"]}
+{"name": "Becoming.sorts_step_by", "uses": ["Becoming.Commutes.append", "Becoming.EachStep.append", "Becoming.EachStep.mono", "Becoming.Footprinted.lowered_place", "Becoming.Footprinted.lowered_reindexes", "Becoming.KeepsOrder.first_free", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.lowered_keepsOrder", "Becoming.lowering_commutes", "Becoming.lowering_within", "Becoming.origin_place", "Becoming.place_append", "Becoming.place_fixed", "Becoming.place_lowering_top"]}
 {"name": "Becoming.swapAt_away", "uses": []}
 {"name": "Becoming.swapAt_first", "uses": []}
 {"name": "Becoming.swapAt_lt", "uses": ["Becoming.lt_of_le_ne", "Becoming.swapAt_away", "Becoming.swapAt_first", "Becoming.swapAt_of_gt", "Becoming.swapAt_second"]}

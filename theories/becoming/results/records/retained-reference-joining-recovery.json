@@ -203,7 +203,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JoiningRoles.lean",
       "role": "proof",
-      "sha256": "3b99a0dc4c6b8958f8f79b019a3fa94eee3d9733a12deef5e2c0d36a138bfcda",
+      "sha256": "549f1ca59293d03f66da265f7b51d4ef411703581401b0f330436eb1e29e7cdb",
       "declarations": [
         "Becoming.Joining.retained_pair_matches_of_em",
         "Becoming.Fragment.once_retained_apart",
@@ -254,7 +254,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Joining.lean",
       "role": "proof",
-      "sha256": "db9cf002c75c639f72fdf4c9875601be49c16d34b7f9866484878670a07072e1",
+      "sha256": "f6ae6d7cb2e0c1e2b439103fffa67e1ff11884f5443f5630ba095226e00b430d",
       "declarations": [
         "Becoming.Joining.retainedFrame",
         "Becoming.Joining.retained_history_matches",
@@ -269,7 +269,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
+      "sha256": "d65773a4592bd07bc2942b559242782e3f08d0e89bbaace823b21abfd6b55fc7",
       "declarations": [
         "Becoming.ListTests.length_append"
       ]
@@ -285,7 +285,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {

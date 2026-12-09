@@ -2,7 +2,7 @@ import Becoming.Commuting
 import Becoming.CrossSituational
 import Becoming.IdentificationRuns
 import Becoming.Mechanism
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Shared codes: a code formed between formations, imposed on them, and written back
@@ -1179,7 +1179,7 @@ theorem nextCohort_of_resolved {rs : List R} {e : M} (h : resolve bears offers r
 theorem resolve_written [DecidableEq M] (exact : WritesExactly bears offers writes) (distinct : Distinct rep)
     {e : M} (mem : e ∈ rep) : resolve bears offers rep [writes e] = some e :=
   (resolves_iff distinct).mpr
-    ⟨mem, fun _ inr _ => (mem_singleton inr) ▸ (exact e).2.1,
+    ⟨mem, fun _ inr _ => (ListTests.mem_singleton_iff.mp inr) ▸ (exact e).2.1,
      fun m _ ne => ⟨writes e, .head [], (exact e).1, (exact e).2.2 m ne⟩⟩
 
 /-- **A resolution written back rests.** Where the records resolve the form to `e`, every later
@@ -1249,13 +1249,13 @@ theorem omitted_rest [DecidableEq M] (exact : WritesExactly bears offers writes)
   ⟨fun mem =>
     have offered := (mem_candidates.mp (rest ▸ mem)).2 (writes e) (.head []) (exact e).1
     bool_false_ne_true ((exact e).2.2 t ne) offered,
-   rest ▸ mem_candidates.mpr ⟨resolve_mem h, fun _ inr _ => (mem_singleton inr) ▸ (exact e).2.1⟩⟩
+   rest ▸ mem_candidates.mpr ⟨resolve_mem h, fun _ inr _ => (ListTests.mem_singleton_iff.mp inr) ▸ (exact e).2.1⟩⟩
 
 /-- **Records kept from before bar a different resolution.** Where earlier records resolve the
 form to `e` and are kept, the records with any later ones resolve it to `e` or not at all. -/
 theorem kept_bars {rs more : List R} {e e' : M} (h : resolve bears offers rep rs = some e)
     (h' : resolve bears offers rep (rs ++ more) = some e') : e' = e :=
-  mem_singleton ((unique_eq_some_iff.mp h) ▸
+  ListTests.mem_singleton_iff.mp ((unique_eq_some_iff.mp h) ▸
     narrows (more := more) ((unique_eq_some_iff.mp h') ▸ List.Mem.head []))
 
 /-- Records only added to: each step appends the records it adds. -/
@@ -1635,7 +1635,7 @@ theorem exact : WritesExactly (fun _ : Nat => true) offersOne id :=
 theorem zero_ne_one : (0 : Nat) ≠ 1 := fun h => Bool.noConfusion (congrArg (fun n => Nat.beq n 0) h)
 
 theorem distinct : Distinct rep :=
-  ⟨fun mem => zero_ne_one (CrossSituational.mem_singleton mem), (fun mem => nomatch mem), trivial⟩
+  ⟨fun mem => zero_ne_one (ListTests.mem_singleton_iff.mp mem), (fun mem => nomatch mem), trivial⟩
 
 /-- Records of the earlier sense resolve the form to it, and written back it rests. -/
 theorem earlier_rests (n : Nat) :

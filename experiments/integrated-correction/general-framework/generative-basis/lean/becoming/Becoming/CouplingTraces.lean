@@ -1,6 +1,6 @@
 import Becoming.FormedLoops
 import Becoming.Frame
-import Becoming.LegacyPrelude
+import Becoming.GrammarLaws
 
 /-!
 # Coupling traces: couplings read as the steps of a process
@@ -107,7 +107,7 @@ theorem chain_iff_trace : ∀ (j : Nat) {e c : X},
         | ⟨m, first, rest⟩ =>
           match (chain_iff_trace j (e := m) (c := c)).mpr ⟨as, Nat.succ.inj len, rest⟩ with
           | ⟨v, start, ends, steps⟩ =>
-            ⟨Settling.consAct e v, rfl, ends, fun i lt => match i, lt with
+            ⟨GrammarLaws.prepend e v, rfl, ends, fun i lt => match i, lt with
               | 0, _ => ⟨a, Eq.subst (motive := fun x => P.step e a x) start.symm first⟩
               | i + 1, lt => steps i (Nat.lt_of_succ_lt_succ lt)⟩⟩
 

@@ -2,7 +2,6 @@ import Becoming.Frequency
 import Becoming.Lasting
 import Becoming.Prelude
 import Becoming.Rejoining
-import Becoming.LegacyPrelude
 
 /-!
 # LoopReturn: whether a loop closes, keeps or widens a difference
@@ -298,7 +297,7 @@ theorem sub_const_closes {f : Nat → Nat} {c d n : Nat} (sub : ∀ x, f x = x -
 closing turn is the least `n` with `n * c ≥ d`; with `c = 0` there is none for a positive `d`. -/
 theorem sub_const_open {f : Nat → Nat} {c d n : Nat} (sub : ∀ x, f x = x - c)
     (short : n * c < d) : 0 < (Law.run f d).state n :=
-  Nat.lt_of_lt_of_le (SupportGated.sub_pos_of_lt short) (Nat.le_of_eq (orbit_sub_const sub d n).symm)
+  Nat.lt_of_lt_of_le (Naturals.sub_pos_of_lt short) (Nat.le_of_eq (orbit_sub_const sub d n).symm)
 
 /-- **The bound `d` is exact.** `Nat.pred` keeps no difference and is below every positive one, and
 under it the course is positive at every turn before `d`. -/

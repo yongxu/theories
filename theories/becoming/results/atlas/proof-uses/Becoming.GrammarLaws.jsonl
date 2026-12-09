@@ -32,6 +32,7 @@
 {"name": "Becoming.GrammarLaws.length_keep", "uses": []}
 {"name": "Becoming.GrammarLaws.length_replicate", "uses": []}
 {"name": "Becoming.GrammarLaws.line_ends_unrefuted", "uses": ["Becoming.not_not_all", "Becoming.«线终不过所列»"]}
+{"name": "Becoming.GrammarLaws.loss_passes_juncture_steps", "uses": ["Becoming.«及当且仅当一步而所闭»", "Becoming.«所闭之传递»", "Becoming.«所闭当且仅当同一或及»", "Becoming.«所闭当且仅当有迭»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.GrammarLaws.mem_keep", "uses": []}
 {"name": "Becoming.GrammarLaws.mem_middle", "uses": []}
 {"name": "Becoming.GrammarLaws.mem_of_removed", "uses": []}
@@ -61,9 +62,24 @@
 {"name": "Becoming.Kernel.Modal.closed_iff_grammar_closed", "uses": []}
 {"name": "Becoming.Kernel.Modal.contextEq_is_grammar_class", "uses": []}
 {"name": "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure", "uses": ["Becoming.Kernel.Modal.closed_closure", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.acyclic_exists_local_beginning", "uses": ["Becoming.acyclic_iff_no_nonempty_hasPredecessors"]}
+{"name": "Becoming.acyclic_iff_no_nonempty_hasPredecessors", "uses": ["Becoming.Kernel.FiniteCounting.exists_cycle_iff_nonempty", "Becoming.reach_exists_pathVerts", "Becoming.«保之及»"]}
+{"name": "Becoming.constancy_along_traces", "uses": ["Becoming.Kernel.Enriched.VSimulation.trace_sim"]}
+{"name": "Becoming.constancy_iff_self_simulation", "uses": ["Becoming.Kernel.Enriched.VSimulation.step_sim", "Becoming.«有常之逐点»"]}
+{"name": "Becoming.core_iff_self_simulation", "uses": ["Becoming.constancy_iff_self_simulation"]}
+{"name": "Becoming.dissipative_step_iff_paired", "uses": ["Becoming.«守数当且仅当可对»"]}
+{"name": "Becoming.dissipative_stretch_paired", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.stretch_paired_le", "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_eq_total", "Becoming.Kernel.DissipativeOpen.natEqScale_interchange", "Becoming.Naturals.add_congr", "Becoming.«程守数当且仅当可对»"]}
+{"name": "Becoming.distinct_around_not_not", "uses": ["Becoming.mem_cons_cases"]}
 {"name": "Becoming.kept_onward", "uses": ["Becoming.le_dest", "Becoming.«线则所闭»", "Becoming.«闭含所闭»"]}
+{"name": "Becoming.pairingDissipative_stretch_eq", "uses": ["Becoming.«对之程»", "Becoming.«对则守数»"]}
+{"name": "Becoming.reach_exists_pathVerts", "uses": ["Becoming.mem_cons_cases"]}
 {"name": "Becoming.strictJoin_irrefl", "uses": []}
 {"name": "Becoming.strictJoin_trans", "uses": []}
+{"name": "Becoming.unfoldExt_acyclic", "uses": ["Becoming.unfoldExt_trans"]}
+{"name": "Becoming.unfoldExt_of_lt", "uses": ["Becoming.Kernel.Diagonal.Unfolds.chases", "Becoming.Kernel.Diagonal.Unfolds.incomplete", "Becoming.Kernel.Diagonal.Unfolds.keeps_on", "Becoming.gap_of_lt"]}
+{"name": "Becoming.unfoldExt_step", "uses": ["Becoming.Kernel.Diagonal.Unfolds.chases", "Becoming.Kernel.Diagonal.Unfolds.incomplete", "Becoming.Kernel.Diagonal.Unfolds.keeps"]}
+{"name": "Becoming.unfoldExt_trans", "uses": []}
+{"name": "Becoming.unfoldExt_yan", "uses": ["Becoming.unfoldExt_step", "Becoming.yan_of_line"]}
 {"name": "Becoming.«一之对»", "uses": ["Becoming.«对之长»", "Becoming.«等长则一对»"]}
 {"name": "Becoming.«一对而静不对之例»", "uses": ["Becoming.«对则不越域守数»", "Becoming.«等长则一对»"]}
 {"name": "Becoming.«不穷则迭»", "uses": ["Becoming.«迭之末步»", "Becoming.«迭则同一或及»"]}
@@ -73,7 +89,7 @@
 {"name": "Becoming.«保之所闭»", "uses": []}
 {"name": "Becoming.«借步之所闭在二所闭»", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«像之同行»", "uses": ["Becoming.«同行之逐点»"]}
-{"name": "Becoming.«像定后当且仅当同行»", "uses": ["Becoming.«同行之逐点»"]}
+{"name": "Becoming.«像定后当且仅当同行»", "uses": ["Becoming.Kernel.Modal.quotRel_functional_iff", "Becoming.«同行之逐点»"]}
 {"name": "Becoming.«入当且仅当有不返»", "uses": ["Becoming.«及之传递»", "Becoming.«闭之及»"]}
 {"name": "Becoming.«入而屡之例»", "uses": ["Becoming.«有后不返则入»"]}
 {"name": "Becoming.«入而返之例»", "uses": []}
@@ -100,6 +116,7 @@
 {"name": "Becoming.«后不定则核可不同行»", "uses": ["Becoming.«静有常»"]}
 {"name": "Becoming.«后者在后则所列亡者亡»", "uses": ["Becoming.GrammarLaws.any_false_of", "Becoming.GrammarLaws.any_true_of_mem", "Becoming.GrammarLaws.mem_keep", "Becoming.ListTests.not_true_iff"]}
 {"name": "Becoming.«四比之周»", "uses": []}
+{"name": "Becoming.«失必经机»", "uses": ["Becoming.GrammarLaws.loss_passes_juncture_steps", "Becoming.«所闭之自反»", "Becoming.«所闭当且仅当有迭»"]}
 {"name": "Becoming.«存承之迭»", "uses": ["Becoming.«承之迭»", "Becoming.«迭内即静或缘之迭»"]}
 {"name": "Becoming.«守数当且仅当可对»", "uses": ["Becoming.GrammarLaws.length_replicate", "Becoming.ListTests.length_append", "Becoming.Naturals.add_congr", "Becoming.«一之对»", "Becoming.«对则守数»"]}
 {"name": "Becoming.«定前之逐点»", "uses": []}
@@ -142,8 +159,9 @@
 {"name": "Becoming.«对则双闭域守数»", "uses": ["Becoming.GrammarLaws.uncrossed_of_closed", "Becoming.«对则不越域守数»"]}
 {"name": "Becoming.«对则守数»", "uses": ["Becoming.ListTests.length_append", "Becoming.«对之长»"]}
 {"name": "Becoming.«对而单闭域不守数之例»", "uses": []}
+{"name": "Becoming.«尽_iff_lfp»", "uses": []}
 {"name": "Becoming.«尽则不屡»", "uses": ["Becoming.«尽则不或屡»", "Becoming.«屡则或屡»"]}
-{"name": "Becoming.«尽则不或屡»", "uses": ["Becoming.le_dest", "Becoming.«线或在所闭»"]}
+{"name": "Becoming.«尽则不或屡»", "uses": ["Becoming.Kernel.Modal.lfp_box_closure_nonrecurrent", "Becoming.Kernel.Modal.lfp_mono", "Becoming.«尽_iff_lfp»"]}
 {"name": "Becoming.«局定后则有常当且仅当同行可续»", "uses": ["Becoming.«同行可续则有常»", "Becoming.«有常则可续»", "Becoming.«有常局定后则同行»"]}
 {"name": "Becoming.«屡则或屡»", "uses": []}
 {"name": "Becoming.«广不可逆»", "uses": ["Becoming.«逾则不则»"]}
@@ -152,7 +170,10 @@
 {"name": "Becoming.«广则非杂»", "uses": ["Becoming.«逾则不则»"]}
 {"name": "Becoming.«广则非齐»", "uses": ["Becoming.«逾则不则»"]}
 {"name": "Becoming.«广非自»", "uses": ["Becoming.«则之自反»", "Becoming.«逾则不则»"]}
+{"name": "Becoming.«延_iff_gfp_diamond»", "uses": []}
 {"name": "Becoming.«延_iff_gfp»", "uses": []}
+{"name": "Becoming.«延尽不并_of_kernel»", "uses": ["Becoming.Kernel.Modal.lfp_box_not_gfp_diamond", "Becoming.«尽_iff_lfp»", "Becoming.«延_iff_gfp_diamond»"]}
+{"name": "Becoming.«息_iff_lfp»", "uses": []}
 {"name": "Becoming.«或有后则或迭»", "uses": ["Becoming.«迭之末步»"]}
 {"name": "Becoming.«所覆后亡屡则有生»", "uses": ["Becoming.GrammarLaws.fixed_of_noSplit", "Becoming.GrammarLaws.found", "Becoming.GrammarLaws.found_or_all", "Becoming.GrammarLaws.trace", "Becoming.le_dest", "Becoming.«线亡不过所列»"]}
 {"name": "Becoming.«所覆后亡屡则生未否»", "uses": ["Becoming.GrammarLaws.found_unrefuted", "Becoming.«间无生则间亡不过所覆»"]}
@@ -165,8 +186,11 @@
 {"name": "Becoming.«所闭之证»", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«所闭之逆»", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«所闭之闭»", "uses": ["Becoming.«所闭之传递»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.«所闭即最狭闭域»", "uses": ["Becoming.«所闭之自反»", "Becoming.«所闭之闭»"]}
 {"name": "Becoming.«所闭当且仅当同一或及»", "uses": ["Becoming.«及之传递»", "Becoming.«及之所闭»", "Becoming.«所闭之自反»"]}
 {"name": "Becoming.«所闭当且仅当有迭»", "uses": ["Becoming.«及即迭»", "Becoming.«所闭当且仅当同一或及»", "Becoming.«迭则同一或及»"]}
+{"name": "Becoming.«所闭承之合»", "uses": ["Becoming.«承之合»"]}
+{"name": "Becoming.«承之合»", "uses": []}
 {"name": "Becoming.«承之迭»", "uses": ["Becoming.«迭之末步»"]}
 {"name": "Becoming.«无后者不入亦不返»", "uses": []}
 {"name": "Becoming.«有后不返则入»", "uses": ["Becoming.«入当且仅当有不返»"]}
@@ -181,7 +205,9 @@
 {"name": "Becoming.«有限遍后定后则定前当且仅当皆返»", "uses": ["Becoming.«有限遍后定前则皆返»", "Becoming.«皆返定后则定前»"]}
 {"name": "Becoming.«杂之对称»", "uses": []}
 {"name": "Becoming.«止而不入之例»", "uses": ["Becoming.«定后则返者不入»", "Becoming.«尽则不屡»"]}
+{"name": "Becoming.«生生_iff_gfp_diamond»", "uses": []}
 {"name": "Becoming.«生生_iff_gfp»", "uses": []}
+{"name": "Becoming.«生生不息_of_kernel»", "uses": ["Becoming.Kernel.Modal.lfp_box_not_gfp_diamond", "Becoming.«息_iff_lfp»", "Becoming.«生生_iff_gfp_diamond»"]}
 {"name": "Becoming.«皆返定后则定前»", "uses": ["Becoming.«定后于二返则不并»", "Becoming.«定后则定后于»"]}
 {"name": "Becoming.«程守数当且仅当可对»", "uses": ["Becoming.GrammarLaws.length_replicate", "Becoming.ListTests.length_append", "Becoming.Naturals.add_congr", "Becoming.total_congr", "Becoming.«一之对»", "Becoming.«对之长»", "Becoming.«聚之长»"]}
 {"name": "Becoming.«等长则一对»", "uses": []}
@@ -219,12 +245,14 @@
 {"name": "Becoming.«迭则及»", "uses": []}
 {"name": "Becoming.«迭则同一或及»", "uses": ["Becoming.«迭则及»"]}
 {"name": "Becoming.«迭即历»", "uses": []}
+{"name": "Becoming.«逆闭则随选»", "uses": []}
 {"name": "Becoming.«逾则不则»", "uses": []}
 {"name": "Becoming.«遍后则其内同行之类含于核»", "uses": ["Becoming.«同行遍后则有常»", "Becoming.«根»", "Becoming.«类».symm"]}
 {"name": "Becoming.«遍后则有线»", "uses": []}
 {"name": "Becoming.«闭之及»", "uses": []}
 {"name": "Becoming.«闭则不出»", "uses": []}
 {"name": "Becoming.«闭含所闭»", "uses": []}
+{"name": "Becoming.«闭成环»", "uses": ["Becoming.«及之传递»", "Becoming.«及当且仅当一步而所闭»", "Becoming.«所闭当且仅当同一或及»"]}
 {"name": "Becoming.«闭而外则不所闭»", "uses": []}
 {"name": "Becoming.«间无亡则间生不过所覆»", "uses": ["Becoming.GrammarLaws.onward_within", "Becoming.GrammarLaws.stage_steps", "Becoming.le_dest", "Becoming.«所闭当且仅当有迭»", "Becoming.«线生不过所列之未否»", "Becoming.«闭含所闭»"]}
 {"name": "Becoming.«间无生则间亡不过所覆»", "uses": ["Becoming.GrammarLaws.fixed_of_noSplit", "Becoming.GrammarLaws.trace_unrefuted", "Becoming.le_dest", "Becoming.«线亡不过所列之未否»"]}

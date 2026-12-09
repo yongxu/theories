@@ -1,5 +1,5 @@
 import Becoming.Optimum
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Coupled drawers: a coupling in each drawer's worth for each step a need is met
@@ -295,7 +295,7 @@ theorem pass_after {f : Nat → Nat} (settled : ∀ a, f (f a) = f a) {t d : Nat
     (after : ∀ e, d < e → e < k → ∀ a, rules e t a = f a) (b : Nat) :
     pass rules t (d + 1) (k - (d + 1)) b = b ∨ pass rules t (d + 1) (k - (d + 1)) b = f b :=
   match Nat.lt_or_ge (d + 1) k with
-  | .inl lt => .inr (pass_all settled (k - (d + 1)) (d + 1) (SupportGated.sub_pos_of_lt lt)
+  | .inl lt => .inr (pass_all settled (k - (d + 1)) (d + 1) (Naturals.sub_pos_of_lt lt)
       (fun i le lt' => after i le (Nat.lt_of_lt_of_le lt'
         (Nat.le_of_eq (Becoming.add_sub_of_le (Nat.le_of_lt lt))))) b)
   | .inr ge => .inl (pass_after_last (Nat.le_antisymm dk ge) b)
@@ -330,7 +330,7 @@ theorem drains_at (two : 1 < k) (pos : 0 < m) (below : c < m)
     AllFollow rules k (fun _ => 0) t :=
   have last := last_drawer two
   have lk : k - 1 < k := Nat.lt_of_lt_of_le (Nat.lt_succ_self (k - 1)) (Nat.le_of_eq last)
-  have lpos : 0 < k - 1 := SupportGated.sub_pos_of_lt two
+  have lpos : 0 < k - 1 := Naturals.sub_pos_of_lt two
   have leaves : ∀ d t a, rules d t a ≤ a := fun d t a => (perfect.1 d t a).2
   have future : ∀ s, t + 1 ≤ s → s < t + 1 + j → AllFollow rules k (fun _ => 0) s :=
     fun s le lt => after s le (Nat.lt_of_lt_of_le lt
@@ -388,7 +388,7 @@ theorem drain_perfect (two : 1 < k) (pos : 0 < m) (within : c ≤ m) :
     Perfect G (fun _ _ _ => 0) (fun _ _ _ => 0) k c m N :=
   have last := last_drawer two
   have lk : k - 1 < k := Nat.lt_of_lt_of_le (Nat.lt_succ_self (k - 1)) (Nat.le_of_eq last)
-  have lpos : 0 < k - 1 := SupportGated.sub_pos_of_lt two
+  have lpos : 0 < k - 1 := Naturals.sub_pos_of_lt two
   ⟨fun _ _ a => ⟨Nat.le_refl 0, Nat.zero_le a⟩, fun t j _ d dk a b _ ba =>
     match Nat.lt_or_ge d (k - 1) with
     | .inl lt => by
@@ -520,7 +520,7 @@ theorem later_kept_first (two : 1 < k) {t j : Nat}
     later G rules k 0 c m j t b = (if m ≤ b then c + drawn G rules k 0 c m j (t + 1) (G t m)
       else drawn G rules k 0 c m j (t + 1) (G t 0)) := by
   have kept : pass rules t 1 (k - 1) b = keep m b :=
-    pass_all (keep_keep m) (k - 1) 1 (SupportGated.sub_pos_of_lt two)
+    pass_all (keep_keep m) (k - 1) 1 (Naturals.sub_pos_of_lt two)
       (fun i le lt => after i le (Nat.lt_of_lt_of_le lt
         (Nat.le_of_eq (Becoming.add_sub_of_le (Nat.le_of_lt two))))) b
   show stepCoupling c m (pass rules t (0 + 1) (k - (0 + 1)) b) +

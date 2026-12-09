@@ -228,7 +228,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "f251ca225d20e2db1fcbbdaf11f1b053b69285ddedfde6f359e50da37bc65673",
+      "sha256": "3b30356033a1ab461aa8a515b7be61a6f1647f413938f55bb0f386f73622ea4c",
       "declarations": []
     },
     {
@@ -247,7 +247,7 @@
         "GenerativeViability.Core.universal_tension_split_opens_correction",
         "GenerativeViability.Core.universal_residual_synthesis_opens_correction"
       ],
-      "sha256": "07e8c13a3f967a930aece6f70664609b82ab674d497e07d4c7ebcaeef03c715e"
+      "sha256": "d2ced08b7190bdf1e309b7a7a0a2071c456533eec40d399270d72261c6a7b3de"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreTheory.lean",
@@ -257,7 +257,7 @@
         "GenerativeViability.Core.noise_split_weakly_worsens_and_strict_of_fin",
         "GenerativeViability.Core.inductiveRenewSafe_gives_certificate"
       ],
-      "sha256": "3c22435939687509c83e232c57b410b0bb8a68d1920606703ec14a4ff7c6d22e"
+      "sha256": "87444c5620253bd32ab7560dba6d46d43d29608dea79c634019d9e73049c21c9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CoreWitnesses.lean",

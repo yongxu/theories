@@ -265,7 +265,7 @@
         "Becoming.HeldForReading.held_above_moves_iff",
         "Becoming.HeldForReading.moves_not_below_iff"
       ],
-      "sha256": "c55ac4b997007ed65856775ecc0ebe3da7561ac4ff0ad5f8b923cdc9383004b9"
+      "sha256": "fbdebe302cbc1eef831a63c086604d1099936129bb4a991a93a4ecd07993c191"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -290,7 +290,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

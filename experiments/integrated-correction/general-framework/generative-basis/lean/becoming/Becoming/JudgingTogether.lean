@@ -3,7 +3,7 @@ import Becoming.Cascade
 import Becoming.GrammarLaws
 import Becoming.Loops
 import Becoming.ReadInTime
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # When an odd jury improves on one judge
@@ -198,7 +198,7 @@ theorem jury_improves (p q k : Nat) (hq : 0 < q) (h : q < p) :
   rw [← jury_step p q k (Nat.le_of_lt h)]
   exact Nat.lt_add_of_pos_right (Nat.mul_pos
     (Nat.mul_pos (binom_pos _ _ index) (Nat.pow_pos (Nat.mul_pos (Nat.lt_trans hq h) hq)))
-    (SupportGated.sub_pos_of_lt h))
+    (Naturals.sub_pos_of_lt h))
 
 /-- When wrong votes have the greater weight, each added pair raises the error share. -/
 theorem jury_worsens (p q k : Nat) (hp : 0 < p) (below : p < q) :

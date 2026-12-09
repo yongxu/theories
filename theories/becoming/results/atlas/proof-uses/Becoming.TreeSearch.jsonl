@@ -31,5 +31,5 @@
 {"name": "Becoming.TreeSearch.run_reads_scan", "uses": ["Becoming.Branching.law_run_state", "Becoming.TreeSearch.orbit_reads_scan"]}
 {"name": "Becoming.TreeSearch.scan_fuel", "uses": []}
 {"name": "Becoming.TreeSearch.scan_settles", "uses": ["Becoming.TreeSearch.fork_burden", "Becoming.TreeSearch.nodes_pos"]}
-{"name": "Becoming.TreeSearch.scan_sound", "uses": ["Becoming.TreeSearch.Verdict.found.inj", "Becoming.TreeSearch.append_nil", "Becoming.TreeSearch.coherent_fork", "Becoming.TreeSearch.coherent_tail"]}
+{"name": "Becoming.TreeSearch.scan_sound", "uses": ["Becoming.ListTests.append_nil", "Becoming.TreeSearch.Verdict.found.inj", "Becoming.TreeSearch.coherent_fork", "Becoming.TreeSearch.coherent_tail"]}
 {"name": "Becoming.TreeSearch.steps_settle", "uses": ["Becoming.TreeSearch.run_reads_scan", "Becoming.TreeSearch.scan_settles"]}

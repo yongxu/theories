@@ -1,7 +1,7 @@
-{"name": "Becoming.CutAt.iff_lt", "uses": []}
-{"name": "Becoming.CutAt.late_turn_fails", "uses": ["Becoming.CutAt.iff_lt"]}
-{"name": "Becoming.CutAt.turn_in_time_iff", "uses": ["Becoming.CutAt.iff_lt"]}
-{"name": "Becoming.CutAt.unique", "uses": []}
+{"name": "Becoming.CutAt.iff_lt", "uses": ["Becoming.Kernel.FiniteCounting.CutAt.iff_lt"]}
+{"name": "Becoming.CutAt.late_turn_fails", "uses": ["Becoming.Kernel.FiniteCounting.CutAt.late_turn_fails"]}
+{"name": "Becoming.CutAt.turn_in_time_iff", "uses": ["Becoming.Kernel.FiniteCounting.CutAt.turn_in_time_iff"]}
+{"name": "Becoming.CutAt.unique", "uses": ["Becoming.Kernel.FiniteCounting.CutAt.unique"]}
 {"name": "Becoming.NoReturnAt.parts", "uses": ["Becoming.Kernel.FiniteCounting.NoReturnAt.parts"]}
 {"name": "Becoming.NoReturnAt.recoverable_iff", "uses": ["Becoming.Kernel.FiniteCounting.NoReturnAt.recoverable_iff"]}
 {"name": "Becoming.NoReturnAt.unique", "uses": ["Becoming.Kernel.FiniteCounting.NoReturnAt.unique"]}
@@ -15,10 +15,10 @@
 {"name": "Becoming.Web.firstApart_of_apart", "uses": []}
 {"name": "Becoming.Web.readableInTime_iff", "uses": ["Becoming.NoReturnAt.recoverable_iff", "Becoming.Web.FirstApart.unique"]}
 {"name": "Becoming.Web.too_late_of_alike", "uses": ["Becoming.Recoverable.earlier", "Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
-{"name": "Becoming.cutAt_of_past", "uses": []}
-{"name": "Becoming.late_margin_breach", "uses": ["Becoming.reserve_margin_viable_iff"]}
-{"name": "Becoming.monotone_drain_antitone", "uses": []}
-{"name": "Becoming.monotone_reserve_antitone", "uses": ["Becoming.reserve_margin_viable_iff"]}
+{"name": "Becoming.cutAt_of_past", "uses": ["Becoming.Kernel.FiniteCounting.cutAt_of_past"]}
+{"name": "Becoming.late_margin_breach", "uses": ["Becoming.Kernel.FiniteCounting.late_margin_breach"]}
+{"name": "Becoming.monotone_drain_antitone", "uses": ["Becoming.Kernel.FiniteCounting.monotone_drain_antitone"]}
+{"name": "Becoming.monotone_reserve_antitone", "uses": ["Becoming.Kernel.FiniteCounting.monotone_reserve_antitone"]}
 {"name": "Becoming.noReturnAt_iff_cutAt", "uses": []}
 {"name": "Becoming.noReturnAt_of_past", "uses": ["Becoming.Kernel.FiniteCounting.noReturnAt_of_past"]}
-{"name": "Becoming.reserve_margin_viable_iff", "uses": ["Becoming.Naturals.add_le_of_le_sub", "Becoming.Naturals.le_sub_of_add_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.reserve_margin_viable_iff", "uses": ["Becoming.Kernel.FiniteCounting.reserve_margin_viable_iff"]}

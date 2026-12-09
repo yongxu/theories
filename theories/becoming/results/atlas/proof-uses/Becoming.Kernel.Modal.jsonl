@@ -1,5 +1,5 @@
 {"name": "Becoming.Kernel.Modal.Closed.cannot_entail", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
-{"name": "Becoming.Kernel.Modal.Closed.not_entails", "uses": []}
+{"name": "Becoming.Kernel.Modal.Closed.not_entails", "uses": ["Becoming.Kernel.Modal.respecting_reads_alike"]}
 {"name": "Becoming.Kernel.Modal.ParamIndep.admits_rival", "uses": []}
 {"name": "Becoming.Kernel.Modal.ParamIndep.cannot_entail", "uses": ["Becoming.Kernel.Modal.ParamIndep.not_entails"]}
 {"name": "Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep", "uses": ["Becoming.Kernel.Modal.ParamIndep.not_entails_dep"]}
@@ -12,22 +12,28 @@
 {"name": "Becoming.Kernel.Modal.ParamIndep.not_strictly_weaker", "uses": ["Becoming.Kernel.Modal.ParamIndep.implies_target"]}
 {"name": "Becoming.Kernel.Modal.SoundFor.refuses_blurred", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
 {"name": "Becoming.Kernel.Modal.SoundFor.within_best", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.soundFor_iff_postFixed"]}
-{"name": "Becoming.Kernel.Modal.agree_refutes_closed_cert", "uses": []}
+{"name": "Becoming.Kernel.Modal.agree_refutes_closed_cert", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
 {"name": "Becoming.Kernel.Modal.best_soundFor", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono", "Becoming.Kernel.Modal.soundFor_iff_postFixed"]}
 {"name": "Becoming.Kernel.Modal.box_antitone_rel", "uses": []}
 {"name": "Becoming.Kernel.Modal.box_mono", "uses": []}
 {"name": "Becoming.Kernel.Modal.box_not_diamond_not", "uses": []}
 {"name": "Becoming.Kernel.Modal.closed_antitone_rel", "uses": []}
+{"name": "Becoming.Kernel.Modal.closed_iff_not_fiberSplit", "uses": ["Becoming.Kernel.Modal.closed_not_fiberSplit"]}
 {"name": "Becoming.Kernel.Modal.closed_iff_postFixed", "uses": []}
 {"name": "Becoming.Kernel.Modal.closed_iff_process_invariant", "uses": []}
 {"name": "Becoming.Kernel.Modal.closed_iff_respects", "uses": []}
-{"name": "Becoming.Kernel.Modal.closed_not_entails_of_respecting", "uses": ["Becoming.Kernel.Modal.respecting_reads_alike"]}
+{"name": "Becoming.Kernel.Modal.closed_not_entails_of_respecting", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
+{"name": "Becoming.Kernel.Modal.closed_not_fiberSplit", "uses": ["Becoming.Kernel.Modal.not_closed_of_fiberSplit"]}
 {"name": "Becoming.Kernel.Modal.diamond_mono", "uses": []}
 {"name": "Becoming.Kernel.Modal.diamond_mono_rel", "uses": []}
 {"name": "Becoming.Kernel.Modal.exactSummary_iff_closed_fibers", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers"]}
 {"name": "Becoming.Kernel.Modal.exactSummary_iff_fibers", "uses": ["Becoming.Kernel.Modal.fiberDecode_exact_iff", "Becoming.Kernel.Modal.merged_reads_alike"]}
 {"name": "Becoming.Kernel.Modal.factorizing_cert_iff_closed", "uses": []}
 {"name": "Becoming.Kernel.Modal.fiberDecode_exact_iff", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
+{"name": "Becoming.Kernel.Modal.fiberSplit_iff_not_closed", "uses": ["Becoming.Kernel.Modal.not_closed_of_fiberSplit"]}
+{"name": "Becoming.Kernel.Modal.fiberSplit_map_coarsen", "uses": []}
+{"name": "Becoming.Kernel.Modal.fiberSplit_refutes_closed_cert", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}
+{"name": "Becoming.Kernel.Modal.fiberSplit_refutes_reads_off", "uses": ["Becoming.Kernel.Modal.reads_off_iff_fibers"]}
 {"name": "Becoming.Kernel.Modal.gfp_fixed", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.gfp_prefixed"]}
 {"name": "Becoming.Kernel.Modal.gfp_greatest", "uses": []}
 {"name": "Becoming.Kernel.Modal.gfp_mono", "uses": []}
@@ -37,6 +43,8 @@
 {"name": "Becoming.Kernel.Modal.gfp_step_viability_iff_cert", "uses": ["Becoming.Kernel.Modal.closed_iff_process_invariant", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
 {"name": "Becoming.Kernel.Modal.guardBoxOp_mono", "uses": ["Becoming.Kernel.Modal.box_mono"]}
 {"name": "Becoming.Kernel.Modal.judge_alike_on", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
+{"name": "Becoming.Kernel.Modal.lfp_box_closure_nonrecurrent", "uses": ["Becoming.Kernel.Modal.lfp_box_nonrecurrent", "Becoming.Kernel.Modal.not_not_relClosure_of_le"]}
+{"name": "Becoming.Kernel.Modal.lfp_box_nonrecurrent", "uses": []}
 {"name": "Becoming.Kernel.Modal.lfp_box_not_gfp_diamond", "uses": ["Becoming.Kernel.Modal.diamond_mono", "Becoming.Kernel.Modal.gfp_postfixed"]}
 {"name": "Becoming.Kernel.Modal.lfp_fixed", "uses": ["Becoming.Kernel.Modal.lfp_postfixed", "Becoming.Kernel.Modal.lfp_prefixed"]}
 {"name": "Becoming.Kernel.Modal.lfp_force_not_gfp_avoid", "uses": ["Becoming.Kernel.Modal.diamond_mono", "Becoming.Kernel.Modal.gfp_postfixed"]}
@@ -44,14 +52,22 @@
 {"name": "Becoming.Kernel.Modal.lfp_mono", "uses": []}
 {"name": "Becoming.Kernel.Modal.lfp_postfixed", "uses": ["Becoming.Kernel.Modal.lfp_least", "Becoming.Kernel.Modal.lfp_prefixed"]}
 {"name": "Becoming.Kernel.Modal.lfp_prefixed", "uses": ["Becoming.Kernel.Modal.lfp_least"]}
-{"name": "Becoming.Kernel.Modal.merged_reads_alike", "uses": []}
+{"name": "Becoming.Kernel.Modal.merged_reads_alike", "uses": ["Becoming.Kernel.Modal.respecting_reads_alike"]}
 {"name": "Becoming.Kernel.Modal.merged_refutes_judge", "uses": ["Becoming.Kernel.Modal.judge_alike_on"]}
+{"name": "Becoming.Kernel.Modal.not_closed_iff_not_not_fiberSplit", "uses": ["Becoming.Kernel.Modal.closed_iff_not_fiberSplit"]}
+{"name": "Becoming.Kernel.Modal.not_closed_of_fiberSplit", "uses": []}
+{"name": "Becoming.Kernel.Modal.not_not_relClosure_of_le", "uses": ["Becoming.Kernel.Modal.relClosure_refl", "Becoming.Kernel.Modal.relClosure_step", "Becoming.Kernel.Modal.relClosure_trans"]}
 {"name": "Becoming.Kernel.Modal.paramIndep_iff_closed", "uses": []}
 {"name": "Becoming.Kernel.Modal.paramIndep_of_dynamics", "uses": []}
 {"name": "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff", "uses": []}
 {"name": "Becoming.Kernel.Modal.postFixed_trace_preserved", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.Kernel.Modal.quotRel_functional_iff", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
 {"name": "Becoming.Kernel.Modal.reads_off_iff_fibers", "uses": ["Becoming.Kernel.Modal.fiberDecode_exact_iff", "Becoming.Kernel.Modal.merged_reads_alike"]}
 {"name": "Becoming.Kernel.Modal.realized_judge_exact", "uses": []}
+{"name": "Becoming.Kernel.Modal.realized_quotient_exists_iff", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
+{"name": "Becoming.Kernel.Modal.relClosure_refl", "uses": []}
+{"name": "Becoming.Kernel.Modal.relClosure_step", "uses": []}
+{"name": "Becoming.Kernel.Modal.relClosure_trans", "uses": []}
 {"name": "Becoming.Kernel.Modal.respecting_reads_alike", "uses": []}
 {"name": "Becoming.Kernel.Modal.soundFor_iff_postFixed", "uses": ["Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
 {"name": "Becoming.Kernel.Modal.widening_pair_breaks_agree", "uses": []}

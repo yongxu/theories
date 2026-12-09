@@ -1,5 +1,5 @@
 import Becoming.CoreHelpers
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 import Becoming.EndogenousHeadroomDP
 import Becoming.Viability
 import Becoming.OpenComposition

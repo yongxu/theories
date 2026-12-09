@@ -5,14 +5,14 @@
   "atlas_nodes": 0,
   "total_nodes": 3874,
   "formal_reuse_edges": 2061,
-  "total_edges": 9603,
+  "total_edges": 9595,
   "formal_reuse_proof_use_counts": {
-   "confirmed_direct": 1368,
+   "confirmed_direct": 1372,
    "confirmed_reverse_only": 69,
-   "unconfirmed_direct": 342,
+   "unconfirmed_direct": 338,
    "no_theorem_data": 282
   },
-  "formal_reuse_lean_verified_count": 1368,
+  "formal_reuse_lean_verified_count": 1372,
   "formal_reuse_lean_verified": false,
   "formal_reuse_proof_use_note": "Each [a, b] pair in an edge's proof_use_matches means that the Lean proof of declaration a uses declaration b (a direct constant reference in the proof-uses print). For confirmed_direct, a is the source (from) record's and b the target (to) record's, the direction the prose link states; for confirmed_reverse_only, a is the target record's and b the source record's, opposite to the prose link.",
   "warning": "Record graph: 0 of 3874 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 2061 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
@@ -10342,7 +10342,7 @@
    "type": "module",
    "name": "Becoming.GrammarLaws",
    "level": "L0",
-   "theorems": 260,
+   "theorems": 261,
    "region": "root",
    "base": "grammar",
    "on_grammar": true,
@@ -10412,7 +10412,7 @@
    "region": "method",
    "base": "general",
    "on_grammar": false,
-   "reaches_grammar": false
+   "reaches_grammar": true
   },
   {
    "id": "module:Becoming.PinwheelTwoThree",
@@ -10837,7 +10837,7 @@
    "type": "module",
    "name": "Becoming.Reordering",
    "level": "L1",
-   "theorems": 171,
+   "theorems": 181,
    "region": "method",
    "base": "old-base",
    "on_grammar": false,
@@ -10870,7 +10870,7 @@
    "type": "module",
    "name": "Becoming.OrderNormal",
    "level": "L1",
-   "theorems": 135,
+   "theorems": 125,
    "region": "root",
    "base": "old-base",
    "on_grammar": false,
@@ -11178,7 +11178,7 @@
    "type": "module",
    "name": "Becoming.Reproduction",
    "level": "L1",
-   "theorems": 109,
+   "theorems": 111,
    "region": "life",
    "base": "old-base",
    "on_grammar": false,
@@ -12014,7 +12014,7 @@
    "type": "module",
    "name": "Becoming.Feedback",
    "level": "L1",
-   "theorems": 84,
+   "theorems": 86,
    "region": "knowing",
    "base": "old-base",
    "on_grammar": false,
@@ -12839,7 +12839,7 @@
    "type": "module",
    "name": "Becoming.Prelude",
    "level": "L0",
-   "theorems": 176,
+   "theorems": 177,
    "region": "method",
    "base": "general",
    "on_grammar": false,
@@ -12850,7 +12850,7 @@
    "type": "module",
    "name": "Becoming.CoreHelpers",
    "level": "L1",
-   "theorems": 60,
+   "theorems": 64,
    "region": "method",
    "base": "general",
    "on_grammar": false,
@@ -15336,7 +15336,7 @@
    "type": "module",
    "name": "Becoming.MultiScaleViability",
    "level": "L1",
-   "theorems": 57,
+   "theorems": 59,
    "region": "map",
    "base": "general",
    "on_grammar": false,
@@ -15710,7 +15710,7 @@
    "type": "module",
    "name": "Becoming.CatalyticBlockViability",
    "level": "L1",
-   "theorems": 40,
+   "theorems": 44,
    "region": "map",
    "base": "general",
    "on_grammar": false,
@@ -39078,7 +39078,7 @@
   },
   {
    "from": "module:Becoming.CascadeError",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -39173,11 +39173,6 @@
   },
   {
    "from": "module:Becoming.CausalAbstraction",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.CausalAbstraction",
    "to": "module:Becoming.Mechanism",
    "type": "imports"
   },
@@ -39189,6 +39184,11 @@
   {
    "from": "module:Becoming.CausalAbstraction",
    "to": "module:Becoming.OpenComposition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.CausalAbstraction",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -39284,11 +39284,6 @@
   {
    "from": "module:Becoming.Centers",
    "to": "module:Becoming.SelectionPool",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.ChanceFloors",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -39843,22 +39838,22 @@
   },
   {
    "from": "module:Becoming.CopyCourses",
-   "to": "module:Becoming.Courses",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.CopyCourses",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Courses",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.Copying",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.Copying",
    "to": "module:Becoming.Gated",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Copying",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -39948,12 +39943,12 @@
   },
   {
    "from": "module:Becoming.CoupledDrawers",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Optimum",
    "type": "imports"
   },
   {
    "from": "module:Becoming.CoupledDrawers",
-   "to": "module:Becoming.Optimum",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -39968,7 +39963,7 @@
   },
   {
    "from": "module:Becoming.CouplingTraces",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.GrammarLaws",
    "type": "imports"
   },
   {
@@ -40038,11 +40033,6 @@
   },
   {
    "from": "module:Becoming.Courses",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Courses",
    "to": "module:Becoming.Parting",
    "type": "imports"
   },
@@ -40089,11 +40079,6 @@
   {
    "from": "module:Becoming.Coverage",
    "to": "module:Becoming.Integers",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.CrossSituational",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -40254,11 +40239,6 @@
   {
    "from": "module:Becoming.Dispatch",
    "to": "module:Becoming.Actuation",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Dispatch",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -40658,11 +40638,6 @@
   },
   {
    "from": "module:Becoming.EvolutionaryDrawdown",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.EvolutionaryDrawdown",
    "to": "module:Becoming.LineOnAStock",
    "type": "imports"
   },
@@ -40674,6 +40649,11 @@
   {
    "from": "module:Becoming.EvolutionaryDrawdown",
    "to": "module:Becoming.OverExchange",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.EvolutionaryDrawdown",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -41013,12 +40993,12 @@
   },
   {
    "from": "module:Becoming.FreeEnergyGuarantees",
-   "to": "module:Becoming.Exclusion",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.FreeEnergyGuarantees",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Exclusion",
    "type": "imports"
   },
   {
@@ -41328,7 +41308,7 @@
   },
   {
    "from": "module:Becoming.Granularity",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -41528,7 +41508,7 @@
   },
   {
    "from": "module:Becoming.HeldForReading",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -41637,11 +41617,6 @@
    "type": "imports"
   },
   {
-   "from": "module:Becoming.HexagramSites",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
    "from": "module:Becoming.Hexagrams",
    "to": "module:Becoming.Branching",
    "type": "imports"
@@ -41698,11 +41673,6 @@
   },
   {
    "from": "module:Becoming.HistorySums",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.HistorySums",
    "to": "module:Becoming.Routes",
    "type": "imports"
   },
@@ -41738,12 +41708,12 @@
   },
   {
    "from": "module:Becoming.Identification",
-   "to": "module:Becoming.Description",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.Identification",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Description",
    "type": "imports"
   },
   {
@@ -41898,7 +41868,7 @@
   },
   {
    "from": "module:Becoming.Joining",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
@@ -41923,12 +41893,12 @@
   },
   {
    "from": "module:Becoming.JoiningRoles",
-   "to": "module:Becoming.JoiningCodes",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.JoiningRoles",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.JoiningCodes",
    "type": "imports"
   },
   {
@@ -42008,12 +41978,12 @@
   },
   {
    "from": "module:Becoming.JudgingTogether",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Loops",
    "type": "imports"
   },
   {
    "from": "module:Becoming.JudgingTogether",
-   "to": "module:Becoming.Loops",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -42203,7 +42173,7 @@
   },
   {
    "from": "module:Becoming.Lasting",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.GrammarLaws",
    "type": "imports"
   },
   {
@@ -42318,12 +42288,12 @@
   },
   {
    "from": "module:Becoming.Learning",
-   "to": "module:Becoming.FinitePrefixFirewall",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.Learning",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.FinitePrefixFirewall",
    "type": "imports"
   },
   {
@@ -42379,6 +42349,21 @@
   {
    "from": "module:Becoming.LeftOfRenewal",
    "to": "module:Becoming.RunTurns",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.CoreHelpers",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.GrammarLaws",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -42513,11 +42498,6 @@
   },
   {
    "from": "module:Becoming.LineageRegimes",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.LineageRegimes",
    "to": "module:Becoming.LineageRegions",
    "type": "imports"
   },
@@ -42529,6 +42509,11 @@
   {
    "from": "module:Becoming.LineageRegimes",
    "to": "module:Becoming.Population",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.LineageRegimes",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -42673,7 +42658,7 @@
   },
   {
    "from": "module:Becoming.ListingValuation",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -42759,11 +42744,6 @@
   {
    "from": "module:Becoming.LoopReturn",
    "to": "module:Becoming.Lasting",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.LoopReturn",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -43098,7 +43078,7 @@
   },
   {
    "from": "module:Becoming.MultiScaleViability",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -43143,7 +43123,7 @@
   },
   {
    "from": "module:Becoming.NamesLostInATotal",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -43388,7 +43368,7 @@
   },
   {
    "from": "module:Becoming.Optimum",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -43858,22 +43838,12 @@
   },
   {
    "from": "module:Becoming.PooledDraws",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.PooledDraws",
    "to": "module:Becoming.RuinAndTime",
    "type": "imports"
   },
   {
    "from": "module:Becoming.PooledDraws",
    "to": "module:Becoming.SurvivingDraws",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.PooledEnvelopes",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -43933,17 +43903,17 @@
   },
   {
    "from": "module:Becoming.PremiseRecognition",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.PremiseRecognition",
    "to": "module:Becoming.MultiScaleViability",
    "type": "imports"
   },
   {
    "from": "module:Becoming.PremiseRecognition",
    "to": "module:Becoming.OplaxHistory",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PremiseRecognition",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -44203,7 +44173,7 @@
   },
   {
    "from": "module:Becoming.ReadInTime",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -44413,11 +44383,6 @@
   },
   {
    "from": "module:Becoming.Reconfiguration",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Reconfiguration",
    "to": "module:Becoming.OpenComposition",
    "type": "imports"
   },
@@ -44493,7 +44458,7 @@
   },
   {
    "from": "module:Becoming.RegimeMargin",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -44628,7 +44593,7 @@
   },
   {
    "from": "module:Becoming.RenewalFlow",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -44963,6 +44928,11 @@
   },
   {
    "from": "module:Becoming.RootForms.BoundariesAndCensus",
+   "to": "module:Becoming.RootForms.Processes",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.RootForms.BoundariesAndCensus",
    "to": "module:Becoming.Significance",
    "type": "imports"
   },
@@ -45009,6 +44979,11 @@
   {
    "from": "module:Becoming.RootForms.Connected",
    "to": "module:Becoming.Reserve",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.RootForms.Connected",
+   "to": "module:Becoming.RootForms.Processes",
    "type": "imports"
   },
   {
@@ -45118,7 +45093,7 @@
   },
   {
    "from": "module:Becoming.RouteFormation",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -45158,12 +45133,12 @@
   },
   {
    "from": "module:Becoming.RuinAndTime",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Loops",
    "type": "imports"
   },
   {
    "from": "module:Becoming.RuinAndTime",
-   "to": "module:Becoming.Loops",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -45228,7 +45203,7 @@
   },
   {
    "from": "module:Becoming.RuleRebuilding",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -45473,11 +45448,6 @@
   },
   {
    "from": "module:Becoming.SeamLoop",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.SeamLoop",
    "to": "module:Becoming.OpenEndedComposition",
    "type": "imports"
   },
@@ -45489,6 +45459,11 @@
   {
    "from": "module:Becoming.SeamLoop",
    "to": "module:Becoming.PerformativeRecognition",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SeamLoop",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -45712,11 +45687,6 @@
    "type": "imports"
   },
   {
-   "from": "module:Becoming.Sensitivity",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
    "from": "module:Becoming.SensitivityWebs",
    "to": "module:Becoming.Propagation",
    "type": "imports"
@@ -45748,7 +45718,7 @@
   },
   {
    "from": "module:Becoming.Settling",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.GrammarLaws",
    "type": "imports"
   },
   {
@@ -45788,12 +45758,12 @@
   },
   {
    "from": "module:Becoming.SharedCodes",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Mechanism",
    "type": "imports"
   },
   {
    "from": "module:Becoming.SharedCodes",
-   "to": "module:Becoming.Mechanism",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -46143,12 +46113,12 @@
   },
   {
    "from": "module:Becoming.SurvivingDraws",
-   "to": "module:Becoming.FinerTraces",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.SurvivingDraws",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.FinerTraces",
    "type": "imports"
   },
   {
@@ -46268,11 +46238,6 @@
   },
   {
    "from": "module:Becoming.Transactions",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.Transactions",
    "to": "module:Becoming.TreeSearch",
    "type": "imports"
   },
@@ -46289,11 +46254,6 @@
   {
    "from": "module:Becoming.TreeSearch",
    "to": "module:Becoming.Branching",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.TreeSearch",
-   "to": "module:Becoming.LegacyPrelude",
    "type": "imports"
   },
   {
@@ -46433,17 +46393,17 @@
   },
   {
    "from": "module:Becoming.UnifiedDrawdown",
-   "to": "module:Becoming.LegacyPrelude",
-   "type": "imports"
-  },
-  {
-   "from": "module:Becoming.UnifiedDrawdown",
    "to": "module:Becoming.OpenComposition",
    "type": "imports"
   },
   {
    "from": "module:Becoming.UnifiedDrawdown",
    "to": "module:Becoming.PacedStock",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.UnifiedDrawdown",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -46483,7 +46443,7 @@
   },
   {
    "from": "module:Becoming.UnifiedDrawdownBridges",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -46648,12 +46608,12 @@
   },
   {
    "from": "module:Becoming.WayOfUnits",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.LineOnAStock",
    "type": "imports"
   },
   {
    "from": "module:Becoming.WayOfUnits",
-   "to": "module:Becoming.LineOnAStock",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -46713,12 +46673,12 @@
   },
   {
    "from": "module:Becoming.WebSubcritical",
-   "to": "module:Becoming.Flow",
+   "to": "module:Becoming.CoreHelpers",
    "type": "imports"
   },
   {
    "from": "module:Becoming.WebSubcritical",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Flow",
    "type": "imports"
   },
   {
@@ -46758,7 +46718,7 @@
   },
   {
    "from": "module:Becoming.Weightings",
-   "to": "module:Becoming.LegacyPrelude",
+   "to": "module:Becoming.Prelude",
    "type": "imports"
   },
   {
@@ -50261,14 +50221,6 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
-     "Becoming.Viability.kernel_iff_certificate",
-     "Becoming.Viability.Certificate.kernel"
-    ],
-    [
-     "Becoming.Viability.kernel_iff_certificate",
-     "Becoming.Viability.kernel_certificate"
-    ],
-    [
      "Becoming.Viability.kernel_largest",
      "Becoming.Viability.Certificate.kernel"
     ],
@@ -51207,10 +51159,6 @@
    "type": "formal-reuse",
    "interface": true,
    "proof_use_matches": [
-    [
-     "Becoming.Naturals.add_sub_of_le",
-     "Becoming.Naturals.sub_add_cancel"
-    ],
     [
      "Becoming.Optimum.Holding.logistic_outpaced",
      "Becoming.le_dest"
@@ -61095,6 +61043,14 @@
    "interface": true,
    "proof_use_matches": [
     [
+     "Becoming.DivisionAcrossConditions.division_iff_reachable_provision",
+     "Becoming.total_append"
+    ],
+    [
+     "Becoming.DivisionAcrossConditions.division_iff_reachable_provision",
+     "Becoming.total_congr_on"
+    ],
+    [
      "Becoming.DivisionAcrossConditions.total_formationDraw",
      "Becoming.mark_one"
     ],
@@ -61105,14 +61061,6 @@
     [
      "Becoming.DivisionAcrossConditions.total_formationDraw",
      "Becoming.total_mark_eq_count"
-    ],
-    [
-     "Becoming.DivisionAcrossConditions.total_formationDraw",
-     "Becoming.total_ones"
-    ],
-    [
-     "Becoming.DivisionAcrossConditions.withinJoint_and_zero_of_formation_takes",
-     "Becoming.total_congr_on"
     ]
    ],
    "proof_use_status": "confirmed_direct"
@@ -61153,6 +61101,10 @@
    "type": "formal-reuse",
    "interface": true,
    "proof_use_matches": [
+    [
+     "Becoming.DivisionAcrossConditions.division_iff_reachable_provision",
+     "Becoming.ListTests.not_true_iff"
+    ],
     [
      "Becoming.DivisionAcrossConditions.feasible_flow_iff_reachable_provision",
      "Becoming.total_congr"
@@ -67711,7 +67663,7 @@
      "Becoming.Contextual.glues_iff_agree"
     ],
     [
-     "Becoming.StandpointReports.one_reporting_iff_agree",
+     "Becoming.StandpointReports.glues_iff_agree_of_answers",
      "Becoming.Contextual.Glues.agree"
     ],
     [
@@ -71343,6 +71295,10 @@
    "to": "record:loops-within-what-a-law-reads",
    "type": "formal-reuse",
    "proof_use_matches": [
+    [
+     "Becoming.Flow.alike_within_closed",
+     "Becoming.add_right_cancel"
+    ],
     [
      "Becoming.Flow.keptByExchange_eq",
      "Becoming.add_right_cancel"
@@ -75452,20 +75408,20 @@
    "interface": true,
    "proof_use_matches": [
     [
-     "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
-     "Becoming.Orients.refl"
+     "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
+     "Becoming.Triple.decides"
+    ],
+    [
+     "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
+     "Becoming.Triple.symm"
+    ],
+    [
+     "Becoming.OneEndWhateverOrder.ThreeExchanges.normal_forms_agree_of_orients",
+     "Becoming.normalForm_agree"
     ],
     [
      "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
-     "Becoming.Rearranges.orients"
-    ],
-    [
-     "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
-     "Becoming.Rearranges.symm"
-    ],
-    [
-     "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
-     "Becoming.Rearranges.trans"
+     "Becoming.Triple.decides"
     ],
     [
      "Becoming.OneEndWhateverOrder.ThreeExchanges.rearranges_iff_same_normal_form",
@@ -75755,7 +75711,29 @@
    "from": "record:one-root-to-its-edge",
    "to": "record:shared-laws-on-the-grammar",
    "type": "formal-reuse",
-   "proof_use_status": "unconfirmed_direct"
+   "proof_use_matches": [
+    [
+     "Becoming.RootForms.Connected.act_courses_unselected_form.needs_onClosure",
+     "Becoming.«所闭之自反»"
+    ],
+    [
+     "Becoming.RootForms.Connected.act_courses_unselected_form.needs_selects",
+     "Becoming.«所闭之自反»"
+    ],
+    [
+     "Becoming.RootForms.Connected.act_courses_unselected_form.onClosure_needed",
+     "Becoming.«所闭之自反»"
+    ],
+    [
+     "Becoming.RootForms.Connected.act_courses_unselected_form.selects_needed",
+     "Becoming.«所闭之自反»"
+    ],
+    [
+     "Becoming.RootForms.Connected.activeRenewer_recurs_at_model",
+     "Becoming.Amounts.falls_end"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:one-root-to-its-edge",
@@ -76371,11 +76349,11 @@
      "Becoming.Footprinted.Joined.symm"
     ],
     [
-     "Becoming.Footprinted.lowered_keeps",
-     "Becoming.Footprinted.Precedes.lt"
+     "Becoming.Footprinted.reorder_contains",
+     "Becoming.Footprinted.commute_contains"
     ],
     [
-     "Becoming.Footprinted.reorder_contains",
+     "Becoming.Footprinted.reorder_joined",
      "Becoming.Footprinted.commute_contains"
     ]
    ],
@@ -90552,6 +90530,10 @@
      "Becoming.add_right_cancel"
     ],
     [
+     "Becoming.Flow.alike_within_closed",
+     "Becoming.add_right_cancel"
+    ],
+    [
      "Becoming.Prey.couples_taking",
      "Becoming.Flow.Balances.on"
     ]
@@ -90947,10 +90929,6 @@
     [
      "Becoming.Reproduction.Breeding.normal_append",
      "Becoming.mem_append_cases"
-    ],
-    [
-     "Becoming.Reproduction.Breeding.response",
-     "Becoming.SelectionTerm.Generations.mean_step"
     ]
    ],
    "proof_use_status": "confirmed_direct"
@@ -100924,6 +100902,10 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
+     "Becoming.Reversal.capped_turn",
+     "Becoming.Flow.Balances.rise_lowers_beyond_inflow"
+    ],
+    [
      "Becoming.Reversal.cycle",
      "Becoming.excess_le_of_le_add"
     ]
@@ -100941,8 +100923,20 @@
    "type": "formal-reuse",
    "proof_use_matches": [
     [
+     "Becoming.Reversal.capped_turn",
+     "Becoming.Law.succ_orbit"
+    ],
+    [
      "Becoming.Reversal.cycle",
      "Becoming.Law.orbit_mul"
+    ],
+    [
+     "Becoming.Reversal.two_rest_pushes",
+     "Becoming.Law.orbit_mul"
+    ],
+    [
+     "Becoming.Reversal.two_rest_pushes",
+     "Becoming.le_dest"
     ]
    ],
    "proof_use_status": "confirmed_direct"
@@ -100980,6 +100974,14 @@
     [
      "Becoming.Reversal.refilled_absorbs",
      "Becoming.LastChange.still_stays"
+    ],
+    [
+     "Becoming.Reversal.two_rest_pushes",
+     "Becoming.Lasting.orbit_mono"
+    ],
+    [
+     "Becoming.Reversal.two_rest_pushes",
+     "Becoming.Law.orbit_mul"
     ]
    ],
    "proof_use_status": "confirmed_direct"
@@ -100993,13 +100995,29 @@
    "from": "record:when-success-spends-its-reserve",
    "to": "record:where-a-rising-take-ends",
    "type": "formal-reuse",
-   "proof_use_status": "unconfirmed_direct"
+   "proof_use_matches": [
+    [
+     "Becoming.Reversal.capped_turn",
+     "Becoming.more_accumulates"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:when-success-spends-its-reserve",
    "to": "record:where-a-run-turns",
    "type": "formal-reuse",
-   "proof_use_status": "unconfirmed_direct"
+   "proof_use_matches": [
+    [
+     "Becoming.Reversal.capped_turn",
+     "Becoming.RunTurns.turns_where_order_breaks"
+    ],
+    [
+     "Becoming.Reversal.two_rest_pushes",
+     "Becoming.BandRest.rests_on_band"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:when-the-runs-of-a-process-settle",
@@ -101451,7 +101469,13 @@
    "to": "record:generalization-through-lumping",
    "type": "formal-reuse",
    "interface": true,
-   "proof_use_status": "unconfirmed_direct"
+   "proof_use_matches": [
+    [
+     "Becoming.ListTests.ne_not",
+     "Becoming.ListTests.not_ne_self"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:where-a-move-is-formed",

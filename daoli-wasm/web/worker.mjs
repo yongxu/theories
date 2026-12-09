@@ -2312,6 +2312,7 @@ export async function createHandler(readBytes = null, options = {}) {
     op = 0,
     surface = 'wen',
     tamper = 'none',
+    context = '',
     lexicon_overlay = null,
     disambiguation_pin = null,
   }) {
@@ -2689,6 +2690,42 @@ export async function createHandler(readBytes = null, options = {}) {
           smt_op: smtOp,
           verdict: res.status ?? res.verdict ?? res.error?.code ?? 'UNKNOWN',
           overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+        };
+      }
+      case 'abduce': {
+        const cggMod = await getCgg();
+        let reqObj;
+        if (typeof input === 'string') {
+          if (input.trimStart().startsWith('{')) {
+            const parsed = JSON.parse(input);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('WenLi Op 17 JSON input must be an object with { text, context? }');
+            }
+            reqObj = {
+              text: String(parsed.text ?? ''),
+              context: typeof parsed.context === 'string' ? parsed.context : String(context ?? ''),
+            };
+          } else {
+            reqObj = {
+              text: input,
+              context: typeof context === 'string' ? context : '',
+            };
+          }
+        } else if (input && typeof input === 'object' && !Array.isArray(input)) {
+          reqObj = {
+            text: String(input.text ?? ''),
+            context: typeof input.context === 'string' ? input.context : String(context ?? ''),
+          };
+        } else {
+          throw new Error('WenLi Op 17 input must be Classical Chinese text or { text, context? }');
+        }
+        const res = json(cggMod, 17, reqObj);
+        return {
+          ...res,
+          cgg_op: 17,
+          mode_tab: 'wenli_abduce',
+          overall_certification: res?.certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+          input_snapshot: reqObj,
         };
       }
       case 'yu_trace':

@@ -1,5 +1,4 @@
 import Becoming.HexagramPlaces
-import Becoming.LegacyPrelude
 
 /-!
 # The relations of the places read at other sites: between the ends, and at every pair
@@ -902,7 +901,7 @@ theorem soleAny_waxWane : ∀ s : Hexagram, (soleAny s && soleAny (waxWane s)) =
 /-- **A sole line never lasts a step.** -/
 theorem sole_waxWane_none {s : Hexagram} {k : Place} (h : sole s k = true) (k' : Place) :
     sole (waxWane s) k' = false :=
-  none_sole (and_false_of_true (soleAny_waxWane s) (sole_any h)) k'
+  none_sole (Bool.and_eq_false_imp.mp (soleAny_waxWane s) (sole_any h)) k'
 
 /-- **Six steps on a sole line is back at its place, its value turned.** -/
 theorem sole_six (s : Hexagram) (k : Place) : sole (Law.orbit waxWane s 6) k = sole s k :=

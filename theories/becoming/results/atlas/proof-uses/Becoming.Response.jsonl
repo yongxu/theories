@@ -24,6 +24,6 @@
 {"name": "Becoming.Trophic.forest_within_response", "uses": ["Becoming.Trophic.wolves_unreached", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Trophic.responds_through_coupling", "uses": []}
 {"name": "Becoming.Trophic.responsiveReach_closed", "uses": ["Becoming.Trophic.far_unaffected"]}
-{"name": "Becoming.Trophic.responsive_comparison", "uses": ["Becoming.Flow.Balances.comparison_within_response", "Becoming.Trophic.balances", "Becoming.Trophic.responds_through_coupling", "Becoming.Trophic.responsive_balances", "Becoming.Trophic.within_response_iff", "Becoming.Web.Includes.not_exceeded"]}
+{"name": "Becoming.Trophic.responsive_comparison", "uses": ["Becoming.Flow.Balances.comparison_within_response", "Becoming.Trophic.balances", "Becoming.Trophic.responds_through_coupling", "Becoming.Trophic.responsive_balances", "Becoming.Trophic.responsive_deer_exceeds", "Becoming.Trophic.responsive_forest_exceeds", "Becoming.Trophic.within_response_iff", "Becoming.Web.Includes.not_exceeded"]}
 {"name": "Becoming.Trophic.within_response_iff", "uses": ["Becoming.Flow.member_within_response", "Becoming.Trophic.forest_within_response", "Becoming.Trophic.responsiveReach_closed", "Becoming.WithinClosure.of_rel"]}
 {"name": "Becoming.WithinClosure.converse", "uses": ["Becoming.«所闭之逆»"]}

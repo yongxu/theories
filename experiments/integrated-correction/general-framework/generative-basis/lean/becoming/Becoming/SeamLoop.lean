@@ -5,7 +5,7 @@ import Becoming.PremiseRecognition
 import Becoming.PerformativeRecognition
 import Becoming.Horizon
 import Becoming.PacedStock
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Cross-Seam Unification Loop (`Becoming.SeamLoop`)
@@ -606,7 +606,7 @@ theorem epochSummary_slack_or_fiberSplit (B σ M : Nat) (hM : 0 < M) (hStrict : 
   refine ⟨fun hSafe => ?_, hFiber.1, fun Kq => fiberSplit_via_agree_bus hFiber.1 Kq,
     ⟨r₀, r₁, hr₀_lt_r₁, hr₁B, hSame, hOptDrop⟩, ?_⟩
   · obtain ⟨r₁', hr₁', hLoss⟩ := PremiseRecognition.slack_handoff_loss_of_safe B σ M hM enc allow hRange hSafe
-    exact ⟨r₁', hr₁', SupportGated.sub_pos_of_lt hStrict, hLoss⟩
+    exact ⟨r₁', hr₁', Naturals.sub_pos_of_lt hStrict, hLoss⟩
   · intro Epoch Site Env F AllowUpgrade anchored xOf e₀ eOf pOf hMatch
     have hr₀B : r₀ ≤ B := Nat.le_trans (Nat.le_of_lt hr₀_lt_r₁) hr₁B
     refine ⟨(r₁, r₁), (r₀, r₁), by show (enc r₁, r₁) = (enc r₀, r₁); rw [hSame],

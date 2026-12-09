@@ -5,11 +5,11 @@
   "receipts": {
     "becoming": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "receipt_sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da"
+      "receipt_sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b"
     },
     "DiscreteCausalSpacetime": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
-      "receipt_sha256": "0cfd45c085bc61a1f80e0be78a26d66f841349a8520603463af5d293c52dfdbd"
+      "receipt_sha256": "57e44835c643643176b688b7bb6aae37ea96f5fca12d6039b515913944e6a428"
     },
     "CFP10B": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
@@ -17,7 +17,7 @@
     },
     "CFP11C": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
-      "receipt_sha256": "7b2460ec8fb24258addb90485ca53031d445e5111ee7e574e98755173bf45de4"
+      "receipt_sha256": "05496e923565855d89f12ee4a970edb6152f1f88cef0e5ce98d0629a2c84d41a"
     },
     "CFP14": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
@@ -25,7 +25,7 @@
     },
     "DaoliGrammar": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "receipt_sha256": "21f0a6ddf0fda72d74081a9b3ba50cd14e78acd44e296bede03c9347e9515b57"
+      "receipt_sha256": "7ccc6582ce042a0b3e0a6c31b54d60863aa9f202761d25da816deb53e46348ac"
     },
     "AlignmentFrontiers": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",

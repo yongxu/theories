@@ -424,7 +424,7 @@
         "Becoming.ownClosure_unrestricted_iff_of_onto",
         "Becoming.ownClosure_unrestricted_iff_of_returning"
       ],
-      "sha256": "b9ec4d62fb397899ac34b2e978d68fc679c216b4e7190e714e39066bee62df31"
+      "sha256": "77e5d0e49820b01ff733cc02bdd069dc6e0d434d6c1a8c9ccdb1532e333d7268"
     },
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -449,7 +449,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

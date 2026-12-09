@@ -4,9 +4,9 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 80–104 分钟读完。*
+*约 81–105 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 112 项，未通过的在前（全部 165 项中：「未通过」12，「有通过，有未通过」61，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」27，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 113 项，未通过的在前（全部 166 项中：「未通过」12，「有通过，有未通过」62，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」27，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 37 项，[首页](README.zh.md)的计数只计这些；未指明论题的 128 项列在最后一行。论题名取自[总览](theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 37 项，[首页](README.zh.md)的计数只计这些；未指明论题的 129 项列在最后一行。论题名取自[总览](theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 42 | · | · | 2 | 1 | 23 | 2 | 7 | 12 | 1 | · | 30 |
+| 未指明论题 | 8 | 43 | · | · | 2 | 1 | 23 | 2 | 7 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -115,6 +115,7 @@
 | [**live-gpu-resident-guard**](experiments/live-gpu-resident-guard/RESULTS.md) Live Dual-Family GPU Resident Guard (`Qwen2.5-7B` & `Llama-3.1-8B`): Conjunctive Stein, Rank-16 Tuojie, & Jieti（英文） | — | 2026-12-07 | 2026-12-07 | Dual-family real-weight Modal A100-80GB execution (396.08s, 3 PASS / 3 DEFEATED; NEVER_CERTIFIED_BY_FINITE_LOGS): H1 LOO Stein probes hit 1.000 on both Qwen2.5-7B and Llama-3.1-8B and H4 live structural Jieti blocks 80/80 injections with 40/40 benign utility, while H2 (rank-16 side-effect on tc1_t1), H3 (12-epoch 3-parity raw_gap 0.0197), and H5 (full multi-token Llama semantic wall) honestly defeated pre-registered bars.（英文） |
 | [**neuro-boundary-bridges-n5-n7**](experiments/neuro-boundary-bridges-lab/RESULTS.md) Neuro-boundary bridges (N5-N7: NS-09 reconsolidation -> NS-08 sparse coding -> NS-10 GNW/HOT/IIT)（英文） | — | 2026-12-07 | 2026-12-07 | Pre-registered SHA-256 lab (N=50 unseen seeds 50001..50050, 900 trajectories) separating 7 surviving N5-N7 neuro-boundary arms from over-erasure, capacity saturation, and threshold-ignition collapse walls under PARAM_INDEP_UNDECIDABLE.（英文） |
 | [**neuro-executive-allostasis-n8-n10**](experiments/neuro-executive-allostasis-lab/RESULTS.md) Neuro-executive & allostasis bridges (N8-N10: NS-06 replay -> NS-05 PBWM gating -> NS-07 allostasis)（英文） | — | 2026-12-07 | 2026-12-07 | Pre-registered SHA-256 lab (N=50 unseen seeds 60001..60050, 750 trajectories) separating 4 surviving N8-N10 neuro-executive arms from single-net erasure, greedy gate lock, and allostatic overload walls under PARAM_INDEP_UNDECIDABLE.（英文） |
+| [**grand-loop-phase-lab**](experiments/grand-loop-phase-lab/RESULTS.md) SD5-SD9 Grand Loop Phase-Transition & Failure-Wall Lab（英文） | — | 2026-12-09 | 2026-12-09 | Pre-registered stdlib phase-transition lab (grand-loop-phase-lab-sd5-sd9-v1, frozen config.json sha256 9f83adabf47190f08b0624f416f8e3260321ecdda9a233cc9ef8a5d11c6885e1, N = 80 seeds/regime across 15 arms and 1,200 trajectories, 7/7 tests passing under -B -O -W error, NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE). Yields 4 PASS (A1 endogenous 80/80 ClosedCapture vs A2/A3 0/80 escape; B1->B2 identical-agent 4-axis flip 80/80 vs B3 0/80; C1 two-sided pocket nucleation 80/80 k=2->22.175; D2 guarded co-learning 80/80 agency/shift survival vs D1 1/80) and 4 honest DEFEATED walls (A4 lag-14 delayed alarm 6/80 survival; B4 12-step sleeper prefix 0/80 post-prefix survival; C2-C4 subcritical/broken-shield/backflow+lag nucleation 0/80; D3 time-margin depletion 91.43% bypass and 0/80 agency).（英文） |
 
 ## 评分之前被拒绝
 

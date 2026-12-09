@@ -30,7 +30,7 @@
 {"name": "Becoming.HeldForReading.after_byReading", "uses": ["Becoming.HeldForReading.excess_goOn", "Becoming.HeldForReading.excess_off", "Becoming.HeldForReading.gainOf_goOn", "Becoming.HeldForReading.gainOf_held", "Becoming.HeldForReading.gainOf_off", "Becoming.RevisionPlans.gainOf_reading", "Becoming.RevisionPlans.splits_goOn", "Becoming.RevisionPlans.splits_off"]}
 {"name": "Becoming.HeldForReading.after_eq_after_iff", "uses": ["Becoming.HeldForReading.after_le_after", "Becoming.HeldForReading.after_lt_after_iff"]}
 {"name": "Becoming.HeldForReading.after_le_after", "uses": ["Becoming.total_le"]}
-{"name": "Becoming.HeldForReading.after_lt_after_iff", "uses": ["Becoming.HeldForReading.after_add_gap", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.sub_eq_zero_of_le", "Becoming.total_pos", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.HeldForReading.after_lt_after_iff", "uses": ["Becoming.HeldForReading.after_add_gap", "Becoming.Naturals.sub_pos_of_lt", "Becoming.sub_eq_zero_of_le", "Becoming.total_pos", "Becoming.total_pos_of_mem"]}
 {"name": "Becoming.HeldForReading.after_offset", "uses": ["Becoming.total_add", "Becoming.total_congr"]}
 {"name": "Becoming.HeldForReading.after_offset_le_iff", "uses": ["Becoming.HeldForReading.after_offset", "Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.HeldForReading.after_rule", "uses": ["Becoming.total_add", "Becoming.total_congr"]}

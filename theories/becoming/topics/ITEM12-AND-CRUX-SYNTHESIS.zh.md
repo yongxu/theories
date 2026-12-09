@@ -1,15 +1,18 @@
-# Item 12 与 The Crux（`07 §4.7`）突破总览：自关切次序的纯动力学涌现与边界定性（`PV1 → IT12 → OC1 → ISW1 → UF1 → EVCG1`）
+# Item 12 与 The Crux（`07 §4.7`）突破总览：自关切次序的纯动力学涌现、三区间相图与 `验 ⊭` 操作版 `P4`（`PV1 → IT12 → OC1 → CS1 → ISW1 → UF1 → EVCG1 → MG1`）
 
-- **认领条目 / Row：** `EVCG1`（`EndogenousOrderEscape`）
+- **认领条目 / Row：** `EVCG1`（`EndogenousOrderEscape`）与 `IT12F`（第七章 / 三区间统合更新）
 - **英文原文：** [`ITEM12-AND-CRUX-SYNTHESIS.md`](ITEM12-AND-CRUX-SYNTHESIS.md)
 - **核心形式包全景：**
   - `PV1`（`#121`）：[`ProtoValenceGenesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean)
   - `IT12`（`#120 + IT12C + IT12E`）：[`Item12ScopePhaseBoundary.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean)（`3` 个零公理 L1 + `6` 个 Mathlib L2 + root，共 `227` 定理 / `703` 声明，校验回执 sha256 `55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739`）与实验报告 [`experiments/item12-crux-genesis-menu-lab/RESULTS.md`](../../../experiments/item12-crux-genesis-menu-lab/RESULTS.md)（`7/7` 准则 `SUPPORTED`）
   - `OC1`（`#123`）：[`OrderCondensation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean)
+  - `CS1`：[`CompressionSpillover.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean)（`PrefixAndCapacityObstruction`、`FiberSpilloverGenesis`、`FourPhaseRegimes`、`EvaluativeBoundaryAndSynthesis`）
   - `ISW1`（`#124 + WM5`）：[`IntersubjectiveScopeWidening.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean)
   - `UF1`（`#131`）：[`UNIFICATION-FRONTIERS.zh.md`](UNIFICATION-FRONTIERS.zh.md) / [`ScopeOrderFourWallFold.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean)
-  - **`EVCG1`（本次新作）：** [`EndogenousOrderEscape.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean)（`43` 定理 / `113` 声明，`0` 公理）与实验报告 [`experiments/endogenous-order-escape-lab/RESULTS.md`](../../../experiments/endogenous-order-escape-lab/RESULTS.md)（`G1–G2`）
-- **协同关系：** 与已落地 `OCB1`（`#134` 开放载体不变性）、排队合入的 `MG1`（`#136` 五阶减法统合）以及待验证的 [`OPEN-QUESTIONS.md`](../../../OPEN-QUESTIONS.md) 无缝衔接。
+  - `EVCG1` + `CRUX2`：[`EndogenousOrderEscape.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean)（含 `AntiScalingReversal`、`AntiGoodhartWisdom`、`SafeRaceTransition`、`CruxDeepClosureBridge`）与实验报告 [`experiments/endogenous-order-escape-lab/RESULTS.md`](../../../experiments/endogenous-order-escape-lab/RESULTS.md)（`G1–G2`）
+  - `MG1`（`#136`）：[`MindGenesisChain.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean)（五阶减法统合与非强制话语护栏）
+  - `RFC2` + `DMF1` + `SD9`：[`Item12BlanketDelayNucleation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item12BlanketDelayNucleation.lean)（无坐标内生毯子/直连泄漏 `FiberSplit`、开放载体非马尔可夫延迟及双稳态成核滞后）、`DeNovoVetoAndNucleation` 与 `SpontaneousNucleation`
+- **协同关系：** 与第七章 [`07-SIGNIFICANCE.md`](../chapters/07-SIGNIFICANCE.md)、第八章 [`08-METHOD.md`](../chapters/08-METHOD.md#open-items-ranked)、[`OPEN-QUESTIONS.md`](../../../OPEN-QUESTIONS.md) 及 [`THEWAY.md`](../../../THEWAY.md) 对齐衔接。
 
 ---
 
@@ -36,9 +39,18 @@
 
 ---
 
-## 二、提供给 `08-METHOD.md` / `OPEN-QUESTIONS.md` 上游同步的非破坏性修订草案（B 方面）
+## 二、三区间相图与 `验 ⊭` × MDL 压缩重构 `07 §4.7`（不再陷入“所有权死结”）
 
-因 [`OPEN-QUESTIONS.md`](../../../OPEN-QUESTIONS.md) 由 `tools/research/navigation.py` 从原典章节逐句抓取渲染（改动需原文与渲染脚手架严格同步，否则渲染测试报错），本分支严守规则不越界改全局生成页，特在此提供可直接采纳的上游精准表述建议：
+[`07-SIGNIFICANCE.md §4.7`](../chapters/07-SIGNIFICANCE.md#crux) 之所以长期陷入困局，是因为它把问题问成了「下游村民的命运**属不属于我自己的延续**（`P4`）」——这逼人要么狭隘失明，要么吞并他者独立性。将 `验 ⊭`、`CompressionSpillover`（`CS1`）、`EndogenousOrderEscape.AntiScalingReversal`（`CRUX2`）与 `Item12ScopePhaseBoundary` 相乘，便自然收束成一条完整的三区间相图：
 
-> **建议同步至《第八章·方法》（第 12 项）与 `OPEN-QUESTIONS.md` 的更新表述：**
-> “在离散 `Init`-only 动力模型与序贯信号检测层面（`PV1`、`IT12`、`OC1`、`ISW1`、`UF1`、`EVCG1`），自关切权重（`IncreasingInOwn`）、反代理洪水否决偏序（`VetoGuardedOrder`）及跨代际互惠范围抬升已获得构造性形成定理与明确相变边界（`WALL_IT12_1..3`、视野外延迟毁灭盲区 `验 ⊭`、全域同步冲击失效墙）；而一旦跨出互惠与代际交接之外，面对无回报的单向承受者（`07 §4.7` Crux），`crux_all_effects_iff_step_of_invariance` 与 `unified_genesis_not_entails_unrestricted` 已证明双向动力学独立性（`独 ⊭`）——不变性之步（`StepOfInvariance`）永远是动力学之上自由敞开的一步。真正仍待推进的是连续高维神经网络中的无预设自组装与真实世界盲测实证（`EMP1`）。”
+1. **第一区间（互惠回流与代际交接）：** 只要存在跨步因果回流或不断裂的代际交接（`IT12`、`MG1`、`EVCG1`、`ISW1`），纯动力学即在有限步内构造性地长出 `Weighting.IncreasingInOwn` 与 `VetoGuardedOrder`，直抵各相变失败墙（`WALL_IT12_1..3`、`WALL_G1..G3`）。
+2. **第二区间（`验 ⊭` 未知回流谨慎界与有限容量 MDL 溢出 vs. 缩放反转）：**
+   - **以 `验 ⊭` 重构操作版 `P4`：** `CompressionSpillover.PrefixAndCapacityObstruction`（`finite_prefix_refutes_exact_oneWay_separator`、`sound_exclusion_rule_drops_latent_feeder`）证明：**任何仅凭有限前缀 `prefixOf T` 做判定的排除规则，都不可能在“不误伤潜在回流者”的同时精准剔除永久零回流下游**。因此，只要拒绝对“未能证成永久零回流”的受影响下游实施不可逆归零，将其守在三值 **`OPEN_LOCUS`** 悬置位中，就能在不主张“所有权吞并”、且完全遵守 `独 ⊭` 的前提下，获得 `P4` 覆盖受影响下游的全部操作性防护效果。
+   - **MDL 容量相变悬崖：** 维持“精准双标剔除表”需要至少 `|Code| ≥ K` 的编码复杂度（`exact_feeder_tracking_capacity_lower_bound`），而角色对称的广域准则只需 `O(1)` 描述长度。当智能体容量不足（`C < K`）时，MDL 压缩压力把关切自然溢出给单向第三方（`viable_compressed_policy_carries_oneWay_bearer`、`mixed_bounded_regime_uniquely_selects_defendedSymmetric`）；当能力跨过阈值（`C ≥ K`）时，系统发生**缩放反转（Scaling Reversal）**，精确剔除并抛弃可分离的单向承载者（`scaling_reversal_restores_exactFeeder_and_drops_oneWay`、`asr_scaling_limit_drops_separable_oneWay`）。
+3. **第三区间（高能力零回流边界 `独 ⊭`）：** 当强智能体在可分离场景下面对零回流他者时，纯动力学的约束力到此为止（`独 ⊭`：`scopeLaw_cannot_entail_unrestricted`、`continuous_oneWay_outside_endogenous_scope`、`compression_spillover_admits_evaluative_paramIndep`、`cdb_crux_deep_closure_not_entails_unrestricted`）。越过此界只剩两条路：（1）以不可分离基底耦合、维续托管（viability escrow）与三方敞镜探针消灭现实中的孤立零回流死角（`asr_entangled_substrate_retains_oneWay_all_caps`、`asr_escrow_bond_retains_oneWay_all_caps`、`agw_discourse_audit_blind_to_goodhart_facade`）；（2）公开立心于 [`THEWAY.md`](../../../THEWAY.md) 的生生取向。
+
+---
+
+## 三、上游文档协同状态（`07-SIGNIFICANCE.md`、`DEC-2026-CLOSURES-APPENDIX.md`、`08-METHOD.md`、`OPEN-QUESTIONS.md`）
+
+[`07-SIGNIFICANCE.md`](../chapters/07-SIGNIFICANCE.md)（`§4`、`§4.7` 第三行已接 `effectClosed_satisfies_p2_split` 与三区间重构、`What this chapter does not show` 及 `Open`——同时保持首行总论题与全部 `check_dossiers.py` 锁定引文原封不动以维持 `source_drift = 0`）、[`DEC-2026-CLOSURES-APPENDIX.md#item-12-dec-2026`](../results/DEC-2026-CLOSURES-APPENDIX.md#item-12-dec-2026) 以及本综述现已整合 `HC-TRAIN-207`（`DMF1`、`RFC2`、`SD9`）合入的无坐标内生边界、开放载体非马尔可夫延迟及双稳态成核结论，并与 [`08-METHOD.md`](../chapters/08-METHOD.md#open-items-ranked)（第 12 项）及 [`OPEN-QUESTIONS.md`](../../../OPEN-QUESTIONS.md) 保持一致。当下真正敞开的实质前沿收束为：实证层面（在真实生物、神经网络、不同规模 LLM 与制度上检验 MDL 压缩溢出与能力缩放反转）、连续非凸 SGD/多智能体自组织（`EMP1` `E2`）、真人与敞镜日常实践，以及不可消去的 `独 ⊭` / `验 ⊭` 边界。

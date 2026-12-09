@@ -9,6 +9,7 @@ import Becoming.Arising
 import Becoming.Boundaries
 import Becoming.SelectionGap
 import Becoming.Weightings
+import Becoming.RootForms.Processes
 
 /-!
 # Connected root forms and relational parts (`Becoming.RootForms.Connected`)
@@ -64,17 +65,17 @@ universe u v w
 
 /-! ## Shared witnesses over `Unit`, `Bool`, and `Option Bool` (`Init`-only, zero amounts) -/
 
-/-- The region holding every point. -/
-def everywhere {α : Type u} : α → Prop := fun _ => True
+/-- The region holding every point (`Processes.everywhere`). -/
+abbrev everywhere {α : Type u} : α → Prop := @Processes.everywhere α
 
-/-- The empty region. -/
-def nowhere {α : Type u} : α → Prop := fun _ => False
+/-- The empty region (`Processes.nowhere`). -/
+abbrev nowhere {α : Type u} : α → Prop := @Processes.nowhere α
 
-/-- The relation holding everywhere. -/
-def allRel {α : Type u} : «际» α := fun _ _ => True
+/-- The relation holding everywhere (`Processes.allRel`). -/
+abbrev allRel {α : Type u} : «际» α := @Processes.allRel α
 
-/-- The empty relation. -/
-def noneRel {α : Type u} : «际» α := fun _ _ => False
+/-- The empty relation (`Processes.noneRel`). -/
+abbrev noneRel {α : Type u} : «际» α := @Processes.noneRel α
 
 /-- The region holding only `false : Bool`. -/
 def onlyFalse : Bool → Prop := fun b => b = false
@@ -94,11 +95,11 @@ def falseToTrue : «际» Bool := fun a b => a = false ∧ b = true
 /-- The relation holding only at `(false, false)` on `Bool`. -/
 def falseSelf : «际» Bool := fun a b => a = false ∧ b = false
 
-/-- The predicate on `Unit × Unit × Unit` holding everywhere. -/
-def sharesAlways : Unit × Unit × Unit → Prop := fun _ => True
+/-- The predicate on `Unit × Unit × Unit` holding everywhere (`Processes.sharesAlways`). -/
+abbrev sharesAlways : Unit × Unit × Unit → Prop := Processes.sharesAlways
 
-/-- The predicate on `Unit × Unit × Unit` holding nowhere. -/
-def sharesNever : Unit × Unit × Unit → Prop := fun _ => False
+/-- The predicate on `Unit × Unit × Unit` holding nowhere (`Processes.sharesNever`). -/
+abbrev sharesNever : Unit × Unit × Unit → Prop := Processes.sharesNever
 
 /-- `true ≠ false` on `Bool`. -/
 theorem true_ne_false : true ≠ false := fun h => Bool.noConfusion h
@@ -112,47 +113,43 @@ theorem lift_false_ne_true : ULift.up.{u} false ≠ ULift.up.{u} true :=
 
 /-! ## 1. Standing 2: `Becoming.Web.selfValuation_significant_iff` -/
 
-/-- Every living claim lies in some position's own region, stated with `«则»`. -/
-def HeldRel {Pos C : Type} (living : C → Prop) (own : Pos → C → Prop) : Prop :=
-  «则» (fun c _ : C => living c) (fun c _ => ∃ p, own p c)
+/-- Every living claim lies in some position's own region (`Processes.HeldRel`). -/
+abbrev HeldRel {Pos C : Type} (living : C → Prop) (own : Pos → C → Prop) : Prop :=
+  Processes.HeldRel living own
 
-/-- Standpoint neutrality on triples `(p, q, c)` matches implication along `living` and `sig`. -/
-def SharesRule {Pos C : Type} (living : C → Prop) (sig : Pos → C → Prop)
+/-- Standpoint neutrality on triples `(p, q, c)` (`Processes.SharesRule`). -/
+abbrev SharesRule {Pos C : Type} (living : C → Prop) (sig : Pos → C → Prop)
     (shares : Pos × Pos × C → Prop) : Prop :=
-  ∀ p q c, shares (p, q, c) ↔ (living c → sig p c → sig q c)
+  Processes.SharesRule living sig shares
 
-/-- **Root form of `Web.selfValuation_significant_iff`.** Where every living claim is held by
-some position and `shares` encodes standpoint neutrality, universal significance of living claims
-is self-significance at every position together with `shares`. -/
+/-- **Root form of `Web.selfValuation_significant_iff`**, delegated to
+`Processes.significant_iff_held_form`. -/
 theorem selfValuation_significant_iff_form {Pos C : Type} {living : C → Prop}
     {own sig : Pos → C → Prop} {shares : Pos × Pos × C → Prop}
     (held : HeldRel living own) (sharesSpec : SharesRule living sig shares) :
     (∀ p c, living c → sig p c) ↔
       (∀ p c, own p c → living c → sig p c) ∧ ∀ i, shares i :=
-  ⟨fun all => ⟨fun p c _ alive => all p c alive,
-     fun (p, q, c) => (sharesSpec p q c).mpr fun alive _ => all q c alive⟩,
-   fun ⟨self, share⟩ q c alive => match held c c alive with
-     | ⟨p, hp⟩ => (sharesSpec p q c).mp (share (p, q, c)) alive (self p c hp alive)⟩
+  Processes.significant_iff_held_form held sharesSpec
 
 theorem sharesRule_always_none :
     SharesRule (everywhere : Unit → Prop) noneRel sharesAlways :=
-  fun _ _ _ => ⟨fun _ _ f => f, fun _ => trivial⟩
+  Processes.sharesRule_always_none
 
 theorem heldRel_everywhere_all :
     HeldRel (everywhere : Unit → Prop) allRel :=
-  fun _ _ _ => ⟨(), trivial⟩
+  Processes.heldRel_everywhere_all
 
 theorem sig_none_not_iff_sharesAlways :
     ¬ ((∀ p c : Unit, everywhere c → noneRel p c) ↔
         (∀ p c : Unit, noneRel p c → everywhere c → noneRel p c) ∧
           ∀ i : Unit × Unit × Unit, sharesAlways i) :=
-  fun ⟨_, b⟩ => b ⟨fun _ _ h _ => h, fun _ => trivial⟩ () () trivial
+  Processes.sig_none_not_iff_sharesAlways
 
 theorem sig_all_not_iff_sharesNever :
     ¬ ((∀ p c : Unit, everywhere c → allRel p c) ↔
         (∀ p c : Unit, allRel p c → everywhere c → allRel p c) ∧
           ∀ i : Unit × Unit × Unit, sharesNever i) :=
-  fun ⟨f, _⟩ => (f (fun _ _ _ => trivial)).2 ((), (), ())
+  Processes.sig_all_not_iff_sharesNever
 
 theorem selfValuation_significant_iff_form.needs_held :
     ¬ ∀ {Pos C : Type} {living : C → Prop} {own sig : Pos → C → Prop}
@@ -160,13 +157,11 @@ theorem selfValuation_significant_iff_form.needs_held :
       SharesRule living sig shares →
       ((∀ p c, living c → sig p c) ↔
         (∀ p c, own p c → living c → sig p c) ∧ ∀ i, shares i) :=
-  fun h => sig_none_not_iff_sharesAlways
-    (@h Unit Unit everywhere noneRel noneRel sharesAlways sharesRule_always_none)
+  Processes.significant_iff_held_form.needs_held
 
 theorem selfValuation_significant_iff_form.held_needed :
     ¬ HeldRel (everywhere : Unit → Prop) noneRel :=
-  fun held => sig_none_not_iff_sharesAlways
-    (selfValuation_significant_iff_form held sharesRule_always_none)
+  Processes.significant_iff_held_form.held_needed
 
 theorem selfValuation_significant_iff_form.needs_sharesSpec :
     ¬ ∀ {Pos C : Type} {living : C → Prop} {own sig : Pos → C → Prop}
@@ -174,13 +169,11 @@ theorem selfValuation_significant_iff_form.needs_sharesSpec :
       HeldRel living own →
       ((∀ p c, living c → sig p c) ↔
         (∀ p c, own p c → living c → sig p c) ∧ ∀ i, shares i) :=
-  fun h => sig_all_not_iff_sharesNever
-    (@h Unit Unit everywhere allRel allRel sharesNever heldRel_everywhere_all)
+  Processes.significant_iff_held_form.needs_sharesSpec
 
 theorem selfValuation_significant_iff_form.sharesSpec_needed :
     ¬ SharesRule (everywhere : Unit → Prop) allRel sharesNever :=
-  fun sharesSpec => sig_all_not_iff_sharesNever
-    (selfValuation_significant_iff_form heldRel_everywhere_all sharesSpec)
+  Processes.significant_iff_held_form.sharesSpec_needed
 
 /-- **`Web.selfValuation_significant_iff` at its model (Standing 2, Tests 1–9).** Meets `HeldRel`
 directly via `fun e _ _ => ⟨e.1, fun _ _ holds => holds⟩` (definitional reflexivity of

@@ -18,7 +18,9 @@ pub mod bundle;
 pub mod cgg_hooks;
 pub mod elab;
 pub mod error;
+pub mod fiber_ir;
 pub mod module_graph;
+pub mod slot_dispatch;
 pub mod smt_bridge;
 pub mod surface;
 pub mod tactic;
@@ -27,7 +29,17 @@ pub mod wall_suite;
 
 pub use bundle::{compile_and_verify, module_uses_m53, CompiledProof};
 pub use elab::{elaborate_module_ext, ImportSeed, TcRegistry, MAX_INSTANCE_DEPTH};
+pub use fiber_ir::{
+    DebtSlot, DebtTelescope, EpistemicStatus, FiberError, FiberMode, FiberReport, FiberUnit,
+    GateCheck, LueGuard, SealGate, SealOutcome, StaticFiberKind, StepRetired,
+};
 pub use module_graph::{compile_module_graph, CacheEntry, GraphProof, ModuleArtifact};
+pub use slot_dispatch::{
+    analyze_classical_clause, audit_slot_table_disjoint, desugar_classical_wen,
+    resolve_glyph_in_slot, resolve_glyph_opt, ClauseAnalysis, Fw2TaintSummary, GlyphPolicy,
+    SlotAuditReport, SlotResolution, SlotSenseEntry, SlotTokenDispatch, SyntacticSlot,
+    ALL_SYNTACTIC_SLOTS, GLYPH_POLICIES, SLOT_FIBER_TABLE,
+};
 pub use cgg_hooks::{
     cgg_hook_specs, elaborate_cgg_hook, find_cgg_hook, run_cgg_hooks_suite, CggHookOutcome,
     CggHookSpec, CGG_OP8_HOOK_IDS,

@@ -5,11 +5,11 @@
   "receipts": {
     "DiscreteCausalSpacetime": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
-      "receipt_sha256": "0cfd45c085bc61a1f80e0be78a26d66f841349a8520603463af5d293c52dfdbd"
+      "receipt_sha256": "57e44835c643643176b688b7bb6aae37ea96f5fca12d6039b515913944e6a428"
     },
     "LorentzianSpacetimeGravity": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
-      "receipt_sha256": "153fe6302706ce42572f90333848ef84bab5e146e7bc39214af15b3fa36a9b53"
+      "receipt_sha256": "059b9f17b8506c615129c92f5413eb4014130c45cc16af5befdf08573e0179b9"
     }
   },
   "anchors": [
@@ -107,7 +107,7 @@
       "module": "DiscreteCausalSpacetime",
       "file": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
       "full_name": "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds",
-      "line": 310,
+      "line": 311,
       "kind": "theorem",
       "axioms": [],
       "claim": "0-axiom root DiscreteCausalSpacetime unification for PF3 causal-set suppression and P_2D_6 FiberSplit"
@@ -239,7 +239,7 @@
       "module": "LorentzianSpacetimeGravity",
       "file": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean",
       "full_name": "LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis",
-      "line": 610,
+      "line": 611,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Root synthesis combining B03 concentration peel, BMS holonomy, and epistemic firewalls"

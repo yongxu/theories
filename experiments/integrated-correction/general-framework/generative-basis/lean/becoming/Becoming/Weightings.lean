@@ -1,6 +1,6 @@
 import Becoming.Boundaries
 import Becoming.GroupEnding
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Weightings: what every standpoint's weighting ranks, and what the step across standpoints reaches
@@ -2110,7 +2110,7 @@ theorem drawnAcross_drawsPast {c₀ : C} (inside : c₀ ∈ cs)
      | isFalse quiet => match decideSome (p := fun c => W.Falls t c)
           (decide := fun c => Nat.decLt (W.level (t + 1) c) (W.level t c)) cs with
        | isTrue ⟨_, mem, falls⟩ => total_pos_of_mem (q := (drawnAcross W cs T n f pick).take t f) mem
-          (Nat.lt_of_lt_of_le (SupportGated.sub_pos_of_lt falls)
+          (Nat.lt_of_lt_of_le (Naturals.sub_pos_of_lt falls)
             (Nat.le_of_eq ((if_pos rfl).trans (if_neg quiet)).symm))
        | isFalse steady => absurd (.inr steady) quiet⟩⟩
 

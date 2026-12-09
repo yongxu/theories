@@ -7,7 +7,7 @@
 {"name": "Becoming.ExchangeLaw.acts_alike_all_iff", "uses": ["Becoming.ExchangeLaw.ofClass_take_iff", "Becoming.ExchangeLaw.ofClass_through"]}
 {"name": "Becoming.ExchangeLaw.ofClass_take_iff", "uses": ["Becoming.Web.AlikeThrough.refl", "Becoming.mark_cases", "Becoming.mark_iff", "Becoming.mark_pos"]}
 {"name": "Becoming.ExchangeLaw.ofClass_through", "uses": ["Becoming.Web.AlikeThroughUpTo.symm", "Becoming.Web.AlikeThroughUpTo.trans", "Becoming.mark_iff"]}
-{"name": "Becoming.ExchangeLaw.response_not_fixed_by_coupling", "uses": ["Becoming.ExchangeLaw.ofClass_take_iff", "Becoming.ExchangeLaw.ofClass_through", "Becoming.ExchangeLaw.zero_through"]}
+{"name": "Becoming.ExchangeLaw.response_not_fixed_by_coupling", "uses": ["Becoming.ExchangeLaw.ofClass_take_iff", "Becoming.ExchangeLaw.ofClass_through", "Becoming.ExchangeLaw.zero_through", "Becoming.Kernel.Modal.merged_reads_alike", "Becoming.Web.AlikeThrough.refl"]}
 {"name": "Becoming.ExchangeLaw.zero_through", "uses": []}
 {"name": "Becoming.Flow.act_unselected_by_acts_pool", "uses": ["Becoming.ExchangeLaw.Through.selectsThroughAll", "Becoming.Flow.act_unselected_pool"]}
 {"name": "Becoming.Flow.pool_alike_beyond_response", "uses": ["Becoming.Flow.alike_beyond_response", "Becoming.Flow.exchange_alike_beyond_response"]}

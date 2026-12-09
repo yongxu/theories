@@ -2,6 +2,7 @@ import DiscreteCausalSpacetime.CausalOrderAndProperTime
 import DiscreteCausalSpacetime.ContinuumPreGeometry
 import DiscreteCausalSpacetime.BusemannSplittingAndRadar
 import DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit
+import DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation
 import Becoming.Significance
 
 /-!
@@ -313,5 +314,24 @@ theorem discreteCausalSpacetime_suppression_law_holds :
   p2d6Widening := fun k hk => (p2d6_interval_widening_resolves k hk).2.2
   loomisCarlipThreshold := loomis_carlip_kr_suppression_threshold
   krInsufficientForHigherDim := fun n hn => (kr_suppression_insufficient_for_higher_dim n hn).1
+
+/-- **Non-Abelian Edge-Mode & Lorentzian Phase-Cancellation Synthesis (`DiscreteCausalSpacetimeEdgePhaseLaw`, `0` axioms):**
+Unites constructive non-Abelian gauge-center `FiberSplit`, dyadic/Casimir Hilbert-space gap
+positivity, and oscillatory KR cancellation vs. surviving manifold sectors. -/
+structure DiscreteCausalSpacetimeEdgePhaseLaw : Prop where
+  edgeFiberSplit : ∀ w d : Nat, 0 < w → 2 ≤ d →
+    FiberSplit edgeProbProfile HasNonAbelianSector
+  casimirGapPos : ∀ sectors : List (Nat × Nat), HasNonAbelianSector sectors →
+    1 ≤ casimirExcessDimSum sectors ∧ 1 ≤ dyadicEdgeWeightSum sectors ∧ 2 ≤ totalEdgeHilbertDim sectors
+  oscKRCancels : ∀ a c : Int, (0 : Int) < c → ∀ m k : Nat,
+    intListSum (oscKRBlock a m) = 0 ∧
+    (0 : Int) < intListSum (oscKRBlock a m ++ manifoldPhaseList c (k + 1))
+
+/-- Constructively witnesses `DiscreteCausalSpacetimeEdgePhaseLaw` with `0` axioms. -/
+theorem discreteCausalSpacetime_edge_phase_law_holds :
+    DiscreteCausalSpacetimeEdgePhaseLaw where
+  edgeFiberSplit := nonabelian_edge_center_fiber_split
+  casimirGapPos := nonabelian_casimir_gap_pos
+  oscKRCancels := osc_kr_cancellation_manifold_survives
 
 end DiscreteCausalSpacetime

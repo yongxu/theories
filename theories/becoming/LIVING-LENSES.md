@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**138** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**139** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | **P1 · Observation & Closure** | Boundary-Cutting Blindness: every finite summary collapses distinct worlds into one fiber | Quotient blindness (`FiberSplit`), aggregation blinding minorities, write-backedge taint, plus dual corollaries `验 ⊭` (time fiber) and `独 ⊭` (stance fiber) | Belief refinement (`PartialObsSynthesis`), write provenance cut (`AirGapCut`), private unannounced costly probes | `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `OperationalSpace`, `CrossScaleUnification` |
 | **P2 · Persistence & Dissipation** | Bounded Persistence & Clock Race: living viability threads between rigid lock (`同`) and overrun (`乱`) | Unfed closed drain, headroom breach / trauma (`乱`), zero-slack lock (`同`), lag missing `CutAt` deadline | Viability kernel (`Modal.Gfp`), `FourWallEnvelope`, DPI as zero-supply pair dissipation, anytime `Ville`, bounded headroom ferry, `AG EF OpenFuture` | `Becoming.Viability`, `Becoming.Kernel.DissipativeOpen`, `Becoming.DeadlineCore`, `OperationalSpace`, `ProbabilityCore` |
-| **P3 · Gluing & Anti-Scalarity** | Polyphonic Gluing (`和而不流`): crossed contexts refute single-scalar utility; locally safe parts can fail together | Scalar collapse refuted (`total_refutes_crossed_relations`), cycle/parity/comma frustration (`2^p ≠ 3^q`), concurrent drain, OGP local barrier | Arbiter-free self-generation (`APS`), heterogeneous `CoLanguage`, bilateral non-sovereign mirror, polyphonic coordination | `Becoming.Kernel.Enriched`, `Becoming.Kernel.FiniteCounting`, `Becoming.LinearGluing`, `QuantumOperatorLayer`, `CrossScaleUnification` |
+| **P3 · Gluing & Anti-Scalarity** | Polyphonic Gluing (`和而不流`): crossed contexts refute single-scalar utility; locally safe parts can fail together | Scalar collapse refuted (`total_refutes_crossed_relations`), cycle/parity/comma frustration (`2^p ≠ 3^q`), concurrent drain, OGP local barrier | Arbiter-free self-generation (`APS`), heterogeneous `CoLanguage`, bilateral open mirror, polyphonic coordination | `Becoming.Kernel.Enriched`, `Becoming.Kernel.FiniteCounting`, `Becoming.LinearGluing`, `QuantumOperatorLayer`, `CrossScaleUnification` |
 | **P4 · Diagonal & Unfolding** | Plural Unfolding (`元 · 灵 · 神`): every static total map leaves a diagonal unsaid; open residual ports drive plural emergence | Lawvere/Löb self-referential gap (`gap_unsaid`), static binary map dichotomy, fixed-vocab/dim emergence blindness, sealed hallucination | `OPEN_LOCUS` tri-valued supervision, residual-triggered symbol birth (`metaGuan`), carrier split/merge/dimension lift (`Unfolds`) | `Becoming.Kernel.Diagonal`, `Becoming.Kernel.PredicateIteration`, `Becoming.OpenOntology`, `OpenOntology`, `OpenCarrierEmergence` |
 
 - **Exact Seat of the Dual Non-Entailments (`验 ⊭` / `独 ⊭`):** Mathematically, [`FinitePrefixFirewall`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) (`验 ⊭`) and [`ParamIndep.cannot_entail`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) (`独 ⊭`) are both one-line corollaries of **`P1` (`Closed.cannot_entail`)** evaluated on the time-prefix fiber and the stance-parameter fiber respectively. The exact same quotient blindness that blinds optimizers yields scientific humility on time fibers and ethical humility on value fibers; epistemically and ethically, both sit at the very top guarding [`THEWAY.md`](../../THEWAY.md).
@@ -43,7 +43,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **138** active domains (`spine=6` · `living-lens=120` across 6 open situational clusters · `transverse-bridge=8` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **139** active domains (`spine=6` · `living-lens=120` across 6 open situational clusters · `transverse-bridge=9` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
@@ -59,7 +59,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 - **1. Native Predicament:** How do discrete boundaries (`物`) turn into self-maintaining life (`生`), proto-valence, compressed concern, and genuine shift from merely seeing losses to counting them—without stealing normative authority?
 - **2. Irreducible Carrier:** Autopoietic boundary screening (`Bdy`/`Interior`), split/merge carrier lineages (`OpenCarrierIdentity`), replicator thresholds, compression-spillover scaling de-generalization walls, and `FourWallEnvelope`.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:21, P2:20, P3:17, P4:17` (`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `ExchangeLawRepresentation`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain` (+13 more; **21** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:21, P2:21, P3:17, P4:17` (`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `ExchangeLawRepresentation`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain` (+13 more; **21** total))
 - **4. Divergence & Failure Walls:** Flour-beetle life-stage refutation (`UE31b`) defeated our coarse 3-number summary (`0.83` vs `0.004`), and `CS1` proved scale capacity can shrink generalized care back into parasitic lookup.
 - **Entry Points:** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
@@ -95,11 +95,11 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** Zero-slack craft becomes brittle under tiny drift; stochastic shock variance pushes bounded excursions across the irreversible trauma wall; and in `HA4` high probe aliasing breaks multi-cycle frustration monitors.
 - **Entry Points:** [Harmony & Six-Word Boundaries](results/records/harmony-aesthetics-and-six-word-boundaries.md) · [Aesthetic Mirror](results/records/aesthetic-mirror-frustration-and-cognitive-learning.md) · [Overlapping Boundaries](../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean)
 
-### Transverse Bridge Across All Lenses: Common Ground & Open Relational Language (`公 ⇄`) (`8` domains)
+### Transverse Bridge Across All Lenses: Common Ground & Open Relational Language (`公 ⇄`) (`9` domains)
 
 - **1. Native Predicament:** How can mathematicians, engineers, artists, and classical Chinese / world wisdom traditions inspect the exact same structural claims without reducing living traditions to Lean axioms or drowning practice in prose?
 - **2. Irreducible Medium:** Erlangen cross-carrier structural basis, `DaoliNativeKernel` (`L1`), controlled Chinese/English semantic compiler (`daoli-wasm/`), 28-group `CROSSWALK`, and `DAOLI-ROSETTA` crest/ID mapping.
-- **3. Verified Spine Pillar Coverage:** `P1:7, P2:6, P3:6, P4:7` (`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`, `WenLi`)
+- **3. Verified Spine Pillar Coverage:** `P1:8, P2:7, P3:7, P4:8` (`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`, `WenLi`, `WenLiAbduce`)
 - **4. Divergence & Firewalls:** Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).
 - **Entry Points:** [`WISDOM-KERNEL.md`](daoli/WISDOM-KERNEL.md) · [`DAOLI-ROSETTA.md`](daoli/DAOLI-ROSETTA.md) · [`CROSSWALK.md`](results/atlas/CROSSWALK.md)
 

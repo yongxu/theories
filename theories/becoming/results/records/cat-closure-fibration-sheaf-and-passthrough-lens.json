@@ -201,7 +201,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/cat-closure-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "fead9801b39e6232d7a5cef56b16402c20c15e47a55f734d04fc0ecaa9d9ddb1"
+      "sha256": "c681b483463d32e0fb546422f2b66beae1bb560433bd7568cdc8f45b956fd526"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/check_cat_closure.py",

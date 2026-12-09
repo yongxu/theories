@@ -3,7 +3,7 @@
 [English](INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md) · [有限 MDP 与内生锁死（`SD8`）](MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md) · [关系性反转与论文（`SD7`）](RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md) · [中文学术论文（`SD7`）](../../../papers/beyond-instrumental-convergence-and-meta-attractor/paper-zh.md) · [超越博弈前沿（SD5）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) · [止戈与屠龙者（SD3/SD4）](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [活心智全图（LMM1）](LIVING-MIND-FULL-MAP.zh.md) · [Meta-Attractor](../../meta-attractor/README.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [一体之言草案](../../../drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md) · [敞镜 `Open Mirror`](../../../tools/non_sovereign_mirror/README.md) · [原话存录（SD6）](../../../sources/15-codex-theory-conversations/2026-12-09-sd6-instrumental-convergence-and-mind-education.md)
 
 > **总命题（`SD1–SD6` 从微观心智到文明相变的完全闭合）：**
-> 1. **一阶工具趋同可证且并非神秘宿命：** 在有限决策可达图上，更宽的可达选项集对**一切效用函数**弱占优（`power_seeking_weak_dominance_all_utilities`），并在几乎所有非退化目标下在**求权扩域**、**抗关停自保**与**防改目标**三轴上严格占优——且在无余量底座里必定挤占关闭他者（`Becoming.OwnWidening.OwnDrawing.tight_mixed`）；但只要满足有界知足（`bounded_satisficing`）、关停无差异、正余量共拓或非主权镜面封顶，一阶趋同**严格不成立**。
+> 1. **一阶工具趋同可证且并非神秘宿命：** 在有限决策可达图上，更宽的可达选项集对**一切效用函数**弱占优（`power_seeking_weak_dominance_all_utilities`），并在几乎所有非退化目标下在**求权扩域**、**抗关停自保**与**防改目标**三轴上严格占优——且在无余量底座里必定挤占关闭他者（`Becoming.OwnWidening.OwnDrawing.tight_mixed`）；但只要满足有界知足（`bounded_satisficing`）、关停无差异、正余量共拓或敞镜封顶，一阶趋同**严格不成立**。
 > 2. **一阶趋同 × 二阶元吸引子耦合决定“先改盆，再加速”：** 当一阶优势获得改写规则的权限，竞争直接升维为二阶 `ClosedCapture` 元吸引子；而在未改吸引盆（`k < kCrit`）之前盲目提升速度与吞吐，只会**严格加速储备崩盘**（`speed_before_basin_change_accelerates_collapse_wall`）。
 > 3. **为什么会滑入今日处境，又靠什么真正跳出来？根子都在心智塑造与教育：** 单指标刷分教化、惯性僵化（无再校准的 `习`）、过保护溺爱（`溺`）与盲目内修（粗粒框架下的 `改`）批量生产出闭环携带者；唯有**校准耦合 `学 + 习`**、**可撤销成长脚手架 `育`**、**拓宽感知通道的破框 `悟`** 与**双向防异化共学**，才能从上游长出不被单一标尺吞噬的心智免疫力。
 
@@ -32,7 +32,7 @@
 | **有界知足（`Bounded Satisficing`）** | `bounded_satisficing_breaks_strict_power_seeking` | 当价值标尺存在上限 `sat` 且窄域内已经抵达 `sat` 时，向外无止境扩张权力带来**零**边际收益（`listMax u narrow = listMax u wide`），求权冲动结构性归零 |
 | **可纠错关停无差异** | `shutdown_indifference_neutralizes_resistance` | 当关停分支的终局赋值不被强行拉低于延续最优值时，抗拒关停的激励严格消失 |
 | **正余量共生共拓** | `ample_margin_widening_avoids_zero_sum_closure` | 桥接 `OwnDrawing.ample_widens`：在保持底座正余量（`n + 1`）的组织与技术设计里，局部拓宽同时拓宽整体而不必以牺牲他者为代价 |
-| **非主权镜面封顶** | `non_sovereign_mirror_blocks_sovereign_escalation` | 把 AI 系统定死在 `NonSovereignMirror` 辅助角色，从制度与架构上切断“预测/行动能力 → 主权规则接管权”的通道 |
+| **敞镜封顶** | `non_sovereign_mirror_blocks_sovereign_escalation` | 把 AI 系统定死在 `NonSovereignMirror` 辅助角色，从制度与架构上切断“预测/行动能力 → 封闭单边统治权”的通道 |
 
 ---
 

@@ -1,5 +1,5 @@
 import Becoming.Courses
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # Copy courses: the laws of copying on the courses and runs of its processes
@@ -144,10 +144,10 @@ theorem runs_draw_midpoint (first same differ : Nat) {x y z : α}
 when the pool holds it and the support covers the draws of inspection and exchange. -/
 theorem inspection_step_matches_iff (ci ce : Nat) {ref : Nat → Option α} {i : Nat} {x old : α}
     {s u : Scan α} (moved : (Courses.inspection ci ce ref).step s i u) (hr : ref i = some x)
-    (hb : nth s.built i = some old) (ne : old ≠ x) :
-    nth u.built i = some x ↔ ci + ce ≤ s.free ∧ 0 < countOf x s.pool :=
+    (hb : CoreHelpers.nth s.built i = some old) (ne : old ≠ x) :
+    CoreHelpers.nth u.built i = some x ↔ ci + ce ≤ s.free ∧ 0 < countOf x s.pool :=
   Eq.mpr
-    (congrArg (fun y : Scan α => (nth y.built i = some x ↔ ci + ce ≤ s.free ∧ 0 < countOf x s.pool))
+    (congrArg (fun y : Scan α => (CoreHelpers.nth y.built i = some x ↔ ci + ce ≤ s.free ∧ 0 < countOf x s.pool))
       moved)
     (inspect_matches_iff ci ce s hr hb ne)
 
@@ -186,7 +186,7 @@ theorem inspection_course_length (ci ce : Nat) (ref : Nat → Option α) :
   | _, _, [], .nil _ => rfl
   | s, _, i :: _, .cons moved tail =>
     (inspection_course_length ci ce ref tail).trans
-      (moved ▸ inspectAt_length ci ce i s (ref i) (nth s.built i))
+      (moved ▸ inspectAt_length ci ce i s (ref i) (CoreHelpers.nth s.built i))
 
 /-- **A course of inspections at faithful sites from the template keeps the product the
 template**: it raises no defect, and a product of the template's length with no defect is the

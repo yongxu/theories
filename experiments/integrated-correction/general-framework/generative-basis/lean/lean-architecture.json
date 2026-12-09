@@ -286,7 +286,8 @@
         "TransitionGluingSplit",
         "BecomingPalomarFacade",
         "NativeStructuralBridges",
-        "WenLi"
+        "WenLi",
+        "WenLiAbduce"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -380,7 +381,8 @@
         "TransitionGluingSplit",
         "BecomingPalomarFacade",
         "NativeStructuralBridges",
-        "WenLi"
+        "WenLi",
+        "WenLiAbduce"
       ],
       "compat_alias_modules": []
     }

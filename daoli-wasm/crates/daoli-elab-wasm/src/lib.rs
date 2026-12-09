@@ -15,13 +15,20 @@ use alloc::vec::Vec;
 
 use daoli_core::json::{self, Value as V};
 use daoli_elab::bundle::{clamp_kernel_budget, compile_and_verify_detailed_with_budget};
-use daoli_elab::elab::OmissionReport;
+use daoli_elab::elab::{elaborate_module_ext_detailed_with_budget, OmissionReport};
+use daoli_elab::fiber_ir::{FiberUnit, GateCheck, SealGate, SealOutcome};
 use daoli_elab::module_graph::compile_module_graph_detailed_with_budget;
-use daoli_elab::{
-    elaborate_cgg_hook, run_cgg_hooks_suite, run_wall_suite, CacheEntry, CggHookOutcome,
-    CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
+use daoli_elab::slot_dispatch::{
+    analyze_classical_clause, audit_slot_table_disjoint, desugar_classical_wen,
+    resolve_glyph_opt, SyntacticSlot,
 };
-use daoli_kernel::{KernelBudget, Stratum};
+use daoli_elab::{
+    elaborate_cgg_hook, parse_module, run_cgg_hooks_suite, run_wall_suite, CacheEntry,
+    CggHookOutcome, CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
+};
+use daoli_kernel::{
+    encode_dcert, verify_dcert_against_goal_bundle, CertBundle, KernelBudget, Stratum,
+};
 
 #[cfg(target_arch = "wasm32")]
 mod wasm_alloc {
@@ -317,6 +324,7 @@ fn proof_to_json(p: &CompiledProof) -> V {
         ("max_alloc_bytes", V::number(p.max_alloc_bytes as usize)),
         ("goal_origin", V::from(p.goal_origin)),
         ("omission_report", omission_report_json(&p.omission_report)),
+        ("fiber_report", p.fiber_report.to_json()),
     ]);
     if let Some(ref lean) = p.lean4 {
         obj.insert("lean4", V::String(lean.clone()));
@@ -833,7 +841,420 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                 }
             }
         }
+        7 => invoke_fiber_ir(input),
+        8 => invoke_slot_dispatch(input),
         _ => br#"{"ok":false,"verdict":"REJECTED","code":"E-ABI-UNKNOWN-OP"}"#.to_vec(),
+    }
+}
+
+fn invoke_fiber_ir(input: &[u8]) -> Vec<u8> {
+    let Ok(text) = core::str::from_utf8(input) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ENCODING",
+            "invalid UTF-8 input",
+        ))
+        .into_bytes();
+    };
+    let trimmed = text.trim();
+    let Ok(v) = json::parse(trimmed) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ELAB-SYNTAX",
+            "invalid JSON request",
+        ))
+        .into_bytes();
+    };
+    let unit_val = v
+        .get("fiber_ir")
+        .or_else(|| v.get("unit"))
+        .unwrap_or(&v);
+    let mut unit = match FiberUnit::from_json(unit_val) {
+        Ok(u) => u,
+        Err(e) => {
+            return json::stringify(&err_json_value("REJECTED", e.code(), e.detail())).into_bytes();
+        }
+    };
+    let action = v.str("action").unwrap_or("inspect");
+    match action {
+        "inspect" => {
+            let gate = SealGate::new(unit.clone());
+            let mut obj = match gate.inspect() {
+                GateCheck::Sealable {
+                    pi_closed,
+                    pi_prefix_wen,
+                    closed_debt_slots,
+                } => V::object(&[
+                    ("ok", V::Bool(true)),
+                    ("action", V::from("inspect")),
+                    ("verdict", V::from("SEALABLE_S1")),
+                    ("code", V::from("OK")),
+                    (
+                        "detail",
+                        V::from(if pi_closed {
+                            "eligible for S1 Pi-closed DCERT\\x01 sealing"
+                        } else {
+                            "eligible for direct S1 DCERT\\x01 sealing"
+                        }),
+                    ),
+                    ("sealable", V::Bool(true)),
+                    ("pi_closed", V::Bool(pi_closed)),
+                    ("pi_prefix_wen", V::String(pi_prefix_wen)),
+                    (
+                        "closed_debt_slots",
+                        V::Array(closed_debt_slots.into_iter().map(V::String).collect()),
+                    ),
+                ]),
+                GateCheck::NeedsProbe {
+                    code,
+                    detail,
+                    telescope,
+                    pi_prefix_wen,
+                } => V::object(&[
+                    ("ok", V::Bool(true)),
+                    ("action", V::from("inspect")),
+                    ("verdict", V::from("NEEDS_PROBE")),
+                    ("code", V::from(code)),
+                    ("detail", V::String(detail)),
+                    ("sealable", V::Bool(false)),
+                    ("pi_closed", V::Bool(false)),
+                    ("pi_prefix_wen", V::String(pi_prefix_wen)),
+                    ("closed_debt_slots", V::Array(Vec::new())),
+                    ("debt_telescope", telescope.to_json()),
+                ]),
+                GateCheck::Refused { code, detail } => V::object(&[
+                    ("ok", V::Bool(true)),
+                    ("action", V::from("inspect")),
+                    ("verdict", V::from("REFUSED")),
+                    ("code", V::from(code)),
+                    ("detail", V::String(detail)),
+                    ("sealable", V::Bool(false)),
+                    ("pi_closed", V::Bool(false)),
+                    ("pi_prefix_wen", V::from("")),
+                    ("closed_debt_slots", V::Array(Vec::new())),
+                ]),
+            };
+            obj.insert("open_debt_count", V::number(unit.telescope.open_len()));
+            obj.insert(
+                "all_open_clean_s1",
+                V::Bool(unit.telescope.all_open_clean_s1()),
+            );
+            obj.insert("fiber_ir", unit.to_json());
+            json::stringify(&obj).into_bytes()
+        }
+        "shift_horizon" => {
+            let Some(new_horizon) = v.str("new_horizon").or_else(|| v.str("context_horizon"))
+            else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "shift_horizon requires 'new_horizon'",
+                ))
+                .into_bytes();
+            };
+            match unit.shift_horizon(new_horizon) {
+                Ok(reopened) => {
+                    let obj = V::object(&[
+                        ("ok", V::Bool(true)),
+                        ("action", V::from("shift_horizon")),
+                        ("reopened", V::Bool(reopened)),
+                        (
+                            "trigger",
+                            V::from(if reopened {
+                                "shift_reopens_que"
+                            } else {
+                                "horizon_preserved"
+                            }),
+                        ),
+                        (
+                            "verdict",
+                            V::from(if reopened {
+                                "NEEDS_PROBE"
+                            } else {
+                                "HORIZON_PRESERVED"
+                            }),
+                        ),
+                        ("open_debt_count", V::number(unit.telescope.open_len())),
+                        ("fiber_ir", unit.to_json()),
+                    ]);
+                    json::stringify(&obj).into_bytes()
+                }
+                Err(e) => {
+                    json::stringify(&err_json_value("REJECTED", e.code(), e.detail())).into_bytes()
+                }
+            }
+        }
+        "discharge_probe" => {
+            let Some(target_slot) = v.str("target_slot") else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "discharge_probe requires 'target_slot'",
+                ))
+                .into_bytes();
+            };
+            let Some(probe_witness) = v.str("probe_witness") else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "discharge_probe requires 'probe_witness'",
+                ))
+                .into_bytes();
+            };
+            match unit.discharge_probe(target_slot, probe_witness) {
+                Ok(discharged) => {
+                    let obj = V::object(&[
+                        ("ok", V::Bool(true)),
+                        ("action", V::from("discharge_probe")),
+                        ("discharged", V::Bool(discharged)),
+                        ("target_slot", V::from(target_slot)),
+                        (
+                            "verdict",
+                            V::from(if discharged {
+                                "DISCHARGED"
+                            } else {
+                                "NO_MATCHING_SLOT"
+                            }),
+                        ),
+                        ("open_debt_count", V::number(unit.telescope.open_len())),
+                        ("fiber_ir", unit.to_json()),
+                    ]);
+                    json::stringify(&obj).into_bytes()
+                }
+                Err(e) => {
+                    json::stringify(&err_json_value("REJECTED", e.code(), e.detail())).into_bytes()
+                }
+            }
+        }
+        "seal" => {
+            let budget_opt = match parse_budget_opt(&v) {
+                Ok(b) => b,
+                Err((code, detail)) => {
+                    return json::stringify(&err_json_value("REJECTED", code, detail)).into_bytes();
+                }
+            };
+            let export_lean = v
+                .get("export_lean4")
+                .and_then(|b| b.bool())
+                .unwrap_or(true);
+            let source = v.str("source").unwrap_or("");
+            let gate = SealGate::new(unit.clone());
+            match gate.try_seal(source, budget_opt.as_ref(), export_lean) {
+                SealOutcome::Sealed {
+                    proof,
+                    pi_closed,
+                    pi_prefix_wen,
+                    closed_debt_slots,
+                    effective_source,
+                } => {
+                    let mut obj = proof_to_json(&proof);
+                    obj.insert("action", V::from("seal"));
+                    obj.insert("pi_closed", V::Bool(pi_closed));
+                    obj.insert("pi_prefix_wen", V::String(pi_prefix_wen));
+                    obj.insert(
+                        "closed_debt_slots",
+                        V::Array(closed_debt_slots.into_iter().map(V::String).collect()),
+                    );
+                    obj.insert("effective_source", V::String(effective_source));
+                    obj.insert("fiber_ir", unit.to_json());
+                    json::stringify(&obj).into_bytes()
+                }
+                SealOutcome::NeedsProbe {
+                    code,
+                    detail,
+                    telescope,
+                    pi_prefix_wen,
+                } => {
+                    let mut obj = err_json_value("NEEDS_PROBE", code, &detail);
+                    obj.insert("action", V::from("seal"));
+                    obj.insert("debt_telescope", telescope.to_json());
+                    obj.insert("pi_prefix_wen", V::String(pi_prefix_wen));
+                    obj.insert("fiber_ir", unit.to_json());
+                    json::stringify(&obj).into_bytes()
+                }
+                SealOutcome::Refused { code, detail } => {
+                    let mut obj = err_json_value("REFUSED", code, &detail);
+                    obj.insert("action", V::from("seal"));
+                    obj.insert("fiber_ir", unit.to_json());
+                    json::stringify(&obj).into_bytes()
+                }
+            }
+        }
+        _ => json::stringify(&err_json_value(
+            "REJECTED",
+            "E-SCHEMA:ACTION",
+            "unsupported op 7 FiberIR action (expected inspect|shift_horizon|discharge_probe|seal)",
+        ))
+        .into_bytes(),
+    }
+}
+
+fn invoke_slot_dispatch(input: &[u8]) -> Vec<u8> {
+    let Ok(text) = core::str::from_utf8(input) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ENCODING",
+            "invalid UTF-8 input",
+        ))
+        .into_bytes();
+    };
+    let trimmed = text.trim();
+    let Ok(v) = json::parse(trimmed) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ELAB-SYNTAX",
+            "invalid JSON request",
+        ))
+        .into_bytes();
+    };
+    let Some(action) = v.str("action") else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-SCHEMA:MISSING-FIELD",
+            "op 8 requires 'action' (audit_atlas|resolve_slot|analyze_clause|desugar_and_verify)",
+        ))
+        .into_bytes();
+    };
+    match action {
+        "audit_atlas" => match audit_slot_table_disjoint() {
+            Ok(rep) => json::stringify(&rep.to_json()).into_bytes(),
+            Err(msg) => json::stringify(&err_json_value("REJECTED", "E-ATLAS-AUDIT", &msg))
+                .into_bytes(),
+        },
+        "resolve_slot" => {
+            let Some(glyph) = v.str("glyph") else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "resolve_slot requires 'glyph'",
+                ))
+                .into_bytes();
+            };
+            let slot_opt = match v.get("slot") {
+                None | Some(V::Null) => None,
+                Some(V::String(s)) if s.is_empty() => None,
+                Some(V::String(s)) => match SyntacticSlot::from_str(s) {
+                    Some(slot) => Some(slot),
+                    None => {
+                        return json::stringify(&err_json_value(
+                            "REJECTED",
+                            "E-SCHEMA:SLOT",
+                            "unknown SyntacticSlot name",
+                        ))
+                        .into_bytes();
+                    }
+                },
+                Some(_) => {
+                    return json::stringify(&err_json_value(
+                        "REJECTED",
+                        "E-SCHEMA:SLOT",
+                        "slot must be string or null",
+                    ))
+                    .into_bytes();
+                }
+            };
+            let res = resolve_glyph_opt(glyph, slot_opt);
+            json::stringify(&res.to_json(glyph, slot_opt)).into_bytes()
+        }
+        "analyze_clause" => {
+            let Some(clause) = v.str("text").or_else(|| v.str("clause")).or_else(|| v.str("source")) else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "analyze_clause requires 'text'",
+                ))
+                .into_bytes();
+            };
+            let analysis = analyze_classical_clause(clause);
+            json::stringify(&analysis.to_json()).into_bytes()
+        }
+        "desugar_and_verify" => {
+            let Some(source) = v.str("source") else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "desugar_and_verify requires 'source'",
+                ))
+                .into_bytes();
+            };
+            let budget_opt = match parse_budget_opt(&v) {
+                Ok(b) => b,
+                Err((code, detail)) => {
+                    return json::stringify(&err_json_value("REJECTED", code, detail))
+                        .into_bytes();
+                }
+            };
+            let export_lean = v
+                .get("export_lean4")
+                .and_then(|b| b.bool())
+                .unwrap_or(true);
+            let analysis = analyze_classical_clause(source);
+            let raw_module = match parse_module(source) {
+                Ok(m) => m,
+                Err(e) => return elab_err_json(&e),
+            };
+            let desugared = desugar_classical_wen(source);
+            match compile_and_verify_detailed_with_budget(
+                &desugared,
+                None,
+                export_lean,
+                budget_opt.as_ref(),
+            ) {
+                Ok(proof) => {
+                    if desugared != source {
+                        let base_b = clamp_kernel_budget(budget_opt.as_ref());
+                        let elab = match elaborate_module_ext_detailed_with_budget(
+                            &raw_module,
+                            None,
+                            None,
+                            None,
+                            Some(&base_b),
+                        ) {
+                            Ok(m) => m,
+                            Err((raw_e, raw_rep)) => {
+                                return elab_detailed_err_json(&raw_e, Some(&raw_rep));
+                            }
+                        };
+                        let Some(root_id) = elab.root_id else {
+                            return elab_err_json(&ElabError::MissingGoalRoot(String::from(
+                                "module contains no theorem or definition root",
+                            )));
+                        };
+                        let mut enc_b = base_b.clone();
+                        let raw_dcert = match encode_dcert(
+                            &CertBundle {
+                                root_id,
+                                decls: elab.decls,
+                            },
+                            &mut enc_b,
+                        ) {
+                            Ok(b) => b,
+                            Err(ke) => return elab_err_json(&ElabError::from(ke)),
+                        };
+                        let mut ver_b = base_b;
+                        if let Err(ke) = verify_dcert_against_goal_bundle(
+                            &raw_dcert,
+                            &proof.goal_bytes,
+                            &mut ver_b,
+                        ) {
+                            return elab_err_json(&ElabError::from(ke));
+                        }
+                    }
+                    let mut obj = proof_to_json(&proof);
+                    obj.insert("action", V::from("desugar_and_verify"));
+                    obj.insert("desugared_source", V::String(desugared));
+                    obj.insert("slot_analysis", analysis.to_json());
+                    json::stringify(&obj).into_bytes()
+                }
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
+            }
+        }
+        _ => json::stringify(&err_json_value(
+            "REJECTED",
+            "E-SCHEMA:ACTION",
+            "unsupported op 8 slot-dispatch action (expected audit_atlas|resolve_slot|analyze_clause|desugar_and_verify)",
+        ))
+        .into_bytes(),
     }
 }
 
@@ -1031,5 +1452,214 @@ mod tests {
             &graph_req("A", &[("A", "引 B; prelude; def a : DNat := 0;"), ("B", "引 A; def b : DNat := 0;")]),
         );
         assert_eq!(cyc.str("code"), Some("E-MODULE-CYCLE"), "{:?}", cyc);
+    }
+
+    #[test]
+    fn wasm_abi_op7_fiber_ir_all_actions() {
+        // 1. op 1 preserves existing JSON fields AND attaches fiber_report
+        let src = "序。\n律 op1_fr : 凡 (P : 命), P -> P 证\n  入 P hp、确 hp。";
+        let op1 = json::parse(core::str::from_utf8(&invoke_bytes(1, src.as_bytes())).unwrap()).unwrap();
+        assert_eq!(op1.get("ok"), Some(&V::Bool(true)));
+        assert!(op1.get("omission_report").is_some());
+        assert_eq!(
+            op1.get("fiber_report").unwrap().get("sealable_s1"),
+            Some(&V::Bool(true))
+        );
+
+        // 2. op 7 inspect rejects S2/S3/U/StepRetired/UnclosedLue/UnmappedRu/Wall4
+        for (mode_kind, lvl, expected_code) in [
+            ("yan", 0usize, "E-SEAL-S2-EMPIRICAL"),
+            ("yuan", 0usize, "E-SEAL-S3-NORMATIVE"),
+            ("du", 0usize, "E-READ-IMPORT"),
+        ] {
+            let req = V::object(&[
+                ("action", V::from("inspect")),
+                (
+                    "fiber_ir",
+                    V::object(&[
+                        ("unit_id", V::from("barrier_test")),
+                        (
+                            "mode",
+                            V::object(&[("kind", V::from(mode_kind)), ("level", V::number(lvl))]),
+                        ),
+                        ("fiber_kind", V::from("DingV")),
+                    ]),
+                ),
+            ]);
+            let res = run_json(7, &req);
+            assert_eq!(res.get("sealable"), Some(&V::Bool(false)));
+            assert_eq!(res.str("code"), Some(expected_code), "{:?}", res);
+        }
+
+        // 3. op 7 shift_horizon -> shift_reopens_que -> discharge_probe -> seal
+        let guard_ir = V::object(&[
+            ("unit_id", V::from("shift_probe_seal")),
+            (
+                "mode",
+                V::object(&[("kind", V::from("li")), ("level", V::number(0))]),
+            ),
+            ("fiber_kind", V::from("LueV")),
+            (
+                "lue_guards",
+                V::Array(alloc::vec![V::object(&[
+                    ("scope", V::from("境:甲")),
+                    ("predicate", V::from("stable")),
+                    ("requires_probe", V::Bool(false)),
+                    ("invalidated_by_horizons", V::Array(alloc::vec![V::from("移境")])),
+                    ("active_horizon", V::from("境:甲")),
+                    ("closed", V::Bool(true)),
+                    (
+                        "mode",
+                        V::object(&[("kind", V::from("li")), ("level", V::number(0))]),
+                    ),
+                ])]),
+            ),
+        ]);
+        let shifted = run_json(
+            7,
+            &V::object(&[
+                ("action", V::from("shift_horizon")),
+                ("new_horizon", V::from("移境:乙")),
+                ("fiber_ir", guard_ir),
+            ]),
+        );
+        assert_eq!(shifted.get("reopened"), Some(&V::Bool(true)));
+        assert_eq!(shifted.str("trigger"), Some("shift_reopens_que"));
+
+        let discharged = run_json(
+            7,
+            &V::object(&[
+                ("action", V::from("discharge_probe")),
+                ("target_slot", V::from("?horizon_shift:境:甲")),
+                ("probe_witness", V::from("ProbeSubst:ok")),
+                ("fiber_ir", shifted.get("fiber_ir").unwrap().clone()),
+            ]),
+        );
+        assert_eq!(discharged.get("discharged"), Some(&V::Bool(true)));
+        assert_eq!(discharged.get("open_debt_count"), Some(&V::number(0)));
+
+        let sealed = run_json(
+            7,
+            &V::object(&[
+                ("action", V::from("seal")),
+                ("source", V::from(src)),
+                ("export_lean4", V::Bool(true)),
+                ("fiber_ir", discharged.get("fiber_ir").unwrap().clone()),
+            ]),
+        );
+        assert_eq!(sealed.get("ok"), Some(&V::Bool(true)), "{:?}", sealed);
+        assert_eq!(sealed.str("goal_origin"), Some("daoli-goal"));
+        assert!(sealed.str("lean4").unwrap().contains("#print axioms "));
+        let dcert = json_array_to_bytes(sealed.get("dcert").unwrap()).unwrap();
+        assert!(dcert.starts_with(b"DCERT\x01"));
+    }
+
+    #[test]
+    fn wasm_abi_op8_slot_dispatch_all_actions() {
+        // 1. audit_atlas
+        let audit = run_json(8, &V::object(&[("action", V::from("audit_atlas"))]));
+        assert_eq!(audit.get("ok"), Some(&V::Bool(true)), "{:?}", audit);
+        assert_eq!(audit.str("verdict"), Some("ATLAS_VERIFIED"));
+        assert_eq!(audit.get("glyph_count"), Some(&V::number(28)));
+        assert_eq!(audit.get("slot_count"), Some(&V::number(19)));
+        assert_eq!(audit.get("sense_count"), Some(&V::number(83)));
+        assert_eq!(audit.get("disjoint_ok"), Some(&V::Bool(true)));
+        assert_eq!(audit.get("fw2_ok"), Some(&V::Bool(true)));
+        assert_eq!(audit.get("rule2_ok"), Some(&V::Bool(true)));
+
+        // 2. resolve_slot (CondHead, bare 如, MetaFork 当, unknown slot error)
+        let r_cond = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("如")),
+                ("slot", V::from("CondHead")),
+            ]),
+        );
+        assert_eq!(r_cond.str("status"), Some("resolved"));
+        assert_eq!(r_cond.str("sense_id"), Some("ru.cond_suppose"));
+        assert_eq!(r_cond.str("operator"), Some("SupposeHorizon"));
+
+        let r_bare = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("如")),
+                ("slot", V::Null),
+            ]),
+        );
+        assert_eq!(r_bare.str("status"), Some("unmapped_yet"));
+        assert_eq!(r_bare.str("locus"), Some("?op_如"));
+
+        let r_fork = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("当")),
+                ("slot", V::from("AdverbMod")),
+            ]),
+        );
+        assert_eq!(r_fork.str("status"), Some("meta_fork"));
+        assert_eq!(r_fork.str("verdict"), Some("NEEDS_PROBE"));
+
+        let r_bad_slot = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("如")),
+                ("slot", V::from("BadSlot")),
+            ]),
+        );
+        assert_eq!(r_bad_slot.get("ok"), Some(&V::Bool(false)));
+        assert_eq!(r_bad_slot.str("code"), Some("E-SCHEMA:SLOT"));
+
+        // 3. analyze_clause
+        let c_ok = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("analyze_clause")),
+                ("text", V::from("如 甲 则 乙")),
+            ]),
+        );
+        assert_eq!(c_ok.str("verdict"), Some("SEALABLE_S1"));
+        assert_eq!(c_ok.str("seal_code"), Some("OK"));
+
+        let c_ru = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("analyze_clause")),
+                ("text", V::from("假如抓鐵索則穩。")),
+            ]),
+        );
+        assert_eq!(c_ru.str("verdict"), Some("REFUSED"));
+        assert_eq!(c_ru.str("seal_code"), Some("E-SEAL-UNMAPPED-RU"));
+
+        // 4. desugar_and_verify -> daoli-goal + DCERT\x01 + Lean 4
+        let src = r#"
+序。
+型 Exists.{u} {α : Sort u} (P : α → 命) : 命 曰 mk (w : α) (h : P w)。
+构 器 : Type 0 曰 储 : 数。
+定 器储 (物 : 器) : 数 曰 物 之 储。
+律 总合 (a b : 器) (h : a 如[器储] b) :
+    如 (b 之 储 = a 之 储) 则 (有 (k : 数), k = a 之 储) 证 {
+  入 _;
+  证有 (a 之 储);
+  自反;
+};
+"#;
+        let dv = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("desugar_and_verify")),
+                ("source", V::from(src)),
+                ("export_lean4", V::Bool(true)),
+            ]),
+        );
+        assert_eq!(dv.get("ok"), Some(&V::Bool(true)), "{:?}", dv);
+        assert_eq!(dv.str("verdict"), Some("PROVED_VERIFIED"));
+        assert_eq!(dv.str("goal_origin"), Some("daoli-goal"));
+        assert!(dv.str("lean4").unwrap().contains("#print axioms "));
+        let dv_dcert = json_array_to_bytes(dv.get("dcert").unwrap()).unwrap();
+        assert!(dv_dcert.starts_with(b"DCERT\x01"));
     }
 }

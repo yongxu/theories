@@ -12,6 +12,6 @@
 {"name": "Becoming.Overshoot.within_closure_iff_retains", "uses": ["Becoming.Flow.within_closure_iff_retains", "Becoming.Overshoot.closure_whole"]}
 {"name": "Becoming.Trophic.mediated_uncoupled", "uses": ["Becoming.Flow.Balances.admits_unreached", "Becoming.Flow.Balances.opens_nothing", "Becoming.Trophic.balances", "Becoming.Trophic.deer_without_wolves", "Becoming.Trophic.mediates", "Becoming.Trophic.wolves_unreached", "Becoming.Web.Retains.not_added"]}
 {"name": "Becoming.Trophic.mixed_part", "uses": ["Becoming.Flow.WithheldLevels.unique", "Becoming.Trophic.farWolves_withheld", "Becoming.Trophic.far_system", "Becoming.Web.Retains.not_added"]}
-{"name": "Becoming.Trophic.responsive_mixed", "uses": ["Becoming.Web.Retains.not_added", "Becoming.Web.adds_iff_exceeds"]}
+{"name": "Becoming.Trophic.responsive_mixed", "uses": ["Becoming.Trophic.responsive_deer_exceeds", "Becoming.Trophic.responsive_forest_exceeds", "Becoming.Web.Retains.not_added", "Becoming.Web.adds_iff_exceeds"]}
 {"name": "Becoming.Web.retains_bounded_iff_retains", "uses": ["Becoming.Web.retains_bounded_iff_includes", "Becoming.Web.retains_iff_includes"]}
 {"name": "Becoming.bounded_whole", "uses": []}

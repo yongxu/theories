@@ -65,7 +65,6 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [05-COLLECTIVES.md#giving-waits](../../../chapters/05-COLLECTIVES.md#giving-waits), [05-COLLECTIVES.md#r-giving-that-waits-on-giving](../../../chapters/05-COLLECTIVES.md#r-giving-that-waits-on-giving)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
-  - *Printed before a change.* Theorems listed here are declared in `Becoming.Withholding`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.Withholding.withholding_spreads`: in `Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope`, listed under [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](h.md#dynamical-scope-and-reciprocal-stability).

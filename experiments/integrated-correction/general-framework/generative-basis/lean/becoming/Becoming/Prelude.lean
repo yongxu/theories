@@ -117,10 +117,9 @@ theorem succ_sub_self : ∀ a : Nat, a + 1 - a = 1
   | a + 1 => (Nat.succ_sub_succ (a + 1) a).trans (succ_sub_self a)
 
 /-- What is at least `c` is something more than `c`. -/
-theorem exists_add_of_le : ∀ {c n : Nat}, c ≤ n → ∃ k, n = k + c
-  | _, _, .refl => ⟨0, (Nat.zero_add _).symm⟩
-  | _, _, .step le => match exists_add_of_le le with
-    | ⟨k, sum⟩ => ⟨k + 1, (congrArg (· + 1) sum).trans (Nat.succ_add k _).symm⟩
+theorem exists_add_of_le {c n : Nat} (le : c ≤ n) : ∃ k, n = k + c :=
+  match le_dest le with
+  | ⟨k, sum⟩ => ⟨k, sum.trans (Nat.add_comm c k)⟩
 
 /-- Multiplication of natural numbers associates, proved by recursion; the prelude's
 `Nat.mul_assoc` uses `propext`. -/
@@ -159,7 +158,7 @@ theorem sub_add_cancel : ∀ {a c : Nat}, c ≤ a → a - c + c = a
       (congrArg (· + 1) (sub_add_cancel (Nat.le_of_succ_le_succ h)))
 
 theorem add_sub_of_le {a c : Nat} (h : c ≤ a) : c + (a - c) = a :=
-  (Nat.add_comm c (a - c)).trans (sub_add_cancel h)
+  Becoming.add_sub_of_le h
 
 theorem sub_sub (n a : Nat) : ∀ b : Nat, n - a - b = n - (a + b)
   | 0 => rfl
@@ -191,17 +190,16 @@ theorem sub_add_add {r d c : Nat} (within : c ≤ r) : r - c + (d + c) = r + d :
 
 theorem lt_irrefl (n : Nat) : ¬ n < n := Nat.lt_irrefl n
 
-theorem ne_of_lt {a b : Nat} (h : a < b) : a ≠ b := fun e => lt_irrefl b (e ▸ h)
+theorem ne_of_lt {a b : Nat} (h : a < b) : a ≠ b := Nat.ne_of_lt h
 
-theorem succ_ne_self (n : Nat) : n + 1 ≠ n := fun e => lt_irrefl n (Nat.lt_of_lt_of_le (Nat.lt_succ_self n) (Nat.le_of_eq e))
+theorem succ_ne_self (n : Nat) : n + 1 ≠ n := Nat.succ_ne_self n
 
 /-- No successor is zero (the prelude's `Nat.succ_ne_zero` depends on `propext`). -/
 theorem succ_ne_zero (n : Nat) : n + 1 ≠ 0 :=
   fun same => Nat.noConfusion same
 
 /-- Twice a number is the number added to itself. -/
-theorem two_mul (n : Nat) : 2 * n = n + n :=
-  (Nat.succ_mul 1 n).trans (congrArg (· + n) (Nat.one_mul n))
+theorem two_mul (n : Nat) : 2 * n = n + n := Nat.two_mul n
 
 /-- A power of a sum of exponents is the product of the powers. -/
 theorem pow_add (b x : Nat) : ∀ y, b ^ (x + y) = b ^ x * b ^ y
@@ -226,6 +224,13 @@ theorem ble_false_of_lt : ∀ {a b : Nat}, b < a → Nat.ble a b = false
   | 0, _, lt => absurd lt (Nat.not_lt_zero _)
   | _ + 1, 0, _ => rfl
   | a + 1, b + 1, lt => @ble_false_of_lt a b (Nat.lt_of_succ_lt_succ lt)
+
+/-- What exceeds leaves a positive remainder (`0` axioms; `Nat.sub_pos_of_lt` uses `propext`). -/
+theorem sub_pos_of_lt : ∀ {d c : Nat}, d < c → 0 < c - d
+  | _, 0, less => absurd less (Nat.not_lt_zero _)
+  | 0, c + 1, _ => Nat.succ_pos c
+  | d + 1, c + 1, less => Nat.lt_of_lt_of_le (sub_pos_of_lt (Nat.lt_of_succ_lt_succ less))
+      (Nat.le_of_eq (Nat.succ_sub_succ c d).symm)
 
 end Naturals
 
@@ -252,9 +257,7 @@ theorem not_true_iff : ∀ {a : Bool}, (!a) = true ↔ a = false
   | true => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
   | false => ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem false_iff_not : ∀ {b : Bool}, b = false ↔ ¬ b = true
-  | true => ⟨fun e => Bool.noConfusion e, fun n => absurd rfl n⟩
-  | false => ⟨fun _ e => Bool.noConfusion e, fun _ => rfl⟩
+theorem false_iff_not {b : Bool} : b = false ↔ ¬ b = true := Bool.eq_false_iff
 
 theorem and_left {a b : Bool} (h : (a && b) = true) : a = true := (and_true_iff.mp h).1
 
@@ -275,7 +278,7 @@ theorem mem_cons_iff {a b : α} {l : List α} : a ∈ b :: l ↔ a = b ∨ a ∈
     | .tail _ m => .inr m,
    fun h => h.elim (fun e => e ▸ .head l) (fun m => .tail b m)⟩
 
-theorem not_mem_nil {a : α} : ¬ a ∈ ([] : List α) := fun m => nomatch m
+theorem not_mem_nil {a : α} : ¬ a ∈ ([] : List α) := List.not_mem_nil
 
 theorem mem_singleton_iff {a b : α} : a ∈ [b] ↔ a = b :=
   mem_cons_iff.trans ⟨fun h => h.elim id (fun m => absurd m not_mem_nil), .inl⟩
@@ -505,37 +508,21 @@ theorem not_ne_self : ∀ b : Bool, (!b) ≠ b
   | false => fun same => Bool.noConfusion same
 
 /-- No truth value is its negation, read the other way. -/
-theorem ne_not : ∀ b : Bool, b ≠ !b
-  | false => fun same => nomatch same
-  | true => fun same => nomatch same
+theorem ne_not (b : Bool) : b ≠ !b := fun same => not_ne_self b same.symm
 
-theorem not_not : ∀ b : Bool, (!!b) = b
-  | false => rfl
-  | true => rfl
+theorem not_not (b : Bool) : (!!b) = b := Bool.not_not b
 
-theorem false_of_not : ∀ {b : Bool}, (!b) = true → b = false
-  | false, _ => rfl
-  | true, yes => Bool.noConfusion yes
+theorem false_of_not {b : Bool} : (!b) = true → b = false := not_true_iff.mp
 
-theorem false_of_not_true : ∀ {b : Bool}, ¬ b = true → b = false
-  | false, _ => rfl
-  | true, no => absurd rfl no
+theorem false_of_not_true {b : Bool} : ¬ b = true → b = false := false_iff_not.mpr
 
-theorem not_eq_true_of_false : ∀ {b : Bool}, b = false → (!b) = true
-  | false, _ => rfl
-  | true, no => Bool.noConfusion no
+theorem not_eq_true_of_false {b : Bool} : b = false → (!b) = true := not_true_iff.mpr
 
-theorem or_cases : ∀ {a b : Bool}, (a || b) = true → a = true ∨ b = true
-  | true, _, _ => .inl rfl
-  | false, _, yes => .inr yes
+theorem or_cases {a b : Bool} : (a || b) = true → a = true ∨ b = true := or_true_iff.mp
 
-theorem or_left : ∀ {a : Bool} (b : Bool), a = true → (a || b) = true
-  | true, _, _ => rfl
-  | false, _, no => nomatch no
+theorem or_left {a : Bool} (b : Bool) (h : a = true) : (a || b) = true := or_true_iff.mpr (.inl h)
 
-theorem or_right : ∀ (a : Bool) {b : Bool}, b = true → (a || b) = true
-  | true, _, _ => rfl
-  | false, _, yes => yes
+theorem or_right (a : Bool) {b : Bool} (h : b = true) : (a || b) = true := or_true_iff.mpr (.inr h)
 
 /-- Each truth value is listed in `[true, false]`. -/
 theorem mem_bools : ∀ b : Bool, b ∈ [true, false]
@@ -567,34 +554,24 @@ theorem bool_eq_of_iff : ∀ {a b : Bool}, (a = true ↔ b = true) → a = b
   | true, false, same => Bool.noConfusion (same.mp rfl)
   | false, true, same => Bool.noConfusion (same.mpr rfl)
 
-theorem bool_and_true {b c : Bool} (hb : b = true) (hc : c = true) : (b && c) = true := by
-  subst hb
-  subst hc
-  rfl
+theorem bool_and_true {b c : Bool} (hb : b = true) (hc : c = true) : (b && c) = true :=
+  ListTests.and_true_iff.mpr ⟨hb, hc⟩
 
-theorem bool_of_and_true {b c : Bool} (both : (b && c) = true) : b = true ∧ c = true := by
-  cases b <;> cases c <;> cases both <;> exact ⟨rfl, rfl⟩
+theorem bool_of_and_true {b c : Bool} (both : (b && c) = true) : b = true ∧ c = true :=
+  ListTests.and_true_iff.mp both
 
-theorem mem_cons_cases {α : Type u} {a b : α} {q : List α} : b ∈ a :: q → b = a ∨ b ∈ q
-  | .head _ => .inl rfl
-  | .tail _ mem => .inr mem
+theorem mem_cons_cases {α : Type u} {a b : α} {q : List α} : b ∈ a :: q → b = a ∨ b ∈ q :=
+  ListTests.mem_cons_iff.mp
 
 /-- Membership in two lists joined is membership in one of them. -/
-theorem mem_append_cases {a : α} : ∀ {l m : List α}, a ∈ l ++ m → a ∈ l ∨ a ∈ m
-  | [], _, mem => .inr mem
-  | b :: l, _, mem => match mem_cons_cases mem with
-    | .inl same => .inl (Eq.subst (motive := fun x => x ∈ b :: l) same.symm (.head l))
-    | .inr mem => match mem_append_cases mem with
-      | .inl inside => .inl (.tail b inside)
-      | .inr outside => .inr outside
+theorem mem_append_cases {a : α} {l m : List α} : a ∈ l ++ m → a ∈ l ∨ a ∈ m :=
+  ListTests.mem_append_iff.mp
 
-theorem mem_append_of_left {α : Type} {a : α} : ∀ {l : List α} (m : List α), a ∈ l → a ∈ l ++ m
-  | _ :: _, _, .head _ => .head _
-  | _ :: _, m, .tail _ mem => .tail _ (mem_append_of_left m mem)
+theorem mem_append_of_left {α : Type} {a : α} {l : List α} (m : List α) : a ∈ l → a ∈ l ++ m :=
+  List.mem_append_left m
 
-theorem mem_append_of_right {α : Type} {a : α} : ∀ (l : List α) {m : List α}, a ∈ m → a ∈ l ++ m
-  | [], _, mem => mem
-  | _ :: l, _, mem => .tail _ (mem_append_of_right l mem)
+theorem mem_append_of_right {α : Type} {a : α} (l : List α) {m : List α} : a ∈ m → a ∈ l ++ m :=
+  List.mem_append_right l
 
 /-- `a` stands in the middle of a list. -/
 theorem mem_middle {a : α} {q : List α} : ∀ p : List α, a ∈ p ++ a :: q
@@ -623,11 +600,9 @@ theorem map_eq_singleton {g : α → β} {b : β} :
   | _ :: _ :: _, same => by injection same with _ rest; cases rest
 
 /-- A member of a mapped list is the image of a member. -/
-theorem preimage_of_mem_map {α β : Type} {g : α → β} {b : β} :
-    ∀ {l : List α}, b ∈ l.map g → ∃ a, a ∈ l ∧ g a = b
-  | a :: _, .head _ => ⟨a, .head _, rfl⟩
-  | a :: _, .tail _ mem => match preimage_of_mem_map mem with
-    | ⟨a', inner, same⟩ => ⟨a', .tail a inner, same⟩
+theorem preimage_of_mem_map {α β : Type} {g : α → β} {b : β} {l : List α} :
+    b ∈ l.map g → ∃ a, a ∈ l ∧ g a = b :=
+  ListTests.mem_map_iff.mp
 
 
 /-- A member of a list paired with a step is the step with a member of the list. -/
@@ -663,10 +638,9 @@ which are relocated to `Becoming.LegacyPrelude`. -/
 
 theorem cond_le_one : ∀ b : Bool, cond b 1 0 ≤ 1 := by decide
 
-theorem mem_appended_left {α : Type u} {a : α} :
-    ∀ {l : List α} (l' : List α), a ∈ l → a ∈ l ++ l'
-  | _ :: _, _, .head _ => .head _
-  | _ :: _, l', .tail _ mem => .tail _ (mem_appended_left l' mem)
+theorem mem_appended_left {α : Type u} {a : α} {l : List α} (l' : List α) :
+    a ∈ l → a ∈ l ++ l' :=
+  List.mem_append_left l'
 
 namespace Integers
 
@@ -898,19 +872,13 @@ theorem lt_of_mul_lt_mul_left {m a b : Nat} (below : m * a < m * b) : a < b :=
 
 /-- A positive multiple keeps order strictly. -/
 theorem mul_lt_mul_of_pos {m a b : Nat} (pos : 0 < m) (lt : a < b) : m * a < m * b :=
-  Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right pos) (Nat.mul_le_mul_left m lt)
+  Nat.mul_lt_mul_of_pos_left lt pos
 
 /-- A power of two is positive. -/
-theorem two_pow_pos : ∀ a, 0 < 2 ^ a
-  | 0 => Nat.succ_pos 0
-  | a + 1 => Nat.mul_pos (two_pow_pos a) (Nat.succ_pos 1)
+theorem two_pow_pos (a : Nat) : 0 < 2 ^ a := Nat.two_pow_pos a
 
 /-- A number is below its power of two. -/
-theorem lt_two_pow : ∀ n, n < 2 ^ n
-  | 0 => Nat.succ_pos 0
-  | n + 1 => Nat.lt_of_le_of_lt (Nat.succ_le_of_lt (lt_two_pow n))
-      (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right (two_pow_pos n))
-        (Nat.le_of_eq ((Nat.mul_succ (2 ^ n) 1).trans (congrArg (· + 2 ^ n) (Nat.mul_one _))).symm))
+theorem lt_two_pow (n : Nat) : n < 2 ^ n := Nat.lt_two_pow_self
 
 /-- Subtracting more leaves no more. -/
 theorem sub_antitone (k : Nat) {v w : Nat} (le : v ≤ w) : k - w ≤ k - v := by
@@ -939,11 +907,11 @@ theorem twice_le (x y : Nat) : 2 * (x * y) ≤ x * x + y * y :=
 
 /-- Adding one amount to both sides keeps a strict order, and only it. -/
 theorem add_lt_add_left_iff {k m n : Nat} : k + m < k + n ↔ m < n :=
-  ⟨fun lt => le_of_add_le_add_left (k := k) lt, fun lt => Nat.add_lt_add_left lt k⟩
+  Nat.add_lt_add_iff_left
 
 /-- Cancelling the same number added first, strictly. -/
 theorem lt_of_add_lt_add_left {k a b : Nat} (lt : k + a < k + b) : a < b :=
-  le_of_add_le_add_left (k := k) lt
+  Nat.lt_of_add_lt_add_left lt
 
 /-- What is at most `y` with `c` less `y` is at most `c`. -/
 theorem sub_le_of_le_add : ∀ {x y c : Nat}, x ≤ y + c → x - y ≤ c
@@ -1003,7 +971,7 @@ theorem bif_le (M : Nat) : ∀ b : Bool, (bif b then M else 0) ≤ M
 
 /-- Two numbers with one `some` are one. -/
 theorem some_inj {a b : Nat} (same : (some a : Option Nat) = some b) : a = b :=
-  congrArg (fun o => Option.getD o 0) same
+  Option.some.inj same
 
 /-- `none` is no member of a list mapped by `some`. -/
 theorem none_not_mem_map_some {α : Type} : ∀ {l : List α}, ¬ (none : Option α) ∈ l.map some
@@ -1022,21 +990,16 @@ theorem bool_absurd {b : Bool} (h : b = true) (h' : b = false) : False :=
 
 end ListTests
 
-/-- As `Nat.le_of_sub_eq_zero`, with an empty axiom report. -/
-theorem le_of_sub_eq_zero : ∀ {n m : Nat}, n - m = 0 → n ≤ m
-  | 0, m, _ => Nat.zero_le m
-  | _ + 1, 0, zero => Nat.noConfusion zero
-  | n + 1, m + 1, zero =>
-    Nat.succ_le_succ (le_of_sub_eq_zero ((Nat.succ_sub_succ n m).symm.trans zero))
+/-- Delegates to `Nat.le_of_sub_eq_zero` (`0` axioms in Lean 4.30 `Init`). -/
+theorem le_of_sub_eq_zero {n m : Nat} : n - m = 0 → n ≤ m := Nat.le_of_sub_eq_zero
 
 /-- A list with a member has a positive length. -/
-theorem length_pos_of_mem {α : Type u} {a : α} : ∀ {l : List α}, a ∈ l → 0 < l.length
-  | _ :: _, _ => Nat.succ_pos _
+theorem length_pos_of_mem {α : Type u} {a : α} {l : List α} : a ∈ l → 0 < l.length :=
+  List.length_pos_of_mem
 
 /-- A list of length zero is empty. -/
-theorem nil_of_length_zero {α : Type u} : ∀ {g : List α}, g.length = 0 → g = []
-  | [], _ => rfl
-  | _ :: _, len => Nat.noConfusion len
+theorem nil_of_length_zero {α : Type u} {g : List α} : g.length = 0 → g = [] :=
+  List.eq_nil_of_length_eq_zero
 
 /-- Quantities that agree everywhere have the same total. -/
 theorem total_congr {α : Type} {p q : α → Nat} (same : ∀ a, p a = q a) :

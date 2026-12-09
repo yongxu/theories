@@ -1,5 +1,4 @@
 import Becoming.Counterfactual
-import Becoming.LegacyPrelude
 
 /-!
 # Sensitivity: the least coupling with any number of conditions
@@ -413,7 +412,7 @@ theorem seenBy_false {s : Nat → Bool} (all : ∀ n, s n = false) : ∀ m, seen
 theorem seenBy_at {s : Nat → Bool} : ∀ {k : Nat}, s k = true → seenBy s k = true
   | 0, yes => yes
   | k + 1, yes =>
-    ((congrArg (fun b => seenBy s k || b) yes).trans (ChanceFloors.or_true (seenBy s k)) : _)
+    ((congrArg (fun b => seenBy s k || b) yes).trans (Bool.or_true (seenBy s k)) : _)
 
 theorem seenBy_from {s : Nat → Bool} {k : Nat} (yes : s k = true) :
     ∀ d, seenBy s (k + d) = true

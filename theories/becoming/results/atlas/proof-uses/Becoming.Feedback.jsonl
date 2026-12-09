@@ -77,7 +77,9 @@
 {"name": "Becoming.Trophic.near_closed", "uses": ["Becoming.Trophic.den_of_far", "Becoming.Trophic.far_of_den"]}
 {"name": "Becoming.Trophic.responsive_acting", "uses": []}
 {"name": "Becoming.Trophic.responsive_balances", "uses": []}
+{"name": "Becoming.Trophic.responsive_deer_exceeds", "uses": []}
 {"name": "Becoming.Trophic.responsive_dependent", "uses": []}
+{"name": "Becoming.Trophic.responsive_forest_exceeds", "uses": []}
 {"name": "Becoming.Trophic.responsive_taking", "uses": []}
 {"name": "Becoming.Trophic.taking", "uses": []}
 {"name": "Becoming.Trophic.wolves_unreached", "uses": []}

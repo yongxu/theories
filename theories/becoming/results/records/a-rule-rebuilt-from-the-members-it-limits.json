@@ -235,7 +235,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleRebuilding.lean",
       "role": "proof",
-      "sha256": "8a17fa591ddc96ed7a85f18b9470765fabcb3c2671ab90feaaaae38fa2e1d961",
+      "sha256": "052b0d13a537fdb5c530900ab567712092d4e50fdebfd2832aeb4172f43c3907",
       "declarations": [
         "Becoming.RuleRebuilding.«三源之表»",
         "Becoming.RuleRebuilding.«不及任则持尽»",
@@ -287,7 +287,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

@@ -1,5 +1,5 @@
 import Becoming.GrammarLaws
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # A rule rebuilt from the members it limits (OG2)
@@ -814,7 +814,7 @@ theorem onward_steady {r : Rule} (hsrc : r.source = .members ∨ r.source = .out
   have hT : teachers r (steady r q L) = (r.tenure - r.teachingAge) * q := after_replicate _ _ _
   have hpos : 0 < teachers r (steady r q L) := by
     rw [hT]
-    exact Nat.mul_pos (SupportGated.sub_pos_of_lt hl) hq
+    exact Nat.mul_pos (Naturals.sub_pos_of_lt hl) hq
   have hE : entrant r true (steady r q L) = q := by
     show taught r.source q (teachers r (steady r q L)) = q
     cases hsrc with
@@ -1146,7 +1146,7 @@ theorem within_entrant {r : Rule} {P Q : Nat} {x : St} (hf : Fits r P Q) (hw : W
   show taught r.source x.quota (teachers r x) = x.quota
   rw [hf.1]
   exact taught_members_pos _
-    (Nat.lt_of_lt_of_le (Nat.mul_pos (SupportGated.sub_pos_of_lt hf.2.1) hf.2.2.1) (within_teachers hw))
+    (Nat.lt_of_lt_of_le (Nat.mul_pos (Naturals.sub_pos_of_lt hf.2.1) hf.2.2.1) (within_teachers hw))
 
 theorem within_door {r : Rule} {P Q : Nat} {x : St} (hw : Within r P Q x) :
     door r true x ≤ leak r P := by

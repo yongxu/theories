@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `EndogenousOrderEscape` (`EVCG1` + `CRUX2`, 7 L1 0-axiom submodules + barrel).
+"""Hardened `-B -O`-safe verifier for `EndogenousOrderEscape` (`EVCG1` + `CRUX2` + `DMF1` + `IEO1`, 11 L1 0-axiom submodules + barrel).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -93,8 +93,8 @@ FROZEN_HOTSPOT_PREFIXES = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2`) across "
-    "seven zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2 + DMF1 + IEO1`) across "
+    "eleven zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` "
     "emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates; "
     "`WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` paired with headroom, "
     "cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with "
@@ -104,13 +104,25 @@ SCOPE = (
     "blindness of discourse-only audits vs. consequence-bound commitment + private counterfactual probing, "
     "with leaked-schedule and cheap-commit walls; `SafeRaceTransition` proving unilateral pioneer ruin, exact "
     "critical-mass coalition survival, and tipping cascade dominance, with subcritical and unverified "
-    "free-rider collapse walls; and `CruxDeepClosureBridge` uniting all four deep-closure pillars under "
-    "`CruxDeepClosureLaw` while preserving `独 ⊭`) plus import-only root barrel `EndogenousOrderEscape.lean`. "
+    "free-rider collapse walls; `CruxDeepClosureBridge` uniting all four deep-closure pillars under "
+    "`CruxDeepClosureLaw` while preserving `独 ⊭`; `DeNovoVetoAndNucleation` proving de novo veto coordinate "
+    "identification on unfactored `UndifferentiatedSubstrate` with entanglement/scalar-collapse failure walls "
+    "and teacher-free clustered nucleation vs. well-mixed/zero-exploration/high-noise walls; "
+    "`OpenMirrorGovernanceMechanics` proving tiered scoped mirror repair-liveness + anti-capture separation "
+    "vs. panoptic chill/volatile capture walls and fork-without-amnesia vs. obsolete-aim/amnesiac collapse; "
+    "`IterativeStructureIdentification` proving non-circular Learning/Understanding/Insight separation from a "
+    "blind start over 4-channel feedback and pair-probe recovery of `c₀ + c₁ > 0` entanglement alongside "
+    "`k`-way entanglement blindspot and scalar-feedback erasure walls; and `SelfIteratingOrderMembraneLoop` "
+    "proving de novo reflexive `(M_t, ⪯_t, B_t)` bootstrap, `OPEN_LOCUS` regime-shift recovery, and "
+    "multi-agent residual co-iteration beating unilateral collapse alongside early-extinction and "
+    "misidentification dogma-lockin walls) plus import-only root barrel `EndogenousOrderEscape.lean`. "
     "Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models; continuous neural "
     "gradient training (Gap 2) remains held in `EMP1` without heavy CPU runs (Rule 2); delayed ruin, latent "
-    "bypass, off-probe betrayal, and latent coalition defection past horizon `T` stay prefix-indistinguishable "
-    "(`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, and viable escape corridors "
-    "never entail inner sincerity, self-sacrifice below `kCrit`, or counting uncoupled one-way bearers (`独 ⊭`)."
+    "bypass, off-probe betrayal, latent coalition defection, post-horizon basin melt, delayed covert "
+    "capture, and `(k-1)`-blind `k`-way parity entanglement past horizon `T` stay prefix-indistinguishable "
+    "(`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, viable escape corridors, "
+    "bistable nucleation, tiered open-mirror mechanics, and self-iterating causal identification never entail "
+    "inner sincerity, self-sacrifice below `kCrit`, or canonical final aims (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -229,6 +241,72 @@ MODULE_SPECS = [
             "EndogenousOrderEscape.CruxDeepClosureBridge.cdb_cruxDeepClosureLaw_holds",
             "EndogenousOrderEscape.CruxDeepClosureBridge.cdb_cruxDeepClosureLaw_inhabited",
             "EndogenousOrderEscape.CruxDeepClosureBridge.cdb_crux_deep_closure_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.DeNovoVetoAndNucleation",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/DeNovoVetoAndNucleation.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovo_viability_coordinate_identification",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.entangled_gradient_interference_defeats_deNovo_wall",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.scalar_collapse_erases_orthogonal_bottleneck_wall",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.well_mixed_mean_field_traps_lone_pioneer_wall",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.zero_exploration_locks_blind_equilibrium_forever",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.clustered_local_nucleation_escapes_blind_equilibrium",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.high_noise_melts_vigilant_basin_wall",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prefix_noncertification",
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_eval_indep",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/OpenMirrorGovernanceMechanics.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.permanent_public_log_chills_repair_wall",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.unbounded_volatile_erasure_enables_covert_capture_wall",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.tiered_scoped_mirror_enables_repair_and_blocks_capture",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.faithful_obsolete_aim_collapses_under_regime_shift_wall",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.fork_without_amnesia_preserves_memory_and_severs_coercion",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.amnesiac_fork_repeats_blindness_wall",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_prefix_noncertification",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_eval_indep",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.IterativeStructureIdentification",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/IterativeStructureIdentification.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_blindModel_accepts_all",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_learningOrbit_preserves_structure",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_blind_learning_always_predicts_viable",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_unbounded_residual_triggers_reidentification",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_dogma_lock_blocks_reidentification",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_insight_induces_veto_guarded_order",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_insight_membrane_gates_predatory_framing",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_general_pair_probe_recovers",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_pair_probe_recovers_entangled_pair",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_order_k_entanglement_blindspot_wall",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_scalar_feedback_erases_residual_wall",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_prefix_noncertification",
+            "EndogenousOrderEscape.IterativeStructureIdentification.isi_eval_indep",
+        }),
+    },
+    {
+        "mod": "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop",
+        "rel": "endogenous-order-escape/EndogenousOrderEscape/SelfIteratingOrderMembraneLoop.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_de_novo_feedback_loop_bootstraps_wide_order_and_membrane",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_open_locus_revision_survives_regime_shift",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_multi_agent_mirror_coiteration_beats_unilateral_extinction",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_early_extinction_wall",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_misidentification_dogma_lockin_wall",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_finite_prefix_never_certifies",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_feedback_loop_not_entails_unrestricted",
+            "EndogenousOrderEscape.SelfIteratingOrderMembraneLoop.siom_master_synthesis",
         }),
     },
     {

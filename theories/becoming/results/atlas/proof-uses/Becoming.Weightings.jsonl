@@ -47,7 +47,7 @@
 {"name": "Becoming.Flow.demand_le_replenishment", "uses": ["Becoming.Flow.given_of_steady", "Becoming.Flow.rise_le_given", "Becoming.Flow.uptake_pos", "Becoming.total_add", "Becoming.total_congr_on", "Becoming.total_le"]}
 {"name": "Becoming.Flow.drawnAcross_acting", "uses": ["Becoming.Flow.drawnAcross_gives"]}
 {"name": "Becoming.Flow.drawnAcross_balancesOn", "uses": ["Becoming.add_sub_of_le", "Becoming.total_two"]}
-{"name": "Becoming.Flow.drawnAcross_drawsPast", "uses": ["Becoming.SupportGated.sub_pos_of_lt", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.Flow.drawnAcross_drawsPast", "uses": ["Becoming.Naturals.sub_pos_of_lt", "Becoming.total_pos_of_mem"]}
 {"name": "Becoming.Flow.drawnAcross_fedOnlyOn", "uses": ["Becoming.Flow.drawnAcross_acting", "Becoming.Flow.drawnAcross_balancesOn", "Becoming.Flow.drawnAcross_gives"]}
 {"name": "Becoming.Flow.drawnAcross_gives", "uses": []}
 {"name": "Becoming.Flow.fedFromStores_within", "uses": ["Becoming.Flow.take_le_storeFall", "Becoming.total_pos"]}
@@ -181,9 +181,9 @@
 {"name": "Becoming.OwnStores.needs_first", "uses": ["Becoming.Flow.needs_giver_iff_store_short", "Becoming.OwnStores.apart", "Becoming.OwnStores.distinct", "Becoming.OwnStores.own", "Becoming.OwnStores.separate", "Becoming.OwnStores.steady", "Becoming.OwnStores.user_outside"]}
 {"name": "Becoming.OwnStores.not_needs_second", "uses": ["Becoming.Flow.needs_giver_iff_store_short", "Becoming.OwnStores.apart", "Becoming.OwnStores.distinct", "Becoming.OwnStores.own", "Becoming.OwnStores.separate", "Becoming.OwnStores.steady", "Becoming.OwnStores.user_outside"]}
 {"name": "Becoming.OwnStores.own", "uses": []}
-{"name": "Becoming.OwnStores.second_spent", "uses": ["Becoming.Flow.fedFromStores_within", "Becoming.OwnStores.second_store_spent"]}
+{"name": "Becoming.OwnStores.second_emptied", "uses": ["Becoming.Flow.fedFromStores_within", "Becoming.OwnStores.second_store_emptied"]}
 {"name": "Becoming.OwnStores.second_steady", "uses": []}
-{"name": "Becoming.OwnStores.second_store_spent", "uses": []}
+{"name": "Becoming.OwnStores.second_store_emptied", "uses": []}
 {"name": "Becoming.OwnStores.separate", "uses": ["Becoming.OwnStores.user_outside", "Becoming.mem_cons_cases"]}
 {"name": "Becoming.OwnStores.steady", "uses": ["Becoming.OwnStores.first_steady", "Becoming.OwnStores.second_steady", "Becoming.mem_cons_cases"]}
 {"name": "Becoming.OwnStores.user_outside", "uses": ["Becoming.mem_cons_cases"]}

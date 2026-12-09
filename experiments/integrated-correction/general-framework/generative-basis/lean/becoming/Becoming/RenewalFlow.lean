@@ -1,5 +1,5 @@
 import Becoming.Continuation
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # The support-gated renewal law as a balanced flow
@@ -177,7 +177,7 @@ theorem netGive_step {t : Nat} (fOn : L.needF ≤ L.level t) (less : L.draw t < 
   have positive : 0 < netGive L t := by
     show 0 < (if L.needF ≤ L.level t then L.contrib t - L.draw t else 0)
     rw [if_pos fOn]
-    exact sub_pos_of_lt less
+    exact Naturals.sub_pos_of_lt less
   show 0 + (L.level t + (renewal L t + netGive L t) - L.level (t + 1) + 0) <
     renewal L t + (netGive L t + 0)
   rw [raised, Nat.sub_self]
@@ -378,7 +378,7 @@ theorem absorbs (L : Law) (T : Nat) (fOff : L.level T < L.needF) (gOff : L.level
 the sustaining formation is active. -/
 theorem repair_step (L : Law) (t : Nat) (fOn : L.needF ≤ L.level t)
     (surplus : L.draw t < L.contrib t) : L.level t + 1 ≤ L.level (t + 1) := by
-  have one : 1 ≤ L.contrib t - L.draw t := SupportGated.sub_pos_of_lt surplus
+  have one : 1 ≤ L.contrib t - L.draw t := Naturals.sub_pos_of_lt surplus
   rw [L.level_succ, if_pos fOn, if_pos fOn]
   cases Nat.lt_or_ge (L.level t) L.needG with
   | inl gOff =>

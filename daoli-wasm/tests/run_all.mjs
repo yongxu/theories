@@ -1002,6 +1002,13 @@ if (activeStages.has("24")) {
     repoRoot,
     { ...wen6InnerEnv, PYTHONPATH: repoRoot },
   );
+  run(
+    "24u. WFB2 文基自述.wen -> FiniteBasisRefinementEquiv static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_wfb1.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
 }
 
 if (activeStages.has("25")) {
@@ -1059,6 +1066,13 @@ if (activeStages.has("25")) {
     "25h. WEN8/WEN9 Six *IdealEquiv showcase essays live Lean 4.30 gate",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-ideal/verify_ideal_essays.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25i. WFB2 文基自述.wen <-> DaoliGrammar.FiniteBasisRefinement live Lean 4.30 gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_wfb1.py"],
     repoRoot,
     wen6LeanEnv,
   );

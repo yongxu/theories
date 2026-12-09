@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """End-to-end WenLi (`文理`) Self-Verification Harness (`verify_wen_li_self.py`).
 
-Verifies all 5 WenLi `.wen` artifacts inside `daoli-wasm/wen-li/` with ZERO Lean processes
+Verifies all 7 WenLi `.wen` artifacts inside `daoli-wasm/wen-li/` with ZERO Lean processes
 (`EXACT_LEAN=0`), ZERO Python `assert` statements (`python3 -B -O` safe), and ZERO hardcoded
 user paths (prebuilt `.wasm` artifacts discovered via `daoli-wasm/web/dist/` with fallback
 to `git rev-parse --git-common-dir` parent `daoli-wasm/web/dist/`):
 
-  1) Triangle Verification on all 4 Classical Wen 3.0 proof modules
-     (`文理四律.wen`, `文理七子.wen`, `文理名树.wen`, `文理总纲.wen`):
+  1) Triangle Verification on all 6 Classical Wen 3.0 proof modules
+     (`文理四律.wen`, `文理七子.wen`, `文理名树.wen`, `文理合阻.wen`, `文理多纤.wen`, `文理总纲.wen`):
      - `daoli_elab_wasm.wasm`: `verdict === "PROVED_VERIFIED"`, `goal_origin === "daoli-goal"`, `S1` clean
      - Frozen Rust `daoli_kernel_wasm.wasm` (`178,251 B`, SHA-256 `18a4c3069ffa82d0...`)
      - Self-hosted `wen-kernel.wasm` (`op 1` & `op 2` 100% byte-identical 0-axiom Lean 4 export)
-  2) Negative Tamper Suite (7 distinct tamper classes + 12 pairwise cross-module goal swaps):
+  2) Negative Tamper Suite (7 distinct tamper classes + 30 pairwise cross-module goal swaps):
      swapped goal, bad checksum, corrupted goal frame, S2 offer, S3 offer, U taint,
      and unsorted non-canonical offer set — confirming BOTH kernels reject 100%.
   3) Executable `文理执核.wen` self-compilation via `wen-stage2.wasm`:
@@ -51,7 +51,9 @@ PROOF_MODULES = [
     {"entry": "文理四律", "file": "文理四律.wen", "required_imports": []},
     {"entry": "文理七子", "file": "文理七子.wen", "required_imports": ["文理四律"]},
     {"entry": "文理名树", "file": "文理名树.wen", "required_imports": ["文理四律"]},
-    {"entry": "文理总纲", "file": "文理总纲.wen", "required_imports": ["文理四律", "文理七子", "文理名树"]},
+    {"entry": "文理合阻", "file": "文理合阻.wen", "required_imports": ["文理四律"]},
+    {"entry": "文理多纤", "file": "文理多纤.wen", "required_imports": ["文理四律"]},
+    {"entry": "文理总纲", "file": "文理总纲.wen", "required_imports": ["文理四律", "文理七子", "文理名树", "文理合阻", "文理多纤"]},
 ]
 EXEC_MODULE = "文理执核.wen"
 
@@ -415,7 +417,7 @@ check(stage2Sha === stage3Sha && Buffer.compare(stage2Bytes, stage3Bytes) === 0,
   `Bootstrap parity failed: stage2=${stage2Sha} != stage3=${stage3Sha}`);
 assertZeroFloats(stage3Bytes, 'wen-stage3.wasm');
 
-// 3) Triangle Verification on all 4 WenLi proof modules
+// 3) Triangle Verification on all 5 WenLi proof modules
 const modulesMap = {};
 for (const m of cfg.proofModules) {
   modulesMap[m.entry] = readFileSync(`${cfg.wenLiDir}/${m.file}`, 'utf8');
@@ -486,7 +488,7 @@ for (const m of cfg.proofModules) {
   });
 }
 
-// 4) Negative tamper suite on BOTH kernels (7 distinct classes + all 12 pairwise goal swaps)
+// 4) Negative tamper suite on BOTH kernels (7 distinct classes + all 20 pairwise goal swaps)
 const tamperResults = [];
 
 // 4a) Explicit swapped_goal (文理四律 cert vs 文理七子 goal)
@@ -531,7 +533,7 @@ for (const probe of cfg.tamperProbes) {
   tamperResults.push({ name: probe.name, rust_ok: rr.ok, rust_code: rr.code || rr.error, wen_ok: wr.ok, wen_code: wr.code || wr.error });
 }
 
-// 4h) All 12 pairwise cross-module goal swaps
+// 4h) All 20 pairwise cross-module goal swaps
 let pairwiseSwapsRejected = 0;
 for (let i = 0; i < bufs.length; i++) {
   for (let j = 0; j < bufs.length; j++) {
@@ -699,7 +701,7 @@ def main() -> int:
         f"[WENLI-SELF] Bootstrap parity: stage2 ({bs['stage2_bytes']} B) == stage3 ({bs['stage3_bytes']} B) "
         f"| SHA-256={bs['stage2_sha256'][:16]}... | bit_exact={bs['bit_exact_parity']}"
     )
-    print("[WENLI-SELF] Triangle Verification (4 Classical Wen 3.0 Proof Modules):")
+    print(f"[WENLI-SELF] Triangle Verification ({len(audited_modules)} Classical Wen 3.0 Proof Modules):")
     for m in audited_modules:
         a = m["lean4_audit"]
         s = m["source_stats"]
@@ -730,7 +732,7 @@ def main() -> int:
     for c in ek["cliff_checks"]:
         print(f"    - op={c['op']} ({c['input'] or 'default'}): {json.dumps(c['output'], ensure_ascii=False)}")
     print(
-        f"[WENLI-SELF] ALL CHECKS PASSED (4 proof modules, {total_src_thms} source theorems, "
+        f"[WENLI-SELF] ALL CHECKS PASSED ({len(audited_modules)} proof modules, {total_src_thms} source theorems, "
         f"{len(summary['tamper_controls'])}+{summary['pairwise_swaps_rejected']} tamper rejections, "
         f"6/6 Cliff WASM runtime cases, stage2==stage3, EXACT_LEAN={summary['exact_lean']})."
     )

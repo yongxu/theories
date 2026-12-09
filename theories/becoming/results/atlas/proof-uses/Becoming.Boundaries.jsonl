@@ -47,7 +47,7 @@
 {"name": "Becoming.bounded_invariant_iff", "uses": ["Becoming.Boundary.closure", "Becoming.Boundary.whole", "Becoming.boundaryInvariant_iff_all"]}
 {"name": "Becoming.not_subTrue_of_invariant", "uses": ["Becoming.boundaryInvariant_iff_conditional"]}
 {"name": "Becoming.presupposition_iff_all_of_invariant", "uses": ["Becoming.boundaryInvariant_iff_conditional"]}
-{"name": "Becoming.presupposition_scopes", "uses": ["Becoming.Boundary.whole", "Becoming.subTrue_significantWithin_iff", "Becoming.superTrue_member_iff", "Becoming.superTrue_significantWithin_iff"]}
+{"name": "Becoming.presupposition_scopes", "uses": ["Becoming.Boundary.whole", "Becoming.superTrue_member_iff", "Becoming.superTrue_significantWithin_iff", "Becoming.«所闭即最狭闭域»"]}
 {"name": "Becoming.retains_agree_of_presupposed", "uses": ["Becoming.Web.retains_agree", "Becoming.unrestricted_iff_presupposed"]}
 {"name": "Becoming.subTrue_all_iff", "uses": ["Becoming.Boundary.closure", "Becoming.Boundary.holds"]}
 {"name": "Becoming.subTrue_empty_iff", "uses": ["Becoming.WithinClosure.refl", "Becoming.subTrue_significantWithin_iff"]}

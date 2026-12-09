@@ -6,12 +6,12 @@
   "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "lean_receipt": {
     "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
-    "sha256": "847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418",
+    "sha256": "83523fe0dcb617c545fb4a625674202c3cda86f1157d2b8d705bb63518a093d4",
     "counts": {
-      "theorem": 820,
-      "def": 1652,
+      "theorem": 916,
+      "def": 1751,
       "type": 0,
-      "total": 2472
+      "total": 2667
     }
   },
   "anchors": [
