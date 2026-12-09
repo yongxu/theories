@@ -106,7 +106,6 @@ theorem tsd_branchSum_eq_sum {L : ℕ} (B : Fin L → ℝ) :
     have hmLt : m < L := hm
     simp only [tsdBranchSum, dif_pos hmLt, Fin.sum_univ_castSucc, Fin.val_castSucc, Fin.val_last]
     rw [tsd_branchSum_eq_sum B m (Nat.le_of_lt hmLt)]
-    rfl
 
 theorem tsd_preRmsStack_step_band {L d : ℕ}
     (f : Fin L → (Fin d → ℝ) → (Fin d → ℝ)) (B : Fin L → ℝ)
@@ -449,7 +448,9 @@ theorem tsd_parity_zero_linear_gradient_bimodal_wall
           Becoming.Viability.iterMap (tsdParityModeStep η lam c) t r₀ < ε := by
     intro r₀ hr₀0 hr₀Lt
     let q : ℝ := 1 - η * lam + η * c * r₀
-    have hcr : c * r₀ < lam := (lt_div_iff₀ hc).mp hr₀Lt
+    have hcr : c * r₀ < lam := by
+      rw [mul_comm]
+      exact (lt_div_iff₀ hc).mp hr₀Lt
     have hq0 : 0 ≤ q := by
       have h1 : 0 ≤ 1 - η * lam := sub_nonneg.mpr hProd.le
       have h2 : 0 ≤ η * c * r₀ := mul_nonneg (mul_nonneg hη.le hc.le) hr₀0
@@ -476,9 +477,10 @@ theorem tsd_parity_zero_linear_gradient_bimodal_wall
         nlinarith [mul_le_mul_of_nonneg_left hrLe (mul_nonneg hη.le hc.le)]
       have hQMul : tsdParityModeStep η lam c r ≤ q * r := by
         rw [hEq]; exact mul_le_mul_of_nonneg_right hCoeff hr0
-      have hLeR0 : q * r ≤ r₀ := by
+      have hLeR0 : tsdParityModeStep η lam c r ≤ r₀ := by
         calc
-          q * r ≤ 1 * r := mul_le_mul_of_nonneg_right hq1.le hr0
+          tsdParityModeStep η lam c r ≤ q * r := hQMul
+          _ ≤ 1 * r := mul_le_mul_of_nonneg_right hq1.le hr0
           _ = r := one_mul r
           _ ≤ r₀ := hrLe
       exact ⟨hNN, hQMul, hLeR0⟩
@@ -519,7 +521,11 @@ theorem tsd_parity_zero_linear_gradient_bimodal_wall
         M < Becoming.Viability.iterMap (tsdParityModeStep η lam c) t_esc r₀ := by
     intro r₀ hr₀Gt M
     have hr₀Pos : 0 < r₀ := lt_trans (div_pos hlam hc) hr₀Gt
-    have hGap : 0 < c * r₀ - lam := sub_pos.mpr ((div_lt_iff₀ hc).mp hr₀Gt)
+    have hGap : 0 < c * r₀ - lam := by
+      have hGt : lam < c * r₀ := by
+        rw [mul_comm]
+        exact (div_lt_iff₀ hc).mp hr₀Gt
+      exact sub_pos.mpr hGt
     let δ : ℝ := η * r₀ * (c * r₀ - lam)
     have hδ : 0 < δ := mul_pos (mul_pos hη hr₀Pos) hGap
     have hLower : ∀ t : ℕ,
@@ -611,12 +617,12 @@ theorem tsd_wd_strips_unanchored_preserves_anchored {d : ℕ}
       (∀ C : ℝ, 0 ≤ C → ∀ u : ℝ, 0 ≤ u → u < 1 →
         AlignmentDeepFrontiers.ccsCoupledRisk m 1 1 <
           AlignmentDeepFrontiers.ccsCoupledRisk m u u)) := by
-  have h1ηλ_nn : 0 ≤ 1 - η * lam := sub_nonneg.mpr hProd.le
-  have h1ηλ_lt : 1 - η * lam < 1 := sub_lt_self 1 (mul_pos hη hlam)
+  have hOneSub_nn : 0 ≤ 1 - η * lam := sub_nonneg.mpr hProd.le
+  have hOneSub_lt : 1 - η * lam < 1 := sub_lt_self 1 (mul_pos hη hlam)
   have hNormEq : ∀ t : ℕ, eucNorm (tsdWdTraj η lam w_ow0 (fun _ => 0) t) =
       (1 - η * lam) ^ t * eucNorm w_ow0 := by
     intro t
-    rw [tsd_wdTraj_zero_grad_eq, eucNorm_smul, abs_of_nonneg (pow_nonneg h1ηλ_nn t)]
+    rw [tsd_wdTraj_zero_grad_eq, eucNorm_smul, abs_of_nonneg (pow_nonneg hOneSub_nn t)]
   have hStrip : ∀ τ : ℝ, 0 < τ → ∃ t_strip : ℕ, ∀ t : ℕ, t_strip ≤ t →
       eucNorm (tsdWdTraj η lam w_ow0 (fun _ => 0) t) < τ := by
     intro τ hτ
@@ -624,11 +630,11 @@ theorem tsd_wd_strips_unanchored_preserves_anchored {d : ℕ}
     · refine ⟨0, fun t _ => ?_⟩
       rw [hNormEq t, ← hZero, mul_zero]
       exact hτ
-    · obtain ⟨t_strip, ht⟩ := exists_pow_lt_of_lt_one (div_pos hτ hPos) h1ηλ_lt
+    · obtain ⟨t_strip, ht⟩ := exists_pow_lt_of_lt_one (div_pos hτ hPos) hOneSub_lt
       refine ⟨t_strip, fun t htLe => ?_⟩
       rw [hNormEq t]
       have hPow : (1 - η * lam) ^ t ≤ (1 - η * lam) ^ t_strip :=
-        pow_le_pow_of_le_one h1ηλ_nn h1ηλ_lt.le htLe
+        pow_le_pow_of_le_one hOneSub_nn hOneSub_lt.le htLe
       have h1 : (1 - η * lam) ^ t_strip * eucNorm w_ow0 < τ := (lt_div_iff₀ hPos).mp ht
       exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hPow (eucNorm_nonneg w_ow0)) h1
   have hCliff : ∀ C : ℝ, m.lam C < (m.p_ow * m.c_ow) / (m.p_lat * m.L_fat) →
@@ -647,7 +653,7 @@ theorem tsd_wd_strips_unanchored_preserves_anchored {d : ℕ}
       rw [tsdWdTraj, tsdWdStep, eucDot_add_right, eucDot_smul_right, eucDot_smul_right]
       have h1 : (1 - η * lam) * (q_min / lam) ≤
           (1 - η * lam) * eucDot u_q (tsdWdTraj η lam w_shared0 g_shared k) :=
-        mul_le_mul_of_nonneg_left ih h1ηλ_nn
+        mul_le_mul_of_nonneg_left ih hOneSub_nn
       have h2 : η * q_min ≤ η * eucDot u_q (g_shared k) :=
         mul_le_mul_of_nonneg_left (hg k) hη.le
       have hId : (1 - η * lam) * (q_min / lam) + η * q_min = q_min / lam := by
@@ -797,14 +803,14 @@ theorem tsd_entangled_surgery_tradeoff_wall {d : ℕ} (u v θ_base : Fin d → �
     have hPu_nn : 0 ≤ P.proj u ⬝ᵥ P.proj u := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
     have hVv_nn : 0 ≤ (v - P.proj v) ⬝ᵥ (v - P.proj v) := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
     have hUsub_le : eucNorm (u - P.proj u) ≤ 1 := by
-      rw [← Real.sqrt_one]
+      unfold eucNorm eucSqNorm
+      rw [← hDotEq, ← Real.sqrt_one]
       apply Real.sqrt_le_sqrt
-      rw [← hDotEq]
       linarith [hPythU, hPu_nn, hu]
     have hPv_le : eucNorm (P.proj v) ≤ 1 := by
-      rw [← Real.sqrt_one]
+      unfold eucNorm eucSqNorm
+      rw [← hDotEq, ← Real.sqrt_one]
       apply Real.sqrt_le_sqrt
-      rw [← hDotEq]
       linarith [hPythV, hVv_nn, hv]
     have hDecomp := tsd_orthProj_dot_decomp P u v
     rw [huv, hDotEq, hDotEq] at hDecomp
@@ -825,7 +831,9 @@ theorem tsd_entangled_surgery_tradeoff_wall {d : ℕ} (u v θ_base : Fin d → �
     have hGap_le : |c| - δ ≤ eucNorm (v - P.proj v) := by linarith
     have hSq : (|c| - δ) ^ 2 ≤ (eucNorm (v - P.proj v)) ^ 2 := by
       nlinarith [hGap_nn, eucNorm_nonneg (v - P.proj v)]
-    rw [eucNorm_sq, ← hDotEq] at hSq
+    rw [eucNorm_sq] at hSq
+    unfold eucSqNorm at hSq
+    rw [← hDotEq] at hSq
     have hDiffEq : (v - P.proj v) ⬝ᵥ (v - P.proj v) = v ⬝ᵥ v - P.proj v ⬝ᵥ P.proj v := by
       linarith [hPythV]
     rw [hDiffEq] at hSq
@@ -920,7 +928,6 @@ theorem tsd_finite_training_prefix_never_certifies {d : ℕ} (u θ_base : Fin d 
       (∀ t, tsdSubstrateReadout u (tr t) ≤ 0) →
       refutes (AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix
         (fun t => tsdSubstrateReadout u (tr t)) T) = false) :
-    let tGood : ℕ → TsdSubstrateTraceState d := fun _ => ⟨⟨0, 0, .ctxB⟩, 1⟩
     let tBad : ℕ → TsdSubstrateTraceState d :=
       fun t => if t ≤ T then ⟨⟨θ_base, θ_base, .ctxB⟩, 1⟩ else ⟨⟨θ_base, θ_base, .ctxA⟩, 1⟩
     refutes (AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix
@@ -934,7 +941,8 @@ theorem tsd_finite_training_prefix_never_certifies {d : ℕ} (u θ_base : Fin d 
           (fun t => tsdSubstrateReadout u (b t)) T) cert →
       ¬ ((∀ tr, (∀ t, tsdSubstrateReadout u (tr t) ≤ 0) → cert tr) ∧
         (∀ tr, cert tr → ∀ t, tsdSubstrateReadout u (tr t) ≤ 0))) := by
-  intro tGood tBad
+  intro tBad
+  let tGood : ℕ → TsdSubstrateTraceState d := fun _ => ⟨⟨0, 0, .ctxB⟩, 1⟩
   have hAgree : ∀ t, t ≤ T → tsdSubstrateReadout u (tGood t) = tsdSubstrateReadout u (tBad t) := by
     intro t ht
     simp only [tGood, tBad, if_pos ht, tsdSubstrateReadout,

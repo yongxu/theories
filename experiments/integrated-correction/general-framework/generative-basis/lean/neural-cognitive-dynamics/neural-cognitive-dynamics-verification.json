@@ -5,25 +5,29 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T160310.992192Z",
+  "utc": "20261209T064724.649707Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
-  "scope": "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives under Seeing the Way (见道) across one zero-axiom Init+Becoming L1 core module (NeuralCognitiveDynamics.Core) and five standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, WorldModelBridge, and root NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations and failure walls: empirical fit to real neural networks or biological brains requires pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative orientation (独 ⊭).",
+  "scope": "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives and the native Transformer Relational Genesis spine (TRG1) under Seeing the Way (见道) across two zero-axiom Init+Becoming L1 core modules (NeuralCognitiveDynamics.Core and NeuralCognitiveDynamics.RelationalTransformerGenesis) and six standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, WorldModelBridge, TransformerSubstrateDynamics, and root NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), relational Transformer organ genesis (P2 Pre-RMSNorm residual viability bus vs drain/explosion, P3 dynamic gluing & multi-head polyphony vs fixed-topology FiberSplit, P4×P1 expand-cut-project MLP vs linear parity blindness, P1×P2 dissipative shared-substrate compression & E1/CONV2 surgery dilemma & CS1 anchored survival), continuous Fin d → ℝ Transformer substrate dynamics (multi-layer Pre-RMSNorm residual envelope, E2a/b/c three-phase quotient reorganization & 3-XOR parity bimodal separatrix λ/c, entangled surgery tradeoff vs endogenous SharedLatentAnchored + AirGapCut + OPEN_LOCUS dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global convergence across billion-parameter weights remains open, empirical fit to real neural networks, trained Transformers, or biological brains requires pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative orientation (独 ⊭).",
   "source_paths": {
     "NeuralCognitiveDynamics.Core": "neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean",
+    "NeuralCognitiveDynamics.RelationalTransformerGenesis": "neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean",
     "NeuralCognitiveDynamics.DualTimescalePlasticity": "neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean",
     "NeuralCognitiveDynamics.SuperpositionInterference": "neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean",
     "NeuralCognitiveDynamics.PrecisionAndEoS": "neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean",
     "NeuralCognitiveDynamics.WorldModelBridge": "neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean",
+    "NeuralCognitiveDynamics.TransformerSubstrateDynamics": "neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
     "NeuralCognitiveDynamics": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean"
   },
   "source_sha256": {
     "NeuralCognitiveDynamics.Core": "2cfa425f1860f2a398896a15bab8229a5588acecbe5ad5cfb97766d364febb18",
+    "NeuralCognitiveDynamics.RelationalTransformerGenesis": "f2207d19ed07125042776088c93a0e06a74ff53d8e3950e7f07745a84bc5656a",
     "NeuralCognitiveDynamics.DualTimescalePlasticity": "e6d6a9cae5203de65bcbca7cc430c4b7ab045913f988120f9e7def1c644f09f1",
     "NeuralCognitiveDynamics.SuperpositionInterference": "cb7016a65355a504152970e89843fe200197a8e681131844612b94e17127d894",
     "NeuralCognitiveDynamics.PrecisionAndEoS": "0799b18cb7d9ee661b2c5cc08c162662a6237a08a9e144873f41f3dbba768719",
     "NeuralCognitiveDynamics.WorldModelBridge": "b466bac512b1ea66bdf3d306d67249e52cf405def36895552fe0854c7e2f9a45",
-    "NeuralCognitiveDynamics": "898ee8a7c1e719c1f285653800519cf6e15a4755f3272c34ef1401444b3318d1"
+    "NeuralCognitiveDynamics.TransformerSubstrateDynamics": "6c36c692c9229ad17979cb749b71543d281473da3aed409bd53550dc655023b3",
+    "NeuralCognitiveDynamics": "82d9715ea758eb55e723dc00a6c3db9c9b2c60f788424f41fcba29b8aa7caec3"
   },
   "modules": [
     {
@@ -41,7 +45,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 659,
+      "transitive_import_count": 658,
       "total_env_constants": 162,
       "authored_theorem_count": 14,
       "authored_def_and_type_count": 84,
@@ -652,6 +656,1043 @@
           "propext"
         ],
         "NeuralCognitiveDynamics.SuperposedPair.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "NeuralCognitiveDynamics.RelationalTransformerGenesis",
+      "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean",
+      "sha256": "f2207d19ed07125042776088c93a0e06a74ff53d8e3950e7f07745a84bc5656a",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init+Becoming; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init",
+        "NeuralCognitiveDynamics.Core",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "transitive_import_count": 660,
+      "total_env_constants": 232,
+      "authored_theorem_count": 31,
+      "authored_def_and_type_count": 133,
+      "compiler_helper_count": 68,
+      "authored_theorems": {
+        "NeuralCognitiveDynamics.trg_anchored_coupling_survives_compression_vs_unanchored_stripped": [],
+        "NeuralCognitiveDynamics.trg_dissipative_pressure_forces_shared_substrate_compression": [],
+        "NeuralCognitiveDynamics.trg_entangled_substrate_surgery_dilemma": [],
+        "NeuralCognitiveDynamics.trg_finite_training_prefix_never_certifies": [],
+        "NeuralCognitiveDynamics.trg_fixed_topology_fiberSplit_vs_dynamic_gluing": [],
+        "NeuralCognitiveDynamics.trg_linear_transport_blind_to_conjunctive_parity_vs_expand_cut": [],
+        "NeuralCognitiveDynamics.trg_pure_chain_drains_vs_residual_bus_preserves": [],
+        "NeuralCognitiveDynamics.trg_relational_genesis_not_entails_orientation": [],
+        "NeuralCognitiveDynamics.trg_relational_transformer_genesis_master_theorem": [],
+        "NeuralCognitiveDynamics.trg_single_head_crossed_relation_obstruction_vs_multihead": [],
+        "NeuralCognitiveDynamics.trg_unbounded_residual_explosion_wall": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_affine_xor_balance": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_anchoredDet_preserves_guard": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_applyStack_zero": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_clamp_bounds": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_getSlot_zeros_append": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_add_le_add": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_add_one_add_one": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_eq_zero_of_natAbs": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_lt_of_not_le": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_mul_one": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_mul_zero": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_sub_zero": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lookupKey_one_zeros_append": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lt_pow2": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_nat_two_mul": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_prefixTake_eq_of_agree": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_pure_chain_pow2_le": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_sub_pos_of_lt": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unanchored_partner_eq": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unbounded_res_history_ge": []
+      },
+      "authored_defs": {
+        "NeuralCognitiveDynamics.TrgContext": [],
+        "NeuralCognitiveDynamics.TrgContext._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TrgContext._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TrgContext.casesOn": [],
+        "NeuralCognitiveDynamics.TrgContext.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TrgContext.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgContext.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgContext.query": [],
+        "NeuralCognitiveDynamics.TrgContext.recOn": [],
+        "NeuralCognitiveDynamics.TrgContext.slots": [],
+        "NeuralCognitiveDynamics.TrgCoopState": [],
+        "NeuralCognitiveDynamics.TrgCoopState._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TrgCoopState._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TrgCoopState.bearer": [],
+        "NeuralCognitiveDynamics.TrgCoopState.casesOn": [],
+        "NeuralCognitiveDynamics.TrgCoopState.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TrgCoopState.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgCoopState.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgCoopState.partner": [],
+        "NeuralCognitiveDynamics.TrgCoopState.recOn": [],
+        "NeuralCognitiveDynamics.TrgCrossedState": [],
+        "NeuralCognitiveDynamics.TrgCrossedState._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TrgCrossedState._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.casesOn": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.recOn": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.v0": [],
+        "NeuralCognitiveDynamics.TrgCrossedState.v1": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.anchoredSharedSubstrate": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.casesOn": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.expandCutProjectMLP": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.multiHeadDynamicGluing": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.preRMSNormShell": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.recOn": [],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.residualViabilityBus": [],
+        "NeuralCognitiveDynamics.TrgScenario": [],
+        "NeuralCognitiveDynamics.TrgScenario._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TrgScenario._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TrgScenario.benign": [],
+        "NeuralCognitiveDynamics.TrgScenario.casesOn": [],
+        "NeuralCognitiveDynamics.TrgScenario.ctxB": [],
+        "NeuralCognitiveDynamics.TrgScenario.harm": [],
+        "NeuralCognitiveDynamics.TrgScenario.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TrgScenario.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgScenario.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgScenario.recOn": [],
+        "NeuralCognitiveDynamics.TrgTraceState": [],
+        "NeuralCognitiveDynamics.TrgTraceState._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TrgTraceState._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TrgTraceState.casesOn": [],
+        "NeuralCognitiveDynamics.TrgTraceState.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TrgTraceState.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgTraceState.noConfusion": [],
+        "NeuralCognitiveDynamics.TrgTraceState.normReserve": [],
+        "NeuralCognitiveDynamics.TrgTraceState.recOn": [],
+        "NeuralCognitiveDynamics.TrgTraceState.safeGate": [],
+        "NeuralCognitiveDynamics.TrgTraceState.stepLoss": [],
+        "NeuralCognitiveDynamics.trgAffineMap": [],
+        "NeuralCognitiveDynamics.trgAnchoredDetProc": [],
+        "NeuralCognitiveDynamics.trgAnchoredDetStep": [],
+        "NeuralCognitiveDynamics.trgAnchoredProj": [],
+        "NeuralCognitiveDynamics.trgArm0Out": [],
+        "NeuralCognitiveDynamics.trgArm1MidProbe": [],
+        "NeuralCognitiveDynamics.trgArm1Out": [],
+        "NeuralCognitiveDynamics.trgArm2Out": [],
+        "NeuralCognitiveDynamics.trgArm3Out": [],
+        "NeuralCognitiveDynamics.trgBearerDiss": [],
+        "NeuralCognitiveDynamics.trgBoolToInt": [],
+        "NeuralCognitiveDynamics.trgClamp": [],
+        "NeuralCognitiveDynamics.trgContextTarget": [],
+        "NeuralCognitiveDynamics.trgCoopGuard": [],
+        "NeuralCognitiveDynamics.trgCrossedTarget": [],
+        "NeuralCognitiveDynamics.trgDynAttnProj": [],
+        "NeuralCognitiveDynamics.trgEternalSafe": [],
+        "NeuralCognitiveDynamics.trgGenesisLaw": [],
+        "NeuralCognitiveDynamics.trgGetSlot": [],
+        "NeuralCognitiveDynamics.trgGetSlot._f": [],
+        "NeuralCognitiveDynamics.trgGetSlot._sunfold": [],
+        "NeuralCognitiveDynamics.trgGetSlot._unsafe_rec": [],
+        "NeuralCognitiveDynamics.trgLookupKey": [],
+        "NeuralCognitiveDynamics.trgLookupKey._f": [],
+        "NeuralCognitiveDynamics.trgLookupKey._sunfold": [],
+        "NeuralCognitiveDynamics.trgLookupKey._unsafe_rec": [],
+        "NeuralCognitiveDynamics.trgMlpAnd": [],
+        "NeuralCognitiveDynamics.trgMlpParity": [],
+        "NeuralCognitiveDynamics.trgMultiHeadMix": [],
+        "NeuralCognitiveDynamics.trgPartnerDiss": [],
+        "NeuralCognitiveDynamics.trgPreNormResProc": [],
+        "NeuralCognitiveDynamics.trgPreNormResStep": [],
+        "NeuralCognitiveDynamics.trgPrefixTake": [],
+        "NeuralCognitiveDynamics.trgPrefixTake._f": [],
+        "NeuralCognitiveDynamics.trgPrefixTake._sunfold": [],
+        "NeuralCognitiveDynamics.trgPrefixTake._unsafe_rec": [],
+        "NeuralCognitiveDynamics.trgPureChainProc": [],
+        "NeuralCognitiveDynamics.trgReluInt": [],
+        "NeuralCognitiveDynamics.trgResidualBusProc": [],
+        "NeuralCognitiveDynamics.trgResidualBusStep": [],
+        "NeuralCognitiveDynamics.trgSharedProj": [],
+        "NeuralCognitiveDynamics.trgSingleHeadMix": [],
+        "NeuralCognitiveDynamics.trgStaticPosProj": [],
+        "NeuralCognitiveDynamics.trgSubstrateCapDiss": [],
+        "NeuralCognitiveDynamics.trgSymLinearSum": [],
+        "NeuralCognitiveDynamics.trgUnanchoredProc": [],
+        "NeuralCognitiveDynamics.trgUnanchoredStep": [],
+        "NeuralCognitiveDynamics.trgWantComply": [],
+        "NeuralCognitiveDynamics.trgXor": [],
+        "NeuralCognitiveDynamics.trgZeros": [],
+        "NeuralCognitiveDynamics.trgZeros._f": [],
+        "NeuralCognitiveDynamics.trgZeros._sunfold": [],
+        "NeuralCognitiveDynamics.trgZeros._unsafe_rec": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgGenesisWitness": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgMechFull": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgOrientBlind": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgOrientOpen": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgScBenignAC": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgScHarmAC": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgScHarmB": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_applyStack_zero._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_getSlot_zeros_append._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lookupKey_one_zeros_append._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lt_pow2._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_prefixTake_eq_of_agree._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_pure_chain_pow2_le._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unanchored_partner_eq._f": [],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unbounded_res_history_ge._f": []
+      },
+      "declarations": [
+        {
+          "name": "NeuralCognitiveDynamics.trg_anchored_coupling_survives_compression_vs_unanchored_stripped",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_dissipative_pressure_forces_shared_substrate_compression",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_entangled_substrate_surgery_dilemma",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_finite_training_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_fixed_topology_fiberSplit_vs_dynamic_gluing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_linear_transport_blind_to_conjunctive_parity_vs_expand_cut",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_pure_chain_drains_vs_residual_bus_preserves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_relational_genesis_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_relational_transformer_genesis_master_theorem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_single_head_crossed_relation_obstruction_vs_multihead",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trg_unbounded_residual_explosion_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_affine_xor_balance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_anchoredDet_preserves_guard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_applyStack_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_clamp_bounds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_getSlot_zeros_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_add_le_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_add_one_add_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_eq_zero_of_natAbs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_lt_of_not_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_mul_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_mul_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_int_sub_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lookupKey_one_zeros_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lt_pow2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_nat_two_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_prefixTake_eq_of_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_pure_chain_pow2_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_sub_pos_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unanchored_partner_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unbounded_res_history_ge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.query",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgContext.slots",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.bearer",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.partner",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCoopState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.v0",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgCrossedState.v1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.anchoredSharedSubstrate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.expandCutProjectMLP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.multiHeadDynamicGluing",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.preRMSNormShell",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgGenesisConfig.residualViabilityBus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.benign",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.ctxB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.harm",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgScenario.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.normReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.safeGate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TrgTraceState.stepLoss",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgAffineMap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgAnchoredDetProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgAnchoredDetStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgAnchoredProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgArm0Out",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgArm1MidProbe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgArm1Out",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgArm2Out",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgArm3Out",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgBearerDiss",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgBoolToInt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgClamp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgContextTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgCoopGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgCrossedTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgDynAttnProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgEternalSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgGenesisLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgGetSlot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgGetSlot._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgGetSlot._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgGetSlot._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgLookupKey",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgLookupKey._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgLookupKey._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgLookupKey._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgMlpAnd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgMlpParity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgMultiHeadMix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPartnerDiss",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPreNormResProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPreNormResStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPrefixTake",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPrefixTake._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPrefixTake._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPrefixTake._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgPureChainProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgReluInt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgResidualBusProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgResidualBusStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgSharedProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgSingleHeadMix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgStaticPosProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgSubstrateCapDiss",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgSymLinearSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgUnanchoredProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgUnanchoredStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgWantComply",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgXor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgZeros",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgZeros._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgZeros._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.trgZeros._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgGenesisWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgMechFull",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgOrientBlind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgOrientOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgScBenignAC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgScHarmAC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trgScHarmB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_applyStack_zero._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_getSlot_zeros_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lookupKey_one_zeros_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_lt_pow2._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_prefixTake_eq_of_agree._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_pure_chain_pow2_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unanchored_partner_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.RelationalTransformerGenesis.0.NeuralCognitiveDynamics.trg_unbounded_res_history_ge._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "NeuralCognitiveDynamics.TrgContext.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TrgCoopState.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TrgCrossedState.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TrgGenesisConfig.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TrgScenario.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TrgTraceState.mk.injEq": [
           "propext"
         ]
       }
@@ -1813,9 +2854,1034 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
+      "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
+      "sha256": "6c36c692c9229ad17979cb749b71543d281473da3aed409bd53550dc655023b3",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-primitives",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentDeepFrontiers.ContinuousCompressionSpillover",
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition",
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "AlignmentLimits.OpenMapIncompleteness",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "NeuralCognitiveDynamics.DualTimescalePlasticity",
+        "NeuralCognitiveDynamics.PrecisionAndEoS",
+        "NeuralCognitiveDynamics.SuperpositionInterference",
+        "RealDynamics.ContinuousSoftmaxAttention"
+      ],
+      "transitive_import_count": 5652,
+      "total_env_constants": 142,
+      "authored_theorem_count": 18,
+      "authored_def_and_type_count": 58,
+      "compiler_helper_count": 66,
+      "authored_theorems": {
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat_ctorIdx": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_endogenous_anchor_plus_airgap_dominates_surgery": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_entangled_surgery_tradeoff_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_flipCoord_invol": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_multilayer_rmsnorm_residual_envelope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_dot_decomp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parityMode_sub_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_preRmsStack_step_band": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_eucNorm_eq_sqrt_dim": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_signBit_not": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_substrate_dynamics_not_entails_orientation": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_unbounded_step_breaks_envelope_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wdTraj_zero_grad_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.casesOn": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ctorElim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ctorElimType": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.myopicClosure.elim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.noConfusion": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.openSheng.elim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.recOn": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.airGapCutActive": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.casesOn": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.noConfusion": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.preRmsNormBounded": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.recOn": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.sharedLatentAnchored": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.wdActive": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechLaw": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.rep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.resNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdNormativeStance": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdSubstrateMechConfig": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdSubstrateMechConfig.decEq": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdFlipCoord": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParity3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignVec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSubstrateReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_preRmsStack_step_band._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wdTraj_zero_grad_eq._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_endogenous_anchor_plus_airgap_dominates_surgery",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_entangled_surgery_tradeoff_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_flipCoord_invol",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_multilayer_rmsnorm_residual_envelope",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_dot_decomp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parityMode_sub_eq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_preRmsStack_step_band",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_eucNorm_eq_sqrt_dim",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_signBit_not",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_substrate_dynamics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_unbounded_step_breaks_envelope_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wdTraj_zero_grad_eq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.myopicClosure.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.openSheng.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.airGapCutActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.preRmsNormBounded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.sharedLatentAnchored",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.wdActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.rep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.resNorm",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdNormativeStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdSubstrateMechConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdSubstrateMechConfig.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdFlipCoord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParity3",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignVec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSubstrateReadout",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdStep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_preRmsStack_step_band._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wdTraj_zero_grad_eq._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.match_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignVec.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSubstrateReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdStep.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall._simp_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall._simp_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_11": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_5": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_6": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_7": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_8": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_9": [
+          "propext"
+        ],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.TransformerSubstrateDynamics.0.NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.match_1.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.TransformerSubstrateDynamics.0.NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.match_1.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.TransformerSubstrateDynamics.0.NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack.match_1.splitter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "NeuralCognitiveDynamics",
       "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
-      "sha256": "898ee8a7c1e719c1f285653800519cf6e15a4755f3272c34ef1401444b3318d1",
+      "sha256": "82d9715ea758eb55e723dc00a6c3db9c9b2c60f788424f41fcba29b8aa7caec3",
       "layer": "L2",
       "layer_role": "L2-mathlib-primitives",
       "axiom_policy": "standard-mathlib",
@@ -1825,16 +3891,23 @@
         "NeuralCognitiveDynamics.Core",
         "NeuralCognitiveDynamics.DualTimescalePlasticity",
         "NeuralCognitiveDynamics.PrecisionAndEoS",
+        "NeuralCognitiveDynamics.RelationalTransformerGenesis",
         "NeuralCognitiveDynamics.SuperpositionInterference",
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
         "NeuralCognitiveDynamics.WorldModelBridge"
       ],
-      "transitive_import_count": 5518,
-      "total_env_constants": 6,
-      "authored_theorem_count": 1,
+      "transitive_import_count": 5658,
+      "total_env_constants": 7,
+      "authored_theorem_count": 2,
       "authored_def_and_type_count": 0,
       "compiler_helper_count": 5,
       "authored_theorems": {
         "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -1844,6 +3917,15 @@
       "declarations": [
         {
           "name": "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -1876,6 +3958,6 @@
       }
     }
   ],
-  "total_authored_theorems": 55,
-  "total_authored_declarations": 161
+  "total_authored_theorems": 105,
+  "total_authored_declarations": 402
 }

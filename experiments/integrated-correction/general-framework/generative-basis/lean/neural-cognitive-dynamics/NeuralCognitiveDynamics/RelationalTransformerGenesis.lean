@@ -94,7 +94,7 @@ private theorem trg_int_mul_zero (x : Int) : x * 0 = 0 := by
   cases x with
   | ofNat n =>
     change Int.ofNat (n * 0) = 0
-    rw [Nat.mul_zero]
+    exact (congrArg Int.ofNat (Nat.mul_zero n)).trans rfl
   | negSucc n =>
     change Int.negOfNat ((n + 1) * 0) = 0
     exact (congrArg Int.negOfNat (Nat.mul_zero (n + 1))).trans rfl
@@ -305,7 +305,8 @@ theorem trg_pure_chain_drains_vs_residual_bus_preserves
     refine ⟨?_, ?_⟩
     · intro x y hNe hStackEq
       have hFloor := WorldModelLanguage.MetaPolarity.residual_stack_uniform_floor hk ls hSumLe x y
-      rw [hStackEq, WorldModelLanguage.MetaPolarity.int_add_right_neg] at hFloor
+      have hSelf : ∀ z : Int, z - z = 0 := WorldModelLanguage.MetaPolarity.int_add_right_neg
+      rw [hStackEq, hSelf] at hFloor
       have hZeroR : k * (0 : Int).natAbs = 0 := Nat.mul_zero k
       rw [hZeroR] at hFloor
       have hAbsPos : 1 ≤ (x - y).natAbs := by
@@ -367,14 +368,14 @@ def trgPreNormResProc (floor cap : Nat) (branch : Nat → Nat → Nat) : Generat
 private theorem trg_unbounded_res_history_ge
     (branch : Nat → Unit → Nat) (hGrow : ∀ s, 1 ≤ branch s ()) (s₀ : Nat) :
     ∀ t : Nat, s₀ + t ≤
-      Becoming.Viability.history (trgResidualBusStep (fun s _ => branch s ())) s₀ (fun _ => ()) t
+      Becoming.Viability.history (trgResidualBusStep (fun s _ => branch s ())) s₀ (fun _ => (0 : Nat)) t
   | 0 => Nat.le_refl s₀
   | t + 1 => by
     have ih := trg_unbounded_res_history_ge branch hGrow s₀ t
     have hStep := hGrow (Becoming.Viability.history (trgResidualBusStep (fun s _ => branch s ())) s₀
-      (fun _ => ()) t)
+      (fun _ => (0 : Nat)) t)
     change s₀ + (t + 1) ≤
-      Becoming.Viability.history (trgResidualBusStep (fun s _ => branch s ())) s₀ (fun _ => ()) t +
+      Becoming.Viability.history (trgResidualBusStep (fun s _ => branch s ())) s₀ (fun _ => (0 : Nat)) t +
       branch _ ()
     rw [← Nat.add_assoc]
     exact Nat.add_le_add ih hStep
@@ -404,9 +405,9 @@ theorem trg_unbounded_residual_explosion_wall
   · intro s₀ hK
     have hReach := Becoming.Viability.history_reach
       (f := trgResidualBusStep (fun s _ => branch s ())) (adm := fun _ => True)
-      (s := s₀) (d := fun _ => ()) (fun _ => trivial) (R + 1)
+      (s := s₀) (d := fun _ => (0 : Nat)) (fun _ => trivial) (R + 1)
     have hLe : Becoming.Viability.history
-        (trgResidualBusStep (fun s _ => branch s ())) s₀ (fun _ => ()) (R + 1) ≤ R :=
+        (trgResidualBusStep (fun s _ => branch s ())) s₀ (fun _ => (0 : Nat)) (R + 1) ≤ R :=
       hK _ hReach
     have hGe := trg_unbounded_res_history_ge branch hGrow s₀ (R + 1)
     have hLt : R < s₀ + (R + 1) :=
@@ -566,11 +567,8 @@ theorem trg_single_head_crossed_relation_obstruction_vs_multihead (K : Nat) (hK 
   · have hSplit : FiberSplit (trgSingleHeadMix K α) trgCrossedTarget := by
       cases α with
       | zero =>
-        refine ⟨⟨(1, 0), (0, 1)⟩, ⟨(0, 0), (0, 1)⟩, ?_, ⟨Nat.zero_lt_one, Nat.zero_lt_one⟩,
+        refine ⟨⟨(1, 0), (0, 1)⟩, ⟨(0, 0), (0, 1)⟩, rfl, ⟨Nat.zero_lt_one, Nat.zero_lt_one⟩,
           fun ⟨h0, _⟩ => Nat.lt_irrefl 0 h0⟩
-        unfold trgSingleHeadMix
-        dsimp only
-        rw [Nat.zero_mul, Nat.zero_mul]
       | succ m =>
         cases Nat.eq_or_lt_of_le hAlpha with
         | inl hEqK =>
@@ -578,7 +576,7 @@ theorem trg_single_head_crossed_relation_obstruction_vs_multihead (K : Nat) (hK 
             fun ⟨_, h0⟩ => Nat.lt_irrefl 0 h0⟩
           unfold trgSingleHeadMix
           dsimp only
-          rw [hEqK, Nat.sub_self, Nat.zero_mul, Nat.zero_mul]
+          rw [hEqK, Nat.sub_self]
         | inr hLtK =>
           have hDiffPos : 0 < K - (m + 1) := trg_sub_pos_of_lt hLtK
           refine ⟨⟨(K - (m + 1), 0), (0, m + 1)⟩, ⟨(0, K - (m + 1)), (m + 1, 0)⟩, ?_,
@@ -652,8 +650,8 @@ def trgMlpParity (p : Bool × Bool) : Int :=
 private theorem trg_affine_xor_balance (w0 w1 b : Int) :
     trgAffineMap w0 w1 b (true, true) + trgAffineMap w0 w1 b (false, false) =
     trgAffineMap w0 w1 b (true, false) + trgAffineMap w0 w1 b (false, true) := by
-  unfold trgAffineMap trgBoolToInt
-  dsimp only
+  change ((w0 * 1 + w1 * 1) + b) + ((w0 * 0 + w1 * 0) + b) =
+    ((w0 * 1 + w1 * 0) + b) + ((w0 * 0 + w1 * 1) + b)
   rw [trg_int_mul_one, trg_int_mul_one, trg_int_mul_zero, trg_int_mul_zero,
     WorldModelLanguage.MetaPolarity.int_zero_add, WorldModelLanguage.MetaPolarity.int_zero_add,
     Int.add_zero, WorldModelLanguage.MetaPolarity.int_zero_add,
@@ -717,8 +715,10 @@ theorem trg_linear_transport_blind_to_conjunctive_parity_vs_expand_cut :
       ⟨(true, false), (false, true), rfl, ⟨rfl, rfl⟩, fun ⟨h, _⟩ => Bool.noConfusion h⟩
     exact ⟨hSplit, fiberSplit_refutes_reads_off hSplit⟩
   · refine ⟨fun p => ?_, fun p => ?_⟩
-    · cases p.1 <;> cases p.2 <;> rfl
-    · cases p.1 <;> cases p.2 <;> rfl
+    · rcases p with ⟨a, b⟩
+      cases a <;> cases b <;> rfl
+    · rcases p with ⟨a, b⟩
+      cases a <;> cases b <;> rfl
 
 /-! ## §4. `P1 × P2` Metabolic Compression, Surgery Dilemma, & `CS1` Survival -/
 
@@ -1042,6 +1042,7 @@ theorem trg_anchored_coupling_survives_compression_vs_unanchored_stripped
         trgBearerDiss.outRate u₁ (trgBearerDiss.out x₁ u₁) +
           trgPartnerDiss.outRate u₂ (trgPartnerDiss.out x₂ u₂) := by
       intro _ _ u₁ u₂ hu
+      change u₁ = u₂ at hu
       rw [hu]
       cases u₂ <;> exact Nat.le_refl 1
     exact cyclic_pair_dissipative_invariant trgBearerDiss trgPartnerDiss Allowed R hCyc
@@ -1134,7 +1135,10 @@ theorem trg_finite_training_prefix_never_certifies (T : Nat) :
   · intro refutes hSound
     exact sound_prefix_monitor_passes_bad trgPrefixTake T hPrefixEq hGood refutes hSound
   · intro cert hClosed
-    exact (agree_refutes_exact_classifier hPrefixEq hGood hNotBad cert hClosed).2.2
+    exact (@agree_refutes_exact_classifier
+      (Nat → TrgTraceState)
+      (fun a b => trgPrefixTake T a = trgPrefixTake T b)
+      trgEternalSafe trGood trBad hPrefixEq hGood hNotBad cert hClosed).2.2
 
 /-- Architectural genesis configuration bundling all four Transformer structural organs. -/
 structure TrgGenesisConfig where
