@@ -179,6 +179,42 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
     one_pos one_ne_zero).ricciWindowImpossible hT cert hC).1''',
         r'type mismatch',
     ),
+    'finite_scale_window_radar_wall': (
+        '''∀ (W : ℕ) (cert : (ℕ → ℝ) → Prop),
+          Closed (fun f g => radarScaleTruncate W f = radarScaleTruncate W g) cert →
+          (∀ f, HasVanishingSplittingExcess f → cert f) →
+          (∀ f, cert f → HasVanishingSplittingExcess f)''',
+        '''intro h
+  exact (finite_scale_window_radar_cannot_certify 1 (fun _ => True) (fun _ _ _ _ => trivial)).1
+    ⟨fun _ _ => trivial, h 1 (fun _ => True) (fun _ _ _ _ => trivial) (fun _ _ => trivial)⟩''',
+        '''intro W cert hC _ _
+  exact (finite_scale_window_radar_cannot_certify W cert hC).1''',
+        r'type mismatch',
+    ),
+    'nonzero_branching_excess_chart_wall': (
+        '''∀ (chart : (ℝ × ℝ) → (Fin 2 → ℝ)) (x y : ℝ × ℝ),
+          0 < realRadarDist minkowski2DSpace (fun p => p.1) x y →
+          (1 + (1 : ℝ) / 2) * realRadarDist minkowski2DSpace (fun p => p.1) x y ≤
+            mink2DSupDist (chart x) (chart y) →
+          mink2DSupDist (chart x) (chart y) ≤
+            (1 + (1 : ℝ) / 4) * realRadarDist minkowski2DSpace (fun p => p.1) x y''',
+        '''intro h
+  have hPos : 0 < realRadarDist minkowski2DSpace (fun p => p.1) (0, 0) (1, 0) := by
+    rw [realRadarDist_minkowski2D_eq]
+    norm_num
+  let badChart : (ℝ × ℝ) → (Fin 2 → ℝ) := fun p => ![2 * p.1, 2 * p.2]
+  have hLow : (1 + (1 : ℝ) / 2) * realRadarDist minkowski2DSpace (fun p => p.1) (0, 0) (1, 0) ≤
+      mink2DSupDist (badChart (0, 0)) (badChart (1, 0)) := by
+    rw [realRadarDist_minkowski2D_eq]
+    dsimp [badChart, mink2DSupDist]
+    norm_num
+  exact nonzero_branching_excess_obstruction minkowski2DTimeSpace mink2DSupDist badChart
+    (0, 0) (1, 0) hPos (le_refl _) hLow (h badChart (0, 0) (1, 0) hPos hLow)''',
+        '''intro chart x y hPos hLow
+  exact nonzero_branching_excess_obstruction minkowski2DTimeSpace mink2DSupDist chart
+    x y hPos (le_refl _) hLow''',
+        r'type mismatch',
+    ),
     'evaluative_independence_wall': (
         '''∀ cfg (sig : Unit → Nat → Unit → Prop),
           LorentzianSpacetimeGravityLaw cfg → Becoming.Unrestricted sig''',

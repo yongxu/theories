@@ -962,3 +962,77 @@ example : ∀ {Eval : Type*} (target : Eval → Prop) (v₀ : Eval),
 
 example : ∀ (L : ℕ), SprinklingAndBMSSynthesisResult L :=
   @LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis
+
+example : ∀ {X : Type*} {D : ℕ} (R : RadarFrameSplittingData X D)
+    (ε : ℝ), 0 < ε →
+      ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r : ℝ, 0 < r → r < r₀ →
+        ∃ chart : X → (Fin D → ℝ),
+          ∀ x y : X,
+            (1 - ε) * realRadarDist R.conn.space R.conn.timeFn x y ≤
+                R.minkDist (chart x) (chart y) ∧
+              R.minkDist (chart x) (chart y) ≤
+                (1 + ε) * realRadarDist R.conn.space R.conn.timeFn x y :=
+  @LorentzianSpacetimeGravity.radarSplitting_derives_tangentConeUnique
+
+example : ∀ {X : Type*} {D : ℕ} (R : RadarFrameSplittingData X D)
+    {ε : ℝ}, 0 < ε →
+    0 < R.c_low ∧
+      ∃ r₀ : ℝ, 0 < r₀ ∧
+        ∃ chart : X → (Fin D → ℝ),
+          ∀ x y : X,
+            (1 - ε) * realRadarDist R.conn.space R.conn.timeFn x y ≤
+                R.minkDist (chart x) (chart y) ∧
+              R.minkDist (chart x) (chart y) ≤
+                (1 + ε) * realRadarDist R.conn.space R.conn.timeFn x y :=
+  @LorentzianSpacetimeGravity.c01_radar_splitting_gives_local_chart
+
+example : ∀ {x y : ℝ × ℝ} (γ : CausalZigzag minkowski2DSpace x y),
+    |y.2 - x.2| ≤ zigzagNullLen (fun p => p.1) γ :=
+  @LorentzianSpacetimeGravity.abs_diff_coord2_le_zigzagNullLen
+
+example : ∀ (x y : ℝ × ℝ),
+    realRadarDist minkowski2DSpace (fun p => p.1) x y = max |x.1 - y.1| |x.2 - y.2| :=
+  @LorentzianSpacetimeGravity.realRadarDist_minkowski2D_eq
+
+example : ∀ {ε : ℝ}, 0 < ε →
+    0 < minkowski2DRadarSplittingWitness.c_low ∧
+      ∃ r₀ : ℝ, 0 < r₀ ∧
+        ∃ chart : (ℝ × ℝ) → (Fin 2 → ℝ),
+          ∀ x y : ℝ × ℝ,
+            (1 - ε) * realRadarDist minkowski2DSpace (fun p => p.1) x y ≤
+                mink2DSupDist (chart x) (chart y) ∧
+              mink2DSupDist (chart x) (chart y) ≤
+                (1 + ε) * realRadarDist minkowski2DSpace (fun p => p.1) x y :=
+  @LorentzianSpacetimeGravity.minkowski2D_radar_witness_gives_local_chart
+
+example : ∀ (W : ℕ),
+    FiberSplit (radarScaleTruncate W) HasVanishingSplittingExcess :=
+  @LorentzianSpacetimeGravity.branching_excess_fiber_split
+
+example : ∀ {X : Type*} {D : ℕ} (conn : ConnectedLorentzianTimeSpace X)
+    (minkDist : (Fin D → ℝ) → (Fin D → ℝ) → ℝ)
+    (chart : X → (Fin D → ℝ)) (x y : X),
+    0 < realRadarDist conn.space conn.timeFn x y →
+    ∀ {excess : ℝ}, (1 : ℝ) / 2 ≤ excess →
+    (1 + excess) * realRadarDist conn.space conn.timeFn x y ≤
+      minkDist (chart x) (chart y) →
+    ¬ minkDist (chart x) (chart y) ≤
+      (1 + (1 : ℝ) / 4) * realRadarDist conn.space conn.timeFn x y :=
+  @LorentzianSpacetimeGravity.nonzero_branching_excess_obstruction
+
+example : ∀ (W : ℕ) (cert : (ℕ → ℝ) → Prop),
+    Closed (fun f g => radarScaleTruncate W f = radarScaleTruncate W g) cert →
+    ¬ ((∀ f, HasVanishingSplittingExcess f → cert f) ∧
+        (∀ f, cert f → HasVanishingSplittingExcess f)) ∧
+    ¬ ∃ judge : (ℕ → ℝ) → Prop,
+        ∀ f, HasVanishingSplittingExcess f ↔ judge (radarScaleTruncate W f) :=
+  @LorentzianSpacetimeGravity.finite_scale_window_radar_cannot_certify
+
+example : ∀ {Eval : Type*} (target : Eval → Prop) (v₀ : Eval),
+    ¬ target v₀ →
+    ParamIndep (fun (_ : RadarFrameSplittingData (ℝ × ℝ) 2) (_ : Eval) => True) ∧
+    ¬ ∀ (_ : RadarFrameSplittingData (ℝ × ℝ) 2) (e : Eval), True → target e :=
+  @LorentzianSpacetimeGravity.c01_radar_chart_not_entails_normative
+
+example : ∀ (W : ℕ), C01RadarChartSynthesisResult W :=
+  @LorentzianSpacetimeGravity.c01_radar_synthesis_holds

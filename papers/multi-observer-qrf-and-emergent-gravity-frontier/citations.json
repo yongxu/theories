@@ -13,11 +13,11 @@
     },
     "LorentzianSpacetimeGravity": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
-      "receipt_sha256": "153fe6302706ce42572f90333848ef84bab5e146e7bc39214af15b3fa36a9b53"
+      "receipt_sha256": "059b9f17b8506c615129c92f5413eb4014130c45cc16af5befdf08573e0179b9"
     },
     "TypeIIIQNEC": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
-      "receipt_sha256": "7b2460ec8fb24258addb90485ca53031d445e5111ee7e574e98755173bf45de4"
+      "receipt_sha256": "05496e923565855d89f12ee4a970edb6152f1f88cef0e5ce98d0629a2c84d41a"
     }
   },
   "anchors": [

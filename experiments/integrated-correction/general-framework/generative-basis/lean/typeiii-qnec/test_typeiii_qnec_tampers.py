@@ -88,6 +88,28 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   exact h''',
         r'type mismatch',
     ),
+    'nonabelian_edge_positivity_wall': (
+        '''0 < nonAbelianEdgeEntropy abelianCenterEdgeWitness.p abelianCenterEdgeWitness.d''',
+        '''intro hPos
+  obtain ⟨_, _, hd⟩ := (nonabelian_edge_entropy_pos_iff abelianCenterEdgeWitness).mp hPos
+  change 2 ≤ (1 : ℕ) at hd
+  omega''',
+        '''exact (nonabelian_edge_entropy_pos_iff nonAbelianCenterEdgeWitness).mpr
+    ⟨1, by dsimp [nonAbelianCenterEdgeWitness]; norm_num, by decide⟩''',
+        r'type mismatch',
+    ),
+    'edge_mode_cutoff_certification_wall': (
+        '''∀ (J : ℕ) (cert : (ℕ → ℝ × ℕ) → Prop),
+          Closed (fun s₁ s₂ => edgeCutoffPrefix J s₁ = edgeCutoffPrefix J s₂) cert →
+          (∀ s, HasHighSpinNonAbelianEdgeMode s → cert s) ∧
+          (∀ s, cert s → HasHighSpinNonAbelianEdgeMode s)''',
+        '''intro h
+  exact edge_mode_cutoff_prefix_cannot_certify 1 (fun _ => True) (fun _ _ _ _ => trivial)
+    (h 1 (fun _ => True) (fun _ _ _ _ => trivial))''',
+        '''intro J cert hC
+  exact edge_mode_cutoff_prefix_cannot_certify J cert hC''',
+        r'type mismatch',
+    ),
 }
 
 

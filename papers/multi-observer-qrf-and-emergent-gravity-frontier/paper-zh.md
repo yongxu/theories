@@ -78,14 +78,14 @@
 
 ### 3.2 `B05` 剥离：第一性原理 4D Palatini 变分（`LorentzianSpacetimeGravity`）
 
-在 `LorentzianSpacetimeGravity`（收据 `153fe6302706`，`170` 定理 / `309` 声明，`132/132` `HeadlineContracts`）中，新增的 `PalatiniVariation.lean` 贡献 `20` 条机检定理（同时保持 `NonlinearStrongFieldAndNullCone.lean` 原有行号锚点零漂移），把 Tier B 假设 `hVar` 与度规相容性 `hMet` 从 `deser_palatini_bootstrap_eq_nonlinear_einstein` 中彻底剥离：
+在 `LorentzianSpacetimeGravity`（收据 `059b9f17b850`，`180` 定理 / `329` 声明，`142/142` `HeadlineContracts`）中，新增的 `PalatiniVariation.lean` 贡献 `20` 条机检定理（同时保持 `NonlinearStrongFieldAndNullCone.lean` 原有行号锚点零漂移），把 Tier B 假设 `hVar` 与度规相容性 `hMet` 从 `deser_palatini_bootstrap_eq_nonlinear_einstein` 中彻底剥离：
 
 - **4×4 度规行列式与 $\sqrt{-\det g}$ 变分（`F26`–`F28`）：** 经 `HasDerivAt` 证明 4D Jacobi 行列式方向导数（`F26`: `jacobi_det4_directional_deriv`）与 $\sqrt{-\det(g + \varepsilon\,\delta g)}$ 变分（`F27`: `sqrt_neg_det_directional_hasDerivAt`），直接从度规驻定性推出含 `-(1/2) R g_{μν}` 迹项的非线性爱因斯坦方程 `hVar`（`F28`: `palatini_metric_stationarity_derives_hVar`）。
 - **无挠联络分部积分与完整自举（`F29`、`F30`）：** 证明 Palatini 里奇变分恒等式 $\delta R_{\mu\nu} = \nabla_\rho \delta\Gamma^\rho_{\nu\mu} - \nabla_\nu \delta\Gamma^\rho_{\rho\mu}$ 并执行精确 4D 坐标分部积分，直接推出 `palatiniMetricityResidual = 0` 与 $\Gamma = \mathrm{christoffel4}$（`F29`: `palatini_conn_stationarity_derives_metricity`），将度规与联络两支驻定性汇成完整非线性爱因斯坦变分自举（`F30`: `palatini_variational_bootstrap_derives_nonlinear_einstein`）。
 
 ### 3.3 `C03` 剥离：零锥 Raychaudhuri–CLPW 反作用（`TypeIIIQNEC` · `PF2` 深化）
 
-在 `TypeIIIQNEC`（刷新后收据 `7b2460ec8fb2`，`64` 定理 / `108` 声明，`53/53` `HeadlineContracts`，`24/24` 反篡改通过；`ArakiQNECAndCLPWBridge.lean` 与 `TypeIIIQNEC.lean#L239` 原封不动）中，`RaychaudhuriCLPWBackreaction.lean` 把 Tier C 债务 `C03` 从 `clpw_crossed_product_qnec_to_qfc`（`F31`）中彻底剥离：
+在 `TypeIIIQNEC`（刷新后收据 `05496e923565`，`114` 定理 / `190` 声明，`61/61` `HeadlineContracts`，`26/26` 反篡改通过；`ArakiQNECAndCLPWBridge.lean` 与 `TypeIIIQNEC.lean#L239` 原封不动）中，`RaychaudhuriCLPWBackreaction.lean` 把 Tier C 债务 `C03` 从 `clpw_crossed_product_qnec_to_qfc`（`F31`）中彻底剥离：
 
 - **Raychaudhuri–爱因斯坦二阶导数推导（`F44`）：** 由零膨胀运动学 `HasDerivAt area (θ * area)`、Raychaudhuri 方程 `HasDerivAt θ (-(1/2) θ² - σSq - R_kk)` 及半经典零爱因斯坦平衡 `R_kk = 8π G T_kk`，经 Mathlib `HasDerivAt` 导出 `(area / (4G))'' = (area / (4G)) * (θ² / 2 - σSq) - 2π * area * T_kk`（`F44`: `raychaudhuri_einstein_area_second_deriv`）。
 - **稳态聚焦与 `CLPW` 桥接消解（`F45`、`F46`）：** 在稳态切口（$\theta = 0, A > 0, \sigma^2 \ge 0$）上，导出严格 `cShift` 不变的 `S_gen_II''(λ, cShift) ≤ -S_rel''(λ) - (A * σSq)/(4G) ≤ 0`（`F45`: `raychaudhuri_clpw_stationary_focusing`）；当 $\theta^2/2 = \sigma^2$ 时，由所导出的 `HasDerivAt` 见证直接消解 `clpw_crossed_product_qnec_to_qfc` 的 `hArea1`/`hArea2` 前提（以面积加权能流 `T_kk_eff = area * T_kk` 精确衔接，`F46`: `raychaudhuri_feeds_clpw_bridge`）。
@@ -145,8 +145,8 @@
 |---|---|---|---|
 | `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `5bac8fa155ed` | `168` / `341`（`20` `0`公理 / `Std 3`） |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126`（`Std 3`） |
-| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `153fe6302706` | `170` / `309`（`Std 3`） |
-| `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108`（`Std 3`） |
+| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `059b9f17b850` | `180` / `329`（`Std 3`） |
+| `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `05496e923565` | `114` / `190`（`Std 3`） |
 
 | 编号 | 形式包 | 公理层 | Lean 定理（`#L`） | 机检命题 |
 |---|---|---|---|---|
