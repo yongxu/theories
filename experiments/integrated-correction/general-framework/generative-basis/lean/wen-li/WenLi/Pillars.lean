@@ -116,17 +116,17 @@ theorem p3_he_er_bu_tong_witness :
      | false => exact Bool.noConfusion (hEq.symm.trans hGlue)
      | true => exact Bool.noConfusion (hEq.symm.trans hGlue)⟩
 
-theorem p3_twisted_bundle_no_global_section :
-    (LocalTriviality mobiusAtlas ∧ PairwiseOverlapConsistent mobiusAtlas ∧ ¬ GlobalSection mobiusAtlas) ∧
-    (LocalTriviality speckerAtlas ∧ PairwiseOverlapConsistent speckerAtlas ∧ ¬ GlobalSection speckerAtlas) ∧
-    (LocalTriviality squareAtlas ∧ PairwiseOverlapConsistent squareAtlas ∧ ¬ GlobalSection squareAtlas) :=
-  ⟨mobius_tricycle_locally_valid_no_global,
-   ⟨specker_horizon_locally_valid_no_global.2.1,
-    specker_horizon_locally_valid_no_global.2.2.1,
-    specker_horizon_locally_valid_no_global.2.2.2.1⟩,
-   ⟨square_horizon_locally_valid_no_global.2.1,
-    square_horizon_locally_valid_no_global.2.2.1,
-    square_horizon_locally_valid_no_global.2.2.2⟩⟩
+/-- Any locally-covered `HorizonAtlas` carrying a `TwistHolonomy` loop admits neither a global
+section nor a flat context-free `LueV` summary (unifying `P3` obstruction with `P1` blindness). -/
+theorem p3_twisted_bundle_no_global_section
+    {Patch : Type u} {Claim : Type v} {Val : Type w}
+    {A : HorizonAtlas Patch Claim Val}
+    (hLoc : AtlasLocal A) (home : Claim → Patch) (hCov : ∀ c, A.covers (home c) c)
+    (tw : TwistHolonomy A) :
+    ¬ GlobalSection A ∧
+    ∀ σ : (k : Patch) → LocalSection A k, ¬ LueV (patchForgetView A) (FlatSectionPred σ) := by
+  have hNo : ¬ GlobalSection A := twistHolonomy_refutes_globalSection tw
+  exact ⟨hNo, fun σ => (twisted_atlas_refutes_flat_lueV hLoc home hCov hNo σ).1⟩
 
 theorem p4_diagonal_forces_stratification {A : Type u} {B : Type v}
     {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) :

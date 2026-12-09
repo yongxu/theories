@@ -3,8 +3,8 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "status": "passed",
-  "utc": "2026-12-09T01:49:02Z",
-  "verified_utc": "2026-12-09T01:49:02Z",
+  "utc": "2026-12-09T02:00:55Z",
+  "verified_utc": "2026-12-09T02:00:55Z",
   "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "axioms_union": [],
   "warnings_count": 0,
@@ -34,7 +34,7 @@
     "WenLi.Sealing": "06c44a0c7ee0fb06123a56f08889395b4cc8540fc57b14b4027914fb560c7d0f",
     "WenLi.UCICDerivation": "a44bcf42a018872f24e01391656ac295b588df533431a94f368efc0bbc946a58",
     "WenLi.GluingBundle": "a69555589e780a3b55d06b1003268745662a087365561a7f27698981eaf4396b",
-    "WenLi.Pillars": "76847a0ff338fa6abb7cd673de5972b5cc2289bd7535001658d0d6498ad3929d",
+    "WenLi.Pillars": "69bbb3fd8554c75ad3b145df8ceac9daf39e025f3ada2bbd182de49b1b9bd451",
     "WenLi.Cases": "d5d877463c936ebe4c70ada24dda8607b033b510ecea1758c366286e0c2f3632",
     "WenLi": "811293620de9362e4ec6188d020c3350115fc80b183f7145228e131504046e04"
   },
@@ -1278,7 +1278,7 @@
     },
     "WenLi.Pillars": {
       "file": "wen-li/WenLi/Pillars.lean",
-      "sha256": "76847a0ff338fa6abb7cd673de5972b5cc2289bd7535001658d0d6498ad3929d",
+      "sha256": "69bbb3fd8554c75ad3b145df8ceac9daf39e025f3ada2bbd182de49b1b9bd451",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.GluingBundle",
