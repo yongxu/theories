@@ -344,11 +344,13 @@ class LeanManifestSyncTest(unittest.TestCase):
         expected = {
             "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
             "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-mathlib-pin/sources/lakefile.lean",
+            "formal/core-isolated/lakefile.toml",
+            "formal/lakefile.toml",
         }
         self.assertEqual(
             set(tracked),
             expected,
-            f"Repo must have strictly ONE active lakefile.toml; found: {sorted(tracked)}",
+            f"Repo must have strictly ONE active legacy lakefile.toml plus authorized formal/ green-channel lakefiles; found: {sorted(tracked)}",
         )
 
     def test_no_unregistered_experiment_lean_islands(self) -> None:
