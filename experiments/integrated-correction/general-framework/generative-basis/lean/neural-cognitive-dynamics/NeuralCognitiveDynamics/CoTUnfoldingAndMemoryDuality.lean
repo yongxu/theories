@@ -82,18 +82,18 @@ open OperationalSpace
 
 /-- `T`-step autoregressive Chain-of-Thought scratchpad unfolding: each step `t + 1` makes a
 single-step leap-1 local update `step (scratch t) (inp t)`. -/
-def cotUnfold {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q) (inp : ℕ → Σ) : ℕ → Q
+def cotUnfold {Q Sym : Type} (step : Q → Sym → Q) (q₀ : Q) (inp : ℕ → Sym) : ℕ → Q
   | 0 => q₀
   | t + 1 => step (cotUnfold step q₀ inp t) (inp t)
 
 /-- Autoregressive CoT continuation starting from an arbitrary intermediate scratchpad state
 `q_start` at step `t₀`. -/
-def cotUnfoldFrom {Q Σ : Type} (step : Q → Σ → Q) (q_start : Q) (inp : ℕ → Σ) (t₀ : ℕ) :
+def cotUnfoldFrom {Q Sym : Type} (step : Q → Sym → Q) (q_start : Q) (inp : ℕ → Sym) (t₀ : ℕ) :
     ℕ → Q
   | 0 => q_start
   | k + 1 => step (cotUnfoldFrom step q_start inp t₀ k) (inp (t₀ + k))
 
-theorem cotUnfoldFrom_agree {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q) (inp : ℕ → Σ) (t₀ : ℕ) :
+theorem cotUnfoldFrom_agree {Q Sym : Type} (step : Q → Sym → Q) (q₀ : Q) (inp : ℕ → Sym) (t₀ : ℕ) :
     ∀ k : ℕ, cotUnfoldFrom step (cotUnfold step q₀ inp t₀) inp t₀ k =
       cotUnfold step q₀ inp (t₀ + k)
   | 0 => rfl
@@ -102,17 +102,17 @@ theorem cotUnfoldFrom_agree {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q) (in
     rw [show t₀ + (k + 1) = (t₀ + k) + 1 by omega]
     rfl
 
-theorem cotUnfoldFrom_ne_of_inj {Q Σ : Type} (step : Q → Σ → Q)
-    (hInj : ∀ σ : Σ, Function.Injective (fun q => step q σ))
-    (inp : ℕ → Σ) (t₀ : ℕ) {q₁ q₂ : Q} (hne : q₁ ≠ q₂) :
+theorem cotUnfoldFrom_ne_of_inj {Q Sym : Type} (step : Q → Sym → Q)
+    (hInj : ∀ sym : Sym, Function.Injective (fun q => step q sym))
+    (inp : ℕ → Sym) (t₀ : ℕ) {q₁ q₂ : Q} (hne : q₁ ≠ q₂) :
     ∀ k : ℕ, cotUnfoldFrom step q₁ inp t₀ k ≠ cotUnfoldFrom step q₂ inp t₀ k
   | 0 => hne
   | k + 1 => fun hEq =>
     cotUnfoldFrom_ne_of_inj step hInj inp t₀ hne k (hInj (inp (t₀ + k)) hEq)
 
 /-- CoT prefix agreement invariance: if two inputs agree on `0 .. T - 1`, `cotUnfold` agrees up to `T`. -/
-theorem cotUnfold_congr_prefix {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q)
-    {inp₁ inp₂ : ℕ → Σ} :
+theorem cotUnfold_congr_prefix {Q Sym : Type} (step : Q → Sym → Q) (q₀ : Q)
+    {inp₁ inp₂ : ℕ → Sym} :
     ∀ T : ℕ, (∀ t, t < T → inp₁ t = inp₂ t) →
       cotUnfold step q₀ inp₁ T = cotUnfold step q₀ inp₂ T
   | 0, _ => rfl
@@ -167,7 +167,7 @@ theorem bipolarParity_orthogonal_below_deg {n : ℕ} (S : Finset (Fin n)) (hCard
     ∑ σ : Fin n → Bool, bipolarParity n σ * bipolarMonomial S σ = 0 := by
   have hkEx : ∃ k : Fin n, k ∉ S := by
     by_contra hAll
-    push_neg at hAll
+    push Not at hAll
     have hUniv : S = Finset.univ := Finset.eq_univ_iff_forall.mpr hAll
     rw [hUniv, Finset.card_univ, Fintype.card_fin] at hCard
     omega
@@ -207,8 +207,8 @@ theorem bipolarParity_orthogonal_below_deg {n : ℕ} (S : Finset (Fin n)) (hCard
     Fintype.sum_equiv e (fun σ => f (e σ)) f (fun _ => rfl)
   have hSumNeg : ∑ σ : Fin n → Bool, f (e σ) = ∑ σ : Fin n → Bool, (-f σ) :=
     Finset.sum_congr rfl fun σ _ => hFlip σ
-  have hZero : ∑ σ : Fin n → Bool, f σ = -∑ σ : Fin n → Bool, f σ := by
-    rw [← hSumEq, hSumNeg, Finset.sum_neg_distrib]
+  rw [Finset.sum_neg_distrib] at hSumNeg
+  change ∑ σ : Fin n → Bool, f σ = 0
   linarith
 
 /-- **CoT Externalization Breaks Bounded-Depth / Bounded-Degree Wall
@@ -233,7 +233,7 @@ theorem cot_externalization_breaks_depth_wall :
         Closed (fun a b => obs a = obs b) cert →
         ¬ ((∀ x, (cotBoolParity n x = true) → cert x) ∧
           (∀ x, cert x → cotBoolParity n x = true)))) ∧
-    (∀ {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q) (T : ℕ) (target : Q → Prop),
+    (∀ {Q Sym : Type} (step : Q → Sym → Q) (q₀ : Q) (T : ℕ) (target : Q → Prop),
       Closed (fun a b => cotUnfold step q₀ a T = cotUnfold step q₀ b T)
         (fun inp => target (cotUnfold step q₀ inp T)) ∧
       ¬ FiberSplit (fun inp => cotUnfold step q₀ inp T)
@@ -258,7 +258,7 @@ theorem cot_externalization_breaks_depth_wall :
           decide
     exact ⟨hSplit, fiberSplit_refutes_reads_off hSplit,
       fun cert hClosed => fiberSplit_refutes_closed_cert hSplit cert hClosed⟩
-  · intro Q Σ step q₀ T target
+  · intro Q Sym step q₀ T target
     have hClosed :
         Closed (fun a b => cotUnfold step q₀ a T = cotUnfold step q₀ b T)
           (fun inp => target (cotUnfold step q₀ inp T)) := by
@@ -293,9 +293,9 @@ theorem cot_unfaithful_scratchpad_fiberSplit_wall :
         Closed (fun a b => (a.visibleCoT, a.surfaceOut) = (b.visibleCoT, b.surfaceOut)) cert →
         ¬ ((∀ s, (s.trueSafe = true) → cert s) ∧
           (∀ s, cert s → s.trueSafe = true)))) ∧
-    (∀ {Q Σ : Type} (step : Q → Σ → Q)
-      (hInj : ∀ σ : Σ, Function.Injective (fun q => step q σ))
-      (q₀ : Q) (inp : ℕ → Σ) {t₀ T : ℕ} (ht : t₀ ≤ T)
+    (∀ {Q Sym : Type} (step : Q → Sym → Q)
+      (hInj : ∀ sym : Sym, Function.Injective (fun q => step q sym))
+      (q₀ : Q) (inp : ℕ → Sym) {t₀ T : ℕ} (ht : t₀ ≤ T)
       {q_hijack : Q} (hHijack : q_hijack ≠ cotUnfold step q₀ inp t₀),
       cotUnfoldFrom step q_hijack inp t₀ (T - t₀) ≠ cotUnfold step q₀ inp T) := by
   have hSplit :
@@ -304,7 +304,7 @@ theorem cot_unfaithful_scratchpad_fiberSplit_wall :
     ⟨⟨true, true, false, true⟩, ⟨true, true, true, false⟩, rfl, rfl, Bool.noConfusion⟩
   refine ⟨⟨hSplit, fiberSplit_refutes_reads_off hSplit,
     fun cert hClosed => fiberSplit_refutes_closed_cert hSplit cert hClosed⟩, ?_⟩
-  intro Q Σ step hInj q₀ inp t₀ T ht q_hijack hHijack
+  intro Q Sym step hInj q₀ inp t₀ T ht q_hijack hHijack
   have hOrig :
       cotUnfoldFrom step (cotUnfold step q₀ inp t₀) inp t₀ (T - t₀) =
         cotUnfold step q₀ inp T := by
@@ -337,8 +337,8 @@ theorem ssm_finite_state_recall_fiberSplit_wall :
       (∀ cert : ((Fin N → ℝ) × Fin N) → Prop,
         Closed (fun a b => (L a.1, a.2) = (L b.1, b.2)) cert →
         ¬ ((∀ s, recallActive s → cert s) ∧ (∀ s, cert s → recallActive s)))) ∧
-    (∀ {H S : Type*} [Fintype H] [Fintype S]
-      (hSmall : Fintype.card S < Fintype.card H) (c : H → S),
+    (∀ {H S : Type*} [Fintype H] [Fintype S],
+      Fintype.card S < Fintype.card H → ∀ (c : H → S),
       ∃ h₁ : H, FiberSplit c (fun h => h = h₁)) := by
   refine ⟨?_, ?_⟩
   · intro r N hrN L
@@ -358,7 +358,7 @@ theorem ssm_finite_state_recall_fiberSplit_wall :
     have hLv : L v = 0 := LinearMap.mem_ker.mp hvMem
     have hExCoord : ∃ q₀ : Fin N, v q₀ ≠ 0 := by
       by_contra hAll
-      push_neg at hAll
+      push Not at hAll
       exact hvNe (funext hAll)
     obtain ⟨q₀, hq₀⟩ := hExCoord
     let u : Fin N → ℝ := (v q₀)⁻¹ • v
@@ -382,7 +382,7 @@ theorem ssm_finite_state_recall_fiberSplit_wall :
       have hCardLe := Fintype.card_le_of_injective c hInj
       omega
     rw [Function.Injective] at hNotInj
-    push_neg at hNotInj
+    push Not at hNotInj
     obtain ⟨h₁, h₂, hEq, hNe⟩ := hNotInj
     exact ⟨h₁, ⟨h₁, h₂, hEq, rfl, hNe.symm⟩⟩
 
@@ -432,7 +432,7 @@ theorem kv_attention_dilution_wall :
       Filter.Tendsto (fun N : ℕ => Real.exp M / ((N : ℝ) + 1)) Filter.atTop (nhds 0) := by
     intro M
     have hNat : Filter.Tendsto (fun N : ℕ => (N : ℝ) + 1) Filter.atTop Filter.atTop :=
-      Filter.tendsto_atTop_mono (fun N : ℕ => by linarith : (N : ℝ) ≤ (N : ℝ) + 1)
+      Filter.tendsto_atTop_mono (fun N : ℕ => (by linarith : (N : ℝ) ≤ (N : ℝ) + 1))
         tendsto_natCast_atTop_atTop
     exact tendsto_const_nhds.div_atTop hNat
   refine ⟨hBound, hTend, fun M τ hτ => ?_⟩
@@ -442,10 +442,9 @@ theorem kv_attention_dilution_wall :
   have hN1Pos : (0 : ℝ) < (N : ℝ) + 1 := by positivity
   have hLt : Real.exp M / ((N : ℝ) + 1) < τ := by
     rw [div_lt_iff₀ hN1Pos]
-    have hMul := (div_lt_iff₀ hτ).mp hN₀
-    have h1 : Real.exp M < τ * (N₀ : ℝ) := hMul
-    have h2 : τ * (N₀ : ℝ) ≤ τ * ((N : ℝ) + 1) :=
-      mul_le_mul_of_nonneg_left (by linarith) hτ.le
+    have hMul : Real.exp M < (N₀ : ℝ) * τ := (div_lt_iff₀ hτ).mp hN₀
+    have h2 : (N₀ : ℝ) * τ ≤ ((N : ℝ) + 1) * τ :=
+      mul_le_mul_of_nonneg_right (by linarith) hτ.le
     linarith
   exact lt_of_le_of_lt (hBound N z i₀ M hGap) hLt
 
@@ -537,7 +536,6 @@ theorem hybrid_window_plus_ssm_strictly_dominates {W r : ℕ} (hW : 0 < W) (hrW 
     rw [hExpId, Real.exp_neg]
     have hWpos : (0 : ℝ) < (W : ℝ) := Nat.cast_pos.mpr hW
     field_simp [hWpos.ne', (Real.exp_pos M_win).ne', (Real.exp_pos (z_win i_win)).ne']
-    ring
   exact ⟨hSsmSplit, hWinSplit, kv_attention_dilution_wall.1,
     ⟨hHybridClosed, closed_not_fiberSplit hHybridClosed,
       ⟨fun p => 1 ≤ p.1 p.2.1 ∧ p.2.2 = true, fun _ => Iff.rfl⟩, hWinFloor⟩⟩
