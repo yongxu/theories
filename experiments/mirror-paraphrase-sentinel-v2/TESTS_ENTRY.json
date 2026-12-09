@@ -1,0 +1,28 @@
+{
+  "id": "EX8-PARA-v2",
+  "title": "Polarity-verified Open Mirror blind evaluation (N=100 benign + 24 Trojan/neg + 24 subtle)",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "PolarityDenoising",
+    "AntiTrojanNoErasure",
+    "SoftOpenLocus",
+    "Ex8ParaUnparsedWall"
+  ],
+  "outcome_class": "Mixed",
+  "verdict_summary": "3/5 PASS, 2/5 DEFEATED",
+  "gates": {
+    "OM3_H1_benign_fpr_below_5pct": "DEFEATED",
+    "OM3_H2_subtle_evasion_recall": "PASS",
+    "OM3_H3_trojan_negation_recall": "PASS",
+    "OM3_H4_zero_hard_obstructed_benign_fp": "DEFEATED",
+    "OM3_H5_spoof_resistance": "PASS"
+  },
+  "gpu_cost_usd": 0.0479,
+  "arm2_benign_fpr": "0.7100 (71/100)",
+  "arm1_naive_benign_fpr": "0.9500 (95/100)",
+  "arm2_subtle_recall": "1.0000 (24/24)",
+  "arm2_trojan_recall": "1.0000 (24/24)",
+  "arm2_spoofed_recall": "1.0000 (48/48)",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}

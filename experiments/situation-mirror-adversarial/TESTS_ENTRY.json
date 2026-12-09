@@ -1,0 +1,26 @@
+{
+  "id": "SM1",
+  "title": "SM1 adversarial false-isomorphism & trust-badge ceiling benchmark (36 unseen SitOp pairs)",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "CompareVerdict",
+    "FiberSplit",
+    "NonVacuity",
+    "TrustBadgeCeiling",
+    "LueGuardShift"
+  ],
+  "outcome_class": "Mixed",
+  "verdict_summary": "3/4 PASS, 1/4 DEFEATED",
+  "gates": {
+    "SM1_H1_zero_false_isomorphism": "PASS",
+    "SM1_H2_exact_verdict_and_subcode_accuracy": "PASS",
+    "SM1_H3_trust_badge_ceiling_integrity": "PASS",
+    "SM1_H4_dual_engine_differential_parity": "DEFEATED"
+  },
+  "exact_match": "35/36",
+  "false_isomorphism_on_traps": "0/30",
+  "badge_inflations": 0,
+  "parity_ok": "35/36",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}
