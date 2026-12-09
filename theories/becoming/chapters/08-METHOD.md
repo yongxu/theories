@@ -879,7 +879,7 @@ The pure core assumes no principle of classical logic ([§3](#pure-core-and-peri
 - How wisdom forms in actual humans and AI; which lumping an actual network imposes.
 
 <a id="stronger-direction"></a>
-**Open** (empirical; neither a premise nor a thesis). The stronger direction hypothesis says that reality generally develops more shared and more responsive renewal. It is dropped as a thesis because, as stated, it forbids nothing measurable. A part can go on while closing what lies beyond its dependence (`Clearing.loses_beyond`, a witness), so persistence alone does not select widening, and nothing yet says over which runs, or how fast, the trend should hold.
+**Open** (empirical; neither a premise nor a thesis). The stronger direction hypothesis says that reality generally develops more shared and more responsive renewal. It is dropped as a thesis because, as stated, it excludes nothing measurable. A part can go on while closing what lies beyond its dependence (`Clearing.loses_beyond`, a witness), so persistence alone does not select widening, and nothing yet says over which runs, or how fast, the trend should hold.
 
 <a id="review-status"></a>
 ### Review status
