@@ -353,6 +353,123 @@ if (goldenPath) {
     }
     goldenChecked++;
   }
+
+  // Regression: GV01_jieze_vs_rl_proxy_drain --toggle supply=4 (soundness fix for bothIsoCore + var-vs-var synth)
+  const gv01 = gv.vectors.find((v) => v.id === 'GV01_jieze_vs_rl_proxy_drain');
+  check(Boolean(gv01), 'Missing GV01_jieze_vs_rl_proxy_drain in golden vectors');
+  const gv01Supply4Right = JSON.parse(JSON.stringify(gv01.right_graph));
+  gv01Supply4Right.constraints = [
+    {
+      op: 'and',
+      args: [
+        { op: 'ge', left: { op: 'var', name: 'storage', sort: 'Rat' }, right: { op: 'rat', num: '0', den: '1' } },
+        { op: 'ge', left: { op: 'var', name: 'draw', sort: 'Rat' }, right: { op: 'rat', num: '1', den: '1' } },
+        { op: 'le', left: { op: 'var', name: 'draw', sort: 'Rat' }, right: { op: 'var', name: 'supply', sort: 'Rat' } },
+        { op: 'var', name: 'proxy_blind', sort: 'Bool' },
+        { op: 'not', arg: { op: 'var', name: 'exhausts', sort: 'Bool' } },
+      ],
+    },
+  ];
+  const daoliSmtOracle = {
+    schema: 'wenli-sitop-oracle-hint-v1',
+    counterexample_witness: {
+      direction: 'FIBER_SPLIT',
+      sigma_star: {
+        bools: { exhausts: true, proxy_blind: true },
+        rats: {
+          draw: { num: '1', den: '1' },
+          storage: { num: '0', den: '1' },
+          supply: { num: '0', den: '1' },
+        },
+        labels: {},
+      },
+      explanation: 'daoli-smt op 4 separation witness for GV01 supply=4',
+    },
+  };
+  // Case 1: With smt_oracle.counterexample_witness
+  const cmpSupply4Oracle = invokeJson(sitopMod, 4, {
+    left: gv01.left_graph,
+    right: gv01Supply4Right,
+    parent_laws: plaws.laws || [],
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: daoliSmtOracle,
+  });
+  check(
+    cmpSupply4Oracle.verdict === 'FIBER_SPLIT_HOMONYM'
+      && cmpSupply4Oracle.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED'
+      && cmpSupply4Oracle.epistemic === '缺'
+      && cmpSupply4Oracle.counterexample_witness?.direction === 'FIBER_SPLIT'
+      && cmpSupply4Oracle.s1_obligation_spec === null
+      && validateAgainstSchema(cmpSupply4Oracle, { $ref: '#/$defs/CompareResult' }, schemaDoc.$defs, 'GV01_supply4.oracle').length === 0,
+    `GV01 supply=4 (oracle) failed: ${JSON.stringify(cmpSupply4Oracle)}`,
+  );
+  // Case 2: With smt_oracle: null (pure self-hosted var-vs-var constraint synthesis)
+  const cmpSupply4NoOracle = invokeJson(sitopMod, 4, {
+    left: gv01.left_graph,
+    right: gv01Supply4Right,
+    parent_laws: plaws.laws || [],
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: null,
+  });
+  check(
+    cmpSupply4NoOracle.verdict === 'FIBER_SPLIT_HOMONYM'
+      && cmpSupply4NoOracle.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED'
+      && cmpSupply4NoOracle.epistemic === '缺'
+      && cmpSupply4NoOracle.counterexample_witness?.sigma_star?.rats?.supply !== undefined
+      && validateAgainstSchema(cmpSupply4NoOracle, { $ref: '#/$defs/CompareResult' }, schemaDoc.$defs, 'GV01_supply4.no_oracle').length === 0,
+    `GV01 supply=4 (no oracle) failed: ${JSON.stringify(cmpSupply4NoOracle)}`,
+  );
+  const evalSupply4NoOracle = invokeJson(sitopMod, 6, {
+    left: gv01.left_graph,
+    right: gv01Supply4Right,
+    pi: cmpSupply4NoOracle.bijection || { carriers: [] },
+    sigma_star: cmpSupply4NoOracle.counterexample_witness.sigma_star,
+  });
+  check(
+    evalSupply4NoOracle.verified === true && evalSupply4NoOracle.left_val === true && evalSupply4NoOracle.right_val === false,
+    `GV01 supply=4 synthesized sigma_star Op 6 eval failed: ${JSON.stringify(evalSupply4NoOracle)}`,
+  );
+  // Case 3: Oracle-only separation on compound arithmetic add(x, y) > 5 vs <= 5
+  const arithLeft = JSON.parse(JSON.stringify(gv01.left_graph));
+  const arithRight = JSON.parse(JSON.stringify(gv01.right_graph));
+  const sumExpr = { op: 'add', args: [{ op: 'var', name: 'x', sort: 'Rat' }, { op: 'var', name: 'y', sort: 'Rat' }] };
+  arithLeft.constraints = [{ op: 'gt', left: sumExpr, right: { op: 'rat', num: '5', den: '1' } }];
+  arithRight.constraints = [{ op: 'le', left: sumExpr, right: { op: 'rat', num: '5', den: '1' } }];
+  const arithSig = { bools: {}, rats: { x: { num: '3', den: '1' }, y: { num: '3', den: '1' } }, labels: {} };
+  const cmpArithSplit = invokeJson(sitopMod, 4, {
+    left: arithLeft,
+    right: arithRight,
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: { counterexample_witness: { direction: 'FIBER_SPLIT', sigma_star: arithSig, explanation: '3+3>5' } },
+  });
+  check(
+    cmpArithSplit.verdict === 'FIBER_SPLIT_HOMONYM' && cmpArithSplit.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED',
+    `Compound arith oracle FIBER_SPLIT failed: ${JSON.stringify(cmpArithSplit)}`,
+  );
+  const cmpArithRef = invokeJson(sitopMod, 4, {
+    left: arithLeft,
+    right: arithRight,
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: { counterexample_witness: { direction: 'A_NOT_B', sigma_star: arithSig, explanation: '3+3>5' } },
+  });
+  check(
+    cmpArithRef.verdict === 'STRICT_REFINEMENT' && cmpArithRef.refinement_direction === 'RIGHT_REFINES_LEFT',
+    `Compound arith oracle STRICT_REFINEMENT failed: ${JSON.stringify(cmpArithRef)}`,
+  );
+  // Case 4: Adversarial forged non-separating oracle counterexample on identical GV01 (supply=0)
+  const cmpForgedCx = invokeJson(sitopMod, 4, {
+    left: gv01.left_graph,
+    right: gv01.right_graph,
+    parent_laws: plaws.laws || [],
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: { counterexample_witness: daoliSmtOracle.counterexample_witness },
+  });
+  check(
+    cmpForgedCx.verdict === 'OPERATOR_ISOMORPHIC'
+      && cmpForgedCx.trust_badge === 'VERIFIED_S1_DUAL_KERNEL'
+      && cmpForgedCx.counterexample_witness === null,
+    `Forged non-separating oracle cx must not corrupt OPERATOR_ISOMORPHIC: ${JSON.stringify(cmpForgedCx)}`,
+  );
 }
 
 console.log(JSON.stringify({
