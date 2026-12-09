@@ -208,7 +208,13 @@ diffVerifyAndExport('cross-goal 验界 cert vs 观盲 goal', yanjie.cert, guanma
 diffVerifyAndExport('cross-goal 观盲 cert vs 验界 goal', guanmang.cert, yanjie.goal, { expectOk: false, expectCode: 'E-CERT-ROOT-MISMATCH', checkOp2: false, checkStage0: false });
 
 // DAOLI-WEN-FULL-MAP.wen Vol 1 S1 (with audited boundary marker checks)
-const fullMapPath = path.join(REPO_ROOT, 'theories/becoming/daoli/DAOLI-WEN-FULL-MAP.wen');
+const fullMapPath = [
+  'docs/becoming/daoli/DAOLI-WEN-FULL-MAP.wen',
+  'docs/daoli/DAOLI-WEN-FULL-MAP.wen',
+  'theories/becoming/daoli/DAOLI-WEN-FULL-MAP.wen',
+]
+  .map((rel) => path.join(REPO_ROOT, rel))
+  .find((p) => existsSync(p)) || path.join(REPO_ROOT, 'theories/becoming/daoli/DAOLI-WEN-FULL-MAP.wen');
 const fullMapText = readFileSync(fullMapPath, 'utf8');
 for (const marker of ['归图', '用@域二', '[向×本] 愿 生生之向 :=', '[公×影] 读 道可道之读 :=', '称[1]', '称[2]']) {
   assert.ok(fullMapText.includes(marker), `DAOLI-WEN-FULL-MAP.wen missing boundary marker ${marker}`);
@@ -663,8 +669,9 @@ console.log(`PASS K-ATK-15 (root-type bypass): baseline=${baseWrongRes.code} -> 
 // ===========================================================================
 console.log('\n--- Group E: triangle_verify.mjs CLI End-to-End ---');
 const tmpLeanDir = mkdtempSync(path.join(DAOLI_WASM_DIR, 'target/triangle-cli-test-'));
+const dwRel = path.relative(REPO_ROOT, DAOLI_WASM_DIR).split(path.sep).join('/');
 try {
-  for (const wenRel of ['daoli-wasm/wen-becoming/验界.wen', 'daoli-wasm/wen-becoming/观盲.wen']) {
+  for (const wenRel of [`${dwRel}/wen-becoming/验界.wen`, `${dwRel}/wen-becoming/观盲.wen`]) {
     const out = execFileSync(
       process.execPath,
       ['--no-maglev', path.join(HERE, 'triangle_verify.mjs'), wenRel, '--out-lean', tmpLeanDir],

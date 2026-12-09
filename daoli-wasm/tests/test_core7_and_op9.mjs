@@ -37,7 +37,15 @@ function resolveCommonRepoRoot() {
 
 function findArtifact(relPath, envOverride = null) {
   if (envOverride && existsSync(envOverride)) return envOverride;
-  const cands = [path.join(REPO_ROOT, relPath), path.join(resolveCommonRepoRoot(), relPath)];
+  const relInside = relPath.replace(/^daoli-wasm\//, '');
+  const common = resolveCommonRepoRoot();
+  const cands = [
+    path.join(DAOLI_WASM, relInside),
+    path.join(REPO_ROOT, 'wen', relInside),
+    path.join(REPO_ROOT, 'daoli-wasm', relInside),
+    path.join(common, 'wen', relInside),
+    path.join(common, 'daoli-wasm', relInside),
+  ];
   for (const c of cands) {
     if (existsSync(c)) return c;
   }

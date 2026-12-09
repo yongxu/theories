@@ -103,7 +103,14 @@ fn main() {
     let stamps_src = fs::read_to_string(&stamps_path)
         .unwrap_or_else(|e| panic!("failed to read {}: {e}", stamps_path.display()));
 
-    let spec_dir = manifest_dir.join("../../../spec");
+    let wen_spec_dir = manifest_dir.join("../../spec");
+    let root_spec_dir = manifest_dir.join("../../../spec");
+    let spec_dir = if wen_spec_dir.join("surface_keywords.json").is_file() {
+        wen_spec_dir
+    } else {
+        root_spec_dir
+    };
+    println!("cargo:rerun-if-changed={}", spec_dir.display());
     let checks = [
         ("surface_keywords.json", "SPEC_SURFACE_KEYWORDS_SHA256"),
         ("daoli_lexicon.json", "SPEC_DAOLI_LEXICON_SHA256"),
@@ -117,7 +124,7 @@ fn main() {
         println!("cargo:rerun-if-changed={}", p.display());
         let bytes = fs::read(&p).unwrap_or_else(|e| {
             panic!(
-                "missing spec file {} (expected repo spec/ directory): {e}",
+                "missing spec file {} (expected wen/spec/ or repo spec/ directory): {e}",
                 p.display()
             )
         });
