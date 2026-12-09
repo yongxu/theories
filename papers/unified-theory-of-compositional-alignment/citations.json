@@ -35,7 +35,7 @@
     },
     "reflexive_epistemic_game": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
-      "sha256": "a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5"
+      "sha256": "847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418"
     },
     "unification_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
