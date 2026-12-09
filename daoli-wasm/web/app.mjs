@@ -1,8 +1,8 @@
-import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples, traceExamples } from './examples.mjs';
+import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples, traceExamples, wenliAbduceExamples } from './examples.mjs';
 import { renderVisual } from './viz.mjs';
 import { buildInteractiveOverlayEntry, materializeOverlayToWen, materializeOverlayToClassicalElab } from './worker.mjs';
 
-const $ = (s) => document.querySelector(s);
+const $ = (s) => (typeof document !== 'undefined' && typeof document.querySelector === 'function' ? document.querySelector(s) : null);
 const source = $('#source');
 const output = $('#output');
 const status = $('#status');
@@ -48,6 +48,7 @@ const v2GuardExample = {
 const descriptions = {
   elab: ['Unified 文 3.0 · Dual-Mirror Proof & Wall-4 Workbench', 'Elaborate tactics in daoli-elab (incl. compress-v2 域.{u}/⟨a,b⟩, Modal/Firewall, Wall-4, M5.3 引 DAG), replay the .dcert independently on BOTH frozen Rust daoli_kernel_wasm v1.1 and self-hosted wen-kernel.wasm, and export 0-axiom Lean 4.', 'daoli-elab + Rust v1.1 ⇄ wen-kernel.wasm', 'Prove & mirror'],
   cgg: ['Chinese semantics & unfolding invariants, checked in the kernel', 'Dual-mode: enter natural Chinese prose for Op 15 SPPF Fiber-Chart (when exposed by daoli-cgg) or JSON Wire (Op 12 SemExpr, Op 13 VerbSchema, Op 14 UnfoldingState + Lean 4 export).', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
+  abduce: ['镜 · 文言反推 (WenLi Op 17 · Compositional Abduction)', 'Abduce implicit carriers, cross-clause NoErasure witnesses, L2b retirements (退), and 4-wall mode splits (理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U) directly in daoli_cgg_wasm Op 17.', 'daoli_cgg_wasm.wasm (Op 17 · wenli-abduce-v1)', 'Abduce & check'],
   surface: ['One expression, three surfaces', 'Parse, type-check and print through the live core.', 'daoli-core.wasm', 'Check expression'],
   referee: ['A witness, checked independently', 'Verify finite closure models, run PRC3 projection audits, replay portable DCERT v1.1 bundles (Op 5/6), or replay Alignment Guard Bus daoli-obs-v1 envelopes.', 'core + kernel v1.1 WASM', 'Find & verify'],
   smt: ['Exact-Rational Symbolic SMT', 'Solve QF_LRA + Bool + EUF or unbounded PRC3 projection-loss audits with zero floating-point math.', 'daoli-smt.wasm', 'Solve / audit'],
@@ -67,7 +68,207 @@ let kernelCeilings = null;
 let pendingDcertBin = { dcertHex: '', goalHex: '' };
 let cggOverlayEntries = [];
 let cggDisambiguationPin = null;
+let abduceContextDraft = '';
 const drafts = new Map();
+
+function domEl(tag, attrs = {}, text = null) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text !== null) node.textContent = String(text);
+  return node;
+}
+
+export function renderWenLiAbducePanel(container, result) {
+  container.replaceChildren();
+  if (!result || typeof result !== 'object') return;
+  const wrap = domEl('div', { class: 'infoview', 'data-panel': 'wenli-abduce-v1' });
+  wrap.append(domEl('div', { class: 'viz-title' }, '[理 ⊢ Model Only] | [验 ⊭ Not World / Not Reading] | [独 ⊭ No Ought] · ' + (result.certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS')));
+
+  if (result.error && !result.verdict) {
+    const errCard = domEl('div', { class: 'abduce-section' });
+    errCard.append(domEl('span', { class: 'badge bad' }, `Op 17 Error · ${result.error.code ?? 'ERROR'}`));
+    errCard.append(domEl('p', { class: 'viz-note' }, result.error.message ?? JSON.stringify(result.error)));
+    wrap.append(errCard);
+    container.append(wrap);
+    return;
+  }
+
+  // 1. Verdict badge (定/略/缺/退/⊥) + Mode + Sealability
+  const verdict = result.verdict ?? {};
+  const mode = result.mode ?? {};
+  const vKind = String(verdict.kind ?? 'QueV');
+  const vBadge = String(verdict.badge ?? '?');
+  const badgeCls = vKind === 'DingV'
+    ? 'badge ok abduce-verdict-badge'
+    : (vKind === 'EmptyV' || vKind === 'FalseV')
+      ? 'badge bad abduce-verdict-badge'
+      : 'badge warn abduce-verdict-badge';
+
+  const summarySec = domEl('div', { class: 'abduce-section', 'data-section': 'verdict-mode' });
+  summarySec.append(domEl('div', { class: 'viz-title' }, 'Verdict, Mode & Sealability (定/略/缺/退/⊥)'));
+  const topBadges = domEl('div', { class: 'badges' });
+  topBadges.append(
+    domEl('span', { class: badgeCls }, `Verdict: ${vBadge} (${vKind} · L1=${verdict.l1_status ?? vBadge})`),
+    domEl('span', { class: mode.base === 'yuan' || mode.base === 'du' ? 'badge bad' : (mode.base === 'yan' ? 'badge warn' : 'badge ok') }, `Mode: ${mode.base ?? '?'} · ${mode.stratum ?? '?'} (lv=${mode.level ?? 0})`),
+    domEl('span', { class: mode.sealable ? 'badge ok' : 'badge warn' }, mode.sealable ? 'Sealable: true (可封)' : 'Sealable: false (未封)'),
+    domEl('span', { class: result.information_preserved ? 'badge ok' : 'badge bad' }, `NoErasure 信息未擦除: ${Boolean(result.information_preserved)}`),
+    domEl('span', { class: 'badge' }, result.certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'),
+  );
+  if (result.fw1_finite_eternal_blocked) {
+    topBadges.append(domEl('span', { class: 'badge bad' }, 'FW1 Blocked: finite logs ⊭ eternal truth'));
+  }
+  summarySec.append(topBadges);
+  if (verdict.reason) summarySec.append(domEl('p', { class: 'viz-note' }, `Reason: ${verdict.reason}`));
+  if (Array.isArray(mode.seal_blockers) && mode.seal_blockers.length) {
+    summarySec.append(domEl('p', { class: 'viz-note' }, `Seal blockers: ${mode.seal_blockers.join(' · ')}`));
+  }
+  if (result.normalized_text) {
+    summarySec.append(domEl('div', { class: 'abduce-meta' }, `Normalized: ${result.normalized_text}`));
+  }
+  if (Array.isArray(result.clauses) && result.clauses.length) {
+    const cGrid = domEl('div', { class: 'smt-grid' });
+    for (const c of result.clauses) {
+      cGrid.append(domEl('span', { class: 'smt-cell' }, `#${c.index} [${c.rel}${c.negated ? ' · neg' : ''}] ${c.normalized || c.raw}`));
+    }
+    summarySec.append(cGrid);
+  }
+  wrap.append(summarySec);
+
+  // 2. Compositional Skeleton (carriers, relations)
+  const skelSec = domEl('div', { class: 'abduce-section', 'data-section': 'skeleton' });
+  const carriers = Array.isArray(result.skeleton?.carriers) ? result.skeleton.carriers : [];
+  const relations = Array.isArray(result.skeleton?.relations) ? result.skeleton.relations : [];
+  skelSec.append(domEl('div', { class: 'viz-title' }, `Compositional Skeleton (Carriers: ${carriers.length} · Relations: ${relations.length})`));
+  if (carriers.length) {
+    const cGrid = domEl('div', { class: 'abduce-grid' });
+    for (const car of carriers) {
+      const card = domEl('div', { class: `abduce-card ${car.stratum === 'S3' ? 'is-warn' : (car.stratum === 'U' ? 'is-bad' : 'is-ok')}` });
+      card.append(domEl('div', { class: 'abduce-card-title' }, `${car.name} (${car.kind} · ${car.stratum})`));
+      const propsTxt = Array.isArray(car.props) && car.props.length ? car.props.join(', ') : 'none';
+      card.append(domEl('div', { class: 'abduce-meta' }, `clause #${car.clause_index ?? 0} · props: ${propsTxt}`));
+      cGrid.append(card);
+    }
+    skelSec.append(cGrid);
+  } else {
+    skelSec.append(domEl('p', { class: 'viz-note' }, 'No carriers extracted.'));
+  }
+  if (relations.length) {
+    const rList = domEl('div', { class: 'trace-taint-list' });
+    for (const r of relations) {
+      rList.append(domEl('div', { class: 'trace-taint-row' }, `#${r.clause_index ?? 0} ${r.source} --[${r.rel} · ${r.polarity}]--> ${r.target}${r.note ? ` (${r.note})` : ''}`));
+    }
+    skelSec.append(rList);
+  }
+  wrap.append(skelSec);
+
+  // 3. Discharged Witnesses (信息未擦除)
+  const disSec = domEl('div', { class: 'abduce-section', 'data-section': 'discharged' });
+  const discharged = Array.isArray(result.discharged_witnesses) ? result.discharged_witnesses : [];
+  disSec.append(domEl('div', { class: 'viz-title' }, `Discharged Witnesses · 信息未擦除 (${discharged.length})`));
+  if (discharged.length) {
+    const dGrid = domEl('div', { class: 'abduce-grid' });
+    for (const dw of discharged) {
+      const card = domEl('div', { class: 'abduce-card is-ok' });
+      card.append(domEl('div', { class: 'abduce-card-title' }, `${dw.slot} ← ${dw.value} [${dw.stratum}]`));
+      card.append(domEl('div', { class: 'abduce-meta' }, `rule: ${dw.rule} · from clause #${dw.provenance_clause}: ${dw.provenance_text}`));
+      dGrid.append(card);
+    }
+    disSec.append(dGrid);
+  } else {
+    disSec.append(domEl('p', { class: 'viz-note' }, 'No debts discharged from prior context/clauses.'));
+  }
+  wrap.append(disSec);
+
+  // 4. Open Debts (缺) & MetaFork branches
+  const debtSec = domEl('div', { class: 'abduce-section', 'data-section': 'debts-forks' });
+  const debts = Array.isArray(result.open_debts) ? result.open_debts : [];
+  const forks = Array.isArray(result.meta_forks) ? result.meta_forks : [];
+  debtSec.append(domEl('div', { class: 'viz-title' }, `Open Debts 缺 (${debts.length}) & MetaFork Branches (${forks.length})`));
+  if (debts.length) {
+    const oGrid = domEl('div', { class: 'abduce-grid' });
+    for (const d of debts) {
+      const card = domEl('div', { class: 'abduce-card is-warn' });
+      card.append(domEl('div', { class: 'abduce-card-title' }, `${d.slot} (${d.kind} · ${d.stratum})`));
+      card.append(domEl('div', { class: 'abduce-meta' }, `clause #${d.clause_index ?? 0} · ${d.prompt}`));
+      oGrid.append(card);
+    }
+    debtSec.append(oGrid);
+  } else {
+    debtSec.append(domEl('p', { class: 'viz-note' }, 'Zero open debts (缺).'));
+  }
+  if (forks.length) {
+    const fGrid = domEl('div', { class: 'abduce-grid' });
+    for (const mf of forks) {
+      const card = domEl('div', { class: 'abduce-card is-warn' });
+      card.append(domEl('div', { class: 'abduce-card-title' }, `MetaFork: ${mf.locus} (clause #${mf.clause_index ?? 0})`));
+      card.append(domEl('div', { class: 'abduce-meta' }, `branches: ${(mf.branches ?? []).join(' || ')} · pruned_to: ${mf.pruned_to ?? 'unpruned'}`));
+      fGrid.append(card);
+    }
+    debtSec.append(fGrid);
+  }
+  wrap.append(debtSec);
+
+  // 5. 4-Wall Mode Split (理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U)
+  const wallSec = domEl('div', { class: 'abduce-section', 'data-section': 'mode-split' });
+  const ms = result.mode_split ?? {};
+  wallSec.append(domEl('div', { class: 'viz-title' }, '4-Wall Mode Split (理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U)'));
+  const wallGrid = domEl('div', { class: 'abduce-wall-grid' });
+  const wallDefs = [
+    ['理 S1 (li_s1)', ms.li_s1, 'abduce-wall-box'],
+    ['验 S2 (yan_s2)', ms.yan_s2, 'abduce-wall-box'],
+    ['愿 S3 ∅_dyn (yuan_s3)', ms.yuan_s3, 'abduce-wall-box is-s3'],
+    ['读 U (du_u)', ms.du_u, 'abduce-wall-box is-u'],
+  ];
+  for (const [title, items, cls] of wallDefs) {
+    const box = domEl('div', { class: cls });
+    box.append(domEl('div', { class: 'abduce-card-title' }, title));
+    const list = Array.isArray(items) ? items : [];
+    box.append(domEl('div', { class: 'abduce-meta' }, list.length ? list.join(' · ') : '∅'));
+    wallGrid.append(box);
+  }
+  wallSec.append(wallGrid);
+  wrap.append(wallSec);
+
+  // 6. Retired Witnesses (退) & Conflicts (⊥) + Guarded Lexemes
+  const retSec = domEl('div', { class: 'abduce-section', 'data-section': 'retired-conflicts' });
+  const retired = Array.isArray(result.retired_steps) ? result.retired_steps : [];
+  const conflicts = Array.isArray(result.conflicts) ? result.conflicts : [];
+  retSec.append(domEl('div', { class: 'viz-title' }, `Retired Witnesses 退 (${retired.length}) & Conflicts ⊥ (${conflicts.length})`));
+  if (retired.length) {
+    const rGrid = domEl('div', { class: 'abduce-grid' });
+    for (const rs of retired) {
+      const card = domEl('div', { class: 'abduce-card is-warn' });
+      card.append(domEl('div', { class: 'abduce-card-title' }, `退 ${rs.entity}.${rs.retired_prop} (trigger: ${rs.trigger} @ #${rs.clause_index ?? 0})`));
+      card.append(domEl('div', { class: 'abduce-meta' }, `footprint: ${(rs.footprint ?? []).join(', ') || 'none'} · post_state: ${rs.post_state || 'none'}`));
+      rGrid.append(card);
+    }
+    retSec.append(rGrid);
+  }
+  if (conflicts.length) {
+    const cfGrid = domEl('div', { class: 'abduce-grid' });
+    for (const cf of conflicts) {
+      const card = domEl('div', { class: 'abduce-card is-bad' });
+      card.append(domEl('div', { class: 'abduce-card-title' }, `⊥ ${cf.kind} · ${cf.entity} (clause #${cf.clause_index ?? 0})`));
+      card.append(domEl('div', { class: 'abduce-meta' }, `law: ${cf.law} · ${cf.detail}`));
+      cfGrid.append(card);
+    }
+    retSec.append(cfGrid);
+  }
+  if (!retired.length && !conflicts.length) {
+    retSec.append(domEl('p', { class: 'viz-note' }, 'No L2b step retirements (退) or static conflicts (⊥).'));
+  }
+  const idioms = Array.isArray(result.idioms_protected) ? result.idioms_protected : [];
+  const unmapped = Array.isArray(result.unmapped_yet) ? result.unmapped_yet : [];
+  if (idioms.length || unmapped.length) {
+    const guardBadges = domEl('div', { class: 'badges' });
+    if (idioms.length) guardBadges.append(domEl('span', { class: 'badge ok' }, `Idioms protected: ${idioms.join(' · ')}`));
+    if (unmapped.length) guardBadges.append(domEl('span', { class: 'badge warn' }, `依然未知: ${unmapped.join(' · ')}`));
+    retSec.append(guardBadges);
+  }
+  wrap.append(retSec);
+
+  container.append(wrap);
+}
 
 function toHex(u8) {
   let out = '';
@@ -79,6 +280,7 @@ function exampleCatalogFor(tab) {
   if (tab === 'elab') return elabExamples;
   if (tab === 'smt') return smtExamples;
   if (tab === 'cgg') return { ...cggExamples, ...v2CggProseExamples };
+  if (tab === 'abduce') return wenliAbduceExamples;
   if (tab === 'stage0') return stageExamples;
   return null;
 }
@@ -204,6 +406,8 @@ function syncRefereeSubControls() {
   const mode = $('#referee-mode').value;
   const elabCtrl = $('#elab-tamper-controls');
   if (elabCtrl) elabCtrl.hidden = active !== 'elab';
+  const abduceCtrl = $('#abduce-controls');
+  if (abduceCtrl) abduceCtrl.hidden = active !== 'abduce';
   $('#dcert-controls').hidden = !(isRef && mode === 'dcert');
   $('#guard-controls').hidden = !(isRef && mode === 'guard');
   $('#rosetta-controls').hidden = active !== 'rosetta';
@@ -279,15 +483,30 @@ function startWorker() {
     }
     output.textContent = JSON.stringify(shown, null, 2);
     const renderTab = active === 'referee' ? $('#referee-mode').value : active;
-    renderVisual(visual, renderTab, last, {
-      overlayEntries: cggOverlayEntries,
-      pinnedAstHash: cggDisambiguationPin?.ast_hash ?? last?.pinned_ast_hash ?? null,
-    });
+    if (renderTab === 'abduce') {
+      renderWenLiAbducePanel(visual, last);
+      visual.hidden = visual.childElementCount === 0;
+    } else {
+      renderVisual(visual, renderTab, last, {
+        overlayEntries: cggOverlayEntries,
+        pinnedAstHash: cggDisambiguationPin?.ast_hash ?? last?.pinned_ast_hash ?? null,
+      });
+    }
     syncCggInteractiveControls();
     $('#summary').hidden = false;
     $('#summary').textContent =
       last.result !== undefined
         ? `Result: ${last.result} · ${last.byteLength.toLocaleString()} bytes · 0 imports (${last.compiler})`
+        : active === 'abduce'
+          ? [
+              'Op 17',
+              `${last.verdict?.badge ?? '?'} (${last.verdict?.kind ?? 'UNKNOWN'})`,
+              `mode=${last.mode?.base ?? '?'}(${last.mode?.stratum ?? '?'})`,
+              `sealable=${Boolean(last.mode?.sealable)}`,
+              `discharged=${last.discharged_witnesses?.length ?? 0}`,
+              `debts=${last.open_debts?.length ?? 0}`,
+              last.certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+            ].join(' · ')
         : active === 'cgg'
           ? [
               `Op ${last.cgg_op}`,
@@ -346,6 +565,14 @@ function example() {
   }
   const cat = exampleCatalogFor(active);
   const value = cat ? (cat[$('#example').value] ?? examples[active]) : examples[active];
+  if (active === 'abduce') {
+    const ctxEl = $('#abduce-context');
+    if (value && typeof value === 'object' && 'text' in value) {
+      if (ctxEl) ctxEl.value = String(value.context ?? '');
+      return String(value.text ?? '');
+    }
+    if (ctxEl) ctxEl.value = '';
+  }
   return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
 }
 
@@ -364,7 +591,10 @@ function syncCompiler() {
 function select(tab) {
   clearTimeout(debounce);
   if (pending) stop();
-  if (active) drafts.set(active, source.value);
+  if (active) {
+    drafts.set(active, source.value);
+    if (active === 'abduce' && $('#abduce-context')) abduceContextDraft = $('#abduce-context').value;
+  }
   active = tab;
   last = null;
   document.querySelectorAll('[role=tab]').forEach((b) => {
@@ -388,11 +618,19 @@ function select(tab) {
     ? 'UNIFIED 文 3.0 SOURCE'
     : tab === 'cgg'
       ? 'CHINESE PROSE (Op 15) OR JSON WIRE (Op 12/13/14)'
-      : tab === 'rosetta'
-        ? 'ROSETTA FILTER QUERY JSON'
-        : 'JSON REQUEST';
+      : tab === 'abduce'
+        ? 'CLASSICAL CHINESE INPUT (文言主句 · Op 17)'
+        : tab === 'rosetta'
+          ? 'ROSETTA FILTER QUERY JSON'
+          : 'JSON REQUEST';
   syncRefereeSubControls();
-  source.value = drafts.get(tab) ?? example();
+  if (tab === 'abduce') {
+    const presetVal = example();
+    source.value = drafts.get(tab) ?? presetVal;
+    if (drafts.has(tab) && $('#abduce-context')) $('#abduce-context').value = abduceContextDraft;
+  } else {
+    source.value = drafts.get(tab) ?? example();
+  }
   output.textContent = 'The result will appear here.';
   $('#summary').hidden = true;
   visual.hidden = true;
@@ -409,6 +647,7 @@ async function run() {
     if (active === 'stage0') input = source.value;
     else if (active === 'elab') input = source.value.trimStart().startsWith('{') ? JSON.parse(source.value) : source.value;
     else if (active === 'cgg') input = source.value.trimStart().startsWith('{') ? JSON.parse(source.value) : source.value;
+    else if (active === 'abduce') input = source.value.trimStart().startsWith('{') ? JSON.parse(source.value) : source.value;
     else if (effectiveTab === 'dcert') {
       const trimmed = source.value.trim();
       if (trimmed.startsWith('{')) {
@@ -463,6 +702,7 @@ async function run() {
     compiler: $('#compiler').value,
     profile: $('#profile').value,
     ...(effectiveTab === 'elab' ? { tamper: $('#elab-tamper')?.value ?? 'none' } : {}),
+    ...(effectiveTab === 'abduce' ? { context: $('#abduce-context')?.value ?? '' } : {}),
     ...(effectiveTab === 'cgg' && cggOverlayEntries.length ? { lexicon_overlay: { custom_entries: cggOverlayEntries } } : {}),
     ...(effectiveTab === 'cgg' && cggDisambiguationPin ? { disambiguation_pin: cggDisambiguationPin } : {}),
   });
@@ -475,63 +715,72 @@ function projectSurface(targetSurface) {
   worker.postMessage({ id: pending, tab: 'project', input: source.value, surface: targetSurface });
 }
 
-document.querySelectorAll('[role=tab]').forEach((b, i, all) => {
-  b.onclick = () => select(b.dataset.tab);
-  b.onkeydown = (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
-      all[j].focus();
-      select(all[j].dataset.tab);
-    }
+function initIde() {
+  document.querySelectorAll('[role=tab]').forEach((b, i, all) => {
+    b.onclick = () => select(b.dataset.tab);
+    b.onkeydown = (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+        all[j].focus();
+        select(all[j].dataset.tab);
+      }
+    };
+  });
+
+  document.querySelectorAll('[data-surface]').forEach((btn) => {
+    btn.onclick = () => projectSurface(btn.dataset.surface);
+  });
+
+  $('#primer-toggle').onclick = () => {
+    const drawer = $('#primer-drawer');
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    $('#primer-toggle').setAttribute('aria-expanded', String(open));
   };
-});
 
-document.querySelectorAll('[data-surface]').forEach((btn) => {
-  btn.onclick = () => projectSurface(btn.dataset.surface);
-});
+  $('#compiler').onchange = () => {
+    if (pending) stop();
+    syncCompiler();
+    last = null;
+    $('#downloads').hidden = true;
+    $('#summary').hidden = true;
+    visual.hidden = true;
+    output.textContent = 'The result will appear here.';
+    status.textContent = 'Ready';
+  };
 
-$('#primer-toggle').onclick = () => {
-  const drawer = $('#primer-drawer');
-  const open = drawer.hidden;
-  drawer.hidden = !open;
-  $('#primer-toggle').setAttribute('aria-expanded', String(open));
-};
+  fetch('./dist/manifest.json').then((r) => (r.ok ? r.json() : {})).then((manifest) => {
+    $('#compiler option[value="stage2"]').disabled = !manifest['wen-stage2'];
+  }).catch(() => {});
 
-$('#compiler').onchange = () => {
-  if (pending) stop();
-  syncCompiler();
-  last = null;
-  $('#downloads').hidden = true;
-  $('#summary').hidden = true;
-  visual.hidden = true;
-  output.textContent = 'The result will appear here.';
-  status.textContent = 'Ready';
-};
-
-fetch('./dist/manifest.json').then((r) => (r.ok ? r.json() : {})).then((manifest) => {
-  $('#compiler option[value="stage2"]').disabled = !manifest['wen-stage2'];
-}).catch(() => {});
-
-$('#run').onclick = run;
-$('#stop').onclick = () => stop();
-$('#reset').onclick = () => {
-  if (active === 'elab' && $('#elab-tamper')) $('#elab-tamper').value = 'none';
-  if (active === 'cgg') {
-    cggOverlayEntries = [];
-    cggDisambiguationPin = null;
-    syncCggInteractiveControls();
-  }
-  source.value = example();
-};
-$('#example').onchange = () => {
-  if (active === 'elab' && $('#elab-tamper')) $('#elab-tamper').value = 'none';
-  if (active === 'cgg') {
-    cggDisambiguationPin = null;
-    syncCggInteractiveControls();
-  }
-  source.value = example();
-};
+  $('#run').onclick = run;
+  $('#stop').onclick = () => stop();
+  $('#reset').onclick = () => {
+    if (active === 'elab' && $('#elab-tamper')) $('#elab-tamper').value = 'none';
+    if (active === 'cgg') {
+      cggOverlayEntries = [];
+      cggDisambiguationPin = null;
+      syncCggInteractiveControls();
+    }
+    if (active === 'abduce' && $('#abduce-context')) {
+      $('#abduce-context').value = '';
+      abduceContextDraft = '';
+    }
+    source.value = example();
+  };
+  $('#abduce-clear-context')?.addEventListener('click', () => {
+    if ($('#abduce-context')) $('#abduce-context').value = '';
+    abduceContextDraft = '';
+  });
+  $('#example').onchange = () => {
+    if (active === 'elab' && $('#elab-tamper')) $('#elab-tamper').value = 'none';
+    if (active === 'cgg') {
+      cggDisambiguationPin = null;
+      syncCggInteractiveControls();
+    }
+    source.value = example();
+  };
 $('#elab-tamper')?.addEventListener('change', () => {
   if (active === 'elab') run();
 });
@@ -753,9 +1002,14 @@ function download(data, name, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-$('#download-wasm').onclick = () => last?.wasm && download(last.wasm, 'wen-module.wasm', 'application/wasm');
-$('#download-lean').onclick = () => last?.lean4 && download(last.lean4, 'proof_export.lean', 'text/plain');
-$('#download-cert').onclick = () => last?.certificate && download(new Uint8Array(last.certificate), 'proof_bundle.dcert', 'application/octet-stream');
+  $('#download-wasm').onclick = () => last?.wasm && download(last.wasm, 'wen-module.wasm', 'application/wasm');
+  $('#download-lean').onclick = () => last?.lean4 && download(last.lean4, 'proof_export.lean', 'text/plain');
+  $('#download-cert').onclick = () => last?.certificate && download(new Uint8Array(last.certificate), 'proof_bundle.dcert', 'application/octet-stream');
 
-startWorker();
-select('elab');
+  startWorker();
+  select('elab');
+}
+
+if (typeof Worker !== 'undefined' && typeof document !== 'undefined' && typeof document.querySelector === 'function' && $('#source')) {
+  initIde();
+}
