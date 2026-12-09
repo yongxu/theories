@@ -268,6 +268,7 @@ theorem eightfold_cycle_feedback
     (v : View Inner Outer) (L : Inner → Prop) {ePos eNeg : Inner} {b : Outer}
     (hPos : v.proj ePos = b) (hNeg : v.proj eNeg = b) (hLPos : L ePos) (hLNeg : ¬ L eNeg)
     (edge : CalibratedEdge Inner Outer L)
+    (hEdgePosSub : edge.subScope ePos)
     (hEdgePos : edge.view.proj ePos = b) (hEdgeNeg : edge.view.proj eNeg = b)
     (D : DiscreteDissipative Nat natOrderedScale X U Y)
     (hZeroIn : ∀ u y, D.inRate u y = 0) (hPosOut : ∀ u y, 1 ≤ D.outRate u y)
@@ -279,14 +280,15 @@ theorem eightfold_cycle_feedback
     -- (2) 验 → 境
     (¬ LueV v L ∧ QueV v L b) ∧
     -- (3) 验 → 名
-    (¬ ExactName edge.view L ∧ QueV edge.view L b) ∧
+    (¬ edge.subScope eNeg ∧ ¬ ExactName edge.view L ∧ QueV edge.view L b) ∧
     -- (4) 器必有毁 → 法
     ((∀ (x : Nat → X) (u : Nat → U), ¬ ∀ t, D.step (x t) (u t) (x (t + 1))) ∧
-      ∃ v₂ : Vessel, v₂ ≠ v₁ ∧ Viable w₁ s v₂) :=
-  ⟨lu_falsified_by_counterexample v L hLNeg,
-   shift_reopens_que ⟨ePos, eNeg, hPos, hNeg, hLPos, hLNeg⟩,
-   calibratedEdge_shift_reopens_que edge hEdgePos hEdgeNeg hLPos hLNeg,
-   ⟨fun x u => qi_finite_dissipation_fails_unfed D hZeroIn hPosOut x u,
-    non_vessel_fa_survives_qi_break fa hw₁ s v₁ hBreak⟩⟩
+      ∃ v₂ : Vessel, v₂ ≠ v₁ ∧ Viable w₁ s v₂) := by
+  have hEdge := calibratedEdge_shift_reopens_que edge hEdgePosSub hEdgePos hEdgeNeg hLPos hLNeg
+  exact ⟨lu_falsified_by_counterexample v L hLNeg,
+         shift_reopens_que ⟨ePos, eNeg, hPos, hNeg, hLPos, hLNeg⟩,
+         hEdge,
+         ⟨fun x u => qi_finite_dissipation_fails_unfed D hZeroIn hPosOut x u,
+          non_vessel_fa_survives_qi_break fa hw₁ s v₁ hBreak⟩⟩
 
 end WenLi

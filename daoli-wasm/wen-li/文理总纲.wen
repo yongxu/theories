@@ -1,0 +1,146 @@
+// 《文理总纲》—— 根总束与向下收四柱（文理收四柱：一观盲 / 二存耗 / 三合阻 / 四展开 皆为 境·衡·迭·格 之推论）
+引 文理四律;
+引 文理七子;
+引 文理名树;
+
+// ============================================================================
+// 1. 收柱一【一观盲 ← 境 + 衡】：闭律不推裂纤标、独 ⊭ 律不推愿、精摘即略(境)
+// ============================================================================
+定 ExactSummary.{u,v,w} {C:Type u} {S:Type v} {Q:Type w} (live:C→S→命) (q:S→Q) : 命 曰
+  @Exists.{succ (max u w)} (C→Q→命) (函 (dec:C→Q→命)=>∀ (c:C) (s:S), dec c (q s) ↔ live c s)。
+
+律 fold_p1_closed_cannot_entail.{u} {U:Type u} {R:U→U→命} {P Target:U→命}
+    (hClosed:Closed.{u} R P) {u u0:U} (hHolds:P u) (hRel:R u u0) (hFails:~Target u0) :
+    ~(∀ x:U, P x → Target x) 证
+  入 hEnt、确 (hFails (hEnt u0 (hClosed u hHolds u0 hRel)))。
+
+律 fold_p1_adjoint_gap_refutes_closed_cert.{u,v} {S:Type u} {Q:Type v}
+    (q:S→Q) (P:S→命) (b:Q) (hQ:QueV.{u,v} (@View.mk.{u,v} S Q q) P b)
+    (cert:S→命) (hClosed:Closed.{u} (ViewAgree.{u,v} (@View.mk.{u,v} S Q q)) cert) :
+    ~((∀ s:S, P s → cert s) ∧ (∀ s:S, cert s → P s)) 证
+  入 hPair、拆 hPair 曰 ⟨hC,hS⟩、拆 (fstP hQ) 曰 ⟨e1,he1,hp1⟩、拆 (sndP hQ) 曰 ⟨e2,he2,hnp2⟩、
+  确 (hnp2 (hS e2 (hClosed e1 (hC e1 hp1) e2 (@eq_trans.{v} Q (q e1) b (q e2) he1 (@eq_symm.{v} Q (q e2) b he2)))))。
+
+律 fold_p1_paramIndep_cannot_entail.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (hInd:ParamIndep.{u,v} law) {Target:V→命} {d:D} {v:V} (hHolds:law d v) {v0:V} (hFails:~Target v0) :
+    ~(∀ (d':D) (v':V), law d' v' → Target v') 证
+  确 (@lu_blocks_yuan.{u,v} D V law hInd Target d v hHolds v0 hFails)。
+
+律 fold_p1_exactSummary_iff_lueV.{u,v,w} {C:Type u} {S:Type v} {Q:Type w}
+    (live:C→S→命) (q:S→Q) :
+    ExactSummary.{u,v,w} live q ↔ (∀ c:C, LueV.{v,w} (@View.mk.{v,w} S Q q) (live c)) 证
+  施 并证、
+  入 hEx c s hs t hEq、拆 hEx 曰 ⟨dec,hDec⟩、
+  确 (fstP (hDec c t) (@eq_subst.{w} Q (dec c) (q s) (q t) hEq (sndP (hDec c s) hs)))、
+  入 hL、
+  施 (@Exists.mk.{succ (max u w)} (C→Q→命) (函 (dec:C→Q→命)=>∀ (c:C) (s:S), dec c (q s) ↔ live c s)
+    (函 (c:C)=>SigmaV.{v,w} (@View.mk.{v,w} S Q q) (live c)))、
+  入 c s、施 并证、
+  入 hS、拆 hS 曰 ⟨s1,hs1,hl1⟩、确 (hL c s1 hl1 s hs1)、
+  入 hl、确 (@Exists.mk.{succ v} S (函 (x:S)=>q x = q s ∧ live c x) s ⟨@自同.{succ w} Q (q s), hl⟩)。
+
+// ============================================================================
+// 2. 收柱二【二存耗 ← 迭】：最大不动点维续 GfpViable ↔ 全可达守卫 ∧ 有限耗散器必有毁
+// ============================================================================
+定 PostFixed.{u} (S:Type u) (F:(S→命)→S→命) (K:S→命) : 命 曰 ∀ x:S, K x → F K x。
+定 Gfp.{u} (S:Type u) (F:(S→命)→S→命) (x:S) : 命 曰 @Exists.{succ u} (S→命) (函 (K:S→命)=>PostFixed.{u} S F K ∧ K x)。
+定 guardBoxOp.{u} (S:Type u) (R:S→S→命) (guard K:S→命) (x:S) : 命 曰 guard x ∧ (∀ y:S, R x y → K y)。
+
+律 fold_p2_gfp_step_viability.{u} {S:Type u} (R:S→S→命) (guard:S→命) (s:S) :
+    GfpViable.{u} R guard s ↔
+    (Gfp.{u} S (guardBoxOp.{u} S R guard) s ∧ (∀ t:S, StepReach.{u} S R s t → guard t)) 证
+  施 并证、
+  入 hGV、
+  确 ⟨ex_elim hGV (函 I hp=>⟨I, ⟨(函 x hx=>⟨fstP (sndP hp) x hx, sndP (sndP hp) x hx⟩), fstP hp⟩⟩),
+      fstP (@gfpViable_iff_all_reachable_safe.{u} S R guard s) hGV⟩、
+  入 hPair、
+  确 (sndP (@gfpViable_iff_all_reachable_safe.{u} S R guard s) (sndP hPair))。
+
+律 fold_p2_vessel_dissipation (tr:数→Vessel)
+    (hZeroIn:∀ t:数, (tr t).补 = 零) (hPosOut:∀ t:数, Le (继 零) (tr t).耗) :
+    ~(∀ t:数, vesselStep (tr t) (tr (继 t))) 证
+  确 (qi_finite_dissipation_fails_unfed tr hZeroIn hPosOut)。
+
+// ============================================================================
+// 3. 收柱三【三合阻 ← 境】：全序交叉反标量化 ∧ 和而不同（GluedView 跨界粘合见证）
+// ============================================================================
+律 fold_p3_total_refutes_crossed_relations.{u,v} (C:Type u) (S:Type v) (live:C→S→命) (le:S→S→命)
+    (hTotal:∀ x y:S, le x y ∨ le y x) (c d:C) (a b:S)
+    (hCA:live c a) (hCnB:~live c b) (hDB:live d b) (hDnA:~live d a) :
+    ~(∀ x y:S, le x y → ∀ ctx:C, live ctx x → live ctx y) 证
+  入 hSafe、
+  确 (择之归 (le a b) (le b a) (函 _=>悖)
+    (函 hAB=>hCnB (hSafe a b hAB c hCA))
+    (函 hBA=>hDnA (hSafe b a hBA d hDB))
+    (hTotal a b))。
+
+定 boolNot (b:然否) : 然否 曰 然否之归 (函 (_:然否)=>然否) 然 否 b。
+定 boolIdView : View.{0,0} 然否 然否 曰 @View.mk.{0,0} 然否 然否 (函 (b:然否)=>b)。
+定 boolNotView : View.{0,0} 然否 然否 曰 @View.mk.{0,0} 然否 然否 boolNot。
+定 gluedEq (g:GluedView.{0,0,0} boolIdView boolNotView) : 命 曰
+  @GluedView.rec.{0,0,0,1} 然否 然否 然否 boolIdView boolNotView
+    (函 (_:GluedView.{0,0,0} boolIdView boolNotView)=>命)
+    (函 (l r:然否) (_:l = boolNot r)=>l = r) g。
+
+律 fold_p3_he_er_bu_tong :
+    (@Exists.{1} (GluedView.{0,0,0} boolIdView boolNotView) (函 (g:GluedView.{0,0,0} boolIdView boolNotView)=>~gluedEq g)) ∧
+    ~(@Exists.{1} (GluedView.{0,0,0} boolIdView boolNotView) gluedEq) 证
+  确 ⟨⟨@GluedView.mk.{0,0,0} 然否 然否 然否 boolIdView boolNotView 否 然 (@自同.{1} 然否 否),
+       bool_false_ne_true⟩,
+      (函 hEx=>ex_elim hEx (函 g hg=>
+        @GluedView.rec.{0,0,0,0} 然否 然否 然否 boolIdView boolNotView
+          (函 (x:GluedView.{0,0,0} boolIdView boolNotView)=>gluedEq x → 悖)
+          (函 (l r:然否) (hGlue:l = boolNot r) (hEq:l = r)=>
+            然否之归 (函 (z:然否)=>l = z → l = boolNot z → 悖)
+              (函 h1 h2=>bool_false_ne_true (@eq_trans.{0} 然否 否 l 然 (@eq_symm.{0} 然否 l 否 h1) h2))
+              (函 h1 h2=>bool_true_ne_false (@eq_trans.{0} 然否 然 l 否 (@eq_symm.{0} 然否 l 然 h1) h2))
+              r hEq hGlue)
+          g hg))⟩。
+
+// ============================================================================
+// 4. 收柱四【四展开 ← 格】：Lawvere 对角隙 ∧ StrictQuote 严格提格分层
+// ============================================================================
+律 fold_p4_lawvere_gap_unsaid.{u,v} {A:Type u} {B:Type v} {same:B→B→命} {f:B→B}
+    (moves:Moves.{v} B same f) (ψ:A→A→B) :
+    ~Says.{u,v} A B same ψ (gap.{u,v} A B f ψ) 证
+  确 (@gap_unsaid.{u,v} A B same f moves ψ)。
+
+律 fold_p4_strict_quote_stratification {v n:数} (hQ:StrictQuote v n) :
+    ModeHom (ModeBase.li v) (ModeBase.li n) ∧ ~(v = n) 证
+  确 (ge_chu_ge_stratum_lift hQ)。
+
+// ============================================================================
+// 5. 文理收四柱（根总束：四柱全收于境·衡·迭·格 + 贯通七子与名树之轻量脊梁）
+// ============================================================================
+律 文理收四柱 :
+    (∀ (U:Type 0) (R:U→U→命) (P Target:U→命),
+      Closed.{0} R P → ∀ (u u0:U), P u → R u u0 → ~Target u0 → ~(∀ x:U, P x → Target x)) ∧
+    ((∀ (S:Type 0) (R:S→S→命) (guard:S→命) (s:S),
+      GfpViable.{0} R guard s ↔
+      (Gfp.{0} S (guardBoxOp.{0} S R guard) s ∧ (∀ t:S, StepReach.{0} S R s t → guard t))) ∧
+     ((∀ (C:Type 0) (S:Type 0) (live:C→S→命) (le:S→S→命),
+        (∀ x y:S, le x y ∨ le y x) → ∀ (c d:C) (a b:S),
+        live c a → ~live c b → live d b → ~live d a →
+        ~(∀ x y:S, le x y → ∀ ctx:C, live ctx x → live ctx y)) ∧
+      (∀ (A:Type 0) (B:Type 0) (same:B→B→命) (f:B→B),
+        Moves.{0} B same f → ∀ (ψ:A→A→B), ~Says.{0,0} A B same ψ (gap.{0,0} A B f ψ)))) 证
+  施 并证、
+  入 U R P Target hC u u0 hH hR hF、
+  确 (令 _:=@all_seven_ucic_ctors_derived、
+      令 _:=@wall4_wenli_ucic_stratified.{0}、
+      令 _:=@lifeNode_neutral_on_anchoring_and_load、
+      令 _:=@fold_p1_adjoint_gap_refutes_closed_cert.{0,0}、
+      令 _:=@fold_p1_paramIndep_cannot_entail.{0,0}、
+      令 _:=@fold_p1_exactSummary_iff_lueV.{0,0,0}、
+      令 _:=@fold_p2_vessel_dissipation、
+      令 _:=@fold_p3_he_er_bu_tong、
+      令 _:=@fold_p4_strict_quote_stratification、
+      @fold_p1_closed_cannot_entail.{0} U R P Target hC u u0 hH hR hF)、
+  施 并证、
+  入 S R guard s、
+  确 (@fold_p2_gfp_step_viability.{0} S R guard s)、
+  施 并证、
+  入 C S live le hTot c d a b hCA hCnB hDB hDnA、
+  确 (@fold_p3_total_refutes_crossed_relations.{0,0} C S live le hTot c d a b hCA hCnB hDB hDnA)、
+  入 A B same f moves ψ、
+  确 (@fold_p4_lawvere_gap_unsaid.{0,0} A B same f moves ψ)。

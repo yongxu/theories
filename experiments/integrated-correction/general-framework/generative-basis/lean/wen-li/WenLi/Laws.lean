@@ -361,12 +361,14 @@ theorem tri_status_no_binary_collapse (encode : EpistemicStatus → Bool) :
 
 theorem tri_status_soundness_separation {Inner : Type u} {Outer : Type v}
     (v : View Inner Outer) (A : Inner → Prop) (b : Outer)
-    (hQ : QueV v A b) (hD : ¬ SoundStatus v A b .ding) (encode : EpistemicStatus → Bool) :
+    (hQ : QueV v A b) (encode : EpistemicStatus → Bool) :
     ¬ SoundStatus v A b .lue ∧
     ¬ SoundStatus v A b .ding ∧
     SoundStatus v A b .que ∧
-    (encode .ding = false ∨ encode .que = false ∨ encode .lue = true ∨ encode .ding = encode .que) :=
-  ⟨fun hL => lueV_not_queV hL hQ, hD, trivial, tri_status_no_binary_collapse encode⟩
+    (encode .ding = false ∨ encode .que = false ∨ encode .lue = true ∨ encode .ding = encode .que) := by
+  have hNotLue : ¬ SoundStatus v A b .lue := fun hL => lueV_not_queV hL hQ
+  have hNotDing : ¬ SoundStatus v A b .ding := fun hD => dingV_not_queV hD hQ
+  exact ⟨hNotLue, hNotDing, trivial, tri_status_no_binary_collapse encode⟩
 
 /-! ### L2b (`退`): Dynamic Step Retirement & Footprint Cascade -/
 
@@ -436,6 +438,28 @@ theorem debt_probe_sound_under_neg {Ctx' Ctx : Type u}
     ∀ (c' : Ctx') (w' : DebtWitness D' c'),
       P (θ.mapCtx c') (θ.mapWitness c' w') → ¬ Q (θ.mapCtx c') (θ.mapWitness c' w') :=
   fun c' w' hp => hJudgment (θ.mapCtx c') (θ.mapWitness c' w') hp
+
+/-- **Bridging `QueV` + `DebtTel` + `ProbeSubst` (`0` axioms):**
+When a coarse view `v₀` splits fiber `b₀` (`QueV v₀ A b₀`), `b₀` is neither `DingV` nor `LueV`;
+discharging the open debt telescope `D` via a well-typed `ProbeSubst` `θ` along a refinement
+`r : RefinesView v₁ v₀` resolves the fiber to a grounded `DingV v₁ A b₁` (with `¬ QueV v₁ A b₁`). -/
+theorem queV_debt_probe_discharges
+    {Inner : Type u} {Outer : Type v} {Outer₁ : Type w} {Ctx' : Type v}
+    {v₀ : View Inner Outer} {v₁ : View Inner Outer₁} (r : RefinesView v₁ v₀)
+    {A : Inner → Prop} {b₀ : Outer}
+    {D : DebtTel Outer} {D' : DebtTel Ctx'}
+    (hQ : QueV v₀ A b₀)
+    (θ : ProbeSubst D' D) (c' : Ctx') (w' : DebtWitness D' c') (hMap : θ.mapCtx c' = b₀)
+    (hDischarge : ∀ (b : Outer), DebtWitness D b →
+      ∃ b₁ : Outer₁, r.factor b₁ = b ∧ DingV v₁ A b₁) :
+    (¬ DingV v₀ A b₀ ∧ ¬ LueV v₀ A) ∧
+    ∃ b₁ : Outer₁, r.factor b₁ = b₀ ∧ DingV v₁ A b₁ ∧ ¬ QueV v₁ A b₁ := by
+  have w₀ : DebtWitness D b₀ :=
+    Eq.rec (motive := fun b _ => DebtWitness D b) (θ.mapWitness c' w') hMap
+  match hDischarge b₀ w₀ with
+  | ⟨b₁, hFac, hDing⟩ =>
+    exact ⟨⟨fun hD => dingV_not_queV hD hQ, fun hL => lueV_not_queV hL hQ⟩,
+           ⟨b₁, hFac, hDing, dingV_not_queV hDing⟩⟩
 
 /-! ### Walls 1–2 Unified as `View` Projections under `衡` -/
 

@@ -1,0 +1,638 @@
+// 《文理名树》—— 三阶名（换名不异真）、反 Cyc 双边树（StructEdge [S1] vs CalibratedEdge [S2]）、悬崖六案与八阶闭环
+引 文理四律;
+
+// ============================================================================
+// 1. 三阶自生【名】（0阶无名 → 1阶称/解 ExactName → 2阶挂字 换名不异真 → 3阶对角开界）
+// ============================================================================
+定 ExactName.{u,v} {Inner:Type u} {Name:Type v} (nm:View.{u,v} Inner Name) (A:Inner→命) : 命 曰
+  LueV.{u,v} nm A。
+
+型 InternalName.{u,v} (Expr:Type u) (Code:Type v) : Type (max u v) 曰
+  mk (quote:Expr→Code) (unfold:Code→Expr) (roundtrip:∀ e:Expr, unfold (quote e) = e)。
+
+定 InternalName.quote.{u,v} {Expr:Type u} {Code:Type v} (nm:InternalName.{u,v} Expr Code) : Expr→Code 曰
+  @InternalName.rec.{u,v,succ (max u v)} Expr Code (函 (_:InternalName.{u,v} Expr Code)=>Expr→Code)
+    (函 (q:Expr→Code) (u:Code→Expr) (_:∀ e:Expr, u (q e) = e)=>q) nm。
+
+律 internalName_quote_injective.{u,v} {Expr:Type u} {Code:Type v}
+    (nm:InternalName.{u,v} Expr Code) {e1 e2:Expr}
+    (h:@InternalName.quote.{u,v} Expr Code nm e1 = @InternalName.quote.{u,v} Expr Code nm e2) :
+    e1 = e2 证
+  确 (@InternalName.rec.{u,v,0} Expr Code
+    (函 (x:InternalName.{u,v} Expr Code)=>@InternalName.quote.{u,v} Expr Code x e1 = @InternalName.quote.{u,v} Expr Code x e2 → e1 = e2)
+    (函 (q:Expr→Code) (u:Code→Expr) (rt:∀ e:Expr, u (q e) = e) (hq:q e1 = q e2)=>
+      @eq_trans.{u} Expr e1 (u (q e1)) e2
+        (@eq_symm.{u} Expr (u (q e1)) e1 (rt e1))
+        (@eq_trans.{u} Expr (u (q e1)) (u (q e2)) e2
+          (@eq_congr.{v,u} Code Expr u (q e1) (q e2) hq)
+          (rt e2)))
+    nm h)。
+
+律 internalName_exact_for_all.{u,v} {Expr:Type u} {Code:Type v}
+    (nm:InternalName.{u,v} Expr Code) (A:Expr→命) :
+    ExactName.{u,v} (@View.mk.{u,v} Expr Code (@InternalName.quote.{u,v} Expr Code nm)) A 证
+  入 x hx y hEq、
+  确 (@eq_subst.{u} Expr A x y (@internalName_quote_injective.{u,v} Expr Code nm x y hEq) hx)。
+
+律 coarseName_splits_fiber.{u,v} {Inner:Type u} {Name:Type v}
+    (nm:View.{u,v} Inner Name) (A:Inner→命) {n:Name} {e1 e2:Inner}
+    (h1:@View.proj.{u,v} Inner Name nm e1 = n) (h2:@View.proj.{u,v} Inner Name nm e2 = n)
+    (hA1:A e1) (hNot2:~A e2) :
+    QueV.{u,v} nm A n ∧ ~ExactName.{u,v} nm A 证
+  确 (令 hQ : QueV.{u,v} nm A n :=
+        ⟨@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Name nm x = n ∧ A x) e1 ⟨h1, hA1⟩,
+         @Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Name nm x = n ∧ ~A x) e2 ⟨h2, hNot2⟩⟩、
+      ⟨hQ, (函 hEx=>@lueV_not_queV.{u,v} Inner Name nm A n hEx hQ)⟩)。
+
+// 2阶挂字双射与【换名不异真】
+型 LabelBijection.{v,w} (L1:Type v) (L2:Type w) : Type (max v w) 曰
+  mk (toFun:L1→L2) (invFun:L2→L1)
+     (leftInv:∀ l:L1, invFun (toFun l) = l)
+     (rightInv:∀ l':L2, toFun (invFun l') = l')。
+
+定 LabelBijection.toFun.{v,w} {L1:Type v} {L2:Type w} (bij:LabelBijection.{v,w} L1 L2) : L1→L2 曰
+  @LabelBijection.rec.{v,w,succ (max v w)} L1 L2 (函 (_:LabelBijection.{v,w} L1 L2)=>L1→L2)
+    (函 (f:L1→L2) (g:L2→L1) (_:∀ l:L1, g (f l) = l) (_:∀ l':L2, f (g l') = l')=>f) bij。
+
+定 relabelView.{u,v,w} {Inner:Type u} {L1:Type v} {L2:Type w}
+    (nm:View.{u,v} Inner L1) (bij:LabelBijection.{v,w} L1 L2) : View.{u,w} Inner L2 曰
+  @View.mk.{u,w} Inner L2 (函 (e:Inner)=>@LabelBijection.toFun.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm e))。
+
+律 bij_eq_iff.{v,w} {L1:Type v} {L2:Type w} (bij:LabelBijection.{v,w} L1 L2) (a b:L1) :
+    (@LabelBijection.toFun.{v,w} L1 L2 bij a = @LabelBijection.toFun.{v,w} L1 L2 bij b) ↔ (a = b) 证
+  确 (@LabelBijection.rec.{v,w,0} L1 L2
+    (函 (x:LabelBijection.{v,w} L1 L2)=>
+      (@LabelBijection.toFun.{v,w} L1 L2 x a = @LabelBijection.toFun.{v,w} L1 L2 x b) ↔ (a = b))
+    (函 (f:L1→L2) (g:L2→L1) (hL:∀ l:L1, g (f l) = l) (_:∀ l':L2, f (g l') = l')=>
+      ⟨(函 hf=>@eq_trans.{v} L1 a (g (f a)) b (@eq_symm.{v} L1 (g (f a)) a (hL a))
+         (@eq_trans.{v} L1 (g (f a)) (g (f b)) b (@eq_congr.{w,v} L2 L1 g (f a) (f b) hf) (hL b))),
+       (函 hab=>@eq_congr.{v,w} L1 L2 f a b hab)⟩)
+    bij)。
+
+律 换名不异真.{u,v,w} {Inner:Type u} {L1:Type v} {L2:Type w}
+    (nm:View.{u,v} Inner L1) (bij:LabelBijection.{v,w} L1 L2) (A:Inner→命) (l:L1) :
+    (DingV.{u,w} (relabelView.{u,v,w} nm bij) A (@LabelBijection.toFun.{v,w} L1 L2 bij l) ↔ DingV.{u,v} nm A l) ∧
+    ((FalseV.{u,w} (relabelView.{u,v,w} nm bij) A (@LabelBijection.toFun.{v,w} L1 L2 bij l) ↔ FalseV.{u,v} nm A l) ∧
+     ((QueV.{u,w} (relabelView.{u,v,w} nm bij) A (@LabelBijection.toFun.{v,w} L1 L2 bij l) ↔ QueV.{u,v} nm A l) ∧
+      (ExactName.{u,w} (relabelView.{u,v,w} nm bij) A ↔ ExactName.{u,v} nm A))) 证
+  确 (令 f := @LabelBijection.toFun.{v,w} L1 L2 bij、
+      令 rv := relabelView.{u,v,w} nm bij、
+      令 sigMp : ∀ (P:Inner→命), SigmaV.{u,w} rv P (f l) → SigmaV.{u,v} nm P l :=
+        (函 P hS=>ex_elim hS (函 e hp=>@Exists.mk.{succ u} Inner (函 x=>@View.proj.{u,v} Inner L1 nm x = l ∧ P x) e
+          ⟨fstP (@bij_eq_iff.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm e) l) (fstP hp), sndP hp⟩))、
+      令 sigMpr : ∀ (P:Inner→命), SigmaV.{u,v} nm P l → SigmaV.{u,w} rv P (f l) :=
+        (函 P hS=>ex_elim hS (函 e hp=>@Exists.mk.{succ u} Inner (函 x=>f (@View.proj.{u,v} Inner L1 nm x) = f l ∧ P x) e
+          ⟨sndP (@bij_eq_iff.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm e) l) (fstP hp), sndP hp⟩))、
+      令 piMp : PiV.{u,w} rv A (f l) → PiV.{u,v} nm A l :=
+        (函 hPi e he=>hPi e (sndP (@bij_eq_iff.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm e) l) he))、
+      令 piMpr : PiV.{u,v} nm A l → PiV.{u,w} rv A (f l) :=
+        (函 hPi e he=>hPi e (fstP (@bij_eq_iff.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm e) l) he))、
+      ⟨⟨(函 h=>⟨sigMp (函 _=>固) (fstP h), piMp (sndP h)⟩),
+        (函 h=>⟨sigMpr (函 _=>固) (fstP h), piMpr (sndP h)⟩)⟩,
+       ⟨⟨(函 h=>⟨sigMp (函 _=>固) (fstP h), (函 hs=>sndP h (sigMpr A hs))⟩),
+         (函 h=>⟨sigMpr (函 _=>固) (fstP h), (函 hs=>sndP h (sigMp A hs))⟩)⟩,
+        ⟨⟨(函 h=>⟨sigMp A (fstP h), sigMp (函 e=>~A e) (sndP h)⟩),
+          (函 h=>⟨sigMpr A (fstP h), sigMpr (函 e=>~A e) (sndP h)⟩)⟩,
+         ⟨(函 hL x hx y hAg=>hL x hx y (sndP (@bij_eq_iff.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm x) (@View.proj.{u,v} Inner L1 nm y)) hAg)),
+          (函 hL x hx y hAg=>hL x hx y (fstP (@bij_eq_iff.{v,w} L1 L2 bij (@View.proj.{u,v} Inner L1 nm x) (@View.proj.{u,v} Inner L1 nm y)) hAg))⟩⟩⟩⟩)。
+
+// 3阶名可名非常名（对角开界）
+律 ming_ke_ming_fei_chang_ming.{u} {Code:Type u} (ψ:Code→Code→命) :
+    ~(∀ g:Code→命, Says.{u,0} Code 命 (函 (P Q:命)=>P ↔ Q) ψ g) ∧
+    ~Says.{u,0} Code 命 (函 (P Q:命)=>P ↔ Q) ψ (函 (c:Code)=>~ψ c c) 证
+  确 ⟨(函 hAll=>@claims_gap.{u} Code ψ (hAll (函 (c:Code)=>~ψ c c))),
+      @claims_gap.{u} Code ψ⟩。
+
+// ============================================================================
+// 2. 反 Cyc 双边树（StructEdge [S1] 中立生命 vs CalibratedEdge [S2] LueV）
+// ============================================================================
+构 StructNode.{u} (C:Type u) : Type (succ u) 曰 stratum:数、spec:C→命。
+
+定 StructEdge.{u} {C:Type u} (Child Parent:StructNode.{u} C) : 命 曰
+  ∀ x:C, @StructNode.spec.{u} C Child x → @StructNode.spec.{u} C Parent x。
+
+律 structEdge_refl.{u} {C:Type u} (N:StructNode.{u} C) : StructEdge.{u} N N 证
+  入 _ h、确 h。
+
+律 structEdge_comp.{u} {C:Type u} {A B D:StructNode.{u} C}
+    (e1:StructEdge.{u} A B) (e2:StructEdge.{u} B D) : StructEdge.{u} A D 证
+  入 x hA、确 (e2 x (e1 x hA))。
+
+构 TraitBundle.{u} (C:Type u) : Type (succ u) 曰
+  openDissipative:C→命、
+  flying:C→命、
+  anchored:C→命、
+  lightWeight:C→命、
+  loadBearingAnchor:C→命、
+  rigidBounded:C→命、
+  discreteDissipative:C→命。
+
+型 AntiCycLaws.{u} {C:Type u} (T:TraitBundle.{u} C) : 命 曰
+  mk (flying_unanchored:∀ x:C, @TraitBundle.flying.{u} C T x → ~@TraitBundle.anchored.{u} C T x)
+     (lightUnanchored_not_loadBearing:∀ x:C, @TraitBundle.lightWeight.{u} C T x → ~@TraitBundle.anchored.{u} C T x → ~@TraitBundle.loadBearingAnchor.{u} C T x)
+     (rigidBounded_dissipative:∀ x:C, @TraitBundle.rigidBounded.{u} C T x → @TraitBundle.discreteDissipative.{u} C T x)。
+
+定 LifeNode.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (@TraitBundle.openDissipative.{u} C T)。
+定 FlyingNode.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (@TraitBundle.flying.{u} C T)。
+定 UnanchoredNode.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (函 (x:C)=>~@TraitBundle.anchored.{u} C T x)。
+定 LightUnanchoredNode.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (函 (x:C)=>@TraitBundle.lightWeight.{u} C T x ∧ ~@TraitBundle.anchored.{u} C T x)。
+定 NotLoadBearingAnchor.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (函 (x:C)=>~@TraitBundle.loadBearingAnchor.{u} C T x)。
+定 RigidBoundedVessel.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (@TraitBundle.rigidBounded.{u} C T)。
+定 DiscreteDissipativeNode.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (@TraitBundle.discreteDissipative.{u} C T)。
+定 LightFlyingNode.{u} {C:Type u} (T:TraitBundle.{u} C) : StructNode.{u} C 曰
+  @StructNode.mk.{u} C 零 (函 (x:C)=>@TraitBundle.lightWeight.{u} C T x ∧ @TraitBundle.flying.{u} C T x)。
+
+律 structEdge_flying_to_unanchored.{u} {C:Type u} (T:TraitBundle.{u} C) (L:AntiCycLaws.{u} T) :
+    StructEdge.{u} (FlyingNode.{u} T) (UnanchoredNode.{u} T) 证
+  拆 L 曰 ⟨h1,_,_⟩、确 h1。
+
+律 structEdge_lightUnanchored_to_notLoadBearing.{u} {C:Type u} (T:TraitBundle.{u} C) (L:AntiCycLaws.{u} T) :
+    StructEdge.{u} (LightUnanchoredNode.{u} T) (NotLoadBearingAnchor.{u} T) 证
+  拆 L 曰 ⟨_,h2,_⟩、入 x hp、确 (h2 x (fstP hp) (sndP hp))。
+
+律 structEdge_rigidBounded_to_discreteDissipative.{u} {C:Type u} (T:TraitBundle.{u} C) (L:AntiCycLaws.{u} T) :
+    StructEdge.{u} (RigidBoundedVessel.{u} T) (DiscreteDissipativeNode.{u} T) 证
+  拆 L 曰 ⟨_,_,h3⟩、确 h3。
+
+律 structEdge_lightFlying_to_notLoadBearing.{u} {C:Type u} (T:TraitBundle.{u} C) (L:AntiCycLaws.{u} T) :
+    StructEdge.{u} (LightFlyingNode.{u} T) (NotLoadBearingAnchor.{u} T) 证
+  确 (@structEdge_comp.{u} C (LightFlyingNode.{u} T) (LightUnanchoredNode.{u} T) (NotLoadBearingAnchor.{u} T)
+    (函 x hp=>⟨fstP hp, @structEdge_flying_to_unanchored.{u} C T L x (sndP hp)⟩)
+    (@structEdge_lightUnanchored_to_notLoadBearing.{u} C T L))。
+
+// 反 Cyc 核心：生命节点对固着与承重严格中立（然=古松，否=飞鸟）
+定 neutralBoolTraits : TraitBundle.{0} 然否 曰
+  @TraitBundle.mk.{0} 然否
+    (函 (_:然否)=>固)
+    (函 (b:然否)=>b = 否)
+    (函 (b:然否)=>b = 然)
+    (函 (b:然否)=>b = 否)
+    (函 (b:然否)=>b = 然)
+    (函 (b:然否)=>b = 然)
+    (函 (b:然否)=>b = 然)。
+
+律 lifeNode_neutral_on_anchoring_and_load :
+    AntiCycLaws.{0} neutralBoolTraits ∧
+    ((@StructNode.spec.{0} 然否 (LifeNode.{0} neutralBoolTraits) 然 ∧
+      (@TraitBundle.anchored.{0} 然否 neutralBoolTraits 然 ∧ @TraitBundle.loadBearingAnchor.{0} 然否 neutralBoolTraits 然)) ∧
+     (@StructNode.spec.{0} 然否 (LifeNode.{0} neutralBoolTraits) 否 ∧
+      (~@TraitBundle.anchored.{0} 然否 neutralBoolTraits 否 ∧ ~@TraitBundle.loadBearingAnchor.{0} 然否 neutralBoolTraits 否))) 证
+  确 ⟨@AntiCycLaws.mk.{0} 然否 neutralBoolTraits
+        (函 b hF hA=>bool_false_ne_true (@eq_trans.{0} 然否 否 b 然 (@eq_symm.{0} 然否 b 否 hF) hA))
+        (函 b _ hNA hLB=>hNA hLB)
+        (函 _ h=>h),
+      ⟨⟨固然, ⟨@自同.{1} 然否 然, @自同.{1} 然否 然⟩⟩,
+       ⟨固然, ⟨bool_false_ne_true, bool_false_ne_true⟩⟩⟩⟩。
+
+// 经验标定边 CalibratedEdge [S2]（严禁混入 S1，反例裂开仅伤 S2）
+型 CalibratedEdge.{u,v} (C:Type u) (Obs:Type v) (Target:C→命) : Type (max (succ u) (succ v)) 曰
+  mk (view:View.{u,v} C Obs) (subScope:C→命) (mode:ModeBase) (isYan:mode = ModeBase.yan)
+     (calibratedLue:∀ x y:C, subScope x → subScope y → Target x → @ViewAgree.{u,v} C Obs view x y → Target y)。
+
+定 CalibratedEdge.view.{u,v} {C:Type u} {Obs:Type v} {Target:C→命}
+    (ce:CalibratedEdge.{u,v} C Obs Target) : View.{u,v} C Obs 曰
+  @CalibratedEdge.rec.{u,v,succ (max u v)} C Obs Target
+    (函 (_:CalibratedEdge.{u,v} C Obs Target)=>View.{u,v} C Obs)
+    (函 (vw:View.{u,v} C Obs) (sc:C→命) (m:ModeBase) (_:m = ModeBase.yan) (_:∀ x y:C, sc x → sc y → Target x → @ViewAgree.{u,v} C Obs vw x y → Target y)=>vw) ce。
+
+定 CalibratedEdge.mode.{u,v} {C:Type u} {Obs:Type v} {Target:C→命}
+    (ce:CalibratedEdge.{u,v} C Obs Target) : ModeBase 曰
+  @CalibratedEdge.rec.{u,v,1} C Obs Target
+    (函 (_:CalibratedEdge.{u,v} C Obs Target)=>ModeBase)
+    (函 (vw:View.{u,v} C Obs) (sc:C→命) (m:ModeBase) (_:m = ModeBase.yan) (_:∀ x y:C, sc x → sc y → Target x → @ViewAgree.{u,v} C Obs vw x y → Target y)=>m) ce。
+
+律 calibratedEdge_not_s1.{u,v} {C:Type u} {Obs:Type v} {Target:C→命}
+    (ce:CalibratedEdge.{u,v} C Obs Target) (n:数) :
+    ~ModeHom (@CalibratedEdge.mode.{u,v} C Obs Target ce) (ModeBase.li n) 证
+  确 (@CalibratedEdge.rec.{u,v,0} C Obs Target
+    (函 (x:CalibratedEdge.{u,v} C Obs Target)=>~ModeHom (@CalibratedEdge.mode.{u,v} C Obs Target x) (ModeBase.li n))
+    (函 (vw:View.{u,v} C Obs) (sc:C→命) (m:ModeBase) (hYan:m = ModeBase.yan) (_:∀ x y:C, sc x → sc y → Target x → @ViewAgree.{u,v} C Obs vw x y → Target y) (hHom:ModeHom m (ModeBase.li n))=>
+      no_yan_to_li n (@eq_subst.{0} ModeBase (函 (z:ModeBase)=>ModeHom z (ModeBase.li n)) m ModeBase.yan hYan hHom))
+    ce)。
+
+律 calibratedEdge_shift_reopens_que.{u,v} {C:Type u} {Obs:Type v} {Target:C→命}
+    (ce:CalibratedEdge.{u,v} C Obs Target) {b:Obs} {ePos eNeg:C}
+    (h1:@View.proj.{u,v} C Obs (@CalibratedEdge.view.{u,v} C Obs Target ce) ePos = b)
+    (h2:@View.proj.{u,v} C Obs (@CalibratedEdge.view.{u,v} C Obs Target ce) eNeg = b)
+    (hPos:Target ePos) (hNeg:~Target eNeg) :
+    ~LueV.{u,v} (@CalibratedEdge.view.{u,v} C Obs Target ce) Target ∧
+    QueV.{u,v} (@CalibratedEdge.view.{u,v} C Obs Target ce) Target b 证
+  确 (@shift_reopens_que.{u,v} C Obs (@CalibratedEdge.view.{u,v} C Obs Target ce) Target b ePos eNeg h1 h2 hPos hNeg)。
+
+// ============================================================================
+// 3. 悬崖六案（古松 / 飞鸟 / 石雕鸟 / 折翼鸟 / 企鹅 / 断铁索）
+// ============================================================================
+型 CliffEntity : 型 曰
+  ancientPine、
+  flyingBird、
+  stoneBird、
+  clippedWingBird、
+  penguin、
+  intactIronChain、
+  brokenIronChain、
+  backupIronChain。
+
+定 isOpenDissipative (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 然 然 否 然 然 否 否 否 e。
+定 isFlying (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 否 然 否 否 否 否 否 否 e。
+定 isAnchored (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 然 否 然 否 否 然 否 然 e。
+定 isLightWeight (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 否 然 否 然 然 否 否 否 e。
+定 isIntactAnchor (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 然 否 然 否 否 然 否 然 e。
+定 isRigidBounded (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 然 否 然 否 否 然 然 然 e。
+定 hasBirdShape (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 否 然 然 然 然 否 否 否 e。
+定 isBiologicalBird (e:CliffEntity) : 然否 曰
+  CliffEntity.rec.{1} (函 (_:CliffEntity)=>然否) 否 然 否 然 然 否 否 否 e。
+
+定 cliffTraits : TraitBundle.{0} CliffEntity 曰
+  @TraitBundle.mk.{0} CliffEntity
+    (函 (e:CliffEntity)=>isOpenDissipative e = 然)
+    (函 (e:CliffEntity)=>isFlying e = 然)
+    (函 (e:CliffEntity)=>isAnchored e = 然)
+    (函 (e:CliffEntity)=>isLightWeight e = 然)
+    (函 (e:CliffEntity)=>isAnchored e = 然 ∧ isIntactAnchor e = 然)
+    (函 (e:CliffEntity)=>isRigidBounded e = 然)
+    (函 (e:CliffEntity)=>isRigidBounded e = 然)。
+
+律 cliffLaws : AntiCycLaws.{0} cliffTraits 证
+  确 (@AntiCycLaws.mk.{0} CliffEntity cliffTraits
+    (函 e=>CliffEntity.rec.{0} (函 x=>isFlying x = 然 → ~(isAnchored x = 然))
+      (函 hF _=>bool_false_ne_true hF)
+      (函 _ hA=>bool_false_ne_true hA)
+      (函 hF _=>bool_false_ne_true hF)
+      (函 hF _=>bool_false_ne_true hF)
+      (函 hF _=>bool_false_ne_true hF)
+      (函 hF _=>bool_false_ne_true hF)
+      (函 hF _=>bool_false_ne_true hF)
+      (函 hF _=>bool_false_ne_true hF) e)
+    (函 _ _ hNA hLB=>hNA (fstP hLB))
+    (函 _ h=>h))。
+
+构 CliffState : 型 曰 entity:CliffEntity、grabbed:然否。
+
+定 cliffStable (s:CliffState) : 命 曰
+  @TraitBundle.loadBearingAnchor.{0} CliffEntity cliffTraits s.entity ∧ s.grabbed = 然。
+
+定 cliffFullView : View.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) 曰
+  @View.mk.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) (函 (s:CliffState)=>@Prod.mk.{0,0} CliffEntity 然否 s.entity s.grabbed)。
+
+定 birdShapeView : View.{0,0} CliffState (Prod.{0,0} 然否 然否) 曰
+  @View.mk.{0,0} CliffState (Prod.{0,0} 然否 然否) (函 (s:CliffState)=>@Prod.mk.{0,0} 然否 然否 (hasBirdShape s.entity) s.grabbed)。
+
+定 materialView : View.{0,0} CliffState (Prod.{0,0} 然否 (Prod.{0,0} 然否 然否)) 曰
+  @View.mk.{0,0} CliffState (Prod.{0,0} 然否 (Prod.{0,0} 然否 然否))
+    (函 (s:CliffState)=>@Prod.mk.{0,0} 然否 (Prod.{0,0} 然否 然否) (hasBirdShape s.entity) (@Prod.mk.{0,0} 然否 然否 (isAnchored s.entity) s.grabbed))。
+
+律 inhabited_mk.{u,v} {Inner:Type u} {Outer:Type v} (v:View.{u,v} Inner Outer) (e:Inner) :
+    ViewInhabited.{u,v} v (@View.proj.{u,v} Inner Outer v e) 证
+  确 (@Exists.mk.{succ u} Inner (函 (x:Inner)=>@View.proj.{u,v} Inner Outer v x = @View.proj.{u,v} Inner Outer v e ∧ 固) e
+      ⟨@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v e), 固然⟩)。
+
+律 prod_fst_eq.{u,v} {A:Type u} {B:Type v} {a1 a2:A} {b1 b2:B}
+    (h:@Prod.mk.{u,v} A B a1 b1 = @Prod.mk.{u,v} A B a2 b2) : a1 = a2 证
+  确 (@eq_congr.{max u v, u} (Prod.{u,v} A B) A (@Prod.fst.{u,v} A B) (@Prod.mk.{u,v} A B a1 b1) (@Prod.mk.{u,v} A B a2 b2) h)。
+
+律 prod_snd_eq.{u,v} {A:Type u} {B:Type v} {a1 a2:A} {b1 b2:B}
+    (h:@Prod.mk.{u,v} A B a1 b1 = @Prod.mk.{u,v} A B a2 b2) : b1 = b2 证
+  确 (@eq_congr.{max u v, v} (Prod.{u,v} A B) B (@Prod.snd.{u,v} A B) (@Prod.mk.{u,v} A B a1 b1) (@Prod.mk.{u,v} A B a2 b2) h)。
+
+// 案一【古松】→ 生命 ∧ 刚体有界器 ∧ 定(DingV)
+律 cliff_case1_ancientPine_ding :
+    @StructNode.spec.{0} CliffEntity (LifeNode.{0} cliffTraits) CliffEntity.ancientPine ∧
+    (@StructNode.spec.{0} CliffEntity (RigidBoundedVessel.{0} cliffTraits) CliffEntity.ancientPine ∧
+     DingV.{0,0} cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.ancientPine 然)) 证
+  确 ⟨@自同.{1} 然否 然,
+      ⟨@自同.{1} 然否 然,
+       ⟨@inhabited_mk.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView (CliffState.mk CliffEntity.ancientPine 然),
+        (函 s hs=>
+          令 hEnt : s.entity = CliffEntity.ancientPine := @prod_fst_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.ancientPine s.grabbed 然 hs、
+          令 hGr : s.grabbed = 然 := @prod_snd_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.ancientPine s.grabbed 然 hs、
+          ⟨⟨@eq_subst.{0} CliffEntity (函 e=>isAnchored e = 然) CliffEntity.ancientPine s.entity (@eq_symm.{0} CliffEntity s.entity CliffEntity.ancientPine hEnt) (@自同.{1} 然否 然),
+            @eq_subst.{0} CliffEntity (函 e=>isIntactAnchor e = 然) CliffEntity.ancientPine s.entity (@eq_symm.{0} CliffEntity s.entity CliffEntity.ancientPine hEnt) (@自同.{1} 然否 然)⟩,
+           hGr⟩)⟩⟩⟩。
+
+// 案二【飞鸟】→ S1 StructEdge(轻飞体→不可承重) → ⊥(FalseV)
+律 cliff_case2_flyingBird_false :
+    @StructNode.spec.{0} CliffEntity (LifeNode.{0} cliffTraits) CliffEntity.flyingBird ∧
+    (@StructNode.spec.{0} CliffEntity (NotLoadBearingAnchor.{0} cliffTraits) CliffEntity.flyingBird ∧
+     FalseV.{0,0} cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.flyingBird 然)) 证
+  确 (令 hNotLB : ~@TraitBundle.loadBearingAnchor.{0} CliffEntity cliffTraits CliffEntity.flyingBird :=
+        @structEdge_lightFlying_to_notLoadBearing.{0} CliffEntity cliffTraits cliffLaws CliffEntity.flyingBird ⟨@自同.{1} 然否 然, @自同.{1} 然否 然⟩、
+      ⟨@自同.{1} 然否 然,
+       ⟨hNotLB,
+        ⟨@inhabited_mk.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView (CliffState.mk CliffEntity.flyingBird 然),
+         (函 hEx=>ex_elim hEx (函 s hp=>
+           令 hEnt : s.entity = CliffEntity.flyingBird := @prod_fst_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.flyingBird s.grabbed 然 (fstP hp)、
+           hNotLB (@eq_subst.{0} CliffEntity (@TraitBundle.loadBearingAnchor.{0} CliffEntity cliffTraits) s.entity CliffEntity.flyingBird hEnt (fstP (sndP hp)))))⟩⟩⟩)。
+
+// 案三【石雕鸟】→ 粗表(birdShapeView) 缺(QueV) → 探(materialView) 消债 → 定(DingV)
+律 cliff_case3_stoneBird_que_probe_ding :
+    (QueV.{0,0} birdShapeView cliffStable (@Prod.mk.{0,0} 然否 然否 然 然) ∧
+     ~ExactName.{0,0} birdShapeView cliffStable) ∧
+    (DingV.{0,0} materialView cliffStable (@Prod.mk.{0,0} 然否 (Prod.{0,0} 然否 然否) 然 (@Prod.mk.{0,0} 然否 然否 然 然)) ∧
+     DingV.{0,0} cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.stoneBird 然)) 证
+  确 ⟨@coarseName_splits_fiber.{0,0} CliffState (Prod.{0,0} 然否 然否) birdShapeView cliffStable
+        (@Prod.mk.{0,0} 然否 然否 然 然) (CliffState.mk CliffEntity.stoneBird 然) (CliffState.mk CliffEntity.flyingBird 然)
+        (@自同.{1} (Prod.{0,0} 然否 然否) (@Prod.mk.{0,0} 然否 然否 然 然))
+        (@自同.{1} (Prod.{0,0} 然否 然否) (@Prod.mk.{0,0} 然否 然否 然 然))
+        ⟨⟨@自同.{1} 然否 然, @自同.{1} 然否 然⟩, @自同.{1} 然否 然⟩
+        (函 hSt=>bool_false_ne_true (fstP (fstP hSt))),
+      ⟨⟨@inhabited_mk.{0,0} CliffState (Prod.{0,0} 然否 (Prod.{0,0} 然否 然否)) materialView (CliffState.mk CliffEntity.stoneBird 然),
+        (函 s hs=>
+          令 hSh : hasBirdShape s.entity = 然 :=
+            @prod_fst_eq.{0,0} 然否 (Prod.{0,0} 然否 然否) (hasBirdShape s.entity) 然 (@Prod.mk.{0,0} 然否 然否 (isAnchored s.entity) s.grabbed) (@Prod.mk.{0,0} 然否 然否 然 然) hs、
+          令 hPair : @Prod.mk.{0,0} 然否 然否 (isAnchored s.entity) s.grabbed = @Prod.mk.{0,0} 然否 然否 然 然 :=
+            @prod_snd_eq.{0,0} 然否 (Prod.{0,0} 然否 然否) (hasBirdShape s.entity) 然 (@Prod.mk.{0,0} 然否 然否 (isAnchored s.entity) s.grabbed) (@Prod.mk.{0,0} 然否 然否 然 然) hs、
+          令 hAn : isAnchored s.entity = 然 := @prod_fst_eq.{0,0} 然否 然否 (isAnchored s.entity) 然 s.grabbed 然 hPair、
+          令 hGr : s.grabbed = 然 := @prod_snd_eq.{0,0} 然否 然否 (isAnchored s.entity) 然 s.grabbed 然 hPair、
+          ⟨⟨hAn, CliffEntity.rec.{0} (函 e=>hasBirdShape e = 然 → isAnchored e = 然 → isIntactAnchor e = 然)
+            (函 _ _=>@自同.{1} 然否 然)
+            (函 _ hA=>exfalso_thm (bool_false_ne_true hA))
+            (函 _ _=>@自同.{1} 然否 然)
+            (函 _ hA=>exfalso_thm (bool_false_ne_true hA))
+            (函 _ hA=>exfalso_thm (bool_false_ne_true hA))
+            (函 _ _=>@自同.{1} 然否 然)
+            (函 _ hA=>exfalso_thm (bool_false_ne_true hA))
+            (函 _ _=>@自同.{1} 然否 然) s.entity hSh hAn⟩, hGr⟩)⟩,
+       ⟨@inhabited_mk.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView (CliffState.mk CliffEntity.stoneBird 然),
+        (函 s hs=>
+          令 hEnt : s.entity = CliffEntity.stoneBird := @prod_fst_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.stoneBird s.grabbed 然 hs、
+          令 hGr : s.grabbed = 然 := @prod_snd_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.stoneBird s.grabbed 然 hs、
+          ⟨⟨@eq_subst.{0} CliffEntity (函 e=>isAnchored e = 然) CliffEntity.stoneBird s.entity (@eq_symm.{0} CliffEntity s.entity CliffEntity.stoneBird hEnt) (@自同.{1} 然否 然),
+            @eq_subst.{0} CliffEntity (函 e=>isIntactAnchor e = 然) CliffEntity.stoneBird s.entity (@eq_symm.{0} CliffEntity s.entity CliffEntity.stoneBird hEnt) (@自同.{1} 然否 然)⟩,
+           hGr⟩)⟩⟩⟩。
+
+// 案四【折翼鸟】→ 迁步收回 飞(退/Footprint) ∧ 仍为 生命 ∧ 轻未固着 → 抓则稳仍 ⊥(FalseV)
+型 ClipStep : CliffEntity→CliffEntity→命 曰
+  clip : ClipStep CliffEntity.flyingBird CliffEntity.clippedWingBird。
+
+定 aerialFlightFootprint : Footprint.{0} CliffEntity (@TraitBundle.flying.{0} CliffEntity cliffTraits) 曰
+  @Footprint.mk.{0} CliffEntity (@TraitBundle.flying.{0} CliffEntity cliffTraits)
+    (函 (e:CliffEntity)=>isFlying e = 然 ∧ isOpenDissipative e = 然)
+    (函 (e:CliffEntity) (h:isFlying e = 然 ∧ isOpenDissipative e = 然)=>
+      并之归 (isFlying e = 然) (isOpenDissipative e = 然) (函 (_:isFlying e = 然 ∧ isOpenDissipative e = 然)=>isFlying e = 然)
+        (函 (a:isFlying e = 然) (_:isOpenDissipative e = 然)=>a) h)。
+
+律 cliff_case4_clippedWingBird_retired_and_false :
+    StepRetired.{0} ClipStep (@TraitBundle.flying.{0} CliffEntity cliffTraits) CliffEntity.flyingBird CliffEntity.clippedWingBird ∧
+    (StepRetired.{0} ClipStep (Footprint.dep.{0} aerialFlightFootprint) CliffEntity.flyingBird CliffEntity.clippedWingBird ∧
+     (@StructNode.spec.{0} CliffEntity (LifeNode.{0} cliffTraits) CliffEntity.clippedWingBird ∧
+      (@StructNode.spec.{0} CliffEntity (LightUnanchoredNode.{0} cliffTraits) CliffEntity.clippedWingBird ∧
+       FalseV.{0,0} cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.clippedWingBird 然)))) 证
+  确 (令 hRet : StepRetired.{0} ClipStep (@TraitBundle.flying.{0} CliffEntity cliffTraits) CliffEntity.flyingBird CliffEntity.clippedWingBird :=
+        @StepRetired.mk.{0} CliffEntity ClipStep (@TraitBundle.flying.{0} CliffEntity cliffTraits) CliffEntity.flyingBird CliffEntity.clippedWingBird
+          (@自同.{1} 然否 然) ClipStep.clip bool_false_ne_true、
+      令 hNotLB : ~@TraitBundle.loadBearingAnchor.{0} CliffEntity cliffTraits CliffEntity.clippedWingBird :=
+        @structEdge_lightUnanchored_to_notLoadBearing.{0} CliffEntity cliffTraits cliffLaws CliffEntity.clippedWingBird ⟨@自同.{1} 然否 然, bool_false_ne_true⟩、
+      ⟨hRet,
+       ⟨@footprint_cascade_retire.{0} CliffEntity ClipStep (@TraitBundle.flying.{0} CliffEntity cliffTraits) CliffEntity.flyingBird CliffEntity.clippedWingBird
+          hRet aerialFlightFootprint ⟨@自同.{1} 然否 然, @自同.{1} 然否 然⟩,
+        ⟨@自同.{1} 然否 然,
+         ⟨⟨@自同.{1} 然否 然, bool_false_ne_true⟩,
+          ⟨@inhabited_mk.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView (CliffState.mk CliffEntity.clippedWingBird 然),
+           (函 hEx=>ex_elim hEx (函 s hp=>
+             令 hEnt : s.entity = CliffEntity.clippedWingBird := @prod_fst_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.clippedWingBird s.grabbed 然 (fstP hp)、
+             hNotLB (@eq_subst.{0} CliffEntity (@TraitBundle.loadBearingAnchor.{0} CliffEntity cliffTraits) s.entity CliffEntity.clippedWingBird hEnt (fstP (sndP hp)))))⟩⟩⟩⟩⟩)。
+
+// 案五【企鹅】→ 反例仅裂开 S2 CalibratedEdge(鸟→飞)，细化为 飞鸟/泳鸟，0 伤 S1 StructEdge
+定 birdNameView : View.{0,0} CliffEntity 然否 曰
+  @View.mk.{0,0} CliffEntity 然否 isBiologicalBird。
+
+定 flyingBirdScope (e:CliffEntity) : 命 曰 e = CliffEntity.flyingBird。
+定 flightlessBirdScope (e:CliffEntity) : 命 曰 isBiologicalBird e = 然 ∧ isFlying e = 否。
+
+定 birdFliesCalibratedEdge : CalibratedEdge.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits) 曰
+  @CalibratedEdge.mk.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits)
+    birdNameView flyingBirdScope ModeBase.yan (@自同.{1} ModeBase ModeBase.yan)
+    (函 (x y:CliffEntity) (_:flyingBirdScope x) (hy:flyingBirdScope y) (_:isFlying x = 然) (_:@ViewAgree.{0,0} CliffEntity 然否 birdNameView x y)=>
+      @eq_subst.{0} CliffEntity (函 (e:CliffEntity)=>isFlying e = 然) CliffEntity.flyingBird y (@eq_symm.{0} CliffEntity y CliffEntity.flyingBird hy) (@自同.{1} 然否 然))。
+
+定 flightlessBirdCalibratedEdge : CalibratedEdge.{0,0} CliffEntity 然否 (函 (e:CliffEntity)=>~@TraitBundle.flying.{0} CliffEntity cliffTraits e) 曰
+  @CalibratedEdge.mk.{0,0} CliffEntity 然否 (函 (e:CliffEntity)=>~@TraitBundle.flying.{0} CliffEntity cliffTraits e)
+    birdNameView flightlessBirdScope ModeBase.yan (@自同.{1} ModeBase ModeBase.yan)
+    (函 (x y:CliffEntity) (_:flightlessBirdScope x) (hy:flightlessBirdScope y) (_:~(isFlying x = 然)) (_:@ViewAgree.{0,0} CliffEntity 然否 birdNameView x y) (hF:isFlying y = 然)=>
+      @eq_subst.{0} 然否 bool_isTrue 然 否
+        (@eq_symm.{0} 然否 否 然
+          (@eq_trans.{0} 然否 否 (isFlying y) 然
+            (@eq_symm.{0} 然否 (isFlying y) 否
+              (并之归 (isBiologicalBird y = 然) (isFlying y = 否) (函 (_:isBiologicalBird y = 然 ∧ isFlying y = 否)=>isFlying y = 否)
+                (函 (_:isBiologicalBird y = 然) (b:isFlying y = 否)=>b) hy))
+            hF))
+        固然)。
+
+律 cliff_case5_penguin_splits_s2_zero_s1_breakage :
+    (~LueV.{0,0} (@CalibratedEdge.view.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits) birdFliesCalibratedEdge) (@TraitBundle.flying.{0} CliffEntity cliffTraits) ∧
+     QueV.{0,0} (@CalibratedEdge.view.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits) birdFliesCalibratedEdge) (@TraitBundle.flying.{0} CliffEntity cliffTraits) 然) ∧
+    ((flyingBirdScope CliffEntity.flyingBird ∧
+      (flightlessBirdScope CliffEntity.penguin ∧
+       (~ModeHom (@CalibratedEdge.mode.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits) birdFliesCalibratedEdge) (ModeBase.li 零) ∧
+        ~ModeHom (@CalibratedEdge.mode.{0,0} CliffEntity 然否 (函 (e:CliffEntity)=>~@TraitBundle.flying.{0} CliffEntity cliffTraits e) flightlessBirdCalibratedEdge) (ModeBase.li 零)))) ∧
+     (StructEdge.{0} (FlyingNode.{0} cliffTraits) (UnanchoredNode.{0} cliffTraits) ∧
+      (StructEdge.{0} (LightUnanchoredNode.{0} cliffTraits) (NotLoadBearingAnchor.{0} cliffTraits) ∧
+       StructEdge.{0} (RigidBoundedVessel.{0} cliffTraits) (DiscreteDissipativeNode.{0} cliffTraits)))) 证
+  确 ⟨@calibratedEdge_shift_reopens_que.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits)
+        birdFliesCalibratedEdge 然 CliffEntity.flyingBird CliffEntity.penguin
+        (@自同.{1} 然否 然) (@自同.{1} 然否 然) (@自同.{1} 然否 然) bool_false_ne_true,
+      ⟨⟨@自同.{1} CliffEntity CliffEntity.flyingBird,
+        ⟨⟨@自同.{1} 然否 然, @自同.{1} 然否 否⟩,
+         ⟨@calibratedEdge_not_s1.{0,0} CliffEntity 然否 (@TraitBundle.flying.{0} CliffEntity cliffTraits) birdFliesCalibratedEdge 零,
+          @calibratedEdge_not_s1.{0,0} CliffEntity 然否 (函 e=>~@TraitBundle.flying.{0} CliffEntity cliffTraits e) flightlessBirdCalibratedEdge 零⟩⟩⟩,
+       ⟨@structEdge_flying_to_unanchored.{0} CliffEntity cliffTraits cliffLaws,
+        ⟨@structEdge_lightUnanchored_to_notLoadBearing.{0} CliffEntity cliffTraits cliffLaws,
+         @structEdge_rigidBounded_to_discreteDissipative.{0} CliffEntity cliffTraits cliffLaws⟩⟩⟩⟩。
+
+// 案六【断铁索】→ 迁步收回 完好(退) ∧ Footprint 级联收回 稳 → 顺导出 坠（零假 ⊥）
+型 ChainSnapStage : 型 曰 seeChain、grabIntactChain、brokenChainFall。
+
+型 ChainSnapStep : ChainSnapStage→ChainSnapStage→命 曰
+  grab : ChainSnapStep ChainSnapStage.seeChain ChainSnapStage.grabIntactChain、
+  snap : ChainSnapStep ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall。
+
+定 chainStageEntity (st:ChainSnapStage) : CliffEntity 曰
+  ChainSnapStage.rec.{1} (函 (_:ChainSnapStage)=>CliffEntity)
+    CliffEntity.intactIronChain CliffEntity.intactIronChain CliffEntity.brokenIronChain st。
+
+定 chainStageIntact (st:ChainSnapStage) : 命 曰 isIntactAnchor (chainStageEntity st) = 然。
+定 chainStageStable (st:ChainSnapStage) : 命 曰 @TraitBundle.loadBearingAnchor.{0} CliffEntity cliffTraits (chainStageEntity st)。
+定 chainStageFalls (st:ChainSnapStage) : 命 曰 ChainSnapStage.rec.{1} (函 (_:ChainSnapStage)=>命) 悖 悖 固 st。
+
+定 chainStableFootprint : Footprint.{0} ChainSnapStage chainStageIntact 曰
+  @Footprint.mk.{0} ChainSnapStage chainStageIntact chainStageStable
+    (函 (st:ChainSnapStage) (h:isAnchored (chainStageEntity st) = 然 ∧ isIntactAnchor (chainStageEntity st) = 然)=>
+      并之归 (isAnchored (chainStageEntity st) = 然) (isIntactAnchor (chainStageEntity st) = 然)
+        (函 (_:isAnchored (chainStageEntity st) = 然 ∧ isIntactAnchor (chainStageEntity st) = 然)=>isIntactAnchor (chainStageEntity st) = 然)
+        (函 (_:isAnchored (chainStageEntity st) = 然) (b:isIntactAnchor (chainStageEntity st) = 然)=>b) h)。
+
+律 cliff_case6_brokenIronChain_retired_to_fall :
+    StepRetired.{0} ChainSnapStep chainStageIntact ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall ∧
+    (StepRetired.{0} ChainSnapStep (Footprint.dep.{0} chainStableFootprint) ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall ∧
+     (StepReach.{0} ChainSnapStage ChainSnapStep ChainSnapStage.seeChain ChainSnapStage.brokenChainFall ∧
+      (chainStageFalls ChainSnapStage.brokenChainFall ∧
+       FalseV.{0,0} cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.brokenIronChain 然)))) 证
+  确 (令 hRet : StepRetired.{0} ChainSnapStep chainStageIntact ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall :=
+        @StepRetired.mk.{0} ChainSnapStage ChainSnapStep chainStageIntact ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall
+          (@自同.{1} 然否 然) ChainSnapStep.snap bool_false_ne_true、
+      ⟨hRet,
+       ⟨@footprint_cascade_retire.{0} ChainSnapStage ChainSnapStep chainStageIntact ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall
+          hRet chainStableFootprint ⟨@自同.{1} 然否 然, @自同.{1} 然否 然⟩,
+        ⟨@StepReach.step.{0} ChainSnapStage ChainSnapStep ChainSnapStage.seeChain ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall
+           ChainSnapStep.grab
+           (@StepReach.step.{0} ChainSnapStage ChainSnapStep ChainSnapStage.grabIntactChain ChainSnapStage.brokenChainFall ChainSnapStage.brokenChainFall
+             ChainSnapStep.snap (@StepReach.refl.{0} ChainSnapStage ChainSnapStep ChainSnapStage.brokenChainFall)),
+         ⟨固然,
+          ⟨@inhabited_mk.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView (CliffState.mk CliffEntity.brokenIronChain 然),
+           (函 hEx=>ex_elim hEx (函 s hp=>
+             令 hEnt : s.entity = CliffEntity.brokenIronChain := @prod_fst_eq.{0,0} CliffEntity 然否 s.entity CliffEntity.brokenIronChain s.grabbed 然 (fstP hp)、
+             bool_false_ne_true (@eq_subst.{0} CliffEntity (函 e=>isAnchored e = 然) s.entity CliffEntity.brokenIronChain hEnt (fstP (fstP (sndP hp))))))⟩⟩⟩⟩⟩)。
+
+// ============================================================================
+// 4. 八阶闭环（道·律·愿·法·术·器·验·名）
+// ============================================================================
+// 1) 道：可道（有限截面上真伪确凿）且 非常道（固定格局永不穷尽）
+律 dao_ke_dao_slice_true.{u,v} {Inner:Type u} {Outer:Type v}
+    (v:View.{u,v} Inner Outer) (A:Inner→命) {b:Outer}
+    (hNon:ViewInhabited.{u,v} v b) (hPi:PiV.{u,v} v A b) :
+    DingV.{u,v} v A b ∧ ~QueV.{u,v} v A b 证
+  确 ⟨⟨hNon, hPi⟩, @dingV_not_queV.{u,v} Inner Outer v A b ⟨hNon, hPi⟩⟩。
+
+律 dao_fei_chang_dao_unexhausted.{u} {A:Type u} (ψ:A→A→命) :
+    ~(∀ g:A→命, Says.{u,0} A 命 (函 (P Q:命)=>P ↔ Q) ψ g) 证
+  确 (fstP (@ming_ke_ming_fei_chang_ming.{u} A ψ))。
+
+// 2) 律 & 愿：拉回不变、单反例证伪、独 ⊭ 律不推愿
+律 lu_pullback_preserved.{u,v} {Inner:Type u} {Outer:Type v}
+    (v:View.{u,v} Inner Outer) (L:Outer→命) (hL:∀ b:Outer, L b) (e:Inner) :
+    pullback.{u,v} v L e 证
+  确 (hL (@View.proj.{u,v} Inner Outer v e))。
+
+律 lu_falsified_by_counterexample.{u,v} {Inner:Type u} {Outer:Type v}
+    (v:View.{u,v} Inner Outer) (L:Inner→命) {e:Inner} (hFail:~L e) :
+    (~(∀ x:Inner, L x)) ∧ ~DingV.{u,v} v L (@View.proj.{u,v} Inner Outer v e) 证
+  确 ⟨(函 hAll=>hFail (hAll e)), (函 hD=>hFail (sndP hD e (@自同.{succ v} Outer (@View.proj.{u,v} Inner Outer v e))))⟩。
+
+律 lu_blocks_yuan.{u,v} {D:Type u} {V:Type v} {law:D→V→命}
+    (hInd:ParamIndep.{u,v} law) {Target:V→命} {d:D} {v:V}
+    (hHolds:law d v) {v0:V} (hFails:~Target v0) :
+    ~(∀ (d':D) (v':V), law d' v' → Target v') 证
+  入 hEnt、确 (hFails (hEnt d v0 (hInd d v v0 hHolds)))。
+
+// 3) 法 & 术：刻舟求剑 vs 有法生新术
+型 FaPrinciple.{u,v,w} (W:Type u) (S:Type v) (Act:Type w) (B:W→命) (Viable:W→S→Act→命) : Type (max u (max v w)) 曰
+  mk (choose:∀ (w:W), B w → S → Act) (sound:∀ (w:W) (hw:B w) (s:S), Viable w s (choose w hw s))。
+
+型 ShuCraft.{u,v,w,z} (W:Type u) (S:Type v) (O:Type w) (Act:Type z) (Viable:W→S→Act→命) : Type (max u (max v (max w z))) 曰
+  mk (w0:W) (σ0:View.{v,w} S O) (act0:S→Act) (homeClosed:@LueV.{v,w} S O σ0 (函 (s:S)=>Viable w0 s (act0 s)))。
+
+定 ShuCraft.act0.{u,v,w,z} {W:Type u} {S:Type v} {O:Type w} {Act:Type z} {Viable:W→S→Act→命}
+    (shu:ShuCraft.{u,v,w,z} W S O Act Viable) : S→Act 曰
+  @ShuCraft.rec.{u,v,w,z,succ (max v z)} W S O Act Viable
+    (函 (_:ShuCraft.{u,v,w,z} W S O Act Viable)=>S→Act)
+    (函 (w0:W) (σ0:View.{v,w} S O) (a:S→Act) (_:@LueV.{v,w} S O σ0 (函 (s:S)=>Viable w0 s (a s)))=>a) shu。
+
+律 ke_zhou_qiu_jian_shift_breaks_shu.{u,v,w,z} {W:Type u} {S:Type v} {O:Type w} {Act:Type z}
+    {Viable:W→S→Act→命} (shu:ShuCraft.{u,v,w,z} W S O Act Viable)
+    (w1:W) (σ1:View.{v,w} S O) {o1:O}
+    (hSplit:@QueV.{v,w} S O σ1 (函 (s:S)=>Viable w1 s (@ShuCraft.act0.{u,v,w,z} W S O Act Viable shu s)) o1) :
+    ~@LueV.{v,w} S O σ1 (函 (s:S)=>Viable w1 s (@ShuCraft.act0.{u,v,w,z} W S O Act Viable shu s)) ∧
+    @SigmaV.{v,w} S O σ1 (函 (s:S)=>~Viable w1 s (@ShuCraft.act0.{u,v,w,z} W S O Act Viable shu s)) o1 证
+  确 ⟨(函 hL=>@lueV_not_queV.{v,w} S O σ1 (函 (s:S)=>Viable w1 s (@ShuCraft.act0.{u,v,w,z} W S O Act Viable shu s)) o1 hL hSplit),
+      sndP hSplit⟩。
+
+律 fa_instantiates_new_shu_on_new_window.{u,v,w} {W:Type u} {S:Type v} {Act:Type w}
+    {B:W→命} {Viable:W→S→Act→命}
+    (fa:FaPrinciple.{u,v,w} W S Act B Viable) (w1:W) (hw1:B w1) :
+    @Exists.{succ (max v w)} (S→Act)
+      (函 (act1:S→Act)=>(∀ s:S, Viable w1 s (act1 s)) ∧
+        @LueV.{v,v} S S (@View.mk.{v,v} S S (函 (s:S)=>s)) (函 (s:S)=>Viable w1 s (act1 s))) 证
+  确 (@FaPrinciple.rec.{u,v,w,0} W S Act B Viable
+    (函 (_:FaPrinciple.{u,v,w} W S Act B Viable)=>
+      @Exists.{succ (max v w)} (S→Act)
+        (函 (act1:S→Act)=>(∀ s:S, Viable w1 s (act1 s)) ∧
+          @LueV.{v,v} S S (@View.mk.{v,v} S S (函 (s:S)=>s)) (函 (s:S)=>Viable w1 s (act1 s))))
+    (函 (ch:∀ (w:W), B w → S → Act) (hS:∀ (w:W) (hw:B w) (s:S), Viable w s (ch w hw s))=>
+      ⟨ch w1 hw1, ⟨hS w1 hw1, (函 x hx y heq=>@eq_subst.{v} S (函 (s:S)=>Viable w1 s (ch w1 hw1 s)) x y heq hx)⟩⟩)
+    fa)。
+
+// 4) 器：君子不器（旧器坏毁，依法换新器则存道不绝）
+律 non_vessel_fa_survives_qi_break.{u,v,w} {W:Type u} {S:Type v} {Vsl:Type w}
+    {B:W→命} {Viable:W→S→Vsl→命}
+    (fa:FaPrinciple.{u,v,w} W S Vsl B Viable)
+    {w1:W} (hw1:B w1) (s:S) (v1:Vsl) (hBreak:~Viable w1 s v1) :
+    @Exists.{succ w} Vsl (函 (v2:Vsl)=>~(v2 = v1) ∧ Viable w1 s v2) 证
+  确 (@FaPrinciple.rec.{u,v,w,0} W S Vsl B Viable
+    (函 (_:FaPrinciple.{u,v,w} W S Vsl B Viable)=>@Exists.{succ w} Vsl (函 (v2:Vsl)=>~(v2 = v1) ∧ Viable w1 s v2))
+    (函 (ch:∀ (w:W), B w → S → Vsl) (hS:∀ (w:W) (hw:B w) (st:S), Viable w st (ch w hw st))=>
+      ⟨ch w1 hw1 s,
+       ⟨(函 heq=>hBreak (@eq_subst.{w} Vsl (函 q=>Viable w1 s q) (ch w1 hw1 s) v1 heq (hS w1 hw1 s))),
+        hS w1 hw1 s⟩⟩)
+    fa)。
+
+// 5) 验：单反例证伪 且 验 ⊭ 永不签发永恒安全证书
+律 yan_refutes_false_claim.{u} {T:Type u} (P:T→命) {t:T} (hFail:~P t) : ~(∀ x:T, P x) 证
+  入 hAll、确 (hFail (hAll t))。
+
+律 yan_blocks_eternal_cert.{u,v} {Tr:Type u} {Pref:Type v}
+    (prefView:View.{u,v} Tr Pref) {Eternal:Tr→命} {q0:Pref}
+    (hQ:QueV.{u,v} prefView Eternal q0) (C:Pref→命) :
+    ((∀ tr:Tr, pullback.{u,v} prefView C tr → Eternal tr) → ~C q0) ∧
+    ~((∀ tr:Tr, pullback.{u,v} prefView C tr → Eternal tr) ∧
+      (∀ tr:Tr, Eternal tr → pullback.{u,v} prefView C tr)) 证
+  确 (@wall1_prefix_split_refutes_eternal_cert.{u,v} Tr Pref prefView Eternal q0 hQ C)。
+
+// 6) 八阶闭环反馈定理（验→律 / 验→境 / 验→名 / 器毁→法）
+律 eightfold_cycle_feedback.{u,v} {Inner:Type u} {Outer:Type v}
+    (nm:View.{u,v} Inner Outer) (L:Inner→命) {b:Outer} {eGood eBad:Inner}
+    (h1:@View.proj.{u,v} Inner Outer nm eGood = b)
+    (h2:@View.proj.{u,v} Inner Outer nm eBad = b)
+    (hGood:L eGood) (hBad:~L eBad)
+    {W:Type u} {S:Type v} {Vsl:Type u} {B:W→命} {Viable:W→S→Vsl→命}
+    (fa:FaPrinciple.{u,v,u} W S Vsl B Viable)
+    {w1:W} (hw1:B w1) (s:S) (v1:Vsl) (hBreak:~Viable w1 s v1) :
+    (~(∀ x:Inner, L x)) ∧
+    ((QueV.{u,v} nm L b ∧ ~ExactName.{u,v} nm L) ∧
+     @Exists.{succ u} Vsl (函 (v2:Vsl)=>~(v2 = v1) ∧ Viable w1 s v2)) 证
+  确 ⟨@yan_refutes_false_claim.{u} Inner L eBad hBad,
+      ⟨@coarseName_splits_fiber.{u,v} Inner Outer nm L b eGood eBad h1 h2 hGood hBad,
+       @non_vessel_fa_survives_qi_break.{u,v,u} W S Vsl B Viable fa w1 hw1 s v1 hBreak⟩⟩。
+
+// ============================================================================
+// 5. 文理名树总束（三阶名 + 反 Cyc 双边树 + 悬崖六案 + 八阶闭环锚点）
+// ============================================================================
+律 文理名树总束 :
+    (@StructNode.spec.{0} CliffEntity (LifeNode.{0} cliffTraits) CliffEntity.ancientPine ∧
+     @DingV.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.ancientPine 然)) ∧
+    ((@FalseV.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.flyingBird 然) ∧
+      (@QueV.{0,0} CliffState (Prod.{0,0} 然否 然否) birdShapeView cliffStable (@Prod.mk.{0,0} 然否 然否 然 然) ∧
+       @DingV.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.stoneBird 然))) ∧
+     (@FalseV.{0,0} CliffState (Prod.{0,0} CliffEntity 然否) cliffFullView cliffStable (@Prod.mk.{0,0} CliffEntity 然否 CliffEntity.clippedWingBird 然) ∧
+      (@QueV.{0,0} CliffEntity 然否 birdNameView (@TraitBundle.flying.{0} CliffEntity cliffTraits) 然 ∧
+       chainStageFalls ChainSnapStage.brokenChainFall))) 证
+  确 (令 _:=@internalName_exact_for_all.{0,0}、令 _:=@换名不异真.{0,0,0}、
+      令 _:=@ming_ke_ming_fei_chang_ming.{0}、令 _:=@structEdge_refl.{0}、
+      令 _:=@lifeNode_neutral_on_anchoring_and_load、
+      令 _:=@dao_ke_dao_slice_true.{0,0}、令 _:=@dao_fei_chang_dao_unexhausted.{0}、
+      令 _:=@lu_pullback_preserved.{0,0}、令 _:=@lu_falsified_by_counterexample.{0,0}、
+      令 _:=@lu_blocks_yuan.{0,0}、令 _:=@ke_zhou_qiu_jian_shift_breaks_shu.{0,0,0,0}、
+      令 _:=@fa_instantiates_new_shu_on_new_window.{0,0,0}、
+      令 _:=@yan_blocks_eternal_cert.{0,0}、令 _:=@eightfold_cycle_feedback.{0,0}、
+      令 c1 := cliff_case1_ancientPine_ding、
+      令 c2 := cliff_case2_flyingBird_false、
+      令 c3 := cliff_case3_stoneBird_que_probe_ding、
+      令 c4 := cliff_case4_clippedWingBird_retired_and_false、
+      令 c5 := cliff_case5_penguin_splits_s2_zero_s1_breakage、
+      令 c6 := cliff_case6_brokenIronChain_retired_to_fall、
+      ⟨⟨fstP c1, sndP (sndP c1)⟩,
+       ⟨⟨sndP (sndP c2), ⟨fstP (fstP c3), sndP (sndP c3)⟩⟩,
+        ⟨sndP (sndP (sndP (sndP c4))), ⟨sndP (fstP c5), fstP (sndP (sndP (sndP c6)))⟩⟩⟩⟩)。

@@ -121,6 +121,81 @@ _EXTRA_DANG_EXCLUSIONS: tuple[str, ...] = (
     "恰当",
 )
 
+_EXTRA_CHANG_EXCLUSIONS: tuple[str, ...] = (
+    "非常",
+    "常态",
+    "常规",
+    "正常",
+    "日常",
+)
+
+_S3_MULTI_CHAR_TRIGGERS: tuple[str, ...] = (
+    "君子",
+    "自强不息",
+    "自强",
+    "应当",
+    "应该",
+    "必须",
+    "生生",
+    "仁义",
+    "仁道",
+    "义理",
+    "道德",
+    "向生",
+)
+
+_S3_SINGLE_CHAR_TRIGGERS: tuple[str, ...] = (
+    "应",
+    "欲",
+    "敢",
+    "勿",
+    "宜",
+    "愿",
+    "义",
+    "仁",
+)
+
+_S3_SAFE_COMPOUND_SPANS: tuple[str, ...] = (
+    "定义",
+    "意义",
+    "语义",
+    "名义",
+    "主义",
+    "歧义",
+    "本义",
+    "广义",
+    "狭义",
+    "对应",
+    "响应",
+    "反应",
+    "适应",
+    "应用",
+    "效应",
+    "供应",
+    "感应",
+)
+
+_NEGATION_PREFIXES: tuple[str, ...] = ("不", "非", "莫", "无", "未", "弗")
+_NEGATION_MODALS: tuple[str, ...] = ("必", "能", "可", "会", "甚", "太")
+_NEGATION_FIXED_IDIOMS: tuple[str, ...] = (
+    "和而不同",
+    "非常道",
+    "非常名",
+    "自强不息",
+    "不止",
+)
+
+_FORMAL_S1_DIRECT_SCHEMAS: frozenset[str] = frozenset({
+    "wall4_diagonal",
+    "constructive_or",
+    "gfp_viable_step",
+    "struct_edge_chain",
+})
+
+_FORMAL_S1_PI_SCHEMAS: frozenset[str] = frozenset({
+    "p3_gluing_pi_closed",
+})
+
 
 # ---------------------------------------------------------------------------
 # Errors
@@ -129,6 +204,13 @@ _EXTRA_DANG_EXCLUSIONS: tuple[str, ...] = (
 
 class WenLiKernelError(ValueError):
     """Base error for WenLi naming tree and evaluation violations."""
+
+
+WenLiError = WenLiKernelError
+
+
+class ModeIsolationError(WenLiKernelError):
+    """Raised on `E-WALL3-DU-ISOLATED`: joining isolated `ModeBase.du` with any non-`du` mode."""
 
 
 class IdiomSplitError(WenLiKernelError):
@@ -272,8 +354,15 @@ class ModeBase:
         return True
 
     def join(self, other: ModeBase) -> ModeBase:
-        """Non-destructive taint join preserving `du > yuan > yan > li(max_level)`."""
-        rank = {"li": 0, "yan": 1, "yuan": 2, "du": 3}
+        """Non-destructive taint join preserving `yuan > yan > li(max_level)` while isolating `du`."""
+        if self.kind == "du" and other.kind == "du":
+            return self
+        if self.kind == "du" or other.kind == "du":
+            other_kind = other.kind if self.kind == "du" else self.kind
+            raise ModeIsolationError(
+                f"E-WALL3-DU-ISOLATED: ModeBase.du (U) is strictly isolated and cannot join with {other_kind!r}"
+            )
+        rank = {"li": 0, "yan": 1, "yuan": 2}
         if rank[self.kind] > rank[other.kind]:
             return self
         if rank[other.kind] > rank[self.kind]:
@@ -763,6 +852,27 @@ class NamingTree:
         _walk(node_id)
         return tuple(out)
 
+    def longest_struct_edge_chain(self, node_id: str) -> tuple[str, ...]:
+        """Return the longest acyclic `StructEdge [S1]` implication chain starting at `node_id`."""
+        best: tuple[str, ...] = (node_id,)
+
+        def _dfs(cur: str, path: tuple[str, ...]) -> None:
+            nonlocal best
+            if len(path) > len(best):
+                best = path
+            edges: tuple[StructEdge, ...] = ()
+            if cur in self.struct_nodes:
+                edges = self.struct_nodes[cur].struct_edges
+            elif cur in self.calibrated_nodes:
+                edges = self.calibrated_nodes[cur].struct_edges
+            for edge in edges:
+                if edge.target not in path:
+                    _dfs(edge.target, (*path, edge.target))
+
+        if node_id in self.struct_nodes or node_id in self.calibrated_nodes:
+            _dfs(node_id, (node_id,))
+        return best
+
     def struct_properties(self, node_id: str) -> dict[str, Any]:
         """Compute exact `S1` analytic properties inherited via `StructEdge` closure."""
         props: dict[str, Any] = {}
@@ -926,6 +1036,90 @@ class Lex0Scan:
     entity_matches: tuple[tuple[str, str, int], ...]
     matched_frames: tuple[PredicateFrameSpec, ...]
     matched_steps: tuple[tuple[DynamicStepSpec, int], ...]
+    frame_negations: tuple[tuple[str, bool], ...] = ()
+    negated_s1_anchors: tuple[str, ...] = ()
+
+    def is_frame_negated(self, frame_id: str) -> bool:
+        for fid, neg in self.frame_negations:
+            if fid == frame_id:
+                return neg
+        return False
+
+
+def _mask_negation_idioms(norm_text: str) -> str:
+    masked = norm_text
+    for idiom in sorted(_NEGATION_FIXED_IDIOMS, key=lambda k: (-len(k), k)):
+        masked = masked.replace(idiom, "□" * len(idiom))
+    return masked
+
+
+def _is_locally_negated(neg_masked: str, pos: int) -> bool:
+    """Return True if trigger at `pos` is under odd local negation prefix (`不/非/莫/无/未/弗`)."""
+    if pos <= 0 or pos > len(neg_masked):
+        return False
+    neg_count = 0
+    cursor = pos - 1
+    if cursor >= 0 and neg_masked[cursor] in _NEGATION_MODALS:
+        if cursor - 1 >= 0 and neg_masked[cursor - 1] in _NEGATION_PREFIXES:
+            cursor -= 1
+    while cursor >= 0 and neg_masked[cursor] in _NEGATION_PREFIXES:
+        neg_count += 1
+        cursor -= 1
+    return (neg_count % 2) == 1
+
+
+def _find_all_positions(text: str, sub: str) -> tuple[int, ...]:
+    if not sub:
+        return ()
+    out: list[int] = []
+    start = 0
+    while True:
+        idx = text.find(sub, start)
+        if idx == -1:
+            break
+        out.append(idx)
+        start = idx + len(sub)
+    return tuple(out)
+
+
+def _detect_frame_negation(neg_masked: str, frame: PredicateFrameSpec) -> bool:
+    """Detect scoped local negation on a predicate frame's outcome (or action) trigger."""
+    outcome_text = neg_masked.replace("稳当", "□□") if frame.frame_id == "frame.anchor_stability" else neg_masked
+    outcome_positions: list[int] = []
+    for trig in frame.outcome_triggers:
+        outcome_positions.extend(_find_all_positions(outcome_text, trig))
+    if outcome_positions:
+        return any(_is_locally_negated(outcome_text, p) for p in outcome_positions)
+    action_positions: list[int] = []
+    for trig in frame.action_triggers:
+        action_positions.extend(_find_all_positions(neg_masked, trig))
+    return any(_is_locally_negated(neg_masked, p) for p in action_positions)
+
+
+def _detect_classical_s1_negations(norm_text: str, neg_masked: str) -> tuple[str, ...]:
+    """Detect scoped local negation on classical `S1` anchor clauses."""
+    negated: list[str] = []
+
+    # 1. `天行健`: `非天行健`, `不天行健`, ..., OR internal `天行不健`, `天行非健`, ...
+    txj_neg = any(_is_locally_negated(neg_masked, p) for p in _find_all_positions(neg_masked, "天行健"))
+    if not txj_neg:
+        txj_neg = any(f"天行{neg}健" in neg_masked for neg in _NEGATION_PREFIXES)
+    if txj_neg:
+        negated.append("天行健")
+
+    # 2. `道可道`: `非道可道`, `道不可道`, ... (fixed idiom `非常道` already masked)
+    dkd_neg = any(_is_locally_negated(neg_masked, p) for p in _find_all_positions(neg_masked, "道可道"))
+    if not dkd_neg:
+        dkd_neg = any(f"道{neg}可道" in neg_masked for neg in _NEGATION_PREFIXES)
+    if dkd_neg:
+        negated.append("道可道")
+
+    # 3. `和而不同`: `非和而不同`, `不和而不同`, ... (`不同` inside fixed idiom already masked)
+    hebt_neg = any(_is_locally_negated(neg_masked, p) for p in _find_all_positions(norm_text, "和而不同"))
+    if hebt_neg:
+        negated.append("和而不同")
+
+    return tuple(negated)
 
 
 def _extract_time_support(norm_text: str) -> canonical_lexicon.TimeSupport:
@@ -946,12 +1140,14 @@ def _extract_time_support(norm_text: str) -> canonical_lexicon.TimeSupport:
 
 def _detect_bare_homographs(norm_text: str) -> tuple[tuple[dict[str, Any], ...], tuple[dict[str, Any], ...]]:
     masked = norm_text
-    for w in (*canonical_lexicon.DANG_SAFE_WORDS, *_EXTRA_DANG_EXCLUSIONS):
-        masked = masked.replace(w, "")
+    for w in sorted((*canonical_lexicon.DANG_SAFE_WORDS, *_EXTRA_DANG_EXCLUSIONS), key=lambda k: (-len(k), k)):
+        masked = masked.replace(w, " ")
     raw_leaks = canonical_lexicon.detect_unsplit_homographs(masked)
     dang_leaks = tuple(lk for lk in raw_leaks if lk.get("code") == "E-CGG-FW2-DANG-LEAK")
-    # Exclude `非常道` (Wall-4 classical phrase) from bare `常` leak
-    chang_surface = norm_text.replace("非常道", "").replace("非常名", "")
+    # Mask safe compounds (`非常`, `常态`, `常规`, `正常`, `日常`, `非常道`, `非常名`) before checking bare `常`
+    chang_surface = norm_text
+    for w in sorted((*_EXTRA_CHANG_EXCLUSIONS, "非常道", "非常名"), key=lambda k: (-len(k), k)):
+        chang_surface = chang_surface.replace(w, " ")
     chang_leaks = tuple(
         lk
         for lk in canonical_lexicon.detect_unsplit_homographs(chang_surface)
@@ -989,11 +1185,16 @@ def lex0_wenli(text: str, tree: NamingTree) -> Lex0Scan:
     s3_hits: list[str] = []
     if "[S3]" in text or "【S3】" in text:
         s3_hits.append("[S3]")
-    for tok in ("君子", "自强不息", "应当", "愿", "宜", "勿"):
+    for tok in _S3_MULTI_CHAR_TRIGGERS:
         if tok in s and tok not in s3_hits:
             s3_hits.append(tok)
-    if "义" in s and "定义" not in s and "意义" not in s and "语义" not in s:
-        s3_hits.append("义")
+    # Span-masked single-char `S3` scan: mask ONLY safe compound spans, NEVER skip the whole sentence
+    masked_s3 = s
+    for span in sorted(_S3_SAFE_COMPOUND_SPANS, key=lambda k: (-len(k), k)):
+        masked_s3 = masked_s3.replace(span, " " * len(span))
+    for ch in _S3_SINGLE_CHAR_TRIGGERS:
+        if ch in masked_s3 and ch not in s3_hits:
+            s3_hits.append(ch)
 
     # Global unbypassable `U` isolated reading pre-scan (`lean_anchors == ()`)
     u_hits: list[str] = []
@@ -1031,6 +1232,10 @@ def lex0_wenli(text: str, tree: NamingTree) -> Lex0Scan:
         if best_idx is not None:
             matched_steps.append((step, best_idx))
 
+    neg_masked = _mask_negation_idioms(s)
+    frame_negations = tuple((frame.frame_id, _detect_frame_negation(neg_masked, frame)) for frame in matched_frames)
+    negated_s1_anchors = _detect_classical_s1_negations(s, neg_masked)
+
     return Lex0Scan(
         norm=norm,
         idioms=tuple(idioms),
@@ -1045,6 +1250,8 @@ def lex0_wenli(text: str, tree: NamingTree) -> Lex0Scan:
         entity_matches=entity_matches,
         matched_frames=tuple(matched_frames),
         matched_steps=tuple(matched_steps),
+        frame_negations=frame_negations,
+        negated_s1_anchors=negated_s1_anchors,
     )
 
 
@@ -1126,6 +1333,8 @@ def _evaluate_surface_inner_split(
     node: CalibratedNode,
     frame: PredicateFrameSpec | None,
     probe_overrides: Mapping[str, str] | None,
+    *,
+    negated: bool = False,
 ) -> tuple[VerdictKind, dict[str, Any], list[dict[str, Any]], list[str]]:
     """Run `refinement.SituationModel` + `analyze_tri_partition` on a `表≠里` split node."""
     split_spec = node.surface_inner_split
@@ -1140,6 +1349,8 @@ def _evaluate_surface_inner_split(
         if frame is None:
             return str(props.get(probe_slot, "unknown"))
         ok = all(props.get(k) == v for k, v in frame.required_properties.items())
+        if negated:
+            ok = not ok
         return "SATISFIED" if ok else "FALSIFIED"
 
     w_surf = refinement.SituationWorld(
@@ -1237,6 +1448,7 @@ def _build_node_state(
     context_horizon: str | None,
     probe_overrides: Mapping[str, str] | None,
     frame: PredicateFrameSpec | None,
+    frame_negated: bool = False,
     matched_steps: Sequence[tuple[DynamicStepSpec, int]],
     norm_text: str,
 ) -> dict[str, Any]:
@@ -1265,7 +1477,7 @@ def _build_node_state(
         # 1. Surface/Inner split (`表≠里`, e.g. `石雕鸟`)
         if node.surface_inner_split is not None:
             split_kind, resolved_props, split_debts, split_trace = _evaluate_surface_inner_split(
-                node, frame, probe_overrides
+                node, frame, probe_overrides, negated=frame_negated
             )
             trace.extend(split_trace)
             debts.extend(split_debts)
@@ -1420,10 +1632,11 @@ def _build_node_state(
             )
             trace.append(f"迭[迁后导果]: {step_spec.step_id} ⇒ {step_spec.consequence_label}")
 
-        # Check whether a contradictory outcome trigger appears AFTER the step trigger
+        # Check whether an unnegated contradictory outcome trigger appears AFTER the step trigger
+        neg_masked = _mask_negation_idioms(norm_text)
         for ctrig in step_spec.post_contradiction_triggers:
             last_pos = norm_text.rfind(ctrig)
-            if last_pos != -1 and last_pos > step_idx:
+            if last_pos != -1 and last_pos > step_idx and not _is_locally_negated(neg_masked, last_pos):
                 post_step_contradiction = True
                 trace.append(f"衡[迁后矛盾]: {step_spec.step_id} 之后仍断言 `{ctrig}` 与迁后态冲突 -> FalseV(⊥)")
 
@@ -1451,8 +1664,10 @@ def _build_node_state(
 def _adjudicate_frame_against_node(
     frame: PredicateFrameSpec,
     node_state: Mapping[str, Any],
+    *,
+    negated: bool = False,
 ) -> tuple[VerdictKind, list[dict[str, Any]], list[str], list[GroundedWitness]]:
-    """Use `refinement.SituationCondition.meet` to adjudicate `frame` on `node_state`."""
+    """Use `refinement.SituationCondition.meet` to adjudicate `frame` (or `¬frame`) on `node_state`."""
     nid = str(node_state["node_id"])
     eff_props: dict[str, Any] = dict(node_state["effective_props"])
     req_cond = frame.to_situation_condition()
@@ -1472,6 +1687,27 @@ def _adjudicate_frame_against_node(
             for k, v in frame.required_properties.items()
             if k in eff_props and eff_props[k] != v
         ]
+        if negated:
+            if not mismatches:
+                trace = [f"衡[EmptyV]: {nid} 对否定帧 ¬({frame.zh_label}) 遇空纤 -> EmptyV(⊥) ({met.conflict_reason})"]
+                return VerdictKind.EMPTY_V, [], trace, []
+            cap: VerdictKind | None = node_state["horizon_verdict_cap"]
+            final_kind = cap if cap is not None else VerdictKind.DING_V
+            parents = tuple(
+                f"{k}({nid})={eff_props[k]}"
+                for k, v in frame.required_properties.items()
+                if k in eff_props and eff_props[k] != v
+            )
+            w = GroundedWitness(
+                condition=f"¬{frame.frame_id}({nid})",
+                origin=f"frame_negated_discharge:{frame.frame_id}",
+                parents=parents,
+                stratum="S2" if node_state["used_s2"] else "S1",
+            )
+            trace = [
+                f"衡[{final_kind.value}]: {nid} 满足否定帧 ¬({frame.zh_label}) ({'; '.join(mismatches)})"
+            ]
+            return final_kind, [], trace, [w]
         kind = VerdictKind.FALSE_V if mismatches else VerdictKind.EMPTY_V
         trace = [
             f"衡[{kind.value}]: {nid} 对 {frame.zh_label} 判定 ⊥ ({'; '.join(mismatches) or met.conflict_reason})"
@@ -1492,7 +1728,27 @@ def _adjudicate_frame_against_node(
         trace = [f"衡[QueV]: {nid} 缺少 {frame.zh_label} 所需前提 {', '.join(missing)}"]
         return VerdictKind.QUE_V, debts, trace, []
 
-    cap: VerdictKind | None = node_state["horizon_verdict_cap"]
+    cap = node_state["horizon_verdict_cap"]
+    if negated:
+        if cap is VerdictKind.LUE_V:
+            debts = [
+                {
+                    "slot": f"negated_scope:{frame.frame_id}({nid})",
+                    "kind": "horizon_scope_conflict",
+                    "stratum": "S2",
+                    "constraint": f"negated {frame.frame_id} conflicts with S2 LueV default scope on {nid}",
+                }
+            ]
+            trace = [
+                f"衡[QueV]: {nid} 仅在 S2 默认境(略)下满足 {frame.zh_label}，否定断言需显式细化境 -> 缺"
+            ]
+            return VerdictKind.QUE_V, debts, trace, []
+        parents = tuple(f"{k}({nid})={v}" for k, v in frame.required_properties.items())
+        trace = [
+            f"衡[FalseV]: {nid} 满足 {frame.zh_label} ({', '.join(parents)})，与否定断言 ¬({frame.zh_label}) 冲突 -> FalseV(⊥)"
+        ]
+        return VerdictKind.FALSE_V, [], trace, []
+
     final_kind = cap if cap is not None else VerdictKind.DING_V
     parents = tuple(f"{k}({nid})={v}" for k, v in frame.required_properties.items())
     w = GroundedWitness(
@@ -1541,6 +1797,10 @@ def evaluate_wenli(
     u_items: list[str] = []
     used_s2 = False
     disjunction_kind: str | None = None
+    formal_s1_schema: str | None = None
+    struct_edge_chain: tuple[str, ...] = ()
+    has_non_u_claim = False
+    u_isolation_violation = False
     recognized_any = False
 
     if scan.norm.sense_filters:
@@ -1566,6 +1826,7 @@ def evaluate_wenli(
     # 2. Global unbypassable `S3` normative pre-scan (FW2, `独 ⊭`)
     if scan.s3_triggers:
         recognized_any = True
+        has_non_u_claim = True
         mode = mode.join(ModeBase.yuan())
         for trig in scan.s3_triggers:
             s3_items.append(f"{trig}[S3:愿,lean_anchors=()]")
@@ -1579,10 +1840,9 @@ def evaluate_wenli(
         surface_parts.append("愿向[S3]")
         candidate_kinds.append(VerdictKind.QUE_V)
 
-    # 3. Global unbypassable `U` isolated reading pre-scan
+    # 3. Global unbypassable `U` isolated reading pre-scan (NEVER call `mode.join(ModeBase.du())`)
     if scan.u_triggers:
         recognized_any = True
-        mode = mode.join(ModeBase.du())
         for trig in scan.u_triggers:
             u_items.append(f"{trig}[U:读,lean_anchors=()]")
         debts.append({
@@ -1598,6 +1858,7 @@ def evaluate_wenli(
     # 4. FW1 (`验 ⊭`): finite empirical logs claiming eternal `永`/`恒` certificate
     if scan.fw1_violation:
         recognized_any = True
+        has_non_u_claim = True
         mode = mode.join(ModeBase.yan())
         debts.append({
             "slot": "?fw1_eternal_cert",
@@ -1612,16 +1873,30 @@ def evaluate_wenli(
         candidate_kinds.append(VerdictKind.QUE_V)
 
     # 5. Wall-4 homogeneous stratified diagonal (`道可道，非常道`)
-    if "道可道" in s and "非常道" in s:
+    if "道可道" in scan.negated_s1_anchors:
         recognized_any = True
+        has_non_u_claim = True
+        debts.append({
+            "slot": "?negated_anchor:道可道",
+            "kind": "negated_s1_anchor",
+            "stratum": "S1",
+            "constraint": "scoped negation flips S1 classical anchor `道可道`; requires explicit refutation witness",
+        })
+        inner_trace.append("衡[否定锚点·QueV]: 经典 S1 锚点 `道可道` 遭局域否定，拒绝封存 -> 缺")
+        surface_parts.append("否定锚点:道可道")
+        candidate_kinds.append(VerdictKind.QUE_V)
+    elif "道可道" in s and "非常道" in s:
+        recognized_any = True
+        has_non_u_claim = True
         li1 = ModeBase.li(1)
         li1.check_strict_quote(0)
         mode = mode.join(li1)
-        witnesses.append(GroundedWitness("StrictQuote(0<1)", "Wall4:ModeBase.li(1)", (), "S1"))
+        formal_s1_schema = "wall4_diagonal"
+        witnesses.append(GroundedWitness("StrictQuote(0<1)", "WenLi.StrictQuote", (), "S1"))
         witnesses.append(
             GroundedWitness(
                 "DiagonalGap(称[1](道₀) ≠ 迭_Gfp(道))",
-                "WenLi.Laws.lawvere_diagonal",
+                "WenLi.ge_diagonal_po_ge",
                 ("StrictQuote(0<1)",),
                 "S1",
             )
@@ -1631,9 +1906,25 @@ def evaluate_wenli(
         candidate_kinds.append(VerdictKind.DING_V)
 
     # 6. P3 multi-boundary gluing (`和而不同`)
-    if "和而不同" in s:
+    if "和而不同" in scan.negated_s1_anchors:
         recognized_any = True
-        witnesses.append(GroundedWitness("GluedView(c₁, c₂) ∧ ¬Eq(c₁, c₂)", "WenLi.Laws.GluedView", (), "S1"))
+        has_non_u_claim = True
+        debts.append({
+            "slot": "?negated_anchor:和而不同",
+            "kind": "negated_s1_anchor",
+            "stratum": "S1",
+            "constraint": "scoped negation flips S1 classical anchor `和而不同`; requires explicit refutation witness",
+        })
+        inner_trace.append("衡[否定锚点·QueV]: 经典 S1 锚点 `和而不同` 遭局域否定，拒绝封存 -> 缺")
+        surface_parts.append("否定锚点:和而不同")
+        candidate_kinds.append(VerdictKind.QUE_V)
+    elif "和而不同" in s:
+        recognized_any = True
+        has_non_u_claim = True
+        formal_s1_schema = "p3_gluing_pi_closed"
+        witnesses.append(
+            GroundedWitness("GluedView(c₁, c₂) ∧ ¬Eq(c₁, c₂)", "WenLi.p3_he_er_bu_tong_witness", (), "S1")
+        )
         debts.extend([
             {"slot": "?c1", "kind": "missing_premise", "stratum": "S1", "constraint": "P3_gluing_component_1"},
             {"slot": "?c2", "kind": "missing_premise", "stratum": "S1", "constraint": "P3_gluing_component_2"},
@@ -1642,10 +1933,25 @@ def evaluate_wenli(
         surface_parts.append("和而不同[P3]")
         candidate_kinds.append(VerdictKind.QUE_V)
 
-    # 7. Dynamic S1 (`天行健`)
-    if "天行健" in s:
+    # 7. Dynamic S1 (`天行健`) with scoped negation polarity guard
+    if "天行健" in scan.negated_s1_anchors:
         recognized_any = True
-        witnesses.append(GroundedWitness("GfpViable(天行健)", "WenLi.Laws.GfpViable", (), "S1"))
+        has_non_u_claim = True
+        debts.append({
+            "slot": "?negated_anchor:天行健",
+            "kind": "negated_s1_anchor",
+            "stratum": "S1",
+            "constraint": "scoped negation flips S1 classical anchor `天行健`; requires explicit refutation witness",
+        })
+        inner_trace.append("衡[否定锚点·QueV]: 经典 S1 锚点 `天行健` 遭局域否定，拒绝误判为定并拒绝封存 -> 缺")
+        surface_parts.append("否定锚点:天行健")
+        candidate_kinds.append(VerdictKind.QUE_V)
+    elif "天行健" in s:
+        recognized_any = True
+        has_non_u_claim = True
+        if formal_s1_schema is None:
+            formal_s1_schema = "gfp_viable_step"
+        witnesses.append(GroundedWitness("GfpViable(天行健)", "WenLi.GfpViable", (), "S1"))
         inner_trace.append("迭[S1·Gfp]: 天行健 -> 动力学维续(S1)，与任何 S3 愿向严格分离(独 ⊭)")
         surface_parts.append("天行健[S1]")
         candidate_kinds.append(VerdictKind.DING_V)
@@ -1653,6 +1959,7 @@ def evaluate_wenli(
     # 8. Bare `当` polysemy disambiguation (`MetaFork` ⟨当@今[S1]∥当@应[S3]⟩ != `或`)
     if scan.dang_leaks:
         recognized_any = True
+        has_non_u_claim = True
         has_now = "今" in s or "世" in s
         has_norm = bool(scan.s3_triggers) or "自强" in s
         if has_now and not has_norm:
@@ -1684,11 +1991,35 @@ def evaluate_wenli(
             surface_parts.append(f"裸当元分叉{mf.format_bracket()}")
             candidate_kinds.append(VerdictKind.QUE_V)
 
+    # 8b. Bare `常` polysemy disambiguation (`MetaFork` splitting eternal S1 vs empirical S2)
+    if scan.chang_leaks:
+        recognized_any = True
+        has_non_u_claim = True
+        mf = MetaFork(
+            locus="常",
+            branches=("常@恒[S1:需证永恒前提]", "常@常态[S2:境_常态略]"),
+            reason="E-CGG-FW2-CHANG-LEAK: bare `常` splits eternal S1 vs empirical S2",
+        )
+        meta_forks.append(mf)
+        debts.append({
+            "slot": "?常_split",
+            "kind": "polysemy_meta_fork",
+            "stratum": "S1",
+            "meta_fork": mf.format_bracket(),
+            "constraint": mf.reason,
+        })
+        inner_trace.append(f"Lex_0[裸常元分叉]: 裸字 `常` 混叠永恒 S1 与经验常态 S2 -> {mf.format_bracket()} -> 缺")
+        surface_parts.append(f"裸常元分叉{mf.format_bracket()}")
+        candidate_kinds.append(VerdictKind.QUE_V)
+
     # 9. Object-level constructive disjunction (`或`)
     if scan.has_constructive_or and not scan.entity_matches and not scan.matched_frames:
         recognized_any = True
+        has_non_u_claim = True
         disjunction_kind = "object_constructive_or"
-        witnesses.append(GroundedWitness("ConstructiveOr(或)", "WenLi.Laws.ConstructiveOr", (), "S1"))
+        if formal_s1_schema is None:
+            formal_s1_schema = "constructive_or"
+        witnesses.append(GroundedWitness("ConstructiveOr(或)", "wenli_kernel.constructive_or", (), "S1"))
         inner_trace.append("衡[对象层析取]: `或` 归入构造性对象层析取（非元层歧义分叉 ⟨F₁∥F₂⟩）")
         surface_parts.append("构造析取[或]")
         candidate_kinds.append(VerdictKind.DING_V)
@@ -1707,6 +2038,7 @@ def evaluate_wenli(
 
     if entity_ids or scan.matched_frames or scan.matched_steps:
         recognized_any = True
+        has_non_u_claim = True
 
         # Case 10a: Underspecified predicate frame with zero entity carrier (e.g. standalone `抓则稳`)
         if not entity_ids and scan.matched_frames:
@@ -1754,6 +2086,9 @@ def evaluate_wenli(
         # Case 10c: Evaluate each matched entity through the 2-edge Naming Tree
         else:
             primary_frame = scan.matched_frames[0] if scan.matched_frames else None
+            primary_negated = (
+                scan.is_frame_negated(primary_frame.frame_id) if primary_frame is not None else False
+            )
             for eid in entity_ids:
                 node = tree.resolve_node(eid)
                 if node is None:
@@ -1764,6 +2099,7 @@ def evaluate_wenli(
                     context_horizon=context_horizon,
                     probe_overrides=probe_overrides,
                     frame=primary_frame,
+                    frame_negated=primary_negated,
                     matched_steps=scan.matched_steps,
                     norm_text=s,
                 )
@@ -1776,6 +2112,11 @@ def evaluate_wenli(
                 if nstate["used_s2"]:
                     used_s2 = True
                     mode = mode.join(ModeBase.yan())
+                else:
+                    chain = tree.longest_struct_edge_chain(eid)
+                    if len(chain) >= 3 and formal_s1_schema is None:
+                        formal_s1_schema = "struct_edge_chain"
+                        struct_edge_chain = chain
 
                 surface_parts.append(f"名:{eid}")
 
@@ -1796,7 +2137,11 @@ def evaluate_wenli(
                             for t in (*frame.action_triggers, *frame.outcome_triggers)
                         )
                         if after_step:
-                            f_kind, f_debts, f_trace, f_wit = _adjudicate_frame_against_node(frame, nstate)
+                            f_kind, f_debts, f_trace, f_wit = _adjudicate_frame_against_node(
+                                frame,
+                                nstate,
+                                negated=scan.is_frame_negated(frame.frame_id),
+                            )
                             inner_trace.extend(f_trace)
                             debts.extend(f_debts)
                             witnesses.extend(f_wit)
@@ -1805,7 +2150,11 @@ def evaluate_wenli(
 
                 if scan.matched_frames:
                     for frame in scan.matched_frames:
-                        f_kind, f_debts, f_trace, f_wit = _adjudicate_frame_against_node(frame, nstate)
+                        f_kind, f_debts, f_trace, f_wit = _adjudicate_frame_against_node(
+                            frame,
+                            nstate,
+                            negated=scan.is_frame_negated(frame.frame_id),
+                        )
                         inner_trace.extend(f_trace)
                         debts.extend(f_debts)
                         witnesses.extend(f_wit)
@@ -1820,6 +2169,21 @@ def evaluate_wenli(
                         candidate_kinds.append(nstate["horizon_verdict_cap"])
                     else:
                         candidate_kinds.append(VerdictKind.DING_V)
+
+    # 10d. Enforce Wall-3 strict `du` (`U`) isolation without calling `mode.join(ModeBase.du())`
+    if scan.u_triggers:
+        mode = ModeBase.du()
+        if has_non_u_claim:
+            u_isolation_violation = True
+            debts.append({
+                "slot": "?mode_isolation_U",
+                "kind": "mode_isolation_violation",
+                "code": "E-WALL3-DU-ISOLATED",
+                "stratum": "U",
+                "constraint": "E-WALL3-DU-ISOLATED: ModeBase.du (U) is strictly isolated and cannot join with non-U claims",
+            })
+            inner_trace.append("格[E-WALL3-DU-ISOLATED]: 读[U] 不可与非 U 断言合并，强制保持孤立 U 态且不封存")
+            candidate_kinds.append(VerdictKind.QUE_V)
 
     # 11. Unrecognized / uncalibrated open passage
     if not recognized_any:
@@ -1862,6 +2226,11 @@ def evaluate_wenli(
 
     # Build BridgeAudit (strictly outside DCERT\x01)
     s2_hashes = _dedup_ordered([rec["provenance_sha256"] for rec in cal_audit_all])
+    effective_lean_anchors = (
+        ()
+        if mode.forbid_lean_anchors
+        else tuple(_dedup_ordered([w.origin for w in witnesses if w.origin.startswith("WenLi.")]))
+    )
     bridge_audit: dict[str, Any] = {
         "schema_version": tree.schema_version,
         "mode_stratum": mode.stratum,
@@ -1875,6 +2244,10 @@ def evaluate_wenli(
         "s3_lean_anchors": [],
         "u_items": _dedup_ordered(u_items),
         "u_lean_anchors": [],
+        "u_isolation_violation": u_isolation_violation,
+        "lean_anchors": effective_lean_anchors,
+        "formal_s1_schema": formal_s1_schema,
+        "struct_edge_chain": list(struct_edge_chain),
         "fw1_certification": OVERALL_FW1_CERTIFICATION if (scan.fw1_violation or used_s2) else "S1_PURE_FORMAL",
         "time_support": scan.time_support.to_dict(),
         "retired_witnesses": [
@@ -2080,18 +2453,34 @@ def _is_sealable_fields(
     for d in debts:
         dkind = str(d.get("kind", ""))
         dstratum = str(d.get("stratum", ""))
-        if dkind in ("unmapped_yet", "surface_inner_split", "polysemy_meta_fork", "fw1_finite_log_boundary"):
+        if dkind in (
+            "unmapped_yet",
+            "surface_inner_split",
+            "polysemy_meta_fork",
+            "fw1_finite_log_boundary",
+            "negated_s1_anchor",
+            "mode_isolation_violation",
+            "horizon_scope_conflict",
+        ):
             return False, f"Debt guard: {dkind} debt cannot close via Pi"
         if dstratum in ("S2", "S3", "U"):
             return False, f"Stratum debt guard: {dstratum} debt cannot seal into S1"
 
+    schema = bridge_audit.get("formal_s1_schema")
+
     if status == "缺" or debts:
         if not close_debts_with_pi:
             return False, "Open debt guard: open S1 debts require 探 or close_debts_with_pi=True"
-        return True, "OK: S1 Pi-closed conditional seal"
+        if schema not in _FORMAL_S1_PI_SCHEMAS:
+            return False, "no_formal_s1_theorem_schema"
+        return True, f"OK: S1 Pi-closed conditional seal ({schema})"
 
     if status == "定" and verdict_kind == "DingV":
-        return True, "OK: S1 DingV exact seal"
+        if schema not in _FORMAL_S1_DIRECT_SCHEMAS:
+            return False, "no_formal_s1_theorem_schema"
+        if schema == "struct_edge_chain" and len(bridge_audit.get("struct_edge_chain", ())) < 3:
+            return False, "no_formal_s1_theorem_schema"
+        return True, f"OK: S1 DingV exact seal ({schema})"
 
     return False, f"Ineligible verdict ({status}/{verdict_kind})"
 
@@ -2119,7 +2508,7 @@ def emit_sealed_wen(
     theorem_name: str = "wenli_sealed_law",
     close_debts_with_pi: bool = False,
 ) -> str:
-    """Emit strict `compress-v2` `S1` `.wen` source from an eligible `WenLiVerdict`."""
+    """Emit strict `compress-v2` `S1` `.wen` source from an eligible non-tautological `WenLiVerdict`."""
     ok, reason = check_seal_eligibility(verdict, close_debts_with_pi=close_debts_with_pi)
     if not ok:
         raise SealingRefusedError(f"Refused sealing: {reason}")
@@ -2128,21 +2517,19 @@ def emit_sealed_wen(
     if not safe_name or not (safe_name[0].isalpha() or safe_name[0] == "_"):
         safe_name = f"wenli_{safe_name}" if safe_name else "wenli_sealed_law"
     safe_raw = _sanitize_single_line(str(verdict.bridge_audit.get("raw_text", verdict.surface_summary)))
+    schema = verdict.bridge_audit.get("formal_s1_schema")
 
-    if verdict.debts and close_debts_with_pi:
-        params = " ".join(f"(d{i}:命)" for i in range(len(verdict.debts)))
-        arrows = "->".join(f"d{i}" for i in range(len(verdict.debts)))
-        hyps = " ".join(f"(h{i}:d{i})" for i in range(len(verdict.debts)))
-        args = " ".join(f"h{i}" for i in range(len(verdict.debts)))
+    if schema == "p3_gluing_pi_closed" and verdict.debts and close_debts_with_pi:
         debt_tags = _sanitize_single_line(", ".join(str(d.get("slot", "")) for d in verdict.debts))
         return "\n".join([
-            f"// WenLi Pi-Closed S1 Conditional Sealing ({safe_raw}; debts={debt_tags})",
+            f"// WenLi P3 Gluing Pi-Closed S1 Sealing ({safe_raw}; debts={debt_tags})",
             "序。",
-            f"律 {safe_name} {params} (Goal:命) (hOk:{arrows}->Goal) {hyps}:Goal 证",
-            f"  确 (hOk {args})。",
+            "型 WenLiGlued (Ctx:Type 0) (View:Ctx->命) (c1 c2:Ctx):命 曰 mk (left_ok:View c1) (right_ok:View c2) (distinct:~(c1=c2))。",
+            f"律 {safe_name} (Ctx:Type 0) (View:Ctx->命) (c1 c2:Ctx) (h1:View c1) (h2:View c2) (hNeq:~(c1=c2)):WenLiGlued Ctx View c1 c2 ∧ ~(∀ x y:Ctx,View x->View y->x=y) 证",
+            "  立、· 确 (WenLiGlued.mk Ctx View c1 c2 h1 h2 hNeq)、· 入 hCollapse、确 (hNeq (hCollapse c1 c2 h1 h2))。",
         ])
 
-    if verdict.mode_level >= 1:
+    if schema == "wall4_diagonal":
         return "\n".join([
             f"// WenLi Wall-4 Homogeneous Diagonal Sealing ({safe_raw}; S1@{verdict.mode_level})",
             "序。",
@@ -2151,7 +2538,7 @@ def emit_sealed_wen(
             "  入 hEx、拆 hEx 曰 ⟨c,hc⟩、拆 (hc c) 曰 ⟨fwd,bwd⟩、确 ((函 (hn:~Eval c c)=>hn (bwd hn)) (函 (h:Eval c c)=>fwd h h))。",
         ])
 
-    if verdict.bridge_audit.get("disjunction_kind") == "object_constructive_or":
+    if schema == "constructive_or":
         return "\n".join([
             f"// WenLi Constructive Disjunction Sealing ({safe_raw})",
             "序。",
@@ -2160,29 +2547,36 @@ def emit_sealed_wen(
             "  确 (WenLiOr.rec A B (函 (_:WenLiOr A B)=>Goal) hA hB hEither)。",
         ])
 
-    gw_list = verdict.bridge_audit.get("grounded_witnesses", ())
-    if gw_list:
-        w_count = len(gw_list)
-        cond_summary = _sanitize_single_line(" -> ".join(str(w["condition"]) for w in gw_list))
-        if w_count == 1:
-            return "\n".join([
-                f"// WenLi Grounded S1 Witness Sealing ({safe_raw}; chain={cond_summary})",
-                "序。",
-                f"律 {safe_name} (w0:命) (hw0:w0):w0 证",
-                "  确 hw0。",
-            ])
-        w_params = " ".join(f"(w{i}:命)" for i in range(w_count))
-        w_chain = "->".join(f"w{i}" for i in range(w_count))
-        w_hyps = " ".join(f"(hw{i}:w{i})" for i in range(w_count - 1))
-        w_args = " ".join(f"hw{i}" for i in range(w_count - 1))
+    if schema == "gfp_viable_step":
         return "\n".join([
-            f"// WenLi Grounded S1 Witness Sealing ({safe_raw}; chain={cond_summary})",
+            f"// WenLi GfpViable Step-Preservation S1 Sealing ({safe_raw})",
             "序。",
-            f"律 {safe_name} {w_params} (hChain:{w_chain}) {w_hyps}:w{w_count - 1} 证",
-            f"  确 (hChain {w_args})。",
+            "定 Closed (S:Type 0) (Step:S->S->命) (Inv:S->命):命 曰 ∀ (s:S) (s2:S),Inv s->Step s s2->Inv s2。",
+            "型 StepReach (S:Type 0) (Step:S->S->命):S->S->命 曰",
+            "  refl (s:S):StepReach S Step s s、",
+            "  step (a b c:S) (hab:Step a b) (hbc:StepReach S Step b c):StepReach S Step a c。",
+            f"律 {safe_name} (S:Type 0) (Step:S->S->命) (Inv:S->命) (hClosed:Closed S Step Inv) (s0 s1:S) (hReach:StepReach S Step s0 s1) (hInv:Inv s0):Inv s1 证",
+            "  确 (StepReach.rec S Step (函 a b _=>Inv a->Inv b) (函 _ ha=>ha) (函 a b c hab _ ih ha=>ih (hClosed a b ha hab)) s0 s1 hReach hInv)。",
         ])
 
-    raise SealingRefusedError("Refused sealing: settled S1 verdict carries zero witnesses to seal")
+    if schema == "struct_edge_chain":
+        chain = tuple(str(x) for x in verdict.bridge_audit.get("struct_edge_chain", ()))
+        if len(chain) >= 3:
+            hops = len(chain) - 1
+            pred_names = " ".join(f"P{i}" for i in range(len(chain)))
+            edge_hyps = " ".join(f"(h{i}:∀ x:E,P{i} x->P{i + 1} x)" for i in range(hops))
+            proof_expr = "hx"
+            for i in range(hops):
+                proof_expr = f"(h{i} x {proof_expr})"
+            chain_label = _sanitize_single_line(" -> ".join(chain))
+            return "\n".join([
+                f"// WenLi StructEdge Transitive Implication Chain S1 Sealing ({safe_raw}; chain={chain_label})",
+                "序。",
+                f"律 {safe_name} (E:Type 0) ({pred_names}:E->命) {edge_hyps} (x:E) (hx:P0 x):P{hops} x 证",
+                f"  确 {proof_expr}。",
+            ])
+
+    raise SealingRefusedError("Refused sealing: no_formal_s1_theorem_schema")
 
 
 def verify_sealed_via_dual_kernel(
@@ -2225,6 +2619,7 @@ __all__ = [
     "MANY_TO_ONE_SENSE_FILTERS",
     "MetaFork",
     "ModeBase",
+    "ModeIsolationError",
     "NamingTree",
     "NormalizedText",
     "OVERALL_FW1_CERTIFICATION",
@@ -2236,6 +2631,7 @@ __all__ = [
     "StructNode",
     "VerdictKind",
     "Wall4StrataError",
+    "WenLiError",
     "WenLiKernelError",
     "WenLiVerdict",
     "check_seal_eligibility",

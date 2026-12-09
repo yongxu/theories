@@ -3,19 +3,19 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "status": "passed",
-  "utc": "2026-12-09T00:30:53Z",
-  "verified_utc": "2026-12-09T00:30:53Z",
+  "utc": "2026-12-09T01:04:01Z",
+  "verified_utc": "2026-12-09T01:04:01Z",
   "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "axioms_union": [],
   "warnings_count": 0,
-  "scope": "WenLi (Row WENLI1, 8-module 0-axiom Init-only Lean 4.30.0-rc2 package): Unifies the Four Intrinsic Laws (境 · 衡 · 迭 · 格) with 3-stage internal 名 and 2-edge Anti-Cyc schema (StructEdge [S1] vs CalibratedEdge [S2]), the complete Eightfold Taxonomy (道 · 律 · 愿 · 法 · 术 · 器 · 验 · 名) plus eightfold_cycle_feedback, zero-duplication sealing directly onto DaoliUCIC.{LevelAlgebra,TaintLattice,Syntax} (Embed_n, Seal, seal_embed_id, closeCleanS1DebtWithPi, Wall-4 soundness, and 5-barrier non-sealability of S2/S3/U/QueV/StepRetired), constructive 7-constructor μCIC fibrational derivation (WenLi.UCICDerivation: TelExt/displayView/sectionMap, PiFam/piTranspose/piCounit/piApp/letSection + definitional β/η/ζ, exhaustive 7-arm termLawOrigin, clean-S1 smart ctors, and DeclKind inductive triad anchored to 迭), downward bridge theorems to Becoming.Kernel.*, Becoming.{FinitePrefixFirewall,EvaluativeIndependence}, DaoliNativeKernel, and DaoliGrammar.FiniteBasisRefinement (EpistemicStatus <-> WFB1.TriState bijection), and the 6-case CliffScene + IronChainCase + TianXingJian + SeamLoop suite. Not proved (Rule 2 / 验 ⊭ / 独 ⊭): finite checks never certify eternal reality on external systems (NEVER_CERTIFIED_BY_FINITE_LOGS); pure dynamics never entails normative choice (THEWAY.md); empirical CalibratedEdges (S2) remain strictly outside DCERT\\x01.",
+  "scope": "WenLi (Row WENLI1, 8-module 0-axiom Init-only Lean 4.30.0-rc2 package): Unifies the Four Intrinsic Laws (境 · 衡 · 迭 · 格) with 3-stage internal 名 and 2-edge Anti-Cyc schema (StructEdge [S1] vs CalibratedEdge [S2]), the complete Eightfold Taxonomy (道 · 律 · 愿 · 法 · 术 · 器 · 验 · 名) plus eightfold_cycle_feedback, zero-duplication sealing directly onto DaoliUCIC.{LevelAlgebra,TaintLattice,Syntax} (Embed_n, Seal, seal_embed_id, closeCleanS1DebtWithPi, Wall-4 soundness, and 5-barrier non-sealability of S2/S3/U/QueV/StepRetired), Type-u comprehension CwF lift & 7-constructor μCIC bridge (WenLi.UCICDerivation: lifts Laws.lean's Sort-0 SigmaV -| pullback -| PiV pattern to Type-u TelExt/displayView/sectionMap/PiFam/piTranspose/piCounit/piApp/letSection + definitional β/η/ζ, constructive syntactic-to-CwF TypedCoreCtx/TypedCoreTerm interpretation with TypedCoreTerm.toUCIC and evalCoreTerm_beta_sound/zeta_sound, exhaustive 7-arm termLawOrigin + clean-S1 smart ctors on untyped DaoliUCIC.Term, and StepReach initial-algebra induction stepReach_ind/base/step anchoring DeclKind inductive/ctor/recursor; full untyped μCIC typechecker soundness remains in DaoliUCIC.CarneiroSoundness), downward bridge theorems to Becoming.Kernel.*, Becoming.{FinitePrefixFirewall,EvaluativeIndependence}, DaoliNativeKernel, and DaoliGrammar.FiniteBasisRefinement (EpistemicStatus <-> WFB1.TriState bijection), and the 6-case CliffScene + IronChainCase + TianXingJian + SeamLoop suite. Not proved (Rule 2 / 验 ⊭ / 独 ⊭): finite checks never certify eternal reality on external systems (NEVER_CERTIFIED_BY_FINITE_LOGS); pure dynamics never entails normative choice (THEWAY.md); empirical CalibratedEdges (S2) remain strictly outside DCERT\\x01.",
   "counts": {
-    "theorem": 166,
-    "def": 126,
-    "type": 39,
-    "total": 331
+    "theorem": 179,
+    "def": 135,
+    "type": 44,
+    "total": 358
   },
-  "axiom_checked_count": 292,
+  "axiom_checked_count": 314,
   "source_paths": {
     "WenLi.Laws": "wen-li/WenLi/Laws.lean",
     "WenLi.Naming": "wen-li/WenLi/Naming.lean",
@@ -27,19 +27,19 @@
     "WenLi": "wen-li/WenLi.lean"
   },
   "source_sha256": {
-    "WenLi.Laws": "b89c4ba8121a0f6e5b4b40eea4a49f41dece29a37025dd2fa3811f853da31c61",
-    "WenLi.Naming": "6aff2bc333dfc1ab3e3b7bdcd6785d786c00da54552d595dcefb50e2bd74317e",
-    "WenLi.Taxonomy": "eea7ff07e9565879f069f5277691a9525214c180e869cd41ff2917fb7877f46c",
+    "WenLi.Laws": "dec559c91aa1878b9f881d77bfb0309883614120808b6a2051c2611f57f7c3e5",
+    "WenLi.Naming": "979f913f1a74f70a9555b7c14ce8f42fd1cd4683706c18e26198402fb7e055d9",
+    "WenLi.Taxonomy": "ae639ce363ae6b129142cbca538e4f1639c88f3558aa0fe2278f082b8d8cabb0",
     "WenLi.Sealing": "06c44a0c7ee0fb06123a56f08889395b4cc8540fc57b14b4027914fb560c7d0f",
-    "WenLi.UCICDerivation": "24bcb692e2d12d3826e0cffe8bca58323d8ae1ab0da2962558a023600542bca3",
+    "WenLi.UCICDerivation": "a44bcf42a018872f24e01391656ac295b588df533431a94f368efc0bbc946a58",
     "WenLi.Pillars": "abe468e9f59cf3ae17174082b98e85a9bd28e55f6931d15d2bcc41eb782b09ed",
-    "WenLi.Cases": "4c2ececfe10051a3f3386e56f98f05be02f9d649c56e61d48a3cd56e4dcacad6",
+    "WenLi.Cases": "d5d877463c936ebe4c70ada24dda8607b033b510ecea1758c366286e0c2f3632",
     "WenLi": "3246206a80566fb78dc6d68fa40fa531fe28b005013f61b1406ebd948079e1a8"
   },
   "modules": {
     "WenLi.Laws": {
       "file": "wen-li/WenLi/Laws.lean",
-      "sha256": "b89c4ba8121a0f6e5b4b40eea4a49f41dece29a37025dd2fa3811f853da31c61",
+      "sha256": "dec559c91aa1878b9f881d77bfb0309883614120808b6a2051c2611f57f7c3e5",
       "header_imports": [
         "Becoming.Kernel.Modal",
         "Becoming.Kernel.Diagonal",
@@ -268,6 +268,10 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "WenLi.queV_debt_probe_discharges": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "WenLi.prefixView": {
           "axioms": [],
           "kind": "def"
@@ -422,13 +426,13 @@
         }
       },
       "authored_def_count": 34,
-      "authored_theorem_count": 59,
+      "authored_theorem_count": 60,
       "authored_type_count": 13,
       "union_axioms": []
     },
     "WenLi.Naming": {
       "file": "wen-li/WenLi/Naming.lean",
-      "sha256": "6aff2bc333dfc1ab3e3b7bdcd6785d786c00da54552d595dcefb50e2bd74317e",
+      "sha256": "979f913f1a74f70a9555b7c14ce8f42fd1cd4683706c18e26198402fb7e055d9",
       "header_imports": [
         "WenLi.Laws",
         "Becoming.Kernel.DissipativeOpen",
@@ -555,7 +559,7 @@
     },
     "WenLi.Taxonomy": {
       "file": "wen-li/WenLi/Taxonomy.lean",
-      "sha256": "eea7ff07e9565879f069f5277691a9525214c180e869cd41ff2917fb7877f46c",
+      "sha256": "ae639ce363ae6b129142cbca538e4f1639c88f3558aa0fe2278f082b8d8cabb0",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.Naming",
@@ -809,7 +813,7 @@
     },
     "WenLi.UCICDerivation": {
       "file": "wen-li/WenLi/UCICDerivation.lean",
-      "sha256": "24bcb692e2d12d3826e0cffe8bca58323d8ae1ab0da2962558a023600542bca3",
+      "sha256": "a44bcf42a018872f24e01391656ac295b588df533431a94f368efc0bbc946a58",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.Sealing",
@@ -938,6 +942,82 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "WenLi.CoreTy.toUCIC": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.evalCoreTy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.evalCoreCtx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.TypedCoreVar.toIndex": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.evalCoreVar": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.TypedCoreTerm.toUCIC": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.TypedCoreTerm.lawOrigin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.typedCoreTerm_toUCIC_matches_origin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.typedCoreTerm_covers_all_seven_origins": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.evalCoreTerm": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.evalCoreTerm_var0_on_section": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.evalCoreTerm_beta_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.evalCoreTerm_eta_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.evalCoreTerm_zeta_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.evalCoreTerm_let_equals_beta": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.stepReach_ind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.stepReach_ind_base": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.stepReach_ind_step": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLi.stepReach_initial_algebra": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "WenLi.declKindOrigin": {
           "axioms": [],
           "kind": "def"
@@ -953,11 +1033,19 @@
         "WenLi.declKind_inductive_triad_anchored_in_die": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "WenLi.declKindStepReachRole": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLi.declKind_triad_realized_by_stepReach": {
+          "axioms": [],
+          "kind": "theorem"
         }
       },
-      "authored_def_count": 22,
-      "authored_theorem_count": 12,
-      "authored_type_count": 4,
+      "authored_def_count": 31,
+      "authored_theorem_count": 24,
+      "authored_type_count": 9,
       "union_axioms": []
     },
     "WenLi.Pillars": {
@@ -1067,7 +1155,7 @@
     },
     "WenLi.Cases": {
       "file": "wen-li/WenLi/Cases.lean",
-      "sha256": "4c2ececfe10051a3f3386e56f98f05be02f9d649c56e61d48a3cd56e4dcacad6",
+      "sha256": "d5d877463c936ebe4c70ada24dda8607b033b510ecea1758c366286e0c2f3632",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.Naming",
@@ -1345,6 +1433,6 @@
     }
   },
   "checker_files": {
-    "check_wen_li.py": "e3a602a573f141273d059c752b147007e3e9dcf5158943db5aba960aacb70c31"
+    "check_wen_li.py": "04bc065926447b0f7c2e45176d47e5f5aff31afd0fbaf4b7088f5435e3632f77"
   }
 }

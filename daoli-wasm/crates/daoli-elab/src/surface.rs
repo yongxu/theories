@@ -215,6 +215,7 @@ fn stratum_from_spec(s: daoli_spec::Stratum) -> Stratum {
 pub fn keyword_of(word: &str) -> Option<Kw> {
     match word {
         "名" => Some(Kw::Def),
+        "体" => Some(Kw::Type),
         _ => daoli_spec::keyword_of(word).map(kw_from_spec),
     }
 }

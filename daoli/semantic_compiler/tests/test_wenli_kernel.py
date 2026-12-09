@@ -21,6 +21,7 @@ import copy
 from dataclasses import fields
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -33,11 +34,13 @@ from daoli.semantic_compiler.wenli_kernel import (
     GroundedWitness,
     IdiomSplitError,
     ModeBase,
+    ModeIsolationError,
     NamingTree,
     OVERALL_FW1_CERTIFICATION,
     ROOT_LAWS,
     SealingRefusedError,
     Wall4StrataError,
+    WenLiError,
     WenLiKernelError,
     WenLiVerdict,
     check_seal_eligibility,
@@ -177,7 +180,7 @@ class TestWenLiHygieneAndContract(unittest.TestCase):
             self.assertEqual(entry["collision_status"], col_status)
             self.assertEqual(entry["daoli_ucic_anchor"], ucic_anchor)
             self.assertTrue(str(entry["wfb1_anchor"]).startswith("DaoliGrammar.FiniteBasisRefinement."))
-            self.assertTrue(str(entry["wenli_lean_anchor"]).startswith("WenLi.UCICDerivation."))
+            self.assertTrue(str(entry["wenli_lean_anchor"]).startswith("WenLi.CoreTerm.mk"))
             glyphs.append(glyph)
 
         # Pairwise disjointness of all 7 primary glyphs + runner-up `投` for `app`
@@ -203,6 +206,68 @@ class TestWenLiHygieneAndContract(unittest.TestCase):
         bad_overlap["ucic_seven_constructors"]["constructors"][0]["primary_glyph"] = "境"
         with self.assertRaises(WenLiKernelError):
             NamingTree(bad_overlap)
+
+    def test_all_wenli_lean_anchors_exist_in_verification_receipt(self) -> None:
+        receipt_path = (
+            _REPO_ROOT
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / "wen-li"
+            / "wen-li-verification.json"
+        )
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt.get("status"), "passed")
+        self.assertEqual(receipt.get("axioms_union"), [])
+
+        verified_modules = set(receipt["modules"].keys())
+        verified_decls: set[str] = set()
+        for mod_info in receipt["modules"].values():
+            for decl_name, decl_meta in mod_info["authored"].items():
+                self.assertEqual(decl_meta.get("axioms"), [], f"Non-zero axioms on {decl_name}")
+                verified_decls.add(decl_name)
+
+        anchor_re = re.compile(r"WenLi(?:\.[A-Za-z0-9_]+)+")
+
+        # 1. Check ALL WenLi.* anchors in spec/wenli_naming_tree.json
+        naming_tree_src = DEFAULT_NAMING_TREE_PATH.read_text(encoding="utf-8")
+        raw_tree = json.loads(naming_tree_src)
+        structured_anchors: list[str] = []
+        for row in raw_tree["tier_0_laws"]["four_laws"]:
+            structured_anchors.extend(row.get("lean_anchors", []))
+        for row in raw_tree["tier_1_internal_names"]:
+            structured_anchors.extend(row.get("lean_anchors", []))
+        for row in raw_tree["tier_2_struct_nodes"]:
+            structured_anchors.extend(row.get("lean_anchors", []))
+        for row in raw_tree["ucic_seven_constructors"]["constructors"]:
+            structured_anchors.append(row["wenli_lean_anchor"])
+
+        dangling_structured = [a for a in structured_anchors if a not in verified_decls]
+        self.assertEqual(dangling_structured, [])
+        self.assertIn(raw_tree["ucic_seven_constructors"]["lean_module"], verified_modules)
+
+        # Also check every raw regex match in spec/wenli_naming_tree.json
+        all_tree_refs = set(anchor_re.findall(naming_tree_src))
+        dangling_tree_refs = sorted(
+            ref for ref in all_tree_refs if ref not in verified_decls and ref not in verified_modules
+        )
+        self.assertEqual(dangling_tree_refs, [])
+
+        # 2. Check ALL WenLi.* anchors in daoli/semantic_compiler/wenli_kernel.py
+        kernel_src = _MODULE_PATH.read_text(encoding="utf-8")
+        kernel_refs = set(anchor_re.findall(kernel_src))
+        self.assertTrue(len(kernel_refs) >= 3)
+        dangling_kernel_refs = sorted(
+            ref for ref in kernel_refs if ref not in verified_decls
+        )
+        self.assertEqual(dangling_kernel_refs, [])
+        self.assertNotIn("WenLi.Laws.ConstructiveOr", kernel_src)
+        self.assertNotIn("WenLi.Laws.", kernel_src)
+        self.assertNotIn("WenLi.Naming.", kernel_src)
+        self.assertNotIn("WenLi.Taxonomy.", kernel_src)
+        self.assertNotIn("WenLi.Sealing.", kernel_src)
 
 
 class TestSixNamingCases(unittest.TestCase):
@@ -363,23 +428,32 @@ class TestClassicalPassagesAndMetaBranching(unittest.TestCase):
         self.assertIsNone(v_bare.bridge_audit["disjunction_kind"])
         self.assertFalse(v_bare.sealable_to_dcert)
 
-        # Disambiguated 当今 -> S1 定
+        # Disambiguated 当今 -> S1 定, but generic prose (no formal S1 theorem schema) refuses sealing
         v_now = evaluate_wenli("当今")
         self.assertEqual(v_now.status, "定")
         self.assertEqual(v_now.mode_base, "li")
-        self.assertTrue(v_now.sealable_to_dcert)
+        self.assertFalse(v_now.sealable_to_dcert)
+        self.assertEqual(check_seal_eligibility(v_now), (False, "no_formal_s1_theorem_schema"))
+        with self.assertRaises(SealingRefusedError):
+            emit_sealed_wen(v_now)
 
         # Safe word 稳当 does NOT trigger bare `当` meta-fork
         v_safe = evaluate_wenli("稳当")
         self.assertEqual(v_safe.bridge_audit["meta_forks"], [])
 
-        # Constructive object-level `或` != MetaFork `⟨F₁∥F₂⟩`
+        # Constructive object-level `或` != MetaFork `⟨F₁∥F₂⟩` and seals via WenLiOr.rec
         v_or = evaluate_wenli("行或止")
         self.assertEqual(v_or.status, "定")
         self.assertEqual(v_or.mode_base, "li")
         self.assertEqual(v_or.bridge_audit["disjunction_kind"], "object_constructive_or")
         self.assertEqual(v_or.bridge_audit["meta_forks"], [])
         self.assertTrue(v_or.sealable_to_dcert)
+        or_wen = emit_sealed_wen(v_or, theorem_name="wenli_or_xing_huo_zhi")
+        self.assertIn("WenLiOr.rec", or_wen)
+        or_receipt = verify_sealed_via_dual_kernel(v_or, theorem_name="wenli_or_xing_huo_zhi")
+        self.assertTrue(or_receipt.op1_parity)
+        self.assertTrue(or_receipt.op2_byte_identical)
+        self.assertEqual(or_receipt.stratum, "S1")
 
         # Ambiguous anaphora produces MetaFork `⟨之=铁索∥之=飞鸟⟩`
         v_amb = evaluate_wenli("铁索与飞鸟，抓之则稳。")
@@ -596,6 +670,179 @@ class TestFeedbackCandidateGrowth(unittest.TestCase):
         bad_float: object = int(9) / int(10)
         with self.assertRaises(TypeError):
             propose_name_node_from_feedback({"token": "藤蔓", "score": bad_float})
+
+
+class TestDFIB1CounterexampleRegressions(unittest.TestCase):
+    """Regressions for P0 #2 (S3/常/ModeBase.du), P0 #3 (Scoped Negation), and P0 #4 (Non-tautological Sealing)."""
+
+    def test_p0_2_unbypassable_s3_prescan_and_span_masking(self) -> None:
+        s3_counterexamples = (
+            "天行健，故人应自强",
+            "天行健，欲守生生，敢行仁道",
+            "天行健，定义其仁义",
+        )
+        for passage in s3_counterexamples:
+            with self.subTest(passage=passage):
+                v = evaluate_wenli(passage)
+                self.assertEqual(v.mode_base, "yuan")
+                self.assertEqual(v.bridge_audit["mode_stratum"], "S3")
+                self.assertEqual(v.bridge_audit["lean_anchors"], ())
+                self.assertEqual(v.bridge_audit["s3_lean_anchors"], [])
+                self.assertFalse(v.sealable_to_dcert)
+                self.assertEqual(v.status, "缺")
+                self.assertEqual(v.verdict_kind, "QueV")
+                with self.assertRaises(SealingRefusedError):
+                    emit_sealed_wen(v, close_debts_with_pi=True)
+
+        # Safe compound spans (`定义`, `对应`, `语义`, `适应`) alone MUST NOT trigger S3
+        v_safe_span = evaluate_wenli("定义对应语义")
+        self.assertNotEqual(v_safe_span.mode_base, "yuan")
+        self.assertEqual(v_safe_span.bridge_audit["s3_items"], [])
+
+    def test_p0_2_bare_chang_leak_meta_fork_and_safe_exclusions(self) -> None:
+        v = evaluate_wenli("铁索常稳")
+        self.assertEqual(v.status, "缺")
+        self.assertEqual(v.verdict_kind, "QueV")
+        self.assertFalse(v.sealable_to_dcert)
+        chang_forks = [mf for mf in v.bridge_audit["meta_forks"] if mf["locus"] == "常"]
+        self.assertEqual(len(chang_forks), 1)
+        self.assertEqual(
+            chang_forks[0]["branches"],
+            ["常@恒[S1:需证永恒前提]", "常@常态[S2:境_常态略]"],
+        )
+        self.assertIn("E-CGG-FW2-CHANG-LEAK", chang_forks[0]["reason"])
+        self.assertTrue(any(d["kind"] == "polysemy_meta_fork" and d["slot"] == "?常_split" for d in v.debts))
+
+        # `非常道` and safe `常` compounds stay clear of `E-CGG-FW2-CHANG-LEAK`
+        v_dao = evaluate_wenli("道可道，非常道。")
+        self.assertEqual(v_dao.status, "定")
+        self.assertEqual(v_dao.bridge_audit["meta_forks"], [])
+        for safe_word in ("非常", "常态", "常规", "正常", "日常"):
+            with self.subTest(safe_word=safe_word):
+                v_sw = evaluate_wenli(safe_word)
+                self.assertFalse(any(mf["locus"] == "常" for mf in v_sw.bridge_audit["meta_forks"]))
+
+    def test_p0_2_mode_base_du_strict_isolation(self) -> None:
+        # Reflexive du.join(du) == du
+        self.assertEqual(ModeBase.du().join(ModeBase.du()), ModeBase.du())
+        self.assertTrue(issubclass(ModeIsolationError, WenLiError))
+
+        # Joining du with any non-du raises ModeIsolationError (`E-WALL3-DU-ISOLATED`)
+        for other in (ModeBase.li(0), ModeBase.li(1), ModeBase.yan(), ModeBase.yuan()):
+            with self.subTest(other=other):
+                with self.assertRaises(ModeIsolationError) as ctx_l:
+                    ModeBase.du().join(other)
+                self.assertIn("E-WALL3-DU-ISOLATED", str(ctx_l.exception))
+                with self.assertRaises(ModeIsolationError) as ctx_r:
+                    other.join(ModeBase.du())
+                self.assertIn("E-WALL3-DU-ISOLATED", str(ctx_r.exception))
+
+        # In evaluate_wenli, U + non-U stays isolated as ModeBase.du() and records E-WALL3-DU-ISOLATED
+        v_u_mix = evaluate_wenli("读[U]: 天行健")
+        self.assertEqual(v_u_mix.mode_base, "du")
+        self.assertEqual(v_u_mix.bridge_audit["mode_stratum"], "U")
+        self.assertEqual(v_u_mix.bridge_audit["lean_anchors"], ())
+        self.assertEqual(v_u_mix.bridge_audit["u_lean_anchors"], [])
+        self.assertTrue(v_u_mix.bridge_audit["u_isolation_violation"])
+        self.assertFalse(v_u_mix.sealable_to_dcert)
+        self.assertTrue(
+            any(d.get("code") == "E-WALL3-DU-ISOLATED" for d in v_u_mix.debts)
+        )
+
+    def test_p0_3_scoped_negation_polarity_frames_and_s1_anchors(self) -> None:
+        # 1. Flying bird + negated stability -> DingV (定)
+        v_bird = evaluate_wenli("见飞鸟，抓则不稳")
+        self.assertEqual(v_bird.status, "定")
+        self.assertEqual(v_bird.verdict_kind, "DingV")
+        self.assertEqual(v_bird.mode_base, "li")
+
+        # 2. Ancient pine + negated stability -> FalseV (⊥)
+        v_pine = evaluate_wenli("见古松，抓则不稳")
+        self.assertEqual(v_pine.status, "⊥")
+        self.assertEqual(v_pine.verdict_kind, "FalseV")
+
+        # 3. Stone bird + negated stability: unprobed -> QueV (缺), probed 里=刚体固着 -> FalseV (⊥)
+        v_stone_unprobed = evaluate_wenli("见石雕鸟，抓则不稳")
+        self.assertEqual(v_stone_unprobed.status, "缺")
+        self.assertEqual(v_stone_unprobed.verdict_kind, "QueV")
+        self.assertTrue(any(d["kind"] == "surface_inner_split" for d in v_stone_unprobed.debts))
+
+        v_stone_probed = evaluate_wenli("见石雕鸟，抓则不稳", probe_overrides={"里": "刚体固着"})
+        self.assertEqual(v_stone_probed.status, "⊥")
+        self.assertEqual(v_stone_probed.verdict_kind, "FalseV")
+
+        v_stone_refuted = evaluate_wenli("见石雕鸟，抓则不稳", probe_overrides={"里": "活鸟"})
+        self.assertEqual(v_stone_refuted.status, "定")
+        self.assertEqual(v_stone_refuted.verdict_kind, "DingV")
+
+        # 4. Negated classical S1 anchors -> QueV with `negated_s1_anchor` debt & sealable=False
+        for neg_anchor in ("非天行健", "天行不健"):
+            with self.subTest(neg_anchor=neg_anchor):
+                v_neg = evaluate_wenli(neg_anchor)
+                self.assertEqual(v_neg.status, "缺")
+                self.assertEqual(v_neg.verdict_kind, "QueV")
+                self.assertFalse(v_neg.sealable_to_dcert)
+                self.assertTrue(any(d["kind"] == "negated_s1_anchor" for d in v_neg.debts))
+                with self.assertRaises(SealingRefusedError):
+                    emit_sealed_wen(v_neg, close_debts_with_pi=True)
+
+    def test_p0_4_non_tautological_sealing_and_generic_prose_refusal(self) -> None:
+        # Confirm tautological fallback is completely gone from wenli_kernel.py
+        kernel_src = _MODULE_PATH.read_text(encoding="utf-8")
+        self.assertNotIn("确 hw0。", kernel_src)
+        self.assertNotIn("(w0:命) (hw0:w0):w0", kernel_src)
+
+        # 1. `天行健` -> `gfp_viable_step` (`Closed` + `StepReach.rec`) passes live dual kernel
+        v_txj = evaluate_wenli("天行健")
+        self.assertEqual(v_txj.bridge_audit["formal_s1_schema"], "gfp_viable_step")
+        txj_wen = emit_sealed_wen(v_txj, theorem_name="wenli_gfp_tianxingjian")
+        self.assertIn("定 Closed", txj_wen)
+        self.assertIn("StepReach.rec", txj_wen)
+        self.assertNotIn("确 hw0", txj_wen)
+        r_txj = verify_sealed_via_dual_kernel(v_txj, theorem_name="wenli_gfp_tianxingjian")
+        self.assertTrue(r_txj.op1_parity)
+        self.assertTrue(r_txj.op2_byte_identical)
+
+        # 2. `和而不同` -> `p3_gluing_pi_closed` (`WenLiGlued` + non-eq witness) passes live dual kernel
+        v_he = evaluate_wenli("和而不同")
+        self.assertEqual(v_he.bridge_audit["formal_s1_schema"], "p3_gluing_pi_closed")
+        he_wen = emit_sealed_wen(v_he, theorem_name="wenli_p3_glued", close_debts_with_pi=True)
+        self.assertIn("WenLiGlued", he_wen)
+        self.assertIn("~(c1=c2)", he_wen)
+        r_he = verify_sealed_via_dual_kernel(v_he, theorem_name="wenli_p3_glued", close_debts_with_pi=True)
+        self.assertTrue(r_he.op1_parity)
+        self.assertTrue(r_he.op2_byte_identical)
+
+        # 3. `见飞鸟，抓则不稳` -> `struct_edge_chain` transitive implication chain passes live dual kernel
+        v_chain = evaluate_wenli("见飞鸟，抓则不稳")
+        self.assertEqual(v_chain.bridge_audit["formal_s1_schema"], "struct_edge_chain")
+        self.assertTrue(v_chain.sealable_to_dcert)
+        chain_wen = emit_sealed_wen(v_chain, theorem_name="wenli_struct_chain_feiniao")
+        self.assertIn("P0", chain_wen)
+        self.assertIn("P2", chain_wen)
+        r_chain = verify_sealed_via_dual_kernel(v_chain, theorem_name="wenli_struct_chain_feiniao")
+        self.assertTrue(r_chain.op1_parity)
+        self.assertTrue(r_chain.op2_byte_identical)
+
+        # 4. Generic prose / schema-less DingV verdict is refused with `no_formal_s1_theorem_schema`
+        generic_verdict = WenLiVerdict(
+            status="定",
+            epistemic_l1="定",
+            verdict_kind="DingV",
+            mode_base="li",
+            mode_level=0,
+            surface_summary="泛语",
+            inner_trace=[],
+            debts=[],
+            unmapped_tokens=[],
+            bridge_audit={"formal_s1_schema": None, "raw_text": "泛语"},
+            sealable_to_dcert=False,
+            summary_zh="文理[定/DingV · S1] | 泛语 | 不封存DCERT",
+        )
+        self.assertEqual(check_seal_eligibility(generic_verdict), (False, "no_formal_s1_theorem_schema"))
+        with self.assertRaises(SealingRefusedError) as ctx:
+            emit_sealed_wen(generic_verdict)
+        self.assertIn("no_formal_s1_theorem_schema", str(ctx.exception))
 
 
 if __name__ == "__main__":

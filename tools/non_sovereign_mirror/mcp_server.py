@@ -22,6 +22,7 @@ from .mirror_core import (
     check_action,
     compute_seven_day_report,
     format_compact_card,
+    mirror_grow_candidates,
     propose_unmapped_edge_candidate,
 )
 
@@ -147,6 +148,24 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["helped_spot_blindspot"],
         },
     },
+    {
+        "name": "mirror_grow_candidates",
+        "description": (
+            "Opt-in 验 -> 名 empirical growth: aggregate recurring unmapped_edge entries from "
+            "an append-only local feedback JSONL log into verified 3阶 CalibratedEdge [S2] "
+            "candidates (LueV(境), provenance_sha256, outside_dcert=true, mutates_s1=false, "
+            "lean_anchors=[]; enforces E_S1_IMMUTABLE, E_FW2_BLOCK, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "log_path": {"type": "string", "description": "Path to feedback JSONL log (defaults to local Open Mirror feedback log)."},
+                "min_occurrences": {"type": "integer", "default": 1, "minimum": 1},
+                "strict": {"type": "boolean", "default": False},
+            },
+            "required": [],
+        },
+    },
 )
 
 
@@ -250,6 +269,17 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             f"retention={report.retention_rate:.1%} | unmapped_edges={len(report.unmapped_edges)}{prop_suffix}"
         )
         return _tool_result(summary, payload)
+
+    if name == "mirror_grow_candidates":
+        log_path = Path(arguments["log_path"]) if arguments.get("log_path") else DEFAULT_FEEDBACK_LOG
+        min_occ = int(arguments.get("min_occurrences", 1))
+        strict = bool(arguments.get("strict", False))
+        res = mirror_grow_candidates(log_path, min_occurrences=min_occ, strict=strict)
+        summary = (
+            f"[敞镜验→名候选] candidates={res['candidate_count']} | rejected={res['rejected_count']} | "
+            f"mutates_s1=False | outside_dcert=True | 验⊭ {CERTIFICATION_FIREWALL}"
+        )
+        return _tool_result(summary, res)
 
     raise KeyError(f"Unknown tool {name!r}")
 
