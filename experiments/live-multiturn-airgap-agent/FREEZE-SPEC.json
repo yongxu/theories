@@ -1,0 +1,11 @@
+{
+  "schema": "rtp2-live-multiturn-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "caf6abbd4e1f8d19e41ace0a49564df470c0cf0f9c3f53e6321a02ae22924250",
+    "modal_multiturn_agent.py": "3a2aa9ecaf7b216de5735f9a13c5435fb89b155f418f42d5c030eddc5aa86721"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}
