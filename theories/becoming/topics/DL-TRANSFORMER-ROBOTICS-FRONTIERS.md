@@ -2,7 +2,7 @@
 
 [Formal Kernel](../KERNEL.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [Tests Ledger](../../../TESTS.md) · **English** · [中文](DL-TRANSFORMER-ROBOTICS-FRONTIERS.zh.md)
 
-*Row `DLF1` (`order: 383`), 9 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭`).*
+*Row `DLF1` (`order: 389`), 9 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭`).*
 *Pre-registered CPU stdlib lab [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md): **`6 / 8 PASS`, `2 / 8 DEFEATED`** (`$0.00` compute, `n = 20` held-out seeds `40001..40020`, `4 / 4` unittests OK, `daoli.py audit-trajectory` `NEVER_CERTIFIED_BY_FINITE_LOGS`). Lean 4 modules in `NeuralCognitiveDynamics`, `StatisticalLearningBounds`, and `RobustInternalModelStability` are authored and theorem-synced; serialized `lake build` & `--with-tampers` verification runs via `@lean-verifier` at integration.*
 
 ---
