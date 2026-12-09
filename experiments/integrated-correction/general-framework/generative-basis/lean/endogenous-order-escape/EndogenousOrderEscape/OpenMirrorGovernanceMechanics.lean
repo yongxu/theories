@@ -246,7 +246,6 @@ theorem tiered_scoped_mirror_enables_repair_and_blocks_capture (p : MirrorParams
     intro s hComm
     change s.loggedBreach = false ↔ s.breached = false
     rw [hComm]
-    exact Iff.rfl
   exact ⟨⟨hGt, hDyn, (induced_dyn_order_iff_veto_guarded _ _).mp hDyn⟩,
     ⟨omg_tieredCleanCert_closed, hCertExact⟩⟩
 

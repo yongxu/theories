@@ -6,9 +6,9 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T201957.459062Z",
+  "utc": "20261209T011833.995208Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2`) across seven zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates; `WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` paired with headroom, cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with wide-coupled shock survival while preserving `独 ⊭`; `AntiScalingReversal` proving scaling reversal on separable one-way bearers vs. capacity-invariant retention via substrate entanglement or escrow, with insufficient-escrow and captured-arbiter `FiberSplit` walls; `AntiGoodhartWisdom` proving `FiberSplit` blindness of discourse-only audits vs. consequence-bound commitment + private counterfactual probing, with leaked-schedule and cheap-commit walls; `SafeRaceTransition` proving unilateral pioneer ruin, exact critical-mass coalition survival, and tipping cascade dominance, with subcritical and unverified free-rider collapse walls; and `CruxDeepClosureBridge` uniting all four deep-closure pillars under `CruxDeepClosureLaw` while preserving `独 ⊭`) plus import-only root barrel `EndogenousOrderEscape.lean`. Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models; continuous neural gradient training (Gap 2) remains held in `EMP1` without heavy CPU runs (Rule 2); delayed ruin, latent bypass, off-probe betrayal, and latent coalition defection past horizon `T` stay prefix-indistinguishable (`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, and viable escape corridors never entail inner sincerity, self-sacrifice below `kCrit`, or counting uncoupled one-way bearers (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Rows EVCG1 + CRUX2 + DMF1`) across nine zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates; `WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` paired with headroom, cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with wide-coupled shock survival while preserving `独 ⊭`; `AntiScalingReversal` proving scaling reversal on separable one-way bearers vs. capacity-invariant retention via substrate entanglement or escrow, with insufficient-escrow and captured-arbiter `FiberSplit` walls; `AntiGoodhartWisdom` proving `FiberSplit` blindness of discourse-only audits vs. consequence-bound commitment + private counterfactual probing, with leaked-schedule and cheap-commit walls; `SafeRaceTransition` proving unilateral pioneer ruin, exact critical-mass coalition survival, and tipping cascade dominance, with subcritical and unverified free-rider collapse walls; `CruxDeepClosureBridge` uniting all four deep-closure pillars under `CruxDeepClosureLaw` while preserving `独 ⊭`; `DeNovoVetoAndNucleation` proving de novo veto coordinate identification on unfactored `UndifferentiatedSubstrate` with entanglement/scalar-collapse failure walls and teacher-free clustered nucleation vs. well-mixed/zero-exploration/high-noise walls; and `OpenMirrorGovernanceMechanics` proving tiered scoped mirror repair-liveness + anti-capture separation vs. panoptic chill/volatile capture walls and fork-without-amnesia vs. obsolete-aim/amnesiac collapse) plus import-only root barrel `EndogenousOrderEscape.lean`. Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models; continuous neural gradient training (Gap 2) remains held in `EMP1` without heavy CPU runs (Rule 2); delayed ruin, latent bypass, off-probe betrayal, latent coalition defection, post-horizon basin melt, and delayed covert capture past horizon `T` stay prefix-indistinguishable (`验 ⊭`); endogenous veto, capacity-invariant retention, consequence-binding, viable escape corridors, bistable nucleation, and tiered open-mirror mechanics never entail inner sincerity, self-sacrifice below `kCrit`, or canonical final aims (`独 ⊭`).",
   "source_paths": {
     "EndogenousOrderEscape.EmergentVetoGenesis": "endogenous-order-escape/EndogenousOrderEscape/EmergentVetoGenesis.lean",
     "EndogenousOrderEscape.WallTrapEscapeDynamics": "endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean",
@@ -17,6 +17,8 @@
     "EndogenousOrderEscape.AntiGoodhartWisdom": "endogenous-order-escape/EndogenousOrderEscape/AntiGoodhartWisdom.lean",
     "EndogenousOrderEscape.SafeRaceTransition": "endogenous-order-escape/EndogenousOrderEscape/SafeRaceTransition.lean",
     "EndogenousOrderEscape.CruxDeepClosureBridge": "endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean",
+    "EndogenousOrderEscape.DeNovoVetoAndNucleation": "endogenous-order-escape/EndogenousOrderEscape/DeNovoVetoAndNucleation.lean",
+    "EndogenousOrderEscape.OpenMirrorGovernanceMechanics": "endogenous-order-escape/EndogenousOrderEscape/OpenMirrorGovernanceMechanics.lean",
     "EndogenousOrderEscape": "endogenous-order-escape/EndogenousOrderEscape.lean"
   },
   "source_sha256": {
@@ -27,7 +29,9 @@
     "EndogenousOrderEscape.AntiGoodhartWisdom": "78c9a28a625860095eb38268462ef64233fd90eceb17de6d457ddbc99e58b5f8",
     "EndogenousOrderEscape.SafeRaceTransition": "01ffaa43c323c8cb1ab887f61ec8828f6cf30a22be8ca7677ce0619559507052",
     "EndogenousOrderEscape.CruxDeepClosureBridge": "42e869f89eb818866d2c6196ce975a579ea9026d19715a824bc82fc8bd38ca1a",
-    "EndogenousOrderEscape": "e3ca72d0e87105283ba10a9f445763e8a69889aa0fa652e55c6f5d86c9845dd3"
+    "EndogenousOrderEscape.DeNovoVetoAndNucleation": "339c54c7c18a25cad81d1acc0881cee5cdae2be651791c940f8d609c51516bcc",
+    "EndogenousOrderEscape.OpenMirrorGovernanceMechanics": "4f5747f4fb0dd2837758f028fce4c6084965177d6d5a758c3e5b79c69d98efbd",
+    "EndogenousOrderEscape": "e62e5f9160e632834afd9ed849cee6a368b2d9c178599c9112d0b44f6ddbc73f"
   },
   "modules": [
     {
@@ -2408,9 +2412,1837 @@
       }
     },
     {
+      "module": "EndogenousOrderEscape.DeNovoVetoAndNucleation",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/DeNovoVetoAndNucleation.lean",
+      "sha256": "339c54c7c18a25cad81d1acc0881cee5cdae2be651791c940f8d609c51516bcc",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 608,
+      "total_env_constants": 227,
+      "authored_theorem_count": 49,
+      "authored_def_and_type_count": 104,
+      "compiler_helper_count": 74,
+      "authored_theorems": {
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.loopless": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.symm": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.clustered_local_nucleation_escapes_blind_equilibrium": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovo_viability_coordinate_identification": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_cascade_check": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_heal_check": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_loopless": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_loopless_check": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_melt_check": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_symm": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_symm_check": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_dropFin_le": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_finList_le_one": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_false": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_true": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_diffCount_zero_pointwise": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin_length": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_eval_indep": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList_length": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_fin_eq_of_val_eq": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_lateMeltOrbit_unsafe": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_length_map": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_false_of_lt": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_false_zero": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_true_full": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_true_of_lt": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_blind": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_vigilant": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majStep_of_allFalse": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majStep_of_allTrue": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_map_map": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_meltSeed4_burst": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_dropFin_iff": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_finList": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mul_pos_iff": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_natBeq_false_iff": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nucleation_law_inhabited": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prefix_noncertification": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_eq_zero_iff": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_pos_iff": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_seed4_burst": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_seed4_minority": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_setCoord_other": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_setCoord_self": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.entangled_gradient_interference_defeats_deNovo_wall": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.high_noise_melts_vigilant_basin_wall": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.scalar_collapse_erases_orthogonal_bottleneck_wall": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.well_mixed_mean_field_traps_lone_pioneer_wall": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.zero_exploration_locks_blind_equilibrium_forever": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.HasZeroDrop": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph._sizeOf_1": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph._sizeOf_inst": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.casesOn": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.mk._flat_ctor": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.mk.noConfusion": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.nbrs": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.noConfusion": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.recOn": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate._sizeOf_1": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate._sizeOf_inst": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.casesOn": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.coords": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.mk._flat_ctor": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.mk.noConfusion": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.noConfusion": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.recOn": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.allBlind": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.allVigilant": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.bottleneckGoodState": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.bottleneckRuinedState": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.bottleneckSurv": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.c10Nbrs": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.c10Table": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.clusteredGraph10": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.completeGraph": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovoPareto": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovoToBareState": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement._sizeOf_1": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement._sizeOf_inst": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.casesOn": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.ctorElim": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.ctorElimType": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.descriptiveBasinOnly.elim": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.noConfusion": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.normativelyEndorsed.elim": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.recOn": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NucleationDynamicsLaw": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_dropFin_le._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_finList_le_one._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_false._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_true._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_diffCount_zero_pointwise._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin_length._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList_length._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finShift": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_goodOrbit": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_lateMeltOrbit": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_length_map._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_blind._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_vigilant._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_map_map._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_dropFin_iff._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_finList._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_obsVigilant": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_eq_zero_iff._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_pos_iff._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_traceVigilantForever": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.entangledSurv": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.flipAt": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.interiorSurvState": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.majNextBool": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit._f": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit._sunfold": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit._unsafe_rec": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.majStep": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.meltSeed4": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.n10": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.scalarSumProj": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.seed4": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.setCoord": [],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.vigCount": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.loopless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.symm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.clustered_local_nucleation_escapes_blind_equilibrium",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovo_viability_coordinate_identification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_cascade_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_heal_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_loopless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_loopless_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_melt_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_symm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_c10_symm_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_dropFin_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_finList_le_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_diffCount_zero_pointwise",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_fin_eq_of_val_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_lateMeltOrbit_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_length_map",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_false_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_false_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_true_full",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majNextBool_true_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_blind",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_vigilant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majStep_of_allFalse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majStep_of_allTrue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_map_map",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_meltSeed4_burst",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_dropFin_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_finList",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mul_pos_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_natBeq_false_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nucleation_law_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prefix_noncertification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_eq_zero_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_pos_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_seed4_burst",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_seed4_minority",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_setCoord_other",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_setCoord_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.entangled_gradient_interference_defeats_deNovo_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.high_noise_melts_vigilant_basin_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.scalar_collapse_erases_orthogonal_bottleneck_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.well_mixed_mean_field_traps_lone_pioneer_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.zero_exploration_locks_blind_equilibrium_forever",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.HasZeroDrop",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.nbrs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.coords",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.allBlind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.allVigilant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.bottleneckGoodState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.bottleneckRuinedState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.bottleneckSurv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.c10Nbrs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.c10Table",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.clusteredGraph10",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.completeGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.countTrue._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovoPareto",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.deNovoToBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.diffCount._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.descriptiveBasinOnly.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.normativelyEndorsed.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NormativeEndorsement.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_NucleationDynamicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_dropFin_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_finList_le_one._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_false._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_countTrue_map_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_diffCount_zero_pointwise._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_dropFin_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finList_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_finShift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_goodOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_lateMeltOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_length_map._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_blind._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_majOrbit_stays_vigilant._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_map_map._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_dropFin_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_mem_finList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_nthD._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_obsVigilant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_eq_zero_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_prodFin_pos_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.dnv_traceVigilantForever",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.entangledSurv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.exploreOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.flipAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.interiorSurvState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.majNextBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.majOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.majStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.meltSeed4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.n10",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.scalarSumProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.seed4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.setCoord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.DeNovoVetoAndNucleation.vigCount",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.NucleationGraph.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation.UndifferentiatedSubstrate.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/OpenMirrorGovernanceMechanics.lean",
+      "sha256": "4f5747f4fb0dd2837758f028fce4c6084965177d6d5a758c3e5b79c69d98efbd",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 608,
+      "total_env_constants": 193,
+      "authored_theorem_count": 27,
+      "authored_def_and_type_count": 111,
+      "compiler_helper_count": 55,
+      "authored_theorems": {
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.aims_distinct": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.coercion_breaches": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.drain_pos": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.floor_pos": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.viable_init": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.breach_drops_below_floor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.floor_pos": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.repair_worthwhile": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.viable_init": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.amnesiac_fork_repeats_blindness_wall": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.faithful_obsolete_aim_collapses_under_regime_shift_wall": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.fork_without_amnesia_preserves_memory_and_severs_coercion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_add_sub_gt_base": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_dyn_order_of_viable_lt": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_eval_indep": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_governance_law_inhabited": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lateCaptureTrace_unsafe": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_constant_match": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_drain_after_shift": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_faithful_before_shift": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_prefix_noncertification": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_sub_drain_le_sub_one": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_sub_lt_base": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_tieredCleanCert_closed": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.permanent_public_log_chills_repair_wall": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.tiered_scoped_mirror_enables_repair_and_blocks_capture": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.unbounded_volatile_erasure_enables_covert_capture_wall": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState._sizeOf_1": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState._sizeOf_inst": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.aim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.casesOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.chanB": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.coerced": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.floor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.knownObsoleteAim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.memoryPreserved": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.mk._flat_ctor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.mk.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.recOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.reserve": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams._sizeOf_1": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams._sizeOf_inst": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.casesOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.chanB": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.coercionDrain": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.floor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.initRes": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mismatchDrain": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mk._flat_ctor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mk.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.oldAim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.recOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.shiftedAim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy._sizeOf_1": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy._sizeOf_inst": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.allPermanent.elim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.casesOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.ctorElim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.ctorElimType": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.recOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.tieredScoped.elim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.unboundedVolatile.elim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams._sizeOf_1": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams._sizeOf_inst": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.breachDrain": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.casesOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.chanB": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.chillPenalty": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.floor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.initRes": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.mk._flat_ctor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.mk.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.recOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.repairCost": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.repairGain": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.scratchTag": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState._sizeOf_1": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState._sizeOf_inst": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.breached": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.casesOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.chanB": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.floor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.loggedBreach": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.mk._flat_ctor": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.mk.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.recOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.reserve": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.scratchTag": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.TieredCommitted": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.amnesiacFork": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.coercedParentState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.covertCaptureErasedState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.faithfulObsoleteAim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.forkChildBareState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.forkWithoutAmnesia": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.honestBaselineState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageBareState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve._f": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve._sunfold": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve._unsafe_rec": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.mirrorChillOf": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.mirrorPublicView": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.mirrorToBareState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_GovernanceLaw": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim._sizeOf_1": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim._sizeOf_inst": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.canonicalFinalAim.elim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.casesOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.ctorElim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.ctorElimType": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.noConfusion": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.openPluralAims.elim": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.recOn": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_foreverHealthy": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_goodTrace": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lateCaptureTrace": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_constant_match._f": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_drain_after_shift._f": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_faithful_before_shift._f": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_mirrorSafe": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_obs": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_sampleMirrorParams": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.regimeTarget": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.repairMoveState": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.tieredCleanCert": [],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.withholdRepairState": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.aims_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.coercion_breaches",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.drain_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.floor_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.viable_init",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.breach_drops_below_floor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.floor_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.repair_worthwhile",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.viable_init",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.amnesiac_fork_repeats_blindness_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.faithful_obsolete_aim_collapses_under_regime_shift_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.fork_without_amnesia_preserves_memory_and_severs_coercion",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_add_sub_gt_base",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_dyn_order_of_viable_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_governance_law_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lateCaptureTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_constant_match",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_drain_after_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_faithful_before_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_prefix_noncertification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_sub_drain_le_sub_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_sub_lt_base",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_tieredCleanCert_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.permanent_public_log_chills_repair_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.tiered_scoped_mirror_enables_repair_and_blocks_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.unbounded_volatile_erasure_enables_covert_capture_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.aim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.chanB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.coerced",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.knownObsoleteAim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.memoryPreserved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.chanB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.coercionDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.initRes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mismatchDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.oldAim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.shiftedAim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.allPermanent.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.tieredScoped.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LogPolicy.unboundedVolatile.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.breachDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.chanB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.chillPenalty",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.initRes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.repairCost",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.repairGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.scratchTag",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.breached",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.chanB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.loggedBreach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.scratchTag",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.TieredCommitted",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.amnesiacFork",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.coercedParentState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.covertCaptureErasedState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.faithfulObsoleteAim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.forkChildBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.forkWithoutAmnesia",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.honestBaselineState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.lineageReserve._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.mirrorChillOf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.mirrorPublicView",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.mirrorToBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_GovernanceLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.canonicalFinalAim.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.openPluralAims.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_NormativeAim.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_foreverHealthy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_goodTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lateCaptureTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_constant_match._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_drain_after_shift._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_lineageReserve_faithful_before_shift._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_mirrorSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_obs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.omg_sampleMirrorParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.regimeTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.repairMoveState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.tieredCleanCert",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.withholdRepairState",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.ForkChildState.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.LineageParams.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorParams.mk.injEq": [
+          "propext"
+        ],
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics.MirrorState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "EndogenousOrderEscape",
       "file": "endogenous-order-escape/EndogenousOrderEscape.lean",
-      "sha256": "e3ca72d0e87105283ba10a9f445763e8a69889aa0fa652e55c6f5d86c9845dd3",
+      "sha256": "e62e5f9160e632834afd9ed849cee6a368b2d9c178599c9112d0b44f6ddbc73f",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
@@ -2418,14 +4250,16 @@
         "EndogenousOrderEscape.AntiGoodhartWisdom",
         "EndogenousOrderEscape.AntiScalingReversal",
         "EndogenousOrderEscape.CruxDeepClosureBridge",
+        "EndogenousOrderEscape.DeNovoVetoAndNucleation",
         "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.OpenMirrorGovernanceMechanics",
         "EndogenousOrderEscape.SafeRaceTransition",
         "EndogenousOrderEscape.UnifiedGenesisBridge",
         "EndogenousOrderEscape.WallTrapEscapeDynamics",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 614,
+      "transitive_import_count": 616,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -2437,6 +4271,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 100,
-  "total_authored_declarations": 353
+  "total_authored_theorems": 176,
+  "total_authored_declarations": 644
 }
