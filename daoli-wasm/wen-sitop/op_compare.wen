@@ -474,7 +474,7 @@
                 "COUNTEREXAMPLE_EVAL_VERIFIED",
               若(and(bothL1, or(bytes.eq(verdict, "OPERATOR_ISOMORPHIC"), or(bytes.eq(verdict, "CO_INSTANTIATES_LAW"), or(bytes.eq(verdict, "STRICT_REFINEMENT"), bytes.eq(smtStatus, "UNSAT_FARKAS"))))),
                 "VERIFIED_S1_DUAL_KERNEL", "SMT_ATTESTED_UNCERTIFIED")))));
-            令 topBadge = 若(or(vacuous, bothL1), innerBadge, "S2_UNTRUSTED_SKETCH");
+            令 topBadge = 若(bothL1, innerBadge, "S2_UNTRUSTED_SKETCH");
 
             // 7. Bijection / Delta / Counterexample / Obligation serialization
             令 bijVec = 配 embAB {

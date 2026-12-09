@@ -209,8 +209,24 @@ check(ves.clamp_glyph === '退' && ves.final_storage === 0 && ves.breached_at_st
 const botA = { unit_id: 'bot_a', mode: { kind: 'li', level: 0 }, mode_stratum: 'S1', epistemic: '⊥', fiber_kind: 'EmptyV', sketch_origin: 'L1_NATIVE_WEN', carriers: [{ id: 'a', label: 'a', sort: 'Entity', causal_role: 'Anchor', stratum: 'S1', observable: true }], ops: [{ id: 'op0', b0_op: 'NOT', b0_glyph: '非', src: ['a'], dst: ['a'], polarity: 'PREVENTING', stratum: 'S1' }] };
 const botB = { unit_id: 'bot_b', mode: { kind: 'li', level: 0 }, mode_stratum: 'S1', epistemic: '⊥', fiber_kind: 'EmptyV', sketch_origin: 'L1_NATIVE_WEN', carriers: [{ id: 'b', label: 'b', sort: 'Entity', causal_role: 'Anchor', stratum: 'S1', observable: true }], ops: [{ id: 'op1', b0_op: 'NOT', b0_glyph: '非', src: ['b'], dst: ['b'], polarity: 'PREVENTING', stratum: 'S1' }] };
 const cmpBot = invokeJson(sitopMod, 4, { left: botA, right: botB });
-check(cmpBot.verdict === 'OPEN_LOCUS' && cmpBot.open_subcode === 'VACUOUS_CONFLICT' && cmpBot.vacuity_rejected === true,
+check(cmpBot.verdict === 'OPEN_LOCUS' && cmpBot.open_subcode === 'VACUOUS_CONFLICT' && cmpBot.vacuity_rejected === true && cmpBot.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED',
   `Vacuity trap failed: ${JSON.stringify(cmpBot)}`);
+
+// S2_UNTRUSTED_SKETCH ceiling even on VACUOUS_CONFLICT or FIBER_SPLIT_HOMONYM
+const s2BotA = { ...botA, sketch_origin: 'S2_UNTRUSTED_SKETCH' };
+const cmpS2Bot = invokeJson(sitopMod, 4, { left: s2BotA, right: botB });
+check(cmpS2Bot.verdict === 'OPEN_LOCUS' && cmpS2Bot.open_subcode === 'VACUOUS_CONFLICT' && cmpS2Bot.trust_badge === 'S2_UNTRUSTED_SKETCH',
+  `S2 vacuity ceiling failed: ${JSON.stringify(cmpS2Bot)}`);
+
+// Op 6 verified=false must downgrade trust_badge to S2_UNTRUSTED_SKETCH
+const evNonSep = invokeJson(sitopMod, 6, {
+  left: { ...botA, fiber_kind: 'DingV', epistemic: '定', constraints: [{ op: 'var', name: 'x', sort: 'Bool' }] },
+  right: { ...botB, fiber_kind: 'DingV', epistemic: '定', constraints: [{ op: 'var', name: 'x', sort: 'Bool' }] },
+  pi: { carriers: [['a', 'b']], ops: [['op0', 'op1']] },
+  sigma_star: { bools: { x: true }, rats: {}, labels: {} },
+});
+check(evNonSep.verified === false && evNonSep.trust_badge === 'S2_UNTRUSTED_SKETCH',
+  `Op 6 verified=false downgrade failed: ${JSON.stringify(evNonSep)}`);
 
 const abd = invokeJson(sitopMod, 5, invokeJson(sitopMod, 1, sketches[1]));
 check(abd.schema === 'wenli-sitop-abduce-v1' && abd.consensus_4q.q1_same_or_split.length > 0, `Op 5 failed: ${JSON.stringify(abd)}`);
