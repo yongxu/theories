@@ -7,6 +7,12 @@ import {
   fetchModuleBytes,
   instantiateBufferModule,
 } from '../runtime/daoli_host.mjs';
+import {
+  runCore7Print,
+  runSelfProofChain,
+  runSitopCompare,
+  runSitopTamper,
+} from './living_worker_ops.mjs';
 
 export { instantiateBufferModule };
 
@@ -30,6 +36,8 @@ const DIST_MODULE_NAME = Object.freeze({
   daoli_smt_wasm: 'daoli_smt_wasm',
   cgg: 'daoli_cgg_wasm',
   daoli_cgg_wasm: 'daoli_cgg_wasm',
+  'wen-sitop': 'wen-sitop',
+  wen_sitop: 'wen-sitop',
 });
 
 const HONEST_BOUNDARIES = Object.freeze({
@@ -2095,7 +2103,135 @@ function filterRosettaEntries(index, filter = {}) {
   });
 }
 
+function joinFiberModes(aKind, aLevel, bKind, bLevel) {
+  if (aKind === 'du' || bKind === 'du') return { kind: 'du', level: 0 };
+  if (aKind === 'yuan' || bKind === 'yuan') return { kind: 'yuan', level: 0 };
+  if (aKind === 'yan' || bKind === 'yan') return { kind: 'yan', level: 0 };
+  return { kind: 'li', level: Math.max(Number(aLevel ?? 0), Number(bLevel ?? 0)) };
+}
+
+function stratumToFiberMode(stratum) {
+  if (stratum === 'S3') return { kind: 'yuan', level: 0 };
+  if (stratum === 'U') return { kind: 'du', level: 0 };
+  if (stratum === 'S2') return { kind: 'yan', level: 0 };
+  return { kind: 'li', level: 0 };
+}
+
+function buildUnifiedFiberIrUnit(slotRes, abduceRes) {
+  const slotMode = slotRes?.fiber_ir?.mode ?? { kind: 'li', level: 0 };
+  const abduceMode = abduceRes?.mode ?? { base: 'li', level: 0 };
+  let mode = joinFiberModes(slotMode.kind ?? 'li', slotMode.level ?? 0, abduceMode.base ?? 'li', abduceMode.level ?? 0);
+  if (abduceRes?.fw1_finite_eternal_blocked) {
+    mode = joinFiberModes(mode.kind, mode.level, 'yan', 0);
+  }
+
+  const unmappedSet = new Set();
+  for (const u of slotRes?.unmapped_loci ?? []) {
+    if (String(u).includes('如')) unmappedSet.add('如');
+  }
+  for (const u of abduceRes?.unmapped_yet ?? []) {
+    if (u) unmappedSet.add(String(u));
+  }
+  const unmappedTokens = Array.from(unmappedSet);
+
+  const debtsBySlot = new Map();
+  const addDebt = (slot, kind, stratum, constraint) => {
+    if (!debtsBySlot.has(slot)) {
+      debtsBySlot.set(slot, {
+        slot: String(slot),
+        kind: String(kind),
+        ty_expr: '命',
+        mode: stratumToFiberMode(stratum),
+        depends_on: [],
+        requires_probe: true,
+        auto_pi_close: false,
+        resolved_by: null,
+        constraint: String(constraint ?? ''),
+      });
+    }
+  };
+
+  if (unmappedSet.has('如')) {
+    addDebt('?op_如', 'unmapped_yet', 'S2', 'Rule 2: `如` 保持为依然未知 (?op_如)');
+  }
+  for (const d of abduceRes?.open_debts ?? []) {
+    let dk = String(d?.kind ?? 'missing_premise');
+    const slot = String(d?.slot ?? '?debt');
+    if (dk === 'unmappedYet' || slot === '?op_如') dk = 'unmapped_yet';
+    else if (dk === 'finitePrefix') dk = 'fw1_finite_log_boundary';
+    else if (dk === 'normativeOffer') dk = 'normative_boundary';
+    else if (dk === 'readingGloss') dk = 'isolated_reading';
+    addDebt(slot, dk, String(d?.stratum ?? 'S1'), d?.prompt ?? '');
+  }
+  const blockers = new Set(Array.isArray(abduceRes?.mode?.seal_blockers) ? abduceRes.mode.seal_blockers : []);
+  if (blockers.has('negated_clause_blocks_positive_seal')) {
+    addDebt('?negated_positive_seal_blocked', 'negated_s1_anchor', 'S1', '否定子句阻断正向 S1 封存');
+  }
+  if (blockers.has('missing_predicate_or_relation')) {
+    addDebt('?pred_missing', 'missing_premise', 'S1', '仅有载体而缺少谓词/关系见证，不能封存为定 (DingV)');
+  }
+  if (abduceRes?.fw1_finite_eternal_blocked) {
+    addDebt('?fw1_finite_to_eternal', 'fw1_finite_log_boundary', 'S2', '验 ⊭ (FW1): NEVER_CERTIFIED_BY_FINITE_LOGS');
+  }
+
+  const metaForks = [];
+  for (const mf of slotRes?.meta_forks ?? []) {
+    const s = typeof mf === 'string' ? mf : (mf?.locus ?? mf?.glyph ?? '');
+    if (s && !metaForks.includes(s)) metaForks.push(s);
+  }
+  for (const mf of abduceRes?.meta_forks ?? []) {
+    if (mf && mf.pruned_to == null && mf.locus && !metaForks.includes(mf.locus)) {
+      metaForks.push(String(mf.locus));
+    }
+  }
+
+  const retiredSteps = (abduceRes?.retired_steps ?? []).map((rs) => ({
+    predicate: `${rs?.entity ?? ''}.${rs?.retired_prop ?? ''}`,
+    step_label: String(rs?.trigger ?? ''),
+    footprint: Array.isArray(rs?.footprint) ? rs.footprint.map(String) : [],
+  }));
+
+  const debts = Array.from(debtsBySlot.values());
+  const conflicts = Array.isArray(abduceRes?.conflicts) ? abduceRes.conflicts : [];
+  const abKind = String(abduceRes?.verdict?.kind ?? 'QueV');
+  let fiberKind = 'QueV';
+  if (conflicts.length > 0 || abKind === 'FalseV') fiberKind = 'FalseV';
+  else if (abKind === 'EmptyV') fiberKind = 'EmptyV';
+  else if (debts.length === 0 && metaForks.length === 0 && unmappedTokens.length === 0 && retiredSteps.length === 0 && abKind === 'DingV') {
+    fiberKind = 'DingV';
+  }
+  const epistemic = fiberKind === 'DingV' || fiberKind === 'FalseV' ? '定' : '缺';
+  const hasS2 = mode.kind === 'yan' || Boolean(abduceRes?.mode_split?.yan_s2?.length);
+
+  return {
+    schema: 'wenli-fiber-ir-v1',
+    unit_id: 'wenli_unified_pipeline',
+    mode,
+    mode_stratum: mode.kind === 'du' ? 'U' : (mode.kind === 'yuan' ? 'S3' : (mode.kind === 'yan' ? 'S2' : 'S1')),
+    epistemic,
+    fiber_kind: fiberKind,
+    quote_level: mode.kind === 'li' && mode.level >= 1 ? 0 : null,
+    ambient_level: mode.kind === 'li' ? mode.level : 0,
+    unmapped_tokens: unmappedTokens,
+    lue_guards: [],
+    retired_steps: retiredSteps,
+    debts,
+    meta_forks: metaForks,
+    has_s2_provenance: hasS2,
+    auto_pi_close: false,
+    formal_s1_schema: null,
+  };
+}
+
 export async function createHandler(readBytes = null, options = {}) {
+  const readRawDistBytes = async (distName) => {
+    if (readBytes) return await readBytes(distName);
+    const resp = await fetch(new URL(`./dist/${distName}.wasm`, import.meta.url));
+    if (!resp.ok) {
+      throw new Error(`Missing ${distName}.wasm (HTTP ${resp.status})`);
+    }
+    return new Uint8Array(await resp.arrayBuffer());
+  };
   const loadModule = readBytes
     ? async ({ module }) => {
         const distName = DIST_MODULE_NAME[module] ?? module;
@@ -2103,19 +2239,16 @@ export async function createHandler(readBytes = null, options = {}) {
         return {
           bytes,
           cacheKey: `custom:${distName}`,
-          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel',
+          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel' && distName !== 'wen-sitop',
         };
       }
     : async ({ module }) => {
         const distName = DIST_MODULE_NAME[module] ?? module;
-        const resp = await fetch(new URL(`./dist/${distName}.wasm`, import.meta.url));
-        if (!resp.ok) {
-          throw new Error(`Missing ${distName}.wasm (HTTP ${resp.status})`);
-        }
+        const bytes = await readRawDistBytes(distName);
         return {
-          bytes: new Uint8Array(await resp.arrayBuffer()),
+          bytes,
           cacheKey: `fetch:${distName}`,
-          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel',
+          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel' && distName !== 'wen-sitop',
         };
       };
 
@@ -2123,6 +2256,21 @@ export async function createHandler(readBytes = null, options = {}) {
   const getModuleInvoker = async (name) => {
     const entry = await host.getInvoker({ module: name });
     return (op, input) => entry.invoke(op, input);
+  };
+  const tryGetModuleInvoker = async (name) => {
+    try {
+      return await getModuleInvoker(name);
+    } catch {
+      return null;
+    }
+  };
+  const readDistBytesOptional = async (name) => {
+    try {
+      const distName = DIST_MODULE_NAME[name] ?? name;
+      return await readRawDistBytes(distName);
+    } catch {
+      return null;
+    }
   };
 
   // Pre-load core, kernel, and stage0 at startup for backwards compatibility with v1.
@@ -2425,6 +2573,7 @@ export async function createHandler(readBytes = null, options = {}) {
       goal: [...tam.goalBytes],
       cache,
       lean4: elabRes.lean4 ?? null,
+      ...(typeof elabRes.core7_asm === 'string' ? { core7_asm: elabRes.core7_asm } : {}),
       overall_certification: HONEST_BOUNDARIES.overall_certification,
       boundaries: {
         ...HONEST_BOUNDARIES,
@@ -2798,6 +2947,7 @@ export async function createHandler(readBytes = null, options = {}) {
           certificate: [...tam.certBytes],
           goal: [...tam.goalBytes],
           lean4: elabRes.lean4 ?? null,
+          ...(typeof elabRes.core7_asm === 'string' ? { core7_asm: elabRes.core7_asm } : {}),
           declarations: elabRes.declarations ?? [],
           projections: {
             wen: projectUnifiedSurface(source, 'wen'),
@@ -2826,6 +2976,7 @@ export async function createHandler(readBytes = null, options = {}) {
       }
       case 'abduce': {
         const cggMod = await getCgg();
+        const elabMod = await getElab();
         let reqObj;
         if (typeof input === 'string') {
           if (input.trimStart().startsWith('{')) {
@@ -2851,11 +3002,21 @@ export async function createHandler(readBytes = null, options = {}) {
         } else {
           throw new Error('WenLi Op 17 input must be Classical Chinese text or { text, context? }');
         }
+        const slotRes = json(elabMod, 8, { action: 'analyze_clause', text: reqObj.text });
         const res = json(cggMod, 17, reqObj);
+        const fiberIrUnit = buildUnifiedFiberIrUnit(slotRes, res);
+        const gateRes = json(elabMod, 7, { action: 'inspect', fiber_ir: fiberIrUnit });
+        const slotBlocked = Boolean(slotRes?.fw2_taint?.forbid_lean_anchors)
+          || Boolean(slotRes?.unmapped_loci?.length)
+          || Boolean(slotRes?.meta_forks?.length);
         return {
           ...res,
           cgg_op: 17,
           mode_tab: 'wenli_abduce',
+          pipeline_schema: 'wenli-unified-pipeline-v1',
+          slot_dispatch: slotRes,
+          fiber_ir_gate: gateRes,
+          unified_sealable: Boolean(res?.mode?.sealable && gateRes?.sealable && !slotBlocked),
           overall_certification: res?.certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS',
           input_snapshot: reqObj,
         };
@@ -2944,6 +3105,39 @@ export async function createHandler(readBytes = null, options = {}) {
       }
       case 'metadata':
         return json(await selectCompiler(compiler), compiler === 'stage2' ? 3 : 4, '');
+      case 'sitop_compare':
+        return runSitopCompare({
+          input,
+          tryGetModuleInvoker,
+          readDistJson: (f) => readDistJson(f, true),
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+          getElab,
+          verifyDualMirror,
+        });
+      case 'sitop_tamper':
+        return runSitopTamper({
+          input,
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+          verifyDualMirror,
+          applyDcertTamper,
+        });
+      case 'core7_print':
+        return runCore7Print({
+          input,
+          getElab,
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+        });
+      case 'self_proof_chain':
+        return runSelfProofChain({
+          input,
+          tryGetModuleInvoker,
+          readDistBytes: readDistBytesOptional,
+          readDistJson: (f) => readDistJson(f, true),
+          sha256WithKernel,
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+          verifyDualMirror,
+          applyDcertTamper,
+        });
       default:
         throw new Error('Unknown playground tab');
     }

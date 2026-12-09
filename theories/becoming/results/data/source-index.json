@@ -4722,6 +4722,8 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md": {
       "title": "`Becoming` Palomar Challenge / Solution Facade (`BecomingPalomarFacade`)",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/MINIMAL-SKELETON.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/olean-skeleton.json",
         "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/ANALYSIS.md"
       ]
     },
@@ -5722,6 +5724,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/PremiseCollapseHeadroom.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean"
       ]
@@ -8859,8 +8862,10 @@
         "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/OPENING.md",
+        "theories/becoming/topics/PRACTICAL-METHODOLOGY.zh.md",
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/USES.md",
+        "theories/becoming/topics/USES.zh.md",
         "tools/research/completion.py"
       ]
     },
@@ -9043,28 +9048,27 @@
         "THEWAY.md",
         "_process/DIRECTION.md",
         "daoli-wasm/WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md",
+        "daoli-wasm/cgg/daoli-cgg/src/wenli_abduce.rs",
         "daoli-wasm/crates/daoli-elab/src/fiber_ir.rs",
         "daoli-wasm/crates/daoli-elab/src/slot_dispatch.rs",
         "daoli-wasm/crates/daoli-elab/src/surface.rs",
         "daoli-wasm/crates/daoli-goal/src/lex.rs",
         "daoli-wasm/crates/daoli-kernel/src/term.rs",
         "daoli-wasm/examples/wen_living_canon/06_wenli_self_statement.wen",
+        "daoli-wasm/web/README.md",
+        "daoli-wasm/wen-core/ARCHIVED.md",
         "daoli-wasm/wen-li/WENLI-SELF-VERIFICATION-REPORT.md",
-        "daoli-wasm/wen-li/文理合阻.wen",
-        "daoli-wasm/wen-li/文理多纤.wen",
-        "daoli-wasm/wen-li/文理总纲.wen",
-        "daoli-wasm/wen-li/文理执核.wen",
         "daoli/canonical_lexicon.py",
         "daoli/semantic_compiler/fiber_ir_bridge.py",
         "daoli/semantic_compiler/refinement.py",
-        "daoli/semantic_compiler/slot_fiber_dispatch.py",
-        "daoli/semantic_compiler/tests/test_wenli_growth.py",
         "daoli/semantic_compiler/tests/test_wenli_kernel.py",
         "daoli/semantic_compiler/wenli_growth.py",
         "daoli/semantic_compiler/wenli_kernel.py",
+        "daoli/semantic_compiler/wenli_pipeline.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FiniteBasisRefinement.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/CarneiroSoundness.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/ADVERSARIAL-REPORT.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Cases.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/GluingBundle.lean",
@@ -9072,16 +9076,12 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Naming.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Taxonomy.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/wen-li-verification.json",
-        "experiments/slot-fiber-atlas-eval/RESULTS.md",
         "experiments/strong-character-blind-trial/RESULTS.md",
         "sources/15-codex-theory-conversations/2026-12-09-wenli1-grand-convergence.md",
         "spec/daoli_lexicon.json",
         "spec/guitu_registry.json",
-        "spec/slot_fiber_atlas.json",
         "spec/surface_keywords.json",
         "spec/wen_atoms.json",
         "spec/wenli_naming_tree.json",
@@ -9089,7 +9089,8 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/daoli/SLOT-FIBER-OPERATOR-ATLAS.zh.md",
-        "tools/non_sovereign_mirror/README.md"
+        "tools/non_sovereign_mirror/README.md",
+        "tools/thought_microscope/README.md"
       ]
     },
     "theories/becoming/history/07-SIGNIFICANCE-before-within-becoming.md": {
@@ -14157,6 +14158,44 @@
         "theories/becoming/topics/DEEP-FORMAL-CLOSURES.md"
       ]
     },
+    "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.md": {
+      "title": "Deep-Water Dynamics: Non-Equilibrium Steady-State Flow, Continuous-State Langevin/SGD, & Dynamic Open-Carrier Spectral Emergence (`Item12ScopePhaseBoundary`, Row `IT12I`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/deep-water-dynamics-falsification-lab/README.md",
+        "experiments/deep-water-dynamics-falsification-lab/results/summary.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.md",
+        "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.zh.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
+    "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.zh.md": {
+      "title": "深水动力学：非平衡稳态流、连续态 Langevin/SGD 与动态开放载体谱涌现（`Item12ScopePhaseBoundary`，看板行 `IT12I`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/deep-water-dynamics-falsification-lab/README.md",
+        "experiments/deep-water-dynamics-falsification-lab/results/summary.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md",
+        "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
     "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md": {
       "title": "Discovery Loop & Phase-Arrow Operators: Route A (`疑 · 试 · 竟 · 虽/却`), Route B (`未 · 待 · 渐 · 顿 · 兆 · 迹`), and Coupled Synthesis (`Pillar II` · `Row LD2`)",
       "local_links": [
@@ -14367,6 +14406,7 @@
         "experiments/exchange-law-representation-lab/run_lab.py",
         "experiments/exchange-law-representation-lab/test_exchange_law_representation_lab.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/AdjointLiftTower.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GeneralizedUnfoldingSpine.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GrammarLiftingBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean",
@@ -16203,6 +16243,25 @@
         "experiments/polytime-oversight-lab/run_pto_lab.py",
         "experiments/polytime-oversight-lab/test_pto_lab.py",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ]
+    },
+    "theories/becoming/topics/PRACTICAL-METHODOLOGY.zh.md": {
+      "title": "观境·诊病·行动方法论（五步活循）",
+      "local_links": [
+        "AGENTS.md",
+        "README.zh.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "drafts/2026-12-09-dir6-living-wen-lighthouse/LIVING-WEN-OPERATORS-AND-V1-ROADMAP.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/COLLECTIVE-DIRECTION.md",
+        "theories/becoming/topics/USES.zh.md",
+        "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.zh.md"
       ]
     },
     "theories/becoming/topics/PROVENANCE.md": {

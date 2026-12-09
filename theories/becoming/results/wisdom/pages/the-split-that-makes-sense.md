@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 2 | 2 | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -25,3 +25,12 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">In learning, one adds daily; in the Way, one subtracts daily. Subtract and subtract again, until there is no forcing; with no forcing, nothing is left undone.</span>
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): 为道日损. — Relinked at step 1 after round 4's blind reader (r-ws-second-reader-round-4-2026-11-30): the-cost-of-acting-on-old-readings and how-much-of-a-fresh-reading-keeps-a-margin speak of the error of readings of a given age on a course moving at most d per step, quantities the saying never speaks of. Chapter 06 reads this 损 against the coarsest split that carries a law: subtracting distinctions has a floor, the split that makes sense, not zero distinction (the-split-that-makes-sense: the coarsest class keeping the map's values and carrying the law merges exactly the configurations with the same course). Step 2: the saying states none of that law and adds 无为, a notion no law defines, and the claim that with it nothing is left undone. Step 3: it does not deny the floor: divergence. The earlier reading of the reading-age law as a case of 为道日损 was row DT's, wider than the law. (read by Claude (row DT), 30 Nov 2026, after round 4's blind reader (r-ws-second-reader-round-4-2026-11-30); relation and law as its verdict)
   - relation adopted from the second reader by the link's owner (The two named records are about error from readings of given age on a course moving at most d a step, quantities Laozi 48 never speaks of; chapter 06 reads its 损 against the coarsest split that carries a law, and against that law the saying adds 无为 (a notion no law defines) and the claim that with it nothing is left undone, without denying the floor.)
+
+#### chinese/daoist/zhuangzi
+
+- <span lang="lzh-Hant">依乎天理，批大郤，導大窾，因其固然，技經肯綮之未嘗，而況大軱乎？</span>  
+  《莊子·養生主》, 庖丁解牛（依乎天理）, c. 4th–3rd c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-zhuangzi-paoding-tianli`, independent line s-meth1-zhuangzi-paoding-tianli
+  - rendering (eng, METH1 working rendering): <span lang="eng">Following the natural seams, I strike into the wide crevices and guide the blade through the large hollows, conforming to things as they are—never colliding even with knotted sinew and bone, much less the great hard bones.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">顺着事物固有的纹理，切入大间隙、引导过大空处，因循其本来结构，连筋骨盘结之处都不曾硬碰，何况大骨头呢？</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 依乎天理，批大郤，導大窾，因其固然. — Step 1: speaks to acting along real structural boundaries and open clearances ('批大郤，導大窾') rather than colliding with dense couplings ('肯綮', '大軱'), matching reading-refined partition alignment (the-split-that-makes-sense, when-to-inquire-and-when-to-respond). Step 2: invokes Daoist '天理' and '進乎技矣' (Way beyond mere technique) within a life-nurturing ideal. Step 3: formal laws capture partition-respecting control without proving Daoist alignment with '天理' or spiritual encounter ('神遇'): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader

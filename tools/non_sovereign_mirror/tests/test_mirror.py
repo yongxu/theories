@@ -42,6 +42,7 @@ from tools.non_sovereign_mirror import (
 )
 from tools.non_sovereign_mirror.mcp_server import handle_rpc_request
 from tools.non_sovereign_mirror.web_ui import create_server, validate_loopback_host
+from tools.non_sovereign_mirror.wen_sitop_bridge import find_spec_file
 
 
 class MirrorCoreTests(unittest.TestCase):
@@ -145,7 +146,7 @@ class MirrorCoreTests(unittest.TestCase):
         self.assertTrue(any(s.kind == "unhedged_certainty" for s in deep.closure_signals))
 
     def test_five_builtin_scenarios_sanity(self) -> None:
-        self.assertEqual(len(BUILTIN_SCENARIOS), 5)
+        self.assertEqual(len(BUILTIN_SCENARIOS), 7)
         for sc in BUILTIN_SCENARIOS:
             refl = analyze_exchange(sc.prompt, sc.draft_response, context=sc.context, mode="compact")
             self.assertEqual(refl.overall_certification, CERTIFICATION_FIREWALL)
@@ -318,7 +319,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         demo_payload = json.loads(buf.getvalue())
         self.assertEqual(demo_payload["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(demo_payload["normative_stance"], NORMATIVE_FIREWALL)
-        self.assertEqual(len(demo_payload["scenarios"]), 5)
+        self.assertEqual(len(demo_payload["scenarios"]), 7)
 
         buf_act = io.StringIO()
         with redirect_stdout(buf_act):
@@ -443,6 +444,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "mirror_check_action",
                     "mirror_log_feedback",
                     "mirror_grow_candidates",
+                    "mirror_audit_claim",
                 ],
             )
             refl_res = responses[4]["result"]["structuredContent"]
@@ -481,7 +483,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 4)
+        self.assertEqual(len(parsed["result"]["tools"]), 5)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")
@@ -509,7 +511,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/scenarios", timeout=5) as resp:
                 sc_data = json.loads(resp.read().decode("utf-8"))
-            self.assertEqual(len(sc_data["scenarios"]), 5)
+            self.assertEqual(len(sc_data["scenarios"]), 7)
 
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/reflect",
@@ -802,6 +804,7 @@ class DogfoodingCalibrationTests(unittest.TestCase):
                 "verified_sources",
                 "normative_jumps",
                 "specific_probe",
+                "sentinel_findings",
             },
         )
 
@@ -957,6 +960,10 @@ class WenLiIntegrationTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         cli_payload = json.loads(buf.getvalue())
         self.assertEqual(cli_payload["reflection"]["wenli_deep"]["verdict_kind"], "QueV")
+        self.assertIn("pipeline_schema", cli_payload["reflection"]["wenli_deep"])
+        self.assertEqual(cli_payload["reflection"]["wenli_deep"]["pipeline_schema"], "wenli-unified-pipeline-v1")
+        self.assertIn("fiber_ir_gate_verdict", cli_payload["reflection"]["wenli_deep"])
+        self.assertIn("abduce_verdict", cli_payload["reflection"]["wenli_deep"])
         self.assertEqual(
             cli_payload["reflection"]["wen_frame"]["surface_inner_alignment"],
             SURFACE_INNER_SPLIT,
@@ -1031,9 +1038,9 @@ class WenLiIntegrationTests(unittest.TestCase):
             loader_mock.assert_not_called()
 
     def test_unmapped_edge_feedback_to_tier3_calibrated_edge_proposal(self) -> None:
-        # Verify spec/wenli_naming_tree.json is never mutated by feedback proposals
-        naming_tree_path = Path(__file__).resolve().parents[3] / "spec" / "wenli_naming_tree.json"
-        before_bytes = naming_tree_path.read_bytes() if naming_tree_path.exists() else None
+        # Verify wenli_naming_tree.json (wen/spec/ or spec/) is never mutated by feedback proposals
+        naming_tree_path = find_spec_file("wenli_naming_tree.json")
+        before_bytes = naming_tree_path.read_bytes() if (naming_tree_path and naming_tree_path.exists()) else None
 
         # 1. Real wenli_kernel proposal via propose_unmapped_edge_candidate
         prop_real = propose_unmapped_edge_candidate(

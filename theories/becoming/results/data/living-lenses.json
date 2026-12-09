@@ -2293,7 +2293,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 4,
-      "file_count": 6,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3317,7 +3317,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 4,
-      "file_count": 17,
+      "file_count": 20,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4152,7 +4152,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 7,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2",

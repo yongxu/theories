@@ -24,6 +24,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 import json
 from pathlib import Path
 from types import MappingProxyType
@@ -37,6 +38,7 @@ from daoli.semantic_compiler.situation import (
 
 from .calculus import (
     CERTIFICATION_FIREWALL,
+    NORMATIVE_FIREWALL,
     OPEN_LOCUS,
     BoundarySpec,
     BranchExpansion,
@@ -44,11 +46,13 @@ from .calculus import (
     Firewall2Error,
     OperatorSpec,
     ResourceBudget,
+    S1ImmutableError,
     Situation,
     SituationSpace,
     Stratum,
     _coerce_stratum,
     _reject_float_recursive,
+    validate_operator_firewall,
 )
 from .lexicon import GrowingOperatorSet, default_operator_set
 
@@ -1063,6 +1067,160 @@ def ingest_wenli_dispatch_payload(
     )
 
 
+def ingest_unified_pipeline_payload(
+    payload: Mapping[str, Any],
+    *,
+    atlas: Mapping[str, Any] | str | Path | None = None,
+) -> DispatchProjectionResult:
+    """Ingest a `wenli-unified-pipeline-v1` payload into `Thought Microscope` cleanly via `ingest_wenli_dispatch_payload`."""
+    _reject_float_recursive(payload, "unified_pipeline_payload")
+    slot_dispatch = payload.get("slot_dispatch") if isinstance(payload.get("slot_dispatch"), Mapping) else {}
+    fiber_ir = payload.get("fiber_ir") if isinstance(payload.get("fiber_ir"), Mapping) else {}
+    raw_dispatches = (
+        slot_dispatch.get("dispatches")
+        or fiber_ir.get("slot_dispatches")
+        or payload.get("tokens")
+        or ()
+    )
+    tokens: list[dict[str, Any]] = []
+    for idx, d in enumerate(raw_dispatches):
+        if not isinstance(d, Mapping):
+            continue
+        glyph = str(d.get("glyph", ""))
+        slot = str(d.get("slot") or "CarrierNoun")
+        res_kind = str(d.get("resolution_kind", "slotted"))
+        status = "unmapped_yet" if d.get("rule2_empirical_boundary") or res_kind == "unmapped_yet" else (
+            "meta_fork" if res_kind == "meta_fork" else "mapped"
+        )
+        tokens.append({
+            "glyph": glyph,
+            "slot": slot,
+            "status": status,
+            "sense_id": d.get("sense_id") or f"{glyph}.{slot}",
+            "stratum": str(d.get("stratum", "S1")),
+            "operator": str(d.get("operator") or f"{glyph}[{slot}]"),
+            "desugar_kind": str(d.get("desugar_kind", "")),
+            "forbid_lean_anchors": bool(d.get("forbid_lean_anchors", False)),
+            "locus": str(d.get("locus") or f"wenli_locus_{idx}"),
+            "candidates": list(d.get("candidates", ())),
+        })
+
+    unmapped_loci: list[str] = []
+    for u in payload.get("unmapped_yet", ()) or ():
+        s = f"?op_{u}" if not str(u).startswith("?op_") else str(u)
+        if s not in unmapped_loci:
+            unmapped_loci.append(s)
+    for u in slot_dispatch.get("unmapped_ru", ()) or ():
+        s = f"?op_{u}" if not str(u).startswith("?op_") else str(u)
+        if s not in unmapped_loci:
+            unmapped_loci.append(s)
+
+    meta_forks = [
+        mf if isinstance(mf, Mapping) else {"locus": str(mf)}
+        for mf in (slot_dispatch.get("meta_forks") or fiber_ir.get("meta_forks") or ())
+    ]
+    fw2_taint = str(payload.get("unified_stratum") or fiber_ir.get("mode_stratum") or "S1")
+    normalized = {
+        "schema_version": WENLI5_SLOT_DISPATCH_SCHEMA,
+        "tokens": tokens,
+        "meta_forks": meta_forks,
+        "unmapped_loci": unmapped_loci,
+        "compounds_preserved": list(slot_dispatch.get("atomic_guards", ())),
+        "fw2_taint": fw2_taint,
+        "fiber_ir": dict(fiber_ir),
+    }
+    return ingest_wenli_dispatch_payload(normalized, atlas=atlas)
+
+
+def export_reified_operator_to_wenli_growth(
+    op_spec: OperatorSpec,
+    *,
+    horizon_id: str,
+    target_struct_node: str = "经验展开",
+    provenance_note: str = "",
+    timestamp: str = "",
+) -> dict[str, Any]:
+    """Export a reified `S2` `OperatorSpec` into the canonical `wenli_growth.py` `CalibratedEdge [S2]` schema."""
+    validate_operator_firewall(op_spec)
+    _reject_float_recursive(horizon_id, "horizon_id")
+    clean_horizon = str(horizon_id).strip()
+    if not clean_horizon:
+        raise ValueError("export_reified_operator_to_wenli_growth requires non-empty horizon_id")
+    if op_spec.stratum in (Stratum.S3, Stratum.U):
+        raise Firewall2Error(
+            f"E_FW2_BLOCK: cannot export {op_spec.stratum.value} operator {op_spec.op_id!r} to wenli_growth"
+        )
+    if op_spec.stratum is Stratum.S1:
+        raise S1ImmutableError(
+            f"E_S1_IMMUTABLE: S1 core operator {op_spec.op_id!r} cannot be exported as an empirical S2 growth patch"
+        )
+    if op_spec.lean_anchors:
+        raise Firewall2Error("E_FW2_BLOCK: empirical S2 growth candidate must have lean_anchors == []")
+
+    node_name = op_spec.skin_for("zh") or op_spec.op_id
+    target_node = str(target_struct_node).strip() or "经验展开"
+    note_str = provenance_note.strip() or f"reified:{op_spec.op_id}:{op_spec.cluster}"
+    guard_payload = {
+        "kind": "LueV",
+        "scope": f"境:{clean_horizon}",
+        "predicate": f"{node_name} -> {target_node}",
+        "requires_probe": True,
+        "invalidated_by_horizons": [],
+    }
+    edge_id = f"sitop_cal_{op_spec.op_id.replace(':', '_')}_{clean_horizon}"
+    prov_basis = {
+        "edge_id": edge_id,
+        "node_name": node_name,
+        "target_struct_node": target_node,
+        "horizon": clean_horizon,
+        "literal": list(op_spec.idiom_delta.literal_op_ids) if op_spec.idiom_delta is not None else [op_spec.op_id],
+        "notes": [note_str],
+    }
+
+    try:
+        from daoli.semantic_compiler import wenli_growth
+
+        prov_sha = wenli_growth._canonical_sha256(prov_basis)  # type: ignore[attr-defined]
+        patch = wenli_growth.GrowthCandidatePatch(
+            edge_id=edge_id,
+            node_name=node_name,
+            target_struct_node=target_node,
+            horizon_guard=guard_payload,
+            provenance_sha256=prov_sha,
+            observation_count=1,
+            distinct_days=1,
+            timestamps=(timestamp,) if timestamp else (),
+            notes=(note_str,),
+        )
+        return patch.to_dict()
+    except Exception:
+        raw = json.dumps(prov_basis, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        prov_sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        return {
+            "tier": 3,
+            "edge_kind": "CalibratedEdge",
+            "edge_id": edge_id,
+            "node_name": node_name,
+            "target_struct_node": target_node,
+            "mode_base": "yan",
+            "stratum": "S2",
+            "status": "unmapped_yet_candidate",
+            "horizon_guard": guard_payload,
+            "provenance_sha256": prov_sha,
+            "observation_count": 1,
+            "distinct_days": 1,
+            "timestamps": [timestamp] if timestamp else [],
+            "notes": [note_str],
+            "outside_dcert": True,
+            "mutates_s1": False,
+            "lean_anchors": [],
+            "refines_edge": None,
+            "split_into": [],
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+
 __all__ = [
     "AtlasProjectionReport",
     "DEFAULT_SLOT_FIBER_ATLAS_PATH",
@@ -1074,6 +1232,8 @@ __all__ = [
     "WENLI5_SLOT_DISPATCH_SCHEMA",
     "build_reference_slot_fiber_atlas",
     "daoli_situation_to_space",
+    "export_reified_operator_to_wenli_growth",
+    "ingest_unified_pipeline_payload",
     "ingest_wenli_dispatch_payload",
     "load_slot_fiber_atlas",
     "project_atlas_to_operators",

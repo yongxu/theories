@@ -106,6 +106,15 @@ impl SmtExpr {
                             match val {
                                 Value::Bool(b) => vals.push(SmtExpr::BoolLit(*b)),
                                 Value::String(s) => vals.push(SmtExpr::LabelLit(s.clone())),
+                                Value::Object(_) if val.get("tag").is_none() && val.get("num").is_some() && val.get("den").is_some() => {
+                                    let n = val.text("num").map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
+                                    let d = val.text("den").map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
+                                    if d.starts_with('-') || d == "0" {
+                                        return Err(SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"));
+                                    }
+                                    let r = Rat::from_strings_normalized(n, d).map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
+                                    vals.push(SmtExpr::RatLit(r));
+                                }
                                 _ => {
                                     let r = Rat::from_value(val).map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
                                     vals.push(SmtExpr::RatLit(r));
@@ -115,8 +124,26 @@ impl SmtExpr {
                         "rat" => {
                             let n = v.text("num").map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
                             let d = v.text("den").map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
-                            let r = Rat::strict(n, d).map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
+                            if d.starts_with('-') || d == "0" {
+                                return Err(SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"));
+                            }
+                            let r = Rat::from_strings_normalized(n, d).map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
                             vals.push(SmtExpr::RatLit(r));
+                        }
+                        "atom" => {
+                            let pred = v.text("pred").map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
+                            if pred.is_empty() {
+                                return Err(SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"));
+                            }
+                            let args = v.at("args").and_then(|a| a.array()).map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
+                            if args.is_empty() {
+                                vals.push(SmtExpr::Var(pred.to_string()));
+                            } else {
+                                stack.push(Frame::BuildNary(format!("atom:{pred}"), args.len()));
+                                for a in args.iter().rev() {
+                                    stack.push(Frame::Visit(a, depth + 1));
+                                }
+                            }
                         }
                         "not" | "neg" => {
                             let arg = v.at("arg").map_err(|_| SmtError::SchemaInvalid("COMPILE_ERROR:SCHEMA_INVALID"))?;
@@ -259,6 +286,32 @@ impl SmtExpr {
                             func: op[3..].to_string(),
                             args,
                         },
+                        _ if op.starts_with("atom:") => {
+                            let pred = &op[5..];
+                            let mut simple_names: Option<Vec<String>> = Some(Vec::with_capacity(args.len()));
+                            for a in &args {
+                                match a {
+                                    SmtExpr::Var(s) | SmtExpr::LabelLit(s) => {
+                                        if let Some(ref mut v) = simple_names {
+                                            v.push(s.clone());
+                                        }
+                                    }
+                                    _ => {
+                                        simple_names = None;
+                                        break;
+                                    }
+                                }
+                            }
+                            if let Some(names) = simple_names {
+                                let joined = names.join(",");
+                                SmtExpr::Var(format!("{pred}({joined})"))
+                            } else {
+                                SmtExpr::UfApp {
+                                    func: pred.to_string(),
+                                    args,
+                                }
+                            }
+                        }
                         _ if op.starts_with("wall:") => SmtExpr::OutOfWall {
                             op: op[5..].to_string(),
                             args,

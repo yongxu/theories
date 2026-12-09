@@ -70,6 +70,8 @@ from tools.thought_microscope.wenli5_adapter import (
     WENLI5_ATLAS_SCHEMA_VERSION,
     WENLI5_SLOT_DISPATCH_SCHEMA,
     build_reference_slot_fiber_atlas,
+    export_reified_operator_to_wenli_growth,
+    ingest_unified_pipeline_payload,
     ingest_wenli_dispatch_payload,
     load_slot_fiber_atlas,
     project_atlas_to_operators,
@@ -1022,6 +1024,47 @@ class StaticHygieneCliWebAndScopeWallTests(unittest.TestCase):
         _ = list_scenarios()
         _ = compose_tokens(["使", "观"], script="zh")
         _ = redirect_stderr  # keep import exercised cleanly
+
+    def test_wenli_fold_unified_pipeline_ingest_and_growth_export(self) -> None:
+        from daoli.semantic_compiler import wenli_pipeline
+
+        rep = wenli_pipeline.run_wenli_pipeline("假如抓则稳", include_kernel=False, prefer_wasm=True)
+        proj = ingest_unified_pipeline_payload(rep.to_dict())
+        self.assertIn("?op_如", proj.unmapped_loci)
+        self.assertTrue(any(op.unmapped_tokens == ("如",) for op in proj.operators))
+
+        ops = default_operator_set()
+        reified = ops.reify(
+            "op_pipe_reify_test",
+            {"zh": "探险", "en": "probe_cliff", "sym": "ProbeCliff"},
+            ["观", "衡"],
+            stratum="S2",
+            provenance="cliff_test",
+        )
+        exported = ops.export_reified_for_wenli_growth(
+            reified.op_id,
+            horizon_id="悬崖观测",
+            target_struct_node="刚体承重",
+        )
+        self.assertEqual(exported["tier"], 3)
+        self.assertEqual(exported["edge_kind"], "CalibratedEdge")
+        self.assertEqual(exported["stratum"], "S2")
+        self.assertTrue(exported["outside_dcert"])
+        self.assertFalse(exported["mutates_s1"])
+        self.assertEqual(exported["lean_anchors"], [])
+        self.assertEqual(exported["overall_certification"], CERTIFICATION_FIREWALL)
+
+        with self.assertRaises(S1ImmutableError):
+            core_s1 = ops.require("op_intervene_cause")
+            export_reified_operator_to_wenli_growth(core_s1, horizon_id="h1")
+        s3_op = ops.reify(
+            "op_s3_normative_test",
+            {"zh": "立愿", "en": "vow_open", "sym": "Vow"},
+            ["立"],
+            stratum="S3",
+        )
+        with self.assertRaises(Firewall2Error):
+            export_reified_operator_to_wenli_growth(s3_op, horizon_id="h1")
 
 
 if __name__ == "__main__":

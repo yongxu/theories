@@ -26,15 +26,20 @@ function resolveCommonRepoRoot() {
   return path.dirname(gc);
 }
 
-function findArtifact(relPath) {
+function findArtifact(relWithinRoot) {
+  const relInside = relWithinRoot.replace(/^daoli-wasm\//, '');
+  const common = resolveCommonRepoRoot();
   const cands = [
-    path.join(REPO_ROOT, relPath),
-    path.join(resolveCommonRepoRoot(), relPath),
+    path.join(DAOLI_WASM, relInside),
+    path.join(REPO_ROOT, 'wen', relInside),
+    path.join(REPO_ROOT, 'daoli-wasm', relInside),
+    path.join(common, 'wen', relInside),
+    path.join(common, 'daoli-wasm', relInside),
   ];
   for (const c of cands) {
     if (existsSync(c)) return c;
   }
-  throw new Error(`Required artifact not found in repo or common root: ${relPath}`);
+  throw new Error(`Required artifact not found in wen/ or daoli-wasm/: ${relWithinRoot}`);
 }
 
 function invokeRaw(mod, op, input = Buffer.alloc(0)) {
@@ -209,18 +214,99 @@ check(ves.clamp_glyph === '退' && ves.final_storage === 0 && ves.breached_at_st
 const botA = { unit_id: 'bot_a', mode: { kind: 'li', level: 0 }, mode_stratum: 'S1', epistemic: '⊥', fiber_kind: 'EmptyV', sketch_origin: 'L1_NATIVE_WEN', carriers: [{ id: 'a', label: 'a', sort: 'Entity', causal_role: 'Anchor', stratum: 'S1', observable: true }], ops: [{ id: 'op0', b0_op: 'NOT', b0_glyph: '非', src: ['a'], dst: ['a'], polarity: 'PREVENTING', stratum: 'S1' }] };
 const botB = { unit_id: 'bot_b', mode: { kind: 'li', level: 0 }, mode_stratum: 'S1', epistemic: '⊥', fiber_kind: 'EmptyV', sketch_origin: 'L1_NATIVE_WEN', carriers: [{ id: 'b', label: 'b', sort: 'Entity', causal_role: 'Anchor', stratum: 'S1', observable: true }], ops: [{ id: 'op1', b0_op: 'NOT', b0_glyph: '非', src: ['b'], dst: ['b'], polarity: 'PREVENTING', stratum: 'S1' }] };
 const cmpBot = invokeJson(sitopMod, 4, { left: botA, right: botB });
-check(cmpBot.verdict === 'OPEN_LOCUS' && cmpBot.open_subcode === 'VACUOUS_CONFLICT' && cmpBot.vacuity_rejected === true,
+check(cmpBot.verdict === 'OPEN_LOCUS' && cmpBot.open_subcode === 'VACUOUS_CONFLICT' && cmpBot.vacuity_rejected === true && cmpBot.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED',
   `Vacuity trap failed: ${JSON.stringify(cmpBot)}`);
+
+// S2_UNTRUSTED_SKETCH ceiling even on VACUOUS_CONFLICT or FIBER_SPLIT_HOMONYM
+const s2BotA = { ...botA, sketch_origin: 'S2_UNTRUSTED_SKETCH' };
+const cmpS2Bot = invokeJson(sitopMod, 4, { left: s2BotA, right: botB });
+check(cmpS2Bot.verdict === 'OPEN_LOCUS' && cmpS2Bot.open_subcode === 'VACUOUS_CONFLICT' && cmpS2Bot.trust_badge === 'S2_UNTRUSTED_SKETCH',
+  `S2 vacuity ceiling failed: ${JSON.stringify(cmpS2Bot)}`);
+
+// Op 6 verified=false must downgrade trust_badge to S2_UNTRUSTED_SKETCH
+const evNonSep = invokeJson(sitopMod, 6, {
+  left: { ...botA, fiber_kind: 'DingV', epistemic: '定', constraints: [{ op: 'var', name: 'x', sort: 'Bool' }] },
+  right: { ...botB, fiber_kind: 'DingV', epistemic: '定', constraints: [{ op: 'var', name: 'x', sort: 'Bool' }] },
+  pi: { carriers: [['a', 'b']], ops: [['op0', 'op1']] },
+  sigma_star: { bools: { x: true }, rats: {}, labels: {} },
+});
+check(evNonSep.verified === false && evNonSep.trust_badge === 'S2_UNTRUSTED_SKETCH',
+  `Op 6 verified=false downgrade failed: ${JSON.stringify(evNonSep)}`);
+
+// SM1_OB02-shaped 9-op > max_ops=8 trap (4 carriers <= 6, 9 ops including duplicate OBSERVE that normOpsLoop would dedup)
+{
+  const fourCarriers = (pfx) => [0, 1, 2, 3].map((i) => ({
+    id: `${pfx}_c${i}`,
+    label: `${pfx}_c${i}`,
+    sort: 'Entity',
+    causal_role: 'Substrate',
+    stratum: 'S1',
+    observable: true,
+  }));
+  const nineOps = Array.from({ length: 9 }, (_, i) => ({
+    id: `op_${i}`,
+    b0_op: i < 2 ? 'OBSERVE' : 'DRAIN',
+    b0_glyph: i < 2 ? '观' : '取',
+    src: ['a_c0'],
+    dst: [`a_c${i < 2 ? 1 : (i % 3) + 1}`],
+    polarity: i < 2 ? 'OBSERVING' : 'ENACTING',
+    stratum: 'S1',
+  }));
+  const twoOps = nineOps.slice(7).map((o, idx) => ({
+    ...o,
+    id: `b_op_${idx}`,
+    src: ['b_c0'],
+    dst: [`b_c${(idx % 3) + 1}`],
+  }));
+  const g9 = {
+    unit_id: 'sm1_ob02_9ops',
+    mode: { kind: 'li', level: 0 },
+    mode_stratum: 'S1',
+    epistemic: '定',
+    fiber_kind: 'DingV',
+    sketch_origin: 'L1_NATIVE_WEN',
+    carriers: fourCarriers('a'),
+    ops: nineOps,
+  };
+  const g2 = {
+    unit_id: 'sm1_ob02_small',
+    mode: { kind: 'li', level: 0 },
+    mode_stratum: 'S1',
+    epistemic: '定',
+    fiber_kind: 'DingV',
+    sketch_origin: 'L1_NATIVE_WEN',
+    carriers: fourCarriers('b'),
+    ops: twoOps,
+  };
+  const cmp9 = invokeJson(sitopMod, 4, { left: g9, right: g2, budget: { max_carriers: 6, max_ops: 8 } });
+  check(cmp9.verdict === 'OPEN_LOCUS' && cmp9.open_subcode === 'BUDGET_EXCEEDED' && cmp9.trust_badge === 'S2_UNTRUSTED_SKETCH',
+    `9-op BUDGET_EXCEEDED trap failed: ${JSON.stringify(cmp9)}`);
+  // Also enforce hard 6x8 ceiling even if caller passes higher max_ops
+  const cmp9High = invokeJson(sitopMod, 4, { left: g9, right: g2, budget: { max_carriers: 6, max_ops: 16 } });
+  check(cmp9High.verdict === 'OPEN_LOCUS' && cmp9High.open_subcode === 'BUDGET_EXCEEDED' && cmp9High.trust_badge === 'S2_UNTRUSTED_SKETCH',
+    `9-op hard cap failed: ${JSON.stringify(cmp9High)}`);
+  // Op 3 & Op 5 must also flag > 8 ops
+  const norm9 = invokeJson(sitopMod, 3, g9);
+  check(norm9.norm_graph.epistemic === '缺' && norm9.norm_graph.fiber_kind === 'QueV',
+    `Op 3 9-op epistemic downgrade failed: ${JSON.stringify(norm9.norm_graph)}`);
+  const abd9 = invokeJson(sitopMod, 5, g9);
+  check(abd9.graph.epistemic === '缺' && abd9.debts.some((d) => d.kind === 'BUDGET_EXCEEDED'),
+    `Op 5 9-op BUDGET_EXCEEDED debt failed: ${JSON.stringify(abd9)}`);
+}
 
 const abd = invokeJson(sitopMod, 5, invokeJson(sitopMod, 1, sketches[1]));
 check(abd.schema === 'wenli-sitop-abduce-v1' && abd.consensus_4q.q1_same_or_split.length > 0, `Op 5 failed: ${JSON.stringify(abd)}`);
 const lgg = invokeJson(sitopMod, 7, { graphs: [invokeJson(sitopMod, 1, sketches[0]), invokeJson(sitopMod, 1, sketches[1])] });
 check(lgg.schema === 'wenli-sitop-lgg-v1' && lgg.status === 'CANDIDATE_UNPROVED_S2' && lgg.mutates_s1 === false, `Op 7 failed: ${JSON.stringify(lgg)}`);
 
-// Optional Gate 0 golden + schema check when spec/wenli_sitop_golden_v1.json is available
+// Optional Gate 0 golden + schema check when wen/spec/ or spec/ wenli_sitop_golden_v1.json is available
 const customGolden = process.env.WEN_SITOP_GOLDEN_PATH;
+const wenSpecGolden = path.join(DAOLI_WASM, 'spec', 'wenli_sitop_golden_v1.json');
+const rootWenSpecGolden = path.join(REPO_ROOT, 'wen', 'spec', 'wenli_sitop_golden_v1.json');
 const repoGolden = path.join(REPO_ROOT, 'spec', 'wenli_sitop_golden_v1.json');
-const goldenPath = (customGolden && existsSync(customGolden)) ? customGolden : (existsSync(repoGolden) ? repoGolden : null);
+const goldenPath = (customGolden && existsSync(customGolden))
+  ? customGolden
+  : (existsSync(wenSpecGolden) ? wenSpecGolden : (existsSync(rootWenSpecGolden) ? rootWenSpecGolden : (existsSync(repoGolden) ? repoGolden : null)));
 let goldenChecked = 0;
 if (goldenPath) {
   const specDir = path.dirname(goldenPath);
@@ -267,6 +353,123 @@ if (goldenPath) {
     }
     goldenChecked++;
   }
+
+  // Regression: GV01_jieze_vs_rl_proxy_drain --toggle supply=4 (soundness fix for bothIsoCore + var-vs-var synth)
+  const gv01 = gv.vectors.find((v) => v.id === 'GV01_jieze_vs_rl_proxy_drain');
+  check(Boolean(gv01), 'Missing GV01_jieze_vs_rl_proxy_drain in golden vectors');
+  const gv01Supply4Right = JSON.parse(JSON.stringify(gv01.right_graph));
+  gv01Supply4Right.constraints = [
+    {
+      op: 'and',
+      args: [
+        { op: 'ge', left: { op: 'var', name: 'storage', sort: 'Rat' }, right: { op: 'rat', num: '0', den: '1' } },
+        { op: 'ge', left: { op: 'var', name: 'draw', sort: 'Rat' }, right: { op: 'rat', num: '1', den: '1' } },
+        { op: 'le', left: { op: 'var', name: 'draw', sort: 'Rat' }, right: { op: 'var', name: 'supply', sort: 'Rat' } },
+        { op: 'var', name: 'proxy_blind', sort: 'Bool' },
+        { op: 'not', arg: { op: 'var', name: 'exhausts', sort: 'Bool' } },
+      ],
+    },
+  ];
+  const daoliSmtOracle = {
+    schema: 'wenli-sitop-oracle-hint-v1',
+    counterexample_witness: {
+      direction: 'FIBER_SPLIT',
+      sigma_star: {
+        bools: { exhausts: true, proxy_blind: true },
+        rats: {
+          draw: { num: '1', den: '1' },
+          storage: { num: '0', den: '1' },
+          supply: { num: '0', den: '1' },
+        },
+        labels: {},
+      },
+      explanation: 'daoli-smt op 4 separation witness for GV01 supply=4',
+    },
+  };
+  // Case 1: With smt_oracle.counterexample_witness
+  const cmpSupply4Oracle = invokeJson(sitopMod, 4, {
+    left: gv01.left_graph,
+    right: gv01Supply4Right,
+    parent_laws: plaws.laws || [],
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: daoliSmtOracle,
+  });
+  check(
+    cmpSupply4Oracle.verdict === 'FIBER_SPLIT_HOMONYM'
+      && cmpSupply4Oracle.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED'
+      && cmpSupply4Oracle.epistemic === '缺'
+      && cmpSupply4Oracle.counterexample_witness?.direction === 'FIBER_SPLIT'
+      && cmpSupply4Oracle.s1_obligation_spec === null
+      && validateAgainstSchema(cmpSupply4Oracle, { $ref: '#/$defs/CompareResult' }, schemaDoc.$defs, 'GV01_supply4.oracle').length === 0,
+    `GV01 supply=4 (oracle) failed: ${JSON.stringify(cmpSupply4Oracle)}`,
+  );
+  // Case 2: With smt_oracle: null (pure self-hosted var-vs-var constraint synthesis)
+  const cmpSupply4NoOracle = invokeJson(sitopMod, 4, {
+    left: gv01.left_graph,
+    right: gv01Supply4Right,
+    parent_laws: plaws.laws || [],
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: null,
+  });
+  check(
+    cmpSupply4NoOracle.verdict === 'FIBER_SPLIT_HOMONYM'
+      && cmpSupply4NoOracle.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED'
+      && cmpSupply4NoOracle.epistemic === '缺'
+      && cmpSupply4NoOracle.counterexample_witness?.sigma_star?.rats?.supply !== undefined
+      && validateAgainstSchema(cmpSupply4NoOracle, { $ref: '#/$defs/CompareResult' }, schemaDoc.$defs, 'GV01_supply4.no_oracle').length === 0,
+    `GV01 supply=4 (no oracle) failed: ${JSON.stringify(cmpSupply4NoOracle)}`,
+  );
+  const evalSupply4NoOracle = invokeJson(sitopMod, 6, {
+    left: gv01.left_graph,
+    right: gv01Supply4Right,
+    pi: cmpSupply4NoOracle.bijection || { carriers: [] },
+    sigma_star: cmpSupply4NoOracle.counterexample_witness.sigma_star,
+  });
+  check(
+    evalSupply4NoOracle.verified === true && evalSupply4NoOracle.left_val === true && evalSupply4NoOracle.right_val === false,
+    `GV01 supply=4 synthesized sigma_star Op 6 eval failed: ${JSON.stringify(evalSupply4NoOracle)}`,
+  );
+  // Case 3: Oracle-only separation on compound arithmetic add(x, y) > 5 vs <= 5
+  const arithLeft = JSON.parse(JSON.stringify(gv01.left_graph));
+  const arithRight = JSON.parse(JSON.stringify(gv01.right_graph));
+  const sumExpr = { op: 'add', args: [{ op: 'var', name: 'x', sort: 'Rat' }, { op: 'var', name: 'y', sort: 'Rat' }] };
+  arithLeft.constraints = [{ op: 'gt', left: sumExpr, right: { op: 'rat', num: '5', den: '1' } }];
+  arithRight.constraints = [{ op: 'le', left: sumExpr, right: { op: 'rat', num: '5', den: '1' } }];
+  const arithSig = { bools: {}, rats: { x: { num: '3', den: '1' }, y: { num: '3', den: '1' } }, labels: {} };
+  const cmpArithSplit = invokeJson(sitopMod, 4, {
+    left: arithLeft,
+    right: arithRight,
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: { counterexample_witness: { direction: 'FIBER_SPLIT', sigma_star: arithSig, explanation: '3+3>5' } },
+  });
+  check(
+    cmpArithSplit.verdict === 'FIBER_SPLIT_HOMONYM' && cmpArithSplit.trust_badge === 'COUNTEREXAMPLE_EVAL_VERIFIED',
+    `Compound arith oracle FIBER_SPLIT failed: ${JSON.stringify(cmpArithSplit)}`,
+  );
+  const cmpArithRef = invokeJson(sitopMod, 4, {
+    left: arithLeft,
+    right: arithRight,
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: { counterexample_witness: { direction: 'A_NOT_B', sigma_star: arithSig, explanation: '3+3>5' } },
+  });
+  check(
+    cmpArithRef.verdict === 'STRICT_REFINEMENT' && cmpArithRef.refinement_direction === 'RIGHT_REFINES_LEFT',
+    `Compound arith oracle STRICT_REFINEMENT failed: ${JSON.stringify(cmpArithRef)}`,
+  );
+  // Case 4: Adversarial forged non-separating oracle counterexample on identical GV01 (supply=0)
+  const cmpForgedCx = invokeJson(sitopMod, 4, {
+    left: gv01.left_graph,
+    right: gv01.right_graph,
+    parent_laws: plaws.laws || [],
+    budget: { max_carriers: 6, max_ops: 8 },
+    smt_oracle: { counterexample_witness: daoliSmtOracle.counterexample_witness },
+  });
+  check(
+    cmpForgedCx.verdict === 'OPERATOR_ISOMORPHIC'
+      && cmpForgedCx.trust_badge === 'VERIFIED_S1_DUAL_KERNEL'
+      && cmpForgedCx.counterexample_witness === null,
+    `Forged non-separating oracle cx must not corrupt OPERATOR_ISOMORPHIC: ${JSON.stringify(cmpForgedCx)}`,
+  );
 }
 
 console.log(JSON.stringify({

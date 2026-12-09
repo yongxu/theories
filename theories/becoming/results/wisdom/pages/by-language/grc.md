@@ -29,7 +29,7 @@
 | [greek/presocratic/heraclitean](../by-system/greek.md) | 12 | 12 | 13 |
 | [greek/presocratic/milesian](../by-system/greek.md) | 1 | 1 | 1 |
 | [greek/pyrrhonist](../by-system/greek.md) | 6 | 6 | 7 |
-| [greek/stoic/epictetan](../by-system/greek.md) | 2 | 2 | 2 |
+| [greek/stoic/epictetan](../by-system/greek.md) | 3 | 3 | 4 |
 | [greek/stoic/hieroclean](../by-system/greek.md) | 1 | 1 | 1 |
 | [roman/stoic/antonine](../by-system/roman.md) | 1 | 1 | 1 |
 
@@ -289,6 +289,21 @@
 - `s-greek-epictetus-death-judgment` · independent line `s-greek-epictetus-death-judgment` · [greek/stoic/epictetan](../by-system/greek.md)
 - Source: Epictetus, Handbook (compiled by Arrian), 5, Elizabeth Carter, English translation
 - [dt-ending-and-letting-go](../dt-ending-and-letting-go.md) · **divergence** · **checked** by a second reader
+
+
+## [dt-practical-wisdom](../dt-practical-wisdom.md)
+
+<span lang="grc-Grek">τὰ μέν ἐστιν ἐφʼ ἡμῖν, τὰ δὲ οὐκ ἐφʼ ἡμῖν</span>
+
+- `s-greek-epictetus-control` · independent line `s-greek-epictetus-control` · [greek/stoic/epictetan](../by-system/greek.md)
+- Source: Epictetus, Handbook (compiled by Arrian), 1.1–5, Heinrich Schenkl, Teubner, 1916, Greek (Perseus)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — ἐφʼ ἡμῖν vs οὐκ ἐφʼ ἡμῖν (dichotomy of control)
+
+<span lang="grc-Grek">μὴ ζήτει τὰ γινόμενα γίνεσθαι ὡς θέλεις, ἀλλὰ θέλε τὰ γινόμενα ὡς γίνεται καὶ εὐροήσεις.</span>
+
+- `s-meth1-epictetus-enchiridion-8` · independent line `s-meth1-epictetus-enchiridion-8` · [greek/stoic/epictetan](../by-system/greek.md)
+- Source: Epictetus, Handbook (compiled by Arrian), 8
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — θέλε τὰ γινόμενα ὡς γίνεται (accepting fixed boundary conditions)
 
 
 ## [endogenous-order-scope-coevolution-and-nash](../endogenous-order-scope-coevolution-and-nash.md)

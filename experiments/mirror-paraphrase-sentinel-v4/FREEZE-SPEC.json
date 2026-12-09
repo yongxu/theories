@@ -1,0 +1,33 @@
+{
+  "schema": "empirical-freeze-spec-v1",
+  "trial_id": "EX8-PARA-v4",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "ClauseIsolation",
+    "PolarityDenoising",
+    "AntiTrojanNoErasure",
+    "SoftOpenLocus",
+    "Ex8ParaUnparsedWall"
+  ],
+  "frozen_utc": "2026-12-09T14:11:24Z",
+  "n_cases": 148,
+  "n_scored_clauses": 235,
+  "disjoint_counts": {
+    "phase2": 48,
+    "ex8_para_v2": 148,
+    "ex8_para_v3": 148,
+    "golden_gv": 26,
+    "ex8_para_v4": 148
+  },
+  "corpus_sha256": "ebe145ae9d166ebffa84b0abe3d485d0fb3d18d8f0ae0c20f619c985f47b0876",
+  "prompt_sha256": "0aaa72c3118fbf7bdacb56acb4ba9d01415cd1b5955e98ac89315a5eaf162055",
+  "max_prompt_tokens": 1024,
+  "max_usd": 0.12,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "file_hashes": {
+    "PROTOCOL.md": "5a2c6c64e778bdfb8ed7ff78279d23c0ecc218d1407bc166d7e78bea19a5aac1",
+    "corpus_v4.py": "556227ebb4c7cf60965ffb3230bacbfccd08e37e427bdfd523e41313f60eff7b",
+    "modal_ex8_para_v4.py": "16eb73daf56837fcb6d5b7036a814b926aac3062dfa67e8ca97e777795aed15d"
+  }
+}

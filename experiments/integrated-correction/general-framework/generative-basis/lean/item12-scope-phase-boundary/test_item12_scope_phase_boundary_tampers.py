@@ -407,6 +407,63 @@ class TestItem12ScopePhaseBoundaryTampers(unittest.TestCase):
                     expected_theorems=frozenset({"onlyBasicFPBridge", "first_principles_grand_unification_master"}),
                 )
 
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_24_rejects_missing_noneq_flow_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingNonEqFlow.lean"
+            p.write_text("theorem onlyBasicNonEq : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*nonequilibrium_flow_quasipotential_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingNonEqFlow",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicNonEq", "nonequilibrium_flow_quasipotential_master"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_25_rejects_missing_langevin_sgd_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingLangevinSGD.lean"
+            p.write_text("theorem onlyBasicLangevin : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*continuous_langevin_nonconvex_sgd_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingLangevinSGD",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicLangevin", "continuous_langevin_nonconvex_sgd_master"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_26_rejects_missing_dynamic_graph_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingDynamicGraph.lean"
+            p.write_text("theorem onlyBasicDynGraph : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*dynamic_graph_spectral_emergence_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingDynamicGraph",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicDynGraph", "dynamic_graph_spectral_emergence_master"}),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

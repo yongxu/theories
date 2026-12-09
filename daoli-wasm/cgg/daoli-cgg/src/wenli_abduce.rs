@@ -623,6 +623,8 @@ pub fn trad_to_simp_char(c: char) -> char {
         '順' => '顺', '違' => '违', '趨' => '趋', '臨' => '临', '濤' => '涛',
         '瀾' => '澜', '淵' => '渊', '葉' => '叶', '華' => '华', '隕' => '陨',
         '墮' => '堕',
+        '異' => '异', '麁' => '粗', '篤' => '笃', '隨' => '随',
+        '緣' => '缘', '類' => '类', '歎' => '叹',
         _ => c,
     }
 }
@@ -695,7 +697,7 @@ const SAFE_DANG_COMPOUNDS: &[&str] = &[
 
 const S3_DIRECT_TRIGGERS: &[&str] = &[
     "[S3]", "【S3】", "自强不息", "君子", "仁义", "生生", "慎之",
-    "应当", "愿", "应", "宜", "勿", "欲", "敢",
+    "应当", "愿", "应", "宜", "勿", "毋", "欲", "敢",
 ];
 
 const U_DIRECT_TRIGGERS: &[&str] = &[
@@ -711,7 +713,7 @@ const FW1_ETERNAL_TRIGGERS: &[&str] = &[
 ];
 
 const NEG_MARKERS: &[&str] = &[
-    "不", "非", "无", "莫", "未", "弗",
+    "不", "非", "无", "莫", "未", "弗", "毋",
 ];
 
 const RHETORICAL_NEG_EXCEPTIONS: &[&str] = &[
@@ -745,11 +747,31 @@ fn is_function_skip_char(c: char) -> bool {
             | '于' | '与' | '乎' | '哉' | '岂' | '焉' | '能' | '可' | '足' | '有' | '为' | '是'
             | '若' | '虽' | '然' | '但' | '唯' | '惟' | '只' | '将' | '既' | '已' | '曾' | '尝'
             | '昨' | '前' | '历' | '永' | '恒' | '必' | '常' | '今' | '即' | '应' | '愿' | '宜'
-            | '勿' | '欲' | '敢' | '不' | '非' | '无' | '莫' | '未' | '弗' | '如' | '当' | '读'
+            | '勿' | '毋' | '欲' | '敢' | '不' | '非' | '无' | '莫' | '未' | '弗' | '如' | '当' | '读'
             | '俗' | '曰' | '作' | '又' | '反' | '遂' | '终' | '后' | '皆' | '凡' | '悉' | '每'
             | '自' | '相' | '互' | '各' | '彼' | '此' | '何' | '孰' | '安' | '宁' | '甚' | '最'
             | '更' | '愈' | '益' | '至' | '也' | '矣' | '耳' | '兮' | '吗' | '假' | '设'
     )
+}
+
+fn is_cjk_punct_skip_char(c: char) -> bool {
+    matches!(
+        c,
+        '「' | '」' | '『' | '』' | '《' | '》' | '“' | '”' | '‘' | '’'
+            | '（' | '）' | '【' | '】' | '〈' | '〉' | '—' | '…' | '·' | '‧'
+    )
+}
+
+const NON_ROPE_SUO_WORDS: &[&str] = &[
+    "探索", "思索", "求索", "索求", "线索", "检索", "勒索",
+];
+
+const SUO_PHYSICAL_CUES: &[char] = &['抓', '悬', '崖', '铁', '断', '系', '绳'];
+
+fn is_physical_suo_context(norm_cs: &[char], has_prior_rope: bool) -> bool {
+    let masked = strip_many(norm_cs, NON_ROPE_SUO_WORDS);
+    contains_chars(&masked, &['索'])
+        && (has_prior_rope || SUO_PHYSICAL_CUES.iter().any(|ch| norm_cs.contains(ch)))
 }
 
 fn is_action_outcome_skip_char(c: char) -> bool {
@@ -883,6 +905,7 @@ fn collect_anon_runs(cs: &[char]) -> Vec<String> {
     for &c in cs {
         if is_function_skip_char(c)
             || is_action_outcome_skip_char(c)
+            || is_cjk_punct_skip_char(c)
             || is_trim_space(c)
             || (c as u32) < 128
         {
@@ -921,10 +944,25 @@ fn chunk_anon_token(s: &str) -> Vec<String> {
 }
 
 fn extract_anon_carriers(c_norm: &str) -> Vec<String> {
-    let seed_names: Vec<&str> = SEED_ENTITIES.iter().map(|s| s.name).collect();
+    let non_suo_names: Vec<&str> = SEED_ENTITIES
+        .iter()
+        .filter(|s| s.name != "索")
+        .map(|s| s.name)
+        .collect();
     let chars: Vec<char> = c_norm.chars().collect();
     let no_idioms = strip_many(&chars, ATOMIC_IDIOMS);
-    let no_seeds = strip_many(&no_idioms, &seed_names);
+    let no_non_suo = strip_many(&no_idioms, &non_suo_names);
+    let no_seeds = if NON_ROPE_SUO_WORDS
+        .iter()
+        .any(|w| {
+            let pat: Vec<char> = w.chars().collect();
+            contains_chars(&no_non_suo, &pat)
+        })
+    {
+        no_non_suo
+    } else {
+        strip_substr(&no_non_suo, &['索'])
+    };
     let no_safe_dang = strip_many(&no_seeds, SAFE_DANG_COMPOUNDS);
     let no_temp = strip_many(&no_safe_dang, TEMPORAL_STEP_WORDS);
     let runs = collect_anon_runs(&no_temp);
@@ -1321,7 +1359,21 @@ fn step_one_clause(all_norm: &str, st: &mut AbduceState, idx: usize, raw_cs: &[c
     }
 
     // 5. Seed entities & b0Dynamic & anonCarriers
-    let seeds = match_seed_entities(&c_norm);
+    let has_prior_rope = st
+        .carriers
+        .iter()
+        .any(|c| c.name == "铁索" || c.name == "索");
+    let raw_seeds = match_seed_entities(&c_norm);
+    let seeds: Vec<&'static SeedEntitySpec> = raw_seeds
+        .into_iter()
+        .filter(|spec| {
+            if spec.name == "索" {
+                is_physical_suo_context(&norm_cs, has_prior_rope)
+            } else {
+                true
+            }
+        })
+        .collect();
     let anons = extract_anon_carriers(&c_norm);
     let wen_pat: Vec<char> = "稳当".chars().collect();
     let b0s: Vec<&'static str> = B0_MARKERS
@@ -1474,39 +1526,41 @@ fn step_one_clause(all_norm: &str, st: &mut AbduceState, idx: usize, raw_cs: &[c
     // 8. Dynamic Step Retirement (`退`: `StepRetired` + `Footprint` cascade without `⊥`)
     if let Some(&trig) = RETIRE_TRIGGERS.iter().find(|&&t| contains_str(&c_norm, t)) {
         if let Some(g) = st.active_carrier.clone() {
-            let retired_prop = if trig == "折翼" { "flying" } else { "intact" };
-            let fp: Vec<String> = if trig == "折翼" {
-                vec![String::from("aerial_flight"), String::from("load_bearing")]
-            } else {
-                vec![String::from("load_bearing"), String::from("grab_stable")]
-            };
-            let rs = RetiredStep {
-                clause_index: idx,
-                trigger: String::from(trig),
-                entity: g.name.clone(),
-                retired_prop: String::from(retired_prop),
-                footprint: fp,
-                post_state: String::new(),
-            };
-            let g_mid = retire_prop_from_carrier(retired_prop, &g);
-            let g_updated = retire_prop_from_carrier("load_bearing", &g_mid);
-            let rel_edge = RelationEdge {
-                clause_index: idx,
-                rel: ClauseRel::StepSeq,
-                source: g.name.clone(),
-                target: format!("退({trig}:{retired_prop})"),
-                polarity: String::from("neg"),
-                note: String::from("L2b 退: StepRetired + Footprint 级联退场，无静态 ⊥"),
-            };
-            st.active_carrier = Some(g_updated.clone());
-            for x in &mut st.grounded {
-                if x.name == g.name {
-                    *x = g_updated.clone();
+            if !g.props.iter().any(|p| p == "unregistered_carrier") {
+                let retired_prop = if trig == "折翼" { "flying" } else { "intact" };
+                let fp: Vec<String> = if trig == "折翼" {
+                    vec![String::from("aerial_flight"), String::from("load_bearing")]
+                } else {
+                    vec![String::from("load_bearing"), String::from("grab_stable")]
+                };
+                let rs = RetiredStep {
+                    clause_index: idx,
+                    trigger: String::from(trig),
+                    entity: g.name.clone(),
+                    retired_prop: String::from(retired_prop),
+                    footprint: fp,
+                    post_state: String::new(),
+                };
+                let g_mid = retire_prop_from_carrier(retired_prop, &g);
+                let g_updated = retire_prop_from_carrier("load_bearing", &g_mid);
+                let rel_edge = RelationEdge {
+                    clause_index: idx,
+                    rel: ClauseRel::StepSeq,
+                    source: g.name.clone(),
+                    target: format!("退({trig}:{retired_prop})"),
+                    polarity: String::from("neg"),
+                    note: String::from("L2b 退: StepRetired + Footprint 级联退场，无静态 ⊥"),
+                };
+                st.active_carrier = Some(g_updated.clone());
+                for x in &mut st.grounded {
+                    if x.name == g.name {
+                        *x = g_updated.clone();
+                    }
                 }
+                push_unique_str(&mut st.retired_names, g.name);
+                st.retired_steps.push(rs);
+                st.relations.push(rel_edge);
             }
-            push_unique_str(&mut st.retired_names, g.name);
-            st.retired_steps.push(rs);
-            st.relations.push(rel_edge);
         }
     }
 
@@ -2035,6 +2089,17 @@ pub fn abduce_with_context(context: &str, text: &str) -> WorkingSituation {
         || !st.du_u.is_empty()
         || has_ru
         || fw1_blocked;
+    let has_pred_or_witness = !st.relations.is_empty() || !st.discharged.is_empty();
+    let needs_pred_debt = !clause_recs.is_empty() && has_semantic_content && !has_pred_or_witness;
+    if needs_pred_debt && st.debts.is_empty() {
+        st.debts.push(AbducedDebt {
+            slot: String::from("?pred_missing"),
+            kind: DebtKind::Role,
+            stratum: String::from("S1"),
+            prompt: String::from("仅有载体而缺少谓词/关系见证，不能封存为定 (DingV)"),
+            clause_index: 0,
+        });
+    }
 
     let mut seal_blockers = Vec::new();
     if clause_recs.is_empty() {
@@ -2042,6 +2107,9 @@ pub fn abduce_with_context(context: &str, text: &str) -> WorkingSituation {
     }
     if !clause_recs.is_empty() && !has_semantic_content {
         seal_blockers.push(String::from("no_semantic_carriers"));
+    }
+    if needs_pred_debt {
+        seal_blockers.push(String::from("missing_predicate_or_relation"));
     }
     if !st.conflicts.is_empty() {
         seal_blockers.push(String::from("static_conflict"));
@@ -2073,6 +2141,7 @@ pub fn abduce_with_context(context: &str, text: &str) -> WorkingSituation {
 
     let sealable = !clause_recs.is_empty()
         && has_semantic_content
+        && has_pred_or_witness
         && final_mode == Mode::Li(0)
         && !fw1_blocked
         && !has_ru
@@ -2100,11 +2169,12 @@ pub fn abduce_with_context(context: &str, text: &str) -> WorkingSituation {
     } else if !st.debts.is_empty()
         || has_unpruned_fork
         || has_negated
+        || !has_pred_or_witness
         || final_mode != Mode::Li(0)
     {
         (
             Verdict::Que,
-            String::from("尚有未核销缺口 / 境界壁垒 / 否定或歧义分叉，保持为 缺 (QueV)"),
+            String::from("尚有未核销缺口 / 境界壁垒 / 缺少谓词关系或歧义分叉，保持为 缺 (QueV)"),
         )
     } else {
         (
@@ -2289,5 +2359,30 @@ mod tests {
 
         let anon = abduce_text("木朽则折");
         assert!(anon.open_debts.iter().any(|d| d.slot == "?体_木"));
+        assert_eq!(anon.verdict, Verdict::Que);
+        assert!(!anon.sealable);
+
+        let wu = abduce_text("毋自欺也");
+        assert_eq!(wu.mode, Mode::Yuan);
+        assert!(!wu.sealable);
+
+        let cjk = abduce_text("問：「若椽全自獨作舍者。」");
+        assert!(cjk
+            .carriers
+            .iter()
+            .all(|c| !c.name.contains('「') && !c.name.contains('」')));
+
+        let tansuo = abduce_text("探索未知之理");
+        assert!(!tansuo.carriers.iter().any(|c| c.name == "铁索" || c.name == "索"));
+        assert!(!tansuo.sealable);
+
+        let bare = abduce_text("铁索");
+        assert_eq!(bare.verdict, Verdict::Que);
+        assert!(!bare.sealable);
+        assert!(bare.open_debts.iter().any(|d| d.slot == "?pred_missing"));
+
+        let cws = abduce_text("此二我執麁故易斷");
+        assert_ne!(cws.verdict, Verdict::Tui);
+        assert!(!cws.sealable);
     }
 }

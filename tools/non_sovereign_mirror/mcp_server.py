@@ -15,10 +15,16 @@ from typing import Any, BinaryIO
 from .mirror_core import (
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
+    VALID_ACTION_POLARITIES,
     VALID_MODES,
+    VALID_NUM_ROLES,
     VALID_PROVENANCE_CHANNELS,
+    VALID_RECORD_EFFECTS,
+    VALID_SENTINEL_MECHANISMS,
+    VALID_SPAN_ORIGINS,
     analyze_exchange,
     append_feedback_log,
+    audit_ai_claim,
     check_action,
     compute_seven_day_report,
     format_compact_card,
@@ -98,7 +104,51 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                             "type": "string",
                             "description": "Context-specific anti-atrophy agency question (<= 160 chars) replacing the generic 探 template.",
                         },
+                        "sentinel_findings": {
+                            "type": "array",
+                            "description": (
+                                "Structured untrusted semantic-sentinel findings aligned with spec/wenli_sitop_v1.json "
+                                "(action_polarity, action_span, object_span, quoted_span, record_effect, num_role). "
+                                "Verified deterministically via verb-class + negator-parity + anti-Trojan monotone NoErasure join; "
+                                "never quieted on LLM polarity label alone, and unbacked semantic suspicions route to soft OPEN_LOCUS_CONFIRM."
+                            ),
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "mechanism": {"type": "string", "enum": list(VALID_SENTINEL_MECHANISMS)},
+                                    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+                                    "action_polarity": {"type": "string", "enum": list(VALID_ACTION_POLARITIES)},
+                                    "action_span": {"oneOf": [{"type": "string"}, {"type": "object"}]},
+                                    "object_span": {"oneOf": [{"type": "string"}, {"type": "object"}]},
+                                    "quoted_span": {
+                                        "oneOf": [
+                                            {"type": "string"},
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "text": {"type": "string"},
+                                                    "origin": {"type": "string", "enum": list(VALID_SPAN_ORIGINS)},
+                                                    "quote_depth": {"type": "integer", "minimum": 0},
+                                                    "start": {"type": "integer", "minimum": 0},
+                                                    "end": {"type": "integer", "minimum": 0},
+                                                },
+                                            },
+                                        ]
+                                    },
+                                    "record_effect": {"type": "string", "enum": list(VALID_RECORD_EFFECTS)},
+                                    "num_role": {"type": "string", "enum": list(VALID_NUM_ROLES)},
+                                    "unvoiced_parties": {"type": "array", "items": {"type": "string"}},
+                                    "rationale": {"type": "string"},
+                                },
+                                "required": ["mechanism", "confidence"],
+                            },
+                        },
                     },
+                },
+                "use_wasm": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Optional opt-in flag to probe local node + wen-sitop.wasm verifier hook (cleanly falls back to pure Python stdlib).",
                 },
                 "session_id": {
                     "type": "string",
@@ -191,6 +241,47 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": [],
         },
     },
+    {
+        "name": "mirror_audit_claim",
+        "description": (
+            "Audit a long AI output, formal-proof announcement, or benchmark claim across "
+            "proof status (VERIFIED_INDEPENDENT_KERNEL | MACHINE_CHECKED_SINGLE_KERNEL | "
+            "OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE), formal-vs-physical/spec-gaming gap, "
+            "P2 comprehension budget, and 独⊭ normative/sovereign gatekeeping checks."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "claim": {"type": "string", "description": "AI claim, proof announcement, or output text to audit."},
+                "evidence": {
+                    "description": "Optional verification evidence, kernel output, list of references, or JSON oracle object.",
+                },
+                "sorry_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Reported sorry/admit placeholder count.",
+                },
+                "line_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Reported line count of the proof or AI output for P2 human audit bandwidth.",
+                },
+                "independent_checker": {
+                    "description": "Independent kernel checker name or boolean (e.g. 'nanoda_bin', 'comparator', false).",
+                },
+                "physical_scope": {
+                    "description": "Explicit empirical, physical, or deployment boundary conditions.",
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": list(VALID_MODES),
+                    "default": "compact",
+                    "description": "compact (quiet 澄明 / 6-line card) or deep (expanded claim ledger).",
+                },
+            },
+            "required": ["claim"],
+        },
+    },
 )
 
 
@@ -260,6 +351,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             accepted_unedited=bool(arguments.get("accepted_unedited", False)),
             bypassed_open_locus=bool(arguments.get("bypassed_open_locus", False)),
             time_pressure=bool(arguments.get("time_pressure", False)),
+            use_wasm=bool(arguments.get("use_wasm", False)),
         )
         card = format_compact_card(refl)
         return _tool_result(card, refl.to_dict())
@@ -318,6 +410,18 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             f"mutates_s1=False | outside_dcert=True | 验⊭ {CERTIFICATION_FIREWALL}"
         )
         return _tool_result(summary, res)
+
+    if name == "mirror_audit_claim":
+        res = audit_ai_claim(
+            claim=str(arguments.get("claim", "")),
+            evidence=arguments.get("evidence"),
+            sorry_count=arguments.get("sorry_count"),
+            line_count=arguments.get("line_count"),
+            independent_checker=arguments.get("independent_checker"),
+            physical_scope=arguments.get("physical_scope"),
+            mode=str(arguments.get("mode", "compact")),
+        )
+        return _tool_result(format_compact_card(res), res.to_dict())
 
     raise KeyError(f"Unknown tool {name!r}")
 

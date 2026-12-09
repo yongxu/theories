@@ -17,7 +17,15 @@ cargo build --manifest-path daoli-wasm/Cargo.toml \
 
 Open `http://127.0.0.1:8787`. All assets, SVG visualizers and WASM modules run locally under a strict CSP (`default-src 'self'`). The policy is sent as a header by `serve_local.mjs` and repeated in a `<meta>` tag. There are no npm packages, no CDN requests and no WASI imports.
 
-## Nine workbench tabs
+## Chinese-Primary 3-Screen Living Workbench (Default Landing View)
+
+On landing, the page opens into three clean Chinese-primary human screens with a top-right **`专业审计模式 / Audit Workbench`** toggle preserving all 9 specialist tabs below:
+
+1. **屏一 · 问境与同异之镜**: Single-expression situation abduction & dual-expression comparison powered by `wen-sitop.wasm` (with dual-kernel / differential fallback), editable `骨架文` (`[S2]`), live `若...` hidden-variable toggles, strict 2-band epistemic separation (`句意归约映射 [S2 需人核对 / 验⊭]` vs 3-tier structural trust badges), 4 shared-rationality questions, clickable `core7_asm` / `DCERT` audit drawer, and 1-click 1-bit tamper rejection.
+2. **屏二 · 自证之经**: Readable 《文理母经》 (`文 ⇄ 白话骨架 ⇄ EN` + `core7_asm` progressive hook) and a 1-click live offline 5-step browser self-proof (`wen-stage2 == wen-stage3`, `wen-sitop.wasm` replay, dual-kernel replay, `Sort (u+1)` + `Diagonal.gap_unsaid`, and 1-bit tamper injection).
+3. **屏三 · 立言 · 实证 · 敞镜**: Distilled 《一体之言》 (`LIVING-SEED`), four real-world empirical walls with honest defeats preserved, 5-second `Open Mirror` CLI/MCP copy-paste snippets, plus a corner pure-local `feedback.jsonl` card (zero telemetry).
+
+## Nine specialist audit tabs (behind `专业审计模式 / Audit Workbench`)
 
 1. **`证 · Prove (文 3.0 Dual-Mirror)`**: Elaborates Unified `文 3.0` (`compress-v2`, `wen-becoming` Modal/Firewall, `wen-meta` Wall-4, M5.3 `构/类/例`, `算`, `化/得/链`) in `daoli-elab`. Replays every emitted `DCERT\x01` bundle independently on **BOTH** frozen Rust `daoli_kernel_wasm.wasm` v1.1 AND self-hosted Classical Wen `wen-kernel.wasm`, reporting `rust_verdict`, `wen_verdict`, `agree`, `goal_origin`, `dcert_sha256`, `dcert_bytes`, and live negative tamper injection controls (`checksum`, `root_goal`, `taint_drop`, `budget`). Toggles between `文 ⇄ 中文骨架 ⇄ EN ASCII` and exports 0-axiom `.lean` and `.dcert`.
    - A JSON `{ "entry", "modules", "cache"?, "guitu"? }` envelope compiles a multi-module `引` DAG. The worker returns `module_order`, `modules`, `goal_origin`, `kernel`, `lean4` and a reusable `cache`.
@@ -33,8 +41,10 @@ Open `http://127.0.0.1:8787`. All assets, SVG visualizers and WASM modules run l
    - Either way the request goes through an independent Firewall 2 re-check, then Rule 2 `依然未知`, then `[U]` isolation, then `cgg_checker`, then a `daoli-kernel` DCERT.
    - The answer is one of `KERNEL_VERIFIED`, `UNDECIDED_UNMAPPED_YET`, `REJECTED_FW2`, `REJECTED_READING_U` or `KERNEL_REJECTED`.
    - A request is either `{ "op": 12 | 13, "payload": … }` or a flat payload. A flat payload's op is chosen by its `"kind"`: `"cgg-wall3-v1"` gives Op 12, and `"cgg-verb-schema-v1"` (or `"mode": "verb_schema"`) gives Op 13. Without a `kind`, its shape decides: `ast` means Op 12, and `verb` with `effects` means Op 13.
-8. **`镜 · 文言反推 (WenLi Op 17)`**: Classical-Chinese compositional abduction + cross-clause `NoErasure` discharge + 4-wall mode splitting via `daoli_cgg_wasm` **Op 17** (`wenli-abduce-v1`). Includes an optional **Context** input for cross-clause witness discharge, 10+ Classical Chinese presets, and live panels for Verdict (`定/略/缺/退/⊥`), Mode & Sealability, Compositional Skeleton (`carriers`, `relations`), Discharged Witnesses (`信息未擦除`), Open Debts (`缺`) & `MetaFork` branches, 4-Wall Mode Split (`理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U`), and Retired Witnesses (`退`) & Conflicts (`⊥`).
+8. **`镜 · 文言反推 (WenLi Op 8 → Op 17 → Op 7)`**: Unified three-stage `wenli-unified-pipeline-v1` workbench combining Stage 1 `daoli_elab_wasm` **Op 8** (`WENLI5` 28-glyph / 19-slot dispatch), Stage 2 `daoli_cgg_wasm` **Op 17** (`WENLI3` compositional Classical-Chinese abduction + cross-clause `NoErasure` discharge + 4-wall mode split), and Stage 3 `daoli_elab_wasm` **Op 7** (`WENLI4` `FiberIR` & single-authority `SealGate`). Includes an optional **Context** input, 10+ Classical Chinese presets, and live panels for Verdict (`定/略/缺/退/⊥`), Mode & Unified Sealability, Compositional Skeleton (`carriers`, `relations`), Discharged Witnesses (`信息未擦除`), Open Debts (`缺`) & `MetaFork` branches, 4-Wall Mode Split, Retired Witnesses (`退`) & Conflicts (`⊥`), Slot Dispatch (`Op 8`), and `SealGate` (`Op 7`).
 9. **`典 · Rosetta & Kernel`**: Offline Rosetta lexicon & kernel band explorer (`dist/hover_docs.json` + `dist/kernel_packages.json`).
+
+**Role in the 3-Tool Division:** `daoli-wasm/web/` is the offline, zero-import, zero-network **Proof & Verification IDE** for formal `.wen` / `.dcert` checking and pipeline inspection — complementing [`Open Mirror`](../../tools/non_sovereign_mirror/README.md) (daily human–AI mirror) and [`Thought Microscope / 思微镜`](../../tools/thought_microscope/README.md) (micro-level situation-operator microscope).
 
 A kernel verification checks the lowered term only. It never certifies the world a sentence speaks of (`验 ⊭`), and dynamics never entail an orientation (`独 ⊭`).
 

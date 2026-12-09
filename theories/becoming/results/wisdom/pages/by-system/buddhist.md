@@ -19,8 +19,9 @@
 | buddhist/madhyamaka | 8 | 17 | 17 |
 | buddhist/pali/anguttara | 1 | 1 | 2 |
 | buddhist/pali/digha | 2 | 3 | 3 |
-| buddhist/pali/majjhima | 1 | 1 | 1 |
-| buddhist/pali/samyutta | 18 | 22 | 23 |
+| buddhist/pali/majjhima | 2 | 2 | 2 |
+| buddhist/pali/samyutta | 18 | 22 | 28 |
+| buddhist/prajnaparamita/vajracchedika | 1 | 1 | 1 |
 | buddhist/tibet/geluk | 2 | 2 | 2 |
 | buddhist/yogacara | 1 | 5 | 5 |
 | buddhist/yogacara/faxiang | 1 | 1 | 2 |
@@ -335,6 +336,12 @@ Original text owed
 - Source: Majjhima Nikāya · Ambalaṭṭhikarāhulovādasutta, MN 61 §8.4, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
 - [what-holding-for-a-reading-is-worth](../what-holding-for-a-reading-is-worth.md) · **divergence** · not read by a second reader — MN 61 §8.4 (stored mn61_root-pli-ms.json): just so, Rāhula, an act is to be done by body, by speech and by mind only after reflecting again and again, as one looks in a mirror. It meets law 3, which speaks to acting after a reading against committing to an act beforehand.
 
+Original text owed
+
+- `s-meth1-buddhist-alagadd-raft-parable` · independent line `s-meth1-buddhist-alagadd-raft-parable` · [und](../by-language/und.md)
+- Source: Majjhima Nikāya · Alagaddūpama Sutta, MN 22 (kullūpama raft simile, recalled; primary Pali text not tracked in sources/)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — Upāya / Raft Parable (for crossing over, not for grasping)
+
 
 ## buddhist/pali/samyutta
 
@@ -342,6 +349,7 @@ Original text owed
 
 - `s-buddhist-abandoning-the-origin` · independent line `s-buddhist-abandoning-the-origin` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §6.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 集谛（须断除之因果耦合：dukkhasamudayaṁ pahātabban）
 - [unceasing-generation-needs-renewal](../unceasing-generation-needs-renewal.md) · **divergence** · **checked** by a second reader — In SN 56.11 §6.2 the speaker reports recognizing that the origin of suffering, identified in §4.4 as craving that leads to renewed becoming, is to be abandoned.
 
 <span lang="pli-Latn">Tasmātiha, bhikkhave, yaṁ kiñci rūpaṁ atītānāgatapaccuppannaṁ ajjhattaṁ vā bahiddhā vā oḷārikaṁ vā sukhumaṁ vā hīnaṁ vā paṇītaṁ vā yaṁ dūre santike vā, sabbaṁ rūpaṁ: ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</span>
@@ -355,6 +363,7 @@ Original text owed
 
 - `s-buddhist-developing-the-path` · independent line `s-buddhist-developing-the-path` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §8.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 道谛（须修习之对治路径：paṭipadā bhāvetabban）
 - No counterpart · **no-counterpart** · not read by a second reader — SN 56.11 §8.2 (stored sn56.11_root-pli-ms.json): this noble truth of the practice leading to the cessation of suffering is to be developed.
 
 <span lang="pli-Latn">Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati, vedanāyapi nibbindati, saññāyapi nibbindati, saṅkhāresupi nibbindati, viññāṇasmimpi nibbindati. Nibbindaṁ virajjati; virāgā vimuccati. Vimuttasmiṁ vimuttamiti ñāṇaṁ hoti.</span>
@@ -391,6 +400,7 @@ Original text owed
 
 - `s-buddhist-ignorance-four-truths` · independent line `s-buddhist-ignorance-four-truths` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Vibhaṅgasutta, SN 12.2 §14.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — Four Noble Truths diagnostic cognition (苦·集·灭·道)
 - [seeking-boundary](../seeking-boundary.md) · **divergence** · not read by a second reader — Ignorance as lacking knowledge of the truths
 
 <span lang="pli-Latn">Anamataggoyaṁ, bhikkhave, saṁsāro. Pubbā koṭi na paññāyati avijjānīvaraṇānaṁ sattānaṁ taṇhāsaṁyojanānaṁ sandhāvataṁ saṁsarataṁ.</span>
@@ -403,6 +413,7 @@ Original text owed
 
 - `s-buddhist-realizing-cessation` · independent line `s-buddhist-realizing-cessation` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §7.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 灭谛（可证之止息边界：dukkhanirodhaṁ sacchikātabban）
 - [unceasing-generation-needs-renewal](../unceasing-generation-needs-renewal.md) · **divergence** · not read by a second reader — In SN 56.11 §7.2 the speaker reports recognizing cessation as something to be realized; §4.7 describes the fading away and relinquishment of craving.
 
 <span lang="pli-Latn">Idaṁ kho pana, bhikkhave, dukkhanirodhaṁ ariyasaccaṁ—yo tassāyeva taṇhāya asesavirāganirodho cāgo paṭinissaggo mutti anālayo.</span>
@@ -457,6 +468,7 @@ Original text owed
 
 - `s-buddhist-understanding-suffering` · independent line `s-buddhist-understanding-suffering` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §5.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 苦谛（须遍知之症状诊断：dukkhaṁ pariññeyyan）
 - No counterpart · **no-counterpart** · **checked** by a second reader — SN 56.11 §5.2 (stored sn56.11_root-pli-ms.json): this noble truth of suffering is to be fully understood; so, in things unheard before, vision arose in me.
 
 <span lang="pli-Latn">tatra puriso na kālena kālaṁ sukkhāni ceva tiṇāni pakkhipeyya, na sukkhāni ca gomayāni pakkhipeyya, na sukkhāni ca kaṭṭhāni pakkhipeyya. Evañhi so, bhikkhave, mahāaggikkhandho purimassa ca upādānassa pariyādānā aññassa ca anupahārā anāhāro nibbāyeyya. Evameva kho, bhikkhave, upādāniyesu dhammesu ādīnavānupassino viharato taṇhā nirujjhati,</span>
@@ -470,6 +482,15 @@ Original text owed
 - `s-fm1-buddhist-two-extremes-middle-way` · independent line `s-fm1-buddhist-two-extremes-middle-way` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §2.3, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
 - [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — avoiding two ruinous extremes
+
+
+## buddhist/prajnaparamita/vajracchedika
+
+<span lang="lzh-Hant">汝等比丘，知我說法，如筏喻者，法尚應捨，何況非法。</span>
+
+- `s-meth1-diamond-raft-parable` · independent line `s-meth1-diamond-raft-parable` · [lzh](../by-language/lzh.md)
+- Source: 《金剛般若波羅蜜經》, T08n0235，如筏喻者（鳩摩羅什譯）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 如筏喻者，法尚應捨（工具性法则不作终极执取）
 
 
 ## buddhist/tibet/geluk

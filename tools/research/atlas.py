@@ -1974,7 +1974,8 @@ GROUP_ZH = {
     'cxg-dynamics-physics-complexity': '动力系统、物理与复杂性',
     'cxg-ecology-evolution': '生态与演化',
     'cxg-economics-politics-sociology': '经济、政治与社会学',
-    'cxg-psychology-alignment-logic': '心理学、AI 对齐与逻辑'}
+    'cxg-psychology-alignment-logic': '心理学、AI 对齐与逻辑',
+    'cxg-tech-philosophy-diagnostic': '技术哲学与诊断探究'}
 # The two domains a Chinese reader reaches first, each with what its group holds and does not.
 ZH_DOMAINS = (('cxg-chinese-classical', '中国古典思想',
                '本组只收现有映射尚未到达之处；中国古典的大部分在[第六章](../../chapters/06-CLASSICAL-TEXTS.md)，那里有段落的映射与一部图谱的条目'),

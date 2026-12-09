@@ -73,8 +73,8 @@ QUOTE = re.compile(r'(原文|引|Source|Quote)\s*[〔\[]([^〕\]]+)[〕\]]\s*[�
 
 # The repository's areas. A changed path outside all of them (a new top-level area) is placed by no rule, so it
 # selects every check until a rule says what reads it.
-AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**', 'output/**',
-         'papers/**', 'sources/**', 'theories/**', 'tmp/**', 'tools/**', 'work/**', 'worldbuilding/**')
+AREAS = ('*', '.claude/**', '.github/**', '_process/**', 'daoli/**', 'daoli-wasm/**', 'drafts/**', 'experiments/**',
+         'formal/**', 'output/**', 'papers/**', 'sources/**', 'theories/**', 'tmp/**', 'tools/**', 'work/**', 'worldbuilding/**')
 
 
 @dataclass(frozen=True)

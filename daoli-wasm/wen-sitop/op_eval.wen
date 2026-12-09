@@ -367,7 +367,8 @@
   令 o5 = 若(hasFin, pushInt(vec.append(o4, ",\"final_storage\":"), finS), vec.append(o4, ",\"final_storage\":null"));
   令 o6 = 若(isNonNeg(br), pushInt(vec.append(o5, ",\"breached_at_step\":"), br), vec.append(o5, ",\"breached_at_step\":null"));
   令 o7 = vec.append(vec.append(o6, ",\"s1_laws_intact\":"), 若(hasS1, 若(s1Ok, "true", "false"), "null"));
-  返 vec.bytes(vec.append(o7, ",\"trust_badge\":\"COUNTEREXAMPLE_EVAL_VERIFIED\"}"));
+  令 badge = 若(verified, "COUNTEREXAMPLE_EVAL_VERIFIED", "S2_UNTRUSTED_SKETCH");
+  返 vec.bytes(vec.append(pushJsonQuoted(vec.append(o7, ",\"trust_badge\":"), badge), "}"));
 }
 
 函 evalCounterexampleDispatch(v:JsonVal) -> Bytes {

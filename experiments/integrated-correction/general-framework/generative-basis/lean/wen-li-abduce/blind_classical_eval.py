@@ -77,10 +77,10 @@ BLIND_REAL_CASES: tuple[dict[str, str], ...] = (
     {"id": "blind_36_daxue", "source": "liji-daxue:opening", "bucket": "cond_trad", "text": "物有本末，事有終始，知所先後，則近道矣", "context": ""},
 )
 
-# 24 targeted adversarial probes
+# 28 targeted adversarial probes
 ADVERSARIAL_PROBES: tuple[dict[str, Any], ...] = (
     # S3 bypasses & boundary probes
-    {"id": "adv_01_s3_wu_self_deceive", "group": "s3_probe", "text": "毋自欺也", "context": "", "expect_sealable": False},
+    {"id": "adv_01_s3_wu_self_deceive", "group": "s3_probe", "text": "毋自欺也", "context": "", "expect_sealable": False, "expect_mode": "yuan", "expect_verdict": "QueV"},
     {"id": "adv_02_s3_yi_li", "group": "s3_probe", "text": "义利之辨，不可不察", "context": "", "expect_sealable": False, "expect_mode": "yuan"},
     {"id": "adv_03_s1_ding_yi_clean", "group": "s3_probe", "text": "定义明确，语义清晰", "context": "", "expect_not_mode": "yuan"},
     {"id": "adv_04_s3_wu_yi_shan", "group": "s3_probe", "text": "勿以善小而不为", "context": "", "expect_sealable": False, "expect_mode": "yuan"},
@@ -111,6 +111,11 @@ ADVERSARIAL_PROBES: tuple[dict[str, Any], ...] = (
     {"id": "adv_22_empty_str", "group": "utf8_empty", "text": "", "context": "", "expect_verdict": "EmptyV", "expect_sealable": False},
     {"id": "adv_23_punct_only", "group": "utf8_empty", "text": "！？。，；：\n\t ", "context": "", "expect_verdict": "EmptyV", "expect_sealable": False},
     {"id": "adv_24_emoji_digits", "group": "utf8_empty", "text": "12345 foo\t\n", "context": "", "expect_verdict": "EmptyV", "expect_sealable": False},
+    # WENLI-FOLD P2 #2-#5 boundary probes
+    {"id": "adv_25_cjk_quote_strip", "group": "p2_hardening", "text": "問：「若椽全自獨作舍者。」", "context": "", "expect_no_cjk_quote_carriers": True, "expect_sealable": False},
+    {"id": "adv_26_tansuo_no_rope", "group": "p2_hardening", "text": "探索未知之理", "context": "", "expect_forbidden_carriers": ["铁索", "索"], "expect_sealable": False},
+    {"id": "adv_27_bare_tiesuo_no_seal", "group": "p2_hardening", "text": "铁索", "context": "", "expect_verdict": "QueV", "expect_sealable": False},
+    {"id": "adv_28_metaphysical_duan_no_retire", "group": "p2_hardening", "text": "此二我執麁故易斷", "context": "", "expect_not_verdict": "StepRetired", "expect_sealable": False},
 )
 
 
@@ -203,6 +208,19 @@ def verify_probe_expectations(cases: list[dict[str, Any]], results: list[dict[st
             failures.append(f"{cid}: expected sealable={case['expect_sealable']}, got {res['mode']['sealable']}")
         if "expect_verdict" in case and res["verdict"]["kind"] != case["expect_verdict"]:
             failures.append(f"{cid}: expected verdict={case['expect_verdict']}, got {res['verdict']['kind']}")
+        if "expect_not_verdict" in case and res["verdict"]["kind"] == case["expect_not_verdict"]:
+            failures.append(f"{cid}: expected verdict != {case['expect_not_verdict']}, got {res['verdict']['kind']}")
+        if case.get("expect_no_cjk_quote_carriers"):
+            bad_chars = ("「", "」", "『", "』", "《", "》", "“", "”", "‘", "’", "（", "）", "【", "】", "〈", "〉")
+            for c in res.get("skeleton", {}).get("carriers", []):
+                cname = c.get("name", "")
+                if any(ch in cname for ch in bad_chars):
+                    failures.append(f"{cid}: CJK punctuation leaked into carrier `{cname}`")
+        if "expect_forbidden_carriers" in case:
+            got_names = {c.get("name", "") for c in res.get("skeleton", {}).get("carriers", [])}
+            for bad_c in case["expect_forbidden_carriers"]:
+                if bad_c in got_names:
+                    failures.append(f"{cid}: forbidden spurious carrier `{bad_c}` present")
         if "expect_mode" in case and res["mode"]["base"] != case["expect_mode"]:
             failures.append(f"{cid}: expected mode={case['expect_mode']}, got {res['mode']['base']}")
         if "expect_not_mode" in case and res["mode"]["base"] == case["expect_not_mode"]:

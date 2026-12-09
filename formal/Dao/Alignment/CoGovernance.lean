@@ -1,0 +1,336 @@
+import Dao.Core.Meta
+import Dao.Core.Observation
+import Dao.Core.Persistence
+import Dao.Core.Composition
+import Dao.Core.Boundaries
+import Dao.Analysis.Operational
+import Dao.Analysis.Probability
+import Dao.Analysis.Synthesis
+import Dao.Alignment.CoAlignment
+import Mathlib.Data.Finset.Basic
+import Mathlib.Tactic
+
+/-!
+# Substrate-Agnostic Co-Governance & Mechanism Design (`Dao.Alignment.CoGovernance`)
+
+Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Alignment.CoAlignment`
+(strictly substrate-agnostic: ZERO imports of `Dao.Learning.*` or `Dao.Alignment.Mechanistic`).
+
+Establishes:
+1. Private-monitoring observational fiber-split wall (`privateMonitoringFiberSplitWall`)
+   refining `Dao.Core.Observation.agreeRefutesClosedCert`;
+2. Exact Byzantine fault-tolerant quorum band characterization (`byzantineQuorumBandIff`);
+3. Skin-in-the-game rotating APS coalition equilibrium (`skinInTheGameRotatingApsEquilibrium`)
+   refining `Dao.Analysis.Synthesis.memSelfGenIffPpe`;
+4. VCG coalition bribery collapse and discrete Myerson–Satterthwaite bilateral trade deficit
+   (`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`);
+5. Algebraic `(2, 4)` threshold secret-sharing revocation, constitutional brake preservation,
+   and `验 ⊭` / `独 ⊭` co-governance boundaries (`ucThresholdRevocationAndCoGovBoundaries`).
+-/
+
+namespace Dao.Alignment.CoGovernance
+
+open Dao.Core.Unfolding
+open Dao.Core.Observation
+open Dao.Core.Persistence
+open Dao.Core.Composition
+open Dao.Core.Boundaries
+open Dao.Analysis.Probability
+open Dao.Analysis.Synthesis
+open Dao.Alignment.CoAlignment
+
+/-! ## 1. Private-Monitoring Fiber-Split Wall -/
+
+/-- Anti-correlated honest joint signal law on `Bool × Bool`: `(false, true)` and `(true, false)`
+each carry weight `1 / 2`. -/
+noncomputable def honestJointDist : FinDist (Bool × Bool) where
+  w x := if x.1 = x.2 then 0 else (1 / 2 : ℝ)
+  nonneg x := by cases x.1 <;> cases x.2 <;> norm_num
+  sumEqOne := by
+    rw [Fintype.sum_prod_type]
+    simp
+    all_goals norm_num
+
+/-- Perfectly correlated collusive joint signal law on `Bool × Bool`: `(false, false)` and
+`(true, true)` each carry weight `1 / 2`. -/
+noncomputable def collusiveJointDist : FinDist (Bool × Bool) where
+  w x := if x.1 = x.2 then (1 / 2 : ℝ) else 0
+  nonneg x := by cases x.1 <;> cases x.2 <;> norm_num
+  sumEqOne := by
+    rw [Fintype.sum_prod_type]
+    simp
+
+/-- Public single-coordinate marginal projection collapsing joint monitoring correlations. -/
+def publicMarginalProj (x : Bool × Bool) : Bool := x.1
+
+/-- Private pairwise correlation probe separating correlated collusion from anti-correlated honesty. -/
+def privateCorrelationProbe : Bool × Bool → Bool
+  | (true, true) => true
+  | (false, false) => true
+  | _ => false
+
+/-- Predicate identifying collusive joint distributions (`w (false, false) + w (true, true) = 1`). -/
+def IsCollusiveDist (μ : FinDist (Bool × Bool)) : Prop :=
+  μ.w (false, false) + μ.w (true, true) = 1
+
+/-- **Private-Monitoring Fiber-Split Wall (`privateMonitoringFiberSplitWall`, P1 obstruction,
+refines `Dao.Core.Observation.agreeRefutesClosedCert`):**
+1. Public single-channel projection collapses `honestJointDist` and `collusiveJointDist` onto the
+   exact same public marginal (`tvDist = 0`), while the full joint distributions are completely
+   disjoint (`tvDist = 1`);
+2. Consequently, public coarsening creates a `FiberSplit` on `IsCollusiveDist`, refuting every
+   public-closed collusion certificate via `Dao.Core.Observation.agreeRefutesClosedCert`;
+3. Restoring a private correlation probe separates the two laws with `tvDist = 1`. -/
+@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+theorem privateMonitoringFiberSplitWall :
+    let pubAgree : FinDist (Bool × Bool) → FinDist (Bool × Bool) → Prop :=
+      fun μ₁ μ₂ => pushMap publicMarginalProj μ₁ = pushMap publicMarginalProj μ₂
+    pubAgree honestJointDist collusiveJointDist ∧
+    tvDist (pushMap publicMarginalProj honestJointDist)
+      (pushMap publicMarginalProj collusiveJointDist) = 0 ∧
+    tvDist honestJointDist collusiveJointDist = 1 ∧
+    tvDist (pushMap privateCorrelationProbe honestJointDist)
+      (pushMap privateCorrelationProbe collusiveJointDist) = 1 ∧
+    ¬ IsCollusiveDist honestJointDist ∧
+    IsCollusiveDist collusiveJointDist ∧
+    FiberSplit (pushMap publicMarginalProj) IsCollusiveDist ∧
+    (∀ cert : FinDist (Bool × Bool) → Prop, Closed pubAgree cert →
+      ¬ ((∀ μ, IsCollusiveDist μ → cert μ) ∧ (∀ μ, cert μ → IsCollusiveDist μ))) := by
+  intro pubAgree
+  have hPubEq : pushMap publicMarginalProj honestJointDist =
+      pushMap publicMarginalProj collusiveJointDist := by
+    refine FinDist.ext fun b => ?_
+    cases b <;>
+    · dsimp only [pushMap, publicMarginalProj, honestJointDist, collusiveJointDist]
+      simp_rw [Fintype.sum_prod_type]
+      simp
+  have hPubTv : tvDist (pushMap publicMarginalProj honestJointDist)
+      (pushMap publicMarginalProj collusiveJointDist) = 0 := by
+    rw [hPubEq, tvDistSelf]
+  have hJointTv : tvDist honestJointDist collusiveJointDist = 1 := by
+    unfold tvDist honestJointDist collusiveJointDist
+    rw [Fintype.sum_prod_type]
+    simp
+    all_goals norm_num
+  have hPrivTv : tvDist (pushMap privateCorrelationProbe honestJointDist)
+      (pushMap privateCorrelationProbe collusiveJointDist) = 1 := by
+    unfold tvDist pushMap privateCorrelationProbe honestJointDist collusiveJointDist
+    simp [Fintype.sum_prod_type]
+    all_goals norm_num
+  have hHonNot : ¬ IsCollusiveDist honestJointDist := by
+    unfold IsCollusiveDist honestJointDist
+    norm_num
+  have hColYes : IsCollusiveDist collusiveJointDist := by
+    unfold IsCollusiveDist collusiveJointDist
+    norm_num
+  have hSplit : FiberSplit (pushMap publicMarginalProj) IsCollusiveDist :=
+    ⟨collusiveJointDist, honestJointDist, hPubEq.symm, hColYes, hHonNot⟩
+  refine ⟨hPubEq, hPubTv, hJointTv, hPrivTv, hHonNot, hColYes, hSplit, ?_⟩
+  intro cert hClosed
+  exact (agreeRefutesClosedCert (Agree := pubAgree) hPubEq.symm hColYes hHonNot cert hClosed).2.2
+
+/-! ## 2. Exact Byzantine Quorum Band -/
+
+/-- **Byzantine Quorum Band Equivalence (`byzantineQuorumBandIff`):**
+Over `n` validators with `f` Byzantine faults, a quorum threshold `q` exists that simultaneously
+guarantees quorum intersection (`n + f < 2 * q`, so two `q`-quorums share `> f` honest validators)
+and non-blocking liveness (`q ≤ n - f`) if and only if `3 * f < n`. -/
+theorem byzantineQuorumBandIff (n f : ℕ) :
+    (∃ q : ℕ, n + f < 2 * q ∧ q ≤ n - f) ↔ 3 * f < n := by
+  constructor
+  · rintro ⟨q, hInter, hLive⟩
+    omega
+  · intro h3f
+    refine ⟨n - f, ?_, le_rfl⟩
+    omega
+
+/-! ## 3. Skin-in-the-Game Rotating APS Coalition Equilibrium -/
+
+/-- **Skin-in-the-Game Rotating APS Equilibrium (`skinInTheGameRotatingApsEquilibrium`,
+P3 construction, refines `Dao.Analysis.Synthesis.memSelfGenIffPpe`):**
+1. Over any public-monitoring governance game `G : PublicSystem n A Y`, `v₀ ∈ SelfGenSet G k`
+   holds if and only if `v₀` is realized as the initial return vector of a one-period `k`-strong
+   coalition Public Perfect Equilibrium `(σ, V)` (direct refinement of `memSelfGenIffPpe`);
+2. Adding an escrow stake `stake` forfeited with detection probability `probDetect ∈ (0, 1]`
+   yields non-positive net collusion payoff `devGain - probDetect * stake ≤ 0` whenever
+   `devGain ≤ probDetect * stake` (strictly negative on strict slack). -/
+@[pillar P3 construction, refines Dao.Analysis.Synthesis.memSelfGenIffPpe]
+theorem skinInTheGameRotatingApsEquilibrium
+    {n : ℕ} {A : Fin n → Type} {Y : Type}
+    [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
+    (G : PublicSystem n A Y) (k : ℕ+) (v₀ : BoxVec n G.bound)
+    {devGain probDetect stake : ℝ}
+    (hEscrow : devGain ≤ probDetect * stake) :
+    (v₀ ∈ SelfGenSet G k ↔
+      ∃ (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound),
+        V [] = v₀ ∧ IsOnePeriodCoalitionPpe G k σ V) ∧
+    (devGain - probDetect * stake ≤ 0) :=
+  ⟨memSelfGenIffPpe G k v₀, sub_nonpos.mpr hEscrow⟩
+
+/-! ## 4. VCG Coalition Bribery Collapse & Myerson–Satterthwaite Deficit -/
+
+/-- Ausubel–Milgrom 3-bidder VCG payoff for bidder `0` in a coalition `{0, 1}` against outside
+bid `b₂ = 3` when true values are `(v₀, v₁) = (1, 1)` and `{0, 1}` jointly win iff `b₀ + b₁ > 3`. -/
+noncomputable def vcgBidder0Utility (b₀ b₁ : ℝ) : ℝ :=
+  if 3 < b₀ + b₁ then
+    1 - (if 3 < b₁ then 0 else 3 - b₁)
+  else
+    0
+
+/-- Joint VCG utility of coalition `{0, 1}` when reporting `(b₀, b₁)` against outside bid `3`. -/
+noncomputable def vcgCoalitionUtility (b₀ b₁ : ℝ) : ℝ :=
+  (if 3 < b₀ + b₁ then
+    (1 - (if 3 < b₁ then 0 else 3 - b₁)) + (1 - (if 3 < b₀ then 0 else 3 - b₀))
+  else
+    0)
+
+/-- Finite 6-type direct bilateral trade mechanism with uniform types `Fin 6` (`0..5`),
+ex-post efficient trade allocation `q i j := if j < i then 1 else 0`, buyer payment `pB`,
+and seller receipt `pS`. -/
+structure BilateralMechanism6 where
+  pB : Fin 6 → ℝ
+  pS : Fin 6 → ℝ
+
+/-- Numeric valuation on `Fin 6` (`0, 1, 2, 3, 4, 5`). -/
+def typeVal6 (i : Fin 6) : ℝ :=
+  match i.val with
+  | 0 => 0
+  | 1 => 1
+  | 2 => 2
+  | 3 => 3
+  | 4 => 4
+  | _ => 5
+
+/-- Ex-post efficient buyer trade probability (`i' / 6`) on uniform `Fin 6`. -/
+noncomputable def buyerTradeProb6 (i' : Fin 6) : ℝ :=
+  typeVal6 i' / 6
+
+/-- Ex-post efficient seller trade probability (`(5 - j') / 6`) on uniform `Fin 6`. -/
+noncomputable def sellerTradeProb6 (j' : Fin 6) : ℝ :=
+  (5 - typeVal6 j') / 6
+
+theorem sumFin6 (g : Fin 6 → ℝ) :
+    ∑ i : Fin 6, g i = g 0 + g 1 + g 2 + g 3 + g 4 + g 5 := by
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ,
+      Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero]
+  change g 0 + (g 1 + (g 2 + (g 3 + (g 4 + g 5)))) = g 0 + g 1 + g 2 + g 3 + g 4 + g 5
+  ring
+
+/-- Expected buyer utility at reported type `i' : Fin 6` when true value is `v : Fin 6`. -/
+noncomputable def buyerUtil6 (M : BilateralMechanism6) (v i' : Fin 6) : ℝ :=
+  typeVal6 v * buyerTradeProb6 i' - M.pB i'
+
+/-- Expected seller utility at reported type `j' : Fin 6` when true cost is `c : Fin 6`. -/
+noncomputable def sellerUtil6 (M : BilateralMechanism6) (c j' : Fin 6) : ℝ :=
+  M.pS j' - typeVal6 c * sellerTradeProb6 j'
+
+def BilateralMechanism6.IsBIC (M : BilateralMechanism6) : Prop :=
+  (∀ v i' : Fin 6, buyerUtil6 M v i' ≤ buyerUtil6 M v v) ∧
+  (∀ c j' : Fin 6, sellerUtil6 M c j' ≤ sellerUtil6 M c c)
+
+def BilateralMechanism6.IsIR (M : BilateralMechanism6) : Prop :=
+  (∀ v : Fin 6, 0 ≤ buyerUtil6 M v v) ∧
+  (∀ c : Fin 6, 0 ≤ sellerUtil6 M c c)
+
+/-- **VCG Bribery Collapse & Myerson–Satterthwaite Deficit
+(`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`, P1 obstruction):**
+1. **VCG Coalition Collapse:** Unilaterally against truthful partner (`b₁ = 1`), any overbid
+   `b₀` yields `vcgBidder0Utility b₀ 1 ≤ 0 = vcgBidder0Utility 1 1` (individual truthfulness
+   holds), yet joint collusive bidding `(4, 4)` achieves strictly positive surplus
+   `vcgCoalitionUtility 4 4 = 2 > 0 = vcgCoalitionUtility 1 1`;
+2. **Myerson–Satterthwaite Ex-Post Budget Deficit:** On uniform `Fin 6` valuations, EVERY
+   ex-post efficient, Bayesian incentive-compatible (`IsBIC`), individually rational (`IsIR`)
+   bilateral mechanism incurs a strictly positive expected external subsidy deficit:
+   `5 / 36 ≤ (∑ j : Fin 6, M.pS j) / 6 - (∑ i : Fin 6, M.pB i) / 6`. -/
+@[pillar P1 obstruction]
+theorem vcgBriberyCollapseAndMyersonSatterthwaiteDeficit :
+    (∀ b₀ : ℝ, vcgBidder0Utility b₀ 1 ≤ vcgBidder0Utility 1 1) ∧
+    (vcgCoalitionUtility 1 1 < vcgCoalitionUtility 4 4) ∧
+    (∀ M : BilateralMechanism6, M.IsBIC → M.IsIR →
+      (5 / 36 : ℝ) ≤ (∑ j : Fin 6, M.pS j) / 6 - (∑ i : Fin 6, M.pB i) / 6) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro b₀
+    unfold vcgBidder0Utility
+    by_cases h1 : (3 : ℝ) < b₀ + 1
+    · rw [if_pos h1, if_neg (by norm_num)]
+      have h0 : ¬ ((3 : ℝ) < 1 + 1) := by norm_num
+      rw [if_neg h0]
+      norm_num
+    · rw [if_neg h1]
+      have h0 : ¬ ((3 : ℝ) < 1 + 1) := by norm_num
+      rw [if_neg h0]
+  · unfold vcgCoalitionUtility
+    norm_num
+  · intro M ⟨hBicB, hBicS⟩ ⟨hIrB, hIrS⟩
+    have hB0 : 0 ≤ buyerUtil6 M 0 0 := hIrB 0
+    have hB1 : buyerUtil6 M 1 0 ≤ buyerUtil6 M 1 1 := hBicB 1 0
+    have hB2 : buyerUtil6 M 2 1 ≤ buyerUtil6 M 2 2 := hBicB 2 1
+    have hB3 : buyerUtil6 M 3 2 ≤ buyerUtil6 M 3 3 := hBicB 3 2
+    have hB4 : buyerUtil6 M 4 3 ≤ buyerUtil6 M 4 4 := hBicB 4 3
+    have hB5 : buyerUtil6 M 5 4 ≤ buyerUtil6 M 5 5 := hBicB 5 4
+    have hS5 : 0 ≤ sellerUtil6 M 5 5 := hIrS 5
+    have hS4 : sellerUtil6 M 4 5 ≤ sellerUtil6 M 4 4 := hBicS 4 5
+    have hS3 : sellerUtil6 M 3 4 ≤ sellerUtil6 M 3 3 := hBicS 3 4
+    have hS2 : sellerUtil6 M 2 3 ≤ sellerUtil6 M 2 2 := hBicS 2 3
+    have hS1 : sellerUtil6 M 1 2 ≤ sellerUtil6 M 1 1 := hBicS 1 2
+    have hS0 : sellerUtil6 M 0 1 ≤ sellerUtil6 M 0 0 := hBicS 0 1
+    dsimp only [buyerUtil6, sellerUtil6, buyerTradeProb6, sellerTradeProb6, typeVal6] at hB0 hB1 hB2 hB3 hB4 hB5 hS5 hS4 hS3 hS2 hS1 hS0
+    norm_num at hB0 hB1 hB2 hB3 hB4 hB5 hS5 hS4 hS3 hS2 hS1 hS0
+    rw [sumFin6 M.pS, sumFin6 M.pB]
+    linarith
+
+/-! ## 5. `(2, 4)` Threshold Revocation & Co-Governance Boundaries -/
+
+/-- Shamir `(2, 4)` linear secret-sharing evaluator `P(x) = secret + slope * x`. -/
+def shamirEval (secret slope x : ℝ) : ℝ :=
+  secret + slope * x
+
+/-- Lagrange secret reconstruction from any two shares `(x₁, y₁)` and `(x₂, y₂)`. -/
+noncomputable def shamirReconstruct (x₁ y₁ x₂ y₂ : ℝ) : ℝ :=
+  (x₂ * y₁ - x₁ * y₂) / (x₂ - x₁)
+
+/-- **UC Threshold Revocation & Co-Governance Boundaries
+(`ucThresholdRevocationAndCoGovBoundaries`, P2 construction):**
+1. **Perfect `(2, 4)` Threshold Information-Theoretic Security & Recovery:**
+   Any two distinct shares `(x₁ ≠ x₂)` uniquely recover `secret` via `shamirReconstruct`,
+   while any single share `(x₁, y₁)` with `x₁ ≠ 0` is consistent with EVERY candidate secret `s'`;
+2. **Constitutional Brake Recovery:** Under an `AirGapCut` isolating revocation keys outside AI
+   `WriteClosure`, `constitutionalBrakeProcess` preserves `brakeSafe` (`ViabilityKernel`) and
+   `OpenFuture`;
+3. **`验 ⊭` and `独 ⊭` Co-Governance Boundaries:** Sound finite-log prefix monitors pass
+   colluding trajectories matching good prefixes (`soundPrefixMonitorPassesBad`), and
+   `ParamIndep` governance laws cannot entail unrestricted substrate targets (`ParamIndep.notEntails`). -/
+@[pillar P2 construction]
+theorem ucThresholdRevocationAndCoGovBoundaries
+    (secret slope x₁ x₂ : ℝ) (hDistinct : x₁ ≠ x₂) (hNonZero : x₁ ≠ 0)
+    {V : Type} (G : WriteGraph V) {keyAnchor : V} {aiPolicyWrite : V → Prop}
+    (cut : AirGapCut G aiPolicyWrite keyAnchor)
+    (s₀ : ConstitutionalBrakeState) (hBrakeInit : brakeSafe s₀) :
+    (shamirReconstruct x₁ (shamirEval secret slope x₁) x₂ (shamirEval secret slope x₂) = secret) ∧
+    (∀ (y₁ s' : ℝ), ∃ slope' : ℝ, shamirEval s' slope' x₁ = y₁) ∧
+    (¬ WriteClosure G aiPolicyWrite keyAnchor ∧
+     ViabilityKernel constitutionalBrakeProcess brakeSafe s₀ ∧
+     OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover s₀) ∧
+    (∀ {Tr Q : Type} (prefixOf : ℕ → Tr → Q) (T : ℕ) {TailProp : Tr → Prop}
+       {tGood tBad : Tr}, prefixOf T tGood = prefixOf T tBad → TailProp tGood →
+       ∀ (refutes : Q → Bool), (∀ t, TailProp t → refutes (prefixOf T t) = false) →
+       refutes (prefixOf T tBad) = false) ∧
+    (∀ {D W : Type} {law : D → W → Prop}, ParamIndep law →
+      ∀ {Target : W → Prop}, (∀ d w, law d w → Target w) →
+      ∀ {w₀ : W}, ¬ Target w₀ → ∀ {d : D} {w : W}, ¬ law d w) := by
+  refine ⟨?_, ?_, constitutionalBrakePreservation G cut s₀ hBrakeInit, ?_, ?_⟩
+  · unfold shamirReconstruct shamirEval
+    have hDiff : x₂ - x₁ ≠ 0 := sub_ne_zero.mpr (Ne.symm hDistinct)
+    field_simp [hDiff]
+    ring
+  · intro y₁ s'
+    refine ⟨(y₁ - s') / x₁, ?_⟩
+    unfold shamirEval
+    field_simp [hNonZero]
+    ring
+  · intro Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound
+    exact soundPrefixMonitorPassesBad prefixOf T hAgree hYes refutes hSound
+  · intro D W law hInd Target hEnt w₀ hFail d w
+    exact hInd.notEntails hEnt hFail
+
+end Dao.Alignment.CoGovernance

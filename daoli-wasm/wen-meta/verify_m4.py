@@ -34,9 +34,10 @@ FROZEN_KERNEL_SIZE = 178251
 FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 
 HERE = pathlib.Path(__file__).resolve().parent
-REPO_ROOT = HERE.parent.parent
-WEN_KERNEL_BUNDLE = REPO_ROOT / "daoli-wasm" / "wen-kernel" / "bundle.mjs"
-LEAN_EQ_DIR = REPO_ROOT / "daoli-wasm" / "wen-equivalence"
+DAOLI_WASM = HERE.parent
+REPO_ROOT = DAOLI_WASM.parent
+WEN_KERNEL_BUNDLE = DAOLI_WASM / "wen-kernel" / "bundle.mjs"
+LEAN_EQ_DIR = DAOLI_WASM / "wen-equivalence"
 EXPORT_DIR = LEAN_EQ_DIR / "WenMetaExport"
 
 MODULES: list[tuple[str, str]] = [
@@ -82,15 +83,56 @@ def resolve_first(candidates: list[pathlib.Path], label: str) -> pathlib.Path:
 
 def resolve_artifacts() -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
     main_root = resolve_main_repo_root()
-    elab_rel = pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm")
-    kern_rel = pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm")
-    s2_rel = pathlib.Path("daoli-wasm/target/phase4b/wen-stage2.wasm")
-    s2_alt = pathlib.Path("daoli-wasm/web/dist/wen-stage2.wasm")
+    elab_rel = pathlib.Path("target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm")
+    kern_rel = pathlib.Path("target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm")
+    elab_alt = pathlib.Path("web/dist/daoli_elab_wasm.wasm")
+    kern_alt = pathlib.Path("web/dist/daoli_kernel_wasm.wasm")
+    s2_rel = pathlib.Path("target/phase4b/wen-stage2.wasm")
+    s2_alt = pathlib.Path("web/dist/wen-stage2.wasm")
 
-    elab = resolve_first([REPO_ROOT / elab_rel, main_root / elab_rel], "daoli_elab_wasm.wasm")
-    rust_kern = resolve_first([REPO_ROOT / kern_rel, main_root / kern_rel], "daoli_kernel_wasm.wasm")
+    elab = resolve_first(
+        [
+            DAOLI_WASM / elab_rel,
+            DAOLI_WASM / elab_alt,
+            REPO_ROOT / "wen" / elab_rel,
+            main_root / "wen" / elab_rel,
+            REPO_ROOT / "wen" / elab_alt,
+            main_root / "wen" / elab_alt,
+            REPO_ROOT / "daoli-wasm" / elab_rel,
+            main_root / "daoli-wasm" / elab_rel,
+            REPO_ROOT / "daoli-wasm" / elab_alt,
+            main_root / "daoli-wasm" / elab_alt,
+        ],
+        "daoli_elab_wasm.wasm",
+    )
+    rust_kern = resolve_first(
+        [
+            DAOLI_WASM / kern_rel,
+            DAOLI_WASM / kern_alt,
+            REPO_ROOT / "wen" / kern_rel,
+            main_root / "wen" / kern_rel,
+            REPO_ROOT / "wen" / kern_alt,
+            main_root / "wen" / kern_alt,
+            REPO_ROOT / "daoli-wasm" / kern_rel,
+            main_root / "daoli-wasm" / kern_rel,
+            REPO_ROOT / "daoli-wasm" / kern_alt,
+            main_root / "daoli-wasm" / kern_alt,
+        ],
+        "daoli_kernel_wasm.wasm",
+    )
     stage2 = resolve_first(
-        [REPO_ROOT / s2_rel, main_root / s2_rel, REPO_ROOT / s2_alt, main_root / s2_alt],
+        [
+            DAOLI_WASM / s2_rel,
+            DAOLI_WASM / s2_alt,
+            REPO_ROOT / "wen" / s2_rel,
+            main_root / "wen" / s2_rel,
+            REPO_ROOT / "wen" / s2_alt,
+            main_root / "wen" / s2_alt,
+            REPO_ROOT / "daoli-wasm" / s2_rel,
+            main_root / "daoli-wasm" / s2_rel,
+            REPO_ROOT / "daoli-wasm" / s2_alt,
+            main_root / "daoli-wasm" / s2_alt,
+        ],
         "wen-stage2.wasm",
     )
 

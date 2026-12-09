@@ -6,7 +6,7 @@
 
 **The law** ([record](../../records/what-a-rise-draws-from-beyond.md), recorded-checked). Where the whole gains nothing, the beyond falls by the rise and the loss; past the slack of the dependences there one breaks, unseen by a selection rewarding the rise; raising is reaching beyond, whose share over generations favouring raisers is never selected against; closed, the beyond bounds it.
 
-整体无所增益时，其外降低上升之量加损失；超出其外依存的余量时其中一个被打断，奖励上升的选择看不见它；升高即伸向之外，在偏向升高者的世代中其份额从不被逆向选择；封闭时其外约束上升。
+整体无所增益时，其外降低上升之量加损失；超出其外依存的余量时其中一个被打断，只随上升而变的选择对之无别；升高即伸向之外，在偏向升高者的世代中其份额从不被逆向选择；封闭时其外约束上升。
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

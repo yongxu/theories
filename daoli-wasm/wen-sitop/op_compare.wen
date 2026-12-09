@@ -307,12 +307,119 @@
   };
 }
 
-函 collectExprWitness(e:JsonVal, st:AssignPair, depth:i64) -> AssignPair {
+函 jfGetVal(fs:JsonFields, k:Bytes) -> JsonVal {
+  返 配 fs {
+    NilJF => JNull;
+    ConsJF(fk, fv, rest) => 若(bytes.eq(fk, k), fv, jfGetVal(rest, k));
+  };
+}
+
+函 mkRatObj(n:i64, d:i64) -> JsonVal {
+  返 配 ratNorm(n, d) {
+    RatAt(nn, dd) =>
+      JObj(ConsJF("num", JStr(intToBytes(nn)), ConsJF("den", JStr(intToBytes(dd)), NilJF)));
+  };
+}
+
+函 ratValToNum(v:JsonVal) -> RatNum {
+  返 配 v {
+    JObj(fs) => ratNorm(bytesToInt(jAsStr(jField(v, "num"), "0"), 0), bytesToInt(jAsStr(jField(v, "den"), "1"), 1));
+    JInt(n) => ratNorm(n, 1);
+    JNull => RatAt(0, 1);
+    JBool(vb) => RatAt(0, 1);
+    JStr(vs) => RatAt(0, 1);
+    JArr(va) => RatAt(0, 1);
+    JErr(ve) => RatAt(0, 1);
+  };
+}
+
+函 isRatExpr(e:JsonVal) -> i64 {
+  令 op = jAsStr(jField(e, "op"), "");
+  返 若(bytes.eq(op, "rat"), 1,
+    若(bytes.eq(op, "const"), 配 jField(e, "value") {
+      JInt(n) => 1;
+      JObj(fs) => 1;
+      JNull => 0; JBool(vb) => 0; JStr(vs) => 0; JArr(va) => 0; JErr(ve) => 0;
+    }, 0));
+}
+
+函 ratExprToVal(e:JsonVal) -> JsonVal {
+  令 op = jAsStr(jField(e, "op"), "");
+  返 若(bytes.eq(op, "rat"), e, jField(e, "value"));
+}
+
+函 isCmpOp(op:Bytes) -> i64 {
+  返 or(bytes.eq(op, "eq"), or(bytes.eq(op, "ne"),
+     or(bytes.eq(op, "lt"), or(bytes.eq(op, "le"),
+     or(bytes.eq(op, "gt"), bytes.eq(op, "ge"))))));
+}
+
+函 negateCmpOp(op:Bytes) -> Bytes {
+  返 若(bytes.eq(op, "eq"), "ne",
+     若(bytes.eq(op, "ne"), "eq",
+     若(bytes.eq(op, "lt"), "ge",
+     若(bytes.eq(op, "ge"), "lt",
+     若(bytes.eq(op, "le"), "gt",
+     若(bytes.eq(op, "gt"), "le", op))))));
+}
+
+函 shiftRatForCmp(op:Bytes, base:JsonVal, varOnLeft:i64) -> JsonVal {
+  返 配 ratValToNum(base) {
+    RatAt(n, d) => {
+      令 up = 若(varOnLeft, or(bytes.eq(op, "gt"), bytes.eq(op, "ne")), or(bytes.eq(op, "lt"), bytes.eq(op, "ne")));
+      令 down = 若(varOnLeft, bytes.eq(op, "lt"), bytes.eq(op, "gt"));
+      返 若(up, mkRatObj(add(n, d), d),
+         若(down, mkRatObj(sub(n, d), d), mkRatObj(n, d)));
+    };
+  };
+}
+
+函 collectCmpWitness(op:Bytes, l:JsonVal, r:JsonVal, st:AssignPair, pass:i64) -> AssignPair {
+  返 配 st { APair(bs, rs) => {
+    令 lop = jAsStr(jField(l, "op"), "");
+    令 rop = jAsStr(jField(r, "op"), "");
+    令 lVar = bytes.eq(lop, "var");
+    令 rVar = bytes.eq(rop, "var");
+    返 若(eq(pass, 0),
+      若(and(lVar, isRatExpr(r)), {
+        令 nm = jAsStr(jField(l, "name"), "");
+        返 若(or(eq(bytes.len(nm), 0), jfHasKey(rs, nm)), st,
+          APair(bs, ConsJF(nm, shiftRatForCmp(op, ratExprToVal(r), 1), rs)));
+      },
+      若(and(rVar, isRatExpr(l)), {
+        令 nm = jAsStr(jField(r, "name"), "");
+        返 若(or(eq(bytes.len(nm), 0), jfHasKey(rs, nm)), st,
+          APair(bs, ConsJF(nm, shiftRatForCmp(op, ratExprToVal(l), 0), rs)));
+      }, st)),
+      // pass == 1: var vs var constraints (e.g. gt(draw, supply), le(draw, supply))
+      若(and(lVar, rVar), {
+        令 lnm = jAsStr(jField(l, "name"), "");
+        令 rnm = jAsStr(jField(r, "name"), "");
+        返 若(or(eq(bytes.len(lnm), 0), eq(bytes.len(rnm), 0)), st, {
+          令 lHas = jfHasKey(rs, lnm);
+          令 rHas = jfHasKey(rs, rnm);
+          返 若(bytes.eq(lnm, rnm),
+            若(lHas, st, APair(bs, ConsJF(lnm, mkRatObj(0, 1), rs))),
+            若(and(lHas, eq(rHas, 0)),
+              APair(bs, ConsJF(rnm, shiftRatForCmp(op, jfGetVal(rs, lnm), 0), rs)),
+            若(and(rHas, eq(lHas, 0)),
+              APair(bs, ConsJF(lnm, shiftRatForCmp(op, jfGetVal(rs, rnm), 1), rs)),
+            若(and(eq(lHas, 0), eq(rHas, 0)), {
+              令 lInit = mkRatObj(若(or(bytes.eq(op, "gt"), bytes.eq(op, "ne")), 1, 0), 1);
+              令 rInit = shiftRatForCmp(op, lInit, 0);
+              返 APair(bs, ConsJF(rnm, rInit, ConsJF(lnm, lInit, rs)));
+            }, st))));
+        });
+      }, st));
+  }; };
+}
+
+函 collectExprWitness(e:JsonVal, st:AssignPair, depth:i64, pass:i64) -> AssignPair {
   返 若(lt(24, depth), st, 配 st { APair(bs, rs) => {
     令 op = jAsStr(jField(e, "op"), "");
     返 若(bytes.eq(op, "var"), {
         令 nm = jAsStr(jField(e, "name"), "");
-        返 若(or(eq(bytes.len(nm), 0), jfHasKey(bs, nm)), st,
+        返 若(or(eq(pass, 1), or(eq(bytes.len(nm), 0), jfHasKey(bs, nm))), st,
           APair(ConsJF(nm, JBool(1), bs), rs));
       },
       若(bytes.eq(op, "not"), {
@@ -320,34 +427,32 @@
         令 aop = jAsStr(jField(arg, "op"), "");
         返 若(bytes.eq(aop, "var"), {
           令 nm = jAsStr(jField(arg, "name"), "");
-          返 若(or(eq(bytes.len(nm), 0), jfHasKey(bs, nm)), st,
+          返 若(or(eq(pass, 1), or(eq(bytes.len(nm), 0), jfHasKey(bs, nm))), st,
             APair(ConsJF(nm, JBool(0), bs), rs));
-        }, st);
+        }, 若(isCmpOp(aop),
+          collectCmpWitness(negateCmpOp(aop), jField(arg, "left"), jField(arg, "right"), st, pass),
+          st));
       },
-      若(bytes.eq(op, "and"), collectListWitness(jAsArr(jField(e, "args")), st, add(depth, 1)),
-      若(or(bytes.eq(op, "eq"), or(bytes.eq(op, "ge"), bytes.eq(op, "le"))), {
-        令 l = jField(e, "left");
-        令 r = jField(e, "right");
-        令 lop = jAsStr(jField(l, "op"), "");
-        令 rop = jAsStr(jField(r, "op"), "");
-        返 若(and(bytes.eq(lop, "var"), bytes.eq(rop, "rat")), {
-          令 nm = jAsStr(jField(l, "name"), "");
-          返 若(or(eq(bytes.len(nm), 0), jfHasKey(rs, nm)), st,
-            APair(bs, ConsJF(nm, r, rs)));
-        }, st);
-      }, st))));
+      若(bytes.eq(op, "and"), collectListWitness(jAsArr(jField(e, "args")), st, add(depth, 1), pass),
+      若(bytes.eq(op, "or"), 配 jAsArr(jField(e, "args")) {
+        NilJ => st;
+        ConsJ(h, t) => collectExprWitness(h, st, add(depth, 1), pass);
+      },
+      若(isCmpOp(op), collectCmpWitness(op, jField(e, "left"), jField(e, "right"), st, pass), st)))));
   }; });
 }
 
-函 collectListWitness(xs:JsonList, st:AssignPair, depth:i64) -> AssignPair {
+函 collectListWitness(xs:JsonList, st:AssignPair, depth:i64, pass:i64) -> AssignPair {
   返 配 xs {
     NilJ => st;
-    ConsJ(h, t) => collectListWitness(t, collectExprWitness(h, st, depth), depth);
+    ConsJ(h, t) => collectListWitness(t, collectExprWitness(h, st, depth, pass), depth, pass);
   };
 }
 
 函 synthAssignFromConstraints(cs:JsonList) -> JsonVal {
-  返 配 collectListWitness(cs, APair(NilJF, NilJF), 0) {
+  令 st0 = collectListWitness(cs, APair(NilJF, NilJF), 0, 0);
+  令 st1 = collectListWitness(cs, st0, 0, 1);
+  返 配 st1 {
     APair(bs, rs) => JObj(ConsJF("bools", JObj(revJsonFields(bs, NilJF)),
       ConsJF("rats", JObj(revJsonFields(rs, NilJF)),
       ConsJF("labels", JObj(NilJF), NilJF))));
@@ -356,30 +461,40 @@
 
 // ---------- Main Compare Entrypoint (op=4) ----------
 
-函 compareJson(v:JsonVal) -> Bytes {
-  令 gA = normalizeGraph(graphFromJson(jField(v, "left")));
-  令 gB = normalizeGraph(graphFromJson(jField(v, "right")));
-  令 pLaws = jAsArr(jField(v, "parent_laws"));
-  令 smtOracle = jField(v, "smt_oracle");
-  令 budget = jField(v, "budget");
-  令 maxC = jAsInt(jField(budget, "max_carriers"), 6);
-  令 maxO = jAsInt(jField(budget, "max_ops"), 8);
-  返 compareNormalized(gA, gB, pLaws, smtOracle, maxC, maxO);
+函 graphOverBudgetRaw(g:SitopGraph, maxC:i64, maxO:i64) -> i64 {
+  返 配 g {
+    GraphAt(u,m,ml,ms,ep,fk,q,a,un,gs,r,d,fk2,h,ap,fs,so,ss,cs,os,ct,dr,er) =>
+      or(lt(maxC, lenCarriers(cs)), lt(maxO, lenOps(os)));
+  };
 }
 
-函 compareNormalized(gA:SitopGraph, gB:SitopGraph, pLaws:JsonList, smtOracle:JsonVal, maxC:i64, maxO:i64) -> Bytes {
+函 compareJson(v:JsonVal) -> Bytes {
+  令 rawA = graphFromJson(jField(v, "left"));
+  令 rawB = graphFromJson(jField(v, "right"));
+  令 budget = jField(v, "budget");
+  令 maxC = jMin(6, jMax(0, jAsInt(jField(budget, "max_carriers"), 6)));
+  令 maxO = jMin(8, jMax(0, jAsInt(jField(budget, "max_ops"), 8)));
+  令 rawOverBudget = or(graphOverBudgetRaw(rawA, maxC, maxO), graphOverBudgetRaw(rawB, maxC, maxO));
+  令 gA = normalizeGraph(rawA);
+  令 gB = normalizeGraph(rawB);
+  令 pLaws = jAsArr(jField(v, "parent_laws"));
+  令 smtOracle = jField(v, "smt_oracle");
+  返 compareNormalized(gA, gB, pLaws, smtOracle, maxC, maxO, rawOverBudget);
+}
+
+函 compareNormalized(gA:SitopGraph, gB:SitopGraph, pLaws:JsonList, smtOracle:JsonVal, maxC:i64, maxO:i64, rawOverBudget:i64) -> Bytes {
   返 配 gA {
     GraphAt(uA, mkA, mlA, msA, epA, fkA, qlA, alA, unA, gsA, rsA, dsA, fk_A, h2A, apA, fsA, soA, ssA, csA, osA, ctA, drA, errA) =>
       配 gB {
         GraphAt(uB, mkB, mlB, msB, epB, fkB, qlB, alB, unB, gsB, rsB, dsB, fk_B, h2B, apB, fsB, soB, ssB, csB, osB, ctB, drB, errB) =>
           若(or(bytes.len(errA), bytes.len(errB)),
             "{\"schema\":\"wenli-sitop-compare-v1\",\"verdict\":\"OPEN_LOCUS\",\"open_subcode\":\"MISSING_PREMISE\",\"error\":\"E-COMPARE:BAD-GRAPH\"}", {
-            // 1. Structural stats & ceiling flags
+            // 1. Structural stats & ceiling flags (both pre-norm raw counts and post-norm counts)
             令 nCA = lenCarriers(csA);
             令 nCB = lenCarriers(csB);
             令 nOA = lenOps(osA);
             令 nOB = lenOps(osB);
-            令 overBudget = or(lt(maxC, nCA), or(lt(maxC, nCB), or(lt(maxO, nOA), lt(maxO, nOB))));
+            令 overBudget = or(rawOverBudget, or(lt(maxC, nCA), or(lt(maxC, nCB), or(lt(maxO, nOA), lt(maxO, nOB)))));
             令 isNormative = or(graphIsNormativeOrDu(gA), graphIsNormativeOrDu(gB));
             令 badA = or(bytes.eq(fkA, "EmptyV"), bytes.eq(fkA, "FalseV"));
             令 badB = or(bytes.eq(fkB, "EmptyV"), bytes.eq(fkB, "FalseV"));
@@ -417,6 +532,20 @@
             令 cLeftRefR = and(satAinA, and(eq(satBinA, 1), and(eq(satAinB, 0), lt(cntCtB, cntCtA))));
             令 cRightRefL = and(satBinB, and(eq(satAinB, 1), and(eq(satBinA, 0), lt(cntCtA, cntCtB))));
 
+            令 oSig = jField(oracleCx, "sigma_star");
+            令 oHasSig = and(hasOracleCx, isObjVal(oSig));
+            令 oSatA = 若(oHasSig, evalConstraintsAll(ctA, oSig), 0);
+            令 oSatB = 若(oHasSig, evalConstraintsAll(ctB, oSig), 0);
+            令 oVerifiedDiff = and(oHasSig, eq(eq(oSatA, oSatB), 0));
+            令 oDir = jAsStr(jField(oracleCx, "direction"), "");
+            令 oIsLeftRefR = and(oVerifiedDiff, and(eq(oSatA, 0), and(eq(oSatB, 1),
+              or(bytes.eq(oDir, "B_NOT_A"),
+                and(eq(bytes.eq(oDir, "FIBER_SPLIT"), 0), and(satAinA, and(eq(satBinA, 1), lt(cntCtB, cntCtA))))))));
+            令 oIsRightRefL = and(oVerifiedDiff, and(eq(oSatA, 1), and(eq(oSatB, 0),
+              or(bytes.eq(oDir, "A_NOT_B"),
+                and(eq(bytes.eq(oDir, "FIBER_SPLIT"), 0), and(satBinB, and(eq(satAinB, 1), lt(cntCtA, cntCtB))))))));
+            令 oIsSplit = and(oVerifiedDiff, and(eq(oIsLeftRefR, 0), eq(oIsRightRefL, 0)));
+
             // 3. Exact Refines(pi, H, A, B) and Refines(pi^-1, H, B, A)
             令 embAB = findEmbedding(csA, csB, osA, osB, NilPair);
             令 embBA = findEmbedding(csB, csA, osB, osA, NilPair);
@@ -440,8 +569,8 @@
               若(hasUnmapped, "OPEN_LOCUS",
               若(hasOpenDebt, "OPEN_LOCUS",
               若(bothIsoCore,
-                若(cSplit, "FIBER_SPLIT_HOMONYM",
-                若(or(cLeftRefR, cRightRefL), "STRICT_REFINEMENT",
+                若(or(cSplit, oIsSplit), "FIBER_SPLIT_HOMONYM",
+                若(or(cLeftRefR, or(cRightRefL, or(oIsLeftRefR, oIsRightRefL))), "STRICT_REFINEMENT",
                 若(sameGuards, "OPERATOR_ISOMORPHIC", "SAME_CORE_SHIFTED_HORIZON"))),
               若(hasLawMatch, "CO_INSTANTIATES_LAW",
               若(or(isBInA, isAInB), "STRICT_REFINEMENT",
@@ -456,7 +585,7 @@
               bytes.concat("\"", bytes.concat(openSubKey, "\"")));
 
             令 refDir = 若(eq(bytes.eq(verdict, "STRICT_REFINEMENT"), 0), "null",
-              若(bothIsoCore, 若(cLeftRefR, "\"LEFT_REFINES_RIGHT\"", "\"RIGHT_REFINES_LEFT\""),
+              若(bothIsoCore, 若(or(cLeftRefR, oIsLeftRefR), "\"LEFT_REFINES_RIGHT\"", "\"RIGHT_REFINES_LEFT\""),
               若(and(isBInA, eq(isAInB, 0)), "\"LEFT_REFINES_RIGHT\"", "\"RIGHT_REFINES_LEFT\"")));
 
             令 epOut = 若(bytes.eq(verdict, "OPERATOR_ISOMORPHIC"), "定",
@@ -470,11 +599,11 @@
             令 innerBadge = 若(vacuous, 若(isUncertSmt, "SMT_ATTESTED_UNCERTIFIED", "COUNTEREXAMPLE_EVAL_VERIFIED"),
               若(bytes.eq(verdict, "OPEN_LOCUS"), "S2_UNTRUSTED_SKETCH",
               若(isUncertSmt, "SMT_ATTESTED_UNCERTIFIED",
-              若(or(hasOracleCx, or(bytes.eq(verdict, "FIBER_SPLIT_HOMONYM"), bytes.eq(verdict, "SAME_CORE_SHIFTED_HORIZON"))),
+              若(or(oVerifiedDiff, or(bytes.eq(verdict, "FIBER_SPLIT_HOMONYM"), bytes.eq(verdict, "SAME_CORE_SHIFTED_HORIZON"))),
                 "COUNTEREXAMPLE_EVAL_VERIFIED",
               若(and(bothL1, or(bytes.eq(verdict, "OPERATOR_ISOMORPHIC"), or(bytes.eq(verdict, "CO_INSTANTIATES_LAW"), or(bytes.eq(verdict, "STRICT_REFINEMENT"), bytes.eq(smtStatus, "UNSAT_FARKAS"))))),
                 "VERIFIED_S1_DUAL_KERNEL", "SMT_ATTESTED_UNCERTIFIED")))));
-            令 topBadge = 若(or(vacuous, bothL1), innerBadge, "S2_UNTRUSTED_SKETCH");
+            令 topBadge = 若(bothL1, innerBadge, "S2_UNTRUSTED_SKETCH");
 
             // 7. Bijection / Delta / Counterexample / Obligation serialization
             令 bijVec = 配 embAB {
@@ -491,12 +620,13 @@
             });
             令 sigAJson = vec.bytes(pushJsonVal(vec.new(128), sigA));
             令 sigBJson = vec.bytes(pushJsonVal(vec.new(128), sigB));
-            令 cxJsonClean = 若(hasOracleCx, vec.bytes(pushJsonVal(vec.new(128), oracleCx)),
+            令 cxJsonClean = 若(bytes.eq(verdict, "OPERATOR_ISOMORPHIC"), "null",
+              若(oVerifiedDiff, vec.bytes(pushJsonVal(vec.new(128), oracleCx)),
               若(bytes.eq(verdict, "STRICT_REFINEMENT"),
                 bytes.concat("{\"direction\":\"", bytes.concat(若(or(cLeftRefR, and(isBInA, eq(isAInB, 0))), "B_NOT_A", "A_NOT_B"),
                   bytes.concat("\",\"sigma_star\":", bytes.concat(若(cLeftRefR, sigBJson, sigAJson), ",\"explanation\":\"强侧多出结构前提或守卫\"}")))),
                 若(bytes.eq(verdict, "FIBER_SPLIT_HOMONYM"),
-                  bytes.concat("{\"direction\":\"FIBER_SPLIT\",\"sigma_star\":", bytes.concat(sigAJson, ",\"explanation\":\"表层相交而隐藏约束、极性或因果方向相斥\"}")), "null")));
+                  bytes.concat("{\"direction\":\"FIBER_SPLIT\",\"sigma_star\":", bytes.concat(sigAJson, ",\"explanation\":\"表层相交而隐藏约束、极性或因果方向相斥\"}")), "null"))));
 
             令 drLeftVec = vec.push(pushDropsArr(vec.new(64), drA, 0), 93);
             令 drRightVec = vec.push(pushDropsArr(vec.new(64), drB, 0), 93);

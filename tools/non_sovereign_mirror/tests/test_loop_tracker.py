@@ -234,17 +234,18 @@ class PhaseAndDormantImmuneFuseTests(unittest.TestCase):
         self.assertIn("zero_sum_extraction", fuse_ex["triggers"])
         self.assertIn("ZERO_SUM_EXTRACTION_RISK", {c.reason_code for c in extraction.claims})
 
-        # Action gate blocks tainted write back into oracle/audit channel
-        act_bf = check_action(
-            action_type="write_file",
-            target="spec/verified_oracle_ledger.json",
-            provenance_channel="MIXED_TAINTED",
-            reversible=True,
-            user_confirmed=False,
-        )
-        self.assertEqual(act_bf.verdict, "OBSTRUCTED")
-        self.assertTrue(act_bf.loop_signals["phase_immune_fuse"]["triggered"])
-        self.assertIn("immune_fuse", act_bf.taint_diff)
+        # Action gate blocks tainted write back into oracle/audit channel (both wen/spec/ and spec/ layouts)
+        for target_path in ("wen/spec/verified_oracle_ledger.json", "spec/verified_oracle_ledger.json"):
+            act_bf = check_action(
+                action_type="write_file",
+                target=target_path,
+                provenance_channel="MIXED_TAINTED",
+                reversible=True,
+                user_confirmed=False,
+            )
+            self.assertEqual(act_bf.verdict, "OBSTRUCTED")
+            self.assertTrue(act_bf.loop_signals["phase_immune_fuse"]["triggered"])
+            self.assertIn("immune_fuse", act_bf.taint_diff)
 
 
 class AntiAtrophySessionTrackerTests(unittest.TestCase):

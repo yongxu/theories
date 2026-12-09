@@ -90,16 +90,38 @@ def find_node() -> str:
     raise FileNotFoundError("node executable not found")
 
 
+WEN_ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def resolve_wen_root(repo_root: pathlib.Path | None = None) -> pathlib.Path:
+    root = repo_root or resolve_repo_root()
+    if (root / "wen" / "wen-becoming").is_dir():
+        return root / "wen"
+    if (root / "daoli-wasm" / "wen-becoming").is_dir():
+        return root / "daoli-wasm"
+    return WEN_ROOT
+
+
 def resolve_wasm_artifacts(
     repo_root: pathlib.Path | None = None,
 ) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path, pathlib.Path]:
     root = repo_root or resolve_repo_root()
     main_root = resolve_main_repo_root(root)
-    elab_rel = pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm")
-    kern_rel = pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm")
-    s2_rel = pathlib.Path("daoli-wasm/target/phase4b/wen-stage2.wasm")
-    s2_alt = pathlib.Path("daoli-wasm/web/dist/wen-stage2.wasm")
-    bundle_rel = pathlib.Path("daoli-wasm/wen-kernel/bundle.mjs")
+    elab_rel = pathlib.Path("target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm")
+    kern_rel = pathlib.Path("target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm")
+    s2_rel = pathlib.Path("target/phase4b/wen-stage2.wasm")
+    bundle_rel = pathlib.Path("wen-kernel/bundle.mjs")
+
+    def cands_for(rel: pathlib.Path, dist_name: str | None = None) -> list[pathlib.Path]:
+        cands = [WEN_ROOT / rel]
+        if dist_name:
+            cands.append(WEN_ROOT / "web/dist" / dist_name)
+        for base in (root, main_root):
+            for root_dir in ("wen", "daoli-wasm"):
+                cands.append(base / root_dir / rel)
+                if dist_name:
+                    cands.append(base / root_dir / "web/dist" / dist_name)
+        return cands
 
     def pick(cands: list[pathlib.Path], label: str) -> pathlib.Path:
         for p in cands:
@@ -107,13 +129,10 @@ def resolve_wasm_artifacts(
                 return p
         raise FileNotFoundError(f"Missing {label}")
 
-    elab = pick([root / elab_rel, main_root / elab_rel], "daoli_elab_wasm.wasm")
-    rust_kern = pick([root / kern_rel, main_root / kern_rel], "daoli_kernel_wasm.wasm")
-    stage2 = pick(
-        [root / s2_rel, main_root / s2_rel, root / s2_alt, main_root / s2_alt],
-        "wen-stage2.wasm",
-    )
-    bundle = pick([root / bundle_rel, main_root / bundle_rel], "wen-kernel/bundle.mjs")
+    elab = pick(cands_for(elab_rel, "daoli_elab_wasm.wasm"), "daoli_elab_wasm.wasm")
+    rust_kern = pick(cands_for(kern_rel, "daoli_kernel_wasm.wasm"), "daoli_kernel_wasm.wasm")
+    stage2 = pick(cands_for(s2_rel, "wen-stage2.wasm"), "wen-stage2.wasm")
+    bundle = pick(cands_for(bundle_rel), "wen-kernel/bundle.mjs")
 
     kern_bytes = rust_kern.read_bytes()
     if len(kern_bytes) != FROZEN_KERNEL_SIZE:
@@ -1928,13 +1947,13 @@ def parse_and_measure_file(name: str, group: str, src: str) -> ParsedModule:
 
 
 def load_corpus_modules(repo_root: pathlib.Path | None = None) -> list[ParsedModule]:
-    root = repo_root or resolve_repo_root()
+    wen_root = resolve_wen_root(repo_root)
     modules: list[ParsedModule] = []
     for fname in WEN_BECOMING_FILES:
-        p = root / "daoli-wasm" / "wen-becoming" / fname
+        p = wen_root / "wen-becoming" / fname
         modules.append(parse_and_measure_file(fname, "L0_wen_becoming", p.read_text(encoding="utf-8")))
     for fname in WEN_META_FILES:
-        p = root / "daoli-wasm" / "wen-meta" / fname
+        p = wen_root / "wen-meta" / fname
         modules.append(parse_and_measure_file(fname, "M4_wen_meta", p.read_text(encoding="utf-8")))
     return modules
 

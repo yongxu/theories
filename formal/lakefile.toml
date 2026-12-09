@@ -1,0 +1,34 @@
+name = "dao"
+version = "0.1.0"
+defaultTargets = ["DaoCore", "DaoAnalysis", "DaoLearning", "DaoAlignment"]
+testDriver = "DaoTest"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa"
+
+[[lean_lib]]
+name = "DaoCore"
+roots = ["Dao.Core"]
+globs = ["Dao.Core", "Dao.Core.+"]
+
+[[lean_lib]]
+name = "DaoAnalysis"
+roots = ["Dao.Analysis"]
+globs = ["Dao.Analysis", "Dao.Analysis.+"]
+
+[[lean_lib]]
+name = "DaoLearning"
+roots = ["Dao.Learning"]
+globs = ["Dao.Learning", "Dao.Learning.+"]
+
+[[lean_lib]]
+name = "DaoAlignment"
+roots = ["Dao.Alignment"]
+globs = ["Dao.Alignment", "Dao.Alignment.+"]
+
+[[lean_lib]]
+name = "DaoTest"
+roots = ["Dao.Test"]
+globs = ["Dao.Test", "Dao.Test.+"]

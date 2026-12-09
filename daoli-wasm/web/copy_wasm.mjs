@@ -75,25 +75,114 @@ async function copyWenKernel(){
  console.log(filename+': '+bytes.length+' bytes');
 }
 
-async function copyJson(srcUrl,dstName,optional=false){
- let text;
- try{text=await readFile(srcUrl,'utf8');}
- catch(error){
-  if(optional&&error.code==='ENOENT'){
+async function copyJsonFirst(srcUrls,dstName,optional=false){
+ let text=null;
+ for(const srcUrl of srcUrls){
+  try{text=await readFile(srcUrl,'utf8');break;}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+ }
+ if(text===null){
+  if(optional){
    await rm(new URL(dstName,dist),{force:true});
    return;
   }
-  throw error;
+  throw new Error('Missing required spec JSON '+dstName+' (tried: '+srcUrls.map((u)=>u.pathname).join(', ')+')');
  }
  JSON.parse(text);
  await writeFile(new URL(dstName,dist),text);
  console.log(dstName+': '+Buffer.byteLength(text,'utf8')+' bytes');
 }
 
+async function copyWenSitop(){
+ const filename='wen-sitop.wasm';
+ const candidates=[
+  new URL('wen-sitop.wasm',phase4b),
+  new URL('../wen-sitop/wen-sitop.wasm',import.meta.url),
+ ];
+ let bytes=null;
+ for(const url of candidates){
+  try{
+   bytes=new Uint8Array(await readFile(url));
+   break;
+  }catch(error){
+   if(error.code!=='ENOENT')throw error;
+  }
+ }
+ if(!bytes){
+  let sitopBundle=null;
+  try{
+   const mod=await import('../wen-sitop/bundle.mjs');
+   if(typeof mod.bundle==='function')sitopBundle=mod.bundle();
+  }catch(error){
+   if(error.code!=='ERR_MODULE_NOT_FOUND'&&error.code!=='ENOENT')throw error;
+  }
+  if(sitopBundle){
+   let compilerBytes=null;
+   for(const cUrl of [new URL('wen-stage2.wasm',dist),new URL('daoli_stage0_wasm.wasm',dist)]){
+    try{compilerBytes=new Uint8Array(await readFile(cUrl));break;}
+    catch(error){if(error.code!=='ENOENT')throw error;}
+   }
+   if(compilerBytes){
+    const compile=await instantiateBufferModule(compilerBytes,{label:'wen-sitop-compiler',strictExports:false});
+    const compiled=compile(1,sitopBundle);
+    if(!compiled.length||compiled[0]!==0){
+     throw new Error('Failed to compile wen-sitop.wasm: '+new TextDecoder().decode(compiled).slice(0,256));
+    }
+    bytes=compiled;
+   }
+  }
+ }
+ if(!bytes){
+  await rm(new URL(filename,dist),{force:true});
+  return;
+ }
+ validateZeroImportZeroFloat(bytes,filename);
+ await writeFile(new URL(filename,dist),bytes);
+ manifest['wen-sitop']={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ console.log(filename+': '+bytes.length+' bytes');
+}
+
+async function emitSelfProofAssets(){
+ const {bundle}=await import('../wen-compiler/bundle.mjs');
+ const compilerSource=bundle();
+ let wenSitopSource=null;
+ try{
+  const sitopMod=await import('../wen-sitop/bundle.mjs');
+  if(typeof sitopMod.bundle==='function')wenSitopSource=sitopMod.bundle();
+ }catch(error){
+  if(error.code!=='ERR_MODULE_NOT_FOUND'&&error.code!=='ENOENT')throw error;
+ }
+ const payload=JSON.stringify({
+  schema:'wen-self-proof-assets-v1',
+  compiler_source:compilerSource,
+  compiler_source_bytes:Buffer.byteLength(compilerSource,'utf8'),
+  ...(wenSitopSource?{wen_sitop_source:wenSitopSource,wen_sitop_source_bytes:Buffer.byteLength(wenSitopSource,'utf8')}:{}),
+ });
+ await writeFile(new URL('self_proof_assets.json',dist),payload+'\n');
+ console.log('self_proof_assets.json: '+Buffer.byteLength(payload,'utf8')+' bytes');
+}
+
 for(const name of ['daoli_core_wasm','daoli_kernel_wasm','daoli_stage0_wasm','daoli_elab_wasm','daoli_smt_wasm','daoli_cgg_wasm'])await copy(name,release,false);
 await copy('wen-stage2',phase4b,true);
 await copyWenKernel();
-await copyJson(new URL('../../spec/dist/hover_docs.json',import.meta.url),'hover_docs.json',false);
-await copyJson(new URL('../../spec/kernel_packages.json',import.meta.url),'kernel_packages.json',false);
-await copyJson(new URL('../../experiments/wall3-fixed-point/lean-dcert-census.json',import.meta.url),'lean-dcert-census.json',true);
+await copyWenSitop();
+await emitSelfProofAssets();
+await copyJsonFirst([
+ new URL('../spec/dist/hover_docs.json',import.meta.url),
+ new URL('../../spec/dist/hover_docs.json',import.meta.url),
+],'hover_docs.json',false);
+await copyJsonFirst([
+ new URL('../spec/kernel_packages.json',import.meta.url),
+ new URL('../../spec/kernel_packages.json',import.meta.url),
+],'kernel_packages.json',false);
+await copyJsonFirst([
+ new URL('../../empirical/wall3-fixed-point/lean-dcert-census.json',import.meta.url),
+ new URL('../../experiments/wall3-fixed-point/lean-dcert-census.json',import.meta.url),
+],'lean-dcert-census.json',true);
+for(const specFile of ['wenli_sitop_v1.json','wen_op_v0.json','parent_laws_v1.json','wenli_sitop_golden_v1.json']){
+ await copyJsonFirst([
+  new URL('../spec/'+specFile,import.meta.url),
+  new URL('../../spec/'+specFile,import.meta.url),
+ ],specFile,true);
+}
 await writeFile(new URL('manifest.json',dist),JSON.stringify(manifest,null,2)+'\n');

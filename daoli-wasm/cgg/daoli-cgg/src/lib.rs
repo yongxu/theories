@@ -272,6 +272,9 @@ pub mod live_ctx;
 pub mod lower_ucic;
 pub mod pragmatics;
 pub mod prc2_bridge;
+#[cfg(feature = "diff-ref")]
+pub mod sitop_ref;
+pub mod sitop_sketch;
 pub mod surface;
 pub mod trajectory_ir;
 pub mod unfolding_cert;
@@ -623,6 +626,23 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             16 => Ok(guard_trace_cert::execute_guard_trace_cert_op(&v)),
             // Op 17: `wenli-abduce-v1` Compositional Classical-Chinese Abducer & 4-Wall Mode Splitter
             17 => wenli_abduce::execute_wenli_abduce_op(&v),
+            // Op 18: `wenli-sitop-abduce-v1` Prose -> `骨架文` (`wen-op-v0`) + `S2_UNTRUSTED_SKETCH` graph
+            18 => sitop_sketch::execute_sitop_abduce_prose_op(&v),
+            // Op 19..21: Differential reference mirror of `wen-sitop.wasm` (`--features diff-ref` only;
+            // self-hosted `wen-sitop.wasm` is the single production SitOp core).
+            #[cfg(feature = "diff-ref")]
+            19 => sitop_ref::execute_sitop_compare_op(&v),
+            #[cfg(feature = "diff-ref")]
+            20 => sitop_ref::execute_sitop_eval_op(&v),
+            #[cfg(feature = "diff-ref")]
+            21 => sitop_ref::execute_wen_sitop_dispatch_op(&v),
+            #[cfg(not(feature = "diff-ref"))]
+            19..=21 => Err(Diagnostic::err(
+                "E-CGG-DIFF-REF-DISABLED",
+                String::from(
+                    "Op 19..21 differential reference requires `--features diff-ref`; use self-hosted `wen-sitop.wasm`",
+                ),
+            )),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();

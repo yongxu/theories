@@ -232,12 +232,12 @@ class TestVerifiedLibraryLearner(unittest.TestCase):
         self.assertEqual(len(learner.accepted), 0)
 
     def test_online_learner_subset_end_to_end(self) -> None:
-        root = mc.resolve_repo_root()
+        wen_root = mc.resolve_wen_root(mc.resolve_repo_root())
         subset_specs = [
-            ("验界.wen", "L0_wen_becoming", root / "daoli-wasm" / "wen-becoming" / "验界.wen"),
-            ("观盲.wen", "L0_wen_becoming", root / "daoli-wasm" / "wen-becoming" / "观盲.wen"),
-            ("对角.wen", "L0_wen_becoming", root / "daoli-wasm" / "wen-becoming" / "对角.wen"),
-            ("层次代数.wen", "M4_wen_meta", root / "daoli-wasm" / "wen-meta" / "层次代数.wen"),
+            ("验界.wen", "L0_wen_becoming", wen_root / "wen-becoming" / "验界.wen"),
+            ("观盲.wen", "L0_wen_becoming", wen_root / "wen-becoming" / "观盲.wen"),
+            ("对角.wen", "L0_wen_becoming", wen_root / "wen-becoming" / "对角.wen"),
+            ("层次代数.wen", "M4_wen_meta", wen_root / "wen-meta" / "层次代数.wen"),
         ]
         mods = [
             mc.parse_and_measure_file(nm, grp, p.read_text(encoding="utf-8"))

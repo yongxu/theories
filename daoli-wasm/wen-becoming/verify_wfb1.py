@@ -39,9 +39,10 @@ import tempfile
 
 FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 HERE = pathlib.Path(__file__).resolve().parent
-REPO_ROOT = HERE.parent.parent
+DAOLI_WASM = HERE.parent
+REPO_ROOT = DAOLI_WASM.parent
 WEN_SRC = HERE / "文基自述.wen"
-LEAN_EQ_DIR = REPO_ROOT / "daoli-wasm" / "wen-equivalence"
+LEAN_EQ_DIR = DAOLI_WASM / "wen-equivalence"
 EXPORT_LEAN = LEAN_EQ_DIR / "WenExport" / "FiniteBasisRefinementExport.lean"
 EQUIV_LEAN = LEAN_EQ_DIR / "WenEquivalence" / "FiniteBasisRefinementEquiv.lean"
 
@@ -138,13 +139,32 @@ def resolve_main_repo_root() -> pathlib.Path:
     return gc.parent
 
 
-def resolve_repo_file(rel: pathlib.Path) -> pathlib.Path:
-    cand = REPO_ROOT / rel
-    if cand.exists():
-        return cand
-    cand_main = resolve_main_repo_root() / rel
-    check(cand_main.exists(), f"Missing required repo artifact: {rel}")
-    return cand_main
+def resolve_repo_file(*rels: pathlib.Path) -> pathlib.Path:
+    main_root = resolve_main_repo_root()
+    for rel in rels:
+        for base in (REPO_ROOT, main_root):
+            cand = base / rel
+            if cand.exists():
+                return cand
+    check(False, f"Missing required repo artifact among: {', '.join(str(r) for r in rels)}")
+    return REPO_ROOT / rels[0]
+
+
+def resolve_wen_artifact(rel_inside: str, dist_name: str | None = None) -> pathlib.Path:
+    main_root = resolve_main_repo_root()
+    cands = [DAOLI_WASM / rel_inside]
+    if dist_name:
+        cands.append(DAOLI_WASM / "web" / "dist" / dist_name)
+    for base in (REPO_ROOT, main_root):
+        for root_dir in ("wen", "daoli-wasm"):
+            cands.append(base / root_dir / rel_inside)
+            if dist_name:
+                cands.append(base / root_dir / "web" / "dist" / dist_name)
+    for cand in cands:
+        if cand.exists():
+            return cand
+    check(False, f"Missing required wen artifact: {rel_inside}")
+    return DAOLI_WASM / rel_inside
 
 
 def find_node() -> str:
@@ -166,11 +186,11 @@ def find_lean() -> str:
 
 
 def resolve_wasm_paths() -> tuple[pathlib.Path, pathlib.Path, pathlib.Path, pathlib.Path, pathlib.Path]:
-    elab_wasm = resolve_repo_file(pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm"))
-    kernel_wasm = resolve_repo_file(pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm"))
-    stage2_wasm = resolve_repo_file(pathlib.Path("daoli-wasm/target/phase4b/wen-stage2.wasm"))
-    bundle_mjs = resolve_repo_file(pathlib.Path("daoli-wasm/wen-kernel/bundle.mjs"))
-    suxu_wen = resolve_repo_file(pathlib.Path("daoli-wasm/wen-core/素序.wen"))
+    elab_wasm = resolve_wen_artifact("target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm", "daoli_elab_wasm.wasm")
+    kernel_wasm = resolve_wen_artifact("target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm", "daoli_kernel_wasm.wasm")
+    stage2_wasm = resolve_wen_artifact("target/phase4b/wen-stage2.wasm", "wen-stage2.wasm")
+    bundle_mjs = resolve_wen_artifact("wen-kernel/bundle.mjs")
+    suxu_wen = resolve_wen_artifact("wen-core/素序.wen")
     sha = hashlib.sha256(kernel_wasm.read_bytes()).hexdigest()
     check(sha == FROZEN_KERNEL_SHA256, f"Frozen kernel SHA-256 mismatch: expected {FROZEN_KERNEL_SHA256}, got {sha}")
     return elab_wasm, kernel_wasm, stage2_wasm, bundle_mjs, suxu_wen
@@ -415,10 +435,13 @@ def static_audit() -> dict[str, int]:
 def run_live_lean_checks() -> None:
     lean_bin = find_lean()
     olean_dir = resolve_repo_file(
-        pathlib.Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean")
+        pathlib.Path("formal/becoming/.lake/build/lib/lean"),
+        pathlib.Path("formal/.lake/build/lib/lean"),
+        pathlib.Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"),
     )
     daoli_grammar_root = resolve_repo_file(
-        pathlib.Path("experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar")
+        pathlib.Path("formal/daoli-grammar"),
+        pathlib.Path("experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar"),
     )
 
     with tempfile.TemporaryDirectory(prefix="wen_wfb1_lean_") as tmp:

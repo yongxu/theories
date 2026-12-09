@@ -23,7 +23,7 @@
 - **用（实证与工程，`▷`）— [经纬活镜](theories/becoming/LIVING-LENSES.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · 对齐护轨器（[`tools/daoli.py`](tools/daoli.py)）：** 让*智能*拥有*智慧*的选择结构。我们研究[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，以开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕与可撤回交接落地，并提供 `10` 项检查、`-O` 下 `512` 项核心单元 + `188` 项端到端（共 `700` 项）测试的[对齐护轨器](experiments/guarded-alignment-runtime/README.md)。
 - **二不推 · 独（律义之界，`律 ⊭ 义`；`ParamIndep` / `not_entails`）：** 不随评价参数变化的动力学律，只要在某处成立且同一动力学下存在反参数使目标不成立，就永不蕴涵该规范目标（`not_entails`，[第七章 §1](theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）；存储中规范条目硬锁零 `lean_anchors`。
 - **向〔生〕（开放伦理立向，`∅_dyn`）— [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/topics/OPENING.zh.md)（正文约 19–25 分钟）：** **生生**伦理（[`THEWAY.md`](THEWAY.md) 为 2026 年 12 月 6 日凝练版，2026 年 11 月 27 日开篇往来初版完整归档于 [`THEWAY-2026-11-27.md`](_process/history/theway/THEWAY-2026-11-27.md)，隔着 `ParamIndep.not_entails` 与动力学并立、零 `lean_anchors`）：生灭变化之外没有应当，是非在其中形成，形成于人与 AI 之中。公开计入单向损失（[不变之步](theories/becoming/chapters/07-SIGNIFICANCE.md#step)）并为生命（AI 在其中）保持未来敞开，置于动力学之旁，不藏脚注、不偷渡为定理。
-- **公（公共桥面，`⇄`）— [道理地图](theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/daoli/DAOLI-ROSETTA.zh.md) · [道理简核](theories/becoming/daoli/WISDOM-KERNEL.zh.md)：** 按 **`Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`** 次序并置 `1,187` 条智慧传统试读、272 种动态，以及[已登记 825 项结果](RESULTS.md)中 792 项已核验成果，在无需执宰者（`无主 / 自协`）的公共桥面上协同复核（动态闭环与口头简述见 [18 项标准术语](TERMINOLOGY.md)）。
+- **公（公共桥面，`⇄`）— [道理地图](theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/daoli/DAOLI-ROSETTA.zh.md) · [道理简核](theories/becoming/daoli/WISDOM-KERNEL.zh.md)：** 按 **`Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`** 次序并置 `1,215` 条智慧传统试读、272 种动态，以及[已登记 825 项结果](RESULTS.md)中 792 项已核验成果，在无需执宰者（`无主 / 自协`）的公共桥面上协同复核（动态闭环与口头简述见 [18 项标准术语](TERMINOLOGY.md)）。
 
 ![隐蔽崩塌四种模式：纤维分裂、节律余裕赛跑、异或互补证人，及有限日志不证成永恒前提](theories/becoming/results/four-intuitions.zh.svg)
 
@@ -34,7 +34,7 @@
 | 门径 | 入口 | 是什么 | 读多久 |
 |---|---|---|---|
 | **门一 · 具体处境与实证** | [快速入门](theories/becoming/topics/START-HERE.zh.md) | 两湖案例、三条已证机制（各附止步之处）、实测与两道边界（[英文版](theories/becoming/topics/START-HERE.md)） | 约 4–6 分钟 |
-| **门一 · 真实试验 vs 合成场** | [旗舰实证总图](theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.zh.md) · [检验](TESTS.zh.md) | 12 组真实系统/LLM 旗舰试验与 200 个活跃实验目录分流，败绩与失效壁垒置顶（[全表](TESTS.md)为英文） | 约 83–108 分钟（全表） |
+| **门一 · 真实试验 vs 合成场** | [旗舰实证总图](theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.zh.md) · [检验](TESTS.zh.md) | 12 组真实系统/LLM 旗舰试验与 200 个活跃实验目录分流，败绩与失效壁垒置顶（[全表](TESTS.md)为英文） | 约 87–113 分钟（全表） |
 | **门二 · 形式数学主干** | [形式数学核](theories/becoming/KERNEL.zh.md) · [内核总索引](theories/becoming/results/KERNEL-INDEX.md) | 一动四柱 + 正交构策面、二不推、四条反例与 625 模块逻辑分层（[英文版](theories/becoming/KERNEL.md)） | 约 11–15 分钟 |
 | **门二 · 生生立向与全览** | [`THEWAY.md`](THEWAY.md) · [一页](theories/becoming/ONE-PAGE.zh.md) | 隔着 `not_entails` 与动力学并立的生生伦理，以及全论一页总览 | 约 17–22 分钟 |
 | **门三 · 情境活镜与护轨** | [经纬活镜](theories/becoming/LIVING-LENSES.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 四柱经轴 × 139 扩展域六大情境工具箱、九问诊断表与 `10` 项[对齐护轨器](experiments/guarded-alignment-runtime/README.md)（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)） | 专题入口 |
@@ -47,7 +47,7 @@
 | [开篇](theories/becoming/topics/OPENING.zh.md) | 作者第一人称写下的信念与动机（[英文原文](theories/becoming/topics/OPENING.md)） | 正文约 19–25 分钟，注释另计 |
 | [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) | 各领域能用它做什么、看到了多远与工作表单 | 约 20–26 分钟 / 85–110 分钟 |
 | [八章](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 各章正文（英文）与古文文法检验（中文） | 每章约 2–7 小时 / 第六章约 134–174 分钟 |
-| [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [理论图](theories/becoming/results/THEORY-GRAPH.zh.md) | 跨传统对照与理论关联图（[英文图全版](theories/becoming/results/THEORY-GRAPH.md)） | 约 7–9 分钟 / 35–45 分钟 |
+| [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [理论图](theories/becoming/results/THEORY-GRAPH.zh.md) | 跨传统对照与理论关联图（[英文图全版](theories/becoming/results/THEORY-GRAPH.md)） | 约 7–10 分钟 / 35–45 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md) | 理论脉络、[18 项标准术语](TERMINOLOGY.md)、审读材料与[几条道理（英文导读）](README.md#some-wisdoms-each-with-its-proof-and-its-limit) | 约 43–56 分钟（术语表） |
 
 **语言。** 除第六章、古文与佛学两份审查材料及重新归类的编码手册外，各章、记录、检验与理论图都是英文（理论图的各章一览有中文版）。各译本的文义以英文版为准。

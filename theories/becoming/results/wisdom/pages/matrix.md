@@ -16,9 +16,9 @@ Each cell counts distinct independent lines, not readings or translations. A das
 | [Reversal at an extreme](w-reversal.md) | 2 | — | 2 | — | 15 | 1 | 2 | — | 5 | — | — | — | — | — | — | — | — | 4 | — | — | 2 | — | — | — |
 | [Measure and knowing when to stop](w-measure.md) | 1 | — | — | 1 | 8 | — | 1 | — | 5 | 1 | 1 | — | — | — | 1 | — | — | 6 | — | — | 1 | — | — | — |
 | [Repair and forgiveness after a breach](w-repair.md) | 4 | 1 | 4 | 1 | 3 | — | 3 | 1 | — | 1 | — | — | — | — | — | — | — | 5 | 1 | — | 1 | — | — | — |
+| [Practical wisdom: rule and weighing](dt-practical-wisdom.md) | 2 | — | — | 7 | 11 | — | — | — | 2 | — | — | — | — | — | 1 | — | — | — | 1 | — | — | — | — | — |
 | [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning](w-aesthetic-mirror-and-learning.md) | — | — | — | 1 | 2 | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 3 | — | — | 2 |
 | [Ending and letting go](dt-ending-and-letting-go.md) | — | — | — | 2 | 2 | — | — | — | 1 | 3 | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Practical wisdom: rule and weighing](dt-practical-wisdom.md) | 2 | — | — | — | 4 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — |
 | [Flourishing beyond mere continuing](dt-flourishing-beyond-continuing.md) | — | — | — | — | 3 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Finite Passing Logs Can Refute, Never Eternally Certify](w-anti-green-light.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — | — |
 | [When Feedback Trails Drawdown, Truth Arrives Too Late](w-cadence-headroom.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 4 | — | — | — | — |
@@ -69,10 +69,12 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 26 | 7 | 24 | 27 | 0 | 0 | 27 | 0 | 0 |
 | [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md) | 26 | 2 | 12 | 27 | 0 | 3 | 24 | 0 | 0 |
 | [organizational-rule-inheritance](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 | 1 | 4 | 21 | 0 | 0 |
+| [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md) | 21 | 6 | 13 | 21 | 2 | 4 | 15 | 0 | 0 |
 | [self-concern-through-dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 | 3 | 6 | 14 | 0 | 0 |
+| [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md) | 20 | 5 | 14 | 25 | 0 | 0 | 25 | 0 | 0 |
 | [continuation-relative-to-a-class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 | 1 | 4 | 19 | 0 | 1 |
-| [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md) | 16 | 5 | 14 | 21 | 0 | 0 | 21 | 0 | 0 |
 | [selection-through-couplings](selection-through-couplings.md) | 14 | 6 | 9 | 14 | 4 | 1 | 9 | 0 | 0 |
+| [supported-renewal-recovery](supported-renewal-recovery.md) | 14 | 5 | 10 | 15 | 1 | 3 | 11 | 0 | 0 |
 | [where-a-run-turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 | 0 | 0 | 12 | 1 | 6 |
 | [seeking-boundary](seeking-boundary.md) | 13 | 5 | 9 | 14 | 0 | 1 | 11 | 0 | 2 |
 | [two-sided-regulation-and-late-reading](two-sided-regulation-and-late-reading.md) | 13 | 3 | 11 | 17 | 0 | 11 | 6 | 0 | 0 |
@@ -81,13 +83,11 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [relative-position-is-zero-sum](relative-position-is-zero-sum.md) | 12 | 6 | 11 | 15 | 0 | 7 | 8 | 0 | 0 |
 | [reviewers-count-by-independent-causes](reviewers-count-by-independent-causes.md) | 12 | 4 | 9 | 12 | 0 | 4 | 8 | 0 | 0 |
 | [where-a-formations-acts-return](where-a-formations-acts-return.md) | 12 | 3 | 9 | 18 | 0 | 0 | 18 | 0 | 0 |
-| [supported-renewal-recovery](supported-renewal-recovery.md) | 11 | 3 | 7 | 12 | 1 | 3 | 8 | 0 | 0 |
 | [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 | 0 | 1 | 8 | 0 | 1 |
-| [aesthetic-mirror-frustration-and-cognitive-learning](aesthetic-mirror-frustration-and-cognitive-learning.md) | 9 | 3 | 7 | 9 | 0 | 2 | 7 | 0 | 0 |
+| [aesthetic-mirror-frustration-and-cognitive-learning](aesthetic-mirror-frustration-and-cognitive-learning.md) | 10 | 3 | 7 | 10 | 0 | 2 | 8 | 0 | 0 |
 | [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md) | 9 | 2 | 3 | 9 | 1 | 2 | 6 | 0 | 0 |
 | [giving-that-waits-on-giving](giving-that-waits-on-giving.md) | 8 | 7 | 8 | 10 | 0 | 3 | 7 | 0 | 0 |
 | [learned-procedure-transmission](learned-procedure-transmission.md) | 8 | 5 | 7 | 8 | 0 | 0 | 8 | 0 | 0 |
-| [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md) | 8 | 4 | 5 | 8 | 2 | 4 | 2 | 0 | 0 |
 | [basins-of-a-determined-law](basins-of-a-determined-law.md) | 8 | 3 | 7 | 9 | 0 | 0 | 8 | 1 | 0 |
 | [consumption-ends-with-feeders](consumption-ends-with-feeders.md) | 7 | 6 | 7 | 10 | 2 | 4 | 4 | 0 | 0 |
 | [a-pattern-lasts-through-passing](a-pattern-lasts-through-passing.md) | 7 | 5 | 7 | 8 | 0 | 0 | 8 | 0 | 0 |
@@ -100,6 +100,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [what-giving-that-waits-draws-on](what-giving-that-waits-draws-on.md) | 7 | 4 | 6 | 7 | 0 | 4 | 3 | 0 | 0 |
 | [generalization-through-lumping](generalization-through-lumping.md) | 7 | 3 | 6 | 11 | 4 | 5 | 2 | 0 | 0 |
 | [generation-and-degeneration-at-two-grains](generation-and-degeneration-at-two-grains.md) | 7 | 2 | 5 | 7 | 1 | 4 | 2 | 0 | 0 |
+| [the-cost-of-acting-on-old-readings](the-cost-of-acting-on-old-readings.md) | 7 | 1 | 7 | 7 | 0 | 1 | 6 | 0 | 0 |
 | [division-across-permitted-conditions](division-across-permitted-conditions.md) | 6 | 4 | 6 | 6 | 0 | 2 | 4 | 0 | 0 |
 | [reserve-defers-ending](reserve-defers-ending.md) | 6 | 4 | 6 | 6 | 0 | 1 | 5 | 0 | 0 |
 | [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) | 6 | 3 | 6 | 7 | 0 | 2 | 4 | 1 | 0 |
@@ -118,6 +119,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [balance-from-conservation-along-a-relation](balance-from-conservation-along-a-relation.md) | 4 | 4 | 4 | 4 | 0 | 2 | 2 | 0 | 0 |
 | [endpoint-loss-and-return](endpoint-loss-and-return.md) | 4 | 4 | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
 | [a-prediction-read-by-what-it-predicts](a-prediction-read-by-what-it-predicts.md) | 4 | 3 | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
+| [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) | 4 | 3 | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
 | [candidate-theorems-of-the-corpus](candidate-theorems-of-the-corpus.md) | 4 | 3 | 3 | 4 | 0 | 2 | 2 | 0 | 0 |
 | [separation-loses-the-relation](separation-loses-the-relation.md) | 4 | 3 | 3 | 4 | 1 | 0 | 3 | 0 | 0 |
 | [what-a-pools-acts-respond-to](what-a-pools-acts-respond-to.md) | 4 | 3 | 4 | 4 | 0 | 0 | 4 | 0 | 0 |
@@ -128,24 +130,23 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [claims-shown-in-context](claims-shown-in-context.md) | 4 | 2 | 4 | 10 | 0 | 6 | 4 | 0 | 0 |
 | [evolution-on-descent](evolution-on-descent.md) | 4 | 2 | 2 | 4 | 1 | 1 | 1 | 0 | 1 |
 | [fallible-witness-diagnosability](fallible-witness-diagnosability.md) | 4 | 2 | 3 | 4 | 0 | 0 | 4 | 0 | 0 |
-| [one-move-covering](one-move-covering.md) | 4 | 2 | 3 | 4 | 0 | 1 | 3 | 0 | 0 |
+| [one-move-covering](one-move-covering.md) | 4 | 2 | 3 | 5 | 0 | 1 | 4 | 0 | 0 |
 | [the-lock-draws-its-readers-out](the-lock-draws-its-readers-out.md) | 4 | 2 | 2 | 4 | 0 | 0 | 4 | 0 | 0 |
 | [what-taking-all-excludes](what-taking-all-excludes.md) | 4 | 2 | 4 | 6 | 1 | 0 | 5 | 0 | 0 |
 | [a-race-for-position-draws-everything](a-race-for-position-draws-everything.md) | 4 | 1 | 4 | 4 | 0 | 1 | 0 | 1 | 2 |
 | [experiment-needs-return](experiment-needs-return.md) | 4 | 1 | 2 | 5 | 1 | 4 | 0 | 0 | 0 |
 | [graded-significance-and-priority](graded-significance-and-priority.md) | 4 | 1 | 2 | 4 | 0 | 2 | 2 | 0 | 0 |
 | [on-whom-the-loss-falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 | 0 | 4 | 0 | 0 | 0 |
-| [the-cost-of-acting-on-old-readings](the-cost-of-acting-on-old-readings.md) | 4 | 1 | 4 | 4 | 0 | 1 | 3 | 0 | 0 |
 | [what-would-give-c](what-would-give-c.md) | 4 | 1 | 2 | 4 | 0 | 3 | 1 | 0 | 0 |
 | [institutional-dynamics-exit-voice-and-generational-rate-race](institutional-dynamics-exit-voice-and-generational-rate-race.md) | 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [reserve-coupled-reading](reserve-coupled-reading.md) | 3 | 3 | 3 | 5 | 0 | 3 | 2 | 0 | 0 |
 | [what-the-step-across-standpoints-reaches](what-the-step-across-standpoints-reaches.md) | 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [when-success-spends-its-reserve](when-success-spends-its-reserve.md) | 3 | 3 | 4 | 5 | 0 | 0 | 0 | 1 | 4 |
 | [a-pair-tolerates-only-within-a-window](a-pair-tolerates-only-within-a-window.md) | 3 | 2 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
-| [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) | 3 | 2 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [best-skill-under-independent-copying](best-skill-under-independent-copying.md) | 3 | 2 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [capture-through-the-rule](capture-through-the-rule.md) | 3 | 2 | 3 | 3 | 0 | 1 | 2 | 0 | 0 |
 | [continuing-self-fed-from-beyond](continuing-self-fed-from-beyond.md) | 3 | 2 | 2 | 3 | 0 | 1 | 2 | 0 | 0 |
+| [endogenous-detection-before-capture-lock](endogenous-detection-before-capture-lock.md) | 3 | 2 | 2 | 3 | 0 | 1 | 2 | 0 | 0 |
 | [gluing-under-parity](gluing-under-parity.md) | 3 | 2 | 3 | 3 | 0 | 3 | 0 | 0 | 0 |
 | [harmony-aesthetics-and-six-word-boundaries](harmony-aesthetics-and-six-word-boundaries.md) | 3 | 2 | 2 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [horizon-optima-hold-the-greatest-renewal](horizon-optima-hold-the-greatest-renewal.md) | 3 | 2 | 3 | 3 | 0 | 1 | 2 | 0 | 0 |
@@ -156,6 +157,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [support-passed-on](support-passed-on.md) | 3 | 2 | 2 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [thresholds-of-waiting](thresholds-of-waiting.md) | 3 | 2 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [valuing-what-is-left-at-the-horizon](valuing-what-is-left-at-the-horizon.md) | 3 | 2 | 2 | 3 | 0 | 0 | 3 | 0 | 0 |
+| [what-holding-for-a-reading-is-worth](what-holding-for-a-reading-is-worth.md) | 3 | 2 | 3 | 3 | 0 | 1 | 2 | 0 | 0 |
 | [where-a-move-is-formed](where-a-move-is-formed.md) | 3 | 2 | 2 | 3 | 0 | 0 | 3 | 0 | 0 |
 | [a-rise-past-the-inflow-is-drawn-from-beyond](a-rise-past-the-inflow-is-drawn-from-beyond.md) | 3 | 1 | 3 | 3 | 0 | 1 | 2 | 0 | 0 |
 | [coming-and-ceasing-keep-pace](coming-and-ceasing-keep-pace.md) | 3 | 1 | 3 | 3 | 0 | 0 | 2 | 1 | 0 |
@@ -170,11 +172,13 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [certificates-sound-and-available](certificates-sound-and-available.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [classical-definitions-in-the-grammar](classical-definitions-in-the-grammar.md) | 2 | 2 | 1 | 6 | 0 | 1 | 5 | 0 | 0 |
 | [configurations-alike-by-relation](configurations-alike-by-relation.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
+| [control-by-a-policy-that-reads-through-a-relation](control-by-a-policy-that-reads-through-a-relation.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [coupled-regimes](coupled-regimes.md) | 2 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 1 |
 | [coupled-webs](coupled-webs.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [errors-by-chance-in-a-pair-keeping-mutual-withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [formed-copying-correction](formed-copying-correction.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [interventional-causal-abstraction-and-goodhart](interventional-causal-abstraction-and-goodhart.md) | 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
+| [joint-practice-forms-continuation](joint-practice-forms-continuation.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [market-protected-continuation](market-protected-continuation.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [optima-rebuild-a-depleted-base](optima-rebuild-a-depleted-base.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [outstanding-commitments-through-handoff](outstanding-commitments-through-handoff.md) | 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
@@ -182,8 +186,9 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [protection-priority-excludes-uniform-aggregation](protection-priority-excludes-uniform-aggregation.md) | 2 | 2 | 2 | 4 | 0 | 2 | 2 | 0 | 0 |
 | [the-move-alone-underdetermines](the-move-alone-underdetermines.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
-| [what-holding-for-a-reading-is-worth](what-holding-for-a-reading-is-worth.md) | 2 | 2 | 2 | 2 | 0 | 1 | 1 | 0 | 0 |
+| [what-a-finite-stretch-verifies](what-a-finite-stretch-verifies.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md) | 2 | 2 | 2 | 3 | 0 | 0 | 2 | 0 | 1 |
+| [when-no-route-stands-above-a-revision](when-no-route-stands-above-a-revision.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [where-a-run-of-a-regime-comes-to-rest](where-a-run-of-a-regime-comes-to-rest.md) | 2 | 2 | 3 | 4 | 0 | 0 | 0 | 0 | 4 |
 | [where-novelty-gain-comes-from](where-novelty-gain-comes-from.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [whether-a-loop-closes-a-difference](whether-a-loop-closes-a-difference.md) | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
@@ -201,6 +206,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [pending-task-context-applicability](pending-task-context-applicability.md) | 2 | 1 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [reflexive-epistemic-game-eval-aware-mirror-steering](reflexive-epistemic-game-eval-aware-mirror-steering.md) | 2 | 1 | 1 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [tasks-and-what-performs-them](tasks-and-what-performs-them.md) | 2 | 1 | 3 | 5 | 0 | 2 | 3 | 0 | 0 |
+| [the-split-that-makes-sense](the-split-that-makes-sense.md) | 2 | 1 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [the-updater-line](the-updater-line.md) | 2 | 1 | 2 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [what-an-optimum-does-beyond-what-couples-in](what-an-optimum-does-beyond-what-couples-in.md) | 2 | 1 | 1 | 2 | 0 | 2 | 0 | 0 | 0 |
 | [what-self-concern-alone-ranks](what-self-concern-alone-ranks.md) | 2 | 1 | 1 | 2 | 0 | 2 | 0 | 0 | 0 |
@@ -218,7 +224,6 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [comparison-where-the-rest-responds](comparison-where-the-rest-responds.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [continuation-condition-yields-living-significance](continuation-condition-yields-living-significance.md) | 1 | 1 | 1 | 2 | 0 | 0 | 2 | 0 | 0 |
 | [continued-change-needs-openness](continued-change-needs-openness.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
-| [control-by-a-policy-that-reads-through-a-relation](control-by-a-policy-that-reads-through-a-relation.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [counted-levels-that-carry-an-opening](counted-levels-that-carry-an-opening.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [counterfactual-is-the-course](counterfactual-is-the-course.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [data-processing-as-dissipation](data-processing-as-dissipation.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -227,7 +232,6 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [division-by-exclusive-footprints](division-by-exclusive-footprints.md) | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
 | [dormancy-over-a-stretch](dormancy-over-a-stretch.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [enacted-scene-binding](enacted-scene-binding.md) | 1 | 1 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
-| [endogenous-detection-before-capture-lock](endogenous-detection-before-capture-lock.md) | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
 | [evaluative-legitimacy-j4-coupling-and-capture-walls](evaluative-legitimacy-j4-coupling-and-capture-walls.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [eventual-widening](eventual-widening.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [evidence-through-change](evidence-through-change.md) | 1 | 1 | 1 | 2 | 0 | 0 | 2 | 0 | 0 |
@@ -277,13 +281,11 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [the-draws-before](the-draws-before.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [the-rest-outruns-the-renewal](the-rest-outruns-the-renewal.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [the-route-is-the-relation-in-time](the-route-is-the-relation-in-time.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
-| [the-split-that-makes-sense](the-split-that-makes-sense.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [the-step-index-from-own-courses](the-step-index-from-own-courses.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [the-verdict-on-a-kind-at-the-horizon-and-in-the-system](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [the-world-an-interleaving-builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [transmission-is-inheritance-and-need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
-| [what-a-finite-stretch-verifies](what-a-finite-stretch-verifies.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [what-a-rise-draws-from-beyond](what-a-rise-draws-from-beyond.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [what-choices-show-of-an-order](what-choices-show-of-an-order.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
 | [what-decides-giving-against-keeping-on-a-flow](what-decides-giving-against-keeping-on-a-flow.md) | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -297,13 +299,13 @@ All reachable laws, most independent lines first. Relation columns count reading
 
 ## Coverage and gaps
 
-2391 sayings on 2053 independent lines; 1303 readings. Browse [35 languages](languages.md) or [310 systems in 24 families](systems.md).
+2430 sayings on 2092 independent lines; 1320 readings. Browse [35 languages](languages.md) or [313 systems in 24 families](systems.md).
 
 [Frontier](frontier.md) · [Contrary readings](contrary.md)
 
 | Gap | Items |
 | --- | --- |
 | no-counterpart | 133 |
-| text-owed | 570 |
+| text-owed | 601 |
 | withheld-copyright | 105 |
 | withheld-other | 2 |

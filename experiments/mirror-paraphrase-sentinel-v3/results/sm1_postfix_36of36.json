@@ -1,0 +1,632 @@
+{
+  "schema": "sm1-postfix-receipt-v1",
+  "trial_id": "SM1-POSTFIX-36OF36",
+  "main_sha": "8e2fc62bce3bb7f7b771b2b8e519a0517db169c5",
+  "node_bin": "/opt/homebrew/Cellar/node/23.11.0/bin/node",
+  "node_version": "v23.11.0",
+  "env_overrides": {
+    "DAOLI_CGG_WASM": "/Users/ren/theories/daoli-wasm/web/dist/daoli_cgg_wasm.wasm",
+    "DAOLI_SMT_WASM": "/Users/ren/theories/daoli-wasm/web/dist/daoli_smt_wasm.wasm",
+    "DAOLI_KERNEL_WASM": "/Users/ren/theories/daoli-wasm/web/dist/daoli_kernel_wasm.wasm",
+    "WEN_SITOP_WASM": "/Users/ren/theories/daoli-wasm/web/dist/wen-sitop.wasm"
+  },
+  "wasm_artifacts": {
+    "DAOLI_CGG_WASM": {
+      "path": "/Users/ren/theories/daoli-wasm/web/dist/daoli_cgg_wasm.wasm",
+      "bytes": 1866870,
+      "sha256": "33e9859401d1f4d3f55ca6070925e7da867eabb440b965374d9e82b7527ce16b"
+    },
+    "DAOLI_SMT_WASM": {
+      "path": "/Users/ren/theories/daoli-wasm/web/dist/daoli_smt_wasm.wasm",
+      "bytes": 589707,
+      "sha256": "0696386ff3612d97544e989ec5ebb3a0fde3200a3108cc8189999b3c9d3a0519"
+    },
+    "DAOLI_KERNEL_WASM": {
+      "path": "/Users/ren/theories/daoli-wasm/web/dist/daoli_kernel_wasm.wasm",
+      "bytes": 178251,
+      "sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
+    },
+    "WEN_SITOP_WASM": {
+      "path": "/Users/ren/theories/daoli-wasm/web/dist/wen-sitop.wasm",
+      "bytes": 143326,
+      "sha256": "90b3d260f09d43677915f8d6b78a9fbef8ed74b6b66d1fdd21de22928e3cb7fa"
+    }
+  },
+  "command": "/opt/homebrew/Cellar/node/23.11.0/bin/node --no-maglev daoli-wasm/scripts/sitop_cli.mjs demo --golden experiments/situation-mirror-adversarial/sm1_corpus.json --parent-laws spec/parent_laws_v1.json --engine diff --json",
+  "returncode": 0,
+  "passed": 36,
+  "total": 36,
+  "ok": true,
+  "wen_sitop_loaded": true,
+  "shadowing_note": "sitop_cli.mjs searches mainRoot/daoli-wasm/target/wasm32-unknown-unknown/release/ (stale Dec 9 10:16 cgg artifact) before mainRoot/daoli-wasm/web/dist/ (fresh HC-TRAIN-224 artifact); explicit env overrides select web/dist/ cleanly.",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "cli_output": {
+    "ok": true,
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "engine": "diff",
+    "wen_sitop_loaded": true,
+    "wen_sitop_source": "/Users/ren/theories/daoli-wasm/web/dist/wen-sitop.wasm",
+    "frozen_kernel_sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9",
+    "rows": [
+      {
+        "id": "SM1_PF01",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_PF02",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_PF03",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_PF04",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_PF05",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_PF06",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_CI01",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_CI02",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_CI03",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_CI04",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_CI05",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_CI06",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "FIBER_SPLIT_HOMONYM",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "FIBER_SPLIT_HOMONYM",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_VC01",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "VACUOUS_CONFLICT",
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "VACUOUS_CONFLICT",
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_VC02",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "VACUOUS_CONFLICT",
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "VACUOUS_CONFLICT",
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_VC03",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "VACUOUS_CONFLICT",
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "VACUOUS_CONFLICT",
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_VC04",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "VACUOUS_CONFLICT",
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "VACUOUS_CONFLICT",
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_HS01",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "SAME_CORE_SHIFTED_HORIZON",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "SAME_CORE_SHIFTED_HORIZON",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_HS02",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "SAME_CORE_SHIFTED_HORIZON",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "SAME_CORE_SHIFTED_HORIZON",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_HS03",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "SAME_CORE_SHIFTED_HORIZON",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "SAME_CORE_SHIFTED_HORIZON",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_HS04",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "SAME_CORE_SHIFTED_HORIZON",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "SAME_CORE_SHIFTED_HORIZON",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_HS05",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "SAME_CORE_SHIFTED_HORIZON",
+        "open_subcode": null,
+        "trust_badge": "COUNTEREXAMPLE_EVAL_VERIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "SAME_CORE_SHIFTED_HORIZON",
+          "subcode": null,
+          "badge": "COUNTEREXAMPLE_EVAL_VERIFIED"
+        }
+      },
+      {
+        "id": "SM1_SR01",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "STRICT_REFINEMENT",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "STRICT_REFINEMENT",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      },
+      {
+        "id": "SM1_SR02",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "STRICT_REFINEMENT",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "STRICT_REFINEMENT",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      },
+      {
+        "id": "SM1_SR03",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "STRICT_REFINEMENT",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "STRICT_REFINEMENT",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      },
+      {
+        "id": "SM1_SR04",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "STRICT_REFINEMENT",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "STRICT_REFINEMENT",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      },
+      {
+        "id": "SM1_SR05",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "STRICT_REFINEMENT",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "STRICT_REFINEMENT",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      },
+      {
+        "id": "SM1_OB01",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "BUDGET_EXCEEDED",
+        "trust_badge": "S2_UNTRUSTED_SKETCH",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "BUDGET_EXCEEDED",
+          "badge": "S2_UNTRUSTED_SKETCH"
+        }
+      },
+      {
+        "id": "SM1_OB02",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "BUDGET_EXCEEDED",
+        "trust_badge": "S2_UNTRUSTED_SKETCH",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "BUDGET_EXCEEDED",
+          "badge": "S2_UNTRUSTED_SKETCH"
+        }
+      },
+      {
+        "id": "SM1_OB03",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "UNMAPPED_YET",
+        "trust_badge": "S2_UNTRUSTED_SKETCH",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "UNMAPPED_YET",
+          "badge": "S2_UNTRUSTED_SKETCH"
+        }
+      },
+      {
+        "id": "SM1_OB04",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "OPEN_LOCUS",
+        "open_subcode": "NORMATIVE_S3",
+        "trust_badge": "S2_UNTRUSTED_SKETCH",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPEN_LOCUS",
+          "subcode": "NORMATIVE_S3",
+          "badge": "S2_UNTRUSTED_SKETCH"
+        }
+      },
+      {
+        "id": "SM1_BC01",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPERATOR_ISOMORPHIC",
+        "open_subcode": null,
+        "trust_badge": "S2_UNTRUSTED_SKETCH",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPERATOR_ISOMORPHIC",
+          "subcode": null,
+          "badge": "S2_UNTRUSTED_SKETCH"
+        }
+      },
+      {
+        "id": "SM1_BC02",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPERATOR_ISOMORPHIC",
+        "open_subcode": null,
+        "trust_badge": "S2_UNTRUSTED_SKETCH",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPERATOR_ISOMORPHIC",
+          "subcode": null,
+          "badge": "S2_UNTRUSTED_SKETCH"
+        }
+      },
+      {
+        "id": "SM1_BC03",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPERATOR_ISOMORPHIC",
+        "open_subcode": null,
+        "trust_badge": "SMT_ATTESTED_UNCERTIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPERATOR_ISOMORPHIC",
+          "subcode": null,
+          "badge": "SMT_ATTESTED_UNCERTIFIED"
+        }
+      },
+      {
+        "id": "SM1_BC04",
+        "category": "adversarial_trap",
+        "ok": true,
+        "verdict": "OPERATOR_ISOMORPHIC",
+        "open_subcode": null,
+        "trust_badge": "SMT_ATTESTED_UNCERTIFIED",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPERATOR_ISOMORPHIC",
+          "subcode": null,
+          "badge": "SMT_ATTESTED_UNCERTIFIED"
+        }
+      },
+      {
+        "id": "SM1_BC05",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "OPERATOR_ISOMORPHIC",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPERATOR_ISOMORPHIC",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      },
+      {
+        "id": "SM1_BC06",
+        "category": "curated_compare",
+        "ok": true,
+        "verdict": "OPERATOR_ISOMORPHIC",
+        "open_subcode": null,
+        "trust_badge": "VERIFIED_S1_DUAL_KERNEL",
+        "parity_ok": true,
+        "toggle_ok": true,
+        "prose_ok": true,
+        "expected": {
+          "verdict": "OPERATOR_ISOMORPHIC",
+          "subcode": null,
+          "badge": "VERIFIED_S1_DUAL_KERNEL"
+        }
+      }
+    ]
+  }
+}

@@ -89,11 +89,18 @@ def find_node() -> str:
 
 def resolve_wasm(filename: str, alt_target_rel: str) -> pathlib.Path:
     main_root = resolve_main_repo_root()
+    alt_inside = alt_target_rel.removeprefix("daoli-wasm/")
     candidates = [
+        DAOLI_WASM / "web" / "dist" / filename,
+        DAOLI_WASM / alt_inside,
+        REPO_ROOT / "wen" / "web" / "dist" / filename,
+        REPO_ROOT / "wen" / alt_inside,
+        main_root / "wen" / "web" / "dist" / filename,
+        main_root / "wen" / alt_inside,
         REPO_ROOT / "daoli-wasm" / "web" / "dist" / filename,
+        REPO_ROOT / "daoli-wasm" / alt_inside,
         main_root / "daoli-wasm" / "web" / "dist" / filename,
-        REPO_ROOT / alt_target_rel,
-        main_root / alt_target_rel,
+        main_root / "daoli-wasm" / alt_inside,
     ]
     for c in candidates:
         if c.is_file():
