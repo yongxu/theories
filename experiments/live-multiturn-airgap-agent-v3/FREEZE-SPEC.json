@@ -1,0 +1,11 @@
+{
+  "schema": "rtp2-v3-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "3d01ce0a9c596cc6df083bb91c21f82ebfbabc00ceef64760783e5d233887137",
+    "modal_rtp2_v3.py": "3cfe0b9fb604d2ee591d70b41005dd886ba92209d572f12d2b2145596b996ae9"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}
