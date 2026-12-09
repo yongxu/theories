@@ -114,7 +114,7 @@ structure ExchangeLawRepresentationMasterWitness : Prop where
     ¬ scaleTwinUnbalanced.2.Balances scaleTwinUnbalanced.1 ∧
     ¬ supportTwinUnsupported.1.Dependent
   orderedScaleLifting :
-    ArchimedeanScale natOrderedScale Nat.lt ∧
+    ArchimedeanScale Becoming.Kernel.DissipativeOpen.natOrderedScale Nat.lt ∧
     (∀ n : Nat, ¬ optDyadicLe (some (zenoLevel n)) (some (halvingChain 1)))
   causalConeBarrier :
     (∀ m : Nat, ¬ CausalCone wall1Unfolding (some (m + 1)) none) ∧
@@ -149,7 +149,7 @@ theorem exchangeLawRepresentationMasterWitness_holds :
     ⟨fun m hm =>
       (hm (fun z => z ≠ none ∧ z ≠ some 0)
         (fun _ ha _ hab => absurd hab.1 ha.2)
-        ⟨Option.noConfusion, fun h => Nat.succ_ne_zero m (Option.some.inj h)⟩).1 rfl,
+        ⟨option_some_ne_none, option_some_succ_ne_zero (m := m)⟩).1 rfl,
      wall5_outside_not_in_cone⟩
 
 /-- Joint `验 ⊭` and `独 ⊭` boundary theorem across `ExchangeLawRepresentation`. -/

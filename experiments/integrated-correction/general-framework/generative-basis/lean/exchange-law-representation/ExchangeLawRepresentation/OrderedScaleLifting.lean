@@ -70,46 +70,30 @@ universe u v w
 
 /-! ## 1. `dyadicOrderedScale` Interchange & Two-Layer `RelationalUnfolding` Bridge -/
 
-theorem dyadicPos_add_comm (a b : DyadicPos) : DyadicPos.add a b = DyadicPos.add b a := by
-  cases a with
-  | mk na ea pa =>
-    cases b with
-    | mk nb eb pb =>
-      have hNum : na * pow2 eb + nb * pow2 ea = nb * pow2 ea + na * pow2 eb :=
-        Nat.add_comm _ _
-      have hExp : ea + eb = eb + ea := Nat.add_comm ea eb
-      show DyadicPos.mk (na * pow2 eb + nb * pow2 ea) (ea + eb) _ =
-        DyadicPos.mk (nb * pow2 ea + na * pow2 eb) (eb + ea) _
-      cases hNum
-      cases hExp
-      rfl
+theorem dyadicPos_eq {a b : DyadicPos} (hn : a.num = b.num) (he : a.exp = b.exp) : a = b := by
+  cases a
+  cases b
+  dsimp at hn he
+  subst hn
+  subst he
+  rfl
+
+theorem dyadicPos_add_comm (a b : DyadicPos) : DyadicPos.add a b = DyadicPos.add b a :=
+  dyadicPos_eq (Nat.add_comm _ _) (Nat.add_comm a.exp b.exp)
 
 theorem dyadicPos_add_assoc (a b c : DyadicPos) :
     DyadicPos.add (DyadicPos.add a b) c = DyadicPos.add a (DyadicPos.add b c) := by
-  cases a with
-  | mk na ea pa =>
-    cases b with
-    | mk nb eb pb =>
-      cases c with
-      | mk nc ec pc =>
-        have hNum :
-            (na * pow2 eb + nb * pow2 ea) * pow2 ec + nc * pow2 (ea + eb) =
-              na * pow2 (eb + ec) + (nb * pow2 ec + nc * pow2 eb) * pow2 ea := by
-          rw [Becoming.add_mul_split, Becoming.add_mul_split, pow2_add eb ec, pow2_add ea eb]
-          rw [Becoming.mul_assoc_nat na (pow2 eb) (pow2 ec)]
-          rw [Becoming.mul_assoc_nat nb (pow2 ea) (pow2 ec)]
-          rw [Becoming.mul_assoc_nat nb (pow2 ec) (pow2 ea)]
-          rw [Nat.mul_comm (pow2 ea) (pow2 ec)]
-          rw [Becoming.mul_assoc_nat nc (pow2 eb) (pow2 ea)]
-          exact Nat.add_assoc _ _ _
-        have hExp : ea + eb + ec = ea + (eb + ec) := Nat.add_assoc ea eb ec
-        show DyadicPos.mk ((na * pow2 eb + nb * pow2 ea) * pow2 ec + nc * pow2 (ea + eb))
-            (ea + eb + ec) _ =
-          DyadicPos.mk (na * pow2 (eb + ec) + (nb * pow2 ec + nc * pow2 eb) * pow2 ea)
-            (ea + (eb + ec)) _
-        cases hNum
-        cases hExp
-        rfl
+  refine dyadicPos_eq ?_ (Nat.add_assoc a.exp b.exp c.exp)
+  show (a.num * pow2 b.exp + b.num * pow2 a.exp) * pow2 c.exp + c.num * pow2 (a.exp + b.exp) =
+    a.num * pow2 (b.exp + c.exp) + (b.num * pow2 c.exp + c.num * pow2 b.exp) * pow2 a.exp
+  rw [Becoming.add_mul_split, Becoming.add_mul_split, pow2_add b.exp c.exp, pow2_add a.exp b.exp]
+  rw [Becoming.mul_assoc_nat a.num (pow2 b.exp) (pow2 c.exp)]
+  rw [Becoming.mul_assoc_nat b.num (pow2 a.exp) (pow2 c.exp)]
+  rw [Becoming.mul_assoc_nat b.num (pow2 c.exp) (pow2 a.exp)]
+  rw [Nat.mul_comm (pow2 a.exp) (pow2 c.exp)]
+  rw [Becoming.mul_assoc_nat c.num (pow2 b.exp) (pow2 a.exp)]
+  rw [Nat.mul_comm (pow2 b.exp) (pow2 a.exp)]
+  exact Nat.add_assoc _ _ _
 
 theorem dyadicOrderedScale_interchange : Interchange dyadicOrderedScale :=
   dyadicOrderedScale.interchange_of_comm_assoc
@@ -235,7 +219,7 @@ structure ScaleStrict {V : Type u} (M : OrderedScale V) (lt : V → V → Prop) 
 def natScaleStrict : ScaleStrict natOrderedScale Nat.lt where
   le_of_lt := Nat.le_of_lt
   not_lt_of_le := Nat.not_lt_of_ge
-  le_or_lt := Nat.le_or_gt
+  le_or_lt := fun a b => (Nat.lt_or_ge b a).symm
   lt_of_le_of_lt := Nat.lt_of_le_of_lt
 
 def optDyadicLt : Option DyadicPos → Option DyadicPos → Prop
@@ -329,7 +313,7 @@ def ScaleLeast {V : Type u} {C : Type} (M : OrderedScale V) (rest : List C)
 /-- **Scale-Polymorphic `Optimum.least_of_room` (`scale_optimum_least_of_room`):**
 Over ANY `OrderedScale V` with `ScaleStrict`, every `Requirement.Frontier` optimum of a
 `ScaleRising` order with `ScaleRoom` stands at the least level on every condition in `rest`. -/
-theorem scale_optimum_least_of_room {V : Type u} {C : Type} {M : OrderedScale V} {lt : V → V → Prop}
+theorem scale_optimum_least_of_room {V : Type} {C : Type} {M : OrderedScale V} {lt : V → V → Prop}
     (S : ScaleStrict M lt) {ds rest : List C} {eligible : (C → V) → Prop}
     {better : (C → V) → (C → V) → Prop}
     (hRising : ScaleRising M lt ds better) (hRoom : ScaleRoom M lt ds rest eligible)
@@ -345,7 +329,7 @@ theorem scale_optimum_least_of_room {V : Type u} {C : Type} {M : OrderedScale V}
 /-- **Scale-Polymorphic `Web.optimum_broken_iff` (`scale_optimum_broken_iff`):**
 Over ANY `OrderedScale V` with `ScaleStrict`, a beyond-condition breaks below `need c` at a
 `ScaleRising` optimum with `ScaleRoom` iff some eligible outcome falls below `need c`. -/
-theorem scale_optimum_broken_iff {V : Type u} {C : Type} {M : OrderedScale V} {lt : V → V → Prop}
+theorem scale_optimum_broken_iff {V : Type} {C : Type} {M : OrderedScale V} {lt : V → V → Prop}
     (S : ScaleStrict M lt) {ds rest : List C} {eligible : (C → V) → Prop}
     {better : (C → V) → (C → V) → Prop}
     (hRising : ScaleRising M lt ds better) (hRoom : ScaleRoom M lt ds rest eligible)
@@ -371,14 +355,23 @@ theorem scale_sum_split {V : Type u} {F : Type} (M : OrderedScale V) (hI : Inter
       cases part h
       · exact (M.zero_add (q h)).symm
       · exact (M.add_zero (q h)).symm
-    show M.add (q h) (M.sum fs q) =
-      M.add (M.add (bif part h then q h else M.zero)
-          (M.sum fs fun k => bif part k then q k else M.zero))
-        (M.add (bif part h then M.zero else q h)
-          (M.sum fs fun k => bif part k then M.zero else q k))
-    rw [ih]
-    conv_lhs => rw [hTerm]
-    exact hI _ _ _ _
+    exact (congrArg (fun x => M.add x (M.sum fs q)) hTerm).trans
+      ((congrArg (M.add _) ih).trans (hI _ _ _ _))
+
+theorem scale_sum_bif_zero {V : Type u} {F : Type} (M : OrderedScale V) (part : F → Bool)
+    (q : F → V) :
+    ∀ fs : List F, (∀ h, h ∈ fs → part h = true → q h = M.zero) →
+      (M.sum fs fun h => bif part h then q h else M.zero) = M.zero
+  | [], _ => rfl
+  | a :: l, hZero => by
+    have hHead : (bif part a then q a else M.zero) = M.zero := by
+      cases hP : part a
+      · rfl
+      · exact hZero a (.head l) hP
+    have hTail := scale_sum_bif_zero M part q l (fun h mem hP => hZero h (.tail a mem) hP)
+    show M.add (bif part a then q a else M.zero)
+        (M.sum l fun h => bif part h then q h else M.zero) = M.zero
+    rw [hHead, hTail, M.zero_add]
 
 /-- Scale-polymorphic mutual-best conservation/capacity profile over an `OrderedScale V`. -/
 structure ScaleMutualProfile {V : Type u} {F C : Type} (M : OrderedScale V)
@@ -407,22 +400,9 @@ theorem scale_mutual_beyond_drain_le {V : Type u} {F C : Type} {M : OrderedScale
   have hTakeSplit := scale_sum_split M hI optimizer (fun h => take h c) present
   have hGiveSplit := scale_sum_split M hI optimizer (fun h => give h c) present
   have hOptGiveZero :
-      (M.sum present fun h => bif optimizer h then give h c else M.zero) = M.zero := by
-    clear hTakeSplit hGiveSplit
-    induction present with
-    | nil => rfl
-    | cons a l ih =>
-      have hHead : (bif optimizer a then give a c else M.zero) = M.zero := by
-        cases hOptA : optimizer a
-        · rfl
-        · exact hProf.beyond_zero_give a (.head l) hOptA c
-      have hTail := ih
-        ⟨fun x => hProf.balances x,
-         fun h mem hO x => hProf.within_cap h (.tail a mem) hO x,
-         fun h mem hO x => hProf.beyond_zero_give h (.tail a mem) hO x⟩
-      show M.add (bif optimizer a then give a c else M.zero)
-          (M.sum l fun h => bif optimizer h then give h c else M.zero) = M.zero
-      rw [hHead, hTail, M.zero_add]
+      (M.sum present fun h => bif optimizer h then give h c else M.zero) = M.zero :=
+    scale_sum_bif_zero M optimizer (fun h => give h c) present
+      (fun h mem hOpt => hProf.beyond_zero_give h mem hOpt c)
   have hOptTakeCap :
       M.le (M.sum present fun h => bif optimizer h then take h c else M.zero)
         (M.sum present fun h => bif optimizer h then cap h c else M.zero) :=
@@ -550,7 +530,7 @@ theorem natOrderedScale_archimedean : ArchimedeanScale natOrderedScale Nat.lt :=
   refine ⟨x + 1, ?_⟩
   rw [nat_times_eq_mul]
   have hMul : x + 1 ≤ (x + 1) * d := by
-    have h1 := Nat.mul_le_mul_left (x + 1) hd
+    have h1 : (x + 1) * 1 ≤ (x + 1) * d := Nat.mul_le_mul_left (x + 1) hd
     rw [Nat.mul_one] at h1
     exact h1
   exact Nat.lt_of_lt_of_le (Nat.lt_succ_of_le (Nat.le_add_left x b))
@@ -563,7 +543,7 @@ theorem nat_archimedean_threshold_drain {f : Nat → Nat} {b d x : Nat} (hd : 0 
     (hDrop : ∀ y, b ≤ y → f y + d ≤ y) :
     ∃ k, k ≤ x + 1 ∧ Law.orbit f x k < b := by
   have hMul : x + 1 ≤ (x + 1) * d := by
-    have h1 := Nat.mul_le_mul_left (x + 1) hd
+    have h1 : (x + 1) * 1 ≤ (x + 1) * d := Nat.mul_le_mul_left (x + 1) hd
     rw [Nat.mul_one] at h1
     exact h1
   have hLate : x < b + natOrderedScale.times (x + 1) d := by
@@ -626,7 +606,8 @@ theorem dyadic_zeno_scale_free_invariance (R : Option DyadicPos) :
   ⟨neutral_pair_invariant dyadicZenoComponent R dyadicOrderedScale_rightCancellative
       (fun _ _ _ => trivial),
    zenoLevel_strict_desc,
-   fun n hLe => dyadicScaleStrict.not_lt_of_le hLe (zenoLevel_above_half n)⟩
+   fun n hLe => dyadicScaleStrict.not_lt_of_le (a := some (zenoLevel n))
+      (b := some (halvingChain 1)) hLe (zenoLevel_above_half n)⟩
 
 /-- **Dense `dyadicOrderedScale` Escapes Any Uniform Positive Quantum (`dyadic_halving_escapes_fixed_quantum`):**
 Matching Wall 4, for every positive dyadic quantum `q : DyadicPos`, `halvingChain` eventually drops
@@ -679,7 +660,7 @@ theorem exchangeLaw_no_new_dependence {R : Type} (law : ExchangeLaw R R) (W : We
     (none : ∀ g, g ∈ present t → ¬ W.requires t g c)
     (comes : (W.withLevel (law.levels present start)).ComesToStand t x) :
     ¬ W.requires (t + 1) x c :=
-  Flow.no_new_dependence
+  Flow.no_new_dependence (W := W.withLevel (law.levels present start))
     ((ExchangeLaw.course_balances_iff na W).mpr feasible t x)
     inherits none comes
 

@@ -267,8 +267,12 @@ theorem cone_act_courses_unselected (U : RelationalUnfolding.{u, v}) (g : U.Carr
     have hPred : ∀ x, U.edge x y → a x = b x := fun x hEdge =>
       hAgree x (causalCone_backward_closed U hEdge hy)
     cases hP : part y
-    · exact hLaw y a b hP hPred
-    · exact hAct y a b hP hy hPred
+    · dsimp only
+      rw [hP]
+      exact hLaw y a b hP hPred
+    · dsimp only
+      rw [hP]
+      exact hAct y a b hP hy hPred
   have hGfp := (cone_agree_modal_closed U (fun x => CausalCone U x g) hConeLocal hInit).2
   have hReach : ConeAgree U (fun x => CausalCone U x g) v₁' v₂' :=
     (gfp_step_viability _ (fun p => ConeAgree U (fun x => CausalCone U x g) p.1 p.2)
@@ -332,6 +336,21 @@ def wall1Unfolding : RelationalUnfolding.{0, 0} where
   Summary := Nat
   obs _ := 0
 
+def optionIsNone : Option Nat → Bool
+  | none => true
+  | some _ => false
+
+theorem option_some_ne_none {n : Nat} : some n ≠ none :=
+  fun h => Bool.noConfusion (congrArg optionIsNone h)
+
+def optionIsZero : Option Nat → Bool
+  | none => false
+  | some 0 => true
+  | some (_ + 1) => false
+
+theorem option_some_succ_ne_zero {m : Nat} : some (m + 1) ≠ some 0 :=
+  fun h => Bool.noConfusion (congrArg optionIsZero h)
+
 /-- **Wall 1 Instantiation (`wall1_inf_simultaneous_cone_blindness`):**
 Even though infinitely many simultaneous exchangers `n ∉ present 0` (`0 < infSimultaneousExchange 0 n`)
 defeat every finite `present : Nat → List Nat`, every `ConeAgree`-closed selection through `none`'s
@@ -349,7 +368,7 @@ theorem wall1_inf_simultaneous_cone_blindness (present : Nat → List Nat)
     have hBad : (none : Option Nat) ≠ none ∧ (none : Option Nat) ≠ some 0 :=
       hm (fun z => z ≠ none ∧ z ≠ some 0)
         (fun _ ha _ hab => absurd hab.1 ha.2)
-        ⟨Option.noConfusion, fun h => Nat.succ_ne_zero m (Option.some.inj h)⟩
+        ⟨option_some_ne_none, option_some_succ_ne_zero⟩
     exact hBad.1 rfl
   have hConeAgree : ConeAgree wall1Unfolding (fun x => CausalCone wall1Unfolding x none) v₁ v₂ := by
     intro x hx
@@ -374,7 +393,7 @@ theorem wall1_inf_simultaneous_cone_unexcluded
     have hBad : (none : Option Nat) ≠ none ∧ (none : Option Nat) ≠ some 0 :=
       hm (fun z => z ≠ none ∧ z ≠ some 0)
         (fun _ ha _ hab => absurd hab.1 ha.2)
-        ⟨Option.noConfusion, fun h => Nat.succ_ne_zero m (Option.some.inj h)⟩
+        ⟨option_some_ne_none, option_some_succ_ne_zero⟩
     exact hBad.1 rfl
   have hConeAgree : ConeAgree wall1Unfolding (fun x => CausalCone wall1Unfolding x none) v₁ v₂ := by
     intro x hx
@@ -447,11 +466,11 @@ theorem wall4_dense_dyadic_cone_blindness (n : Nat)
     (base : Option DyadicPos) :
     (∀ φ : DyadicPos → Nat, ¬ (∀ x y : DyadicPos, DyadicPos.lt x y → φ x < φ y)) ∧
     DyadicPos.lt (halvingChain (n + 1)) (halvingChain n) ∧
-    (select (fun b => if b then some (halvingChain n) else base) ↔
-      select (fun b => if b then some (halvingChain (n + 1)) else base)) := by
+    (select (fun b => bif b then some (halvingChain n) else base) ↔
+      select (fun b => bif b then some (halvingChain (n + 1)) else base)) := by
   have hAgree : ConeAgree dyadicConeUnfolding (fun x => CausalCone dyadicConeUnfolding x false)
-      (fun b => if b then some (halvingChain n) else base)
-      (fun b => if b then some (halvingChain (n + 1)) else base) := by
+      (fun b => bif b then some (halvingChain n) else base)
+      (fun b => bif b then some (halvingChain (n + 1)) else base) := by
     intro x hx
     cases x with
     | false => rfl
@@ -483,9 +502,16 @@ theorem outsideTriangleVar_not_in_context (c : TriangleContext) :
   cases c <;> exact ⟨TriVar.noConfusion, TriVar.noConfusion⟩
 
 def flipOutsideTriangle (c : TriangleContext) (assign : TriVar → Bool) (v : TriVar) : Bool :=
-  match v, outsideTriangleVar c with
-  | .v0, .v0 | .v1, .v1 | .v2, .v2 => !(assign v)
-  | _, _ => assign v
+  match c, v with
+  | .c01, .v2 => !(assign .v2)
+  | .c12, .v0 => !(assign .v0)
+  | .c20, .v1 => !(assign .v1)
+  | .c01, .v0 => assign .v0
+  | .c01, .v1 => assign .v1
+  | .c12, .v1 => assign .v1
+  | .c12, .v2 => assign .v2
+  | .c20, .v0 => assign .v0
+  | .c20, .v2 => assign .v2
 
 theorem wall5_outside_not_in_cone (c : TriangleContext) :
     ¬ CausalCone (contextualConeUnfolding c) (outsideTriangleVar c) (contextVars c).1 := by
@@ -574,7 +600,7 @@ def wall1ConeDomain : CausalConeDomain where
     have hBad : (none : Option Nat) ≠ none ∧ (none : Option Nat) ≠ some 0 :=
       hCone (fun z => z ≠ none ∧ z ≠ some 0)
         (fun _ ha _ hab => absurd hab.1 ha.2)
-        ⟨Option.noConfusion, fun h => Nat.succ_ne_zero 0 (Option.some.inj h)⟩
+        ⟨option_some_ne_none, option_some_succ_ne_zero⟩
     exact hBad.1 rfl
 
 /-- **Evaluative Boundary (`独 ⊭`, `causal_cone_dynamics_cannot_entail_normative`):**
