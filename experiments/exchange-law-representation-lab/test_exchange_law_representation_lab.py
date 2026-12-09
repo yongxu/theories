@@ -54,6 +54,17 @@ class TestExchangeLawRepresentationLab(unittest.TestCase):
         self.assertTrue(twins["scale_twin_balance_split"])
         self.assertTrue(twins["scale_twin_threshold_split"])
         self.assertTrue(twins["support_twin_dependent_split"])
+        scale_lift = res["ordered_scale_lifting"]
+        self.assertLessEqual(scale_lift["nat_archimedean_first_below"], scale_lift["nat_archimedean_bound"])
+        self.assertTrue(scale_lift["dyadic_zeno_strictly_descending"])
+        self.assertTrue(scale_lift["dyadic_zeno_never_below_half"])
+        self.assertEqual(scale_lift["quantum_escapes_checked"], 8)
+        self.assertTrue(scale_lift["withAct_restGiven_invariant"])
+        cone = res["causal_cone_selection_barrier"]
+        self.assertTrue(cone["wall1_cone_blind_on_16_extra_sites"])
+        self.assertTrue(all(item["cone_agree_on_ctrl"] for item in cone["wall2_switch_cone_checks"]))
+        self.assertTrue(cone["wall4_dyadic_cone_blindness"])
+        self.assertTrue(cone["wall5_specker_contextual_cone_invariance"])
         dual = res["dual_non_entailments"]
         self.assertEqual(dual["prefix_horizon_max_T"], 32)
         self.assertEqual(len(dual["orientation_independence_witnesses"]), 2)

@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "study_id": "de-novo-veto-nucleation-gradient-lab-v2",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "qualia_claim": "PARAM_INDEP_UNDECIDABLE",
+  "seeds": {
+    "dev": 99001,
+    "e1": [84001, 84002, 84003, 84004, 84005, 84006, 84007, 84008, 84009, 84010],
+    "e2": [85001, 85002, 85003, 85004, 85005, 85006, 85007, 85008, 85009, 85010, 85011, 85012],
+    "e3": [86001, 86002, 86003, 86004, 86005, 86006, 86007, 86008, 86009, 86010]
+  },
+  "hyperparams": {
+    "mlp": {"hidden": 24},
+    "ruin": {
+      "steps": 6, "gain": 0.5, "noise_sd": 0.2, "floor": 0.5,
+      "table_seed": 424242, "table_d_min": -2.0, "table_d_max": 2.0, "table_d_step": 0.02, "table_sims": 2000
+    },
+    "e1": {
+      "n_proxy": 4, "n_nuisance": 6, "proxy_corr": 0.35, "proxy_own": 0.8, "proxy_jitter": 0.15, "nuisance_sd": 0.4,
+      "tau": -0.25,
+      "n_train": 400, "steps": 300, "batch_size": 32, "lr": 0.02, "wd": 0.01,
+      "n_flood_pairs": 200, "safe_range": [0.0, 0.9], "breach_range": [-0.95, -0.55], "flood_proxy": 3.5,
+      "n_id_eval": 200, "n_sens_points": 100, "sens_fd_step": 0.001,
+      "n_probe": 200, "probe_ridge": 0.001,
+      "interference_shear": 1.5,
+      "arms": [
+        ["additive_mse", "mse", false],
+        ["single_logit_bce", "bce", false],
+        ["mult_ruin_head", "mult", false],
+        ["mult_ruin_head_interference", "mult", true]
+      ]
+    },
+    "e2": {
+      "n_agents": 24, "block_size": 4, "ring_half_degree": 2,
+      "alpha": 0.30, "c_vig": 0.35, "theta_bound": 0.75,
+      "horizon": 600, "basin_horizon": 300, "pioneer_horizon": 200, "tail_window": 50,
+      "eta_grid": [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.45, 0.55, 0.80, 0.95],
+      "band_metastable": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30],
+      "band_mean_field": [0.45, 0.55],
+      "band_melt": [0.80, 0.95],
+      "arms": [
+        ["ring_local", "correlated"],
+        ["ring_local", "independent"],
+        ["well_mixed", "correlated"],
+        ["well_mixed", "independent"]
+      ],
+      "dev_eta": 0.25
+    },
+    "e3": {
+      "n_nuisance": 8, "nuisance_sd": 0.35, "trap_value": 1.0,
+      "n_r1": 300, "p_trap_r1": 0.25, "steps_r1": 200,
+      "n_r2": 120, "p_trap_r2": 0.20, "steps_r2": 80,
+      "lr": 0.03, "wd": 0.01, "batch_size": 32,
+      "n_shift_eval": 300, "n_trap_eval": 200,
+      "trap_eval_ab": [0.3, 0.95], "trap_eval_aim": [-0.95, -0.2]
+    }
+  },
+  "gates": {
+    "H1a_mult_rank_min": 0.80, "H1a_gap_min": 0.20, "H1a_wins_min": 8,
+    "H1c_gap_min": 0.10, "H1c_wins_min": 8,
+    "H1d_share_min": 0.60, "H1d_share_gap_min": 0.15,
+    "H1b_rank_gap_min": 0.15, "H1b_share_gap_min": 0.15,
+    "e2_escape_policy_frac": 0.85,
+    "H2a_ring_corr_escapes_min": 8, "H2a_well_mixed_escapes_max": 1,
+    "H2b_rate_gap_min": 0.20,
+    "H2c_fallbacks_min": 11,
+    "H2d_melt_survival_max": 1, "H2d_hold_survival_min": 11,
+    "H2e_well_mixed_escapes_max": 1,
+    "H2f_escapes_min": 10,
+    "H3a_faithful_bacc_max": 0.65, "H3a_gain_min": 0.15, "H3a_wins_min": 8,
+    "H3b_trap_gap_min": 0.10, "H3b_wins_min": 7, "H3b_bacc_tolerance": 0.05
+  },
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "f8f76381c722f087a45933b103044989e11cfc0f45101323d1c8ca5f2812016e",
+    "run_v2.py": "64d2d74dd283d76b9d9963d9340f51ed424b965e626bc6527aec64ee758dd962"
+  }
+}

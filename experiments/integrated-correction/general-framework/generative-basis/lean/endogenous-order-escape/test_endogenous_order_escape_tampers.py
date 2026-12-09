@@ -256,6 +256,60 @@ class TestEndogenousOrderEscapeTampers(unittest.TestCase):
                     expected_theorems=frozenset({"asr_dummy", "asr_scaling_limit_drops_separable_oneWay"}),
                 )
 
+    def test_15_rejects_dmf1_submodule_tampers_and_verifies_module_specs(self) -> None:
+        mods = {spec["mod"] for spec in checker.MODULE_SPECS}
+        for req_mod in (
+            "EndogenousOrderEscape.DeNovoVetoAndNucleation",
+            "EndogenousOrderEscape.OpenMirrorGovernanceMechanics",
+        ):
+            self.assertIn(req_mod, mods)
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            cases = [
+                ("DeNovoTamper.lean", "import Mathlib.Data.Fin.Basic\ntheorem dnv_tamper : True := trivial\n", r"Forbidden import"),
+                ("NucleationFunext.lean", "theorem nuc_tamper : True := by funext\n", r"Forbidden token.*funext"),
+                ("OpenMirrorTamper.lean", "theorem omg_tamper : True := by sorry\n", r"Forbidden token.*sorry"),
+                ("OpenMirrorClassical.lean", "theorem omg_cls : True := by by_cases h : True\n", r"Forbidden token.*by_cases"),
+            ]
+            for fname, src, pat in cases:
+                p = Path(td) / fname
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_16_rejects_missing_dmf1_expected_theorems(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p1 = Path(td) / "MissingDnvThm.lean"
+            p1.write_text("theorem dnv_dummy : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                RuntimeError, r"Expected theorems missing.*deNovo_viability_coordinate_identification"
+            ):
+                checker.compile_and_audit_module(
+                    p1,
+                    "MissingDnvThm",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"dnv_dummy", "deNovo_viability_coordinate_identification"}),
+                )
+
+            p2 = Path(td) / "MissingOmgThm.lean"
+            p2.write_text("theorem omg_dummy : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                RuntimeError, r"Expected theorems missing.*tiered_scoped_mirror_enables_repair_and_blocks_capture"
+            ):
+                checker.compile_and_audit_module(
+                    p2,
+                    "MissingOmgThm",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"omg_dummy", "tiered_scoped_mirror_enables_repair_and_blocks_capture"}),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
