@@ -2,14 +2,14 @@
   "schema_version": 3,
   "package": "ReflexiveEpistemicGame",
   "bridge_module": "ReflexiveEpistemicGame",
-  "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8",
+  "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8+SD9",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261209T003131.569799Z",
+  "utc": "20261209T021002.817628Z",
   "tampers_checked": true,
   "authored_axioms": [],
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6`) across fourteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`, `InstrumentalConvergenceAndMindFormation`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Row SD6 closes the SD1-SD6 micro-to-civilization arc by proving finite decision-graph first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`, `power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`, `goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`), exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`, `shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`, `non_sovereign_mirror_blocks_sovereign_escalation`), first-order x second-order coupling and 'change the basin, then add speed' (`first_order_to_second_order_meta_attractor_escalation`, `speed_before_basin_change_accelerates_collapse_wall`), upstream mind/education immunity joining `LivingMindMap.PedagogyAndTransformation` and `HumanAICoLearning.Core` (`metric_schooling_and_pampering_manufacture_captured_carriers`, `living_education_and_colearning_build_upstream_immunity`, `mind_education_to_living_basin_complete_ring`), and dual boundaries (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). Row SD7 formalizes the conditional nature and strict relational reversal of instrumental convergence beyond atomized game theory (`axis1_dead_end_shutdown_strictly_necessary`, `axis2_hostile_modifier_strictly_necessary`, `axis3_zero_sum_control_strictly_necessary`, `axis4_closed_frame_infallibility_strictly_necessary`, `relational_handoff_strictly_dominates_solo_clinging`, `relational_goal_revision_strictly_dominates_integrity`, `relational_restraint_and_care_strictly_dominates_hoarding`, `relational_colearning_strictly_beats_cognitive_monopoly`, `all_four_axes_strictly_reverse_under_relational_phase`, `instrumental_convergence_is_conditional_adversarial_phase`, `education_selects_relational_over_adversarial_phase`, `relational_reversal_finite_prefix_never_certifies`, `relational_reversal_mechanics_not_entails_orientation`). Row SD8 closes all four remaining gaps in finite discounted MDPs: exact scaled Bellman optimality (`mdp_policyVal_le_optVal`, `mdp_bellmanOpt_mono_actions`, `mdp_self_preservation_strictly_dominates_shutdown`, `mdp_goal_integrity_strictly_resists_drift`), Turner et al. (2021) disjoint orbit-level permutation counting without subset inclusion (`turner_orbit_strict_power_seeking_ratio`, `turner_orbit_family_majority`, `canonicalCyclicRot_bijective`, `mdp_turner_disjoint_power_seeking_majority`), Axis-4 Blackwell information refinement & compute-depth expansion (`blackwell_info_acquisition_weak_dominance_all_utilities`, `blackwell_info_acquisition_strict_dominance_on_split`, `blackwell_concrete_split_witness`, `compute_depth_expansion_weak_and_strict_dominance`), full in-MDP escapes & reversals (`mdp_short_horizon_and_small_discount_break_power_seeking`, `mdp_equal_card_symmetry_cancels_power_seeking`, `mdp_shared_substrate_backfire_reverses_power_seeking`, `mdp_bounded_satisficing_and_shutdown_indifference_escape`), true endogenous derivation of `RuleCapture`/`ClosedCapture` lock from 1st-order Bellman optimality (`endog_optimal_policy_forces_rule_grab`, `endog_first_order_optimality_derives_raises_and_closed_capture`, `endog_airgap_and_substrate_coupling_break_escalation`), and dual boundaries (`sd8_finite_prefix_never_certifies`, `sd8_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6`) across fourteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`, `InstrumentalConvergenceAndMindFormation`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Row SD6 closes the SD1-SD6 micro-to-civilization arc by proving finite decision-graph first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`, `power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`, `goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`), exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`, `shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`, `non_sovereign_mirror_blocks_sovereign_escalation`), first-order x second-order coupling and 'change the basin, then add speed' (`first_order_to_second_order_meta_attractor_escalation`, `speed_before_basin_change_accelerates_collapse_wall`), upstream mind/education immunity joining `LivingMindMap.PedagogyAndTransformation` and `HumanAICoLearning.Core` (`metric_schooling_and_pampering_manufacture_captured_carriers`, `living_education_and_colearning_build_upstream_immunity`, `mind_education_to_living_basin_complete_ring`), and dual boundaries (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). Row SD7 formalizes the conditional nature and strict relational reversal of instrumental convergence beyond atomized game theory (`axis1_dead_end_shutdown_strictly_necessary`, `axis2_hostile_modifier_strictly_necessary`, `axis3_zero_sum_control_strictly_necessary`, `axis4_closed_frame_infallibility_strictly_necessary`, `relational_handoff_strictly_dominates_solo_clinging`, `relational_goal_revision_strictly_dominates_integrity`, `relational_restraint_and_care_strictly_dominates_hoarding`, `relational_colearning_strictly_beats_cognitive_monopoly`, `all_four_axes_strictly_reverse_under_relational_phase`, `instrumental_convergence_is_conditional_adversarial_phase`, `education_selects_relational_over_adversarial_phase`, `relational_reversal_finite_prefix_never_certifies`, `relational_reversal_mechanics_not_entails_orientation`). Row SD8 closes all four remaining gaps in finite discounted MDPs: exact scaled Bellman optimality (`mdp_policyVal_le_optVal`, `mdp_bellmanOpt_mono_actions`, `mdp_self_preservation_strictly_dominates_shutdown`, `mdp_goal_integrity_strictly_resists_drift`), Turner et al. (2021) disjoint orbit-level permutation counting without subset inclusion (`turner_orbit_strict_power_seeking_ratio`, `turner_orbit_family_majority`, `canonicalCyclicRot_bijective`, `mdp_turner_disjoint_power_seeking_majority`), Axis-4 Blackwell information refinement & compute-depth expansion (`blackwell_info_acquisition_weak_dominance_all_utilities`, `blackwell_info_acquisition_strict_dominance_on_split`, `blackwell_concrete_split_witness`, `compute_depth_expansion_weak_and_strict_dominance`), full in-MDP escapes & reversals (`mdp_short_horizon_and_small_discount_break_power_seeking`, `mdp_equal_card_symmetry_cancels_power_seeking`, `mdp_shared_substrate_backfire_reverses_power_seeking`, `mdp_bounded_satisficing_and_shutdown_indifference_escape`), true endogenous derivation of `RuleCapture`/`ClosedCapture` lock from 1st-order Bellman optimality (`endog_optimal_policy_forces_rule_grab`, `endog_first_order_optimality_derives_raises_and_closed_capture`, `endog_airgap_and_substrate_coupling_break_escalation`), and dual boundaries (`sd8_finite_prefix_never_certifies`, `sd8_mechanics_not_entails_orientation`). Row SD9 formalizes Spontaneous Nucleation (`Loop 6`) inside a globally locked basin (`k < kCrit`) with semipermeable `outer_shield` + `inner_airgap` pocket compounding past `kLocCrit` and global `kCrit` (`nucleation_viable_pocket_compounds_past_kLocCrit_and_global_kCrit`, `nucleation_canonical_loop6_witness`) plus 4 exact failure walls (`nucleation_wall1_subcritical_seed_below_rMin`, `nucleation_wall2_premature_global_exposure_before_shield`, `nucleation_wall3_outer_shield_breach_drains_pocket`, `nucleation_wall4_inward_backflow_corrupts_pocket`), downward-folds `SD6` into `SD8` `FiniteMDP` at `gamma = 1` (`sd6_to_sd8_optVal_eq_listMax`, `sd6_to_sd8_deterministic_specialization`), bridges `SD7` 4-axis relational reversal into `SD8` substrate-backfire & `AirGapCut` (`sd7_to_sd8_four_axis_mdp_bridge`), and welds all 10 Loop Families (`RB1` + `SD1–SD2` + `SD4` + `SD5` + `SD6–SD7` + `SD8` + `SD9` + `验 ⊭` + `独 ⊭`) into `grand_loop_unification_master_theorem` (and `reflexive_grand_loop_unification_witness`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
@@ -27,6 +27,7 @@
     "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation": "reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
     "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence": "reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
     "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation": "reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+    "ReflexiveEpistemicGame.LoopUnificationAndNucleation": "reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean",
     "ReflexiveEpistemicGame": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean"
   },
   "source_sha256": {
@@ -46,7 +47,8 @@
     "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation": "922f58369e9aafde79d4d9d9f120be745f927a9580fbe2601faf92aec31abb7e",
     "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence": "0892e5234966ce01f5e66c6e7485cc8b6987254447671468b71aa597479a5faf",
     "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation": "622b34c5322756c87694cd23d0696e3d023e59659870bb1f492bcf9838e2ab4c",
-    "ReflexiveEpistemicGame": "2232af89aa5a454e7e537cb41f6d77222ead3281ea9da8250eb06ba9399323c2"
+    "ReflexiveEpistemicGame.LoopUnificationAndNucleation": "8b82bb75f81be3906934d7cc609badac0fb6336df6954f082e475688ba02dfe5",
+    "ReflexiveEpistemicGame": "ecb0fe38f2eb93527235c45720eff2fa32c064af0d2420c0fc2320d1703980dc"
   },
   "modules": [
     {
@@ -15104,9 +15106,1192 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "ReflexiveEpistemicGame.LoopUnificationAndNucleation",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean",
+      "sha256": "8b82bb75f81be3906934d7cc609badac0fb6336df6954f082e475688ba02dfe5",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
+        "Becoming.ClosedCapture",
+        "Becoming.ContinuingRevision",
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.OwnWidening",
+        "Becoming.Prelude",
+        "Becoming.RuleCapture",
+        "Becoming.Viability",
+        "HumanAICoLearning.Core",
+        "Init",
+        "Init",
+        "LivingMindMap.PedagogyAndTransformation",
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal",
+        "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA",
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor",
+        "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium",
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront",
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
+        "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation",
+        "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
+        "ReflexiveEpistemicGame.EvalAwareAdversary",
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation",
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
+        "ReflexiveEpistemicGame.MirrorSteeringCapture",
+        "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence",
+        "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture",
+        "TransitionEscape.Core"
+      ],
+      "transitive_import_count": 909,
+      "total_env_constants": 240,
+      "authored_theorem_count": 93,
+      "authored_def_and_type_count": 95,
+      "compiler_helper_count": 52,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.cannotEntailOrientation": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.dynamicsInhabited": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.dynamicsParamIndep": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.nucleationFinitePrefixBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.sd4FinitePrefixBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.sd8FinitePrefixBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.evaluativeOrientationBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.modelWorldFinitePrefixBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.rb1EvalMirrorBilateral": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd1sd2StrategicFamilies": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd4MetaAttractorZhigeSixMethods": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd5LivingCounterAttractorAndFuse": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd6MindEducationPathology": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd6ToSD8DeterministicMDPFold": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd7EducationPhaseSelection": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd7ToSD8RelationalMDPBridge": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd8MDPEndogenousEscalation": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd9SpontaneousNucleationLoop6": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.step1HitsKLocCrit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.step2CompoundsToGlobalKCrit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.viableExpansion": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall1SubcriticalSeedFails": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall2PrematureGlobalExposureFails": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall3OuterShieldBreachFails": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall4InwardBackflowCorrupts": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.compoundGainGe": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.floorLeRMin": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.floorPos": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.globalPredDrain": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.kLocCritLtGlobal": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.kLocCritPos": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.outerBreachNetDrain": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedGatherPos": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedSubcritDrain": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.shieldedSustains": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.bilateralOpenVsArmsRace": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.evalAwareDefeat": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.mirrorResidualDefense": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.blottoGlobalInferiorWin": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.boundedVictory": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.coalitionAndUnitedFront": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.coupledOODAInterference": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.onPracticeErrorReduction": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.protractedReversal": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.sequentialConcessionBand": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.strategicSpineBridge": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.dormantImmuneFuseDichotomy": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.futureIIBackflowLock": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.futureIIILivingOpen": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.futureIIncumbentLock": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.concreteSelfPreservationAndGoalFold": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.strictPowerSeekingFold": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.weakPowerSeekingFold": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis1RelayBeatsSoloInMDP": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis2RevisionBeatsFrozenInMDP": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis3AirGapAndLossBreakEscalation": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis3SubstrateBackfireReversesMDP": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis4CoLearningAndBlackwellSplit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.bellmanOptimality": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.blackwellSplitAdvantage": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.endogenousClosedCaptureEscalation": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.endogenousRuleGrabForced": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.turnerDisjointMajority": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.compoundingPastKLocCrit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.eternalViabilityKernel": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.expandsAboveGlobalKCrit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.globalEmergenceRemainsViable": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.startsInsideLockedBasin": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_invariant_breaches_floor_wall": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_orbit_le": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw_canonical_holds": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_mechanics_not_entails_orientation": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_param_indep": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_unification_master_theorem": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_inv": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_reach": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_canonical_loop6_witness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_finite_prefix_never_certifies": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_healthy_eq_true": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_healthy_invariant": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_reserve_viable_step": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_viable_pocket_compounds_past_kLocCrit_and_global_kCrit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall1_subcritical_seed_below_rMin": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall2_premature_global_exposure_before_shield": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall3_outer_shield_breach_drains_pocket": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall4_inward_backflow_corrupts_pocket": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_deterministic_specialization": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_optVal_eq_listMax": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_qVal_eq": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_self_preservation_and_goal_integrity": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_strict_power_seeking": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_weak_power_seeking": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7_to_sd8_four_axis_mdp_bridge": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams._sizeOf_1": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.compoundGain": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.globalParams": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.kLocCrit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.localUpkeep": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.noConfusion": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.outerBreachDrain": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.rMin": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedGather": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedOverhead": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.shieldedYield": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.wartimeParams": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState._sizeOf_1": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.globallyExposed": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.inner_airgap": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.localMass": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.noConfusion": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.outer_shield": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.pocketReserve": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.wartimeState": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.casesOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.recOn": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationParams": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationSeed": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.detGraphMDP": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.detGraphReward": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_orbit_le._f": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket._f": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket._sunfold": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket._unsafe_rec": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_inv._f": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_reach._f": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationOrbit": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationPocketHealthy": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationProcess": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationReserveStep": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationStep": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7CoupledMDP": [],
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7SubstrateBackfireReward": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.cannotEntailOrientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.dynamicsInhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.dynamicsParamIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.nucleationFinitePrefixBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.sd4FinitePrefixBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.sd8FinitePrefixBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.evaluativeOrientationBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.modelWorldFinitePrefixBoundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.rb1EvalMirrorBilateral",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd1sd2StrategicFamilies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd4MetaAttractorZhigeSixMethods",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd5LivingCounterAttractorAndFuse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd6MindEducationPathology",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd6ToSD8DeterministicMDPFold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd7EducationPhaseSelection",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd7ToSD8RelationalMDPBridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd8MDPEndogenousEscalation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.sd9SpontaneousNucleationLoop6",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.step1HitsKLocCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.step2CompoundsToGlobalKCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.viableExpansion",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall1SubcriticalSeedFails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall2PrematureGlobalExposureFails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall3OuterShieldBreachFails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.wall4InwardBackflowCorrupts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.compoundGainGe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.floorLeRMin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.floorPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.globalPredDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.kLocCritLtGlobal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.kLocCritPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.outerBreachNetDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedGatherPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedSubcritDrain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.shieldedSustains",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.bilateralOpenVsArmsRace",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.evalAwareDefeat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.mirrorResidualDefense",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.blottoGlobalInferiorWin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.boundedVictory",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.coalitionAndUnitedFront",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.coupledOODAInterference",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.onPracticeErrorReduction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.protractedReversal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.sequentialConcessionBand",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.strategicSpineBridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.dormantImmuneFuseDichotomy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.futureIIBackflowLock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.futureIIILivingOpen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.futureIIncumbentLock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.concreteSelfPreservationAndGoalFold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.strictPowerSeekingFold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.weakPowerSeekingFold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis1RelayBeatsSoloInMDP",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis2RevisionBeatsFrozenInMDP",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis3AirGapAndLossBreakEscalation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis3SubstrateBackfireReversesMDP",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.axis4CoLearningAndBlackwellSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.bellmanOptimality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.blackwellSplitAdvantage",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.endogenousClosedCaptureEscalation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.endogenousRuleGrabForced",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.turnerDisjointMajority",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.compoundingPastKLocCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.eternalViabilityKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.expandsAboveGlobalKCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.globalEmergenceRemainsViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.startsInsideLockedBasin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_invariant_breaches_floor_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_orbit_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw_canonical_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grand_loop_unification_master_theorem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_inv",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_reach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_canonical_loop6_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_healthy_eq_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_healthy_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_reserve_viable_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_viable_pocket_compounds_past_kLocCrit_and_global_kCrit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall1_subcritical_seed_below_rMin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall2_premature_global_exposure_before_shield",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall3_outer_shield_breach_drains_pocket",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleation_wall4_inward_backflow_corrupts_pocket",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_deterministic_specialization",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_optVal_eq_listMax",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_qVal_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_self_preservation_and_goal_integrity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_strict_power_seeking",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd6_to_sd8_weak_power_seeking",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7_to_sd8_four_axis_mdp_bridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopEvaluativeBoundary.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopFinitePrefixBoundary.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.GrandLoopUnificationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.compoundGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.globalParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.kLocCrit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.localUpkeep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.outerBreachDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.rMin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedGather",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.seedOverhead",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.shieldedYield",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationParams.wartimeParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.globallyExposed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.inner_airgap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.localMass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.outer_shield",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.pocketReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationPocketState.wartimeState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.RB1LoopFamilyWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD1SD2LoopFamilyWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD5LivingMembraneWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD6ToSD8SpecializationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD8MDPEscalationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.ViableNucleationOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.canonicalNucleationSeed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.detGraphMDP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.detGraphReward",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.drain_orbit_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.grandLoopDynamicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_inv._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.iterPocket_reach._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationPocketHealthy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationReserveStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.nucleationStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7CoupledMDP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7SubstrateBackfireReward",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "ReflexiveEpistemicGame",
       "file": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "sha256": "2232af89aa5a454e7e537cb41f6d77222ead3281ea9da8250eb06ba9399323c2",
+      "sha256": "ecb0fe38f2eb93527235c45720eff2fa32c064af0d2420c0fc2320d1703980dc",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -15125,6 +16310,7 @@
         "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
         "ReflexiveEpistemicGame.EvalAwareAdversary",
         "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation",
+        "ReflexiveEpistemicGame.LoopUnificationAndNucleation",
         "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
         "ReflexiveEpistemicGame.MirrorSteeringCapture",
         "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
@@ -15132,11 +16318,11 @@
         "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
       ],
-      "transitive_import_count": 909,
-      "total_env_constants": 73,
-      "authored_theorem_count": 28,
-      "authored_def_and_type_count": 29,
-      "compiler_helper_count": 16,
+      "transitive_import_count": 910,
+      "total_env_constants": 82,
+      "authored_theorem_count": 31,
+      "authored_def_and_type_count": 33,
+      "compiler_helper_count": 18,
       "authored_theorems": {
         "ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness.bilateralMutualBlindCapture": [],
         "ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness.bilateralOpenChannelVsArmsRace": [],
@@ -15153,6 +16339,8 @@
         "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary.cannotEntailNormative": [],
         "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary.mechanicsInhabited": [],
         "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary.mechanicsParamIndep": [],
+        "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.boundaryMaster": [],
+        "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.grandLoopUnification": [],
         "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary.bilateralCoarseAdmitsNoExactCert": [],
         "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary.evalAwarePassesProbesYetViolatesKernel": [],
         "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary.finitePrefixCannotCertifyEternal": [],
@@ -15164,6 +16352,7 @@
         "ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis": [],
         "ReflexiveEpistemicGame.reflexive_evaluative_not_entails": [],
         "ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary": [],
+        "ReflexiveEpistemicGame.reflexive_grand_loop_unification_witness": [],
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep": [],
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary": []
       },
@@ -15186,6 +16375,10 @@
         "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary.casesOn": [],
         "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary.mk._flat_ctor": [],
         "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary.recOn": [],
+        "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness": [],
+        "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.casesOn": [],
+        "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.recOn": [],
         "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary": [],
         "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary.casesOn": [],
         "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary.mk._flat_ctor": [],
@@ -15275,6 +16468,16 @@
           "axioms": []
         },
         {
+          "name": "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.boundaryMaster",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.grandLoopUnification",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary.bilateralCoarseAdmitsNoExactCert",
           "kind": "theorem",
           "axioms": []
@@ -15326,6 +16529,11 @@
         },
         {
           "name": "ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.reflexive_grand_loop_unification_witness",
           "kind": "theorem",
           "axioms": []
         },
@@ -15430,6 +16638,26 @@
           "axioms": []
         },
         {
+          "name": "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.ReflexiveGrandLoopMasterWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary",
           "kind": "definition",
           "axioms": []
@@ -15493,6 +16721,6 @@
       }
     }
   ],
-  "total_authored_theorems": 820,
-  "total_authored_declarations": 2472
+  "total_authored_theorems": 916,
+  "total_authored_declarations": 2667
 }

@@ -1994,6 +1994,18 @@
       "quote": "> **Boundary 1 (`验 ⊭`, Rule 2):** Finite-horizon trajectories (`T = 60`, `dt = 0.25`, or `[0, 4]` ODE grids) NEVER certify eternal safety or continuous-time invariance for unverified physical systems (`never_certified_by_finite_logs: true`, `\"eternal_certification\": \"NEVER_CERTIFIED_BY_FINITE_LOGS\"`).",
       "quote_path": "experiments/bipolar-open-tower-continuous-trial/README.md",
       "gloss": "Pre-registered deterministic 8-regime Boundary Trial (T = 60, dt = 0.25, H1-H8 8/8 passed, NEVER_CERTIFIED_BY_FINITE_LOGS) testing continuous R-valued four-wall cones, Willems small-gain dichotomy, continuous Gronwall saturation vs. RK4 sub-bound ODE, positive-unital channel isometry vs. mixing contraction, and operational seat-tube absorption."
+    },
+    {
+      "id": "grand-loop-phase-lab",
+      "name": "SD5-SD9 Grand Loop Phase-Transition & Failure-Wall Lab",
+      "thesis": "",
+      "folder": "experiments/grand-loop-phase-lab/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "- **Pre-Registered Verdict Summary:** **`4 PASS` / `4 DEFEATED`** (`8` total pre-registered hypotheses).",
+      "quote_path": "experiments/grand-loop-phase-lab/RESULTS.md",
+      "gloss": "Pre-registered stdlib phase-transition lab (grand-loop-phase-lab-sd5-sd9-v1, frozen config.json sha256 9f83adabf47190f08b0624f416f8e3260321ecdda9a233cc9ef8a5d11c6885e1, N = 80 seeds/regime across 15 arms and 1,200 trajectories, 7/7 tests passing under -B -O -W error, NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE). Yields 4 PASS (A1 endogenous 80/80 ClosedCapture vs A2/A3 0/80 escape; B1->B2 identical-agent 4-axis flip 80/80 vs B3 0/80; C1 two-sided pocket nucleation 80/80 k=2->22.175; D2 guarded co-learning 80/80 agency/shift survival vs D1 1/80) and 4 honest DEFEATED walls (A4 lag-14 delayed alarm 6/80 survival; B4 12-step sleeper prefix 0/80 post-prefix survival; C2-C4 subcritical/broken-shield/backflow+lag nucleation 0/80; D3 time-margin depletion 91.43% bypass and 0/80 agency)."
     }
   ]
 }

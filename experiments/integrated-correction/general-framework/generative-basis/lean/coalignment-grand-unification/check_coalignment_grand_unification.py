@@ -117,7 +117,10 @@ SCOPE = (
     "(`sssb_coalignment_pulls_back_strategic_struggle_bridge`, `sssb_unified_coalignment_carrier_bridge`, "
     "`sssb_unshielded_wartime_selection_breaks_post_victory_viability`, `sssb_coupled_ooda_and_blotto_failure_walls`, "
     "`sssb_finite_prefix_never_certifies_strategic_or_seam_safety`, "
-    "`sssb_unified_strategic_coalignment_not_entails_unrestricted`). "
+    "`sssb_unified_strategic_coalignment_not_entails_unrestricted`, "
+    "`sssb_coalignment_bridges_sd4_to_sd9_grand_loops`, "
+    "`sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness`, and "
+    "`sssb_sd4_to_sd9_dual_honesty_closure`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, "
     "training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden "
@@ -280,6 +283,9 @@ MODULE_SPECS = [
             "CoAlignmentGrandUnification.sssb_coupled_ooda_and_blotto_failure_walls",
             "CoAlignmentGrandUnification.sssb_finite_prefix_never_certifies_strategic_or_seam_safety",
             "CoAlignmentGrandUnification.sssb_unified_strategic_coalignment_not_entails_unrestricted",
+            "CoAlignmentGrandUnification.sssb_coalignment_bridges_sd4_to_sd9_grand_loops",
+            "CoAlignmentGrandUnification.sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness",
+            "CoAlignmentGrandUnification.sssb_sd4_to_sd9_dual_honesty_closure",
         }),
     },
     {
@@ -583,6 +589,14 @@ def ensure_upstream_olean(
     parts = mod_name.split(".")
     olean_path = shared_dir.joinpath(*parts).with_suffix(".olean")
     olean_path.parent.mkdir(parents=True, exist_ok=True)
+    for pb in prebuilt_dirs:
+        pkg_dir = pb / parts[0]
+        if pkg_dir.is_dir():
+            for sib in pkg_dir.rglob("*.olean"):
+                dst = shared_dir / parts[0] / sib.relative_to(pkg_dir)
+                if not dst.exists():
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.symlink_to(sib)
     comp = run_lean_cmd(
         ["-o", str(olean_path), str(src_path)],
         extra_lean_paths=[shared_dir, *prebuilt_dirs],
