@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { createHandler } from '../web/worker.mjs';
 import {
   buildFeedbackEntry,
+  resolveInitialLang,
   renderCompareVerdict,
   renderSingleAbduceCard,
   renderSelfProofTimeline,
@@ -20,8 +21,11 @@ import {
   renderSeedScreen,
 } from '../web/living_workbench.mjs';
 import {
+  REPO_LAYOUT,
+  UI_I18N,
   FALLBACK_COMPARE_PRESETS,
   MOTHER_SCRIPTURE_CHAPTERS,
+  getOpenMirrorSnippets,
 } from '../web/living_content.mjs';
 
 assert.equal(process.versions.node.split('.')[0], '23', 'Use pinned Node 23');
@@ -255,7 +259,25 @@ assert.equal(fb.helped_spot_blindspot, true);
 assert.equal(fb.too_verbose, false);
 assert.equal(fb.user_kept_on, true);
 assert.equal(fb.unmapped_edge, '多部门 KPI 互斥');
-console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedback.jsonl schema');
+
+// 4b. Language resolution precedence (?lang=en|zh > localStorage > default 'zh') & REPO_LAYOUT single source
+assert.equal(resolveInitialLang('', null), 'zh');
+assert.equal(resolveInitialLang('?lang=en', null), 'en');
+assert.equal(resolveInitialLang('?lang=zh', { getItem: () => 'en' }), 'zh');
+assert.equal(resolveInitialLang('', { getItem: () => 'en' }), 'en');
+assert.equal(resolveInitialLang('?lang=invalid', { getItem: () => 'en' }), 'en');
+assert.equal(typeof REPO_LAYOUT.mirrorModule, 'string');
+for (const lang of ['zh', 'en']) {
+  const snips = getOpenMirrorSnippets(lang);
+  assert.equal(snips.length, 3);
+  for (const s of snips) {
+    assert.ok(s.code.includes(REPO_LAYOUT.mirrorModule), `Snippet ${s.id} (${lang}) must derive module from REPO_LAYOUT`);
+  }
+}
+for (const key of Object.keys(UI_I18N.zh)) {
+  assert.ok(key in UI_I18N.en, `UI_I18N.en missing key: ${key}`);
+}
+console.log('PASS Corner Pure-Local Feedback Card + EN/ZH resolveInitialLang + REPO_LAYOUT single source');
 
 // 5. Mock-DOM rendering checks across Screens 1, 2, 3 + ZERO banned internal codenames
 {
@@ -340,24 +362,79 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     assert.match(t3, /open-mirror/);
     assert.match(t3, /四堵硬墙（三项真机实测 \+ 一项合成模拟）/);
     assert.doesNotMatch(t3, /四堵真机硬墙|二级元捕获|\(境·衡·迭·格\)|Formal v1\.0 Freeze|formal\/Dao\.\*/);
+
+    // 5b. Full English mode (lang='en') mock-DOM checks across all 3 screens
+    renderCompareVerdict(box, cmpProse, {}, 'en');
+    assertNoInlineStyle(box);
+    const t1En = collectText(box);
+    assert.match(t1En, /Prose Mapping \(Human Check Required \/ 验⊭\)/);
+    assert.match(t1En, /Prose Draft Mode · Not Dual-Kernel Signed/);
+    assert.match(t1En, /Different Names, Same Law/);
+    assert.match(t1En, /Four Questions of Shared Rationality/);
+    assert.match(t1En, /Flip 1 Bit of Proof Certificate/);
+    assert.doesNotMatch(t1En, /op_drain_lake|catch_obs|op_step_deplete|RHETORICAL_MODIFIER/);
+
+    renderCompareVerdict(box, cmpL1, {}, 'en');
+    const t1L1En = collectText(box);
+    assert.match(t1L1En, /Dual-Kernel Signed/);
+    assert.match(t1L1En, /Dual-Kernel Verified/);
+
+    renderSelfProofTimeline(box, selfProof, 'en');
+    assertNoInlineStyle(box);
+    const t2En = collectText(box);
+    if (selfProof.all_native_wasm) {
+      assert.match(t2En, /Full Local Offline Self-Proof Passed \(All Steps Executed in Zero-Import WASM Sandboxes\)/);
+    } else {
+      assert.match(t2En, /Zero-Import WASM \+ 1\/5 Reference Fallback/);
+    }
+    assert.match(t2En, /Step 1 · Self-Hosting Compiler Fixed Point/);
+    assert.match(t2En, /Step 5 · Live 1-Bit Certificate Tamper/);
+
+    renderScriptureChapter(box, MOTHER_SCRIPTURE_CHAPTERS[0], 'en', { showCore7: true, core7Text: c7Out.core7_asm }, 'en');
+    assertNoInlineStyle(box);
+    assert.match(collectText(box), /Verify Live on Both Kernels/);
+
+    renderSeedScreen(box, 'en');
+    assertNoInlineStyle(box);
+    const t3En = collectText(box);
+    assert.match(t3En, /Four Hard Walls \(3 Real-Model Empirical \+ 1 Synthetic Simulation\)/);
+    assert.match(t3En, /Wall 4 · Synthetic Simulation \(Not Human Data\)/);
+    assert.match(t3En, /5-Second Local CLI Trial/);
+    assert.doesNotMatch(t3En, /Formal v1\.0 Freeze|formal\/Dao\.\*/);
+    console.log('PASS Mock-DOM rendering verified across Screens 1–3 in BOTH ZH and EN');
   } finally {
     delete globalThis.document;
   }
 }
 
-// 6. Static grep: ZERO banned internal codenames in primary 3-screen HTML & new modules + strict CSP
+// 6. Static grep: ZERO banned internal codenames in primary 3-screen HTML & new modules + dual-path copy_wasm + strict CSP
 const indexHtml = readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const primaryHtml = indexHtml.split('<div id="audit-workbench-shell" hidden>')[0];
 const livingContent = readFileSync(path.join(root, 'web/living_content.mjs'), 'utf8');
 const livingWorkbench = readFileSync(path.join(root, 'web/living_workbench.mjs'), 'utf8');
 const livingWorkerOps = readFileSync(path.join(root, 'web/living_worker_ops.mjs'), 'utf8');
+const copyWasmSrc = readFileSync(path.join(root, 'web/copy_wasm.mjs'), 'utf8');
 const stylesCss = readFileSync(path.join(root, 'web/styles.css'), 'utf8');
 
+assert.match(copyWasmSrc, /\.\.\/spec\/dist\/hover_docs\.json/, 'copy_wasm.mjs must probe ../spec/ first');
+assert.match(copyWasmSrc, /\.\.\/\.\.\/spec\/dist\/hover_docs\.json/, 'copy_wasm.mjs must fallback to ../../spec/');
+assert.match(copyWasmSrc, /\.\.\/\.\.\/empirical\/wall3-fixed-point\/lean-dcert-census\.json/, 'copy_wasm.mjs must probe ../../empirical/ first');
+assert.match(copyWasmSrc, /\.\.\/\.\.\/experiments\/wall3-fixed-point\/lean-dcert-census\.json/, 'copy_wasm.mjs must fallback to ../../experiments/');
+assert.match(primaryHtml, /id="lw-lang-toggle"/, 'index.html must include top-right EN/ZH language toggle');
+
 const bannedCodenamePatterns = [
-  /RTP[1-4]/i,
+  /RTP[1-6]/i,
   /LA4\s+Stage\s+B/i,
   /WENLI[1-5]/i,
+  /WENLIFOLD/i,
+  /WENMF1/i,
+  /WENSITOP1/i,
+  /V1G0/i,
+  /V1P[1-4]/i,
+  /DAO1/i,
+  /HC-TRAIN/i,
   /OMB[1-2]/i,
+  /\bOM[1-3]\b/,
   /Op\s*1[67]/i,
   /C1_he/,
   /619\/139/,

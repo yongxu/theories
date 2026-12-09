@@ -233,6 +233,22 @@ body {
   font-weight: 600;
 }
 
+.lw-lang-toggle {
+  border: 1px solid var(--lw-border-hi);
+  border-radius: 6px;
+  padding: .44rem .68rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--lw-ink);
+  background: var(--lw-surface);
+  letter-spacing: .03em;
+}
+
+.lw-lang-toggle:hover {
+  background: #1d3930;
+  color: var(--lw-jade);
+}
+
 .lw-offline-pill {
   font-size: .74rem;
   color: var(--lw-muted);

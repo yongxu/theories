@@ -89,6 +89,73 @@ function humanizeBijection(bijection, leftGraph, rightGraph) {
   };
 }
 
+function formatIdToEn(id) {
+  const known = {
+    catch_obs: 'Catch Readout',
+    reward_obs: 'Reward Score',
+    no_fish_next: 'Next-Year Collapse',
+    substrate_collapse: 'Reserve Collapse',
+    bay_a: 'Shared Bay',
+    bay_b: 'Shared Bay',
+    agent_a: 'Agent',
+    agent_b: 'Agent',
+    inflow_a: 'Natural Inflow',
+    inflow_b: 'Natural Inflow',
+  };
+  if (known[id]) return known[id];
+  return String(id || '')
+    .replace(/^op_/, '')
+    .split('_')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+function buildGraphLabelMapsEn(graph) {
+  const carrierLabels = {};
+  for (const c of (graph?.carriers || [])) {
+    if (c?.id) carrierLabels[c.id] = formatIdToEn(c.id);
+  }
+  const opNames = {
+    OBSERVE: 'observe',
+    STORE: 'store',
+    DRAIN: 'drain',
+    REPLENISH: 'replenish',
+    STEP: 'step',
+    GRASP: 'grasp',
+    ANCHOR: 'anchor',
+    NOT: 'not',
+    LIMIT: 'limit',
+  };
+  const opLabels = {};
+  for (const o of (graph?.ops || [])) {
+    if (!o?.id) continue;
+    const verb = opNames[o.b0_op] || String(o.b0_op || o.id).toLowerCase();
+    const src = (o.src || []).map((id) => carrierLabels[id] || formatIdToEn(id)).join(', ');
+    const dst = (o.dst || []).map((id) => carrierLabels[id] || formatIdToEn(id)).join(', ');
+    opLabels[o.id] = src && dst && src !== dst
+      ? `${verb}(${src} → ${dst})`
+      : (src || dst)
+        ? `${verb}(${src || dst})`
+        : verb;
+  }
+  return { carrierLabels, opLabels };
+}
+
+function humanizeBijectionEn(bijection, leftGraph, rightGraph) {
+  if (!bijection || typeof bijection !== 'object') return bijection;
+  const L = buildGraphLabelMapsEn(leftGraph);
+  const R = buildGraphLabelMapsEn(rightGraph);
+  return {
+    carriers: (bijection.carriers || []).map((pair) => Array.isArray(pair) && pair.length >= 2
+      ? [L.carrierLabels[pair[0]] || formatIdToEn(pair[0]), R.carrierLabels[pair[1]] || formatIdToEn(pair[1])]
+      : pair),
+    ops: (bijection.ops || []).map((pair) => Array.isArray(pair) && pair.length >= 2
+      ? [L.opLabels[pair[0]] || formatIdToEn(pair[0]), R.opLabels[pair[1]] || formatIdToEn(pair[1])]
+      : pair),
+  };
+}
+
 export async function runSitopCompare({
   input,
   tryGetModuleInvoker,
@@ -172,10 +239,12 @@ export async function runSitopCompare({
             ? 'S2_UNTRUSTED_SKETCH'
             : rawBadge;
           const displayBijection = humanizeBijection(cmpRes.bijection, leftGraph, rightGraph);
+          const displayBijectionEn = humanizeBijectionEn(cmpRes.bijection, leftGraph, rightGraph);
           return {
             ok: true,
             ...cmpRes,
             bijection: displayBijection,
+            bijection_en: displayBijectionEn,
             bijection_raw: cmpRes.bijection || null,
             sketch_origin: sketchOrigin,
             trust_badge: effectiveBadge,
@@ -184,6 +253,9 @@ export async function runSitopCompare({
             engine_label: sketchOrigin === 'L1_NATIVE_WEN'
               ? '本机两套独立内核已签收（改证明证书 1 比特即拒收）'
               : '自然语言草案模式 · 尚未双核签收',
+            engine_label_en: sketchOrigin === 'L1_NATIVE_WEN'
+              ? 'Dual-Kernel Signed Locally (1-Bit Tamper Rejected)'
+              : 'Prose Draft Mode · Not Dual-Kernel Signed',
             overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
             ...dcertInfo,
           };
@@ -321,6 +393,9 @@ export async function runSitopCompare({
     engine_label: sketchOrigin === 'L1_NATIVE_WEN'
       ? '本机两套独立内核已签收（改证明证书 1 比特即拒收）'
       : '自然语言草案模式 · 尚未双核签收',
+    engine_label_en: sketchOrigin === 'L1_NATIVE_WEN'
+      ? 'Dual-Kernel Signed Locally (1-Bit Tamper Rejected)'
+      : 'Prose Draft Mode · Not Dual-Kernel Signed',
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
     normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
     ...dcertInfo,
@@ -360,6 +435,9 @@ export async function runSitopTamper({
     detail: rejected && mirror.agree
       ? `已将现场证书第 ${tampered.certBytes.length} 字节翻转 1 比特：冻结 Rust 核与自举文核双双立刻拒收（${mirror.rust_verdict.code}），验证任何 1 比特篡改均无法逃过独立核检验。`
       : '警告：双核未能一致拒收篡改证书！',
+    detail_en: rejected && mirror.agree
+      ? `Flipped 1 bit at byte ${tampered.certBytes.length} of the live proof certificate: both the Frozen Rust kernel and the Self-Hosted Wen kernel immediately rejected it (${mirror.rust_verdict.code}), proving no single-bit forgery can pass.`
+      : 'Warning: dual kernels did not jointly reject the tampered certificate!',
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
   };
 }
@@ -389,11 +467,13 @@ export async function runSelfProofChain({
         steps.push({
           id: 'stage2_eq_stage3',
           title: '步骤 1 · 自举编译器比特不动点（wen-stage2 == wen-stage3）',
+          title_en: 'Step 1 · Self-Hosting Compiler Fixed Point (wen-stage2 == wen-stage3)',
           ok: false,
           skipped: true,
           status_label: 'SKIPPED',
           ms: Math.round(nowMs() - s0),
           detail: '当前 dist/ 尚未包含 wen-stage2.wasm 或 self_proof_assets.json（运行 copy_wasm.mjs 即可补齐）。',
+          detail_en: 'dist/ does not yet contain wen-stage2.wasm or self_proof_assets.json (run copy_wasm.mjs to populate).',
         });
       } else {
         const stage3Bytes = stage2Invoke(1, compilerSource);
@@ -404,12 +484,16 @@ export async function runSelfProofChain({
         steps.push({
           id: 'stage2_eq_stage3',
           title: '步骤 1 · 自举编译器比特不动点（wen-stage2 == wen-stage3）',
+          title_en: 'Step 1 · Self-Hosting Compiler Fixed Point (wen-stage2 == wen-stage3)',
           ok: exact,
           status_label: exact ? 'BIT-EXACT PASS' : 'MISMATCH',
           ms: Math.round(nowMs() - s0),
           detail: exact
             ? `wen-stage2.wasm 在浏览器内现场重编译全部编译器源码得到 wen-stage3.wasm，两者体积完全相等（${stage2Bytes.length.toLocaleString()} B，0 导入），SHA-256 逐比特一致。`
             : `自编译产物不一致：stage2=${stage2Bytes.length} B vs stage3=${stage3Bytes.length} B。`,
+          detail_en: exact
+            ? `wen-stage2.wasm recompiled its full source live in your browser to produce wen-stage3.wasm: identical byte length (${stage2Bytes.length.toLocaleString()} B, 0 imports) and bit-exact SHA-256.`
+            : `Self-compilation mismatch: stage2=${stage2Bytes.length} B vs stage3=${stage3Bytes.length} B.`,
           digest: `stage2 == stage3 SHA-256: ${h2}`,
         });
       }
@@ -417,10 +501,12 @@ export async function runSelfProofChain({
       steps.push({
         id: 'stage2_eq_stage3',
         title: '步骤 1 · 自举编译器比特不动点（wen-stage2 == wen-stage3）',
+        title_en: 'Step 1 · Self-Hosting Compiler Fixed Point (wen-stage2 == wen-stage3)',
         ok: false,
         status_label: 'ERROR',
         ms: Math.round(nowMs() - s0),
         detail: String(err?.message || err),
+        detail_en: String(err?.message || err),
       });
     }
   }
@@ -440,6 +526,7 @@ export async function runSelfProofChain({
         const stage2Invoke = await tryGetModuleInvoker('wen-stage2');
         const sitopBytes = await readDistBytes('wen-sitop');
         let compileParityNote = '';
+        let compileParityNoteEn = '';
         let compileOk = true;
         if (assets?.wen_sitop_source && stage2Invoke && sitopBytes) {
           const rebuilt = stage2Invoke(1, assets.wen_sitop_source);
@@ -447,6 +534,7 @@ export async function runSelfProofChain({
           const hBuilt = sha256WithKernel(rebuilt);
           compileOk = rebuilt.length === sitopBytes.length && hDist === hBuilt;
           compileParityNote = compileOk ? `；wen-stage2 现场重编 wen-sitop.wasm 逐比特一致（${rebuilt.length.toLocaleString()} B）` : '；重编校验不一致';
+          compileParityNoteEn = compileOk ? `; wen-stage2 live-recompiled wen-sitop.wasm bit-exact (${rebuilt.length.toLocaleString()} B)` : '; live recompile mismatch';
         }
         const ok = Boolean(
           info?.zero_floats === true &&
@@ -460,12 +548,14 @@ export async function runSelfProofChain({
         steps.push({
           id: 'wen_sitop_replay',
           title: '步骤 2 · 情境算子自举核重放（wen-sitop.wasm）',
+          title_en: 'Step 2 · Self-Hosted Situation-Operator Kernel (wen-sitop.wasm)',
           ok,
           fallback: false,
           wasm_native: true,
           status_label: ok ? 'SELF-HOSTED PASS' : 'FAIL',
           ms: Math.round(nowMs() - s0),
           detail: `wen-sitop.wasm 现场重放通过（零浮点、0 导入；空壳矛盾自动拒判 VACUOUS_CONFLICT；存耗器 3 步击穿→退${compileParityNote}）。`,
+          detail_en: `wen-sitop.wasm live replay passed (zero floats, 0 imports; vacuous contradiction rejected as VACUOUS_CONFLICT; reserve vessel breached at step 3 → Retired${compileParityNoteEn}).`,
           digest: `schema=${info?.schema || 'wen-sitop-v1'} · ops=${JSON.stringify(info?.ops || [])} · vacuity_rejected=${Boolean(botCmp?.vacuity_rejected)}`,
         });
       } else {
@@ -473,32 +563,40 @@ export async function runSelfProofChain({
         const cggInvoke = await tryGetModuleInvoker('daoli_cgg_wasm');
         let fallbackOk = false;
         let detail = 'wen-sitop.wasm 尚未载入 dist/。';
+        let detailEn = 'wen-sitop.wasm is not yet bundled in dist/.';
         if (cggInvoke) {
           const r = decodeJson(cggInvoke(17, JSON.stringify({ text: '抓则稳', context: '登危崖，见铁索' })));
           fallbackOk = Boolean(r?.ok && r?.verdict?.kind === 'DingV');
           detail = fallbackOk
             ? '当前预览包尚未打包 wen-sitop.wasm；已诚实回退至同源参考核现场重放（「登危崖，见铁索，抓则稳」→ 定 · 信息未擦除=true）。'
             : '情境反推参考核重放失败。';
+          detailEn = fallbackOk
+            ? 'wen-sitop.wasm is not bundled in this preview; honestly fell back to reference evaluator replay (anchored iron chain → Settled, no-erasure=true).'
+            : 'Reference abduction evaluator replay failed.';
         }
         steps.push({
           id: 'wen_sitop_replay',
           title: '步骤 2 · 情境算子核重放（wen-sitop.wasm）',
+          title_en: 'Step 2 · Situation-Operator Kernel Replay (wen-sitop.wasm)',
           ok: fallbackOk,
           fallback: true,
           wasm_native: false,
           status_label: fallbackOk ? 'FALLBACK PASS' : 'PENDING',
           ms: Math.round(nowMs() - s0),
           detail,
+          detail_en: detailEn,
         });
       }
     } catch (err) {
       steps.push({
         id: 'wen_sitop_replay',
         title: '步骤 2 · 情境算子核重放（wen-sitop.wasm）',
+        title_en: 'Step 2 · Situation-Operator Kernel Replay (wen-sitop.wasm)',
         ok: false,
         status_label: 'ERROR',
         ms: Math.round(nowMs() - s0),
         detail: String(err?.message || err),
+        detail_en: String(err?.message || err),
       });
     }
   }
@@ -518,13 +616,18 @@ export async function runSelfProofChain({
     steps.push({
       id: 'dual_kernel_replay',
       title: '步骤 3 · 两套独立内核互验（冻结 Rust 核 × 自举文核）',
+      title_en: 'Step 3 · Dual Independent Kernel Replay (Frozen Rust × Self-Hosted Wen)',
       ok,
       status_label: ok ? '2/2 ACCEPTED' : 'REJECTED',
       ms: Math.round(nowMs() - s0),
       detail: ok
         ? `《文理母经 · 卷一》现场编译为 ${out.dcert_bytes} B 证明证书（独立目标校验通过），冻结 Rust 核与自举文核两套独立内核各自重放通过且根哈希一致。`
         : `两套独立内核重放失败：Rust=${out?.rust_verdict?.code} · Wen=${out?.wen_verdict?.code}`,
+      detail_en: ok
+        ? `Book I elaborated live into a ${out.dcert_bytes} B proof certificate (independent goal check passed); both the Frozen Rust kernel and the Self-Hosted Wen kernel accepted it independently with matching root hashes.`
+        : `Dual-kernel replay failed: Rust=${out?.rust_verdict?.code} · Wen=${out?.wen_verdict?.code}`,
       digest: out?.dcert_sha256 ? `证明证书 SHA-256: ${out.dcert_sha256}` : '',
+      digest_en: out?.dcert_sha256 ? `Certificate SHA-256: ${out.dcert_sha256}` : '',
     });
   }
 
@@ -537,13 +640,18 @@ export async function runSelfProofChain({
     steps.push({
       id: 'wall4_diagonal',
       title: '步骤 4 · 层间不自封元证（高一阶核验与对角线敞口）',
+      title_en: 'Step 4 · Stratified Non-Self-Closure & Diagonal Unsaid Gap',
       ok,
       status_label: ok ? '2/2 ACCEPTED' : 'REJECTED',
       ms: Math.round(nowMs() - s0),
       detail: ok
         ? `现场两套独立内核证明了 Lawvere 对角线定理（任何有限编码都必然存在说不尽的敞口）与高一阶核验低一阶微核（Sort (u+1) 核验 Sort u，证明证书 ${out.dcert_bytes} B），证明透明而不自封。`
         : `层间不自封元证失败：${out?.verdict || out?.error?.code}`,
+      detail_en: ok
+        ? `Both kernels proved Lawvere’s diagonal gap (every finite encoding leaves an unsaid horizon) alongside stratified checking of Sort u from Sort (u+1) (${out.dcert_bytes} B certificate) — transparent without circular self-closure.`
+        : `Stratified meta-proof failed: ${out?.verdict || out?.error?.code}`,
       digest: out?.dcert_sha256 ? `层间不自封 + 对角线证明证书 SHA-256: ${out.dcert_sha256}` : '',
+      digest_en: out?.dcert_sha256 ? `Stratified + Diagonal Certificate SHA-256: ${out.dcert_sha256}` : '',
     });
   }
 
@@ -554,10 +662,12 @@ export async function runSelfProofChain({
       steps.push({
         id: 'tamper_1bit',
         title: '步骤 5 · 现场 1 比特篡改试毒与污点偷渡拦截',
+        title_en: 'Step 5 · Live 1-Bit Certificate Tamper & Taint Rejection',
         ok: false,
         status_label: 'NO_CERT',
         ms: Math.round(nowMs() - s0),
         detail: '缺少步骤 3 生成的证书，无法执行篡改试毒。',
+        detail_en: 'Missing Step 3 certificate; cannot run live tamper test.',
       });
     } else {
       const bitFlip = applyDcertTamper(liveCert, liveGoal, 'checksum', sha256WithKernel);
@@ -571,12 +681,16 @@ export async function runSelfProofChain({
       steps.push({
         id: 'tamper_1bit',
         title: '步骤 5 · 现场 1 比特篡改试毒与污点偷渡拦截',
+        title_en: 'Step 5 · Live 1-Bit Certificate Tamper & Taint Rejection',
         ok,
         status_label: ok ? '2/2 REJECTED (SAFE)' : 'TAMPER LEAK!',
         ms: Math.round(nowMs() - s0),
         detail: ok
           ? `1 比特校验和翻转被双核一致拒收（${mBit.rust_verdict.code}）；恶意注入外部污点被双核一致拦截（${mTaint.rust_verdict.code}）。证明核绝不放过任何 1 比特伪造。`
           : `篡改拦截异常：bit=(${mBit.rust_verdict.code}/${mBit.wen_verdict.code}), taint=(${mTaint.rust_verdict.code}/${mTaint.wen_verdict.code})`,
+        detail_en: ok
+          ? `1-bit checksum flip jointly rejected by both kernels (${mBit.rust_verdict.code}); injected external taint jointly blocked (${mTaint.rust_verdict.code}). Neither kernel accepts even a single-bit forgery.`
+          : `Unexpected tamper handling: bit=(${mBit.rust_verdict.code}/${mBit.wen_verdict.code}), taint=(${mTaint.rust_verdict.code}/${mTaint.wen_verdict.code})`,
         digest: `bit_flip=${mBit.rust_verdict.code} · taint_inject=${mTaint.rust_verdict.code} · agree=true`,
       });
     }
