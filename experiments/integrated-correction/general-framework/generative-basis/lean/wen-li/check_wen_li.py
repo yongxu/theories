@@ -24,7 +24,7 @@ TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
-    "WenLi (Row WENLI1 + WENLI4 P3, 9-module 0-axiom Init-only Lean 4.30.0-rc2 package): "
+    "WenLi (Row WENLI1 + WENLI4 P3 + WENLI5 SlotFiberAtlas, 10-module 0-axiom Init-only Lean 4.30.0-rc2 package): "
     "Unifies the Four Intrinsic Laws (境 · 衡 · 迭 · 格) with 3-stage internal 名 and "
     "2-edge Anti-Cyc schema (StructEdge [S1] vs CalibratedEdge [S2]), the complete Eightfold "
     "Taxonomy (道 · 律 · 愿 · 法 · 术 · 器 · 验 · 名) plus eightfold_cycle_feedback, "
@@ -41,10 +41,15 @@ SCOPE = (
     "gluing & holonomy obstruction (WenLi.GluingBundle: HorizonAtlas/LocalSection/GlobalSection/"
     "PairwiseOverlapAgree/LocalTriviality/TwistHolonomy, downward GluedView fold, 0-axiom "
     "MobiusTriCycle holonomy obstruction, zero-duplication Becoming.Context Glues/Specker/Square "
-    "bridges, and P1xP3 twisted_atlas_refutes_flat_lueV), downward bridge theorems to Becoming.Kernel.*, "
-    "Becoming.{FinitePrefixFirewall,EvaluativeIndependence,Context}, DaoliNativeKernel, and "
-    "DaoliGrammar.FiniteBasisRefinement (EpistemicStatus <-> WFB1.TriState bijection), and "
-    "the 6-case CliffScene + IronChainCase + TianXingJian + SeamLoop suite. "
+    "bridges, and P1xP3 twisted_atlas_refutes_flat_lueV), orthogonal 19-slot CP1 fiber atlas "
+    "across 28 core polymorphic Chinese glyphs (WenLi.SlotFiberAtlas: SlotSpec/SlotFiberDisjoint/"
+    "SlotDecoderExact, RuSlot/RuOp + bare_ru_forgetting_slot_creates_queV, concrete disjointness "
+    "across 13 structural + 10 content + 5 CP1/FW2 glyphs, dangChang_s1_slot_not_entails_s3, "
+    "HorizonMorphism, SupposeHorizon, ZheSlice/SuoImage adjunction, and InterveneVsObserve), "
+    "downward bridge theorems to Becoming.Kernel.*, Becoming.{FinitePrefixFirewall,"
+    "EvaluativeIndependence,Context}, DaoliNativeKernel, and DaoliGrammar.FiniteBasisRefinement "
+    "(EpistemicStatus <-> WFB1.TriState bijection), and the 6-case CliffScene + IronChainCase + "
+    "TianXingJian + SeamLoop suite. "
     "Not proved (Rule 2 / 验 ⊭ / 独 ⊭): finite checks never certify eternal reality on external "
     "systems (NEVER_CERTIFIED_BY_FINITE_LOGS); pure dynamics never entails normative choice "
     "(THEWAY.md); empirical CalibratedEdges (S2) remain strictly outside DCERT\\x01."
@@ -64,6 +69,7 @@ MODULES = [
     ("WenLi.Sealing", "wen-li/WenLi/Sealing.lean"),
     ("WenLi.UCICDerivation", "wen-li/WenLi/UCICDerivation.lean"),
     ("WenLi.GluingBundle", "wen-li/WenLi/GluingBundle.lean"),
+    ("WenLi.SlotFiberAtlas", "wen-li/WenLi/SlotFiberAtlas.lean"),
     ("WenLi.Pillars", "wen-li/WenLi/Pillars.lean"),
     ("WenLi.Cases", "wen-li/WenLi/Cases.lean"),
     ("WenLi", "wen-li/WenLi.lean"),

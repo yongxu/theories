@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negative tamper suite (17/17 controls) for WenLi."""
+"""Negative tamper suite (20/20 controls) for WenLi."""
 from __future__ import annotations
 
 import shutil
@@ -158,6 +158,7 @@ def run_tamper_suite() -> int:
             "WenLi/Sealing.lean",
             "WenLi/UCICDerivation.lean",
             "WenLi/GluingBundle.lean",
+            "WenLi/SlotFiberAtlas.lean",
             "WenLi/Cases.lean",
         ):
             res = compile_single(lean_bin, becoming_oleans, t_base, rel, out_base)
@@ -342,6 +343,49 @@ def run_tamper_suite() -> int:
         )
         p17 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe17.lean", out_base)
         results.append(("17_specker_global_section_rejected", p17.returncode != 0, first_line(p17)))
+
+        # 18. Claiming SlotFiberDisjoint when two distinct operators collide in the same slot must fail.
+        p18_file = t_base / "WenLi" / "TamperProbe18.lean"
+        p18_file.write_text(
+            "import WenLi.SlotFiberAtlas\n"
+            "namespace WenLi\n"
+            "def collidingSpec : SlotSpec Bool RuSlot Bool where\n"
+            "  slotOf _ := .condHead\n"
+            "  opOf b := b\n"
+            "  active _ := True\n"
+            "theorem bad_slot_collision : SlotFiberDisjoint collidingSpec :=\n"
+            "  fun _ _ _ _ _ => rfl\n"
+            "end WenLi\n",
+            encoding="utf-8",
+        )
+        p18 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe18.lean", out_base)
+        results.append(("18_same_slot_collision_rejected", p18.returncode != 0, first_line(p18)))
+
+        # 19. Claiming bare-如 forgetting RuSlot preserves LueV must fail.
+        p19_file = t_base / "WenLi" / "TamperProbe19.lean"
+        p19_file.write_text(
+            "import WenLi.SlotFiberAtlas\n"
+            "namespace WenLi\n"
+            "theorem bad_bare_ru_lueV : LueV bareRuView (fun op => op = .supposeHorizon) :=\n"
+            "  fun _ h _ _ => h\n"
+            "end WenLi\n",
+            encoding="utf-8",
+        )
+        p19 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe19.lean", out_base)
+        results.append(("19_bare_ru_forgetting_slot_lueV_rejected", p19.returncode != 0, first_line(p19)))
+
+        # 20. Claiming S1 cleanLi entails S3 ofYuan (FW2 breach on 当/常) must fail.
+        p20_file = t_base / "WenLi" / "TamperProbe20.lean"
+        p20_file.write_text(
+            "import WenLi.SlotFiberAtlas\n"
+            "namespace WenLi\n"
+            "theorem bad_dang_s1_to_s3 : ModeEffectHom (ModeEffect.cleanLi 0) (ModeEffect.ofYuan [1] []) :=\n"
+            "  ⟨ModeHom.li_le (Nat.le_refl 0), rfl⟩\n"
+            "end WenLi\n",
+            encoding="utf-8",
+        )
+        p20 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe20.lean", out_base)
+        results.append(("20_dang_s1_to_s3_entailment_rejected", p20.returncode != 0, first_line(p20)))
 
     failed = [name for name, ok, _ in results if not ok]
     for name, ok, msg in results:

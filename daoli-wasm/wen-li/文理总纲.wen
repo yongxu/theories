@@ -3,6 +3,7 @@
 引 文理七子;
 引 文理名树;
 引 文理合阻;
+引 文理多纤;
 
 // ============================================================================
 // 1. 收柱一【一观盲 ← 境 + 衡】：闭律不推裂纤标、独 ⊭ 律不推愿、精摘即略(境)
@@ -143,6 +144,7 @@
       令 _:=@fold_p2_vessel_dissipation、
       令 _:=@fold_p3_he_er_bu_tong、
       令 _:=@fold_p3_twisted_bundle_no_global、
+      令 _:=@文理多纤总束、
       令 _:=@fold_p4_strict_quote_stratification、
       @fold_p1_closed_cannot_entail.{0} U R P Target hC u u0 hH hR hF)、
   施 并证、
