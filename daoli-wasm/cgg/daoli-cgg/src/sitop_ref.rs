@@ -26,27 +26,18 @@ use daoli_smt::sitop_hint::{
 
 use crate::ir::Diagnostic;
 use crate::json::Value;
+pub use crate::sitop_sketch::{
+    build_consensus_4q, extract_toggles, op_print_sketch, NORMATIVE_WALL, OVERALL_CERT,
+    SITOP_ABDUCE_SCHEMA, SITOP_GRAPH_SCHEMA,
+};
 
-pub const SITOP_GRAPH_SCHEMA: &str = "wenli-sitop-graph-v1";
 pub const SITOP_COMPARE_SCHEMA: &str = "wenli-sitop-compare-v1";
 pub const SITOP_NORMALIZE_SCHEMA: &str = "wenli-sitop-normalize-v1";
-pub const SITOP_ABDUCE_SCHEMA: &str = "wenli-sitop-abduce-v1";
 pub const SITOP_EVAL_SCHEMA: &str = "wenli-sitop-eval-v1";
 pub const SITOP_LGG_SCHEMA: &str = "wenli-sitop-lgg-v1";
 
-pub const OVERALL_CERT: &str = "NEVER_CERTIFIED_BY_FINITE_LOGS";
-pub const NORMATIVE_WALL: &str = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS";
-
 pub const MAX_CARRIERS: usize = 6;
 pub const MAX_OPS: usize = 8;
-
-/// Closed function words from `spec/wen_op_v0.json` used for `「…」` round-trip quoting.
-const CLOSED_FUNCTION_GLYPHS: &[char] = &[
-    '境', '观', '者', '器', '储', '耗', '补', '取', '每', '岁', '既', '必', '于', '越', '则',
-    '愿', '曰', '问', '乎', '探', '故', '此', '若', '非', '不', '而', '且', '至', '止', '护',
-    '禁', '抓', '施', '保', '删', '改', '合', '展', '化', '分', '同', '定', '略', '缺', '退',
-    '验', '读', '称', '或', '迭', '际',
-];
 
 pub fn cgg_to_core_json(v: &Value) -> CoreValue {
     match v {
@@ -92,14 +83,6 @@ fn fnv1a_hex(data: &[u8]) -> String {
         h = h.wrapping_mul(0x100000001b3);
     }
     format!("{h:016x}")
-}
-
-fn quote_name_if_needed(name: &str) -> String {
-    if name.chars().any(|c| CLOSED_FUNCTION_GLYPHS.contains(&c)) {
-        format!("「{name}」")
-    } else {
-        String::from(name)
-    }
 }
 
 fn strip_quotes(s: &str) -> String {
@@ -842,238 +825,7 @@ pub fn op_info() -> Value {
 // Op 2: print_sketch (`SitOpGraph` -> canonical `骨架文` `wen-op-v0`)
 // ---------------------------------------------------------------------------
 
-fn render_pred_wen(v: &Value) -> String {
-    match v.str("op") {
-        Some("var") => quote_name_if_needed(v.str("name").unwrap_or("x")),
-        Some("const") => match v.get("value") {
-            Some(Value::Bool(true)) => String::from("真"),
-            Some(Value::Bool(false)) => String::from("假"),
-            Some(Value::Int(n)) => n.to_string(),
-            Some(Value::String(s)) => quote_name_if_needed(s),
-            Some(obj) if obj.str("num").is_some() => {
-                let n = obj.str("num").unwrap_or("0");
-                let d = obj.str("den").unwrap_or("1");
-                if d == "1" {
-                    String::from(n)
-                } else {
-                    format!("{n}/{d}")
-                }
-            }
-            _ => String::from("0"),
-        },
-        Some("rat") => {
-            let n = v.str("num").unwrap_or("0");
-            let d = v.str("den").unwrap_or("1");
-            if d == "1" {
-                String::from(n)
-            } else {
-                format!("{n}/{d}")
-            }
-        }
-        Some("atom") => {
-            let p = quote_name_if_needed(v.str("pred").unwrap_or("P"));
-            let args: Vec<String> = v
-                .get("args")
-                .and_then(Value::as_array)
-                .map(|a| a.iter().map(render_pred_wen).collect())
-                .unwrap_or_default();
-            if args.is_empty() {
-                p
-            } else {
-                format!("{p}（{}）", args.join("，"))
-            }
-        }
-        Some("not") => format!("非{}", v.get("arg").map(render_pred_wen).unwrap_or_default()),
-        Some("neg") => format!("-{}", v.get("arg").map(render_pred_wen).unwrap_or_default()),
-        Some("and") => v
-            .get("args")
-            .and_then(Value::as_array)
-            .map(|a| {
-                a.iter()
-                    .map(render_pred_wen)
-                    .collect::<Vec<_>>()
-                    .join(" 而 ")
-            })
-            .unwrap_or_default(),
-        Some("or") => v
-            .get("args")
-            .and_then(Value::as_array)
-            .map(|a| {
-                a.iter()
-                    .map(render_pred_wen)
-                    .collect::<Vec<_>>()
-                    .join(" 或 ")
-            })
-            .unwrap_or_default(),
-        Some("imp") => format!(
-            "{} 则 {}",
-            v.get("left").map(render_pred_wen).unwrap_or_default(),
-            v.get("right").map(render_pred_wen).unwrap_or_default()
-        ),
-        Some("iff") => format!(
-            "{} 当且仅当 {}",
-            v.get("left").map(render_pred_wen).unwrap_or_default(),
-            v.get("right").map(render_pred_wen).unwrap_or_default()
-        ),
-        Some(op @ ("eq" | "ne" | "lt" | "le" | "gt" | "ge")) => {
-            let sym = match op {
-                "eq" => "=",
-                "ne" => "!=",
-                "lt" => "<",
-                "le" => "<=",
-                "gt" => ">",
-                _ => ">=",
-            };
-            format!(
-                "{}{}{}",
-                v.get("left").map(render_pred_wen).unwrap_or_default(),
-                sym,
-                v.get("right").map(render_pred_wen).unwrap_or_default()
-            )
-        }
-        Some("add") => v
-            .get("args")
-            .and_then(Value::as_array)
-            .map(|a| a.iter().map(render_pred_wen).collect::<Vec<_>>().join("+"))
-            .unwrap_or_default(),
-        Some("sub") => format!(
-            "{}-{}",
-            v.get("left").map(render_pred_wen).unwrap_or_default(),
-            v.get("right").map(render_pred_wen).unwrap_or_default()
-        ),
-        Some("mul") => v
-            .get("args")
-            .and_then(Value::as_array)
-            .map(|a| a.iter().map(render_pred_wen).collect::<Vec<_>>().join("*"))
-            .unwrap_or_default(),
-        Some("uf" | "uf_app") => {
-            let f = quote_name_if_needed(v.str("func").unwrap_or("f"));
-            let args: Vec<String> = v
-                .get("args")
-                .and_then(Value::as_array)
-                .map(|a| a.iter().map(render_pred_wen).collect())
-                .unwrap_or_default();
-            format!("{f}（{}）", args.join("，"))
-        }
-        _ => String::from("真"),
-    }
-}
-
-pub fn op_print_sketch(graph: &Value) -> String {
-    let mut clauses: Vec<String> = Vec::new();
-    let scope = graph.str("unit_id").unwrap_or("境");
-    clauses.push(format!("境 {}", quote_name_if_needed(scope)));
-
-    // 2. Carriers sorted by id
-    let mut carriers = extract_carriers(graph);
-    carriers.sort_by(|a, b| a.id.cmp(&b.id));
-    let mut label_by_id: BTreeMap<String, String> = BTreeMap::new();
-    for c in &carriers {
-        label_by_id.insert(c.id.clone(), quote_name_if_needed(&c.label));
-        let head = match c.sort.as_str() {
-            "Agent" => "者",
-            "Observer" => "观",
-            _ => "器",
-        };
-        clauses.push(format!("{head} {}", quote_name_if_needed(&c.label)));
-    }
-
-    // 3. Ops sorted by (temporal_step, id)
-    let mut ops_raw: Vec<(i64, String, &Value)> = graph
-        .get("ops")
-        .and_then(Value::as_array)
-        .map(|a| {
-            a.iter()
-                .map(|o| {
-                    let step = o.get("temporal_step").and_then(Value::as_i64).unwrap_or(0);
-                    let id = o.str("id").unwrap_or("").to_string();
-                    (step, id, o)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    ops_raw.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
-    for (_, _, o) in ops_raw {
-        let glyph = o.str("b0_glyph").unwrap_or("施");
-        let srcs: Vec<String> = o
-            .get("src")
-            .and_then(Value::as_array)
-            .map(|a| {
-                a.iter()
-                    .filter_map(Value::as_str)
-                    .map(|id| label_by_id.get(id).cloned().unwrap_or_else(|| quote_name_if_needed(id)))
-                    .collect()
-            })
-            .unwrap_or_default();
-        let dsts: Vec<String> = o
-            .get("dst")
-            .and_then(Value::as_array)
-            .map(|a| {
-                a.iter()
-                    .filter_map(Value::as_str)
-                    .map(|id| label_by_id.get(id).cloned().unwrap_or_else(|| quote_name_if_needed(id)))
-                    .collect()
-            })
-            .unwrap_or_default();
-        if glyph == "愿" {
-            clauses.push(format!("愿（{}）", dsts.join("，")));
-        } else if glyph == "缺" {
-            clauses.push(format!("未知（{}）", dsts.join("，")));
-        } else if glyph == "读" {
-            clauses.push(format!("读（{}）", dsts.join("，")));
-        } else {
-            let src_s = srcs.join("、");
-            let dst_s = dsts.join("、");
-            if src_s.is_empty() {
-                clauses.push(format!("{glyph} {dst_s}"));
-            } else {
-                clauses.push(format!("{src_s} {glyph} {dst_s}"));
-            }
-        }
-    }
-
-    // 4. Constraints
-    if let Some(cs) = graph.get("constraints").and_then(Value::as_array) {
-        for c in cs {
-            clauses.push(format!("必 {}", render_pred_wen(c)));
-        }
-    }
-
-    // 5. LueGuards sorted by scope
-    if let Some(gs) = graph.get("lue_guards").and_then(Value::as_array) {
-        let mut guards: Vec<(&str, &Value)> = gs
-            .iter()
-            .map(|g| (g.str("scope").unwrap_or(""), g))
-            .collect();
-        guards.sort_by(|a, b| a.0.cmp(b.0));
-        for (sc, g) in guards {
-            let inv: Vec<String> = g
-                .get("invalidated_by")
-                .and_then(Value::as_array)
-                .map(|a| a.iter().map(render_pred_wen).collect())
-                .unwrap_or_default();
-            let pred = g.get("predicate").map(render_pred_wen).unwrap_or_else(|| String::from("真"));
-            clauses.push(format!(
-                "盖然（于{}，越{}则复缺）{}",
-                quote_name_if_needed(sc),
-                if inv.is_empty() { String::from("越界") } else { inv.join("，") },
-                pred
-            ));
-        }
-    }
-
-    // 6. Debts
-    if let Some(ds) = graph.get("debts").and_then(Value::as_array) {
-        for d in ds {
-            if d.get("resolved_by").is_none() || matches!(d.get("resolved_by"), Some(Value::Null)) {
-                let slot = d.str("slot").unwrap_or("?locus");
-                clauses.push(format!("未知（{}）", quote_name_if_needed(slot)));
-            }
-        }
-    }
-
-    format!("{}。", clauses.join("。"))
-}
+// `op_print_sketch` is re-exported from `crate::sitop_sketch`.
 
 // ---------------------------------------------------------------------------
 // Op 1: parse_sketch (`骨架文` `wen-op-v0` -> `SitOpGraph`)
@@ -1933,47 +1685,7 @@ pub fn op_abduce_graph(input: &Value) -> Value {
 // Op 4: compare (`CompareRequest` -> `CompareResult`, Refines + epistemicClamp)
 // ---------------------------------------------------------------------------
 
-pub fn build_consensus_4q(
-    q1: &str,
-    epistemic: &str,
-    missing: &[String],
-    is_s3: bool,
-) -> Value {
-    let q2 = match epistemic {
-        "定" => "已收窄完整（依当前骨架与显明约束定）",
-        "略" => "核心骨架已定，但依赖局境守卫 略(境)，移境将重开为缺",
-        _ => "情境尚未收窄完整，存在未决分叉、缺省前提或越界/守界止步",
-    };
-    let s1_str = if is_s3 {
-        "S1 仅证明动力学与规范彼此独立（独 ⊭，ParamIndep.not_entails）"
-    } else if epistemic == "定" {
-        "S1 结构关系可由有限枚举 / 重写双射 / Farkas DCERT 交由双核重放验证"
-    } else {
-        "待补齐缺失前提或消除裂纤后，再交由 S1 双核核验"
-    };
-    let s2_str = "自然语言归约与局境守卫均为 S2 假设（验 ⊭）：须在真实情境或反例上证伪，永不凭有限日志签发永恒证书";
-    let s3_str = if is_s3 {
-        "本分歧落在 S3 愿向立场（不可由动力学推出），归还承受不可逆后果的各方公开商议"
-    } else {
-        "动力学判定不替代价值选择（独 ⊭）；取舍责任归属当事者"
-    };
-    Value::object(&[
-        ("q1_same_or_split", Value::from(q1)),
-        ("q2_situation_complete", Value::from(q2)),
-        (
-            "q3_missing_or_unvoiced",
-            Value::Array(missing.iter().map(|s| Value::from(s.as_str())).collect()),
-        ),
-        (
-            "q4_verification_path",
-            Value::object(&[
-                ("s1_structural", Value::from(s1_str)),
-                ("s2_empirical_falsifier", Value::from(s2_str)),
-                ("s3_normative_owner", Value::from(s3_str)),
-            ]),
-        ),
-    ])
-}
+// `build_consensus_4q` is re-exported from `crate::sitop_sketch`.
 
 fn match_parent_laws(
     left: &Value,
@@ -3113,18 +2825,4 @@ pub fn execute_wen_sitop_dispatch_op(v: &Value) -> Result<Value, Diagnostic> {
     }
 }
 
-pub fn extract_toggles(v: &Value) -> BTreeMap<String, String> {
-    let mut out = BTreeMap::new();
-    if let Some(map) = v.get("toggles").and_then(Value::as_object) {
-        for (k, val) in map {
-            let s = match val {
-                Value::String(s) => s.clone(),
-                Value::Bool(b) => if *b { "true".into() } else { "false".into() },
-                Value::Int(n) => n.to_string(),
-                _ => continue,
-            };
-            out.insert(k.clone(), s);
-        }
-    }
-    out
-}
+// `extract_toggles` is re-exported from `crate::sitop_sketch`.
