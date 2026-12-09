@@ -78,14 +78,14 @@ In `ApproxHSMIAndEffectiveQNEC` (receipt `2d216597b784`, `80` theorems / `126` d
 
 ### 3.2 `B05` Peel: First-Principles 4D Palatini Variation (`LorentzianSpacetimeGravity`)
 
-In `LorentzianSpacetimeGravity` (receipt `153fe6302706`, `170` theorems / `309` declarations, `132/132` `HeadlineContracts`), `PalatiniVariation.lean` adds `20` machine-checked theorems (without shifting any `#L` anchor in `NonlinearStrongFieldAndNullCone.lean`) to peel Tier B assumption `hVar` (and metricity `hMet`) out of `deser_palatini_bootstrap_eq_nonlinear_einstein`:
+In `LorentzianSpacetimeGravity` (receipt `059b9f17b850`, `180` theorems / `329` declarations, `142/142` `HeadlineContracts`), `PalatiniVariation.lean` adds `20` machine-checked theorems (without shifting any `#L` anchor in `NonlinearStrongFieldAndNullCone.lean`) to peel Tier B assumption `hVar` (and metricity `hMet`) out of `deser_palatini_bootstrap_eq_nonlinear_einstein`:
 
 - **4×4 Metric Determinant & $\sqrt{-\det g}$ Variation (`F26`–`F28`):** Proving Jacobi's directional determinant derivative via `HasDerivAt` (`F26`: `jacobi_det4_directional_deriv`) and differentiating $\sqrt{-\det(g + \varepsilon\,\delta g)}$ (`F27`: `sqrt_neg_det_directional_hasDerivAt`) derives the `-(1/2) R g_{μν}` trace term directly from metric stationarity (`F28`: `palatini_metric_stationarity_derives_hVar`).
 - **Torsion-Free Connection IBP & Complete Bootstrap (`F29`, `F30`):** Proving the Palatini Ricci identity $\delta R_{\mu\nu} = \nabla_\rho \delta\Gamma^\rho_{\nu\mu} - \nabla_\nu \delta\Gamma^\rho_{\rho\mu}$ and executing exact 4D coordinate integration by parts derives `palatiniMetricityResidual = 0` and $\Gamma = \mathrm{christoffel4}$ (`F29`: `palatini_conn_stationarity_derives_metricity`), uniting both variations into the complete nonlinear Einstein bootstrap (`F30`: `palatini_variational_bootstrap_derives_nonlinear_einstein`).
 
 ### 3.3 `C03` Peel: Null Raychaudhuri–CLPW Backreaction (`TypeIIIQNEC` · `PF2` Deepening)
 
-In `TypeIIIQNEC` (refreshed receipt `7b2460ec8fb2`, `64` theorems / `108` declarations, `53/53` `HeadlineContracts`, `24/24` tampers; `ArakiQNECAndCLPWBridge.lean` and `TypeIIIQNEC.lean#L239` untouched), `RaychaudhuriCLPWBackreaction.lean` peels Tier C debt `C03` out of `clpw_crossed_product_qnec_to_qfc` (`F31`):
+In `TypeIIIQNEC` (refreshed receipt `05496e923565`, `114` theorems / `190` declarations, `61/61` `HeadlineContracts`, `26/26` tampers; `ArakiQNECAndCLPWBridge.lean` and `TypeIIIQNEC.lean#L239` untouched), `RaychaudhuriCLPWBackreaction.lean` peels Tier C debt `C03` out of `clpw_crossed_product_qnec_to_qfc` (`F31`):
 
 - **Raychaudhuri–Einstein Second-Derivative Derivation (`F44`):** From null expansion kinematics `HasDerivAt area (θ * area)`, Raychaudhuri's equation `HasDerivAt θ (-(1/2) θ² - σSq - R_kk)`, and semiclassical null Einstein balance `R_kk = 8π G T_kk`, Mathlib `HasDerivAt` derives `(area / (4G))'' = (area / (4G)) * (θ² / 2 - σSq) - 2π * area * T_kk` (`F44`: `raychaudhuri_einstein_area_second_deriv`).
 - **Stationary Focusing & `CLPW` Bridge Discharge (`F45`, `F46`):** On stationary cuts ($\theta = 0$, $A > 0$, $\sigma^2 \ge 0$), `S_gen_II''(λ, cShift) ≤ -S_rel''(λ) - (A * σSq)/(4G) ≤ 0` holds strictly `cShift`-invariantly (`F45`: `raychaudhuri_clpw_stationary_focusing`), and whenever $\theta^2/2 = \sigma^2$, the derived `HasDerivAt` witnesses discharge `hArea1`/`hArea2` of `clpw_crossed_product_qnec_to_qfc` with area-weighted stress flux `T_kk_eff = area * T_kk` (`F46`: `raychaudhuri_feeds_clpw_bridge`).
@@ -145,8 +145,8 @@ All **49** anchors (`F1`–`F49`) resolve to **4** sealed SHA-256 receipts (`lea
 |---|---|---|---|
 | `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `5bac8fa155ed` | `168` / `341` (`20` `0`-ax / `Std 3`) |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126` (`Std 3`) |
-| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `153fe6302706` | `170` / `309` (`Std 3`) |
-| `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108` (`Std 3`) |
+| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `059b9f17b850` | `180` / `329` (`Std 3`) |
+| `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `05496e923565` | `114` / `190` (`Std 3`) |
 
 | ID | Package | Axiom Tier | Lean Theorem (`#L`) | Verified Claim |
 |---|---|---|---|---|
