@@ -666,10 +666,13 @@ def cmd_heldout() -> None:
         label = "base_instruct" if arm == "Base_Instruct" else f"{arm}_seed{seed}"
         guard.check_before_launch(GPU_TIER, est_s, label=label)
 
-    with modal.enable_output():
-        with app.run():
-            starmap_args = [(arm, seed, freeze_sha) for arm, seed, _ in shard_jobs]
-            shard_results = list(run_track2_shard.starmap(starmap_args))
+    starmap_args = [(arm, seed, freeze_sha) for arm, seed, _ in shard_jobs]
+    if getattr(app, "_running_app", None) is not None:
+        shard_results = list(run_track2_shard.starmap(starmap_args))
+    else:
+        with modal.enable_output():
+            with app.run():
+                shard_results = list(run_track2_shard.starmap(starmap_args))
 
     for res in shard_results:
         guard.record_spend(
