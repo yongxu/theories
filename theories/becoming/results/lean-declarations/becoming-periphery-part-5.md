@@ -3129,7 +3129,7 @@ Definitions and types:
 <a id="module-f2899abaec2f"></a>
 
 <details>
-<summary>HarmonyCore.lean — 65 explicit declarations</summary>
+<summary>HarmonyCore.lean — 62 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
@@ -3149,64 +3149,61 @@ Imports: `Becoming.Kernel.FiniteCounting`, `Becoming.Kernel.Modal`, `Becoming.Li
 | [HarmonyAesthetics.pythagorean_comma_no_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L79) | 79 |
 | [HarmonyAesthetics.coprime_overtone_phase_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L85) | 85 |
 | [HarmonyAesthetics.octave_fifth_fourth_phase_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L93) | 93 |
-| [HarmonyAesthetics.natBeq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L118) | 118 |
-| [HarmonyAesthetics.natBeq_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L122) | 122 |
-| [HarmonyAesthetics.nat_lt_of_natBlt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L128) | 128 |
-| [HarmonyAesthetics.natBlt_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L134) | 134 |
-| [HarmonyAesthetics.natBlt_succ_false_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L139) | 139 |
-| [HarmonyAesthetics.nat_pos_of_two_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L147) | 147 |
-| [HarmonyAesthetics.nat_sub_one_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L150) | 150 |
-| [HarmonyAesthetics.mem_map_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L160) | 160 |
-| [HarmonyAesthetics.mem_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L165) | 165 |
-| [HarmonyAesthetics.nextFin_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L180) | 180 |
-| [HarmonyAesthetics.beqFin_nextFin_eq_prevFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L192) | 192 |
-| [HarmonyAesthetics.bool_totalOf_eq_foldr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L240) | 240 |
-| [HarmonyAesthetics.foldr_xor_map_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L247) | 247 |
-| [HarmonyAesthetics.list_map_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L258) | 258 |
-| [HarmonyAesthetics.list_map_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L263) | 263 |
-| [HarmonyAesthetics.foldr_xor_zero_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L270) | 270 |
-| [HarmonyAesthetics.foldr_xor_single_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L278) | 278 |
-| [HarmonyAesthetics.foldr_xor_single_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L289) | 289 |
-| [HarmonyAesthetics.foldr_xor_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L302) | 302 |
-| [HarmonyAesthetics.foldr_xor_eq_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L310) | 310 |
-| [HarmonyAesthetics.foldr_add_zero_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L314) | 314 |
-| [HarmonyAesthetics.exists_nonzero_of_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L321) | 321 |
-| [HarmonyAesthetics.comma_gluing_obstruction_int](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L352) | 352 |
-| [HarmonyAesthetics.nat_succ_sub_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L430) | 430 |
-| [HarmonyAesthetics.nat_sub_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L434) | 434 |
-| [HarmonyAesthetics.nat_ge_of_not_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L438) | 438 |
-| [HarmonyAesthetics.nat_le_of_sub_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L443) | 443 |
-| [HarmonyAesthetics.nat_add_sub_cancel_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L449) | 449 |
-| [HarmonyAesthetics.nat_le_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L456) | 456 |
-| [HarmonyAesthetics.nat_lt_add_pos_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L460) | 460 |
-| [HarmonyAesthetics.xie_vs_he_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L472) | 472 |
-| [HarmonyAesthetics.luan_he_tong_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L515) | 515 |
-| [HarmonyAesthetics.negative_space_slack_and_co_creation_port](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L624) | 624 |
+| [HarmonyAesthetics.nat_lt_of_natBlt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L112) | 112 |
+| [HarmonyAesthetics.natBlt_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L118) | 118 |
+| [HarmonyAesthetics.natBlt_succ_false_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L123) | 123 |
+| [HarmonyAesthetics.nat_pos_of_two_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L131) | 131 |
+| [HarmonyAesthetics.nat_sub_one_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L134) | 134 |
+| [HarmonyAesthetics.mem_map_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L144) | 144 |
+| [HarmonyAesthetics.mem_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L149) | 149 |
+| [HarmonyAesthetics.nextFin_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L164) | 164 |
+| [HarmonyAesthetics.beqFin_nextFin_eq_prevFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L176) | 176 |
+| [HarmonyAesthetics.bool_totalOf_eq_foldr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L224) | 224 |
+| [HarmonyAesthetics.foldr_xor_map_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L231) | 231 |
+| [HarmonyAesthetics.list_map_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L242) | 242 |
+| [HarmonyAesthetics.list_map_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L247) | 247 |
+| [HarmonyAesthetics.foldr_xor_zero_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L254) | 254 |
+| [HarmonyAesthetics.foldr_xor_single_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L262) | 262 |
+| [HarmonyAesthetics.foldr_xor_single_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L273) | 273 |
+| [HarmonyAesthetics.foldr_xor_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L286) | 286 |
+| [HarmonyAesthetics.foldr_xor_eq_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L294) | 294 |
+| [HarmonyAesthetics.foldr_add_zero_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L298) | 298 |
+| [HarmonyAesthetics.exists_nonzero_of_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L305) | 305 |
+| [HarmonyAesthetics.comma_gluing_obstruction_int](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L336) | 336 |
+| [HarmonyAesthetics.nat_succ_sub_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L414) | 414 |
+| [HarmonyAesthetics.nat_sub_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L418) | 418 |
+| [HarmonyAesthetics.nat_ge_of_not_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L422) | 422 |
+| [HarmonyAesthetics.nat_le_of_sub_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L427) | 427 |
+| [HarmonyAesthetics.nat_add_sub_cancel_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L433) | 433 |
+| [HarmonyAesthetics.nat_le_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L440) | 440 |
+| [HarmonyAesthetics.nat_lt_add_pos_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L444) | 444 |
+| [HarmonyAesthetics.xie_vs_he_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L456) | 456 |
+| [HarmonyAesthetics.luan_he_tong_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L499) | 499 |
+| [HarmonyAesthetics.negative_space_slack_and_co_creation_port](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L608) | 608 |
 
 Definitions and types:
 
 - `def` [HarmonyAesthetics.isOdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L25) (L25)
 - `def` [HarmonyAesthetics.parityAmounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L101) (L101)
-- `def` [HarmonyAesthetics.natBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L107) (L107)
-- `def` [HarmonyAesthetics.natBlt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L113) (L113)
-- `def` [HarmonyAesthetics.beqFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L154) (L154)
-- `def` [HarmonyAesthetics.finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L156) (L156)
-- `def` [HarmonyAesthetics.nextVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L171) (L171)
-- `def` [HarmonyAesthetics.nextFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L174) (L174)
-- `def` [HarmonyAesthetics.prevFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L187) (L187)
-- `def` [HarmonyAesthetics.cycleCommaLinearSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L337) (L337)
-- `structure` [HarmonyAesthetics.VoiceCouplingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L410) (L410)
-- `def` [HarmonyAesthetics.XieState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L418) (L418)
-- `def` [HarmonyAesthetics.HeterogeneityFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L422) (L422)
-- `def` [HarmonyAesthetics.HeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L427) (L427)
-- `def` [HarmonyAesthetics.repUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L464) (L464)
-- `inductive` [HarmonyAesthetics.HarmonicRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L488) (L488)
-- `def` [HarmonyAesthetics.regimeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L494) (L494)
-- `def` [HarmonyAesthetics.regimeProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L501) (L501)
-- `def` [HarmonyAesthetics.safeFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L504) (L504)
-- `def` [HarmonyAesthetics.liveTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L506) (L506)
-- `structure` [HarmonyAesthetics.NegativeSpaceFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L612) (L612)
-- `def` [HarmonyAesthetics.NegativeSpaceFrame.slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L617) (L617)
+- `def` [HarmonyAesthetics.natBlt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L107) (L107)
+- `def` [HarmonyAesthetics.beqFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L138) (L138)
+- `def` [HarmonyAesthetics.finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L140) (L140)
+- `def` [HarmonyAesthetics.nextVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L155) (L155)
+- `def` [HarmonyAesthetics.nextFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L158) (L158)
+- `def` [HarmonyAesthetics.prevFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L171) (L171)
+- `def` [HarmonyAesthetics.cycleCommaLinearSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L321) (L321)
+- `structure` [HarmonyAesthetics.VoiceCouplingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L394) (L394)
+- `def` [HarmonyAesthetics.XieState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L402) (L402)
+- `def` [HarmonyAesthetics.HeterogeneityFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L406) (L406)
+- `def` [HarmonyAesthetics.HeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L411) (L411)
+- `def` [HarmonyAesthetics.repUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L448) (L448)
+- `inductive` [HarmonyAesthetics.HarmonicRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L472) (L472)
+- `def` [HarmonyAesthetics.regimeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L478) (L478)
+- `def` [HarmonyAesthetics.regimeProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L485) (L485)
+- `def` [HarmonyAesthetics.safeFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L488) (L488)
+- `def` [HarmonyAesthetics.liveTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L490) (L490)
+- `structure` [HarmonyAesthetics.NegativeSpaceFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L596) (L596)
+- `def` [HarmonyAesthetics.NegativeSpaceFrame.slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/HarmonyCore.lean#L601) (L601)
 
 </details>
 

@@ -344,7 +344,7 @@
         "OpenCarrierIdentity.viability_certificate_pullback",
         "OpenCarrierIdentity.webIncludes_induces_faithfulRelEmbed"
       ],
-      "sha256": "e99cd18cc3efba398a7489ae39a49a2c31494e96f79f1fafd8928e7e1ba5db2d"
+      "sha256": "b52bc69305bcc8797f7c3980cea7752d4041bdca1c48d001fec3fe3fba13aaff"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/MixedTradeoffScale.lean",
@@ -460,7 +460,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d0ba7067d71754e5acb1d6487aaf8ae4f37d3b83b003b8b12a13fb40ff71aa5d"
+      "sha256": "676c6eb36f44f6c696ce4597c2aaea2265cd47984d05fbbd9dca27d74982a764"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/check_open_carrier_identity.py",

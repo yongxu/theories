@@ -314,7 +314,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "73ca49f87103d20bf178250f8a985c416eb083e9be349eed221dd162b92f0347",
+      "sha256": "18509c150bf707d7d734d4d76380d7c6cb833352575493dbf389ec4f1ad8e6d2",
       "declarations": []
     }
   ],

@@ -5675,11 +5675,11 @@
       "layer": "mother_kernel",
       "loc": 980,
       "module": "Becoming.Recurrence",
-      "periphery_importers": 3,
+      "periphery_importers": 4,
       "record_bindings": 54,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "theorems": 83,
-      "total_importers": 23
+      "total_importers": 24
     },
     {
       "core_importers": 2,
@@ -8353,6 +8353,19 @@
       "total_importers": 25
     },
     {
+      "core_importers": 20,
+      "declarations": 109,
+      "in_becoming_root": true,
+      "layer": "mother_kernel",
+      "loc": 980,
+      "module": "Becoming.Recurrence",
+      "periphery_importers": 4,
+      "record_bindings": 54,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "theorems": 83,
+      "total_importers": 24
+    },
+    {
       "core_importers": 14,
       "declarations": 110,
       "in_becoming_root": true,
@@ -8376,19 +8389,6 @@
       "record_bindings": 11,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
       "theorems": 387,
-      "total_importers": 23
-    },
-    {
-      "core_importers": 20,
-      "declarations": 109,
-      "in_becoming_root": true,
-      "layer": "mother_kernel",
-      "loc": 980,
-      "module": "Becoming.Recurrence",
-      "periphery_importers": 3,
-      "record_bindings": 54,
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
-      "theorems": 83,
       "total_importers": 23
     },
     {

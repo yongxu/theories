@@ -2996,7 +2996,7 @@ Definitions and types:
 <a id="module-b39a8c066678"></a>
 
 <details>
-<summary>RenewalRichness.lean — 55 explicit declarations</summary>
+<summary>RenewalRichness.lean — 56 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
@@ -3024,17 +3024,18 @@ Imports: `Becoming.CoreHelpers`, `OpenCarrierEmergence.CarrierDynamics`
 | [OpenCarrierEmergence.orderedPairCount_le_of_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L284) | 284 |
 | [OpenCarrierEmergence.RenewalWeb.renewingPair_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L379) | 379 |
 | [OpenCarrierEmergence.surplusAtLeast_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L400) | 400 |
-| [OpenCarrierEmergence.surplusAtLeast_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L404) | 404 |
-| [OpenCarrierEmergence.StructuralRenewalDominates.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L456) | 456 |
-| [OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L466) | 466 |
-| [OpenCarrierEmergence.RenewalWebIso.invariants_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L501) | 501 |
-| [OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L551) | 551 |
-| [OpenCarrierEmergence.distinct_node3_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L600) | 600 |
-| [OpenCarrierEmergence.distinct_node3_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L611) | 611 |
-| [OpenCarrierEmergence.distinct_node3_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L617) | 617 |
-| [OpenCarrierEmergence.turnover_separates_and_churn_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L699) | 699 |
-| [OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L783) | 783 |
-| [OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L816) | 816 |
+| [OpenCarrierEmergence.cross_add_le_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L404) | 404 |
+| [OpenCarrierEmergence.surplusAtLeast_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L422) | 422 |
+| [OpenCarrierEmergence.StructuralRenewalDominates.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L449) | 449 |
+| [OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L459) | 459 |
+| [OpenCarrierEmergence.RenewalWebIso.invariants_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L494) | 494 |
+| [OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L544) | 544 |
+| [OpenCarrierEmergence.distinct_node3_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L593) | 593 |
+| [OpenCarrierEmergence.distinct_node3_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L604) | 604 |
+| [OpenCarrierEmergence.distinct_node3_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L610) | 610 |
+| [OpenCarrierEmergence.turnover_separates_and_churn_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L692) | 692 |
+| [OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L776) | 776 |
+| [OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L809) | 809 |
 
 Definitions and types:
 
@@ -3051,19 +3052,19 @@ Definitions and types:
 - `def` [OpenCarrierEmergence.RenewalWeb.relRichness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L376) (L376)
 - `def` [OpenCarrierEmergence.SurplusAtLeast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L391) (L391)
 - `def` [OpenCarrierEmergence.StrictSurplusAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L396) (L396)
-- `def` [OpenCarrierEmergence.StructuralRenewalDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L439) (L439)
-- `def` [OpenCarrierEmergence.StrictStructuralRenewalDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L448) (L448)
-- `structure` [OpenCarrierEmergence.RenewalWebIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L479) (L479)
-- `inductive` [OpenCarrierEmergence.Node3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L594) (L594)
-- `def` [OpenCarrierEmergence.couple01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L624) (L624)
-- `def` [OpenCarrierEmergence.couple01_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L631) (L631)
-- `def` [OpenCarrierEmergence.coupleAllDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L638) (L638)
-- `def` [OpenCarrierEmergence.healthyTurnoverWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L647) (L647)
-- `def` [OpenCarrierEmergence.staticBaselineWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L667) (L667)
-- `def` [OpenCarrierEmergence.drainingChurnWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L683) (L683)
-- `def` [OpenCarrierEmergence.mixedProfileA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L741) (L741)
-- `def` [OpenCarrierEmergence.mixedProfileB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L757) (L757)
-- `def` [OpenCarrierEmergence.LinearWeightsRankHigher](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L773) (L773)
+- `def` [OpenCarrierEmergence.StructuralRenewalDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L432) (L432)
+- `def` [OpenCarrierEmergence.StrictStructuralRenewalDominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L441) (L441)
+- `structure` [OpenCarrierEmergence.RenewalWebIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L472) (L472)
+- `inductive` [OpenCarrierEmergence.Node3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L587) (L587)
+- `def` [OpenCarrierEmergence.couple01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L617) (L617)
+- `def` [OpenCarrierEmergence.couple01_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L624) (L624)
+- `def` [OpenCarrierEmergence.coupleAllDistinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L631) (L631)
+- `def` [OpenCarrierEmergence.healthyTurnoverWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L640) (L640)
+- `def` [OpenCarrierEmergence.staticBaselineWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L660) (L660)
+- `def` [OpenCarrierEmergence.drainingChurnWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L676) (L676)
+- `def` [OpenCarrierEmergence.mixedProfileA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L734) (L734)
+- `def` [OpenCarrierEmergence.mixedProfileB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L750) (L750)
+- `def` [OpenCarrierEmergence.LinearWeightsRankHigher](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean#L766) (L766)
 
 </details>
 
@@ -3445,36 +3446,36 @@ Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `B
 | [OpenCarrierIdentity.RelationalTurnoverProfile.renewingPair_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L489) | 489 |
 | [OpenCarrierIdentity.surplusAtLeast_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L509) | 509 |
 | [OpenCarrierIdentity.surplusAtLeast_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L513) | 513 |
-| [OpenCarrierIdentity.relationalCapacityWidens_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L577) | 577 |
-| [OpenCarrierIdentity.faithfulCapacityEmbedding_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L591) | 591 |
-| [OpenCarrierIdentity.relationalCapacityWidens_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L623) | 623 |
-| [OpenCarrierIdentity.strictRelationalCapacityWidens_irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L632) | 632 |
-| [OpenCarrierIdentity.faithfulCapacityEmbedding_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L654) | 654 |
-| [OpenCarrierIdentity.strictRelationalCapacityWidens_trans_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L682) | 682 |
-| [OpenCarrierIdentity.strictRelationalCapacityWidens_trans_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L728) | 728 |
-| [OpenCarrierIdentity.strictRelationalCapacityWidens_of_unmapped_renewing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L775) | 775 |
-| [OpenCarrierIdentity.ProfileIso.invariants_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L822) | 822 |
-| [OpenCarrierIdentity.distinct_turnover_old](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L869) | 869 |
-| [OpenCarrierIdentity.distinct_turnover_new](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L875) | 875 |
-| [OpenCarrierIdentity.newTurnoverCoupled_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L895) | 895 |
-| [OpenCarrierIdentity.turnover_not_subset_included](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L962) | 962 |
-| [OpenCarrierIdentity.turnover_faithful_capacity_embedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L971) | 971 |
-| [OpenCarrierIdentity.turnover_strict_capacity_widens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1018) | 1018 |
-| [OpenCarrierIdentity.newTurnoverProfile_admit_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1026) | 1026 |
-| [OpenCarrierIdentity.distinct_oldChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1050) | 1050 |
-| [OpenCarrierIdentity.distinct_newChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1056) | 1056 |
-| [OpenCarrierIdentity.newChannelCoupled_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1073) | 1073 |
-| [OpenCarrierIdentity.hetero_strict_capacity_widens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1112) | 1112 |
-| [OpenCarrierIdentity.distinct_mixedTrajA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1167) | 1167 |
-| [OpenCarrierIdentity.distinct_mixedTrajB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1178) | 1178 |
-| [OpenCarrierIdentity.distinct_mixedTrajA_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1189) | 1189 |
-| [OpenCarrierIdentity.mixedTrajB_no_self_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1225) | 1225 |
-| [OpenCarrierIdentity.mixedTrajB_rest_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1242) | 1242 |
-| [OpenCarrierIdentity.mixedTraj_not_embed_AB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1255) | 1255 |
-| [OpenCarrierIdentity.mixedTraj_not_embed_BA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1294) | 1294 |
-| [OpenCarrierIdentity.mixedTraj_not_widens_AB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1345) | 1345 |
-| [OpenCarrierIdentity.mixedTraj_not_widens_BA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1348) | 1348 |
-| [OpenCarrierIdentity.heterogeneous_turnover_separates_widening_from_subset_inclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1382) | 1382 |
+| [OpenCarrierIdentity.relationalCapacityWidens_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L552) | 552 |
+| [OpenCarrierIdentity.faithfulCapacityEmbedding_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L566) | 566 |
+| [OpenCarrierIdentity.relationalCapacityWidens_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L598) | 598 |
+| [OpenCarrierIdentity.strictRelationalCapacityWidens_irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L607) | 607 |
+| [OpenCarrierIdentity.faithfulCapacityEmbedding_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L629) | 629 |
+| [OpenCarrierIdentity.strictRelationalCapacityWidens_trans_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L657) | 657 |
+| [OpenCarrierIdentity.strictRelationalCapacityWidens_trans_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L703) | 703 |
+| [OpenCarrierIdentity.strictRelationalCapacityWidens_of_unmapped_renewing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L750) | 750 |
+| [OpenCarrierIdentity.ProfileIso.invariants_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L797) | 797 |
+| [OpenCarrierIdentity.distinct_turnover_old](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L844) | 844 |
+| [OpenCarrierIdentity.distinct_turnover_new](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L850) | 850 |
+| [OpenCarrierIdentity.newTurnoverCoupled_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L870) | 870 |
+| [OpenCarrierIdentity.turnover_not_subset_included](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L937) | 937 |
+| [OpenCarrierIdentity.turnover_faithful_capacity_embedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L946) | 946 |
+| [OpenCarrierIdentity.turnover_strict_capacity_widens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L993) | 993 |
+| [OpenCarrierIdentity.newTurnoverProfile_admit_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1001) | 1001 |
+| [OpenCarrierIdentity.distinct_oldChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1025) | 1025 |
+| [OpenCarrierIdentity.distinct_newChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1031) | 1031 |
+| [OpenCarrierIdentity.newChannelCoupled_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1048) | 1048 |
+| [OpenCarrierIdentity.hetero_strict_capacity_widens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1087) | 1087 |
+| [OpenCarrierIdentity.distinct_mixedTrajA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1142) | 1142 |
+| [OpenCarrierIdentity.distinct_mixedTrajB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1153) | 1153 |
+| [OpenCarrierIdentity.distinct_mixedTrajA_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1164) | 1164 |
+| [OpenCarrierIdentity.mixedTrajB_no_self_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1200) | 1200 |
+| [OpenCarrierIdentity.mixedTrajB_rest_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1217) | 1217 |
+| [OpenCarrierIdentity.mixedTraj_not_embed_AB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1230) | 1230 |
+| [OpenCarrierIdentity.mixedTraj_not_embed_BA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1269) | 1269 |
+| [OpenCarrierIdentity.mixedTraj_not_widens_AB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1320) | 1320 |
+| [OpenCarrierIdentity.mixedTraj_not_widens_BA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1323) | 1323 |
+| [OpenCarrierIdentity.heterogeneous_turnover_separates_widening_from_subset_inclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1357) | 1357 |
 
 Definitions and types:
 
@@ -3498,31 +3499,31 @@ Definitions and types:
 - `def` [OpenCarrierIdentity.RelationalTurnoverProfile.coupledPairCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L486) (L486)
 - `def` [OpenCarrierIdentity.SurplusAtLeast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L500) (L500)
 - `def` [OpenCarrierIdentity.StrictSurplusAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L505) (L505)
-- `structure` [OpenCarrierIdentity.FaithfulCapacityEmbedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L548) (L548)
-- `def` [OpenCarrierIdentity.RelationalCapacityWidens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L563) (L563)
-- `def` [OpenCarrierIdentity.StrictRelationalCapacityWidens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L568) (L568)
-- `structure` [OpenCarrierIdentity.CapacityMonotonicityResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L642) (L642)
-- `structure` [OpenCarrierIdentity.ProfileIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L797) (L797)
-- `structure` [OpenCarrierIdentity.ProfileInvariantsEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L812) (L812)
-- `def` [OpenCarrierIdentity.SubsetIncludes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L855) (L855)
-- `inductive` [OpenCarrierIdentity.TurnoverChan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L863) (L863)
-- `def` [OpenCarrierIdentity.newTurnoverCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L888) (L888)
-- `def` [OpenCarrierIdentity.oldTurnoverProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L901) (L901)
-- `def` [OpenCarrierIdentity.newTurnoverProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L928) (L928)
-- `def` [OpenCarrierIdentity.turnoverWitnessRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L959) (L959)
-- `inductive` [OpenCarrierIdentity.OldChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1039) (L1039)
-- `inductive` [OpenCarrierIdentity.NewChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1045) (L1045)
-- `def` [OpenCarrierIdentity.newChannelCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1067) (L1067)
-- `def` [OpenCarrierIdentity.oldHeteroProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1077) (L1077)
-- `def` [OpenCarrierIdentity.newHeteroProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1091) (L1091)
-- `def` [OpenCarrierIdentity.heteroTurnoverRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1109) (L1109)
-- `inductive` [OpenCarrierIdentity.MixedTrajAChan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1155) (L1155)
-- `inductive` [OpenCarrierIdentity.MixedTrajBChan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1162) (L1162)
-- `def` [OpenCarrierIdentity.mixedTrajAStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1195) (L1195)
-- `def` [OpenCarrierIdentity.mixedTrajBStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1198) (L1198)
-- `def` [OpenCarrierIdentity.mixedTrajA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1201) (L1201)
-- `def` [OpenCarrierIdentity.mixedTrajB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1213) (L1213)
-- `structure` [OpenCarrierIdentity.MixedTurnoverSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1355) (L1355)
+- `structure` [OpenCarrierIdentity.FaithfulCapacityEmbedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L523) (L523)
+- `def` [OpenCarrierIdentity.RelationalCapacityWidens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L538) (L538)
+- `def` [OpenCarrierIdentity.StrictRelationalCapacityWidens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L543) (L543)
+- `structure` [OpenCarrierIdentity.CapacityMonotonicityResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L617) (L617)
+- `structure` [OpenCarrierIdentity.ProfileIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L772) (L772)
+- `structure` [OpenCarrierIdentity.ProfileInvariantsEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L787) (L787)
+- `def` [OpenCarrierIdentity.SubsetIncludes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L830) (L830)
+- `inductive` [OpenCarrierIdentity.TurnoverChan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L838) (L838)
+- `def` [OpenCarrierIdentity.newTurnoverCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L863) (L863)
+- `def` [OpenCarrierIdentity.oldTurnoverProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L876) (L876)
+- `def` [OpenCarrierIdentity.newTurnoverProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L903) (L903)
+- `def` [OpenCarrierIdentity.turnoverWitnessRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L934) (L934)
+- `inductive` [OpenCarrierIdentity.OldChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1014) (L1014)
+- `inductive` [OpenCarrierIdentity.NewChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1020) (L1020)
+- `def` [OpenCarrierIdentity.newChannelCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1042) (L1042)
+- `def` [OpenCarrierIdentity.oldHeteroProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1052) (L1052)
+- `def` [OpenCarrierIdentity.newHeteroProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1066) (L1066)
+- `def` [OpenCarrierIdentity.heteroTurnoverRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1084) (L1084)
+- `inductive` [OpenCarrierIdentity.MixedTrajAChan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1130) (L1130)
+- `inductive` [OpenCarrierIdentity.MixedTrajBChan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1137) (L1137)
+- `def` [OpenCarrierIdentity.mixedTrajAStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1170) (L1170)
+- `def` [OpenCarrierIdentity.mixedTrajBStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1173) (L1173)
+- `def` [OpenCarrierIdentity.mixedTrajA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1176) (L1176)
+- `def` [OpenCarrierIdentity.mixedTrajB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1188) (L1188)
+- `structure` [OpenCarrierIdentity.MixedTurnoverSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1330) (L1330)
 
 </details>
 

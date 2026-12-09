@@ -299,7 +299,7 @@
         "QuantumOperatorLayer.kl_zero_exact_reversibility",
         "QuantumOperatorLayer.kl_loss_margin_transfer"
       ],
-      "sha256": "f8c96f4ef9c3d26b4420a55f85073b0306fd3adc7bb58f7b9ab44d73d8ef3a27"
+      "sha256": "2f941e16d57242c190161bfd9428dc1e997dc0f8ab639dac18481e33c3fbb8d7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean",
@@ -340,7 +340,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "73ca49f87103d20bf178250f8a985c416eb083e9be349eed221dd162b92f0347",
+      "sha256": "18509c150bf707d7d734d4d76380d7c6cb833352575493dbf389ec4f1ad8e6d2",
       "declarations": []
     }
   ],

@@ -173,7 +173,7 @@
         "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed",
         "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation"
       ],
-      "sha256": "5693d4e66d209b57b9bbae2cf8eb57da5acfa34f5ac12d6cea92579782479d73"
+      "sha256": "bd2692460396454bf4f82dea99f631d523a482236be14f4404f87c1140b0d77f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Firewall.lean",
@@ -202,7 +202,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "edc733963a99ff77542cedfc2f0b55f28c637c51dc9957bf4ef0cb2d7bb7414e"
+      "sha256": "430072fdaedd4a5e64d4e0ed5c8324bb25043783545357e0701345f44cbfdb49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/check_open_carrier_emergence.py",

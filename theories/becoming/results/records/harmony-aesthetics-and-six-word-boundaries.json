@@ -159,7 +159,7 @@
         "HarmonyAesthetics.luan_he_tong_three_way_separation",
         "HarmonyAesthetics.negative_space_slack_and_co_creation_port"
       ],
-      "sha256": "fef0e8c9c626501bd9099da2a69e9d48ecc19d683441df28b4917b33877bbfee"
+      "sha256": "c9476b8d97b3b0e0f0ef79242a20f235f86352f06274bcc4eb9a87c41aca9243"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean",
@@ -236,7 +236,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "201f5ac182e27886860718c381890e87204ff26d1d3091593854e8ef43552d36"
+      "sha256": "65bc3aa61c73a85f2f24b85fb9b937986053512082ee4eb58459f90e11d3d7f7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/check_harmony_aesthetics.py",
