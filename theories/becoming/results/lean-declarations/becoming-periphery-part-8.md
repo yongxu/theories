@@ -11,147 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 12
 
-<a id="module-f365e24c08db"></a>
-
-<details>
-<summary>RelationalGluingCore.lean — 52 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean) · [Theory](../../topics/MULTI-OBSERVER-QRF-GLUING.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Enriched`, `Becoming.LinearGluing`, `Becoming.FinitePrefixFirewall`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MultiObserverQRFGluing.QRFGroup.add_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L71) | 71 |
-| [MultiObserverQRFGluing.QRFGroup.add_neg_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L75) | 75 |
-| [MultiObserverQRFGluing.QRFGroup.neg_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L79) | 79 |
-| [MultiObserverQRFGluing.QRFGroup.neg_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L89) | 89 |
-| [MultiObserverQRFGluing.QRFGroup.sub_add_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L114) | 114 |
-| [MultiObserverQRFGluing.QRFGroup.eq_sub_of_add_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L128) | 128 |
-| [MultiObserverQRFGluing.QRFGroup.eq_neg_of_add_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L137) | 137 |
-| [MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L193) | 193 |
-| [MultiObserverQRFGluing.QRFPatchCover.walkHolonomy_coboundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L210) | 210 |
-| [MultiObserverQRFGluing.QRFPatchCover.walkLast_append_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L226) | 226 |
-| [MultiObserverQRFGluing.QRFPatchCover.qrf_gluing_iff_triangle_cocycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L232) | 232 |
-| [MultiObserverQRFGluing.QRFPatchCover.qrf_triangle_cocycle_iff_cycle_holonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L247) | 247 |
-| [MultiObserverQRFGluing.QRFPatchCover.qrf_cech_cocycle_gluing_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L282) | 282 |
-| [MultiObserverQRFGluing.triangleLinearSystem_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L353) | 353 |
-| [MultiObserverQRFGluing.triangleCycleWitness_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L377) | 377 |
-| [MultiObserverQRFGluing.triangleCycleWitness_target_eq_holonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L400) | 400 |
-| [MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_contradicts_linear_gluing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L412) | 412 |
-| [MultiObserverQRFGluing.qrf_triangle_linear_gluing_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L430) | 430 |
-| [MultiObserverQRFGluing.qrf_triangle_nonzero_holonomy_met_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L498) | 498 |
-| [MultiObserverQRFGluing.crossed_observer_branches_refute_scalar_preorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L529) | 529 |
-| [MultiObserverQRFGluing.superposed_causal_branches_anti_scalarity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L541) | 541 |
-| [MultiObserverQRFGluing.single_observer_blind_to_holonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L582) | 582 |
-| [MultiObserverQRFGluing.holonomyPrefixList_late_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L611) | 611 |
-| [MultiObserverQRFGluing.finite_holonomy_log_cannot_certify_global_gluing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L633) | 633 |
-| [MultiObserverQRFGluing.relationalGluingCoreBundle_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L673) | 673 |
-
-Definitions and types:
-
-- `structure` [MultiObserverQRFGluing.QRFGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L57) (L57)
-- `def` [MultiObserverQRFGluing.QRFGroup.sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L67) (L67)
-- `def` [MultiObserverQRFGluing.QRFGroup.toAmounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L146) (L146)
-- `def` [MultiObserverQRFGluing.intQRFGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L150) (L150)
-- `structure` [MultiObserverQRFGluing.QRFPatchCover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L162) (L162)
-- `def` [MultiObserverQRFGluing.QRFPatchCover.GluesToGlobalFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L167) (L167)
-- `def` [MultiObserverQRFGluing.QRFPatchCover.TriangleCocycleZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L172) (L172)
-- `def` [MultiObserverQRFGluing.QRFPatchCover.walkHolonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L177) (L177)
-- `def` [MultiObserverQRFGluing.QRFPatchCover.walkLast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L183) (L183)
-- `def` [MultiObserverQRFGluing.QRFPatchCover.CycleHolonomyVanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L188) (L188)
-- `inductive` [MultiObserverQRFGluing.TriObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L291) (L291)
-- `inductive` [MultiObserverQRFGluing.TriEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L297) (L297)
-- `def` [MultiObserverQRFGluing.triangleLinearSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L305) (L305)
-- `def` [MultiObserverQRFGluing.triangleCycleWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L346) (L346)
-- `inductive` [MultiObserverQRFGluing.ObserverBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L509) (L509)
-- `inductive` [MultiObserverQRFGluing.CausalOrderBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L514) (L514)
-- `def` [MultiObserverQRFGluing.causalBranchLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L519) (L519)
-- `structure` [MultiObserverQRFGluing.TrianglePatchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L551) (L551)
-- `def` [MultiObserverQRFGluing.singleObserverProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L557) (L557)
-- `def` [MultiObserverQRFGluing.triangleGlues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L561) (L561)
-- `def` [MultiObserverQRFGluing.flatTrianglePatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L565) (L565)
-- `def` [MultiObserverQRFGluing.frustratedTrianglePatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L571) (L571)
-- `def` [MultiObserverQRFGluing.holonomyPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L594) (L594)
-- `def` [MultiObserverQRFGluing.globallyFlatHolonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L598) (L598)
-- `def` [MultiObserverQRFGluing.lateHolonomyObstructionTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L602) (L602)
-- `def` [MultiObserverQRFGluing.holonomyPrefixList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L606) (L606)
-- `structure` [MultiObserverQRFGluing.RelationalGluingCoreBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalGluingCore.lean#L659) (L659)
-
-</details>
-
-<a id="module-e5d36f8e69d8"></a>
-
-<details>
-<summary>SelfConsistentCausalSuperposition.lean — 51 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean) · [Theory](../../topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean`
-
-Imports: `MultiObserverQRFGluing.SingularityUVPhaseTransition`, `MultiObserverQRFGluing.CausalSuperpositionDynamics`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MultiObserverQRFGluing.sw3_fixed_width_prevents_zero_caustic_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L90) | 90 |
-| [MultiObserverQRFGluing.sw3_coherent_bounce_recovers_classical_caustic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L147) | 147 |
-| [MultiObserverQRFGluing.sw3_pauliZ_eq_projZ0_sub_projZ1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L297) | 297 |
-| [MultiObserverQRFGluing.sw3_coupledOrderHam_eq_blocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L302) | 302 |
-| [MultiObserverQRFGluing.sw3_coupledOrderHam_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L310) | 310 |
-| [MultiObserverQRFGluing.sw3_branchHamPlus_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L317) | 317 |
-| [MultiObserverQRFGluing.sw3_branchHamMinus_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L322) | 322 |
-| [MultiObserverQRFGluing.sw3_conjTranspose_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L327) | 327 |
-| [MultiObserverQRFGluing.sw3_matrix_exp_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L333) | 333 |
-| [MultiObserverQRFGluing.sw3_exp_hermitian_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L338) | 338 |
-| [MultiObserverQRFGluing.sw3_self_consistent_evolution_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L361) | 361 |
-| [MultiObserverQRFGluing.sw3_block_kronecker_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L384) | 384 |
-| [MultiObserverQRFGluing.sw3_exp_block_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L395) | 395 |
-| [MultiObserverQRFGluing.sw3_self_consistent_evolution_block_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L438) | 438 |
-| [MultiObserverQRFGluing.sw3_dynamicalOrderLive_safe_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L455) | 455 |
-| [MultiObserverQRFGluing.sw3_dynamicalOrderLive_refutes_scalar_of_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L462) | 462 |
-| [MultiObserverQRFGluing.sw3_zero_coupling_preserves_definite_order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L480) | 480 |
-| [MultiObserverQRFGluing.sw3_corridor_dephasing_restores_definite_order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L535) | 535 |
-| [MultiObserverQRFGluing.sw3_anticomm_lin_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L668) | 668 |
-| [MultiObserverQRFGluing.sw3_exp_neg_i_t_lin_formula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L682) | 682 |
-| [MultiObserverQRFGluing.sw3_branch_evo_formulas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L718) | 718 |
-| [MultiObserverQRFGluing.sw3_invol_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L744) | 744 |
-| [MultiObserverQRFGluing.sw3_self_consistent_minus_postselect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L764) | 764 |
-| [MultiObserverQRFGluing.sw3_self_consistent_minus_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L835) | 835 |
-| [MultiObserverQRFGluing.sw3_grav_coupling_generates_indefinite_order_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L908) | 908 |
-| [MultiObserverQRFGluing.sw3_pauli_coupled_switch_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1047) | 1047 |
-| [MultiObserverQRFGluing.sw3_selfConsistentCausalLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1129) | 1129 |
-| [MultiObserverQRFGluing.sw3_selfConsistentCausalLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1142) | 1142 |
-| [MultiObserverQRFGluing.sw3_self_consistent_switch_cannot_entail_4d_qg_path_integral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1166) | 1166 |
-
-Definitions and types:
-
-- `def` [MultiObserverQRFGluing.sw3BounceMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L60) (L60)
-- `def` [MultiObserverQRFGluing.sw3CoherentSigma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L64) (L64)
-- `def` [MultiObserverQRFGluing.sw3CoherentBounceMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L68) (L68)
-- `def` [MultiObserverQRFGluing.sw3CoherentThetaUncert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L72) (L72)
-- `structure` [MultiObserverQRFGluing.SW3FixedWidthObstructionSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L77) (L77)
-- `structure` [MultiObserverQRFGluing.SW3CoherentBounceRecoverySummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L125) (L125)
-- `def` [MultiObserverQRFGluing.sw3CoupledOrderHam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L268) (L268)
-- `def` [MultiObserverQRFGluing.sw3BranchHamPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L273) (L273)
-- `def` [MultiObserverQRFGluing.sw3BranchHamMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L278) (L278)
-- `def` [MultiObserverQRFGluing.sw3SelfConsistentEvolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L283) (L283)
-- `def` [MultiObserverQRFGluing.sw3BranchEvoPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L288) (L288)
-- `def` [MultiObserverQRFGluing.sw3BranchEvoMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L293) (L293)
-- `def` [MultiObserverQRFGluing.sw3DynamicalOrderLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L448) (L448)
-- `def` [MultiObserverQRFGluing.sw3SelfConsistentChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L522) (L522)
-- `structure` [MultiObserverQRFGluing.SW3CoupledIndefiniteOrderIffSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L882) (L882)
-- `structure` [MultiObserverQRFGluing.SW3SelfConsistentCausalConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1096) (L1096)
-- `def` [MultiObserverQRFGluing.sw3CanonicalCausalBounceConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1106) (L1106)
-- `def` [MultiObserverQRFGluing.SW3SelfConsistentCausalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1117) (L1117)
-- `structure` [MultiObserverQRFGluing.SW3FourDQGPathIntegralSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1148) (L1148)
-- `def` [MultiObserverQRFGluing.sw3Unproved4DQGPathIntegral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1152) (L1152)
-- `def` [MultiObserverQRFGluing.SW3CausalLawWith4DQGPathIntegral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1156) (L1156)
-- `def` [MultiObserverQRFGluing.SW3FourDQGPathIntegralCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean#L1160) (L1160)
-
-</details>
-
 <a id="module-eb49e538c016"></a>
 
 <details>
@@ -451,18 +310,64 @@ Definitions and types:
 <a id="module-683c549ac8c6"></a>
 
 <details>
-<summary>NeuralCognitiveDynamics.lean — 2 explicit declarations</summary>
+<summary>NeuralCognitiveDynamics.lean — 3 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean`
 
-Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.RelationalTransformerGenesis`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`, `NeuralCognitiveDynamics.TransformerSubstrateDynamics`
+Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.RelationalTransformerGenesis`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`, `NeuralCognitiveDynamics.TransformerSubstrateDynamics`, `NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling`, `NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L137) | 137 |
-| [NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L205) | 205 |
+| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L178) | 178 |
+| [NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L246) | 246 |
+| [NeuralCognitiveDynamics.neural_transformer_frontiers_unified_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L357) | 357 |
+
+</details>
+
+<a id="module-73fa7afbe04c"></a>
+
+<details>
+<summary>CoTUnfoldingAndMemoryDuality.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean) · [Theory](../../topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean`
+
+Imports: `NeuralCognitiveDynamics.TransformerSubstrateDynamics`, `RealDynamics.ContinuousSoftmaxAttention`, `AlignmentLimits.OpenMapIncompleteness`, `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Mathlib.LinearAlgebra.Dimension.Constructions`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L96) | 96 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_ne_of_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L105) | 105 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold_congr_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L114) | 114 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity_flipNatBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L132) | 132 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity_orthogonal_below_deg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L166) | 166 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_externalization_breaks_depth_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L225) | 225 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_unfaithful_scratchpad_fiberSplit_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L291) | 291 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L334) | 334 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.kv_attention_dilution_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L399) | 399 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybrid_window_plus_ssm_strictly_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L478) | 478 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L561) | 561 |
+| [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_mechanics_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L621) | 621 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L85) (L85)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L91) (L91)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L125) (L125)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.flipNatBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L129) (L129)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L157) (L157)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarMonomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L161) (L161)
+- `structure` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L275) (L275)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.recallActive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L321) (L321)
+- `structure` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L456) (L456)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybridJointTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L462) (L462)
+- `structure` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L549) (L549)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotMemoryReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L555) (L555)
+- `structure` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L607) (L607)
+- `def` [NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean#L614) (L614)
 
 </details>
 
@@ -552,6 +457,55 @@ Definitions and types:
 - `abbrev` [NeuralCognitiveDynamics.DualTimescale.DualTrackingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L198) (L198)
 - `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L201) (L201)
 - `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L208) (L208)
+
+</details>
+
+<a id="module-6ede859bc464"></a>
+
+<details>
+<summary>HighDimCorridorAndRoPECoupling.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean) · [Theory](../../topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean`
+
+Imports: `NeuralCognitiveDynamics.TransformerSubstrateDynamics`, `RealDynamics.ContinuousSoftmaxAttention`, `AlignmentLimits.OpenMapIncompleteness`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.fragile_linear_refusal_corridor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L85) | 85 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.jl_corridor_orthogonal_witness_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L142) | 142 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L180) | 180 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.shared_latent_forces_ablation_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L316) | 316 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_ablation_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L338) | 338 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_norm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L359) | 359 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_dot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L369) | 369 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_norm_and_relative_dot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L393) | 393 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_attenuated_score_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L424) | 424 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_geometric_distractor_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L450) | 450 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L480) | 480 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.post_decision_slot_dominates_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L535) | 535 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu_abs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L606) | 606 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp_eucNorm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L622) | 622 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.eucNorm_finset_sum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L708) | 708 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupled_transformer_block_envelope_and_overwrite_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L731) | 731 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L859) | 859 |
+| [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_mechanics_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L918) | 918 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L353) (L353)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L379) (L379)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlockDot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L384) (L384)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlockSqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L388) (L388)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L603) (L603)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L616) (L616)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupledAttnWriteback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L694) (L694)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupledTransformerBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L701) (L701)
+- `structure` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L847) (L847)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridorRoPEReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L853) (L853)
+- `structure` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L905) (L905)
+- `def` [NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean#L912) (L912)
 
 </details>
 
@@ -4834,6 +4788,67 @@ Definitions and types:
 - `def` [OverlappingBoundaries.effectiveTemptation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean#L175) (L175)
 - `structure` [OverlappingBoundaries.WholeSituationSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean#L180) (L180)
 - `def` [OverlappingBoundaries.WholeSituationSpec.toGameSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/DynamicsAndRegimes.lean#L195) (L195)
+
+</details>
+
+<a id="module-fc10800c3132"></a>
+
+<details>
+<summary>ObservableInquiryAndException.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean) · [Theory](../../topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/overlapping-boundaries-2026-12-02/STOPPING-CONFLICT-ZHIGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean`
+
+Imports: `OverlappingBoundaries.StoppingConflictCore`, `Becoming.Kernel.Modal`, `GenerativeViability.HoldBeforeSteering`, `GenerativeViability.NonPossessiveSupport`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OverlappingBoundaries.mindreading_verdict_refuted_on_agreeing_observables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L82) | 82 |
+| [OverlappingBoundaries.observable_consistency_not_entails_truth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L102) | 102 |
+| [OverlappingBoundaries.verdictEscalation_guard_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L152) | 152 |
+| [OverlappingBoundaries.permanentBreak_absorbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L158) | 158 |
+| [OverlappingBoundaries.verdict_escalation_loses_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L173) | 173 |
+| [OverlappingBoundaries.inquiryHold_never_break](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L203) | 203 |
+| [OverlappingBoundaries.inquiry_hold_preserves_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L225) | 225 |
+| [OverlappingBoundaries.inquiry_pause_widens_headroom_over_verdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L245) | 245 |
+| [OverlappingBoundaries.anti_mindreading_observable_inquiry_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L269) | 269 |
+| [OverlappingBoundaries.grimTriggerWar_isFriendEnemyBinary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L317) | 317 |
+| [OverlappingBoundaries.friend_enemy_binary_closes_reopening_middle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L323) | 323 |
+| [OverlappingBoundaries.exception_puncture_breaks_symmetric_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L340) | 340 |
+| [OverlappingBoundaries.anti_schmitt_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L371) | 371 |
+| [OverlappingBoundaries.observable_inquiry_and_anti_schmitt_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L389) | 389 |
+| [OverlappingBoundaries.boolMatchBit_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L436) | 436 |
+| [OverlappingBoundaries.boolMatchBit_eq_one_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L439) | 439 |
+| [OverlappingBoundaries.observableMatchCount_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L453) | 453 |
+| [OverlappingBoundaries.observableMatchCount_eq_iff_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L464) | 464 |
+| [OverlappingBoundaries.asymptotic_cultivation_monotone_never_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L499) | 499 |
+| [OverlappingBoundaries.unconsented_boundary_blocks_inner_verdict_and_preserves_autonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L540) | 540 |
+| [OverlappingBoundaries.schmitt_three_pillars_break_symmetric_open_order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L597) | 597 |
+| [OverlappingBoundaries.sub_le_sub_right_zero_ax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L631) | 631 |
+| [OverlappingBoundaries.nat_add_sub_le_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L639) | 639 |
+| [OverlappingBoundaries.partisanWarOrbit_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L651) | 651 |
+| [OverlappingBoundaries.partisan_total_war_collapses_both_sides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L671) | 671 |
+| [OverlappingBoundaries.plural_coexistence_separates_from_uniform_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L690) | 690 |
+
+Definitions and types:
+
+- `def` [OverlappingBoundaries.observableCoherenceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L94) (L94)
+- `inductive` [OverlappingBoundaries.InquiryMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L120) (L120)
+- `def` [OverlappingBoundaries.alignedTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L126) (L126)
+- `def` [OverlappingBoundaries.verdictEscalationStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L131) (L131)
+- `def` [OverlappingBoundaries.verdictEscalationProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L143) (L143)
+- `def` [OverlappingBoundaries.verdictStaticGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L147) (L147)
+- `def` [OverlappingBoundaries.inquiryHoldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L185) (L185)
+- `def` [OverlappingBoundaries.inquiryHoldProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L200) (L200)
+- `def` [OverlappingBoundaries.IsFriendEnemyBinary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L312) (L312)
+- `def` [OverlappingBoundaries.antiSchmittDynamicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L364) (L364)
+- `def` [OverlappingBoundaries.boolMatchBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L430) (L430)
+- `def` [OverlappingBoundaries.observableMatchCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L447) (L447)
+- `structure` [OverlappingBoundaries.ConsentGatedBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L530) (L530)
+- `def` [OverlappingBoundaries.IsDecisionistAsymmetry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L582) (L582)
+- `def` [OverlappingBoundaries.IsStateOfException](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L587) (L587)
+- `def` [OverlappingBoundaries.partisanWarOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean#L625) (L625)
 
 </details>
 

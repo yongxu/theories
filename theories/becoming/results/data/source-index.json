@@ -14259,6 +14259,42 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.md": {
+      "title": "Deep Learning, Transformer, RLVR & Statistical Robotics Frontiers (`DLF1`, Gaps 1–5)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/dl-frontiers-robotics-lab/FREEZE-SPEC.json",
+        "experiments/dl-frontiers-robotics-lab/RESULTS.md",
+        "experiments/dl-frontiers-robotics-lab/results/heldout_results.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-dlf1-transformer-dl-robotics-frontiers-swarm.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.zh.md": {
+      "title": "深度学习、Transformer、RLVR 与统计机器人形式化前沿（`DLF1`，缺口 1–5）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/dl-frontiers-robotics-lab/FREEZE-SPEC.json",
+        "experiments/dl-frontiers-robotics-lab/RESULTS.md",
+        "experiments/dl-frontiers-robotics-lab/results/heldout_results.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-dlf1-transformer-dl-robotics-frontiers-swarm.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.md"
+      ]
+    },
     "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.md": {
       "title": "Dynamic Cut Reconfiguration (`域 <-> 我`) & Five Full-Picture Frontiers (`UnificationFrontiers`, Row `UF2`)",
       "local_links": [

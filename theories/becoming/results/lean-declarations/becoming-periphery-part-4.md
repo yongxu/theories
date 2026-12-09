@@ -11,85 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 12
 
-<a id="module-437fe4057760"></a>
-
-<details>
-<summary>ExportedShowcases.lean — 60 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean`
-
-Imports: `DaoliGrammar.FormalChinese.Syntax`, `DaoliGrammar.FormalChinese.ExecutableContract`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_01_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L30) | 30 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_01_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L34) | 34 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_01_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L36) | 36 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_02_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L50) | 50 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_02_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L54) | 54 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_02_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L56) | 56 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_03_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L70) | 70 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_03_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L74) | 74 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_03_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L76) | 76 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_04_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L90) | 90 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_04_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L94) | 94 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_04_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L96) | 96 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_05_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L110) | 110 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_05_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L114) | 114 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_05_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L116) | 116 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_06_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L130) | 130 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_06_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L134) | 134 |
-| [FormalChineseContract.ExportedShowcases.SHOWCASE_06_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L136) | 136 |
-| [FormalChineseContract.ExportedShowcases.BF1_CC07_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L150) | 150 |
-| [FormalChineseContract.ExportedShowcases.BF1_CC07_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L154) | 154 |
-| [FormalChineseContract.ExportedShowcases.BF1_CC07_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L156) | 156 |
-| [FormalChineseContract.ExportedShowcases.BF1_CC12_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L170) | 170 |
-| [FormalChineseContract.ExportedShowcases.BF1_CC12_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L174) | 174 |
-| [FormalChineseContract.ExportedShowcases.BF1_CC12_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L176) | 176 |
-| [FormalChineseContract.ExportedShowcases.BF1_SI06_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L190) | 190 |
-| [FormalChineseContract.ExportedShowcases.BF1_SI06_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L194) | 194 |
-| [FormalChineseContract.ExportedShowcases.BF1_SI06_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L196) | 196 |
-| [FormalChineseContract.ExportedShowcases.BF1_MP03_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L210) | 210 |
-| [FormalChineseContract.ExportedShowcases.BF1_MP03_verified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L214) | 214 |
-| [FormalChineseContract.ExportedShowcases.BF1_MP03_no_self_replay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L216) | 216 |
-
-Definitions and types:
-
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_01_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L21) (L21)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_01_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L24) (L24)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_01_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L27) (L27)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_02_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L41) (L41)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_02_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L44) (L44)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_02_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L47) (L47)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_03_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L61) (L61)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_03_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L64) (L64)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_03_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L67) (L67)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_04_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L81) (L81)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_04_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L84) (L84)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_04_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L87) (L87)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_05_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L101) (L101)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_05_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L104) (L104)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_05_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L107) (L107)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_06_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L121) (L121)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_06_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L124) (L124)
-- `def` [FormalChineseContract.ExportedShowcases.SHOWCASE_06_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L127) (L127)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_CC07_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L141) (L141)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_CC07_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L144) (L144)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_CC07_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L147) (L147)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_CC12_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L161) (L161)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_CC12_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L164) (L164)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_CC12_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L167) (L167)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_SI06_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L181) (L181)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_SI06_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L184) (L184)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_SI06_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L187) (L187)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_MP03_symbolTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L201) (L201)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_MP03_premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L204) (L204)
-- `def` [FormalChineseContract.ExportedShowcases.BF1_MP03_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean#L207) (L207)
-
-</details>
-
 <a id="module-657e4313a6e2"></a>
 
 <details>
@@ -4418,6 +4339,31 @@ Definitions and types:
 - `def` [EndogenousOrderEscape.AntiScalingReversal.asr_latentBypassTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiScalingReversal.lean#L373) (L373)
 - `def` [EndogenousOrderEscape.AntiScalingReversal.asr_CapacityInvariantLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiScalingReversal.lean#L430) (L430)
 - `def` [EndogenousOrderEscape.AntiScalingReversal.asr_entangledWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/AntiScalingReversal.lean#L433) (L433)
+
+</details>
+
+<a id="module-a6401522477a"></a>
+
+<details>
+<summary>CruxDeepClosureBridge.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean) · [Theory](../../topics/CRUX-DEEP-CLOSURE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `EndogenousOrderEscape.EmergentVetoGenesis`, `EndogenousOrderEscape.WallTrapEscapeDynamics`, `EndogenousOrderEscape.UnifiedGenesisBridge`, `EndogenousOrderEscape.AntiScalingReversal`, `EndogenousOrderEscape.AntiGoodhartWisdom`, `EndogenousOrderEscape.SafeRaceTransition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EndogenousOrderEscape.CruxDeepClosureBridge.cdb_cruxDeepClosureLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean#L84) | 84 |
+| [EndogenousOrderEscape.CruxDeepClosureBridge.cdb_cruxDeepClosureLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean#L110) | 110 |
+| [EndogenousOrderEscape.CruxDeepClosureBridge.cdb_crux_deep_closure_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean#L119) | 119 |
+
+Definitions and types:
+
+- `structure` [EndogenousOrderEscape.CruxDeepClosureBridge.cdb_ClosureBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean#L57) (L57)
+- `def` [EndogenousOrderEscape.CruxDeepClosureBridge.CruxDeepClosureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean#L72) (L72)
+- `def` [EndogenousOrderEscape.CruxDeepClosureBridge.cdb_concreteBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/CruxDeepClosureBridge.lean#L97) (L97)
 
 </details>
 

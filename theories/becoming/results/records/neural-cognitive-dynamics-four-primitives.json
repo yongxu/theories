@@ -141,7 +141,7 @@
       "declarations": [
         "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem"
       ],
-      "sha256": "3e78477c284f8acb9ad1f07621bf2d0900e227a61efb4f8c3f5ca175357113de"
+      "sha256": "ea6a919129de272c11307b179d61bb47e14088ad6c13e03b53163622a39aceea"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean",
@@ -201,17 +201,17 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "ebd25319176b38e0593fef883c6aa9114c2fb179de0525cc620fbb29344b6c77"
+      "sha256": "04ff1fe1f658afb8b0bbdbb0d417a5b5a54a67e16c1295ff76e109c01090a000"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/check_neural_cognitive_dynamics.py",
       "role": "integration",
-      "sha256": "78694a935803be1694ef2f18e3cfedcce4f70546fd9999c86f19a1f16580780f"
+      "sha256": "ec23cb2fbecaf3732edd5add533b7e90dad6a3d64f9c73c768aa0598f845b2e1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/test_neural_cognitive_dynamics_tampers.py",
       "role": "provenance",
-      "sha256": "f54675cc900b68df11bc5800f3546badebe40b9f2b6b82d66e26f9e63c92b417"
+      "sha256": "693d3bfdcbbed06d4846cea032e6edf25e457ae8f956818e844fa7a295165b03"
     },
     {
       "path": "experiments/transformer-superposition-guard/RESULTS.md",

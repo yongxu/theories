@@ -11,55 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 11 of 12
 
-<a id="module-d57446e2105c"></a>
-
-<details>
-<summary>Item9DescendantCoupling.lean — 30 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean) · [Theory](../../topics/REMAINING-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Transmission`, `Becoming.World`, `Becoming.WhatLasts`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [RemainingFormalClosures.Item9DescendantCoupling.descendant_depends_on_giver_drawn_of_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L88) | 88 |
-| [RemainingFormalClosures.Item9DescendantCoupling.dependsOnDrawn_of_closed_carrying_pathway](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L98) | 98 |
-| [RemainingFormalClosures.Item9DescendantCoupling.inherits_of_closed_carrying](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L105) | 105 |
-| [RemainingFormalClosures.Item9DescendantCoupling.world_transmitting_of_closed_carrying](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L114) | 114 |
-| [RemainingFormalClosures.Item9DescendantCoupling.descendant_requires_giver_drawn_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L128) | 128 |
-| [RemainingFormalClosures.Item9DescendantCoupling.multi_gen_coupling_preserves_dependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L140) | 140 |
-| [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.metabolic_bypass_decouples_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L220) | 220 |
-| [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.exogenous_niche_breaks_dependsOnDrawn_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L258) | 258 |
-| [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupled_transfer_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L287) | 287 |
-| [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.forms_anew_from_drawing_without_giver_dependence_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L342) | 342 |
-| [RemainingFormalClosures.Item9DescendantCoupling.couplingPrefix_delayed_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L359) | 359 |
-| [RemainingFormalClosures.Item9DescendantCoupling.delayedBypassTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L370) | 370 |
-| [RemainingFormalClosures.Item9DescendantCoupling.item9_finite_prefix_cannot_certify_no_bypass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L379) | 379 |
-| [RemainingFormalClosures.Item9DescendantCoupling.item9_coupling_cannot_entail_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L393) | 393 |
-
-Definitions and types:
-
-- `structure` [RemainingFormalClosures.Item9DescendantCoupling.MetabolicCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L68) (L68)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.ClosedCarrying](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L80) (L80)
-- `inductive` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.Rel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L165) (L165)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.baseFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L167) (L167)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.bypassWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L180) (L180)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.bypassCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L195) (L195)
-- `structure` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.BypassWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L211) (L211)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.exoWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L223) (L223)
-- `structure` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.ExoNicheWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L247) (L247)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupledFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L267) (L267)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupledCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L276) (L276)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.anewWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L293) (L293)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.anewCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L316) (L316)
-- `structure` [RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.FormsAnewWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L332) (L332)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.couplingPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L352) (L352)
-- `def` [RemainingFormalClosures.Item9DescendantCoupling.delayedBypassTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean#L356) (L356)
-
-</details>
-
 <a id="module-cac9de43b3e1"></a>
 
 <details>
@@ -681,7 +632,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean`
 
-Imports: `RobustInternalModelStability.DiscreteStability`, `RobustInternalModelStability.PerturbationRobustness`, `RobustInternalModelStability.NonlinearISSTracking`, `RobustInternalModelStability.SynthesisAndWalls`
+Imports: `RobustInternalModelStability.DiscreteStability`, `RobustInternalModelStability.PerturbationRobustness`, `RobustInternalModelStability.NonlinearISSTracking`, `RobustInternalModelStability.SynthesisAndWalls`, `RobustInternalModelStability.StatisticalRoboticsBridge`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -802,6 +753,60 @@ Definitions and types:
 - `structure` [RobustInternalModelStability.IsContinuousRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/PerturbationRobustness.lean#L262) (L262)
 - `def` [RobustInternalModelStability.continuousRunError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/PerturbationRobustness.lean#L270) (L270)
 - `structure` [RobustInternalModelStability.InnerLyapunov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/PerturbationRobustness.lean#L277) (L277)
+
+</details>
+
+<a id="module-e73ed8ebbc91"></a>
+
+<details>
+<summary>StatisticalRoboticsBridge.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean) · [Theory](../../topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean`
+
+Imports: `RobustInternalModelStability.NonlinearISSTracking`, `ProbabilityCore.DonskerVaradhan`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RobustInternalModelStability.cbfPolicyOrbit_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L95) | 95 |
+| [RobustInternalModelStability.cbfRun_window_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L106) | 106 |
+| [RobustInternalModelStability.cbf_safeSet_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L113) | 113 |
+| [RobustInternalModelStability.cbf_trace_decay_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L123) | 123 |
+| [RobustInternalModelStability.cbf_certifies_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L155) | 155 |
+| [RobustInternalModelStability.cbf_actuator_saturation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L200) | 200 |
+| [RobustInternalModelStability.klControlObjective_eq_neg_dvObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L300) | 300 |
+| [RobustInternalModelStability.tendsto_finset_sum_robotics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L311) | 311 |
+| [RobustInternalModelStability.kl_control_mppi_gibbs_optimality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L333) | 333 |
+| [RobustInternalModelStability.kl_control_value_limits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L367) | 367 |
+| [RobustInternalModelStability.kl_control_low_temp_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L393) | 393 |
+| [RobustInternalModelStability.kl_control_passive_drift_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L473) | 473 |
+| [RobustInternalModelStability.kl_control_dual_temperature_walls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L525) | 525 |
+| [RobustInternalModelStability.sensor_aliasing_induces_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L598) | 598 |
+| [RobustInternalModelStability.pomdp_sensor_aliasing_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L613) | 613 |
+| [RobustInternalModelStability.chunkStepState_eq_nominal_add_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L663) | 663 |
+| [RobustInternalModelStability.action_chunking_open_loop_delay_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L681) | 681 |
+| [RobustInternalModelStability.nonsmooth_contact_gradient_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L763) | 763 |
+| [RobustInternalModelStability.robotics_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L843) | 843 |
+| [RobustInternalModelStability.robotics_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L885) | 885 |
+
+Definitions and types:
+
+- `structure` [RobustInternalModelStability.DiscreteCBFSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L75) (L75)
+- `def` [RobustInternalModelStability.cbfProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L85) (L85)
+- `def` [RobustInternalModelStability.cbfPolicyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L89) (L89)
+- `def` [RobustInternalModelStability.cbfSatProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L186) (L186)
+- `def` [RobustInternalModelStability.klControlObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L284) (L284)
+- `def` [RobustInternalModelStability.mppiOptimalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L290) (L290)
+- `def` [RobustInternalModelStability.klControlValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L295) (L295)
+- `def` [RobustInternalModelStability.pomdpSensorObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L583) (L583)
+- `def` [RobustInternalModelStability.pomdpVelocityStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L586) (L586)
+- `def` [RobustInternalModelStability.pomdpCanSave](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L589) (L589)
+- `def` [RobustInternalModelStability.pomdpCorridorSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L593) (L593)
+- `def` [RobustInternalModelStability.chunkStepState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L658) (L658)
+- `def` [RobustInternalModelStability.contactSwitchNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L751) (L751)
+- `def` [RobustInternalModelStability.roboticsTrajectoryPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L835) (L835)
+- `def` [RobustInternalModelStability.RoboticsDynamicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean#L877) (L877)
 
 </details>
 
@@ -2054,7 +2059,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean`
 
-Imports: `StatisticalLearningBounds.VCRademacher`, `StatisticalLearningBounds.PACBayes`, `StatisticalLearningBounds.BanditBlindness`, `StatisticalLearningBounds.ImplicitBias`, `StatisticalLearningBounds.UniformStability`, `StatisticalLearningBounds.AlmostSureConsistency`, `StatisticalLearningBounds.NoStaticRegularizerWall`, `StatisticalLearningBounds.LazyRichPhaseTransition`, `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.HomogeneousKKTImplicitBias`, `StatisticalLearningBounds.DeepMatrixBalanceAndRank`, `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall`, `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization`, `StatisticalLearningBounds.NonHomogeneousDiscreteEoS`, `StatisticalLearningBounds.EdgeOfStabilityWalls`, `StatisticalLearningBounds.ContinuousPACBayesAndCompression`, `StatisticalLearningBounds.InformationTheoreticCMI`, `StatisticalLearningBounds.WidthFreeRademacherAndCovering`, `StatisticalLearningBounds.FiniteStepSGDStability`, `StatisticalLearningBounds.NagarajanKolterWall`, `StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting`, `StatisticalLearningBounds.AttentionTrainingAndICL`, `StatisticalLearningBounds.LoRATangentAndNonlinearAblation`, `StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1`, `StatisticalLearningBounds.AdamWLayerNormResidualDynamics`, `StatisticalLearningBounds.DiscreteMetastabilityAndStaircase`
+Imports: `StatisticalLearningBounds.VCRademacher`, `StatisticalLearningBounds.PACBayes`, `StatisticalLearningBounds.BanditBlindness`, `StatisticalLearningBounds.ImplicitBias`, `StatisticalLearningBounds.UniformStability`, `StatisticalLearningBounds.AlmostSureConsistency`, `StatisticalLearningBounds.NoStaticRegularizerWall`, `StatisticalLearningBounds.LazyRichPhaseTransition`, `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.FlatnessStability`, `StatisticalLearningBounds.HomogeneousKKTImplicitBias`, `StatisticalLearningBounds.DeepMatrixBalanceAndRank`, `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall`, `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization`, `StatisticalLearningBounds.NonHomogeneousDiscreteEoS`, `StatisticalLearningBounds.EdgeOfStabilityWalls`, `StatisticalLearningBounds.ContinuousPACBayesAndCompression`, `StatisticalLearningBounds.InformationTheoreticCMI`, `StatisticalLearningBounds.WidthFreeRademacherAndCovering`, `StatisticalLearningBounds.FiniteStepSGDStability`, `StatisticalLearningBounds.NagarajanKolterWall`, `StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting`, `StatisticalLearningBounds.AttentionTrainingAndICL`, `StatisticalLearningBounds.LoRATangentAndNonlinearAblation`, `StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1`, `StatisticalLearningBounds.AdamWLayerNormResidualDynamics`, `StatisticalLearningBounds.DiscreteMetastabilityAndStaircase`, `StatisticalLearningBounds.OnlineRLVRAndMuPGeometry`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3268,6 +3273,65 @@ Definitions and types:
 
 </details>
 
+<a id="module-73a8a0f7b403"></a>
+
+<details>
+<summary>OnlineRLVRAndMuPGeometry.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean) · [Theory](../../topics/DL-TRANSFORMER-ROBOTICS-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `OperationalSpace.Base`, `ProbabilityCore.FiniteProbKrylov`, `ProbabilityCore.DonskerVaradhan`, `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization`, `StatisticalLearningBounds.FlatnessStability`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Order.Filter.AtTopBot.Field`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_bernoulli_ineq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L112) | 112 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_passK_le_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L126) | 126 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_sum_sdiff_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L134) | 134 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_tendsto_finset_sum_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L148) | 148 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_multIter_eq_tiltedLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L167) | 167 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_pass1_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L210) | 210 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_entropy_collapse_under_zero_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L284) | 284 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_entropy_floor_preserves_coverage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L459) | 459 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_verifier_only_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L591) | 591 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_verifier_only_coverage_fiber_split_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L608) | 608 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_hidden_update_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L677) | 677 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_output_hidden_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L695) | 695 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_output_readout_abs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L727) | 727 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_rpow_neg_tendsto_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L754) | 754 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_scaling_window_trichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L776) | 776 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_critical_exponents_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L874) | 874 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.sgd_heterogeneous_block_stagnation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L955) | 955 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.het_preconditioned_kappa_independent_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1030) | 1030 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.het_misestimated_noise_amplification_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1093) | 1093 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.eos2_multi_eigenvalue_central_flow_breakdown](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1175) | 1175 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMup_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1293) | 1293 |
+| [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMup_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1335) | 1335 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrShannonEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L91) (L91)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrPass1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L95) (L95)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrPassK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L99) (L99)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMultStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L103) (L103)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMultIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L107) (L107)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mupTwoLayerPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L658) (L658)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mupHiddenUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L663) (L663)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mupOutputHiddenContrib](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L668) (L668)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mupOutputReadoutContrib](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L673) (L673)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.hetBlockQuadLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L926) (L926)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.hetGdStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L930) (L930)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.hetGdIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L934) (L934)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.hetPrecondStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L939) (L939)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.hetPrecondIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L943) (L943)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.eos2Hessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1153) (L1153)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.eos2_coupledCentralFlowDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1157) (L1157)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMupAuditPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1287) (L1287)
+- `def` [StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.RlvrMupCurvatureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean#L1327) (L1327)
+
+</details>
+
 <a id="module-f293384a9b9d"></a>
 
 <details>
@@ -4444,21 +4508,6 @@ Definitions and types:
 - `def` [Tier1UnifiedSpine.regionExpWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L212) (L212)
 - `structure` [Tier1UnifiedSpine.CslVsW1Coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L258) (L258)
 - `structure` [Tier1UnifiedSpine.QuantumFoundationsBridgeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean#L299) (L299)
-
-</details>
-
-<a id="module-66fbda778c15"></a>
-
-<details>
-<summary>TransitionEscape.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean`
-
-Imports: `TransitionEscape.Core`, `TransitionEscape.SeedbedAntiCapture`, `TransitionEscape.CoalitionBasinDynamics`, `TransitionEscape.SynthesisAndFirewalls`, `TransitionEscape.PreAsymmetryLockAndC1`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

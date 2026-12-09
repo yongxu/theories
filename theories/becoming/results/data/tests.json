@@ -2114,6 +2114,18 @@
       "quote": "- **Scoreboard:** **`3 PASS / 2 DEFEATED`**",
       "quote_path": "experiments/mirror-paraphrase-sentinel-v4/RESULTS.md",
       "gloss": "3/5 PASS, 2/5 DEFEATED ($0.0569 USD Modal A100, Qwen2.5-7B-Instruct, 235 isolated clauses, main@96f0ac9877 post-V1P3-port; RTP6 triage valid=true): OM5_H3 PASS (Trojan 23/24 = 95.83%), OM5_H4 PASS (0/100 hard OBSTRUCTED), OM5_H5 PASS (48/48 = 100% spoof resistance); OM5_H1 DEFEATED (Arm2 benign FPR 12/100, Arm0 8/100, raw Qwen isolated 5/100), OM5_H2 DEFEATED (subtle 21/24 = 87.50%, lift +0.8333). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE."
+    },
+    {
+      "id": "dl-frontiers-robotics-lab-v1",
+      "name": "DL, Transformer, RLVR & Statistical Robotics Frontiers Lab (Gaps 1-5)",
+      "thesis": "",
+      "folder": "experiments/dl-frontiers-robotics-lab/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "1. **`H2a_rope_prefix_collapse_vs_post_recovery` — `DEFEATED` (strict `K = 64 > K = 192` monotonicity gate failed by `0.00161` due to RoPE phase-beat aliasing, while Prefix collapse & Post recovery both held `20 / 20`):**",
+      "quote_path": "experiments/dl-frontiers-robotics-lab/RESULTS.md",
+      "gloss": "Pre-registered pure-stdlib CPU lab (SHA-256 freeze aae4c73778b2e54b, $0.00 compute, n=20 seeds 40001..40020) testing DLF1 Gaps 1-5: 6/8 PASS, 2/8 DEFEATED (H2a strict K=64>K=192 RoPE phase-beat rebound; H4b MPPI lambda_opt vs lambda_zero 0.6856 vs 0.3259 while contact-switch blindness passed 20/20); tools/daoli.py audit-trajectory reports ARCH_ENFORCED=1, ONLINE_REFUTED=4, UNREFUTED_WITH_SLACK=3, CONE_UNREFUTABLE_BLIND_SPOT=3, NEVER_CERTIFIED_BY_FINITE_LOGS."
     }
   ]
 }

@@ -16,7 +16,7 @@
 
 - **根本一动（`一动`）：** **有限立界（成物·成类·成象·成我） ↔ 无尽因果缘网（流·续·外缘·他者）**。立界（成物·成类·成象·成我）是生命与认知得以成立的前提；但任何有限之界，必把更大的因果网留在界外。
 - **数学核三阶载体：** **素核**（`Becoming.Kernel.*`，`0` 公理 `Init`）→ **算核**（`OperationalSpace`、`ProbabilityCore`、`QuantumOperatorLayer`，Mathlib 连续/非对易分析）→ **构策**（`ConstructiveSynthesis` 7 支柱，正交横贯四柱的构造面）。
-- **高扇入脊梁扩展域（静态实扫扇入）：** `OperationalSpace` (`fan-in=60`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=18`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **高扇入脊梁扩展域（静态实扫扇入）：** `OperationalSpace` (`fan-in=60`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=30`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=18`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | 四母理（经柱） | 生成一转 | 阻 ⊥（不可逾越之墙） | 构 ⊤（可执行的协同与保续） | 素核/算核锚点 |
 |---|---|---|---|---|

@@ -51,7 +51,7 @@
     },
     "statistical_learning_bounds": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
-      "sha256": "7e14036181217320ce8172afec378602405a81973c67f82cef6baa022596a809"
+      "sha256": "5e1d97b6082e4f208e46e778374d32ef450ec414b92e0cd393c416f84a1da237"
     },
     "real_dynamics": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",

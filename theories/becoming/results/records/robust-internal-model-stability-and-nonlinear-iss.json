@@ -127,7 +127,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "ad2479175b7bd918417f1d6d20db9ad94d01354d126a93bf7d5afc4631c03ba0"
+      "sha256": "49ad36095be7264121945f02be650d1b8660e3344a0aebbb67d8003e4e0dab7f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/DiscreteStability.lean",
@@ -183,22 +183,22 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/robust-internal-model-stability-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "18ea4f55433094b369aa8e36cfcc64885c998146926e7233f0613074fa6e59df"
+      "sha256": "97aba5f7c2f44ce018fffacf597edb84de7771afb0342c15f93b2d20a7b43371"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/check_robust_internal_model_stability.py",
       "role": "integration",
-      "sha256": "fa5a380509341cfa6c88bb1fa6d17186b3adad69be18f2ca22bafaa4fde50c20"
+      "sha256": "bbbc28361a3d0d5acdd3278d965a317ddc69972c33143185c457c04c8d3aa00d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/test_robust_internal_model_stability_tampers.py",
       "role": "provenance",
-      "sha256": "f4218c07a839aea3c88dd572738c6903abaea129712998d01d43b51ba9d747ec"
+      "sha256": "8acb8ce8c86b06b200afe7ab53cbff5ac5afb356ad4caf3d9878ff9ec1ae0451"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/tampers.json",
       "role": "provenance",
-      "sha256": "def2d40f85d6b31580a0dea16cd5d139e64947d09804cf05f744520f33dd5e20"
+      "sha256": "b6df00c2bde2487cf4991997f5ac804cb314efb1eeb3578fded6157ebd784dcd"
     }
   ],
   "proof_bindings": [

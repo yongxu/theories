@@ -229,7 +229,7 @@
     {
       "module": "ProbabilityCore",
       "role": "spine-operational",
-      "fan_in": 29,
+      "fan_in": 30,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -1995,7 +1995,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 29,
+      "fan_in": 30,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -2512,7 +2512,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 8,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
@@ -2646,7 +2646,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 2,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2657,7 +2657,8 @@
       ],
       "periphery_deps": [
         "LinearInternalModel",
-        "OperationalSpace"
+        "OperationalSpace",
+        "ProbabilityCore"
       ]
     },
     {
@@ -2669,7 +2670,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 28,
+      "file_count": 29,
       "direct_pillars": [
         "P1",
         "P2"
