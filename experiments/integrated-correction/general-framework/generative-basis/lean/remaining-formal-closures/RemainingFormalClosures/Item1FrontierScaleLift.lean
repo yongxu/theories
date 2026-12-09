@@ -47,6 +47,7 @@ open Becoming.Kernel.Modal
 open Becoming.Kernel.DissipativeOpen
 open Becoming.FinitePrefixFirewall
 open Becoming.EvaluativeIndependence
+open Becoming.Requirement
 open Becoming.Optimum
 
 /-! ## Part 1: Arbitrary `ExchangeLaw` (`law.withAct`) Lifts of `Web.frontier_*` & `Locality` -/
@@ -440,7 +441,7 @@ theorem rfc_fsl_hold_course_valid {V : Type} (M : OrderedScale V) {R : V → V}
         change M.le (M.add (if t1 + 1 < n then y else e)
             (if t1 + 1 < n then q else if t1 + 1 = n then dEnd else M.zero))
           (M.add (if t1 < n then y else e) (R (if t1 < n then y else e)))
-        rw [if_pos hLt, if_pos hT1, hqEq]
+        rw [if_pos hLt, if_pos hLt, if_pos hT1, hqEq]
         exact M.le_refl (M.add y q)
       | inr hGe =>
         cases Nat.lt_or_eq_of_le hGe with
@@ -456,15 +457,16 @@ theorem rfc_fsl_hold_course_valid {V : Type} (M : OrderedScale V) {R : V → V}
             change M.le (M.add (if t1 + 1 < n then y else e)
                 (if t1 + 1 < n then q else if t1 + 1 = n then dEnd else M.zero))
               (M.add (if t1 < n then y else e) (R (if t1 < n then y else e)))
-            rw [if_neg hNotLt, if_neg hNotEq, if_neg hNotT1, M.add_zero]
+            rw [if_neg hNotLt, if_neg hNotLt, if_neg hNotEq, if_neg hNotT1, M.add_zero]
             exact hEndR
         | inr hEq =>
-          have hNotLt : ¬ (t1 + 1 < n) := Nat.not_lt_of_eq hEq
-          have ht1Lt : t1 < n := by rw [← hEq]; exact Nat.lt_succ_self t1
-          change M.le (M.add (if t1 + 1 < n then y else e)
-              (if t1 + 1 < n then q else if t1 + 1 = n then dEnd else M.zero))
-            (M.add (if t1 < n then y else e) (R (if t1 < n then y else e)))
-          rw [if_neg hNotLt, if_pos hEq, if_pos ht1Lt, hqEq]
+          subst hEq
+          have hNotLt : ¬ (t1 + 1 < t1 + 1) := Nat.lt_irrefl (t1 + 1)
+          have ht1Lt : t1 < t1 + 1 := Nat.lt_succ_self t1
+          change M.le (M.add (if t1 + 1 < t1 + 1 then y else e)
+              (if t1 + 1 < t1 + 1 then q else if t1 + 1 = t1 + 1 then dEnd else M.zero))
+            (M.add (if t1 < t1 + 1 then y else e) (R (if t1 < t1 + 1 then y else e)))
+          rw [if_neg hNotLt, if_neg hNotLt, if_pos rfl, if_pos ht1Lt, hqEq]
           exact M.le_of_eq hdEnd
   capLe t := by
     cases t with
@@ -477,7 +479,7 @@ theorem rfc_fsl_hold_course_valid {V : Type} (M : OrderedScale V) {R : V → V}
         rw [if_neg (Nat.not_lt_of_ge hGe)]
         cases Nat.lt_or_eq_of_le hGe with
         | inl hGt => rw [if_neg (Nat.ne_of_gt hGt)]; exact hZeroLe k
-        | inr hEq => rw [if_pos hEq]; exact hdEndLe
+        | inr hEq => subst hEq; rw [if_pos rfl]; exact hdEndLe
 
 theorem rfc_fsl_hold_sum_prefix {V : Type} (M : OrderedScale V) (q dEnd : V) (m : Nat) :
     ∀ j, j ≤ m →
@@ -579,10 +581,10 @@ theorem rfc_fsl_sum_split_bound {V : Type} (M : OrderedScale V) (hI : Interchang
       exact hStep
     | inr hjEq =>
       subst hjEq
-      have hAllLe : M.le (rfcScaleSum M f j) (M.times j q) := by
-        rw [← rfc_fsl_scaleSum_const_eq_times M q j]
-        exact rfc_fsl_scaleSum_le M f (fun _ => q) j hPre
-      exact M.add_le_add hAllLe (M.le_refl (M.times j w))
+      have hAllLe : M.le (rfcScaleSum M f (k + 1)) (M.times (k + 1) q) := by
+        rw [← rfc_fsl_scaleSum_const_eq_times M q (k + 1)]
+        exact rfc_fsl_scaleSum_le M f (fun _ => q) (k + 1) hPre
+      exact M.add_le_add hAllLe (M.le_refl (M.times (k + 1) w))
 
 /-- **Scale-Free Frontier Theorem 1 (`scale_frontier_keeps_stepwise`):**
 Valid on EVERY `(Interchange + RightCancellative + Linear)` `OrderedScale V` (discrete `Nat` OR
@@ -640,7 +642,7 @@ theorem scale_frontier_keeps_stepwise {V : Type} (M : OrderedScale V) (lt : V �
             exact h00
           exact M.add_le_add h0 (M.le_refl (M.times j w))
         have h1 := M.add_le_add hTel (M.le_refl (M.times j w))
-        rw [hRSplit, M.add_assoc_of_interchange hI s (R (x 0)) _, front.1.start] at h1
+        rw [hRSplit, ← M.add_assoc_of_interchange hI s (R (x 0)) _, front.1.start] at h1
         rw [M.add_assoc_of_interchange hI (M.add s (R s)) _ (M.times j w)] at h1
         have h2 := M.add_le_add (M.le_refl (M.add s (R s))) hRTail
         exact M.le_trans hZeroX (M.le_trans h1 h2)
@@ -651,13 +653,17 @@ theorem scale_frontier_keeps_stepwise {V : Type} (M : OrderedScale V) (lt : V �
       have hHoldSum := rfc_fsl_hold_add_sum_eq M hI hd₀ hdEnd mIdx
       have hHoldEq : M.add w (M.add (M.add s (R s)) (M.add (M.times (mIdx + 1) q) (M.times (mIdx + 1) w))) =
           M.add e (M.add (rfcScaleSum M hd (mIdx + 2)) (M.times (mIdx + 2) w)) := by
-        rw [← hHoldSum]
-        change M.add w (M.add (M.add s (R s)) (M.add (M.times (mIdx + 1) q) (M.times (mIdx + 1) w))) =
-          M.add (M.add e (rfcScaleSum M hd (mIdx + 2))) (M.add (M.times (mIdx + 1) w) w)
-        rw [← M.add_assoc_of_interchange hI (M.add e (rfcScaleSum M hd (mIdx + 2))) (M.times (mIdx + 1) w) w]
-        rw [M.add_comm_of_interchange hI _ w]
-        rw [hHoldSum]
-        rw [M.add_assoc_of_interchange hI (M.add s (R s)) (M.times (mIdx + 1) q) (M.times (mIdx + 1) w)]
+        calc M.add w (M.add (M.add s (R s)) (M.add (M.times (mIdx + 1) q) (M.times (mIdx + 1) w)))
+            = M.add w (M.add (M.add (M.add s (R s)) (M.times (mIdx + 1) q)) (M.times (mIdx + 1) w)) := by
+                rw [M.add_assoc_of_interchange hI (M.add s (R s)) (M.times (mIdx + 1) q) (M.times (mIdx + 1) w)]
+          _ = M.add (M.add (M.add (M.add s (R s)) (M.times (mIdx + 1) q)) (M.times (mIdx + 1) w)) w :=
+                M.add_comm_of_interchange hI w _
+          _ = M.add (M.add (M.add e (rfcScaleSum M hd (mIdx + 2))) (M.times (mIdx + 1) w)) w := by
+                rw [← hHoldSum]
+          _ = M.add (M.add e (rfcScaleSum M hd (mIdx + 2))) (M.add (M.times (mIdx + 1) w) w) :=
+                M.add_assoc_of_interchange hI (M.add e (rfcScaleSum M hd (mIdx + 2))) (M.times (mIdx + 1) w) w
+          _ = M.add e (M.add (rfcScaleSum M hd (mIdx + 2)) (M.times (mIdx + 2) w)) :=
+                M.add_assoc_of_interchange hI e (rfcScaleSum M hd (mIdx + 2)) (M.times (mIdx + 2) w)
       have hFullLt : lt (M.add e (worth x d)) (M.add e (worth hx hd)) :=
         st.lt_of_lt_of_le (Eq.subst (motive := fun z => lt (M.add e (worth x d)) z) hHoldEq hLHS)
           (M.add_le_add (M.le_refl e) hWorthHold)
@@ -701,16 +707,16 @@ theorem scale_frontier_broken_of_peak_below {V : Type} (M : OrderedScale V) (lt 
     have hXLe : lt (rfcScaleSum M d (mIdx + 2))
         (M.add (M.add s (R s)) (M.times (mIdx + 1) q)) := by
       have h0 : M.le (rfcScaleSum M d (mIdx + 2)) (M.add (x (mIdx + 2)) (rfcScaleSum M d (mIdx + 2))) := by
-        have h00 := M.add_le_add (hZeroLe (x (mIdx + 2))) (M.le_refl _)
+        have h00 := M.add_le_add (hZeroLe (x (mIdx + 2))) (M.le_refl (rfcScaleSum M d (mIdx + 2)))
         rw [M.zero_add] at h00
         exact h00
       exact st.lt_of_le_of_lt h0 hNotLtX
     have hHoldSum := rfc_fsl_hold_add_sum_eq M hI hd₀ hdEnd mIdx
     have hHoldAtLeast : M.le (M.add (M.add s (R s)) (M.times (mIdx + 1) q))
         (rfcScaleSum M hd (mIdx + 2)) := by
-      rw [← hHoldSum]
       have h1 := M.add_le_add heLeZero (M.le_refl (rfcScaleSum M hd (mIdx + 2)))
       rw [M.zero_add] at h1
+      rw [← hHoldSum]
       exact h1
     have hWorthLt : lt (worth x d) (worth hx hd) :=
       st.lt_of_le_of_lt hWorthX (st.lt_of_lt_of_le hXLe (M.le_trans hHoldAtLeast hWorthHold))
@@ -741,7 +747,7 @@ def RfcArchimedeanScale {V : Type} (M : OrderedScale V) (lt : V → V → Prop) 
 
 theorem rfc_fsl_nat_times_eq_mul (n d : Nat) : natOrderedScale.times n d = n * d := by
   induction n with
-  | zero => rfl
+  | zero => exact (Nat.zero_mul d).symm
   | succ k ih =>
     change natOrderedScale.times k d + d = (k + 1) * d
     rw [ih, Nat.succ_mul]
@@ -792,9 +798,7 @@ theorem scale_frontier_archimedean_exhausts {V : Type} (M : OrderedScale V) (lt 
   | ⟨k, hk⟩ =>
     refine ⟨k, ?_⟩
     have hLe := M.le_trans (hSumDrain k) hk
-    have hZero : M.times k q = M.add M.zero (M.times k q) := (M.zero_add _).symm
-    rw [hZero] at hLe
-    exact hRC hLe
+    exact hRC (M.le_trans hLe (M.le_of_eq (M.zero_add (M.times k q)).symm))
 
 /-- Constructive positive dyadic `num / 2^exp` (`0` axioms). -/
 structure RfcDensePos where
@@ -814,6 +818,7 @@ theorem rfc_fsl_pow2_add (a b : Nat) : rfcPow2 (a + b) = rfcPow2 a * rfcPow2 b :
   induction a with
   | zero => rw [Nat.zero_add]; change rfcPow2 b = 1 * rfcPow2 b; rw [Nat.one_mul]
   | succ k ih =>
+    rw [Nat.add_right_comm k 1 b]
     change 2 * rfcPow2 (k + b) = (2 * rfcPow2 k) * rfcPow2 b
     rw [ih, Becoming.mul_assoc_nat]
 
@@ -861,7 +866,6 @@ theorem rfc_fsl_densePos_add_assoc (a b c : RfcDensePos) :
     rfc_fsl_pow2_add a.exp b.exp, Becoming.mul_assoc_nat a.num (rfcPow2 b.exp) (rfcPow2 c.exp),
     Becoming.mul_assoc_nat b.num (rfcPow2 a.exp) (rfcPow2 c.exp),
     Nat.mul_comm (rfcPow2 a.exp) (rfcPow2 c.exp), ← Becoming.mul_assoc_nat b.num (rfcPow2 c.exp) (rfcPow2 a.exp),
-    Becoming.mul_assoc_nat c.num (rfcPow2 a.exp) (rfcPow2 b.exp),
     Nat.mul_comm (rfcPow2 a.exp) (rfcPow2 b.exp), ← Becoming.mul_assoc_nat c.num (rfcPow2 b.exp) (rfcPow2 a.exp),
     Nat.add_assoc]
 
@@ -979,8 +983,10 @@ def rfcDenseScale : OrderedScale (Option RfcDensePos) where
             show RfcDensePos.le z (RfcDensePos.add u w)
             have hSub : RfcDensePos.le w (RfcDensePos.add u w) := by
               show w.num * rfcPow2 (u.exp + w.exp) ≤ (u.num * rfcPow2 w.exp + w.num * rfcPow2 u.exp) * rfcPow2 w.exp
-              rw [Becoming.add_mul_split, rfc_fsl_pow2_add, Becoming.mul_assoc_nat,
-                Nat.mul_comm (rfcPow2 u.exp) (rfcPow2 w.exp), ← Becoming.mul_assoc_nat]
+              rw [Becoming.add_mul_split, rfc_fsl_pow2_add]
+              rw [Becoming.mul_assoc_nat w.num (rfcPow2 u.exp) (rfcPow2 w.exp),
+                Nat.mul_comm (rfcPow2 u.exp) (rfcPow2 w.exp),
+                ← Becoming.mul_assoc_nat w.num (rfcPow2 w.exp) (rfcPow2 u.exp)]
               exact Nat.le_add_left _ _
             exact rfc_fsl_densePos_le_trans hcd hSub
     | some x =>
@@ -996,8 +1002,7 @@ def rfcDenseScale : OrderedScale (Option RfcDensePos) where
             have hSub : RfcDensePos.le y (RfcDensePos.add y w) := by
               show y.num * rfcPow2 (y.exp + w.exp) ≤ (y.num * rfcPow2 w.exp + w.num * rfcPow2 y.exp) * rfcPow2 y.exp
               rw [Becoming.add_mul_split, rfc_fsl_pow2_add]
-              rw [Becoming.mul_assoc_nat y.num (rfcPow2 y.exp) (rfcPow2 w.exp),
-                Nat.mul_comm (rfcPow2 y.exp) (rfcPow2 w.exp),
+              rw [Nat.mul_comm (rfcPow2 y.exp) (rfcPow2 w.exp),
                 ← Becoming.mul_assoc_nat y.num (rfcPow2 w.exp) (rfcPow2 y.exp)]
               exact Nat.le_add_right _ _
             exact rfc_fsl_densePos_le_trans hab hSub
@@ -1035,8 +1040,7 @@ theorem rfc_fsl_denseScale_rightCancellative : RightCancellative rfcDenseScale :
   intro a b c hLe
   cases c with
   | none =>
-    rw [rfcDenseScale.add_zero, rfcDenseScale.add_zero] at hLe
-    exact hLe
+    cases a <;> cases b <;> exact hLe
   | some c0 =>
     cases a with
     | none => trivial
@@ -1102,24 +1106,25 @@ theorem rfc_fsl_zeno_exact_drop_le (t : Nat) :
     rfcDenseScale.le (rfcDenseScale.add (rfcZenoHalfPlus (t + 1)) (rfcZenoStepGap t)) (rfcZenoHalfPlus t) := by
   show ((rfcPow2 (t + 1) + 1) * rfcPow2 (t + 2) + 1 * rfcPow2 (t + 2)) * rfcPow2 (t + 1) ≤
     (rfcPow2 t + 1) * rfcPow2 (t + 2 + (t + 2))
+  have hPowSucc : rfcPow2 (t + 1) = 2 * rfcPow2 t := rfl
   have hNum : (rfcPow2 (t + 1) + 1) * rfcPow2 (t + 2) + 1 * rfcPow2 (t + 2) =
       2 * (rfcPow2 t + 1) * rfcPow2 (t + 2) := by
-    have hPowSucc : rfcPow2 (t + 1) = 2 * rfcPow2 t := rfl
-    rw [hPowSucc, Nat.one_mul, ← Becoming.add_mul_split, Nat.add_assoc]
-    have hTwo : 2 * rfcPow2 t + (1 + 1) = 2 * (rfcPow2 t + 1) := by
-      rw [Nat.mul_add]
-    rw [hTwo]
+    calc (rfcPow2 (t + 1) + 1) * rfcPow2 (t + 2) + 1 * rfcPow2 (t + 2)
+        = (rfcPow2 (t + 1) + 1 + 1) * rfcPow2 (t + 2) := (Becoming.add_mul_split _ _ _).symm
+      _ = 2 * rfcPow2 t * rfcPow2 (t + 2) + 2 * 1 * rfcPow2 (t + 2) := by
+          rw [hPowSucc, Nat.add_assoc, Becoming.add_mul_split]
+      _ = 2 * (rfcPow2 t + 1) * rfcPow2 (t + 2) := by
+          rw [← Becoming.add_mul_split, ← Nat.mul_add 2 (rfcPow2 t) 1]
   have hPowL : rfcPow2 (t + 2) * rfcPow2 (t + 1) = rfcPow2 (t + 2 + (t + 1)) :=
     (rfc_fsl_pow2_add (t + 2) (t + 1)).symm
   have hExp : 2 * rfcPow2 (t + 2 + (t + 1)) = rfcPow2 (t + 2 + (t + 2)) := rfl
-  rw [hNum, Becoming.mul_assoc_nat 2 (rfcPow2 t + 1) (rfcPow2 (t + 2)),
-    Becoming.mul_assoc_nat (2 * rfcPow2 (t + 2)) (rfcPow2 t + 1) (rfcPow2 (t + 1))]
+  rw [hNum]
   have hEq : 2 * (rfcPow2 t + 1) * rfcPow2 (t + 2) * rfcPow2 (t + 1) =
       (rfcPow2 t + 1) * rfcPow2 (t + 2 + (t + 2)) := by
-    rw [Becoming.mul_assoc_nat 2 (rfcPow2 t + 1) (rfcPow2 (t + 2)),
-      Nat.mul_comm 2 (rfcPow2 t + 1), ← Becoming.mul_assoc_nat (rfcPow2 t + 1) 2 (rfcPow2 (t + 2)),
-      Becoming.mul_assoc_nat (rfcPow2 t + 1) (2 * rfcPow2 (t + 2)) (rfcPow2 (t + 1)),
-      Becoming.mul_assoc_nat 2 (rfcPow2 (t + 2)) (rfcPow2 (t + 1)), hPowL, hExp]
+    rw [Nat.mul_comm 2 (rfcPow2 t + 1),
+      Becoming.mul_assoc_nat ((rfcPow2 t + 1) * 2) (rfcPow2 (t + 2)) (rfcPow2 (t + 1)),
+      Becoming.mul_assoc_nat (rfcPow2 t + 1) 2 (rfcPow2 (t + 2) * rfcPow2 (t + 1)),
+      hPowL, hExp]
   exact Nat.le_of_eq hEq
 
 theorem rfc_fsl_zeno_strictly_descending (t : Nat) :
@@ -1129,9 +1134,7 @@ theorem rfc_fsl_zeno_strictly_descending (t : Nat) :
   have hPow1 : rfcPow2 (t + 1) = 2 * rfcPow2 t := rfl
   rw [hPow2, ← Becoming.mul_assoc_nat (rfcPow2 t + 1) 2 (rfcPow2 (t + 1))]
   have hLtNum : rfcPow2 (t + 1) + 1 < (rfcPow2 t + 1) * 2 := by
-    rw [hPow1, Nat.mul_comm (2 * rfcPow2 t + 1) 2]
-    change 2 * rfcPow2 t + 1 < 2 * (rfcPow2 t + 1)
-    rw [Nat.mul_add]
+    rw [hPow1, Nat.mul_comm (rfcPow2 t + 1) 2, Nat.mul_add]
     exact Nat.lt_succ_self _
   exact Nat.mul_lt_mul_of_pos_right hLtNum (rfc_fsl_pow2_pos (t + 1))
 
@@ -1168,8 +1171,12 @@ theorem dense_scale_frontier_escapes_fixed_quantum_wall :
     rw [rfc_fsl_pow2_add]
     rfl
   rw [Nat.one_mul, hExp2]
-  have h4 : rfcPow2 q.exp < rfcPow2 q.exp * 4 :=
-    Nat.lt_mul_of_one_lt_right (rfc_fsl_pow2_pos q.exp) (Nat.succ_lt_succ Nat.zero_lt_three)
+  have h4 : rfcPow2 q.exp < rfcPow2 q.exp * 4 := by
+    have hSplit : rfcPow2 q.exp * 4 = rfcPow2 q.exp * 3 + rfcPow2 q.exp := by
+      change rfcPow2 q.exp * (3 + 1) = rfcPow2 q.exp * 3 + rfcPow2 q.exp
+      rw [Nat.mul_add, Nat.mul_comm (rfcPow2 q.exp) 1, Nat.one_mul]
+    rw [hSplit]
+    exact Nat.lt_add_of_pos_left (Nat.mul_pos (rfc_fsl_pow2_pos q.exp) (Nat.succ_pos 2))
   have hQ : rfcPow2 q.exp * 4 ≤ q.num * (rfcPow2 q.exp * 4) := by
     have hMul := Nat.mul_le_mul_right (rfcPow2 q.exp * 4) q.pos
     rw [Nat.one_mul] at hMul

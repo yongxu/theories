@@ -209,7 +209,8 @@ theorem remaining_formal_closures_item1_item12_extension : Item1Item12ExtensionW
      dense_scale_frontier_escapes_fixed_quantum_wall.2.2.2.2.1⟩
   delayOvershootCollapse :=
     open_carrier_excess_delay_overshoot_collapse_wall 4 2 2 3 2
-      Nat.zero_lt_two (Nat.le_add_right 2 2) (Nat.le_succ 2) (Nat.lt_succ_self 5)
+      Nat.zero_lt_two (Nat.le_add_right 2 2) (Nat.le_succ 2)
+      (Nat.lt_trans (Nat.lt_succ_self 4) (Nat.lt_succ_self 5))
   clusteredMinorityEscape :=
     ⟨(parametric_clustered_minority_nucleation_escape 0 0).1,
      (parametric_clustered_minority_nucleation_escape 0 0).2.2.2⟩

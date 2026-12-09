@@ -65,6 +65,89 @@ open Becoming.Kernel.DissipativeOpen
 open Becoming.FinitePrefixFirewall
 open Becoming.EvaluativeIndependence
 
+theorem rfc_bdn_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
+  rw [Nat.mul_comm (a + b) c, Nat.mul_add, Nat.mul_comm c a, Nat.mul_comm c b]
+
+theorem rfc_bdn_succ_sub_succ (a b : Nat) : (a + 1) - (b + 1) = a - b := by
+  induction b with
+  | zero => rfl
+  | succ k ih =>
+    change ((a + 1) - (k + 1)).pred = (a - k).pred
+    rw [ih]
+
+theorem rfc_bdn_add_sub_cancel_left (a b : Nat) : (a + b) - a = b := by
+  induction a with
+  | zero => rw [Nat.zero_add, Nat.sub_zero]
+  | succ k ih =>
+    rw [Nat.succ_add, rfc_bdn_succ_sub_succ, ih]
+
+theorem rfc_bdn_add_sub_cancel_right (a b : Nat) : (a + b) - b = a := by
+  rw [Nat.add_comm a b]
+  exact rfc_bdn_add_sub_cancel_left b a
+
+theorem rfc_bdn_sub_sub (a b c : Nat) : (a - b) - c = a - (b + c) := by
+  induction c with
+  | zero => rw [Nat.add_zero, Nat.sub_zero]
+  | succ k ih =>
+    change ((a - b) - k).pred = (a - (b + k)).pred
+    rw [ih]
+
+theorem rfc_bdn_le_dest {a b : Nat} (h : a ≤ b) : ∃ d, a + d = b := by
+  induction h with
+  | refl => exact ⟨0, Nat.add_zero a⟩
+  | @step m _ ih =>
+    cases ih with
+    | intro d hd => exact ⟨d + 1, by rw [← Nat.add_assoc, hd]⟩
+
+theorem rfc_bdn_add_sub_cancel_le {a b : Nat} (h : b ≤ a) : b + (a - b) = a := by
+  cases rfc_bdn_le_dest h with
+  | intro d hd =>
+    rw [← hd, rfc_bdn_add_sub_cancel_left]
+
+theorem rfc_bdn_sub_add_cancel_le {a b : Nat} (h : b ≤ a) : (a - b) + b = a := by
+  rw [Nat.add_comm, rfc_bdn_add_sub_cancel_le h]
+
+theorem rfc_bdn_sub_pos_of_lt {a b : Nat} (h : a < b) : 1 ≤ b - a := by
+  cases rfc_bdn_le_dest h with
+  | intro d hd =>
+    have hEq : a + (d + 1) = b := by rw [← Nat.add_assoc, Nat.add_right_comm, hd]
+    rw [← hEq, rfc_bdn_add_sub_cancel_left]
+    exact Nat.succ_le_succ (Nat.zero_le d)
+
+theorem rfc_bdn_add_sub_assoc {a b : Nat} (h : b ≤ a) (c : Nat) : c + a - b = c + (a - b) := by
+  cases rfc_bdn_le_dest h with
+  | intro d hd =>
+    rw [← hd, ← Nat.add_assoc, rfc_bdn_add_sub_cancel_left, Nat.add_comm c b,
+      Nat.add_assoc, rfc_bdn_add_sub_cancel_left, Nat.add_comm]
+
+theorem rfc_bdn_le_sub_of_add_le {a b c : Nat} (h : a + b ≤ c) : a ≤ c - b := by
+  cases rfc_bdn_le_dest h with
+  | intro d hd =>
+    have hEq : c = (a + d) + b := by rw [← hd, Nat.add_right_comm]
+    rw [hEq, rfc_bdn_add_sub_cancel_right]
+    exact Nat.le_add_right a d
+
+theorem rfc_bdn_sub_lt_left_of_lt_add {a b c : Nat} (hba : b ≤ a) (h : a < b + c) : a - b < c := by
+  cases rfc_bdn_le_dest hba with
+  | intro d hd =>
+    rw [← hd, rfc_bdn_add_sub_cancel_left]
+    rw [← hd] at h
+    exact Nat.lt_of_add_lt_add_left h
+
+theorem rfc_bdn_sub_eq_zero_of_le {a b : Nat} (h : a ≤ b) : a - b = 0 := by
+  have hZeroSub : ∀ n, 0 - n = 0 := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ k ih => change (0 - k).pred = 0; rw [ih]; rfl
+  cases rfc_bdn_le_dest h with
+  | intro d hd =>
+    have h0 : a - a = 0 := by
+      have h1 := rfc_bdn_add_sub_cancel_left a 0
+      rw [Nat.add_zero] at h1
+      exact h1
+    rw [← hd, ← rfc_bdn_sub_sub, h0, hZeroSub d]
+
 /-! ## Part 1: Coordinate-Free Endogenous Operational Blanket Emergence -/
 
 /-- Unlabeled directed coupling graph without any pre-assigned internal, blanket, or external tags. -/
@@ -113,7 +196,7 @@ structure LocalCoupledDynamics {V St : Type} (G : RawCouplingGraph V) where
   step : (V → St) → V → St
   localDet : ∀ u s₁ s₂, LocallyMatched G u s₁ s₂ → step s₁ u = step s₂ u
 
-def localOrbit {V St : Type} {G : RawCouplingGraph V} (dyn : LocalCoupledDynamics G)
+def localOrbit {V St : Type} {G : RawCouplingGraph V} (dyn : LocalCoupledDynamics (St := St) G)
     (s : V → St) : Nat → (V → St)
   | 0 => s
   | t + 1 => dyn.step (localOrbit dyn s t)
@@ -198,10 +281,10 @@ theorem minimal_screening_blanket_characterization {V : Type}
       have hEqRefl : eqBool b b = true := (hEq b b).mpr rfl
       have hL : dyn.step s₁ x = false := by
         change (if edgeBool b x then false else false) = false
-        rw [hEdgeTrue]
+        rw [hEdgeTrue]; rfl
       have hR : dyn.step s₂ x = true := by
         change (if edgeBool b x then eqBool b b else false) = true
-        rw [hEdgeTrue, hEqRefl]
+        rw [hEdgeTrue, hEqRefl]; rfl
       exact False.elim (Bool.noConfusion (hL.symm.trans (hStepEq.trans hR)))
 
 /-- Three-node witness graph with a direct leak edge `2 → 0` bypassing candidate boundary node `1`. -/
@@ -209,7 +292,7 @@ def leakGraph : RawCouplingGraph (Fin 3) where
   edge u v := (u.val = 1 ∧ v.val = 0) ∨ (u.val = 2 ∧ v.val = 0)
 
 def leakDyn : LocalCoupledDynamics (St := Bool) leakGraph where
-  step s u := if Nat.beq u.val 0 then s ⟨2, Nat.succ_lt_succ Nat.zero_lt_two⟩ else s u
+  step s u := if Nat.beq u.val 0 then s ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ else s u
   localDet u s₁ s₂ hm := by
     cases h0 : Nat.beq u.val 0 with
     | false =>
@@ -218,14 +301,16 @@ def leakDyn : LocalCoupledDynamics (St := Bool) leakGraph where
     | true =>
       have hu0 : u.val = 0 := Nat.eq_of_beq_eq_true h0
       change (if true then s₁ ⟨2, _⟩ else _) = (if true then s₂ ⟨2, _⟩ else _)
-      exact hm.2 ⟨2, Nat.succ_lt_succ Nat.zero_lt_two⟩ (.inr ⟨rfl, hu0⟩)
+      exact hm.2 ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ (.inr ⟨rfl, hu0⟩)
 
 def leakStateFalse : Fin 3 → Bool := fun _ => false
 def leakStateTrue : Fin 3 → Bool := fun v => Nat.beq v.val 2
 
+def leakMaskProj (s : Fin 3 → Bool) : Bool × Bool :=
+  (s ⟨0, Nat.zero_lt_succ 2⟩, s ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩)
+
 def leakMaskedAgree (s₁ s₂ : Fin 3 → Bool) : Prop :=
-  s₁ ⟨0, Nat.zero_lt_three⟩ = s₂ ⟨0, Nat.zero_lt_three⟩ ∧
-  s₁ ⟨1, Nat.succ_lt_succ Nat.zero_lt_two⟩ = s₂ ⟨1, Nat.succ_lt_succ Nat.zero_lt_two⟩
+  leakMaskProj s₁ = leakMaskProj s₂
 
 /-- **Direct-Leak `FiberSplit` Wall (`direct_leak_breaks_blanket_fiberSplit_wall`):**
 When an unobserved external node `2` links directly into core node `0`, two states agreeing on
@@ -233,16 +318,17 @@ candidate boundary `{0, 1}` split core viability after 1 step (`leakDyn`), refut
 `Modal.Closed` boundary certificate (`agree_refutes_closed_cert`). -/
 theorem direct_leak_breaks_blanket_fiberSplit_wall
     (cert : (Fin 3 → Bool) → Prop) (hClosed : Closed leakMaskedAgree cert) :
-    FiberSplit leakMaskedAgree (fun s => leakDyn.step s ⟨0, Nat.zero_lt_three⟩ = false) ∧
-    ¬ ((∀ s, leakDyn.step s ⟨0, Nat.zero_lt_three⟩ = false → cert s) ∧
-       (∀ s, cert s → leakDyn.step s ⟨0, Nat.zero_lt_three⟩ = false)) := by
-  have hAgree : leakMaskedAgree leakStateFalse leakStateTrue := ⟨rfl, rfl⟩
-  have hGood : leakDyn.step leakStateFalse ⟨0, Nat.zero_lt_three⟩ = false := rfl
-  have hBad : ¬ (leakDyn.step leakStateTrue ⟨0, Nat.zero_lt_three⟩ = false) := by
+    FiberSplit leakMaskProj (fun s => leakDyn.step s ⟨0, Nat.zero_lt_succ 2⟩ = false) ∧
+    ¬ ((∀ s, leakDyn.step s ⟨0, Nat.zero_lt_succ 2⟩ = false → cert s) ∧
+       (∀ s, cert s → leakDyn.step s ⟨0, Nat.zero_lt_succ 2⟩ = false)) := by
+  have hAgree : leakMaskProj leakStateFalse = leakMaskProj leakStateTrue := rfl
+  have hGood : leakDyn.step leakStateFalse ⟨0, Nat.zero_lt_succ 2⟩ = false := rfl
+  have hBad : ¬ (leakDyn.step leakStateTrue ⟨0, Nat.zero_lt_succ 2⟩ = false) := by
     change ¬ (true = false)
     exact fun h => Bool.noConfusion h
   refine ⟨⟨leakStateFalse, leakStateTrue, hAgree, hGood, hBad⟩, ?_⟩
-  exact (agree_refutes_closed_cert hAgree hGood hBad cert hClosed).2.2
+  exact (agree_refutes_closed_cert (Agree := leakMaskedAgree)
+    (hAgree : leakMaskedAgree leakStateFalse leakStateTrue) hGood hBad cert hClosed).2.2
 
 /-! ## Part 2: Open-Carrier Non-Markovian Distributed-Delay Dynamics -/
 
@@ -267,15 +353,21 @@ def delayedReserveLevel (p : OpenDelayParams) : Nat → Nat
   | t + 1 => (delayedReserveLevel p t + (if p.delay ≤ t then p.engageGain else 0)) - p.drain
 
 theorem rfc_bdn_pre_delay_level (p : OpenDelayParams) :
-    ∀ t, t ≤ p.delay → delayedReserveLevel p t = p.s₀ - t * p.drain
-  | 0, _ => by rw [Nat.zero_mul, Nat.sub_zero]; rfl
-  | k + 1, hk => by
+    ∀ t, t ≤ p.delay → delayedReserveLevel p t = p.s₀ - t * p.drain := by
+  intro t
+  induction t with
+  | zero =>
+    intro _
+    rw [Nat.zero_mul, Nat.sub_zero]
+    rfl
+  | succ k ih =>
+    intro hk
     have hkLe : k ≤ p.delay := Nat.le_trans (Nat.le_succ k) hk
-    have ih := rfc_bdn_pre_delay_level p k hkLe
+    have ihk := ih hkLe
     have hNotDelay : ¬ (p.delay ≤ k) := Nat.not_le_of_gt hk
     change (delayedReserveLevel p k + (if p.delay ≤ k then p.engageGain else 0)) - p.drain =
       p.s₀ - (k + 1) * p.drain
-    rw [if_neg hNotDelay, Nat.add_zero, ih, Nat.sub_sub, Nat.succ_mul]
+    rw [if_neg hNotDelay, Nat.add_zero, ihk, rfc_bdn_sub_sub, Nat.succ_mul]
 
 /-- **Sub-Ceiling Delay Viability Preservation (`open_carrier_delay_within_ceiling_preserves_scope`):**
 Across an unbounded open-carrier lineage (`OpenDelayCarrier`), whenever feedback lag `delay` lies
@@ -296,14 +388,14 @@ theorem open_carrier_delay_within_ceiling_preserves_scope
     have hSumLe : p.floor + t * p.drain ≤ p.s₀ := by
       rw [Nat.add_comm p.floor (t * p.drain)]
       exact Nat.le_trans hMulLe hHeadroom
-    exact Nat.le_sub_of_add_le hSumLe
+    exact rfc_bdn_le_sub_of_add_le hSumLe
   | inr htGe =>
     have hAtTau : p.floor ≤ delayedReserveLevel p p.delay := by
       rw [rfc_bdn_pre_delay_level p p.delay (Nat.le_refl p.delay)]
       have hSumLe : p.floor + p.delay * p.drain ≤ p.s₀ := by
         rw [Nat.add_comm p.floor (p.delay * p.drain)]
         exact hHeadroom
-      exact Nat.le_sub_of_add_le hSumLe
+      exact rfc_bdn_le_sub_of_add_le hSumLe
     have hMonoAfter : ∀ m, delayedReserveLevel p p.delay ≤ delayedReserveLevel p (p.delay + m) := by
       intro m
       induction m with
@@ -315,7 +407,7 @@ theorem open_carrier_delay_within_ceiling_preserves_scope
           change delayedReserveLevel p (p.delay + j) ≤
             (delayedReserveLevel p (p.delay + j) + (if p.delay ≤ p.delay + j then p.engageGain else 0)) - p.drain
           rw [if_pos hEngage]
-          exact Nat.le_sub_of_add_le (Nat.add_le_add_left hGain _)
+          exact rfc_bdn_le_sub_of_add_le (Nat.add_le_add_left hGain _)
         exact Nat.le_trans ihj hStep
     cases Becoming.le_dest htGe with
     | intro diff hEq =>
@@ -325,15 +417,16 @@ theorem open_carrier_delay_within_ceiling_preserves_scope
 
 /-- Heterogeneous type-changing open-carrier family (`Unit → Bool → Option Bool`): step `0 → 1`
 splits into two lineages, and step `1 → 2` merges and births an auxiliary carrier. -/
-def splitMergeCarrier : Nat → Type
-  | 0 => Unit
-  | 1 => Bool
-  | _ + 2 => Option Bool
+def splitMergeCarrier (t : Nat) : Type :=
+  Nat.casesOn t Unit (fun k => Nat.casesOn k Bool (fun _ => Option Bool))
 
-def splitMergeLink : (t : Nat) → splitMergeCarrier t → splitMergeCarrier (t + 1) → Prop
-  | 0, (), _ => True
-  | 1, b, ob => ob = none ∨ ob = some b
-  | _ + 2, x, y => x = y
+def splitMergeLink (t : Nat) : splitMergeCarrier t → splitMergeCarrier (t + 1) → Prop :=
+  Nat.casesOn (motive := fun t => splitMergeCarrier t → splitMergeCarrier (t + 1) → Prop) t
+    (fun _ _ => True)
+    (fun k => Nat.casesOn (motive := fun k =>
+        splitMergeCarrier (k + 1) → splitMergeCarrier (k + 2) → Prop) k
+      (fun b ob => ob = none ∨ ob = some b)
+      (fun _ x y => x = y))
 
 def splitMergeOpenDelayCarrier : OpenDelayCarrier where
   Carrier := splitMergeCarrier
@@ -346,11 +439,19 @@ def splitMergeOpenDelayCarrier : OpenDelayCarrier where
       | zero => exact ⟨true⟩
       | succ _ => exact ⟨none⟩
 
+def splitMergeShare1 (b : Bool) (total : Nat) : Nat :=
+  if b then total else 0
+
+def splitMergeShare2 (ob : Option Bool) (total : Nat) : Nat :=
+  match ob with
+  | none => 0
+  | some b => if b then total else 0
+
 def splitMergeShare (t : Nat) : splitMergeCarrier t → Nat → Nat :=
-  match t with
-  | 0 => fun _ total => total
-  | 1 => fun b total => if b then total else 0
-  | _ + 2 => fun ob total => match ob with | some true => total | _ => 0
+  Nat.casesOn (motive := fun t => splitMergeCarrier t → Nat → Nat) t
+    (fun _ total => total)
+    (fun k => Nat.casesOn (motive := fun k => splitMergeCarrier (Nat.succ k) → Nat → Nat) k
+      splitMergeShare1 (fun _ => splitMergeShare2))
 
 /-- **Split-Merge Open-Carrier Delayed Viability (`open_carrier_split_merge_preserves_delayed_viability`):**
 Across explicit type-changing split (`Unit → Bool`) and merge/birth (`Bool → Option Bool`) open
@@ -362,10 +463,11 @@ theorem open_carrier_split_merge_preserves_delayed_viability
     (∀ t, ∃ c : splitMergeOpenDelayCarrier.Carrier t,
       ∃ cNext : splitMergeOpenDelayCarrier.Carrier (t + 1),
         splitMergeOpenDelayCarrier.link t c cNext) ∧
-    (∀ t, p.floor ≤ match t with
-      | 0 => splitMergeShare 0 () (delayedReserveLevel p 0)
-      | 1 => splitMergeShare 1 true (delayedReserveLevel p 1)
-      | k + 2 => splitMergeShare (k + 2) (some true) (delayedReserveLevel p (k + 2))) := by
+    (∀ t, p.floor ≤ Nat.casesOn t
+      (splitMergeShare 0 () (delayedReserveLevel p 0))
+      (fun k => Nat.casesOn k
+        (splitMergeShare 1 true (delayedReserveLevel p 1))
+        (fun j => splitMergeShare (j + 2) (some true) (delayedReserveLevel p (j + 2))))) := by
   have hScope := open_carrier_delay_within_ceiling_preserves_scope splitMergeOpenDelayCarrier p hHeadroom hGain
   refine ⟨fun t => ?_, fun t => ?_⟩
   · cases t with
@@ -401,12 +503,12 @@ theorem open_carrier_excess_delay_overshoot_collapse_wall
   rw [rfc_bdn_pre_delay_level ⟨s₀, floor, drain, engageGain, delay⟩ delay (Nat.le_refl delay)]
   cases Nat.lt_or_ge s₀ (delay * drain) with
   | inl hSubZero =>
-    have hZ : s₀ - delay * drain = 0 := Nat.sub_eq_zero_of_le (Nat.le_of_lt hSubZero)
+    have hZ : s₀ - delay * drain = 0 := rfc_bdn_sub_eq_zero_of_le (Nat.le_of_lt hSubZero)
     rw [hZ]
     exact hFloorPos
   | inr hGe =>
     have hAdd : (s₀ - delay * drain) + delay * drain < floor + delay * drain := by
-      rw [Nat.sub_add_cancel hGe, Nat.add_comm floor (delay * drain)]
+      rw [rfc_bdn_sub_add_cancel_le hGe, Nat.add_comm floor (delay * drain)]
       exact hExcess
     exact Nat.lt_of_add_lt_add_right hAdd
 
@@ -481,9 +583,8 @@ theorem rfc_bdn_countBool_split (f : Nat → Bool) (lo a b : Nat) :
   | succ k ih =>
     change (if f (lo + (a + k)) then 1 else 0) + rfcBdnCountBool f lo (a + k) =
       rfcBdnCountBool f lo a + ((if f (lo + a + k) then 1 else 0) + rfcBdnCountBool f (lo + a) k)
-    rw [ih, Nat.add_assoc lo a k, Nat.add_comm (rfcBdnCountBool f lo a),
-      Nat.add_assoc (if f (lo + a + k) then 1 else 0),
-      Nat.add_comm (rfcBdnCountBool f (lo + a) k) (rfcBdnCountBool f lo a)]
+    rw [ih, ← Nat.add_assoc lo a k]
+    exact Nat.add_left_comm (if f (lo + a + k) then 1 else 0) (rfcBdnCountBool f lo a) (rfcBdnCountBool f (lo + a) k)
 
 theorem rfc_bdn_countBool_all_true (f : Nat → Bool) (lo n : Nat)
     (h : ∀ j, j < n → f (lo + j) = true) :
@@ -492,7 +593,9 @@ theorem rfc_bdn_countBool_all_true (f : Nat → Bool) (lo n : Nat)
   | zero => rfl
   | succ k ih =>
     change (if f (lo + k) then 1 else 0) + rfcBdnCountBool f lo k = k + 1
-    rw [h k (Nat.lt_succ_self k), ih (fun j hj => h j (Nat.lt_succ_of_lt hj)), Nat.add_comm]
+    rw [h k (Nat.lt_succ_self k), ih (fun j hj => h j (Nat.lt_succ_of_lt hj))]
+    show 1 + k = k + 1
+    exact Nat.add_comm 1 k
 
 theorem rfc_bdn_countBool_all_false (f : Nat → Bool) (lo n : Nat)
     (h : ∀ j, j < n → f (lo + j) = false) :
@@ -551,8 +654,8 @@ theorem both_equilibria_fixed_param_graph {n : Nat} (G : ParamGraph n) :
   · have hVig0 : paramVigCount G paramAllZero u = 0 :=
       rfc_bdn_countFin_zero fun v => Bool.and_false (G.adj u v)
     change paramMajNextBool false (paramVigCount G paramAllZero u) (paramDeg G u) = false
-    rw [hVig0, Nat.mul_zero]
     unfold paramMajNextBool
+    rw [hVig0, Nat.mul_zero]
     rw [if_neg (Nat.not_lt_zero (paramDeg G u))]
     cases Nat.eq_zero_or_pos (paramDeg G u) with
     | inl hZero => rw [hZero, if_neg (Nat.lt_irrefl 0)]
@@ -598,8 +701,8 @@ theorem universal_nucleation_barrier_lower_bound {n : Nat} (G : ParamGraph n)
         rfc_bdn_countFin_zero fun v => by rw [hPrev v, Bool.and_false]
       change paramMajNextBool (paramMajOrbit G seed (k1 + 1) u)
         (paramVigCount G (paramMajOrbit G seed (k1 + 1)) u) (paramDeg G u) = false
-      rw [hPrev u, hVig0, Nat.mul_zero]
       unfold paramMajNextBool
+      rw [hPrev u, hVig0, Nat.mul_zero]
       rw [if_neg (Nat.not_lt_zero (paramDeg G u))]
       cases Nat.eq_zero_or_pos (paramDeg G u) with
       | inl hZero => rw [hZero, if_neg (Nat.lt_irrefl 0)]
@@ -645,6 +748,39 @@ def paramClusterAdjNat (k m u v : Nat) : Bool :=
     if v < c then
       if v * s ≤ u - c then if u - c < (v + 1) * s then true else false else false
     else false
+
+theorem rfc_bdn_clusterAdj_core_core (k m u j : Nat)
+    (hu : u < paramClusterCore k m) (hj : j < paramClusterCore k m) :
+    paramClusterAdjNat k m u j = (if u = j then false else true) := by
+  unfold paramClusterAdjNat
+  dsimp only
+  rw [if_pos hu, if_pos hj]
+
+theorem rfc_bdn_clusterAdj_core_shell (k m u r : Nat)
+    (hu : u < paramClusterCore k m) :
+    paramClusterAdjNat k m u (paramClusterCore k m + r) =
+      (if u * paramClusterSpokes k ≤ r then
+        if r < (u + 1) * paramClusterSpokes k then true else false else false) := by
+  unfold paramClusterAdjNat
+  dsimp only
+  rw [if_pos hu, if_neg (Nat.not_lt_of_ge (Nat.le_add_right (paramClusterCore k m) r)),
+    rfc_bdn_add_sub_cancel_left]
+
+theorem rfc_bdn_clusterAdj_shell_core (k m u j : Nat)
+    (hu : paramClusterCore k m ≤ u) (hj : j < paramClusterCore k m) :
+    paramClusterAdjNat k m u j =
+      (if j * paramClusterSpokes k ≤ u - paramClusterCore k m then
+        if u - paramClusterCore k m < (j + 1) * paramClusterSpokes k then true else false else false) := by
+  unfold paramClusterAdjNat
+  dsimp only
+  rw [if_neg (Nat.not_lt_of_ge hu), if_pos hj]
+
+theorem rfc_bdn_clusterAdj_shell_shell (k m u j : Nat)
+    (hu : paramClusterCore k m ≤ u) (hj : paramClusterCore k m ≤ j) :
+    paramClusterAdjNat k m u j = false := by
+  unfold paramClusterAdjNat
+  dsimp only
+  rw [if_neg (Nat.not_lt_of_ge hu), if_neg (Nat.not_lt_of_ge hj)]
 
 theorem rfc_bdn_clusterAdj_symm (k m u v : Nat) :
     paramClusterAdjNat k m u v = paramClusterAdjNat k m v u := by
@@ -692,36 +828,52 @@ def paramClusterCoreSeed (k m : Nat) : Fin (paramClusterTotal k m) → Bool :=
 
 theorem rfc_bdn_countBool_core_neq (u c : Nat) (hu : u < c) :
     rfcBdnCountBool (fun j => if u = j then false else true) 0 c = c - 1 := by
-  have hSplit1 : c = u + (c - u) := (Nat.add_sub_cancel' (Nat.le_of_lt hu)).symm
-  have hSubPos : 1 ≤ c - u := Nat.sub_pos_of_lt hu
-  have hSplit2 : c - u = 1 + (c - u - 1) := (Nat.add_sub_cancel' hSubPos).symm
-  rw [hSplit1, rfc_bdn_countBool_split]
+  have hSubPos : 1 ≤ c - u := rfc_bdn_sub_pos_of_lt hu
+  have hSplit1 : c = u + (c - u) := (rfc_bdn_add_sub_cancel_le (Nat.le_of_lt hu)).symm
+  have hSplit2 : c - u = 1 + (c - u - 1) := (rfc_bdn_add_sub_cancel_le hSubPos).symm
   have hLeft : rfcBdnCountBool (fun j => if u = j then false else true) 0 u = u := by
     refine rfc_bdn_countBool_all_true _ 0 u fun j hj => ?_
     rw [Nat.zero_add, if_neg (Nat.ne_of_gt hj)]
-  rw [hLeft, hSplit2, rfc_bdn_countBool_split, Nat.zero_add]
   have hMid : rfcBdnCountBool (fun j => if u = j then false else true) u 1 = 0 := by
     refine rfc_bdn_countBool_all_false _ u 1 fun j hj => ?_
-    have hj0 : j = 0 := Nat.eq_zero_of_lt_succ hj
+    have hj0 : j = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hj)
     subst hj0
     rw [Nat.add_zero, if_pos rfl]
   have hRight : rfcBdnCountBool (fun j => if u = j then false else true) (u + 1) (c - u - 1) = c - u - 1 := by
     refine rfc_bdn_countBool_all_true _ (u + 1) (c - u - 1) fun j _ => ?_
     rw [if_neg (Nat.ne_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self u) (Nat.le_add_right (u + 1) j)))]
-  rw [hMid, hRight, Nat.add_zero]
-  have hSum : u + (c - u) = c := Nat.add_sub_cancel' (Nat.le_of_lt hu)
-  rw [Nat.add_comm 1 u]
-  calc u + (c - u - 1) = (u + (c - u)) - 1 := (Nat.add_sub_assoc hSubPos u).symm
+  have hTail : rfcBdnCountBool (fun j => if u = j then false else true) u (c - u) = c - u - 1 := by
+    calc rfcBdnCountBool (fun j => if u = j then false else true) u (c - u)
+        = rfcBdnCountBool (fun j => if u = j then false else true) u (1 + (c - u - 1)) := by
+          rw [← hSplit2]
+      _ = rfcBdnCountBool (fun j => if u = j then false else true) u 1 +
+          rfcBdnCountBool (fun j => if u = j then false else true) (u + 1) (c - u - 1) :=
+          rfc_bdn_countBool_split _ u 1 (c - u - 1)
+      _ = c - u - 1 := by rw [hMid, hRight, Nat.zero_add]
+  have hFull : rfcBdnCountBool (fun j => if u = j then false else true) 0 c = u + (c - u - 1) := by
+    calc rfcBdnCountBool (fun j => if u = j then false else true) 0 c
+        = rfcBdnCountBool (fun j => if u = j then false else true) 0 (u + (c - u)) := by
+          rw [← hSplit1]
+      _ = rfcBdnCountBool (fun j => if u = j then false else true) 0 u +
+          rfcBdnCountBool (fun j => if u = j then false else true) (0 + u) (c - u) :=
+          rfc_bdn_countBool_split _ 0 u (c - u)
+      _ = u + rfcBdnCountBool (fun j => if u = j then false else true) u (c - u) := by
+          rw [hLeft, Nat.zero_add]
+      _ = u + (c - u - 1) := by rw [hTail]
+  have hSum : u + (c - u) = c := rfc_bdn_add_sub_cancel_le (Nat.le_of_lt hu)
+  calc rfcBdnCountBool (fun j => if u = j then false else true) 0 c
+      = u + (c - u - 1) := hFull
+    _ = (u + (c - u)) - 1 := (rfc_bdn_add_sub_assoc hSubPos u).symm
     _ = c - 1 := by rw [hSum]
 
 theorem rfc_bdn_countBool_shell_block (u c s : Nat) (hu : u < c) :
     rfcBdnCountBool (fun j => if u * s ≤ j then if j < (u + 1) * s then true else false else false) 0 (c * s) = s := by
   have hSplitC : c * s = u * s + (c - u) * s := by
-    rw [← Nat.add_mul, Nat.add_sub_cancel' (Nat.le_of_lt hu)]
-  have hSubPos : 1 ≤ c - u := Nat.sub_pos_of_lt hu
+    rw [← rfc_bdn_add_mul, rfc_bdn_add_sub_cancel_le (Nat.le_of_lt hu)]
+  have hSubPos : 1 ≤ c - u := rfc_bdn_sub_pos_of_lt hu
   have hSplitTail : (c - u) * s = s + (c - u - 1) * s := by
-    calc (c - u) * s = (1 + (c - u - 1)) * s := by rw [Nat.add_sub_cancel' hSubPos]
-      _ = 1 * s + (c - u - 1) * s := Nat.add_mul 1 (c - u - 1) s
+    calc (c - u) * s = (1 + (c - u - 1)) * s := by rw [rfc_bdn_add_sub_cancel_le hSubPos]
+      _ = 1 * s + (c - u - 1) * s := rfc_bdn_add_mul 1 (c - u - 1) s
       _ = s + (c - u - 1) * s := by rw [Nat.one_mul]
   rw [hSplitC, rfc_bdn_countBool_split]
   have hPre : rfcBdnCountBool (fun j => if u * s ≤ j then if j < (u + 1) * s then true else false else false) 0 (u * s) = 0 := by
@@ -748,12 +900,13 @@ theorem rfc_bdn_countBool_interval_unique (s : Nat) :
       rfcBdnCountBool (fun j => if j * s ≤ x then if x < (j + 1) * s then true else false else false) 0 c = 1
   | 0, x, hx => False.elim (Nat.not_lt_zero x (by rw [Nat.zero_mul] at hx; exact hx))
   | k + 1, x, hx => by
-    change (if (if k * s ≤ x then if x < (k + 1) * s then true else false else false) then 1 else 0) +
-        rfcBdnCountBool (fun j => if j * s ≤ x then if x < (j + 1) * s then true else false else false) 0 k = 1
+    unfold rfcBdnCountBool
     cases Nat.lt_or_ge x (k * s) with
     | inl hxLt =>
-      rw [if_neg (Nat.not_le_of_gt hxLt)]
-      exact rfc_bdn_countBool_interval_unique s k x hxLt
+      have hNeg : (if k * s ≤ x then if x < (k + 1) * s then true else false else false) = false :=
+        if_neg (Nat.not_le_of_gt hxLt)
+      rw [Nat.zero_add, hNeg, rfc_bdn_countBool_interval_unique s k x hxLt]
+      rfl
     | inr hxGe =>
       have hLast : (if k * s ≤ x then if x < (k + 1) * s then true else false else false) = true := by
         rw [if_pos hxGe, if_pos hx]
@@ -765,7 +918,7 @@ theorem rfc_bdn_countBool_interval_unique (s : Nat) :
         cases Nat.decLe (j * s) x with
         | isTrue hL => rw [if_pos hL, if_neg hNotLt]
         | isFalse hL => rw [if_neg hL]
-      rw [hLast, hPref]
+      rw [Nat.zero_add, hLast, hPref]
       rfl
 
 theorem rfc_bdn_cluster_seed_strict_maj (k m : Nat) (u : Fin (paramClusterTotal k m)) :
@@ -780,15 +933,17 @@ theorem rfc_bdn_cluster_seed_strict_maj (k m : Nat) (u : Fin (paramClusterTotal 
   cases Nat.lt_or_ge u.val c with
   | inl huCore =>
     have hDeg : paramDeg G u = (c - 1) + s := by
-      rw [paramDeg, rfc_bdn_countFin_eq_countBool N _ (fun j => paramClusterAdjNat k m u.val j) (fun _ => rfl)]
+      have hCnt := rfc_bdn_countFin_eq_countBool N (fun v => G.adj u v)
+        (fun j => paramClusterAdjNat k m u.val j) (fun _ => rfl)
+      rw [paramDeg, hCnt]
       change rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j) 0 (c + c * s) = (c - 1) + s
       rw [rfc_bdn_countBool_split]
       have hCorePart : rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j) 0 c = c - 1 := by
         rw [rfc_bdn_countBool_congr (fun j => paramClusterAdjNat k m u.val j)
           (fun j => if u.val = j then false else true) 0 c fun j hj => by
+            dsimp only
             rw [Nat.zero_add]
-            unfold paramClusterAdjNat
-            rw [if_pos huCore, if_pos hj]]
+            exact rfc_bdn_clusterAdj_core_core k m u.val j huCore hj]
         exact rfc_bdn_countBool_core_neq u.val c huCore
       have hShellPart : rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j) c (c * s) = s := by
         have hShift : ∀ f : Nat → Bool, rfcBdnCountBool f c (c * s) =
@@ -808,14 +963,15 @@ theorem rfc_bdn_cluster_seed_strict_maj (k m : Nat) (u : Fin (paramClusterTotal 
           (fun r => paramClusterAdjNat k m u.val (c + r))
           (fun r => if u.val * s ≤ r then if r < (u.val + 1) * s then true else false else false) 0 (c * s)
           fun r _ => by
+            dsimp only
             rw [Nat.zero_add]
-            unfold paramClusterAdjNat
-            rw [if_pos huCore, if_neg (Nat.not_lt_of_ge (Nat.le_add_right c r)), Nat.add_sub_cancel_left c r]]
+            exact rfc_bdn_clusterAdj_core_shell k m u.val r huCore]
         exact rfc_bdn_countBool_shell_block u.val c s huCore
-      rw [hCorePart, hShellPart]
+      rw [Nat.zero_add, hCorePart, hShellPart]
     have hVig : paramVigCount G seed u = c - 1 := by
-      rw [paramVigCount, rfc_bdn_countFin_eq_countBool N _
-        (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) (fun _ => rfl)]
+      have hCnt := rfc_bdn_countFin_eq_countBool N (fun v => G.adj u v && seed v)
+        (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) (fun _ => rfl)
+      rw [paramVigCount, hCnt]
       change rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) 0 (c + c * s) = c - 1
       rw [rfc_bdn_countBool_split]
       have hCorePart : rfcBdnCountBool
@@ -823,15 +979,15 @@ theorem rfc_bdn_cluster_seed_strict_maj (k m : Nat) (u : Fin (paramClusterTotal 
         rw [rfc_bdn_countBool_congr
           (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false))
           (fun j => if u.val = j then false else true) 0 c fun j hj => by
+            dsimp only
             rw [Nat.zero_add, if_pos hj, Bool.and_true]
-            unfold paramClusterAdjNat
-            rw [if_pos huCore, if_pos hj]]
+            exact rfc_bdn_clusterAdj_core_core k m u.val j huCore hj]
         exact rfc_bdn_countBool_core_neq u.val c huCore
       have hShellPart : rfcBdnCountBool
           (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) c (c * s) = 0 :=
         rfc_bdn_countBool_all_false _ c (c * s) fun j _ => by
           rw [if_neg (Nat.not_lt_of_ge (Nat.le_add_right c j)), Bool.and_false]
-      rw [hCorePart, hShellPart, Nat.add_zero]
+      rw [Nat.zero_add, hCorePart, hShellPart, Nat.add_zero]
     have hDegPos : 0 < (c - 1) + s := Nat.add_pos_right (c - 1) (Nat.zero_lt_succ _)
     have hGt : (c - 1) + s < 2 * (c - 1) := by
       have hSC : s < c - 1 := by
@@ -845,27 +1001,29 @@ theorem rfc_bdn_cluster_seed_strict_maj (k m : Nat) (u : Fin (paramClusterTotal 
   | inr huShell =>
     have huLtTot : u.val < c + c * s := u.isLt
     have hxLt : u.val - c < c * s :=
-      Nat.sub_lt_left_of_lt_add huShell (by rw [Nat.add_comm c (c * s)] at huLtTot; exact huLtTot)
+      rfc_bdn_sub_lt_left_of_lt_add huShell huLtTot
     have hDeg : paramDeg G u = 1 := by
-      rw [paramDeg, rfc_bdn_countFin_eq_countBool N _ (fun j => paramClusterAdjNat k m u.val j) (fun _ => rfl)]
+      have hCnt := rfc_bdn_countFin_eq_countBool N (fun v => G.adj u v)
+        (fun j => paramClusterAdjNat k m u.val j) (fun _ => rfl)
+      rw [paramDeg, hCnt]
       change rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j) 0 (c + c * s) = 1
       rw [rfc_bdn_countBool_split]
       have hCorePart : rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j) 0 c = 1 := by
         rw [rfc_bdn_countBool_congr (fun j => paramClusterAdjNat k m u.val j)
           (fun j => if j * s ≤ u.val - c then if u.val - c < (j + 1) * s then true else false else false) 0 c
           fun j hj => by
+            dsimp only
             rw [Nat.zero_add]
-            unfold paramClusterAdjNat
-            rw [if_neg (Nat.not_lt_of_ge huShell), if_pos hj]]
+            exact rfc_bdn_clusterAdj_shell_core k m u.val j huShell hj]
         exact rfc_bdn_countBool_interval_unique s c (u.val - c) hxLt
       have hShellPart : rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j) c (c * s) = 0 :=
-        rfc_bdn_countBool_all_false _ c (c * s) fun j _ => by
-          unfold paramClusterAdjNat
-          rw [if_neg (Nat.not_lt_of_ge huShell), if_neg (Nat.not_lt_of_ge (Nat.le_add_right c j))]
-      rw [hCorePart, hShellPart, Nat.add_zero]
+        rfc_bdn_countBool_all_false _ c (c * s) fun j _ =>
+          rfc_bdn_clusterAdj_shell_shell k m u.val (c + j) huShell (Nat.le_add_right c j)
+      rw [Nat.zero_add, hCorePart, hShellPart, Nat.add_zero]
     have hVig : paramVigCount G seed u = 1 := by
-      rw [paramVigCount, rfc_bdn_countFin_eq_countBool N _
-        (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) (fun _ => rfl)]
+      have hCnt := rfc_bdn_countFin_eq_countBool N (fun v => G.adj u v && seed v)
+        (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) (fun _ => rfl)
+      rw [paramVigCount, hCnt]
       change rfcBdnCountBool (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) 0 (c + c * s) = 1
       rw [rfc_bdn_countBool_split]
       have hCorePart : rfcBdnCountBool
@@ -874,15 +1032,15 @@ theorem rfc_bdn_cluster_seed_strict_maj (k m : Nat) (u : Fin (paramClusterTotal 
           (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false))
           (fun j => if j * s ≤ u.val - c then if u.val - c < (j + 1) * s then true else false else false) 0 c
           fun j hj => by
+            dsimp only
             rw [Nat.zero_add, if_pos hj, Bool.and_true]
-            unfold paramClusterAdjNat
-            rw [if_neg (Nat.not_lt_of_ge huShell), if_pos hj]]
+            exact rfc_bdn_clusterAdj_shell_core k m u.val j huShell hj]
         exact rfc_bdn_countBool_interval_unique s c (u.val - c) hxLt
       have hShellPart : rfcBdnCountBool
           (fun j => paramClusterAdjNat k m u.val j && (if j < c then true else false)) c (c * s) = 0 :=
         rfc_bdn_countBool_all_false _ c (c * s) fun j _ => by
           rw [if_neg (Nat.not_lt_of_ge (Nat.le_add_right c j)), Bool.and_false]
-      rw [hCorePart, hShellPart, Nat.add_zero]
+      rw [Nat.zero_add, hCorePart, hShellPart, Nat.add_zero]
     rw [hDeg, hVig]
     exact ⟨Nat.zero_lt_one, Nat.lt_succ_self 1⟩
 
@@ -908,13 +1066,14 @@ theorem parametric_clustered_minority_nucleation_escape (k m : Nat) :
   have hMinority : 3 * c ≤ N := by
     show 3 * c ≤ c + c * (k + 2)
     have h3 : 3 * c = c + c * 2 := by
-      calc 3 * c = 2 * c + 1 * c := Nat.add_mul 2 1 c
+      calc 3 * c = 2 * c + 1 * c := rfc_bdn_add_mul 2 1 c
         _ = 1 * c + 2 * c := Nat.add_comm (2 * c) (1 * c)
         _ = c + c * 2 := by rw [Nat.one_mul, Nat.mul_comm 2 c]
     rw [h3]
     exact Nat.add_le_add_left (Nat.mul_le_mul_left c (Nat.le_add_left 2 k)) c
   have hSeedCount : rfcBdnCountFin N seed = c := by
-    rw [rfc_bdn_countFin_eq_countBool N seed (fun j => if j < c then true else false) (fun _ => rfl)]
+    have hCnt := rfc_bdn_countFin_eq_countBool N seed (fun j => if j < c then true else false) (fun _ => rfl)
+    rw [hCnt]
     change rfcBdnCountBool (fun j => if j < c then true else false) 0 (c + c * s) = c
     rw [rfc_bdn_countBool_split]
     have hL : rfcBdnCountBool (fun j => if j < c then true else false) 0 c = c :=
@@ -922,7 +1081,7 @@ theorem parametric_clustered_minority_nucleation_escape (k m : Nat) :
     have hR : rfcBdnCountBool (fun j => if j < c then true else false) c (c * s) = 0 :=
       rfc_bdn_countBool_all_false _ c (c * s) fun j _ =>
         if_neg (Nat.not_lt_of_ge (Nat.le_add_right c j))
-    rw [hL, hR, Nat.add_zero]
+    rw [Nat.zero_add, hL, hR, Nat.add_zero]
   have hStep1 : ∀ u, paramMajStep G seed u = true := by
     intro u
     unfold paramMajStep paramMajNextBool
@@ -958,12 +1117,58 @@ def delayedMajStep {n : Nat} (G : ParamGraph n) (hist : Nat → (Fin n → Bool)
     (u : Fin n) : Bool :=
   paramMajNextBool (hist t u) (paramVigCount G (delayedEffState hist delay t) u) (paramDeg G u)
 
-def delayedMajBurstOrbit {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool) (dur delay : Nat) :
-    Nat → (Fin n → Bool)
-  | 0 => if 0 < dur then seed else paramAllZero
-  | t + 1 =>
-    if t + 1 < dur then seed
-    else delayedMajStep G (delayedMajBurstOrbit G seed dur delay) delay t
+def delayedMajHist {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool) (dur delay : Nat) :
+    Nat → (Nat → (Fin n → Bool))
+  | 0 => fun _ => if 0 < dur then seed else paramAllZero
+  | k + 1 =>
+    let prev := delayedMajHist G seed dur delay k
+    fun t =>
+      if t ≤ k then prev t
+      else if t < dur then seed
+      else delayedMajStep G prev delay k
+
+def delayedMajBurstOrbit {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool) (dur delay : Nat)
+    (t : Nat) : Fin n → Bool :=
+  delayedMajHist G seed dur delay t t
+
+theorem rfc_bdn_delayedMajHist_step_eq {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool)
+    (dur delay k s : Nat) (h : s ≤ k) :
+    delayedMajHist G seed dur delay (k + 1) s = delayedMajHist G seed dur delay k s := by
+  change (if s ≤ k then delayedMajHist G seed dur delay k s
+    else if s < dur then seed else delayedMajStep G (delayedMajHist G seed dur delay k) delay k) =
+    delayedMajHist G seed dur delay k s
+  rw [if_pos h]
+
+theorem rfc_bdn_delayedMajHist_add_eq {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool)
+    (dur delay k s d : Nat) (h : s ≤ k) :
+    delayedMajHist G seed dur delay (k + d) s = delayedMajHist G seed dur delay k s := by
+  induction d with
+  | zero => rfl
+  | succ m ih =>
+    rw [← Nat.add_assoc k m 1, rfc_bdn_delayedMajHist_step_eq G seed dur delay (k + m) s
+      (Nat.le_trans h (Nat.le_add_right k m)), ih]
+
+theorem rfc_bdn_delayedMajHist_eq {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool)
+    (dur delay k s : Nat) (h : s ≤ k) :
+    delayedMajHist G seed dur delay k s = delayedMajBurstOrbit G seed dur delay s := by
+  have hSplit : k = s + (k - s) := (rfc_bdn_add_sub_cancel_le h).symm
+  rw [hSplit, rfc_bdn_delayedMajHist_add_eq G seed dur delay s s (k - s) (Nat.le_refl s)]
+  rfl
+
+theorem rfc_bdn_delayedMajBurstOrbit_zero {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool)
+    (dur delay : Nat) :
+    delayedMajBurstOrbit G seed dur delay 0 = if 0 < dur then seed else paramAllZero := rfl
+
+theorem rfc_bdn_delayedMajBurstOrbit_succ {n : Nat} (G : ParamGraph n) (seed : Fin n → Bool)
+    (dur delay j : Nat) :
+    delayedMajBurstOrbit G seed dur delay (j + 1) =
+      if j + 1 < dur then seed
+      else delayedMajStep G (delayedMajHist G seed dur delay j) delay j := by
+  change (if j + 1 ≤ j then delayedMajHist G seed dur delay j (j + 1)
+    else if j + 1 < dur then seed
+    else delayedMajStep G (delayedMajHist G seed dur delay j) delay j) =
+    (if j + 1 < dur then seed else delayedMajStep G (delayedMajHist G seed dur delay j) delay j)
+  rw [if_neg (Nat.not_le_of_gt (Nat.lt_succ_self j))]
 
 /-- **Delay-Induced Nucleation Hysteresis Wall (`delay_induced_nucleation_hysteresis_wall`):**
 On `paramClusteredGraph k m` under non-Markovian delay `delay ≥ 1`:
@@ -986,86 +1191,98 @@ theorem delay_induced_nucleation_hysteresis_wall (k m delay : Nat) (hDelay : 1 �
     | zero => intro _ h1; exact False.elim (Nat.not_succ_le_zero 0 h1)
     | succ j ih =>
       intro u _
-      change (if j + 1 < 1 then seed u else
-        delayedMajStep G (delayedMajBurstOrbit G seed 1 delay) delay j u) = false
-      rw [if_neg (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le j)))]
+      rw [rfc_bdn_delayedMajBurstOrbit_succ,
+        if_neg (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le j)))]
       cases j with
       | zero =>
         unfold delayedMajStep delayedEffState
         have hVig0 : paramVigCount G
-            (fun v => delayedMajBurstOrbit G seed 1 delay 0 v &&
-              (if delay ≤ 0 then delayedMajBurstOrbit G seed 1 delay (0 - delay) v else false)) u = 0 :=
+            (fun v => delayedMajHist G seed 1 delay 0 0 v &&
+              (if delay ≤ 0 then delayedMajHist G seed 1 delay 0 (0 - delay) v else false)) u = 0 :=
           rfc_bdn_countFin_zero fun v => by
+            dsimp only
             rw [if_neg (Nat.not_le_of_gt hDelay), Bool.and_false, Bool.and_false]
-        change paramMajNextBool (delayedMajBurstOrbit G seed 1 delay 0 u)
-          (paramVigCount G (fun v => delayedMajBurstOrbit G seed 1 delay 0 v &&
-            (if delay ≤ 0 then delayedMajBurstOrbit G seed 1 delay (0 - delay) v else false)) u)
+        change paramMajNextBool (delayedMajHist G seed 1 delay 0 0 u)
+          (paramVigCount G (fun v => delayedMajHist G seed 1 delay 0 0 v &&
+            (if delay ≤ 0 then delayedMajHist G seed 1 delay 0 (0 - delay) v else false)) u)
           (paramDeg G u) = false
-        rw [hVig0, Nat.mul_zero]
         unfold paramMajNextBool
-        rw [if_neg (Nat.not_lt_zero (paramDeg G u)), if_pos (rfc_bdn_cluster_seed_strict_maj k m u).1]
+        rw [hVig0, Nat.mul_zero, if_neg (Nat.not_lt_zero (paramDeg G u)),
+          if_pos (rfc_bdn_cluster_seed_strict_maj k m u).1]
       | succ j1 =>
-        have hPrevFalse : ∀ v, delayedMajBurstOrbit G seed 1 delay (j1 + 1) v = false :=
-          fun v => ih v (Nat.succ_le_succ (Nat.zero_le j1))
+        have hPrevFalse : ∀ v, delayedMajHist G seed 1 delay (j1 + 1) (j1 + 1) v = false := by
+          intro v
+          exact ih v (Nat.succ_le_succ (Nat.zero_le j1))
         unfold delayedMajStep delayedEffState
         have hVig0 : paramVigCount G
-            (fun v => delayedMajBurstOrbit G seed 1 delay (j1 + 1) v &&
-              (if delay ≤ j1 + 1 then delayedMajBurstOrbit G seed 1 delay (j1 + 1 - delay) v else false)) u = 0 :=
-          rfc_bdn_countFin_zero fun v => by rw [hPrevFalse v, Bool.false_and, Bool.and_false]
-        change paramMajNextBool (delayedMajBurstOrbit G seed 1 delay (j1 + 1) u)
-          (paramVigCount G (fun v => delayedMajBurstOrbit G seed 1 delay (j1 + 1) v &&
-            (if delay ≤ j1 + 1 then delayedMajBurstOrbit G seed 1 delay (j1 + 1 - delay) v else false)) u)
+            (fun v => delayedMajHist G seed 1 delay (j1 + 1) (j1 + 1) v &&
+              (if delay ≤ j1 + 1 then delayedMajHist G seed 1 delay (j1 + 1) (j1 + 1 - delay) v else false)) u = 0 :=
+          rfc_bdn_countFin_zero fun v => by
+            dsimp only
+            rw [hPrevFalse v, Bool.false_and, Bool.and_false]
+        change paramMajNextBool (delayedMajHist G seed 1 delay (j1 + 1) (j1 + 1) u)
+          (paramVigCount G (fun v => delayedMajHist G seed 1 delay (j1 + 1) (j1 + 1) v &&
+            (if delay ≤ j1 + 1 then delayedMajHist G seed 1 delay (j1 + 1) (j1 + 1 - delay) v else false)) u)
           (paramDeg G u) = false
-        rw [hPrevFalse u, hVig0, Nat.mul_zero]
         unfold paramMajNextBool
-        rw [if_neg (Nat.not_lt_zero (paramDeg G u)), if_pos (rfc_bdn_cluster_seed_strict_maj k m u).1]
+        rw [hPrevFalse u, hVig0, Nat.mul_zero, if_neg (Nat.not_lt_zero (paramDeg G u)),
+          if_pos (rfc_bdn_cluster_seed_strict_maj k m u).1]
   have hHold : ∀ t, t ≤ delay → ∀ u, delayedMajBurstOrbit G seed (delay + 1) delay t u = seed u := by
     intro t ht u
     cases t with
     | zero =>
-      change (if 0 < delay + 1 then seed u else paramAllZero u) = seed u
-      rw [if_pos (Nat.zero_lt_succ delay)]
+      rw [rfc_bdn_delayedMajBurstOrbit_zero, if_pos (Nat.zero_lt_succ delay)]
     | succ t1 =>
-      change (if t1 + 1 < delay + 1 then seed u else _) = seed u
-      rw [if_pos (Nat.lt_succ_of_le ht)]
-  have hLock : ∀ t u, delay + 1 ≤ t → delayedMajBurstOrbit G seed (delay + 1) delay t u = true := by
-    intro t
-    induction t with
-    | zero => intro _ h1; exact False.elim (Nat.not_succ_le_zero delay h1)
-    | succ j ih =>
-      intro u hjGe
-      have hPrevGe : delay ≤ j := Nat.le_of_succ_le_succ hjGe
-      change (if j + 1 < delay + 1 then seed u else
-        delayedMajStep G (delayedMajBurstOrbit G seed (delay + 1) delay) delay j u) = true
-      rw [if_neg (Nat.not_lt_of_ge hjGe)]
-      have hEff : ∀ v, seed v = true →
-          delayedEffState (delayedMajBurstOrbit G seed (delay + 1) delay) delay j v = true := by
-        intro v hvSeed
-        unfold delayedEffState
-        have hCur : delayedMajBurstOrbit G seed (delay + 1) delay j v = true := by
-          cases Nat.lt_or_eq_of_le hPrevGe with
-          | inl hjGt => exact ih v hjGt
-          | inr hjEq => rw [← hjEq, hHold delay (Nat.le_refl delay) v, hvSeed]
-        have hLag : (if delay ≤ j then delayedMajBurstOrbit G seed (delay + 1) delay (j - delay) v else false) = true := by
-          rw [if_pos hPrevGe]
-          cases Nat.lt_or_ge (j - delay) (delay + 1) with
-          | inl hLagLt => rw [hHold (j - delay) (Nat.le_of_lt_succ hLagLt) v, hvSeed]
-          | inr hLagGe => exact ih v hLagGe
-        rw [hCur, hLag]; rfl
-      have hVigGe : paramVigCount G seed u ≤
-          paramVigCount G (delayedEffState (delayedMajBurstOrbit G seed (delay + 1) delay) delay j) u :=
-        rfc_bdn_countFin_mono fun v hAnd => by
-          cases hAdj : G.adj u v with
-          | false => rw [hAdj, Bool.false_and] at hAnd; exact False.elim (Bool.noConfusion hAnd)
-          | true =>
-            cases hs : seed v with
-            | false => rw [hs, Bool.and_false] at hAnd; exact False.elim (Bool.noConfusion hAnd)
-            | true => rw [hAdj, hEff v hs]; rfl
-      have hDegLt : paramDeg G u <
-          2 * paramVigCount G (delayedEffState (delayedMajBurstOrbit G seed (delay + 1) delay) delay j) u :=
-        Nat.lt_of_lt_of_le (rfc_bdn_cluster_seed_strict_maj k m u).2 (Nat.mul_le_mul_left 2 hVigGe)
-      unfold delayedMajStep paramMajNextBool
-      rw [if_pos hDegLt]
+      rw [rfc_bdn_delayedMajBurstOrbit_succ, if_pos (Nat.lt_succ_of_le ht)]
+  have hLockStrong : ∀ n t u, t ≤ n → delay + 1 ≤ t →
+      delayedMajBurstOrbit G seed (delay + 1) delay t u = true := by
+    intro n
+    induction n with
+    | zero =>
+      intro t u ht0 hGe
+      have h0 : t = 0 := Nat.eq_zero_of_le_zero ht0
+      rw [h0] at hGe
+      exact False.elim (Nat.not_succ_le_zero delay hGe)
+    | succ bound ih =>
+      intro t u htm hGe
+      cases t with
+      | zero => exact False.elim (Nat.not_succ_le_zero delay hGe)
+      | succ j =>
+        have hPrevGe : delay ≤ j := Nat.le_of_succ_le_succ hGe
+        have hjLe : j ≤ bound := Nat.le_of_succ_le_succ htm
+        rw [rfc_bdn_delayedMajBurstOrbit_succ, if_neg (Nat.not_lt_of_ge hGe)]
+        have hEff : ∀ v, seed v = true →
+            delayedEffState (delayedMajHist G seed (delay + 1) delay j) delay j v = true := by
+          intro v hvSeed
+          unfold delayedEffState
+          have hCur : delayedMajHist G seed (delay + 1) delay j j v = true := by
+            cases Nat.lt_or_eq_of_le hPrevGe with
+            | inl hjGt => exact ih j v hjLe hjGt
+            | inr hjEq =>
+              change delayedMajBurstOrbit G seed (delay + 1) delay j v = true
+              rw [← hjEq, hHold delay (Nat.le_refl delay) v, hvSeed]
+          have hLag : (if delay ≤ j then delayedMajHist G seed (delay + 1) delay j (j - delay) v else false) = true := by
+            rw [if_pos hPrevGe, rfc_bdn_delayedMajHist_eq G seed (delay + 1) delay j (j - delay) (Nat.sub_le j delay)]
+            cases Nat.lt_or_ge (j - delay) (delay + 1) with
+            | inl hLagLt => rw [hHold (j - delay) (Nat.le_of_lt_succ hLagLt) v, hvSeed]
+            | inr hLagGe => exact ih (j - delay) v (Nat.le_trans (Nat.sub_le j delay) hjLe) hLagGe
+          rw [hCur, hLag]; rfl
+        have hVigGe : paramVigCount G seed u ≤
+            paramVigCount G (delayedEffState (delayedMajHist G seed (delay + 1) delay j) delay j) u :=
+          rfc_bdn_countFin_mono fun v hAnd => by
+            cases hAdj : G.adj u v with
+            | false => rw [hAdj, Bool.false_and] at hAnd; exact False.elim (Bool.noConfusion hAnd)
+            | true =>
+              cases hs : seed v with
+              | false => rw [hs, Bool.and_false] at hAnd; exact False.elim (Bool.noConfusion hAnd)
+              | true => rw [hEff v hs]; rfl
+        have hDegLt : paramDeg G u <
+            2 * paramVigCount G (delayedEffState (delayedMajHist G seed (delay + 1) delay j) delay j) u :=
+          Nat.lt_of_lt_of_le (rfc_bdn_cluster_seed_strict_maj k m u).2 (Nat.mul_le_mul_left 2 hVigGe)
+        unfold delayedMajStep paramMajNextBool
+        rw [if_pos hDegLt]
+  have hLock : ∀ t u, delay + 1 ≤ t → delayedMajBurstOrbit G seed (delay + 1) delay t u = true :=
+    fun t u hGe => hLockStrong t t u (Nat.le_refl t) hGe
   exact ⟨hFade, hHold delay (Nat.le_refl delay), hLock⟩
 
 /-! ## Part 4: Dual Permanent Boundaries (`验 ⊭` and `独 ⊭`) -/
