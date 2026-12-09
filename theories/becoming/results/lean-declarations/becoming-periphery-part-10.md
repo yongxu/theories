@@ -11,59 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 10 of 11
 
-<a id="module-aa4984b42d92"></a>
-
-<details>
-<summary>Item11ConditionedLifting.lean — 34 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean) · [Theory](../../topics/REMAINING-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Lifting`, `Becoming.Relevance`, `Becoming.Direction`, `Becoming.Ranking`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [RemainingFormalClosures.Item11ConditionedLifting.all_lifts_agree_on_singletons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L83) | 83 |
-| [RemainingFormalClosures.Item11ConditionedLifting.unanimous_implies_hoare_and_smyth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L99) | 99 |
-| [RemainingFormalClosures.Item11ConditionedLifting.cross_standpoint_unanimous_iff_liftExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L110) | 110 |
-| [RemainingFormalClosures.Item11ConditionedLifting.unrestricted_widening_lift_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L125) | 125 |
-| [RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lifted_reason_all_standpoints](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L139) | 139 |
-| [RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lift_coherent_excludes_narrowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L158) | 158 |
-| [RemainingFormalClosures.Item11ConditionedLifting.mixed_high_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L196) | 196 |
-| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.fullSig_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L245) | 245 |
-| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l2_widens_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L254) | 254 |
-| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l1_widens_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L261) | 261 |
-| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.mixed_risk_incomparable_under_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L278) | 278 |
-| [RemainingFormalClosures.Item11ConditionedLifting.dead_response_vacuity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L310) | 310 |
-| [RemainingFormalClosures.Item11ConditionedLifting.outcomePrefix_delayed_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L326) | 326 |
-| [RemainingFormalClosures.Item11ConditionedLifting.delayedCatastropheTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L337) | 337 |
-| [RemainingFormalClosures.Item11ConditionedLifting.item11_finite_prefix_cannot_certify_unanimous_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L346) | 346 |
-| [RemainingFormalClosures.Item11ConditionedLifting.item11_lifting_choice_cannot_entail_risk_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L361) | 361 |
-
-Definitions and types:
-
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.HoareLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L66) (L66)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.SmythLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L71) (L71)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.CrossStandpointUnanimous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L76) (L76)
-- `structure` [RemainingFormalClosures.Item11ConditionedLifting.MixedHighSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L185) (L185)
-- `inductive` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.Form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L221) (L221)
-- `inductive` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.Cond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L223) (L223)
-- `inductive` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.RiskAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L225) (L225)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.web](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L227) (L227)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.stepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L236) (L236)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.riskFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L240) (L240)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.fullSig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L243) (L243)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.retainsAddsBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L247) (L247)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L250) (L250)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L251) (L251)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L252) (L252)
-- `structure` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.MixedUnrestrictedWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L269) (L269)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.outcomePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L319) (L319)
-- `def` [RemainingFormalClosures.Item11ConditionedLifting.delayedCatastropheTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L323) (L323)
-
-</details>
-
 <a id="module-aa72da0675bd"></a>
 
 <details>
@@ -4440,6 +4387,92 @@ Definitions and types:
 - `structure` [StructuralRecurrence.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L204) (L204)
 - `def` [StructuralRecurrence.firstMatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L213) (L213)
 - `def` [StructuralRecurrence.BoolEquiv.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L266) (L266)
+
+</details>
+
+<a id="module-8d266d1ceb40"></a>
+
+<details>
+<summary>VitalitySpectrum.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean`
+
+Imports: `Becoming.Kernel.Modal`, `StructuralRecurrence.DynamicalVitality`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.spectrumLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L65) | 65 |
+| [StructuralRecurrence.spectrumLe_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L68) | 68 |
+| [StructuralRecurrence.l1_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L76) | 76 |
+| [StructuralRecurrence.l2_implies_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L77) | 77 |
+| [StructuralRecurrence.l3_implies_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L78) | 78 |
+| [StructuralRecurrence.l4_implies_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L79) | 79 |
+| [StructuralRecurrence.a2_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L80) | 80 |
+| [StructuralRecurrence.l3_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L81) | 81 |
+| [StructuralRecurrence.l4_implies_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L82) | 82 |
+| [StructuralRecurrence.l4_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L84) | 84 |
+| [StructuralRecurrence.l4_iff_l2_and_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L87) | 87 |
+| [StructuralRecurrence.l0_separates_from_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L94) | 94 |
+| [StructuralRecurrence.l1_separates_from_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L99) | 99 |
+| [StructuralRecurrence.l2_separates_from_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L104) | 104 |
+| [StructuralRecurrence.l3_separates_from_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L109) | 109 |
+| [StructuralRecurrence.a1_separates_from_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L114) | 114 |
+| [StructuralRecurrence.a2_without_l2_software_agent_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L122) | 122 |
+| [StructuralRecurrence.l2_a2_poset_incomparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L129) | 129 |
+| [StructuralRecurrence.l4_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L138) | 138 |
+| [StructuralRecurrence.l3_lossy_summary_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L146) | 146 |
+| [StructuralRecurrence.l4_refined_readout_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L156) | 156 |
+| [StructuralRecurrence.l3_blind_vs_l4_separates_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L170) | 170 |
+
+Definitions and types:
+
+- `def` [StructuralRecurrence.MeetsL0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L28) (L28)
+- `def` [StructuralRecurrence.MeetsL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L32) (L32)
+- `def` [StructuralRecurrence.MeetsL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L36) (L36)
+- `def` [StructuralRecurrence.MeetsA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L40) (L40)
+- `def` [StructuralRecurrence.MeetsA2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L45) (L45)
+- `def` [StructuralRecurrence.MeetsL3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L49) (L49)
+- `def` [StructuralRecurrence.MeetsL4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L53) (L53)
+- `def` [StructuralRecurrence.SpectrumLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L58) (L58)
+- `inductive` [StructuralRecurrence.DrainState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L163) (L163)
+- `inductive` [StructuralRecurrence.Orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L183) (L183)
+
+</details>
+
+<a id="module-27c14d1c7238"></a>
+
+<details>
+<summary>Witnesses.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean`
+
+Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.VitalitySpectrum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrence.Witnesses.renewal_without_classUnceasing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L29) | 29 |
+| [StructuralRecurrence.Witnesses.dynamics_not_entails_wanting_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L50) | 50 |
+| [StructuralRecurrence.Witnesses.isEvenNat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L81) | 81 |
+| [StructuralRecurrence.Witnesses.isEvenNat_two_mul_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L85) | 85 |
+| [StructuralRecurrence.Witnesses.memoryless_writeback_diverse_lives_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L119) | 119 |
+| [StructuralRecurrence.Witnesses.activeAgree_preserving_truncated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L165) | 165 |
+| [StructuralRecurrence.Witnesses.truncated_not_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L172) | 172 |
+| [StructuralRecurrence.Witnesses.finite_prefix_cannot_certify_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L185) | 185 |
+
+Definitions and types:
+
+- `inductive` [StructuralRecurrence.Witnesses.WantChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L43) (L43)
+- `inductive` [StructuralRecurrence.Witnesses.PairCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L65) (L65)
+- `def` [StructuralRecurrence.Witnesses.isEvenNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L71) (L71)
+- `def` [StructuralRecurrence.Witnesses.altContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L78) (L78)
+- `def` [StructuralRecurrence.Witnesses.preservingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L91) (L91)
+- `def` [StructuralRecurrence.Witnesses.drainingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L102) (L102)
+- `def` [StructuralRecurrence.Witnesses.ActiveAgreeUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L154) (L154)
+- `def` [StructuralRecurrence.Witnesses.truncatedAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L158) (L158)
 
 </details>
 

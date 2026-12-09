@@ -11,21 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 11
 
-<a id="module-a83553884c78"></a>
-
-<details>
-<summary>InstitutionalDynamics.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean`
-
-Imports: `InstitutionalDynamics.ExitVsVoiceFeedback`, `InstitutionalDynamics.GenerationalRateRace`, `InstitutionalDynamics.PowerSplittingConsensus`, `InstitutionalDynamics.BeliefPublicKnowledge`, `InstitutionalDynamics.HabituationAndHormesis`, `InstitutionalDynamics.ObserverPerturbationAndPresence`, `InstitutionalDynamics.InstitutionalCyclesAndPlurality`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-407a0e145a28"></a>
 
 <details>
@@ -3028,49 +3013,51 @@ Definitions and types:
 <a id="module-0ea007c157d7"></a>
 
 <details>
-<summary>LorentzianSpacetimeGravity.lean — 30 explicit declarations</summary>
+<summary>LorentzianSpacetimeGravity.lean — 32 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean`
 
-Imports: `LorentzianSpacetimeGravity.LorentzianLengthAndRadar`, `LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone`, `LorentzianSpacetimeGravity.PalatiniVariation`, `LorentzianSpacetimeGravity.FourDimAndSyntheticTCD`, `LorentzianSpacetimeGravity.BusemannAndEllipticSplitting`, `LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`, `CausalFlowPhysics.CurieWeissSSB`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `GravityAttractionBridge.WeakFieldPoissonNewton`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `CFP9AnalyticFrontiers.UnifiedMotherLaw`, `Mathlib.Tactic`
+Imports: `LorentzianSpacetimeGravity.LorentzianLengthAndRadar`, `LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone`, `LorentzianSpacetimeGravity.PalatiniVariation`, `LorentzianSpacetimeGravity.FourDimAndSyntheticTCD`, `LorentzianSpacetimeGravity.BusemannAndEllipticSplitting`, `LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge`, `LorentzianSpacetimeGravity.C01AlexandrovRadarChartPeel`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`, `CausalFlowPhysics.CurieWeissSSB`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `GravityAttractionBridge.WeakFieldPoissonNewton`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `CFP9AnalyticFrontiers.UnifiedMotherLaw`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L245) | 245 |
-| [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L285) | 285 |
-| [LorentzianSpacetimeGravity.unified_spacetime_gravity_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L315) | 315 |
-| [LorentzianSpacetimeGravity.scale_window_mother_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L379) | 379 |
-| [LorentzianSpacetimeGravity.planckWallDeviation_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L406) | 406 |
-| [LorentzianSpacetimeGravity.planckWallDeviation_breaks_subplanck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L414) | 414 |
-| [LorentzianSpacetimeGravity.screenedNegativeRicciProfile_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L445) | 445 |
-| [LorentzianSpacetimeGravity.screenedNegativeRicciProfile_breaks_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L450) | 450 |
-| [LorentzianSpacetimeGravity.lorentzian_spacetime_finite_window_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L495) | 495 |
-| [LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L544) | 544 |
-| [LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L570) | 570 |
-| [LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L579) | 579 |
-| [LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L610) | 610 |
+| [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L246) | 246 |
+| [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L286) | 286 |
+| [LorentzianSpacetimeGravity.unified_spacetime_gravity_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L316) | 316 |
+| [LorentzianSpacetimeGravity.scale_window_mother_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L380) | 380 |
+| [LorentzianSpacetimeGravity.planckWallDeviation_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L407) | 407 |
+| [LorentzianSpacetimeGravity.planckWallDeviation_breaks_subplanck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L415) | 415 |
+| [LorentzianSpacetimeGravity.screenedNegativeRicciProfile_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L446) | 446 |
+| [LorentzianSpacetimeGravity.screenedNegativeRicciProfile_breaks_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L451) | 451 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_finite_window_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L496) | 496 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L545) | 545 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L571) | 571 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L580) | 580 |
+| [LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L611) | 611 |
+| [LorentzianSpacetimeGravity.c01_radar_synthesis_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L643) | 643 |
 
 Definitions and types:
 
-- `structure` [LorentzianSpacetimeGravity.LorentzianSpacetimeGravityConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L88) (L88)
-- `def` [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L130) (L130)
-- `structure` [LorentzianSpacetimeGravity.LorentzianSpacetimeGravityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L179) (L179)
-- `structure` [LorentzianSpacetimeGravity.UnifiedSpacetimeGravityChainResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L293) (L293)
-- `structure` [LorentzianSpacetimeGravity.ScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L347) (L347)
-- `def` [LorentzianSpacetimeGravity.canonicalScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L353) (L353)
-- `def` [LorentzianSpacetimeGravity.scaleWindowMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L361) (L361)
-- `def` [LorentzianSpacetimeGravity.scaleWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L395) (L395)
-- `def` [LorentzianSpacetimeGravity.EternalContinuumScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L399) (L399)
-- `def` [LorentzianSpacetimeGravity.planckWallDeviation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L403) (L403)
-- `def` [LorentzianSpacetimeGravity.ricciWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L434) (L434)
-- `def` [LorentzianSpacetimeGravity.globalNonnegRicci](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L438) (L438)
-- `def` [LorentzianSpacetimeGravity.screenedNegativeRicciProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L442) (L442)
-- `structure` [LorentzianSpacetimeGravity.LorentzianEmpiricalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L464) (L464)
-- `structure` [LorentzianSpacetimeGravity.LorentzianOpenFrontiersUnentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L529) (L529)
-- `def` [LorentzianSpacetimeGravity.lorentzianSpacetimeEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L557) (L557)
-- `structure` [LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L596) (L596)
+- `structure` [LorentzianSpacetimeGravity.LorentzianSpacetimeGravityConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L89) (L89)
+- `def` [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L131) (L131)
+- `structure` [LorentzianSpacetimeGravity.LorentzianSpacetimeGravityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L180) (L180)
+- `structure` [LorentzianSpacetimeGravity.UnifiedSpacetimeGravityChainResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L294) (L294)
+- `structure` [LorentzianSpacetimeGravity.ScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L348) (L348)
+- `def` [LorentzianSpacetimeGravity.canonicalScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L354) (L354)
+- `def` [LorentzianSpacetimeGravity.scaleWindowMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L362) (L362)
+- `def` [LorentzianSpacetimeGravity.scaleWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L396) (L396)
+- `def` [LorentzianSpacetimeGravity.EternalContinuumScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L400) (L400)
+- `def` [LorentzianSpacetimeGravity.planckWallDeviation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L404) (L404)
+- `def` [LorentzianSpacetimeGravity.ricciWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L435) (L435)
+- `def` [LorentzianSpacetimeGravity.globalNonnegRicci](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L439) (L439)
+- `def` [LorentzianSpacetimeGravity.screenedNegativeRicciProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L443) (L443)
+- `structure` [LorentzianSpacetimeGravity.LorentzianEmpiricalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L465) (L465)
+- `structure` [LorentzianSpacetimeGravity.LorentzianOpenFrontiersUnentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L530) (L530)
+- `def` [LorentzianSpacetimeGravity.lorentzianSpacetimeEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L558) (L558)
+- `structure` [LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L597) (L597)
+- `structure` [LorentzianSpacetimeGravity.C01RadarChartSynthesisResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L620) (L620)
 
 </details>
 
@@ -3137,6 +3124,43 @@ Definitions and types:
 - `structure` [LorentzianSpacetimeGravity.TangentConeOpenConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1214) (L1214)
 - `def` [LorentzianSpacetimeGravity.tangentConeOpenConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1221) (L1221)
 - `def` [LorentzianSpacetimeGravity.TangentConeDescriptiveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1229) (L1229)
+
+</details>
+
+<a id="module-c5489ce42997"></a>
+
+<details>
+<summary>C01AlexandrovRadarChartPeel.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean`
+
+Imports: `LorentzianSpacetimeGravity.LorentzianLengthAndRadar`, `LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone`, `LorentzianSpacetimeGravity.FourDimAndSyntheticTCD`, `Mathlib.Data.Real.Basic`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LorentzianSpacetimeGravity.radarSplitting_derives_tangentConeUnique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L70) | 70 |
+| [LorentzianSpacetimeGravity.c01_radar_splitting_gives_local_chart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L122) | 122 |
+| [LorentzianSpacetimeGravity.abs_diff_coord2_le_zigzagNullLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L174) | 174 |
+| [LorentzianSpacetimeGravity.realRadarDist_minkowski2D_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L195) | 195 |
+| [LorentzianSpacetimeGravity.minkowski2D_radar_witness_gives_local_chart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L330) | 330 |
+| [LorentzianSpacetimeGravity.branching_excess_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L354) | 354 |
+| [LorentzianSpacetimeGravity.nonzero_branching_excess_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L381) | 381 |
+| [LorentzianSpacetimeGravity.finite_scale_window_radar_cannot_certify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L402) | 402 |
+| [LorentzianSpacetimeGravity.c01_radar_chart_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L415) | 415 |
+
+Definitions and types:
+
+- `structure` [LorentzianSpacetimeGravity.RadarFrameSplittingData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L49) (L49)
+- `def` [LorentzianSpacetimeGravity.radarSplittingToTCD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L109) (L109)
+- `structure` [LorentzianSpacetimeGravity.BusemannAnchorFrameData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L136) (L136)
+- `def` [LorentzianSpacetimeGravity.busemannAnchors_to_radarSplitting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L155) (L155)
+- `def` [LorentzianSpacetimeGravity.mink2DSupDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L281) (L281)
+- `def` [LorentzianSpacetimeGravity.minkowski2DBusemannWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L286) (L286)
+- `def` [LorentzianSpacetimeGravity.minkowski2DRadarSplittingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L324) (L324)
+- `def` [LorentzianSpacetimeGravity.radarScaleTruncate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L343) (L343)
+- `def` [LorentzianSpacetimeGravity.HasVanishingSplittingExcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean#L347) (L347)
 
 </details>
 

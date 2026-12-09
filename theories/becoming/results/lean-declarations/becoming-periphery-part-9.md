@@ -11,56 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 11
 
-<a id="module-1010a9c3bace"></a>
-
-<details>
-<summary>ObjectiveCollapseBounds.lean — 31 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean`
-
-Imports: `QuantumOperatorLayer`, `QuantumOperatorLayer.QuantumL3`, `CausalFlowPhysics.InternalEntropyProduction`, `CausalFlowPhysics.DecoherenceAndClassicality`, `CausalSpaceProjection.ProjectionTaxonomy`, `CausalSpaceProjection.SituationalDiscrimination`, `InevitableLaws.WaveParticleComplementarity`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOnticFoundations.collapseEnvProb_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L67) | 67 |
-| [QuantumOnticFoundations.collapseEnvProb_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L75) | 75 |
-| [QuantumOnticFoundations.collapse_complex_sqrt_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L82) | 82 |
-| [QuantumOnticFoundations.collapseChannel_apply_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L118) | 118 |
-| [QuantumOnticFoundations.collapseChannel_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L147) | 147 |
-| [QuantumOnticFoundations.collapseChannel_offdiag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L154) | 154 |
-| [QuantumOnticFoundations.collapseChannel_zero_eq_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L161) | 161 |
-| [QuantumOnticFoundations.collapseChannel_semigroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L173) | 173 |
-| [QuantumOnticFoundations.collapse_visibility_eq_exp_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L197) | 197 |
-| [QuantumOnticFoundations.collapse_traceDist_from_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L225) | 225 |
-| [QuantumOnticFoundations.collapse_rate_upper_bound_from_visibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L296) | 296 |
-| [QuantumOnticFoundations.collapse_stinespring_cz_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L321) | 321 |
-| [QuantumOnticFoundations.collapse_entropy_production_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L358) | 358 |
-| [QuantumOnticFoundations.collapseHeating_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L450) | 450 |
-| [QuantumOnticFoundations.CollapseModelParams.planckScale_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L475) | 475 |
-| [QuantumOnticFoundations.pureUnitaryStructureLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L497) | 497 |
-| [QuantumOnticFoundations.collapse_scale_paramIndep_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L507) | 507 |
-| [QuantumOnticFoundations.ketPlus_projXPlus_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L537) | 537 |
-| [QuantumOnticFoundations.collapse_ketPlus_projXPlus_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L544) | 544 |
-| [QuantumOnticFoundations.pure_label_vs_falsifiable_collapse_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L594) | 594 |
-| [QuantumOnticFoundations.collapse_blind_on_pointer_only_or_zero_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L616) | 616 |
-
-Definitions and types:
-
-- `def` [QuantumOnticFoundations.collapseEnvProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L64) (L64)
-- `def` [QuantumOnticFoundations.collapseChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L87) (L87)
-- `def` [QuantumOnticFoundations.collapseApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L114) (L114)
-- `def` [QuantumOnticFoundations.collapseEnvBath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L191) (L191)
-- `def` [QuantumOnticFoundations.collapseHeatingDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L447) (L447)
-- `structure` [QuantumOnticFoundations.CollapseModelParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L459) (L459)
-- `def` [QuantumOnticFoundations.CollapseModelParams.planckScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L472) (L472)
-- `structure` [QuantumOnticFoundations.UnitaryDynamicsContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L482) (L482)
-- `def` [QuantumOnticFoundations.PureUnitaryStructureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L490) (L490)
-- `def` [QuantumOnticFoundations.collapsePointerSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L564) (L564)
-
-</details>
-
 <a id="module-dc66acd4c688"></a>
 
 <details>
@@ -4230,6 +4180,59 @@ Definitions and types:
 - `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L698) (L698)
 - `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L741) (L741)
 - `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L745) (L745)
+
+</details>
+
+<a id="module-aa4984b42d92"></a>
+
+<details>
+<summary>Item11ConditionedLifting.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean) · [Theory](../../topics/REMAINING-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Lifting`, `Becoming.Relevance`, `Becoming.Direction`, `Becoming.Ranking`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RemainingFormalClosures.Item11ConditionedLifting.all_lifts_agree_on_singletons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L83) | 83 |
+| [RemainingFormalClosures.Item11ConditionedLifting.unanimous_implies_hoare_and_smyth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L99) | 99 |
+| [RemainingFormalClosures.Item11ConditionedLifting.cross_standpoint_unanimous_iff_liftExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L110) | 110 |
+| [RemainingFormalClosures.Item11ConditionedLifting.unrestricted_widening_lift_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L125) | 125 |
+| [RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lifted_reason_all_standpoints](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L139) | 139 |
+| [RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lift_coherent_excludes_narrowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L158) | 158 |
+| [RemainingFormalClosures.Item11ConditionedLifting.mixed_high_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L196) | 196 |
+| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.fullSig_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L245) | 245 |
+| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l2_widens_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L254) | 254 |
+| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l1_widens_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L261) | 261 |
+| [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.mixed_risk_incomparable_under_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L278) | 278 |
+| [RemainingFormalClosures.Item11ConditionedLifting.dead_response_vacuity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L310) | 310 |
+| [RemainingFormalClosures.Item11ConditionedLifting.outcomePrefix_delayed_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L326) | 326 |
+| [RemainingFormalClosures.Item11ConditionedLifting.delayedCatastropheTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L337) | 337 |
+| [RemainingFormalClosures.Item11ConditionedLifting.item11_finite_prefix_cannot_certify_unanimous_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L346) | 346 |
+| [RemainingFormalClosures.Item11ConditionedLifting.item11_lifting_choice_cannot_entail_risk_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L361) | 361 |
+
+Definitions and types:
+
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.HoareLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L66) (L66)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.SmythLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L71) (L71)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.CrossStandpointUnanimous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L76) (L76)
+- `structure` [RemainingFormalClosures.Item11ConditionedLifting.MixedHighSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L185) (L185)
+- `inductive` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.Form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L221) (L221)
+- `inductive` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.Cond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L223) (L223)
+- `inductive` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.RiskAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L225) (L225)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.web](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L227) (L227)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.stepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L236) (L236)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.riskFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L240) (L240)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.fullSig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L243) (L243)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.retainsAddsBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L247) (L247)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L250) (L250)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L251) (L251)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L252) (L252)
+- `structure` [RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.MixedUnrestrictedWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L269) (L269)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.outcomePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L319) (L319)
+- `def` [RemainingFormalClosures.Item11ConditionedLifting.delayedCatastropheTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean#L323) (L323)
 
 </details>
 

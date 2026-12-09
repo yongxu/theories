@@ -11,92 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 11 of 11
 
-<a id="module-8d266d1ceb40"></a>
-
-<details>
-<summary>VitalitySpectrum.lean — 32 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean`
-
-Imports: `Becoming.Kernel.Modal`, `StructuralRecurrence.DynamicalVitality`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [StructuralRecurrence.spectrumLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L65) | 65 |
-| [StructuralRecurrence.spectrumLe_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L68) | 68 |
-| [StructuralRecurrence.l1_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L76) | 76 |
-| [StructuralRecurrence.l2_implies_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L77) | 77 |
-| [StructuralRecurrence.l3_implies_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L78) | 78 |
-| [StructuralRecurrence.l4_implies_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L79) | 79 |
-| [StructuralRecurrence.a2_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L80) | 80 |
-| [StructuralRecurrence.l3_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L81) | 81 |
-| [StructuralRecurrence.l4_implies_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L82) | 82 |
-| [StructuralRecurrence.l4_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L84) | 84 |
-| [StructuralRecurrence.l4_iff_l2_and_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L87) | 87 |
-| [StructuralRecurrence.l0_separates_from_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L94) | 94 |
-| [StructuralRecurrence.l1_separates_from_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L99) | 99 |
-| [StructuralRecurrence.l2_separates_from_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L104) | 104 |
-| [StructuralRecurrence.l3_separates_from_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L109) | 109 |
-| [StructuralRecurrence.a1_separates_from_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L114) | 114 |
-| [StructuralRecurrence.a2_without_l2_software_agent_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L122) | 122 |
-| [StructuralRecurrence.l2_a2_poset_incomparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L129) | 129 |
-| [StructuralRecurrence.l4_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L138) | 138 |
-| [StructuralRecurrence.l3_lossy_summary_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L146) | 146 |
-| [StructuralRecurrence.l4_refined_readout_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L156) | 156 |
-| [StructuralRecurrence.l3_blind_vs_l4_separates_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L170) | 170 |
-
-Definitions and types:
-
-- `def` [StructuralRecurrence.MeetsL0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L28) (L28)
-- `def` [StructuralRecurrence.MeetsL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L32) (L32)
-- `def` [StructuralRecurrence.MeetsL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L36) (L36)
-- `def` [StructuralRecurrence.MeetsA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L40) (L40)
-- `def` [StructuralRecurrence.MeetsA2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L45) (L45)
-- `def` [StructuralRecurrence.MeetsL3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L49) (L49)
-- `def` [StructuralRecurrence.MeetsL4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L53) (L53)
-- `def` [StructuralRecurrence.SpectrumLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L58) (L58)
-- `inductive` [StructuralRecurrence.DrainState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L163) (L163)
-- `inductive` [StructuralRecurrence.Orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L183) (L183)
-
-</details>
-
-<a id="module-27c14d1c7238"></a>
-
-<details>
-<summary>Witnesses.lean — 16 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean`
-
-Imports: `StructuralRecurrence.Core`, `StructuralRecurrence.VitalitySpectrum`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [StructuralRecurrence.Witnesses.renewal_without_classUnceasing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L29) | 29 |
-| [StructuralRecurrence.Witnesses.dynamics_not_entails_wanting_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L50) | 50 |
-| [StructuralRecurrence.Witnesses.isEvenNat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L81) | 81 |
-| [StructuralRecurrence.Witnesses.isEvenNat_two_mul_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L85) | 85 |
-| [StructuralRecurrence.Witnesses.memoryless_writeback_diverse_lives_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L119) | 119 |
-| [StructuralRecurrence.Witnesses.activeAgree_preserving_truncated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L165) | 165 |
-| [StructuralRecurrence.Witnesses.truncated_not_classUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L172) | 172 |
-| [StructuralRecurrence.Witnesses.finite_prefix_cannot_certify_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L185) | 185 |
-
-Definitions and types:
-
-- `inductive` [StructuralRecurrence.Witnesses.WantChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L43) (L43)
-- `inductive` [StructuralRecurrence.Witnesses.PairCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L65) (L65)
-- `def` [StructuralRecurrence.Witnesses.isEvenNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L71) (L71)
-- `def` [StructuralRecurrence.Witnesses.altContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L78) (L78)
-- `def` [StructuralRecurrence.Witnesses.preservingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L91) (L91)
-- `def` [StructuralRecurrence.Witnesses.drainingWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L102) (L102)
-- `def` [StructuralRecurrence.Witnesses.ActiveAgreeUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L154) (L154)
-- `def` [StructuralRecurrence.Witnesses.truncatedAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean#L158) (L158)
-
-</details>
-
 <a id="module-bb5aa3867ba2"></a>
 
 <details>
@@ -902,32 +816,32 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean`
 
-Imports: `TypeIIIQNEC.HalfSidedModularInclusion`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `TypeIIIQNEC.RaychaudhuriCLPWBackreaction`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
+Imports: `TypeIIIQNEC.HalfSidedModularInclusion`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `TypeIIIQNEC.RaychaudhuriCLPWBackreaction`, `TypeIIIQNEC.B04KMSStripAndNonAbelianQNEC`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [TypeIIIQNEC.typeIIIQNECLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L108) | 108 |
-| [TypeIIIQNEC.typeIIIQNECLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L135) | 135 |
-| [TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L164) | 164 |
-| [TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L196) | 196 |
-| [TypeIIIQNEC.finite_cut_prefix_cannot_certify_typeIII_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L217) | 217 |
-| [TypeIIIQNEC.typeIII_qnec_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L239) | 239 |
-| [TypeIIIQNEC.typeIII_qnec_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L249) | 249 |
+| [TypeIIIQNEC.typeIIIQNECLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L109) | 109 |
+| [TypeIIIQNEC.typeIIIQNECLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L136) | 136 |
+| [TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L165) | 165 |
+| [TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L197) | 197 |
+| [TypeIIIQNEC.finite_cut_prefix_cannot_certify_typeIII_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L218) | 218 |
+| [TypeIIIQNEC.typeIII_qnec_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L240) | 240 |
+| [TypeIIIQNEC.typeIII_qnec_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L250) | 250 |
 
 Definitions and types:
 
-- `structure` [TypeIIIQNEC.TypeIIIQNECConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L75) (L75)
-- `structure` [TypeIIIQNEC.TypeIIIQNECLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L90) (L90)
-- `def` [TypeIIIQNEC.typeIIIQNECConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L124) (L124)
-- `structure` [TypeIIIQNEC.FourDInteractingQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L145) (L145)
-- `def` [TypeIIIQNEC.unproved4DInteractingQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L150) (L150)
-- `def` [TypeIIIQNEC.TypeIIIQNECWith4DQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L155) (L155)
-- `def` [TypeIIIQNEC.FourDInteractingQFTCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L158) (L158)
-- `structure` [TypeIIIQNEC.CurvedSpacetimeQFCSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L176) (L176)
-- `def` [TypeIIIQNEC.unprovedCurvedQFC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L181) (L181)
-- `def` [TypeIIIQNEC.TypeIIIQNECWithCurvedQFC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L186) (L186)
-- `def` [TypeIIIQNEC.CurvedSpacetimeQFCCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L189) (L189)
-- `def` [TypeIIIQNEC.typeIIIQNECBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L226) (L226)
+- `structure` [TypeIIIQNEC.TypeIIIQNECConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L76) (L76)
+- `structure` [TypeIIIQNEC.TypeIIIQNECLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L91) (L91)
+- `def` [TypeIIIQNEC.typeIIIQNECConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L125) (L125)
+- `structure` [TypeIIIQNEC.FourDInteractingQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L146) (L146)
+- `def` [TypeIIIQNEC.unproved4DInteractingQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L151) (L151)
+- `def` [TypeIIIQNEC.TypeIIIQNECWith4DQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L156) (L156)
+- `def` [TypeIIIQNEC.FourDInteractingQFTCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L159) (L159)
+- `structure` [TypeIIIQNEC.CurvedSpacetimeQFCSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L177) (L177)
+- `def` [TypeIIIQNEC.unprovedCurvedQFC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L182) (L182)
+- `def` [TypeIIIQNEC.TypeIIIQNECWithCurvedQFC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L187) (L187)
+- `def` [TypeIIIQNEC.CurvedSpacetimeQFCCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L190) (L190)
+- `def` [TypeIIIQNEC.typeIIIQNECBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean#L227) (L227)
 
 </details>
 
@@ -958,6 +872,107 @@ Definitions and types:
 - `structure` [TypeIIIQNEC.NullCutArakiSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L66) (L66)
 - `def` [TypeIIIQNEC.canonicalNullCutArakiSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L89) (L89)
 - `structure` [TypeIIIQNEC.TypeIIITraceVsArakiSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean#L432) (L432)
+
+</details>
+
+<a id="module-64fd720a3531"></a>
+
+<details>
+<summary>B04KMSStripAndNonAbelianQNEC.lean — 82 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean`
+
+Imports: `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `UmegakiDPI.Corollaries`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Topology.Order.IntermediateValue`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TypeIIIQNEC.b04_qnec_from_kms_modular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L138) | 138 |
+| [TypeIIIQNEC.kmsModular_local_window_sum_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L160) | 160 |
+| [TypeIIIQNEC.lamHalf_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L189) | 189 |
+| [TypeIIIQNEC.diagState_prodQubitDist_mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L219) | 219 |
+| [TypeIIIQNEC.klDiv_prodQubitDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L232) | 232 |
+| [TypeIIIQNEC.singleSiteHalfKL_at_two_thirds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L326) | 326 |
+| [TypeIIIQNEC.singleSiteHalfCap_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L330) | 330 |
+| [TypeIIIQNEC.singleSiteHalfKL_continuousOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L349) | 349 |
+| [TypeIIIQNEC.singleSiteHalfKL_strictMonoOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L367) | 367 |
+| [TypeIIIQNEC.invSingleSiteHalfKL_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L420) | 420 |
+| [TypeIIIQNEC.invSingleSiteHalfKL_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L430) | 430 |
+| [TypeIIIQNEC.expSliceCap_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L446) | 446 |
+| [TypeIIIQNEC.expSliceCap_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L451) | 451 |
+| [TypeIIIQNEC.expSliceCap_sum_eq_min](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L457) | 457 |
+| [TypeIIIQNEC.expSiteProb_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L495) | 495 |
+| [TypeIIIQNEC.expSiteProb_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L505) | 505 |
+| [TypeIIIQNEC.expSiteProb_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L510) | 510 |
+| [TypeIIIQNEC.powersCylinderState_eq_diagState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L528) | 528 |
+| [TypeIIIQNEC.tensorQubitKraus_apply_tensorProdMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L563) | 563 |
+| [TypeIIIQNEC.partialTrace_tensorQubitKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L582) | 582 |
+| [TypeIIIQNEC.qubitDepolarizeToPowers_apply_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L988) | 988 |
+| [TypeIIIQNEC.expDepolFraction_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1097) | 1097 |
+| [TypeIIIQNEC.expSiteDepolChannel_apply_expSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1117) | 1117 |
+| [TypeIIIQNEC.expSiteDepolChannel_apply_powers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1169) | 1169 |
+| [TypeIIIQNEC.cylinderStateSeq_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1216) | 1216 |
+| [TypeIIIQNEC.expResChannel_apply_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1224) | 1224 |
+| [TypeIIIQNEC.expResChannel_apply_ref](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1236) | 1236 |
+| [TypeIIIQNEC.expSliceSeq_bddAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1249) | 1249 |
+| [TypeIIIQNEC.expSliceSeq_relEnt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1267) | 1267 |
+| [TypeIIIQNEC.expNullCut_second_deriv_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1345) | 1345 |
+| [TypeIIIQNEC.blockMat_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1368) | 1368 |
+| [TypeIIIQNEC.blockMat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1384) | 1384 |
+| [TypeIIIQNEC.blockMat_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1395) | 1395 |
+| [TypeIIIQNEC.blockMat_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1406) | 1406 |
+| [TypeIIIQNEC.blockMat_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1419) | 1419 |
+| [TypeIIIQNEC.blockMat_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1426) | 1426 |
+| [TypeIIIQNEC.kronId_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1454) | 1454 |
+| [TypeIIIQNEC.kronId_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1468) | 1468 |
+| [TypeIIIQNEC.kronId_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1476) | 1476 |
+| [TypeIIIQNEC.kronId_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1486) | 1486 |
+| [TypeIIIQNEC.kronId_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1496) | 1496 |
+| [TypeIIIQNEC.kronId_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1501) | 1501 |
+| [TypeIIIQNEC.isPosSemidef_real_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1519) | 1519 |
+| [TypeIIIQNEC.vonNeumannEntropy_eq_sum_spectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1529) | 1529 |
+| [TypeIIIQNEC.spectralWitness_eigs_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1559) | 1559 |
+| [TypeIIIQNEC.donnelly_wall_soni_trivedi_three_term_entropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1623) | 1623 |
+| [TypeIIIQNEC.nonabelian_edge_entropy_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1714) | 1714 |
+| [TypeIIIQNEC.center_choice_fiber_split_distillable_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1772) | 1772 |
+| [TypeIIIQNEC.edge_mode_cutoff_prefix_cannot_certify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1810) | 1810 |
+| [TypeIIIQNEC.b04_kms_nonabelian_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1838) | 1838 |
+
+Definitions and types:
+
+- `structure` [TypeIIIQNEC.KMSModularGeneratorData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L68) (L68)
+- `def` [TypeIIIQNEC.kmsModular_to_nullCutArakiSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L96) (L96)
+- `def` [TypeIIIQNEC.powersHalfSingleDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L192) (L192)
+- `def` [TypeIIIQNEC.qubitBinDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L198) (L198)
+- `def` [TypeIIIQNEC.prodQubitDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L210) (L210)
+- `def` [TypeIIIQNEC.singleSiteHalfKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L319) (L319)
+- `def` [TypeIIIQNEC.singleSiteHalfCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L323) (L323)
+- `def` [TypeIIIQNEC.invSingleSiteHalfKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L413) (L413)
+- `def` [TypeIIIQNEC.expSliceCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L443) (L443)
+- `def` [TypeIIIQNEC.expSiteProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L492) (L492)
+- `def` [TypeIIIQNEC.expSiteProb_dist_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L499) (L499)
+- `def` [TypeIIIQNEC.expSliceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L525) (L525)
+- `def` [TypeIIIQNEC.tensorQubitKraus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L537) (L537)
+- `def` [TypeIIIQNEC.expSliceSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L857) (L857)
+- `def` [TypeIIIQNEC.qubitDepolarizeToPowers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L914) (L914)
+- `def` [TypeIIIQNEC.expDepolFraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1093) (L1093)
+- `def` [TypeIIIQNEC.expSiteDepolChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1112) (L1112)
+- `def` [TypeIIIQNEC.expResChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1198) (L1198)
+- `def` [TypeIIIQNEC.expNullCutModularWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1307) (L1307)
+- `def` [TypeIIIQNEC.blockMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1363) (L1363)
+- `def` [TypeIIIQNEC.kronId](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1450) (L1450)
+- `structure` [TypeIIIQNEC.NonAbelianEdgeModeData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1573) (L1573)
+- `abbrev` [TypeIIIQNEC.EdgeExtIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1584) (L1584)
+- `def` [TypeIIIQNEC.centerShannonEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1588) (L1588)
+- `def` [TypeIIIQNEC.nonAbelianEdgeEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1592) (L1592)
+- `def` [TypeIIIQNEC.distillableEdgeEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1596) (L1596)
+- `def` [TypeIIIQNEC.extendedEdgeDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1602) (L1602)
+- `def` [TypeIIIQNEC.trivialOneDimDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1741) (L1741)
+- `def` [TypeIIIQNEC.abelianCenterEdgeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1747) (L1747)
+- `def` [TypeIIIQNEC.nonAbelianCenterEdgeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1758) (L1758)
+- `def` [TypeIIIQNEC.edgeCutoffPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1799) (L1799)
+- `def` [TypeIIIQNEC.HasHighSpinNonAbelianEdgeMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean#L1803) (L1803)
 
 </details>
 
