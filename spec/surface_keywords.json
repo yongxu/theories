@@ -208,7 +208,7 @@
     "tactics_wen": ["证", "引", "施", "确", "分", "归", "决", "算", "化", "得", "链", "令", "配", "返", "前", "拆", "立", "推", "反"],
     "tactics_ascii": ["by", "intro", "apply", "exact", "cases", "induction", "rfl", "decide", "rw", "rewrite", "unify", "unify_check", "smt", "simp", "have", "calc", "rcases", "destruct", "constructor", "refine", "forward", "contradiction", "exfalso", "let", "in", "fun", "lam", "forall", "exists", "match", "return", "if", "then", "else", "pre", "with", "max", "imax", "succ"],
     "holes_regex": "待证|\\?[A-Za-z_][A-Za-z0-9_]*",
-    "particles_classical": ["若", "则", "故", "必", "诚", "未", "已", "虽", "然", "而", "以", "为", "者", "也", "彼", "己", "不", "非", "如"],
+    "particles_classical": ["若", "则", "故", "必", "诚", "未", "已", "既", "虽", "然", "而", "以", "为", "者", "也", "彼", "己", "不", "非", "莫", "当且仅当", "微", "宁", "如"],
     "operators": ["→", "->", "↔", "<->", "≠", "!=", "⊩", "\\|-", "∀", "∃", "λ", "¬", "∧", "∨", "=>", ":=", "⊢", "⊭", "⇄", "▷"]
   }
 }

@@ -82,8 +82,9 @@
    - `join_checked` 禁止 `U` 与任何非 `U` 层混用（抛出 `FirewallError("E-READ-IMPORT", ...)`）。
 2. **模型–世界边界（`验 ⊭`，Rule 2）**：
    - `OVERALL_CERTIFICATION = "NEVER_CERTIFIED_BY_FINITE_LOGS"`；`FW1_WINDOW` 明确有限时域内全通过永不蕴涵永恒前提成立。
-3. **律–义边界（`独 ⊭`，Firewall 2，`polarity_check_fw2`）**：
+3. **律–义边界（`独 ⊭`，Firewall 2，`polarity_check_fw2`）与零词禁多纤维原则**：
    - `Stratum.S3` 与 `Stratum.U` 强制 `lean_anchors == ()`（`E-FW2-SMUGGLE`），拒绝正极性 `[S1]/[S2] -> [S3]` 偷渡，同时放行否定元声明 `¬(S1 -> S3)`。
+   - 在已收敛的 SSOT 规范（[`spec/daoli_lexicon.json`](../../spec/daoli_lexicon.json)、[`spec/wen_atoms.json`](../../spec/wen_atoms.json)、[`spec/wenli_naming_tree.json`](../../spec/wenli_naming_tree.json)）与 `daoli-elab`/`daoli-goal` 中，高频算子（`当、常、欲、敢、应、宜、勿、莫` 及 `则、为、故、上、而、以、可、必、宁、微、诚、信`）一律按 `S1` / `S2` / 显式 `Val` `法` / `S3` 多纤维坐标上表，废除词法封禁（`莫` 已从 `banned_nicknames` 释放，仅留 `13` 枚西方音译绰号 `克凯厄吕康斯泡洛箭铃阿马鸽`），上下文闭合用法（如 `当且仅当`=`Sym::Iff`、`甲欲X`、`知危而敢行`、`相应/应对`、`器宜其境`、`既欲V，宜A勿B`、`莫不/莫能`）直接解为 `定`，真正裸歧义发 `缺 / MetaFork / OPEN_LOCUS`（`OPEN-LOCUS-MULTI-FIBER`；`daoli-elab` 未绑定裸 `当` 报 `E-ELAB-UNKNOWN-IDENT`）。（注：历史 `PRC8`–`PRC10` 段落记有当时之 `E-FW2-DUAL-BARE` 诊断实现，仅作阶段溯源保留。）
 4. **未知字词处理（`UNMAPPED_YET` / `依然未知`）**：
    - `make_verb_expr` 对未登记字词一律输出 `OperatorKind.UNMAPPED_YET`（`meta` 标记 `("status", "依然未知")`），严禁按“死字 / 无效填充”静默删除。
 
@@ -325,7 +326,7 @@
 - [`FIBER-CHART-SPEC.md`](FIBER-CHART-SPEC.md) 与 157 例黄金/对抗样本语料 [`fiber_chart_157.json`](../../daoli-wasm/cgg/tests/fiber_chart_157.json)（`3,377,474 B`，零浮点，SHA-256 `474993dcd773c60eda346d9d7fda08d25abcfd491b0198cf1045e1869ec8c15d`）正式固化 **四态四律（4-Fate Lattice & 4 Laws）** 与 5 道硬化护栏：
   1. **`INTACT`（通 / 合）**：纤维交 `F(A) ⊓ F(B)` 与 `K_1..K_5` 组合，保持角色非对称性（`A ▷ B ≠ B ▷ A`，如 `蜂蜜` vs `蜜蜂`）与中性载体不误杀（`我把蛋糕分成两份，计算分数` 中 `分数` 保持 `INTACT`）；
   2. **`PROJECTED`（影 / 盲）**：`K_4.ExactSummary`（`ConstId 14` / `QuotPack`）加 `BlindnessObligation`，**仅由关系性粗粒化/排他算子（`只看`、`仅指`、`以X概全`、`偏取`、`独观`）触发**，绝不因出现中性名词（`分数`、`指标`、`系统`）静态触发；升级为 `界盲` 须伴随 `UnfoldingState` 纤维碰撞见证（`Agree s₁ s₂ ∧ P s₁ ∧ ¬ P s₂`）；
-  3. **`SEVERED`（断 / 流变）**：历时固化词组（如 `应当`、`不高兴`、`东西`、`马上`、`左右`）整体绑定至 `Core.Root`（`meta.idiom_drift = true`），防止按字拆分误触裸 `当` 护栏或误组合为 `东 ⊗ 西`；
+  3. **`SEVERED`（断 / 流变）**：历时固化词组（如 `应当`、`不高兴`、`东西`、`马上`、`左右`）整体绑定至 `Core.Root`（`meta.idiom_drift = true`），防止按字拆分误判为裸 `当` 或误组合为 `东 ⊗ 西`；
   4. **`OPEN_LOCUS`（开穴 / 依然未知）**：Rule 2 `如`（`假如`/`如果`/`如何`）及未登记字词保持 `OperatorKind.UNMAPPED_YET`（`has_open_locus = true`），通过布尔锁存单调向上传播，使根停在 `UNDECIDED_UNMAPPED_YET`（`kernel_verified = false`），绝不作死字删去。
 
 ### 11.2 `Op 15` 纤维格图引擎
@@ -333,7 +334,7 @@
 - [`daoli-wasm/cgg/daoli-cgg/src/fiber_chart/mod.rs`](../../daoli-wasm/cgg/daoli-cgg/src/fiber_chart/mod.rs) 与 [`lower_sem_expr.rs`](../../daoli-wasm/cgg/daoli-cgg/src/fiber_chart/lower_sem_expr.rs) 实现 `#![no_std]`、`#![forbid(unsafe_code)]`、零浮点、零外部导入的 SPPF 纤维格图引擎：
   - 资源与安全硬上界：`MAX_SENTENCES = 64`、`MAX_CLAUSE_TOKENS = 128`、`MAX_AST_DEPTH = 64`、`MAX_STATES_PER_SPAN = 256`（超出第 257 态显式锁存 `UNDECIDED_BUDGET_OVERFLOW`，不静默剪枝）；
   - 多根歧义保留与饱和计数：`parse_count` 与 `parse_count_saturated` + 4-Fate `OR` 分支，保留竞争读法（如 `AMBIGUOUS_MULTI_PARSE`）；
-  - 古典句法与查表：`者...也`（`DEF_EQ`）、`互文`、`当` Rule 2 查找、平衡树折叠与结构 `AstHash` 去重；
+  - 古典句法与查表：`者...也`（`DEF_EQ`）、`互文`、`DANG_SAFE_WORDS` / 多纤维 `当` 查表（`PRC10` 锁期原报 `E-FW2-DUAL-BARE`，已随 SSOT 零词禁多纤维规范定标为 `OPEN_LOCUS` / `OPEN-LOCUS-MULTI-FIBER`）、平衡树折叠与结构 `AstHash` 去重；
   - `PRC10` 落地审计台账：`157/157` 黄金用例 + `256` 捕获上界 + Consultation #3 触发矩阵全过（`< 50 ms`）。
 
 ### 11.3 `parser.py` 瘦身重构
@@ -363,3 +364,4 @@
 
 - **`PRC10` Track 2A+2C（`07e09017`）**：`DaoliDSL` `MetadataExt`/中文战术、带外 `Lean -> DCERT` 三级普查（`tools/lean_to_dcert/`）、VS Code `0.3.0` `.wen` 侧伴与对齐信号总线（`daoli/alignment_bus.py` `daoli-obs-v1`）/离线 IDE v2 `[op15_live]` 正随合并列车合流。
 - **`PRC11` Wave 1（`_process/board/rows/PRC11.md`）**：Living Wen（`OPEN_LOCUS` 交互式分层安全 `OverlayLexicon` 与 `daoli/lsp.py` `codeAction`）、`Op 14` 真实 `support_flows`/`fiber_map` 与分支分离证成、`daoli_core_wasm` `op 7` 统一步进器并退役 `daoli/prc_runtime.py`，以及生产 WASM 矩阵与 `Dump.lean` 覆盖闭环。
+- **SSOT / `daoli-elab` / `daoli-goal` 零词禁多纤维同步**：`spec/{daoli_lexicon,wen_atoms,wenli_naming_tree}.json`、`daoli-glyph-dag.json`、`daoli-elab` 与 `daoli-goal` 已落地零词禁多纤维映射（`当且仅当` → `Sym::Iff`、`莫` 释放出 `banned_nicknames`、裸歧义走 `缺 / MetaFork / OPEN_LOCUS` 或 `E-ELAB-UNKNOWN-IDENT`、FW2 仅在语义/污点层拦截），全链路统一朝向同一 SSOT 消除词禁。

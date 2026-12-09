@@ -29,7 +29,7 @@
 | 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`41`**（`0` 公理，`6` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`10`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`10`** = **`61`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`58/58` 原语精确集合闭锁与 `rfl` 钉死、`17` 核心定理裸类型钉死、`61/61` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |
 | 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`58`** 汉字原语与 **`61`** 定理全落 `431` 闭集（`0 OOV`）；**`52`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\|ROOTS\|=0, Δ\|GLYPHS\|=0`；删任一反展开器即失败 | PASS |
 | 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`14/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |
-| 20. FW2 双面字护栏与规范模态隔离 | `17` 字（16 槽，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`5` 字 `勿应宜欲敢`） | Stratum-1 `def_expr` / 经文 / 原生核 / CWM-MECH 零越界出现 | PASS |
+| 20. FW2 多纤维语境分域与污点隔离 | `17` 字（16 槽零词禁多纤维，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`5` 字 `勿应宜欲敢`） | 语境闭合归 `S1`/`S2`/显式 `Val`「法」；无条件 `S3` 零锚点且 Stratum-1 `def_expr`/经文/原生核/CWM-MECH 零越界 | PASS |
 | 21. 三层边界律（域无关结构算子 · 动 · 域） | `Tier A` 域无关结构算子 + `Tier B0`（`化反成坏体用立`）+ `Tier C`（**`20`** 纯域根，余 `10` 入 Tier A/B） | `30/30` 极核全覆互斥；CWM 过程字外引零碰撞 | PASS |
 | 22. 领域劫持登记、常用词回归与 CWM 同形清污 | **`8`** 劫持字标准别名（`退相/鞅聚/扰破/共显/界隐/外源/补开/对易`）+ **`8`** 常用词回归基底（`间/中/实/随/共/未/先/后`） | 释出常用字免误建依赖边；CWM `变` 等 10 字清零误引量子「易」，`盈` 清零「折/退」 | PASS |
 | 23. 古典汉语显式归约表 | **`57`** 条 A 级共识方程 + **`2`** 条 B 级假说（含 `counterexample_watch`） | `≥ 35` A 级等价；`弗:=不之` / `勿:=毋之` 显式挂反例守望 | PASS |
@@ -466,7 +466,7 @@ flowchart TD
 
 ## 八、非领域词汇基底（`162` 字 = v2.5 基核 `53` + 扩展 `109` · 12 子桶互斥，零实词/禁用字碰撞）
 
-> `schema_version: 3.1.0` 保留 v2.5 既有 5 桶基核（`53` 字，原 `当` 已三拆为 `即/今/应`）并将非西方 `(字, 位)` 正交功能家族（`109` 字，与 `30 roots ∪ 239 derived ∪ 14 banned_nicknames` 绝对零碰撞）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。
+> `schema_version: 3.1.0` 保留 v2.5 既有 5 桶基核（`53` 字，原 `当` 已三拆为 `即/今/应`）并将非西方 `(字, 位)` 正交功能家族（`109` 字，与 `30 roots ∪ 239 derived ∪ 13 banned_nicknames` 绝对零碰撞；古典「莫」已释放回 `K1.NoExists`）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。
 
 ### 8.1 域无关结构算子集（`15` 字 `≤ 20`，`structural_relators` + `而` 共 `16` 项显式定型）
 
@@ -522,36 +522,36 @@ flowchart TD
 ### 8.6 v2.6.0 非西方 `(字, 位)` 结构正交扩展（`109` 字，7 子桶两两互斥）
 
 - **`finite_numerals_extended`（`7` 字）**：`零 五 七 八 九 十 半`
-- **`normative_modals_fw2`（`5` 字 · Stratum 3 FW2 隔离槽）**：`勿 应 宜 欲 敢`（Stratum-1 `def_expr` 机器锁死零出现）
+- **`normative_modals_fw2`（`5` 字 · Stratum 3 无条件 FW2 隔离槽）**：`勿 应 宜 欲 敢`（污点层隔离：语境闭合 `甲欲X`/`知危而敢行`/`相应`/`器宜其境`/`既欲V，宜A勿B` 归 `S1`/`法`，无条件规范位 `S3` `lean_anchors = []` 且 Stratum-1 `def_expr` 零越界）
 - **`deixis_and_analogical`（`16` 字 · 流内指示、人称与局域拓扑；类比 `如` 交连 8.5）**：`此 彼 他 己 我 汝 旁 向 临 隔 跨 沿 归 离 近 远`
 - **`inquiry_and_metalang`（`13` 字 · 主动探询与分层元语言隔离）**：`何 孰 谁 乌 岂 乎 也 谓 名 矣 焉 耳 曰`
 - **`causal_and_choice_verbs`（`12` 字 · Pearl 因果阶梯与实然取何动作基）**：`因 依 使 许 阻 被 辄 行 用 遇 承 随`
 - **`aspect_and_degree_operators`（`21` 字 · 时序体貌与认知势态）**：`始 今 曾 将 永 暂 遂 待 再 渐 顿 愈 须 固 堪 盖 殆 疑 未 先 后`
 - **`formal_science_operators`（`35` 字 · 范畴/K3/部分整体/递归/集合差/对称/替换/分层）**：`映 属 含 等 是 抑 苟 倘 悖 设 任 某 俱 兼 体 递 迭 略 除 滤 反 顺 左 右 替 换 例 域 层 倍 级 间 中 共 实`
 
-## 九、FW2 跨层双面字护栏（`fw2_dual_guard` · `17` 字 / 16 槽）
+## 九、FW2 跨层双面字护栏（`fw2_dual_guard` · `17` 字 / 16 槽 · 零词禁多纤维）
 
-> **「当」三拆铁律**：`当[↔] → 即`（如当且仅当）· `当[now] → 今`（如当际）· `当[O] → 应`（入 `normative_modals_fw2`：`勿 应 宜 欲 敢`）。
+> **零词禁多纤维路由（代替整词封禁）**：`当[↔] → 即 / 当且仅当` · `当[now] → 今 / 当此 / 当际` · `当[fit] → 稳当 / 得当 / 妥当` · `当[O] → 应`（与 `勿 应 宜 欲 敢` 同具 `S1`/`S2`/显式 `Val`「法」与无条件 `S3` 多纤维坐标；无条件 `S3` 规范态 `forbid_lean_anchors = true`、`lean_anchors = []`，裸歧义发 `缺/MetaFork`）。
 
 | 槽位 | 字 | 现行v2.5基底 | Stratum-1 机制位型 | Stratum-3 FW2 规范位型 | 消歧隔离规则 |
 | :---: | :---: | :---: | :--- | :--- | :--- |
-| `FW2-01` | **当** | 是 | 双义分裂：逻辑等价「当且仅当」(↔) 应改用「即」；此刻时间锚「当际」(t=now) 应改用「今」 | 规范义务「当为 / 当防 / 当撤」(FW2 deontic O) 应改用隔离词「应」 | 按(字,位)三拆消解混淆团：当[↔]→即；当[now]→今；当[O]→应（入 normative_modals_fw2 隔离）。禁止在 Stratum-1 def_expr 裸用，已有定理中「当且仅当」与「当为」分别标注。 |
-| `FW2-02` | **则** | 是 | 逻辑条件蕴涵 / 规则推出（若 P 则 Q，P → Q） | 规范准则 / 应当仿效（「准则 / 则之」含规范推荐） | Stratum-1 限作条件连词「若…则…」；规范义「准则/效法」须改用「律」或显式标注 FW2 评价参量 v。 |
-| `FW2-03` | **为** | 是 | 结构系词或构造映射（「A 为 B」「以为」「成为」） | 规范目的「为了」或应然行动「当为 / 为之」 | Stratum-1 限用于无价值负荷的系词/构造位；目的与应然行为位须分离为 Stratum-3 `愿 / 应`。 |
-| `FW2-04` | **宜** | 否 | 无 Stratum-1 力学角色（ParamIndep / EvaluativeIndependence 已证独立于动力学律） | 规范合宜（FW2 评价参量 v 所定「应当 / 合宜」，属 normative_modals_fw2） | 严格隔离于 `normative_modals_fw2`；机器检查零出现于 Stratum-1 `def_expr` 与原生核绑定。 |
-| `FW2-05` | **应** | 否 | 仅作双边机制响应（如「相应 / 应对」），不表示义务 | 规范义务「应当」(FW2 deontic O，承接「当[O]」，属 normative_modals_fw2) | 严格隔离于 `normative_modals_fw2`；Stratum-1 `def_expr` 零出现，表机制响应时须避开裸「应」。 |
-| `FW2-06` | **勿** | 否 | 无 Stratum-1 力学角色（纯逻辑否定用「不 / 非 / 无」） | 规范禁止「勿 / 不应当」(FW2 deontic F，属 normative_modals_fw2) | 严格隔离于 `normative_modals_fw2`；禁止在 Stratum-1 `def_expr` 中替代「不 / 非」使用。 |
-| `FW2-07` | **故** | 是 | 逻辑因果推论连接词（「故」= 因此 / ⊢） | 有意/故意（agentive intent）或规范正当理由（「无故 / 故意」） | Stratum-1 限作推论连词「故」；涉及主体动机或规范问责时显式拆出主体意图位。 |
-| `FW2-08` | **上** | 是 | 序阶位置与方向算子（「上界 / 上升 / 上层」，order_polarity） | 价值崇尚（「尚 / 上贤 / 上善」的规范推崇序） | Stratum-1 限作偏序上界与空间/层级方位；严禁将偏序「上」偷渡为伦理「更善/更优」。 |
-| `FW2-09` | **而** | 是 | 纯合取/顺承/转折关系连接算子（logic_combinators） | 道义转折或规范责备（「然而不应如此」的隐含应然评判） | Stratum-1 仅作中性逻辑连接与顺序转承；不得在「而」后夹带未声明的规范前提。 |
-| `FW2-10` | **以** | 是 | 工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，structural_relators） | 规范目的（「用以 / 以期」所指价值目标） | Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。 |
-| `FW2-11` | **可** | 是 | 动力学或逻辑可能性模态（「可达 / 可以 / ◇」，logic_combinators） | 规范许可（「可以 / 允许」，deontic P = ¬O¬） | Stratum-1 限作可达/可能模态 ◇；严禁将「技术上可行」偷渡为「规范上允许」。 |
-| `FW2-12` | **必** | 是 | 动力学或逻辑必然性模态（「必然 / □」，logic_combinators） | 规范绝对义务（「必须 / 必定应当」，deontic O） | Stratum-1 限作必然成立算子 □；严禁将「演化必然」偷渡为「规范必须」。 |
-| `FW2-13` | **宁** | 否 | 外显实然选择对比（极罕用于 Stratum-1；探询反诘用「岂」） | 规范权衡取舍（「与其…宁…」的 Stratum-3 价值抉择） | 留在 CWM 与 S3 取舍位型；不得在无参量声明下用于 Stratum-1 机制优选。 |
-| `FW2-14` | **微** | 否 | 小尺度/微小扰动（「微步 / 微偏 / 微扰」，derived 形式字） | 反事实条件谦辞（「微 X = 若无 X」）或规范隐微警示 | 在 `derived` 锁定为小尺度渐微；古籍「微=若无」按语境显式归约，不与小尺度义混用。 |
-| `FW2-15a` | **诚** | 否 | 无 Stratum-1 原语（CWM MECH 映射外显与内态经实探仍同） | 儒家「诚意/真实无妄」伦理德目，及条件让步「诚然/果真」 | 不入 Stratum-1 基底；条件义归「若/苟」，德目归 CWM 与 S3。 |
-| `FW2-15b` | **信** | 否 | 信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字） | 人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL） | 在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度；伦理「守信」显式双分并受 FW2 隔离。 |
-| `FW2-16` | **常** | 否 | 动力学不变量 / 稳态常律（「常稳 / 静有常」，derived 形式字） | 伦理常道 / 纲常规范（「常德 / 恒道」S3 规范执守） | 在 `derived` 锁定为步序/时间不变性；禁止将规律之「常」直接推为应当遵循的「常道」。 |
+| `FW2-01` | **当** | 是 | 多纤维 S1 坐标：逻辑等价「当且仅当」(↔，亦作当@即/即)；时间当下「当此 / 当际」(t=now，亦作当@今/今)；结构合宜「稳当 / 得当 / 妥当」；「法」条件策略「既欲V，当A」 | S3 无条件规范义务「当为 / 应当」(FW2 deontic O，亦作当@应/应；forbid_lean_anchors = true, lean_anchors = []) | 零词禁多纤维语境路由：语境闭合并入 S1（当且仅当↔、当此/当际、稳当/得当/妥当）或 S2（当下/当前/当时）或显式 Val 条件「法」；裸歧义发 缺/MetaFork，跨层越界由污点层 FW2 拒收。 |
+| `FW2-02` | **则** | 是 | 逻辑条件蕴涵 / 规则推出（若 P 则 Q，P → Q） | 规范准则 / 应当仿效（「准则 / 则之」含无条件规范推荐，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 作条件连词「若…则…」，「法」作显式 Val 条件策略「既欲V，则宜A」；S3 无条件规范准则须显式隔离于 S3 污点层。 |
+| `FW2-03` | **为** | 是 | 结构系词或施为构造映射（「A 为 B」「以为」「成为」，为@作） | 规范目的「为了」或无条件应然行动「当为 / 为之」（为@愿，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 限无价值负荷系词/施为位（为@作），「法」作显式 Val 条件施为（为@法）；S3 规范目的（为@愿）由污点层 FW2 隔离且零动力学锚。 |
+| `FW2-04` | **宜** | 否 | S1 结构适配（「器宜其境 / 相宜 / 适宜」）；S2 实证适宜（「测得适宜」）；「法」条件策略（「既欲V，宜A勿B」，显式 Val 前件） | S3 无条件规范合宜（FW2 评价参量 v 所定「应当 / 合宜」，属 normative_modals_fw2，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维隔离：语境闭合「器宜其境/相宜/适宜」归 S1，显式 Val 条件「既欲V，宜A勿B」归「法」；无条件规范合宜由污点层 FW2 隔离（lean_anchors = []，S1 不偷渡 S3）。 |
+| `FW2-05` | **应** | 否 | S1 因果机制响应（「相应 / 应对 / 适应 / 应之」）；S2 观测响应；「法」条件策略（「既欲V，应A」） | S3 无条件规范义务「应当」(FW2 deontic O，承接「当[O]」，属 normative_modals_fw2，forbid_lean_anchors = true, lean_anchors = []) | 零词禁多纤维隔离：「相应/应对/适应/应之」在 S1 闭合解析，显式 Val「法」归条件策略；无条件规范「应当/当@应」由污点层 FW2 隔离（lean_anchors = []）。 |
+| `FW2-06` | **勿** | 否 | S1 动力学阻断（「勿使X」，RestrictTransitions）；S2 经验避险提示；「法」条件禁制（「既欲V，宜A勿B」，显式 Val 前件） | S3 无条件规范禁止「勿 / 不应当」(FW2 deontic F，属 normative_modals_fw2，forbid_lean_anchors = true, lean_anchors = []) | 零词禁多纤维隔离：纯逻辑否定用「不/非/无」，显式 Val「法」条件约束用「既欲V，宜A勿B」；无条件规范禁止由污点层 FW2 隔离（lean_anchors = []，不替代 S1 核内「不/非」）。 |
+| `FW2-07` | **故** | 是 | 逻辑因果推论连接词（「故」= 因此 / ⊢） | 有意/故意（agentive intent）或规范正当理由（「无故 / 故意」，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 作推论连词「故」，「法」作显式 Val 推策「既欲V，故宜A」；涉及规范问责或 S3 动机时由污点层显式拆出。 |
+| `FW2-08` | **上** | 是 | 序阶位置与方向算子（「上界 / 上升 / 上层」，order_polarity） | 价值崇尚（「尚 / 上贤 / 上善」的无条件规范推崇序，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 限作偏序上界与空间/层级方位，「法」作显式 Val 序位优先；由污点层 FW2 阻断将偏序「上」偷渡为无条件伦理「更善/更优」。 |
+| `FW2-09` | **而** | 是 | 纯合取/顺承/转折关系连接算子（logic_combinators）与「知危而敢行」 | 道义转折或规范责备（「然而不应如此」的隐含应然评判，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 仅作中性逻辑连接与顺序转承；由污点层 FW2 阻断在「而」后夹带未声明的 S3 规范前提。 |
+| `FW2-10` | **以** | 是 | 工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，structural_relators） | 规范目的（「用以 / 以期」所指无条件价值目标，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 作媒介格标记，「法」作显式 Val 手段策略；凡指无条件伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]` 并置 `lean_anchors = []`。 |
+| `FW2-11` | **可** | 是 | 动力学或逻辑可能性模态（「可达 / 可以 / ◇」，logic_combinators） | 规范许可（「可以 / 允许」，deontic P = ¬O¬，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 作可达/可能模态 ◇，「法」作显式 Val 可行策略；由污点层 FW2 阻断将「技术上可行」偷渡为「规范上允许」。 |
+| `FW2-12` | **必** | 是 | 动力学或逻辑必然性模态（「必然 / □」，logic_combinators） | 规范绝对义务（「必须 / 必定应当」，deontic O，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：S1 作必然成立算子 □，「法」作显式 Val 必由条件；由污点层 FW2 阻断将「演化必然」偷渡为「规范必须」。 |
+| `FW2-13` | **宁** | 否 | S1 外显实然选择对比（「与其…宁…」实然对照）；S2 宁稳不逾；「法」条件取舍（「既欲V，宁A不B」） | S3 无条件规范权衡取舍（Stratum-3 价值抉择，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：语境闭合归 S1 实然对照或显式 Val「法」取舍；无条件规范权衡留于 CWM 与 S3 污点层（lean_anchors = []）。 |
+| `FW2-14` | **微** | 否 | S1 小尺度/微小扰动（「微步 / 微偏 / 微扰」，derived 形式字）及反事实条件「微 X = 若无 X」 | S3 规范隐微警示（forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：在 `derived` 锁定为小尺度渐微，古籍「微=若无」按语境归约入 S1，「法」作防微策略；S3 规范警示由污点层隔离。 |
+| `FW2-15a` | **诚** | 否 | S1 条件确认（「诚然 / 果真」归「若 / 苟」）与 CWM MECH 表里如一 | S3 儒家「诚意 / 真实无妄」伦理德目（forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：条件义与机制一致性入 S1/S2，「法」作显式实欲前件「既诚欲V，宜A」；无条件伦理德目归 CWM 与 S3 污点层。 |
+| `FW2-15b` | **信** | 否 | S1 信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字）；S2 信号可信度 | S3 人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度，「法」作「既欲V，信守A」；无条件伦理「守信」受污点层 FW2 隔离。 |
+| `FW2-16` | **常** | 否 | S1 动力学不变量 / 稳态常律（「常稳 / 恒常 / 常有 / 常@恒」，derived 形式字）；S2 经验常频（「常规 / 常态 / 日常 / 常@频」） | S3 伦理常道 / 纲常规范（「常道 / 常@纲」，forbid_lean_anchors = true, lean_anchors = []） | 零词禁多纤维路由：语境闭合「常稳/恒常/常有」(S1)、「常规/常态」(S2)、「常道/常@纲」(S3) 按纤维路由，裸歧义发 缺/MetaFork；由污点层 FW2 阻断将规律之「常」直接推为无条件规范「常道」。 |
 
 ## 十、三层边界律（Tier A 域无关结构算子 · Tier B 动 · Tier C 域）与 `8` 领域劫持 + `8` 回归基底登记表
 

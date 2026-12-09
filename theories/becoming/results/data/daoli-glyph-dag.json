@@ -426,7 +426,7 @@
       ]
     }
   ],
-  "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
+  "banned_nicknames": "克凯厄吕康斯泡洛箭铃阿马鸽",
   "roots": [
     {
       "char": "际",
@@ -12861,7 +12861,7 @@
     }
   ],
   "fw2_dual_guard": {
-    "description": "16 dual-position FW2 guard slots (FW2-01..FW2-16) covering 17 guarded glyphs (splitting FW2-15 into FW2-15a 诚 and FW2-15b 信). Explicitly splits `当` -> `即`(↔), `今`(now), and `应`(FW2 O), and isolates `normative_modals_fw2` (`勿应宜欲敢`) from Stratum-1 def_expr.",
+    "description": "16 multi-fiber FW2 guard slots (FW2-01..FW2-16) covering 17 context-scoped glyphs (splitting FW2-15 into FW2-15a 诚 and FW2-15b 信) without lexical word bans: context-closed uses route to S1 dynamical/logical, S2 empirical, or explicit-Val 法 conditional fibers, while unconditioned S3 normative fibers (including normative_modals_fw2 勿应宜欲敢) enforce taint-layer FW2 isolation (forbid_lean_anchors = true, lean_anchors = [], S1 -/-> S3).",
     "normative_modals_fw2": "勿应宜欲敢",
     "dang_three_way_split": {
       "glyph": "当",
@@ -12886,137 +12886,137 @@
         "slot_id": "FW2-01",
         "char": "当",
         "in_v25_substrate": true,
-        "s1_role": "双义分裂：逻辑等价「当且仅当」(↔) 应改用「即」；此刻时间锚「当际」(t=now) 应改用「今」",
-        "s3_role": "规范义务「当为 / 当防 / 当撤」(FW2 deontic O) 应改用隔离词「应」",
-        "disambiguation_rule": "按(字,位)三拆消解混淆团：当[↔]→即；当[now]→今；当[O]→应（入 normative_modals_fw2 隔离）。禁止在 Stratum-1 def_expr 裸用，已有定理中「当且仅当」与「当为」分别标注。"
+        "s1_role": "多纤维 S1 坐标：逻辑等价「当且仅当」(↔，亦作当@即/即)；时间当下「当此 / 当际」(t=now，亦作当@今/今)；结构合宜「稳当 / 得当 / 妥当」；「法」条件策略「既欲V，当A」",
+        "s3_role": "S3 无条件规范义务「当为 / 应当」(FW2 deontic O，亦作当@应/应；forbid_lean_anchors = true, lean_anchors = [])",
+        "disambiguation_rule": "零词禁多纤维语境路由：语境闭合并入 S1（当且仅当↔、当此/当际、稳当/得当/妥当）或 S2（当下/当前/当时）或显式 Val 条件「法」；裸歧义发 缺/MetaFork，跨层越界由污点层 FW2 拒收。"
       },
       {
         "slot_id": "FW2-02",
         "char": "则",
         "in_v25_substrate": true,
         "s1_role": "逻辑条件蕴涵 / 规则推出（若 P 则 Q，P → Q）",
-        "s3_role": "规范准则 / 应当仿效（「准则 / 则之」含规范推荐）",
-        "disambiguation_rule": "Stratum-1 限作条件连词「若…则…」；规范义「准则/效法」须改用「律」或显式标注 FW2 评价参量 v。"
+        "s3_role": "规范准则 / 应当仿效（「准则 / 则之」含无条件规范推荐，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 作条件连词「若…则…」，「法」作显式 Val 条件策略「既欲V，则宜A」；S3 无条件规范准则须显式隔离于 S3 污点层。"
       },
       {
         "slot_id": "FW2-03",
         "char": "为",
         "in_v25_substrate": true,
-        "s1_role": "结构系词或构造映射（「A 为 B」「以为」「成为」）",
-        "s3_role": "规范目的「为了」或应然行动「当为 / 为之」",
-        "disambiguation_rule": "Stratum-1 限用于无价值负荷的系词/构造位；目的与应然行为位须分离为 Stratum-3 `愿 / 应`。"
+        "s1_role": "结构系词或施为构造映射（「A 为 B」「以为」「成为」，为@作）",
+        "s3_role": "规范目的「为了」或无条件应然行动「当为 / 为之」（为@愿，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 限无价值负荷系词/施为位（为@作），「法」作显式 Val 条件施为（为@法）；S3 规范目的（为@愿）由污点层 FW2 隔离且零动力学锚。"
       },
       {
         "slot_id": "FW2-04",
         "char": "宜",
         "in_v25_substrate": false,
-        "s1_role": "无 Stratum-1 力学角色（ParamIndep / EvaluativeIndependence 已证独立于动力学律）",
-        "s3_role": "规范合宜（FW2 评价参量 v 所定「应当 / 合宜」，属 normative_modals_fw2）",
-        "disambiguation_rule": "严格隔离于 `normative_modals_fw2`；机器检查零出现于 Stratum-1 `def_expr` 与原生核绑定。"
+        "s1_role": "S1 结构适配（「器宜其境 / 相宜 / 适宜」）；S2 实证适宜（「测得适宜」）；「法」条件策略（「既欲V，宜A勿B」，显式 Val 前件）",
+        "s3_role": "S3 无条件规范合宜（FW2 评价参量 v 所定「应当 / 合宜」，属 normative_modals_fw2，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维隔离：语境闭合「器宜其境/相宜/适宜」归 S1，显式 Val 条件「既欲V，宜A勿B」归「法」；无条件规范合宜由污点层 FW2 隔离（lean_anchors = []，S1 不偷渡 S3）。"
       },
       {
         "slot_id": "FW2-05",
         "char": "应",
         "in_v25_substrate": false,
-        "s1_role": "仅作双边机制响应（如「相应 / 应对」），不表示义务",
-        "s3_role": "规范义务「应当」(FW2 deontic O，承接「当[O]」，属 normative_modals_fw2)",
-        "disambiguation_rule": "严格隔离于 `normative_modals_fw2`；Stratum-1 `def_expr` 零出现，表机制响应时须避开裸「应」。"
+        "s1_role": "S1 因果机制响应（「相应 / 应对 / 适应 / 应之」）；S2 观测响应；「法」条件策略（「既欲V，应A」）",
+        "s3_role": "S3 无条件规范义务「应当」(FW2 deontic O，承接「当[O]」，属 normative_modals_fw2，forbid_lean_anchors = true, lean_anchors = [])",
+        "disambiguation_rule": "零词禁多纤维隔离：「相应/应对/适应/应之」在 S1 闭合解析，显式 Val「法」归条件策略；无条件规范「应当/当@应」由污点层 FW2 隔离（lean_anchors = []）。"
       },
       {
         "slot_id": "FW2-06",
         "char": "勿",
         "in_v25_substrate": false,
-        "s1_role": "无 Stratum-1 力学角色（纯逻辑否定用「不 / 非 / 无」）",
-        "s3_role": "规范禁止「勿 / 不应当」(FW2 deontic F，属 normative_modals_fw2)",
-        "disambiguation_rule": "严格隔离于 `normative_modals_fw2`；禁止在 Stratum-1 `def_expr` 中替代「不 / 非」使用。"
+        "s1_role": "S1 动力学阻断（「勿使X」，RestrictTransitions）；S2 经验避险提示；「法」条件禁制（「既欲V，宜A勿B」，显式 Val 前件）",
+        "s3_role": "S3 无条件规范禁止「勿 / 不应当」(FW2 deontic F，属 normative_modals_fw2，forbid_lean_anchors = true, lean_anchors = [])",
+        "disambiguation_rule": "零词禁多纤维隔离：纯逻辑否定用「不/非/无」，显式 Val「法」条件约束用「既欲V，宜A勿B」；无条件规范禁止由污点层 FW2 隔离（lean_anchors = []，不替代 S1 核内「不/非」）。"
       },
       {
         "slot_id": "FW2-07",
         "char": "故",
         "in_v25_substrate": true,
         "s1_role": "逻辑因果推论连接词（「故」= 因此 / ⊢）",
-        "s3_role": "有意/故意（agentive intent）或规范正当理由（「无故 / 故意」）",
-        "disambiguation_rule": "Stratum-1 限作推论连词「故」；涉及主体动机或规范问责时显式拆出主体意图位。"
+        "s3_role": "有意/故意（agentive intent）或规范正当理由（「无故 / 故意」，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 作推论连词「故」，「法」作显式 Val 推策「既欲V，故宜A」；涉及规范问责或 S3 动机时由污点层显式拆出。"
       },
       {
         "slot_id": "FW2-08",
         "char": "上",
         "in_v25_substrate": true,
         "s1_role": "序阶位置与方向算子（「上界 / 上升 / 上层」，order_polarity）",
-        "s3_role": "价值崇尚（「尚 / 上贤 / 上善」的规范推崇序）",
-        "disambiguation_rule": "Stratum-1 限作偏序上界与空间/层级方位；严禁将偏序「上」偷渡为伦理「更善/更优」。"
+        "s3_role": "价值崇尚（「尚 / 上贤 / 上善」的无条件规范推崇序，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 限作偏序上界与空间/层级方位，「法」作显式 Val 序位优先；由污点层 FW2 阻断将偏序「上」偷渡为无条件伦理「更善/更优」。"
       },
       {
         "slot_id": "FW2-09",
         "char": "而",
         "in_v25_substrate": true,
-        "s1_role": "纯合取/顺承/转折关系连接算子（logic_combinators）",
-        "s3_role": "道义转折或规范责备（「然而不应如此」的隐含应然评判）",
-        "disambiguation_rule": "Stratum-1 仅作中性逻辑连接与顺序转承；不得在「而」后夹带未声明的规范前提。"
+        "s1_role": "纯合取/顺承/转折关系连接算子（logic_combinators）与「知危而敢行」",
+        "s3_role": "道义转折或规范责备（「然而不应如此」的隐含应然评判，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 仅作中性逻辑连接与顺序转承；由污点层 FW2 阻断在「而」后夹带未声明的 S3 规范前提。"
       },
       {
         "slot_id": "FW2-10",
         "char": "以",
         "in_v25_substrate": true,
         "s1_role": "工具/媒介/条件引导位型（「由之 / 以为 / 以 X 测 Y」，structural_relators）",
-        "s3_role": "规范目的（「用以 / 以期」所指价值目标）",
-        "disambiguation_rule": "Stratum-1 限作媒介格标记；凡指伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]`。"
+        "s3_role": "规范目的（「用以 / 以期」所指无条件价值目标，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 作媒介格标记，「法」作显式 Val 手段策略；凡指无条件伦理目的须显式标记 Stratum-3 `愿 / 计[∅_dyn]` 并置 `lean_anchors = []`。"
       },
       {
         "slot_id": "FW2-11",
         "char": "可",
         "in_v25_substrate": true,
         "s1_role": "动力学或逻辑可能性模态（「可达 / 可以 / ◇」，logic_combinators）",
-        "s3_role": "规范许可（「可以 / 允许」，deontic P = ¬O¬）",
-        "disambiguation_rule": "Stratum-1 限作可达/可能模态 ◇；严禁将「技术上可行」偷渡为「规范上允许」。"
+        "s3_role": "规范许可（「可以 / 允许」，deontic P = ¬O¬，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 作可达/可能模态 ◇，「法」作显式 Val 可行策略；由污点层 FW2 阻断将「技术上可行」偷渡为「规范上允许」。"
       },
       {
         "slot_id": "FW2-12",
         "char": "必",
         "in_v25_substrate": true,
         "s1_role": "动力学或逻辑必然性模态（「必然 / □」，logic_combinators）",
-        "s3_role": "规范绝对义务（「必须 / 必定应当」，deontic O）",
-        "disambiguation_rule": "Stratum-1 限作必然成立算子 □；严禁将「演化必然」偷渡为「规范必须」。"
+        "s3_role": "规范绝对义务（「必须 / 必定应当」，deontic O，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：S1 作必然成立算子 □，「法」作显式 Val 必由条件；由污点层 FW2 阻断将「演化必然」偷渡为「规范必须」。"
       },
       {
         "slot_id": "FW2-13",
         "char": "宁",
         "in_v25_substrate": false,
-        "s1_role": "外显实然选择对比（极罕用于 Stratum-1；探询反诘用「岂」）",
-        "s3_role": "规范权衡取舍（「与其…宁…」的 Stratum-3 价值抉择）",
-        "disambiguation_rule": "留在 CWM 与 S3 取舍位型；不得在无参量声明下用于 Stratum-1 机制优选。"
+        "s1_role": "S1 外显实然选择对比（「与其…宁…」实然对照）；S2 宁稳不逾；「法」条件取舍（「既欲V，宁A不B」）",
+        "s3_role": "S3 无条件规范权衡取舍（Stratum-3 价值抉择，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：语境闭合归 S1 实然对照或显式 Val「法」取舍；无条件规范权衡留于 CWM 与 S3 污点层（lean_anchors = []）。"
       },
       {
         "slot_id": "FW2-14",
         "char": "微",
         "in_v25_substrate": false,
-        "s1_role": "小尺度/微小扰动（「微步 / 微偏 / 微扰」，derived 形式字）",
-        "s3_role": "反事实条件谦辞（「微 X = 若无 X」）或规范隐微警示",
-        "disambiguation_rule": "在 `derived` 锁定为小尺度渐微；古籍「微=若无」按语境显式归约，不与小尺度义混用。"
+        "s1_role": "S1 小尺度/微小扰动（「微步 / 微偏 / 微扰」，derived 形式字）及反事实条件「微 X = 若无 X」",
+        "s3_role": "S3 规范隐微警示（forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：在 `derived` 锁定为小尺度渐微，古籍「微=若无」按语境归约入 S1，「法」作防微策略；S3 规范警示由污点层隔离。"
       },
       {
         "slot_id": "FW2-15a",
         "char": "诚",
         "in_v25_substrate": false,
-        "s1_role": "无 Stratum-1 原语（CWM MECH 映射外显与内态经实探仍同）",
-        "s3_role": "儒家「诚意/真实无妄」伦理德目，及条件让步「诚然/果真」",
-        "disambiguation_rule": "不入 Stratum-1 基底；条件义归「若/苟」，德目归 CWM 与 S3。"
+        "s1_role": "S1 条件确认（「诚然 / 果真」归「若 / 苟」）与 CWM MECH 表里如一",
+        "s3_role": "S3 儒家「诚意 / 真实无妄」伦理德目（forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：条件义与机制一致性入 S1/S2，「法」作显式实欲前件「既诚欲V，宜A」；无条件伦理德目归 CWM 与 S3 污点层。"
       },
       {
         "slot_id": "FW2-15b",
         "char": "信",
         "in_v25_substrate": false,
-        "s1_role": "信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字）",
-        "s3_role": "人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL）",
-        "disambiguation_rule": "在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度；伦理「守信」显式双分并受 FW2 隔离。"
+        "s1_role": "S1 信息通道置信度 / 部分可观测信念（「信核 / 信度」，derived 形式字）；S2 信号可信度",
+        "s3_role": "S3 人际/制度守信承诺（「信义 / 诚信」，CWM HOMOGRAPH_SPLIT DUAL，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：在 `derived` 与 `DaoliNativeSynthesis` 锁定为 PO-game 信念度，「法」作「既欲V，信守A」；无条件伦理「守信」受污点层 FW2 隔离。"
       },
       {
         "slot_id": "FW2-16",
         "char": "常",
         "in_v25_substrate": false,
-        "s1_role": "动力学不变量 / 稳态常律（「常稳 / 静有常」，derived 形式字）",
-        "s3_role": "伦理常道 / 纲常规范（「常德 / 恒道」S3 规范执守）",
-        "disambiguation_rule": "在 `derived` 锁定为步序/时间不变性；禁止将规律之「常」直接推为应当遵循的「常道」。"
+        "s1_role": "S1 动力学不变量 / 稳态常律（「常稳 / 恒常 / 常有 / 常@恒」，derived 形式字）；S2 经验常频（「常规 / 常态 / 日常 / 常@频」）",
+        "s3_role": "S3 伦理常道 / 纲常规范（「常道 / 常@纲」，forbid_lean_anchors = true, lean_anchors = []）",
+        "disambiguation_rule": "零词禁多纤维路由：语境闭合「常稳/恒常/常有」(S1)、「常规/常态」(S2)、「常道/常@纲」(S3) 按纤维路由，裸歧义发 缺/MetaFork；由污点层 FW2 阻断将规律之「常」直接推为无条件规范「常道」。"
       }
     ],
     "logical_slot_count": 16,

@@ -36,7 +36,7 @@ from daoli.canonical_lexicon import (
     CHANG_THREE_WAY_SPLIT,
     DANG_THREE_WAY_SPLIT,
     PositionalShiftMode,
-    detect_unsplit_homographs,
+    detect_bare_homograph_leaks,
     normalize_school_name,
 )
 from daoli.examples import builtin_example_specs
@@ -1682,7 +1682,8 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
         if not cr.ok or split_checks[tok] != expected_stratum:
             split_checks[tok] = f"MISMATCH:{split_checks[tok]}"
     bare_dang_j = judge_sentence_in_situation("律当守之。", sit_dao, bind_dao)
-    bare_chang_leaks = detect_unsplit_homographs("道常守之。")
+    smuggle_dang_j = judge_sentence_in_situation("律推当@应守之。", sit_dao, bind_dao)
+    bare_chang_leaks = detect_bare_homograph_leaks("道常守之。")
     smuggle_chang = compile_chinese_sentence("律则常@纲守之。")
     spec_c7 = unfolding_trajectory_to_cgg_spec(
         u_dao,
@@ -1695,8 +1696,9 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
         len(DANG_THREE_WAY_SPLIT) == 3
         and len(CHANG_THREE_WAY_SPLIT) == 3
         and all(not v.startswith("MISMATCH") for v in split_checks.values())
-        and bare_dang_j.verdict is VerdictKind.FIREWALL_BLOCKED
-        and any(lk["code"] == "E-CGG-FW2-CHANG-LEAK" for lk in bare_chang_leaks)
+        and bare_dang_j.verdict is VerdictKind.UNDECIDED
+        and smuggle_dang_j.verdict is VerdictKind.FIREWALL_BLOCKED
+        and any(lk["code"] == "OPEN-LOCUS-MULTI-FIBER" for lk in bare_chang_leaks)
         and not smuggle_chang.ok
         and op14_c7.get("status") == STATUS_REJECTED_FW2
     )
@@ -1707,12 +1709,12 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
             track=TRACK_C_CLASSICAL,
             title="`当`/`常` 3-Way Dual-Firewall Splits & Bare/Smuggle Rejection",
             source_ref="canonical_lexicon.py:DANG_THREE_WAY_SPLIT,CHANG_THREE_WAY_SPLIT",
-            sentence="律当守之。 / 律则常@纲守之。",
+            sentence="律当守之。 / 律推当@应守之。 / 律则常@纲守之。",
             school="cgg",
             outcome_category=cat_c7,
             expected_category="rejected_fw2",
             matched_expectation=(cat_c7 == "rejected_fw2"),
-            judgment_verdict=bare_dang_j.verdict.value,
+            judgment_verdict=smuggle_dang_j.verdict.value,
             target_b_verdict=None,
             op14_status=str(op14_c7.get("status")),
             op14_differential_agree=agree_c7,

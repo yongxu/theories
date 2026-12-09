@@ -385,7 +385,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "或", cat: LexCategory::Disj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "则", cat: LexCategory::ImpCond, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "即", cat: LexCategory::ImpCond, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "当且仅当", cat: LexCategory::ImpCond, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "当且仅当", cat: LexCategory::ParticleIff, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "凡", cat: LexCategory::QuantAll, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "皆", cat: LexCategory::QuantAll, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "每", cat: LexCategory::QuantAll, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -616,7 +616,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "率", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "熵", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "害", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "常", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "常", cat: LexCategory::DualBareChang, stratum: Stratum::S3, forbid_lean_anchors: true },
     StaticLexSpec { glyph: "新", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "旧", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "绩", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -715,6 +715,8 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "急", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "鸟", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "雏鸟", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "古松", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "飞鸟", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "羽", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "伤", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "坠", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -752,16 +754,53 @@ pub const GUARD1_NEUTRAL_CARRIERS: &[&str] = WEN_GUARD1_NEUTRAL_NOUNS;
 pub const RELATIONAL_QUOTIENT_OPERATORS: &[&str] = &["只看", "概全", "偏取", "独观", "以小概全", "以表概全"];
 
 pub const DANG_SAFE_WORDS: &[&str] = &[
-    "当@即", "当@今", "当@应", "当下", "当前", "当时", "适当", "恰当", "相当", "应当", "当然",
-    "当选", "当做", "当作", "当成", "担当",
+    "当且仅当", "当@即", "当@今", "当@应", "当下", "当今", "当前", "当时", "当此", "当际",
+    "适当", "恰当", "相当", "应当", "当然", "当选", "当做", "当作", "当成", "担当",
+    "稳当", "得当", "妥当",
 ];
+
+pub const DANG_TIME_JIN_WORDS: &[&str] = &["当下", "当今", "当前", "当时", "当此", "当际"];
 
 pub const CHANG_SAFE_WORDS: &[&str] = &[
-    "常@恒", "常@频", "常@纲", "正常", "异常", "非常", "日常", "通常", "寻常", "经常", "常常",
-    "常见", "常用", "常驻", "常态",
+    "常@恒", "常@频", "常@纲", "常道", "常稳", "常态", "常规", "恒常", "正常", "异常", "非常",
+    "日常", "通常", "寻常", "经常", "常常", "常见", "常用", "常有", "常驻", "常德", "五常",
 ];
 
-pub const NORMATIVE_COMPOUNDS: &[&str] = &["应当", "应该", "必须", "当@应", "常@纲", "愿", "勿", "应", "为了", "应为"];
+pub const CHANG_S1_ETERNAL_WORDS: &[&str] = &["常道", "常稳", "恒常"];
+pub const CHANG_S2_FREQ_WORDS: &[&str] = &["常见", "常用", "常有", "经常", "常常"];
+pub const CHANG_S3_NORMATIVE_WORDS: &[&str] = &["常德", "五常"];
+
+pub const NORMATIVE_COMPOUNDS: &[&str] = &[
+    "应当", "应该", "必须", "当@应", "常@纲", "常德", "五常", "愿", "勿", "应", "宜", "欲", "敢",
+    "为了", "应为",
+];
+
+pub const MULTI_FIBER_S1_COMPOUNDS: &[(&str, LexCategory, &str)] = &[
+    ("既欲", LexCategory::ModalPoss, "fa_explicit_val_premise"),
+    ("既愿", LexCategory::ModalPoss, "fa_explicit_val_premise"),
+    ("欲坠", LexCategory::Pred, "prospective_s1"),
+    ("欲断", LexCategory::Pred, "prospective_s1"),
+    ("欲来", LexCategory::Pred, "prospective_s1"),
+    ("欲往", LexCategory::Pred, "prospective_s1"),
+    ("欲止", LexCategory::Pred, "prospective_s1"),
+    ("欲变", LexCategory::Pred, "prospective_s1"),
+    ("欲竭", LexCategory::Pred, "prospective_s1"),
+    ("欲溢", LexCategory::Pred, "prospective_s1"),
+    ("欲灭", LexCategory::Pred, "prospective_s1"),
+    ("欲衰", LexCategory::Pred, "prospective_s1"),
+    ("相应", LexCategory::VerbAction, "causal_response"),
+    ("应对", LexCategory::VerbAction, "causal_response"),
+    ("反应", LexCategory::VerbAction, "causal_response"),
+    ("感应", LexCategory::VerbAction, "causal_response"),
+    ("适应", LexCategory::VerbAction, "causal_response"),
+    ("应之", LexCategory::VerbAction, "causal_response"),
+    ("相宜", LexCategory::Pred, "structural_fit"),
+    ("适宜", LexCategory::Pred, "structural_fit"),
+    ("器宜其境", LexCategory::Pred, "structural_fit"),
+    ("莫不", LexCategory::QuantAll, "K1.NoExists"),
+    ("莫能", LexCategory::QuantAll, "K1.NoExists"),
+    ("莫非", LexCategory::QuantAll, "K1.NoExists"),
+];
 
 pub const IDIOM_DRIFT_WORDS: &[(&str, &str)] = &[
     ("东西", "domain_entity_carrier"),
@@ -957,8 +996,8 @@ fn op_and_comb_for_cat(cat: LexCategory) -> (&'static str, &'static str, Combina
         | LexCategory::ParticleEnd
         | LexCategory::ParticleNom
         | LexCategory::ParticleAssess
-        | LexCategory::ParticleIff
         | LexCategory::ParticleComp => ("CARRIER", "Root", CombinatorSymbol::CoreRoot),
+        LexCategory::ParticleIff => ("IFF", "Implies", CombinatorSymbol::K1App),
         LexCategory::Fw1Monitor => ("FW1_WINDOW", "Monitor", CombinatorSymbol::K6aMonitorFW1),
         LexCategory::DualBareDang | LexCategory::DualBareChang => {
             ("FW2_OFFER", "OfferNode", CombinatorSymbol::K6bOfferFW2)
@@ -1888,6 +1927,9 @@ pub fn is_single_char_unmapped_pub(ch: &str) -> bool {
     if ch == "如" || ch == "依然未知" {
         return true;
     }
+    if ch == "当" || ch == "常" {
+        return false;
+    }
     if is_guard1_neutral(ch)
         || COMPARE_CARRIERS.contains(&ch)
         || F5_TEMPORAL_ALL.iter().any(|(g, _, _, _)| *g == ch)
@@ -1907,6 +1949,9 @@ fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
     if ch == "如" || ch == "依然未知" {
         return true;
     }
+    if ch == "当" || ch == "常" {
+        return false;
+    }
     if let Some(ov) = overlay.entries.get(ch) {
         return ov.is_unmapped;
     }
@@ -1925,72 +1970,154 @@ fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
     lookup_wen_atom(ch).is_none()
 }
 
+fn make_s1_meta(glyph: &str, cat: LexCategory, sense: &str) -> LexTokenMeta {
+    let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
+    LexTokenMeta {
+        glyph: String::from(glyph),
+        cat,
+        operator_kind: op_kind,
+        cgg_kind,
+        combinator: comb,
+        stratum: Stratum::S1,
+        offer_id: None,
+        offer_tag: None,
+        forbid_lean_anchors: false,
+        idiom_drift: false,
+        idiom_coord: None,
+        triggers_projected: false,
+        is_fw1_monitor: false,
+        is_eternal_claim: false,
+        is_unmapped: false,
+        unmapped_parts: Vec::new(),
+        exact_rat: None,
+        cmp_op: None,
+        sense_tag: Some(String::from(sense)),
+        neutral_verb_ops: glyph == "抓",
+        role_frame: None,
+        provenance: None,
+    }
+}
+
 fn lookup_safe_compound(token: &str) -> Option<LexTokenMeta> {
     if DANG_SAFE_WORDS.contains(&token) && !token.contains('@') {
-        let is_normative = NORMATIVE_COMPOUNDS.contains(&token);
-        let stratum = if is_normative { Stratum::S3 } else { Stratum::S1 };
-        let cat = if is_normative {
-            LexCategory::ModalDeontic
-        } else {
-            LexCategory::AspectTime
-        };
-        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
-        return Some(LexTokenMeta {
-            glyph: String::from(token),
-            cat,
-            operator_kind: op_kind,
-            cgg_kind,
-            combinator: comb,
-            stratum,
-            offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
-            offer_tag: if stratum == Stratum::S3 { Some(format!("fw2:{token}")) } else { None },
-            forbid_lean_anchors: stratum == Stratum::S3,
-            idiom_drift: true,
-            idiom_coord: Some(String::from("dang_safe_compound")),
-            triggers_projected: false,
-            is_fw1_monitor: false,
-            is_eternal_claim: false,
-            is_unmapped: false,
-            unmapped_parts: Vec::new(),
-            exact_rat: None,
-            cmp_op: None,
-            sense_tag: Some(String::from("dang_safe_compound")),
-            neutral_verb_ops: false,
-            role_frame: None,
-            provenance: None,
-        });
-    }
-    if CHANG_SAFE_WORDS.contains(&token) && !token.contains('@') {
-        let cat = if token == "非常" {
-            LexCategory::Neg
+        if token == "当且仅当" {
+            return Some(make_s1_meta(token, LexCategory::ParticleIff, "iff"));
+        }
+        if DANG_TIME_JIN_WORDS.contains(&token) {
+            return Some(make_s1_meta(token, LexCategory::AspectTime, "time:jin"));
+        }
+        if NORMATIVE_COMPOUNDS.contains(&token) {
+            let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
+            return Some(LexTokenMeta {
+                glyph: String::from(token),
+                cat: LexCategory::ModalDeontic,
+                operator_kind: op_kind,
+                cgg_kind,
+                combinator: comb,
+                stratum: Stratum::S3,
+                offer_id: Some(1),
+                offer_tag: Some(format!("fw2:{token}")),
+                forbid_lean_anchors: true,
+                idiom_drift: token == "应当",
+                idiom_coord: if token == "应当" {
+                    Some(String::from("dang_safe_compound"))
+                } else {
+                    None
+                },
+                triggers_projected: false,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("dang_safe_compound")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: None,
+            });
+        }
+        let cat = if matches!(token, "担当" | "当选" | "当做" | "当作" | "当成") {
+            LexCategory::VerbAction
         } else {
             LexCategory::Property
         };
-        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
-        return Some(LexTokenMeta {
-            glyph: String::from(token),
-            cat,
-            operator_kind: op_kind,
-            cgg_kind,
-            combinator: comb,
-            stratum: Stratum::S1,
-            offer_id: None,
-            offer_tag: None,
-            forbid_lean_anchors: false,
-            idiom_drift: token != "非常",
-            idiom_coord: None,
-            triggers_projected: false,
-            is_fw1_monitor: false,
-            is_eternal_claim: false,
-            is_unmapped: false,
-            unmapped_parts: Vec::new(),
-            exact_rat: None,
-            cmp_op: None,
-            sense_tag: Some(String::from("chang_safe_compound")),
-            neutral_verb_ops: false,
-            role_frame: None,
-            provenance: None,
-        });
+        return Some(make_s1_meta(token, cat, "dang_s1_intact"));
+    }
+    if CHANG_SAFE_WORDS.contains(&token) && !token.contains('@') {
+        if token == "非常" {
+            return Some(make_s1_meta(token, LexCategory::Neg, "chang_safe_compound"));
+        }
+        if CHANG_S1_ETERNAL_WORDS.contains(&token) {
+            let mut m = make_s1_meta(token, LexCategory::AspectTime, "constant_invariant");
+            m.is_eternal_claim = true;
+            return Some(m);
+        }
+        if CHANG_S2_FREQ_WORDS.contains(&token) {
+            let cat = match token {
+                "常见" => LexCategory::Observe,
+                "常用" | "常有" => LexCategory::VerbAction,
+                _ => LexCategory::Fw1Monitor,
+            };
+            let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
+            return Some(LexTokenMeta {
+                glyph: String::from(token),
+                cat,
+                operator_kind: op_kind,
+                cgg_kind,
+                combinator: comb,
+                stratum: Stratum::S2,
+                offer_id: None,
+                offer_tag: None,
+                forbid_lean_anchors: false,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: true,
+                is_eternal_claim: false,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("fw1_empirical_freq")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: None,
+            });
+        }
+        if CHANG_S3_NORMATIVE_WORDS.contains(&token) {
+            let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
+            return Some(LexTokenMeta {
+                glyph: String::from(token),
+                cat: LexCategory::ModalDeontic,
+                operator_kind: op_kind,
+                cgg_kind,
+                combinator: comb,
+                stratum: Stratum::S3,
+                offer_id: Some(1),
+                offer_tag: Some(format!("fw2:{token}")),
+                forbid_lean_anchors: true,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("normative_precept")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: None,
+            });
+        }
+        return Some(make_s1_meta(token, LexCategory::Property, "chang_s1"));
+    }
+    for &(w, cat, sense) in MULTI_FIBER_S1_COMPOUNDS {
+        if token == w {
+            return Some(make_s1_meta(token, cat, sense));
+        }
     }
     if NORMATIVE_COMPOUNDS.contains(&token) && !token.contains('@') && token.chars().count() > 1 {
         let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
@@ -2718,6 +2845,7 @@ fn is_yuan_composable_partner(glyph: &str, atom: &daoli_spec::WenAtomSpec) -> bo
     if glyph == "元"
         || glyph == "如"
         || glyph == "当"
+        || glyph == "常"
         || is_single_char_unmapped_pub(glyph)
         || atom.forbid_lean_anchors
         || lookup_unambiguous_head(glyph).is_some_and(|h| matches!(h.glyph, "令" | "读"))
@@ -2776,6 +2904,8 @@ pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Opt
 
     if overlay.entries.contains_key(c0)
         || overlay.entries.contains_key(c1)
+        || matches!(c0, "当" | "常" | "欲" | "敢" | "应" | "宜" | "勿")
+        || matches!(c1, "当" | "常" | "欲" | "敢" | "应" | "宜" | "勿")
         || is_single_char_unmapped_pub(c0)
         || is_single_char_unmapped_pub(c1)
     {
@@ -2987,6 +3117,17 @@ pub fn parse_chinese_or_ascii_rat(s: &str) -> Option<ExactRat> {
     None
 }
 
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct ClauseFiberContext {
+    pub has_explicit_val_premise: bool,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct MultiFiberOpenLocus {
+    pub glyph: &'static str,
+    pub candidate_splits: &'static [&'static str],
+}
+
 /// One candidate edge `(start_char, end_char)` in the clause token lattice.
 #[derive(Clone, Debug)]
 pub struct LatticeEdge {
@@ -3001,7 +3142,7 @@ pub struct ClauseLattice {
     pub text: String,
     pub char_len: u16,
     pub edges: Vec<LatticeEdge>,
-    pub bare_dang_errors: Vec<Diagnostic>,
+    pub multi_fiber_open_loci: Vec<MultiFiberOpenLocus>,
 }
 
 fn char_to_byte_offsets(s: &str) -> Vec<u32> {
@@ -3020,10 +3161,220 @@ fn is_functional_char(ch: &str) -> bool {
     FUNCTIONAL_PARTICLES.contains(&ch)
 }
 
-/// Build the multi-path SPPF segmentation lattice for one clause.
+fn is_agent_subject_char(ch: &str) -> bool {
+    matches!(
+        ch,
+        "甲" | "乙" | "己" | "吾" | "我" | "他" | "其" | "人" | "民" | "君" | "臣"
+            | "主" | "客" | "蛙" | "鹑" | "彼" | "此" | "者"
+    )
+}
+
+fn preceding_is_agent_subject(
+    clause: &str,
+    offsets: &[u32],
+    i: usize,
+    overlay: &OverlayLexicon,
+) -> bool {
+    if i == 0 {
+        return false;
+    }
+    let prev = substr_chars(clause, offsets, i - 1, i);
+    if is_agent_subject_char(prev) {
+        return true;
+    }
+    let prefix = &clause[..offsets[i] as usize];
+    if prefix.ends_with("主体") || prefix.ends_with("系统") {
+        return true;
+    }
+    overlay
+        .entries
+        .get(prev)
+        .is_some_and(|m| matches!(m.cat, LexCategory::Noun | LexCategory::Pronoun))
+}
+
+fn preceding_is_non_law_carrier(
+    clause: &str,
+    offsets: &[u32],
+    i: usize,
+    overlay: &OverlayLexicon,
+) -> bool {
+    if i == 0 {
+        return false;
+    }
+    let prev = substr_chars(clause, offsets, i - 1, i);
+    if prev == "律" || prev == "理" || prev == "道" {
+        return false;
+    }
+    if is_agent_subject_char(prev) || matches!(prev, "器" | "物" | "体" | "舟" | "境" | "心" | "门" | "路") {
+        return true;
+    }
+    overlay
+        .entries
+        .get(prev)
+        .is_some_and(|m| matches!(m.cat, LexCategory::Carrier | LexCategory::Noun | LexCategory::Pronoun))
+}
+
+fn preceding_has_risk_context(clause: &str, offsets: &[u32], i: usize) -> bool {
+    let prefix = &clause[..offsets[i] as usize];
+    prefix.contains("知危") || prefix.contains("危而") || prefix.contains("见险") || prefix.contains("知险")
+}
+
+fn next_is_s3(clause: &str, offsets: &[u32], next_idx: usize, overlay: &OverlayLexicon) -> bool {
+    let n = offsets.len().saturating_sub(1);
+    if next_idx >= n {
+        return false;
+    }
+    let next_ch = substr_chars(clause, offsets, next_idx, next_idx + 1);
+    let m = overlay.lookup(next_ch);
+    m.stratum == Stratum::S3
+}
+
+fn is_carrier_like(tok: &str, overlay: &OverlayLexicon) -> bool {
+    matches!(tok, "器" | "境" | "其" | "道" | "时" | "物" | "体" | "心" | "路")
+        || is_agent_subject_char(tok)
+        || matches!(
+            overlay.lookup(tok).cat,
+            LexCategory::Carrier | LexCategory::Noun | LexCategory::Pronoun
+        )
+}
+
+fn make_open_locus_multi_fiber_meta(glyph: &str) -> LexTokenMeta {
+    LexTokenMeta {
+        glyph: String::from(glyph),
+        cat: if glyph == "常" {
+            LexCategory::DualBareChang
+        } else {
+            LexCategory::DualBareDang
+        },
+        operator_kind: "UNMAPPED_YET",
+        cgg_kind: "UnmappedYet",
+        combinator: CombinatorSymbol::CoreRoot,
+        stratum: Stratum::S1,
+        offer_id: None,
+        offer_tag: None,
+        forbid_lean_anchors: false,
+        idiom_drift: false,
+        idiom_coord: None,
+        triggers_projected: false,
+        is_fw1_monitor: false,
+        is_eternal_claim: false,
+        is_unmapped: true,
+        unmapped_parts: vec![String::from(glyph)],
+        exact_rat: None,
+        cmp_op: None,
+        sense_tag: Some(String::from("open_locus_multi_fiber")),
+        neutral_verb_ops: false,
+        role_frame: None,
+        provenance: Some(String::from("multi_fiber_open_locus")),
+    }
+}
+
+fn resolve_single_char_with_context(
+    clause: &str,
+    offsets: &[u32],
+    i: usize,
+    ch: &str,
+    overlay: &OverlayLexicon,
+    in_val_premise: bool,
+    multi_fiber_open_loci: &mut Vec<MultiFiberOpenLocus>,
+) -> LexTokenMeta {
+    let n = offsets.len().saturating_sub(1);
+    let has_overlay_override = overlay.entries.contains_key(ch);
+    if !has_overlay_override && in_val_premise {
+        match ch {
+            "勿" => return make_s1_meta(ch, LexCategory::Neg, "fa_conditional_prohibition"),
+            "当" | "应" | "宜" => {
+                return make_s1_meta(ch, LexCategory::ModalPoss, "fa_conditional");
+            }
+            "欲" | "敢" => return make_s1_meta(ch, LexCategory::VerbAction, "fa_conditional"),
+            "常" => return make_s1_meta(ch, LexCategory::AspectTime, "fa_conditional"),
+            _ => {}
+        }
+    }
+
+    if !has_overlay_override {
+        match ch {
+            "当" => {
+                let at_cond_start = i == 0
+                    || (i == 1
+                        && matches!(substr_chars(clause, offsets, 0, 1), "故" | "因" | "乃" | "而"));
+                let has_later_ze = (i + 2..n).any(|k| {
+                    substr_chars(clause, offsets, k, k + 1) == "则"
+                        && (k == 0 || substr_chars(clause, offsets, k - 1, k) != "否")
+                });
+                if at_cond_start && has_later_ze {
+                    return make_s1_meta("当", LexCategory::ImpCond, "cond");
+                }
+                if !multi_fiber_open_loci.iter().any(|x| x.glyph == "当") {
+                    multi_fiber_open_loci.push(MultiFiberOpenLocus {
+                        glyph: "当",
+                        candidate_splits: &["当@即", "当@今", "当@应"],
+                    });
+                }
+                return make_open_locus_multi_fiber_meta("当");
+            }
+            "常" => {
+                if !multi_fiber_open_loci.iter().any(|x| x.glyph == "常") {
+                    multi_fiber_open_loci.push(MultiFiberOpenLocus {
+                        glyph: "常",
+                        candidate_splits: &["常@恒", "常@频", "常@纲"],
+                    });
+                }
+                return make_open_locus_multi_fiber_meta("常");
+            }
+            "欲" => {
+                if i + 1 < n
+                    && preceding_is_agent_subject(clause, offsets, i, overlay)
+                    && !next_is_s3(clause, offsets, i + 1, overlay)
+                {
+                    return make_s1_meta("欲", LexCategory::VerbAction, "agent_preference_val");
+                }
+            }
+            "敢" => {
+                if i + 1 < n
+                    && (preceding_is_agent_subject(clause, offsets, i, overlay)
+                        || preceding_has_risk_context(clause, offsets, i))
+                    && !next_is_s3(clause, offsets, i + 1, overlay)
+                {
+                    return make_s1_meta("敢", LexCategory::AdvDegree, "risk_threshold_action");
+                }
+            }
+            "宜" => {
+                if i > 0
+                    && i + 1 < n
+                    && preceding_is_non_law_carrier(clause, offsets, i, overlay)
+                {
+                    let next_ch = substr_chars(clause, offsets, i + 1, i + 2);
+                    if (next_ch == "其" || is_carrier_like(next_ch, overlay))
+                        && !next_is_s3(clause, offsets, i + 1, overlay)
+                    {
+                        return make_s1_meta("宜", LexCategory::Pred, "structural_fit");
+                    }
+                }
+            }
+            "莫" => {
+                return make_s1_meta("莫", LexCategory::Neg, "K1.NoExists");
+            }
+            _ => {}
+        }
+    }
+
+    overlay.lookup(ch)
+}
+
+/// Build the multi-path SPPF segmentation lattice for one clause with default context.
 pub fn tokenize_clause_lattice(
     clause: &str,
     overlay: &OverlayLexicon,
+) -> Result<ClauseLattice, Diagnostic> {
+    tokenize_clause_lattice_with_ctx(clause, overlay, ClauseFiberContext::default())
+}
+
+/// Build the multi-path SPPF segmentation lattice for one clause with explicit fiber context.
+pub fn tokenize_clause_lattice_with_ctx(
+    clause: &str,
+    overlay: &OverlayLexicon,
+    ctx: ClauseFiberContext,
 ) -> Result<ClauseLattice, Diagnostic> {
     let offsets = char_to_byte_offsets(clause);
     let n = offsets.len().saturating_sub(1);
@@ -3032,9 +3383,11 @@ pub fn tokenize_clause_lattice(
     }
 
     let mut protected_spans: Vec<(usize, usize)> = Vec::new();
-    let mut bare_dang_errors: Vec<Diagnostic> = Vec::new();
+    let mut multi_fiber_open_loci: Vec<MultiFiberOpenLocus> = Vec::new();
     let mut edges: Vec<LatticeEdge> = Vec::new();
     let mut exact_multi_spans: Vec<(usize, usize)> = Vec::new();
+    let in_val_premise = ctx.has_explicit_val_premise
+        || (!clause.starts_with('非') && (clause.contains("既欲") || clause.contains("既愿")));
 
     // 0. Balanced `「...」` and `『...』` quoted forms (Wall 4 nesting depth <= 4; never dropped)
     {
@@ -3364,9 +3717,11 @@ pub fn tokenize_clause_lattice(
                 continue;
             }
             let tok = substr_chars(clause, &offsets, i, j);
+            let is_multi_fiber_s1 = MULTI_FIBER_S1_COMPOUNDS.iter().any(|(w, _, _)| *w == tok);
             let is_known_multi = DANG_SAFE_WORDS.contains(&tok)
                 || CHANG_SAFE_WORDS.contains(&tok)
                 || NORMATIVE_COMPOUNDS.contains(&tok)
+                || is_multi_fiber_s1
                 || IDIOM_DRIFT_WORDS.iter().any(|(w, _)| *w == tok)
                 || is_guard1_neutral(tok)
                 || COMPARE_CARRIERS.contains(&tok)
@@ -3392,6 +3747,7 @@ pub fn tokenize_clause_lattice(
                 if DANG_SAFE_WORDS.contains(&tok)
                     || CHANG_SAFE_WORDS.contains(&tok)
                     || NORMATIVE_COMPOUNDS.contains(&tok)
+                    || is_multi_fiber_s1
                     || IDIOM_DRIFT_WORDS.iter().any(|(w, _)| *w == tok)
                     || is_guard1_neutral(tok)
                     || COMPARE_CARRIERS.contains(&tok)
@@ -3472,13 +3828,15 @@ pub fn tokenize_clause_lattice(
         if covered_by_protected {
             continue;
         }
-        if ch == "当" {
-            bare_dang_errors.push(Diagnostic::err(
-                "E-FW2-DUAL-BARE",
-                "Bare `当` is guarded by Firewall 2 dual-position split; disambiguate as `当@即` (↔), `当@今` (now), or `当@应` (deontic O).",
-            ));
-        }
-        let meta = overlay.lookup(ch);
+        let meta = resolve_single_char_with_context(
+            clause,
+            &offsets,
+            i,
+            ch,
+            overlay,
+            in_val_premise,
+            &mut multi_fiber_open_loci,
+        );
         edges.push(LatticeEdge {
             start: i as u16,
             end: (i + 1) as u16,
@@ -3563,21 +3921,12 @@ pub fn tokenize_clause_lattice(
         }
     }
 
-    for e in &edges {
-        if e.meta.glyph == "当且仅当" {
-            bare_dang_errors.push(Diagnostic::err(
-                "E-FW2-DUAL-BARE",
-                "Unsplit `当且仅当` is guarded by Firewall 2; use `当@即`.",
-            ));
-        }
-    }
-
     edges.sort_by(|a, b| a.start.cmp(&b.start).then(a.end.cmp(&b.end)));
 
     Ok(ClauseLattice {
         text: String::from(clause),
         char_len: n as u16,
         edges,
-        bare_dang_errors,
+        multi_fiber_open_loci,
     })
 }

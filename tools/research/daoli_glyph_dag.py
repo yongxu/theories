@@ -691,6 +691,8 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         errors.append(f"Overlap roots/derived: {sorted(root_chars & derived_chars)}")
     if all_formal & substrate_set:
         errors.append(f"Overlap formal/lexical_substrate: {sorted(all_formal & substrate_set)}")
+    if "莫" in banned:
+        errors.append("banned_nicknames must not ban classical `莫` (only the 13 Western phonetic nicknames)")
     if substrate_set & banned:
         errors.append(f"Overlap lexical_substrate/banned_nicknames: {sorted(substrate_set & banned)}")
     if all_formal & banned:
@@ -1593,12 +1595,15 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 f"Native Rosetta slot-anchor pin mismatch (Check 19) for {req_slot}: missing {missing_anc}"
             )
 
-    # Check 20: P0-1 FW2 Dual-Position Guardrails & Normative Modals Isolation
+    # Check 20: P0-1 FW2 Multi-Fiber Context-Scoped Guardrails & Taint-Layer Isolation
     fw2_guard = data.get("fw2_dual_guard")
     fw2_entries: list[dict] = []
     if not isinstance(fw2_guard, dict):
         errors.append("Missing or invalid 'fw2_dual_guard' object")
     else:
+        fw2_desc = str(fw2_guard.get("description", ""))
+        if "禁词" in fw2_desc or "禁止裸用" in fw2_desc:
+            errors.append(f"fw2_dual_guard.description retains lexical-ban framing: {fw2_desc!r}")
         if fw2_guard.get("normative_modals_fw2") != EXPECTED_NORMATIVE_MODALS_FW2:
             errors.append(
                 f"fw2_dual_guard.normative_modals_fw2 mismatch: {fw2_guard.get('normative_modals_fw2')!r}"
@@ -1620,6 +1625,9 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
             for req_f in ("slot_id", "s1_role", "s3_role", "disambiguation_rule"):
                 if not str(row.get(req_f, "")).strip():
                     errors.append(f"fw2_dual_guard '{ch}' missing {req_f}")
+            rule_txt = str(row.get("disambiguation_rule", ""))
+            if "禁词" in rule_txt or "禁止在 Stratum-1 def_expr 裸用" in rule_txt:
+                errors.append(f"fw2_dual_guard '{ch}' retains lexical-ban framing in disambiguation_rule")
         if seen_fw2 != EXPECTED_FW2_DUAL_GLYPHS:
             errors.append(
                 f"fw2_dual_guard glyph coverage mismatch: missing={sorted(EXPECTED_FW2_DUAL_GLYPHS - seen_fw2)}, "
@@ -2192,7 +2200,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"| 17. 原生字数内核 × 分离输入 `.olean` 收据 × 防火墙词法锁 | [`DaoliNativeKernel.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeKernel.lean) **`{metrics['native_core_thms']}`**（`0` 公理，`{metrics['native_rfl_checks']}` 项 `rfl` 自检）+ [`DaoliNativePeriphery.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativePeriphery.lean) **`{metrics['native_periph_thms']}`** + [`DaoliNativeSynthesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) **`{metrics['native_synth_thms']}`** = **`{metrics['native_total_thms']}`** 条；由 [`daoli-native-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) SHA-256 锁定分离输入 `.olean` 实编（`-DwarningAsError`）、`{metrics['native_abbrevs']}/{metrics['native_abbrevs']}` 原语精确集合闭锁与 `rfl` 钉死、`{sum(EXPECTED_THEOREMS_TYPE_PINNED.values())}` 核心定理裸类型钉死、`{metrics['native_total_thms']}/{metrics['native_total_thms']}` 镜像核检与 `Lean.collectAxioms` | 候选模块独立传递导入闭集 + 零豁免常量表闭集审计 + 静态禁 `生/计/愿` / `sorry` / `axiom` / `#eval` / `initialize` | PASS |",
         f"| 18. 原生内核 `0 OOV` 与记号↔反展开双射 | **`{metrics['native_abbrevs']}`** 汉字原语与 **`{metrics['native_total_thms']}`** 定理全落 `{metrics['closed_vocab']}` 闭集（`0 OOV`）；**`{metrics['native_unexpanders']}`** 个 `@[app_unexpander]` 全覆盖全部 `scoped notation` | `Δ\\|ROOTS\\|=0, Δ\\|GLYPHS\\|=0`；删任一反展开器即失败 | PASS |",
         f"| 19. 全脊梁 `12/12` Rosetta 槽位与锚点钉死 | **`{metrics['native_rosetta_slots']}/14`**（`K1–K12` + `F1` + `F2` 100% 命中并钉死各槽位代表锚点） | 互换 `F1`/`F2` 或删锚即报错 | PASS |",
-        f"| 20. FW2 双面字护栏与规范模态隔离 | `{metrics['fw2_dual_guard_count']}` 字（16 槽，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`{metrics['normative_modals_fw2']}` 字 `勿应宜欲敢`） | Stratum-1 `def_expr` / 经文 / 原生核 / CWM-MECH 零越界出现 | PASS |",
+        f"| 20. FW2 多纤维语境分域与污点隔离 | `{metrics['fw2_dual_guard_count']}` 字（16 槽零词禁多纤维，`当→即/今/应` 三拆）+ `normative_modals_fw2`（`{metrics['normative_modals_fw2']}` 字 `勿应宜欲敢`） | 语境闭合归 `S1`/`S2`/显式 `Val`「法」；无条件 `S3` 零锚点且 Stratum-1 `def_expr`/经文/原生核/CWM-MECH 零越界 | PASS |",
         f"| 21. 三层边界律（域无关结构算子 · 动 · 域） | `Tier A` 域无关结构算子 + `Tier B0`（`化反成坏体用立`）+ `Tier C`（**`{metrics['tier_c_roots_count']}`** 纯域根，余 `10` 入 Tier A/B） | `30/30` 极核全覆互斥；CWM 过程字外引零碰撞 | PASS |",
         f"| 22. 领域劫持登记、常用词回归与 CWM 同形清污 | **`{metrics['hijack_registry_count']}`** 劫持字标准别名（`退相/鞅聚/扰破/共显/界隐/外源/补开/对易`）+ **`{metrics['substrate_liberations_count']}`** 常用词回归基底（`间/中/实/随/共/未/先/后`） | 释出常用字免误建依赖边；CWM `变` 等 10 字清零误引量子「易」，`盈` 清零「折/退」 | PASS |",
         f"| 23. 古典汉语显式归约表 | **`{metrics['reductions_a_count']}`** 条 A 级共识方程 + **`{metrics['reductions_b_count']}`** 条 B 级假说（含 `counterexample_watch`） | `≥ 35` A 级等价；`弗:=不之` / `勿:=毋之` 显式挂反例守望 | PASS |",
@@ -2319,7 +2327,7 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         "",
         f"## 八、非领域词汇基底（`{metrics['substrate_total']}` 字 = v2.5 基核 `{metrics['substrate_v25_total']}` + 扩展 `{metrics['substrate_v26_expansion']}` · 12 子桶互斥，零实词/禁用字碰撞）",
         "",
-        f"> `schema_version: {data.get('schema_version')}` 保留 v2.5 既有 5 桶基核（`{metrics['substrate_v25_total']}` 字，原 `当` 已三拆为 `即/今/应`）并将非西方 `(字, 位)` 正交功能家族（`{metrics['substrate_v26_expansion']}` 字，与 `{metrics['roots']} roots ∪ {metrics['derived']} derived ∪ 14 banned_nicknames` 绝对零碰撞）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。",
+        f"> `schema_version: {data.get('schema_version')}` 保留 v2.5 既有 5 桶基核（`{metrics['substrate_v25_total']}` 字，原 `当` 已三拆为 `即/今/应`）并将非西方 `(字, 位)` 正交功能家族（`{metrics['substrate_v26_expansion']}` 字，与 `{metrics['roots']} roots ∪ {metrics['derived']} derived ∪ {len(data['banned_nicknames'])} banned_nicknames` 绝对零碰撞；古典「莫」已释放回 `K1.NoExists`）置于以下显式扩展子桶；遵循 Rule 2，「依然未知」`unmapped_yet` 永久保留，`0` 出现绝不视作「死字」。",
         "",
         f"### 8.1 域无关结构算子集（`{metrics['structural_relators']}` 字 `≤ 20`，`structural_relators` + `而` 共 `{metrics['structural_operator_registry_count']}` 项显式定型）",
         "",
@@ -2368,16 +2376,16 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         f"### 8.6 v2.6.0 非西方 `(字, 位)` 结构正交扩展（`{metrics['substrate_v26_expansion']}` 字，7 子桶两两互斥）",
         "",
         f"- **`finite_numerals_extended`（`{metrics['finite_numerals_extended']}` 字）**：`{' '.join(sub['finite_numerals_extended'])}`",
-        f"- **`normative_modals_fw2`（`{metrics['normative_modals_fw2']}` 字 · Stratum 3 FW2 隔离槽）**：`{' '.join(sub['normative_modals_fw2'])}`（Stratum-1 `def_expr` 机器锁死零出现）",
+        f"- **`normative_modals_fw2`（`{metrics['normative_modals_fw2']}` 字 · Stratum 3 无条件 FW2 隔离槽）**：`{' '.join(sub['normative_modals_fw2'])}`（污点层隔离：语境闭合 `甲欲X`/`知危而敢行`/`相应`/`器宜其境`/`既欲V，宜A勿B` 归 `S1`/`法`，无条件规范位 `S3` `lean_anchors = []` 且 Stratum-1 `def_expr` 零越界）",
         f"- **`deixis_and_analogical`（`{metrics['deixis_and_analogical']}` 字 · 流内指示、人称与局域拓扑；类比 `如` 交连 8.5）**：`{' '.join(sub['deixis_and_analogical'])}`",
         f"- **`inquiry_and_metalang`（`{metrics['inquiry_and_metalang']}` 字 · 主动探询与分层元语言隔离）**：`{' '.join(sub['inquiry_and_metalang'])}`",
         f"- **`causal_and_choice_verbs`（`{metrics['causal_and_choice_verbs']}` 字 · Pearl 因果阶梯与实然取何动作基）**：`{' '.join(sub['causal_and_choice_verbs'])}`",
         f"- **`aspect_and_degree_operators`（`{metrics['aspect_and_degree_operators']}` 字 · 时序体貌与认知势态）**：`{' '.join(sub['aspect_and_degree_operators'])}`",
         f"- **`formal_science_operators`（`{metrics['formal_science_operators']}` 字 · 范畴/K3/部分整体/递归/集合差/对称/替换/分层）**：`{' '.join(sub['formal_science_operators'])}`",
         "",
-        f"## 九、FW2 跨层双面字护栏（`fw2_dual_guard` · `{metrics['fw2_dual_guard_count']}` 字 / 16 槽）",
+        f"## 九、FW2 跨层双面字护栏（`fw2_dual_guard` · `{metrics['fw2_dual_guard_count']}` 字 / 16 槽 · 零词禁多纤维）",
         "",
-        f"> **「当」三拆铁律**：`当[↔] → 即`（如当且仅当）· `当[now] → 今`（如当际）· `当[O] → 应`（入 `normative_modals_fw2`：`{' '.join(sub['normative_modals_fw2'])}`）。",
+        f"> **零词禁多纤维路由（代替整词封禁）**：`当[↔] → 即 / 当且仅当` · `当[now] → 今 / 当此 / 当际` · `当[fit] → 稳当 / 得当 / 妥当` · `当[O] → 应`（与 `{' '.join(sub['normative_modals_fw2'])}` 同具 `S1`/`S2`/显式 `Val`「法」与无条件 `S3` 多纤维坐标；无条件 `S3` 规范态 `forbid_lean_anchors = true`、`lean_anchors = []`，裸歧义发 `缺/MetaFork`）。",
         "",
         "| 槽位 | 字 | 现行v2.5基底 | Stratum-1 机制位型 | Stratum-3 FW2 规范位型 | 消歧隔离规则 |",
         "| :---: | :---: | :---: | :--- | :--- | :--- |",

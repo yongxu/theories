@@ -921,6 +921,58 @@ _BUILTIN_LIST: tuple[VerbSchema, ...] = (
         ),
         summary_zh="止息当前动作并释放所持连接",
     ),
+    # --- Multi-fiber dynamical / situational / universal-negation neutral schemas ---
+    _schema(
+        "欲",
+        ("agent", "target"),
+        (
+            SetView("$agent", "$target", "desired", True),
+            AddEdge("desires", "$agent", "$target"),
+        ),
+        unfolding_mode="projecting_naming",
+        summary_zh="登记主体对目标的趋向偏好视角与欲向边（中性动力学/Val 显式坐标）",
+    ),
+    _schema(
+        "敢",
+        ("agent", "target"),
+        (
+            SetAttr("$agent", "threshold_crossed", True),
+            AddEdge("dared_action", "$agent", "$target"),
+            AllowTransitions("$agent", ("risk_action",)),
+        ),
+        unfolding_mode="projecting_naming",
+        summary_zh="在知险边界下跨越阈限执行行动（中性风险阈行动）",
+    ),
+    _schema(
+        "应",
+        ("agent", "target"),
+        (
+            AddEdge("responded_to", "$agent", "$target"),
+            SetAttr("$agent", "coupled_response", True),
+        ),
+        unfolding_mode="projecting_naming",
+        summary_zh="建立因果响应边并标记耦合响应状态（中性因果响应）",
+    ),
+    _schema(
+        "宜",
+        ("target", "domain"),
+        (
+            AddEdge("fits_horizon", "$target", "$domain"),
+            SetAttr("$target", "structural_fit", True),
+        ),
+        unfolding_mode="coupling_bearing",
+        summary_zh="建立器境适配边并标记结构相宜状态（中性器境适配）",
+    ),
+    _schema(
+        "莫",
+        ("agent", "target"),
+        (
+            RestrictTransitions("$target", ("exists_witness",)),
+            SetAttr("$target", "negated_witness", True),
+        ),
+        unfolding_mode="halting_closing",
+        summary_zh="阻断存在见证迁移并标记全称否定（K1.NoExists 中性算子）",
+    ),
 )
 
 BUILTIN_VERB_SCHEMAS: dict[str, VerbSchema] = {

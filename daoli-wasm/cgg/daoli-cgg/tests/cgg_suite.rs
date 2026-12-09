@@ -818,6 +818,24 @@ fn w3f1_task_a_defects_and_wall4_quote_stratification() {
     assert!(chiral_rep.ok);
     assert_eq!(chiral_rep.wall3_generator, daoli_cgg::ir::Wall3Generator::K3);
     assert_eq!(
+        daoli_cgg::prc2_bridge::resolve_wall3_compound("当且仅当")
+            .unwrap()
+            .algebra_ctor,
+        daoli_cgg::prc2_bridge::Wall3AlgebraCtor::K1App
+    );
+    assert_eq!(
+        daoli_cgg::prc2_bridge::resolve_wall3_compound("当")
+            .unwrap_err()
+            .code,
+        "OPEN-LOCUS-MULTI-FIBER"
+    );
+    assert_eq!(
+        daoli_cgg::prc2_bridge::resolve_wall3_compound("常")
+            .unwrap_err()
+            .code,
+        "OPEN-LOCUS-MULTI-FIBER"
+    );
+    assert_eq!(
         daoli_cgg::prc2_bridge::resolve_wall3_compound("左右")
             .unwrap()
             .algebra_ctor,
@@ -856,12 +874,23 @@ fn w3f1_task_a_defects_and_wall4_quote_stratification() {
     let du_head = surface::parse(SurfaceLang::Zh, "读@DeclHead(源)").unwrap();
     assert_eq!(checker::check(&du_head).errors[0].code, "E-CGG-FW2-TAINT");
 
-    for bad_dang in ["当", "当且仅当"] {
-        let ast = surface::parse(SurfaceLang::Zh, bad_dang).unwrap();
+    // Atomic `当且仅当` resolves cleanly to S1 IFF (verifies in daoli-kernel);
+    // bare `当` yields OPEN-LOCUS-MULTI-FIBER and is blocked from DCERT.
+    for iff_src in ["当且仅当", "当且仅当(正, 反)", "正 当且仅当 反"] {
+        let ast = surface::parse(SurfaceLang::Zh, iff_src).unwrap();
         let rep = checker::check(&ast);
-        assert!(!rep.ok);
-        assert_eq!(rep.errors[0].code, "E-CGG-FW2-DANG-LEAK");
+        assert!(rep.ok, "Expected `{iff_src}` ok, got {:?}", rep.errors);
+        assert_eq!(rep.taint.stratum, daoli_cgg::ir::Stratum::S1);
+        assert!(compile_and_verify_kernel(&ast).is_ok(), "`{iff_src}` must verify in kernel");
     }
+    let bad_iff = surface::parse(SurfaceLang::Zh, "正 当且仅当 当@应(生)").unwrap();
+    assert_eq!(checker::check(&bad_iff).errors[0].code, "E-CGG-FW2-TAINT");
+
+    let bare_dang = surface::parse(SurfaceLang::Zh, "当").unwrap();
+    let dang_rep = checker::check(&bare_dang);
+    assert!(!dang_rep.ok);
+    assert_eq!(dang_rep.errors[0].code, "OPEN-LOCUS-MULTI-FIBER");
+    assert_eq!(compile_and_verify_kernel(&bare_dang).err().unwrap().code, "OPEN-LOCUS-MULTI-FIBER");
 
     // 5. Wall 4 stratified `称[s](曰[t](b))` vs diagonal self-quote rejection
     let good_quote = surface::parse(SurfaceLang::Zh, "称[2](曰[1](道))").unwrap();
@@ -883,11 +912,12 @@ fn w3f1_task_a_defects_and_wall4_quote_stratification() {
 
 #[test]
 fn v4_time_support_chang_split_and_fw1_temporal_mix() {
-    // 1. Unsplit `常` rejected with E-CGG-FW2-CHANG-LEAK; 3-way split accepted across surfaces
+    // 1. Unsplit `常` emits OPEN-LOCUS-MULTI-FIBER (blocked from DCERT); 3-way split accepted across surfaces
     let bad_chang = surface::parse(SurfaceLang::Zh, "常").unwrap();
     let bad_rep = checker::check(&bad_chang);
     assert!(!bad_rep.ok);
-    assert_eq!(bad_rep.errors[0].code, "E-CGG-FW2-CHANG-LEAK");
+    assert_eq!(bad_rep.errors[0].code, "OPEN-LOCUS-MULTI-FIBER");
+    assert_eq!(compile_and_verify_kernel(&bad_chang).err().unwrap().code, "OPEN-LOCUS-MULTI-FIBER");
 
     for (src, exp_stratum, exp_atom) in [
         ("常@恒(道)", "S1", "dao"),

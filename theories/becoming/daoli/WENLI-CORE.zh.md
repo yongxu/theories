@@ -96,7 +96,7 @@
 | **4. `折翼鸟`**（飞鸟折翼） | `迁_步` 将 `飞` 标为 **`退`**，但仍保留 `生命 ∧ 小体量未固着体` | 判 `抓则稳` 仍为 **`⊥`（`FalseV`）**；判 `必飞` 由 `略 → 缺 → ⊥` |
 | **5. `企鹅`**（不能飞之鸟） | `验` 反例裂开 `S2` `CalibratedEdge("鸟" → "飞")` | 细化 `p_名("鸟")` 为 `飞鸟 / 泳鸟`，**0 伤 `S1`** |
 | **6. `断铁索`**（见铁索，抓之，索断，乃坠） | `迁_步` 覆盖 `完好(索)`，先将旧 `稳` 见证及 `Footprint` 标为 **`退`** | **零假 `⊥`**，顺理成章导出 **`坠`**（`StepRetired`） |
-| **扩展试金石** | • 孤句 **`抓则稳`**：粗投影反推依值欠债 `D` → **`缺`**<br>• **`天行健，君子以自强不息`**：逐约束 `μ` 无损分栏 `S1` 与 `S3 [lean_anchors=()]`<br>• **裸 `当`** vs `稳当`/`当今`/`或`：元层外分叉 `⟨F₁∥F₂⟩` 严分于对象层 `或`<br>• **`道可道，非常道`** / **`和而不同`** / **`假如…`**：`S1@1` 提格 / `P3` `合` / Rule 2 隔离 **`?op_如`** | 全部 `24/24` 在 [`test_wenli_kernel.py`](../../../daoli/semantic_compiler/tests/test_wenli_kernel.py) 实测通过 |
+| **扩展试金石** | • 孤句 **`抓则稳`**：粗投影反推依值欠债 `D` → **`缺`**<br>• **`天行健，君子以自强不息`**：逐约束 `μ` 无损分栏 `S1` 与 `S3 [lean_anchors=()]`<br>• **零词禁多纤维消歧**：`稳当`/`当今`/`当且仅当` 等上下文闭合用法解析为 `定`，裸歧义 `当` 吐元层外分叉 `⟨F₁∥F₂⟩`（严分于对象层 `或`）与 **`缺`**<br>• **`道可道，非常道`** / **`和而不同`** / **`假如…`**：`S1@1` 提格 / `P3` `合` / Rule 2 隔离 **`?op_如`** | 全部 `24/24` 在 [`test_wenli_kernel.py`](../../../daoli/semantic_compiler/tests/test_wenli_kernel.py) 实测通过 |
 
 ---
 
@@ -137,12 +137,15 @@ flowchart TD
 
 ## 五、诚实文本投影 `p_文` 与零重造封存桥（`Seal ∘ Embed_n = id`）
 
-### 5.1 诚实文本投影 `p_文 : SurfaceText → OpenFrameSet` `[tested]`
+### 5.1 诚实文本投影 `p_文 : SurfaceText → OpenFrameSet` 与零词禁多纤维原则 `[tested]`
 
-在 [`wenli_kernel.py`](../../../daoli/semantic_compiler/wenli_kernel.py) 中，自然中文/文言进入文理核严守四道防幻觉闸门（组合复用 [`refinement.py`](../../../daoli/semantic_compiler/refinement.py) 与 [`canonical_lexicon.py`](../../../daoli/canonical_lexicon.py)，零硬编码分支）：
+在 [`wenli_kernel.py`](../../../daoli/semantic_compiler/wenli_kernel.py)、[`spec/daoli_lexicon.json`](../../../spec/daoli_lexicon.json) 与 [`spec/wenli_naming_tree.json`](../../../spec/wenli_naming_tree.json) 中，自然中文/文言进入文理核严守四道防幻觉闸门（组合复用 [`refinement.py`](../../../daoli/semantic_compiler/refinement.py) 与 [`canonical_lexicon.py`](../../../daoli/canonical_lexicon.py)，零硬编码分支）与**零词禁多纤维原则（Zero-Lexical-Ban Multi-Fiber Principle）**：
 1. **`Norm_0`**：1-to-1 繁简归一与真合并字消歧，**永不改写 `如`**；
 2. **`Lex_0`**：最长匹配词法切分，不可逆古文习语（`东西/所以/自然/君子`）锁为原子拦截强拆（`E_IDIOM_SPLIT`），Rule 2 隔离 **`如`** 为 `unmapped_yet` 洞位 `?op_如`，并执行不可绕过的 `S3/U` 与 `FW1` 预扫；
-3. **元分叉 vs 内析取隔离**：词义歧义表示为元层外分叉 `MetaFork ⟨F₁ ∥ F₂⟩`（如裸 `当` 拆 `今/即/应`），严格区别于对象层构造性析取 **`或`**；
+3. **零词禁多纤维坐标与上下文路由**：所有高频古典算子（**`当、常、欲、敢、应、宜、勿、莫`**，连同 **`则、为、故、上、而、以、可、必、宁、微、诚、信`**；其中 **`莫`** 已从 `banned_nicknames` 释放，仅保留 `13` 个西方音译绰号 `克凯厄吕康斯泡洛箭铃阿马鸽`）全部上表并携带显式语境纤维——**`S1`**（动力学/逻辑）、**`S2`**（有限经验实证）、**`法`**（显式 `Val` 条件策略，如 `既欲V，宜A勿B`）与 **`S3`**（无条件规范立向，`forbid_lean_anchors = true`、`lean_anchors = []`）：
+   - **上下文闭合即解为 `定`**：`当且仅当` = `IFF`（`Sym::Iff` / `Core.Iff`）、`当此/当际/稳当/得当/妥当` ∈ `S1`、`当下/当前/当时` ∈ `S2`、`甲欲X` = `Val(agent)`（`frame.agent_preference_desire`）、`知危而敢行` = 险阈行动（`frame.risk_threshold_daring`）、`相应/应对/适应/应之` = 因果响应（`frame.causal_response`）、`器宜其境/相宜/适宜` = 结构适配（`frame.structural_horizon_fit`）、`既欲V，宜A勿B` = 条件 `法`（`frame.fa_conditional_strategy`）、`莫不/莫能/莫非` = `S1` 全称否定（`K1.NoExists`）。
+   - **裸字或真歧义永不做词禁**：真正裸露、无定指或上下文仍歧义的用法吐出 **`缺` / `MetaFork ⟨F₁ ∥ F₂⟩` / `OPEN_LOCUS`**（与 **`如`** 同一原则，严分于对象层构造性析取 **`或`**；在 [`daoli-elab`](../../../daoli-wasm/crates/daoli-elab/src/surface.rs)/[`daoli-goal`](../../../daoli-wasm/crates/daoli-goal/src/lex.rs) 中，绑定态 `(当 : 命)` 正常编译，未绑定裸 `当` 报 `E-ELAB-UNKNOWN-IDENT` 而非词法禁令），绝不凭单字黑名单封杀整字。
+   - **Firewall 2（`独 ⊭`）纯在语义与污点层强制**：`S3` 零 `lean_anchors`、严禁无条件 `S1 → S3` 偷渡、`[U]` 严格孤立（`E-READ-IMPORT` / `E-FW2-SMUGGLE` / `E-FW2-TAINT-DROP`）。
 4. **双层残差求解**：`T_0` 零公理骨架仅吐诚实 `缺(bridge)`，绝不臆造物理常识；`T_dom` 经验标定边全部留于 `S2` 与 `BridgeAudit`，永不污染 `S1`。
 
 ### 5.2 零重造封存桥（[`WenLi/Sealing.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean) `[proved]`）
@@ -171,7 +174,7 @@ flowchart TD
 
 ### 6.2 七构造子单字定名碰撞审计表（**`已获 Ren 确认选用 (v1)`**）
 
-经对全仓 6 份规范（[`spec/wen_atoms.json`](../../../spec/wen_atoms.json)、[`spec/surface_keywords.json`](../../../spec/surface_keywords.json)、[`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)、`IDEAL-WEN-ARCHITECTURE.zh.md`、`daoli-elab/src/surface.rs`、[`FiniteBasisRefinement.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FiniteBasisRefinement.lean)）逐字程序化碰撞审计，并获 **Ren 确认选用 `{体, 此, 典, 凡, 函, 施, 令}`**（保留 `投` 作为 `app` 的无策略重名备选；与 `境·衡·迭·格`、`定·略·缺·探·退`、`表·里`、`理·用·向·读`、`FW2` 禁词 `当` 及已弃 `升/纤/伴` 零重叠，7 字两两互异）：
+经对全仓 6 份规范（[`spec/wen_atoms.json`](../../../spec/wen_atoms.json)、[`spec/surface_keywords.json`](../../../spec/surface_keywords.json)、[`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)、`IDEAL-WEN-ARCHITECTURE.zh.md`、`daoli-elab/src/surface.rs`、[`FiniteBasisRefinement.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FiniteBasisRefinement.lean)）逐字程序化碰撞审计，并获 **Ren 确认选用 `{体, 此, 典, 凡, 函, 施, 令}`**（保留 `投` 作为 `app` 的无策略重名备选；与 `境·衡·迭·格`、`定·略·缺·探·退`、`表·里`、`理·用·向·读`、多纤维算子（`当、常、欲、敢、应、宜、勿、莫` 等）及已弃 `升/纤/伴` 零重叠，7 字两两互异；旧 `fw2_banned_bare` 词禁已由 [`spec/wenli_naming_tree.json`](../../../spec/wenli_naming_tree.json) 退场并收束为 `multi_fiber_operators` 与显式 `Val` `predicate_frames`）：
 
 | μCIC 构造子 | 归源根律 | 选用主字（`v1`） | 字义与结构理据 | 碰撞审计状态 | 备选方案与权衡 |
 | :--- | :---: | :---: | :--- | :--- | :--- |

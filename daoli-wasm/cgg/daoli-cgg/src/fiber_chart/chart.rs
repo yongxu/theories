@@ -516,7 +516,7 @@ fn initial_cat_tag(meta: &LexTokenMeta) -> CatTag {
         LexCategory::IdiomaticSevered if meta.glyph == "不高兴" => CatTag::Pred,
         LexCategory::Conj => CatTag::And,
         LexCategory::Disj => CatTag::Or,
-        LexCategory::ImpCond => CatTag::Implies,
+        LexCategory::ImpCond | LexCategory::ParticleIff => CatTag::Implies,
         LexCategory::CompareOp => CatTag::Compare,
         LexCategory::Copula => CatTag::Copula,
         LexCategory::QuantAll
@@ -908,7 +908,12 @@ fn apply_binary_rules(
         let lg = l.leaf_meta.as_ref().map(|m| m.glyph.as_str());
         let mut lf = 0u16;
         if lg == Some("以") { lf |= LF_YI; }
-        if lg == Some("若") { lf |= LF_RUO; }
+        if lg == Some("若")
+            || (lg == Some("当")
+                && l.leaf_meta.as_ref().is_some_and(|m| m.cat == LexCategory::ImpCond))
+        {
+            lf |= LF_RUO;
+        }
         if lg == Some("推") { lf |= LF_TUI; }
         if lg == Some("的") { lf |= LF_DE; }
         if lg == Some("实") { lf |= LF_SHI; }
@@ -981,7 +986,7 @@ fn apply_binary_rules(
                     .cells
                     .get(bp.left_cell as usize)
                     .and_then(|lc| lc.leaf_meta.as_ref())
-                    .is_some_and(|m| m.glyph == "若")
+                    .is_some_and(|m| m.glyph == "若" || (m.glyph == "当" && m.cat == LexCategory::ImpCond))
         })
     };
     let l_is_neg_ruo = {

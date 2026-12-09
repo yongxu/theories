@@ -183,6 +183,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
             ("@{", Some(Sym::AtLB)),
             ("<->", Some(Sym::Iff)),
             ("即且仅即", Some(Sym::Iff)),
+            ("当且仅当", Some(Sym::Iff)),
             ("同于", Some(Sym::Eq)),
             (":=", Some(Sym::ColEq)),
             ("!=", Some(Sym::Neq)),
@@ -266,9 +267,6 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
             ));
             continue;
         }
-        if is_han(ch) && (rest.starts_with("当且仅当") || ch == '当') {
-            return Err(syn(pos, "unsplit `当` forbidden"));
-        }
         if is_start(ch) {
             if rest.starts_with("型0")
                 && !src[i + "型0".len()..]
@@ -287,8 +285,9 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
                     let c = src[i..].chars().next().unwrap();
                     if is_han(c) {
                         if i > s
-                            && matches!(c, '即' | '且' | '或' | '非' | '则')
-                            && !(c == '且' && &src[s..i] == "而")
+                            && (src[i..].starts_with("当且仅当")
+                                || (matches!(c, '即' | '且' | '或' | '非' | '则')
+                                    && !(c == '且' && &src[s..i] == "而")))
                         {
                             break;
                         }
@@ -328,4 +327,36 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
     }
     out.push(Tok::Eof);
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn zero_lexical_ban_iff_and_compounds() {
+        let toks = tokenize("当下 当今 担当 稳当 当且仅当 甲当且仅当乙 甲欲 敢行 相应 适宜 勿失 莫能 当")
+            .expect("tokenize compounds, 当且仅当, and bare 当");
+        assert_eq!(
+            toks,
+            alloc::vec![
+                Tok::Id(String::from("当下")),
+                Tok::Id(String::from("当今")),
+                Tok::Id(String::from("担当")),
+                Tok::Id(String::from("稳当")),
+                Tok::S(Sym::Iff),
+                Tok::Id(String::from("甲")),
+                Tok::S(Sym::Iff),
+                Tok::Id(String::from("乙")),
+                Tok::Id(String::from("甲欲")),
+                Tok::Id(String::from("敢行")),
+                Tok::Id(String::from("相应")),
+                Tok::Id(String::from("适宜")),
+                Tok::Id(String::from("勿失")),
+                Tok::Id(String::from("莫能")),
+                Tok::Id(String::from("当")),
+                Tok::Eof,
+            ]
+        );
+    }
 }

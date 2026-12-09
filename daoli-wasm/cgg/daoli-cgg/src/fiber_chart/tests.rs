@@ -177,6 +177,20 @@ fn fiber_chart_157_corpus_all_157_cases_pass() {
                                     resp.get("unmapped_glyphs")
                                 ));
                             }
+                            if oracle_diags.contains(&"OPEN-LOCUS-MULTI-FIBER") {
+                                let has_open_diag = resp
+                                    .get("diagnostics")
+                                    .and_then(|v| v.as_array())
+                                    .is_some_and(|arr| {
+                                        arr.iter()
+                                            .any(|d| d.str("code") == Some("OPEN-LOCUS-MULTI-FIBER"))
+                                    });
+                                if !has_open_diag {
+                                    failures.push(format!(
+                                        "{cid} `{text}` missing OPEN-LOCUS-MULTI-FIBER diagnostic"
+                                    ));
+                                }
+                            }
                         }
                     } else if api == "expr_to_cgg_wire" {
                         // Also sanity-check Op 12 compatibility on clean non-unmapped wires
@@ -651,12 +665,17 @@ fn consultation3_ambiguity_rule2_def_huwen_and_bare_dang_preserve_fates_and_unkn
         assert!(contains_unmapped(&r, "鲲"), "{src}: {r:?}");
     }
 
-    // 4. Bare `当` with unknown `"当鲲不"` -> REJECTED_FW2 preserving `has_open_locus: true`, `"鲲"`.
+    // 4. Bare `当` with unknown `"当鲲不"` -> honest OPEN_LOCUS / UNDECIDED_UNMAPPED_YET (`OPEN-LOCUS-MULTI-FIBER`),
+    //    preserving `has_open_locus: true`, `ambiguous_multi_parse: true`, `"当"` & `"鲲"`.
     let r_dang = op15(&Value::object(&[("text", Value::from("当鲲不"))]));
-    assert_eq!(r_dang.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_dang:?}");
-    assert_eq!(r_dang.str("status"), Some("REJECTED_FW2"));
+    assert_eq!(r_dang.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_dang:?}");
+    assert_eq!(r_dang.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert_eq!(r_dang.str("fate"), Some("OPEN_LOCUS"));
     assert_eq!(r_dang.get("has_open_locus").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_dang.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_dang.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
     assert_eq!(r_dang.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false));
+    assert!(contains_unmapped(&r_dang, "当"));
     assert!(contains_unmapped(&r_dang, "鲲"));
 }
 
@@ -1709,19 +1728,21 @@ fn structural_relators_non_erasure_composition_post_mod_and_wei_fw2() {
         assert_eq!(r_dn.str("status"), Some("REJECTED_FW2"), "{tok}: {r_dn:?}");
     }
 
-    // Bare `当为` MUST continue triggering E-FW2-DUAL-BARE (NEVER whitelisted!).
+    // Bare `当为` / `律当为之` emit honest OPEN_LOCUS (`UNDECIDED_UNMAPPED_YET`, `OPEN-LOCUS-MULTI-FIBER`),
+    // NEVER a lexical ban error and NEVER kernel-admissible.
     for bare_dang_wei in ["当为。", "律当为之。"] {
         let r_dw = op15(&Value::object(&[("text", Value::from(bare_dang_wei))]));
-        assert_eq!(r_dw.get("ok").and_then(|v| v.as_bool()), Some(false), "{bare_dang_wei}: {r_dw:?}");
-        assert_eq!(r_dw.str("status"), Some("REJECTED_FW2"), "{bare_dang_wei}: {r_dw:?}");
-        let codes = r_dw
-            .get("error_codes")
+        assert_eq!(r_dw.get("ok").and_then(|v| v.as_bool()), Some(true), "{bare_dang_wei}: {r_dw:?}");
+        assert_eq!(r_dw.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{bare_dang_wei}: {r_dw:?}");
+        assert_eq!(r_dw.str("fate"), Some("OPEN_LOCUS"), "{bare_dang_wei}: {r_dw:?}");
+        assert_eq!(r_dw.get("has_open_locus").and_then(|v| v.as_bool()), Some(true));
+        assert_eq!(r_dw.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true));
+        assert_eq!(r_dw.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false));
+        let has_open_diag = r_dw
+            .get("diagnostics")
             .and_then(|v| v.as_array())
-            .expect("error_codes");
-        assert!(
-            codes.iter().any(|c| c.as_str() == Some("E-FW2-DUAL-BARE")),
-            "{bare_dang_wei}: expected E-FW2-DUAL-BARE, got {codes:?}"
-        );
+            .is_some_and(|arr| arr.iter().any(|d| d.str("code") == Some("OPEN-LOCUS-MULTI-FIBER")));
+        assert!(has_open_diag, "{bare_dang_wei}: expected OPEN-LOCUS-MULTI-FIBER in diagnostics: {r_dw:?}");
     }
 }
 
@@ -1833,4 +1854,162 @@ fn gate2_ruo_wei_def_eq_and_quot_relator_composition() {
         assert_eq!(ast_qa.get("meta").and_then(|m| m.str("connective")), Some("而"), "{txt}: {ast_qa:?}");
         assert_eq!(ast_qa.get("meta").and_then(|m| m.str("particle_end")), Some("焉"), "{txt}: {ast_qa:?}");
     }
+}
+
+#[test]
+fn zero_lexical_ban_multi_fiber_resolution_and_open_locus() {
+    // 1. Atomic `当且仅当` -> S1 IFF (INTACT, kernel_admissible, Op 12 DCERT verified).
+    for src in ["甲开当且仅当乙闭。", "开当且仅当闭。", "正当且仅当反。"] {
+        let r = op15(&Value::object(&[("text", Value::from(src))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+        assert!(
+            matches!(
+                r.str("status"),
+                Some("KERNEL_ADMISSIBLE" | "AMBIGUOUS_MULTI_PARSE")
+            ),
+            "{src}: {r:?}"
+        );
+        assert_eq!(r.get("kernel_admissible").and_then(|v| v.as_bool()), Some(true), "{src}");
+        assert_eq!(r.str("fate"), Some("INTACT"), "{src}: {r:?}");
+        assert_eq!(r.str("stratum"), Some("S1"), "{src}: {r:?}");
+        assert_eq!(r.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{src}");
+        assert_eq!(r.get("ast").and_then(|a| a.str("operator_kind")), Some("IFF"), "{src}: {r:?}");
+
+        let out12 = execute_json_op(12, json::stringify(&r).as_bytes());
+        let r12 = json::parse(core::str::from_utf8(&out12).unwrap()).unwrap();
+        assert_eq!(r12.get("kernel_verified").and_then(|v| v.as_bool()), Some(true), "{src}: {r12:?}");
+    }
+
+    // 2. Context-closed S1 uses of 当 / 常 / 欲 / 敢 / 应 / 宜 / 莫:
+    for src in [
+        "当甲开，则乙闭。",
+        "当开则闭。",
+        "当下开。",
+        "当今稳。",
+        "当时动。",
+        "当此稳。",
+        "当际开。",
+        "甲担当之。",
+        "稳当。",
+        "恰当。",
+        "适当。",
+        "相当。",
+        "当然。",
+        "得当。",
+        "妥当。",
+        "常道稳。",
+        "常稳。",
+        "常态。",
+        "常规。",
+        "恒常稳。",
+        "甲欲存。",
+        "欲坠。",
+        "欲断。",
+        "欲来。",
+        "甲敢行。",
+        "知危而敢行。",
+        "因果相应。",
+        "甲应对之。",
+        "反应。",
+        "感应。",
+        "适应。",
+        "甲应之。",
+        "相宜。",
+        "器宜其境。",
+        "适宜。",
+        "莫不观之。",
+        "莫能行。",
+        "莫非道。",
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(src))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+        assert_eq!(r.str("fate"), Some("INTACT"), "{src}: {r:?}");
+        assert_eq!(r.str("stratum"), Some("S1"), "{src}: {r:?}");
+        assert_eq!(r.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{src}: {r:?}");
+        assert_eq!(r.get("kernel_admissible").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+    }
+
+    // 3. S2 empirical `常` compounds + FW1 check (`S2 ⊭ S1 eternal`).
+    for src in ["常见稳。", "常用之。", "常有之。", "经常稳。", "常常稳。"] {
+        let r = op15(&Value::object(&[("text", Value::from(src))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+        assert_eq!(r.str("fate"), Some("INTACT"), "{src}: {r:?}");
+        assert_eq!(r.str("stratum"), Some("S2"), "{src}: {r:?}");
+    }
+    let r_s2_fw1 = op15(&Value::object(&[("text", Value::from("若常见稳，则常@恒稳。"))]));
+    assert!(
+        json::stringify(&r_s2_fw1).contains("E-FW1-ETERNAL-PROMOTION"),
+        "S2 常见 must enforce FW1: {r_s2_fw1:?}"
+    );
+
+    // 4. `法` explicit-Val conditional sentences (`既欲V，...`):
+    for src in [
+        "既欲不坠，则宜抓古松，勿抓飞鸟。",
+        "既欲稳，当守之。",
+        "既欲稳，应止。",
+        "既欲稳，宜守。",
+        "既欲稳，勿开。",
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(src))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+        assert_eq!(r.str("fate"), Some("INTACT"), "{src}: {r:?}");
+        assert_eq!(r.str("stratum"), Some("S1"), "{src}: {r:?}");
+        assert_eq!(r.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{src}: {r:?}");
+        assert_eq!(r.get("kernel_admissible").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+        let raw = json::stringify(&r);
+        assert!(raw.contains("\"fiber_layer\":\"法\""), "{src}: {raw}");
+        assert!(raw.contains("\"requires_explicit_val\":true"), "{src}: {raw}");
+    }
+
+    // 5. Bare context-free `当` / `常` -> honest OPEN_LOCUS / NeedsGuidance, blocked from Op 12 DCERT.
+    for (src, glyph, expected_split) in [
+        ("当。", "当", "当@即"),
+        ("律当守之。", "当", "当@今"),
+        ("常。", "常", "常@恒"),
+        ("常守之。", "常", "常@频"),
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(src))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{src}: {r:?}");
+        assert_eq!(r.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{src}: {r:?}");
+        assert_eq!(r.str("fate"), Some("OPEN_LOCUS"), "{src}: {r:?}");
+        assert_eq!(r.get("has_open_locus").and_then(|v| v.as_bool()), Some(true), "{src}");
+        assert_eq!(r.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true), "{src}");
+        assert_eq!(r.get("kernel_verified").and_then(|v| v.as_bool()), Some(false), "{src}");
+        assert_eq!(r.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false), "{src}");
+        assert!(contains_unmapped(&r, glyph), "{src}: {r:?}");
+        let raw = json::stringify(&r);
+        assert!(raw.contains("OPEN-LOCUS-MULTI-FIBER"), "{src}: {raw}");
+        assert!(raw.contains("NeedsGuidance"), "{src}: {raw}");
+        assert!(raw.contains(expected_split), "{src}: {raw}");
+        assert!(!raw.contains("E-FW2-DUAL-BARE"), "{src}: {raw}");
+
+        // Must NEVER enter Op 12 DCERT
+        let out12 = execute_json_op(12, json::stringify(&r).as_bytes());
+        let r12 = json::parse(core::str::from_utf8(&out12).unwrap()).unwrap();
+        assert_eq!(r12.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{src} op12: {r12:?}");
+        assert_eq!(r12.get("kernel_verified").and_then(|v| v.as_bool()), Some(false), "{src} op12: {r12:?}");
+    }
+
+    // 6. True FW2 smuggling & [U] import remain strictly rejected!
+    for smuggle in [
+        "律推义。",
+        "若稳，则应当稳。",
+        "若稳，则应该稳。",
+        "若稳，则应稳。",
+        "若稳，则宜稳。",
+        "若稳，则欲稳。",
+        "若稳，则敢稳。",
+        "若稳，则勿稳。",
+        "若稳，则常德稳。",
+        "若稳，则五常稳。",
+        "当开则义。",
+        "律当且仅当义。",
+    ] {
+        let r = op15(&Value::object(&[("text", Value::from(smuggle))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(false), "{smuggle}: {r:?}");
+        assert_eq!(r.str("status"), Some("REJECTED_FW2"), "{smuggle}: {r:?}");
+        assert_eq!(r.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false), "{smuggle}");
+    }
+    let r_u = op15(&Value::object(&[("text", Value::from("甲读旧绩。"))]));
+    assert_eq!(r_u.str("status"), Some("REJECTED_READING_U"), "{r_u:?}");
 }

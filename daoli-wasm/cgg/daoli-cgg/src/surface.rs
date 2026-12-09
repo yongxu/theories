@@ -274,6 +274,14 @@ impl Parser {
             let rhs = self.parse_imp(depth + 1)?;
             return Ok(CGGExpr::Implies(Box::new(lhs), Box::new(rhs)));
         }
+        if self.lang == SurfaceLang::Zh && matches!(self.peek(), TokKind::Ident(s) if s == "当且仅当") {
+            self.bump();
+            let rhs = self.parse_imp(depth + 1)?;
+            return Ok(CGGExpr::SenseApp {
+                sense: SenseTag::DangJi,
+                args: alloc::vec![lhs, rhs],
+            });
+        }
         Ok(lhs)
     }
 
@@ -595,7 +603,11 @@ impl Parser {
                 Box::new(CGGExpr::Not(Box::new(root("然")))),
                 Box::new(root("则")),
             )),
-            "当" | "当且仅当" => Some(CGGExpr::UnsplitDangClaim {
+            "当且仅当" => Some(CGGExpr::SenseApp {
+                sense: SenseTag::DangJi,
+                args: Vec::new(),
+            }),
+            "当" => Some(CGGExpr::UnsplitDangClaim {
                 token: String::from(word),
             }),
             "常" => Some(CGGExpr::UnsplitChangClaim {
@@ -1094,6 +1106,13 @@ impl Parser {
                     Ok(CGGExpr::DistCross {
                         subjects,
                         predicates,
+                    })
+                }
+                "当且仅当" if self.lang == SurfaceLang::Zh && *self.peek() == TokKind::LParen => {
+                    let (a, b) = self.parse_paren2(depth)?;
+                    Ok(CGGExpr::SenseApp {
+                        sense: SenseTag::DangJi,
+                        args: alloc::vec![a, b],
                     })
                 }
                 "止" | "若" | "用" | "读" | "引" | "假" | "当" | "常" | "Zhi" | "zhi" | "Ruo"

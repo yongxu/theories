@@ -795,11 +795,64 @@ for (const src of ['鲲者，甲也', '不以鲲喜，不以己悲']) {
 }
 
 const r15DangOpen = callOp(15, { text: '当鲲不' });
-assert.equal(r15DangOpen.ok, false);
-assert.equal(r15DangOpen.status, 'REJECTED_FW2');
+assert.equal(r15DangOpen.ok, true);
+assert.equal(r15DangOpen.status, 'UNDECIDED_UNMAPPED_YET');
+assert.equal(r15DangOpen.fate, 'OPEN_LOCUS');
 assert.equal(r15DangOpen.has_open_locus, true);
+assert.equal(r15DangOpen.ambiguous_multi_parse, true);
+assert.equal(r15DangOpen.kernel_verified, false);
 assert.equal(r15DangOpen.kernel_admissible, false);
+assert.ok(r15DangOpen.unmapped_glyphs.includes('当'));
 assert.ok(r15DangOpen.unmapped_glyphs.includes('鲲'));
+assert.ok(r15DangOpen.diagnostics.some((d) => d.code === 'OPEN-LOCUS-MULTI-FIBER'));
+
+// Zero-lexical-ban multi-fiber context resolution & true FW2 rejections
+const r15DangIff = callOp(15, { text: '甲开当且仅当乙闭。' });
+assert.equal(r15DangIff.ok, true);
+assert.ok(['KERNEL_ADMISSIBLE', 'AMBIGUOUS_MULTI_PARSE'].includes(r15DangIff.status));
+assert.equal(r15DangIff.kernel_admissible, true);
+assert.equal(r15DangIff.fate, 'INTACT');
+assert.equal(r15DangIff.stratum, 'S1');
+assert.equal(r15DangIff.ast?.operator_kind, 'IFF');
+
+for (const s1Src of [
+  '甲欲存',
+  '知危而敢行',
+  '因果相应',
+  '器宜其境',
+  '莫不观之',
+  '既欲不坠，则宜抓古松，勿抓飞鸟',
+]) {
+  const r = callOp(15, { text: s1Src });
+  assert.equal(r.ok, true, s1Src);
+  assert.ok(['KERNEL_ADMISSIBLE', 'AMBIGUOUS_MULTI_PARSE'].includes(r.status), s1Src);
+  assert.equal(r.kernel_admissible, true, s1Src);
+  assert.equal(r.fate, 'INTACT', s1Src);
+  assert.equal(r.stratum, 'S1', s1Src);
+  assert.equal(r.has_open_locus, false, s1Src);
+}
+
+for (const openSrc of ['当。', '常。']) {
+  const r = callOp(15, { text: openSrc });
+  assert.equal(r.ok, true, openSrc);
+  assert.equal(r.status, 'UNDECIDED_UNMAPPED_YET', openSrc);
+  assert.equal(r.fate, 'OPEN_LOCUS', openSrc);
+  assert.equal(r.has_open_locus, true, openSrc);
+  assert.equal(r.ambiguous_multi_parse, true, openSrc);
+  assert.equal(r.kernel_verified, false, openSrc);
+  assert.ok(r.diagnostics.some((d) => d.code === 'OPEN-LOCUS-MULTI-FIBER'), openSrc);
+  assert.equal(r.needs_guidance?.code, 'OPEN-LOCUS-MULTI-FIBER', openSrc);
+  const r12Open = callOp(12, r);
+  assert.equal(r12Open.status, 'UNDECIDED_UNMAPPED_YET', openSrc);
+  assert.equal(r12Open.kernel_verified, false, openSrc);
+}
+
+for (const fw2Src of ['律推义。', '若稳，则应当稳。', '若稳，则欲稳。', '当开则义。', '律当且仅当义。']) {
+  const r = callOp(15, { text: fw2Src });
+  assert.equal(r.ok, false, fw2Src);
+  assert.equal(r.status, 'REJECTED_FW2', fw2Src);
+  assert.equal(r.kernel_admissible, false, fw2Src);
+}
 
 const r15Proj = callOp(15, { text: '系统只看分数' });
 assert.equal(r15Proj.projected_triggered, true);

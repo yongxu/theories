@@ -346,6 +346,57 @@ class TestUnfoldingModesSplitsRule2AndSchools(unittest.TestCase):
         self.assertEqual(lex.lookup_lex("循", context_school="zhidao").senses[0]["sense_tag"], "循@CGG")
         self.assertEqual(lex.lookup_lex("生", context_school="shengsheng").stratum.value, "S3")
 
+    def test_multi_fiber_operators_dang_qie_jin_dang_and_open_locus_leaks(self) -> None:
+        # 1. `当且仅当` is closed S1 IFF, never a homograph leak
+        iff_entry = cl.CANONICAL_LEXICON_BY_GLYPH["当且仅当"]
+        self.assertEqual(iff_entry.stratum, "S1")
+        self.assertEqual(iff_entry.category, "PARTICLE_IFF")
+        self.assertIn("当且仅当", cl.DANG_SAFE_WORDS)
+        self.assertEqual(cl.detect_unsplit_homographs("甲当且仅当乙。"), [])
+        self.assertEqual(cl.detect_bare_homograph_leaks("甲当且仅当乙。"), [])
+
+        # 2. Framed `当`/`常` stay clean; bare unframed `当`/`常` emit OPEN-LOCUS-MULTI-FIBER / 缺
+        for clean in ("当今", "当下", "担当", "常稳", "恒常", "非常道", "既欲不坠，当抓古松"):
+            with self.subTest(clean=clean):
+                self.assertEqual(cl.detect_bare_homograph_leaks(clean), [])
+
+        dang_bare = cl.detect_bare_homograph_leaks("当。")
+        self.assertEqual(len(dang_bare), 1)
+        self.assertEqual(dang_bare[0]["code"], "OPEN-LOCUS-MULTI-FIBER")
+        self.assertEqual(dang_bare[0]["token"], "当")
+        self.assertEqual(dang_bare[0]["epistemic_status"], "缺")
+        self.assertEqual(dang_bare[0]["status"], "UNDECIDED_UNMAPPED_YET")
+        self.assertEqual(dang_bare[0]["allowed_splits"], ("当@即", "当@今", "当@应"))
+
+        chang_bare = cl.detect_bare_homograph_leaks("道常守之。")
+        self.assertEqual(len(chang_bare), 1)
+        self.assertEqual(chang_bare[0]["code"], "OPEN-LOCUS-MULTI-FIBER")
+        self.assertEqual(chang_bare[0]["token"], "常")
+        self.assertEqual(chang_bare[0]["epistemic_status"], "缺")
+        self.assertEqual(chang_bare[0]["allowed_splits"], ("常@恒", "常@频", "常@纲"))
+
+        # 3. Complete multi-fiber metadata exported for 当、常、欲、敢、应、宜、勿、莫
+        expected_glyphs = ("当", "常", "欲", "敢", "应", "宜", "勿", "莫")
+        self.assertEqual(cl.MULTI_FIBER_OPERATOR_GLYPHS, expected_glyphs)
+        self.assertEqual(tuple(cl.MULTI_FIBER_OPERATORS.keys()), expected_glyphs)
+        for g in expected_glyphs:
+            with self.subTest(glyph=g):
+                meta = cl.get_multi_fiber_metadata(g)
+                self.assertIsNotNone(meta)
+                self.assertEqual(meta["glyph"], g)
+                self.assertEqual(set(meta["layers"]), {"S1", "S2", "法", "S3"})
+                self.assertTrue(meta["has_s1_fiber"])
+                self.assertTrue(meta["has_s2_fiber"])
+                self.assertTrue(meta["has_fa_fiber"])
+                self.assertTrue(meta["has_s3_fiber"])
+                self.assertTrue(meta["s3_forbid_lean_anchors"])
+                self.assertEqual(meta["s3_lean_anchors"], ())
+                s3_senses = meta["senses_by_layer"]["S3"]
+                self.assertTrue(s3_senses)
+                for s in s3_senses:
+                    self.assertTrue(s.get("forbid_lean_anchors"))
+                    self.assertEqual(tuple(s.get("lean_anchors", ())), ())
+
     def test_m7a1_owned_files_zero_assert_and_zero_float_literals(self) -> None:
         owned = (
             _REPO_ROOT / "daoli" / "canonical_lexicon.py",

@@ -759,6 +759,8 @@ def render_natural_zh(expr: SemExpr) -> str:
 
 
 def _normalize_diag_code(raw_code: str, msg: str) -> str:
+    if raw_code in ("OPEN-LOCUS-MULTI-FIBER", "OPEN_LOCUS_MULTI_FIBER") or "OPEN-LOCUS-MULTI-FIBER" in msg:
+        return "OPEN-LOCUS-MULTI-FIBER"
     if "E-FW2-DUAL-BARE" in msg or raw_code == "E-CGG-FW2-DUAL-BARE":
         return "E-FW2-DUAL-BARE"
     if raw_code.startswith("E-CGG-FW2"):
@@ -812,8 +814,14 @@ def compile_chinese_sentence(
         existing_keys = list(overlay.get("custom_lexicon_keys") or ())
         overlay["custom_lexicon_keys"] = sorted(set(existing_keys) | set(custom_lexicon.keys()))
     if registry is not None:
-        existing_verbs = list(overlay.get("verb_registry_overlay") or ())
-        overlay["verb_registry_overlay"] = sorted(set(existing_verbs) | set(registry.names()))
+        existing_verbs = set(overlay.get("verb_registry_overlay") or ())
+        reg_verbs = {
+            name
+            for name, schema in registry.schemas
+            if schema.source != "builtin"
+            or name not in ("欲", "敢", "应", "宜", "勿")
+        }
+        overlay["verb_registry_overlay"] = sorted(existing_verbs | reg_verbs)
 
     req: dict[str, Any] = {"text": text}
     if context_school:
@@ -886,10 +894,17 @@ def compile_chinese_sentence(
     raw_fate = str(resp.get("fate") or "")
     unmapped = tuple(str(g) for g in (resp.get("unmapped_glyphs") or ()))
 
+    has_multi_fiber_open = any(d.code == "OPEN-LOCUS-MULTI-FIBER" for d in diags)
+    if expr is not None and has_multi_fiber_open:
+        expr_meta_map = dict(expr.meta)
+        expr_meta_map["open_locus_multi_fiber"] = True
+        expr_meta_map.setdefault("fate", "OPEN_LOCUS")
+        expr = replace(expr, meta=tuple(sorted(expr_meta_map.items())))
     has_open_locus = (
         bool(resp.get("has_open_locus"))
         or bool(unmapped)
         or bool(underspec_slots)
+        or has_multi_fiber_open
         or raw_fate == "OPEN_LOCUS"
         or raw_status == "UNDECIDED_UNMAPPED_YET"
         or any(isinstance(alt, Mapping) and str(alt.get("fate") or "") == "OPEN_LOCUS" for alt in alternatives)
@@ -933,6 +948,11 @@ def compile_chinese_sentence(
     prompts_list: list[dict[str, Any]] = [
         dict(p) for p in (raw_prompts or ()) if isinstance(p, Mapping)
     ]
+    raw_guidance = resp.get("needs_guidance_slots") or resp.get("needs_guidance")
+    if isinstance(raw_guidance, (list, tuple)):
+        for g in raw_guidance:
+            if isinstance(g, Mapping):
+                prompts_list.append(dict(g))
     if needs_guidance_slots:
         prompts_list.extend(dict(s) for s in needs_guidance_slots)
     open_locus_prompts: tuple[dict[str, Any], ...] = tuple(prompts_list)

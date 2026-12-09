@@ -394,6 +394,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             ("@{", TokKind::Sym(Sym::AtLBrace)),
             ("<->", TokKind::Sym(Sym::Iff)),
             ("即且仅即", TokKind::Sym(Sym::Iff)),
+            ("当且仅当", TokKind::Sym(Sym::Iff)),
             ("同于", TokKind::Sym(Sym::Eq)),
             ("!=", TokKind::Sym(Sym::Neq)),
             (":=", TokKind::Sym(Sym::ColonEq)),
@@ -488,20 +489,6 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
         }
 
         // Identifiers & keywords (including dotted qualified names like `DNat.succ` or `DEq.refl`)
-        if is_han(ch) {
-            if src[i..].starts_with("当且仅当") {
-                return Err(ElabError::Syntax {
-                    pos,
-                    msg: String::from("unsplit `当且仅当` forbidden (FW2-DANG-LEAK); use `即且仅即` / `↔`"),
-                });
-            }
-            if ch == '当' {
-                return Err(ElabError::Syntax {
-                    pos,
-                    msg: String::from("unsplit `当` forbidden (FW2-DANG-LEAK); split into `即` (→/↔), `今` (now), or `应` ([S3])"),
-                });
-            }
-        }
         if is_ident_start(ch) {
             if rest.starts_with("型0")
                 && !src[i + "型0".len()..]
@@ -533,11 +520,12 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
                     if !is_han(c) {
                         break;
                     }
-                    // Stop before single-char CJK operators if we already accumulated chars
+                    // Stop before single-char CJK operators or `当且仅当` if we already accumulated chars
                     // (except preserving atomic compound identifiers like `而且`).
                     if i > start
-                        && matches!(c, '即' | '且' | '或' | '非' | '则')
-                        && !(c == '且' && &src[start..i] == "而")
+                        && (src[i..].starts_with("当且仅当")
+                            || (matches!(c, '即' | '且' | '或' | '非' | '则')
+                                && !(c == '且' && &src[start..i] == "而")))
                     {
                         break;
                     }
@@ -2740,5 +2728,30 @@ mod tests {
 
         let zh_hole = parse_expr("待证").expect("待证 parses as Hole");
         assert_eq!(zh_hole, SExpr::Hole(Some(String::from("待证"))));
+
+        let toks = tokenize("当下 当今 担当 稳当 当且仅当 甲当且仅当乙 甲欲 敢行 相应 适宜 勿失 莫能 当")
+            .expect("tokenize compounds, 当且仅当, and bare 当");
+        let kinds: Vec<TokKind> = toks.into_iter().map(|t| t.kind).collect();
+        assert_eq!(
+            kinds,
+            vec![
+                TokKind::Ident(String::from("当下")),
+                TokKind::Ident(String::from("当今")),
+                TokKind::Ident(String::from("担当")),
+                TokKind::Ident(String::from("稳当")),
+                TokKind::Sym(Sym::Iff),
+                TokKind::Ident(String::from("甲")),
+                TokKind::Sym(Sym::Iff),
+                TokKind::Ident(String::from("乙")),
+                TokKind::Ident(String::from("甲欲")),
+                TokKind::Ident(String::from("敢行")),
+                TokKind::Ident(String::from("相应")),
+                TokKind::Ident(String::from("适宜")),
+                TokKind::Ident(String::from("勿失")),
+                TokKind::Ident(String::from("莫能")),
+                TokKind::Ident(String::from("当")),
+                TokKind::Eof,
+            ]
+        );
     }
 }

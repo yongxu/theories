@@ -317,6 +317,37 @@ fn reconstruct_cell(
         if let Some(ref prov) = m.provenance {
             extra_meta.push((String::from("provenance"), Value::from(prov.as_str())));
         }
+        if let Some(ref tag) = m.sense_tag {
+            if tag == "time:jin" {
+                extra_meta.push((String::from("time_atom"), Value::from("jin")));
+            } else if matches!(
+                tag.as_str(),
+                "fa_explicit_val_premise" | "fa_conditional" | "fa_conditional_prohibition"
+            ) {
+                extra_meta.push((String::from("fiber_layer"), Value::from("法")));
+                extra_meta.push((String::from("requires_explicit_val"), Value::Bool(true)));
+            } else if tag == "K1.NoExists" {
+                extra_meta.push((String::from("logic_op"), Value::from("K1.NoExists")));
+            }
+            if matches!(
+                tag.as_str(),
+                "iff"
+                    | "cond"
+                    | "time:jin"
+                    | "fa_explicit_val_premise"
+                    | "fa_conditional"
+                    | "fa_conditional_prohibition"
+                    | "agent_preference_val"
+                    | "risk_threshold_action"
+                    | "causal_response"
+                    | "structural_fit"
+                    | "prospective_s1"
+                    | "K1.NoExists"
+                    | "open_locus_multi_fiber"
+            ) {
+                extra_meta.push((String::from("sense_tag"), Value::from(tag.as_str())));
+            }
+        }
         let mut leaf_args = Vec::new();
         let mut leaf_roles = Vec::new();
         if m.glyph == "生生" {
@@ -999,24 +1030,43 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
         }
         rule_ids::PUT_BODY => attach_put_body(left, right),
         rule_ids::IMP_COND_ANTE => {
-            // `right` is `IMPLIES(则, B)` or `B`; build `IMPLIES(left, B)`
-            let rhs = if right.operator_kind == "IMPLIES" && right.args.len() == 1 {
+            // `right` is `IMPLIES(则, B)` / `IFF(当且仅当, B)` or `B`; build `IMPLIES`/`IFF`
+            let is_iff = right.operator_kind == "IFF"
+                || right.label == "当且仅当"
+                || right.label == "当@即";
+            let lbl = if is_iff {
+                right.label.clone()
+            } else {
+                String::from("则")
+            };
+            let rhs = if (right.operator_kind == "IMPLIES" || right.operator_kind == "IFF")
+                && right.args.len() == 1
+            {
                 right.args.remove(0)
             } else {
                 right
             };
             make_binary_node(
-                "IMPLIES",
+                if is_iff { "IFF" } else { "IMPLIES" },
                 "Implies",
-                "则",
+                &lbl,
                 CombinatorSymbol::K1App,
                 left,
                 rhs,
             )
         }
         rule_ids::IMP_THEN => {
+            let is_iff = left.operator_kind == "IFF"
+                || left.label == "当且仅当"
+                || left.label == "当@即";
+            let op_kind = if is_iff { "IFF" } else { "IMPLIES" };
+            let glyph = if is_iff {
+                left.glyph.clone()
+            } else {
+                String::from("则")
+            };
             let mut node = SemNode {
-                operator_kind: String::from("IMPLIES"),
+                operator_kind: String::from(op_kind),
                 cgg_kind: String::from("Implies"),
                 label: left.label,
                 sym: CombinatorSymbol::K1App,
@@ -1024,7 +1074,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 offers: BTreeSet::new(),
                 offer_tags: BTreeSet::new(),
                 unmapped_yet: false,
-                glyph: String::from("则"),
+                glyph,
                 fate: right.fate,
                 idiom_drift: right.idiom_drift,
                 idiom_coord: None,
@@ -1098,9 +1148,9 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             node
         }
         rule_ids::MOD_PRED => {
-            if left.label == "若" {
+            if left.label == "若" || (left.label == "当" && left.operator_kind == "IMPLIES") {
                 if !right.extra_meta.iter().any(|(k, _)| k == "cond_prefix") {
-                    right.extra_meta.push((String::from("cond_prefix"), Value::from("若")));
+                    right.extra_meta.push((String::from("cond_prefix"), Value::from(left.label.as_str())));
                 }
                 return right;
             }
