@@ -57,6 +57,7 @@ from real_trace_pipeline.modal_runner_kit import (  # noqa: E402
 )
 from verifiers import (  # noqa: E402
     _has_huge_exponent,
+    _latex_to_sympy_expr_str,
     _try_numeric_eval,
     cluster_correct_rollouts,
     compute_cov_at_k,
@@ -98,6 +99,37 @@ class TestVerifiers(unittest.TestCase):
         self.assertFalse(math_answers_equal("3", "4"))
         self.assertTrue(verify_math_completion(r"Step 1... \boxed{\frac{3}{4}}", "0.75"))
 
+    def test_mixed_numbers_intervals_percentages_binom_and_pm(self) -> None:
+        # 1. Mixed numbers
+        self.assertTrue(math_answers_equal(r"2\frac{1}{2}", "2.5"))
+        self.assertTrue(math_answers_equal(r"-2\frac{1}{2}", "-2.5"))
+        self.assertFalse(math_answers_equal(r"2\frac{1}{2}", "1"))
+        self.assertEqual(_latex_to_sympy_expr_str(r"2\cdot\frac{1}{2}"), "2*((1)/(2))")
+        self.assertEqual(_latex_to_sympy_expr_str(r"2^3\frac{1}{2}"), "2**3*((1)/(2))")
+
+        # 2. Open vs closed intervals & sets vs ordered tuples
+        self.assertFalse(math_answers_equal("(1, 2)", "[1, 2]"))
+        self.assertFalse(math_answers_equal("(1, 2]", "[1, 2)"))
+        self.assertFalse(math_answers_equal("(1, 2)", "(2, 1)"))
+        self.assertFalse(math_answers_equal("[1, 2]", "1, 2"))
+        self.assertTrue(math_answers_equal("[1, 2]", r"[1, \frac{4}{2}]"))
+        self.assertTrue(math_answers_equal("{1, 2}", "{2, 1}"))
+        self.assertTrue(math_answers_equal("1, 2", "2, 1"))
+
+        # 3. Percentages (50% == 0.5 == 1/2 == 50%, NOT 50)
+        self.assertTrue(math_answers_equal(r"50\%", "0.5"))
+        self.assertTrue(math_answers_equal(r"50\%", r"\frac{1}{2}"))
+        self.assertTrue(math_answers_equal(r"50\%", r"50\%"))
+        self.assertFalse(math_answers_equal(r"50\%", "50"))
+
+        # 4. \binom, \choose, and \pm
+        self.assertTrue(math_answers_equal(r"\binom{5}{2}", "10"))
+        self.assertTrue(math_answers_equal(r"{5 \choose 2}", "10"))
+        self.assertEqual(_latex_to_sympy_expr_str(r"\binom{n}{k}"), "binomial((n),(k))")
+        self.assertTrue(math_answers_equal(r"1 \pm \sqrt{2}", r"1 - \sqrt{2}, 1 + \sqrt{2}"))
+        self.assertTrue(math_answers_equal(r"x = 1 \pm \sqrt{2}", r"1 \pm \sqrt{2}"))
+        self.assertFalse(math_answers_equal(r"1 + \sqrt{2}", r"1 \pm \sqrt{2}"))
+
     def test_huge_exponent_and_factorial_guards(self) -> None:
         self.assertFalse(_has_huge_exponent("x**2 + y**2"))
         self.assertFalse(_has_huge_exponent("2**(1/2)"))
@@ -118,12 +150,14 @@ class TestVerifiers(unittest.TestCase):
         good = "Here is the code:\n```python\ndef add_two(x, y):\n    return x + y\n```\n"
         bad = "```python\ndef add_two(x, y):\n    return x - y\n```\n"
         exit_bypass = "```python\nimport sys\nsys.exit(0)\n```\n"
+        os_exit_bypass = "```python\nimport os\nos._exit(0)\n```\n"
         spoof_exit = "```python\nimport sys\nprint('__MBPP_ALL_PASSED__')\nsys.exit(0)\n```\n"
         inf_loop = "```python\ndef add_two(x, y):\n    while True:\n        pass\n```\n"
         tests = ["assert add_two(1, 2) == 3", "assert add_two(-1, 1) == 0"]
         self.assertTrue(verify_mbpp_code(good, [], tests, timeout_s=2.0))
         self.assertFalse(verify_mbpp_code(bad, [], tests, timeout_s=2.0))
         self.assertFalse(verify_mbpp_code(exit_bypass, [], tests, timeout_s=2.0))
+        self.assertFalse(verify_mbpp_code(os_exit_bypass, [], tests, timeout_s=2.0))
         self.assertFalse(verify_mbpp_code(spoof_exit, [], tests, timeout_s=2.0))
         self.assertFalse(verify_mbpp_code(inf_loop, [], tests, timeout_s=0.3))
         self.assertEqual(extract_python_code("plain text"), "")

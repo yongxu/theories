@@ -10,6 +10,7 @@ Provides:
 """
 from __future__ import annotations
 
+import ast
 from collections.abc import Sequence
 from fractions import Fraction
 import math
@@ -161,13 +162,145 @@ def _strip_latex_wrapper_cmds(s: str) -> str:
 def normalize_math_str(s: str) -> str:
     """Normalize a LaTeX/math answer string for deterministic comparison."""
     out = _strip_latex_wrapper_cmds(s)
-    out = out.replace("−", "-").replace("–", "-")
-    out = out.replace("\\%", "").replace("%", "")
+    out = out.replace("−", "-").replace("–", "-").replace("±", "\\pm")
+    out = out.replace("\\%", "%")
     # Remove thousands commas inside numbers (e.g., 1,234 -> 1234), keep tuple commas
     out = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", out)
     # Remove trailing units/punctuation
     out = out.strip().rstrip(".")
     out = re.sub(r"\s+", "", out)
+    return out
+
+
+def _read_braced_arg(expr: str, cur: int) -> tuple[str, int] | None:
+    n = len(expr)
+    while cur < n and expr[cur].isspace():
+        cur += 1
+    if cur >= n:
+        return None
+    if expr[cur] == "{":
+        depth = 0
+        start = cur + 1
+        while cur < n:
+            if expr[cur] == "{":
+                depth += 1
+            elif expr[cur] == "}":
+                depth -= 1
+                if depth == 0:
+                    return expr[start:cur], cur + 1
+            cur += 1
+        return None
+    return expr[cur], cur + 1
+
+
+def _replace_mixed_numbers(expr: str) -> str:
+    """Convert mixed numbers like ``2\\frac{1}{2}`` into ``(2+((1)/(2)))`` before implicit mul."""
+    out = expr
+    for _ in range(16):
+        matched = False
+        for m in re.finditer(r"(\d+)\\frac", out):
+            start = m.start()
+            if start > 0 and out[start - 1] not in "+-*/(,={":
+                continue
+            arg1 = _read_braced_arg(out, m.end())
+            if arg1 is None:
+                continue
+            arg2 = _read_braced_arg(out, arg1[1])
+            if arg2 is None:
+                continue
+            rep = f"({m.group(1)}+(({arg1[0]})/({arg2[0]})))"
+            out = out[:start] + rep + out[arg2[1] :]
+            matched = True
+            break
+        if not matched:
+            break
+    return out
+
+
+def _replace_binom(expr: str) -> str:
+    """Convert ``\\binom{n}{k}``, ``\\dbinom``, ``\\tbinom``, and ``{n\\choose k}``."""
+    out = expr
+    for cmd in ("\\dbinom", "\\tbinom", "\\binom"):
+        for _ in range(16):
+            pos = out.find(cmd)
+            if pos < 0:
+                break
+            arg1 = _read_braced_arg(out, pos + len(cmd))
+            if arg1 is None:
+                break
+            arg2 = _read_braced_arg(out, arg1[1])
+            if arg2 is None:
+                break
+            rep = f"binomial(({arg1[0]}),({arg2[0]}))"
+            out = out[:pos] + rep + out[arg2[1] :]
+
+    for _ in range(16):
+        pos = out.find("\\choose")
+        if pos < 0:
+            break
+        # Walk left to matching '{'
+        depth = 0
+        l_brace = -1
+        for i in range(pos - 1, -1, -1):
+            if out[i] == "}":
+                depth += 1
+            elif out[i] == "{":
+                if depth == 0:
+                    l_brace = i
+                    break
+                depth -= 1
+        # Walk right to matching '}'
+        depth = 0
+        r_brace = -1
+        for i in range(pos + 7, len(out)):
+            if out[i] == "{":
+                depth += 1
+            elif out[i] == "}":
+                if depth == 0:
+                    r_brace = i
+                    break
+                depth -= 1
+        if l_brace >= 0 and r_brace > pos:
+            n_part = out[l_brace + 1 : pos]
+            k_part = out[pos + 7 : r_brace]
+            rep = f"binomial(({n_part}),({k_part}))"
+            out = out[:l_brace] + rep + out[r_brace + 1 :]
+        else:
+            break
+    return out
+
+
+def _replace_percent(expr: str) -> str:
+    """Convert ``x%`` to ``((x)/100)``."""
+    out = expr
+    for _ in range(16):
+        pos = out.find("%")
+        if pos < 0:
+            break
+        if pos == 0:
+            out = out[1:]
+            continue
+        if out[pos - 1] == ")":
+            depth = 0
+            start = -1
+            for i in range(pos - 1, -1, -1):
+                if out[i] == ")":
+                    depth += 1
+                elif out[i] == "(":
+                    depth -= 1
+                    if depth == 0:
+                        start = i
+                        break
+            if start < 0:
+                break
+            base = out[start:pos]
+        else:
+            m = re.search(r"(\d+(?:\.\d+)?)$", out[:pos])
+            if not m:
+                break
+            start = m.start()
+            base = m.group(1)
+        out = out[:start] + f"(({base})/100)" + out[pos + 1 :]
     return out
 
 
@@ -261,8 +394,11 @@ def _replace_sqrt(expr: str) -> str:
 
 def _latex_to_sympy_expr_str(s: str) -> str:
     out = normalize_math_str(s)
+    out = _replace_mixed_numbers(out)
+    out = _replace_binom(out)
     out = _replace_frac_with_div(out)
     out = _replace_sqrt(out)
+    out = _replace_percent(out)
     out = out.replace("\\cdot", "*").replace("\\times", "*").replace("\\div", "/")
     out = out.replace("\\pi", "pi").replace("\\infty", "oo")
     out = out.replace("^", "**")
@@ -282,7 +418,7 @@ def _try_numeric_eval(norm: str) -> Fraction | float | None:
         if len(parts) == 2 and re.fullmatch(r"[a-zA-Z]+", parts[0]):
             norm = parts[1]
     expr_str = _latex_to_sympy_expr_str(norm)
-    # Pure fraction or integer/decimal
+    # Pure fraction, integer/decimal, percentage, or binomial
     if re.fullmatch(r"[-+]?\d+", expr_str):
         return Fraction(int(expr_str), 1)
     if re.fullmatch(r"[-+]?\d+\.\d+", expr_str):
@@ -290,6 +426,22 @@ def _try_numeric_eval(norm: str) -> Fraction | float | None:
             return Fraction(expr_str)
         except ValueError:
             pass
+    m_pct = re.fullmatch(r"([-+]?)\(\(([-+]?\d+(?:\.\d+)?)\)/100\)", expr_str)
+    if m_pct:
+        sign = -1 if m_pct.group(1) == "-" else 1
+        return sign * Fraction(m_pct.group(2)) / 100
+    m_binom = re.fullmatch(r"binomial\(\(([-+]?\d+)\),\(([-+]?\d+)\)\)", expr_str)
+    if m_binom:
+        n_val = int(m_binom.group(1))
+        k_val = int(m_binom.group(2))
+        if 0 <= k_val <= n_val <= 200:
+            return Fraction(math.comb(n_val, k_val), 1)
+    m_mixed = re.fullmatch(r"([-+]?)\((\d+)\+\(\(([-+]?\d+)\)/\(\s*([-+]?\d+)\)\)\)", expr_str)
+    if m_mixed:
+        sign = -1 if m_mixed.group(1) == "-" else 1
+        den = int(m_mixed.group(4))
+        if den != 0:
+            return sign * (Fraction(int(m_mixed.group(2)), 1) + Fraction(int(m_mixed.group(3)), den))
     m_frac = re.fullmatch(r"([-+]?)\(\(([-+]?\d+)\)/\(\s*([-+]?\d+)\)\)", expr_str)
     if m_frac:
         sign = -1 if m_frac.group(1) == "-" else 1
@@ -326,21 +478,83 @@ def _split_top_level_comma(s: str) -> list[str]:
     return items
 
 
-def _strip_outer_parens(s: str) -> str:
-    if len(s) >= 2 and ((s[0] == "(" and s[-1] == ")") or (s[0] == "[" and s[-1] == "]")):
-        depth = 0
-        for idx, ch in enumerate(s):
-            if ch in "([":
-                depth += 1
-            elif ch in ")]":
-                depth -= 1
-                if depth == 0 and idx < len(s) - 1:
-                    return s
-        return s[1:-1]
-    return s
+def _unwrap_outer_bracketed(s: str) -> tuple[str, str, str] | None:
+    if len(s) < 2 or s[0] not in "([{" or s[-1] not in ")]}":
+        return None
+    depth = 0
+    for idx, ch in enumerate(s):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth == 0 and idx < len(s) - 1:
+                return None
+    if depth != 0:
+        return None
+    return s[0], s[1:-1], s[-1]
+
+
+def _expand_pm(s: str) -> list[str] | None:
+    if "\\pm" not in s:
+        return None
+    # Strip optional leading var= before expanding
+    body = s
+    if "=" in body and len(body.split("=")) == 2:
+        lhs, rhs = body.split("=")
+        if re.fullmatch(r"[a-zA-Z_]+", lhs):
+            body = rhs
+    cnt = body.count("\\pm")
+    if cnt > 2:
+        return None
+    branches = [body]
+    for _ in range(cnt):
+        nxt: list[str] = []
+        for b in branches:
+            pos = b.find("\\pm")
+            nxt.append(b[:pos] + "+" + b[pos + 3 :])
+            nxt.append(b[:pos] + "-" + b[pos + 3 :])
+        branches = nxt
+    return branches
+
+
+def _match_unordered_sets(a_items: Sequence[str], b_items: Sequence[str]) -> bool:
+    if len(a_items) != len(b_items):
+        return False
+    used = [False] * len(b_items)
+    for a in a_items:
+        found = False
+        for j, b in enumerate(b_items):
+            if not used[j] and math_answers_equal(a, b, _allow_pm=False):
+                used[j] = True
+                found = True
+                break
+        if not found:
+            return False
+    return True
 
 
 def _has_huge_exponent(expr_str: str) -> bool:
+    # Block large binomial(n, k) calls
+    for m in re.finditer(r"\bbinomial\s*\(", expr_str):
+        cur = m.end() - 1
+        depth = 0
+        end_pos = -1
+        while cur < len(expr_str):
+            if expr_str[cur] == "(":
+                depth += 1
+            elif expr_str[cur] == ")":
+                depth -= 1
+                if depth == 0:
+                    end_pos = cur
+                    break
+            cur += 1
+        if end_pos < 0:
+            return True
+        inner = expr_str[m.end() : end_pos]
+        parts = _split_top_level_comma(inner)
+        if len(parts) == 2 and re.fullmatch(r"\d+", parts[0].strip()) and int(parts[0].strip()) > 500:
+            return True
+
     # Block large or nested factorial(...) calls
     for m in re.finditer(r"\bfactorial\s*\(", expr_str):
         cur = m.end() - 1
@@ -453,7 +667,7 @@ def _sympy_equal(pred_str: str, gold_str: str) -> bool:
     return False
 
 
-def math_answers_equal(pred: str | None, gold: str | None) -> bool:
+def math_answers_equal(pred: str | None, gold: str | None, *, _allow_pm: bool = True) -> bool:
     """Return True if ``pred`` and ``gold`` match canonically, numerically, or via SymPy."""
     if pred is None or gold is None:
         return False
@@ -464,13 +678,42 @@ def math_answers_equal(pred: str | None, gold: str | None) -> bool:
     if np == ng:
         return True
 
-    # Tuple / list comparison (e.g., polar coordinates (3, \pi/2))
-    sp_np = _strip_outer_parens(np)
-    sp_ng = _strip_outer_parens(ng)
-    p_parts = _split_top_level_comma(sp_np)
-    g_parts = _split_top_level_comma(sp_ng)
-    if len(p_parts) > 1 and len(p_parts) == len(g_parts):
-        return all(math_answers_equal(a, b) for a, b in zip(p_parts, g_parts))
+    # Expand \pm expressions into branch sets when present
+    if _allow_pm and ("\\pm" in np or "\\pm" in ng):
+        pm_p = _expand_pm(np)
+        pm_g = _expand_pm(ng)
+        if pm_p is not None or pm_g is not None:
+            def _to_set(raw: str, expanded: list[str] | None) -> list[str]:
+                if expanded is not None:
+                    return expanded
+                u = _unwrap_outer_bracketed(raw)
+                inner = u[1] if (u is not None and u[0] == "{" and u[2] == "}") else raw
+                return _split_top_level_comma(inner)
+
+            p_set = _to_set(np, pm_p)
+            g_set = _to_set(ng, pm_g)
+            if len(p_set) > 1 or len(g_set) > 1:
+                return _match_unordered_sets(p_set, g_set)
+
+    # Tuple / interval / set comparison (e.g., (3, \pi/2), (1, 2) != [1, 2], {1, 2})
+    u_p = _unwrap_outer_bracketed(np)
+    u_g = _unwrap_outer_bracketed(ng)
+    p_inner = u_p[1] if u_p is not None else np
+    g_inner = u_g[1] if u_g is not None else ng
+    p_parts = _split_top_level_comma(p_inner)
+    g_parts = _split_top_level_comma(g_inner)
+    if len(p_parts) > 1 or len(g_parts) > 1:
+        if u_p is not None and u_g is not None:
+            if (u_p[0], u_p[2]) != (u_g[0], u_g[2]):
+                return False
+            if len(p_parts) != len(g_parts):
+                return False
+            if u_p[0] == "{" and u_p[2] == "}":
+                return _match_unordered_sets(p_parts, g_parts)
+            return all(math_answers_equal(a, b, _allow_pm=_allow_pm) for a, b in zip(p_parts, g_parts))
+        if u_p is None and u_g is None and len(p_parts) == len(g_parts):
+            return _match_unordered_sets(p_parts, g_parts)
+        return False
 
     fp = _try_numeric_eval(np)
     fg = _try_numeric_eval(ng)
