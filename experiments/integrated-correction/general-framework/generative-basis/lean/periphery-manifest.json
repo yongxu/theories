@@ -1948,6 +1948,20 @@
       "receipt": "native-structural-bridges/native-structural-bridges-verification.json",
       "checker": "native-structural-bridges/check_native_structural_bridges.py",
       "tamper_test": "native-structural-bridges/test_native_structural_bridges_tampers.py"
+    },
+    {
+      "module": "WenLi",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-wenli-four-laws-anti-cyc-naming-eightfold-taxonomy-sealing-and-ucic-derivation",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "wen-li/WenLi.lean",
+      "receipt": "wen-li/wen-li-verification.json",
+      "checker": "wen-li/check_wen_li.py",
+      "tamper_test": "wen-li/test_wen_li_tampers.py"
     }
   ]
 }
