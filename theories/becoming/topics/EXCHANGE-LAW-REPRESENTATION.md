@@ -2,7 +2,7 @@
 
 > **2D placement:** Core theorems sit in **`理 ⊢`** ([`ExchangeLawRepresentation`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean)); computational witnesses sit in **`用 ▷`** ([`exchange-law-representation-lab`](../../../experiments/exchange-law-representation-lab/README.md)); explicit impossibility walls mark **`验 ⊭`** (`finite_prefix_cannot_certify_local_exchange`) and **`独 ⊭`** (`exchange_representation_cannot_entail_normative`), keeping orientation **`向〔生〕`** outside theorem-laundering ([`THEWAY.md`](../../../THEWAY.md)); relational lifting connects **`公 ⇄`** via `RelationalUnfolding` and `Becoming.Grammar`.
 >
-> **Status:** Lean 4 (`v4.30.0-rc2`, `Init`-only, `mathlib: false`), `0` axioms (`[]` across all `298` authored declarations and `93` authored theorems; `424` total environment constants), `0` `sorry`, `0` warnings; Python `-B -O` boundary lab `6/6` tests passing, Lean tamper suite `9/9` tests passing.
+> **Status:** Lean 4 (`v4.30.0-rc2`, `Init`-only, `mathlib: false`), `0` axioms (`[]` across all `442` authored declarations and `160` authored theorems; `617` total environment constants), `0` `sorry`, `0` warnings; Python `-B -O` boundary lab `6/6` tests passing, Lean tamper suite `10/10` tests passing.
 >
 > **中文版本：** [`EXCHANGE-LAW-REPRESENTATION.zh.md`](./EXCHANGE-LAW-REPRESENTATION.zh.md) · **Board row:** [`EXR1` via BECOMING-WORKBOARD](../../../_process/BECOMING-WORKBOARD.md)
 
@@ -23,7 +23,7 @@ Two intertwined questions remained open after the `Becoming.World` / `ExchangeLa
 
 - **Lean root:** [`ExchangeLawRepresentation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean)
 - **Checker & tampers:** [`check_exchange_law_representation.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/check_exchange_law_representation.py) · [`test_exchange_law_representation_tampers.py`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/test_exchange_law_representation_tampers.py)
-- **Sealed receipt:** `4892b3f9eb2ab0d78fcbd2a53e611a2bb4d2389473a3dcf7f717d0d81d4d1896` (`authored_theorems: 93`, `authored_declarations: 298`, `total_env_constants: 424`, `authored_axioms: []`)
+- **Sealed receipt:** `89e751efbcdeb5a45e12010771a75ca2e2488dd16a4b5302aa4b12338ac9a3a7` (`authored_theorems: 160`, `authored_declarations: 442`, `total_env_constants: 617`, `authored_axioms: []`)
 
 | Module | What is proved | Key verified declarations |
 |---|---|---|

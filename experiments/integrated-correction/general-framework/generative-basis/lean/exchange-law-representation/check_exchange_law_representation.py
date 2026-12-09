@@ -598,10 +598,32 @@ def _topological_l1_deps(roots: list[str]) -> list[tuple[str, Path]]:
     return order
 
 
-def _lake_lib_search_dirs() -> list[Path]:
+def _direct_l1_deps() -> list[tuple[str, Path]]:
+    direct_l1_roots = sorted({
+        imp
+        for imps in ALLOWED_IMPORTS.values()
+        for imp in imps
+        if not imp.startswith(PACKAGE)
+    })
+    return _topological_l1_deps(direct_l1_roots)
+
+
+def _lib_dir_complete_and_fresh(lib_dir: Path, l1_deps: list[tuple[str, Path]]) -> bool:
+    for dep_mod, dep_src in l1_deps:
+        olean = lib_dir / (dep_mod.replace(".", "/") + ".olean")
+        if not olean.is_file():
+            return False
+        if olean.stat().st_mtime < dep_src.stat().st_mtime:
+            return False
+    return True
+
+
+def _lake_lib_search_dirs(l1_deps: list[tuple[str, Path]] | None = None) -> list[Path]:
+    """Return prebuilt lib dirs only when every required L1 `.olean` exists and is at least as new as its source."""
+    deps = _direct_l1_deps() if l1_deps is None else l1_deps
     dirs: list[Path] = []
     local_lib = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
-    if local_lib.is_dir():
+    if local_lib.is_dir() and _lib_dir_complete_and_fresh(local_lib, deps):
         dirs.append(local_lib)
     proc = subprocess.run(
         ["git", "rev-parse", "--git-common-dir"],
@@ -619,7 +641,7 @@ def _lake_lib_search_dirs() -> list[Path]:
             common_root
             / "experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"
         )
-        if common_lib.is_dir() and common_lib not in dirs:
+        if common_lib.is_dir() and common_lib not in dirs and _lib_dir_complete_and_fresh(common_lib, deps):
             dirs.append(common_lib)
     return dirs
 
@@ -667,15 +689,8 @@ def run_lean_direct(args: list[str], lean_paths: list[Path], stdlib_dir: Path) -
 
 def build_and_audit_all() -> dict[str, dict]:
     stdlib_dir = _lean_stdlib_dir()
-    extra_search = _lake_lib_search_dirs()
-
-    direct_l1_roots = sorted({
-        imp
-        for imps in ALLOWED_IMPORTS.values()
-        for imp in imps
-        if not imp.startswith(PACKAGE)
-    })
-    l1_deps = _topological_l1_deps(direct_l1_roots)
+    l1_deps = _direct_l1_deps()
+    extra_search = _lake_lib_search_dirs(l1_deps)
 
     with _light_lean_slot(), tempfile.TemporaryDirectory(prefix="_exr1_olean_", dir=str(HERE)) as td:
         tmp_dir = Path(td)
