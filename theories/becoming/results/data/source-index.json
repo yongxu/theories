@@ -6896,6 +6896,19 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/structural-copying-verification/verification.json"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md": {
+      "title": "`WenLi` (`文理`) — Unified 8-Module `0`-Axiom `Init`-Only Lean 4 Package",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Cases.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Naming.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Taxonomy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/formal/README.md": {
       "title": "Acquired applicability: formal law and execution correspondence",
       "local_links": [
@@ -9025,6 +9038,44 @@
         "theories/becoming/daoli/DAOLI-SA-CONTEXT.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "tools/research/daoli_glyph_dag.py"
+      ]
+    },
+    "theories/becoming/daoli/WENLI-CORE.zh.md": {
+      "title": "《文理总纲》—— `文理`（`WenLi`）纯化四律（`境 · 衡 · 迭 · 格`）、表里投影、双边反 Cyc 构名树与八阶闭环",
+      "local_links": [
+        "AGENTS.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "daoli-wasm/WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md",
+        "daoli-wasm/crates/daoli-kernel/src/term.rs",
+        "daoli-wasm/examples/wen_living_canon/06_wenli_self_statement.wen",
+        "daoli/canonical_lexicon.py",
+        "daoli/semantic_compiler/refinement.py",
+        "daoli/semantic_compiler/tests/test_wenli_kernel.py",
+        "daoli/semantic_compiler/wenli_kernel.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FiniteBasisRefinement.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Cases.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Laws.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Naming.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Pillars.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Taxonomy.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/UCICDerivation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/wen-li-verification.json",
+        "experiments/strong-character-blind-trial/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-09-wenli1-grand-convergence.md",
+        "spec/guitu_registry.json",
+        "spec/surface_keywords.json",
+        "spec/wen_atoms.json",
+        "spec/wenli_naming_tree.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+        "tools/non_sovereign_mirror/README.md"
       ]
     },
     "theories/becoming/history/07-SIGNIFICANCE-before-within-becoming.md": {
@@ -13307,6 +13358,7 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
@@ -13327,6 +13379,7 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
@@ -14960,6 +15013,7 @@
         "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/daoli/WENLI-CORE.zh.md",
         "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
@@ -15041,6 +15095,7 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/daoli/WENLI-CORE.zh.md",
         "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.zh.md",
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
@@ -15227,6 +15282,7 @@
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
         "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
@@ -15251,6 +15307,7 @@
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
         "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
@@ -15510,6 +15567,48 @@
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md"
+      ]
+    },
+    "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.md": {
+      "title": "Finite MDP Instrumental Convergence, Orbit Counting, Info/Compute Acquisition, Full Escapes & True Endogenous Escalation (`SD8`)",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "drafts/2026-12-09-om1-living-seed/LIVING-SEED.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "sources/15-codex-theory-conversations/2026-12-09-sd8-mdp-instrumental-convergence-and-endogenous-escalation.md",
+        "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+        "theories/meta-attractor/README.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
+    "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md": {
+      "title": "有限 MDP 工具趋同、置换轨道计数、信息/算力攫取、完整破缺条件与一阶到二阶内生锁死（`SD8`）",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OwnWidening.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-zh.md",
+        "sources/15-codex-theory-conversations/2026-12-09-sd8-mdp-instrumental-convergence-and-endogenous-escalation.md",
+        "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+        "theories/meta-attractor/README.md",
+        "tools/non_sovereign_mirror/README.md"
       ]
     },
     "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md": {
@@ -16101,6 +16200,7 @@
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
         "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
@@ -16117,6 +16217,7 @@
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
         "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
@@ -16491,8 +16592,10 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
         "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
@@ -16502,6 +16605,7 @@
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
         "theories/becoming/topics/START-HERE.md",
         "theories/becoming/topics/START-HERE.zh.md",
@@ -16520,8 +16624,10 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
         "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
@@ -16531,6 +16637,7 @@
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
         "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/MDP-INSTRUMENTAL-CONVERGENCE-AND-ENDOGENOUS-ESCALATION.zh.md",
         "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
         "theories/becoming/topics/START-HERE.md",
         "theories/becoming/topics/START-HERE.zh.md",

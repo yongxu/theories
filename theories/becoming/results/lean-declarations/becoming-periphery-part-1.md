@@ -4335,5 +4335,83 @@ Definitions and types:
 
 </details>
 
+<a id="module-9b0d68cfd9c9"></a>
+
+<details>
+<summary>CatClosure.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean`
+
+Imports: `CatClosure.Fibration`, `CatClosure.SheafGluing`, `CatClosure.PassThroughLens`, `CatClosure.Bridges`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.catClosure_firewall2_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean#L49) | 49 |
+| [CatClosure.catClosure_master_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean#L69) | 69 |
+
+</details>
+
+<a id="module-d44a7dcd2caa"></a>
+
+<details>
+<summary>Bridges.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean`
+
+Imports: `CatClosure.Fibration`, `CatClosure.SheafGluing`, `CatClosure.PassThroughLens`, `Becoming.Context`, `Becoming.Gluing`, `Becoming.LinearGluing`, `Becoming.OplaxHistory`, `Becoming.SeamLoop`, `Becoming.OpenComposition`, `Becoming.PassThroughDiscovery`, `OpenOntology.Core`, `OpenConcern.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.Bridges.modal_exactSummary_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L68) | 68 |
+| [CatClosure.Bridges.refiningExtension_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L93) | 93 |
+| [CatClosure.Bridges.openOntology_exactSummary_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L104) | 104 |
+| [CatClosure.Bridges.openOntology_sealing_wall_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L111) | 111 |
+| [CatClosure.Bridges.anchorPullback_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L152) | 152 |
+| [CatClosure.Bridges.openOntology_handoff_sandwich_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L164) | 164 |
+| [CatClosure.Bridges.concernPullback_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L206) | 206 |
+| [CatClosure.Bridges.openConcern_handoff_sandwich_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L220) | 220 |
+| [CatClosure.Bridges.oplax_fiberSplit_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L263) | 263 |
+| [CatClosure.Bridges.c2_coupled_alignment_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L274) | 274 |
+| [CatClosure.Bridges.contextual_not_glues_via_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L303) | 303 |
+| [CatClosure.Bridges.specker_presheaf_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L324) | 324 |
+| [CatClosure.Bridges.linearContradicts_gives_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L352) | 352 |
+| [CatClosure.Bridges.parity_contradicts_via_sheaf_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L375) | 375 |
+| [CatClosure.Bridges.parity_noGlobal_iff_contradicts_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L384) | 384 |
+| [CatClosure.Bridges.merminPeres_square_obstructed_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L393) | 393 |
+| [CatClosure.Bridges.seamLoop_passThrough_vs_severed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L427) | 427 |
+| [CatClosure.Bridges.openComponent_compose_lens_backedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L482) | 482 |
+| [CatClosure.Bridges.openComponent_hide_lens_backedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L497) | 497 |
+| [CatClosure.Bridges.openComponent_silent_alarm_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L512) | 512 |
+| [CatClosure.Bridges.applyStack_eq_lensStack_fwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L538) | 538 |
+| [CatClosure.Bridges.passThrough_bottleneck_via_lens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L546) | 546 |
+| [CatClosure.Bridges.handoff_erasure_via_lens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L587) | 587 |
+
+Definitions and types:
+
+- `def` [CatClosure.Bridges.indexedContextOfModal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L59) (L59)
+- `def` [CatClosure.Bridges.indexedContextOfOntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L75) (L75)
+- `def` [CatClosure.Bridges.contextPullbackOfRefiningExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L83) (L83)
+- `def` [CatClosure.Bridges.obligationOfOntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L130) (L130)
+- `def` [CatClosure.Bridges.obligationPullbackOfAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L140) (L140)
+- `def` [CatClosure.Bridges.obligationOfConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L184) (L184)
+- `def` [CatClosure.Bridges.obligationPullbackOfConcern](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L194) (L194)
+- `def` [CatClosure.Bridges.indexedContextOfFiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L253) (L253)
+- `def` [CatClosure.Bridges.presheafOfLocalSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L293) (L293)
+- `def` [CatClosure.Bridges.speckerPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L314) (L314)
+- `def` [CatClosure.Bridges.speckerHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L318) (L318)
+- `def` [CatClosure.Bridges.presheafOfLinearSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L346) (L346)
+- `def` [CatClosure.Bridges.presheafOfParitySystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L362) (L362)
+- `def` [CatClosure.Bridges.parityToLinearPresheafHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L368) (L368)
+- `def` [CatClosure.Bridges.seamPlantLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L414) (L414)
+- `def` [CatClosure.Bridges.openComponentAlarmLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L474) (L474)
+- `def` [CatClosure.Bridges.layerToLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L531) (L531)
+- `def` [CatClosure.Bridges.erasedHandoffLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L576) (L576)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
