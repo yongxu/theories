@@ -11,77 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 11
 
-<a id="module-e769cd62aff2"></a>
-
-<details>
-<summary>CurieWeissSSB.lean — 52 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean`
-
-Imports: `Becoming.Commuting`, `Becoming.Viability`, `OperationalSpace.Base`, `OperationalSpace.RealScale`, `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp`, `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CausalFlowPhysics.cwPartition_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L29) | 29 |
-| [CausalFlowPhysics.cwProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L33) | 33 |
-| [CausalFlowPhysics.cwProb_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L36) | 36 |
-| [CausalFlowPhysics.cwWeight_zero_field_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L39) | 39 |
-| [CausalFlowPhysics.cwProb_zero_field_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L44) | 44 |
-| [CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L47) | 47 |
-| [CausalFlowPhysics.cwExpectedMag_tendsto_zero_field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L57) | 57 |
-| [CausalFlowPhysics.cwMeanFieldStep_commutes_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L68) | 68 |
-| [CausalFlowPhysics.cwMeanFieldStep_keeps_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L72) | 72 |
-| [CausalFlowPhysics.cwTanh_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L77) | 77 |
-| [CausalFlowPhysics.cwMeanFieldStep_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L82) | 82 |
-| [CausalFlowPhysics.cwParamagnetic_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L109) | 109 |
-| [CausalFlowPhysics.cwParamagnetic_geometric_decay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L115) | 115 |
-| [CausalFlowPhysics.cwParamagnetic_tendsto_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L123) | 123 |
-| [CausalFlowPhysics.cwPositiveSlope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L129) | 129 |
-| [CausalFlowPhysics.cwFerromagnetic_zero_unstable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L136) | 136 |
-| [CausalFlowPhysics.cwFerromagnetic_broken_fixed_points](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L142) | 142 |
-| [CausalFlowPhysics.binEnt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L158) | 158 |
-| [CausalFlowPhysics.cwBinTerm_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L163) | 163 |
-| [CausalFlowPhysics.cwBinTerm_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L168) | 168 |
-| [CausalFlowPhysics.cwChoose_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L203) | 203 |
-| [CausalFlowPhysics.choose_le_exp_binEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L234) | 234 |
-| [CausalFlowPhysics.exp_binEnt_div_le_choose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L237) | 237 |
-| [CausalFlowPhysics.cwRate_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L242) | 242 |
-| [CausalFlowPhysics.cwRate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L245) | 245 |
-| [CausalFlowPhysics.cwRate_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L248) | 248 |
-| [CausalFlowPhysics.cwRate_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L253) | 253 |
-| [CausalFlowPhysics.cwRate_curvature_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L262) | 262 |
-| [CausalFlowPhysics.cwRate_positive_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L268) | 268 |
-| [CausalFlowPhysics.cwWeight_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L281) | 281 |
-| [CausalFlowPhysics.cwMag_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L294) | 294 |
-| [CausalFlowPhysics.cwLatticeIndex_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L301) | 301 |
-| [CausalFlowPhysics.cwLattice_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L304) | 304 |
-| [CausalFlowPhysics.cwMass_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L316) | 316 |
-| [CausalFlowPhysics.cwMass_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L344) | 344 |
-| [CausalFlowPhysics.cw_equator_exponential_suppression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L356) | 356 |
-| [CausalFlowPhysics.cwExpectedMag_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L373) | 373 |
-| [CausalFlowPhysics.cw_noncommuting_thermodynamic_limits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L388) | 388 |
-
-Definitions and types:
-
-- `def` [CausalFlowPhysics.cwMag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L18) (L18)
-- `def` [CausalFlowPhysics.cwWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L20) (L20)
-- `def` [CausalFlowPhysics.cwPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L23) (L23)
-- `def` [CausalFlowPhysics.cwProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L25) (L25)
-- `def` [CausalFlowPhysics.cwExpectedMag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L27) (L27)
-- `def` [CausalFlowPhysics.cwMeanFieldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L66) (L66)
-- `def` [CausalFlowPhysics.cwParamagneticTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L93) (L93)
-- `def` [CausalFlowPhysics.binEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L156) (L156)
-- `def` [CausalFlowPhysics.cwBinTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L161) (L161)
-- `def` [CausalFlowPhysics.cwRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L240) (L240)
-- `def` [CausalFlowPhysics.cwRateSlope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L251) (L251)
-- `def` [CausalFlowPhysics.cwTilt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L279) (L279)
-- `def` [CausalFlowPhysics.cwLatticeIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L299) (L299)
-- `def` [CausalFlowPhysics.cwMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L313) (L313)
-
-</details>
-
 <a id="module-5a7d1265693f"></a>
 
 <details>
@@ -4252,6 +4181,112 @@ Definitions and types:
 - `structure` [ComputationalArrow.ComputationalArrowSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L464) (L464)
 - `structure` [ComputationalArrow.TwoArrowLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L472) (L472)
 - `def` [ComputationalArrow.computationalArrowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L507) (L507)
+
+</details>
+
+<a id="module-0441bab5774e"></a>
+
+<details>
+<summary>CausalAsymmetry.lean — 87 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean) · [Theory](../../topics/COMPUTATIONAL-ARROW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Typicality`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ComputationalArrow.CausalAsymmetry.allBits_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L69) | 69 |
+| [ComputationalArrow.CausalAsymmetry.mem_allBits_iff_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L73) | 73 |
+| [ComputationalArrow.CausalAsymmetry.pow_pos_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L80) | 80 |
+| [ComputationalArrow.CausalAsymmetry.pow_le_pow_base](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L85) | 85 |
+| [ComputationalArrow.CausalAsymmetry.pow_le_pow_exp_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L90) | 90 |
+| [ComputationalArrow.CausalAsymmetry.pow_mul_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L101) | 101 |
+| [ComputationalArrow.CausalAsymmetry.one_pow_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L109) | 109 |
+| [ComputationalArrow.CausalAsymmetry.succ_pow_le_two_pow_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L114) | 114 |
+| [ComputationalArrow.CausalAsymmetry.two_mul_le_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L129) | 129 |
+| [ComputationalArrow.CausalAsymmetry.polyBound_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L149) | 149 |
+| [ComputationalArrow.CausalAsymmetry.polyBound_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L155) | 155 |
+| [ComputationalArrow.CausalAsymmetry.polyBound_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L159) | 159 |
+| [ComputationalArrow.CausalAsymmetry.polyBound_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L165) | 165 |
+| [ComputationalArrow.CausalAsymmetry.polyBound_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L202) | 202 |
+| [ComputationalArrow.CausalAsymmetry.polyBound_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L273) | 273 |
+| [ComputationalArrow.CausalAsymmetry.exp_not_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L309) | 309 |
+| [ComputationalArrow.CausalAsymmetry.extendBit_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L382) | 382 |
+| [ComputationalArrow.CausalAsymmetry.findWitness_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L400) | 400 |
+| [ComputationalArrow.CausalAsymmetry.PolyClock.eval_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L417) | 417 |
+| [ComputationalArrow.CausalAsymmetry.stripPad_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L425) | 425 |
+| [ComputationalArrow.CausalAsymmetry.stripPad_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L430) | 430 |
+| [ComputationalArrow.CausalAsymmetry.readPayload_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L440) | 440 |
+| [ComputationalArrow.CausalAsymmetry.readPayload_padded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L445) | 445 |
+| [ComputationalArrow.CausalAsymmetry.replicate_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L493) | 493 |
+| [ComputationalArrow.CausalAsymmetry.expPad_not_in_polyLenFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L502) | 502 |
+| [ComputationalArrow.CausalAsymmetry.brutePrefixOracle_decides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L554) | 554 |
+| [ComputationalArrow.CausalAsymmetry.polyLenFamily_prefixes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L575) | 575 |
+| [ComputationalArrow.CausalAsymmetry.append_cons_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L587) | 587 |
+| [ComputationalArrow.CausalAsymmetry.findWitness_preserves_prefixSat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L593) | 593 |
+| [ComputationalArrow.CausalAsymmetry.search_from_decision_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L656) | 656 |
+| [ComputationalArrow.CausalAsymmetry.decisionCollapse_implies_searchCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L669) | 669 |
+| [ComputationalArrow.CausalAsymmetry.prefix_oracle_inverts_forward_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L717) | 717 |
+| [ComputationalArrow.CausalAsymmetry.averageCaseOneWay_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L748) | 748 |
+| [ComputationalArrow.CausalAsymmetry.hitsCount_eq_all_of_perfect_inverter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L753) | 753 |
+| [ComputationalArrow.CausalAsymmetry.averageCaseOneWay_implies_worstCaseOneWay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L762) | 762 |
+| [ComputationalArrow.CausalAsymmetry.searchCollapse_kills_worst_case_owf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L777) | 777 |
+| [ComputationalArrow.CausalAsymmetry.collapse_kills_worst_case_owf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L798) | 798 |
+| [ComputationalArrow.CausalAsymmetry.searchCollapse_kills_average_case_owf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L804) | 804 |
+| [ComputationalArrow.CausalAsymmetry.collapse_kills_average_case_owf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L814) | 814 |
+| [ComputationalArrow.CausalAsymmetry.bitFlipMap_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L826) | 826 |
+| [ComputationalArrow.CausalAsymmetry.merged_forward_refutes_exact_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L840) | 840 |
+| [ComputationalArrow.CausalAsymmetry.erasure_not_uniquely_recoverable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L857) | 857 |
+| [ComputationalArrow.CausalAsymmetry.eraseHead_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L870) | 870 |
+| [ComputationalArrow.CausalAsymmetry.eraseHead_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L875) | 875 |
+| [ComputationalArrow.CausalAsymmetry.eraseHead_preimage_recoverable_but_not_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L887) | 887 |
+| [ComputationalArrow.CausalAsymmetry.collapse_inverts_kt_seed_poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L908) | 908 |
+| [ComputationalArrow.CausalAsymmetry.collapse_inverts_kt_seed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L925) | 925 |
+| [ComputationalArrow.CausalAsymmetry.unfolding_gaps_pairwise_apart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L954) | 954 |
+| [ComputationalArrow.CausalAsymmetry.unfolding_no_finite_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L970) | 970 |
+| [ComputationalArrow.CausalAsymmetry.open_unfolding_survives_static_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L989) | 989 |
+| [ComputationalArrow.CausalAsymmetry.static_collapse_does_not_close_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L1011) | 1011 |
+| [ComputationalArrow.CausalAsymmetry.static_collapse_compatible_with_open_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L1023) | 1023 |
+
+Definitions and types:
+
+- `def` [ComputationalArrow.CausalAsymmetry.allBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L65) (L65)
+- `def` [ComputationalArrow.CausalAsymmetry.PolyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L145) (L145)
+- `def` [ComputationalArrow.CausalAsymmetry.extendBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L376) (L376)
+- `def` [ComputationalArrow.CausalAsymmetry.findWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L393) (L393)
+- `structure` [ComputationalArrow.CausalAsymmetry.PolyClock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L411) (L411)
+- `def` [ComputationalArrow.CausalAsymmetry.PolyClock.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L415) (L415)
+- `def` [ComputationalArrow.CausalAsymmetry.stripPad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L420) (L420)
+- `def` [ComputationalArrow.CausalAsymmetry.readPayload](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L435) (L435)
+- `structure` [ComputationalArrow.CausalAsymmetry.PolyFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L452) (L452)
+- `def` [ComputationalArrow.CausalAsymmetry.PolyLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L465) (L465)
+- `def` [ComputationalArrow.CausalAsymmetry.PolyLenFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L471) (L471)
+- `def` [ComputationalArrow.CausalAsymmetry.expPad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L498) (L498)
+- `def` [ComputationalArrow.CausalAsymmetry.PolyVerifiable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L517) (L517)
+- `def` [ComputationalArrow.CausalAsymmetry.PrefixSat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L522) (L522)
+- `def` [ComputationalArrow.CausalAsymmetry.DecidesPrefixSat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L527) (L527)
+- `def` [ComputationalArrow.CausalAsymmetry.DecisionCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L533) (L533)
+- `def` [ComputationalArrow.CausalAsymmetry.SearchCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L540) (L540)
+- `def` [ComputationalArrow.CausalAsymmetry.brutePrefixOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L549) (L549)
+- `def` [ComputationalArrow.CausalAsymmetry.polyLenFamily_decisionCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L581) (L581)
+- `def` [ComputationalArrow.CausalAsymmetry.PreimageRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L681) (L681)
+- `structure` [ComputationalArrow.CausalAsymmetry.CausalForwardMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L687) (L687)
+- `def` [ComputationalArrow.CausalAsymmetry.CausalForwardMap.ofLengthPreserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L693) (L693)
+- `def` [ComputationalArrow.CausalAsymmetry.CausalForwardMap.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L699) (L699)
+- `def` [ComputationalArrow.CausalAsymmetry.CausalForwardMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L702) (L702)
+- `def` [ComputationalArrow.CausalAsymmetry.WorstCaseOneWay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L735) (L735)
+- `def` [ComputationalArrow.CausalAsymmetry.hitsCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L739) (L739)
+- `def` [ComputationalArrow.CausalAsymmetry.AverageCaseOneWay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L744) (L744)
+- `def` [ComputationalArrow.CausalAsymmetry.bitFlipMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L822) (L822)
+- `def` [ComputationalArrow.CausalAsymmetry.bitFlipCausalMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L833) (L833)
+- `def` [ComputationalArrow.CausalAsymmetry.dropHead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L850) (L850)
+- `def` [ComputationalArrow.CausalAsymmetry.eraseHead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L865) (L865)
+- `def` [ComputationalArrow.CausalAsymmetry.eraseHeadCausalMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L880) (L880)
+- `def` [ComputationalArrow.CausalAsymmetry.KtGenRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L899) (L899)
+- `def` [ComputationalArrow.CausalAsymmetry.KtBitBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L903) (L903)
+- `def` [ComputationalArrow.CausalAsymmetry.StaticCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow/CausalAsymmetry.lean#L950) (L950)
 
 </details>
 

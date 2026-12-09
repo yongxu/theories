@@ -11,21 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 11
 
-<a id="module-e6a19b98652f"></a>
-
-<details>
-<summary>DaoliUCIC.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC.lean`
-
-Imports: `DaoliUCIC.LevelAlgebra`, `DaoliUCIC.TaintLattice`, `DaoliUCIC.Syntax`, `DaoliUCIC.Typing`, `DaoliUCIC.NonInterference`, `DaoliUCIC.Soundness`, `DaoliUCIC.Obstructions`, `DaoliUCIC.AczelModel`, `DaoliUCIC.ModelSoundness`, `DaoliUCIC.Consistency`, `DaoliUCIC.Plane1Closure`, `DaoliUCIC.TaggedSoundness`, `DaoliUCIC.ClassicalConsistency`, `DaoliUCIC.CarneiroSoundness`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-121d83fc8ad3"></a>
 
 <details>
@@ -4362,6 +4347,55 @@ Definitions and types:
 - `def` [EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.evalClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/ReturningPersistenceAndMultiLevel.lean#L1227) (L1227)
 - `def` [EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.web](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/ReturningPersistenceAndMultiLevel.lean#L1232) (L1232)
 - `def` [EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/ReturningPersistenceAndMultiLevel.lean#L1242) (L1242)
+
+</details>
+
+<a id="module-34f2a232dad8"></a>
+
+<details>
+<summary>StandardLegitimacyAndRevision.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean) · [Theory](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.standard_sound_iff_target_fiber_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L74) | 74 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.standard_exact_summary_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L91) | 91 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.proxy_alienation_refutes_standard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L104) | 104 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.proxy_alienation_refutes_typed_judge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L119) | 119 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.standard_refinement_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L132) | 132 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.proxy_merges_healthy_and_alienated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L172) | 172 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.proxy_alienation_witness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L175) | 175 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.direct_readout_separates_and_sounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L188) | 188 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.affected_readable_iff_decoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L209) | 209 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.silenced_affected_voice_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L219) | 219 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.silenced_revision_closed_capture_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L237) | 237 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.open_revision_turns_captured_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L262) | 262 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revision_vs_silenced_capture_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L276) | 276 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revStepReserve_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L313) | 313 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTrace_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L320) | 320 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTrace_ge_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L328) | 328 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.credible_revision_exit_triggers_finite_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L342) | 342 |
+| [EvaluativeLegitimacy.StandardLegitimacyAndRevision.blocked_revision_exit_unchecked_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L372) | 372 |
+
+Definitions and types:
+
+- `structure` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.EvaluativeStandard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L59) (L59)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.TargetFiberClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L64) (L64)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.StandardCoupledSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L68) (L68)
+- `inductive` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.ProxyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L152) (L152)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.proxyMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L158) (L158)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.TargetHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L164) (L164)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.directReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L170) (L170)
+- `structure` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.RevisionPressureCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L289) (L289)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revStepReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L297) (L297)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L301) (L301)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revNetGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L306) (L306)
+- `def` [EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTriggerSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean#L310) (L310)
 
 </details>
 

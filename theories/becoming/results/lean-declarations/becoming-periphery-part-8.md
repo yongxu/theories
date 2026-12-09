@@ -11,6 +11,91 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 11
 
+<a id="module-6f57aa27a98a"></a>
+
+<details>
+<summary>ClosedCones.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean`
+
+Imports: `OperationalSpace.Cones.DualClosed`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.pos_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L52) | 52 |
+| [OperationalSpace.Cones.IsAtom.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L60) | 60 |
+| [OperationalSpace.Cones.exists_normalized_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L87) | 87 |
+| [OperationalSpace.Cones.pos_sub_smul_of_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L128) | 128 |
+| [OperationalSpace.Cones.exists_apex_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L181) | 181 |
+| [OperationalSpace.Cones.kerProj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L201) | 201 |
+| [OperationalSpace.Cones.kerProj_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L206) | 206 |
+| [OperationalSpace.Cones.kerProj_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L234) | 234 |
+| [OperationalSpace.Cones.dualClosed_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L243) | 243 |
+| [OperationalSpace.Cones.boundedStates_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L250) | 250 |
+| [OperationalSpace.Cones.allPairs_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L275) | 275 |
+| [OperationalSpace.Cones.exists_independent_presentation_of_finrank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L309) | 309 |
+| [OperationalSpace.Cones.exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L369) | 369 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_classical_of_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L380) | 380 |
+| [OperationalSpace.Cones.allPairs_iff_exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L399) | 399 |
+| [OperationalSpace.Cones.finitelyGenerated_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L410) | 410 |
+| [OperationalSpace.Cones.exists_incompatible_pair_of_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L419) | 419 |
+| [OperationalSpace.Cones.dualClosed_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L430) | 430 |
+| [OperationalSpace.Cones.boundedStates_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L448) | 448 |
+| [OperationalSpace.Cones.finiteDimensional_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L466) | 466 |
+| [OperationalSpace.Cones.dualClosed_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L485) | 485 |
+| [OperationalSpace.Cones.nonneg_of_nonneg_on_openQuadrant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L529) | 529 |
+| [OperationalSpace.Cones.dualClosed_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L556) | 556 |
+| [OperationalSpace.Cones.quadrant_not_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L617) | 617 |
+| [OperationalSpace.Cones.boundedStates_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L625) | 625 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.kerProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L194) (L194)
+- `def` [OperationalSpace.Cones.faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L214) (L214)
+- `def` [OperationalSpace.Cones.extendEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L261) (L261)
+- `def` [OperationalSpace.Cones.openQuadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L492) (L492)
+
+</details>
+
+<a id="module-b79a7d4ebcc1"></a>
+
+<details>
+<summary>DiscCone.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean`
+
+Imports: `OperationalSpace.Cones.ClosedCones`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.disc_inner_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L32) | 32 |
+| [OperationalSpace.Cones.disc_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L83) | 83 |
+| [OperationalSpace.Cones.vec3_apply_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L87) | 87 |
+| [OperationalSpace.Cones.disc_unit_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L90) | 90 |
+| [OperationalSpace.Cones.disc_abs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L93) | 93 |
+| [OperationalSpace.Cones.disc_pos_functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L100) | 100 |
+| [OperationalSpace.Cones.disc_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L109) | 109 |
+| [OperationalSpace.Cones.disc_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L141) | 141 |
+| [OperationalSpace.Cones.disc_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L202) | 202 |
+| [OperationalSpace.Cones.disc_not_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L247) | 247 |
+| [OperationalSpace.Cones.disc_boundary_face](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L260) | 260 |
+| [OperationalSpace.Cones.disc_generator_on_ray](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L284) | 284 |
+| [OperationalSpace.Cones.disc_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L351) | 351 |
+| [OperationalSpace.Cones.disc_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L379) | 379 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.discBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L45) (L45)
+- `def` [OperationalSpace.Cones.discFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L170) (L170)
+- `def` [OperationalSpace.Cones.discSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L184) (L184)
+- `def` [OperationalSpace.Cones.discRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L279) (L279)
+
+</details>
+
 <a id="module-c09944999925"></a>
 
 <details>
@@ -4802,74 +4887,6 @@ Definitions and types:
 - `def` [QuantumOnticFoundations.plusEffectMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L117) (L117)
 - `def` [QuantumOnticFoundations.quantumOnticConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L128) (L128)
 - `def` [QuantumOnticFoundations.quantumOnticFirewallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L208) (L208)
-
-</details>
-
-<a id="module-44cbf7ecb036"></a>
-
-<details>
-<summary>BornRuleUniqueness.lean — 49 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean`
-
-Imports: `QuantumOperatorLayer`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOnticFoundations.isEffectMatrix_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L55) | 55 |
-| [QuantumOnticFoundations.isEffectMatrix_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L59) | 59 |
-| [QuantumOnticFoundations.isEffectMatrix_one_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L63) | 63 |
-| [QuantumOnticFoundations.isEffectMatrix_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L67) | 67 |
-| [QuantumOnticFoundations.isEffectMatrix_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L75) | 75 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L88) | 88 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L95) | 95 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L104) | 104 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L114) | 114 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L162) | 162 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_rat_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L168) | 168 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_smul_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L222) | 222 |
-| [QuantumOnticFoundations.quadForm_one_eq_sum_norm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L322) | 322 |
-| [QuantumOnticFoundations.trace_gram_left_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L331) | 331 |
-| [QuantumOnticFoundations.psd_le_trace_smul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L344) | 344 |
-| [QuantumOnticFoundations.psd_scaled_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L386) | 386 |
-| [QuantumOnticFoundations.coneVal_eq_of_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L410) | 410 |
-| [QuantumOnticFoundations.coneVal_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L453) | 453 |
-| [QuantumOnticFoundations.coneVal_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L461) | 461 |
-| [QuantumOnticFoundations.coneVal_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L465) | 465 |
-| [QuantumOnticFoundations.coneVal_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L489) | 489 |
-| [QuantumOnticFoundations.coneVal_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L516) | 516 |
-| [QuantumOnticFoundations.coneVal_sub_well_defined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L531) | 531 |
-| [QuantumOnticFoundations.hermExtFun_eq_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L553) | 553 |
-| [QuantumOnticFoundations.hermExtLinearMap_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L607) | 607 |
-| [QuantumOnticFoundations.hermExtLinearMap_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L614) | 614 |
-| [QuantumOnticFoundations.busch_born_rule_exists_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L624) | 624 |
-| [QuantumOnticFoundations.rieszHerm_effect_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L678) | 678 |
-| [QuantumOnticFoundations.effectOfMatrix_rieszHerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L684) | 684 |
-| [QuantumOnticFoundations.busch_operational_effect_born_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L695) | 695 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L754) | 754 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L757) | 757 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_mem_zero_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L760) | 760 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L765) | 765 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L769) | 769 |
-| [QuantumOnticFoundations.starProjection_scalar_diag_zero_or_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L774) | 774 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_add_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L794) | 794 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_not_born](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L841) | 841 |
-| [QuantumOnticFoundations.qubit_projective_nonborn_valuation_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L917) | 917 |
-
-Definitions and types:
-
-- `def` [QuantumOnticFoundations.IsEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L43) (L43)
-- `structure` [QuantumOnticFoundations.EffectProbabilityMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L48) (L48)
-- `def` [QuantumOnticFoundations.coneVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L406) (L406)
-- `def` [QuantumOnticFoundations.hermExtFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L547) (L547)
-- `def` [QuantumOnticFoundations.hermExtLinearMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L568) (L568)
-- `structure` [QuantumOnticFoundations.OperationalEffectProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L671) (L671)
-- `def` [QuantumOnticFoundations.blochZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L743) (L743)
-- `def` [QuantumOnticFoundations.nonBornProjectiveVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L748) (L748)
-- `structure` [QuantumOnticFoundations.OrthogonalProjectorValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L898) (L898)
-- `def` [QuantumOnticFoundations.nonBornProjectiveValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L906) (L906)
 
 </details>
 

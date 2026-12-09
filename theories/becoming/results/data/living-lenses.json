@@ -2512,10 +2512,11 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 6,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2",
+        "P3",
         "P4"
       ],
       "transitive_pillars": [
@@ -2525,6 +2526,8 @@
         "P4"
       ],
       "periphery_deps": [
+        "AlignmentFrontiers",
+        "AlignmentLimits",
         "ConstructiveSynthesis",
         "OperationalSpace",
         "ProbabilityCore",
@@ -2885,7 +2888,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 8,
+      "fan_in": 9,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3156,7 +3159,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 5,
       "direct_pillars": [
         "P1",

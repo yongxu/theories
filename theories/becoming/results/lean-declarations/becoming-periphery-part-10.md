@@ -2550,7 +2550,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <details>
 <summary>AdamWLayerNormResidualDynamics.lean — 27 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean) · [Theory](../../topics/TRANSFORMER-RELATIONAL-GENESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean`
 
@@ -2926,7 +2926,7 @@ Definitions and types:
 <details>
 <summary>DiscreteMetastabilityAndStaircase.lean — 36 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean) · [Theory](../../topics/TRANSFORMER-RELATIONAL-GENESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean`
 
@@ -4518,57 +4518,6 @@ Definitions and types:
 - `structure` [StructuralRecurrence.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L204) (L204)
 - `def` [StructuralRecurrence.firstMatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L213) (L213)
 - `def` [StructuralRecurrence.BoolEquiv.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L266) (L266)
-
-</details>
-
-<a id="module-8d266d1ceb40"></a>
-
-<details>
-<summary>VitalitySpectrum.lean — 32 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean`
-
-Imports: `Becoming.Kernel.Modal`, `StructuralRecurrence.DynamicalVitality`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [StructuralRecurrence.spectrumLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L65) | 65 |
-| [StructuralRecurrence.spectrumLe_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L68) | 68 |
-| [StructuralRecurrence.l1_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L76) | 76 |
-| [StructuralRecurrence.l2_implies_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L77) | 77 |
-| [StructuralRecurrence.l3_implies_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L78) | 78 |
-| [StructuralRecurrence.l4_implies_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L79) | 79 |
-| [StructuralRecurrence.a2_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L80) | 80 |
-| [StructuralRecurrence.l3_implies_a1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L81) | 81 |
-| [StructuralRecurrence.l4_implies_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L82) | 82 |
-| [StructuralRecurrence.l4_implies_l0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L84) | 84 |
-| [StructuralRecurrence.l4_iff_l2_and_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L87) | 87 |
-| [StructuralRecurrence.l0_separates_from_l1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L94) | 94 |
-| [StructuralRecurrence.l1_separates_from_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L99) | 99 |
-| [StructuralRecurrence.l2_separates_from_l3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L104) | 104 |
-| [StructuralRecurrence.l3_separates_from_l4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L109) | 109 |
-| [StructuralRecurrence.a1_separates_from_a2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L114) | 114 |
-| [StructuralRecurrence.a2_without_l2_software_agent_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L122) | 122 |
-| [StructuralRecurrence.l2_a2_poset_incomparable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L129) | 129 |
-| [StructuralRecurrence.l4_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L138) | 138 |
-| [StructuralRecurrence.l3_lossy_summary_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L146) | 146 |
-| [StructuralRecurrence.l4_refined_readout_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L156) | 156 |
-| [StructuralRecurrence.l3_blind_vs_l4_separates_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L170) | 170 |
-
-Definitions and types:
-
-- `def` [StructuralRecurrence.MeetsL0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L28) (L28)
-- `def` [StructuralRecurrence.MeetsL1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L32) (L32)
-- `def` [StructuralRecurrence.MeetsL2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L36) (L36)
-- `def` [StructuralRecurrence.MeetsA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L40) (L40)
-- `def` [StructuralRecurrence.MeetsA2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L45) (L45)
-- `def` [StructuralRecurrence.MeetsL3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L49) (L49)
-- `def` [StructuralRecurrence.MeetsL4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L53) (L53)
-- `def` [StructuralRecurrence.SpectrumLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L58) (L58)
-- `inductive` [StructuralRecurrence.DrainState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L163) (L163)
-- `inductive` [StructuralRecurrence.Orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean#L183) (L183)
 
 </details>
 

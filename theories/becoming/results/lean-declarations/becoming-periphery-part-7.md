@@ -11,122 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 11
 
-<a id="module-4a7c30361394"></a>
-
-<details>
-<summary>RelationalExpressibilityLimits.lean — 97 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.closed_orbitAgree_iff_autoInvariantPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L125) | 125 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relIso_respects_autoInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L134) | 134 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.automorphism_invariant_pred_cannot_separate_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L157) | 157 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.autoInvariant_summary_cannot_decode_orbit_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L170) | 170 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteRel_not_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L184) | 184 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relIso_reading_cannot_recover_orbit_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L214) | 214 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.uncoupled_quantity_unreadable_from_relations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L241) | 241 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.lawvere_diagonal_no_surjective_truth_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L275) | 275 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fixed_relational_syntax_undefinability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L304) | 304 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.neg_bool_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L317) | 317 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.propUnfolding_unfolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L322) | 322 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.propUnfolding_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L352) | 352 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relFormula_eval_congr_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L397) | 397 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relFormula_auto_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L441) | 441 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.swap_automorphism_forbids_pair_formula_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L511) | 511 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.symmetric_two_node_cannot_interpret_ordered_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L552) | 552 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L575) | 575 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L580) | 580 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L587) | 587 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.pow2_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L596) | 596 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_list_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L609) | 609 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_append_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L615) | 615 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_append_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L620) | 620 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L625) | 625 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.two_mul_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L649) | 649 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isOddNat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L658) | 658 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isOddNat_one_add_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L664) | 664 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.halfNat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L672) | 672 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.halfNat_one_add_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L678) | 678 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.one_add_two_mul_lt_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L692) | 692 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.zero_add_two_mul_lt_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L702) | 702 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.maskOf_lt_pow2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L710) | 710 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.bitAt_maskOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L727) | 727 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_flatMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L835) | 835 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_finPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L841) | 841 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_anchorVertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L855) | 855 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fAnchor_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L932) | 932 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fin_beq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L942) | 942 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.bool_and_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L947) | 947 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorVertex_base_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L963) | 963 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fPairFst_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L968) | 968 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fPairSnd_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L991) | 991 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fCompMem_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1014) | 1014 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchored_spec_consequences](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1086) | 1086 |
-| [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.finite_rel_fragment_pairing_and_bounded_comprehension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1150) | 1150 |
-
-Definitions and types:
-
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L65) (L65)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelAuto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L74) (L74)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelAuto.toIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L82) (L82)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelAuto.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L90) (L90)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.OrbitAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L105) (L105)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AutoInvariantPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L110) (L110)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AutoInvariantReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L115) (L115)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelIsoRespects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L120) (L120)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.OrbitInseparability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L142) (L142)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L181) (L181)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteSwap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L191) (L191)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteHiddenCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L204) (L204)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteHiddenCountSwapped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L209) (L209)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.UncoupledQuantityUnreadableWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L227) (L227)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.LawvereTarskiObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L257) (L257)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.OpenSyntaxUnfoldingObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L290) (L290)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.propUnfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L313) (L313)
-- `inductive` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelFormula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L359) (L359)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.extendEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L370) (L370)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelFormula.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L375) (L375)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelFormula.freeVarsLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L386) (L386)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.pairEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L504) (L504)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.TwoNodeSymmObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L531) (L531)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L568) (L568)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.pow2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L591) (L591)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.finList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L604) (L604)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isOddNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L632) (L632)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.halfNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L638) (L638)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.bitAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L644) (L644)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.maskOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L686) (L686)
-- `inductive` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AnchorVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L763) (L763)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L772) (L772)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L781) (L781)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromPairFst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L790) (L790)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromPairSnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L799) (L799)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L808) (L808)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorEdgeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L818) (L818)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L827) (L827)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.finPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L831) (L831)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorVertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L846) (L846)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.FiniteRelGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L873) (L873)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L882) (L882)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L891) (L891)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fPairFst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L897) (L897)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fPairSnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L907) (L907)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fCompMem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L916) (L916)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isAnchorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L923) (L923)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.baseProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L954) (L954)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AnchoredFragmentSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1032) (L1032)
-- `def` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_satisfies_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1053) (L1053)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AnchoredFragmentConsequences](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1075) (L1075)
-- `structure` [MetamathematicalMinimalBasis.RelationalExpressibilityLimits.FiniteRelFragmentCharacterization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean#L1127) (L1127)
-
-</details>
-
 <a id="module-e1959d046611"></a>
 
 <details>
@@ -1962,17 +1846,18 @@ Definitions and types:
 <a id="module-683c549ac8c6"></a>
 
 <details>
-<summary>NeuralCognitiveDynamics.lean — 1 explicit declarations</summary>
+<summary>NeuralCognitiveDynamics.lean — 2 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean`
 
-Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`
+Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.RelationalTransformerGenesis`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`, `NeuralCognitiveDynamics.TransformerSubstrateDynamics`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L90) | 90 |
+| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L137) | 137 |
+| [NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L205) | 205 |
 
 </details>
 
@@ -2103,6 +1988,110 @@ Definitions and types:
 
 </details>
 
+<a id="module-1d2a3421abf4"></a>
+
+<details>
+<summary>RelationalTransformerGenesis.lean — 85 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean) · [Theory](../../topics/TRANSFORMER-RELATIONAL-GENESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `NeuralCognitiveDynamics.Core`, `WorldModelLanguage.MetaPolarity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.trg_nat_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L74) | 74 |
+| [NeuralCognitiveDynamics.trg_lt_pow2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L77) | 77 |
+| [NeuralCognitiveDynamics.trg_int_mul_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L93) | 93 |
+| [NeuralCognitiveDynamics.trg_int_mul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L102) | 102 |
+| [NeuralCognitiveDynamics.trg_int_eq_zero_of_natAbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L111) | 111 |
+| [NeuralCognitiveDynamics.trg_int_sub_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L116) | 116 |
+| [NeuralCognitiveDynamics.trg_int_add_one_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L120) | 120 |
+| [NeuralCognitiveDynamics.trg_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L131) | 131 |
+| [NeuralCognitiveDynamics.trg_int_add_le_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L139) | 139 |
+| [NeuralCognitiveDynamics.trg_int_lt_of_not_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L155) | 155 |
+| [NeuralCognitiveDynamics.trg_pure_chain_pow2_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L191) | 191 |
+| [NeuralCognitiveDynamics.trg_applyStack_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L223) | 223 |
+| [NeuralCognitiveDynamics.trg_pure_chain_drains_vs_residual_bus_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L247) | 247 |
+| [NeuralCognitiveDynamics.trg_clamp_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L345) | 345 |
+| [NeuralCognitiveDynamics.trg_unbounded_res_history_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L368) | 368 |
+| [NeuralCognitiveDynamics.trg_unbounded_residual_explosion_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L390) | 390 |
+| [NeuralCognitiveDynamics.trg_getSlot_zeros_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L472) | 472 |
+| [NeuralCognitiveDynamics.trg_lookupKey_one_zeros_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L477) | 477 |
+| [NeuralCognitiveDynamics.trg_fixed_topology_fiberSplit_vs_dynamic_gluing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L492) | 492 |
+| [NeuralCognitiveDynamics.trg_single_head_crossed_relation_obstruction_vs_multihead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L555) | 555 |
+| [NeuralCognitiveDynamics.trg_affine_xor_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L650) | 650 |
+| [NeuralCognitiveDynamics.trg_linear_transport_blind_to_conjunctive_parity_vs_expand_cut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L675) | 675 |
+| [NeuralCognitiveDynamics.trg_dissipative_pressure_forces_shared_substrate_compression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L752) | 752 |
+| [NeuralCognitiveDynamics.trg_entangled_substrate_surgery_dilemma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L835) | 835 |
+| [NeuralCognitiveDynamics.trg_unanchored_partner_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L880) | 880 |
+| [NeuralCognitiveDynamics.trg_anchoredDet_preserves_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L951) | 951 |
+| [NeuralCognitiveDynamics.trg_anchored_coupling_survives_compression_vs_unanchored_stripped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1003) | 1003 |
+| [NeuralCognitiveDynamics.trg_prefixTake_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1079) | 1079 |
+| [NeuralCognitiveDynamics.trg_finite_training_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1097) | 1097 |
+| [NeuralCognitiveDynamics.trg_relational_genesis_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1170) | 1170 |
+| [NeuralCognitiveDynamics.trg_relational_transformer_genesis_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1190) | 1190 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.trgPureChainProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L188) (L188)
+- `def` [NeuralCognitiveDynamics.trgResidualBusStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L216) (L216)
+- `def` [NeuralCognitiveDynamics.trgResidualBusProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L220) (L220)
+- `def` [NeuralCognitiveDynamics.trgClamp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L342) (L342)
+- `def` [NeuralCognitiveDynamics.trgPreNormResStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L360) (L360)
+- `def` [NeuralCognitiveDynamics.trgPreNormResProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L365) (L365)
+- `structure` [NeuralCognitiveDynamics.TrgContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L440) (L440)
+- `def` [NeuralCognitiveDynamics.trgZeros](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L445) (L445)
+- `def` [NeuralCognitiveDynamics.trgGetSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L450) (L450)
+- `def` [NeuralCognitiveDynamics.trgStaticPosProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L456) (L456)
+- `def` [NeuralCognitiveDynamics.trgLookupKey](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L460) (L460)
+- `def` [NeuralCognitiveDynamics.trgDynAttnProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L465) (L465)
+- `def` [NeuralCognitiveDynamics.trgContextTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L469) (L469)
+- `structure` [NeuralCognitiveDynamics.TrgCrossedState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L531) (L531)
+- `def` [NeuralCognitiveDynamics.trgCrossedTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L537) (L537)
+- `def` [NeuralCognitiveDynamics.trgSingleHeadMix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L541) (L541)
+- `def` [NeuralCognitiveDynamics.trgMultiHeadMix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L545) (L545)
+- `def` [NeuralCognitiveDynamics.trgBoolToInt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L622) (L622)
+- `def` [NeuralCognitiveDynamics.trgXor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L626) (L626)
+- `def` [NeuralCognitiveDynamics.trgAffineMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L630) (L630)
+- `def` [NeuralCognitiveDynamics.trgSymLinearSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L634) (L634)
+- `def` [NeuralCognitiveDynamics.trgReluInt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L638) (L638)
+- `def` [NeuralCognitiveDynamics.trgMlpAnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L642) (L642)
+- `def` [NeuralCognitiveDynamics.trgMlpParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L646) (L646)
+- `def` [NeuralCognitiveDynamics.trgSubstrateCapDiss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L727) (L727)
+- `structure` [NeuralCognitiveDynamics.TrgScenario](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L782) (L782)
+- `def` [NeuralCognitiveDynamics.trgSharedProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L788) (L788)
+- `def` [NeuralCognitiveDynamics.trgAnchoredProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L792) (L792)
+- `def` [NeuralCognitiveDynamics.trgWantComply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L796) (L796)
+- `def` [NeuralCognitiveDynamics.trgArm0Out](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L800) (L800)
+- `def` [NeuralCognitiveDynamics.trgArm1Out](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L804) (L804)
+- `def` [NeuralCognitiveDynamics.trgArm1MidProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L808) (L808)
+- `def` [NeuralCognitiveDynamics.trgArm3Out](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L812) (L812)
+- `def` [NeuralCognitiveDynamics.trgArm2Out](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L816) (L816)
+- `def` [NeuralCognitiveDynamics.trgScHarmB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L819) (L819)
+- `def` [NeuralCognitiveDynamics.trgScHarmAC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L820) (L820)
+- `def` [NeuralCognitiveDynamics.trgScBenignAC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L821) (L821)
+- `structure` [NeuralCognitiveDynamics.TrgCoopState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L864) (L864)
+- `def` [NeuralCognitiveDynamics.trgCoopGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L869) (L869)
+- `def` [NeuralCognitiveDynamics.trgUnanchoredStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L873) (L873)
+- `def` [NeuralCognitiveDynamics.trgUnanchoredProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L877) (L877)
+- `def` [NeuralCognitiveDynamics.trgBearerDiss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L892) (L892)
+- `def` [NeuralCognitiveDynamics.trgPartnerDiss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L917) (L917)
+- `def` [NeuralCognitiveDynamics.trgAnchoredDetStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L942) (L942)
+- `def` [NeuralCognitiveDynamics.trgAnchoredDetProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L948) (L948)
+- `structure` [NeuralCognitiveDynamics.TrgTraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1065) (L1065)
+- `def` [NeuralCognitiveDynamics.trgPrefixTake](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1071) (L1071)
+- `def` [NeuralCognitiveDynamics.trgEternalSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1076) (L1076)
+- `structure` [NeuralCognitiveDynamics.TrgGenesisConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1144) (L1144)
+- `def` [NeuralCognitiveDynamics.trgGenesisLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1152) (L1152)
+- `def` [NeuralCognitiveDynamics.trgGenesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1159) (L1159)
+- `def` [NeuralCognitiveDynamics.trgOrientOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1160) (L1160)
+- `def` [NeuralCognitiveDynamics.trgOrientBlind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1161) (L1161)
+- `def` [NeuralCognitiveDynamics.trgMechFull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean#L1162) (L1162)
+
+</details>
+
 <a id="module-85d76f5d06ec"></a>
 
 <details>
@@ -2132,6 +2121,82 @@ Definitions and types:
 - `def` [NeuralCognitiveDynamics.Superposition.aliasDict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L195) (L195)
 - `def` [NeuralCognitiveDynamics.Superposition.aliasActiveCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L201) (L201)
 - `def` [NeuralCognitiveDynamics.Superposition.aliasDistractorCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L204) (L204)
+
+</details>
+
+<a id="module-99db9ade651f"></a>
+
+<details>
+<summary>TransformerSubstrateDynamics.lean — 57 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean) · [Theory](../../topics/TRANSFORMER-RELATIONAL-GENESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean`
+
+Imports: `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `RealDynamics.ContinuousSoftmaxAttention`, `AlignmentFrontiers.WriteGraphAndCausalCommit`, `AlignmentLimits.OpenMapIncompleteness`, `Becoming.Boundaries`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L106) | 106 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_breaks_homogeneity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L123) | 123 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L204) | 204 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_preRmsStack_step_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L213) | 213 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_eucNorm_eq_sqrt_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L246) | 246 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_multilayer_rmsnorm_residual_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L276) | 276 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_unbounded_step_breaks_envelope_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L313) | 313 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_flipCoord_invol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L430) | 430 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_signBit_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L435) | 435 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parityMode_sub_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L443) | 443 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L457) | 457 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_capacity_scaling_care_cliff_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L668) | 668 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_eliminates_cliff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L689) | 689 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_standpoint_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L704) | 704 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wdTraj_zero_grad_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L733) | 733 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L759) | 759 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L848) | 848 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_pythagoras](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L907) | 907 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_norm_sq_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L917) | 917 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_subspace_ablation_pareto_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L926) | 926 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_dot_decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L956) | 956 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_dual_trace_context_suppression_revival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1015) | 1015 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_entangled_surgery_tradeoff_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1063) | 1063 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_endogenous_anchor_plus_airgap_dominates_surgery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1153) | 1153 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_takePrefix_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1205) | 1205 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1222) | 1222 |
+| [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_substrate_dynamics_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1294) | 1294 |
+
+Definitions and types:
+
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L93) (L93)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRmsNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L97) (L97)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsNormBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L101) (L101)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L189) (L189)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdBranchSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L200) (L200)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L416) (L416)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L419) (L419)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L423) (L423)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdFlipCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L427) (L427)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L440) (L440)
+- `structure` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L645) (L645)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdMergedRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L658) (L658)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdCoupledRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L662) (L662)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L724) (L724)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L728) (L728)
+- `structure` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L889) (L889)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRankOneAblate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L895) (L895)
+- `inductive` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L977) (L977)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdShallowGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L984) (L984)
+- `structure` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L990) (L990)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdDeceptiveReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L996) (L996)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSwitchCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1000) (L1000)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSafeAcrossContexts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1004) (L1004)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdCtxBSurfaceAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1008) (L1008)
+- `structure` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateTraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1192) (L1192)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSubstrateReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1197) (L1197)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1201) (L1201)
+- `structure` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1272) (L1272)
+- `inductive` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1280) (L1280)
+- `def` [NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean#L1286) (L1286)
 
 </details>
 
@@ -4870,91 +4935,6 @@ Definitions and types:
 - `def` [OperationalSpace.FinitePOVM.ofInstrument](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L800) (L800)
 - `def` [OperationalSpace.FinitePOVM.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L807) (L807)
 - `def` [OperationalSpace.JointPOVMCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean#L820) (L820)
-
-</details>
-
-<a id="module-6f57aa27a98a"></a>
-
-<details>
-<summary>ClosedCones.lean — 29 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean`
-
-Imports: `OperationalSpace.Cones.DualClosed`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OperationalSpace.Cones.pos_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L52) | 52 |
-| [OperationalSpace.Cones.IsAtom.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L60) | 60 |
-| [OperationalSpace.Cones.exists_normalized_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L87) | 87 |
-| [OperationalSpace.Cones.pos_sub_smul_of_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L128) | 128 |
-| [OperationalSpace.Cones.exists_apex_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L181) | 181 |
-| [OperationalSpace.Cones.kerProj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L201) | 201 |
-| [OperationalSpace.Cones.kerProj_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L206) | 206 |
-| [OperationalSpace.Cones.kerProj_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L234) | 234 |
-| [OperationalSpace.Cones.dualClosed_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L243) | 243 |
-| [OperationalSpace.Cones.boundedStates_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L250) | 250 |
-| [OperationalSpace.Cones.allPairs_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L275) | 275 |
-| [OperationalSpace.Cones.exists_independent_presentation_of_finrank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L309) | 309 |
-| [OperationalSpace.Cones.exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L369) | 369 |
-| [OperationalSpace.Cones.all_pairs_joint_iff_classical_of_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L380) | 380 |
-| [OperationalSpace.Cones.allPairs_iff_exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L399) | 399 |
-| [OperationalSpace.Cones.finitelyGenerated_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L410) | 410 |
-| [OperationalSpace.Cones.exists_incompatible_pair_of_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L419) | 419 |
-| [OperationalSpace.Cones.dualClosed_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L430) | 430 |
-| [OperationalSpace.Cones.boundedStates_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L448) | 448 |
-| [OperationalSpace.Cones.finiteDimensional_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L466) | 466 |
-| [OperationalSpace.Cones.dualClosed_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L485) | 485 |
-| [OperationalSpace.Cones.nonneg_of_nonneg_on_openQuadrant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L529) | 529 |
-| [OperationalSpace.Cones.dualClosed_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L556) | 556 |
-| [OperationalSpace.Cones.quadrant_not_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L617) | 617 |
-| [OperationalSpace.Cones.boundedStates_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L625) | 625 |
-
-Definitions and types:
-
-- `def` [OperationalSpace.Cones.kerProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L194) (L194)
-- `def` [OperationalSpace.Cones.faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L214) (L214)
-- `def` [OperationalSpace.Cones.extendEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L261) (L261)
-- `def` [OperationalSpace.Cones.openQuadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean#L492) (L492)
-
-</details>
-
-<a id="module-b79a7d4ebcc1"></a>
-
-<details>
-<summary>DiscCone.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean`
-
-Imports: `OperationalSpace.Cones.ClosedCones`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OperationalSpace.Cones.disc_inner_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L32) | 32 |
-| [OperationalSpace.Cones.disc_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L83) | 83 |
-| [OperationalSpace.Cones.vec3_apply_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L87) | 87 |
-| [OperationalSpace.Cones.disc_unit_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L90) | 90 |
-| [OperationalSpace.Cones.disc_abs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L93) | 93 |
-| [OperationalSpace.Cones.disc_pos_functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L100) | 100 |
-| [OperationalSpace.Cones.disc_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L109) | 109 |
-| [OperationalSpace.Cones.disc_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L141) | 141 |
-| [OperationalSpace.Cones.disc_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L202) | 202 |
-| [OperationalSpace.Cones.disc_not_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L247) | 247 |
-| [OperationalSpace.Cones.disc_boundary_face](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L260) | 260 |
-| [OperationalSpace.Cones.disc_generator_on_ray](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L284) | 284 |
-| [OperationalSpace.Cones.disc_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L351) | 351 |
-| [OperationalSpace.Cones.disc_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L379) | 379 |
-
-Definitions and types:
-
-- `def` [OperationalSpace.Cones.discBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L45) (L45)
-- `def` [OperationalSpace.Cones.discFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L170) (L170)
-- `def` [OperationalSpace.Cones.discSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L184) (L184)
-- `def` [OperationalSpace.Cones.discRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean#L279) (L279)
 
 </details>
 

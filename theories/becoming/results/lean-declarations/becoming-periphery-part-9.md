@@ -11,6 +11,74 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 11
 
+<a id="module-44cbf7ecb036"></a>
+
+<details>
+<summary>BornRuleUniqueness.lean — 49 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean`
+
+Imports: `QuantumOperatorLayer`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOnticFoundations.isEffectMatrix_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L55) | 55 |
+| [QuantumOnticFoundations.isEffectMatrix_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L59) | 59 |
+| [QuantumOnticFoundations.isEffectMatrix_one_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L63) | 63 |
+| [QuantumOnticFoundations.isEffectMatrix_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L67) | 67 |
+| [QuantumOnticFoundations.isEffectMatrix_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L75) | 75 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L88) | 88 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L95) | 95 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L104) | 104 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L114) | 114 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L162) | 162 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_rat_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L168) | 168 |
+| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_smul_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L222) | 222 |
+| [QuantumOnticFoundations.quadForm_one_eq_sum_norm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L322) | 322 |
+| [QuantumOnticFoundations.trace_gram_left_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L331) | 331 |
+| [QuantumOnticFoundations.psd_le_trace_smul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L344) | 344 |
+| [QuantumOnticFoundations.psd_scaled_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L386) | 386 |
+| [QuantumOnticFoundations.coneVal_eq_of_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L410) | 410 |
+| [QuantumOnticFoundations.coneVal_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L453) | 453 |
+| [QuantumOnticFoundations.coneVal_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L461) | 461 |
+| [QuantumOnticFoundations.coneVal_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L465) | 465 |
+| [QuantumOnticFoundations.coneVal_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L489) | 489 |
+| [QuantumOnticFoundations.coneVal_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L516) | 516 |
+| [QuantumOnticFoundations.coneVal_sub_well_defined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L531) | 531 |
+| [QuantumOnticFoundations.hermExtFun_eq_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L553) | 553 |
+| [QuantumOnticFoundations.hermExtLinearMap_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L607) | 607 |
+| [QuantumOnticFoundations.hermExtLinearMap_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L614) | 614 |
+| [QuantumOnticFoundations.busch_born_rule_exists_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L624) | 624 |
+| [QuantumOnticFoundations.rieszHerm_effect_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L678) | 678 |
+| [QuantumOnticFoundations.effectOfMatrix_rieszHerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L684) | 684 |
+| [QuantumOnticFoundations.busch_operational_effect_born_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L695) | 695 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L754) | 754 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L757) | 757 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_mem_zero_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L760) | 760 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L765) | 765 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L769) | 769 |
+| [QuantumOnticFoundations.starProjection_scalar_diag_zero_or_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L774) | 774 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_add_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L794) | 794 |
+| [QuantumOnticFoundations.nonBornProjectiveVal_not_born](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L841) | 841 |
+| [QuantumOnticFoundations.qubit_projective_nonborn_valuation_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L917) | 917 |
+
+Definitions and types:
+
+- `def` [QuantumOnticFoundations.IsEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L43) (L43)
+- `structure` [QuantumOnticFoundations.EffectProbabilityMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L48) (L48)
+- `def` [QuantumOnticFoundations.coneVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L406) (L406)
+- `def` [QuantumOnticFoundations.hermExtFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L547) (L547)
+- `def` [QuantumOnticFoundations.hermExtLinearMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L568) (L568)
+- `structure` [QuantumOnticFoundations.OperationalEffectProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L671) (L671)
+- `def` [QuantumOnticFoundations.blochZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L743) (L743)
+- `def` [QuantumOnticFoundations.nonBornProjectiveVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L748) (L748)
+- `structure` [QuantumOnticFoundations.OrthogonalProjectorValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L898) (L898)
+- `def` [QuantumOnticFoundations.nonBornProjectiveValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L906) (L906)
+
+</details>
+
 <a id="module-383e64b54e97"></a>
 
 <details>

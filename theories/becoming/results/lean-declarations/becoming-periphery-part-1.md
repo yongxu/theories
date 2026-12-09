@@ -1524,7 +1524,7 @@ Definitions and types:
 <details>
 <summary>ContinuousAttentionCommons.lean — 34 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean) · [Theory](../../topics/TRANSFORMER-RELATIONAL-GENESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean`
 
@@ -4595,6 +4595,77 @@ Definitions and types:
 - `structure` [CausalFlowPhysics.CausalFlowPhysicsSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L84) (L84)
 - `structure` [CausalFlowPhysics.PhysicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L90) (L90)
 - `def` [CausalFlowPhysics.causalFlowPhysicsWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L100) (L100)
+
+</details>
+
+<a id="module-e769cd62aff2"></a>
+
+<details>
+<summary>CurieWeissSSB.lean — 52 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean`
+
+Imports: `Becoming.Commuting`, `Becoming.Viability`, `OperationalSpace.Base`, `OperationalSpace.RealScale`, `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp`, `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalFlowPhysics.cwPartition_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L29) | 29 |
+| [CausalFlowPhysics.cwProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L33) | 33 |
+| [CausalFlowPhysics.cwProb_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L36) | 36 |
+| [CausalFlowPhysics.cwWeight_zero_field_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L39) | 39 |
+| [CausalFlowPhysics.cwProb_zero_field_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L44) | 44 |
+| [CausalFlowPhysics.cwExpectedMag_zero_field_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L47) | 47 |
+| [CausalFlowPhysics.cwExpectedMag_tendsto_zero_field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L57) | 57 |
+| [CausalFlowPhysics.cwMeanFieldStep_commutes_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L68) | 68 |
+| [CausalFlowPhysics.cwMeanFieldStep_keeps_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L72) | 72 |
+| [CausalFlowPhysics.cwTanh_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L77) | 77 |
+| [CausalFlowPhysics.cwMeanFieldStep_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L82) | 82 |
+| [CausalFlowPhysics.cwParamagnetic_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L109) | 109 |
+| [CausalFlowPhysics.cwParamagnetic_geometric_decay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L115) | 115 |
+| [CausalFlowPhysics.cwParamagnetic_tendsto_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L123) | 123 |
+| [CausalFlowPhysics.cwPositiveSlope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L129) | 129 |
+| [CausalFlowPhysics.cwFerromagnetic_zero_unstable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L136) | 136 |
+| [CausalFlowPhysics.cwFerromagnetic_broken_fixed_points](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L142) | 142 |
+| [CausalFlowPhysics.binEnt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L158) | 158 |
+| [CausalFlowPhysics.cwBinTerm_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L163) | 163 |
+| [CausalFlowPhysics.cwBinTerm_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L168) | 168 |
+| [CausalFlowPhysics.cwChoose_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L203) | 203 |
+| [CausalFlowPhysics.choose_le_exp_binEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L234) | 234 |
+| [CausalFlowPhysics.exp_binEnt_div_le_choose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L237) | 237 |
+| [CausalFlowPhysics.cwRate_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L242) | 242 |
+| [CausalFlowPhysics.cwRate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L245) | 245 |
+| [CausalFlowPhysics.cwRate_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L248) | 248 |
+| [CausalFlowPhysics.cwRate_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L253) | 253 |
+| [CausalFlowPhysics.cwRate_curvature_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L262) | 262 |
+| [CausalFlowPhysics.cwRate_positive_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L268) | 268 |
+| [CausalFlowPhysics.cwWeight_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L281) | 281 |
+| [CausalFlowPhysics.cwMag_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L294) | 294 |
+| [CausalFlowPhysics.cwLatticeIndex_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L301) | 301 |
+| [CausalFlowPhysics.cwLattice_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L304) | 304 |
+| [CausalFlowPhysics.cwMass_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L316) | 316 |
+| [CausalFlowPhysics.cwMass_tendsto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L344) | 344 |
+| [CausalFlowPhysics.cw_equator_exponential_suppression](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L356) | 356 |
+| [CausalFlowPhysics.cwExpectedMag_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L373) | 373 |
+| [CausalFlowPhysics.cw_noncommuting_thermodynamic_limits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L388) | 388 |
+
+Definitions and types:
+
+- `def` [CausalFlowPhysics.cwMag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L18) (L18)
+- `def` [CausalFlowPhysics.cwWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L20) (L20)
+- `def` [CausalFlowPhysics.cwPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L23) (L23)
+- `def` [CausalFlowPhysics.cwProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L25) (L25)
+- `def` [CausalFlowPhysics.cwExpectedMag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L27) (L27)
+- `def` [CausalFlowPhysics.cwMeanFieldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L66) (L66)
+- `def` [CausalFlowPhysics.cwParamagneticTube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L93) (L93)
+- `def` [CausalFlowPhysics.binEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L156) (L156)
+- `def` [CausalFlowPhysics.cwBinTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L161) (L161)
+- `def` [CausalFlowPhysics.cwRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L240) (L240)
+- `def` [CausalFlowPhysics.cwRateSlope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L251) (L251)
+- `def` [CausalFlowPhysics.cwTilt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L279) (L279)
+- `def` [CausalFlowPhysics.cwLatticeIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L299) (L299)
+- `def` [CausalFlowPhysics.cwMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L313) (L313)
 
 </details>
 

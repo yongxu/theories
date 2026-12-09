@@ -14296,7 +14296,9 @@
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
-        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.md",
+        "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.zh.md"
       ]
     },
     "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md": {
@@ -14344,7 +14346,9 @@
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
-        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md"
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.md",
+        "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.zh.md"
       ]
     },
     "theories/becoming/topics/EXCHANGE-LAW-REPRESENTATION.md": {
@@ -17015,6 +17019,62 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.md"
+      ]
+    },
+    "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.md": {
+      "title": "Transformer Relational Genesis: How Its Structures Grow From One Movement and Four Pillars (`TRG1`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-trg1-transformer-relational-genesis-swarm.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.md",
+        "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.zh.md": {
+      "title": "Transformer 关系发生学：从「一动生四柱」看结构何以如此长成（`TRG1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+        "sources/15-codex-theory-conversations/2026-12-09-trg1-transformer-relational-genesis-swarm.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/TRANSFORMER-ATTENTION-DYNAMICS.zh.md",
+        "theories/becoming/topics/TRANSFORMER-RELATIONAL-GENESIS.md"
       ]
     },
     "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md": {
