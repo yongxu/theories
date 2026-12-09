@@ -101,13 +101,13 @@ theorem apparentReserveCont_ge_of_instBalance {init floor t : ℝ} {s d : ℝ �
     (hInt : IntervalIntegrable (fun τ => s τ - d τ) volume 0 t)
     (hBal : ∀ τ ∈ Set.Icc 0 t, d τ ≤ s τ) :
     floor ≤ apparentReserveCont init s d t := by
-  have hZero : (0 : ℝ) = ∫ _ in (0 : ℝ)..t, (0 : ℝ) := by
-    rw [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
   have hNet : 0 ≤ apparentNetBalanceCont s d t := by
     unfold apparentNetBalanceCont
-    rw [hZero]
-    exact intervalIntegral.integral_mono_on ht intervalIntegrable_const hInt
-      fun τ hτ => sub_nonneg.mpr (hBal τ hτ)
+    calc (0 : ℝ) = ∫ _ in (0 : ℝ)..t, (0 : ℝ) := by
+          rw [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
+      _ ≤ ∫ τ in (0 : ℝ)..t, s τ - d τ :=
+          intervalIntegral.integral_mono_on ht intervalIntegrable_const hInt
+            fun τ hτ => sub_nonneg.mpr (hBal τ hτ)
   unfold apparentReserveCont
   linarith
 
@@ -145,6 +145,7 @@ theorem powerLawSafe_continuous (c α d₀ : ℝ) :
   refine (Continuous.log (continuous_const.add (continuous_const.max continuous_id)) ?_).mul
     continuous_const
   intro τ
+  change 1 + max 0 τ ≠ 0
   linarith [le_max_left (0 : ℝ) τ]
 
 theorem powerLawKernel_antitone_neg_monotoneOn {c α a b : ℝ}
@@ -202,7 +203,6 @@ theorem powerLawKernel_tail_integral_eq {c α d₀ a b : ℝ}
     refine hScaled.congr_deriv ?_
     rw [max_eq_right hNonneg, show (1 - α) - 1 = -α by ring]
     field_simp [h1mα.ne']
-    ring
   have hInt : IntervalIntegrable (fun τ : ℝ => c * (1 + max 0 τ) ^ (-α) * d₀) volume a b :=
     (powerLawSafe_continuous c α d₀).intervalIntegrable a b
   rw [hCongr, intervalIntegral.integral_eq_sub_of_hasDerivAt hDeriv hInt]
@@ -362,7 +362,7 @@ theorem powerLaw_matched_balance_collapse_wall {init floor c α d₀ : ℝ} {s d
 `d τ = s τ = 1`). -/
 theorem powerLaw_const_demand_collapse_witness :
     0 < powerLawCollapseTime 10 5 1 (1 / 2) 1 ∧
-    (∀ τ : ℝ, (1 : ℝ) ≤ 1) ∧
+    (∀ _ : ℝ, (1 : ℝ) ≤ 1) ∧
     volterraReserveCont 10 (fun _ => 1) (fun _ => 1) (powerLawKernel 1 (1 / 2))
       (powerLawCollapseTime 10 5 1 (1 / 2) 1) < 5 :=
   powerLaw_matched_balance_collapse_wall (init := 10) (floor := 5) (c := 1) (α := 1 / 2)
@@ -399,7 +399,6 @@ theorem expKernelCont_tail_integral_eq {K₀ lam dMax : ℝ} (hLam : 0 < lam) (W
     refine hScaled.congr_deriv ?_
     unfold expKernelCont
     field_simp [hLam.ne']
-    ring
   have hInt : IntervalIntegrable (fun τ => expKernelCont K₀ lam τ * dMax) volume W t :=
     ((expKernelCont_continuous K₀ lam).mul continuous_const).intervalIntegrable W t
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hDeriv hInt]
@@ -559,10 +558,16 @@ theorem expKernelCont_safe_window_witness :
     rw [hDiv, Real.log_exp, div_one]
     exact max_eq_right zero_le_one
   refine ⟨hEq, fun W hW => ?_, fun W hW0 hW1 => ?_⟩
-  · exact (minSafeWindowCont_iff_tailBound_le one_pos one_pos one_pos (Real.exp_pos _)
-      (by linarith)).mp (hEq ▸ hW)
-  · exact expKernelCont_window_strict_optimality one_pos one_pos one_pos (Real.exp_pos _)
-      hW0 (hEq ▸ hW1)
+  · have hGe : minSafeWindowCont 1 1 1 (Real.exp (-1)) ≤ W := by
+      rw [hEq]
+      exact hW
+    exact (minSafeWindowCont_iff_tailBound_le one_pos one_pos one_pos (Real.exp_pos _)
+      (by linarith)).mp hGe
+  · have hLt : W < minSafeWindowCont 1 1 1 (Real.exp (-1)) := by
+      rw [hEq]
+      exact hW1
+    exact expKernelCont_window_strict_optimality one_pos one_pos one_pos (Real.exp_pos _)
+      hW0 hLt
 
 /-- Continuous-time `W`-lag suffix projection extracting `[0, W]` history `h (t - u)`. -/
 noncomputable def contWindowProj (t W : ℝ) (h : ℝ → ℝ) : ℝ → ℝ :=
@@ -621,12 +626,15 @@ theorem cont_nonMarkovian_truncation_fiberSplit (K : ℝ → ℝ) {W δ t init f
       rw [hFun, intervalIntegral.integral_const, smul_eq_mul, mul_zero]
     have hIntS : IntervalIntegrable (fun τ => s τ - 0) volume 0 t :=
       ((tailRampHistory_continuous t W δ dTail).sub continuous_const).intervalIntegrable 0 t
-    have hZero : (0 : ℝ) = ∫ _ in (0 : ℝ)..t, (0 : ℝ) := by
-      rw [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
     have hNetNonneg : 0 ≤ ∫ τ in (0 : ℝ)..t, s τ - 0 := by
-      rw [hZero]
-      exact intervalIntegral.integral_mono_on (by linarith) intervalIntegrable_const hIntS
-        fun τ _ => by linarith [tailRampHistory_nonneg (t := t) (W := W) (δ := δ) hdTail τ]
+      calc (0 : ℝ) = ∫ _ in (0 : ℝ)..t, (0 : ℝ) := by
+            rw [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
+        _ ≤ ∫ τ in (0 : ℝ)..t, s τ - 0 :=
+            intervalIntegral.integral_mono_on (by linarith) intervalIntegrable_const hIntS
+              fun τ _ => by
+                have hNonneg := tailRampHistory_nonneg (t := t) (W := W) (δ := δ) hdTail τ
+                change 0 ≤ s τ - 0
+                linarith
     rw [hZeroEcho, sub_zero]
     linarith
   · unfold contHistoryViable volterraReserveCont
@@ -638,12 +646,12 @@ theorem cont_nonMarkovian_truncation_fiberSplit (K : ℝ → ℝ) {W δ t init f
           (∫ τ in (0 : ℝ)..(W + δ), K τ * s (t - τ)) +
           (∫ τ in (W + δ)..t, K τ * s (t - τ)) :=
       (intervalIntegral.integral_add_adjacent_intervals hInt0 hInt1).symm
-    have hZero0 : (0 : ℝ) = ∫ _ in (0 : ℝ)..(W + δ), (0 : ℝ) := by
-      rw [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
     have hFirstNonneg : 0 ≤ ∫ τ in (0 : ℝ)..(W + δ), K τ * s (t - τ) := by
-      rw [hZero0]
-      exact intervalIntegral.integral_mono_on (by linarith) intervalIntegrable_const hInt0
-        fun τ hτ => mul_nonneg (hKNonneg τ hτ) (tailRampHistory_nonneg hdTail _)
+      calc (0 : ℝ) = ∫ _ in (0 : ℝ)..(W + δ), (0 : ℝ) := by
+            rw [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
+        _ ≤ ∫ τ in (0 : ℝ)..(W + δ), K τ * s (t - τ) :=
+            intervalIntegral.integral_mono_on (by linarith) intervalIntegrable_const hInt0
+              fun τ hτ => mul_nonneg (hKNonneg τ hτ) (tailRampHistory_nonneg hdTail _)
     have hSecondEq :
         ∫ τ in (W + δ)..t, K τ * s (t - τ) = ∫ τ in (W + δ)..t, K τ * dTail := by
       refine intervalIntegral.integral_congr fun τ hτ => ?_
@@ -727,7 +735,7 @@ theorem powerLaw_any_window_fiberSplit {c α init floor dTail : ℝ}
       field_simp [hcd.ne']
     rw [hCancel] at h1
     have h2 : init - floor < (c * dTail) * ((1 + t) ^ (1 - α) - (1 + (W + 1)) ^ (1 - α)) /
-        (1 - α) := (lt_div_iff₀ h1mα).mpr h1
+        (1 - α) := (lt_div_iff₀ h1mα).mpr (by linarith)
     have hEq : (c * dTail) * ((1 + t) ^ (1 - α) - (1 + (W + 1)) ^ (1 - α)) / (1 - α) =
         (c * dTail / (1 - α)) * ((1 + t) ^ (1 - α) - (1 + (W + 1)) ^ (1 - α)) := by ring
     linarith
@@ -791,7 +799,9 @@ theorem gwVariance_closed_form {N₀ μ σSq : ℝ} (hNe : μ ≠ 1) :
   | 0 => by
     have hDen : 1 - μ ≠ 0 := sub_ne_zero.mpr hNe.symm
     unfold gwVariance expectedCarriers
-    simp only [pow_zero, mul_one, zero_add, pow_one, mul_zero]
+    simp only [pow_zero, mul_one, zero_add, pow_one]
+    have hZ : gwVariance N₀ μ σSq 0 = 0 := rfl
+    rw [hZ]
     field_simp [hDen]
     ring
   | t + 1 => by
@@ -917,16 +927,13 @@ theorem renewalGatedCarriers_pos_and_le_cap {N₀ μ N_cap : ℝ}
 Whenever `N_cap * m_min ≤ M_total`, renewal-gated carrier merging/capping preserves
 `m_min ≤ M_total / renewalGatedCarriers N₀ μ N_cap t` for every `t : ℕ`, even when `1 < μ`. -/
 theorem renewalGated_share_preserves_floor {M_total N₀ m_min μ N_cap : ℝ}
-    (hN₀ : 0 < N₀) (hCap : 0 < N_cap) (hμ : 0 < μ)
+    (hN₀ : 0 < N₀) (hCap : 0 < N_cap) (hμ : 0 < μ) (hm : 0 ≤ m_min)
     (hCapBound : N_cap * m_min ≤ M_total) :
     ∀ t : ℕ, m_min ≤ M_total / renewalGatedCarriers N₀ μ N_cap t := by
   intro t
   have hBounds := renewalGatedCarriers_pos_and_le_cap hN₀ hCap hμ t
-  rw [le_div_iff₀ hBounds.1]
-  rcases le_or_gt m_min 0 with hmLe | hmPos
-  · exact le_trans (mul_nonpos_of_nonneg_of_nonpos hBounds.2.le hmLe)
-      (le_trans (mul_nonpos_of_nonneg_of_nonpos hCap.le hmLe) hCapBound)
-  · exact le_trans (mul_le_mul_of_nonneg_right hBounds.2 hmPos.le) hCapBound
+  rw [le_div_iff₀ hBounds.1, mul_comm]
+  exact le_trans (mul_le_mul_of_nonneg_right hBounds.2 hm) hCapBound
 
 /-- **Supercritical Dilution vs. Renewal-Gating Dichotomy:**
 Under identical supercritical multiplier `1 < μ` and bounded substrate cap `M_total > 0`, ungated
@@ -940,12 +947,12 @@ theorem supercritical_vs_renewalGated_dichotomy {M_total N₀ m_min μ N_cap : �
       carrierExpectedShare M_total N₀ μ t < m_min) ∧
     (∀ t : ℕ, m_min ≤ M_total / renewalGatedCarriers N₀ μ N_cap t) :=
   ⟨supercritical_ungated_dilution_wall hM hN₀ hm hμ1,
-    renewalGated_share_preserves_floor hN₀ hCap (by linarith) hCapBound⟩
+    renewalGated_share_preserves_floor hN₀ hCap (by linarith) hm.le hCapBound⟩
 
 /-! ## Section 4: Dual Boundaries (`验 ⊭`, `独 ⊭`) & Named Prop Master Witness -/
 
 /-- Continuous-time prefix projection of a `(supply, demand)` trajectory over `(-∞, T]`. -/
-def contTracePrefix (T : ℝ) (tr : ℝ → ℝ × ℝ) : ℝ → ℝ × ℝ :=
+noncomputable def contTracePrefix (T : ℝ) (tr : ℝ → ℝ × ℝ) : ℝ → ℝ × ℝ :=
   fun t => if t ≤ T then tr t else (0, 0)
 
 /-- Eternal continuous-time Volterra viability requiring instantaneous balance and
@@ -998,8 +1005,8 @@ theorem contVolterra_finite_prefix_wall (T : ℝ) :
     have hZ0 : (fun τ : ℝ => (0 : ℝ) - 0) = fun _ => 0 := funext fun _ => sub_zero 0
     have hZ1 : (fun τ : ℝ => powerLawKernel 1 (1 / 2) τ * (0 : ℝ)) = fun _ => 0 :=
       funext fun _ => mul_zero _
-    rw [hZ0, hZ1, intervalIntegral.integral_const, intervalIntegral.integral_const,
-      smul_eq_mul, mul_zero]
+    rw [hZ0, hZ1]
+    simp only [intervalIntegral.integral_const, smul_eq_mul, mul_zero]
     linarith
   have hNo : ¬ eternalVolterraContViable 1 1 (powerLawKernel 1 (1 / 2))
       (postHorizonContCollapseTrace T) := by
@@ -1068,11 +1075,13 @@ theorem contVolterra_finite_prefix_wall (T : ℝ) :
           (le_max_left 0 _)
     unfold volterraReserveCont postHorizonContCollapseTrace at hAtT₁
     dsimp only at hAtT₁
-    rw [hNetZero, add_zero, hSplit, hPart1] at hAtT₁
+    have hNetZero' : ∫ τ in (0 : ℝ)..t₁,
+        postHorizonContRamp T τ - postHorizonContRamp T τ = 0 := hNetZero
+    rw [hNetZero', add_zero, hSplit, hPart1] at hAtT₁
     linarith
   refine ⟨fun refutes hSound =>
       FinitePrefixFirewall.sound_prefix_monitor_passes_bad
-        contTracePrefix T hAgree hYes refutes hSound,
+        (fun _ => contTracePrefix T) 0 hAgree hYes refutes hSound,
     fun cert hClosed =>
       (FinitePrefixFirewall.agree_refutes_exact_classifier
         (Agree := fun a b => contTracePrefix T a = contTracePrefix T b)

@@ -104,7 +104,7 @@ theorem cheegerConstant_le_one {V : Type*} [Fintype V] [DecidableEq V] {W : V �
   unfold cheegerConstant
   by_cases hNe : (validCuts V W).Nonempty
   · rw [dif_pos hNe]
-    obtain ⟨B, hB, _⟩ := hNe
+    obtain ⟨B, hB⟩ := hNe
     exact le_trans (Finset.inf'_le (conductance W) hB) (conductance_le_one hNonneg B)
   · rw [dif_neg hNe]
     norm_num
@@ -319,8 +319,8 @@ theorem exists_vol_median {V : Type*} [Fintype V] {W : V → V → ℝ}
   have hLt : vol W (Finset.univ.filter fun u => f u < m) ≤ vol W Finset.univ / 2 := by
     rcases (Finset.univ.filter fun u => f u < m).eq_empty_or_nonempty with hEmp | hLtNe
     · rw [hEmp]
-      unfold vol
-      simp only [Finset.sum_empty]
+      have hVolEmpty : vol W ∅ = 0 := by simp [vol]
+      rw [hVolEmpty]
       linarith [vol_nonneg hNonneg Finset.univ]
     · obtain ⟨uLt, huLtMem, huLtEq⟩ := Finset.exists_mem_eq_sup' hLtNe f
       have huLtProp : f uLt < m := (Finset.mem_filter.mp huLtMem).2
@@ -391,7 +391,7 @@ theorem isNondec_mem_le (a : ℝ) (rest : List ℝ) (hnd : isNondec (a :: rest))
     intro hnd z hz
     rw [List.mem_cons] at hz
     rcases hz with rfl | hz'
-    · exact le_refl a
+    · exact le_rfl
     · exact le_trans hnd.1 (ih b hnd.2 z hz')
 
 theorem isNondec_insertSorted (x : ℝ) {l : List ℝ} (hnd : isNondec l) :
@@ -487,7 +487,8 @@ theorem indSum_eq_zero_of_le (x a : ℝ) (rest : List ℝ)
     rw [hIh, add_zero]
     by_cases hbx : b ≤ x
     · have hEq : b = a := le_antisymm (le_trans hbx hle) hab
-      simp [hbx, hEq]
+      subst hEq
+      simp [hbx]
     · simp [hbx]
 
 theorem indSum_eq_sub (x a : ℝ) (rest : List ℝ)
@@ -523,12 +524,10 @@ theorem pairIndSum_eq_sub (x y : ℝ) (l : List ℝ) (hyx : y ≤ x) :
       by_cases hby : b ≤ y
       · have hbx : b ≤ x := le_trans hby hyx
         simp [hbx, hby]
-        ring
       · by_cases hbx : b ≤ x
         · simp [hbx, hby]
           ring
         · simp [hbx, hby]
-          ring
 
 theorem pairIndSum_eq_zero_of_le (x y : ℝ) (l : List ℝ) (hxy : x ≤ y) :
     pairIndSum x y l = 0 := by
@@ -712,7 +711,7 @@ theorem coarea_vol_lower_bound {V : Type*} [Fintype V] [DecidableEq V] {W : V �
     have hMem := mem_sortedSqList h u
     have hInd := indSum_eq_sub ((h u) ^ 2) 0
       (((Finset.univ : Finset V).toList.map fun u => (h u) ^ 2).foldr insertSorted []) hnd hMem
-    change deg W u * indSum ((h u) ^ 2) ts = deg W u * (h u) ^ 2
+    dsimp only [ts, sortedSqList]
     rw [hInd]
     ring
   have hCutEq : 2 * coareaCutSum W h ts =
@@ -734,9 +733,7 @@ theorem coarea_vol_lower_bound {V : Type*} [Fintype V] [DecidableEq V] {W : V �
     have hPair := pairIndSum_add_symm ((h u) ^ 2) ((h v) ^ 2) 0
       (((Finset.univ : Finset V).toList.map fun u => (h u) ^ 2).foldr insertSorted [])
       hnd (mem_sortedSqList h u) (mem_sortedSqList h v)
-    change W u v * pairIndSum ((h u) ^ 2) ((h v) ^ 2) ts +
-        W u v * pairIndSum ((h v) ^ 2) ((h u) ^ 2) ts =
-      W u v * |(h u) ^ 2 - (h v) ^ 2|
+    dsimp only [ts, sortedSqList]
     rw [← mul_add, hPair]
   have hLe := cheeger_coarea_le hNonneg hhNonneg hhSmall ts hnd hts0
   rw [hVolEq] at hLe
@@ -877,9 +874,11 @@ theorem volNormSq_pos_neg_split_eq {V : Type*} [Fintype V] (W : V → V → ℝ)
   refine Finset.sum_congr rfl fun u _ => ?_
   rcases le_total 0 (g u) with hu | hu
   · have hu' : -g u ≤ 0 := by linarith
+    dsimp only
     rw [max_eq_left hu, max_eq_right hu']
     ring
   · have hu' : 0 ≤ -g u := by linarith
+    dsimp only
     rw [max_eq_right hu, max_eq_left hu']
     ring
 
@@ -1410,7 +1409,7 @@ theorem lazyIter_indSet_obsB_lower {V : Type*} [Fintype V] [DecidableEq V] {W : 
       exact ⟨by linarith, by linarith⟩
     have hDrift := obsB_markovStep_drift_le hSymm hNonneg B (lazyIter W k (indSet B))
       (le_refl (conductance W B)) (by norm_num) hOsc
-    have hStepEq := obsB_lazyStep_sub_obsB B (lazyIter W k (indSet B))
+    have hStepEq := obsB_lazyStep_sub_obsB (W := W) B (lazyIter W k (indSet B))
     have hStepBound : |obsB W B (lazyIter W (k + 1) (indSet B)) -
         obsB W B (lazyIter W k (indSet B))| ≤ conductance W B / 2 := by
       change |obsB W B (lazyStep W (lazyIter W k (indSet B))) -
@@ -1505,7 +1504,7 @@ theorem vol_mul_obsB_sq_le_volNormSq {V : Type*} [Fintype V] {W : V → V → �
         (∑ u ∈ B, deg W u * y u) ^ 2 / vol W B := by
       field_simp [hVol0]
     rw [hMul, div_le_iff₀ hVolPos]
-    exact le_trans hCS (mul_le_mul_of_nonneg_left hBLe hVolPos.le)
+    linarith [mul_le_mul_of_nonneg_left hBLe hVolPos.le]
 
 /-- **Multi-Step `L²` Trapping under Low Conductance (`lazyIter_centered_trapping_volNormSq`):**
 For the `vol`-mean-zero centered indicator `f₀ u = indSet B u - vol W B / vol W univ`, whenever
@@ -1542,6 +1541,7 @@ theorem lazyIter_centered_trapping_volNormSq {V : Type*} [Fintype V] [DecidableE
     rw [h1, h2]
     dsimp [c]
     field_simp [hTotPos.ne']
+    ring
   have hObsLow : vol W Bᶜ / (2 * vol W Finset.univ) ≤ obsB W B (lazyIter W t f₀) := by
     have hIterEq : lazyIter W t f₀ = fun u => lazyIter W t (indSet B) u - c :=
       funext (lazyIter_sub_const hDegPos (indSet B) c t)
@@ -1550,7 +1550,7 @@ theorem lazyIter_centered_trapping_volNormSq {V : Type*} [Fintype V] [DecidableE
     have hOneMinus : 1 - c = vol W Bᶜ / vol W Finset.univ := by
       dsimp [c]
       have hAdd := vol_add_compl W B
-      field_simp [hTotPos.ne'] <;> linarith
+      field_simp [hTotPos.ne']; linarith
     have hDiv2 : vol W Bᶜ / (2 * vol W Finset.univ) = (vol W Bᶜ / vol W Finset.univ) / 2 := by ring
     have hHalf : (t : ℝ) * (conductance W B / 2) ≤ vol W Bᶜ / (2 * vol W Finset.univ) := by
       have hEq1 : (t : ℝ) * (conductance W B / 2) = ((t : ℝ) * conductance W B) / 2 := by ring
@@ -1628,9 +1628,9 @@ theorem plasticityStep_permute {V : Type*} [DecidableEq V] (π : Equiv.Perm V)
     rw [hMem u, hMem v]
   by_cases h : (π.symm u ∈ B ↔ π.symm v ∈ B)
   · have h' : (u ∈ B.map π.toEmbedding ↔ v ∈ B.map π.toEmbedding) := hIff.mpr h
-    simp [h, h']
+    rw [if_pos h, if_pos h']
   · have h' : ¬ (u ∈ B.map π.toEmbedding ↔ v ∈ B.map π.toEmbedding) := fun hp => h (hIff.mp hp)
-    simp [h, h']
+    rw [if_neg h, if_neg h']
 
 theorem plasticityIter_closed_form {V : Type*} [DecidableEq V] (B : Finset V) (κ τ : ℝ)
     (W₀ : V → V → ℝ) (t : ℕ) (u v : V) :
@@ -1752,9 +1752,9 @@ theorem subcritical_plasticity_symmetry_breaking {V : Type*} [Fintype V] [Decida
       tauto
     by_cases h : (u ∈ B ↔ v ∈ B)
     · have h' : (u ∈ Bᶜ ↔ v ∈ Bᶜ) := hIff.mpr h
-      simp [h, h']
+      rw [if_pos h, if_pos h']
     · have h' : ¬ (u ∈ Bᶜ ↔ v ∈ Bᶜ) := fun hp => h (hIff.mp hp)
-      simp [h, h']
+      rw [if_neg h, if_neg h']
   have hTendC : Filter.Tendsto (fun t => conductance (plasticityIter B κ τ W₀ t) Bᶜ)
       Filter.atTop (nhds 0) := by
     have hUpperLim : Filter.Tendsto
@@ -1828,7 +1828,8 @@ theorem supercritical_plasticity_anti_clustering {V : Type*} [Fintype V] [Decida
     have hOneSub :
         1 - (τ ^ t * cutFlux W₀ B) / (κ ^ t * intraVol W₀ B + τ ^ t * cutFlux W₀ B) =
           (κ ^ t * intraVol W₀ B) / (κ ^ t * intraVol W₀ B + τ ^ t * cutFlux W₀ B) := by
-      field_simp [hDenomPos.ne'] <;> ring
+      field_simp [hDenomPos.ne']
+      ring
     have hDivLe :
         (κ ^ t * intraVol W₀ B) / (κ ^ t * intraVol W₀ B + τ ^ t * cutFlux W₀ B) ≤
           (κ ^ t * intraVol W₀ B) / (τ ^ t * cutFlux W₀ B) :=
@@ -1838,7 +1839,7 @@ theorem supercritical_plasticity_anti_clustering {V : Type*} [Fintype V] [Decida
         (κ ^ t * intraVol W₀ B) / (τ ^ t * cutFlux W₀ B) =
           (intraVol W₀ B / cutFlux W₀ B) * (κ / τ) ^ t := by
       rw [div_pow]
-      field_simp [hPowT.ne', hCut.ne'] <;> ring
+      field_simp [hPowT.ne', hCut.ne']
     linarith
   have hLowerLim : Filter.Tendsto
       (fun t => 1 - (intraVol W₀ B / cutFlux W₀ B) * (κ / τ) ^ t) Filter.atTop (nhds 1) := by
@@ -1877,7 +1878,8 @@ theorem meanWeight_thermalHomogenizeStep {V : Type*} [Fintype V] [Nonempty V]
     meanWeight (thermalHomogenizeStep θ W) = meanWeight W := by
   have hCardPos : (0 : ℝ) < (Fintype.card V : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   have hCardSqNe : ((Fintype.card V : ℝ) ^ 2) ≠ 0 := (pow_pos hCardPos 2).ne'
-  unfold meanWeight thermalHomogenizeStep
+  unfold thermalHomogenizeStep
+  unfold meanWeight
   have hSum :
       ∑ u : V, ∑ v : V, ((1 - θ) * W u v + θ * ((∑ a : V, ∑ b : V, W a b) / (Fintype.card V : ℝ) ^ 2)) =
         (1 - θ) * (∑ u : V, ∑ v : V, W u v) +
@@ -1890,10 +1892,10 @@ theorem meanWeight_thermalHomogenizeStep {V : Type*} [Fintype V] [Nonempty V]
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     simp_rw [hDist, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
       nsmul_eq_mul]
-    field_simp [hCardPos.ne'] <;> ring
+    field_simp [hCardPos.ne']
   rw [hSum]
-  unfold meanWeight
-  field_simp [hCardSqNe] <;> ring
+  field_simp [hCardSqNe]
+  ring
 
 theorem thermalHomogenizeIter_closed_form {V : Type*} [Fintype V] [Nonempty V]
     (θ : ℝ) (W₀ : V → V → ℝ) (t : ℕ) (u v : V) :
@@ -1999,7 +2001,8 @@ theorem thermalHomogenize_destroys_blanket_wall {V : Type*} [Fintype V] [Decidab
       calc
         (meanWeight W₀ / 2) * (B.card : ℝ) * (Bᶜ.card : ℝ)
             = ∑ _u ∈ B, ∑ _v ∈ Bᶜ, (meanWeight W₀ / 2) := by
-              simp [Finset.sum_const, nsmul_eq_mul] <;> ring
+              simp only [Finset.sum_const, nsmul_eq_mul]
+              ring
         _ ≤ ∑ u ∈ B, ∑ v ∈ Bᶜ, thermalHomogenizeIter θ W₀ t u v :=
               Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => (hBounds u v).1
     have hVolUp : vol (thermalHomogenizeIter θ W₀ t) B ≤
@@ -2010,7 +2013,8 @@ theorem thermalHomogenize_destroys_blanket_wall {V : Type*} [Fintype V] [Decidab
             ≤ ∑ _u ∈ B, ∑ _v : V, (2 * meanWeight W₀) :=
               Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => (hBounds u v).2
         _ = (2 * meanWeight W₀) * (B.card : ℝ) * (Fintype.card V : ℝ) := by
-              simp [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] <;> ring
+              simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+              ring
     have hVolPos : 0 < vol (thermalHomogenizeIter θ W₀ t) B := by
       unfold vol deg
       obtain ⟨u₀, hu₀⟩ := hB
@@ -2049,7 +2053,8 @@ theorem thermalHomogenize_destroys_blanket_wall {V : Type*} [Fintype V] [Decidab
         ((meanWeight W₀ / 2) * (B.card : ℝ) * (Bᶜ.card : ℝ)) /
             ((2 * meanWeight W₀) * (B.card : ℝ) * (Fintype.card V : ℝ)) =
           (Bᶜ.card : ℝ) / (4 * (Fintype.card V : ℝ)) := by
-      field_simp [hMeanPos.ne', hBPos.ne', hCardPos.ne'] <;> ring
+      field_simp [hMeanPos.ne', hBPos.ne', hCardPos.ne']
+      ring
     have hLow : 1 / (4 * (Fintype.card V : ℝ)) ≤ (Bᶜ.card : ℝ) / (4 * (Fintype.card V : ℝ)) :=
       div_le_div_of_nonneg_right hCGe (by linarith)
     linarith
@@ -2069,7 +2074,8 @@ theorem uniformKernel_perm_invariant (π : Equiv.Perm (Fin 4)) :
 theorem uniformKernel_meanWeight :
     meanWeight uniformKernel = 1 := by
   unfold meanWeight uniformKernel
-  simp [Fin.sum_univ_four] <;> norm_num
+  simp
+  norm_num
 
 theorem uniformKernel_cheegerConstant :
     cheegerConstant uniformKernel = 1 / 2 := by
@@ -2085,8 +2091,10 @@ theorem uniformKernel_cheegerConstant :
     rw [hCompl, Finset.sum_filter, Fin.sum_univ_four]
     norm_num
   have hSmall2 : vol uniformKernel twoClusterBlock ≤ vol uniformKernel twoClusterBlockᶜ := by
-    unfold vol deg uniformKernel twoClusterBlock
-    rw [hCompl, Finset.sum_filter, Finset.sum_filter, Fin.sum_univ_four]
+    unfold vol deg uniformKernel
+    rw [hCompl]
+    unfold twoClusterBlock
+    simp only [Finset.sum_filter, Fin.sum_univ_four]
     norm_num
   have hUpper : cheegerConstant uniformKernel ≤ 1 / 2 := by
     rw [← uniformKernel_twoClusterBlock_conductance]
@@ -2121,15 +2129,14 @@ theorem uniformKernel_cheegerConstant :
       have hCast : (B.card : ℝ) ≤ (Bᶜ.card : ℝ) := by linarith
       exact Nat.cast_le.mp hCast
     have hCardSum : B.card + Bᶜ.card = 4 := by
-      have h := Finset.card_add_card_compl B
-      simpa using h
+      exact Finset.card_add_card_compl B
     have hCGe2 : (2 : ℝ) ≤ (Bᶜ.card : ℝ) := by
       have hNat : 2 ≤ Bᶜ.card := by omega
       exact_mod_cast hNat
     unfold conductance
     rw [hCut, hVol]
     have hEq : ((B.card : ℝ) * (Bᶜ.card : ℝ)) / ((B.card : ℝ) * 4) = (Bᶜ.card : ℝ) / 4 := by
-      field_simp [hBPos.ne'] <;> ring
+      field_simp [hBPos.ne']
     rw [hEq]
     linarith
   exact le_antisymm hUpper hLower
@@ -2156,7 +2163,6 @@ theorem fin4_plasticity_bifurcation_values :
     unfold cutFlux uniformKernel
     rw [hCompl]
     unfold twoClusterBlock
-    rw [Finset.sum_filter, Finset.sum_univ_four]
     simp only [Finset.sum_filter, Fin.sum_univ_four]
     norm_num
   have hCond4 : conductance (plasticityIter twoClusterBlock 2 1 uniformKernel 4) twoClusterBlock =
@@ -2266,8 +2272,8 @@ theorem cheeger_bifurcation_evaluative_nonentailment :
       · unfold deg uniformKernel; rw [Fin.sum_univ_four]; norm_num
       · unfold deg uniformKernel; rw [Fin.sum_univ_four]; norm_num
     have hTwo := two_sided_discrete_cheeger_inequality uniformKernel_symm uniformKernel_nonneg hNe
-    have hBif := (subcritical_plasticity_symmetry_breaking uniformKernel_perm_invariant
-      uniformKernel_symm uniformKernel_nonneg
+    have hBif := (subcritical_plasticity_symmetry_breaking (B := twoClusterBlock)
+      uniformKernel_perm_invariant uniformKernel_symm uniformKernel_nonneg
       (by linarith [hVals.1]) (by linarith [hVals.2.1])
       (by norm_num : (0 : ℝ) ≤ 1) (by norm_num : (1 : ℝ) < 2)).2.1
     exact ⟨hTwo.1, hTwo.2, hBif⟩

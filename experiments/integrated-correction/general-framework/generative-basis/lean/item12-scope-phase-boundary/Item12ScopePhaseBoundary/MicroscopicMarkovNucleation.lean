@@ -197,9 +197,9 @@ theorem metropolisKernel_sum_mul {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ)
     · let j1 : Fin (N + 1) := ⟨i.val - 1, by omega⟩
       rw [dif_pos h0, Finset.sum_eq_single j1]
       · have hEq : i.val = j1.val + 1 := by dsimp [j1]; omega
-        simp [hEq, j1]
+        simp [hEq]
       · intro j _ hjNe
-        have hValNe : i.val ≠ j.val + 1 := fun h => hjNe (Fin.ext (by omega))
+        have hValNe : i.val ≠ j.val + 1 := fun h => hjNe (Fin.ext (by dsimp [j1]; omega))
         simp [hValNe]
       · intro hAbs
         exact False.elim (hAbs (Finset.mem_univ j1))
@@ -225,17 +225,13 @@ theorem metropolisKernel_row_sum {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ) 
   rw [h]
   by_cases hi : i.val < N <;> by_cases h0 : 0 < i.val
   · simp [hi, h0, stayRate]
-    ring
   · have hd : downRate β U i = 0 := by unfold downRate; simp [h0]
     simp [hi, h0, stayRate, hd]
-    ring
   · have hu : upRate β U i = 0 := by unfold upRate; simp [hi]
     simp [hi, h0, stayRate, hu]
-    ring
   · have hu : upRate β U i = 0 := by unfold upRate; simp [hi]
     have hd : downRate β U i = 0 := by unfold downRate; simp [h0]
     simp [hi, h0, stayRate, hu, hd]
-    ring
 
 /-- Exact reversible detailed balance for `gibbsWeight` and `metropolisKernel`:
 `gibbsWeight β U i * P i j = gibbsWeight β U j * P j i`. -/
@@ -250,9 +246,9 @@ theorem metropolisKernel_detailed_balance {N : ℕ} (β : ℝ) (U : Fin (N + 1) 
     have hi : i.val < N := by omega
     have hj0 : 0 < j.val := by omega
     have hSucc : (⟨i.val + 1, by omega⟩ : Fin (N + 1)) = j := Fin.ext h1.symm
-    have hPred : (⟨j.val - 1, by omega⟩ : Fin (N + 1)) = i := Fin.ext (by omega)
+    have hPred : (⟨j.val - 1, by omega⟩ : Fin (N + 1)) = i := Fin.ext (by dsimp; omega)
     unfold metropolisKernel
-    simp [h1, h2, h3, h3']
+    simp only [if_pos h1, if_neg h2, if_neg h3, if_neg h3', add_zero, zero_add]
     unfold upRate downRate gibbsWeight
     rw [dif_pos hi, dif_pos hj0, hSucc, hPred]
     rw [← mul_assoc, mul_comm (Real.exp (-β * U i)) (1 / 2 : ℝ), mul_assoc, ← Real.exp_add]
@@ -265,9 +261,9 @@ theorem metropolisKernel_detailed_balance {N : ℕ} (β : ℝ) (U : Fin (N + 1) 
       have hj : j.val < N := by omega
       have hi0 : 0 < i.val := by omega
       have hSucc : (⟨j.val + 1, by omega⟩ : Fin (N + 1)) = i := Fin.ext h2.symm
-      have hPred : (⟨i.val - 1, by omega⟩ : Fin (N + 1)) = j := Fin.ext (by omega)
+      have hPred : (⟨i.val - 1, by omega⟩ : Fin (N + 1)) = j := Fin.ext (by dsimp; omega)
       unfold metropolisKernel
-      simp [h1, h2, h3, h3']
+      simp only [if_neg h1, if_pos h2, if_neg h3, if_neg h3', add_zero, zero_add]
       unfold upRate downRate gibbsWeight
       rw [dif_pos hi0, dif_pos hj, hPred, hSucc]
       rw [← mul_assoc, mul_comm (Real.exp (-β * U i)) (1 / 2 : ℝ), mul_assoc, ← Real.exp_add]
@@ -343,7 +339,7 @@ theorem meanHittingTimeFrom_zero {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ) 
     meanHittingTimeFrom β U 0 = meanHittingTime β U := by
   unfold meanHittingTimeFrom meanHittingTime
   refine Finset.sum_congr rfl fun m _ => ?_
-  simp [Fin.val_zero]
+  simp
 
 theorem meanHittingTimeFrom_boundary {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ) :
     meanHittingTimeFrom β U ⟨N, Nat.lt_succ_self N⟩ = 0 := by
@@ -436,7 +432,6 @@ theorem exactHittingTime_diff_up {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ)
     exactHittingTime β U i - exactHittingTime β U ⟨i.val + 1, by omega⟩ =
       exactEdgeIncrement β U ⟨i.val, hi⟩ := by
   unfold exactHittingTime
-  rw [← Finset.sum_sub_distrib]
   have hSub : ∀ m : Fin N,
       (if i.val ≤ m.val then exactEdgeIncrement β U m else 0) -
       (if i.val + 1 ≤ m.val then exactEdgeIncrement β U m else 0) =
@@ -451,7 +446,16 @@ theorem exactHittingTime_diff_up {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ)
         simp [hLe, hLe1, hm]
       · have hNLe1 : ¬ i.val + 1 ≤ m.val := by omega
         simp [hLe, hNLe1, hm]
-  simp [hSub]
+  calc
+    (∑ m : Fin N, if i.val ≤ m.val then exactEdgeIncrement β U m else 0) -
+        (∑ m : Fin N, if i.val + 1 ≤ m.val then exactEdgeIncrement β U m else 0)
+        = ∑ m : Fin N,
+            ((if i.val ≤ m.val then exactEdgeIncrement β U m else 0) -
+              (if i.val + 1 ≤ m.val then exactEdgeIncrement β U m else 0)) :=
+          (Finset.sum_sub_distrib _ _).symm
+    _ = ∑ m : Fin N, (if m = ⟨i.val, hi⟩ then exactEdgeIncrement β U m else 0) :=
+          Finset.sum_congr rfl fun m _ => hSub m
+    _ = exactEdgeIncrement β U ⟨i.val, hi⟩ := by simp
 
 theorem exactHittingTime_diff_down {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ)
     {i : Fin (N + 1)} (hi : i.val < N) (h0 : 0 < i.val) :
@@ -469,7 +473,6 @@ theorem meanHittingTimeFrom_diff_up {N : ℕ} (β : ℝ) (U : Fin (N + 1) → �
     meanHittingTimeFrom β U i - meanHittingTimeFrom β U ⟨i.val + 1, by omega⟩ =
       potentialStepSum β U ⟨i.val, hi⟩ := by
   unfold meanHittingTimeFrom
-  rw [← Finset.sum_sub_distrib]
   have hSub : ∀ m : Fin N,
       (if i.val ≤ m.val then potentialStepSum β U m else 0) -
       (if i.val + 1 ≤ m.val then potentialStepSum β U m else 0) =
@@ -484,7 +487,16 @@ theorem meanHittingTimeFrom_diff_up {N : ℕ} (β : ℝ) (U : Fin (N + 1) → �
         simp [hLe, hLe1, hm]
       · have hNLe1 : ¬ i.val + 1 ≤ m.val := by omega
         simp [hLe, hNLe1, hm]
-  simp [hSub]
+  calc
+    (∑ m : Fin N, if i.val ≤ m.val then potentialStepSum β U m else 0) -
+        (∑ m : Fin N, if i.val + 1 ≤ m.val then potentialStepSum β U m else 0)
+        = ∑ m : Fin N,
+            ((if i.val ≤ m.val then potentialStepSum β U m else 0) -
+              (if i.val + 1 ≤ m.val then potentialStepSum β U m else 0)) :=
+          (Finset.sum_sub_distrib _ _).symm
+    _ = ∑ m : Fin N, (if m = ⟨i.val, hi⟩ then potentialStepSum β U m else 0) :=
+          Finset.sum_congr rfl fun m _ => hSub m
+    _ = potentialStepSum β U ⟨i.val, hi⟩ := by simp
 
 theorem meanHittingTimeFrom_diff_down {N : ℕ} (β : ℝ) (U : Fin (N + 1) → ℝ)
     {i : Fin (N + 1)} (hi : i.val < N) (h0 : 0 < i.val) :
@@ -743,6 +755,7 @@ theorem freidlin_wentzell_upper_bound {N : ℕ} {β ΔU : ℝ} (hβ : 0 ≤ β)
     have hNLe : (N : ℝ) * ((N : ℝ) + 1) ≤ ((N : ℝ) + 1) ^ 2 := by
       have hN0 : (0 : ℝ) ≤ (N : ℝ) + 1 := by positivity
       nlinarith
+    rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right hNLe (le_of_lt (Real.exp_pos _))
   exact le_trans hOuter hPoly
 
@@ -854,7 +867,8 @@ theorem microEscapeRate_arrhenius_sandwich {N : ℕ} {ε ΔU : ℝ} (hε : 0 < �
     have hDenPos : 0 < ((N : ℝ) + 1) ^ 2 := by positivity
     have hEq : (((N : ℝ) + 1) ^ 2 * Real.exp ((1 / ε) * ΔU))⁻¹ =
         arrheniusRate ΔU ε / ((N : ℝ) + 1) ^ 2 := by
-      rw [mul_inv, ← hArrEq, div_eq_mul_inv, mul_comm]
+      rw [mul_inv, ← hArrEq, mul_comm, div_eq_mul_inv]
+      ring
     linarith
   exact ⟨hRateLower, hRateUpper⟩
 
@@ -887,7 +901,8 @@ theorem exactMicroEscapeRate_arrhenius_sandwich {N : ℕ} {ε ΔU : ℝ} (hε : 
     have hInv := inv_anti₀ hPosExact hUpper
     have hEq : (((N : ℝ) + 1) ^ 2 * Real.exp ((1 / ε) * ΔU))⁻¹ =
         arrheniusRate ΔU ε / ((N : ℝ) + 1) ^ 2 := by
-      rw [mul_inv, ← hArrEq, div_eq_mul_inv, mul_comm]
+      rw [mul_inv, ← hArrEq, mul_comm, div_eq_mul_inv]
+      ring
     linarith
   exact ⟨hRateLower, hRateUpper⟩
 
@@ -981,6 +996,7 @@ theorem living_temp_window_sufficient {N : ℕ} {β ΔF_fwd ΔF_rev p_nuc p_disr
   have hβPos : 0 < β := lt_trans hFloorPos hLow
   have hβNonneg : 0 ≤ β := le_of_lt hβPos
   have hFwdUpper := freidlin_wentzell_upper_bound hβNonneg hFwdHigh
+  have hNumPos : 0 < -Real.log p_disrupt := neg_pos.mpr (Real.log_neg hpd0 hpd1)
   have hPolyPos : (0 : ℝ) < ((N : ℝ) + 1) ^ 2 := by positivity
   have hMeanPos : 0 < meanHittingTime β U := meanHittingTime_pos hN β U
   have hMulCeil : β * ΔF_fwd < -Real.log (((N : ℝ) + 1) ^ 2 * p_nuc) :=
@@ -1023,6 +1039,7 @@ theorem living_temp_window_nonempty_of_barrier_gap {N : ℕ}
     (hpd0 : 0 < p_disrupt) (hpd1 : p_disrupt < 1)
     (hGap : (-Real.log p_disrupt) / (-Real.log (((N : ℝ) + 1) ^ 2 * p_nuc)) < ΔF_rev / ΔF_fwd) :
     livingTempFloor ΔF_rev p_disrupt < livingTempCeiling N ΔF_fwd p_nuc := by
+  have hNumPos : 0 < -Real.log p_disrupt := neg_pos.mpr (Real.log_neg hpd0 hpd1)
   have hPolyPos : (0 : ℝ) < ((N : ℝ) + 1) ^ 2 := by positivity
   have hDenPos : 0 < -Real.log (((N : ℝ) + 1) ^ 2 * p_nuc) :=
     neg_pos.mpr (Real.log_neg (mul_pos hPolyPos hpn0) hpnSmall)
@@ -1037,7 +1054,7 @@ theorem living_temp_window_nonempty_of_barrier_gap {N : ℕ}
     nlinarith
   unfold livingTempFloor livingTempCeiling
   rw [div_lt_div_iff₀ hRevPos hFwdPos]
-  exact hMul2
+  linarith [hNumPos]
 
 /-- **Frozen-`同` Wall (`β ≥ β_freeze`):**
 For inverse temperatures at or above `frozenTempThreshold ΔF_fwd p_nuc`, forward escape rate
@@ -1155,10 +1172,12 @@ theorem living_temp_window_iff_noise_window {N : ℕ} {ε ΔF_fwd ΔF_rev p_nuc 
       exact (lt_div_iff₀ hFloorPos).mpr (by linarith)
   · intro ⟨h1, h2⟩
     refine ⟨?_, ?_⟩
-    · have hMul : livingTempFloor ΔF_rev p_disrupt * ε < 1 := (lt_div_iff₀ hFloorPos).mp h2
-      exact (lt_div_iff₀ hε).mpr (by linarith)
-    · have hMul : 1 < livingTempCeiling N ΔF_fwd p_nuc * ε := (div_lt_iff₀ hCeilPos).mp h1
-      exact (div_lt_iff₀ hε).mpr (by linarith)
+    · have hMul : livingTempFloor ΔF_rev p_disrupt * ε < 1 := by
+        linarith [(lt_div_iff₀ hFloorPos).mp h2]
+      exact (lt_div_iff₀ hε).mpr hMul
+    · have hMul : 1 < livingTempCeiling N ΔF_fwd p_nuc * ε := by
+        linarith [(div_lt_iff₀ hCeilPos).mp h1]
+      exact (div_lt_iff₀ hε).mpr hMul
 
 /-! ## Section 4: `验 ⊭`, `独 ⊭`, Named `Prop` Master Witness, & `N = 2` / `N = 3` Witnesses -/
 
@@ -1254,15 +1273,14 @@ noncomputable def concreteMarkovN2Params : MarkovNucleationParams 2 where
 theorem concretePotentialN2_fwd_low :
     (1 : ℝ) ≤ concretePotentialN2 (⟨1, by decide⟩ : Fin 2).castSucc -
       concretePotentialN2 (⟨0, by decide⟩ : Fin 3) := by
-  simp [concretePotentialN2, Fin.val_castSucc]
-  norm_num
+  simp [concretePotentialN2]
 
 theorem concretePotentialN2_fwd_high :
     ∀ (m : Fin 2) (k : Fin 3), k.val ≤ m.val →
       concretePotentialN2 m.castSucc - concretePotentialN2 k ≤ 1 := by
   intro m k hk
   fin_cases m <;> fin_cases k
-  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN2, Fin.val_castSucc]; norm_num)
+  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN2]; try norm_num)
 
 theorem concretePotentialN2_fwd_edge_high :
     ∀ (m : Fin 2) (k : Fin 3), k.val ≤ m.val →
@@ -1270,12 +1288,12 @@ theorem concretePotentialN2_fwd_edge_high :
         concretePotentialN2 k ≤ 1 := by
   intro m k hk
   fin_cases m <;> fin_cases k
-  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN2, Fin.val_castSucc, Fin.val_succ, max_def]; split_ifs <;> norm_num)
+  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN2]; try norm_num)
 
 theorem concretePotentialN2_rev_low :
     (2 : ℝ) ≤ (reversedPotential concretePotentialN2) (⟨1, by decide⟩ : Fin 2).castSucc -
       (reversedPotential concretePotentialN2) (⟨0, by decide⟩ : Fin 3) := by
-  simp [reversedPotential, concretePotentialN2, Fin.val_castSucc]
+  simp [reversedPotential, concretePotentialN2]
   norm_num
 
 theorem concretePotentialN2_rev_high :
@@ -1284,20 +1302,19 @@ theorem concretePotentialN2_rev_high :
         (reversedPotential concretePotentialN2) k ≤ 2 := by
   intro m k hk
   fin_cases m <;> fin_cases k
-  all_goals first | (exfalso; revert hk; decide) | (simp [reversedPotential, concretePotentialN2, Fin.val_castSucc]; norm_num)
+  all_goals first | (exfalso; revert hk; decide) | (simp [reversedPotential, concretePotentialN2]; try norm_num)
 
 theorem concretePotentialN3_fwd_low :
     (1 : ℝ) ≤ concretePotentialN3 (⟨1, by decide⟩ : Fin 3).castSucc -
       concretePotentialN3 (⟨0, by decide⟩ : Fin 4) := by
-  simp [concretePotentialN3, Fin.val_castSucc]
-  norm_num
+  simp [concretePotentialN3]
 
 theorem concretePotentialN3_fwd_high :
     ∀ (m : Fin 3) (k : Fin 4), k.val ≤ m.val →
       concretePotentialN3 m.castSucc - concretePotentialN3 k ≤ 1 := by
   intro m k hk
   fin_cases m <;> fin_cases k
-  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN3, Fin.val_castSucc]; norm_num)
+  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN3]; try norm_num)
 
 theorem concretePotentialN3_fwd_edge_high :
     ∀ (m : Fin 3) (k : Fin 4), k.val ≤ m.val →
@@ -1305,12 +1322,12 @@ theorem concretePotentialN3_fwd_edge_high :
         concretePotentialN3 k ≤ 1 := by
   intro m k hk
   fin_cases m <;> fin_cases k
-  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN3, Fin.val_castSucc, Fin.val_succ, max_def]; split_ifs <;> norm_num)
+  all_goals first | (exfalso; revert hk; decide) | (simp [concretePotentialN3]; try norm_num)
 
 theorem concretePotentialN3_rev_low :
     (2 : ℝ) ≤ (reversedPotential concretePotentialN3) (⟨2, by decide⟩ : Fin 3).castSucc -
       (reversedPotential concretePotentialN3) (⟨0, by decide⟩ : Fin 4) := by
-  simp [reversedPotential, concretePotentialN3, Fin.val_castSucc]
+  simp [reversedPotential, concretePotentialN3]
   norm_num
 
 theorem concretePotentialN3_rev_high :
@@ -1319,7 +1336,7 @@ theorem concretePotentialN3_rev_high :
         (reversedPotential concretePotentialN3) k ≤ 2 := by
   intro m k hk
   fin_cases m <;> fin_cases k
-  all_goals first | (exfalso; revert hk; decide) | (simp [reversedPotential, concretePotentialN3, Fin.val_castSucc]; norm_num)
+  all_goals first | (exfalso; revert hk; decide) | (simp [reversedPotential, concretePotentialN3]; try norm_num)
 
 theorem thirty_two_le_exp_five : (32 : ℝ) ≤ Real.exp 5 := by
   have hExp1 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
@@ -1342,6 +1359,7 @@ theorem concreteMarkovN2Params_in_window :
   have hCeil : 3 < livingTempCeiling 2 1 (Real.exp (-8)) := by
     unfold livingTempCeiling
     rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
+    norm_num at hLogLt ⊢
     linarith
   have hWin := living_temp_window_sufficient (N := 2) (β := 3) (ΔF_fwd := 1) (ΔF_rev := 2)
     (p_nuc := Real.exp (-8)) (p_disrupt := Real.exp (-4))
@@ -1496,6 +1514,7 @@ theorem microscopic_markov_concrete_n2_witness :
   have hCeil : 3 < livingTempCeiling 2 1 (Real.exp (-8)) := by
     unfold livingTempCeiling
     rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
+    norm_num at hLogLt ⊢
     linarith
   exact microscopic_markov_nucleation_master (N := 2) (U := concretePotentialN2)
     (ΔF_fwd := 1) (ΔF_rev := 2) (p_nuc := Real.exp (-8)) (p_disrupt := Real.exp (-4)) (β_live := 3)
@@ -1523,6 +1542,7 @@ theorem microscopic_markov_concrete_n3_witness :
   have hCeil : 3 < livingTempCeiling 3 1 (Real.exp (-8)) := by
     unfold livingTempCeiling
     rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
+    norm_num at hLogLt ⊢
     linarith
   exact microscopic_markov_nucleation_master (N := 3) (U := concretePotentialN3)
     (ΔF_fwd := 1) (ΔF_rev := 2) (p_nuc := Real.exp (-8)) (p_disrupt := Real.exp (-4)) (β_live := 3)

@@ -79,6 +79,7 @@ namespace Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge
 
 open Filter Topology
 open Becoming
+open Becoming.RuleCapture (CarrierCounts)
 open Becoming.Kernel.Modal
 open Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket
 open Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation
@@ -159,7 +160,7 @@ theorem zero_conductance_obsB_lazyStep_eq {V : Type*} [Fintype V] [DecidableEq V
     linarith
   have hLazy : ∀ z : V → ℝ, obsB W B (lazyStep W z) = obsB W B z := by
     intro z
-    have hL := obsB_lazyStep_sub_obsB B z
+    have hL := obsB_lazyStep_sub_obsB (W := W) B z
     rw [hStep z, sub_self, mul_zero] at hL
     linarith
   have hIter : ∀ t : ℕ, obsB W B (lazyIter W t x) = obsB W B x := by
@@ -237,14 +238,14 @@ theorem positive_conductance_obsB_fiberSplit {V : Type*} [Fintype V] [DecidableE
     rw [hZero, zero_div, hObs1] at hDiff
     linarith
   have hLazy1 : obsB W B (lazyStep W (fun _ => (1 : ℝ))) = 1 := by
-    have hL := obsB_lazyStep_sub_obsB B (fun _ => (1 : ℝ))
+    have hL := obsB_lazyStep_sub_obsB (W := W) B (fun _ => (1 : ℝ))
     rw [hObs1, hMarkov1, sub_self, mul_zero] at hL
     linarith
   have hMarkov2 : obsB W B (markovStep W (indSet B)) = 1 - conductance W B := by
     have hLeak := indSet_leakage_eq_conductance hSymm hNonneg hVol
     linarith
   have hLazy2 : obsB W B (lazyStep W (indSet B)) = 1 - conductance W B / 2 := by
-    have hL := obsB_lazyStep_sub_obsB B (indSet B)
+    have hL := obsB_lazyStep_sub_obsB (W := W) B (indSet B)
     rw [hObs2, hMarkov2] at hL
     linarith
   have hYes : macroStableAt W B thresh (fun _ => (1 : ℝ)) := by
@@ -314,7 +315,8 @@ theorem fin4_spectral_quotient_bridge_witness : SpectralQuotientBridgeWitness :=
     unfold conductance
     rw [hCut0, zero_div]
   have hClosed := zero_conductance_modal_closed_and_quotRel hSymm0 hNonneg0 hVol0 hCond0
-  have hSplit := (positive_conductance_obsB_fiberSplit twoClusterKernel_symm twoClusterKernel_nonneg
+  have hSplit := (positive_conductance_obsB_fiberSplit (B := twoClusterBlock)
+    twoClusterKernel_symm twoClusterKernel_nonneg
     (by linarith [hVals.1]) (by linarith [hVals.2.2.2])).1
   have hBif := fin4_cheeger_and_plasticity_bifurcation_witness.subcritical_bifurcation
   exact {
@@ -349,9 +351,9 @@ theorem expKernelCont_safe_window_in_gfp_and_viability
     (hW : 0 ≤ W) (hSafe : minSafeWindowCont K₀ lam dMax margin ≤ W)
     (hBound : ∀ u, d u ≤ dMax)
     (hIntPiece : ∀ t : ℝ, 0 ≤ t →
-      MeasureTheory.IntervalIntegrable
+      IntervalIntegrable
         (fun τ => expKernelCont K₀ lam τ * d (t - τ)) MeasureTheory.volume 0 (min W t) ∧
-      MeasureTheory.IntervalIntegrable
+      IntervalIntegrable
         (fun τ => expKernelCont K₀ lam τ * d (t - τ)) MeasureTheory.volume (min W t) t)
     (hTruncViable : ∀ t : ℝ, 0 ≤ t →
       floor + margin ≤ apparentReserveCont init s d t -
@@ -455,9 +457,9 @@ theorem concrete_volterra_gfp_basin_witness : VolterraGfpBasinWitness := by
   have hWExact : minSafeWindowCont 1 1 1 (Real.exp (-1)) = 1 :=
     expKernelCont_safe_window_witness.1
   have hIntPiece : ∀ t : ℝ, 0 ≤ t →
-      MeasureTheory.IntervalIntegrable
+      IntervalIntegrable
         (fun τ => expKernelCont 1 1 τ * (1 : ℝ)) MeasureTheory.volume 0 (min 1 t) ∧
-      MeasureTheory.IntervalIntegrable
+      IntervalIntegrable
         (fun τ => expKernelCont 1 1 τ * (1 : ℝ)) MeasureTheory.volume (min 1 t) t := by
     intro t _
     have hCont : Continuous (fun τ : ℝ => expKernelCont 1 1 τ * (1 : ℝ)) :=
@@ -484,7 +486,7 @@ theorem concrete_volterra_gfp_basin_witness : VolterraGfpBasinWitness := by
   have hExpGfp := expKernelCont_safe_window_in_gfp_and_viability
     (K₀ := 1) (lam := 1) (dMax := 1) (margin := Real.exp (-1)) (init := 10) (floor := 5) (W := 1)
     (s := fun _ => 1) (d := fun _ => 1)
-    one_pos one_pos one_pos (Real.exp_pos _) zero_le_one (hWExact ▸ le_rfl)
+    one_pos one_pos one_pos (Real.exp_pos _) zero_le_one hWExact.le
     (fun _ => le_rfl) hIntPiece hTruncViable
   have hPowBreach := powerLaw_collapse_breaches_gfp_and_viability
     (init := 10) (floor := 5) (c := 1) (α := 1 / 2) (d₀ := 1)
@@ -644,7 +646,7 @@ theorem markov_nucleation_breaks_closed_capture_lock
             (microTriggeredLossRead hA hOpen N_loss false) reads ((a, b), g) t).2) := by
     intro t
     rw [hBlindEq]
-    have hOut := ClosedCapture.lock_outlives_loss hRaises hMono
+    have hOut := ClosedCapture.lock_outlives_loss (b := b) (reads := reads) hRaises hMono
       (fun hLe hFav => CarrierCounts.upper hLe hFav) hAccrues hLocked t
     exact ⟨hOut.1, hOut.2.1⟩
   have hTurns : ∀ (p : CarrierCounts × ℕ) (g' : CarrierCounts),
@@ -653,7 +655,8 @@ theorem markov_nucleation_breaks_closed_capture_lock
     unfold microTriggeredLossRead
     rw [if_pos rfl, if_pos hLe]
     exact hDisfav
-  have hEsc := ClosedCapture.turned_by_loss hAccrues hTurns hReadAt hPast
+  have hEsc := ClosedCapture.turned_by_loss (fA := fA) (a := a) (g := g)
+    hAccrues hTurns hReadAt hPast
   exact ⟨⟨hTrap, hBlindLock⟩, ⟨hWin.2.1, hWin.2.2, hEsc⟩⟩
 
 /-- Semipermeable local nucleation pocket state combining mass, reserve, outer boundary shield,
@@ -741,6 +744,7 @@ theorem markov_pocket_viability_and_backflow_dichotomy
     intro s ⟨ho, hi, hr, hcs, hcr⟩
     have hNotLt : ¬ s.pocketReserve < rMin := Nat.not_lt.mpr hr
     unfold pocketStep
+    dsimp [inv]
     simp [ho, hi, hNotLt, hr, hcs, hcr]
   have hCert : Becoming.Viability.Certificate (pocketProcess rMin true true)
       (fun s => floor ≤ s.pocketReserve ∧ s.captureShare = s₀.captureShare ∧
@@ -767,7 +771,9 @@ theorem markov_pocket_viability_and_backflow_dichotomy
       have hInvNext := hStepInv _ ih.1
       have hM : (pocketOrbit rMin true true s₀ (k + 1)).localMass =
           (pocketOrbit rMin true true s₀ k).localMass + 1 := by
-        unfold pocketOrbit pocketStep
+        change (pocketStep rMin true true (pocketOrbit rMin true true s₀ k)).localMass =
+          (pocketOrbit rMin true true s₀ k).localMass + 1
+        unfold pocketStep
         simp [ih.1.1, ih.1.2.1, ih.1.2.2.1]
       refine ⟨hInvNext, ?_⟩
       rw [hM, ← Nat.add_assoc]
@@ -828,13 +834,14 @@ theorem concrete_markov_closed_capture_escape_witness :
     unfold livingTempFloor
     rw [Real.log_exp]
     norm_num
-  have hLogLt : Real.log (((2 : ℝ) + 1) ^ 2) < 5 := by
-    have h9 : ((2 : ℝ) + 1) ^ 2 < Real.exp 5 := by linarith [thirty_two_le_exp_five]
-    calc Real.log (((2 : ℝ) + 1) ^ 2) < Real.log (Real.exp 5) := Real.log_lt_log (by positivity) h9
+  have hLogLt : Real.log (9 : ℝ) < 5 := by
+    have h9 : (9 : ℝ) < Real.exp 5 := by linarith [thirty_two_le_exp_five]
+    calc Real.log (9 : ℝ) < Real.log (Real.exp 5) := Real.log_lt_log (by norm_num) h9
       _ = 5 := Real.log_exp 5
   have hCeil : 3 < livingTempCeiling 2 1 (Real.exp (-8)) := by
     unfold livingTempCeiling
     rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
+    norm_num
     linarith
   have hpnSmall : ((2 : ℝ) + 1) ^ 2 * Real.exp (-8) < 1 := by
     have h9 : ((2 : ℝ) + 1) ^ 2 < Real.exp 5 := by linarith [thirty_two_le_exp_five]
@@ -849,8 +856,8 @@ theorem concrete_markov_closed_capture_escape_witness :
     (N := 2) (ΔF_fwd := 1) (ΔF_rev := 2) (p_nuc := Real.exp (-8)) (p_disrupt := Real.exp (-4))
     (ε := 1 / 3) one_pos (by norm_num) (Real.exp_pos _) hpnSmall
     (Real.exp_pos _) (Real.exp_lt_one_iff.mpr (by norm_num)) (by norm_num)
-    (by have h3 : (1 : ℝ) / (1 / 3) = 3 := by norm_num; rw [h3]; exact hFloor)
-    (by have h3 : (1 : ℝ) / (1 / 3) = 3 := by norm_num; rw [h3]; exact hCeil)
+    (by linarith [hFloor])
+    (by linarith [hCeil])
   have hBreak : ∀ (r : ℕ), 1 ≤ r →
       ¬ CarrierCounts.favours
         (Pace.paced (ClosedCapture.join CarrierCounts.select ClosedCapture.Beyond.lossStep)
@@ -873,7 +880,7 @@ theorem concrete_markov_closed_capture_escape_witness :
         ClosedCapture.Beyond.closedRead (CarrierCounts.twoToOne, CarrierCounts.hi) from
         ⟨show 1 ≤ 4 by decide, CarrierCounts.order.refl CarrierCounts.hi⟩)
       (N_loss := 1) (hOpen := CarrierCounts.lo) (show ¬ (4 ≤ 1) by decide)
-      (reads := fun _ => true) (r := r) rfl (by omega)
+      (b := 0) (reads := fun _ => true) (r := r) rfl (by omega)
     exact hM.2.2.2
   have hPocket := markov_pocket_viability_and_backflow_dichotomy
     (N := 2) (U := concretePotentialN2) (β := 3) (ΔF_fwd := 1) (ΔF_rev := 2)
@@ -921,18 +928,19 @@ noncomputable def canonicalFirstPrinciplesDyn : FirstPrinciplesDynParams where
 theorem canonicalFirstPrinciplesDyn_holds :
     firstPrinciplesUnifiedDynamicsLaw canonicalFirstPrinciplesDyn false := by
   have hW : minSafeWindowCont 1 1 1 (Real.exp (-1)) ≤ 1 :=
-    expKernelCont_safe_window_witness.1 ▸ le_rfl
+    expKernelCont_safe_window_witness.1.le
   have hFloor : livingTempFloor 2 (Real.exp (-4)) < 3 := by
     unfold livingTempFloor
     rw [Real.log_exp]
     norm_num
-  have hLogLt : Real.log (((2 : ℝ) + 1) ^ 2) < 5 := by
-    have h9 : ((2 : ℝ) + 1) ^ 2 < Real.exp 5 := by linarith [thirty_two_le_exp_five]
-    calc Real.log (((2 : ℝ) + 1) ^ 2) < Real.log (Real.exp 5) := Real.log_lt_log (by positivity) h9
+  have hLogLt : Real.log (9 : ℝ) < 5 := by
+    have h9 : (9 : ℝ) < Real.exp 5 := by linarith [thirty_two_le_exp_five]
+    calc Real.log (9 : ℝ) < Real.log (Real.exp 5) := Real.log_lt_log (by norm_num) h9
       _ = 5 := Real.log_exp 5
   have hCeil : 3 < livingTempCeiling 2 1 (Real.exp (-8)) := by
     unfold livingTempCeiling
     rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
+    norm_num
     linarith
   unfold firstPrinciplesUnifiedDynamicsLaw
   dsimp [canonicalFirstPrinciplesDyn]
@@ -953,7 +961,8 @@ theorem first_principles_unified_evaluative_nonentailment :
   have hInd : ParamIndep firstPrinciplesUnifiedDynamicsLaw := fun _ _ _ h => h
   have hHold := canonicalFirstPrinciplesDyn_holds
   have hNoEnt := ParamIndep.cannot_entail (law := firstPrinciplesUnifiedDynamicsLaw) hInd
-    (d := canonicalFirstPrinciplesDyn) (v := false) hHold (v₀ := false) Bool.noConfusion
+    (Target := Target) (d := canonicalFirstPrinciplesDyn) (v := false) hHold (v₀ := false)
+    (show ¬ Target false from Bool.noConfusion)
   exact ⟨FirstPrinciplesDynParams, firstPrinciplesUnifiedDynamicsLaw,
     canonicalFirstPrinciplesDyn, Target, hInd, hHold, Bool.noConfusion, rfl, hNoEnt⟩
 
