@@ -635,6 +635,28 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
                 }
                 return check_implies(&args[0], &args[1], depth, neg_polarity, st);
             }
+            if *sense == SenseTag::DangJi && args.len() == 2 {
+                let ra = check_rec(&args[0], depth + 1, neg_polarity, st);
+                let rb = check_rec(&args[1], depth + 1, neg_polarity, st);
+                let a_dyn = ra.taint.stratum == Stratum::S1 && ra.taint.offers.is_empty();
+                let b_dyn = rb.taint.stratum == Stratum::S1 && rb.taint.offers.is_empty();
+                let a_off = ra.taint.stratum == Stratum::S3 || !ra.taint.offers.is_empty();
+                let b_off = rb.taint.stratum == Stratum::S3 || !rb.taint.offers.is_empty();
+                if (a_dyn && b_off) || (b_dyn && a_off) {
+                    if !neg_polarity {
+                        st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
+                        st.errors.push(Diagnostic::err(
+                            "E-CGG-FW2-TAINT",
+                            "Firewall 2: positive biconditional between [S1] dynamics and [S3] offer forbidden",
+                        ));
+                    } else {
+                        st.fw2_meta_denial = true;
+                    }
+                }
+                let mut res = ra.join2(rb);
+                res.stage = res.stage.join(ProjectionStage::Stage2Subsystem);
+                return res;
+            }
             if *sense == SenseTag::DuDeclHead {
                 st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
                 st.errors.push(Diagnostic::err(
@@ -837,16 +859,15 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             source_dynamics: Some(word.clone()),
         },
         CGGExpr::UnsplitDangClaim { token } => {
-            st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
             st.errors.push(Diagnostic::err(
-                "E-CGG-FW2-DANG-LEAK",
+                "OPEN-LOCUS-MULTI-FIBER",
                 format!(
-                    "Firewall 2 homograph leak: unsplit `{token}` must be split into 即 (↔) / 今 (now) / 应 (O)"
+                    "Open-locus multi-fiber ambiguity for bare `{token}` (NeedsGuidance: 当@即 | 当@今 | 当@应)"
                 ),
             ));
             EvalResult {
                 order_level: 0,
-                taint: Taint::s3_offer(0),
+                taint: Taint::clean_s1(),
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage4Conditioning,
@@ -878,17 +899,15 @@ fn check_rec(expr: &CGGExpr, depth: usize, neg_polarity: bool, st: &mut State) -
             r
         }
         CGGExpr::UnsplitChangClaim { token } => {
-            st.add_obl("OBL_FIREWALL1_NO_ETERNAL");
-            st.add_obl("OBL_FIREWALL2_NO_ENTAILS");
             st.errors.push(Diagnostic::err(
-                "E-CGG-FW2-CHANG-LEAK",
+                "OPEN-LOCUS-MULTI-FIBER",
                 format!(
-                    "Firewall 1/2 homograph leak: unsplit `{token}` must be split into 常@恒 (S1 invariant) / 常@频 (S2 empirical frequency) / 常@纲 (S3 normative)"
+                    "Open-locus multi-fiber ambiguity for bare `{token}` (NeedsGuidance: 常@恒 | 常@频 | 常@纲)"
                 ),
             ));
             EvalResult {
                 order_level: 0,
-                taint: Taint::s3_offer(0),
+                taint: Taint::clean_s1(),
                 loss: LossTag::Exact,
                 fiber: FiberKind::BoolAnd,
                 stage: ProjectionStage::Stage4Conditioning,

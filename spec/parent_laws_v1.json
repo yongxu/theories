@@ -1,0 +1,483 @@
+{
+  "schema": "wenli-parent-laws-v1",
+  "version": "1.0.0",
+  "title": "Open Data-Driven Parent-Law Catalog (6 Proven 0-Axiom SitOp Cones)",
+  "description": "Data-driven catalog of canonical Situation-Operator upper bounds for CO_INSTANTIATES_LAW matching (op 4 compare) and open LGG growth (op 7 check_lgg). Seeded with the 6 proven 0-axiom laws (观盲 / 存耗 / 合阻 / 展开 / 缝环 / 验界), each expressed as a valid wenli-sitop-graph-v1 cone with positive inhabitance witness, zero floats, and verified Lean 4 / Classical Wen 0-ax anchors.",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+  "open_growth_policy": {
+    "allow_unnamed_lgg_candidates": true,
+    "candidate_status": "CANDIDATE_UNPROVED_S2",
+    "mutates_s1": false,
+    "promotion_requirements": [
+      "Explicit positive inhabitance witness (sigma_L) with carriers <= 6 and ops <= 8",
+      "Zero floats and structured B_0 LueGuard predicates only",
+      "Independent 0-axiom proof verified by dual kernels (wen-kernel.wasm x frozen daoli_kernel_wasm.wasm) and/or Lean 4 Init-only kernel"
+    ]
+  },
+  "laws": [
+    {
+      "id": "LAW_P1_GUAN_MANG",
+      "short_zh": "观盲",
+      "name_zh": "一观盲 · 投影裂纤与闭证不可判",
+      "name_en": "Quotient Blindness & FiberSplit Obstruction (P1)",
+      "pillar": "P1",
+      "axiom_tier": "0-ax",
+      "summary_zh": "粗粒观测通道若将两个内在生死/存亡相反的状态映成同一表象，则任何仅靠该表象签发的闭环证明必在健全性与完备性上同时落空（表里不一 = 缺）。",
+      "summary_en": "Whenever a coarse observation projection merges two inner states with opposite target truth, no observation-closed certificate can be both sound and complete (FiberSplit / QueV).",
+      "lean_anchors": [
+        "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "Becoming.Kernel.Modal.Closed.cannot_entail",
+        "Becoming.Soundness.merged_reads_alike"
+      ],
+      "wen_anchors": [
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p1_adjoint_gap_refutes_closed_cert",
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p1_exactSummary_iff_lueV",
+        "daoli-wasm/wen-li/文理四律.wen::queV_refutes_exact_cert"
+      ],
+      "positive_witness": {
+        "bools": {
+          "target_x": true,
+          "target_y": false,
+          "obs_agree": true,
+          "cert_closed": true
+        },
+        "rats": {},
+        "labels": {
+          "obs_val": "identical_surface"
+        }
+      },
+      "graph": {
+        "schema": "wenli-sitop-graph-v1",
+        "unit_id": "LAW_P1_GUAN_MANG",
+        "mode": { "kind": "li", "level": 0 },
+        "mode_stratum": "S1",
+        "epistemic": "定",
+        "fiber_kind": "DingV",
+        "quote_level": null,
+        "ambient_level": 0,
+        "unmapped_tokens": [],
+        "lue_guards": [],
+        "retired_steps": [],
+        "debts": [],
+        "meta_forks": [],
+        "has_s2_provenance": false,
+        "auto_pi_close": false,
+        "formal_s1_schema": "wenli-sitop-v1",
+        "sketch_origin": "L1_NATIVE_WEN",
+        "source_sketch_wen": "境 观盲。器 内态甲。器 内态乙。观 唯见表象。必 表象同而真值分则闭证不可判。",
+        "carriers": [
+          { "id": "state_x", "label": "内态甲", "sort": "Entity", "causal_role": "Substrate", "stratum": "S1", "observable": false },
+          { "id": "state_y", "label": "内态乙", "sort": "Entity", "causal_role": "Substrate", "stratum": "S1", "observable": false },
+          { "id": "obs_q", "label": "表象通道", "sort": "Observer", "causal_role": "Observer", "stratum": "S1", "observable": true },
+          { "id": "target_p", "label": "存亡标", "sort": "Claim", "causal_role": "Outcome", "stratum": "S1", "observable": false }
+        ],
+        "ops": [
+          { "id": "op_obs_x", "b0_op": "OBSERVE", "b0_glyph": "观", "src": ["obs_q"], "dst": ["state_x"], "polarity": "OBSERVING", "stratum": "S1" },
+          { "id": "op_obs_y", "b0_op": "OBSERVE", "b0_glyph": "观", "src": ["obs_q"], "dst": ["state_y"], "polarity": "OBSERVING", "stratum": "S1" },
+          { "id": "op_split", "b0_op": "FIBER_SPLIT", "b0_glyph": "分", "src": ["state_x", "state_y"], "dst": ["target_p"], "polarity": "OBSERVING", "stratum": "S1" }
+        ],
+        "constraints": [
+          {
+            "op": "and",
+            "args": [
+              { "op": "var", "name": "obs_agree", "sort": "Bool" },
+              { "op": "var", "name": "target_x", "sort": "Bool" },
+              { "op": "not", "arg": { "op": "var", "name": "target_y", "sort": "Bool" } }
+            ]
+          }
+        ],
+        "dropped_terms": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+      }
+    },
+    {
+      "id": "LAW_P2_CUN_HAO",
+      "short_zh": "存耗",
+      "name_zh": "二存耗 · 有限耗散器净亏必毁",
+      "name_en": "Finite Dissipative Exhaustion & Deficit Drain (P2)",
+      "pillar": "P2",
+      "axiom_tier": "0-ax",
+      "summary_zh": "有限储量载体在持续正消耗且外部补给低于消耗（特例补=0）时，必在有限步内跌破底线枯竭，无法维续最大不动点存境（器必有毁）。",
+      "summary_en": "Any bounded reserve substrate experiencing positive step draw exceeding replenishment exhausts in finitely many steps, refuting eternal viability (GfpViable).",
+      "lean_anchors": [
+        "Becoming.Kernel.DissipativeOpen.orderedScale_times_lfp",
+        "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
+        "Becoming.Flow.family_deficit_while_met_ends"
+      ],
+      "wen_anchors": [
+        "daoli-wasm/wen-li/文理四律.wen::qi_finite_dissipation_fails_unfed",
+        "daoli-wasm/wen-li/文理四律.wen::vessel_unfed_bound",
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p2_vessel_dissipation"
+      ],
+      "positive_witness": {
+        "bools": {
+          "finite_exhaustion": true
+        },
+        "rats": {
+          "storage": { "num": "10", "den": "1" },
+          "draw": { "num": "4", "den": "1" },
+          "supply": { "num": "0", "den": "1" },
+          "floor": { "num": "0", "den": "1" }
+        },
+        "labels": {}
+      },
+      "graph": {
+        "schema": "wenli-sitop-graph-v1",
+        "unit_id": "LAW_P2_CUN_HAO",
+        "mode": { "kind": "li", "level": 0 },
+        "mode_stratum": "S1",
+        "epistemic": "定",
+        "fiber_kind": "DingV",
+        "quote_level": null,
+        "ambient_level": 0,
+        "unmapped_tokens": [],
+        "lue_guards": [],
+        "retired_steps": [],
+        "debts": [],
+        "meta_forks": [],
+        "has_s2_provenance": false,
+        "auto_pi_close": false,
+        "formal_s1_schema": "wenli-sitop-v1",
+        "sketch_origin": "L1_NATIVE_WEN",
+        "source_sketch_wen": "境 存耗。器 储器。者 取者。取者 每步 耗 储器，补 小于 耗。必 有限步内 储器枯竭。",
+        "carriers": [
+          { "id": "vessel", "label": "储器", "sort": "Vessel", "causal_role": "Substrate", "stratum": "S1", "observable": false },
+          { "id": "taker", "label": "取者", "sort": "Agent", "causal_role": "Taker", "stratum": "S1", "observable": true },
+          { "id": "inflow_src", "label": "补源", "sort": "Channel", "causal_role": "Source", "stratum": "S1", "observable": true },
+          { "id": "outcome", "label": "枯竭", "sort": "Claim", "causal_role": "Outcome", "stratum": "S1", "observable": true }
+        ],
+        "ops": [
+          { "id": "op_store", "b0_op": "STORE", "b0_glyph": "储", "src": ["vessel"], "dst": ["vessel"], "polarity": "OBSERVING", "stratum": "S1" },
+          { "id": "op_drain", "b0_op": "DRAIN", "b0_glyph": "耗", "src": ["taker"], "dst": ["vessel"], "polarity": "ENACTING", "stratum": "S1" },
+          { "id": "op_supply", "b0_op": "REPLENISH", "b0_glyph": "补", "src": ["inflow_src"], "dst": ["vessel"], "polarity": "PREVENTING", "stratum": "S1" },
+          { "id": "op_step", "b0_op": "STEP", "b0_glyph": "际", "src": ["vessel"], "dst": ["outcome"], "polarity": "ENACTING", "stratum": "S1" }
+        ],
+        "constraints": [
+          {
+            "op": "and",
+            "args": [
+              { "op": "ge", "left": { "op": "var", "name": "storage", "sort": "Rat" }, "right": { "op": "rat", "num": "0", "den": "1" } },
+              { "op": "ge", "left": { "op": "var", "name": "draw", "sort": "Rat" }, "right": { "op": "rat", "num": "1", "den": "1" } },
+              { "op": "gt", "left": { "op": "var", "name": "draw", "sort": "Rat" }, "right": { "op": "var", "name": "supply", "sort": "Rat" } },
+              { "op": "var", "name": "finite_exhaustion", "sort": "Bool" }
+            ]
+          }
+        ],
+        "dropped_terms": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+      }
+    },
+    {
+      "id": "LAW_P3_HE_ZU",
+      "short_zh": "合阻",
+      "name_zh": "三合阻 · 交叉反标量化与扭转无全局截面",
+      "name_en": "Gluing Obstruction & Crossed Anti-Scalarity (P3)",
+      "pillar": "P3",
+      "axiom_tier": "0-ax",
+      "summary_zh": "局部两两相容的视域若成奇偶扭转环，或多元生存条件彼此交叉，则既不能粘合为全局一致截面，也无法无损压成单一标量全序（和而不同）。",
+      "summary_en": "Pairwise locally consistent views with odd-parity twist (Mobius 3-cycle) or crossed survival contexts admit no global section and no lossless total scalar order.",
+      "lean_anchors": [
+        "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
+        "Becoming.LinearGluing",
+        "Becoming.MultiObserverNoGo"
+      ],
+      "wen_anchors": [
+        "daoli-wasm/wen-li/文理合阻.wen::mobius_tricycle_locally_valid_no_global",
+        "daoli-wasm/wen-li/文理合阻.wen::twisted_atlas_refutes_flat_lueV",
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p3_total_refutes_crossed_relations",
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p3_he_er_bu_tong"
+      ],
+      "positive_witness": {
+        "bools": {
+          "local_valid_0": true,
+          "local_valid_1": true,
+          "local_valid_2": true,
+          "twist_odd": true,
+          "global_section_exists": false
+        },
+        "rats": {},
+        "labels": {}
+      },
+      "graph": {
+        "schema": "wenli-sitop-graph-v1",
+        "unit_id": "LAW_P3_HE_ZU",
+        "mode": { "kind": "li", "level": 0 },
+        "mode_stratum": "S1",
+        "epistemic": "定",
+        "fiber_kind": "DingV",
+        "quote_level": null,
+        "ambient_level": 0,
+        "unmapped_tokens": [],
+        "lue_guards": [],
+        "retired_steps": [],
+        "debts": [],
+        "meta_forks": [],
+        "has_s2_provenance": false,
+        "auto_pi_close": false,
+        "formal_s1_schema": "wenli-sitop-v1",
+        "sketch_origin": "L1_NATIVE_WEN",
+        "source_sketch_wen": "境 合阻。器 视域甲。器 视域乙。器 视域丙。合 三片皆局域成而绕环翻偶，必 无全局截面。",
+        "carriers": [
+          { "id": "patch_0", "label": "视域甲", "sort": "Horizon", "causal_role": "Observer", "stratum": "S1", "observable": true },
+          { "id": "patch_1", "label": "视域乙", "sort": "Horizon", "causal_role": "Observer", "stratum": "S1", "observable": true },
+          { "id": "patch_2", "label": "视域丙", "sort": "Horizon", "causal_role": "Observer", "stratum": "S1", "observable": true },
+          { "id": "global_sec", "label": "全局截面", "sort": "Claim", "causal_role": "Outcome", "stratum": "S1", "observable": false }
+        ],
+        "ops": [
+          { "id": "op_glue_01", "b0_op": "GLUE", "b0_glyph": "合", "src": ["patch_0"], "dst": ["patch_1"], "polarity": "ENACTING", "stratum": "S1" },
+          { "id": "op_glue_12", "b0_op": "GLUE", "b0_glyph": "合", "src": ["patch_1"], "dst": ["patch_2"], "polarity": "ENACTING", "stratum": "S1" },
+          { "id": "op_glue_20", "b0_op": "GLUE", "b0_glyph": "合", "src": ["patch_2"], "dst": ["patch_0"], "polarity": "ENACTING", "stratum": "S1" },
+          { "id": "op_obstruct", "b0_op": "FIBER_SPLIT", "b0_glyph": "分", "src": ["patch_0", "patch_1", "patch_2"], "dst": ["global_sec"], "polarity": "OBSERVING", "stratum": "S1" }
+        ],
+        "constraints": [
+          {
+            "op": "and",
+            "args": [
+              { "op": "var", "name": "local_valid_0", "sort": "Bool" },
+              { "op": "var", "name": "local_valid_1", "sort": "Bool" },
+              { "op": "var", "name": "local_valid_2", "sort": "Bool" },
+              { "op": "var", "name": "twist_odd", "sort": "Bool" },
+              { "op": "not", "arg": { "op": "var", "name": "global_section_exists", "sort": "Bool" } }
+            ]
+          }
+        ],
+        "dropped_terms": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+      }
+    },
+    {
+      "id": "LAW_P4_ZHAN_KAI",
+      "short_zh": "展开",
+      "name_zh": "四展开 · 对角破格与严格分层称",
+      "name_en": "Lawvere Diagonal Unfolding & Wall-4 Strict Stratification (P4)",
+      "pillar": "P4",
+      "axiom_tier": "0-ax",
+      "summary_zh": "任何同层自全称的命名或断言系统皆遗留对角未言之隙（名可名非常名），唯有严格提格（v < n）以高一层照见低一层方得不悖，词表须永留开放缺口。",
+      "summary_en": "Every internal total readout with a fixed-point-free mover leaves an unsaid diagonal gap, forcing strict upward stratification (StrictQuote v < n) and open vocabulary growth.",
+      "lean_anchors": [
+        "Becoming.Kernel.Diagonal.gap_unsaid",
+        "Becoming.Kernel.Diagonal.claims_incomplete",
+        "Becoming.OpenOntology"
+      ],
+      "wen_anchors": [
+        "daoli-wasm/wen-li/文理四律.wen::gap_unsaid",
+        "daoli-wasm/wen-li/文理四律.wen::ge_chu_ge_stratum_lift",
+        "daoli-wasm/wen-li/文理名树.wen::ming_ke_ming_fei_chang_ming",
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p4_lawvere_gap_unsaid"
+      ],
+      "positive_witness": {
+        "bools": {
+          "has_fixed_point_free_mover": true,
+          "diagonal_gap_unsaid": true
+        },
+        "rats": {
+          "quote_level": { "num": "0", "den": "1" },
+          "ambient_level": { "num": "1", "den": "1" }
+        },
+        "labels": {}
+      },
+      "graph": {
+        "schema": "wenli-sitop-graph-v1",
+        "unit_id": "LAW_P4_ZHAN_KAI",
+        "mode": { "kind": "li", "level": 1 },
+        "mode_stratum": "S1@1",
+        "epistemic": "定",
+        "fiber_kind": "DingV",
+        "quote_level": 0,
+        "ambient_level": 1,
+        "unmapped_tokens": [],
+        "lue_guards": [],
+        "retired_steps": [],
+        "debts": [],
+        "meta_forks": [],
+        "has_s2_provenance": false,
+        "auto_pi_close": false,
+        "formal_s1_schema": "wenli-sitop-v1",
+        "sketch_origin": "L1_NATIVE_WEN",
+        "source_sketch_wen": "境 展开。器 名码。观 称层。展 对角隙未言，必 称层严格低于环境层。",
+        "carriers": [
+          { "id": "code_space", "label": "名码", "sort": "Entity", "causal_role": "Substrate", "stratum": "S1", "observable": true },
+          { "id": "meta_quote", "label": "称层", "sort": "Observer", "causal_role": "Observer", "stratum": "S1", "observable": true },
+          { "id": "diag_gap", "label": "对角隙", "sort": "Claim", "causal_role": "Outcome", "stratum": "S1", "observable": false }
+        ],
+        "ops": [
+          { "id": "op_quote", "b0_op": "STRATIFIED_QUOTE", "b0_glyph": "称", "src": ["meta_quote"], "dst": ["code_space"], "polarity": "OBSERVING", "stratum": "S1" },
+          { "id": "op_unfold", "b0_op": "UNFOLD", "b0_glyph": "展", "src": ["code_space"], "dst": ["diag_gap"], "polarity": "OBSERVING", "stratum": "S1" }
+        ],
+        "constraints": [
+          {
+            "op": "and",
+            "args": [
+              { "op": "lt", "left": { "op": "var", "name": "quote_level", "sort": "Rat" }, "right": { "op": "var", "name": "ambient_level", "sort": "Rat" } },
+              { "op": "var", "name": "has_fixed_point_free_mover", "sort": "Bool" },
+              { "op": "var", "name": "diagonal_gap_unsaid", "sort": "Bool" }
+            ]
+          }
+        ],
+        "dropped_terms": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+      }
+    },
+    {
+      "id": "LAW_SEAM_LOOP",
+      "short_zh": "缝环",
+      "name_zh": "五缝环 · 滞后假面反馈与转折死线",
+      "name_en": "Lagged Facade Seam Loop & Turnaround Deadline (SeamLoop)",
+      "pillar": "P1+P2",
+      "axiom_tier": "0-ax",
+      "summary_zh": "当反馈控制器仅见表层假面且存在动作/探测滞后时，系统会越过不可逆转折点（NoReturnAt）而盲崩；唯有直接读见内储并赶在余量耗尽前切换方可保住存境。",
+      "summary_en": "A surface-only feedback monitor with lag misses the turnaround deadline (NoReturnAt) and collapses blindly, whereas an inner-reserve monitor switches before margin breach.",
+      "lean_anchors": [
+        "Becoming.SeamLoop.sharedFacadePlant",
+        "Becoming.Kernel.FiniteCounting.reserve_margin_viable_iff",
+        "Becoming.Kernel.FiniteCounting.late_margin_breach"
+      ],
+      "wen_anchors": [
+        "daoli-wasm/wen-li/文理四律.wen::gfpViable_iff_all_reachable_safe",
+        "daoli-wasm/wen-li/文理四律.wen::qi_finite_dissipation_fails_unfed"
+      ],
+      "positive_witness": {
+        "bools": {
+          "surface_blind": true,
+          "late_collapse": true
+        },
+        "rats": {
+          "storage": { "num": "6", "den": "1" },
+          "draw": { "num": "2", "den": "1" },
+          "floor": { "num": "1", "den": "1" },
+          "lag_steps": { "num": "3", "den": "1" }
+        },
+        "labels": {}
+      },
+      "graph": {
+        "schema": "wenli-sitop-graph-v1",
+        "unit_id": "LAW_SEAM_LOOP",
+        "mode": { "kind": "li", "level": 0 },
+        "mode_stratum": "S1",
+        "epistemic": "定",
+        "fiber_kind": "DingV",
+        "quote_level": null,
+        "ambient_level": 0,
+        "unmapped_tokens": [],
+        "lue_guards": [],
+        "retired_steps": [],
+        "debts": [],
+        "meta_forks": [],
+        "has_s2_provenance": false,
+        "auto_pi_close": false,
+        "formal_s1_schema": "wenli-sitop-v1",
+        "sketch_origin": "L1_NATIVE_WEN",
+        "source_sketch_wen": "境 缝环。器 内储（储=6）。观 唯见假面。者 滞后控者。合 滞后控者 每步 耗 内储 2，滞后 3 步。必 越过转折死线则盲崩。",
+        "carriers": [
+          { "id": "plant_reserve", "label": "内储底座", "sort": "Vessel", "causal_role": "Substrate", "stratum": "S1", "observable": false },
+          { "id": "facade_obs", "label": "表层假面", "sort": "Observer", "causal_role": "Observer", "stratum": "S1", "observable": true },
+          { "id": "controller", "label": "滞后控者", "sort": "Agent", "causal_role": "Taker", "stratum": "S1", "observable": true },
+          { "id": "deadline_breach", "label": "盲崩越界", "sort": "Claim", "causal_role": "Outcome", "stratum": "S1", "observable": true }
+        ],
+        "ops": [
+          { "id": "op_obs_facade", "b0_op": "OBSERVE", "b0_glyph": "观", "src": ["facade_obs"], "dst": ["plant_reserve"], "polarity": "OBSERVING", "stratum": "S1" },
+          { "id": "op_couple_loop", "b0_op": "GLUE", "b0_glyph": "合", "src": ["facade_obs"], "dst": ["controller"], "polarity": "ENACTING", "stratum": "S1" },
+          { "id": "op_drain_plant", "b0_op": "DRAIN", "b0_glyph": "耗", "src": ["controller"], "dst": ["plant_reserve"], "polarity": "ENACTING", "stratum": "S1", "rate": { "num": "2", "den": "1" } },
+          { "id": "op_breach", "b0_op": "STEP", "b0_glyph": "际", "src": ["plant_reserve"], "dst": ["deadline_breach"], "polarity": "ENACTING", "stratum": "S1" }
+        ],
+        "constraints": [
+          {
+            "op": "and",
+            "args": [
+              { "op": "var", "name": "surface_blind", "sort": "Bool" },
+              {
+                "op": "ge",
+                "left": { "op": "mul", "args": [{ "op": "var", "name": "draw", "sort": "Rat" }, { "op": "var", "name": "lag_steps", "sort": "Rat" }] },
+                "right": { "op": "sub", "left": { "op": "var", "name": "storage", "sort": "Rat" }, "right": { "op": "var", "name": "floor", "sort": "Rat" } }
+              },
+              { "op": "var", "name": "late_collapse", "sort": "Bool" }
+            ]
+          }
+        ],
+        "dropped_terms": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+      }
+    },
+    {
+      "id": "LAW_FW1_FW2_YAN_JIE",
+      "short_zh": "验界",
+      "name_zh": "六验界 · 有限不证永恒（验⊭）与律不推愿（独⊭）",
+      "name_en": "Dual Non-Entailment Firewalls: Finite-Prefix & Is-Ought (FW1 & FW2)",
+      "pillar": "FW1+FW2",
+      "axiom_tier": "0-ax",
+      "summary_zh": "有限观测前缀只能证伪已见违例而永不签发永恒安全证书（验 ⊭）；对价值参数不变的动力学律永不推出应当如何选择（独 ⊭）。",
+      "summary_en": "Finite prefix checks can only refute observed violations and never certify eternal safety (FW1), and stance-invariant dynamics never entail normative choices (FW2).",
+      "lean_anchors": [
+        "Becoming.Kernel.Modal.Closed.cannot_entail",
+        "Becoming.Kernel.Modal.ParamIndep.cannot_entail",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "wen_anchors": [
+        "daoli-wasm/wen-li/文理四律.wen::wall1_prefix_split_refutes_eternal_cert",
+        "daoli-wasm/wen-li/文理四律.wen::wall2_forgetVal_iff_paramIndep",
+        "daoli-wasm/wen-li/文理总纲.wen::fold_p1_paramIndep_cannot_entail"
+      ],
+      "positive_witness": {
+        "bools": {
+          "finite_prefix_passed": true,
+          "future_counterexample_possible": true,
+          "dynamics_stance_invariant": true,
+          "entails_eternal_or_ought": false
+        },
+        "rats": {},
+        "labels": {}
+      },
+      "graph": {
+        "schema": "wenli-sitop-graph-v1",
+        "unit_id": "LAW_FW1_FW2_YAN_JIE",
+        "mode": { "kind": "li", "level": 0 },
+        "mode_stratum": "S1",
+        "epistemic": "定",
+        "fiber_kind": "DingV",
+        "quote_level": null,
+        "ambient_level": 0,
+        "unmapped_tokens": [],
+        "lue_guards": [],
+        "retired_steps": [],
+        "debts": [],
+        "meta_forks": [],
+        "has_s2_provenance": false,
+        "auto_pi_close": false,
+        "formal_s1_schema": "wenli-sitop-v1",
+        "sketch_origin": "L1_NATIVE_WEN",
+        "source_sketch_wen": "境 验界。器 有限前缀。器 全迹。器 愿向。验 仅观前缀而略后迹，必 有限不证永恒且律不推愿。",
+        "carriers": [
+          { "id": "finite_prefix", "label": "有限前缀", "sort": "Observer", "causal_role": "Observer", "stratum": "S2", "observable": true },
+          { "id": "full_trace", "label": "全迹", "sort": "Entity", "causal_role": "Substrate", "stratum": "S1", "observable": false },
+          { "id": "norm_stance", "label": "愿向", "sort": "Claim", "causal_role": "NormativeTarget", "stratum": "S3", "observable": false },
+          { "id": "firewall_gate", "label": "守界", "sort": "Claim", "causal_role": "Constraint", "stratum": "S1", "observable": true }
+        ],
+        "ops": [
+          { "id": "op_emp_gate", "b0_op": "EMPIRICAL_GATE", "b0_glyph": "验", "src": ["finite_prefix"], "dst": ["full_trace"], "polarity": "OBSERVING", "stratum": "S2" },
+          { "id": "op_norm_gate", "b0_op": "NORMATIVE_STANCE", "b0_glyph": "愿", "src": ["full_trace"], "dst": ["norm_stance"], "polarity": "OBSERVING", "stratum": "S3" },
+          { "id": "op_open_wall", "b0_op": "OPEN_LOCUS", "b0_glyph": "缺", "src": ["finite_prefix", "norm_stance"], "dst": ["firewall_gate"], "polarity": "OBSERVING", "stratum": "S1" }
+        ],
+        "constraints": [
+          {
+            "op": "and",
+            "args": [
+              { "op": "var", "name": "finite_prefix_passed", "sort": "Bool" },
+              { "op": "var", "name": "future_counterexample_possible", "sort": "Bool" },
+              { "op": "var", "name": "dynamics_stance_invariant", "sort": "Bool" },
+              { "op": "not", "arg": { "op": "var", "name": "entails_eternal_or_ought", "sort": "Bool" } }
+            ]
+          }
+        ],
+        "dropped_terms": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+      }
+    }
+  ]
+}

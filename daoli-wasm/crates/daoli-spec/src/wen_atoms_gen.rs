@@ -286,6 +286,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "K1.Confirm",
     },
     WenAtomSpec {
+        glyph: "当且仅当",
+        role: AtomRole::FunctionConnective,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "Core.Iff",
+    },
+    WenAtomSpec {
         glyph: "乎",
         role: AtomRole::FunctionConnective,
         stratum: Stratum::S1,
@@ -298,6 +305,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         stratum: Stratum::S1,
         forbid_lean_anchors: false,
         combinator_hint: "K4.Focus",
+    },
+    WenAtomSpec {
+        glyph: "诚",
+        role: AtomRole::FunctionConnective,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K1.Confirm",
     },
     WenAtomSpec {
         glyph: "不",
@@ -454,6 +468,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "K4.MetaPolarity",
     },
     WenAtomSpec {
+        glyph: "宁",
+        role: AtomRole::ShiftModal,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "WML.MetaChoice",
+    },
+    WenAtomSpec {
         glyph: "已",
         role: AtomRole::FirewallAnchor,
         stratum: Stratum::S2,
@@ -528,35 +549,49 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         role: AtomRole::FirewallAnchor,
         stratum: Stratum::S3,
         forbid_lean_anchors: true,
-        combinator_hint: "FW2.DualSplitRequired",
+        combinator_hint: "FW2.MultiFiber",
     },
     WenAtomSpec {
         glyph: "常",
         role: AtomRole::FirewallAnchor,
         stratum: Stratum::S3,
         forbid_lean_anchors: true,
-        combinator_hint: "FW2.DualSplitRequired",
+        combinator_hint: "FW2.MultiFiber",
     },
     WenAtomSpec {
         glyph: "应",
         role: AtomRole::FirewallAnchor,
         stratum: Stratum::S3,
         forbid_lean_anchors: true,
-        combinator_hint: "",
+        combinator_hint: "FW2.MultiFiber",
     },
     WenAtomSpec {
         glyph: "宜",
         role: AtomRole::FirewallAnchor,
         stratum: Stratum::S3,
         forbid_lean_anchors: true,
-        combinator_hint: "",
+        combinator_hint: "FW2.MultiFiber",
     },
     WenAtomSpec {
         glyph: "勿",
         role: AtomRole::FirewallAnchor,
         stratum: Stratum::S3,
         forbid_lean_anchors: true,
-        combinator_hint: "",
+        combinator_hint: "FW2.MultiFiber",
+    },
+    WenAtomSpec {
+        glyph: "欲",
+        role: AtomRole::FirewallAnchor,
+        stratum: Stratum::S3,
+        forbid_lean_anchors: true,
+        combinator_hint: "FW2.MultiFiber",
+    },
+    WenAtomSpec {
+        glyph: "敢",
+        role: AtomRole::FirewallAnchor,
+        stratum: Stratum::S3,
+        forbid_lean_anchors: true,
+        combinator_hint: "FW2.MultiFiber",
     },
     WenAtomSpec {
         glyph: "愿",
@@ -1336,6 +1371,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "WML.Lexeme",
     },
     WenAtomSpec {
+        glyph: "信",
+        role: AtomRole::CarrierRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K4.ContextEq",
+    },
+    WenAtomSpec {
         glyph: "礼",
         role: AtomRole::CarrierRoot,
         stratum: Stratum::S1,
@@ -1518,6 +1560,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "K1.Absurd",
     },
     WenAtomSpec {
+        glyph: "微",
+        role: AtomRole::PolarityRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K2.SigmaRefine",
+    },
+    WenAtomSpec {
         glyph: "己",
         role: AtomRole::PronounNumeral,
         stratum: Stratum::S1,
@@ -1620,7 +1669,6 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
 pub const SEVERED_IDIOMS: &[(&str, Stratum, bool)] = &[
     ("天下", Stratum::S1, false),
     ("以为", Stratum::S1, false),
-    ("当且仅当", Stratum::S3, true),
     ("仍然", Stratum::S2, false),
     ("依然未知", Stratum::S2, false),
 ];

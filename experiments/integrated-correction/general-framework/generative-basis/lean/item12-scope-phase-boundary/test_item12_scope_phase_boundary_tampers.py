@@ -331,6 +331,82 @@ class TestItem12ScopePhaseBoundaryTampers(unittest.TestCase):
                     expected_theorems=frozenset({"onlyBasicSpectral", "coordinate_free_spectral_blanket_master"}),
                 )
 
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_20_rejects_missing_microscopic_markov_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingMicroMarkov.lean"
+            p.write_text("theorem onlyBasicMicro : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*microscopic_markov_nucleation_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingMicroMarkov",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicMicro", "microscopic_markov_nucleation_master"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_21_rejects_missing_cheeger_bifurcation_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingCheeger.lean"
+            p.write_text("theorem onlyBasicCheeger : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*cheeger_and_plasticity_bifurcation_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingCheeger",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicCheeger", "cheeger_and_plasticity_bifurcation_master"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_22_rejects_missing_cont_volterra_branching_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingContVolterra.lean"
+            p.write_text("theorem onlyBasicContVolterra : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*continuousTime_volterra_branching_master_witness"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingContVolterra",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicContVolterra", "continuousTime_volterra_branching_master_witness"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_23_rejects_missing_first_principles_bridge_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingFirstPrinciplesBridge.lean"
+            p.write_text("theorem onlyBasicFPBridge : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*first_principles_grand_unification_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingFirstPrinciplesBridge",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicFPBridge", "first_principles_grand_unification_master"}),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -43,11 +43,13 @@ from daoli.lsp import (
     SERVER_NOT_INITIALIZED,
     SEVERITY_ERROR,
     SEVERITY_INFORMATION,
+    SEVERITY_WARNING,
     SYMBOL_KIND_FUNCTION,
     SYMBOL_KIND_VARIABLE,
     DaoliLspServer,
     Position,
     TextDocument,
+    analyze_document,
     split_sentences,
 )
 from daoli.semantic_compiler import differential_check_cgg_wasm, verify_expr_via_cgg_wasm
@@ -645,11 +647,20 @@ class TestV4DaoliLspJsonRpc(unittest.TestCase):
         diags = opened["diagnostics"]
         for diag in diags:
             self.assertEqual(diag["source"], "daoli")
-        dual = [d for d in diags if d["code"] == "E-FW2-DUAL-BARE"]
+        dual = [d for d in diags if d["code"] == "OPEN-LOCUS-MULTI-FIBER"]
         self.assertEqual(len(dual), 1, diags)
-        self.assertEqual(dual[0]["severity"], SEVERITY_ERROR)
-        self.assertEqual(dual[0]["severity"], 1)
+        self.assertIn(dual[0]["severity"], (SEVERITY_WARNING, SEVERITY_INFORMATION))
+        self.assertNotEqual(dual[0]["severity"], SEVERITY_ERROR)
         self.assertEqual(dual[0]["range"]["start"]["line"], 2)
+        self.assertIn("当@即", dual[0]["message"])
+
+        # True FW2 smuggling still emits Error severity 1
+        smuggle_analysis = analyze_document("律推义。\n")
+        smuggle_diags = smuggle_analysis.sentences[0].diagnostics
+        self.assertTrue(
+            any(d.code == "E-FW2-SMUGGLE" and d.severity == SEVERITY_ERROR for d in smuggle_diags),
+            smuggle_diags,
+        )
 
         rule2 = [d for d in diags if d["code"] == "RULE2-UNMAPPED-YET"]
         kun = [d for d in rule2 if "鲲" in d["message"]]
@@ -735,7 +746,7 @@ class TestV4DaoliLspJsonRpc(unittest.TestCase):
         self.assertEqual(changed["uri"], _URI)
         self.assertEqual(changed["version"], 2)
         changed_diags = changed["diagnostics"]
-        self.assertEqual([d for d in changed_diags if d["code"] == "E-FW2-DUAL-BARE"], [])
+        self.assertEqual([d for d in changed_diags if d["code"] == "OPEN-LOCUS-MULTI-FIBER"], [])
         changed_kun = [
             d for d in changed_diags
             if d["code"] == "RULE2-UNMAPPED-YET" and "鲲" in d["message"]

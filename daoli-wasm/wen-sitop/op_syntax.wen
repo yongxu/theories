@@ -1,0 +1,896 @@
+// Canonical 骨架文 (wen-op-v0) Bidirectional Parser (op=1) & Pretty-Printer (op=2).
+// Total O(n) single-pass deterministic scanner (unspaced OR spaced Chinese), 0 floats.
+// Satisfies invariant: parse_sketch(print_sketch(G)) == normalize(G).
+
+// ---------- UTF-8 Scalar & Function-Glyph Tables ----------
+
+函 isAsciiDigit(c:i64) -> i64 {
+  返 and(le(48, c), le(c, 57));
+}
+
+函 isWsByte(c:i64) -> i64 {
+  返 or(eq(c, 32), or(eq(c, 10), or(eq(c, 13), eq(c, 9))));
+}
+
+// Compute byte length of UTF-8 character starting at i.
+函 utf8Step(s:Bytes, i:i64) -> i64 {
+  令 len = bytes.len(s);
+  返 若(le(len, i), 0, {
+    令 b = bytes.get(s, i);
+    返 若(lt(b, 128), 1,
+      若(lt(b, 224), jMin(2, sub(len, i)),
+      若(lt(b, 240), jMin(3, sub(len, i)), jMin(4, sub(len, i)))));
+  });
+}
+
+函 isClosedMultiKw(tok:Bytes) -> i64 {
+  返 or(bytes.eq(tok, "当且仅当"),
+    or(bytes.eq(tok, "盖然"),
+    or(bytes.eq(tok, "复缺"),
+    or(bytes.eq(tok, "未知"),
+    or(bytes.eq(tok, "而后"),
+    or(bytes.eq(tok, "继而"),
+    or(bytes.eq(tok, "唯见"),
+    or(bytes.eq(tok, "移境"),
+    or(bytes.eq(tok, "每岁"),
+    or(bytes.eq(tok, "每步"),
+    or(bytes.eq(tok, "断链"),
+    or(bytes.eq(tok, "小于"),
+    or(bytes.eq(tok, "大于"), bytes.eq(tok, "不逾"))))))))))))));
+}
+
+函 isClosedFuncGlyph1(g:Bytes) -> i64 {
+  返 or(
+    or(or(bytes.eq(g, "境"), bytes.eq(g, "观")), or(bytes.eq(g, "者"), bytes.eq(g, "器"))),
+    or(
+      or(or(bytes.eq(g, "储"), bytes.eq(g, "耗")), or(bytes.eq(g, "补"), bytes.eq(g, "取"))),
+      or(or(bytes.eq(g, "每"), bytes.eq(g, "岁")), or(bytes.eq(g, "既"), bytes.eq(g, "必")))
+    )
+  );
+}
+
+函 isClosedFuncGlyph2(g:Bytes) -> i64 {
+  返 or(
+    or(or(bytes.eq(g, "于"), bytes.eq(g, "越")), or(bytes.eq(g, "则"), bytes.eq(g, "愿"))),
+    or(
+      or(or(bytes.eq(g, "曰"), bytes.eq(g, "问")), or(bytes.eq(g, "乎"), bytes.eq(g, "探"))),
+      or(or(bytes.eq(g, "故"), bytes.eq(g, "此")), or(bytes.eq(g, "若"), bytes.eq(g, "非")))
+    )
+  );
+}
+
+函 isClosedFuncGlyph3(g:Bytes) -> i64 {
+  返 or(
+    or(or(bytes.eq(g, "不"), bytes.eq(g, "而")), or(bytes.eq(g, "且"), bytes.eq(g, "至"))),
+    or(
+      or(or(bytes.eq(g, "止"), bytes.eq(g, "护")), or(bytes.eq(g, "禁"), bytes.eq(g, "抓"))),
+      or(or(bytes.eq(g, "施"), bytes.eq(g, "保")), or(bytes.eq(g, "删"), bytes.eq(g, "改")))
+    )
+  );
+}
+
+函 isClosedFuncGlyph4(g:Bytes) -> i64 {
+  返 or(
+    or(or(bytes.eq(g, "合"), bytes.eq(g, "展")), or(bytes.eq(g, "化"), bytes.eq(g, "分"))),
+    or(
+      or(or(bytes.eq(g, "同"), bytes.eq(g, "定")), or(bytes.eq(g, "略"), bytes.eq(g, "缺"))),
+      or(
+        or(or(bytes.eq(g, "退"), bytes.eq(g, "验")), or(bytes.eq(g, "读"), bytes.eq(g, "称"))),
+        or(or(bytes.eq(g, "或"), bytes.eq(g, "迭")), or(bytes.eq(g, "际"), or(bytes.eq(g, "源"), bytes.eq(g, "当"))))
+      )
+    )
+  );
+}
+
+函 isClosedFuncGlyph(g:Bytes) -> i64 {
+  // Exact spec/wen_op_v0.json closed function glyphs + 迭 + 际 + 源
+  返 or(or(isClosedFuncGlyph1(g), isClosedFuncGlyph2(g)), or(isClosedFuncGlyph3(g), isClosedFuncGlyph4(g)));
+}
+
+函 needsQuoteLabel(lbl:Bytes) -> i64 {
+  返 needsQuoteLoop(lbl, 0, bytes.len(lbl));
+}
+
+函 needsQuoteLoop(lbl:Bytes, i:i64, len:i64) -> i64 {
+  返 若(le(len, i), 0, {
+    令 step = utf8Step(lbl, i);
+    令 ch = bytes.slice(lbl, i, step);
+    返 若(or(isClosedFuncGlyph(ch), or(bytes.eq(ch, "如"), isWsByte(bytes.get(lbl, i)))), 1,
+      needsQuoteLoop(lbl, add(i, step), len));
+  });
+}
+
+函 pushWrappedLabel(out:Vec, lbl:Bytes) -> Vec {
+  返 若(needsQuoteLabel(lbl),
+    vec.append(vec.append(vec.append(out, "「"), lbl), "」"),
+    vec.append(out, lbl));
+}
+
+// ---------- Canonical Clause-Splitting (Respecting 「…」 and （…）) ----------
+
+函 splitClauses(s:Bytes, i:i64, len:i64, start:i64, pDepth:i64, inQuote:i64, acc:StrList) -> StrList {
+  返 若(le(len, i), {
+    令 tail = trimStr(bytes.slice(s, start, sub(len, start)));
+    令 acc2 = 若(bytes.len(tail), ConsStr(tail, acc), acc);
+    返 revStrList(acc2, NilStr);
+  }, {
+    令 c = bytes.get(s, i);
+    令 step = utf8Step(s, i);
+    令 ch = bytes.slice(s, i, step);
+    令 inQ2 = 若(bytes.eq(ch, "「"), 1, 若(bytes.eq(ch, "」"), 0, inQuote));
+    令 pD2 = 若(inQ2, pDepth,
+      若(or(eq(c, 40), bytes.eq(ch, "（")), add(pDepth, 1),
+      若(or(eq(c, 41), bytes.eq(ch, "）")), jSatSub(pDepth, 1), pDepth)));
+    令 isTerm = and(eq(inQ2, 0), and(eq(pD2, 0),
+      or(bytes.eq(ch, "。"), or(bytes.eq(ch, "；"), or(eq(c, 59), eq(c, 10))))));
+    返 若(isTerm, {
+      令 chunk = trimStr(bytes.slice(s, start, sub(i, start)));
+      令 acc2 = 若(bytes.len(chunk), ConsStr(chunk, acc), acc);
+      返 splitClauses(s, add(i, step), len, add(i, step), 0, 0, acc2);
+    }, splitClauses(s, add(i, step), len, start, pD2, inQ2, acc));
+  });
+}
+
+函 trimStr(s:Bytes) -> Bytes {
+  令 len = bytes.len(s);
+  令 a = trimLeftWs(s, 0, len);
+  令 b = trimRightWs(s, a, len);
+  返 bytes.slice(s, a, sub(b, a));
+}
+
+函 trimLeftWs(s:Bytes, i:i64, len:i64) -> i64 {
+  返 若(le(len, i), i,
+    若(or(isWsByte(bytes.get(s, i)), jStartsAt(s, i, "　")),
+      trimLeftWs(s, add(i, utf8Step(s, i)), len), i));
+}
+
+函 trimRightWs(s:Bytes, a:i64, b:i64) -> i64 {
+  返 若(le(b, a), a,
+    若(isWsByte(bytes.get(s, sub(b, 1))),
+      trimRightWs(s, a, sub(b, 1)), b));
+}
+
+// ---------- Deterministic Sketch Sub-Tokenizer (Longest-First Declared Names + Keywords) ----------
+
+型 STok {
+  STKw(w:Bytes);
+  STName(w:Bytes);
+  STNum(w:Bytes);
+  STPunct(w:Bytes);
+  STUnmapped(w:Bytes);
+}
+型 STokList { NilST; ConsST(head:STok, tail:STokList); }
+
+函 revSTokList(xs:STokList, acc:STokList) -> STokList {
+  返 配 xs { NilST => acc; ConsST(h, t) => revSTokList(t, ConsST(h, acc)); };
+}
+
+// Strip surrounding 「...」 if present.
+函 unquoteBracket(s:Bytes) -> Bytes {
+  令 ts = trimStr(s);
+  返 若(and(jStartsAt(ts, 0, "「"), le(6, bytes.len(ts))), {
+    令 inner = bytes.slice(ts, 3, sub(bytes.len(ts), 6));
+    返 若(jStartsAt(ts, sub(bytes.len(ts), 3), "」"), inner, ts);
+  }, ts);
+}
+
+// Extract paren body if clause has `...（body）` (fullwidth or ASCII parens).
+函 findCharPos(s:Bytes, pat:Bytes, i:i64) -> i64 {
+  令 len = bytes.len(s);
+  令 plen = bytes.len(pat);
+  返 若(or(isNeg(i), or(lt(len, i), lt(sub(len, i), plen))), -1,
+    若(jStartsAt(s, i, pat), i, findCharPos(s, pat, add(i, jMax(1, utf8Step(s, i))))));
+}
+
+// Key=Value parser inside Chinese attribute parentheses `（宗=Vessel，角=Substrate）`.
+函 extractParenBody(s:Bytes) -> Bytes {
+  令 pOpenFw = findCharPos(s, "（", 0);
+  令 pOpenAsc = findCharPos(s, "(", 0);
+  令 useFw = and(isNonNeg(pOpenFw), or(isNeg(pOpenAsc), lt(pOpenFw, pOpenAsc)));
+  令 openPos = 若(useFw, pOpenFw, pOpenAsc);
+  令 openLen = 若(useFw, 3, 1);
+  返 若(isNeg(openPos), "", {
+    令 pCloseFw = findCharPos(s, "）", add(openPos, openLen));
+    令 pCloseAsc = findCharPos(s, ")", add(openPos, openLen));
+    令 useCloseFw = and(isNonNeg(pCloseFw), or(isNeg(pCloseAsc), lt(pCloseFw, pCloseAsc)));
+    令 closePos = 若(useCloseFw, pCloseFw, pCloseAsc);
+    返 若(isNeg(closePos), "",
+      trimStr(bytes.slice(s, add(openPos, openLen), sub(closePos, add(openPos, openLen)))));
+  });
+}
+
+函 stripParenTail(s:Bytes) -> Bytes {
+  令 pOpenFw = findCharPos(s, "（", 0);
+  令 pOpenAsc = findCharPos(s, "(", 0);
+  令 useFw = and(isNonNeg(pOpenFw), or(isNeg(pOpenAsc), lt(pOpenFw, pOpenAsc)));
+  令 openPos = 若(useFw, pOpenFw, pOpenAsc);
+  返 若(isNeg(openPos), trimStr(s), trimStr(bytes.slice(s, 0, openPos)));
+}
+
+// Split by comma (both Chinese `、` / `，` and ASCII `,`).
+函 splitCommaItems(s:Bytes, i:i64, start:i64, inQuote:i64, pDepth:i64, acc:StrList) -> StrList {
+  令 len = bytes.len(s);
+  返 若(le(len, i), {
+    令 tail = trimStr(bytes.slice(s, start, sub(len, start)));
+    返 revStrList(若(bytes.len(tail), ConsStr(tail, acc), acc), NilStr);
+  }, {
+    令 step = utf8Step(s, i);
+    令 ch = bytes.slice(s, i, step);
+    令 c = bytes.get(s, i);
+    令 inQ2 = 若(bytes.eq(ch, "「"), 1, 若(bytes.eq(ch, "」"), 0, inQuote));
+    令 pD2 = 若(inQ2, pDepth,
+      若(or(eq(c, 40), bytes.eq(ch, "（")), add(pDepth, 1),
+      若(or(eq(c, 41), bytes.eq(ch, "）")), jSatSub(pDepth, 1), pDepth)));
+    令 isSep = and(eq(inQ2, 0), and(eq(pD2, 0),
+      or(eq(c, 44), or(bytes.eq(ch, "、"), bytes.eq(ch, "，")))));
+    返 若(isSep, {
+      令 part = trimStr(bytes.slice(s, start, sub(i, start)));
+      返 splitCommaItems(s, add(i, step), add(i, step), 0, 0,
+        若(bytes.len(part), ConsStr(part, acc), acc));
+    }, splitCommaItems(s, add(i, step), start, inQ2, pD2, acc));
+  });
+}
+
+// Parse attr key=value inside paren item.
+函 attrLookup(items:StrList, key:Bytes, fallback:Bytes) -> Bytes {
+  返 配 items {
+    NilStr => fallback;
+    ConsStr(h, t) => {
+      令 eqPos = findCharPos(h, "=", 0);
+      返 若(isNeg(eqPos), attrLookup(t, key, fallback), {
+        令 k = trimStr(bytes.slice(h, 0, eqPos));
+        令 v = unquoteBracket(trimStr(bytes.slice(h, add(eqPos, 1), sub(bytes.len(h), add(eqPos, 1)))));
+        返 若(bytes.eq(k, key), v, attrLookup(t, key, fallback));
+      });
+    };
+  };
+}
+
+// Find matching closed prefix of length up to 4 CJK chars, else 0.
+函 matchMultiKwAt(s:Bytes, i:i64) -> Bytes {
+  令 rem = sub(bytes.len(s), i);
+  返 若(and(le(12, rem), jStartsAt(s, i, "当且仅当")), "当且仅当",
+    若(and(le(6, rem), jStartsAt(s, i, "盖然")), "盖然",
+    若(and(le(6, rem), jStartsAt(s, i, "复缺")), "复缺",
+    若(and(le(6, rem), jStartsAt(s, i, "未知")), "未知",
+    若(and(le(6, rem), jStartsAt(s, i, "而后")), "而后",
+    若(and(le(6, rem), jStartsAt(s, i, "继而")), "继而",
+    若(and(le(6, rem), jStartsAt(s, i, "唯见")), "唯见",
+    若(and(le(6, rem), jStartsAt(s, i, "移境")), "移境",
+    若(and(le(6, rem), jStartsAt(s, i, "每岁")), "每岁",
+    若(and(le(6, rem), jStartsAt(s, i, "每步")), "每步",
+    若(and(le(6, rem), jStartsAt(s, i, "断链")), "断链",
+    若(and(le(6, rem), jStartsAt(s, i, "小于")), "小于",
+    若(and(le(6, rem), jStartsAt(s, i, "大于")), "大于",
+    若(and(le(6, rem), jStartsAt(s, i, "不逾")), "不逾", ""))))))))))))));
+}
+
+// Longest match over declared local names table.
+函 matchLongestName(s:Bytes, i:i64, names:StrList, best:Bytes) -> Bytes {
+  返 配 names {
+    NilStr => best;
+    ConsStr(nm, rest) => {
+      令 nlen = bytes.len(nm);
+      令 fits = and(lt(bytes.len(best), nlen), jStartsAt(s, i, nm));
+      返 matchLongestName(s, i, rest, 若(fits, nm, best));
+    };
+  };
+}
+
+// Parse simple integer literal prefix starting at i. Returns empty string if float encountered -> err!
+函 scanDigits(s:Bytes, i:i64, start:i64) -> Bytes {
+  令 len = bytes.len(s);
+  返 若(le(len, i), bytes.slice(s, start, sub(i, start)),
+    若(isAsciiDigit(bytes.get(s, i)), scanDigits(s, add(i, 1), start),
+      若(eq(bytes.get(s, i), 46),
+        若(lt(add(i, 1), len),
+          若(isAsciiDigit(bytes.get(s, add(i, 1))), "E-NO-FLOATS", bytes.slice(s, start, sub(i, start))),
+          bytes.slice(s, start, sub(i, start))),
+        bytes.slice(s, start, sub(i, start)))));
+}
+
+// ---------- Parser State & Clause Builders ----------
+
+型 SketchParseState {
+  SPS(
+    unitId:Bytes,
+    modeKind:Bytes,
+    modeLevel:i64,
+    declNames:StrList,
+    carriers:CarrierList,
+    ops:OpList,
+    guards:GuardList,
+    debts:DebtList,
+    retired:RetiredList,
+    unmapped:StrList,
+    metaForks:StrList,
+    constraints:JsonList,
+    drops:DroppedList,
+    hasS2:i64,
+    err:Bytes
+  );
+}
+
+函 carrierIdByLabel(cs:CarrierList, lbl:Bytes) -> Bytes {
+  返 配 cs {
+    NilCar => lbl;
+    ConsCar(h, t) => 配 h { CarrierAt(id, l, srt, rl, st, obs, attrs) =>
+      若(or(bytes.eq(l, lbl), bytes.eq(id, lbl)), id, carrierIdByLabel(t, lbl)); };
+  };
+}
+
+函 addDeclaredName(names:StrList, nm:Bytes) -> StrList {
+  返 若(or(eq(bytes.len(nm), 0), strListContains(names, nm)), names, ConsStr(nm, names));
+}
+
+// Check if unquoted bare `当` outside parens/allowed compounds, or `如` (Rule 2 unmapped_yet).
+函 scanFirewallTokens(s:Bytes, i:i64, inQuote:i64, pDepth:i64, hasDang:i64, hasRu:i64) -> IntPair {
+  令 len = bytes.len(s);
+  返 若(le(len, i), PairI(hasDang, hasRu), {
+    令 step = utf8Step(s, i);
+    令 ch = bytes.slice(s, i, step);
+    令 inQ2 = 若(bytes.eq(ch, "「"), 1, 若(bytes.eq(ch, "」"), 0, inQuote));
+    令 pD2 = 若(inQ2, pDepth,
+      若(or(bytes.eq(ch, "("), bytes.eq(ch, "（")), add(pDepth, 1),
+      若(or(bytes.eq(ch, ")"), bytes.eq(ch, "）")), jSatSub(pDepth, 1), pDepth)));
+    令 isAllowedDangCompound = or(jStartsAt(s, i, "当下"),
+      or(jStartsAt(s, i, "当今"), or(jStartsAt(s, i, "担当"),
+      or(jStartsAt(s, i, "稳当"), jStartsAt(s, i, "当代")))));
+    返 若(or(inQ2, lt(0, pD2)), scanFirewallTokens(s, add(i, step), inQ2, pD2, hasDang, hasRu),
+      若(jStartsAt(s, i, "当且仅当"),
+        scanFirewallTokens(s, add(i, 12), 0, 0, hasDang, hasRu),
+      若(isAllowedDangCompound,
+        scanFirewallTokens(s, add(i, 6), 0, 0, hasDang, hasRu),
+        scanFirewallTokens(s, add(i, step), 0, 0,
+          or(hasDang, bytes.eq(ch, "当")),
+          or(hasRu, bytes.eq(ch, "如"))))));
+  });
+}
+
+// Parse simple B0PredExpr from clause text (handles `则` imp, `或`, `而`/`且`, `非`/`不`, comparisons, or var).
+函 parseSimpleB0Pred(raw:Bytes) -> JsonVal {
+  令 s0 = trimStr(raw);
+  令 s = 若(jStartsAt(s0, 0, "越"), trimStr(bytes.slice(s0, 3, sub(bytes.len(s0), 3))),
+    若(jStartsAt(s0, 0, "若"), trimStr(bytes.slice(s0, 3, sub(bytes.len(s0), 3))), s0));
+  令 pZe = findCharPos(s, "则", 0);
+  返 若(isNonNeg(pZe), {
+    令 lhs = parseSimpleB0Pred(bytes.slice(s, 0, pZe));
+    令 rhs = parseSimpleB0Pred(bytes.slice(s, add(pZe, 3), sub(bytes.len(s), add(pZe, 3))));
+    返 JObj(ConsJF("op", JStr("imp"), ConsJF("left", lhs, ConsJF("right", rhs, NilJF))));
+  }, 若(jContains(s, "或"), {
+    令 p = findCharPos(s, "或", 0);
+    令 lhs = parseSimpleB0Pred(bytes.slice(s, 0, p));
+    令 rhs = parseSimpleB0Pred(bytes.slice(s, add(p, 3), sub(bytes.len(s), add(p, 3))));
+    返 JObj(ConsJF("op", JStr("or"), ConsJF("args", JArr(ConsJ(lhs, ConsJ(rhs, NilJ))), NilJF)));
+  }, 若(or(jContains(s, "而"), jContains(s, "且")), {
+    令 p1 = findCharPos(s, "而", 0);
+    令 p2 = findCharPos(s, "且", 0);
+    令 p = 若(isNonNeg(p1), p1, p2);
+    令 lhs = parseSimpleB0Pred(bytes.slice(s, 0, p));
+    令 rhs = parseSimpleB0Pred(bytes.slice(s, add(p, 3), sub(bytes.len(s), add(p, 3))));
+    返 JObj(ConsJF("op", JStr("and"), ConsJF("args", JArr(ConsJ(lhs, ConsJ(rhs, NilJ))), NilJF)));
+  }, 若(or(jStartsAt(s, 0, "非"), jStartsAt(s, 0, "不")), {
+    令 arg = parseSimpleB0Pred(bytes.slice(s, 3, sub(bytes.len(s), 3)));
+    返 JObj(ConsJF("op", JStr("not"), ConsJF("arg", arg, NilJF)));
+  }, parseCmpOrVar(s)))));
+}
+
+函 parseArithAtom(raw:Bytes) -> JsonVal {
+  令 s = unquoteBracket(trimStr(raw));
+  令 len = bytes.len(s);
+  返 若(eq(len, 0),
+    JObj(ConsJF("op", JStr("var"), ConsJF("name", JStr(""), ConsJF("sort", JStr("Rat"), NilJF)))),
+    若(isAsciiDigit(bytes.get(s, 0)),
+      JObj(ConsJF("op", JStr("rat"), ConsJF("num", JStr(s), ConsJF("den", JStr("1"), NilJF)))),
+      JObj(ConsJF("op", JStr("var"), ConsJF("name", JStr(s), ConsJF("sort", JStr("Rat"), NilJF))))));
+}
+
+函 parseCmpOrVar(s:Bytes) -> JsonVal {
+  令 pLe = findCharPos(s, "<=", 0);
+  令 pGe = findCharPos(s, ">=", 0);
+  令 pNe = findCharPos(s, "!=", 0);
+  令 pLt = findCharPos(s, "<", 0);
+  令 pGt = findCharPos(s, ">", 0);
+  令 pEq = findCharPos(s, "=", 0);
+  令 pZhLt = findCharPos(s, "小于", 0);
+  令 pZhGt = findCharPos(s, "大于", 0);
+  令 pZhLe = findCharPos(s, "不逾", 0);
+  返 若(isNonNeg(pLe), mkCmpNode("le", s, pLe, 2),
+    若(isNonNeg(pGe), mkCmpNode("ge", s, pGe, 2),
+    若(isNonNeg(pNe), mkCmpNode("ne", s, pNe, 2),
+    若(isNonNeg(pEq), mkCmpNode("eq", s, pEq, 1),
+    若(isNonNeg(pLt), mkCmpNode("lt", s, pLt, 1),
+    若(isNonNeg(pGt), mkCmpNode("gt", s, pGt, 1),
+    若(isNonNeg(pZhLt), mkCmpNode("lt", s, pZhLt, 6),
+    若(isNonNeg(pZhGt), mkCmpNode("gt", s, pZhGt, 6),
+    若(isNonNeg(pZhLe), mkCmpNode("le", s, pZhLe, 6),
+      JObj(ConsJF("op", JStr("var"), ConsJF("name", JStr(unquoteBracket(s)), ConsJF("sort", JStr("Bool"), NilJF)))))))))))));
+}
+
+函 mkCmpNode(opName:Bytes, s:Bytes, pos:i64, sepLen:i64) -> JsonVal {
+  令 l = parseArithAtom(bytes.slice(s, 0, pos));
+  令 r = parseArithAtom(bytes.slice(s, add(pos, sepLen), sub(bytes.len(s), add(pos, sepLen))));
+  返 JObj(ConsJF("op", JStr(opName), ConsJF("left", l, ConsJF("right", r, NilJF))));
+}
+
+// Parse one clause into updated SketchParseState.
+函 parseOneClause(cl:Bytes, st:SketchParseState) -> SketchParseState {
+  令 s = trimStr(cl);
+  返 若(eq(bytes.len(s), 0), st, 配 st {
+    SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+      // Reject floats anywhere in clause (outside quotes handled simply on digits)
+      令 floatHit = scanFloatLiteral(s, 0, 0);
+      返 若(floatHit, SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, "E-NO-FLOATS"),
+        // Check clause head deterministically
+        若(jStartsAt(s, 0, "境"), parseHorizonClause(s, st),
+        若(jStartsAt(s, 0, "器"), parseCarrierClause(s, "Vessel", "Substrate", st),
+        若(jStartsAt(s, 0, "者"), parseCarrierClause(s, "Agent", "Taker", st),
+        若(jStartsAt(s, 0, "观"), parseObserveClause(s, st),
+        若(jStartsAt(s, 0, "盖然"), parseLueGuardClause(s, st),
+        若(jStartsAt(s, 0, "必"), parseNecessityClause(s, st),
+        若(jStartsAt(s, 0, "未知"), parseUnknownClause(s, st),
+        若(jStartsAt(s, 0, "缺"), parseUnknownClause(s, st),
+        若(jStartsAt(s, 0, "愿"), parseNormativeClause(s, st),
+        若(jStartsAt(s, 0, "读"), parseReadingClause(s, st),
+        若(jStartsAt(s, 0, "继而"), parseRetireClause(s, st),
+        若(jStartsAt(s, 0, "移境"), parseShiftHorizonClause(s, st),
+        若(jStartsAt(s, 0, "探"), parseProbeClause(s, st),
+        若(jStartsAt(s, 0, "问"), st,
+        parseActionOrResidueClause(s, st))))))))))))))));
+    };
+  });
+}
+
+函 scanFloatLiteral(s:Bytes, i:i64, inQuote:i64) -> i64 {
+  令 len = bytes.len(s);
+  返 若(le(len, i), 0, {
+    令 step = utf8Step(s, i);
+    令 ch = bytes.slice(s, i, step);
+    令 inQ2 = 若(bytes.eq(ch, "「"), 1, 若(bytes.eq(ch, "」"), 0, inQuote));
+    令 isFl = 若(and(eq(inQ2, 0), and(lt(0, i), lt(add(i, 1), len))),
+      若(eq(bytes.get(s, i), 46),
+        and(isAsciiDigit(bytes.get(s, sub(i, 1))), isAsciiDigit(bytes.get(s, add(i, 1)))), 0),
+      0);
+    返 若(isFl, 1, scanFloatLiteral(s, add(i, step), inQ2));
+  });
+}
+
+函 parseHorizonClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 pBody = trimStr(bytes.slice(s, 3, sub(bytes.len(s), 3)));
+    令 pCol = findCharPos(pBody, "：", 0);
+    令 pBody2 = 若(eq(pCol, 0), trimStr(bytes.slice(pBody, 3, sub(bytes.len(pBody), 3))), pBody);
+    令 pItems = splitCommaItems(extractParenBody(pBody2), 0, 0, 0, 0, NilStr);
+    令 newLvl = bytesToInt(attrLookup(pItems, "格", intToBytes(ml)), ml);
+    令 rawName = unquoteBracket(stripParenTail(pBody2));
+    令 uid2 = 若(bytes.len(rawName), rawName, uid);
+    返 SPS(uid2, mk, newLvl, addDeclaredName(decls, uid2), cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 parseCarrierClause(s:Bytes, defSort:Bytes, defRole:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 body = trimStr(bytes.slice(s, 3, sub(bytes.len(s), 3)));
+    令 pItems = splitCommaItems(extractParenBody(body), 0, 0, 0, 0, NilStr);
+    令 lbl = unquoteBracket(stripParenTail(body));
+    令 srt = attrLookup(pItems, "宗", defSort);
+    令 role = attrLookup(pItems, "角", defRole);
+    令 cStr = attrLookup(pItems, "位", "S1");
+    令 cid = attrLookup(pItems, "代", bytes.concat("c_", intToBytes(lenCarriers(cs))));
+    令 newC = CarrierAt(cid, lbl, srt, role, cStr, 1, JNull);
+    返 SPS(uid, mk, ml, addDeclaredName(decls, lbl), ConsCar(newC, cs), os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 parseObserveClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 rest = trimStr(bytes.slice(s, 3, sub(bytes.len(s), 3)));
+    令 pItems = splitCommaItems(extractParenBody(rest), 0, 0, 0, 0, NilStr);
+    令 head = stripParenTail(rest);
+    // Support `观：X` or `观 X 唯见 Y` or `观 唯见假面`
+    令 pCol = findCharPos(head, "：", 0);
+    令 body = 若(eq(pCol, 0), trimStr(bytes.slice(head, 3, sub(bytes.len(head), 3))), head);
+    令 pWei = findCharPos(body, "唯见", 0);
+    令 obsLbl = unquoteBracket(若(isNonNeg(pWei), trimStr(bytes.slice(body, 0, pWei)), body));
+    令 obsName = 若(bytes.len(obsLbl), obsLbl, "观者");
+    令 targetLbl = unquoteBracket(若(isNonNeg(pWei), trimStr(bytes.slice(body, add(pWei, 6), sub(bytes.len(body), add(pWei, 6)))), body));
+    令 cid = attrLookup(pItems, "代", bytes.concat("obs_", intToBytes(lenCarriers(cs))));
+    令 cObs = CarrierAt(cid, obsName, "Observer", "Observer", "S1", 1, JNull);
+    令 cs2 = ConsCar(cObs, cs);
+    令 opId = bytes.concat("op_", intToBytes(lenOps(os)));
+    令 dstId = carrierIdByLabel(cs2, targetLbl);
+    令 newOp = OpAt(opId, "OBSERVE", "观", ConsStr(cid, NilStr), ConsStr(dstId, NilStr), "OBSERVING", "", "S1", JNull, JNull, JNull, -1);
+    返 SPS(uid, mk, ml, addDeclaredName(decls, obsName), cs2, ConsOp(newOp, os), gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 stripAllCornerQuotes(s:Bytes, i:i64, acc:Vec) -> Bytes {
+  令 len = bytes.len(s);
+  返 若(le(len, i), vec.bytes(acc), {
+    令 step = utf8Step(s, i);
+    令 ch = bytes.slice(s, i, step);
+    令 acc2 = 若(or(bytes.eq(ch, "「"), bytes.eq(ch, "」")), acc, vec.append(acc, ch));
+    返 stripAllCornerQuotes(s, add(i, step), acc2);
+  });
+}
+
+函 stripQuotesStrList(xs:StrList, acc:StrList) -> StrList {
+  返 配 xs {
+    NilStr => revStrList(acc, NilStr);
+    ConsStr(h, t) => stripQuotesStrList(t, ConsStr(stripAllCornerQuotes(h, 0, vec.new(32)), acc));
+  };
+}
+
+函 parseLueGuardClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 pb = extractParenBody(s);
+    // Expected: 于<scope>，越<inv_list>则复缺
+    令 pYue = findCharPos(pb, "越", 0);
+    令 pZe = findCharPos(pb, "则复缺", 0);
+    令 rawScope = 若(isNonNeg(pYue), trimStr(bytes.slice(pb, 0, pYue)), pb);
+    令 scope1 = 若(jStartsAt(rawScope, 0, "于"), trimStr(bytes.slice(rawScope, 3, sub(bytes.len(rawScope), 3))), rawScope);
+    令 scope2 = unquoteBracket(trimCommaTail(scope1));
+    令 rawInv = 若(and(isNonNeg(pYue), isNonNeg(pZe)),
+      若(le(add(pYue, 3), pZe), trimStr(bytes.slice(pb, add(pYue, 3), sub(pZe, add(pYue, 3)))), ""), "");
+    令 invItemsRaw = splitCommaItems(rawInv, 0, 0, 0, 0, NilStr);
+    令 invItems = stripQuotesStrList(invItemsRaw, NilStr);
+    令 invExprs = parseB0List(invItems, NilJ);
+    令 pClose = findCharPos(s, "）", 0);
+    令 tailPredStr = 若(isNonNeg(pClose), trimStr(bytes.slice(s, add(pClose, 3), sub(bytes.len(s), add(pClose, 3)))), "");
+    令 predExpr = 若(bytes.len(tailPredStr), parseSimpleB0Pred(tailPredStr),
+      JObj(ConsJF("op", JStr("const"), ConsJF("value", JBool(1), NilJF))));
+    令 ng = GuardAt(scope2, predExpr, invExprs, 0, invItems, scope2, 1, "yan", 0);
+    返 SPS(uid, "yan", 0, decls, cs, os, ConsGuard(ng, gs), ds, rs, unm, forks, cstrs, drps, 1, err);
+  }; };
+}
+
+函 trimCommaTail(s:Bytes) -> Bytes {
+  令 len = bytes.len(s);
+  返 若(and(le(3, len), jStartsAt(s, sub(len, 3), "，")), bytes.slice(s, 0, sub(len, 3)), s);
+}
+
+函 parseB0List(xs:StrList, acc:JsonList) -> JsonList {
+  返 配 xs {
+    NilStr => revJsonList(acc, NilJ);
+    ConsStr(h, t) => parseB0List(t, ConsJ(parseSimpleB0Pred(h), acc));
+  };
+}
+
+函 parseNecessityClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 body = trimStr(bytes.slice(s, 3, sub(bytes.len(s), 3)));
+    令 pred = parseSimpleB0Pred(body);
+    返 SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, ConsJ(pred, cstrs), drps, hs2, err);
+  }; };
+}
+
+函 parseUnknownClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 pb = extractParenBody(s);
+    令 slot = unquoteBracket(若(bytes.len(pb), pb, stripParenTail(s)));
+    令 isHShift = jStartsAt(slot, 0, "?horizon_shift:");
+    令 mk2 = 若(isHShift, "yan", mk);
+    令 ml2 = 若(isHShift, 0, ml);
+    令 d = DebtAt(slot, "MISSING_PREMISE", "命", mk2, ml2, NilStr, 1, 0, JNull, "open_locus_sketch");
+    返 SPS(uid, mk2, ml2, decls, cs, os, gs, ConsDebt(d, ds), rs, unm, forks, cstrs, drps, or(hs2, isHShift), err);
+  }; };
+}
+
+函 parseNormativeClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 op = OpAt(bytes.concat("op_", intToBytes(lenOps(os))), "NORMATIVE_STANCE", "愿",
+      NilStr, NilStr, "OBSERVING", "", "S3", JNull, JNull, JNull, -1);
+    返 SPS(uid, "yuan", 0, decls, cs, ConsOp(op, os), gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 parseReadingClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 op = OpAt(bytes.concat("op_", intToBytes(lenOps(os))), "ISOLATED_READING", "读",
+      NilStr, NilStr, "OBSERVING", "", "U", JNull, JNull, JNull, -1);
+    返 SPS(uid, "du", 0, decls, cs, ConsOp(op, os), gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 parseRetireClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 pred = unquoteBracket(stripParenTail(trimStr(bytes.slice(s, 6, sub(bytes.len(s), 6)))));
+    令 ret = RetAt(pred, "继而", ConsStr(pred, NilStr));
+    返 SPS(uid, mk, ml, decls, cs, os, gs, ds, ConsRet(ret, rs), unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 parseProbeClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 op = OpAt(bytes.concat("op_", intToBytes(lenOps(os))), "PROBE", "探",
+      NilStr, NilStr, "OBSERVING", "", "S1", JNull, JNull, JNull, -1);
+    返 SPS(uid, mk, ml, decls, cs, ConsOp(op, os), gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+  }; };
+}
+
+函 parseShiftHorizonClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 body0 = stripParenTail(trimStr(bytes.slice(s, 6, sub(bytes.len(s), 6))));
+    令 scope = unquoteBracket(若(jStartsAt(body0, 0, "至"), trimStr(bytes.slice(body0, 3, sub(bytes.len(body0), 3))), body0));
+    令 d = DebtAt(bytes.concat("?horizon_shift:", 若(bytes.len(scope), scope, uid)),
+      "MISSING_PREMISE", "命", "yan", 0, NilStr, 1, 0, JNull, "open_locus_sketch");
+    返 SPS(uid, "yan", 0, decls, cs, os, gs, ConsDebt(d, ds), rs, unm, forks, cstrs, drps, 1, err);
+  }; };
+}
+
+// Parse ActionDynamics (`<src> [每步] <verb> <dst>（极=...,步=...）`) or record dropped residue cleanly!
+函 findFirstVerbAt(s:Bytes, i:i64, inQuote:i64) -> IntPair {
+  令 len = bytes.len(s);
+  返 若(le(len, i), PairI(-1, 0), {
+    令 step = utf8Step(s, i);
+    令 ch = bytes.slice(s, i, step);
+    令 inQ2 = 若(bytes.eq(ch, "「"), 1, 若(bytes.eq(ch, "」"), 0, inQuote));
+    令 isVerb = and(eq(inQ2, 0),
+      or(or(bytes.eq(ch, "耗"), or(bytes.eq(ch, "取"), or(bytes.eq(ch, "补"), bytes.eq(ch, "护")))),
+      or(or(bytes.eq(ch, "止"), or(bytes.eq(ch, "禁"), or(bytes.eq(ch, "抓"), bytes.eq(ch, "施")))),
+      or(or(bytes.eq(ch, "合"), or(bytes.eq(ch, "展"), or(bytes.eq(ch, "化"), bytes.eq(ch, "分")))),
+      or(or(bytes.eq(ch, "储"), or(bytes.eq(ch, "观"), or(bytes.eq(ch, "保"), bytes.eq(ch, "删")))),
+      or(bytes.eq(ch, "改"), or(bytes.eq(ch, "迭"), bytes.eq(ch, "称"))))))));
+    返 若(isVerb, PairI(i, step), findFirstVerbAt(s, add(i, step), inQ2));
+  });
+}
+
+函 parseActionOrResidueClause(s:Bytes, st:SketchParseState) -> SketchParseState {
+  返 配 st { SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) => {
+    令 pItems = splitCommaItems(extractParenBody(s), 0, 0, 0, 0, NilStr);
+    令 head = stripParenTail(s);
+    令 verbPos = findFirstVerbAt(head, 0, 0);
+    返 配 verbPos { PairI(vp, vlen) =>
+      若(isNeg(vp), {
+        // Rhetorical filler vs unknown token disclosure (`dropped_terms` + `unmapped_tokens`)
+        令 isFill = or(bytes.eq(head, "也"), or(bytes.eq(head, "矣"), or(bytes.eq(head, "夫"), bytes.eq(head, "哉"))));
+        令 dr = DropAt(head, 若(isFill, "RHETORICAL_MODIFIER", "UNPARSED_CLAUSE"), eq(isFill, 0), eq(isFill, 0));
+        令 unm2 = 若(isFill, unm, ConsStr(head, unm));
+        返 SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm2, forks, cstrs, ConsDrop(dr, drps), hs2, err);
+      }, {
+        令 gl = bytes.slice(head, vp, vlen);
+        令 rawSrc = trimStr(bytes.slice(head, 0, vp));
+        令 rawDstFull = trimStr(bytes.slice(head, add(vp, vlen), sub(bytes.len(head), add(vp, vlen))));
+        令 pDstSp = findCharPos(rawDstFull, " ", 0);
+        令 pDstCom = findCharPos(rawDstFull, "，", 0);
+        令 dstCut = 若(and(isNonNeg(pDstSp), isNonNeg(pDstCom)), jMin(pDstSp, pDstCom),
+          若(isNonNeg(pDstSp), pDstSp, pDstCom));
+        令 rawDst = 若(isNonNeg(dstCut), trimStr(bytes.slice(rawDstFull, 0, dstCut)), rawDstFull);
+        // Detect negator before verb (e.g., `不得补`, `不抓`, `非`)
+        令 hasNeg = or(jContains(rawSrc, "不"), jContains(rawSrc, "非"));
+        令 srcClean = unquoteBracket(stripStepMods(rawSrc));
+        令 dstClean = unquoteBracket(stripStepMods(rawDst));
+        令 srcId = carrierIdByLabel(cs, srcClean);
+        令 dstId = carrierIdByLabel(cs, dstClean);
+        令 defPol = 若(hasNeg, "PREVENTING",
+          若(or(bytes.eq(gl, "补"), or(bytes.eq(gl, "护"), or(bytes.eq(gl, "止"), or(bytes.eq(gl, "禁"), bytes.eq(gl, "保"))))),
+            "PREVENTING",
+          若(or(bytes.eq(gl, "观"), or(bytes.eq(gl, "储"), or(bytes.eq(gl, "分"), or(bytes.eq(gl, "展"), bytes.eq(gl, "称"))))),
+            "OBSERVING", "ENACTING")));
+        令 pol = attrLookup(pItems, "极", defPol);
+        令 bop = attrLookup(pItems, "算", inferB0OpFromGlyph(gl));
+        令 oStr = attrLookup(pItems, "层", "S1");
+        令 oid = attrLookup(pItems, "代", bytes.concat("op_", intToBytes(lenOps(os))));
+        令 tstep = bytesToInt(attrLookup(pItems, "步", "-1"), -1);
+        令 srcs = 若(bytes.len(srcId), ConsStr(srcId, NilStr), NilStr);
+        令 dsts = 若(bytes.len(dstId), ConsStr(dstId, NilStr), NilStr);
+        令 newOp = OpAt(oid, bop, gl, srcs, dsts, pol, "", oStr, JNull, JNull, JNull, tstep);
+        返 SPS(uid, mk, ml, decls, cs, ConsOp(newOp, os), gs, ds, rs, unm, forks, cstrs, drps, hs2, err);
+      });
+    };
+  }; };
+}
+
+函 stripStepMods(s:Bytes) -> Bytes {
+  令 len = bytes.len(s);
+  返 若(and(le(6, len), jStartsAt(s, sub(len, 6), "每步")), trimStr(bytes.slice(s, 0, sub(len, 6))),
+    若(and(le(6, len), jStartsAt(s, sub(len, 6), "每岁")), trimStr(bytes.slice(s, 0, sub(len, 6))),
+    若(and(le(3, len), jStartsAt(s, sub(len, len), "")), s, s)));
+}
+
+函 parseClausesLoop(xs:StrList, st:SketchParseState) -> SketchParseState {
+  返 配 xs {
+    NilStr => st;
+    ConsStr(h, t) => {
+      令 next = parseOneClause(h, st);
+      返 配 next { SPS(u, m, ml, d, c, o, g, db, r, un, f, ct, dr, hs2, err) =>
+        若(bytes.len(err), next, parseClausesLoop(t, next)); };
+    };
+  };
+}
+
+// Entrypoint op=1: parse_sketch UTF-8 骨架文 -> normalized SitOpGraph JSON.
+函 parseSketchJson(src:Bytes) -> Bytes {
+  令 trimS = trimStr(src);
+  令 rawText = 若(jStartsAt(trimS, 0, "{"), {
+    令 jv = jParse(trimS);
+    返 jAsStr(jField(jv, "sketch"), jAsStr(jField(jv, "source_sketch_wen"), jAsStr(jField(jv, "text"), trimS)));
+  }, trimS);
+  返 vec.bytes(graphToJsonVec(vec.new(256), parseSketchToGraph(rawText)));
+}
+
+函 parseSketchToGraph(rawText:Bytes) -> SitopGraph {
+  令 fw = scanFirewallTokens(rawText, 0, 0, 0, 0, 0);
+  令 hasDang = 配 fw { PairI(d, r) => d; };
+  令 hasRu = 配 fw { PairI(d, r) => r; };
+  令 cls = splitClauses(rawText, 0, bytes.len(rawText), 0, 0, 0, NilStr);
+  令 initSt = SPS("sitop_unit", "li", 0, NilStr, NilCar, NilOp, NilGuard, NilDebt, NilRet, NilStr, NilStr, NilJ, NilDrop, 0, "");
+  令 st1 = parseClausesLoop(cls, initSt);
+  返 配 st1 {
+    SPS(uid, mk, ml, decls, cs, os, gs, ds, rs, unm, forks, cstrs, drps, hs2, err) =>
+      若(bytes.len(err), emptyGraphErr(err), {
+        令 forks2 = 若(hasDang, ConsStr("FW2-DANG-LEAK:bare_当", forks), forks);
+        令 unm2 = 若(hasRu, ConsStr("如", unm), unm);
+        令 ds1 = 若(hasDang, ConsDebt(DebtAt("?op_当", "FW2_METAFORK", "命", "yan", 0, NilStr, 1, 0, JNull, "bare_当_forbidden"), ds), ds);
+        令 ds2 = 若(hasRu, ConsDebt(DebtAt("?op_如", "UNMAPPED_YET", "命", "li", 0, NilStr, 1, 0, JNull, "rule2_preserve_如"), ds1), ds1);
+        令 mk2 = 若(bytes.eq(mk, "yuan"), "yuan",
+          若(bytes.eq(mk, "du"), "du",
+          若(or(bytes.eq(mk, "yan"), or(lt(0, lenGuards(gs)), hasDang)), "yan", "li")));
+        令 ml2 = 若(bytes.eq(mk2, "li"), ml, 0);
+        令 ms2 = modeStratumOf(mk2, ml2);
+        令 hasOpen = or(lt(0, lenDebts(ds2)), or(lt(0, lenStrList(unm2)), lt(0, lenStrList(forks2))));
+        令 hasRet = lt(0, lenRetired(rs));
+        令 fk2 = 若(hasRet, "StepRetired",
+          若(hasOpen, "QueV",
+          若(lt(0, lenGuards(gs)), "LueV", "DingV")));
+        令 ep2 = 若(bytes.eq(fk2, "DingV"), "定", 若(bytes.eq(fk2, "LueV"), "略", "缺"));
+        令 hs2Final = or(hs2, or(bytes.eq(mk2, "yan"), lt(0, lenGuards(gs))));
+        令 gRaw = GraphAt(uid, mk2, ml2, ms2, ep2, fk2, -1, ml2,
+          revStrList(unm2, NilStr), revGuards(gs, NilGuard), revRetired(rs, NilRet),
+          revDebts(ds2, NilDebt), revStrList(forks2, NilStr), hs2Final, 0, JStr("wenli-sitop-v1"),
+          "L1_NATIVE_WEN", rawText, revCarriers(cs, NilCar), revOps(os, NilOp),
+          revJsonList(cstrs, NilJ), revDrops(drps, NilDrop), "");
+        返 normalizeGraph(gRaw);
+      });
+  };
+}
+
+// ---------- Canonical Pretty-Printer (op=2: SitOpGraph -> 骨架文) ----------
+
+函 printB0PredVec(out:Vec, expr:JsonVal, depth:i64) -> Vec {
+  返 若(lt(24, depth), vec.append(out, "未知"), {
+    令 op = jAsStr(jField(expr, "op"), "");
+    返 若(bytes.eq(op, "var"), pushWrappedLabel(out, jAsStr(jField(expr, "name"), "x")),
+      若(bytes.eq(op, "rat"), vec.append(out, jAsStr(jField(expr, "num"), "0")),
+      若(bytes.eq(op, "const"), {
+        令 cv = jField(expr, "value");
+        返 配 cv {
+          JBool(b) => vec.append(out, 若(b, "固", "悖"));
+          JInt(n) => pushInt(out, n);
+          JStr(s) => pushWrappedLabel(out, s);
+          JNull => vec.append(out, "0"); JArr(va) => vec.append(out, "0");
+          JObj(vo) => vec.append(out, jAsStr(jField(cv, "num"), "0")); JErr(ve) => vec.append(out, "0");
+        };
+      },
+      若(bytes.eq(op, "not"), printB0PredVec(vec.append(out, "非"), jField(expr, "arg"), add(depth, 1)),
+      若(bytes.eq(op, "and"), printB0ListVec(out, jAsArr(jField(expr, "args")), "而", 0, add(depth, 1)),
+      若(bytes.eq(op, "or"), printB0ListVec(out, jAsArr(jField(expr, "args")), "或", 0, add(depth, 1)),
+      若(bytes.eq(op, "imp"), {
+        令 o1 = printB0PredVec(out, jField(expr, "left"), add(depth, 1));
+        令 o2 = vec.append(o1, "则");
+        返 printB0PredVec(o2, jField(expr, "right"), add(depth, 1));
+      },
+      若(or(bytes.eq(op, "lt"), or(bytes.eq(op, "le"), or(bytes.eq(op, "gt"), or(bytes.eq(op, "ge"), or(bytes.eq(op, "eq"), bytes.eq(op, "ne")))))), {
+        令 sym = 若(bytes.eq(op, "lt"), "<", 若(bytes.eq(op, "le"), "<=",
+          若(bytes.eq(op, "gt"), ">", 若(bytes.eq(op, "ge"), ">=", 若(bytes.eq(op, "eq"), "=", "!=")))));
+        令 o1 = printB0PredVec(out, jField(expr, "left"), add(depth, 1));
+        令 o2 = vec.append(o1, sym);
+        返 printB0PredVec(o2, jField(expr, "right"), add(depth, 1));
+      }, pushWrappedLabel(out, jAsStr(jField(expr, "name"), "态"))))))))));
+  });
+}
+
+函 printB0ListVec(out:Vec, xs:JsonList, sep:Bytes, idx:i64, depth:i64) -> Vec {
+  返 配 xs {
+    NilJ => out;
+    ConsJ(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.append(out, sep));
+      返 printB0ListVec(printB0PredVec(o1, h, depth), t, sep, add(idx, 1), depth);
+    };
+  };
+}
+
+函 printCarriersSketch(out:Vec, cs:CarrierList) -> Vec {
+  返 配 cs {
+    NilCar => out;
+    ConsCar(h, t) => 配 h { CarrierAt(id, lbl, srt, role, st, obs, attrs) => {
+      令 headKw = 若(bytes.eq(srt, "Agent"), "者 ", "器 ");
+      令 o1 = pushWrappedLabel(vec.append(out, headKw), lbl);
+      令 o2 = vec.append(vec.append(o1, "（宗="), srt);
+      令 o3 = vec.append(vec.append(o2, "，角="), role);
+      令 o4 = vec.append(vec.append(o3, "，位="), st);
+      令 o5 = vec.append(pushWrappedLabel(vec.append(o4, "，代="), id), "）。\n");
+      返 printCarriersSketch(o5, t);
+    }; };
+  };
+}
+
+函 carrierLabelOrId(cs:CarrierList, id:Bytes) -> Bytes {
+  返 配 cs {
+    NilCar => id;
+    ConsCar(h, t) => 配 h { CarrierAt(cid, lbl, s, r, st, o, a) =>
+      若(bytes.eq(cid, id), lbl, carrierLabelOrId(t, id)); };
+  };
+}
+
+函 printOpsSketch(out:Vec, os:OpList, cs:CarrierList) -> Vec {
+  返 配 os {
+    NilOp => out;
+    ConsOp(h, t) => 配 h { OpAt(id, bop, gl, src, dst, pol, reff, st, gref, cexpr, rate, tstep) => {
+      令 s0 = carrierLabelOrId(cs, strListNth(src, 0));
+      令 d0 = carrierLabelOrId(cs, strListNth(dst, 0));
+      令 o1 = 若(bytes.eq(bop, "NORMATIVE_STANCE"),
+        vec.append(pushWrappedLabel(vec.append(out, "愿（"), id), "）。\n"),
+        若(bytes.eq(bop, "ISOLATED_READING"),
+          vec.append(pushWrappedLabel(vec.append(out, "读（"), id), "）。\n"), {
+            令 oa = 若(bytes.len(s0), vec.append(pushWrappedLabel(out, s0), " "), out);
+            令 ob = vec.append(vec.append(oa, gl), " ");
+            令 oc = 若(bytes.len(d0), pushWrappedLabel(ob, d0), ob);
+            令 od = vec.append(vec.append(oc, "（代="), id);
+            令 oe = vec.append(vec.append(od, "，算="), bop);
+            令 of_ = vec.append(vec.append(oe, "，极="), pol);
+            令 og = vec.append(vec.append(of_, "，层="), st);
+            令 oh = 若(isNonNeg(tstep), pushInt(vec.append(og, "，步="), tstep), og);
+            返 vec.append(oh, "）。\n");
+          }));
+      返 printOpsSketch(o1, t, cs);
+    }; };
+  };
+}
+
+函 printConstraintsSketch(out:Vec, xs:JsonList) -> Vec {
+  返 配 xs {
+    NilJ => out;
+    ConsJ(h, t) => {
+      令 o1 = printB0PredVec(vec.append(out, "必 "), h, 0);
+      返 printConstraintsSketch(vec.append(o1, "。\n"), t);
+    };
+  };
+}
+
+函 printGuardsSketch(out:Vec, gs:GuardList) -> Vec {
+  返 配 gs {
+    NilGuard => out;
+    ConsGuard(h, t) => 配 h { GuardAt(sc, pr, invB, rq, invH, ah, closed, mk, ml) => {
+      令 o1 = pushWrappedLabel(vec.append(out, "盖然（于"), sc);
+      令 o2 = printB0ListVec(vec.append(o1, "，越"), invB, "、", 0, 0);
+      令 o3 = printB0PredVec(vec.append(o2, "则复缺）"), pr, 0);
+      返 printGuardsSketch(vec.append(o3, "。\n"), t);
+    }; };
+  };
+}
+
+函 printDebtsSketch(out:Vec, ds:DebtList) -> Vec {
+  返 配 ds {
+    NilDebt => out;
+    ConsDebt(h, t) => 配 h { DebtAt(sl, kd, tye, mk, ml, dep, rq, apc, rb, cs) =>
+      printDebtsSketch(vec.append(pushWrappedLabel(vec.append(out, "未知（"), sl), "）。\n"), t); };
+  };
+}
+
+函 printRetiredSketch(out:Vec, rs:RetiredList) -> Vec {
+  返 配 rs {
+    NilRet => out;
+    ConsRet(h, t) => 配 h { RetAt(pr, sl, fp) =>
+      printRetiredSketch(vec.append(pushWrappedLabel(vec.append(out, "继而 "), pr), "。\n"), t); };
+  };
+}
+
+// Entrypoint op=2: print_sketch SitOpGraph JSON -> canonical UTF-8 骨架文.
+函 printSketchJson(v:JsonVal) -> Bytes {
+  令 g0 = normalizeGraph(graphFromJson(v));
+  返 配 g0 {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
+      若(bytes.len(err), vec.bytes(graphToJsonVec(vec.new(64), g0)), {
+        令 o0 = pushWrappedLabel(vec.append(vec.new(256), "境 "), uid);
+        令 o1 = vec.append(pushInt(vec.append(o0, "（格="), ml), "）。\n");
+        令 o2 = printCarriersSketch(o1, cs);
+        令 o3 = printOpsSketch(o2, os, cs);
+        令 o4 = printConstraintsSketch(o3, cstrs);
+        令 o5 = printGuardsSketch(o4, gs);
+        令 o6 = printDebtsSketch(o5, ds);
+        令 o7 = printRetiredSketch(o6, rs);
+        返 vec.bytes(o7);
+      });
+  };
+}

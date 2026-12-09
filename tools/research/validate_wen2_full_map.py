@@ -65,7 +65,7 @@ EXPECTED_NEW_S1_84 = tuple(
 )
 EXPECTED_NEW_NUM_6 = tuple("零五七八九十")
 EXPECTED_FW2_5 = tuple("勿应宜欲敢")
-EXPECTED_BANNED_NICKNAMES = tuple("克凯厄吕康斯泡洛箭莫铃阿马鸽")
+EXPECTED_BANNED_NICKNAMES = tuple("克凯厄吕康斯泡洛箭铃阿马鸽")
 EXPECTED_HIJACKED_9: dict[str, str] = {
     "退": "退相",
     "聚": "鞅聚",
@@ -168,9 +168,16 @@ STANDALONE_FOREIGN_TOKEN_RE = re.compile(
 )
 NON_ASCII_FOREIGN_CHAR_RE = re.compile(r"[\u00C0-\u024F\u1E00-\u1EFF\u0900-\u097F]")
 
-# Opus P1-3 & NB4 & Nits: right boundary prevents `当@今日` / `当@即应` bypasses
+# Opus P1-3 & NB4 & Nits: right boundary prevents `当@今日` / `当@即应` bypasses;
+# Zero-lexical-ban multi-fiber principle: context-closed compounds & explicit-Val `法` frames resolve cleanly.
 ALLOWED_SPLIT_DANG_S1_RE = re.compile(r"当@(?:即|今)(?!\w|[\u4e00-\u9fff])")
 ALLOWED_SPLIT_DANG_S3_RE = re.compile(r"当@(?:即|今|应)(?!\w|[\u4e00-\u9fff])")
+CONTEXT_CLOSED_DANG_S1_RE = re.compile(
+    r"(?:当且仅当|当此|当际|当下|当前|当时|适当|恰当|相当|当然|当选|当做|当作|当成|担当|稳当|得当|妥当)"
+)
+CONTEXT_CLOSED_FA_OR_S1_MODALS_RE = re.compile(
+    r"(?:既欲[^;。\n]*?宜[^;。\n]*?勿|甲欲|知危而敢行|因果相应|相应|应对|适应|应之|器宜其境|相宜|适宜|勿使)"
+)
 
 # Opus P2-5 & P2-4: also catch `⊗`, prefix `偏正`/`K2精细`/`K3积合`/`C1偏正` (spaced & paren forms)
 SPLIT_OP_RE = re.compile(r"^\s*([^\s▷∘⊗()\[\]{}]+)\s*(?:▷_fib|▷|∘|⊗)\s*([^\s▷∘⊗()\[\]{}]+)\s*$")
@@ -935,6 +942,17 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
 
         if fw2.get("normative_modals_fw2") != "勿应宜欲敢":
             errors.append(f"normative_modals_fw2 mismatch: {fw2.get('normative_modals_fw2')!r}")
+        fw2_desc = str(fw2.get("description", ""))
+        if "禁词" in fw2_desc or "禁止裸用" in fw2_desc:
+            errors.append("fw2_dual_guard.description retains lexical-ban framing")
+        if isinstance(entries, list):
+            for entry in entries:
+                if isinstance(entry, dict):
+                    rule_txt = str(entry.get("disambiguation_rule", ""))
+                    if "禁词" in rule_txt or "禁止在 Stratum-1 def_expr 裸用" in rule_txt:
+                        errors.append(
+                            f"fw2_dual_guard[{entry.get('char')!r}] retains lexical-ban framing"
+                        )
 
         dang = fw2.get("dang_three_way_split")
         if not isinstance(dang, dict):
@@ -1027,8 +1045,12 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
         errors.append(f"expected 189-slot matrix union size 189, got {len(matrix_189)}")
 
     banned = set(str(dag_data.get("banned_nicknames", "")))
-    if not set(EXPECTED_BANNED_NICKNAMES).issubset(banned):
-        errors.append("banned_nicknames missing expected entries")
+    if "莫" in banned:
+        errors.append("banned_nicknames must not ban classical `莫`")
+    if len(banned) != 13 or set(EXPECTED_BANNED_NICKNAMES) != banned:
+        errors.append(
+            f"banned_nicknames mismatch: expected 13 Western phonetic nicknames, got {sorted(banned)}"
+        )
     banned_collision = matrix_189 & banned
     if banned_collision:
         errors.append(f"189-slot matrix collides with banned_nicknames: {sorted(banned_collision)}")
@@ -1289,7 +1311,7 @@ def _body_without_decl_head(decl: dict[str, Any]) -> str:
 
 
 def validate_fw2_guards(text: str) -> list[str]:
-    """Enforce Firewall 2 (`独 ⊭`), transitive S3/U taint propagation (`P1-A`), and `当` 3-way split."""
+    """Enforce Firewall 2 (`独 ⊭`), transitive S3/U taint propagation, and multi-fiber context-scoped FW2 guards."""
     errors: list[str] = []
     _, lex_errors = scan_wen_comments_checked(text)
     errors.extend(lex_errors)
@@ -1355,7 +1377,8 @@ def validate_fw2_guards(text: str) -> list[str]:
                         changed = True
                         break
             if dname not in s3_symbols:
-                if "当@应" in rhs or S3_MODAL_RE.search(rhs):
+                rhs_scoped = CONTEXT_CLOSED_FA_OR_S1_MODALS_RE.sub(" ", rhs)
+                if "当@应" in rhs or S3_MODAL_RE.search(rhs_scoped):
                     s3_symbols.add(dname)
                     changed = True
                 else:
@@ -1378,7 +1401,8 @@ def validate_fw2_guards(text: str) -> list[str]:
                         changed = True
                         break
             if sym not in s3_symbols:
-                if "当@应" in def_clean or S3_MODAL_RE.search(def_clean):
+                def_scoped = CONTEXT_CLOSED_FA_OR_S1_MODALS_RE.sub(" ", def_clean)
+                if "当@应" in def_clean or S3_MODAL_RE.search(def_scoped):
                     s3_symbols.add(sym)
                     changed = True
                 else:
@@ -1388,7 +1412,7 @@ def validate_fw2_guards(text: str) -> list[str]:
                             changed = True
                             break
 
-    # Check 归图 `def :=` expressions for bare `当` (P1-3), normative modals (P1-A), and cross-stratum S3/U refs (Nits)
+    # Check 归图 `def :=` expressions for bare/ambiguous `当`, unconditioned S3 modals, and cross-stratum S3/U refs
     for card in parsed_cards:
         def_expr = card["fields"].get("def", "")
         if not def_expr:
@@ -1397,16 +1421,17 @@ def validate_fw2_guards(text: str) -> list[str]:
         is_s3_card = card["taint"] == "S3" or card["register"] == "向" or card["tier"] in ("空动", "S3_EmptyDyn")
         is_u_card = card["taint"] == "U" or card["register"] == "公" or card["tier"] in ("界读", "U")
         allowed_dang = ALLOWED_SPLIT_DANG_S3_RE if is_s3_card else ALLOWED_SPLIT_DANG_S1_RE
-        def_no_dang = allowed_dang.sub("", def_clean)
+        def_no_dang = allowed_dang.sub("", CONTEXT_CLOSED_DANG_S1_RE.sub(" ", def_clean))
         if "当" in def_no_dang:
             errors.append(
-                f"E_FW2_DUAL_BARE: invalid/bare `当` inside 归图 {card['symbol']} `def :=`"
+                f"E_FW2_DUAL_BARE: ambiguous/unscoped `当` inside 归图 {card['symbol']} `def :=` (use context-closed S1/S2/法 or explicit split)"
             )
         if not is_s3_card:
-            modal_m = S3_MODAL_RE.search(def_clean)
+            def_scoped = CONTEXT_CLOSED_FA_OR_S1_MODALS_RE.sub(" ", def_clean)
+            modal_m = S3_MODAL_RE.search(def_scoped)
             if modal_m:
                 errors.append(
-                    f"E_FW2_DUAL_BARE: non-S3 归图 {card['symbol']} `def :=` uses normative modal `{modal_m.group(1)}` (P1-A)"
+                    f"E_FW2_DUAL_BARE: non-S3 归图 {card['symbol']} `def :=` uses unconditioned S3 modal `{modal_m.group(1)}` (P1-A)"
                 )
         if DHARMA_CI_RE.search(def_clean):
             errors.append(
@@ -1452,25 +1477,26 @@ def validate_fw2_guards(text: str) -> list[str]:
                         f"E_FW2_SMUGGLE: [{reg}] {decl['kind']} `{dname}` illegally references S3 symbol `{s3_sym}`"
                     )
 
-            modal_m = S3_MODAL_RE.search(rhs)
+            rhs_scoped = CONTEXT_CLOSED_FA_OR_S1_MODALS_RE.sub(" ", rhs)
+            modal_m = S3_MODAL_RE.search(rhs_scoped)
             if modal_m:
                 errors.append(
-                    f"E_FW2_DUAL_BARE: [{reg}] {decl['kind']} `{dname}` uses FW2-isolated modal `{modal_m.group(1)}`"
+                    f"E_FW2_DUAL_BARE: [{reg}] {decl['kind']} `{dname}` uses unconditioned S3 modal `{modal_m.group(1)}` without explicit-Val/S1 fiber scope"
                 )
 
-            dang_checked = ALLOWED_SPLIT_DANG_S1_RE.sub("", rhs)
+            dang_checked = ALLOWED_SPLIT_DANG_S1_RE.sub("", CONTEXT_CLOSED_DANG_S1_RE.sub(" ", rhs))
             if "当" in dang_checked:
                 errors.append(
-                    f"E_FW2_DUAL_BARE: [{reg}] {decl['kind']} `{dname}` uses invalid/bare `当` (only 当@即 / 当@今 allowed in S1/S2)"
+                    f"E_FW2_DUAL_BARE: [{reg}] {decl['kind']} `{dname}` uses ambiguous/unscoped `当` (require context-closed S1/S2/法 or 当@即/当@今)"
                 )
         elif reg == "向":
-            dang_checked = ALLOWED_SPLIT_DANG_S3_RE.sub("", rhs)
+            dang_checked = ALLOWED_SPLIT_DANG_S3_RE.sub("", CONTEXT_CLOSED_DANG_S1_RE.sub(" ", rhs))
             if "当" in dang_checked:
                 errors.append(
-                    f"E_FW2_DUAL_BARE: [{reg}] {decl['kind']} `{dname}` uses invalid/bare `当` (only 当@即 / 当@今 / 当@应 allowed in S3)"
+                    f"E_FW2_DUAL_BARE: [{reg}] {decl['kind']} `{dname}` uses ambiguous/unscoped `当` (require context-closed form or 当@即/当@今/当@应)"
                 )
 
-    # Line-level check for stray bare/invalid 当 outside declarations & 归图 cards (1-to-1 offsets)
+    # Line-level check for stray ambiguous/unscoped 当 outside declarations & 归图 cards (1-to-1 offsets)
     cleaned = strip_wen_strings_and_comments(text)
     masked_chars = list(cleaned)
     for card in extract_guitu_cards(text):
@@ -1487,10 +1513,10 @@ def validate_fw2_guards(text: str) -> list[str]:
         offset = line_end
         in_s3 = any(s < line_end and line_start < e for s, e in s3_spans)
         allowed_re = ALLOWED_SPLIT_DANG_S3_RE if in_s3 else ALLOWED_SPLIT_DANG_S1_RE
-        stripped_line = allowed_re.sub("", line)
+        stripped_line = allowed_re.sub("", CONTEXT_CLOSED_DANG_S1_RE.sub(" ", line))
         if "当" in stripped_line:
             errors.append(
-                f"E_FW2_DUAL_BARE: invalid/bare `当` at line {line_no} (S1/S2 allows only 当@即/当@今; S3 adds 当@应)"
+                f"E_FW2_DUAL_BARE: ambiguous/unscoped `当` at line {line_no} (require context-closed S1/S2/法 or 当@即/当@今; S3 adds 当@应)"
             )
 
     return errors

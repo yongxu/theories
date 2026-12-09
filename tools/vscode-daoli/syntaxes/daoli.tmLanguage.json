@@ -141,7 +141,7 @@
       "patterns": [
         {
           "name": "keyword.operator.particle.classical.daoli",
-          "match": "若|则|故|必|诚|未|已|虽|然|而|以|为|者|也|彼|己|不|非|如"
+          "match": "若|则|故|必|诚|未|已|既|虽|然|而|以|为|者|也|彼|己|不|非|莫|当且仅当|微|宁|如"
         }
       ]
     },

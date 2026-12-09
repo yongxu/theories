@@ -122,6 +122,9 @@ class DaoliGlyphDagTests(unittest.TestCase):
         forbidden = {r["char"] for r in data["roots"]} | {x["char"] for x in data["derived"]} | set(data["banned_nicknames"])
         self.assertEqual(seen_sub & forbidden, set())
         self.assertNotIn("莫", seen_sub)
+        self.assertEqual(data["banned_nicknames"], "克凯厄吕康斯泡洛箭铃阿马鸽")
+        self.assertEqual(len(data["banned_nicknames"]), 13)
+        self.assertNotIn("莫", data["banned_nicknames"])
         self.assertEqual(
             set(sub["finite_numerals"] + sub["finite_numerals_extended"]),
             set("零一二两三四五六七八九十半"),
@@ -410,11 +413,16 @@ class DaoliGlyphDagTests(unittest.TestCase):
             errs_miss, _, _ = dgd.verify_data(miss, dgd.ROOT, decl_map)
             self.assertTrue(any("Missing required lexical_substrate keys" in e for e in errs_miss), errs_miss)
 
-        # 5. Collision with banned_nicknames ('莫') in lexical_substrate must be rejected
+        # 5. Collision with banned_nicknames ('克') in lexical_substrate & re-banning '莫' must be rejected
         ban_sub = copy.deepcopy(data)
-        ban_sub["lexical_substrate"]["inquiry_and_metalang"] += "莫"
+        ban_sub["lexical_substrate"]["inquiry_and_metalang"] += "克"
         errs_ban, _, _ = dgd.verify_data(ban_sub, dgd.ROOT, decl_map)
         self.assertTrue(any("Overlap lexical_substrate/banned_nicknames" in e for e in errs_ban), errs_ban)
+
+        reban_mo = copy.deepcopy(data)
+        reban_mo["banned_nicknames"] += "莫"
+        errs_mo, _, _ = dgd.verify_data(reban_mo, dgd.ROOT, decl_map)
+        self.assertTrue(any("must not ban classical `莫`" in e for e in errs_mo), errs_mo)
 
         # 6. Deleting '如' from unmapped_yet or '零' from finite_numerals_extended must be rejected
         drop_ru = copy.deepcopy(data)
@@ -444,11 +452,16 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_fw2_w, _, _ = dgd.verify_data(fw2_cwm, dgd.ROOT, decl_map)
         self.assertTrue(any("FW2 isolation violation" in e for e in errs_fw2_w), errs_fw2_w)
 
-        # Dropping a glyph from fw2_dual_guard
+        # Dropping a glyph from fw2_dual_guard & lexical-ban framing tamper
         drop_guard = copy.deepcopy(data)
         drop_guard["fw2_dual_guard"]["entries"] = drop_guard["fw2_dual_guard"]["entries"][1:]
         errs_dg, _, _ = dgd.verify_data(drop_guard, dgd.ROOT, decl_map)
         self.assertTrue(any("fw2_dual_guard glyph coverage mismatch" in e for e in errs_dg), errs_dg)
+
+        ban_framing = copy.deepcopy(data)
+        ban_framing["fw2_dual_guard"]["description"] += " 禁词"
+        errs_bf, _, _ = dgd.verify_data(ban_framing, dgd.ROOT, decl_map)
+        self.assertTrue(any("retains lexical-ban framing" in e for e in errs_bf), errs_bf)
 
         # 2. Check 21: Tier B0 tampered or Tier C root dropped
         bad_b0 = copy.deepcopy(data)
@@ -776,6 +789,9 @@ class DaoliGlyphDagTests(unittest.TestCase):
         self.assertNotIn("纯语法虚词集", atlas)
         self.assertNotIn("Tier A 虚", atlas)
         self.assertNotIn("Tier A（虚", atlas)
+        self.assertIn("13 banned_nicknames", atlas)
+        self.assertIn("零词禁多纤维", atlas)
+        self.assertIn("古典「莫」已释放", atlas)
 
     def test_rejects_structural_operator_registry_tampers(self):
         """Check 26 tamper tests: coverage, preserve_in_compiler, filler slots, FW2 consistency, Lean anchors, Tier A framing."""

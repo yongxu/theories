@@ -12,11 +12,22 @@
   ],
   "reserved_invariants": {
     "daoli_elab_tactics_untouched": ["入", "施", "拆", "立", "推", "反", "引", "用", "证", "改写", "重写", "自反", "化", "分", "得", "链", "算"],
-    "daoli_goal_split_tokens": ["即", "且", "或", "非", "则", "即且仅即", "同于", "偏定", "偏术", "当且仅当"],
-    "forbidden_bare_tokens": {
-      "当": "FW2-DANG-LEAK: unsplit `当` forbidden in daoli-goal/src/lex.rs (only `当且仅当` allowed)"
+    "daoli_goal_split_tokens": ["即", "且", "或", "非", "则", "即且仅即", "当且仅当", "同于", "偏定", "偏术"],
+    "iff_split_tokens": ["<->", "↔", "即且仅即", "当且仅当"],
+    "forbidden_bare_tokens": {},
+    "multi_fiber_context_disambiguation": {
+      "principle": "Zero-lexical-ban multi-fiber context disambiguation; FW2 (独 ⊭) is enforced at the semantic/taint layer (`S3` zero lean_anchors, no `S1` importing `S3`/`U`), never by banning surface characters.",
+      "when_iff": "`当且仅当` maps to `Sym::Iff` (`↔`) in both `daoli-elab` and `daoli-goal`.",
+      "compounds_preserved": ["当下", "当今", "担当", "稳当"],
+      "context_fibers": {
+        "S1": "Logical/dynamical connectives & bound terms (`当且仅当` = IFF, `甲欲X` = agent preference/tendency, `知危而敢行` = risk-threshold action, `相应/应对` = causal response, `器宜其境` = structural fit, `莫不/莫能` = universal negation)",
+        "S2": "Empirical observation/frequency (`[用]`)",
+        "法": "Explicit-Val conditional strategy (`既欲V，宜A勿B`)",
+        "S3": "Unconditioned normative stance (`[愿]`/`[应]`, zero lean_anchors)",
+        "bare_unbound": "Bare unbound `当` is not lexically banned; when unbound in `daoli-elab`/`daoli-goal` it fails cleanly with `E-ELAB-UNKNOWN-IDENT` (never silently guessed), while explicit holes `缺`/`如`/`_`/`待证` emit `E-OPEN-LOCUS` (`缺`)."
+      }
     },
-    "non_splitting_hanzi_identifiers_preserved": ["数之归", "然否之归", "不透明", "偏定"],
+    "non_splitting_hanzi_identifiers_preserved": ["数之归", "然否之归", "不透明", "偏定", "当下", "当今", "担当", "稳当"],
     "zero_collisions_verified": true
   },
   "omission_tri_partition_and_probe": {
@@ -89,7 +100,7 @@
       "daoli_elab_target": "Kw::Forall (expr.forall) / Pi",
       "lexer_class": "elab_keyword",
       "reserved_collision_check": "none (already Kw::Forall in surface_keywords.json)",
-      "lowering_rule": "Direct map to dependent Π-binder `∀`; conditional implication uses `→` / `即`, never `当`"
+      "lowering_rule": "Direct map to dependent Π-binder `∀`; conditional implication uses `→` / `即`; biconditional `↔` accepts `即且仅即` and `当且仅当`; bare `当` has no lexical ban and requires bound context (else emits `E-ELAB-UNKNOWN-IDENT`)."
     },
     {
       "id": "B0_05",

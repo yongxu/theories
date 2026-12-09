@@ -327,8 +327,8 @@ def _collect_unmapped(expr: SemExpr) -> tuple[str, ...]:
         if nid in seen_ids:
             return
         seen_ids.add(nid)
-        if node.kind is OperatorKind.UNMAPPED_YET:
-            md = meta_dict(node)
+        md = meta_dict(node)
+        if node.kind is OperatorKind.UNMAPPED_YET or md.get("open_locus_multi_fiber") is True:
             sym = str(md.get("glyph") or md.get("unmapped") or node.label or "unknown")
             if sym not in found:
                 found.append(sym)

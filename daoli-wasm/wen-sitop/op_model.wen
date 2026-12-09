@@ -1,0 +1,605 @@
+// Canonical in-Wen data model & exact JSON codec for wenli-sitop-graph-v1.
+// Zero floats, additionalProperties: false compliant with spec/wenli_sitop_v1.json.
+
+型 Carrier {
+  CarrierAt(id:Bytes, label:Bytes, sort:Bytes, causalRole:Bytes, stratum:Bytes, obs:i64, attrs:JsonVal);
+}
+型 CarrierList { NilCar; ConsCar(head:Carrier, tail:CarrierList); }
+
+型 OpEdge {
+  OpAt(
+    id:Bytes,
+    b0Op:Bytes,
+    b0Glyph:Bytes,
+    src:StrList,
+    dst:StrList,
+    polarity:Bytes,
+    recordEffect:Bytes,
+    stratum:Bytes,
+    guardRef:JsonVal,
+    constraintExpr:JsonVal,
+    rate:JsonVal,
+    temporalStep:i64
+  );
+}
+型 OpList { NilOp; ConsOp(head:OpEdge, tail:OpList); }
+
+型 LueGuard {
+  GuardAt(
+    scope:Bytes,
+    predicate:JsonVal,
+    invalidatedBy:JsonList,
+    requiresProbe:i64,
+    invalidatedByHorizons:StrList,
+    activeHorizon:Bytes,
+    closed:i64,
+    modeKind:Bytes,
+    modeLevel:i64
+  );
+}
+型 GuardList { NilGuard; ConsGuard(head:LueGuard, tail:GuardList); }
+
+型 DebtItem {
+  DebtAt(
+    slot:Bytes,
+    kind:Bytes,
+    tyExpr:Bytes,
+    modeKind:Bytes,
+    modeLevel:i64,
+    dependsOn:StrList,
+    requiresProbe:i64,
+    autoPiClose:i64,
+    resolvedBy:JsonVal,
+    constraint:Bytes
+  );
+}
+型 DebtList { NilDebt; ConsDebt(head:DebtItem, tail:DebtList); }
+
+型 RetiredItem {
+  RetAt(predicate:Bytes, stepLabel:Bytes, footprint:StrList);
+}
+型 RetiredList { NilRet; ConsRet(head:RetiredItem, tail:RetiredList); }
+
+型 DroppedItem {
+  DropAt(term:Bytes, reason:Bytes, pivotal:i64, promoted:i64);
+}
+型 DroppedList { NilDrop; ConsDrop(head:DroppedItem, tail:DroppedList); }
+
+型 SitopGraph {
+  GraphAt(
+    unitId:Bytes,
+    modeKind:Bytes,
+    modeLevel:i64,
+    modeStratum:Bytes,
+    epistemic:Bytes,
+    fiberKind:Bytes,
+    quoteLevel:i64,
+    ambientLevel:i64,
+    unmappedTokens:StrList,
+    guards:GuardList,
+    retiredSteps:RetiredList,
+    debts:DebtList,
+    metaForks:StrList,
+    hasS2:i64,
+    autoPiClose:i64,
+    formalS1Schema:JsonVal,
+    sketchOrigin:Bytes,
+    sourceSketchWen:Bytes,
+    carriers:CarrierList,
+    ops:OpList,
+    constraints:JsonList,
+    droppedTerms:DroppedList,
+    parseErr:Bytes
+  );
+}
+
+函 revCarriers(xs:CarrierList, acc:CarrierList) -> CarrierList {
+  返 配 xs { NilCar => acc; ConsCar(h, t) => revCarriers(t, ConsCar(h, acc)); };
+}
+函 lenCarriers(xs:CarrierList) -> i64 {
+  返 配 xs { NilCar => 0; ConsCar(h, t) => add(1, lenCarriers(t)); };
+}
+函 revOps(xs:OpList, acc:OpList) -> OpList {
+  返 配 xs { NilOp => acc; ConsOp(h, t) => revOps(t, ConsOp(h, acc)); };
+}
+函 lenOps(xs:OpList) -> i64 {
+  返 配 xs { NilOp => 0; ConsOp(h, t) => add(1, lenOps(t)); };
+}
+函 revGuards(xs:GuardList, acc:GuardList) -> GuardList {
+  返 配 xs { NilGuard => acc; ConsGuard(h, t) => revGuards(t, ConsGuard(h, acc)); };
+}
+函 lenGuards(xs:GuardList) -> i64 {
+  返 配 xs { NilGuard => 0; ConsGuard(h, t) => add(1, lenGuards(t)); };
+}
+函 revDebts(xs:DebtList, acc:DebtList) -> DebtList {
+  返 配 xs { NilDebt => acc; ConsDebt(h, t) => revDebts(t, ConsDebt(h, acc)); };
+}
+函 lenDebts(xs:DebtList) -> i64 {
+  返 配 xs { NilDebt => 0; ConsDebt(h, t) => add(1, lenDebts(t)); };
+}
+函 revRetired(xs:RetiredList, acc:RetiredList) -> RetiredList {
+  返 配 xs { NilRet => acc; ConsRet(h, t) => revRetired(t, ConsRet(h, acc)); };
+}
+函 lenRetired(xs:RetiredList) -> i64 {
+  返 配 xs { NilRet => 0; ConsRet(h, t) => add(1, lenRetired(t)); };
+}
+函 revDrops(xs:DroppedList, acc:DroppedList) -> DroppedList {
+  返 配 xs { NilDrop => acc; ConsDrop(h, t) => revDrops(t, ConsDrop(h, acc)); };
+}
+函 lenDrops(xs:DroppedList) -> i64 {
+  返 配 xs { NilDrop => 0; ConsDrop(h, t) => add(1, lenDrops(t)); };
+}
+
+函 clampBadge(inhabited:i64, allTrue:i64, anyTrue:i64, closed:i64, retired:i64) -> Bytes {
+  返 若(eq(retired, 1), "退",
+    若(eq(inhabited, 0), "⊥",
+    若(eq(allTrue, 1), "定",
+    若(eq(anyTrue, 0), "⊥",
+    若(eq(closed, 1), "略", "缺")))));
+}
+
+函 modeStratumOf(kind:Bytes, level:i64) -> Bytes {
+  返 若(or(bytes.eq(kind, "li"), bytes.eq(kind, "S1")),
+    若(lt(0, level), bytes.concat("S1@", intToBytes(level)), "S1"),
+    若(or(bytes.eq(kind, "yan"), bytes.eq(kind, "S2")), "S2",
+    若(or(bytes.eq(kind, "yuan"), bytes.eq(kind, "S3")), "S3", "U")));
+}
+
+函 normPolarity(p:Bytes) -> Bytes {
+  返 若(bytes.eq(p, "PREVENTING"), "PREVENTING",
+    若(bytes.eq(p, "OBSERVING"), "OBSERVING", "ENACTING"));
+}
+
+函 inferB0OpFromGlyph(g:Bytes) -> Bytes {
+  返 若(bytes.eq(g, "观"), "OBSERVE",
+    若(or(bytes.eq(g, "唯见"), bytes.eq(g, "探")), "OBSERVE",
+    若(bytes.eq(g, "耗"), "DRAIN",
+    若(bytes.eq(g, "取"), "DRAIN",
+    若(bytes.eq(g, "补"), "REPLENISH",
+    若(bytes.eq(g, "护"), "REPLENISH",
+    若(bytes.eq(g, "储"), "STORE",
+    若(or(bytes.eq(g, "迭"), bytes.eq(g, "际")), "STEP",
+    若(bytes.eq(g, "分"), "FIBER_SPLIT",
+    若(bytes.eq(g, "合"), "GLUE",
+    若(bytes.eq(g, "展"), "UNFOLD",
+    若(bytes.eq(g, "化"), "TRANSFORM",
+    若(or(bytes.eq(g, "非"), bytes.eq(g, "不")), "NOT",
+    若(or(bytes.eq(g, "止"), bytes.eq(g, "抓")), "INTERVENE",
+    若(bytes.eq(g, "施"), "INTERVENE",
+    若(bytes.eq(g, "同"), "EQ",
+    若(bytes.eq(g, "称"), "STRATIFIED_QUOTE",
+    若(bytes.eq(g, "验"), "EMPIRICAL_GATE",
+    若(bytes.eq(g, "愿"), "NORMATIVE_STANCE",
+    若(bytes.eq(g, "读"), "ISOLATED_READING", "KEEP"))))))))))))))))))));
+}
+
+// ---------- JSON -> SitopGraph Decoder ----------
+
+函 parseCarrier(v:JsonVal, idx:i64) -> Carrier {
+  令 cid = jAsStr(jField(v, "id"), bytes.concat("c", intToBytes(idx)));
+  令 lbl = jAsStr(jField(v, "label"), jAsStr(jField(v, "public_label"), cid));
+  令 srt = jAsStr(jField(v, "sort"), "Entity");
+  令 role = jAsStr(jField(v, "causal_role"), "Substrate");
+  令 st = jAsStr(jField(v, "stratum"), "S1");
+  令 obs = jAsBool(jField(v, "observable"), 1);
+  令 attrs = jField(v, "attrs");
+  返 CarrierAt(cid, lbl, srt, role, st, obs, attrs);
+}
+
+函 parseCarrierList(xs:JsonList, idx:i64, acc:CarrierList) -> CarrierList {
+  返 配 xs {
+    NilJ => revCarriers(acc, NilCar);
+    ConsJ(h, t) => parseCarrierList(t, add(idx, 1), ConsCar(parseCarrier(h, idx), acc));
+  };
+}
+
+函 jAsStrOrList(v:JsonVal) -> StrList {
+  返 配 v {
+    JArr(xs) => jAsStrList(v);
+    JStr(s) => 若(bytes.len(s), ConsStr(s, NilStr), NilStr);
+    JNull => NilStr;
+    JBool(vb) => NilStr;
+    JInt(vn) => NilStr;
+    JObj(vo) => NilStr;
+    JErr(ve) => NilStr;
+  };
+}
+
+函 parseOpEdge(v:JsonVal, idx:i64) -> OpEdge {
+  令 oid = jAsStr(jField(v, "id"), bytes.concat("op_", intToBytes(idx)));
+  令 gl = jAsStr(jField(v, "b0_glyph"), jAsStr(jField(v, "b0_prim"), "观"));
+  令 bop = jAsStr(jField(v, "b0_op"), inferB0OpFromGlyph(gl));
+  令 src0 = jAsStrOrList(jField(v, "src"));
+  令 dst0 = jAsStrOrList(jField(v, "dst"));
+  令 pol = normPolarity(jAsStr(jField(v, "polarity"), "ENACTING"));
+  令 reff = jAsStr(jField(v, "record_effect"), "");
+  令 st = jAsStr(jField(v, "stratum"), "S1");
+  令 gref = jField(v, "guard_ref");
+  令 cexpr = jField(v, "constraint_expr");
+  令 rate = jField(v, "rate");
+  令 tstep = jAsInt(jField(v, "temporal_step"), -1);
+  返 OpAt(oid, bop, gl, src0, dst0, pol, reff, st, gref, cexpr, rate, tstep);
+}
+
+函 parseOpList(xs:JsonList, idx:i64, acc:OpList) -> OpList {
+  返 配 xs {
+    NilJ => revOps(acc, NilOp);
+    ConsJ(h, t) => parseOpList(t, add(idx, 1), ConsOp(parseOpEdge(h, idx), acc));
+  };
+}
+
+函 parseGuard(v:JsonVal) -> LueGuard {
+  令 sc = jAsStr(jField(v, "scope"), "常境");
+  令 pr = jField(v, "predicate");
+  令 pr2 = 配 pr {
+    JObj(fs) => pr;
+    JNull => JObj(ConsJF("op", JStr("const"), ConsJF("value", JBool(1), NilJF)));
+    JBool(vb) => JObj(ConsJF("op", JStr("const"), ConsJF("value", JBool(vb), NilJF)));
+    JInt(vn) => JObj(ConsJF("op", JStr("const"), ConsJF("value", JBool(lt(0, vn)), NilJF)));
+    JStr(vs) => JObj(ConsJF("op", JStr("var"), ConsJF("name", JStr(vs), ConsJF("sort", JStr("Bool"), NilJF))));
+    JArr(va) => JObj(ConsJF("op", JStr("const"), ConsJF("value", JBool(1), NilJF)));
+    JErr(ve) => JObj(ConsJF("op", JStr("const"), ConsJF("value", JBool(1), NilJF)));
+  };
+  令 invB = jAsArr(jField(v, "invalidated_by"));
+  令 rq = jAsBool(jField(v, "requires_probe"), 0);
+  令 invH = jAsStrList(jField(v, "invalidated_by_horizons"));
+  令 ah = jAsStr(jField(v, "active_horizon"), sc);
+  令 closed = jAsBool(jField(v, "closed"), 1);
+  令 mObj = jField(v, "mode");
+  令 mk = jAsStr(jField(mObj, "kind"), "yan");
+  令 ml = jAsInt(jField(mObj, "level"), 0);
+  返 GuardAt(sc, pr2, invB, rq, invH, ah, closed, mk, ml);
+}
+
+函 parseGuardList(xs:JsonList, acc:GuardList) -> GuardList {
+  返 配 xs {
+    NilJ => revGuards(acc, NilGuard);
+    ConsJ(h, t) => parseGuardList(t, ConsGuard(parseGuard(h), acc));
+  };
+}
+
+函 parseDebt(v:JsonVal) -> DebtItem {
+  令 sl = jAsStr(jField(v, "slot"), "缺槽");
+  令 kd = jAsStr(jField(v, "kind"), "MISSING_PREMISE");
+  令 tye = jAsStr(jField(v, "ty_expr"), "命");
+  令 mObj = jField(v, "mode");
+  令 mk = jAsStr(jField(mObj, "kind"), "li");
+  令 ml = jAsInt(jField(mObj, "level"), 0);
+  令 dep = jAsStrList(jField(v, "depends_on"));
+  令 rq = jAsBool(jField(v, "requires_probe"), 1);
+  令 apc = jAsBool(jField(v, "auto_pi_close"), 0);
+  令 rb = jField(v, "resolved_by");
+  令 cs = jAsStr(jField(v, "constraint"), "");
+  返 DebtAt(sl, kd, tye, mk, ml, dep, rq, apc, rb, cs);
+}
+
+函 parseDebtList(xs:JsonList, acc:DebtList) -> DebtList {
+  返 配 xs {
+    NilJ => revDebts(acc, NilDebt);
+    ConsJ(h, t) => parseDebtList(t, ConsDebt(parseDebt(h), acc));
+  };
+}
+
+函 parseRetired(v:JsonVal) -> RetiredItem {
+  令 pr = jAsStr(jField(v, "predicate"), "态");
+  令 sl = jAsStr(jField(v, "step_label"), "继而");
+  令 fp = jAsStrList(jField(v, "footprint"));
+  返 RetAt(pr, sl, fp);
+}
+
+函 parseRetiredList(xs:JsonList, acc:RetiredList) -> RetiredList {
+  返 配 xs {
+    NilJ => revRetired(acc, NilRet);
+    ConsJ(h, t) => parseRetiredList(t, ConsRet(parseRetired(h), acc));
+  };
+}
+
+函 parseDrop(v:JsonVal) -> DroppedItem {
+  返 配 v {
+    JObj(fs) => {
+      令 trm = jAsStr(jField(v, "term"), "?");
+      令 rsn = jAsStr(jField(v, "reason"), "OUT_OF_B0_UNMAPPED");
+      令 piv = jAsBool(jField(v, "pivotal"), 1);
+      令 prom = jAsBool(jField(v, "promoted_to_open_locus"), 1);
+      返 DropAt(trm, rsn, piv, prom);
+    };
+    JStr(s) => DropAt(s, "OUT_OF_B0_UNMAPPED", 1, 1);
+    JNull => DropAt("", "STYLE_FILLER", 0, 0);
+    JBool(vb) => DropAt("", "STYLE_FILLER", 0, 0);
+    JInt(vn) => DropAt("", "STYLE_FILLER", 0, 0);
+    JArr(va) => DropAt("", "STYLE_FILLER", 0, 0);
+    JErr(ve) => DropAt("", "STYLE_FILLER", 0, 0);
+  };
+}
+
+函 parseDropList(xs:JsonList, acc:DroppedList) -> DroppedList {
+  返 配 xs {
+    NilJ => revDrops(acc, NilDrop);
+    ConsJ(h, t) => parseDropList(t, ConsDrop(parseDrop(h), acc));
+  };
+}
+
+函 emptyGraphErr(err:Bytes) -> SitopGraph {
+  返 GraphAt("g0", "li", 0, "S1", "缺", "QueV", -1, 0, NilStr, NilGuard, NilRet, NilDebt, NilStr,
+    0, 0, JStr("wenli-sitop-v1"), "S2_UNTRUSTED_SKETCH", "", NilCar, NilOp, NilJ, NilDrop, err);
+}
+
+函 graphFromJson(v:JsonVal) -> SitopGraph {
+  返 配 v {
+    JErr(code) => emptyGraphErr(code);
+    JNull => emptyGraphErr("E-GRAPH:NULL");
+    JBool(vb) => emptyGraphErr("E-GRAPH:NOT-OBJ");
+    JInt(vn) => emptyGraphErr("E-GRAPH:NOT-OBJ");
+    JStr(vs) => emptyGraphErr("E-GRAPH:NOT-OBJ");
+    JArr(va) => emptyGraphErr("E-GRAPH:NOT-OBJ");
+    JObj(fs) => {
+      令 uid = jAsStr(jField(v, "unit_id"), jAsStr(jField(v, "graph_id"), "sitop_unit"));
+      令 mObj = jField(v, "mode");
+      令 mKind = jAsStr(jField(mObj, "kind"), "li");
+      令 mLvl = jAsInt(jField(mObj, "level"), 0);
+      令 mStr = jAsStr(jField(v, "mode_stratum"), modeStratumOf(mKind, mLvl));
+      令 ep0 = jAsStr(jField(v, "epistemic"), "定");
+      令 fk0 = jAsStr(jField(v, "fiber_kind"), "DingV");
+      令 ep = 若(or(bytes.eq(ep0, "定"), or(bytes.eq(ep0, "略"), bytes.eq(ep0, "缺"))), ep0, "缺");
+      令 qLvl = jAsInt(jField(v, "quote_level"), -1);
+      令 aLvl = jAsInt(jField(v, "ambient_level"), mLvl);
+      令 unm = jAsStrList(jField(v, "unmapped_tokens"));
+      令 gs = parseGuardList(jAsArr(jField(v, "lue_guards")), NilGuard);
+      令 rs = parseRetiredList(jAsArr(jField(v, "retired_steps")), NilRet);
+      令 ds = parseDebtList(jAsArr(jField(v, "debts")), NilDebt);
+      令 forks = jAsStrList(jField(v, "meta_forks"));
+      令 hs2 = jAsBool(jField(v, "has_s2_provenance"), 0);
+      令 apc = jAsBool(jField(v, "auto_pi_close"), 0);
+      令 fsch = jField(v, "formal_s1_schema");
+      令 fsch2 = 配 fsch {
+        JNull => fsch; JStr(s) => fsch;
+        JBool(vb) => JStr("wenli-sitop-v1"); JInt(vn) => JStr("wenli-sitop-v1");
+        JArr(va) => JStr("wenli-sitop-v1"); JObj(vo) => JStr("wenli-sitop-v1"); JErr(ve) => JNull;
+      };
+      令 so = jAsStr(jField(v, "sketch_origin"), "L1_NATIVE_WEN");
+      令 ssw = jAsStr(jField(v, "source_sketch_wen"), "");
+      令 cs = parseCarrierList(jAsArr(jField(v, "carriers")), 0, NilCar);
+      令 os = parseOpList(jAsArr(jField(v, "ops")), 0, NilOp);
+      令 cstrs = jAsArr(jField(v, "constraints"));
+      令 drps = parseDropList(jAsArr(jField(v, "dropped_terms")), NilDrop);
+      返 GraphAt(uid, mKind, mLvl, mStr, ep, fk0, qLvl, aLvl, unm, gs, rs, ds, forks,
+        hs2, apc, fsch2, so, ssw, cs, os, cstrs, drps, "");
+    };
+  };
+}
+
+// ---------- JsonVal & SitopGraph Serializer (additionalProperties: false) ----------
+
+函 pushJsonVal(out:Vec, v:JsonVal) -> Vec {
+  返 配 v {
+    JNull => vec.append(out, "null");
+    JBool(b) => vec.append(out, 若(b, "true", "false"));
+    JInt(n) => pushInt(out, n);
+    JStr(s) => pushJsonQuoted(out, s);
+    JErr(code) => vec.append(pushJsonQuoted(vec.append(out, "{\"error\":"), code), "}");
+    JArr(xs) => vec.push(pushJsonArrItems(vec.push(out, 91), xs, 0), 93);
+    JObj(fs) => vec.push(pushJsonObjFields(vec.push(out, 123), fs, 0), 125);
+  };
+}
+
+函 pushJsonArrItems(out:Vec, xs:JsonList, idx:i64) -> Vec {
+  返 配 xs {
+    NilJ => out;
+    ConsJ(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushJsonArrItems(pushJsonVal(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushJsonObjFields(out:Vec, fs:JsonFields, idx:i64) -> Vec {
+  返 配 fs {
+    NilJF => out;
+    ConsJF(k, v, r) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      令 o2 = vec.push(pushJsonQuoted(o1, k), 58);
+      返 pushJsonObjFields(pushJsonVal(o2, v), r, add(idx, 1));
+    };
+  };
+}
+
+函 pushStrArr(out:Vec, xs:StrList, idx:i64) -> Vec {
+  返 vec.push(pushStrArrItems(vec.push(out, 91), xs, 0), 93);
+}
+
+函 pushStrArrItems(out:Vec, xs:StrList, idx:i64) -> Vec {
+  返 配 xs {
+    NilStr => out;
+    ConsStr(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushStrArrItems(pushJsonQuoted(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushCarrierJson(out:Vec, c:Carrier) -> Vec {
+  返 配 c { CarrierAt(id, lbl, srt, role, st, obs, attrs) => {
+    令 v0 = vec.append(out, "{\"id\":");
+    令 v1 = vec.append(pushJsonQuoted(v0, id), ",\"label\":");
+    令 v2 = vec.append(pushJsonQuoted(v1, lbl), ",\"sort\":");
+    令 v3 = vec.append(pushJsonQuoted(v2, srt), ",\"causal_role\":");
+    令 v4 = vec.append(pushJsonQuoted(v3, role), ",\"stratum\":");
+    令 v5 = vec.append(pushJsonQuoted(v4, st), ",\"observable\":");
+    令 v6 = vec.append(v5, 若(obs, "true", "false"));
+    令 v7 = 配 attrs {
+      JObj(afs) => pushJsonVal(vec.append(v6, ",\"attrs\":"), attrs);
+      JNull => v6; JBool(vb) => v6; JInt(vn) => v6; JStr(vs) => v6; JArr(va) => v6; JErr(ve) => v6;
+    };
+    返 vec.push(v7, 125);
+  }; };
+}
+
+函 pushCarriersArr(out:Vec, xs:CarrierList, idx:i64) -> Vec {
+  返 配 xs {
+    NilCar => out;
+    ConsCar(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushCarriersArr(pushCarrierJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushOpJson(out:Vec, op:OpEdge) -> Vec {
+  返 配 op { OpAt(id, bop, gl, src, dst, pol, reff, st, gref, cexpr, rate, tstep) => {
+    令 v0 = vec.append(out, "{\"id\":");
+    令 v1 = vec.append(pushJsonQuoted(v0, id), ",\"b0_op\":");
+    令 v2 = vec.append(pushJsonQuoted(v1, bop), ",\"b0_glyph\":");
+    令 v3 = vec.append(pushJsonQuoted(v2, gl), ",\"src\":");
+    令 v4 = vec.append(pushStrArr(v3, src, 0), ",\"dst\":");
+    令 v5 = vec.append(pushStrArr(v4, dst, 0), ",\"polarity\":");
+    令 v6 = vec.append(pushJsonQuoted(v5, pol), ",\"stratum\":");
+    令 v7 = pushJsonQuoted(v6, st);
+    令 v8 = 若(bytes.len(reff), pushJsonQuoted(vec.append(v7, ",\"record_effect\":"), reff), v7);
+    令 v9 = 配 gref {
+      JStr(gs) => pushJsonQuoted(vec.append(v8, ",\"guard_ref\":"), gs);
+      JNull => v8; JBool(vb) => v8; JInt(vn) => v8; JArr(va) => v8; JObj(vo) => v8; JErr(ve) => v8;
+    };
+    令 v10 = 配 cexpr {
+      JObj(cfs) => pushJsonVal(vec.append(v9, ",\"constraint_expr\":"), cexpr);
+      JNull => v9; JBool(vb) => v9; JInt(vn) => v9; JStr(vs) => v9; JArr(va) => v9; JErr(ve) => v9;
+    };
+    令 v11 = 配 rate {
+      JObj(rfs) => pushJsonVal(vec.append(v10, ",\"rate\":"), rate);
+      JNull => v10; JBool(vb) => v10; JInt(vn) => v10; JStr(vs) => v10; JArr(va) => v10; JErr(ve) => v10;
+    };
+    令 v12 = 若(isNonNeg(tstep), pushInt(vec.append(v11, ",\"temporal_step\":"), tstep), v11);
+    返 vec.push(v12, 125);
+  }; };
+}
+
+函 pushOpsArr(out:Vec, xs:OpList, idx:i64) -> Vec {
+  返 配 xs {
+    NilOp => out;
+    ConsOp(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushOpsArr(pushOpJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushGuardJson(out:Vec, g:LueGuard) -> Vec {
+  返 配 g { GuardAt(sc, pr, invB, rq, invH, ah, closed, mk, ml) => {
+    令 v0 = vec.append(out, "{\"scope\":");
+    令 v1 = pushJsonVal(vec.append(pushJsonQuoted(v0, sc), ",\"predicate\":"), pr);
+    令 v2 = vec.push(pushJsonArrItems(vec.append(v1, ",\"invalidated_by\":["), invB, 0), 93);
+    令 v3 = vec.append(vec.append(v2, ",\"requires_probe\":"), 若(rq, "true", "false"));
+    令 v4 = pushStrArr(vec.append(v3, ",\"invalidated_by_horizons\":"), invH, 0);
+    令 v5 = vec.append(pushJsonQuoted(vec.append(v4, ",\"active_horizon\":"), ah), ",\"closed\":");
+    令 v6 = vec.append(v5, 若(closed, "true", "false"));
+    令 v7 = pushJsonQuoted(vec.append(v6, ",\"mode\":{\"kind\":"), mk);
+    返 vec.append(pushInt(vec.append(v7, ",\"level\":"), ml), "}}");
+  }; };
+}
+
+函 pushGuardsArr(out:Vec, xs:GuardList, idx:i64) -> Vec {
+  返 配 xs {
+    NilGuard => out;
+    ConsGuard(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushGuardsArr(pushGuardJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushDebtJson(out:Vec, d:DebtItem) -> Vec {
+  返 配 d { DebtAt(sl, kd, tye, mk, ml, dep, rq, apc, rb, cs) => {
+    令 v0 = vec.append(out, "{\"slot\":");
+    令 v1 = vec.append(pushJsonQuoted(v0, sl), ",\"kind\":");
+    令 v2 = vec.append(pushJsonQuoted(v1, kd), ",\"ty_expr\":");
+    令 v3 = pushJsonQuoted(v2, tye);
+    令 v4 = pushJsonQuoted(vec.append(v3, ",\"mode\":{\"kind\":"), mk);
+    令 v5 = vec.append(pushInt(vec.append(v4, ",\"level\":"), ml), "},\"depends_on\":");
+    令 v6 = vec.append(pushStrArr(v5, dep, 0), ",\"requires_probe\":");
+    令 v7 = vec.append(vec.append(v6, 若(rq, "true", "false")), ",\"auto_pi_close\":");
+    令 v8 = pushJsonVal(vec.append(vec.append(v7, 若(apc, "true", "false")), ",\"resolved_by\":"), rb);
+    令 v9 = pushJsonQuoted(vec.append(v8, ",\"constraint\":"), cs);
+    返 vec.push(v9, 125);
+  }; };
+}
+
+函 pushDebtsArr(out:Vec, xs:DebtList, idx:i64) -> Vec {
+  返 配 xs {
+    NilDebt => out;
+    ConsDebt(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushDebtsArr(pushDebtJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushRetJson(out:Vec, r:RetiredItem) -> Vec {
+  返 配 r { RetAt(pr, sl, fp) => {
+    令 v0 = vec.append(out, "{\"predicate\":");
+    令 v1 = vec.append(pushJsonQuoted(v0, pr), ",\"step_label\":");
+    令 v2 = vec.append(pushJsonQuoted(v1, sl), ",\"footprint\":");
+    返 vec.push(pushStrArr(v2, fp, 0), 125);
+  }; };
+}
+
+函 pushRetsArr(out:Vec, xs:RetiredList, idx:i64) -> Vec {
+  返 配 xs {
+    NilRet => out;
+    ConsRet(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushRetsArr(pushRetJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 pushDropJson(out:Vec, d:DroppedItem) -> Vec {
+  返 配 d { DropAt(trm, rsn, piv, prom) => {
+    令 v0 = vec.append(out, "{\"term\":");
+    令 v1 = vec.append(pushJsonQuoted(v0, trm), ",\"reason\":");
+    令 v2 = vec.append(pushJsonQuoted(v1, rsn), ",\"pivotal\":");
+    令 v3 = vec.append(vec.append(v2, 若(piv, "true", "false")), ",\"promoted_to_open_locus\":");
+    返 vec.push(vec.append(v3, 若(prom, "true", "false")), 125);
+  }; };
+}
+
+函 pushDropsArr(out:Vec, xs:DroppedList, idx:i64) -> Vec {
+  返 配 xs {
+    NilDrop => out;
+    ConsDrop(h, t) => {
+      令 o1 = 若(eq(idx, 0), out, vec.push(out, 44));
+      返 pushDropsArr(pushDropJson(o1, h), t, add(idx, 1));
+    };
+  };
+}
+
+函 graphToJsonVec(out:Vec, g:SitopGraph) -> Vec {
+  返 配 g {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
+      若(bytes.len(err), vec.append(pushJsonQuoted(vec.append(out, "{\"ok\":false,\"code\":"), err), "}"), {
+        令 v0 = vec.append(out, "{\"schema\":\"wenli-sitop-graph-v1\",\"unit_id\":");
+        令 v1 = pushJsonQuoted(v0, uid);
+        令 v2 = pushJsonQuoted(vec.append(v1, ",\"mode\":{\"kind\":"), mk);
+        令 v3 = vec.append(pushInt(vec.append(v2, ",\"level\":"), ml), "},\"mode_stratum\":");
+        令 v4 = vec.append(pushJsonQuoted(v3, ms), ",\"epistemic\":");
+        令 v5 = vec.append(pushJsonQuoted(v4, ep), ",\"fiber_kind\":");
+        令 v6 = vec.append(pushJsonQuoted(v5, fk), ",\"quote_level\":");
+        令 v7 = 若(isNeg(qLvl), vec.append(v6, "null"), pushInt(v6, qLvl));
+        令 v8 = vec.append(v7, ",\"ambient_level\":");
+        令 v9 = 若(isNeg(aLvl), vec.append(v8, "null"), pushInt(v8, aLvl));
+        令 v10 = pushStrArr(vec.append(v9, ",\"unmapped_tokens\":"), unm, 0);
+        令 v11 = vec.push(pushGuardsArr(vec.append(v10, ",\"lue_guards\":["), gs, 0), 93);
+        令 v12 = vec.push(pushRetsArr(vec.append(v11, ",\"retired_steps\":["), rs, 0), 93);
+        令 v13 = vec.push(pushDebtsArr(vec.append(v12, ",\"debts\":["), ds, 0), 93);
+        令 v14 = pushStrArr(vec.append(v13, ",\"meta_forks\":"), forks, 0);
+        令 v15 = vec.append(vec.append(v14, ",\"has_s2_provenance\":"), 若(hs2, "true", "false"));
+        令 v16 = vec.append(vec.append(v15, ",\"auto_pi_close\":"), 若(apc, "true", "false"));
+        令 v17 = pushJsonVal(vec.append(v16, ",\"formal_s1_schema\":"), fsch);
+        令 v18 = pushJsonQuoted(vec.append(v17, ",\"sketch_origin\":"), so);
+        令 v19 = 若(bytes.len(ssw), pushJsonQuoted(vec.append(v18, ",\"source_sketch_wen\":"), ssw), v18);
+        令 v20 = vec.push(pushCarriersArr(vec.append(v19, ",\"carriers\":["), cs, 0), 93);
+        令 v21 = vec.push(pushOpsArr(vec.append(v20, ",\"ops\":["), os, 0), 93);
+        令 v22 = vec.push(pushJsonArrItems(vec.append(v21, ",\"constraints\":["), cstrs, 0), 93);
+        令 v23 = vec.push(pushDropsArr(vec.append(v22, ",\"dropped_terms\":["), drps, 0), 93);
+        返 vec.append(v23, ",\"overall_certification\":\"NEVER_CERTIFIED_BY_FINITE_LOGS\",\"normative_boundary\":\"NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS\"}");
+      });
+  };
+}

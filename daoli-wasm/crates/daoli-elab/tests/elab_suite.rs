@@ -226,15 +226,62 @@ fn w3f1_cp1_canonical_shi_eff_brackets_and_dang_split() {
         u_err
     );
 
-    // 3. Unsplit `当` / `当且仅当` rejected at surface parser
-    for bad in ["定理 坏 : 当 := 命;", "定理 坏2 : 当且仅当 := 命;"] {
-        let err = compile_and_verify(bad, None, false).unwrap_err();
-        assert!(
-            matches!(err, ElabError::Syntax { .. }),
-            "expected syntax rejection for `{bad}`, got {:?}",
-            err
-        );
-    }
+    // 3. Zero-lexical-ban multi-fiber checks:
+    //    - bare unbound `当` yields honest `E-ELAB-UNKNOWN-IDENT` (never a lexical ban),
+    //    - `当且仅当` tokenizes as `Sym::Iff` (`↔`), so solo `当且仅当` as type fails syntax while `P 当且仅当 P` verifies,
+    //    - `当下`/`当今`/`担当`/`稳当` and identifiers with `当`/`欲`/`敢`/`应`/`宜`/`勿`/`莫` tokenize & compile cleanly.
+    let dang_err = compile_and_verify("定理 坏 : 当 := 命;", None, false).unwrap_err();
+    assert_eq!(dang_err.code(), "E-ELAB-UNKNOWN-IDENT");
+    assert!(
+        dang_err.detail().contains("当"),
+        "expected unbound `当` diagnostic, got {:?}",
+        dang_err
+    );
+
+    let iff_bad = compile_and_verify("定理 坏2 : 当且仅当 := 命;", None, false).unwrap_err();
+    assert!(
+        matches!(iff_bad, ElabError::Syntax { .. }),
+        "expected syntax rejection for bare infix `当且仅当`, got {:?}",
+        iff_bad
+    );
+
+    let iff_and_compounds = r#"
+序。
+定 当下 : 命 := DTrue。
+定 当今 : 命 := DTrue。
+定 担当 : 命 := DTrue。
+定 稳当 : 命 := DTrue。
+定 甲欲行 : 命 := DTrue。
+定 敢行 : 命 := DTrue。
+定 相应 : 命 := DTrue。
+定 适宜 : 命 := DTrue。
+定 勿失 : 命 := DTrue。
+定 莫违 : 命 := DTrue。
+律 双贯 (甲 : 命) : 甲 当且仅当 甲 证 {
+    立;
+    入 ha;
+    确 ha;
+    入 hb;
+    确 hb;
+};
+律 束当 (当 : 命) : 当 当且仅当 当 证 {
+    立;
+    入 ha;
+    确 ha;
+    入 hb;
+    确 hb;
+};
+律 复词合验 :
+    当下 = 当下 ∧ 当今 = 当今 ∧ 担当 = 担当 ∧ 稳当 = 稳当
+    ∧ 甲欲行 = 甲欲行 ∧ 敢行 = 敢行 ∧ 相应 = 相应 ∧ 适宜 = 适宜
+    ∧ 勿失 = 勿失 ∧ 莫违 = 莫违 证 {
+    立; 立; 立; 立; 立; 立; 立; 立; 立;
+    自反; 自反; 自反; 自反; 自反; 自反; 自反; 自反; 自反; 自反;
+};
+"#;
+    let iff_out = compile_and_verify(iff_and_compounds, None, false)
+        .expect("当且仅当 and 当/欲/敢/应/宜/勿/莫 compounds must elaborate cleanly");
+    assert_eq!(iff_out.goal_origin, "daoli-goal");
 }
 
 #[test]
@@ -1397,12 +1444,96 @@ fn wen8_ideal_omission_b0_automation_and_open_locus() {
     assert!(!rep_hole.needs_guidance.is_empty());
     assert_eq!(rep_hole.needs_guidance[0].code, "E-OPEN-LOCUS");
 
-    // 4. Bare `当` forbidden (`FW2-DANG-LEAK`) & explicit `.{v}` rejects unbound `u`
+    // 4. Zero-lexical-ban checks:
+    //    - `当且仅当` + `当下`/`当今`/`担当`/`稳当` + `欲`/`敢`/`应`/`宜`/`勿`/`莫` compounds compile with `goal_origin == "daoli-goal"`,
+    //    - bare unbound `当` yields `E-ELAB-UNKNOWN-IDENT` (not `FW2-DANG-LEAK` lexical ban),
+    //    - true FW2 taint smuggling (`S1` importing `[读]` or `[愿]`/`[S3]` taint leak) still fails,
+    //    - explicit `.{v}` still rejects unbound `u`.
+    let iff_src = r#"
+序。
+定 当下 : 命 := DTrue。
+定 担当 : 命 := DTrue。
+律 当互证 (甲 : 命) : (甲 ∧ 当下 ∧ 担当) 当且仅当 (甲 ∧ 当下 ∧ 担当) 证 {
+  立;
+  入 ha; 确 ha;
+  入 hb; 确 hb;
+};
+"#;
+    let iff_cp = compile_and_verify_detailed(iff_src, None, false)
+        .expect("当且仅当 + 当下/担当 should compile with daoli-goal");
+    assert_eq!(iff_cp.goal_origin, "daoli-goal");
+    kernel_replay(&iff_cp);
+
+    let toks = daoli_elab::surface::tokenize(
+        "当下 当今 担当 稳当 当且仅当 甲欲 敢行 相应 适宜 勿失 莫能",
+    )
+    .expect("tokenize compounds and 当且仅当");
+    assert_eq!(
+        toks[0].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("当下"))
+    );
+    assert_eq!(
+        toks[1].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("当今"))
+    );
+    assert_eq!(
+        toks[2].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("担当"))
+    );
+    assert_eq!(
+        toks[3].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("稳当"))
+    );
+    assert_eq!(
+        toks[4].kind,
+        daoli_elab::surface::TokKind::Sym(daoli_elab::surface::Sym::Iff)
+    );
+    assert_eq!(
+        toks[5].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("甲欲"))
+    );
+    assert_eq!(
+        toks[6].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("敢行"))
+    );
+    assert_eq!(
+        toks[7].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("相应"))
+    );
+    assert_eq!(
+        toks[8].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("适宜"))
+    );
+    assert_eq!(
+        toks[9].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("勿失"))
+    );
+    assert_eq!(
+        toks[10].kind,
+        daoli_elab::surface::TokKind::Ident(String::from("莫能"))
+    );
+
     let (err_dang, _) =
         compile_and_verify_detailed("序。\n律 禁当 (P : 命) : 当 证 { 自反 };", None, false)
             .unwrap_err();
-    assert_eq!(err_dang.code(), "E-ELAB-SYNTAX");
-    assert!(err_dang.detail().contains("FW2-DANG-LEAK"));
+    assert_eq!(err_dang.code(), "E-ELAB-UNKNOWN-IDENT");
+    assert!(!err_dang.detail().contains("FW2-DANG-LEAK"));
+
+    let (err_s3_leak, _) = compile_and_verify_detailed(
+        "序。\n愿 立场 曰 「生生」。\n名 高愿 [愿@1] 为 然否 曰 然。\n律 偷渡 [理] 曰 然否 曰 令 _ := 高愿、然。",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(err_s3_leak.code(), "E-FW2-TAINT-DROP");
+
+    let (err_u_leak, _) = compile_and_verify_detailed(
+        "序。\n读 未决 曰 「未决」。\n名 漏读 为 数 曰 未决。",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(err_u_leak.code(), "E-READ-IMPORT");
 
     let (err_explicit_u, _) = compile_and_verify_detailed(
         "序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };",

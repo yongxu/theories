@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
-## Becoming active periphery, part 1 of 11
+## Becoming active periphery, part 1 of 12
 
 <a id="module-56eb2240cbf6"></a>
 
@@ -4666,6 +4666,52 @@ Definitions and types:
 - `def` [CausalFlowPhysics.cwTilt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L279) (L279)
 - `def` [CausalFlowPhysics.cwLatticeIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L299) (L299)
 - `def` [CausalFlowPhysics.cwMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/CurieWeissSSB.lean#L313) (L313)
+
+</details>
+
+<a id="module-5a7d1265693f"></a>
+
+<details>
+<summary>DecoherenceAndClassicality.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean`
+
+Imports: `CausalFlowPhysics.InternalEntropyProduction`, `QuantumOperatorLayer.Dephasing`, `QuantumOperatorLayer.CommutingBroadcast`, `QuantumOperatorLayer.SubalgebraBoundary`, `Becoming.LeastLoss`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalFlowPhysics.pointerControlledUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L63) | 63 |
+| [CausalFlowPhysics.decoherenceFactor_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L119) | 119 |
+| [CausalFlowPhysics.pointer_decoherence_entry_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L128) | 128 |
+| [CausalFlowPhysics.pointer_decoherence_diag_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L178) | 178 |
+| [CausalFlowPhysics.orthogonal_records_eq_pinch_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L197) | 197 |
+| [CausalFlowPhysics.orthogonal_records_eq_pinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L212) | 212 |
+| [CausalFlowPhysics.orthogonal_records_traceDist_eq_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L230) | 230 |
+| [CausalFlowPhysics.orthogonal_records_effects_joint_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L247) | 247 |
+| [CausalFlowPhysics.orthogonal_records_states_broadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L275) | 275 |
+| [CausalFlowPhysics.czFamily_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L315) | 315 |
+| [CausalFlowPhysics.czUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L326) | 326 |
+| [CausalFlowPhysics.czFamily_decoherenceFactor_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L329) | 329 |
+| [CausalFlowPhysics.maxMixed_fin2_eq_biasedHalf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L342) | 342 |
+| [CausalFlowPhysics.czFamily_orthogonal_on_maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L349) | 349 |
+| [CausalFlowPhysics.ketPlus_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L363) | 363 |
+| [CausalFlowPhysics.ketPlusState_mat_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L374) | 374 |
+| [CausalFlowPhysics.cz_einselection_entropy_and_classicality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L386) | 386 |
+| [CausalFlowPhysics.cz_partial_decoherence_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L452) | 452 |
+| [CausalFlowPhysics.lossless_global_compression_expands_environment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L482) | 482 |
+| [CausalFlowPhysics.subalgebra_commutant_blindness_and_healing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L514) | 514 |
+
+Definitions and types:
+
+- `def` [CausalFlowPhysics.pointerControlledUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L59) (L59)
+- `def` [CausalFlowPhysics.decoherenceFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L115) (L115)
+- `def` [CausalFlowPhysics.OrthogonalEnvRecords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L189) (L189)
+- `def` [CausalFlowPhysics.czFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L311) (L311)
+- `def` [CausalFlowPhysics.czUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L323) (L323)
+- `def` [CausalFlowPhysics.ketPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L360) (L360)
+- `def` [CausalFlowPhysics.ketPlusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/DecoherenceAndClassicality.lean#L371) (L371)
 
 </details>
 

@@ -646,12 +646,18 @@ class TestFirewallsRule2PluralismAndBridge(unittest.TestCase):
             Taint.reading_u().join_checked(Taint.clean_s1())
         self.assertEqual(ctx_mix.exception.code, "E-READ-IMPORT")
 
-        # Bare `当` triggers FIREWALL_BLOCKED (`E-FW2-DUAL-BARE`)
+        # Bare `当` produces honest OPEN_LOCUS / UNDECIDED_UNMAPPED_YET (not a lexical ban error)
         bare = compile_chinese_sentence("律当守之。")
-        self.assertFalse(bare.ok)
-        self.assertIn("E-FW2-DUAL-BARE", {d.code for d in bare.diagnostics})
+        self.assertTrue(bare.ok, bare.diagnostics)
+        self.assertEqual(bare.status, "UNDECIDED_UNMAPPED_YET")
+        self.assertTrue(bare.has_open_locus)
+        self.assertFalse(bare.kernel_admissible)
+        self.assertTrue(
+            any(p.get("diagnostic_code") == "OPEN-LOCUS-MULTI-FIBER" for p in bare.open_locus_prompts),
+            bare.open_locus_prompts,
+        )
         j_bare = judge_sentence_in_situation("律当守之。", sit, bind)
-        self.assertEqual(j_bare.verdict, VerdictKind.FIREWALL_BLOCKED)
+        self.assertEqual(j_bare.verdict, VerdictKind.UNDECIDED)
         self.assertEqual(j_bare.overall_certification, OVERALL_CERTIFICATION)
 
         # Tagged `当@即` (S1), `当@今` (S1), `当@应` (S3) compile cleanly with zero anchors on S3
@@ -667,6 +673,26 @@ class TestFirewallsRule2PluralismAndBridge(unittest.TestCase):
                 self.assertEqual(ok_res.expr.taint.stratum, expected_stratum)
                 if expected_stratum is Stratum.S3:
                     self.assertEqual(ok_res.expr.lean_anchors, ())
+
+        # Positive S1 multi-fiber contexts & conditional-`法` compile cleanly without FW2 false positives
+        for s1_sent in (
+            "甲当且仅当乙。",
+            "当今。",
+            "当下。",
+            "担当。",
+            "甲欲存。",
+            "知危而敢行。",
+            "因果相应。",
+            "器宜其境。",
+            "莫不。",
+            "既欲不坠，则宜抓古松，勿抓飞鸟。",
+        ):
+            with self.subTest(multi_fiber_s1=s1_sent):
+                ok_mf = compile_chinese_sentence(s1_sent)
+                self.assertTrue(ok_mf.ok, ok_mf.diagnostics)
+                self.assertIsNotNone(ok_mf.expr)
+                self.assertEqual(ok_mf.expr.taint.stratum, Stratum.S1)
+                self.assertFalse(any(d.code.startswith("E-FW2") for d in ok_mf.diagnostics))
 
         # S1/S2 -> S3 / 当@应 smuggling triggers FIREWALL_BLOCKED
         for smuggle in ("律推义。", "从律推愿。", "律则当@应义。"):
@@ -1224,12 +1250,14 @@ class TestParserDiagnosticsAndFourFates(unittest.TestCase):
 
     def test_structured_diagnostics_and_no_dict_repr(self) -> None:
         res = compile_chinese_sentence("当观而无界")
-        self.assertFalse(res.ok)
+        self.assertTrue(res.ok, res.diagnostics)
         self.assertFalse(res.kernel_admissible)
-        self.assertEqual(res.status, "REJECTED_FW2")
-        self.assertTrue(res.diagnostics)
-        codes = [d.code for d in res.diagnostics]
-        self.assertIn("E-FW2-DUAL-BARE", codes)
+        self.assertTrue(res.has_open_locus)
+        self.assertEqual(res.status, "UNDECIDED_UNMAPPED_YET")
+        self.assertTrue(
+            any(p.get("diagnostic_code") == "OPEN-LOCUS-MULTI-FIBER" for p in res.open_locus_prompts),
+            res.open_locus_prompts,
+        )
         for d in res.diagnostics:
             self.assertNotIn("{'code'", d.message)
             self.assertNotIn("{'code'", d.code)
@@ -1427,8 +1455,10 @@ class TestStructuralRelatorsPythonRoundtripAndLexicon(unittest.TestCase):
                 self.assertEqual(res.natural_zh, expected_zh)
 
         bare_dw = compile_chinese_sentence("当为。")
-        self.assertFalse(bare_dw.ok)
-        self.assertIn("E-FW2-DUAL-BARE", {d.code for d in bare_dw.diagnostics})
+        self.assertTrue(bare_dw.ok, bare_dw.diagnostics)
+        self.assertEqual(bare_dw.status, "UNDECIDED_UNMAPPED_YET")
+        self.assertTrue(bare_dw.has_open_locus)
+        self.assertFalse(bare_dw.kernel_admissible)
 
     def test_gate2_roundtrip_repairs(self) -> None:
         ok_cases = (

@@ -1,0 +1,98 @@
+// Entrypoint for self-hosted Native Wen 4th pillar (wen-sitop.wasm, Ops 0..7).
+入口 主。
+
+函 infoJson() -> Bytes {
+  返 "{\"schema\":\"wen-sitop-v1\",\"version\":\"1.0-full\",\"self_hosted\":true,\"compiler\":\"wen-stage2\",\"ops\":[0,1,2,3,4,5,6,7],\"limits\":{\"max_carriers\":6,\"max_ops\":8},\"zero_floats\":true}";
+}
+
+函 abduceDispatch(input:Bytes) -> Bytes {
+  令 trimS = trimStr(input);
+  返 若(jStartsAt(trimS, 0, "{"), {
+    令 jv = jParse(trimS);
+    返 配 jv {
+      JErr(code) => vec.bytes(pushJsonQuoted(vec.append(vec.new(64), "{\"ok\":false,\"code\":"), code));
+      JObj(fs) => {
+        令 sketchStr = jAsStr(jField(jv, "sketch"), "");
+        令 gObj = jField(jv, "graph");
+        令 g = 若(bytes.len(sketchStr), parseSketchToGraph(sketchStr),
+          配 gObj { JObj(gfs) => graphFromJson(gObj); JNull => graphFromJson(jv);
+            JBool(vb) => graphFromJson(jv); JInt(vn) => graphFromJson(jv); JStr(vs) => graphFromJson(jv); JArr(va) => graphFromJson(jv); JErr(ve) => graphFromJson(jv); });
+        令 sh = jAsStr(jField(jv, "shift_to"), "");
+        令 ret = jAsStr(jField(jv, "retire_step"), "");
+        返 abduceGraphJson(g, sh, ret);
+      };
+      JNull => "{\"ok\":false,\"code\":\"E-ABDUCE:INPUT\"}";
+      JBool(vb) => "{\"ok\":false,\"code\":\"E-ABDUCE:INPUT\"}";
+      JInt(vn) => "{\"ok\":false,\"code\":\"E-ABDUCE:INPUT\"}";
+      JStr(vs) => "{\"ok\":false,\"code\":\"E-ABDUCE:INPUT\"}";
+      JArr(va) => "{\"ok\":false,\"code\":\"E-ABDUCE:INPUT\"}";
+    };
+  }, abduceGraphJson(parseSketchToGraph(trimS), "", ""));
+}
+
+函 主(op:i32, ptr:i32, len:i32) -> Bytes {
+  令 input = bytes.from_buffer(ptr, len);
+  返 若(eq(op, 0), infoJson(),
+    若(eq(op, 1), parseSketchJson(input),
+    若(eq(op, 2), {
+      令 jv = jParse(input);
+      返 配 jv {
+        JErr(code) => vec.bytes(pushJsonQuoted(vec.append(vec.new(64), "{\"ok\":false,\"code\":"), code));
+        JObj(fs) => printSketchJson(jv);
+        JNull => "{\"ok\":false,\"code\":\"E-PRINT:NOT-OBJ\"}";
+        JBool(vb) => "{\"ok\":false,\"code\":\"E-PRINT:NOT-OBJ\"}";
+        JInt(vn) => "{\"ok\":false,\"code\":\"E-PRINT:NOT-OBJ\"}";
+        JStr(vs) => "{\"ok\":false,\"code\":\"E-PRINT:NOT-OBJ\"}";
+        JArr(va) => "{\"ok\":false,\"code\":\"E-PRINT:NOT-OBJ\"}";
+      };
+    },
+    若(eq(op, 3), {
+      令 jv = jParse(input);
+      返 配 jv {
+        JErr(code) => vec.bytes(pushJsonQuoted(vec.append(vec.new(64), "{\"ok\":false,\"code\":"), code));
+        JObj(fs) => normalizeJson(jv);
+        JNull => "{\"ok\":false,\"code\":\"E-NORM:NOT-OBJ\"}";
+        JBool(vb) => "{\"ok\":false,\"code\":\"E-NORM:NOT-OBJ\"}";
+        JInt(vn) => "{\"ok\":false,\"code\":\"E-NORM:NOT-OBJ\"}";
+        JStr(vs) => "{\"ok\":false,\"code\":\"E-NORM:NOT-OBJ\"}";
+        JArr(va) => "{\"ok\":false,\"code\":\"E-NORM:NOT-OBJ\"}";
+      };
+    },
+    若(eq(op, 4), {
+      令 jv = jParse(input);
+      返 配 jv {
+        JErr(code) => vec.bytes(pushJsonQuoted(vec.append(vec.new(64), "{\"ok\":false,\"code\":"), code));
+        JObj(fs) => compareJson(jv);
+        JNull => "{\"ok\":false,\"code\":\"E-COMPARE:NOT-OBJ\"}";
+        JBool(vb) => "{\"ok\":false,\"code\":\"E-COMPARE:NOT-OBJ\"}";
+        JInt(vn) => "{\"ok\":false,\"code\":\"E-COMPARE:NOT-OBJ\"}";
+        JStr(vs) => "{\"ok\":false,\"code\":\"E-COMPARE:NOT-OBJ\"}";
+        JArr(va) => "{\"ok\":false,\"code\":\"E-COMPARE:NOT-OBJ\"}";
+      };
+    },
+    若(eq(op, 5), abduceDispatch(input),
+    若(eq(op, 6), {
+      令 jv = jParse(input);
+      返 配 jv {
+        JErr(code) => vec.bytes(pushJsonQuoted(vec.append(vec.new(64), "{\"ok\":false,\"code\":"), code));
+        JObj(fs) => evalCounterexampleDispatch(jv);
+        JNull => "{\"ok\":false,\"code\":\"E-EVAL:NOT-OBJ\"}";
+        JBool(vb) => "{\"ok\":false,\"code\":\"E-EVAL:NOT-OBJ\"}";
+        JInt(vn) => "{\"ok\":false,\"code\":\"E-EVAL:NOT-OBJ\"}";
+        JStr(vs) => "{\"ok\":false,\"code\":\"E-EVAL:NOT-OBJ\"}";
+        JArr(va) => "{\"ok\":false,\"code\":\"E-EVAL:NOT-OBJ\"}";
+      };
+    },
+    若(eq(op, 7), {
+      令 jv = jParse(input);
+      返 配 jv {
+        JErr(code) => vec.bytes(pushJsonQuoted(vec.append(vec.new(64), "{\"ok\":false,\"code\":"), code));
+        JObj(fs) => checkLggJson(jv);
+        JNull => "{\"ok\":false,\"code\":\"E-LGG:NOT-OBJ\"}";
+        JBool(vb) => "{\"ok\":false,\"code\":\"E-LGG:NOT-OBJ\"}";
+        JInt(vn) => "{\"ok\":false,\"code\":\"E-LGG:NOT-OBJ\"}";
+        JStr(vs) => "{\"ok\":false,\"code\":\"E-LGG:NOT-OBJ\"}";
+        JArr(va) => "{\"ok\":false,\"code\":\"E-LGG:NOT-OBJ\"}";
+      };
+    }, "{\"ok\":false,\"code\":\"E-ABI-UNKNOWN-OP\"}"))))))));
+}

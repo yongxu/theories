@@ -10,15 +10,21 @@ import Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus
 import Item12ScopePhaseBoundary.ContinuousStochasticNucleation
 import Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers
 import Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket
+import Item12ScopePhaseBoundary.MicroscopicMarkovNucleation
+import Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation
+import Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching
+import Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge
 
 /-!
-# Item 12 Endogenous Scope Phase Boundary (`Item12ScopePhaseBoundary`, Row `IT12` / `IT12C` / `IT12E` / `IT12G`)
+# Item 12 Endogenous Scope Phase Boundary (`Item12ScopePhaseBoundary`, Row `IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H`)
 
-Unified root barrel re-exporting twelve submodules characterizing the discrete and continuous-time
-stochastic multi-agent phase boundaries, `07 §4.2, §4.6–4.7` Crux/invariance structure, universal
-continuous self-concern genesis, continuous/non-binary course-menu equilibria, spatial stochastic
-nucleation, non-Markovian Volterra open carriers, coordinate-free spectral blankets, and irreducible
-impossibility walls for Method §12 Open Item 12 and `07-SIGNIFICANCE.md`:
+Unified root barrel re-exporting sixteen submodules characterizing the discrete, continuous-time,
+and microscopic stochastic multi-agent phase boundaries, `07 §4.2, §4.6–4.7` Crux/invariance
+structure, universal continuous self-concern genesis, continuous/non-binary course-menu equilibria,
+spatial & microscopic Markov nucleation, discrete/continuous-time non-Markovian Volterra open
+carriers, coordinate-free spectral blankets with two-sided Cheeger & plasticity bifurcation,
+`L2 -> L1` Core Kernel bridges, and irreducible impossibility walls for Method §12 Open Item 12 and
+`07-SIGNIFICANCE.md`:
 
 - `Item12ScopePhaseBoundary.EndogenousCouplingEvolution` (L1 zero-axiom `[]`, `Init`-only, zero `Mathlib`):
   formalizes co-evolving coupling-graph + reserve persistence, the decoupling wall-building trap
@@ -89,18 +95,44 @@ impossibility walls for Method §12 Open Item 12 and `07-SIGNIFICANCE.md`:
   `indSet_leakage_eq_conductance`), discrete Dirichlet energy & volume-orthogonal Rayleigh mode bounds
   (`centeredMode_rayleigh_le_two_mul`), uniform-mixing expander impossibility wall
   (`expander_no_low_conductance_cut`, `uniformKernel_isExpander`), and `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.MicroscopicMarkovNucleation` (L2 Std-3 Mathlib):
+  derives Arrhenius/Freidlin–Wentzell escape bounds (`freidlin_wentzell_lower_bound`,
+  `freidlin_wentzell_exact_upper_bound`) and living inverse-temperature window
+  (`living_temp_window_sufficient`, `metastable_timescale_separation`) directly from a reversible
+  Metropolis Markov chain on `Fin (N + 1)` (`metropolisKernel_detailed_balance`,
+  `exactHittingTime_solves_poisson`, `meanHittingTimeFrom_solves_poisson`), plus `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation` (L2 Std-3 Mathlib):
+  proves the full two-sided discrete Cheeger inequality (`two_sided_discrete_cheeger_inequality`,
+  `(1/2) φ_W^2 ≤ λ₂ ≤ 2 φ_W`), multi-step lazy Markov contraction & slow trapping
+  (`lazyIter_cheeger_exponential_mixing`, `lazyIter_centered_trapping_volNormSq`), endogenous
+  Hebbian plasticity symmetry-breaking (`subcritical_plasticity_symmetry_breaking`) vs. thermal
+  homogenization wall (`thermalHomogenize_destroys_blanket_wall`), and `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching` (L2 Std-3 Mathlib):
+  formalizes `MeasureTheory.intervalIntegral` continuous-time Volterra integral echoes
+  (`powerLaw_matched_balance_collapse_wall`, `expKernelCont_safe_truncation_restored`,
+  `cont_nonMarkovian_truncation_fiberSplit`) paired with stochastic Galton–Watson carrier branching
+  (`subcritical_expectedCarriers_tendsto_zero`, `supercritical_ungated_dilution_wall`,
+  `renewalGated_share_preserves_floor`), and `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge` (L2 Std-3 Mathlib):
+  bridges spectral blanket `obsB` to `Becoming.Kernel.Modal.Closed` / `quotRel` / `FiberSplit`,
+  continuous-time Volterra `W*_cont` to `Becoming.Kernel.Modal.Gfp` / `Viability.Kernel`, and
+  microscopic Markov nucleation to `Becoming.ClosedCapture` escape & pocket viability
+  (`first_principles_grand_unification_master`), preserving `验 ⊭` and `独 ⊭`.
 
 ## Limitations & Failure Walls
-What is not proved: (1) empirical correspondence between discrete/continuous/stochastic models and
-real-world biological lineages, markets, or deployed AI agents remains outside these proofs (Rule 2
-correspondence boundary); (2) finite passing traces never certify eternal coupling or safety (`验 ⊭`,
-`NEVER_CERTIFIED_BY_FINITE_LOGS`); (3) explicit failure walls defeat wide-scope formation whenever
-severing is cheaper than sustaining (`WALL_IT12_1`), signal-headroom `T_headroom * Δ` falls below the
-Le Cam / KL-DPI confusion bound (`WALL_IT12_2`), generational overlap terminates (`WALL_IT12_3`),
-proxy overpowering or steep discounting blocks gradient genesis (`Wall G1`/`G2`), gate rate falls
-below `((N - 1)R)/(2N)`, noise leaves `(ε_min, ε_max)` or unshielded exposure cancels driving,
-unbounded Volterra memory or split dilution defeats finite Markov truncation / carrier floor, or
-uniform-expander mixing forbids low-conductance blankets; and (4) dynamical persistence, continuous-time
-Grönwall absorption, universal gradient genesis, stochastic nucleation, Volterra conservation, or
-spectral blanket emergence never entails normative ethical choices toward `U_oneWay` (`独 ⊭`).
+What is not proved: (1) empirical correspondence between discrete/continuous/stochastic/microscopic
+models and real-world biological lineages, markets, or deployed AI agents remains outside these
+proofs (Rule 2 correspondence boundary); (2) finite passing traces never certify eternal coupling or
+safety (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); (3) explicit failure walls defeat wide-scope
+formation whenever severing is cheaper than sustaining (`WALL_IT12_1`), signal-headroom
+`T_headroom * Δ` falls below the Le Cam / KL-DPI confusion bound (`WALL_IT12_2`), generational
+overlap terminates (`WALL_IT12_3`), proxy overpowering or steep discounting blocks gradient genesis
+(`Wall G1`/`G2`), gate rate falls below `((N - 1)R)/(2N)`, noise/temperature leaves the living
+window or unshielded exposure cancels driving, unbounded/power-law Volterra memory or ungated
+branching/split dilution defeats finite Markov truncation / carrier floor, or uniform-expander /
+thermal homogenization forbids low-conductance blankets (`FiberSplit` / `ClosedCapture` lock); and
+(4) dynamical persistence, continuous-time Grönwall absorption, universal gradient genesis,
+microscopic/macroscopic nucleation, Volterra/branching conservation, Cheeger/plasticity spectral
+blanket emergence, or `L2 -> L1` kernel unification never entails normative ethical choices toward
+`U_oneWay` (`独 ⊭`).
 -/

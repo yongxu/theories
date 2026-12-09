@@ -425,6 +425,7 @@ class TestClassicalPassagesAndMetaBranching(unittest.TestCase):
         self.assertEqual(v_bare.verdict_kind, "QueV")
         self.assertEqual(len(v_bare.bridge_audit["meta_forks"]), 1)
         self.assertIn("∥", v_bare.bridge_audit["meta_forks"][0]["bracket"])
+        self.assertIn("OPEN-LOCUS-MULTI-FIBER", v_bare.bridge_audit["meta_forks"][0]["reason"])
         self.assertIsNone(v_bare.bridge_audit["disjunction_kind"])
         self.assertFalse(v_bare.sealable_to_dcert)
 
@@ -700,27 +701,84 @@ class TestDFIB1CounterexampleRegressions(unittest.TestCase):
         self.assertEqual(v_safe_span.bridge_audit["s3_items"], [])
 
     def test_p0_2_bare_chang_leak_meta_fork_and_safe_exclusions(self) -> None:
-        v = evaluate_wenli("铁索常稳")
-        self.assertEqual(v.status, "缺")
-        self.assertEqual(v.verdict_kind, "QueV")
-        self.assertFalse(v.sealable_to_dcert)
-        chang_forks = [mf for mf in v.bridge_audit["meta_forks"] if mf["locus"] == "常"]
-        self.assertEqual(len(chang_forks), 1)
-        self.assertEqual(
-            chang_forks[0]["branches"],
-            ["常@恒[S1:需证永恒前提]", "常@常态[S2:境_常态略]"],
-        )
-        self.assertIn("E-CGG-FW2-CHANG-LEAK", chang_forks[0]["reason"])
-        self.assertTrue(any(d["kind"] == "polysemy_meta_fork" and d["slot"] == "?常_split" for d in v.debts))
+        for bare_chang in ("常。", "道常守之"):
+            with self.subTest(bare_chang=bare_chang):
+                v = evaluate_wenli(bare_chang)
+                self.assertEqual(v.status, "缺")
+                self.assertEqual(v.verdict_kind, "QueV")
+                self.assertFalse(v.sealable_to_dcert)
+                chang_forks = [mf for mf in v.bridge_audit["meta_forks"] if mf["locus"] == "常"]
+                self.assertEqual(len(chang_forks), 1)
+                self.assertEqual(
+                    chang_forks[0]["branches"],
+                    ["常@恒[S1:需证永恒前提]", "常@频[S2:有限窗经验]", "常@纲[S3:伦理常纲]"],
+                )
+                self.assertIn("OPEN-LOCUS-MULTI-FIBER", chang_forks[0]["reason"])
+                self.assertTrue(any(d["kind"] == "polysemy_meta_fork" and d["slot"] == "?常_split" for d in v.debts))
 
-        # `非常道` and safe `常` compounds stay clear of `E-CGG-FW2-CHANG-LEAK`
+        # `非常道` and safe `常` compounds (`常稳`, `恒常`, `非常`, `常态`, `常规`, `正常`, `日常`) stay clear of MetaFork
         v_dao = evaluate_wenli("道可道，非常道。")
         self.assertEqual(v_dao.status, "定")
         self.assertEqual(v_dao.bridge_audit["meta_forks"], [])
-        for safe_word in ("非常", "常态", "常规", "正常", "日常"):
+        v_changwen = evaluate_wenli("铁索常稳")
+        self.assertEqual(v_changwen.status, "定")
+        self.assertEqual(v_changwen.bridge_audit["meta_forks"], [])
+        for safe_word in ("恒常", "非常", "常态", "常规", "正常", "日常"):
             with self.subTest(safe_word=safe_word):
                 v_sw = evaluate_wenli(safe_word)
                 self.assertFalse(any(mf["locus"] == "常" for mf in v_sw.bridge_audit["meta_forks"]))
+
+    def test_multi_fiber_s1_contexts_conditional_fa_and_fw2_guards(self) -> None:
+        # 1. Positive S1 uses of multi-fiber operators
+        for s1_sent in ("当且仅当", "当今", "当下", "担当", "甲欲存", "知危而敢行", "因果相应", "器宜其境", "莫不"):
+            with self.subTest(s1_sent=s1_sent):
+                v = evaluate_wenli(s1_sent)
+                self.assertEqual(v.status, "定", v.inner_trace)
+                self.assertEqual(v.verdict_kind, "DingV")
+                self.assertEqual(v.mode_base, "li")
+                self.assertEqual(v.bridge_audit["s3_items"], [])
+                self.assertEqual(v.bridge_audit["meta_forks"], [])
+
+        # 2. Ambiguous bare uses (`当。`, `常。`) -> honest MetaFork `缺`
+        for bare in ("当。", "常。"):
+            with self.subTest(bare=bare):
+                v_b = evaluate_wenli(bare)
+                self.assertEqual(v_b.status, "缺")
+                self.assertEqual(v_b.verdict_kind, "QueV")
+                self.assertTrue(v_b.bridge_audit["meta_forks"])
+                self.assertFalse(v_b.sealable_to_dcert)
+
+        # 3. Explicit-Val conditional `法` (`既欲V，则宜A，勿B` / `既欲V，应A` / `既欲V，当A`) -> valid, NOT S3
+        v_fa_cliff = evaluate_wenli("既欲不坠，则宜抓古松，勿抓飞鸟")
+        self.assertEqual(v_fa_cliff.status, "定", v_fa_cliff.inner_trace)
+        self.assertEqual(v_fa_cliff.verdict_kind, "DingV")
+        self.assertIn(v_fa_cliff.mode_base, ("li", "yan"))
+        self.assertTrue(v_fa_cliff.bridge_audit["fa_conditional"])
+        self.assertEqual(v_fa_cliff.bridge_audit["s3_items"], [])
+
+        # Situational falsification check: recommending grasping flying bird without `勿` -> FalseV (⊥)
+        v_fa_bad = evaluate_wenli("既欲不坠，则宜抓飞鸟")
+        self.assertEqual(v_fa_bad.status, "⊥")
+        self.assertEqual(v_fa_bad.verdict_kind, "FalseV")
+
+        for fa_sent in ("既欲存，应守界", "既欲存，当守界"):
+            with self.subTest(fa_sent=fa_sent):
+                v_fa = evaluate_wenli(fa_sent)
+                self.assertEqual(v_fa.status, "定", v_fa.inner_trace)
+                self.assertEqual(v_fa.verdict_kind, "DingV")
+                self.assertEqual(v_fa.mode_base, "li")
+                self.assertEqual(v_fa.bridge_audit["s3_items"], [])
+                self.assertEqual(v_fa.bridge_audit["meta_forks"], [])
+
+        # 4. True FW2 unconditioned S3 smuggling remains strictly isolated with lean_anchors=()
+        for s3_sent in ("律推义。", "天行健，故应当自强", "人宜守义"):
+            with self.subTest(s3_sent=s3_sent):
+                v_s3 = evaluate_wenli(s3_sent)
+                self.assertEqual(v_s3.mode_base, "yuan")
+                self.assertEqual(v_s3.bridge_audit["mode_stratum"], "S3")
+                self.assertEqual(v_s3.bridge_audit["lean_anchors"], ())
+                self.assertEqual(v_s3.bridge_audit["s3_lean_anchors"], [])
+                self.assertFalse(v_s3.sealable_to_dcert)
 
     def test_p0_2_mode_base_du_strict_isolation(self) -> None:
         # Reflexive du.join(du) == du

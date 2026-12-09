@@ -460,11 +460,13 @@ class TestStructuralRelatorsCompilerRoundtrip(unittest.TestCase):
         for bare in ("当为。", "律当为之。"):
             with self.subTest(bare_dang_wei=bare):
                 res = compile_chinese_sentence(bare)
-                self.assertFalse(res.ok)
-                self.assertEqual(res.status, "REJECTED_FW2")
+                self.assertTrue(res.ok, res.diagnostics)
+                self.assertEqual(res.status, "UNDECIDED_UNMAPPED_YET")
+                self.assertTrue(res.has_open_locus)
+                self.assertFalse(res.kernel_admissible)
                 self.assertTrue(
-                    any(d.code == "E-FW2-DUAL-BARE" for d in res.diagnostics),
-                    res.diagnostics,
+                    any(p.get("diagnostic_code") == "OPEN-LOCUS-MULTI-FIBER" for p in res.open_locus_prompts),
+                    res.open_locus_prompts,
                 )
 
 
