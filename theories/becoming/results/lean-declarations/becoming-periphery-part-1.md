@@ -4409,5 +4409,60 @@ Definitions and types:
 
 </details>
 
+<a id="module-71633a354c19"></a>
+
+<details>
+<summary>Fibration.lean — 36 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.Fibration.IndexedContext.isExact_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L69) | 69 |
+| [CatClosure.Fibration.IndexedContext.isExact_iff_closed_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L74) | 74 |
+| [CatClosure.Fibration.IndexedContext.split_refutes_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L79) | 79 |
+| [CatClosure.Fibration.pullback_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L98) | 98 |
+| [CatClosure.Fibration.ContextPullback.comp_id_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L138) | 138 |
+| [CatClosure.Fibration.ContextPullback.comp_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L144) | 144 |
+| [CatClosure.Fibration.ContextPullback.comp_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L150) | 150 |
+| [CatClosure.Fibration.ContextPullback.preserves_exactSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L161) | 161 |
+| [CatClosure.Fibration.ContextPullback.sealing_propagates_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L179) | 179 |
+| [CatClosure.Fibration.FiberOperator.pullback_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L235) | 235 |
+| [CatClosure.Fibration.postprocess_cannot_heal_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L243) | 243 |
+| [CatClosure.Fibration.ObligationPullback.sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L310) | 310 |
+| [CatClosure.Fibration.ObligationPullback.sandwich_with_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L329) | 329 |
+| [CatClosure.Fibration.unanchored_pullback_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L369) | 369 |
+| [CatClosure.Fibration.fibration_paramIndep_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L382) | 382 |
+
+Definitions and types:
+
+- `structure` [CatClosure.Fibration.IndexedContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L47) (L47)
+- `def` [CatClosure.Fibration.IndexedContext.FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L55) (L55)
+- `def` [CatClosure.Fibration.IndexedContext.HasFiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L59) (L59)
+- `def` [CatClosure.Fibration.IndexedContext.IsExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L63) (L63)
+- `def` [CatClosure.Fibration.reindexPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L89) (L89)
+- `def` [CatClosure.Fibration.reindexRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L93) (L93)
+- `structure` [CatClosure.Fibration.ContextPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L108) (L108)
+- `def` [CatClosure.Fibration.ContextPullback.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L116) (L116)
+- `def` [CatClosure.Fibration.ContextPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L123) (L123)
+- `def` [CatClosure.Fibration.ContextPullback.PointwiseEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L133) (L133)
+- `def` [CatClosure.Fibration.ContextPullback.IsSealing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L172) (L172)
+- `structure` [CatClosure.Fibration.FiberOperator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L206) (L206)
+- `def` [CatClosure.Fibration.FiberOperator.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L212) (L212)
+- `def` [CatClosure.Fibration.FiberOperator.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L217) (L217)
+- `def` [CatClosure.Fibration.IndexedContext.postprocess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L224) (L224)
+- `structure` [CatClosure.Fibration.IndexedObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L262) (L262)
+- `structure` [CatClosure.Fibration.ObligationPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L275) (L275)
+- `def` [CatClosure.Fibration.ObligationPullback.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L285) (L285)
+- `def` [CatClosure.Fibration.ObligationPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L294) (L294)
+- `abbrev` [CatClosure.Fibration.baseFloorTwoObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L346) (L346)
+- `abbrev` [CatClosure.Fibration.loweredFloorZeroObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Fibration.lean#L356) (L356)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

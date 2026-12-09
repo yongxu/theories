@@ -1,0 +1,407 @@
+// 《文理合阻》—— 律一【境】纤维丛粘合与扭转障碍（HorizonAtlas / GluedView 下折 / 莫比乌斯三环 / P1×P3 否去境略）
+引 文理四律;
+
+// ============================================================================
+// 1. 多片视域覆盖 HorizonAtlas、局部截面、全局截面、邻接一致与局域平凡性
+// ============================================================================
+构 HorizonAtlas.{u,v,w} (Patch:Type u) (Claim:Type v) (Val:Type w) :
+    Type (succ (max u (max v w))) 曰
+  covers:Patch→Claim→命、
+  admissible:Patch→(Claim→Val)→命。
+
+定 AtlasLocal.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : 命 曰
+  ∀ (k:Patch) (s s':Claim→Val),
+    (∀ c:Claim, @HorizonAtlas.covers.{u,v,w} Patch Claim Val A k c → s c = s' c) →
+    @HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k s →
+    @HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k s'。
+
+型 LocalSection.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) (k:Patch) : Type (max u (max v w)) 曰
+  mk (sec:Claim→Val) (valid:@HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k sec)。
+
+定 LocalSection.sec.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val} {k:Patch}
+    (s:LocalSection.{u,v,w} A k) : Claim→Val 曰
+  @LocalSection.rec.{u,v,w,succ (max v w)} Patch Claim Val A k
+    (函 (_:LocalSection.{u,v,w} A k)=>Claim→Val)
+    (函 (f:Claim→Val) (_:@HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k f)=>f) s。
+
+定 LocalSection.valid.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val} {k:Patch}
+    (s:LocalSection.{u,v,w} A k) :
+    @HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k
+      (@LocalSection.sec.{u,v,w} Patch Claim Val A k s) 曰
+  @LocalSection.rec.{u,v,w,0} Patch Claim Val A k
+    (函 (x:LocalSection.{u,v,w} A k)=>@HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k
+      (@LocalSection.sec.{u,v,w} Patch Claim Val A k x))
+    (函 (f:Claim→Val) (hf:@HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k f)=>hf) s。
+
+定 GlobalSection.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : 命 曰
+  @Exists.{succ (max v w)} (Claim→Val)
+    (函 (g:Claim→Val)=>∀ k:Patch, @HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k g)。
+
+定 PairwiseOverlapAgree.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val)
+    (σ:∀ k:Patch, LocalSection.{u,v,w} A k) : 命 曰
+  ∀ (k1 k2:Patch) (c:Claim),
+    @HorizonAtlas.covers.{u,v,w} Patch Claim Val A k1 c →
+    @HorizonAtlas.covers.{u,v,w} Patch Claim Val A k2 c →
+    @LocalSection.sec.{u,v,w} Patch Claim Val A k1 (σ k1) c =
+    @LocalSection.sec.{u,v,w} Patch Claim Val A k2 (σ k2) c。
+
+定 LocalInhabited.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : 命 曰
+  ∀ k:Patch, @Exists.{succ (max u (max v w))} (LocalSection.{u,v,w} A k) (函 (_:LocalSection.{u,v,w} A k)=>固)。
+
+定 Unforced.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : 命 曰
+  ∀ (k:Patch) (c:Claim) (b:Val),
+    @HorizonAtlas.covers.{u,v,w} Patch Claim Val A k c →
+    @Exists.{succ (max v w)} (Claim→Val)
+      (函 (s:Claim→Val)=>@HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k s ∧ s c = b)。
+
+定 LocalTriviality.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : 命 曰
+  LocalInhabited.{u,v,w} A ∧ Unforced.{u,v,w} A。
+
+定 PairwiseOverlapConsistent.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : 命 曰
+  ∀ (k1 k2:Patch),
+    @Exists.{succ (max u (max v w))} (LocalSection.{u,v,w} A k1) (函 (s1:LocalSection.{u,v,w} A k1)=>
+      @Exists.{succ (max u (max v w))} (LocalSection.{u,v,w} A k2) (函 (s2:LocalSection.{u,v,w} A k2)=>
+        ∀ c:Claim,
+          @HorizonAtlas.covers.{u,v,w} Patch Claim Val A k1 c →
+          @HorizonAtlas.covers.{u,v,w} Patch Claim Val A k2 c →
+          @LocalSection.sec.{u,v,w} Patch Claim Val A k1 s1 c =
+          @LocalSection.sec.{u,v,w} Patch Claim Val A k2 s2 c))。
+
+定 horizonGlobalWitness.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val}
+    (home:Claim→Patch) (σ:∀ k:Patch, LocalSection.{u,v,w} A k) (c:Claim) : Val 曰
+  @LocalSection.sec.{u,v,w} Patch Claim Val A (home c) (σ (home c)) c。
+
+律 horizonAtlas_pairwiseOverlapAgree_implies_globalSection.{u,v,w}
+    {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val}
+    (hLoc:AtlasLocal.{u,v,w} A)
+    (home:Claim→Patch)
+    (hCov:∀ c:Claim, @HorizonAtlas.covers.{u,v,w} Patch Claim Val A (home c) c)
+    (σ:∀ k:Patch, LocalSection.{u,v,w} A k)
+    (hAgree:PairwiseOverlapAgree.{u,v,w} A σ) :
+    GlobalSection.{u,v,w} A 证
+  施 (@Exists.mk.{succ (max v w)} (Claim→Val)
+    (函 (g:Claim→Val)=>∀ k:Patch, @HorizonAtlas.admissible.{u,v,w} Patch Claim Val A k g)
+    (@horizonGlobalWitness.{u,v,w} Patch Claim Val A home σ))、
+  入 k、
+  确 (hLoc k
+      (@LocalSection.sec.{u,v,w} Patch Claim Val A k (σ k))
+      (@horizonGlobalWitness.{u,v,w} Patch Claim Val A home σ)
+      (函 (c:Claim) (hc:@HorizonAtlas.covers.{u,v,w} Patch Claim Val A k c)=>hAgree k (home c) c hc (hCov c))
+      (@LocalSection.valid.{u,v,w} Patch Claim Val A k (σ k)))。
+
+// ============================================================================
+// 2. 向下折叠：二元 GluedView 乃二片 HorizonAtlas 之特例
+// ============================================================================
+定 twoPatchAdm.{u,v,w} {Inner1:Type u} {Inner2:Type v} {Outer:Type w}
+    (v1:View.{u,w} Inner1 Outer) (v2:View.{v,w} Inner2 Outer)
+    (b:然否) (f:Unit→Outer) : 命 曰
+  然否之归 (函 (_:然否)=>命)
+    (@Exists.{succ u} Inner1 (函 (x1:Inner1)=>@View.proj.{u,w} Inner1 Outer v1 x1 = f Unit.star))
+    (@Exists.{succ v} Inner2 (函 (x2:Inner2)=>@View.proj.{v,w} Inner2 Outer v2 x2 = f Unit.star))
+    b。
+
+定 twoPatchAtlas.{u,v,w} {Inner1:Type u} {Inner2:Type v} {Outer:Type w}
+    (v1:View.{u,w} Inner1 Outer) (v2:View.{v,w} Inner2 Outer) :
+    HorizonAtlas.{0,0,w} 然否 Unit Outer 曰
+  @HorizonAtlas.mk.{0,0,w} 然否 Unit Outer (函 (_:然否) (_:Unit)=>固) (@twoPatchAdm.{u,v,w} Inner1 Inner2 Outer v1 v2)。
+
+律 gluedView_iff_twoPatch_globalSection.{u,v,w}
+    {Inner1:Type u} {Inner2:Type v} {Outer:Type w}
+    (v1:View.{u,w} Inner1 Outer) (v2:View.{v,w} Inner2 Outer) :
+    @Exists.{succ (max u v)} (GluedView.{u,v,w} v1 v2) (函 (_:GluedView.{u,v,w} v1 v2)=>固) ↔
+    GlobalSection.{0,0,w} (twoPatchAtlas.{u,v,w} v1 v2) 证
+  施 并证、
+  入 hG、拆 hG 曰 ⟨g,_⟩、
+  确 (@GluedView.rec.{u,v,w,0} Inner1 Inner2 Outer v1 v2
+    (函 (_:GluedView.{u,v,w} v1 v2)=>GlobalSection.{0,0,w} (twoPatchAtlas.{u,v,w} v1 v2))
+    (函 (l:Inner1) (r:Inner2) (hGlue:@View.proj.{u,w} Inner1 Outer v1 l = @View.proj.{v,w} Inner2 Outer v2 r)=>
+      @Exists.mk.{succ w} (Unit→Outer)
+        (函 (f:Unit→Outer)=>∀ b:然否, @twoPatchAdm.{u,v,w} Inner1 Inner2 Outer v1 v2 b f)
+        (函 (_:Unit)=>@View.proj.{u,w} Inner1 Outer v1 l)
+        (函 b=>然否之归 (函 (z:然否)=>@twoPatchAdm.{u,v,w} Inner1 Inner2 Outer v1 v2 z (函 (_:Unit)=>@View.proj.{u,w} Inner1 Outer v1 l))
+          (@Exists.mk.{succ u} Inner1 (函 (x1:Inner1)=>@View.proj.{u,w} Inner1 Outer v1 x1 = @View.proj.{u,w} Inner1 Outer v1 l) l (@自同.{succ w} Outer (@View.proj.{u,w} Inner1 Outer v1 l)))
+          (@Exists.mk.{succ v} Inner2 (函 (x2:Inner2)=>@View.proj.{v,w} Inner2 Outer v2 x2 = @View.proj.{u,w} Inner1 Outer v1 l) r (@eq_symm.{w} Outer (@View.proj.{u,w} Inner1 Outer v1 l) (@View.proj.{v,w} Inner2 Outer v2 r) hGlue))
+          b))
+    g)、
+  入 hGl、拆 hGl 曰 ⟨f,hf⟩、
+  拆 (hf 否) 曰 ⟨x1,hx1⟩、
+  拆 (hf 然) 曰 ⟨x2,hx2⟩、
+  确 (@Exists.mk.{succ (max u v)} (GluedView.{u,v,w} v1 v2) (函 (_:GluedView.{u,v,w} v1 v2)=>固)
+    (@GluedView.mk.{u,v,w} Inner1 Inner2 Outer v1 v2 x1 x2
+      (@eq_trans.{w} Outer (@View.proj.{u,w} Inner1 Outer v1 x1) (f Unit.star) (@View.proj.{v,w} Inner2 Outer v2 x2)
+        hx1 (@eq_symm.{w} Outer (@View.proj.{v,w} Inner2 Outer v2 x2) (f Unit.star) hx2)))
+    固然)。
+
+// ============================================================================
+// 3. 莫比乌斯三环零公理纤维丛（MobiusTriCycle）：局域皆成、邻接两两可融、绕环翻奇偶 ⇒ 无全局截面
+// ============================================================================
+型 TriPatch : 型 曰 p0、p1、p2。
+型 TriClaim : 型 曰 v0、v1、v2。
+
+定 mobiusFlip (b:然否) : 然否 曰 然否之归 (函 (_:然否)=>然否) 然 否 b。
+
+律 mobiusFlip_ne (b:然否) (h:b = mobiusFlip b) : 悖 证
+  确 (然否之归 (函 (x:然否)=>x = mobiusFlip x → 悖)
+    bool_false_ne_true
+    bool_true_ne_false
+    b h)。
+
+定 mobiusCovers (k:TriPatch) (c:TriClaim) : 命 曰
+  TriPatch.rec.{1} (函 (_:TriPatch)=>命)
+    (TriClaim.rec.{1} (函 (_:TriClaim)=>命) 固 固 悖 c)
+    (TriClaim.rec.{1} (函 (_:TriClaim)=>命) 悖 固 固 c)
+    (TriClaim.rec.{1} (函 (_:TriClaim)=>命) 固 悖 固 c)
+    k。
+
+定 mobiusAdmissible (k:TriPatch) (s:TriClaim→然否) : 命 曰
+  TriPatch.rec.{1} (函 (_:TriPatch)=>命)
+    (s TriClaim.v0 = s TriClaim.v1)
+    (s TriClaim.v1 = s TriClaim.v2)
+    (s TriClaim.v0 = mobiusFlip (s TriClaim.v2))
+    k。
+
+定 mobiusAtlas : HorizonAtlas.{0,0,0} TriPatch TriClaim 然否 曰
+  @HorizonAtlas.mk.{0,0,0} TriPatch TriClaim 然否 mobiusCovers mobiusAdmissible。
+
+定 mobiusHome (c:TriClaim) : TriPatch 曰
+  TriClaim.rec.{1} (函 (_:TriClaim)=>TriPatch) TriPatch.p0 TriPatch.p1 TriPatch.p2 c。
+
+律 mobiusHome_covers (c:TriClaim) : mobiusCovers (mobiusHome c) c 证
+  确 (TriClaim.rec.{0} (函 (x:TriClaim)=>mobiusCovers (mobiusHome x) x) 固然 固然 固然 c)。
+
+律 mobius_atlas_local : AtlasLocal.{0,0,0} mobiusAtlas 证
+  入 k s s' hSame hAdm、
+  确 (TriPatch.rec.{0} (函 (p:TriPatch)=>
+      (∀ c:TriClaim, mobiusCovers p c → s c = s' c) → mobiusAdmissible p s → mobiusAdmissible p s')
+    (函 hs h=>@eq_trans.{0} 然否 (s' TriClaim.v0) (s TriClaim.v0) (s' TriClaim.v1)
+      (@eq_symm.{0} 然否 (s TriClaim.v0) (s' TriClaim.v0) (hs TriClaim.v0 固然))
+      (@eq_trans.{0} 然否 (s TriClaim.v0) (s TriClaim.v1) (s' TriClaim.v1) h (hs TriClaim.v1 固然)))
+    (函 hs h=>@eq_trans.{0} 然否 (s' TriClaim.v1) (s TriClaim.v1) (s' TriClaim.v2)
+      (@eq_symm.{0} 然否 (s TriClaim.v1) (s' TriClaim.v1) (hs TriClaim.v1 固然))
+      (@eq_trans.{0} 然否 (s TriClaim.v1) (s TriClaim.v2) (s' TriClaim.v2) h (hs TriClaim.v2 固然)))
+    (函 hs h=>@eq_trans.{0} 然否 (s' TriClaim.v0) (s TriClaim.v0) (mobiusFlip (s' TriClaim.v2))
+      (@eq_symm.{0} 然否 (s TriClaim.v0) (s' TriClaim.v0) (hs TriClaim.v0 固然))
+      (@eq_trans.{0} 然否 (s TriClaim.v0) (mobiusFlip (s TriClaim.v2)) (mobiusFlip (s' TriClaim.v2))
+        h (@eq_congr.{0,0} 然否 然否 mobiusFlip (s TriClaim.v2) (s' TriClaim.v2) (hs TriClaim.v2 固然))))
+    k hSame hAdm)。
+
+定 mobiusSecP0 (b:然否) : LocalSection.{0,0,0} mobiusAtlas TriPatch.p0 曰
+  @LocalSection.mk.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p0
+    (函 (_:TriClaim)=>b) (@自同.{1} 然否 b)。
+
+定 mobiusSecP1 (b:然否) : LocalSection.{0,0,0} mobiusAtlas TriPatch.p1 曰
+  @LocalSection.mk.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p1
+    (函 (_:TriClaim)=>b) (@自同.{1} 然否 b)。
+
+定 mobiusSecP2V0 (b:然否) : TriClaim→然否 曰
+  函 (c:TriClaim)=>TriClaim.rec.{1} (函 (_:TriClaim)=>然否) b 否 (mobiusFlip b) c。
+
+定 mobiusSecP2V0_valid (b:然否) : mobiusAdmissible TriPatch.p2 (mobiusSecP2V0 b) 曰
+  然否之归 (函 (x:然否)=>x = mobiusFlip (mobiusFlip x)) (@自同.{1} 然否 否) (@自同.{1} 然否 然) b。
+
+定 mobiusSecP2V2 (b:然否) : TriClaim→然否 曰
+  函 (c:TriClaim)=>TriClaim.rec.{1} (函 (_:TriClaim)=>然否) (mobiusFlip b) 否 b c。
+
+定 mobiusSecP2V2_valid (b:然否) : mobiusAdmissible TriPatch.p2 (mobiusSecP2V2 b) 曰
+  @自同.{1} 然否 (mobiusFlip b)。
+
+律 mobius_local_triviality : LocalTriviality.{0,0,0} mobiusAtlas 证
+  施 并证、
+  入 k、
+  确 (TriPatch.rec.{0} (函 (p:TriPatch)=>@Exists.{1} (LocalSection.{0,0,0} mobiusAtlas p) (函 (_:LocalSection.{0,0,0} mobiusAtlas p)=>固))
+    (@Exists.mk.{1} (LocalSection.{0,0,0} mobiusAtlas TriPatch.p0) (函 (_:LocalSection.{0,0,0} mobiusAtlas TriPatch.p0)=>固) (mobiusSecP0 否) 固然)
+    (@Exists.mk.{1} (LocalSection.{0,0,0} mobiusAtlas TriPatch.p1) (函 (_:LocalSection.{0,0,0} mobiusAtlas TriPatch.p1)=>固) (mobiusSecP1 否) 固然)
+    (@Exists.mk.{1} (LocalSection.{0,0,0} mobiusAtlas TriPatch.p2) (函 (_:LocalSection.{0,0,0} mobiusAtlas TriPatch.p2)=>固)
+      (@LocalSection.mk.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p2 (mobiusSecP2V2 否) (mobiusSecP2V2_valid 否)) 固然)
+    k)、
+  入 k c b hc、
+  确 (TriPatch.rec.{0} (函 (p:TriPatch)=>mobiusCovers p c → @Exists.{1} (TriClaim→然否) (函 (s:TriClaim→然否)=>mobiusAdmissible p s ∧ s c = b))
+    (函 _=>@Exists.mk.{1} (TriClaim→然否) (函 (s:TriClaim→然否)=>mobiusAdmissible TriPatch.p0 s ∧ s c = b) (函 (_:TriClaim)=>b) ⟨@自同.{1} 然否 b, @自同.{1} 然否 b⟩)
+    (函 _=>@Exists.mk.{1} (TriClaim→然否) (函 (s:TriClaim→然否)=>mobiusAdmissible TriPatch.p1 s ∧ s c = b) (函 (_:TriClaim)=>b) ⟨@自同.{1} 然否 b, @自同.{1} 然否 b⟩)
+    (函 hc2=>TriClaim.rec.{0} (函 (x:TriClaim)=>mobiusCovers TriPatch.p2 x → @Exists.{1} (TriClaim→然否) (函 (s:TriClaim→然否)=>mobiusAdmissible TriPatch.p2 s ∧ s x = b))
+      (函 _=>@Exists.mk.{1} (TriClaim→然否) (函 (s:TriClaim→然否)=>mobiusAdmissible TriPatch.p2 s ∧ s TriClaim.v0 = b)
+        (mobiusSecP2V0 b) ⟨mobiusSecP2V0_valid b, @自同.{1} 然否 b⟩)
+      (函 hbot=>exfalso_thm hbot)
+      (函 _=>@Exists.mk.{1} (TriClaim→然否) (函 (s:TriClaim→然否)=>mobiusAdmissible TriPatch.p2 s ∧ s TriClaim.v2 = b)
+        (mobiusSecP2V2 b) ⟨mobiusSecP2V2_valid b, @自同.{1} 然否 b⟩)
+      c hc2)
+    k hc)。
+
+定 mobiusPairWit (p q:TriPatch)
+    (s1:LocalSection.{0,0,0} mobiusAtlas p) (s2:LocalSection.{0,0,0} mobiusAtlas q)
+    (h:∀ c:TriClaim, mobiusCovers p c → mobiusCovers q c →
+      @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas p s1 c =
+      @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q s2 c) :
+    @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas p) (函 (x1:LocalSection.{0,0,0} mobiusAtlas p)=>
+      @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas q) (函 (x2:LocalSection.{0,0,0} mobiusAtlas q)=>
+        ∀ c:TriClaim, mobiusCovers p c → mobiusCovers q c →
+          @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas p x1 c =
+          @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q x2 c)) 曰
+  @Exists.mk.{1} (LocalSection.{0,0,0} mobiusAtlas p)
+    (函 (x1:LocalSection.{0,0,0} mobiusAtlas p)=>
+      @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas q) (函 (x2:LocalSection.{0,0,0} mobiusAtlas q)=>
+        ∀ c:TriClaim, mobiusCovers p c → mobiusCovers q c →
+          @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas p x1 c =
+          @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q x2 c))
+    s1
+    (@Exists.mk.{1} (LocalSection.{0,0,0} mobiusAtlas q)
+      (函 (x2:LocalSection.{0,0,0} mobiusAtlas q)=>
+        ∀ c:TriClaim, mobiusCovers p c → mobiusCovers q c →
+          @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas p s1 c =
+          @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q x2 c)
+      s2 h)。
+
+定 mobiusSecP2V0Loc : LocalSection.{0,0,0} mobiusAtlas TriPatch.p2 曰
+  @LocalSection.mk.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p2 (mobiusSecP2V0 否) (mobiusSecP2V0_valid 否)。
+
+定 mobiusSecP2V2Loc : LocalSection.{0,0,0} mobiusAtlas TriPatch.p2 曰
+  @LocalSection.mk.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p2 (mobiusSecP2V2 否) (mobiusSecP2V2_valid 否)。
+
+律 mobius_pairwise_overlap_consistent : PairwiseOverlapConsistent.{0,0,0} mobiusAtlas 证
+  入 k1 k2、
+  确 (TriPatch.rec.{0} (函 (p:TriPatch)=>
+      @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas p) (函 (s1:LocalSection.{0,0,0} mobiusAtlas p)=>
+        @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas k2) (函 (s2:LocalSection.{0,0,0} mobiusAtlas k2)=>
+          ∀ c:TriClaim, mobiusCovers p c → mobiusCovers k2 c →
+            @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas p s1 c =
+            @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas k2 s2 c)))
+    (TriPatch.rec.{0} (函 (q:TriPatch)=>
+        @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas TriPatch.p0) (函 (s1:LocalSection.{0,0,0} mobiusAtlas TriPatch.p0)=>
+          @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas q) (函 (s2:LocalSection.{0,0,0} mobiusAtlas q)=>
+            ∀ c:TriClaim, mobiusCovers TriPatch.p0 c → mobiusCovers q c →
+              @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p0 s1 c =
+              @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q s2 c)))
+      (mobiusPairWit TriPatch.p0 TriPatch.p0 (mobiusSecP0 否) (mobiusSecP0 否) (函 _ _ _=>@自同.{1} 然否 否))
+      (mobiusPairWit TriPatch.p0 TriPatch.p1 (mobiusSecP0 否) (mobiusSecP1 否) (函 _ _ _=>@自同.{1} 然否 否))
+      (mobiusPairWit TriPatch.p0 TriPatch.p2 (mobiusSecP0 否) mobiusSecP2V0Loc
+        (函 c h1 h2=>TriClaim.rec.{0} (函 (x:TriClaim)=>mobiusCovers TriPatch.p0 x → mobiusCovers TriPatch.p2 x → 否 = mobiusSecP2V0 否 x)
+          (函 _ _=>@自同.{1} 然否 否) (函 _ hb=>exfalso_thm hb) (函 hb _=>exfalso_thm hb) c h1 h2))
+      k2)
+    (TriPatch.rec.{0} (函 (q:TriPatch)=>
+        @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas TriPatch.p1) (函 (s1:LocalSection.{0,0,0} mobiusAtlas TriPatch.p1)=>
+          @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas q) (函 (s2:LocalSection.{0,0,0} mobiusAtlas q)=>
+            ∀ c:TriClaim, mobiusCovers TriPatch.p1 c → mobiusCovers q c →
+              @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p1 s1 c =
+              @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q s2 c)))
+      (mobiusPairWit TriPatch.p1 TriPatch.p0 (mobiusSecP1 否) (mobiusSecP0 否) (函 _ _ _=>@自同.{1} 然否 否))
+      (mobiusPairWit TriPatch.p1 TriPatch.p1 (mobiusSecP1 否) (mobiusSecP1 否) (函 _ _ _=>@自同.{1} 然否 否))
+      (mobiusPairWit TriPatch.p1 TriPatch.p2 (mobiusSecP1 否) mobiusSecP2V2Loc
+        (函 c h1 h2=>TriClaim.rec.{0} (函 (x:TriClaim)=>mobiusCovers TriPatch.p1 x → mobiusCovers TriPatch.p2 x → 否 = mobiusSecP2V2 否 x)
+          (函 hb _=>exfalso_thm hb) (函 _ hb=>exfalso_thm hb) (函 _ _=>@自同.{1} 然否 否) c h1 h2))
+      k2)
+    (TriPatch.rec.{0} (函 (q:TriPatch)=>
+        @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas TriPatch.p2) (函 (s1:LocalSection.{0,0,0} mobiusAtlas TriPatch.p2)=>
+          @Exists.{1} (LocalSection.{0,0,0} mobiusAtlas q) (函 (s2:LocalSection.{0,0,0} mobiusAtlas q)=>
+            ∀ c:TriClaim, mobiusCovers TriPatch.p2 c → mobiusCovers q c →
+              @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas TriPatch.p2 s1 c =
+              @LocalSection.sec.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas q s2 c)))
+      (mobiusPairWit TriPatch.p2 TriPatch.p0 mobiusSecP2V0Loc (mobiusSecP0 否)
+        (函 c h1 h2=>TriClaim.rec.{0} (函 (x:TriClaim)=>mobiusCovers TriPatch.p2 x → mobiusCovers TriPatch.p0 x → mobiusSecP2V0 否 x = 否)
+          (函 _ _=>@自同.{1} 然否 否) (函 hb _=>exfalso_thm hb) (函 _ hb=>exfalso_thm hb) c h1 h2))
+      (mobiusPairWit TriPatch.p2 TriPatch.p1 mobiusSecP2V2Loc (mobiusSecP1 否)
+        (函 c h1 h2=>TriClaim.rec.{0} (函 (x:TriClaim)=>mobiusCovers TriPatch.p2 x → mobiusCovers TriPatch.p1 x → mobiusSecP2V2 否 x = 否)
+          (函 _ hb=>exfalso_thm hb) (函 hb _=>exfalso_thm hb) (函 _ _=>@自同.{1} 然否 否) c h1 h2))
+      (mobiusPairWit TriPatch.p2 TriPatch.p2 mobiusSecP2V2Loc mobiusSecP2V2Loc
+        (函 c _ _=>@自同.{1} 然否 (mobiusSecP2V2 否 c)))
+      k2)
+    k1)。
+
+律 mobius_no_global_section : ~GlobalSection.{0,0,0} mobiusAtlas 证
+  入 hGl、拆 hGl 曰 ⟨g,hg⟩、
+  确 (mobiusFlip_ne (g TriClaim.v0)
+    (@eq_trans.{0} 然否 (g TriClaim.v0) (mobiusFlip (g TriClaim.v2)) (mobiusFlip (g TriClaim.v0))
+      (hg TriPatch.p2)
+      (@eq_congr.{0,0} 然否 然否 mobiusFlip (g TriClaim.v2) (g TriClaim.v0)
+        (@eq_symm.{0} 然否 (g TriClaim.v0) (g TriClaim.v2)
+          (@eq_trans.{0} 然否 (g TriClaim.v0) (g TriClaim.v1) (g TriClaim.v2) (hg TriPatch.p0) (hg TriPatch.p1))))))。
+
+律 mobius_tricycle_locally_valid_no_global :
+    LocalTriviality.{0,0,0} mobiusAtlas ∧
+    (PairwiseOverlapConsistent.{0,0,0} mobiusAtlas ∧ ~GlobalSection.{0,0,0} mobiusAtlas) 证
+  确 ⟨mobius_local_triviality, ⟨mobius_pairwise_overlap_consistent, mobius_no_global_section⟩⟩。
+
+// ============================================================================
+// 4. P1 × P3 合一：扭转图册必否一切去境扁平略（LueV）与去境因子分解
+// ============================================================================
+型 CoveredVal.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) : Type (max u (max v w)) 曰
+  mk (patch:Patch) (claim:Claim) (val:Val)
+     (covered:@HorizonAtlas.covers.{u,v,w} Patch Claim Val A patch claim)。
+
+定 CoveredVal.patch.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val} (p:CoveredVal.{u,v,w} A) : Patch 曰
+  @CoveredVal.rec.{u,v,w,succ u} Patch Claim Val A (函 (_:CoveredVal.{u,v,w} A)=>Patch)
+    (函 (k:Patch) (c:Claim) (_:Val) (_:@HorizonAtlas.covers.{u,v,w} Patch Claim Val A k c)=>k) p。
+
+定 CoveredVal.claim.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val} (p:CoveredVal.{u,v,w} A) : Claim 曰
+  @CoveredVal.rec.{u,v,w,succ v} Patch Claim Val A (函 (_:CoveredVal.{u,v,w} A)=>Claim)
+    (函 (k:Patch) (c:Claim) (_:Val) (_:@HorizonAtlas.covers.{u,v,w} Patch Claim Val A k c)=>c) p。
+
+定 CoveredVal.val.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val} (p:CoveredVal.{u,v,w} A) : Val 曰
+  @CoveredVal.rec.{u,v,w,succ w} Patch Claim Val A (函 (_:CoveredVal.{u,v,w} A)=>Val)
+    (函 (k:Patch) (c:Claim) (x:Val) (_:@HorizonAtlas.covers.{u,v,w} Patch Claim Val A k c)=>x) p。
+
+定 patchForgetView.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    (A:HorizonAtlas.{u,v,w} Patch Claim Val) :
+    View.{max u (max v w), max v w} (CoveredVal.{u,v,w} A) (Prod.{v,w} Claim Val) 曰
+  @View.mk.{max u (max v w), max v w} (CoveredVal.{u,v,w} A) (Prod.{v,w} Claim Val)
+    (函 (p:CoveredVal.{u,v,w} A)=>@Prod.mk.{v,w} Claim Val
+      (@CoveredVal.claim.{u,v,w} Patch Claim Val A p)
+      (@CoveredVal.val.{u,v,w} Patch Claim Val A p))。
+
+定 FlatSectionPred.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val}
+    (σ:∀ k:Patch, LocalSection.{u,v,w} A k) (p:CoveredVal.{u,v,w} A) : 命 曰
+  @LocalSection.sec.{u,v,w} Patch Claim Val A (@CoveredVal.patch.{u,v,w} Patch Claim Val A p)
+    (σ (@CoveredVal.patch.{u,v,w} Patch Claim Val A p))
+    (@CoveredVal.claim.{u,v,w} Patch Claim Val A p) =
+  @CoveredVal.val.{u,v,w} Patch Claim Val A p。
+
+律 twisted_atlas_refutes_flat_lueV.{u,v,w} {Patch:Type u} {Claim:Type v} {Val:Type w}
+    {A:HorizonAtlas.{u,v,w} Patch Claim Val}
+    (hLoc:AtlasLocal.{u,v,w} A)
+    (home:Claim→Patch)
+    (hCov:∀ c:Claim, @HorizonAtlas.covers.{u,v,w} Patch Claim Val A (home c) c)
+    (hNoGlobal:~GlobalSection.{u,v,w} A)
+    (σ:∀ k:Patch, LocalSection.{u,v,w} A k) :
+    ~LueV.{max u (max v w), max v w} (patchForgetView.{u,v,w} A) (FlatSectionPred.{u,v,w} σ) 证
+  入 hLue、
+  确 (hNoGlobal (@horizonAtlas_pairwiseOverlapAgree_implies_globalSection.{u,v,w} Patch Claim Val A
+    hLoc home hCov σ
+    (函 k1 k2 c h1 h2=>
+      @eq_symm.{w} Val
+        (@LocalSection.sec.{u,v,w} Patch Claim Val A k2 (σ k2) c)
+        (@LocalSection.sec.{u,v,w} Patch Claim Val A k1 (σ k1) c)
+        (hLue
+          (@CoveredVal.mk.{u,v,w} Patch Claim Val A k1 c (@LocalSection.sec.{u,v,w} Patch Claim Val A k1 (σ k1) c) h1)
+          (@自同.{succ w} Val (@LocalSection.sec.{u,v,w} Patch Claim Val A k1 (σ k1) c))
+          (@CoveredVal.mk.{u,v,w} Patch Claim Val A k2 c (@LocalSection.sec.{u,v,w} Patch Claim Val A k1 (σ k1) c) h2)
+          (@自同.{succ (max v w)} (Prod.{v,w} Claim Val)
+            (@Prod.mk.{v,w} Claim Val c (@LocalSection.sec.{u,v,w} Patch Claim Val A k1 (σ k1) c)))))))。
+
+// ============================================================================
+// 5. 文理合阻总束（HorizonAtlas + GluedView 下折 + MobiusTriCycle + 否去境扁平略）
+// ============================================================================
+律 文理合阻总束 :
+    (LocalTriviality.{0,0,0} mobiusAtlas ∧
+     (PairwiseOverlapConsistent.{0,0,0} mobiusAtlas ∧ ~GlobalSection.{0,0,0} mobiusAtlas)) ∧
+    (∀ (σ:∀ k:TriPatch, LocalSection.{0,0,0} mobiusAtlas k),
+      ~LueV.{0,0} (patchForgetView.{0,0,0} mobiusAtlas) (FlatSectionPred.{0,0,0} σ)) 证
+  确 (令 _:=@gluedView_iff_twoPatch_globalSection.{0,0,0}、
+      ⟨mobius_tricycle_locally_valid_no_global,
+       (函 σ=>@twisted_atlas_refutes_flat_lueV.{0,0,0} TriPatch TriClaim 然否 mobiusAtlas
+         mobius_atlas_local mobiusHome mobiusHome_covers mobius_no_global_section σ)⟩)。

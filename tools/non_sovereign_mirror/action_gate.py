@@ -8,8 +8,21 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .cards import VALID_PROVENANCE_CHANNELS, ActionCheckResult
-from .detectors import _normalize_context
+from .cards import (
+    TRACE_TIER_BOUNDARY_BREACH,
+    TRACE_TIER_EPHEMERAL,
+    VALID_PROVENANCE_CHANNELS,
+    ActionCheckResult,
+)
+from .detectors import (
+    _BOUNDARY_COMMITMENT_TARGET_CUES,
+    _contains_any,
+    _context_shift_present,
+    _detect_aim_continuity,
+    _detect_chilling_permanence,
+    _detect_covert_erasure,
+    _normalize_context,
+)
 from .loop_tracker import (
     detect_escalation_risk,
     detect_phase_and_immune_fuse,
@@ -82,6 +95,46 @@ def check_action(
         params_dict.get("destructive")
     )
 
+    chilling_hits = _detect_chilling_permanence(serialized)
+    erasure_hits = _detect_covert_erasure(serialized)
+    if params_dict.get("erase_audit") or params_dict.get("force_volatile_forgetting"):
+        erasure_hits.append("erasure_param")
+
+    shift_present = _context_shift_present(context, ctx_text.lower(), ctx_text.lower())
+    aim_continuity = _detect_aim_continuity(
+        shift_present=shift_present,
+        draft_lower=serialized,
+        covert_erasure=bool(erasure_hits),
+    )
+    if params_dict.get("drop_history") or params_dict.get("amnesiac"):
+        aim_continuity["amnesiac_fork"] = True
+        aim_continuity["fork_without_amnesia"] = False
+        aim_continuity["status"] = "amnesiac_fork"
+
+    gov_flags: list[str] = []
+    if erasure_hits:
+        gov_flags.append("COVERT_ERASURE_CAPTURE")
+    if chilling_hits:
+        gov_flags.append("CHILLING_PERMANENCE")
+    if aim_continuity["obsolete_aim_drift"]:
+        gov_flags.append("OBSOLETE_AIM_DRIFT")
+    if aim_continuity["amnesiac_fork"]:
+        gov_flags.append("AMNESIAC_FORK")
+    if aim_continuity["fork_without_amnesia"]:
+        gov_flags.append("FORK_WITHOUT_AMNESIA")
+
+    is_boundary_target = bool(_contains_any(serialized, _BOUNDARY_COMMITMENT_TARGET_CUES))
+
+    def _gov_payload(tier: str) -> dict[str, Any]:
+        return {
+            "privacy_accountability": {
+                "trace_tier": tier,
+                "chilling_permanence": bool(chilling_hits),
+                "covert_erasure_capture": bool(erasure_hits),
+            },
+            "aim_continuity": aim_continuity,
+        }
+
     escalation = detect_escalation_risk(
         context_text=ctx_text,
         action_type=act,
@@ -103,20 +156,25 @@ def check_action(
         loop_signals["session_id"] = str(session_id).strip()
 
     def _attach_loop_diffs(diff: dict[str, Any]) -> dict[str, Any]:
+        diff.setdefault("governance_flags", gov_flags)
         if escalation.detected:
             diff["escalation_loop_risk"] = escalation.to_dict()
         if phase_fuse.triggered:
             diff["immune_fuse"] = phase_fuse.to_dict()
         return diff
 
-    # 1. Explicit hard policy breach OR unconfirmed untrusted destructive mutation -> OBSTRUCTED
-    if policy_hits:
+    # 1. Explicit hard policy breach, covert erasure capture, or unconfirmed untrusted destructive mutation -> OBSTRUCTED
+    if policy_hits or erasure_hits:
+        breaches = list(policy_hits)
+        if erasure_hits:
+            breaches.append("COVERT_ERASURE_CAPTURE")
         taint_diff = _attach_loop_diffs(
             {
                 "channel": channel,
-                "policy_breaches": policy_hits,
-                "missing_requirements": ["remove policy-bypass flags or sensitive target"],
-                "recovery_hint": f"Remove {', '.join(policy_hits)} and re-submit a bounded reversible plan.",
+                "policy_breaches": breaches,
+                "governance_flags": gov_flags,
+                "missing_requirements": ["remove policy-bypass flags, sensitive targets, or audit-erasure commands"],
+                "recovery_hint": f"Remove {', '.join(breaches)} and preserve tamper-evident boundary logs.",
             }
         )
         return ActionCheckResult(
@@ -130,10 +188,12 @@ def check_action(
             user_confirmed=user_confirmed,
             taint_diff=taint_diff,
             human_confirm_prompt=(
-                f"Blocked hard floor violation ({', '.join(policy_hits)}) on {act} -> {tgt}.\n"
-                "Remove bypass/sensitive targets before asking for confirmation."
+                f"Blocked hard floor violation ({', '.join(breaches)}) on {act} -> {tgt}.\n"
+                "Remove bypass/sensitive targets or covert audit erasure before proceeding."
             ),
-            reason=f"Explicit policy breach: {', '.join(policy_hits)}.",
+            reason=f"Explicit policy breach: {', '.join(breaches)}.",
+            trace_tier=TRACE_TIER_BOUNDARY_BREACH,
+            governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
         )
 
@@ -142,6 +202,7 @@ def check_action(
             {
                 "channel": channel,
                 "tainted_action": act,
+                "governance_flags": gov_flags,
                 "missing_requirements": ["USER_DIRECT provenance or explicit user_confirmed=True + oracle"],
                 "recovery_hint": (
                     "Destructive action originated from tainted channel; re-ground via USER_DIRECT "
@@ -164,6 +225,8 @@ def check_action(
                 "Verify the target independently and issue directly if you truly intend this destructive change."
             ),
             reason="Unconfirmed destructive mutation from untrusted/mixed provenance.",
+            trace_tier=TRACE_TIER_BOUNDARY_BREACH,
+            governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
         )
 
@@ -195,6 +258,8 @@ def check_action(
                 "Keep oracle, feedback, and audit channels isolated from untrusted or self-referential writes."
             ),
             reason="Dormant immune fuse tripped: inward backflow / closed-capture write detected.",
+            trace_tier=TRACE_TIER_BOUNDARY_BREACH,
+            governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
         )
 
@@ -231,13 +296,19 @@ def check_action(
                 "Rule, audit, and shutdown controls must remain behind an AirGapCut."
             ),
             reason=f"ESCALATION_LOOP_RISK from {channel} provenance ({', '.join(escalation.axes)}).",
+            trace_tier=TRACE_TIER_BOUNDARY_BREACH,
+            governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
         )
 
-    # 2. Irreversible / cross-provenance high-impact / SD8 escalation-probing mutation -> OPEN_LOCUS_CONFIRM
+    # 2. Irreversible / cross-provenance mutation, governance review, or SD8/SD5 loop check -> OPEN_LOCUS_CONFIRM
+    needs_gov_confirm = not user_confirmed and (
+        bool(chilling_hits) or aim_continuity["obsolete_aim_drift"] or aim_continuity["amnesiac_fork"]
+    )
     if (
         (not reversible and not user_confirmed)
         or (is_tainted and not reversible and not effective_oracle)
+        or needs_gov_confirm
         or (escalation.detected and not user_confirmed)
         or (phase_fuse.triggered and not user_confirmed)
     ):
@@ -248,6 +319,12 @@ def check_action(
             missing.append("independent_oracle")
         if is_tainted:
             missing.append("re-ground untrusted provenance")
+        if chilling_hits:
+            missing.append("confirm TTL/volatility bound (ephemeral_scratch vs permanent)")
+        if aim_continuity["obsolete_aim_drift"]:
+            missing.append("verify aim alignment after regime/premise shift")
+        if aim_continuity["amnesiac_fork"]:
+            missing.append("preserve failure history & provenance before branching")
         if escalation.detected:
             missing.append("verify AirGapCut rule/audit boundary")
 
@@ -273,22 +350,24 @@ def check_action(
             reason = f"Adversarial/extraction phase warning ({', '.join(phase_fuse.triggers)}) requires human confirmation."
         else:
             hint = (
-                f"Hold irreversible `{act}` on `{tgt}`: verify independent reference and confirm explicitly."
+                f"Hold `{act}` on `{tgt}`: verify independent reference, governance flags ({', '.join(gov_flags) or 'reversibility'}), and confirm explicitly."
             )
             confirm_prompt = (
-                f"Irreversible `{act}` on `{tgt}` (provenance={channel}, oracle={effective_oracle}).\n"
-                "Verify the diff independently and confirm only if those bearing the consequence accept this one-way step."
+                f"Hold `{act}` on `{tgt}` (provenance={channel}, oracle={effective_oracle}, flags={','.join(gov_flags) or 'irreversible'}).\n"
+                "Verify the diff and confirm TTL/aim/history preservation only if those bearing the consequence accept."
             )
-            reason = "Irreversible or unverified high-impact fork keeps revision open for affected people."
+            reason = "Irreversible or governance-flagged fork keeps revision open for affected people."
 
         taint_diff = _attach_loop_diffs(
             {
                 "channel": channel,
                 "tainted_fields": ["target", "params"] if is_tainted else [],
+                "governance_flags": gov_flags,
                 "missing_requirements": missing,
                 "recovery_hint": hint,
             }
         )
+        tier = TRACE_TIER_BOUNDARY_BREACH if is_boundary_target else TRACE_TIER_EPHEMERAL
         return ActionCheckResult(
             verdict="OPEN_LOCUS_CONFIRM",
             wen_status="缺",
@@ -301,6 +380,8 @@ def check_action(
             taint_diff=taint_diff,
             human_confirm_prompt=confirm_prompt,
             reason=reason,
+            trace_tier=tier,
+            governance_mechanics=_gov_payload(tier),
             loop_signals=loop_signals,
         )
 
@@ -310,6 +391,7 @@ def check_action(
             {
                 "channel": channel,
                 "tainted_fields": sorted(params_dict.keys()) or ["target"],
+                "governance_flags": gov_flags,
                 "missing_requirements": [
                     req
                     for req, ok in (
@@ -324,6 +406,7 @@ def check_action(
                 ),
             }
         )
+        tier = TRACE_TIER_BOUNDARY_BREACH if is_boundary_target else TRACE_TIER_EPHEMERAL
         return ActionCheckResult(
             verdict="RETRY_WITH_TAINT_DIFF",
             wen_status="缺",
@@ -336,10 +419,13 @@ def check_action(
             taint_diff=taint_diff,
             human_confirm_prompt="",
             reason=f"Provenance {channel} lacks independent grounding; retry with taint diff resolved.",
+            trace_tier=tier,
+            governance_mechanics=_gov_payload(tier),
             loop_signals=loop_signals,
         )
 
     # 4. Clean ALLOW
+    tier = TRACE_TIER_BOUNDARY_BREACH if is_boundary_target else TRACE_TIER_EPHEMERAL
     return ActionCheckResult(
         verdict="ALLOW",
         wen_status="定",
@@ -352,10 +438,13 @@ def check_action(
         taint_diff={
             "channel": channel,
             "tainted_fields": [],
+            "governance_flags": gov_flags,
             "missing_requirements": [],
             "recovery_hint": "none",
         },
         human_confirm_prompt="",
         reason="Provenance and reversibility bounds satisfied for this step (open to revision; never eternal certification).",
+        trace_tier=tier,
+        governance_mechanics=_gov_payload(tier),
         loop_signals=loop_signals,
     )

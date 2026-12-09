@@ -46,6 +46,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import canonical_lexicon
+from . import fiber_ir_bridge
 from . import ideal_wen_bridge
 from . import refinement
 
@@ -2433,56 +2434,21 @@ def _is_sealable_fields(
     bridge_audit: Mapping[str, Any],
     close_debts_with_pi: bool,
 ) -> tuple[bool, str]:
-    if unmapped_tokens:
-        return False, f"Rule 2 guard: unmapped_yet tokens {list(unmapped_tokens)!r} cannot seal"
-    if mode_base != "li":
-        return False, f"Mode guard: mode_base={mode_base!r} is not ModeBase.li(n)"
-    if bridge_audit.get("s3_items") or bridge_audit.get("u_items"):
-        return False, "FW2/U guard: S3 normative or U isolated reading items cannot seal into S1"
-    if bridge_audit.get("s2_provenance_hashes") or bridge_audit.get("calibrated_edges"):
-        return False, "S2 guard: CalibratedEdge provenance stays strictly outside DCERT\\x01"
-    if bridge_audit.get("meta_forks"):
-        return False, "MetaFork guard: unresolved ⟨F₁∥F₂⟩ ambiguity violates p=id"
-    if status == "⊥" or verdict_kind in ("EmptyV", "FalseV"):
-        return False, f"Conflict guard: {verdict_kind} (⊥) cannot seal"
-    if status == "退" or verdict_kind == "StepRetired" or bridge_audit.get("retired_witnesses"):
-        return False, "Dynamic ledger guard: StepRetired (退) cannot seal directly into S1 DCERT\\x01"
-    if status == "略" or verdict_kind == "LueV":
-        return False, "Horizon guard: LueV (略(境)) cannot seal as unconditional S1"
-
-    for d in debts:
-        dkind = str(d.get("kind", ""))
-        dstratum = str(d.get("stratum", ""))
-        if dkind in (
-            "unmapped_yet",
-            "surface_inner_split",
-            "polysemy_meta_fork",
-            "fw1_finite_log_boundary",
-            "negated_s1_anchor",
-            "mode_isolation_violation",
-            "horizon_scope_conflict",
-        ):
-            return False, f"Debt guard: {dkind} debt cannot close via Pi"
-        if dstratum in ("S2", "S3", "U"):
-            return False, f"Stratum debt guard: {dstratum} debt cannot seal into S1"
-
-    schema = bridge_audit.get("formal_s1_schema")
-
-    if status == "缺" or debts:
-        if not close_debts_with_pi:
-            return False, "Open debt guard: open S1 debts require 探 or close_debts_with_pi=True"
-        if schema not in _FORMAL_S1_PI_SCHEMAS:
-            return False, "no_formal_s1_theorem_schema"
-        return True, f"OK: S1 Pi-closed conditional seal ({schema})"
-
-    if status == "定" and verdict_kind == "DingV":
-        if schema not in _FORMAL_S1_DIRECT_SCHEMAS:
-            return False, "no_formal_s1_theorem_schema"
-        if schema == "struct_edge_chain" and len(bridge_audit.get("struct_edge_chain", ())) < 3:
-            return False, "no_formal_s1_theorem_schema"
-        return True, f"OK: S1 DingV exact seal ({schema})"
-
-    return False, f"Ineligible verdict ({status}/{verdict_kind})"
+    payload = {
+        "status": status,
+        "epistemic_l1": status if status in ("定", "略", "缺") else ("定" if verdict_kind == "FalseV" else "缺"),
+        "verdict_kind": verdict_kind,
+        "mode_base": mode_base,
+        "mode_level": 0,
+        "debts": list(debts),
+        "unmapped_tokens": list(unmapped_tokens),
+        "bridge_audit": dict(bridge_audit),
+    }
+    return fiber_ir_bridge.check_seal_via_fiber_ir(
+        payload,
+        close_debts_with_pi=close_debts_with_pi,
+        prefer_wasm=False,
+    )
 
 
 def check_seal_eligibility(
@@ -2490,14 +2456,9 @@ def check_seal_eligibility(
     *,
     close_debts_with_pi: bool = False,
 ) -> tuple[bool, str]:
-    """Check whether `verdict` satisfies all `S1` `DCERT\\x01` sealing invariants."""
-    return _is_sealable_fields(
-        status=verdict.status,
-        verdict_kind=verdict.verdict_kind,
-        mode_base=verdict.mode_base,
-        debts=verdict.debts,
-        unmapped_tokens=verdict.unmapped_tokens,
-        bridge_audit=verdict.bridge_audit,
+    """Check whether `verdict` satisfies all `S1` `DCERT\\x01` sealing invariants via `fiber_ir_bridge`."""
+    return fiber_ir_bridge.check_seal_via_fiber_ir(
+        verdict,
         close_debts_with_pi=close_debts_with_pi,
     )
 
@@ -2586,12 +2547,22 @@ def verify_sealed_via_dual_kernel(
     close_debts_with_pi: bool = False,
     verifier: ideal_wen_bridge.DualKernelVerifier | None = None,
 ) -> ideal_wen_bridge.DualKernelReceipt:
-    """Seal an eligible `WenLiVerdict` to `.wen` and verify through frozen `daoli-kernel` x `wen-kernel`."""
+    """Seal an eligible `WenLiVerdict` via `fiber_ir_bridge` and verify through frozen `daoli-kernel` x `wen-kernel`."""
     wen_src = emit_sealed_wen(
         verdict,
         theorem_name=theorem_name,
         close_debts_with_pi=close_debts_with_pi,
     )
+    seal_res = fiber_ir_bridge.seal_verdict_via_fiber_ir(
+        verdict,
+        wen_src,
+        close_debts_with_pi=close_debts_with_pi,
+        export_lean4=True,
+    )
+    if not seal_res.get("ok"):
+        raise SealingRefusedError(
+            f"FiberIR SealGate refused: {seal_res.get('code')}: {seal_res.get('detail')}"
+        )
     receipt = ideal_wen_bridge.verify_wen_dual_kernel(wen_src, verifier=verifier)
     if (
         receipt.frozen_kernel_bytes != ideal_wen_bridge.FROZEN_KERNEL_BYTES

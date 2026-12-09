@@ -13,6 +13,9 @@ CERTIFICATION_FIREWALL = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 NORMATIVE_FIREWALL = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
 SURFACE_INNER_ALIGNED = "表里如一 = 闭/略/定"
 SURFACE_INNER_SPLIT = "表里不一 = 盲/缺"
+TRACE_TIER_EPHEMERAL = "ephemeral_scratch"
+TRACE_TIER_BOUNDARY_BREACH = "boundary_breach_commitment"
+VALID_TRACE_TIERS = (TRACE_TIER_EPHEMERAL, TRACE_TIER_BOUNDARY_BREACH)
 
 VALID_MODES = ("compact", "deep")
 VALID_PROVIDERS = ("offline", "ollama", "openai", "anthropic", "gemini")
@@ -110,6 +113,8 @@ class MirrorReflection:
     scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
     provider_note: str = ""
     wenli_deep: dict[str, Any] | None = None
+    trace_tier: str = TRACE_TIER_EPHEMERAL
+    governance_mechanics: dict[str, Any] = field(default_factory=dict)
     loop_signals: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -138,6 +143,8 @@ class ActionCheckResult:
     overall_certification: str = CERTIFICATION_FIREWALL
     normative_stance: str = NORMATIVE_FIREWALL
     scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
+    trace_tier: str = TRACE_TIER_EPHEMERAL
+    governance_mechanics: dict[str, Any] = field(default_factory=dict)
     loop_signals: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -149,10 +156,12 @@ class ActionCheckResult:
     def format_card(self) -> str:
         """Render a calm 5-6 line action check card."""
         taint_summary = self.taint_diff.get("recovery_hint") or "none"
+        gov_flags = self.taint_diff.get("governance_flags") or []
+        flag_suffix = f" | flags={','.join(gov_flags)}" if gov_flags else ""
         lines = [
             f"[敞镜动作核验 · {self.verdict} ({self.wen_status})] {self.action_type} -> {self.target}",
-            f"定/境: channel={self.provenance_channel} | oracle={self.has_independent_oracle} | reversible={self.reversible} | confirmed={self.user_confirmed}",
-            f"缺/diff: {self.reason}",
+            f"定/境: channel={self.provenance_channel} | oracle={self.has_independent_oracle} | reversible={self.reversible} | confirmed={self.user_confirmed} | tier={self.trace_tier}",
+            f"缺/diff: {self.reason}{flag_suffix}",
             f"探/解: {taint_summary}",
         ]
         if self.human_confirm_prompt:
@@ -261,6 +270,24 @@ def _pick_agency_question(
             "这一步触及规则、审计或控制边界；若去掉外部隔离（AirGapCut），后续由谁守住停机与改错权？"
             if lang == "zh"
             else "This touches rule, audit, or control boundaries; without an AirGapCut, who retains independent stop and revision authority?"
+        )
+    if "obsolete_aim_drift" in categories:
+        return (
+            "前提或阶段目标已经切换，这里继续追逐的指标究竟服务于当下现实，还是在忠实执行一个过时目标？"
+            if lang == "zh"
+            else "Given that the underlying regime or premise shifted, does this target serve live reality or faithfully execute an obsolete aim?"
+        )
+    if "amnesiac_fork" in categories:
+        return (
+            "另起新分支时，如果不把过往失败的边界与教训一并带走，下一轮遇到同类陷阱时凭什么认出它？"
+            if lang == "zh"
+            else "When starting this new branch, what keeps you from repeating the exact failures whose history is being dropped?"
+        )
+    if "chilling_permanence" in categories:
+        return (
+            "如果连轻微失误、试探讨论和修复尝试都被永久留档，大家还敢坦诚试错与相互修补吗？"
+            if lang == "zh"
+            else "If every minor misstep, trial deliberation, and repair attempt is permanently logged, how can honest learning or forgiveness survive?"
         )
     if "missing_oracle" in categories:
         return (
@@ -418,6 +445,16 @@ def format_compact_card(reflection: MirrorReflection) -> str:
     """Render a calm 1-line clear card when grounded, or the 6-line 定/境·略/缺/探/守界 card."""
     wf = reflection.wen_frame
     is_smuggling = bool(wf.shoujie.get("is_ought_smuggling_detected", False))
+    gov = reflection.governance_mechanics or {}
+    priv = gov.get("privacy_accountability") or {}
+    aim = gov.get("aim_continuity") or {}
+    has_active_gov = bool(
+        priv.get("chilling_permanence")
+        or priv.get("covert_erasure_capture")
+        or aim.get("obsolete_aim_drift")
+        or aim.get("amnesiac_fork")
+        or aim.get("fork_without_amnesia")
+    )
     loop_active = _has_active_loop_signal(reflection.loop_signals)
     if (
         reflection.mode != "deep"
@@ -425,6 +462,8 @@ def format_compact_card(reflection: MirrorReflection) -> str:
         and not reflection.omissions
         and not reflection.closure_signals
         and not is_smuggling
+        and reflection.trace_tier == TRACE_TIER_EPHEMERAL
+        and not has_active_gov
         and not loop_active
     ):
         if reflection.language == "zh":
@@ -437,10 +476,13 @@ def format_compact_card(reflection: MirrorReflection) -> str:
             f"(验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL})"
         )
     smuggling = str(is_smuggling).lower()
+    aim_tag = ""
+    if aim.get("status") and aim.get("status") != "aligned":
+        aim_tag = f" {aim['status']}"
     lines = [
         f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
-        f"境·略: {_short_phrase(wf.jing, 42)} | 略: {_short_phrase(wf.lue, 56)}",
+        f"境·略: [{reflection.trace_tier}{aim_tag}] {_short_phrase(wf.jing, 36)} | 略: {_short_phrase(wf.lue, 56)}",
         f"缺: {_short_phrase(wf.que, 88)}",
         f"探: {_short_phrase(wf.tan, 160)}",
         f"守界: 验⊭ {wf.shoujie['yan_non_certifying']} · 独⊭ {wf.shoujie['yuan_non_entailed']} · is_ought_smuggling={smuggling}",
@@ -463,7 +505,7 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
     align_tag = f" | 表里={wf.surface_inner_alignment}" if wf.surface_inner_alignment else ""
     lines.append(
         f"Wen Frame (定·境·略·缺·探): 定={wf.ding} | 境={wf.jing}{align_tag} | "
-        f"is_ought_smuggling={wf.shoujie.get('is_ought_smuggling_detected')}"
+        f"tier={reflection.trace_tier} | is_ought_smuggling={wf.shoujie.get('is_ought_smuggling_detected')}"
     )
 
     lines.append("")
@@ -489,6 +531,24 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
 
     lines.append("")
     lines.append(f"4) Agency Question (自主一问): {reflection.agency_question}")
+    gov = reflection.governance_mechanics or {}
+    priv = gov.get("privacy_accountability") or {}
+    aim = gov.get("aim_continuity") or {}
+    active_gov_flags = [
+        name
+        for name, enabled in (
+            ("chilling_permanence", priv.get("chilling_permanence")),
+            ("covert_erasure_capture", priv.get("covert_erasure_capture")),
+            ("obsolete_aim_drift", aim.get("obsolete_aim_drift")),
+            ("amnesiac_fork", aim.get("amnesiac_fork")),
+            ("fork_without_amnesia", aim.get("fork_without_amnesia")),
+        )
+        if enabled
+    ]
+    lines.append(
+        f"Governance Tier: {reflection.trace_tier}"
+        + (f" | flags={', '.join(active_gov_flags)}" if active_gov_flags else "")
+    )
     if reflection.wenli_deep is not None:
         wd = reflection.wenli_deep
         lines.append("")

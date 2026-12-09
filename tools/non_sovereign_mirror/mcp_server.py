@@ -36,8 +36,9 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "description": (
             "Reflect on a human prompt and AI draft response, returning a crisp "
             "定/境·略/缺/探/守界 card (表里如一 = 闭/略/定, 表里不一 = 盲/缺) and "
-            "tri-valued OPEN_LOCUS structural JSON. Opt-in mode='deep' lazily runs "
-            "wenli_kernel.evaluate_wenli on Chinese text with pure-stdlib fallback."
+            "tri-valued OPEN_LOCUS structural JSON including trace_tier (ephemeral_scratch vs "
+            "boundary_breach_commitment) and privacy/aim-continuity governance mechanics. "
+            "Opt-in mode='deep' lazily runs wenli_kernel.evaluate_wenli on Chinese text with pure-stdlib fallback."
         ),
         "inputSchema": {
             "type": "object",
@@ -126,7 +127,8 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "name": "mirror_check_action",
         "description": (
             "Check an agent/tool action against provenance channel, independent oracle, "
-            "and reversibility bounds (ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED)."
+            "reversibility bounds, trace_tier, and privacy/aim-continuity governance mechanics "
+            "(ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED)."
         ),
         "inputSchema": {
             "type": "object",

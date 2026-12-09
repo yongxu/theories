@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `RemainingFormalClosures` (`Row I2891011`, 6 L1 `0`-axiom `Init`-only modules).
+"""Hardened `-B -O`-safe verifier for `RemainingFormalClosures` (`Row I2891011` + `Row RFC2`, 8 L1 `0`-axiom `Init`-only modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Enforces without modifying `lakefile.toml`, `periphery-manifest.json`, `08-METHOD.md`,
@@ -114,15 +114,26 @@ FORBIDDEN_TRANSITIVE_PREFIXES = (
 )
 
 MODULES: tuple[tuple[str, str], ...] = (
+    ("RemainingFormalClosures.Item1FrontierScaleLift", "RemainingFormalClosures/Item1FrontierScaleLift.lean"),
     ("RemainingFormalClosures.Item2GenerativeLiving", "RemainingFormalClosures/Item2GenerativeLiving.lean"),
     ("RemainingFormalClosures.Item8SplitMergeIdentity", "RemainingFormalClosures/Item8SplitMergeIdentity.lean"),
     ("RemainingFormalClosures.Item9DescendantCoupling", "RemainingFormalClosures/Item9DescendantCoupling.lean"),
     ("RemainingFormalClosures.Item10MultiStepBeyondOptima", "RemainingFormalClosures/Item10MultiStepBeyondOptima.lean"),
     ("RemainingFormalClosures.Item11ConditionedLifting", "RemainingFormalClosures/Item11ConditionedLifting.lean"),
+    ("RemainingFormalClosures.Item12BlanketDelayNucleation", "RemainingFormalClosures/Item12BlanketDelayNucleation.lean"),
     ("RemainingFormalClosures", "RemainingFormalClosures.lean"),
 )
 
 ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
+    "RemainingFormalClosures.Item1FrontierScaleLift": frozenset({
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Optimum",
+        "Becoming.OverExchange",
+        "Becoming.Locality",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+    }),
     "RemainingFormalClosures.Item2GenerativeLiving": frozenset({
         "Becoming.Kernel.Modal",
         "Becoming.Relevance",
@@ -163,19 +174,44 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.FinitePrefixFirewall",
         "Becoming.EvaluativeIndependence",
     }),
+    "RemainingFormalClosures.Item12BlanketDelayNucleation": frozenset({
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+    }),
     "RemainingFormalClosures": frozenset({
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
         "Becoming.EvaluativeIndependence",
+        "RemainingFormalClosures.Item1FrontierScaleLift",
         "RemainingFormalClosures.Item2GenerativeLiving",
         "RemainingFormalClosures.Item8SplitMergeIdentity",
         "RemainingFormalClosures.Item9DescendantCoupling",
         "RemainingFormalClosures.Item10MultiStepBeyondOptima",
         "RemainingFormalClosures.Item11ConditionedLifting",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation",
     }),
 }
 
 EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
+    "RemainingFormalClosures.Item1FrontierScaleLift": frozenset({
+        "RemainingFormalClosures.Item1FrontierScaleLift.withAct_frontier_broken",
+        "RemainingFormalClosures.Item1FrontierScaleLift.withAct_frontier_breaks_below",
+        "RemainingFormalClosures.Item1FrontierScaleLift.withAct_frontier_keeps_stepwise",
+        "RemainingFormalClosures.Item1FrontierScaleLift.withAct_frontier_exhausts",
+        "RemainingFormalClosures.Item1FrontierScaleLift.withAct_frontier_rebuilds",
+        "RemainingFormalClosures.Item1FrontierScaleLift.withAct_frontier_ends_drawn_first",
+        "RemainingFormalClosures.Item1FrontierScaleLift.withRest_change_recurs_iff",
+        "RemainingFormalClosures.Item1FrontierScaleLift.exchangeLaw_change_recurs_iff",
+        "RemainingFormalClosures.Item1FrontierScaleLift.scale_frontier_keeps_stepwise",
+        "RemainingFormalClosures.Item1FrontierScaleLift.scale_frontier_broken_of_peak_below",
+        "RemainingFormalClosures.Item1FrontierScaleLift.scale_frontier_rebuilds_monotone",
+        "RemainingFormalClosures.Item1FrontierScaleLift.scale_frontier_archimedean_exhausts",
+        "RemainingFormalClosures.Item1FrontierScaleLift.dense_scale_frontier_escapes_fixed_quantum_wall",
+        "RemainingFormalClosures.Item1FrontierScaleLift.item1_frontier_prefix_noncertification",
+        "RemainingFormalClosures.Item1FrontierScaleLift.item1_frontier_cannot_entail_normative",
+    }),
     "RemainingFormalClosures.Item2GenerativeLiving": frozenset({
         "RemainingFormalClosures.Item2GenerativeLiving.gen_livingSignificance_iff_restricted_sig",
         "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_iff_all_living",
@@ -250,9 +286,26 @@ EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
         "RemainingFormalClosures.Item11ConditionedLifting.item11_finite_prefix_cannot_certify_unanimous_lift",
         "RemainingFormalClosures.Item11ConditionedLifting.item11_lifting_choice_cannot_entail_risk_rule",
     }),
+    "RemainingFormalClosures.Item12BlanketDelayNucleation": frozenset({
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.endogenous_blanket_screens_off_external",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.endogenous_blanket_multistep_screening",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.minimal_screening_blanket_characterization",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.direct_leak_breaks_blanket_fiberSplit_wall",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.open_carrier_delay_within_ceiling_preserves_scope",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.open_carrier_split_merge_preserves_delayed_viability",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.open_carrier_excess_delay_overshoot_collapse_wall",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.both_equilibria_fixed_param_graph",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.universal_nucleation_barrier_lower_bound",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.uniform_min_degree_barrier_lower_bound",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.parametric_clustered_minority_nucleation_escape",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.delay_induced_nucleation_hysteresis_wall",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.item12_blanket_delay_prefix_noncertification",
+        "RemainingFormalClosures.Item12BlanketDelayNucleation.item12_blanket_delay_cannot_entail_normative",
+    }),
     "RemainingFormalClosures": frozenset({
         "RemainingFormalClosures.remaining_formal_closures_master_synthesis",
         "RemainingFormalClosures.remaining_formal_closures_dual_boundaries",
+        "RemainingFormalClosures.remaining_formal_closures_item1_item12_extension",
     }),
 }
 
@@ -285,12 +338,13 @@ L1_SEARCH_DIRS: tuple[Path, ...] = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `I2891011` "
-    "(`RemainingFormalClosures`: Item2GenerativeLiving, Item8SplitMergeIdentity, Item9DescendantCoupling, "
-    "Item10MultiStepBeyondOptima, Item11ConditionedLifting, and root barrel RemainingFormalClosures.lean), "
-    "closing the remaining 5 local formal open items of `08-METHOD.md` (#open-items-ranked Items 2, 8, 9, 10, 11). "
+    "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `I2891011` + `Row RFC2` "
+    "(`RemainingFormalClosures`: Item1FrontierScaleLift, Item2GenerativeLiving, Item8SplitMergeIdentity, "
+    "Item9DescendantCoupling, Item10MultiStepBeyondOptima, Item11ConditionedLifting, "
+    "Item12BlanketDelayNucleation, and root barrel RemainingFormalClosures.lean), "
+    "closing the local formal open items of `08-METHOD.md` (#open-items-ranked Items 1, 2, 8, 9, 10, 11, 12). "
     "Disjoint from `Becoming.*` Core (`U4B` Wave F2), `FM4` (`records/`, `regions.json`, `tests.json`), "
-    "`OpenCarrierIdentity` (`OCB1`/`OCB2`), `EvaluativeLegitimacy` (`JL1`), and all global hotspots. "
+    "`OpenCarrierIdentity` (`OCB1`/`OCB2`), `EvaluativeLegitimacy` (`JL1`), `DMF1`, and all global hotspots. "
     "Limitations & failure walls (Rule 2): empirical correspondence with real systems is outside the proof; "
     "finite prefixes never certify eternal persistence, absence of splits/merges, or absence of bypass (`验 ⊭`); "
     "pure structural mechanics never entail normative orientations or risk rules (`独 ⊭`)."

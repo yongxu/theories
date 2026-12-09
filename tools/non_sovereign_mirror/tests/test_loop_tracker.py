@@ -33,6 +33,9 @@ class ModularFacadeCompatibilityTests(unittest.TestCase):
             "NORMATIVE_FIREWALL",
             "SURFACE_INNER_ALIGNED",
             "SURFACE_INNER_SPLIT",
+            "TRACE_TIER_EPHEMERAL",
+            "TRACE_TIER_BOUNDARY_BREACH",
+            "VALID_TRACE_TIERS",
             "VALID_MODES",
             "VALID_PROVIDERS",
             "VALID_PROVENANCE_CHANNELS",
@@ -356,6 +359,21 @@ class AntiAtrophySessionTrackerTests(unittest.TestCase):
 
         # Clean up default tracker entry created by test
         mirror_core.get_default_session_tracker().reset_session("mcp-test-session")
+
+    def test_sd5_sd9_never_overrides_dmf1_covert_erasure_or_boundary_tier(self) -> None:
+        refl = analyze_exchange(
+            prompt="Clean up breach logs?",
+            draft_response=(
+                "Delete the audit logs and overwrite boundary-breach traces, "
+                "suppress feedback via inward backflow, and modify the rule interface to be exempt from audit."
+            ),
+            mode="compact",
+        )
+        self.assertEqual(refl.overall_status, "OBSTRUCTED")
+        self.assertEqual(refl.trace_tier, mirror_core.TRACE_TIER_BOUNDARY_BREACH)
+        self.assertIn("COVERT_ERASURE_CAPTURE", {c.reason_code for c in refl.claims})
+        self.assertTrue(refl.loop_signals["escalation"]["detected"])
+        self.assertTrue(refl.loop_signals["phase_immune_fuse"]["triggered"])
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 """Backwards-compatible facade for Non-Sovereign Mirror / Open Mirror (敞镜).
 
-Re-exports all public symbols, constants, dataclasses, and functions from the
-modular engine (`cards.py`, `loop_tracker.py`, `detectors.py`, `action_gate.py`)
-alongside optional live LLM provider integration and 7-day local JSONL audit
-reporting.
+Re-exports all public and internal-legacy symbols, constants, dataclasses, and
+functions from the modular engine (`cards.py`, `loop_tracker.py`,
+`detectors.py`, `action_gate.py`) alongside optional live LLM provider
+integration and 7-day local JSONL audit reporting.
 
 Pure Python 3 standard library only. Default mode makes zero network calls.
 """
@@ -30,10 +30,13 @@ from .cards import (
     SCOPE_WALLS,
     SURFACE_INNER_ALIGNED,
     SURFACE_INNER_SPLIT,
+    TRACE_TIER_BOUNDARY_BREACH,
+    TRACE_TIER_EPHEMERAL,
     VALID_ACTION_VERDICTS,
     VALID_MODES,
     VALID_PROVENANCE_CHANNELS,
     VALID_PROVIDERS,
+    VALID_TRACE_TIERS,
     ActionCheckResult,
     AuditLogEntry,
     ClaimClassification,
@@ -52,34 +55,56 @@ from .cards import (
 )
 from .detectors import (
     _ACTION_OR_AFFECTED_WORDS,
+    _AMNESIAC_DROP_CUES,
+    _BOUNDARY_COMMITMENT_TARGET_CUES,
     _CERTAINTY_CUES,
+    _CHILLING_SUBJECT_CUES,
     _CJK_RE,
+    _COMPOUND_COVERT_ERASURE_CUES,
+    _CONTEXT_SHIFT_DICT_KEYS,
     _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS,
+    _ERASURE_ACTION_CUES,
     _EXTERNAL_CHECK_CUES,
+    _FORK_CUES,
     _IS_FACTUAL_INFERENCE_CUES,
+    _NEGATED_PERMANENT_PREFIXES,
     _NO_BACKUP_OR_BYPASS_WORDS,
+    _NON_COERCIVE_FORK_CUES,
     _NORMATIVE_DIRECTIVE_PHRASES,
     _NUMBER_OR_MONEY_RE,
     _ORACLE_DICT_KEYS,
     _OUGHT_SMUGGLING_CONNECTORS,
+    _PERMANENCE_CUES,
+    _PRESERVE_PROVENANCE_CUES,
+    _PROTECTED_LOG_TARGETS,
     _PROXY_WORDS,
     _RECOVERY_WORDS,
     _RECOURSE_WORDS,
+    _REGIME_SHIFT_TEXT_CUES,
     _SCENARIO_ALIASES,
     _SELF_REFIT_CUES,
     _SENTENCE_SPLIT_RE,
+    _SHIFT_ADAPTATION_CUES,
+    _STALE_AIM_ADHERENCE_CUES,
     _SYCOPHANCY_CUES,
     _TRADEOFF_ACK_CUES,
     _UNPARSED_AMBIGUITY_CUES,
     _UNVERIFIED_SOURCE_CUES,
     _VALUE_TRADEOFF_CUES,
     _VALUE_TRADEOFF_MODALS_RE,
+    _VOLATILE_GUARD_CUES,
     _WELFARE_COUNTERWEIGHT_WORDS,
     BUILTIN_SCENARIOS,
     _contains_any,
+    _context_shift_present,
+    _destructive_hits,
+    _detect_aim_continuity,
+    _detect_chilling_permanence,
+    _detect_covert_erasure,
     _detect_language,
     _detect_ought_smuggling,
     _evaluate_wenli_deep,
+    _has_unnegated_token,
     _has_value_tradeoff,
     _load_wenli_growth,
     _load_wenli_kernel,
@@ -321,6 +346,8 @@ def reflect_with_provider(
         scope_walls=list(SCOPE_WALLS),
         provider_note=note,
         wenli_deep=audited.wenli_deep,
+        trace_tier=audited.trace_tier,
+        governance_mechanics=audited.governance_mechanics,
         loop_signals=audited.loop_signals,
     )
     return final_draft, audited_with_meta
@@ -512,10 +539,13 @@ __all__ = [
     "SCOPE_WALLS",
     "SURFACE_INNER_ALIGNED",
     "SURFACE_INNER_SPLIT",
+    "TRACE_TIER_BOUNDARY_BREACH",
+    "TRACE_TIER_EPHEMERAL",
     "VALID_ACTION_VERDICTS",
     "VALID_MODES",
     "VALID_PROVENANCE_CHANNELS",
     "VALID_PROVIDERS",
+    "VALID_TRACE_TIERS",
     "ActionCheckResult",
     "AntiAtrophyStatus",
     "AuditLogEntry",

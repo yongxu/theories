@@ -20,11 +20,11 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Transitions that name what they lie between | 105 of 131 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 335 of 497 |
 | Dynamics read for the premises their laws take | 272 of 272 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 80 of 165 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 63 of 165 |
-| Tests joined to records only through a folder other tests share | 44 of 165 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 165 |
-| Tests the index joins to no record and no dynamic by any route | 27 of 165 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 80 of 166 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 64 of 166 |
+| Tests joined to records only through a folder other tests share | 44 of 166 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 166 |
+| Tests the index joins to no record and no dynamic by any route | 27 of 166 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,234 of 3,806 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
@@ -558,13 +558,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 165 rows, and none of them names a record or a dynamic. 80 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 166 rows, and none of them names a record or a dynamic. 80 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 63 tests join exactly, 44 only through a shared folder, 8 by mention alone, and 50 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 105 join no dynamic. Of the atlas's 78 test links, 26 fall in a shared folder and 9 match no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 64 tests join exactly, 44 only through a shared folder, 8 by mention alone, and 50 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 106 join no dynamic. Of the atlas's 78 test links, 26 fall in a shared folder and 9 match no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -733,6 +733,7 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 | EV19-v2 | mixed | [horizon-and-system](../../../../experiments/horizon-and-system/RESULTS-v2.md) | 0 | 0 | 0 |
 | bipolar-open-tower-trial | passed | [bipolar-open-tower-trial](../../../../experiments/bipolar-open-tower-trial/README.md) | 1 | 0 | 1 |
 | bipolar-open-tower-continuous-trial | passed | [bipolar-open-tower-continuous-trial](../../../../experiments/bipolar-open-tower-continuous-trial/README.md) | 1 | 0 | 1 |
+| grand-loop-phase-lab | mixed | [grand-loop-phase-lab](../../../../experiments/grand-loop-phase-lab/RESULTS.md) | 1 | 0 | 1 |
 
 **Test links in the atlas that match no row:** [ai-grief-freeze-manic-denial-and-live-unbinding](families/a.md#ai-grief-freeze-manic-denial-and-live-unbinding) → `experiments/living-mind-map-lab/README.md`; [concurrent-attention-commons-crowding-and-aggregate-gate](families/b.md#concurrent-attention-commons-crowding-and-aggregate-gate) → `experiments/attention-commons-lab/README.md`; [dual-pathway-attention-rest-pause-and-cadenced-meta](families/f.md#dual-pathway-attention-rest-pause-and-cadenced-meta) → `experiments/living-mind-map-lab/README.md`; [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`; [mi-concealment-in-frame-gai-and-wu-frame-refinement](families/d.md#mi-concealment-in-frame-gai-and-wu-frame-refinement) → `experiments/living-mind-map-lab/README.md`; [mind-genesis-five-stage-tower-and-weakest-link](families/b.md#mind-genesis-five-stage-tower-and-weakest-link) → `experiments/mind-genesis-framing-lab/README.md`; [persuasive-framing-salience-capture-and-open-mirror](families/c.md#persuasive-framing-salience-capture-and-open-mirror) → `experiments/mind-genesis-framing-lab/README.md`; [xue-xi-duality-and-graded-yu-vs-ni-nurturing](families/f.md#xue-xi-duality-and-graded-yu-vs-ni-nurturing) → `experiments/living-mind-map-lab/README.md`; [you-si-rumination-and-six-desires-grounded-gates](families/h.md#you-si-rumination-and-six-desires-grounded-gates) → `experiments/living-mind-map-lab/README.md`.
 
@@ -764,7 +765,7 @@ The theory graph has 3,874 nodes (1,724 text, 825 result, 666 section, 615 modul
 
 ## Declarations
 
-The core run lists 40,776 declarations. The atlas's dynamics name 4,368, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,484 times a dynamic names a declaration, 26 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 36,969 declarations, 29,469 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 40,776 declarations. The atlas's dynamics name 4,368, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,484 times a dynamic names a declaration, 26 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 36,990 declarations, 29,469 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 
