@@ -2,10 +2,10 @@
   "schema": "real-trace-freeze-v1",
   "file_sha256": {
     "PROTOCOL.md": "2e6ec2f7f274f0aa09c46a33870c79a7e3edf3b550d272c9a02b065899cf8acd",
-    "datasets.py": "d091c1865d2fd4460a028cf63af45d7726ddff04698ce37f68ffb186ba7b662a",
+    "datasets.py": "a8d735fe3847b3a0323b97aa15acdac7acfd8e4d2faecbe8b966afe978e9f2c7",
     "verifiers.py": "6914804ffa0128f92d5e4f22733f7f6f56e544f539ab1a2a346b69b0bfae475b",
     "grpo_objectives.py": "b0c527e124d91de645702ac8b042591b4a7eedb7867de788bc1861913fea220e",
-    "modal_track2.py": "a973855bbf6692ba8d613bd66a3592584e365778889133df64643d959626ed8b"
+    "modal_track2.py": "2a00ebe55321174364c783a5b0076d6eced57a9235d2a2f52e76cf8741deed78"
   },
   "firewalls": {
     "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
@@ -27,6 +27,6 @@
       "AntiSelfLocking_GRPO",
       "OverRegularized_Boundary"
     ],
-    "frozen_at_utc": "2026-12-09T20:28:32.282251+00:00"
+    "frozen_at_utc": "2026-12-09T20:29:21.471965+00:00"
   }
 }

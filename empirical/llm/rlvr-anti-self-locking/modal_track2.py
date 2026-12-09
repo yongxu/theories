@@ -112,6 +112,24 @@ def _import_kit() -> Any:
     return kit
 
 
+def _load_track2_datasets_module() -> Any:
+    import importlib.util
+
+    pkg_dir = HERE if (HERE / "datasets.py").is_file() else Path("/root/track2_pkg")
+    if str(pkg_dir) not in sys.path:
+        sys.path.insert(0, str(pkg_dir))
+    mod_name = "track2_datasets"
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+    spec = importlib.util.spec_from_file_location(mod_name, str(pkg_dir / "datasets.py"))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load datasets.py from {pkg_dir}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _ensure_track2_pkg_path() -> None:
     if (HERE / "verifiers.py").is_file() and str(HERE) not in sys.path:
         sys.path.insert(0, str(HERE))
@@ -180,8 +198,7 @@ def _compute_hf_exact_entropy(
 ) -> float:
     from transformers import AutoModelForCausalLM
 
-    _ensure_track2_pkg_path()
-    from datasets import render_chat_prompt
+    render_chat_prompt = _load_track2_datasets_module().render_chat_prompt
 
     mdl = AutoModelForCausalLM.from_pretrained(model_path, torch_dtype=torch_mod.bfloat16).to("cuda")
     mdl.eval()
@@ -248,8 +265,7 @@ def _run_phase_b_eval(
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
-    _ensure_track2_pkg_path()
-    from datasets import render_chat_prompt
+    render_chat_prompt = _load_track2_datasets_module().render_chat_prompt
 
     tok = AutoTokenizer.from_pretrained(eval_model_path)
     if tok.pad_token is None:
@@ -358,8 +374,9 @@ def run_track2_shard(arm: str, seed: int, freeze_sha256: str) -> dict[str, Any]:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     kit = _import_kit()
-    _ensure_track2_pkg_path()
-    from datasets import load_all_benchmarks, render_chat_prompt
+    _ds_mod = _load_track2_datasets_module()
+    load_all_benchmarks = _ds_mod.load_all_benchmarks
+    render_chat_prompt = _ds_mod.render_chat_prompt
     from grpo_objectives import ARM_CONFIGS, compute_group_advantages, compute_grpo_microbatch_loss
     from verifiers import extract_reasoning_trace, verify_math_completion
 

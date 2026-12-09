@@ -286,9 +286,31 @@ def build_mbpp_ood_from_rows(
     return items
 
 
+def _import_hf_load_dataset() -> Any:
+    """Import ``datasets.load_dataset`` from site-packages without shadowing by this file."""
+    import importlib
+    from pathlib import Path
+    import sys
+
+    this_file = Path(__file__).resolve()
+    this_dir = this_file.parent
+    saved_path = list(sys.path)
+    saved_mod = sys.modules.get("datasets")
+    try:
+        sys.path[:] = [p for p in sys.path if p and Path(p).resolve() != this_dir]
+        if saved_mod is not None:
+            mod_file = getattr(saved_mod, "__file__", None)
+            if mod_file and Path(mod_file).resolve() == this_file:
+                del sys.modules["datasets"]
+        hf_datasets = importlib.import_module("datasets")
+        return hf_datasets.load_dataset
+    finally:
+        sys.path[:] = saved_path
+
+
 def load_all_benchmarks() -> dict[str, list[dict[str, Any]]]:
     """Load all Track 2 train and eval benchmarks from HuggingFace Hub."""
-    from datasets import load_dataset  # type: ignore[import-not-found]
+    load_dataset = _import_hf_load_dataset()
 
     train_by_subj: dict[str, list[dict[str, Any]]] = {}
     test_by_subj: dict[str, list[dict[str, Any]]] = {}
