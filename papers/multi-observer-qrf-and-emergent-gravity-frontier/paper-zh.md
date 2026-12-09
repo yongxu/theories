@@ -43,7 +43,7 @@
 
 ### 2.1 零公理关系 Čech 核心（`RelationalGluingCore`，`0` 公理）
 
-将单观察者 `CLPW` 出路推广到三观察者 $(A, B, C)$ 始于 `0` 公理 `Init`-only 层（`RelationalGluingCore.lean`，在经 `SW2` 折叠后的 `MultiObserverQRFGluing` 全部 `20` 条 `0` 公理定理与 `168` 条总定理中占 `11` 条旗舰定理）：
+将单观察者 `CLPW` 出路推广到三观察者 $(A, B, C)$ 始于 `0` 公理 `Init`-only 层（`RelationalGluingCore.lean`，在经 `SW2`–`SW3` 折叠后的 `MultiObserverQRFGluing` 全部 `27` 条 `0` 公理定理与 `227` 条总定理中占 `11` 条旗舰定理）：
 
 - **Čech 1-上循环等价性（`F1`、`F2`）：** 在任意群值 QRF 覆盖 `QRFPatchCover` 上，全局观察者标架截面存在**当且仅当**全部闭合三角形 Čech 1-上循环归零（`F1`: `qrf_gluing_iff_triangle_cocycle`，`F2`: `qrf_cech_cocycle_gluing_iff`）。
 - **受挫与 `Becoming.LinearGluing` 障碍（`F3`、`F4`）：** 只要闭合回路和乐非零，`Becoming.LinearGluing` 即排除一切全局线性标架赋值（`F3`: `qrf_triangle_nonzero_holonomy_contradicts_linear_gluing`），并把可同时满足的成对重叠边锐利地锁死在**至多 3 条中的 2 条**（`F4`: `qrf_triangle_nonzero_holonomy_met_le_two`）。
@@ -51,14 +51,14 @@
 
 ### 2.2 具体 `L2Real` 引力缀饰与 $\varepsilon_{\mathrm{QRF}}$ 走廊（`CLPWMultiObserverBridge`）
 
-在 `L2Real`（`Std 3`）上，`CLPWMultiObserverBridge.lean` 构造了带缀饰的多观察者参考系变换（`MultiObserverQRFGluing`，收据 `5bac8fa155ed`）：
+在 `L2Real`（`Std 3`）上，`CLPWMultiObserverBridge.lean` 构造了带缀饰的多观察者参考系变换（`MultiObserverQRFGluing`，收据 `eff8ee2715f1`）：
 
 - **平直恢复与微扰和乐下界（`F8`–`F10`）：** 当 $G = 0$ 或三角形通量 $\Phi_{ABC} = 0$ 时，缀饰三角形回路精确退回恒等算子（`F8`: `flat_holonomy_recovers_exact_clpw_gluing`）。一旦 $G \neq 0$ 通过引力 Gauss 律缀饰耦合内部可观测量，仿射助推与空间平移生成元的非对易性（`F10`: `affineBoost_trans_commutator_ne_zero`）迫使粘合缺陷严格满足下界 $|G \cdot \Phi_{ABC}|$（`F9`: `curved_gravitational_dressing_gluing_nogo`）。
 - **近似 $\varepsilon_{\mathrm{QRF}}$ 走廊与认知边界锁（`F11`–`F14`）：** 将精确相等放松为有限时钟容差走廊 $D_{\mathrm{hol}} + \delta_{\mathrm{clock}}(d) \le \varepsilon_{\mathrm{QRF}}$ 后，关系粘合得以恢复并直接折叠入 `CFP9AnalyticFrontiers.MotherSystem`（`F11`: `qrf_mother_system_corridor_and_fiber_split`），在根包统一（`F12`: `multiObserverQRFGluingLaw_holds`）并配齐 Strong Wall 2（`F13`: `multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`）与律义 `ParamIndep` 锁（`F14`: `multi_observer_qrf_evaluative_non_entails`）。
 
 ### 2.3 非阿贝尔 $SU(2)$ 和乐与阿贝尔化 `FiberSplit`（`PF2` 深化）
 
-`MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean` 把路线 3A 从阿贝尔平移覆盖深化到非阿贝尔规范协变和乐与具体 $SU(2)$ / Pauli Gauss 律引力缀饰（`94/94` `HeadlineContracts`、`27/27` 反篡改通过）：
+`MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean` 把路线 3A 从阿贝尔平移覆盖深化到非阿贝尔规范协变和乐与具体 $SU(2)$ / Pauli Gauss 律引力缀饰（`125/125` `HeadlineContracts`、`31/31` 反篡改通过）：
 
 - **`0` 公理非阿贝尔上循环与阿贝尔化 `FiberSplit`（`F32`–`F35`）：** 在任意 `NonAbelianQRFGroup` 上，局域观察者规范变换对闭环和乐作协变共轭（`F32`: `nonabelian_qrf_gauge_covariance`），全局粘合依然等价于非阿贝尔 Čech 1-上循环归零（`F33`: `nonabelian_qrf_cech_cocycle_gluing_iff`）。任何映入阿贝尔 `QRFGroup` 的同态必然消去对易子，诱发 `FiberSplit`（`F34`: `nonabelian_commutator_abelianization_fiber_split`）并在 6 元二面体群 `D₃` 上具体化（`F35`: `d3_abelianization_blind_to_commutator_holonomy`），证伪一切仅凭标量通量闭合的粘合证书。
 - **精确 $SU(2)$ 指数公式与强耦合上限（`F36`–`F38`）：** 经 `HasDerivAt` 对 $t \mapsto \exp(-i t Q)(\cos t\,I + i\sin t\,Q)$ 求导证得 `su2_exp_formula`（`F36`）与酉性 `su2Exp_isUnitary`；参考系规范协变严格保持 $\|U_{\mathrm{loop}} - I\|_{\mathrm{op}}$ 不变（`F38`: `su2_dressed_loop_gauge_covariance`），而酉性强制给出天花板 $\|U - I\|_{\mathrm{op}} \le 2$，在 $|G\Phi| > 20/9$ 时必然压低比值 $\|U - I\|_{\mathrm{op}} / |G\Phi| < 0.90$（`F37`: `su2_unitary_saturation_ceiling`，正式解释 `P_QRF_2`）。
@@ -143,7 +143,7 @@
 
 | 形式包 | 收据路径（`experiments/integrated-correction/general-framework/generative-basis/lean/...`） | 收据 SHA-256 前缀 | 自撰定理 / 声明数 |
 |---|---|---|---|
-| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `5bac8fa155ed` | `168` / `341`（`20` `0`公理 / `Std 3`） |
+| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `eff8ee2715f1` | `227` / `462`（`27` `0`公理 / `Std 3`） |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126`（`Std 3`） |
 | `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `059b9f17b850` | `180` / `329`（`Std 3`） |
 | `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `05496e923565` | `114` / `190`（`Std 3`） |
@@ -161,9 +161,9 @@
 | `F9` | `MultiObserverQRFGluing` | `Std 3` | [`curved_gravitational_dressing_gluing_nogo`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean#L278) | `L2Real` 引力缀饰粘合缺陷下界 >= \|G * Phi_ABC\| |
 | `F10` | `MultiObserverQRFGluing` | `Std 3` | [`affineBoost_trans_commutator_ne_zero`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean#L156) | 仿射助推与空间平移缀饰生成元在 `L2Real` 上的非零对易子 |
 | `F11` | `MultiObserverQRFGluing` | `Std 3` | [`qrf_mother_system_corridor_and_fiber_split`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean#L368) | 折叠进 `MotherSystem` 的近似 `eps_QRF` 走廊与 `FiberSplit` |
-| `F12` | `MultiObserverQRFGluing` | `Std 3` | [`multiObserverQRFGluingLaw_holds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L116) | `MultiObserverQRFGluing` 根包统一定理 |
-| `F13` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L206) | Strong Wall 2 `ParamIndep` 不越界锁 |
-| `F14` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_evaluative_non_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L266) | 律义边界 `ParamIndep` 锁 |
+| `F12` | `MultiObserverQRFGluing` | `Std 3` | [`multiObserverQRFGluingLaw_holds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L118) | `MultiObserverQRFGluing` 根包统一定理 |
+| `F13` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L208) | Strong Wall 2 `ParamIndep` 不越界锁 |
+| `F14` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_evaluative_non_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L268) | 律义边界 `ParamIndep` 锁 |
 | `F15` | `ApproxHSMIAndEffectiveQNEC` | `Std 3` | [`approxHSMI_zero_defect_eq_exact`](../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean#L146) | 零红外缺陷（`eps_IR = 0`）下的精确 `HSMI` 恢复 |
 | `F16` | `ApproxHSMIAndEffectiveQNEC` | `Std 3` | [`duhamel_approx_hsmi_defect_bound`](../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L399) | `C04` 剥离：Duhamel/MVT 幺正流 `ApproxHSMI` 对易缺陷界 |
 | `F17` | `ApproxHSMIAndEffectiveQNEC` | `Std 3` | [`bogoliubov_derives_l2_approx_hsmi`](../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L672) | `C04` 剥离：`L2Real` Bogoliubov 相位流实例化 `ApproxHSMI` |
