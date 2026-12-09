@@ -1177,11 +1177,11 @@
       "layer": "mother_kernel",
       "loc": 564,
       "module": "Becoming.CoreHelpers",
-      "periphery_importers": 81,
+      "periphery_importers": 82,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
       "theorems": 60,
-      "total_importers": 116
+      "total_importers": 117
     },
     {
       "core_importers": 1,
@@ -5233,11 +5233,11 @@
       "layer": "mother_kernel",
       "loc": 1516,
       "module": "Becoming.PremiseRecognition",
-      "periphery_importers": 26,
+      "periphery_importers": 27,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "theorems": 75,
-      "total_importers": 30
+      "total_importers": 31
     },
     {
       "core_importers": 5,
@@ -8190,11 +8190,11 @@
       "layer": "mother_kernel",
       "loc": 564,
       "module": "Becoming.CoreHelpers",
-      "periphery_importers": 81,
+      "periphery_importers": 82,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
       "theorems": 60,
-      "total_importers": 116
+      "total_importers": 117
     },
     {
       "core_importers": 26,
@@ -8333,11 +8333,11 @@
       "layer": "mother_kernel",
       "loc": 1516,
       "module": "Becoming.PremiseRecognition",
-      "periphery_importers": 26,
+      "periphery_importers": 27,
       "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "theorems": 75,
-      "total_importers": 30
+      "total_importers": 31
     },
     {
       "core_importers": 20,

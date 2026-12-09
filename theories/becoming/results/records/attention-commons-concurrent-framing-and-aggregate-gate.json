@@ -215,7 +215,7 @@
         "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.eternalNonCrowding_holds",
         "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.finite_multisender_prefix_never_certifies_eternal_noncrowding"
       ],
-      "sha256": "95e4ae69756d96e389cd1cf5208340d609536e3a54410f70787a76258859595f"
+      "sha256": "901feff2bd85d003dc8c77e651be02f950aab732c60d33f9953513dd186a975c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming.lean",
@@ -227,7 +227,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/attention-commons-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "bc8e5800ee57f8c778d2b6e6058561d04a8d2cdc1c392b30c085852cc076352b"
+      "sha256": "02cd49d995abcefbd2f500ef6490e93709fb60d3c1914b626bb49ea11ec0bd80"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/check_attention_commons.py",
