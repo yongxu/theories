@@ -24,15 +24,15 @@
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `387` (`27+360`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
-| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `205` (`4+201`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
-| `Becoming.EvaluativeIndependence` | `mother_kernel` | `173` (`5+168`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `392` (`27+365`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `210` (`4+206`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
+| `Becoming.EvaluativeIndependence` | `mother_kernel` | `178` (`5+173`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
 | `Becoming.CoreHelpers` | `mother_kernel` | `133` (`45+88`) | `64` / `70` | `584` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
 | `Becoming.Viability` | `mother_kernel` | `127` (`11+116`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
 | `Becoming.Prelude` | `mother_kernel` | `119` (`52+67`) | `177` / `186` | `1,314` | [Prelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) |
-| `Becoming.Kernel.DissipativeOpen` | `mother_kernel` | `77` (`10+67`) | `32` / `55` | `670` | [DissipativeOpen.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) |
+| `Becoming.Kernel.DissipativeOpen` | `mother_kernel` | `79` (`10+69`) | `32` / `55` | `670` | [DissipativeOpen.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) |
 | `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `75` (`15+60`) | `43` / `56` | `900` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
-| `Becoming.Kernel.Diagonal` | `mother_kernel` | `50` (`6+44`) | `18` / `23` | `182` | [Diagonal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean) |
+| `Becoming.Kernel.Diagonal` | `mother_kernel` | `51` (`6+45`) | `18` / `23` | `182` | [Diagonal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean) |
 | `Becoming.Kernel.Enriched` | `mother_kernel` | `46` (`12+34`) | `31` / `51` | `575` | [Enriched.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) |
 | `Becoming.Witnesses` | `witnesses_and_instances` | `43` (`43+0`) | `0` / `9` | `105` | [Witnesses.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Witnesses.lean) |
 | `Becoming.ClosedCapture` | `mother_kernel` | `34` (`10+24`) | `74` / `99` | `1,204` | [ClosedCapture.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean) |

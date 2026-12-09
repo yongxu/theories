@@ -1082,23 +1082,23 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "12751ec5b375be6f077c544d50a67a80ac2c3d318acaa863b400b80fc3a30f38"
+      "sha256": "7f27039a330db1a4e534aeef1f3422509f937ede3d30b9ab9fba0a680329a61a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d7a60a03fa2705ce57609f96bc673027771542e2226a92226fa47eb120d95b7c"
+      "sha256": "40281d941f9e2ade999bab1af9c179f21f5497828e8fab98e2b2bc8b0c6e50db"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
       "role": "integration",
-      "sha256": "a1a7ae81b17bd5198277d41f090f23834f643bca56d16dd4ec23bc0b5a76fb81"
+      "sha256": "c830f3a440aa9d718d7c19dc96acd1073e30f1e05bc9e794fb5406bc826faea3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/test_item12_scope_phase_boundary_tampers.py",
       "role": "provenance",
-      "sha256": "0d3e853dea46eb89558e8ecedcb4e72fd1ff7fcb27dd72d43d573e1bcf9835cd"
+      "sha256": "75bfe37f0a40ae097ea194a1ad9c5cd33a4a40837e29218ae8a3cd2bbe8eda56"
     },
     {
       "path": "experiments/item12-scope-phase-boundary-lab/RESULTS.md",
