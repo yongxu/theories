@@ -235,6 +235,7 @@ class TestNeuralCognitiveDynamicsTampers(unittest.TestCase):
         root_spec = mods["NeuralCognitiveDynamics"]
         self.assertIn("NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem", root_spec["expected"])
         self.assertIn("NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem", root_spec["expected"])
+        self.assertIn("NeuralCognitiveDynamics.neural_transformer_frontiers_unified_theorem", root_spec["expected"])
 
         with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
             p_miss = Path(td) / "MissingUnified.lean"
@@ -255,6 +256,89 @@ class TestNeuralCognitiveDynamicsTampers(unittest.TestCase):
             self.assertTrue(src_path.is_file(), f"Missing {src_path}")
             forb = checker.CORE_FORBIDDEN_IMPORTS if spec["layer"] == "L1" else checker.PHASE_FORBIDDEN_IMPORTS
             checker.scan_source(src_path, forb)
+
+    def test_16_high_dim_corridor_and_rope_coupling_l2_registered_and_strict(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn("NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling", mods)
+        hdr_spec = mods["NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling"]
+        self.assertEqual(hdr_spec["layer"], "L2")
+        self.assertIn(
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.fragile_linear_refusal_corridor_wall",
+            hdr_spec["expected"],
+        )
+        self.assertIn(
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall",
+            hdr_spec["expected"],
+        )
+        self.assertIn(
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupled_transformer_block_envelope_and_overwrite_wall",
+            hdr_spec["expected"],
+        )
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for idx, bad_imp in enumerate((
+                "AlignmentDeepFrontiers.Core",
+                "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
+                "Item12ScopePhaseBoundary",
+            )):
+                p_dag = Path(td) / f"BadDag{idx}.lean"
+                p_dag.write_text(f"import {bad_imp}\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, r"Forbidden import"):
+                    checker.scan_source(p_dag, checker.PHASE_FORBIDDEN_IMPORTS)
+
+            p_miss = Path(td) / "MissingHdr.lean"
+            p_miss.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*fragile_linear_refusal_corridor_wall"):
+                checker.compile_and_audit_module(
+                    p_miss,
+                    "MissingHdr",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({
+                        "ok",
+                        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.fragile_linear_refusal_corridor_wall",
+                    }),
+                )
+
+    def test_17_cot_unfolding_and_memory_duality_l2_registered_and_strict(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn("NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality", mods)
+        cot_spec = mods["NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality"]
+        self.assertEqual(cot_spec["layer"], "L2")
+        self.assertIn(
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_externalization_breaks_depth_wall",
+            cot_spec["expected"],
+        )
+        self.assertIn(
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall",
+            cot_spec["expected"],
+        )
+        self.assertIn(
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybrid_window_plus_ssm_strictly_dominates",
+            cot_spec["expected"],
+        )
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p_sorry = Path(td) / "BadCotSorry.lean"
+            p_sorry.write_text("theorem bad_cot : False := by sorry\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*sorry"):
+                checker.scan_source(p_sorry, checker.PHASE_FORBIDDEN_IMPORTS)
+
+            p_miss = Path(td) / "MissingCot.lean"
+            p_miss.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*hybrid_window_plus_ssm_strictly_dominates"):
+                checker.compile_and_audit_module(
+                    p_miss,
+                    "MissingCot",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({
+                        "ok",
+                        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybrid_window_plus_ssm_strictly_dominates",
+                    }),
+                )
 
 
 if __name__ == "__main__":

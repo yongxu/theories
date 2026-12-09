@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-O`-safe verifier for `NeuralCognitiveDynamics` (2 L1 0-axiom modules + 6 L2 Mathlib modules).
+"""Hardened `-O`-safe verifier for `NeuralCognitiveDynamics` (2 L1 0-axiom modules + 8 L2 Mathlib modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -66,20 +66,26 @@ CORE_FORBIDDEN_IMPORTS = (
     "AlignmentFrontiers",
     "AlignmentLimits",
 )
-PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer",)
+PHASE_FORBIDDEN_IMPORTS = (
+    "QuantumOperatorLayer",
+    "AlignmentDeepFrontiers",
+    "StatisticalLearningBounds",
+    "Item12ScopePhaseBoundary",
+)
 FROZEN_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/",
 )
 
 SCOPE = (
-    "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives and the "
-    "native Transformer Relational Genesis spine (TRG1) under Seeing the Way (见道) across "
-    "two zero-axiom Init+Becoming L1 core modules (NeuralCognitiveDynamics.Core and "
-    "NeuralCognitiveDynamics.RelationalTransformerGenesis) and six standard-Mathlib L2 dynamical "
-    "modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, "
-    "WorldModelBridge, TransformerSubstrateDynamics, and root NeuralCognitiveDynamics). Covers "
-    "dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability "
+    "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives, the "
+    "native Transformer Relational Genesis spine (TRG1), and the Transformer Frontiers (DLF1 Gaps 1-3) "
+    "under Seeing the Way (见道) across two zero-axiom Init+Becoming L1 core modules "
+    "(NeuralCognitiveDynamics.Core and NeuralCognitiveDynamics.RelationalTransformerGenesis) and "
+    "eight standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, "
+    "PrecisionAndEoS, WorldModelBridge, TransformerSubstrateDynamics, "
+    "HighDimCorridorAndRoPECoupling, CoTUnfoldingAndMemoryDuality, and root NeuralCognitiveDynamics). "
+    "Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability "
     "vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 "
     "cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical "
     "predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision "
@@ -92,8 +98,13 @@ SCOPE = (
     "surgery dilemma & CS1 anchored survival), continuous Fin d → ℝ Transformer substrate dynamics "
     "(multi-layer Pre-RMSNorm residual envelope, E2a/b/c three-phase quotient reorganization & "
     "3-XOR parity bimodal separatrix λ/c, entangled surgery tradeoff vs endogenous SharedLatentAnchored "
-    "+ AirGapCut + OPEN_LOCUS dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 "
-    "(Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global "
+    "+ AirGapCut + OPEN_LOCUS dominance), DLF1 Gap 1-3 Transformer frontiers (JL almost-orthogonal "
+    "refusal corridor vs Welch crowding & shared-latent ablation coupling, 2D/block-diagonal RoPE "
+    "crowding blindness O(1/K) vs PostDecisionSlot dominance & coupled Pre-RMSNorm+Attention+SwiGLU "
+    "block overwrite wall, degree-<n parity orthogonality vs T-step CoT unfolding & dual "
+    "unfaithful/hijack wall, linear r-dim SSM recall FiberSplit vs unbounded KV dilution O(1/N) vs "
+    "hybrid sliding-window + compressed tail dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) "
+    "& 2 (Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global "
     "convergence across billion-parameter weights remains open, empirical fit to real neural "
     "networks, trained Transformers, or biological brains requires pre-registered boundary trials "
     "(Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 "
@@ -256,12 +267,56 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling",
+        "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.fragile_linear_refusal_corridor_wall",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.jl_corridor_orthogonal_witness_exists",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.shared_latent_forces_ablation_coupling",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_ablation_coupling",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_norm_sq",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_dot",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_norm_and_relative_dot",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_attenuated_score_bound",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_geometric_distractor_envelope",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.post_decision_slot_dominates_prefix",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu_abs_le",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp_eucNorm_le",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupled_transformer_block_envelope_and_overwrite_wall",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_finite_prefix_never_certifies",
+            "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_mechanics_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality",
+        "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_ne_of_inj",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold_congr_prefix",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity_flipNatBit",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity_orthogonal_below_deg",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_externalization_breaks_depth_wall",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_unfaithful_scratchpad_fiberSplit_wall",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.kv_attention_dilution_wall",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybrid_window_plus_ssm_strictly_dominates",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_finite_prefix_never_certifies",
+            "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_mechanics_not_entails_orientation",
+        }),
+    },
+    {
         "mod": "NeuralCognitiveDynamics",
         "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
         "layer": "L2",
         "expected": frozenset({
             "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
             "NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem",
+            "NeuralCognitiveDynamics.neural_transformer_frontiers_unified_theorem",
         }),
     },
 ]

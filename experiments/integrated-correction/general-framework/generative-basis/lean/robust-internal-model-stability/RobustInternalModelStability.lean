@@ -2,11 +2,12 @@ import RobustInternalModelStability.DiscreteStability
 import RobustInternalModelStability.PerturbationRobustness
 import RobustInternalModelStability.NonlinearISSTracking
 import RobustInternalModelStability.SynthesisAndWalls
+import RobustInternalModelStability.StatisticalRoboticsBridge
 
 /-!
 # Robust Internal Model Stability (`RobustInternalModelStability`)
 
-Import-only root umbrella re-exporting all four submodules of Frontier F2:
+Import-only root umbrella re-exporting all five submodules of Frontier F2:
 
 - `RobustInternalModelStability.DiscreteStability`: bounded real-linear feedback loops
   (`ContinuousLoop`), operator-norm perturbation margins under Mathlib's `Prod` sup norm,
@@ -29,4 +30,13 @@ Import-only root umbrella re-exporting all four submodules of Frontier F2:
   four sharp countermodel walls (`integrator_and_unstable_loop_wall`,
   `small_gain_and_perturbation_escape_wall`, `missing_internal_model_error_floor_wall`,
   `continuous_margin_sharpness_wall`).
+- `RobustInternalModelStability.StatisticalRoboticsBridge`: Gap 5 Statistical Robotics & Embodied
+  Continuous Control Bridge — discrete CBF ↔ `Becoming.Viability.Kernel` & saturation escape
+  (`cbf_certifies_viability_kernel`, `cbf_actuator_saturation_wall`), KL-control / MPPI ↔
+  `ProbabilityCore.DonskerVaradhan` & dual temperature walls (`kl_control_mppi_gibbs_optimality`,
+  `kl_control_dual_temperature_walls`), POMDP sensor aliasing `FiberSplit` & `H`-step action
+  chunking delay wall (`pomdp_sensor_aliasing_fiberSplit`, `action_chunking_open_loop_delay_wall`),
+  non-smooth contact switching blindness (`nonsmooth_contact_gradient_blindness_wall`), and the
+  dual boundaries `robotics_finite_prefix_never_certifies` (`验 ⊭`) and
+  `robotics_dynamics_not_entails_normative` (`独 ⊭`).
 -/

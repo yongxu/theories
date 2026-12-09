@@ -25,11 +25,12 @@ import StatisticalLearningBounds.LoRATangentAndNonlinearAblation
 import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1
 import StatisticalLearningBounds.AdamWLayerNormResidualDynamics
 import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase
+import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
 
-Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7 import-only root barrel uniting:
+Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7 + Row DLF1 import-only root barrel uniting:
 - `StatisticalLearningBounds.VCRademacher` (Sauer–Shelah, signed Rademacher / Massart bound,
   VC expected & high-probability uniform convergence, Wall A + `Becoming.FreeMass.shattering_wall`).
 - `StatisticalLearningBounds.PACBayes` (Catoni high-probability PAC-Bayes bound via
@@ -138,4 +139,12 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Ro
   collapse + verifier `FiberSplit`, arbitrary-`n` Boolean Walsh–Fourier orthonormality, pure `k`-parity
   low-order zero-gradient wall vs. Abbe leap-1 staircase sequential unlocking resolving `EMP1-E2b`,
   and dual boundaries `验 ⊭` / `独 ⊭`).
+- `StatisticalLearningBounds.OnlineRLVRAndMuPGeometry` (Gap 4 / `DLF1`: exact equivalence between
+  online multiplicative RLVR/GRPO and `tiltedLaw`, monotone `pass@1` rise with `H(π_t) → 0` and
+  exponential `pass@k` coverage collapse under zero KL, Donsker–Varadhan KL-floor support and
+  `pass@k` / entropy preservation, verifier-only `FiberSplit`, two-layer `abc`-parametrized μP
+  critical scaling trichotomy & uniqueness, block-heterogeneous `O(κ)` SGD stagnation vs.
+  `κ`-independent preconditioning + mis-estimated noise amplification wall, explicit 2-eigenvalue
+  simultaneous `> 2/η` crossing breakdown of single-mode Central Flow for `slb4` P5, and dual
+  boundaries `验 ⊭` / `独 ⊭`).
 -/

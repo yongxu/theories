@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RobustInternalModelStability verification wrapper (`module_checker.run_package_check`, `-O`-safe).
 
-Machine-checks the 4 submodules + import-only root umbrella of Frontier F2
+Machine-checks the 5 submodules + import-only root umbrella of Frontier F2
 (`RobustInternalModelStability`), supporting `--with-tampers` against `tampers.json`.
 Zero bare `assert` statements; all checks enforce `-O`-safe `require(...)`.
 """
@@ -19,7 +19,7 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "RobustInternalModelStability (Frontier F2, 4 Mathlib submodules + import-only root barrel): "
+    "RobustInternalModelStability (Frontier F2, 5 Mathlib submodules + import-only root barrel): "
     "DiscreteStability (ContinuousLoop, Prod sup-norm pertMargin, strictly coercive ContractingMetric, "
     "exponential_convergence_to_regulated_course, discrete_lyapunov_certifies_viability_kernel via "
     "OperationalSpace.Willems.RelDissipative + Becoming.Viability.Kernel), "
@@ -29,9 +29,13 @@ SCOPE = (
     "Hurwitz stability explicitly with CarriesInternalModel F G 0), "
     "NonlinearISSTracking (iss_small_gain_tracking_and_viability via smallGainWeight2, strict gamma1*gamma2 < 1, "
     "output coercivity, eternal Viability.Kernel with continuing admissible runs, boundedness + non-vacuous "
-    "asymptotic tracking bound), and "
+    "asymptotic tracking bound), "
     "SynthesisAndWalls (oscillator_stabilizing_synthesis_witness with certified margin 1/24 plus four sharp "
-    "countermodel walls). Outside the proof: empirical plant identification and correspondence (Rule 2)."
+    "countermodel walls), and "
+    "StatisticalRoboticsBridge (Gap 5 CBF viability kernel & saturation wall, KL-control/MPPI via "
+    "ProbabilityCore.DonskerVaradhan & dual temperature walls, POMDP sensor aliasing FiberSplit & "
+    "action chunking H-step delay wall, non-smooth contact gradient blindness, plus FinitePrefixFirewall "
+    "and ParamIndep boundaries). Outside the proof: empirical plant identification and correspondence (Rule 2)."
 )
 
 SUBMODULES = [
@@ -39,6 +43,7 @@ SUBMODULES = [
     "RobustInternalModelStability.PerturbationRobustness",
     "RobustInternalModelStability.NonlinearISSTracking",
     "RobustInternalModelStability.SynthesisAndWalls",
+    "RobustInternalModelStability.StatisticalRoboticsBridge",
 ]
 
 REQUIRED_DECLARATIONS = {
@@ -76,6 +81,22 @@ REQUIRED_DECLARATIONS = {
         "RobustInternalModelStability.small_gain_and_perturbation_escape_wall",
         "RobustInternalModelStability.missing_internal_model_error_floor_wall",
         "RobustInternalModelStability.continuous_margin_sharpness_wall",
+    ),
+    "RobustInternalModelStability.StatisticalRoboticsBridge": (
+        "RobustInternalModelStability.DiscreteCBFSystem",
+        "RobustInternalModelStability.cbfProcess",
+        "RobustInternalModelStability.cbf_certifies_viability_kernel",
+        "RobustInternalModelStability.cbf_actuator_saturation_wall",
+        "RobustInternalModelStability.klControlObjective",
+        "RobustInternalModelStability.mppiOptimalLaw",
+        "RobustInternalModelStability.klControlValue",
+        "RobustInternalModelStability.kl_control_mppi_gibbs_optimality",
+        "RobustInternalModelStability.kl_control_dual_temperature_walls",
+        "RobustInternalModelStability.pomdp_sensor_aliasing_fiberSplit",
+        "RobustInternalModelStability.action_chunking_open_loop_delay_wall",
+        "RobustInternalModelStability.nonsmooth_contact_gradient_blindness_wall",
+        "RobustInternalModelStability.robotics_finite_prefix_never_certifies",
+        "RobustInternalModelStability.robotics_dynamics_not_entails_normative",
     ),
 }
 
