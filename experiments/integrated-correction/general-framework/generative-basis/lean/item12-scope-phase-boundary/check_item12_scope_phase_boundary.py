@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H`: 3 L1 0-axiom + 13 L2 Mathlib + root).
+"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H` / `IT12I`: 3 L1 0-axiom + 16 L2 Mathlib + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -101,14 +101,15 @@ MARKET_WORDS = frozenset({
 FORBIDDEN_REDEF_NAMES = frozenset({"FiberSplit", "ParamIndep"})
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H`) "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H` / `IT12I`) "
     "across three zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution`, "
-    "`OverlappingGenerationsCrux`, and `CruxAndInvarianceDissection`), thirteen standard-Mathlib L2 modules "
+    "`OverlappingGenerationsCrux`, and `CruxAndInvarianceDissection`), sixteen standard-Mathlib L2 modules "
     "(`StochasticOrderThreshold`, `ContinuousCouplingNetwork`, `StochasticMultiAgentPercolation`, "
     "`ContinuousOneWayFirewall`, `ContinuousSelfConcernGenesis`, `ContinuousNonBinaryCourseMenus`, "
     "`ContinuousStochasticNucleation`, `ContinuousVolterraOpenCarriers`, `CoordinateFreeSpectralBlanket`, "
     "`MicroscopicMarkovNucleation`, `CheegerAndPlasticityBifurcation`, `ContinuousTimeVolterraAndBranching`, "
-    "and `FirstPrinciplesToKernelBridge`), "
+    "`FirstPrinciplesToKernelBridge`, `NonEquilibriumFlowAndQuasipotential`, "
+    "`ContinuousStateLangevinAndNonConvexSGD`, and `DynamicGraphSpectralEmergence`), "
     "and root barrel (`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph "
     "persistence with the decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), "
     "assortative reciprocal lock threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / "
@@ -137,18 +138,27 @@ SCOPE = (
     "`(1/2) φ_W^2 <= λ₂ <= 2 φ_W`, lazy Markov `t`-step variance contraction/trapping, and endogenous "
     "Hebbian plasticity symmetry-breaking vs thermal homogenization wall; `MeasureTheory.intervalIntegral` "
     "continuous-time Volterra power-law collapse vs exponential-kernel `W*_cont` and Galton–Watson "
-    "branching proliferation vs renewal-gated floor preservation; and `L2 -> L1` Core Kernel bridges "
+    "branching proliferation vs renewal-gated floor preservation; `L2 -> L1` Core Kernel bridges "
     "(spectral `obsB` -> `Modal.Closed`/`FiberSplit`, continuous Volterra `W*_cont` -> `Modal.Gfp`/viability, "
-    "microscopic nucleation -> `ClosedCapture` escape), preserving `独 ⊭` "
+    "microscopic nucleation -> `ClosedCapture` escape); finite-state non-equilibrium steady-state flux "
+    "decomposition, Fill reversibilization, Schnakenberg entropy production & exact discrete TUR, directed "
+    "shortest-action quasipotentials, and heterogeneous `Fin 3` cycle spectral acceleration over `A`; "
+    "continuous-state `Fin d -> ℝ` discrete Onsager–Machlup / Gaussian Girsanov path ratios, non-convex "
+    "descent & PL noise-ball contraction, strict saddle escape, multi-channel log-barrier `VetoGuardedOrder` "
+    "viability, Edge-of-Stability overshoot wall (`WALL_LANGEVIN_EOS`), and living temperature window; and "
+    "`Equiv.Perm ℕ`-invariant `OpenCouplingGraph` operators (`birth`, `split`, `merge` Dirichlet/Rayleigh "
+    "pullback contraction, `plasticityStep`), budding blanket strengthening, supercritical over-splitting "
+    "& weak-sibling dissociation (`WALL_DYN_OVERSPLIT`), and 2-blanket kernel bridge, preserving `独 ⊭` "
     "(`EvaluativeIndependence.Independent` / `ParamIndep.cannot_entail`) and `验 ⊭` (`FinitePrefixFirewall`). "
     "Limitations & failure walls: theorems hold only inside explicit discrete/continuous/stochastic/microscopic "
     "models and never establish Rule 2 empirical correspondence; finite passing traces never certify "
     "eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold under cheap severing "
     "(`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), terminal cutoff (`WALL_IT12_3`), bounded-drift "
     "hysteresis barriers, genesis failure walls (`WALL_G1..G3`), frozen/chaos/mean-field nucleation walls, "
-    "unbounded/power-law Volterra memory & ungated branching/split dilution, uniform-expander / thermal "
-    "homogenization mixing, `FiberSplit` positive conductance, and `ClosedCapture` unread/frozen lock; and "
-    "dynamics never entail ethical choices toward `U_oneWay` (`独 ⊭`)."
+    "Edge-of-Stability step overshoot (`WALL_LANGEVIN_EOS`), unbounded/power-law Volterra memory & ungated "
+    "branching/over-splitting (`WALL_DYN_OVERSPLIT`), uniform-expander / thermal homogenization mixing, "
+    "`FiberSplit` positive conductance, and `ClosedCapture` unread/frozen lock; and dynamics never entail "
+    "ethical choices toward `U_oneWay` (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -809,6 +819,234 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/NonEquilibriumFlowAndQuasipotential.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_flux_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_flux_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_flux_decomp",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_symFlux_symm",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_curr_antisymm",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_kirchhoff_conservation",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_symFlux_row_sum",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_adjoint_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_adjoint_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_adjoint_row_sum",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_adjoint_stationary",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_row_sum",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_stationary",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_flux_eq_symFlux",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_detailed_balance",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_skewPart_flux_eq_curr",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_adjoint_is_pi_adjoint",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_skewPart_inner_zero",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_dirichlet_eq_symFlux",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_dirichlet_addRev_eq",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_dirichlet_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_dirichlet_eq_inner",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_multRev_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_multRev_row_sum",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_multRev_stationary",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_multRev_detailed_balance",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_multRev_inner_eq",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_mean_apply_eq",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_var_step_identity",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_var_step_nonincrease",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_entropyProd_eq_of_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_two_mul_sub_one_div_add_one_le_log",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_log_mean_ineq",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_entropyProd_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_entropyProd_eq_zero_iff",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_currObs_eq_flux_sum",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_activity_nonneg",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_tur_bound",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_zero_dissipation_no_current",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathPos_of_all_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathProb_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathProb_eq_exp_neg_action",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathEnd_append",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathAction_append",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_mem_pathsExact_iff",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_mem_pathsUpTo_iff",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_mem_validPaths_iff",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_single_step_mem_validPaths",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_validPaths_nonempty_of_one_le",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_quasipotential_triangle",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_revPath_length",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_revPath_end",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathAction_revPath_of_db",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_quasipotential_detailed_balance",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_uniformPi_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_row_sum",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_stationary",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleObs_antisymm",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_currObs_eq",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_entropyProd_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_lyapunov",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathProb_cycleKernel_bound",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_quasipotential_asymm",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_cycleKernel_pos",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_addRev_cycleKernel_lyapunov",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_pathProb_addRev_bound",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_transport_beats_addRev",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_matMul_cycleKernel_eval",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_matMul_addRev_eval",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_twoStep_eigen_eq",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_spectral_accel",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_cycleKernel_witness_mode_var",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_finite_prefix_wall",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_evaluative_nonentailment",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.nonequilibrium_flow_quasipotential_master",
+            "Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential.ness_fin3_master_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousStateLangevinAndNonConvexSGD.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_comm",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_self",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_add_right",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_sub_right",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_smul_left",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_smul_right",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_dot_neg_right",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_neg",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_smul",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_add",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_sub",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_parallelogram",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_normSq_sub_le_two_sum",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omStep_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omAction_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_stepWeight_eq_exp_omStep",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_pathWeight_eq_exp_omAction",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_pathWeight_pos",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_girsanov_path_ratio",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_girsanov_same_potential_ratio",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omStep_eq_dot_add_reverse",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omStep_ge_dot",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_sum_range_telescope",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omAction_ge_potential_diff_sub_quad",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omAction_uphill_barrier_bound",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_omAction_uphill_barrier_lower",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_deterministic_descent_raw",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_deterministic_descent",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_signFlipPairAvg_potential_le",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_expected_descent",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_stepOp_mono_on",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_stepOp_affine",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_pl_one_step_contraction",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_pl_geometric_noise_ball",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_pl_noise_ball_bound",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_isotropic_weights_nonneg",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_isotropic_weights_sum",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_isotropic_expectedNormSq",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_pl_isotropic_noise_ball",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_gdIter_stationary_trapped",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_saddle_gd_amplifies",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_saddle_amplification_hits_shell_aux",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_saddle_amplification_hits_shell",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_saddle_finite_step_escape",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_saddle_exact_time_escape",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_vetoDelta_pos",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_veto_sublevel_viability",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_veto_floor_collapse_barrier",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_quad_gdIter_eq",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_quad_stable_contraction",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_eos_overshoot_wall",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_livingTemp_saddle_escape",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.sgd_livingTemp_noise_ball_sublevel",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_concreteVeto_at_zero",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_concreteVeto_at_one",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_finite_prefix_noncertification",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_concreteLivingParams_holds",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_paramIndep_nonentailment",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.continuous_langevin_nonconvex_sgd_master",
+            "Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD.langevin_concrete_living_window_master_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/DynamicGraphSpectralEmergence.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_sum_split",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_deg_nonneg",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_vol_nonneg",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_cut_nonneg",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_dirichlet_nonneg",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_volNormSq_nonneg",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_vol_eq_intra_add_cut",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_vol_add_compl",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_cut_compl",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_cut_le_vol",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_conductance_nonneg",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_conductance_le_one",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_permute_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_inter_map_perm",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_sdiff_map_perm",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_deg_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_vol_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_cut_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_conductance_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_dirichlet_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_volNormSq_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_rayleighQuotient_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_totalReserve_permute",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_dirichlet_bipartition",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_centeredMode_orthogonal",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_centeredMode_rayleigh_eq",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_birth_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_birth_totalReserve",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_split_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_split_totalReserve",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_split_deg_daughters",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_split_deg_other",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_split_sets",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_split_cut_and_vol",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_totalReserve",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_sum_split",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_dirichlet_pullback",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_volNormSq_merge_le",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_rayleigh_contraction",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_cut_together_in",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_merge_cut_together_out",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_plasticityStep_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_plasticityStep_cut_and_vol",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_budding_blanket_preservation",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_wall_oversplit_dilution",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_daughter_escapeRatio_eq",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_singleton_conductance_eq_one",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_wall_weak_sibling_fragmentation",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_seed2_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_step1Split_active",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_twoBlanket_active",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_twoBlanket_valid",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_twoBlanket_weight_eval",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_twoBlanket_spectral_separation",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_twoBlanket_vol_cut_intra",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_deg_mul_markovStep",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_obsB_markovStep_sub",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_obsB_lazyStep_sub",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_obsB_const_one",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_obsB_indSet_eq_one",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_zero_cut_modal_closed",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_positive_cut_fiberSplit",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_concrete_kernel_bridge",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_tracePrefix_agree_before",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_finite_prefix_wall",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynGraph_evaluative_nonentailment",
+            "Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence.dynamic_graph_spectral_emergence_master",
+        }),
+    },
+    {
         "mod": "Item12ScopePhaseBoundary",
         "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
         "layer": "L2",
@@ -1262,7 +1500,7 @@ def main() -> int:
     ap.add_argument(
         "--require-all",
         action="store_true",
-        help="In --static-only mode, require all 16 submodules + root barrel to exist on disk",
+        help="In --static-only mode, require all 19 submodules + root barrel to exist on disk",
     )
     args = ap.parse_args()
 
