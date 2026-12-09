@@ -14,6 +14,7 @@
 | [buddhist/korea/hwajaeng](../by-system/buddhist.md) | 1 | 1 | 1 |
 | [buddhist/korea/seon](../by-system/buddhist.md) | 1 | 1 | 1 |
 | [buddhist/madhyamaka](../by-system/buddhist.md) | 2 | 2 | 2 |
+| [buddhist/prajnaparamita/vajracchedika](../by-system/buddhist.md) | 1 | 1 | 1 |
 | [buddhist/yogacara/faxiang](../by-system/buddhist.md) | 1 | 1 | 2 |
 | [chinese/agrarian/xu-xing](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/confucian/analects](../by-system/chinese.md) | 4 | 4 | 4 |
@@ -27,7 +28,7 @@
 | [chinese/daoist/laozi](../by-system/chinese.md) | 4 | 4 | 6 |
 | [chinese/daoist/taiping-jing](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md) | 1 | 1 | 2 |
-| [chinese/daoist/zhuangzi](../by-system/chinese.md) | 2 | 2 | 2 |
+| [chinese/daoist/zhuangzi](../by-system/chinese.md) | 4 | 4 | 4 |
 | [chinese/historical-thought/wang-fuzhi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/historiography/early-han](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/historiography/guoyu](../by-system/chinese.md) | 1 | 1 | 1 |
@@ -42,8 +43,9 @@
 | [chinese/medicine/shanghan](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/military/sima-fa](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/military/simafa](../by-system/chinese.md) | 2 | 2 | 2 |
-| [chinese/military/sunzi](../by-system/chinese.md) | 11 | 13 | 16 |
+| [chinese/military/sunzi](../by-system/chinese.md) | 13 | 15 | 18 |
 | [chinese/military/wuzi](../by-system/chinese.md) | 2 | 2 | 2 |
+| [chinese/neo-confucian/wang-yangming](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/neo-confucian/zhu-xi](../by-system/chinese.md) | 1 | 1 | 3 |
 | [chinese/nurturing-life/zihuazi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/philosophy/fan-zhen](../by-system/chinese.md) | 1 | 1 | 1 |
@@ -323,6 +325,48 @@
 - `s-chinese-zhongyong-shizhong` · independent line `s-chinese-zhongyong-shizhong` · [chinese/confucian/zhongyong](../by-system/chinese.md)
 - Source: 《中庸》, 第二章
 - [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · **checked** by a second reader — 时中
+
+<span lang="lzh-Hant">汝等比丘，知我說法，如筏喻者，法尚應捨，何況非法。</span>
+
+- `s-meth1-diamond-raft-parable` · independent line `s-meth1-diamond-raft-parable` · [buddhist/prajnaparamita/vajracchedika](../by-system/buddhist.md)
+- Source: 《金剛般若波羅蜜經》, T08n0235，如筏喻者（鳩摩羅什譯）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 如筏喻者，法尚應捨（工具性法则不作终极执取）
+
+<span lang="lzh-Hant">故善戰者，求之於勢，不責於人，故能擇人而任勢。</span>
+
+- `s-meth1-sunzi-renshi` · independent line `s-meth1-sunzi-renshi` · [chinese/military/sunzi](../by-system/chinese.md)
+- Source: 《孫子兵法》, 兵勢第五（求之於勢）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 求之於勢，不責於人
+
+<span lang="lzh-Hant">水因地而制行，兵因敵而制勝。故兵無成勢，無恒形，能因敵變化而取勝者，謂之神。</span>
+
+- `s-meth1-sunzi-water-channel` · independent line `s-meth1-sunzi-water-channel` · [chinese/military/sunzi](../by-system/chinese.md)
+- Source: 《孫子兵法》, 虛實第六（水因地而制行）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 無成勢，無恒形，因敵變化而取勝
+
+<span lang="lzh-Hant">人須在事上磨，方立得住，方能靜亦定，動亦定。</span>
+
+- `s-meth1-yangming-shishang-molian` · independent line `s-meth1-yangming-shishang-molian` · [chinese/neo-confucian/wang-yangming](../by-system/chinese.md)
+- Source: 王守仁《傳習錄》上, 第23條（陸澄錄）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 事上磨（于行动与反馈中炼成判断，非孤立静养）
+
+<span lang="lzh-Hant">人須在事上磨鍊，做功夫乃有益。若只好靜，遇事便亂，終無長進。</span>
+
+- `s-meth1-yangming-shishang-molian-xia` · independent line `s-meth1-yangming-shishang-molian-xia` · [chinese/neo-confucian/wang-yangming](../by-system/chinese.md)
+- Source: 王守仁《傳習錄》下, 第204條（黃直錄）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 事上磨鍊，若只好靜遇事便亂
+
+<span lang="lzh-Hant">依乎天理，批大郤，導大窾，因其固然，技經肯綮之未嘗，而況大軱乎？</span>
+
+- `s-meth1-zhuangzi-paoding-tianli` · independent line `s-meth1-zhuangzi-paoding-tianli` · [chinese/daoist/zhuangzi](../by-system/chinese.md)
+- Source: 《莊子·養生主》, 庖丁解牛（依乎天理）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 依乎天理，批大郤，導大窾，因其固然
+
+<span lang="lzh-Hant">彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣，是以十九年而刀刃若新發於硎。</span>
+
+- `s-meth1-zhuangzi-paoding-youren` · independent line `s-meth1-zhuangzi-paoding-youren` · [chinese/daoist/zhuangzi](../by-system/chinese.md)
+- Source: 《莊子·養生主》, 庖丁解牛（遊刃有餘）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 以无厚入有間，恢恢乎其於遊刃必有餘地矣
 
 
 ## [encounter-selection-and-revision](../encounter-selection-and-revision.md)

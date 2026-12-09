@@ -11,7 +11,7 @@
 | [buddhist/pali/anguttara](../by-system/buddhist.md) | 1 | 1 | 2 |
 | [buddhist/pali/digha](../by-system/buddhist.md) | 2 | 3 | 3 |
 | [buddhist/pali/majjhima](../by-system/buddhist.md) | 1 | 1 | 1 |
-| [buddhist/pali/samyutta](../by-system/buddhist.md) | 18 | 22 | 23 |
+| [buddhist/pali/samyutta](../by-system/buddhist.md) | 18 | 22 | 28 |
 
 ## [conditional-laws-of-the-corpus](../conditional-laws-of-the-corpus.md)
 
@@ -65,6 +65,39 @@
 - `s-buddhist-disenchantment-and-release` · independent line `s-buddhist-appropriating-the-aggregates` · [buddhist/pali/samyutta](../by-system/buddhist.md)
 - Source: Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §11.1–11.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
 - [dt-ending-and-letting-go](../dt-ending-and-letting-go.md) · **divergence** · not read by a second reader
+
+
+## [dt-practical-wisdom](../dt-practical-wisdom.md)
+
+<span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhasamudayaṁ ariyasaccaṁ pahātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>
+
+- `s-buddhist-abandoning-the-origin` · independent line `s-buddhist-abandoning-the-origin` · [buddhist/pali/samyutta](../by-system/buddhist.md)
+- Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §6.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 集谛（须断除之因果耦合：dukkhasamudayaṁ pahātabban）
+
+<span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhagāminī paṭipadā ariyasaccaṁ bhāvetabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>
+
+- `s-buddhist-developing-the-path` · independent line `s-buddhist-developing-the-path` · [buddhist/pali/samyutta](../by-system/buddhist.md)
+- Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §8.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 道谛（须修习之对治路径：paṭipadā bhāvetabban）
+
+<span lang="pli-Latn">Yaṁ kho, bhikkhave, dukkhe aññāṇaṁ, dukkhasamudaye aññāṇaṁ, dukkhanirodhe aññāṇaṁ, dukkhanirodhagāminiyā paṭipadāya aññāṇaṁ.</span>
+
+- `s-buddhist-ignorance-four-truths` · independent line `s-buddhist-ignorance-four-truths` · [buddhist/pali/samyutta](../by-system/buddhist.md)
+- Source: Saṁyutta Nikāya · Vibhaṅgasutta, SN 12.2 §14.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — Four Noble Truths diagnostic cognition (苦·集·灭·道)
+
+<span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhaṁ ariyasaccaṁ sacchikātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>
+
+- `s-buddhist-realizing-cessation` · independent line `s-buddhist-realizing-cessation` · [buddhist/pali/samyutta](../by-system/buddhist.md)
+- Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §7.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 灭谛（可证之止息边界：dukkhanirodhaṁ sacchikātabban）
+
+<span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhaṁ ariyasaccaṁ pariññeyyan’ti me, bhikkhave, pubbe …pe… udapādi.</span>
+
+- `s-buddhist-understanding-suffering` · independent line `s-buddhist-understanding-suffering` · [buddhist/pali/samyutta](../by-system/buddhist.md)
+- Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §5.2, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 苦谛（须遍知之症状诊断：dukkhaṁ pariññeyyan）
 
 
 ## [identity-across-steps](../identity-across-steps.md)

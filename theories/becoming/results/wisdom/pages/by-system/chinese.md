@@ -20,13 +20,13 @@
 | chinese/daoist/laozi | 4 | 4 | 6 |
 | chinese/daoist/taiping-jing | 1 | 1 | 1 |
 | chinese/daoist/xuanxue/wang-bi | 1 | 1 | 2 |
-| chinese/daoist/zhuangzi | 3 | 3 | 3 |
+| chinese/daoist/zhuangzi | 5 | 5 | 5 |
 | chinese/formal-language/jian-wen | 2 | 2 | 2 |
 | chinese/historical-thought/wang-fuzhi | 1 | 1 | 1 |
 | chinese/historiography/early-han | 1 | 1 | 1 |
 | chinese/historiography/guoyu | 1 | 1 | 1 |
 | chinese/historiography/hanshu | 3 | 3 | 4 |
-| chinese/historiography/shiji | 3 | 3 | 3 |
+| chinese/historiography/shiji | 4 | 4 | 4 |
 | chinese/historiography/zuo-zhuan | 8 | 9 | 9 |
 | chinese/legalist/hanfeizi | 4 | 4 | 7 |
 | chinese/literary-thought/gong-zizhen | 3 | 3 | 3 |
@@ -41,9 +41,10 @@
 | chinese/medicine/shanghan | 2 | 2 | 2 |
 | chinese/military/sima-fa | 1 | 1 | 2 |
 | chinese/military/simafa | 2 | 2 | 2 |
-| chinese/military/sunzi | 11 | 13 | 16 |
+| chinese/military/sunzi | 13 | 15 | 18 |
 | chinese/military/wuzi | 2 | 2 | 2 |
 | chinese/modern/relational-ethics | 1 | 1 | 1 |
+| chinese/neo-confucian/wang-yangming | 2 | 2 | 2 |
 | chinese/neo-confucian/zhu-xi | 1 | 1 | 3 |
 | chinese/nurturing-life/zihuazi | 1 | 1 | 1 |
 | chinese/philosophy/fan-zhen | 1 | 1 | 1 |
@@ -311,6 +312,18 @@ Original text owed
 - Source: 《庄子·养生主》, 庖丁解牛 (not stored past heading in DS05.txt)
 - [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **scope** · **checked** by a second reader — 游刃有余 (moving within open clearance)
 
+<span lang="lzh-Hant">依乎天理，批大郤，導大窾，因其固然，技經肯綮之未嘗，而況大軱乎？</span>
+
+- `s-meth1-zhuangzi-paoding-tianli` · independent line `s-meth1-zhuangzi-paoding-tianli` · [lzh](../by-language/lzh.md)
+- Source: 《莊子·養生主》, 庖丁解牛（依乎天理）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 依乎天理，批大郤，導大窾，因其固然
+
+<span lang="lzh-Hant">彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣，是以十九年而刀刃若新發於硎。</span>
+
+- `s-meth1-zhuangzi-paoding-youren` · independent line `s-meth1-zhuangzi-paoding-youren` · [lzh](../by-language/lzh.md)
+- Source: 《莊子·養生主》, 庖丁解牛（遊刃有餘）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 以无厚入有間，恢恢乎其於遊刃必有餘地矣
+
 
 ## chinese/formal-language/jian-wen
 
@@ -395,6 +408,12 @@ Original text owed
 - `s-chinese-shiji-unbidden-supply` · independent line `s-chinese-shiji-unbidden-supply` · [lzh](../by-language/lzh.md)
 - Source: 史記, 卷一二九 貨殖列傳, preface, Chinese Wikisource, 史記, received Chinese transcription
 - [mutual-dependence-and-its-pace](../mutual-dependence-and-its-pace.md) · **scope** · not read by a second reader — Intermediaries can transmit dependence across occupations.
+
+Original text owed
+
+- `s-meth1-shiji-yinshi-lidao` · independent line `s-meth1-shiji-yinshi-lidao` · [und](../by-language/und.md)
+- Source: 司馬遷《史記》, 卷六十五〈孫子吳起列傳〉（孫臏：善戰者因其勢而利導之，recalled）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 因其勢而利導之（顺结构势能与因果通道而行）
 
 
 ## chinese/historiography/zuo-zhuan
@@ -723,6 +742,18 @@ Original text owed
 - [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · **checked** by a second reader — 不戰而屈人之兵，善之善者也。
 - [widening-as-what-every-positive-weighting-ranks](../widening-as-what-every-positive-weighting-ranks.md) · **scope** · not read by a second reader — The gain in what survives when submission is secured without battle.
 
+<span lang="lzh-Hant">故善戰者，求之於勢，不責於人，故能擇人而任勢。</span>
+
+- `s-meth1-sunzi-renshi` · independent line `s-meth1-sunzi-renshi` · [lzh](../by-language/lzh.md)
+- Source: 《孫子兵法》, 兵勢第五（求之於勢）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 求之於勢，不責於人
+
+<span lang="lzh-Hant">水因地而制行，兵因敵而制勝。故兵無成勢，無恒形，能因敵變化而取勝者，謂之神。</span>
+
+- `s-meth1-sunzi-water-channel` · independent line `s-meth1-sunzi-water-channel` · [lzh](../by-language/lzh.md)
+- Source: 《孫子兵法》, 虛實第六（水因地而制行）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 無成勢，無恒形，因敵變化而取勝
+
 <span lang="lzh-Hant">兵之勝，避實而擊虛。</span>
 
 - `s-sd1-sunzi-bishi-jixu` · independent line `s-sd1-sunzi-bishi-jixu` · [lzh](../by-language/lzh.md)
@@ -800,6 +831,21 @@ Original text owed
 - `s-chinese-kuanshu` · independent line `s-chinese-kuanshu` · [cmn](../by-language/cmn.md)
 - Source: 《至善》白皮书 v0.2, § containing 纠偏是实在进入系统的方式, line 222, list of forms of correction
 - [w-repair](../w-repair.md) · **scope** · **checked** by a second reader — Pardon can restore mutual giving after a breach: where each player gives if its partner last gave or it pardons, provided it makes no error, two pardons and two clean deliveries restore mutual giving from every start, mutual withholding included (Becoming.PairForgiveness.clean_pardons_restore, a consequence), and from mutual withholding that is the only one-round route (Becoming.PairForgiveness.dd_return_iff).
+
+
+## chinese/neo-confucian/wang-yangming
+
+<span lang="lzh-Hant">人須在事上磨，方立得住，方能靜亦定，動亦定。</span>
+
+- `s-meth1-yangming-shishang-molian` · independent line `s-meth1-yangming-shishang-molian` · [lzh](../by-language/lzh.md)
+- Source: 王守仁《傳習錄》上, 第23條（陸澄錄）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 事上磨（于行动与反馈中炼成判断，非孤立静养）
+
+<span lang="lzh-Hant">人須在事上磨鍊，做功夫乃有益。若只好靜，遇事便亂，終無長進。</span>
+
+- `s-meth1-yangming-shishang-molian-xia` · independent line `s-meth1-yangming-shishang-molian-xia` · [lzh](../by-language/lzh.md)
+- Source: 王守仁《傳習錄》下, 第204條（黃直錄）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 事上磨鍊，若只好靜遇事便亂
 
 
 ## chinese/neo-confucian/zhu-xi

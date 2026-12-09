@@ -10,11 +10,60 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 20 | 16 | 5 | 14 | 0 | 0 | 0 | 21 | 0 | 8 of 21 |
+| 24 | 20 | 5 | 14 | 0 | 0 | 0 | 25 | 0 | 8 of 25 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/historiography/thucydidean
+
+- <span lang="grc-Grek">ἡγούμεθα γὰρ τό τε θεῖον δόξῃ τὸ ἀνθρώπειόν τε σαφῶς διὰ παντὸς ὑπὸ φύσεως ἀναγκαίας, οὗ ἂν κρατῇ, ἄρχειν·</span>  
+  Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, late 5th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-thucydides-melos-power`, independent line s-greek-thucydides-melos-power
+  - rendering (eng, Richard Crawley): <span lang="eng">rule wherever they can</span>
+  - **divergence**: δίκαια μὲν... οὗ ἂν κρατῇ, ἄρχειν (power necessity as universal rule). — Step 1: speaks to EvaluativeIndependence (ParamIndep) and whether power dynamics compel rule or exclude wider significance. Step 2-3: the Athenian envoys claim universally that both gods and humans rule wherever they hold power by necessity of nature, asserting an unproved universal behavioral law while serving as a naturalistic ground in V.105 across 独 ⊭ (mixed): divergence. [SD2 Round 1 blind-reader catch: divergence_kind refined from unproved-dynamics to mixed.]. (read by Antigravity (Row SD1, 8 Dec 2026); revised by Row SD2 audit (9 Dec 2026) after Round 1 blind read; second-read verified (Row SD2 Round 2, 9 Dec 2026))
+  - **checked** by a second reader
+
+#### greek/peripatetic
+
+- <span lang="grc-Grek">ἀλλʼ ἐπεὶ ὁ μὲν κακῶς βουλευόμενος ἁμαρτάνει, ὁ δʼ εὖ ὀρθῶς βουλεύεται, δῆλον ὅτι ὀρθότης τις ἡ εὐβουλία ἐστίν</span>  
+  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-deliberating`, independent line s-greek-aristotle-deliberating
+  - rendering (eng, W. D. Ross): <span lang="eng">correctness of deliberation</span>
+  - **divergence**: Aristotle calls good deliberation a particular kind of correctness and gives the bad deliberator who calculates successfully as his reason for qualifying the term. — The law proves that success at a course's own target, a statement about the dynamics, never by itself carries significance; the source's point that correct means-end calculation can yield a great evil has this shape. But the source names the outcome a great evil and makes the good of the end part of good deliberation: a value and a name of blame, which the law does not prove or deny. The law's significance is the account's continuation condition, not Aristotle's good. Version 7 re-read r-ur3-06: Admitting a rival significance explains why success alone cannot entail the continuation condition, while Aristotle judges the outcome of the successful calculation by his own account of the human good. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- <span lang="grc-Grek">τὸ ἀνθρώπινον ἀγαθὸν ψυχῆς ἐνέργεια γίνεται κατʼ ἀρετήν, εἰ δὲ πλείους αἱ ἀρεταί, κατὰ τὴν ἀρίστην καὶ τελειοτάτην. ἔτι δʼ ἐν βίῳ τελείῳ.</span>  
+  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-function`, independent line s-greek-aristotle-function
+  - rendering (eng, W. D. Ross): <span lang="eng">in a complete life</span>
+  - **divergence**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Aristotle's function argument asserts an ethical/teleological end (excellent rational activity in a complete life) rather than claiming that bare ReadsOnlyDynamics statements entail Unrestricted; what-the-dynamics-leave-open (does_not_show) explicitly leaves practical judgment's own premises open. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
+  - not read by a second reader
+
+#### greek/platonic
+
+- <span lang="grc-Grek">ἐπέκεινα τῆς οὐσίας</span>  
+  Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line s-greek-plato-good
+  - **divergence**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements and notes in does_not_show that ethics has premises of its own; it neither proves nor refutes Plato's metaphysical claim that the Good is beyond being and grounds knowledge. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
+  - **checked** by a second reader
+
+#### greek/stoic/epictetan
+
+- <span lang="grc-Grek">τὰ μέν ἐστιν ἐφʼ ἡμῖν, τὰ δὲ οὐκ ἐφʼ ἡμῖν</span>  
+  Epictetus, Handbook (compiled by Arrian), 1.1–5, late 1st–early 2nd century CE; stored, verbatim through `html` at `exact`; saying `s-greek-epictetus-control`, independent line s-greek-epictetus-control
+  - rendering (eng, Elizabeth Carter): <span lang="eng">Some things are in our control and others not.</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): ἐφʼ ἡμῖν vs οὐκ ἐφʼ ἡμῖν (dichotomy of control). — Step 1: speaks to partitioning what lies within an agent's own move/assent ('ἐφʼ ἡμῖν') from external boundary conditions outside its control ('οὐκ ἐφʼ ἡμῖν'). Step 2: characterizes externals normatively as 'weak, slavish, hindered, alien' and grounds Stoic freedom in limiting desire/aversion to one's own choice. Step 3: one-move-covering characterizes when an agent's moves ensure a goal across successors, while Stoic freedom and evaluative detachment lie outside dynamics under 独 ⊭ (what-the-dynamics-leave-open): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="grc-Grek">ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα· οἷον ὁ θάνατος οὐδὲν δεινόν (ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο), ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν.</span>  
+  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-epictetus-death-judgment`, independent line s-greek-epictetus-death-judgment
+  - rendering (eng, Elizabeth Carter): <span lang="eng">Death, for instance, is not terrible</span>
+  - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Death is not terrible; the judgment that it is, is: an event does not carry its own value, which speaks to the matter of what-the-dynamics-leave-open (no statement reading only the dynamics excludes a rival significance). Step 2: what remains is a value asserted (death is not terrible) and a further claim (the terror lies in the judgment). Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
+  - **checked** by a second reader
+- <span lang="grc-Grek">μὴ ζήτει τὰ γινόμενα γίνεσθαι ὡς θέλεις, ἀλλὰ θέλε τὰ γινόμενα ὡς γίνεται καὶ εὐροήσεις.</span>  
+  Epictetus, Handbook (compiled by Arrian), 8, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-meth1-epictetus-enchiridion-8`, independent line s-meth1-epictetus-enchiridion-8
+  - rendering (eng, METH1 working rendering): <span lang="eng">Do not seek for things that happen to happen as you wish, but wish that things happen as they do happen, and your life will flow well.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">不要苛求发生的事按你的意愿发生，而要愿所发生之事以其真实发生的方式发生，如此便能顺畅无碍。</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): θέλε τὰ γινόμενα ὡς γίνεται (accepting fixed boundary conditions). — Step 1: speaks to separating one's response/stance from boundary conditions one cannot alter by wish. Step 2: issues a Stoic imperative ('μὴ ζήτει ... θέλε') promising flourishing ('εὐροήσεις'). Step 3: normative stance, imperative willingness, and eudaimonia are never entailed by dynamical laws under 独 ⊭: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
 
 ### Literary Chinese (`lzh`)
 
@@ -56,44 +105,6 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">所謂迫生者，六欲莫得其宜也，皆獲其所甚惡者，服是也，辱是也。</span>  
   呂氏春秋, 仲春紀 貴生, chapter’s explanation after 子華子’s words, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-forced-life`, independent line s-chinese-lushi-forced-life
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Forced life, where no desire gets its due and one meets submission and disgrace, is ranked below death in its chapter: a valuation of continuing, the matter of what-the-dynamics-leave-open. Step 2: it states none of that law and asserts a value (some continuing is worse than ending). Step 3: the law leaves such a rival open and the line reads it off nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
-  - **checked** by a second reader
-
-### Ancient Greek (to 1453) (`grc`)
-
-#### greek/historiography/thucydidean
-
-- <span lang="grc-Grek">ἡγούμεθα γὰρ τό τε θεῖον δόξῃ τὸ ἀνθρώπειόν τε σαφῶς διὰ παντὸς ὑπὸ φύσεως ἀναγκαίας, οὗ ἂν κρατῇ, ἄρχειν·</span>  
-  Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, late 5th century BCE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-thucydides-melos-power`, independent line s-greek-thucydides-melos-power
-  - rendering (eng, Richard Crawley): <span lang="eng">rule wherever they can</span>
-  - **divergence**: δίκαια μὲν... οὗ ἂν κρατῇ, ἄρχειν (power necessity as universal rule). — Step 1: speaks to EvaluativeIndependence (ParamIndep) and whether power dynamics compel rule or exclude wider significance. Step 2-3: the Athenian envoys claim universally that both gods and humans rule wherever they hold power by necessity of nature, asserting an unproved universal behavioral law while serving as a naturalistic ground in V.105 across 独 ⊭ (mixed): divergence. [SD2 Round 1 blind-reader catch: divergence_kind refined from unproved-dynamics to mixed.]. (read by Antigravity (Row SD1, 8 Dec 2026); revised by Row SD2 audit (9 Dec 2026) after Round 1 blind read; second-read verified (Row SD2 Round 2, 9 Dec 2026))
-  - **checked** by a second reader
-
-#### greek/peripatetic
-
-- <span lang="grc-Grek">ἀλλʼ ἐπεὶ ὁ μὲν κακῶς βουλευόμενος ἁμαρτάνει, ὁ δʼ εὖ ὀρθῶς βουλεύεται, δῆλον ὅτι ὀρθότης τις ἡ εὐβουλία ἐστίν</span>  
-  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-deliberating`, independent line s-greek-aristotle-deliberating
-  - rendering (eng, W. D. Ross): <span lang="eng">correctness of deliberation</span>
-  - **divergence**: Aristotle calls good deliberation a particular kind of correctness and gives the bad deliberator who calculates successfully as his reason for qualifying the term. — The law proves that success at a course's own target, a statement about the dynamics, never by itself carries significance; the source's point that correct means-end calculation can yield a great evil has this shape. But the source names the outcome a great evil and makes the good of the end part of good deliberation: a value and a name of blame, which the law does not prove or deny. The law's significance is the account's continuation condition, not Aristotle's good. Version 7 re-read r-ur3-06: Admitting a rival significance explains why success alone cannot entail the continuation condition, while Aristotle judges the outcome of the successful calculation by his own account of the human good. (read by UR-L06 (Claude Opus))
-  - not read by a second reader
-- <span lang="grc-Grek">τὸ ἀνθρώπινον ἀγαθὸν ψυχῆς ἐνέργεια γίνεται κατʼ ἀρετήν, εἰ δὲ πλείους αἱ ἀρεταί, κατὰ τὴν ἀρίστην καὶ τελειοτάτην. ἔτι δʼ ἐν βίῳ τελείῳ.</span>  
-  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-function`, independent line s-greek-aristotle-function
-  - rendering (eng, W. D. Ross): <span lang="eng">in a complete life</span>
-  - **divergence**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. [v7 re-read WS2] Reclassified from contrary-reading to divergence: Aristotle's function argument asserts an ethical/teleological end (excellent rational activity in a complete life) rather than claiming that bare ReadsOnlyDynamics statements entail Unrestricted; what-the-dynamics-leave-open (does_not_show) explicitly leaves practical judgment's own premises open. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
-  - not read by a second reader
-
-#### greek/platonic
-
-- <span lang="grc-Grek">ἐπέκεινα τῆς οὐσίας</span>  
-  Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line s-greek-plato-good
-  - **divergence**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. [v7 re-read WS2] Reclassified from contrary-reading to divergence: what-the-dynamics-leave-open proves non-entailment from ReadsOnlyDynamics statements and notes in does_not_show that ethics has premises of its own; it neither proves nor refutes Plato's metaphysical claim that the Good is beyond being and grounds knowledge. (read by WT-greek-roman (Codex astra ultra); v7 re-read WS2)
-  - **checked** by a second reader
-
-#### greek/stoic/epictetan
-
-- <span lang="grc-Grek">ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα· οἷον ὁ θάνατος οὐδὲν δεινόν (ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο), ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν.</span>  
-  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-greek-epictetus-death-judgment`, independent line s-greek-epictetus-death-judgment
-  - rendering (eng, Elizabeth Carter): <span lang="eng">Death, for instance, is not terrible</span>
-  - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Death is not terrible; the judgment that it is, is: an event does not carry its own value, which speaks to the matter of what-the-dynamics-leave-open (no statement reading only the dynamics excludes a rival significance). Step 2: what remains is a value asserted (death is not terrible) and a further claim (the terror lies in the judgment). Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
 
 ### Latin (`lat`)
@@ -156,4 +167,12 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="pli-Latn">Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati, vedanāyapi nibbindati, saññāyapi nibbindati, saṅkhāresupi nibbindati, viññāṇasmimpi nibbindati. Nibbindaṁ virajjati; virāgā vimuccati. Vimuttasmiṁ vimuttamiti ñāṇaṁ hoti.</span>  
   Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §11.1–11.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-disenchantment-and-release`, independent line s-buddhist-appropriating-the-aggregates
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Seeing thus, the hearer is disenchanted, dispassionate, released: a path to the end of continuation and its goal. Step 1: it speaks to the law's matter, whether continuing has significance. Step 2: it states none of the law. Step 3: the law shows that no satisfiable statement reading only the dynamics excludes a rival significance, one under which some point lacks significance; the line asserts such a rival as the good sought and does not read it off the dynamics, so it denies nothing the law states: divergence. It stands against the offered direction 生生 (THEWAY.md), which is not a law. Earlier kept as a contrary-reading of the account's root. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
+  - not read by a second reader
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhasamudayaṁ ariyasaccaṁ pahātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §6.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-abandoning-the-origin`, independent line s-buddhist-abandoning-the-origin
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 集谛（须断除之因果耦合：dukkhasamudayaṁ pahātabban）. — Step 1: speaks to tracing a symptom to its generative causal coupling (taṇhā / samudaya) as what must be severed. Step 2: commands abandoning craving as the origin of suffering (pahātabba). Step 3: formal laws locate capture and coupling bottlenecks, while leaving whether cessation of craving is the sought good open under 独 ⊭ (what-the-dynamics-leave-open): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhaṁ ariyasaccaṁ sacchikātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §7.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-realizing-cessation`, independent line s-buddhist-realizing-cessation
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 灭谛（可证之止息边界：dukkhanirodhaṁ sacchikātabban）. — Step 1: speaks to verifying whether a treatable cessation boundary is realizable (sacchikātabba) before choosing a course of action. Step 2: frames cessation of craving as a soteriological truth to be directly realized. Step 3: supported-renewal-recovery characterizes formal conditions for restoring a balance or stopping a drain, while leaving soteriological cessation as highest good outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
   - not read by a second reader

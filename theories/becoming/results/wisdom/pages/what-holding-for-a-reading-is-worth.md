@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 1 | 0 | 1 | 0 | 0 of 2 |
+| 3 | 3 | 2 | 3 | 0 | 1 | 0 | 2 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,4 +34,11 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="pli-Latn">Evameva kho, rāhula, paccavekkhitvā paccavekkhitvā kāyena kammaṁ kattabbaṁ, paccavekkhitvā paccavekkhitvā vācāya kammaṁ kattabbaṁ, paccavekkhitvā paccavekkhitvā manasā kammaṁ kattabbaṁ.</span>  
   Majjhima Nikāya · Ambalaṭṭhikarāhulovādasutta, MN 61 §8.4, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-examining-action`, independent line s-buddhist-examining-action
   - **divergence**: MN 61 §8.4 (stored mn61_root-pli-ms.json): just so, Rāhula, an act is to be done by body, by speech and by mind only after reflecting again and again, as one looks in a mirror. It meets law 3, which speaks to acting after a reading against committing to an act beforehand. — The source commands a practice, reflecting before, during and after an act on whether it harms oneself, others or both (§§9–11). The account proves that, where the reading tells the candidate and the valuation is shared, choosing after it never stands below committing beforehand, and stands above it exactly where no act is best everywhere; it proves no duty to reflect and supplies none of the source's measure of harm, so the command is neither proved nor denied. Version 7 re-read r-ur3-09: The mirror comparison instructs Rāhula to examine bodily, verbal and mental action repeatedly for harm, whereas the comparison of choosing before and after a reading assumes the reading tells which candidate obtains. (read by UR-L09 (Claude Opus))
+  - not read by a second reader
+
+#### buddhist/pali/samyutta
+
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhaṁ ariyasaccaṁ pariññeyyan’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §5.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-understanding-suffering`, independent line s-buddhist-understanding-suffering
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 苦谛（须遍知之症状诊断：dukkhaṁ pariññeyyan）. — Step 1: speaks to reading/diagnosing the actual condition (pariññeyya — suffering is to be fully understood) prior to prescribing a remedy. Step 2: states the first diagnostic task as a noble truth to be comprehended (dukkhaṁ ariyasaccaṁ pariññeyyan). Step 3: when-to-inquire-and-when-to-respond and what-holding-for-a-reading-is-worth characterize when holding for a finer reading gains over immediate action, without prescribing dukkha as the normative measure (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
   - not read by a second reader

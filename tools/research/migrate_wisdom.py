@@ -389,15 +389,16 @@ def load_live_bundle(root=ROOT):
 def verify(root=ROOT, bundle=None):
     root = Path(root)
     original, _ = snapshot(root)
+    archive_group_ids = {group['id'] for group in original['groups']}
     if bundle is None:
         bundle = load_live_bundle(root) if live_cutover_ready(root) else project(original)
 
     def bijection():
-        rows = restore_entries(bundle)
+        rows = [row for row in restore_entries(bundle) if row.get('group') in archive_group_ids]
         require(len(rows) == 1187 and rows == original['correspondences'], 'Crosswalk count or payload differs')
 
     def absent():
-        groups = restore_groups(bundle)
+        groups = [group for group in restore_groups(bundle) if group.get('id') in archive_group_ids]
         require(len(groups) == 28 and groups == original['groups'], 'Group metadata or absent list differs')
 
     def paradigms():

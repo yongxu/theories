@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12 | 11 | 3 | 7 | 1 | 3 | 0 | 8 | 0 | 1 of 12 |
+| 15 | 14 | 5 | 10 | 1 | 3 | 0 | 11 | 0 | 1 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -90,6 +90,26 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence**: In 2 Chronicles 36:21 the land observes its sabbaths through the desolation in fulfilment of seventy years, touching a pause in drawing without identifying a stock restored by that pause. — The source reads the exile as the land's long-owed rest, its length set at seventy years by a prophetic word and the purpose of fulfilling that word. The account proves only that a stretch of net giving restores a level to any target given enough steps; it gives no length equal to missed sabbaths, no debt of rests and no prophetic word or divine agent that fixes the exile. The saying speaks to a drawn land recovering through a stretch without drawing and adds a reckoning, a duration and an agent. It paraphrases Leviticus 26:34-35 and draws on Jeremiah 25:11-12 and 29:10. Version 7 re-read r-ur3-03: The chronicler identifies the duration of the land's rest with fulfilment of Jeremiah's word, whereas the recovery theorem would need a starting deficit and positive net replenishment to bound any rise in the land's stock. (read by UR-L03 (Claude Opus))
   - not read by a second reader
 
+### Undetermined (`und`)
+
+#### chinese/historiography/shiji
+
+- *the original text is owed*  
+  司馬遷《史記》, 卷六十五〈孫子吳起列傳〉（孫臏：善戰者因其勢而利導之，recalled）, c. 1st century BCE; text owed; saying `s-meth1-shiji-yinshi-lidao`, independent line s-meth1-shiji-yinshi-lidao
+  - rendering (eng, METH1 working summary (recalled; verbatim text owed)): <span lang="eng">Recalled summary (verbatim text owed): Those skilled in warfare follow the inherent momentum of the situation and channel it to advantage (因其势而利导之, Shiji ch. 65).</span>
+  - rendering (zho, METH1 working summary (recalled; verbatim text owed)): <span lang="zho">记忆转述（原文待补）：《史记·孙子吴起列传》载孙膑说「善战者因其势而利导之」——顺应并引导局势自身的势能与通道，而不强攻硬抗。</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 因其勢而利導之（顺结构势能与因果通道而行）. — Step 1: speaks to practical responsiveness that steers along existing dynamical gradients and causal channels rather than fighting fixed deadlocks. Step 2: recalled characterization of strategic mastery ('善戰者', Sun Bin in Shiji 65) as a general capability claim without explicit formal bounds. Step 3: formal laws characterize local response feasibility and channel-mediated recovery, but general strategic gradient-steering across open environments exceeds current theorem conditions (验 ⊭ / open-mechanism): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+#### roman/stoic/antonine
+
+- *the original text is owed*  
+  Marcus Aurelius, Meditations, V.20 (recalled; Greek text not tracked in sources/), 2nd century CE; text owed; saying `s-meth1-marcus-obstacle-becomes-way`, independent line s-meth1-marcus-obstacle-becomes-way
+  - rendering (eng, METH1 working summary (recalled; verbatim text owed)): <span lang="eng">Recalled summary (verbatim Greek text owed): The impediment to action advances action; what stands in the way becomes the way (Marcus Aurelius, Meditations V.20).</span>
+  - rendering (zho, METH1 working summary (recalled; verbatim text owed)): <span lang="zho">记忆转述（希腊原文待补）：行动的障碍推进了行动；横亘在路上的，成为道路本身（奥勒留《沉思录》V.20）。</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): The impediment to action advances action (converting boundary conditions into material). — Step 1: speaks to treating an encountered obstruction not as a halt of fixed plans but as updated input redirecting action. Step 2: recalled Stoic maxim asserting providential/virtue-forming conversion of every obstacle into the way. Step 3: formal inquiry and recovery laws show when new observations or repair paths restore feasibility, without guaranteeing every obstacle advances the agent's good: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
 ### Literary Chinese (`lzh`)
 
 #### chinese/literary-thought/gong-zizhen
@@ -97,4 +117,13 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">以五年為期，必復之全之。</span>  
   病梅館記, 病梅館記, the five-year pledge, 19th century CE; stored, verbatim; saying `s-chinese-gong-plums-pledge`, independent line s-chinese-gong-plums-pledge
   - **divergence**: Gong pledges to restore his damaged plum trees to health within five years. — The sentence is a vow (誓), an outcome Gong sets himself within a term. The law proves restoration where net giving goes on long enough, and its fourth law gives two histories with the same later inputs, one recovering and one not; it says nothing of five years and does not guarantee later keeping. The vow and its term are Gong's; the law gives what restoration needs. Version 7 re-read r-ur3-10: Sustained net replenishment can restore a level, while the first-person oath sets a term and an end for the writer's own care of these particular trees. (read by UR-L11 (Claude Opus))
+  - not read by a second reader
+
+### Pali (`pli`)
+
+#### buddhist/pali/samyutta
+
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhaṁ ariyasaccaṁ sacchikātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §7.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-realizing-cessation`, independent line s-buddhist-realizing-cessation
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 灭谛（可证之止息边界：dukkhanirodhaṁ sacchikātabban）. — Step 1: speaks to verifying whether a treatable cessation boundary is realizable (sacchikātabba) before choosing a course of action. Step 2: frames cessation of craving as a soteriological truth to be directly realized. Step 3: supported-renewal-recovery characterizes formal conditions for restoring a balance or stopping a drain, while leaving soteriological cessation as highest good outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
   - not read by a second reader

@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 9 | 9 | 3 | 7 | 0 | 2 | 0 | 7 | 0 | 8 of 9 |
+| 10 | 10 | 3 | 7 | 0 | 2 | 0 | 8 | 0 | 8 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -73,6 +73,12 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Row FM1 working rendering): <span lang="eng">You and I cannot settle who is right, so we are bound in dimness—whom shall I summon to arbitrate? If one agreeing with you arbitrates, already siding with you, how can they set it right? If one agreeing with me arbitrates, already siding with me, how? If one differing from both, or agreeing with both, how can they set it right?</span>
   - **divergence** (read under the wisdom `w-aesthetic-mirror-and-learning`, of which this law is a case): 吾谁使正之 (same-camp arbiter blindness). — Step 1: speaks to TasteCommunityAndStyleEvolution (consensus_score_alike, popularity_consensus_blind_to_hype_bubble): an arbiter sharing an agreeing standpoint cannot separate genuine renewal from imitation. Step 2: Zhuangzi's Qiwulun dialogue explicitly goes further by claiming that even an arbiter differing from both disputants cannot settle the dispute ('既异乎我与若矣，恶能正之？'), asserting generalized epistemic regress across all arbitrations beyond what grounded_probe_separates_hype_bubble proves. Step 3: adds unproved universal epistemic impossibility claim without refuting formal open-port separation lemmas: divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
   - **checked** by a second reader
+- <span lang="lzh-Hant">彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣，是以十九年而刀刃若新發於硎。</span>  
+  《莊子·養生主》, 庖丁解牛（遊刃有餘）, c. 4th–3rd c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-zhuangzi-paoding-youren`, independent line s-meth1-zhuangzi-paoding-youren
+  - rendering (eng, METH1 working rendering): <span lang="eng">The joints have spaces between them, and the blade&#x27;s edge has no thickness; entering spaces with what has no thickness leaves ample room for the blade to play—that is why after nineteen years the blade is as sharp as if newly honed.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">骨节之间本有空隙，而刀刃薄到几近无厚；以无厚入有间，刀刃回旋游走必有宽裕余地，因此用了十九年依然锋利如新磨。</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 以无厚入有間，恢恢乎其於遊刃必有餘地矣. — Step 1: speaks to preserving capacity by operating strictly within available headroom/clearance ('以无厚入有間') rather than dulling or snapping the instrument against hard walls. Step 2: states an idealized physical-craft limit ('刀刃者无厚') and concrete 19-year durability ('十九年而刀刃若新發於硎'). Step 3: discrete headroom laws prove bounded-excursion preservation (aesthetic-mirror-frustration-and-cognitive-learning) and feasible margin rules, without proving zero-thickness idealization or 19-year empirical durability (验 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
 
 ### Pali (`pli`)
 

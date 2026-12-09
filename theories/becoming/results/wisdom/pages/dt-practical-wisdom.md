@@ -3,7 +3,7 @@
 # Practical wisdom: rule and weighing (经权与时中)
 
 **Node:** `dt-practical-wisdom` · **Computed standing:** `in-part` · **Owner:** DT  
-**Reach:** 7 independent lines across 4 languages and 6 systems (7 links).
+**Reach:** 24 independent lines across 7 languages and 15 systems (24 links).
 
 A fixed rule acting through a reading suffices only where every indistinguishable case shares a good act; when situations split or shift, practical adequacy requires finer reading, timely re-reading, or deferring to inquiry.
 
@@ -36,6 +36,15 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 ### Literary Chinese (`lzh`)
 
+#### buddhist/prajnaparamita/vajracchedika
+
+- <span lang="lzh-Hant">汝等比丘，知我說法，如筏喻者，法尚應捨，何況非法。</span>  
+  《金剛般若波羅蜜經》, T08n0235，如筏喻者（鳩摩羅什譯）, Kumārajīva translation, c. 402 CE; stored, verbatim through `raw` at `exact`; saying `s-meth1-diamond-raft-parable`, independent line s-meth1-diamond-raft-parable
+  - rendering (eng, METH1 working rendering): <span lang="eng">Bhikṣus, understand my teaching of the Dharma as like a raft: even the Dharma is to be relinquished, how much more so what is not-Dharma.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">比丘们，应当知道我所说的法如同渡河的木筏；连正法尚且应当舍弃，何况非法呢？</span>
+  - **divergence**: 如筏喻者，法尚應捨（工具性法则不作终极执取）. — Step 1: speaks to treating a rule or teaching as a provisional crossing instrument rather than an unchangeable absolute, matching the dynamical limits of holding onto old readings/routes when conditions shift or revision dominates. Step 2: issues a monastic precept ('even Dharma is to be relinquished') grounded in non-attachment and emptiness of dharma-marks. Step 3: formal laws establish when keeping an old reading/route falls short against revision (a-reading-informed-and-revalued, when-no-route-stands-above-a-revision), while non-attachment precepts lie outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
 #### chinese/confucian/mencian
 
 - <span lang="lzh-Hans">曰：“嫂溺不援，是豺狼也。男女授受不亲，礼也。嫂溺援之以手者，权也。”</span>  
@@ -56,6 +65,121 @@ Nothing about a law is copied here; each link goes to the canonical result recor
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">The noble person keeps the mean; the petty person goes against it. The noble person&#x27;s mean is being timely in the mean; the petty person&#x27;s is having no restraint.</span>
   - **divergence**: 时中. — Step 2: 时中, the mean that moves with the time, is part of the law that an act must move with the course (late_reading_margin_iff, a case of ReadingAge's drift-times-age law). What remains is a contrast of bearers and virtue: the gentleman keeps the mean in time, the petty man is without restraint. Step 3: adds, denies nothing: divergence. Earlier marked scope, as the second reader judged. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
+
+#### chinese/daoist/zhuangzi
+
+- <span lang="lzh-Hant">依乎天理，批大郤，導大窾，因其固然，技經肯綮之未嘗，而況大軱乎？</span>  
+  《莊子·養生主》, 庖丁解牛（依乎天理）, c. 4th–3rd c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-zhuangzi-paoding-tianli`, independent line s-meth1-zhuangzi-paoding-tianli
+  - rendering (eng, METH1 working rendering): <span lang="eng">Following the natural seams, I strike into the wide crevices and guide the blade through the large hollows, conforming to things as they are—never colliding even with knotted sinew and bone, much less the great hard bones.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">顺着事物固有的纹理，切入大间隙、引导过大空处，因循其本来结构，连筋骨盘结之处都不曾硬碰，何况大骨头呢？</span>
+  - **divergence**: 依乎天理，批大郤，導大窾，因其固然. — Step 1: speaks to acting along real structural boundaries and open clearances ('批大郤，導大窾') rather than colliding with dense couplings ('肯綮', '大軱'), matching reading-refined partition alignment (the-split-that-makes-sense, when-to-inquire-and-when-to-respond). Step 2: invokes Daoist '天理' and '進乎技矣' (Way beyond mere technique) within a life-nurturing ideal. Step 3: formal laws capture partition-respecting control without proving Daoist alignment with '天理' or spiritual encounter ('神遇'): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="lzh-Hant">彼節者有間，而刀刃者无厚，以无厚入有間，恢恢乎其於遊刃必有餘地矣，是以十九年而刀刃若新發於硎。</span>  
+  《莊子·養生主》, 庖丁解牛（遊刃有餘）, c. 4th–3rd c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-zhuangzi-paoding-youren`, independent line s-meth1-zhuangzi-paoding-youren
+  - rendering (eng, METH1 working rendering): <span lang="eng">The joints have spaces between them, and the blade&#x27;s edge has no thickness; entering spaces with what has no thickness leaves ample room for the blade to play—that is why after nineteen years the blade is as sharp as if newly honed.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">骨节之间本有空隙，而刀刃薄到几近无厚；以无厚入有间，刀刃回旋游走必有宽裕余地，因此用了十九年依然锋利如新磨。</span>
+  - **divergence**: 以无厚入有間，恢恢乎其於遊刃必有餘地矣. — Step 1: speaks to preserving capacity by operating strictly within available headroom/clearance ('以无厚入有間') rather than dulling or snapping the instrument against hard walls. Step 2: states an idealized physical-craft limit ('刀刃者无厚') and concrete 19-year durability ('十九年而刀刃若新發於硎'). Step 3: discrete headroom laws prove bounded-excursion preservation (aesthetic-mirror-frustration-and-cognitive-learning) and feasible margin rules, without proving zero-thickness idealization or 19-year empirical durability (验 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+#### chinese/military/sunzi
+
+- <span lang="lzh-Hant">故善戰者，求之於勢，不責於人，故能擇人而任勢。</span>  
+  《孫子兵法》, 兵勢第五（求之於勢）, Late Spring and Autumn / Warring States, c. 5th–4th c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-sunzi-renshi`, independent line s-meth1-sunzi-renshi
+  - rendering (eng, METH1 working rendering): <span lang="eng">Therefore those skilled in warfare seek victory in the structural momentum of the situation rather than demanding it of individual personnel, and so can select people and entrust them to that momentum.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">所以善于作战的人，从整体局势与结构动能中求胜，而不苛责于单个部属，因此能择人任事并乘势而行。</span>
+  - **divergence**: 求之於勢，不責於人. — Step 1: speaks to placing weight on structural configuration and coupling channels ('勢') rather than demanding infeasible heroics under poor observation/structural deadlock ('不責於人'). Step 2: frames military leadership excellence ('善戰者') and personnel assignment. Step 3: formal laws prove when structural observation classes permit or block a feasible policy (control-by-a-policy-that-reads-through-a-relation), while strategic leadership and '勢' as rolling momentum go beyond current formal premises: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="lzh-Hant">水因地而制行，兵因敵而制勝。故兵無成勢，無恒形，能因敵變化而取勝者，謂之神。</span>  
+  《孫子兵法》, 虛實第六（水因地而制行）, Late Spring and Autumn / Warring States, c. 5th–4th c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-sunzi-water-channel`, independent line s-meth1-sunzi-water-channel
+  - rendering (eng, METH1 working rendering): <span lang="eng">Water shapes its course according to the terrain; an army secures victory according to the adversary. Therefore warfare has no fixed momentum and no permanent form; one who can win by adapting to the adversary&#x27;s changes is called marvellous.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">水顺着地形决定流向，用兵顺着敌情制定胜策。因此没有一成不变的定势或常形；能随境况变化而制胜的，称之为神。</span>
+  - **divergence**: 無成勢，無恒形，因敵變化而取勝. — Step 1: directly speaks to dt-practical-wisdom's core point — no fixed posture or frozen rule ('無成勢，無恒形') suffices across shifting terrain and adversaries; action must track observed configuration ('因地而制行', '因敵變化'). Step 2: adds praise ('謂之神') and military victory framing. Step 3: formal laws prove fixed rules fail on moving courses (d > 0) and across split fibers, while military victory and the praise term '神' remain outside bare dynamics: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+#### chinese/neo-confucian/wang-yangming
+
+- <span lang="lzh-Hant">人須在事上磨，方立得住，方能靜亦定，動亦定。</span>  
+  王守仁《傳習錄》上, 第23條（陸澄錄）, 16th century CE (1518); stored, verbatim through `mediawiki` at `ws-even`; saying `s-meth1-yangming-shishang-molian`, independent line s-meth1-yangming-shishang-molian
+  - rendering (eng, METH1 working rendering): <span lang="eng">One must polish and refine oneself in actual affairs; only thus can one stand firm, and only thus can one remain settled both in stillness and in action.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">人必须在具体的行事与现实应对中磨砺工夫，才能真正站得住，才能在静处与动处皆保持安定不乱。</span>
+  - **divergence**: 事上磨（于行动与反馈中炼成判断，非孤立静养）. — Step 1: speaks to testing and refining practical judgment in lived encounters rather than relying on detached static rules ('徒知養靜，臨事便要傾倒'). Step 2: asserts a Neo-Confucian self-cultivation imperative ('人須在事上磨', '克己工夫') and inner equipoise ('靜亦定，動亦定'). Step 3: formal laws show that unprobed fixed acts fail under drift and active inquiry/practice rounds require live execution and feedback, while moral self-cultivation remains outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="lzh-Hant">人須在事上磨鍊，做功夫乃有益。若只好靜，遇事便亂，終無長進。</span>  
+  王守仁《傳習錄》下, 第204條（黃直錄）, 16th century CE; stored, verbatim through `mediawiki` at `ws-even`; saying `s-meth1-yangming-shishang-molian-xia`, independent line s-meth1-yangming-shishang-molian-xia
+  - rendering (eng, METH1 working rendering): <span lang="eng">One must refine oneself in the midst of affairs for practice to bear fruit; if one merely seeks quiet sitting, one falls into confusion the moment affairs arrive and makes no lasting progress.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">人必须在事上磨炼，下工夫才有实际进益；如果只偏好静坐抽离，一旦遇事便会慌乱，终究没有长进。</span>
+  - **divergence**: 事上磨鍊，若只好靜遇事便亂. — Step 1: speaks to how an unchallenged quiescent stance breaks down when tested by actual events ('遇事便亂'), parallel to how unrefuted models appear adequate only on an untested prefix (what-a-finite-stretch-verifies / SignLoop.rests_unread). Step 2: asserts normative moral benefit ('做功夫乃有益') and unity of inner substance and practice. Step 3: formal laws prove prefix-blindness and failure of fixed rules on unprobed classes without entailing Wang Yangming's mind-body unity or moral duty (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+### Pali (`pli`)
+
+#### buddhist/pali/samyutta
+
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhasamudayaṁ ariyasaccaṁ pahātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §6.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-abandoning-the-origin`, independent line s-buddhist-abandoning-the-origin
+  - **divergence**: 集谛（须断除之因果耦合：dukkhasamudayaṁ pahātabban）. — Step 1: speaks to tracing a symptom to its generative causal coupling (taṇhā / samudaya) as what must be severed. Step 2: commands abandoning craving as the origin of suffering (pahātabba). Step 3: formal laws locate capture and coupling bottlenecks, while leaving whether cessation of craving is the sought good open under 独 ⊭ (what-the-dynamics-leave-open): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhagāminī paṭipadā ariyasaccaṁ bhāvetabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §8.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-developing-the-path`, independent line s-buddhist-developing-the-path
+  - **divergence**: 道谛（须修习之对治路径：paṭipadā bhāvetabban）. — Step 1: speaks to cultivating a structured multi-step path/remedy (bhāvetabba) once symptom, origin, and boundary are diagnosed. Step 2: prescribes cultivating the Noble Eightfold Path as a normative way of life. Step 3: formal laws prove when sequential inquiry and practice rounds complete under review, without entailing the Eightfold Path's normative prescription (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="pli-Latn">Yaṁ kho, bhikkhave, dukkhe aññāṇaṁ, dukkhasamudaye aññāṇaṁ, dukkhanirodhe aññāṇaṁ, dukkhanirodhagāminiyā paṭipadāya aññāṇaṁ.</span>  
+  Saṁyutta Nikāya · Vibhaṅgasutta, SN 12.2 §14.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-ignorance-four-truths`, independent line s-buddhist-ignorance-four-truths
+  - **divergence**: Four Noble Truths diagnostic cognition (苦·集·灭·道). — Step 1: speaks to when inquiry and discrimination are needed before acting — distinguishing symptom (dukkha), causal origin (samudaya), cessation boundary (nirodha), and remedy/path (magga). Step 2: defines ignorance (avijjā) by lack of insight into the four soteriological noble truths. Step 3: formal laws prove when reading-classes fail to determine a common good act (GuardHorizon.uniform_policy_iff_fiber_feasible) and when an endogenous watch catches capture before lock (endogenous-detection-before-capture-lock), without defining dukkha or nibbānic cessation (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhaṁ ariyasaccaṁ sacchikātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §7.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-realizing-cessation`, independent line s-buddhist-realizing-cessation
+  - **divergence**: 灭谛（可证之止息边界：dukkhanirodhaṁ sacchikātabban）. — Step 1: speaks to verifying whether a treatable cessation boundary is realizable (sacchikātabba) before choosing a course of action. Step 2: frames cessation of craving as a soteriological truth to be directly realized. Step 3: supported-renewal-recovery characterizes formal conditions for restoring a balance or stopping a drain, while leaving soteriological cessation as highest good outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhaṁ ariyasaccaṁ pariññeyyan’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §5.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-understanding-suffering`, independent line s-buddhist-understanding-suffering
+  - **divergence**: 苦谛（须遍知之症状诊断：dukkhaṁ pariññeyyan）. — Step 1: speaks to reading/diagnosing the actual condition (pariññeyya — suffering is to be fully understood) prior to prescribing a remedy. Step 2: states the first diagnostic task as a noble truth to be comprehended (dukkhaṁ ariyasaccaṁ pariññeyyan). Step 3: when-to-inquire-and-when-to-respond and what-holding-for-a-reading-is-worth characterize when holding for a finer reading gains over immediate action, without prescribing dukkha as the normative measure (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+### Undetermined (`und`)
+
+#### buddhist/pali/majjhima
+
+- *the original text is owed*  
+  Majjhima Nikāya · Alagaddūpama Sutta, MN 22 (kullūpama raft simile, recalled; primary Pali text not tracked in sources/), Early Buddhist oral tradition, c. 5th–1st centuries BCE; text owed; saying `s-meth1-buddhist-alagadd-raft-parable`, independent line s-meth1-buddhist-alagadd-raft-parable
+  - rendering (eng, METH1 working summary (recalled; verbatim text owed)): <span lang="eng">Recalled summary (verbatim Pali text owed): The Dhamma is taught as similar to a raft — for the purpose of crossing over, not for the purpose of grasping and carrying after arrival (Alagaddūpama Sutta, MN 22).</span>
+  - rendering (zho, METH1 working summary (recalled; verbatim text owed)): <span lang="zho">记忆转述（原文待补）：佛陀在《蛇喻经》（MN 22）中以筏喻法——法是为渡河而设，不是为了上岸后仍背负执持（过河拆筏 / 舍筏登岸）。</span>
+  - **divergence**: Upāya / Raft Parable (for crossing over, not for grasping). — Step 1: speaks directly to anti-reification of instruments — a rule/teaching crafted for crossing must be released after crossing rather than carried on one's head. Step 2: recalled from MN 22 with soteriological framing (crossing the flood of saṃsāra) and normative injunction against grasping. Step 3: formal laws characterize when switching or revising a rule dominates keeping it, without deriving liberation or non-grasping duties (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+#### chinese/historiography/shiji
+
+- *the original text is owed*  
+  司馬遷《史記》, 卷六十五〈孫子吳起列傳〉（孫臏：善戰者因其勢而利導之，recalled）, c. 1st century BCE; text owed; saying `s-meth1-shiji-yinshi-lidao`, independent line s-meth1-shiji-yinshi-lidao
+  - rendering (eng, METH1 working summary (recalled; verbatim text owed)): <span lang="eng">Recalled summary (verbatim text owed): Those skilled in warfare follow the inherent momentum of the situation and channel it to advantage (因其势而利导之, Shiji ch. 65).</span>
+  - rendering (zho, METH1 working summary (recalled; verbatim text owed)): <span lang="zho">记忆转述（原文待补）：《史记·孙子吴起列传》载孙膑说「善战者因其势而利导之」——顺应并引导局势自身的势能与通道，而不强攻硬抗。</span>
+  - **divergence**: 因其勢而利導之（顺结构势能与因果通道而行）. — Step 1: speaks to practical responsiveness that steers along existing dynamical gradients and causal channels rather than fighting fixed deadlocks. Step 2: recalled characterization of strategic mastery ('善戰者', Sun Bin in Shiji 65) as a general capability claim without explicit formal bounds. Step 3: formal laws characterize local response feasibility and channel-mediated recovery, but general strategic gradient-steering across open environments exceeds current theorem conditions (验 ⊭ / open-mechanism): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+#### roman/stoic/antonine
+
+- *the original text is owed*  
+  Marcus Aurelius, Meditations, V.20 (recalled; Greek text not tracked in sources/), 2nd century CE; text owed; saying `s-meth1-marcus-obstacle-becomes-way`, independent line s-meth1-marcus-obstacle-becomes-way
+  - rendering (eng, METH1 working summary (recalled; verbatim text owed)): <span lang="eng">Recalled summary (verbatim Greek text owed): The impediment to action advances action; what stands in the way becomes the way (Marcus Aurelius, Meditations V.20).</span>
+  - rendering (zho, METH1 working summary (recalled; verbatim text owed)): <span lang="zho">记忆转述（希腊原文待补）：行动的障碍推进了行动；横亘在路上的，成为道路本身（奥勒留《沉思录》V.20）。</span>
+  - **divergence**: The impediment to action advances action (converting boundary conditions into material). — Step 1: speaks to treating an encountered obstruction not as a halt of fixed plans but as updated input redirecting action. Step 2: recalled Stoic maxim asserting providential/virtue-forming conversion of every obstacle into the way. Step 3: formal inquiry and recovery laws show when new observations or repair paths restore feasibility, without guaranteeing every obstacle advances the agent's good: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/stoic/epictetan
+
+- <span lang="grc-Grek">τὰ μέν ἐστιν ἐφʼ ἡμῖν, τὰ δὲ οὐκ ἐφʼ ἡμῖν</span>  
+  Epictetus, Handbook (compiled by Arrian), 1.1–5, late 1st–early 2nd century CE; stored, verbatim through `html` at `exact`; saying `s-greek-epictetus-control`, independent line s-greek-epictetus-control
+  - rendering (eng, Elizabeth Carter): <span lang="eng">Some things are in our control and others not.</span>
+  - **divergence**: ἐφʼ ἡμῖν vs οὐκ ἐφʼ ἡμῖν (dichotomy of control). — Step 1: speaks to partitioning what lies within an agent's own move/assent ('ἐφʼ ἡμῖν') from external boundary conditions outside its control ('οὐκ ἐφʼ ἡμῖν'). Step 2: characterizes externals normatively as 'weak, slavish, hindered, alien' and grounds Stoic freedom in limiting desire/aversion to one's own choice. Step 3: one-move-covering characterizes when an agent's moves ensure a goal across successors, while Stoic freedom and evaluative detachment lie outside dynamics under 独 ⊭ (what-the-dynamics-leave-open): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+- <span lang="grc-Grek">μὴ ζήτει τὰ γινόμενα γίνεσθαι ὡς θέλεις, ἀλλὰ θέλε τὰ γινόμενα ὡς γίνεται καὶ εὐροήσεις.</span>  
+  Epictetus, Handbook (compiled by Arrian), 8, late 1st–early 2nd century CE; stored, verbatim through `tei` at `ws-even`; saying `s-meth1-epictetus-enchiridion-8`, independent line s-meth1-epictetus-enchiridion-8
+  - rendering (eng, METH1 working rendering): <span lang="eng">Do not seek for things that happen to happen as you wish, but wish that things happen as they do happen, and your life will flow well.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">不要苛求发生的事按你的意愿发生，而要愿所发生之事以其真实发生的方式发生，如此便能顺畅无碍。</span>
+  - **divergence**: θέλε τὰ γινόμενα ὡς γίνεται (accepting fixed boundary conditions). — Step 1: speaks to separating one's response/stance from boundary conditions one cannot alter by wish. Step 2: issues a Stoic imperative ('μὴ ζήτει ... θέλε') promising flourishing ('εὐροήσεις'). Step 3: normative stance, imperative willingness, and eudaimonia are never entailed by dynamical laws under 独 ⊭: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
 
 ### Ancient Hebrew (`hbo`)
 

@@ -6,7 +6,7 @@
 
 **The law** ([record](../../records/testing-within-couplings.md), recorded-checked). A claim is excluded only through a difference in what couples in, and exclusion relative to a model excludes the model and the claim together. Where members respond only through their own couplings, nothing beyond the coupling closure shows within it; testing is relational.
 
-主张只经耦合入者的差别被排除，相对于模型的排除是对模型与主张一起的排除。成员只经自己的耦合回应时，耦合闭包之外的不在其中显出；检验是关系的。
+主张只经耦合入者的差别被排除，相对于模型的排除是对模型与主张一起的排除。成员只经自己的耦合回应时，耦合闭包所不及的不在其中显出；检验是关系的。
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

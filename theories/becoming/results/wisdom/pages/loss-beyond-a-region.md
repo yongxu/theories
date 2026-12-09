@@ -4,7 +4,7 @@
 
 区域之外的损失
 
-**The law** ([record](../../records/loss-beyond-a-region.md), recorded-checked). Compared over nested regions of formations, the smaller the region the more lies beyond it, and nothing lies beyond the whole. The clearer, active and supported at every step, closes nothing within itself and the source feeding its resource, and from step two on closes the dweller beyond them.
+**The law** ([record](../../records/loss-beyond-a-region.md), recorded-checked). Compared over nested regions of formations, the smaller the region the more falls outside it, and nothing falls outside the whole. The clearer, active and supported at every step, closes nothing within itself and the source feeding its resource, and from step two on closes the dweller beyond them.
 
 在嵌套的形成区域上比较，区域越小其外越多，整体之外什么都没有。清除者每步活跃且被支持，在它与供给其资源的来源之内不关闭任何东西，从第二步起在其外关闭栖居者。
 

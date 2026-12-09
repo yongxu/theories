@@ -16,7 +16,7 @@
 | roman/philosophy/ciceronian | 3 | 3 | 3 |
 | roman/philosophy/ciceronian/stoic-speaker | 3 | 3 | 3 |
 | roman/satire | 2 | 2 | 2 |
-| roman/stoic/antonine | 1 | 1 | 1 |
+| roman/stoic/antonine | 2 | 2 | 2 |
 | roman/stoic/senecan | 2 | 2 | 2 |
 
 ## roman/epic/vergil
@@ -165,6 +165,12 @@ custodes?</span>
 
 
 ## roman/stoic/antonine
+
+Original text owed
+
+- `s-meth1-marcus-obstacle-becomes-way` · independent line `s-meth1-marcus-obstacle-becomes-way` · [und](../by-language/und.md)
+- Source: Marcus Aurelius, Meditations, V.20 (recalled; Greek text not tracked in sources/)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — The impediment to action advances action (converting boundary conditions into material)
 
 <span lang="grc-Grek">Τὸ τῷ σμήνει μὴ συμφέρον οὐδὲ τῇ μελίσσῃ συμφέρει.</span>
 

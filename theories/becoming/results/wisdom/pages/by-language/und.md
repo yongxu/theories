@@ -8,7 +8,9 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
+| [buddhist/pali/majjhima](../by-system/buddhist.md) | 1 | 1 | 1 |
 | [chinese/daoist/zhuangzi](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/historiography/shiji](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/mao/dialectics](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/mao/epistemology](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/mao/strategy](../by-system/chinese.md) | 2 | 2 | 2 |
@@ -36,6 +38,7 @@
 | [lineage/the-fork-and-cooperative-infrastructure](../by-system/lineage.md) | 37 | 37 | 0 |
 | [lineage/wamotopia-and-the-wamo-protocol](../by-system/lineage.md) | 58 | 58 | 0 |
 | [lineage/zhishan-intelligence-must-be-good](../by-system/lineage.md) | 75 | 75 | 0 |
+| [roman/stoic/antonine](../by-system/roman.md) | 1 | 1 | 1 |
 | [science/dynamics-physics-complexity](../by-system/science.md) | 31 | 31 | 0 |
 | [science/ecology-evolution](../by-system/science.md) | 33 | 33 | 0 |
 | [science/economics-politics-sociology](../by-system/science.md) | 26 | 26 | 3 |
@@ -48,6 +51,28 @@
 | [tradition/indigenous-african](../by-system/tradition.md) | 12 | 12 | 0 |
 | [tradition/modern-philosophy](../by-system/tradition.md) | 62 | 62 | 0 |
 | [tradition/other-indian](../by-system/tradition.md) | 30 | 30 | 0 |
+| [tradition/tech-philosophy-diagnostic](../by-system/tradition.md) | 28 | 28 | 0 |
+
+## [dt-practical-wisdom](../dt-practical-wisdom.md)
+
+Original text owed
+
+- `s-meth1-buddhist-alagadd-raft-parable` · independent line `s-meth1-buddhist-alagadd-raft-parable` · [buddhist/pali/majjhima](../by-system/buddhist.md)
+- Source: Majjhima Nikāya · Alagaddūpama Sutta, MN 22 (kullūpama raft simile, recalled; primary Pali text not tracked in sources/)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — Upāya / Raft Parable (for crossing over, not for grasping)
+
+Original text owed
+
+- `s-meth1-marcus-obstacle-becomes-way` · independent line `s-meth1-marcus-obstacle-becomes-way` · [roman/stoic/antonine](../by-system/roman.md)
+- Source: Marcus Aurelius, Meditations, V.20 (recalled; Greek text not tracked in sources/)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — The impediment to action advances action (converting boundary conditions into material)
+
+Original text owed
+
+- `s-meth1-shiji-yinshi-lidao` · independent line `s-meth1-shiji-yinshi-lidao` · [chinese/historiography/shiji](../by-system/chinese.md)
+- Source: 司馬遷《史記》, 卷六十五〈孫子吳起列傳〉（孫臏：善戰者因其勢而利導之，recalled）
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — 因其勢而利導之（顺结构势能与因果通道而行）
+
 
 ## [evaluative-independence-universal](../evaluative-independence-universal.md)
 
@@ -5417,6 +5442,146 @@ Original text owed
 
 - `s-cx-syscyb-trap-wrong-goal` · independent line `s-cx-syscyb-trap-wrong-goal` · [science/systems-cybernetics](../by-system/science.md)
 - Source: Donella H. Meadows, Thinking in Systems (2008), chapter 5, Seeking the Wrong Goal
+
+Original text owed
+
+- `s-cx-techdiag-duhem-quine-attribution-and-revision` · independent line `s-cx-techdiag-duhem-quine-attribution-and-revision` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: W. V. O. Quine, "Two Dogmas of Empiricism" (1951), §6, "Empiricism without the Dogmas" (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-duhem-quine-holistic-test` · independent line `s-cx-techdiag-duhem-quine-holistic-test` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: P. Duhem, The Aim and Structure of Physical Theory (1906); W. V. O. Quine, "Two Dogmas of Empiricism" (1951), Duhem Part II ch. 6 §2; Quine §6 (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-ellul-monism-no-neutrality` · independent line `s-cx-techdiag-ellul-monism-no-neutrality` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: J. Ellul, The Technological Society (1954), ch. 2, technical monism and elimination of moral judgment (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-ellul-self-augmentation` · independent line `s-cx-techdiag-ellul-self-augmentation` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: J. Ellul, The Technological Society (1954); The Technological System (1977), ch. 2, self-augmentation and universalism of technique (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-ellul-technique-autonomy` · independent line `s-cx-techdiag-ellul-technique-autonomy` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: J. Ellul, The Technological Society (La Technique ou l'Enjeu du siècle, 1954), ch. 2, "The Characterology of Technique", autonomy (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-heidegger-calculative-meditative` · independent line `s-cx-techdiag-heidegger-calculative-meditative` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: M. Heidegger, Discourse on Thinking (Gelassenheit, 1959), "Memorial Address", contrast of rechnendes Denken and besinnliches Denken (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-heidegger-gestell` · independent line `s-cx-techdiag-heidegger-gestell` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: M. Heidegger, "The Question Concerning Technology" ("Die Frage nach der Technik", 1954), Vorträge und Aufsätze; section on Gestell and Bestand (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-heidegger-saving-power` · independent line `s-cx-techdiag-heidegger-saving-power` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: M. Heidegger, "The Question Concerning Technology" ("Die Frage nach der Technik", 1954), Closing discussion citing Hölderlin on danger and the saving power (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-ihde-embodiment-hermeneutic` · independent line `s-cx-techdiag-ihde-embodiment-hermeneutic` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: D. Ihde, Technology and the Lifeworld (1990), ch. 5, "Program One: A Phenomenology of Technics" (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-ihde-magnification-reduction` · independent line `s-cx-techdiag-ihde-magnification-reduction` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: D. Ihde, Technics and Praxis (1979); Technology and the Lifeworld (1990), Invariant structure of technological mediation (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-ihde-multistability` · independent line `s-cx-techdiag-ihde-multistability` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: D. Ihde, Technology and the Lifeworld (1990); Postphenomenology and Technoscience (2009), Multistability across cultural and practical contexts (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-illich-convivial-tools` · independent line `s-cx-techdiag-illich-convivial-tools` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: I. Illich, Tools for Conviviality (1973), ch. 2, "Convivial Reconstruction" (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-illich-counterproductivity` · independent line `s-cx-techdiag-illich-counterproductivity` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: I. Illich, Tools for Conviviality (1973); Medical Nemesis (1975), ch. 1, "Two Watersheds" (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-illich-radical-monopoly` · independent line `s-cx-techdiag-illich-radical-monopoly` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: I. Illich, Tools for Conviviality (1973), ch. 3, "The Multiple Balance", section on radical monopoly (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-peirce-abduction` · independent line `s-cx-techdiag-peirce-abduction` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: C. S. Peirce, Harvard Lectures on Pragmatism (1903); "A Neglected Argument" (1908), CP 5.189 (abductive inference schema) and CP 6.469 (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-peirce-community-of-inquiry` · independent line `s-cx-techdiag-peirce-community-of-inquiry` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: C. S. Peirce, "How to Make Our Ideas Clear" (1878); "Some Consequences of Four Incapacities" (1868), CP 5.407 and CP 5.311 (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-peirce-fallibilism` · independent line `s-cx-techdiag-peirce-fallibilism` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: C. S. Peirce, "The Scientific Attitude and Fallibilism" (c. 1897); "Questions Concerning Certain Faculties" (1868), CP 1.141-175 and CP 5.213-263 (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-simon-bounded-rationality` · independent line `s-cx-techdiag-simon-bounded-rationality` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: H. A. Simon, "A Behavioral Model of Rational Choice" (1955); The Sciences of the Artificial (1969/1996), Bounded attention, computational cost, and stale-information limits (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-simon-near-decomposability` · independent line `s-cx-techdiag-simon-near-decomposability` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: H. A. Simon, "The Architecture of Complexity" (Proc. Amer. Phil. Soc. 106, 1962); The Sciences of the Artificial (1969/1996), Hierarchy, near-decomposability, and timescale separation (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-simon-satisficing` · independent line `s-cx-techdiag-simon-satisficing` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: H. A. Simon, "A Behavioral Model of Rational Choice" (Quarterly Journal of Economics 69, 1955), Aspiration-level threshold and stopping rule (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-simondon-concretization` · independent line `s-cx-techdiag-simondon-concretization` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: G. Simondon, Du mode d'existence des objets techniques (1958), Part I ch. 1, "Genèse de l'objet technique", concretization and hypertrophy (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-simondon-open-machine` · independent line `s-cx-techdiag-simondon-open-machine` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: G. Simondon, Du mode d'existence des objets techniques (1958), Introduction & Part I ch. 1, margin of indeterminacy and open machines (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-simondon-technical-milieu` · independent line `s-cx-techdiag-simondon-technical-milieu` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: G. Simondon, Du mode d'existence des objets techniques (1958), Part I ch. 2, "Évolution de la réalité technique", associated milieu (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-stiegler-pharmakon` · independent line `s-cx-techdiag-stiegler-pharmakon` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: B. Stiegler, What Makes Life Worth Living: On Pharmacology (2010; trans. 2013), ch. 1, "The Pharmacology of the Spirit" (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-stiegler-proletarianization` · independent line `s-cx-techdiag-stiegler-proletarianization` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: B. Stiegler, For a New Critique of Political Economy (2010); Taking Care of Youth (2010), Proletarianization as loss of savoir-faire and savoir-vivre via automatisms (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-stiegler-tertiary-retention` · independent line `s-cx-techdiag-stiegler-tertiary-retention` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: B. Stiegler, Technics and Time, vol. 1 (1994) and vol. 3 (2001), Epiphylogenesis and tertiary retention conditioning primary/secondary retention (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-winner-artifacts-politics` · independent line `s-cx-techdiag-winner-artifacts-politics` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: L. Winner, "Do Artifacts Have Politics?" (Daedalus 109(1), 1980), pp. 121-136, two ways technical arrangements embody politics (from memory)
+
+Original text owed
+
+- `s-cx-techdiag-winner-infrastructural-lockin` · independent line `s-cx-techdiag-winner-infrastructural-lockin` · [tradition/tech-philosophy-diagnostic](../by-system/tradition.md)
+- Source: L. Winner, "Do Artifacts Have Politics?" (1980); The Whale and the Reactor (1986), On durable physical-institutional commitments and asymmetric social bearing (from memory)
 
 <span lang="und">the more you give to the protocol, the more the protocol supports you</span>
 

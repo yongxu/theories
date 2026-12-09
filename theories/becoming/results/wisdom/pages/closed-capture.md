@@ -4,7 +4,7 @@
 
 闭合的捕获：每一层都只读份额的回路
 
-**The law** ([record](../../records/closed-capture.md), recorded-checked). In a selection whose rule, and how the rule is read, are read from the share it selects, a loss unread by the loop leaves it locked however large the loss grows, and a change of the reading is absorbed; what leaves is a change of the law, such as a reading of what lies beyond the share.
+**The law** ([record](../../records/closed-capture.md), recorded-checked). In a selection whose rule, and how the rule is read, are read from the share it selects, a loss unread by the loop leaves it locked however large the loss grows, and a change of the reading is absorbed; what leaves is a change of the law, such as dependence on conditions outside the share.
 
 在规则及对规则的解读都从所选出份额读出的选择中，回路不读的损失不论多大都使它保持锁定，读法的改变被吸收；离开的是律的改变，例如对份额之外者的读取。
 
