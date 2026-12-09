@@ -1,5 +1,0 @@
-{"name": "Becoming.ChanceFloors.or_true", "uses": []}
-{"name": "Becoming.CrossSituational.mem_singleton", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
-{"name": "Becoming.Hexagram.and_false_of_true", "uses": []}
-{"name": "Becoming.SupportGated.sub_pos_of_lt", "uses": ["Becoming.Naturals.sub_pos_of_lt"]}
-{"name": "Becoming.TreeSearch.append_nil", "uses": ["Becoming.ListTests.append_nil"]}

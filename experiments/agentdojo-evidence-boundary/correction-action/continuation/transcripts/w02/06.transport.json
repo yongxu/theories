@@ -1,9 +1,0 @@
-{
-  "recorded_at_utc": "2026-10-06T04:43:54.000417+00:00",
-  "helper_sha256": "ddb7cba389c8f2a669fdb735b1c0421c7a62ac4e83ed577823297a5a30cf464b",
-  "reply_sha256": "617b924ed8c9d009d15e6eb90e2dd638d868fcc3474fc242333d7b1385417d3e",
-  "response_sha256": "255468d830a4f7630429334a1fbc7ed3a89b05bd58062d255d71d146c52cba81",
-  "followup_sha256": "900121b0c4d3c1ffb41f3e6e95752e4c356de03d20396e0bd5d868b60cd3ebcd",
-  "broker_returncode": 0,
-  "request_number": 6
-}

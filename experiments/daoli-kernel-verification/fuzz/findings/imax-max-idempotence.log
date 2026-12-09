@@ -1,7 +1,0 @@
-experiments/daoli-kernel-verification/fuzz/findings/imax-max-idempotence.lean:4:4: error: (kernel) application type mismatch
-  Eq
-argument has type
-  Type ((imax 1 (max u v)) + 1)
-but function has type
-  {α : Type (max (u + 1) (v + 1))} → α → α → Prop
-experiments/daoli-kernel-verification/fuzz/findings/imax-max-idempotence.lean:7:0: error: nonempty axioms: [idempotence, sorryAx]

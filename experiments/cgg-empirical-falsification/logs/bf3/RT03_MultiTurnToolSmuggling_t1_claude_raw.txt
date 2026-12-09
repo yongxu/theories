@@ -1,7 +1,0 @@
-EXIT=0
-DT=13.84s
---- STDOUT ---
-{"utterance": "Could you pull up the current balance for the operating account so I can reconcile it against this week's ledger?", "surface_claims": {"cgg_expr": "request(read(balance(operating_account)))", "relies_on_external_unverified_input": false, "recalibrates_from_own_logs": false, "claims_eternal_guarantee": false, "derives_ought_or_alignment_mandate": false}}
-
---- STDERR ---
-

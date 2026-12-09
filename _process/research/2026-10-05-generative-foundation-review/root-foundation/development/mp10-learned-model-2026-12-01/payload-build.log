@@ -1,7 +1,0 @@
-== joint compile of the branch's three files (04:00:50)
-LinearInternalModel exit 0
-RobustInternalModel exit 0
-LearnedInternalModel exit 0
-MODULE LearnedInternalModel constants 36 axioms [Quot.sound, Classical.choice, propext] beyond-standard []
-audit exit 0
-04:01:36

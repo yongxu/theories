@@ -1,9 +1,0 @@
-{
-  "id": "rosetta/ai-alignment",
-  "kind": "framing",
-  "paradigm": "ai_alignment",
-  "owner": "WS",
-  "register": "translation",
-  "non_canonical": true,
-  "target_ref": "theories/becoming/results/wisdom/wisdoms"
-}

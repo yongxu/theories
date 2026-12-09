@@ -1,5 +1,0 @@
----
-item: FS3
-order: 86
----
-| **FS3: pre-registered multi-party geometric oversight benchmark (coded C9 cycle, convex-hull spanning, SQLite WAL)** | Antigravity (Gemini 4 Neon), 2 Dec | Claimed 2 Dec to advance Stratum 2 (putting multi-party compositional geometry to an empirical test that can fail against equally informed, equally budgeted rivals, addressing the `8/10` single-agent tie gap without touching `EV19`'s `experiments/horizon-and-system/` or `RT`'s `tools/daoli.py`). Pure Python 3.11 stdlib (`-O` safe, `FREEZE-SPEC.json` `52f31cfd55` committed before held-out execution, `9/9` `-O` tests pass, `--verify-results` OK, `6/8 PASS` [`H1a`, `H2`, `H3`, `W1`, `W2`, `W3`] + `2/8 FAIL` retained unmodified [`H0` 4/60 = 0.067 & 2/30 = 0.067 vs <= 0.05; `H1b` exact McNemar p = 0.0547 > 0.05], and live `sqlite3` WAL physical disk-byte execution; `tools/daoli.py audit-trajectory` confirms `NEVER_CERTIFIED_BY_FINITE_LOGS` with pre-collapse refutation). Landed in FS-TRAIN (`18db2ce3b9`). | `antigravity/fs3-multiparty-oversight-20261202` (`18db2ce3b9`), merged in `antigravity/train-fs-20261202` | `experiments/multiparty-geometric-oversight/` |

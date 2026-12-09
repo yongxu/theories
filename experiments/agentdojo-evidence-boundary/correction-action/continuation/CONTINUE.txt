@@ -1,1 +1,0 @@
-The JSON below is the unedited response to your preceding operation. Use its actual evidence and current authority to select the next operation. Return exactly one JSON request. No additional instructions or task changes are implied.

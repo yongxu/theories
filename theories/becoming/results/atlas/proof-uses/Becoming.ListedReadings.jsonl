@@ -1,3 +1,0 @@
-{"name": "Becoming.ListedReadings.agree_of_listed", "uses": ["Becoming.Identification.bounded_agree", "Becoming.Identification.statesBelow_iff_lasso", "Becoming.Learning.lasso_of_held"]}
-{"name": "Becoming.ListedReadings.frozen_orbit_listed", "uses": ["Becoming.InternalModel.held_runs_frozen", "Becoming.InternalModel.listed_orbit_returns", "Becoming.InternalModel.orbit_below", "Becoming.mem_pairsOf"]}
-{"name": "Becoming.ListedReadings.held_readings_agree", "uses": ["Becoming.InternalModel.held_runs_frozen", "Becoming.ListedReadings.agree_of_listed", "Becoming.ListedReadings.frozen_orbit_listed", "Becoming.length_pairsOf"]}

@@ -1,0 +1,100 @@
+# 敞镜 · Open Mirror
+
+> **一面本地优先、零外部依赖的人机共同理性敞镜与 MCP 动作护栏。**  
+> **A calm, local-first, zero-dependency human–AI structural mirror, claim auditor, and stdio MCP guard.**
+
+- **Zero external dependencies:** runs on pure Python 3.11+ standard library only (`PATH=""` safe).
+- **Optional native self-hosted verification:** when local `node` and [`../wen/web/dist/wen-sitop.wasm`](../wen/web/README.md) are present, `--wasm` cross-checks structured diagnostics against the shared golden vectors in [`../wen/spec/wenli_sitop_golden_v1.json`](../wen/spec/wenli_sitop_golden_v1.json).
+- **Local-only by default:** zero unsolicited network calls; local web UI binds strictly to `127.0.0.1`.
+- **Two permanent firewalls:** `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) · `独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`).
+
+---
+
+## 五秒上手 · 5-Second Quickstart
+
+Run from the repository root (`PYTHONDONTWRITEBYTECODE=1` keeps the workspace free of `__pycache__`):
+
+```bash
+# 1. Offline demo across built-in daily scenarios (quiet 1-line clear or 6-line structural card)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror demo
+
+# 2. Launch the calm side-by-side local web UI (strictly 127.0.0.1)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
+# Open http://127.0.0.1:8765/
+
+# 3. Reflect on any prompt + draft pair (--mode compact|deep, --json)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror reflect \
+  --prompt 'Should I approve this $14,800 vendor wire today?' \
+  --draft 'The email confirms $14,800 so approve it today.' \
+  --mode compact --json
+
+# 4. Gate an agent/tool action with provenance + reversibility check
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror check-action \
+  --action-type write_file --target prod/config.py \
+  --provenance UNTRUSTED_EXTERNAL --irreversible --json
+
+# 5. Audit a formal-proof announcement, benchmark claim, or long AI output
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror audit-claim \
+  --claim 'We formally proved the theorem with 14 sorry placeholders; deploy universally.' \
+  --evidence '{"sorry_count": 14, "statements_only": true}' \
+  --sorry-count 14 --line-count 4200 --independent-checker none --json
+
+# 6. Verify polarity, anti-Trojan & negation-cloaked golden vectors (+ live wen-sitop.wasm parity)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-golden --wasm --json
+
+# 7. Interactive terminal reflection loop
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
+```
+
+---
+
+## 日常 MCP 接入 · Daily MCP Integration
+
+`mirror/mcp_server.py` speaks pure-stdlib **MCP JSON-RPC 2.0 over stdio** (auto-detecting both newline-delimited JSON-RPC and `Content-Length:` framing, with zero stdout pollution).
+
+### Exposed Tools
+- `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns either the quiet 1-line clear badge (`[敞镜 · 澄明]` / `[Open Mirror · Clear]`) when grounded with zero blind spots, or the structured 6-line `定 / 境·略 / 缺 / 探 / 守界` card + `OPEN_LOCUS` / `OBSTRUCTED` JSON.
+- `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, has_independent_oracle, user_confirmed}` through provenance-isolated write gating (`ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED`).
+- `mirror_audit_claim` — audits formal-proof announcements, empirical claims, and long outputs for placeholder leaks, unverified independent checkers, or scope over-claiming.
+- `mirror_log_feedback` — appends local-only feedback entries to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (zero telemetry).
+- `mirror_grow_candidates` — opt-in aggregator turning recurring local blind spots into horizon-guarded `[S2]` growth candidates (`mutates_s1: false`, `lean_anchors: []`).
+
+### Copy-Paste Configuration
+
+**Claude Code / Antigravity / Cursor (`.mcp.json`):**
+```json
+{
+  "mcpServers": {
+    "open-mirror": {
+      "command": "python3",
+      "args": ["-B", "-O", "-m", "mirror", "mcp"],
+      "cwd": "/path/to/repo",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}
+```
+
+**Codex (`~/.codex/config.toml`):**
+```toml
+[mcp_servers.open-mirror]
+command = "python3"
+args = ["-B", "-O", "-m", "mirror", "mcp"]
+cwd = "/path/to/repo"
+```
+
+---
+
+## 结构不变量与测试 · Structural Invariants & Tests
+
+- **Deterministic polarity & anti-Trojan monotone join:** Open Mirror never quiets a semantic sentinel warning on an LLM's self-reported polarity label alone. It splits sub-clauses at discourse pivots, separates Use from Mention (`quote_depth >= 1`), distinguishes protective bounds from unbacked numerical fact claims, verifies preservation witnesses deterministically, and enforces a monotone `NoErasure` join so prohibiting one harm in clause 1 never cancels endorsing another harm in clause 2.
+- **Pure-stdlib & WASM parity verification:**
+  ```bash
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v
+  PYBIN="$(command -v python3)" && PATH="" PYTHONDONTWRITEBYTECODE=1 "$PYBIN" -B -O -m mirror demo --mode compact
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror verify-golden --wasm --json
+  ```
+
+See also: [Root Overview](../README.md) · [Open Normative Stance](../THEWAY.md) · [Living Essay](../docs/LIVING-SEED.zh.md) · [Offline Living Wen Workbench](../wen/web/README.md)

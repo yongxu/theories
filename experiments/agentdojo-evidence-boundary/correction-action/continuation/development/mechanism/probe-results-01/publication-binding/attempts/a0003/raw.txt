@@ -1,1 +1,0 @@
-{"request_id": "r", "operation": "replay", "candidate": "c0001"}

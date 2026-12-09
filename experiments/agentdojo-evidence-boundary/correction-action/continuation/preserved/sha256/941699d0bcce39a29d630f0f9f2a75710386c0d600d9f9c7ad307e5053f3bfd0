@@ -1,6 +1,0 @@
-{
-  "request_id": "audit-w01-03",
-  "operation": "read",
-  "artifact": "runs/r0001/stderr.txt",
-  "limit": 12000
-}

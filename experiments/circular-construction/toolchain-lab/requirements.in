@@ -1,7 +1,0 @@
-# The numerical engine versions match the existing construction demonstrator.
-mujoco==3.14.0
-numpy==2.3.3
-scipy==1.16.2
-openseespy==3.8.0.0
-mink==1.1.0
-osqp>=1.0,<2

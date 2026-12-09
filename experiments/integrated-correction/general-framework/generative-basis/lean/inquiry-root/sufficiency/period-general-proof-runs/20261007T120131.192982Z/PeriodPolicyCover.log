@@ -1,6 +1,0 @@
-'Generative.InquirySufficiency.PeriodPolicyCover.localWins' does not depend on any axioms
-'Generative.InquirySufficiency.PeriodPolicyCover.child_read_bound' does not depend on any axioms
-'Generative.InquirySufficiency.PeriodPolicyCover.child_advance_bound' does not depend on any axioms
-'Generative.InquirySufficiency.PeriodPolicyCover.policy_covered' does not depend on any axioms
-'Generative.InquirySufficiency.PeriodPolicyCover.local_is_original' does not depend on any axioms
-'Generative.InquirySufficiency.PeriodPolicyCover.winning_residual_covered' does not depend on any axioms

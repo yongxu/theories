@@ -1,6 +1,0 @@
-'KeptSupport.history' does not depend on any axioms
-'KeptSupport.alike_withholds_forever' does not depend on any axioms
-'KeptSupport.waiting_without_renewal_loses_support' depends on axioms: [propext, Quot.sound]
-'KeptSupport.historyWith' does not depend on any axioms
-'KeptSupport.historyWith_waits' does not depend on any axioms
-'KeptSupport.renewing_holder_stays_live' depends on axioms: [propext, Quot.sound]

@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-structure-checks/20261007T221307.837907Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 62,
-  "total_declaration_audits": 74,
-  "total_standard_axiom_audits": 12
-}

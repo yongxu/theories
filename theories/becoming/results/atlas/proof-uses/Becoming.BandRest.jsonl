@@ -1,2 +1,0 @@
-{"name": "Becoming.BandRest.keeps_one_way", "uses": ["Becoming.Lasting.orbit_mono", "Becoming.Law.orbit_shift"]}
-{"name": "Becoming.BandRest.rests_on_band", "uses": ["Becoming.BandRest.keeps_one_way", "Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.LastChange.still_within", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_antitone"]}

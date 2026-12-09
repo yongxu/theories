@@ -1,5 +1,0 @@
-# Row MP12: confirm read
-
-Your findings 1 and 2 were applied in your words: the module's header (now titled "A finite record fixes the readings of a held regulator with listed parts", with "given two distinct reading values" and `Identification.prefix_short` cited, and "the internal and active parts follow a map with no external argument"), and the docstring of `frozen_orbit_listed` (the start made explicit). The record id now matches the title (`a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts`, in `drafts/record.json` and `drafts/home-paragraph.md`). The coordinator rewrote the README bullet in the section's plainer style: `drafts/readme-bullet-final.md`. Rebuilt: three theorems, empty axiom reports.
-
-Read only. Check the header, the docstring, and the new README bullet against the Lean (and against `Identification` for the first sentence of the bullet), and that the id change left no stale reference in your drafts. Answer briefly: a verdict line, then each sentence that says more, less or other than the Lean, with your proposed wording.

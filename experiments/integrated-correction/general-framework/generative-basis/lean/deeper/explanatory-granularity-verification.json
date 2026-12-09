@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-granularity-checks/20261008T181446.359434Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 175,
-  "total_declaration_audits": 279,
-  "total_standard_axiom_audits": 104
-}

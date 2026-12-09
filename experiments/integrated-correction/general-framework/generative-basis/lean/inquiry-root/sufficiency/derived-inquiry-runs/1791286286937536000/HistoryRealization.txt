@@ -1,7 +1,0 @@
-'Generative.Deeper.append_nil_constructive' does not depend on any axioms
-'Generative.Deeper.append_assoc_constructive' does not depend on any axioms
-'Generative.Deeper.history_trace_iff' does not depend on any axioms
-'Generative.Deeper.history_from_empty_iff' does not depend on any axioms
-'Generative.Deeper.history_feasible_iff' does not depend on any axioms
-'Generative.Deeper.process_language_prefix_closed' does not depend on any axioms
-'Generative.Deeper.process_language_exact_history_realization' does not depend on any axioms

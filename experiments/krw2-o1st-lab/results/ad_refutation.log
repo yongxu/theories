@@ -1,6 +1,0 @@
-k=3 D=9 (formula 9) L=96 min_excess(i=0 edges)=[-1.0, -1.0] k-4=-1 every_legit_leaf=True dp_agrees=True mass<=2^-2k=True cost/length in [0.857143, 0.888889] t=0.0s
-k=4 D=10 (formula 10) L=296 min_excess(i=0 edges)=[0.0, 0.0] k-4=0 every_legit_leaf=True dp_agrees=True mass<=2^-2k=True cost/length in [1.0, 1.0] t=0.01s
-k=5 D=13 (formula 13) L=992 min_excess(i=0 edges)=[1.0, 1.0] k-4=1 every_legit_leaf=True dp_agrees=True mass<=2^-2k=True cost/length in [1.076923, 1.090909] t=0.08s
-k=6 D=14 (formula 14) L=2784 min_excess(i=0 edges)=[2.0, 2.0] k-4=2 every_legit_leaf=True dp_agrees=True mass<=2^-2k=True cost/length in [1.142857, 1.166667] t=0.33s
-k=7 D=15 (formula 15) L=7168 min_excess(i=0 edges)=[3.0, 3.0] k-4=3 every_legit_leaf=True dp_agrees=True mass<=2^-2k=True cost/length in [1.2, 1.230769] t=2.9s
-python3 -B -O ad_refutation.py  3.14s user 0.13s system 81% cpu 3.994 total

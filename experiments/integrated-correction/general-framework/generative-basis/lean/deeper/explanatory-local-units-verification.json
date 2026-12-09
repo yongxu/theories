@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-local-units-checks/20261007T225438.405152Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 105,
-  "total_declaration_audits": 128,
-  "total_standard_axiom_audits": 23
-}

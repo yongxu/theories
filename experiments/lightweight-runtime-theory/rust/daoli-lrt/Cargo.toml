@@ -1,8 +1,0 @@
-[package]
-name = "daoli-lrt"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-description = "Zero-float, #![no_std], #![forbid(unsafe_code)] Live Duality lightweight alignment runtime (PP7)"
-
-[dependencies]

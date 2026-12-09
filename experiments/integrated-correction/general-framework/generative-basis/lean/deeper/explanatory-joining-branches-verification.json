@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-branches-checks/20261008T130611.816353Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 166,
-  "total_declaration_audits": 223,
-  "total_standard_axiom_audits": 57
-}

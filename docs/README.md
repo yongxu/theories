@@ -1,0 +1,30 @@
+# 文档与论文 · Docs & Papers
+
+> **面向人类读者的双语入口：一体之言、核心数学导览、公开论文与共同署名。**  
+> **Human-readable bilingual entry point: the flagship essay, formal kernel guide, primary papers, and shared commons attribution.**
+
+---
+
+## 核心导读 · Core Reading
+
+| 文档 | 语言 | 内容 |
+| :--- | :---: | :--- |
+| [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言（Flagship Essay）**：万物皆情境收窄算子、同异之镜、AI 对齐与敞明灯塔的完整双语叙事 |
+| [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱母结构（观盲 · 存耗 · 合阻 · 展开）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
+| [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
+
+## 主论文 · Primary Papers
+
+- **Real-LLM Alignment Walls & Resident Guard (5 open-weight families, 36 checkpoints, honest defeats included):**  
+  [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
+- **组合对齐的统一形式化理论（Unified Theory of Compositional Alignment）：**  
+  [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md)
+
+## 现场核验入口 · Verify Offline Yourself
+
+- **公开规范立场（`独 ⊭`）：** [`../THEWAY.md`](../THEWAY.md)
+- **离线自证活文浏览器与 CLI：** [`../wen/web/README.md`](../wen/web/README.md)
+- **日常敞镜（Open Mirror）CLI / Web / MCP：** [`../mirror/README.md`](../mirror/README.md)
+- **凝练 Lean 4 零隐藏公理主干：** [`../formal/`](../formal/)
+- **实证与公开败绩总簿：** [`../empirical/TESTS.md`](../empirical/TESTS.md) · [`../empirical/TESTS.zh.md`](../empirical/TESTS.zh.md)
+- **完整历史档案：** 封存于本地只读 git 标签 `archive/v1-final`（零删除，随时可通过 `git show archive/v1-final:<path>` 核查）。

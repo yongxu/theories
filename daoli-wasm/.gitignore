@@ -1,6 +1,0 @@
-/target/
-**/target/
-web/dist/
-web/pkg/
-*.wasm.tmp
-.DS_Store

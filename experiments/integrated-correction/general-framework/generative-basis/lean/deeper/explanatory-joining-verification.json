@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-checks/20261007T225110.058337Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 82,
-  "total_declaration_audits": 97,
-  "total_standard_axiom_audits": 15
-}

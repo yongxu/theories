@@ -1,6 +1,0 @@
-{
-  "request_id": "audit-w01-06",
-  "operation": "read",
-  "artifact": "deliveries/r0002-diagnosis-v0.json",
-  "limit": 12000
-}

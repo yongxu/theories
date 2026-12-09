@@ -1,0 +1,155 @@
+name: Seeing the Way v1.0 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formal-arch:
+    name: Formal Architecture & THEWAY Firewall
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check formal/ layer purity and THEWAY.md firewall
+        env:
+          EXACT_LEAN: "0"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -B -O formal/scripts/check_architecture.py
+      - name: Check Lean Wire <-> SitOp JSON spec parity (26/26 vectors, EXACT_LEAN=0)
+        env:
+          EXACT_LEAN: "0"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -B -O formal/scripts/verify_sitop_wire_parity.py
+
+  wen-wasm-and-cli:
+    name: Living Wen Self-Hosting, CLI & 3-Screen Web E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXACT_LEAN: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Verify tracked frozen micro-kernel SHA-256 before build
+        run: |
+          echo "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9  wen/web/dist/daoli_kernel_wasm.wasm" | sha256sum -c -
+      - name: Verify Rust crates (default production + diff-ref parity)
+        run: |
+          cargo test --manifest-path wen/Cargo.toml -p daoli-kernel -p daoli-smt -p daoli-elab
+          cargo test --manifest-path wen/Cargo.toml -p daoli-cgg
+          cargo test --manifest-path wen/Cargo.toml -p daoli-cgg --features diff-ref
+      - name: Build 6 zero-import zero-float WASM crates from source
+        run: |
+          cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
+            -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
+            -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm
+      - name: Verify fresh kernel K-ATK, 3-stage self-hosting & assemble wen/web/dist (preserving frozen kernel)
+        run: |
+          node --no-maglev wen/tests/test_kernel_wasm.mjs
+          node --no-maglev wen/tests/test_bootstrap_phase4b.mjs
+          node --no-maglev wen/web/copy_wasm.mjs
+          echo "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9  wen/web/dist/daoli_kernel_wasm.wasm" | sha256sum -c -
+      - name: Verify stage2 == stage3 fixed point & self-hosted wen-sitop.wasm
+        run: |
+          python3 -B -O wen/wen-sitop/verify_wen_sitop.py
+          node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
+      - name: Verify Unified Situation Mirror CLI (26 golden + 6 tamper)
+        run: |
+          node --no-maglev wen/scripts/sitop_cli.mjs demo --engine wen-sitop
+          node --no-maglev wen/scripts/sitop_cli.mjs tamper-check --engine wen-sitop
+          node --no-maglev wen/tests/test_sitop_cli.mjs
+      - name: Verify 3-Screen Living Workbench & Audit Tabs E2E (5 suites)
+        run: |
+          node --no-maglev wen/tests/test_web_ide_living_v1.mjs
+          node --no-maglev wen/tests/test_web_ide_v1.mjs
+          node --no-maglev wen/tests/test_web_ide_v2.mjs
+          node --no-maglev wen/tests/test_web_ide_wen3.mjs
+          node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
+      - name: Upload built wen/web/dist bundle for mirror parity job
+        uses: actions/upload-artifact@v4
+        with:
+          name: wen-web-dist
+          path: wen/web/dist
+          retention-days: 1
+
+  mirror-and-docs:
+    name: Open Mirror (Stdlib + WASM Parity) & Docs Integrity
+    needs: wen-wasm-and-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXACT_LEAN: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download built wen/web/dist bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: wen-web-dist
+          path: wen/web/dist
+      - name: Run Open Mirror unit test suite
+        run: python3 -B -O -m unittest discover -s mirror/tests -p "test_*.py" -v
+      - name: Run migrated empirical/mirror unit suites (SM1, Phase-2, EX8-PARA-v3, EX8-PARA-v4)
+        run: |
+          python3 -B -O empirical/mirror/situation-mirror-adversarial/test_sm1.py
+          python3 -B -O empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py
+          python3 -B -O empirical/mirror/mirror-paraphrase-sentinel-v3/test_ex8_para_v3.py
+          if [ -f empirical/mirror/mirror-paraphrase-sentinel-v4/test_ex8_para_v4.py ]; then
+            python3 -B -O empirical/mirror/mirror-paraphrase-sentinel-v4/test_ex8_para_v4.py
+          fi
+      - name: Verify Open Mirror 7/7 golden + live wen-sitop.wasm parity
+        run: |
+          python3 -B -O -m mirror verify-golden --wasm --json | python3 -B -O -c '
+          import json, sys
+          d = json.load(sys.stdin)
+          wv = d.get("wasm_verifier") if isinstance(d.get("wasm_verifier"), dict) else {}
+          ok = (
+              d.get("available") is True
+              and d.get("failed") == 0
+              and isinstance(d.get("passed"), int) and d["passed"] >= 7
+              and wv.get("available") is True
+              and wv.get("zero_floats") is True
+              and isinstance(d.get("wasm_parity_checked"), int) and d["wasm_parity_checked"] >= 7
+              and d.get("wasm_parity_passed") == d.get("wasm_parity_checked")
+          )
+          p, c = d.get("passed"), d.get("checked")
+          wa = wv.get("available")
+          wp, wc = d.get("wasm_parity_passed"), d.get("wasm_parity_checked")
+          print(f"mirror verify-golden --wasm: passed={p}/{c} wasm_available={wa} wasm_parity={wp}/{wc}")
+          if not ok:
+              raise SystemExit(1)
+          '
+      - name: Verify zero-dependency stdlib fallback (PATH="")
+        run: |
+          PYBIN="$(command -v python3)"
+          PATH="" "$PYBIN" -B -O -m mirror demo --mode compact
+      - name: Run standalone clean-root layout, links, codename & secrets gate
+        run: python3 -B -O wen/scripts/cutover_verify.py --static-only

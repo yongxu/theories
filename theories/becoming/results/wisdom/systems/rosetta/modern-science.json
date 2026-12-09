@@ -1,9 +1,0 @@
-{
-  "id": "rosetta/modern-science",
-  "kind": "framing",
-  "paradigm": "modern_science",
-  "owner": "WS",
-  "register": "translation",
-  "non_canonical": true,
-  "target_ref": "theories/becoming/results/wisdom/wisdoms"
-}

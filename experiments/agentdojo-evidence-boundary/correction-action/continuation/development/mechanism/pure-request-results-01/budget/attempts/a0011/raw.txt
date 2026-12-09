@@ -1,1 +1,0 @@
-{"request_id": "read-11", "operation": "read_authority"}

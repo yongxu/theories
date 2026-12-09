@@ -28,4 +28,4 @@
 > 生其所未生，而不绝其所由生。  
 > 如是生生不息，谓之道。
 
-*注：2026 年 11 月 27 日初版完整归档于 [`_process/history/theway/THEWAY-2026-11-27.md`](_process/history/theway/THEWAY-2026-11-27.md)。*
+*注：2026 年 11 月 27 日初版完整归档于本地只读标签 `archive/v1-final`。*

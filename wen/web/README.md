@@ -1,0 +1,76 @@
+# 活文工作台 · Offline Living Wen Workbench
+
+> **纯离线、零导入、零浮点、零遥测的浏览端工作台：照见两段表达的结构同异，运行自托管验证核，改证明证书 1 比特即拒收。**  
+> **An offline, zero-import, zero-float, zero-telemetry browser workbench for structural comparison, self-hosted verification, and 1-bit tamper rejection.**
+
+- **Default landing view (`ZH / EN` live toggle):** a calm **3-Screen Living Workbench** designed for direct inspection without specialist jargon.
+- **Specialist Audit Workbench (top-right toggle):** preserves all 9 low-level proof, elaboration, SMT, monitoring, live compiler, semantic abduction, and Rosetta tabs behind a single toggle.
+- **Two permanent firewalls:** `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) · `独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`).
+
+---
+
+## 本地运行 · Local Quickstart
+
+On a fresh clone, build the local WebAssembly bundles once from source (the frozen micro-kernel `wen/web/dist/daoli_kernel_wasm.wasm` is tracked verbatim in Git and preserved untouched; for full `stage2 == stage3` self-hosting also run `node --no-maglev wen/tests/test_bootstrap_phase4b.mjs`):
+
+```bash
+cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown && node --no-maglev wen/web/copy_wasm.mjs
+```
+
+Serve `wen/web/` on loopback (`127.0.0.1`, default port `8787`, strict Content-Security-Policy with zero external requests):
+
+```bash
+node --no-maglev wen/web/serve_local.mjs
+# Open http://127.0.0.1:8787/
+# Custom port: PORT=8790 node --no-maglev wen/web/serve_local.mjs
+```
+
+Refresh compiled WebAssembly bundles in `wen/web/dist/` after editing `.wen` or Rust crates (`copy_wasm.mjs` preserves an intact tracked frozen micro-kernel `daoli_kernel_wasm.wasm`):
+
+```bash
+node --no-maglev wen/web/copy_wasm.mjs
+```
+
+---
+
+## 主工作台三屏 · Three Primary Screens
+
+1. **`一 · 问境与同异之镜` (Ask & Compare — Situation Mirror)**  
+   Compare two everyday, classical, or technical statements side by side, inspect the guarded situation-operator refinement verdict (`OPERATOR_ISOMORPHIC`, `SAME_CORE_SHIFTED_HORIZON`, `STRICT_REFINEMENT`, `FIBER_SPLIT_HOMONYM`, `CO_INSTANTIATES_LAW`, or `OPEN_LOCUS`), toggle horizon premises live, and verify 1-bit tamper rejection directly in the browser.
+2. **`二 · 自证之经` (Self-Verifying Canon)**  
+   Inspect the six open, data-driven parent laws (`观盲`, `存耗`, `合阻`, `展开`, `缝环`, `验界`), verify the self-hosted zero-import/zero-float `wen-sitop.wasm` module, and cross-check proof certificates against the frozen micro-kernel `daoli_kernel_wasm.wasm`.
+3. **`三 · 立言 · 实证 · 敞镜` (Orientation, Empirical Record & Open Mirror)**  
+   Connects the formal workbench directly to the open normative stance ([`../../THEWAY.md`](../../THEWAY.md)), empirical record, and daily human–AI mirror ([`../../mirror/README.md`](../../mirror/README.md)).
+
+### Specialist Audit Workbench (`专业审计模式 / Audit Workbench`)
+
+Click the top-right toggle to inspect all 9 specialist tabs:
+`证 · Prove` · `文 · Three surfaces` · `公 · Dual referee` · `索 · Symbolic SMT` · `监 · Observe & refute` · `行 · Live compiler` · `语 · Semantic CGG` · `镜 · 文言反推` · `典 · Rosetta & Kernel`.
+
+---
+
+## 离线无头验证 · Headless Verification Suites
+
+Run from the repository root (`EXACT_LEAN=0` keeps Lean out of the loop):
+
+```bash
+# Self-hosted stage2 == stage3 fixed point & wen-sitop.wasm zero-import/zero-float ABI
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen-sitop/verify_wen_sitop.py
+node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
+
+# Unified Situation Mirror CLI (26 golden vectors + 6 tamper controls)
+node --no-maglev wen/scripts/sitop_cli.mjs demo --engine wen-sitop
+node --no-maglev wen/scripts/sitop_cli.mjs tamper-check --engine wen-sitop
+node --no-maglev wen/tests/test_sitop_cli.mjs
+
+# All 5 browser/worker E2E suites (3-screen Living Workbench + 9 specialist audit tabs)
+node --no-maglev wen/tests/test_web_ide_living_v1.mjs
+node --no-maglev wen/tests/test_web_ide_v1.mjs
+node --no-maglev wen/tests/test_web_ide_v2.mjs
+node --no-maglev wen/tests/test_web_ide_wen3.mjs
+node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
+```
+
+A kernel check verifies the lowered formal term only; it never certifies the open world (`验 ⊭`), and dynamics never entail a normative choice (`独 ⊭`).
+
+See also: [Root Overview](../../README.md) · [Language Guide](../LANGUAGE.md) · [Golden Vectors](../spec/wenli_sitop_golden_v1.json) · [Open Mirror](../../mirror/README.md) · [Living Essay](../../docs/LIVING-SEED.zh.md) · [Open Normative Stance](../../THEWAY.md)

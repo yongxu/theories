@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/acquired-support-use-checks/20261008T112000.799032Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 38,
-  "total_declaration_audits": 70,
-  "total_standard_axiom_audits": 32
-}

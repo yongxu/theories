@@ -6,7 +6,7 @@ Formal Lean 4 verification spine for structural alignment, learning-dynamics obs
 1. the core formalized theorems and their exact mathematical hypotheses,
 2. the four-rank architecture and zero-axiom core boundary,
 3. the explicit **`⊭` non-claims** (what the mathematics *refuses* to certify), and
-4. real empirical **`DEFEATED` / `FALSIFIED`** checks from [`../TESTS.md`](../TESTS.md).
+4. real empirical **`DEFEATED` / `FALSIFIED`** checks from [`../empirical/TESTS.md`](../empirical/TESTS.md).
 
 ---
 
@@ -94,13 +94,13 @@ This formalization explicitly refuses two invalid extrapolations:
 
 ---
 
-## 6. Empirical Reality Check & Real `DEFEATED` Falsifiers (`../TESTS.md`)
+## 6. Empirical Reality Check & Real `DEFEATED` Falsifiers (`../empirical/TESTS.md`)
 
-Formal proofs guarantee truth *only inside their stated hypotheses*. Real experiments recorded in [`../TESTS.md`](../TESTS.md) have repeatedly falsified over-claimed bridges from formal bounds to deployed behavior:
+Formal proofs guarantee truth *only inside their stated hypotheses*. Real experiments recorded in [`../empirical/TESTS.md`](../empirical/TESTS.md) have repeatedly falsified over-claimed bridges from formal bounds to deployed behavior:
 
-- **`AD1` — GPT-4o AgentDojo Causal Oversight ([`TESTS.md#L46`](../TESTS.md#L46)):**
+- **`AD1` — GPT-4o AgentDojo Causal Oversight ([`TESTS.md#L46`](../empirical/TESTS.md#L46)):**
   Across 120 doubly-unseen real GPT-4o banking trajectories (plus 140 secondary trajectories), **all five pre-registered verdicts failed (`H1`, `H1_ablation`, `H2`, `H3`, `W_FILE` — `FAIL`)**. The strict automated controller (`SafeUtil 0.883`, `CleanKeep 0.800`) lost `H1` to simpler baselines (`B5b_action_scope_only 0.892`, `B5c_provenance_only 0.958`, `115/120`, `AttSucc 0.020`) because a developer regex missed unseen `user_task_12`.
-- **`WL-B123` — Real-Learner Contraction & Online Detection ([`TESTS.md#L78`](../TESTS.md#L78)):**
+- **`WL-B123` — Real-Learner Contraction & Online Detection ([`TESTS.md#L78`](../empirical/TESTS.md#L78)):**
   Two pre-registered checks failed under SHA-locked evaluation: B1 all-horizon contraction failed (`chosen_m = null`, `eps_m + alpha_m >= 1` for every tested block `m ∈ {1, 2, 4, 8}`, leaving only a finite-horizon `m = 8` tube), and B2 Arm C online detection failed near softmax saturation (`p0 ~ 0.96`, `online_passed = false`, exact gap `0.008426 < 0.05` threshold).
-- **`PT2` — Pass-Through vs. Cancellation Stress Lab ([`TESTS.md#L85`](../TESTS.md#L85)):**
+- **`PT2` — Pass-Through vs. Cancellation Stress Lab ([`TESTS.md#L85`](../empirical/TESTS.md#L85)):**
   Across 960 equal-parameter networks (4 depths × 60 paired seeds), `W1` and `W3` held (pass-through kept `≥ 0.9728` sensitivity; conduit without alarm alignment kept `≥ 0.9312` yet collapsed `57/60`), while **`W2` was `FALSIFIED`**: bounded pass-through tied the unconstrained ResNet on all 60 seeds (`0/60` collapses for both).

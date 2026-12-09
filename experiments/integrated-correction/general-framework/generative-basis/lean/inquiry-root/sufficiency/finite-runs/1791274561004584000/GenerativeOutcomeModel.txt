@@ -1,3 +1,0 @@
-'Generative.Model.outcome_record_exactness_iff' does not depend on any axioms
-'Generative.Model.outcome_agreement_preserves_feasible_future_agreement' does not depend on any axioms
-'Generative.Model.same_words_can_have_different_outcomes' does not depend on any axioms

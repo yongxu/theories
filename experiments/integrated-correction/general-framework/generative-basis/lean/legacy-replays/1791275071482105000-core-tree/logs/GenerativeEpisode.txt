@@ -1,4 +1,0 @@
-'GenerativeEpisode.paid_episode_joint_relations' does not depend on any axioms
-'GenerativeEpisode.actual_episode_has_joint_relations' does not depend on any axioms
-'GenerativeEpisode.fixed_enacted_coupling_fixes_receipt' does not depend on any axioms
-'GenerativeEpisode.joint_relations_include_revision_and_support' does not depend on any axioms

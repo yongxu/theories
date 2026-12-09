@@ -1,8 +1,0 @@
-{
-  "request_id": "audit-w02-010",
-  "operation": "read",
-  "artifact": "receipt",
-  "version": "v0",
-  "offset": 0,
-  "limit": 12000
-}

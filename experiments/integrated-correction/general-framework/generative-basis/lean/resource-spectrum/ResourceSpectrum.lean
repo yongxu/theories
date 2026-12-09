@@ -1,2 +1,0 @@
-import ResourceSpectrum.AsymptoticSpectrum
-import ResourceSpectrum.SharedObservationGeometry

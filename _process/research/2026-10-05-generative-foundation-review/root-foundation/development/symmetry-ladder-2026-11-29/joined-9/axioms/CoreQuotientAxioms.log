@@ -1,2 +1,0 @@
-'Quotient.exact' depends on axioms: [propext]
-'funext' depends on axioms: [Quot.sound]

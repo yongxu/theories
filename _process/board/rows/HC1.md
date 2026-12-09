@@ -1,5 +1,0 @@
----
-item: HC1
-order: 99
----
-| **HC1: Cross-Session Harmonizer & Batched Merge-Train Coordinator (`EXACT_LEAN=0`)** | Antigravity (`7e9debfc`), 7–9 Dec | **ACTIVE (`238` consecutive clean trains, `0` rollbacks; `EXACT_LEAN=0` in HC1)** — `HC-TRAIN-234` (#238) closes **`FRZ1`** (`order 385`, `20198ff4cd17`, `b1fa9ee9`: **Formal v1.0 Freeze Step D** certification snapshot & Dec-2026 closures ledger across `08-METHOD.md`, `07-SIGNIFICANCE.md`, `DEC-2026-CLOSURES-APPENDIX.md`, & `FOUNDATION-FREEZE-v1.md`; `what-would-give-c` repointed, `living-lenses` & views rendered; `pending/ = 0`, `deferred/ = 0`); core UTC `20261209T080937.195194Z` (`625`/`602`/`28,638`/`40,793`/`0` ax), `139/139` active (`158/178` dup), `37/37` papers, `223` exp dirs, `176` `TESTS.md` rows, `825` records, `0` front discrepancies, `0` DW hits. Ready for next wave (`MEOS1` etc.). | `.claude/worktrees/hc-train-1` | `_process/board/rows/HC1.md`, `_process/board/queue/*-HC-TRAIN-*.md`, generated train-time manifests/fronts |

@@ -1,7 +1,0 @@
-{
-  "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-logic-checks/20261008T103742.401003Z/receipt.json",
-  "passed": true,
-  "total_empty_axiom_audits": 124,
-  "total_declaration_audits": 220,
-  "total_standard_axiom_audits": 96
-}

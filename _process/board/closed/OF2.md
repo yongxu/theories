@@ -1,5 +1,0 @@
----
-item: OF2
-order: 101
----
-| **OF2: asynchronous co-evolving compositional certificates (`OpenFrontier.EvolvingCertificatesCore` L1 + `EvolvingCertificates` L2)** | Antigravity, 3 Dec | Explored, audited & frozen on `antigravity/open-frontier-six-questions-20261202` (`28` + `11` = `39` thms / `70` + `17` = `87` decls / `231` + `54` = `285` consts; `0` axioms on all `70` L1 authored decls + `5` `.injEq` `propext`, `0` Mathlib / `0` direct `Std` on L1, Std 3 on L2). Proves cyclic async breach (`async_cycle_breaks_naive_upgrade`, `naive_async_cyclic_small_gain_breach_witness`), `DAGCouplingConditions` async safety (`dag_upgrades_async_safe`), L1 local 2-phase bridge (`two_phase_bridge_restores_all_interleavings_safe`), parallel L2 synchronous hysteretic Lyapunov upgrade (`hysteretic_small_gain_upgrade_theorem`), and `simultaneous_drift_headroom_margin`. | `antigravity/open-frontier-six-questions-20261202` (waiting for `HC-TRAIN-3`) | `OpenFrontier.EvolvingCertificatesCore`, `EvolvingCertificates`, `Synthesis.evolving_certificates_l1_l2_bridge` |

@@ -1,7 +1,0 @@
-{
-  "request_id": "audit-w01-07",
-  "operation": "read",
-  "artifact": "code",
-  "version": "v0",
-  "limit": 12000
-}

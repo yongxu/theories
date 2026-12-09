@@ -1,2 +1,0 @@
-{"name": "Becoming.PerfectStopping.keeps_one", "uses": []}
-{"name": "Becoming.PerfectStopping.profile_perfect", "uses": ["Becoming.Naturals.two_mul", "Becoming.Optimum.InTurn.pass_le", "Becoming.Optimum.InTurn.pass_zero", "Becoming.Optimum.InTurn.position_nothing_best", "Becoming.le_succ_cases"]}

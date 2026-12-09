@@ -1,1 +1,0 @@
-Earlier landed clauses (3–30 November) are in [the November 2026 archive](history/workboard/2026-11.md#queue-line-clauses-moved-30-november-2026) and [the 30 Nov tail archive](history/workboard/ORDER-TAIL-2026-11-30.md); enqueue ready branches via `tools/research/merge_train.py enqueue`.

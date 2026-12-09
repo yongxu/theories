@@ -1,0 +1,7 @@
+/target/
+**/target/
+web/dist/*
+!web/dist/daoli_kernel_wasm.wasm
+web/pkg/
+*.wasm.tmp
+.DS_Store

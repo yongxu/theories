@@ -1,4 +1,0 @@
-numpy==2.3.3
-scipy==1.16.2
-mujoco==3.14.0
-openseespy==3.8.0.0

@@ -1,6 +1,0 @@
-{
-  "request_id": "audit-w02-004",
-  "operation": "stage",
-  "base": "v0",
-  "recipe": "unique_visible_counterparty"
-}
