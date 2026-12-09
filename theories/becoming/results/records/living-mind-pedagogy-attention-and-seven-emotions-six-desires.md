@@ -63,6 +63,8 @@ Formalizes Row LMM1 (Paper 27, extended domain LivingMindMap) with 1,000-episode
 - **interpretive**: [cognitive-attractors-and-theory-of-mind](cognitive-attractors-and-theory-of-mind.md). Complements EA2 craving ratchet and ToM inquiry with dynamic attention fatigue and yiMind decoupling.
 - **interpretive**: [mind-genesis-chain-five-stage-unification-and-framing](mind-genesis-chain-five-stage-unification-and-framing.md). Shares OpenFuture, FiberViabilitySplit, and dual Firewall architecture.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

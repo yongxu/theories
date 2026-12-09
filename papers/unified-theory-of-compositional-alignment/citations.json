@@ -35,7 +35,7 @@
     },
     "reflexive_epistemic_game": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
-      "sha256": "96fa241888785955e5a2f31703682e16ea873d995218fdbf7b03b740f85e7d7b"
+      "sha256": "a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5"
     },
     "unification_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
@@ -47,7 +47,7 @@
     },
     "alignment_deep_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
-      "sha256": "5fe6e16ffba342755e1b22e439425349f94181ee92aa617bcdcfc694cb231212"
+      "sha256": "5c6423c5e214a8f358428649a5875d83e6035abf975133be79cfe9b56c180722"
     }
   },
   "empirical_receipts": {

@@ -567,6 +567,23 @@
     {
       "id": "paper35",
       "series_number": 35,
+      "title": "Beyond Instrumental Convergence and the Meta-Attractor: Relational Reversal, Phase Conditionality, and Mind Formation (SD7)",
+      "language": "en+zh",
+      "row": "SD7",
+      "status": "on_main",
+      "directory": "papers/beyond-instrumental-convergence-and-meta-attractor",
+      "manuscripts": [
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/beyond-instrumental-convergence-and-meta-attractor/citations.json",
+      "verifier": "papers/beyond-instrumental-convergence-and-meta-attractor/verify_citations.py",
+      "notes": "SD7 RelationalReversalOfInstrumentalConvergence (+0 net packages, 0-axiom Init-only Lean 4 across 15 submodules + root = 765 authored theorems / 2309 authored declarations, SD7 module = 54 theorems / 111 defs+types, 20/20 tampers, receipt SHA-256 a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5) proving premise-peeling necessity and strict relational reversal across all four Omohundro-Bostrom-Turner instrumental-convergence axes, conditional adversarial-vs-relational phase separation, upstream living-education selection, NEVER_CERTIFIED_BY_FINITE_LOGS (验 ⊭), and ParamIndep evaluative non-entailment (独 ⊭)."
+    },
+    {
+      "id": "paper36",
+      "series_number": 36,
       "title": "Dynamic Cut Reconfiguration and Five Full-Picture Frontiers: Moving Cuts, Coupled Co-Reconfiguration, Metabolic Historicity, Spatial Damping, Adversarial Coercion, and Empirical Seam Discovery (UF2)",
       "language": "en+zh",
       "row": "UF2",

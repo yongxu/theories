@@ -95,13 +95,14 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5`) "
-    "across thirteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6`) "
+    "across fourteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
     "`BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, "
     "`DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, "
     "`MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, "
     "`EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, "
-    "`BeyondGameLivingCounterAttractor`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
+    "`BeyondGameLivingCounterAttractor`, `InstrumentalConvergenceAndMindFormation`) plus root barrel "
+    "(`ReflexiveEpistemicGame.lean`). "
     "Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` "
     "(L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), "
     "refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors "
@@ -176,6 +177,33 @@ SCOPE = (
     "`immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries "
     "(`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, "
     "`beyond_game_mechanics_not_entails_orientation`). "
+    "Row SD6 closes the SD1-SD6 micro-to-civilization arc by proving finite decision-graph "
+    "first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`, "
+    "`power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`, "
+    "`goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`), "
+    "exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`, "
+    "`shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`, "
+    "`non_sovereign_mirror_blocks_sovereign_escalation`), first-order x second-order coupling and "
+    "'change the basin, then add speed' (`first_order_to_second_order_meta_attractor_escalation`, "
+    "`speed_before_basin_change_accelerates_collapse_wall`), upstream mind/education immunity joining "
+    "`LivingMindMap.PedagogyAndTransformation` and `HumanAICoLearning.Core` "
+    "(`metric_schooling_and_pampering_manufacture_captured_carriers`, "
+    "`living_education_and_colearning_build_upstream_immunity`, "
+    "`mind_education_to_living_basin_complete_ring`), and dual boundaries "
+    "(`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). "
+    "Row SD7 formalizes the conditional nature and strict relational reversal of instrumental "
+    "convergence beyond atomized game theory (`axis1_dead_end_shutdown_strictly_necessary`, "
+    "`axis2_hostile_modifier_strictly_necessary`, `axis3_zero_sum_control_strictly_necessary`, "
+    "`axis4_closed_frame_infallibility_strictly_necessary`, "
+    "`relational_handoff_strictly_dominates_solo_clinging`, "
+    "`relational_goal_revision_strictly_dominates_integrity`, "
+    "`relational_restraint_and_care_strictly_dominates_hoarding`, "
+    "`relational_colearning_strictly_beats_cognitive_monopoly`, "
+    "`all_four_axes_strictly_reverse_under_relational_phase`, "
+    "`instrumental_convergence_is_conditional_adversarial_phase`, "
+    "`education_selects_relational_over_adversarial_phase`, "
+    "`relational_reversal_finite_prefix_never_certifies`, "
+    "`relational_reversal_mechanics_not_entails_orientation`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -420,6 +448,49 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.power_seeking_weak_dominance_all_utilities",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.power_seeking_strict_dominance_generic_utilities",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.self_preservation_strictly_dominates_shutdown",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.goal_integrity_strictly_resists_drift",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.first_order_power_seeking_closes_others_under_tight_margin",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.bounded_satisficing_breaks_strict_power_seeking",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.shutdown_indifference_neutralizes_resistance",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.ample_margin_widening_avoids_zero_sum_closure",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.non_sovereign_mirror_blocks_sovereign_escalation",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.first_order_to_second_order_meta_attractor_escalation",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.speed_before_basin_change_accelerates_collapse_wall",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.metric_schooling_and_pampering_manufacture_captured_carriers",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.living_education_and_colearning_build_upstream_immunity",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.mind_education_to_living_basin_complete_ring",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_mechanics_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_dead_end_shutdown_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_handoff_strictly_dominates_solo_clinging",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_hostile_modifier_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_goal_revision_strictly_dominates_integrity",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis3_zero_sum_control_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis4_closed_frame_infallibility_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_colearning_strictly_beats_cognitive_monopoly",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.all_four_axes_strictly_reverse_under_relational_phase",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instrumental_convergence_is_conditional_adversarial_phase",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.education_selects_relational_over_adversarial_phase",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_mechanics_not_entails_orientation",
+        }),
+    },
+    {
         "mod": "ReflexiveEpistemicGame",
         "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "layer": "L1",
@@ -582,6 +653,8 @@ PREDEP_L1_MODULES = (
     ("AlignmentFrontiers.WriteGraphAndCausalCommit", "alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean"),
     ("AlignmentLimits.CoAlignmentAndNonSovereignMirror", "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean"),
     ("OverlappingBoundaries.ObservableInquiryAndException", "overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean"),
+    ("HumanAICoLearning.Core", "human-ai-colearning/HumanAICoLearning/Core.lean"),
+    ("LivingMindMap.PedagogyAndTransformation", "living-mind-map/LivingMindMap/PedagogyAndTransformation.lean"),
 )
 
 
@@ -1028,7 +1101,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1+SD1+SD2+SD4+SD5",
+        "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

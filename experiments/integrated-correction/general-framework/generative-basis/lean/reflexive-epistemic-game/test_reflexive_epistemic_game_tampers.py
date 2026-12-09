@@ -451,6 +451,68 @@ class TestReflexiveEpistemicGameTampers(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
                 checker.scan_source(bad_p, checker.CORE_FORBIDDEN_IMPORTS)
 
+    def test_19_sd6_instrumental_convergence_registered_and_tamper_rejected(self) -> None:
+        mod = "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation"
+        key_thm = f"{mod}.mind_education_to_living_basin_complete_ring"
+        specs_by_mod = {s["mod"]: s for s in checker.MODULE_SPECS}
+        self.assertIn(mod, specs_by_mod)
+        spec = specs_by_mod[mod]
+        self.assertIn(key_thm, spec["expected"])
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.is_file())
+        checker.scan_source(src_path, checker.CORE_FORBIDDEN_IMPORTS)
+
+        lean_files = []
+        for s in checker.MODULE_SPECS:
+            p = checker.LEAN_ROOT / s["rel"]
+            text = p.read_text(encoding="utf-8")
+            if s["mod"] == mod:
+                text = text.replace("mind_education_to_living_basin_complete_ring", "tampered_sd6_thm")
+            lean_files.append((s["rel"], text))
+        with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*mind_education_to_living_basin_complete_ring"):
+            checker.check_anti_drift_on_package(lean_files)
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            src_text = src_path.read_text(encoding="utf-8")
+            bad_p = Path(td) / "InstConvTamper.lean"
+            bad_p.write_text(src_text + "\ndef instrumental_power_budget : Nat := 0\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
+                checker.scan_source(bad_p, checker.CORE_FORBIDDEN_IMPORTS)
+
+    def test_20_sd7_relational_reversal_registered_and_tamper_rejected(self) -> None:
+        mod = "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence"
+        key_thm = f"{mod}.all_four_axes_strictly_reverse_under_relational_phase"
+        specs_by_mod = {s["mod"]: s for s in checker.MODULE_SPECS}
+        self.assertIn(mod, specs_by_mod)
+        spec = specs_by_mod[mod]
+        self.assertIn(key_thm, spec["expected"])
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.is_file())
+        checker.scan_source(src_path, checker.CORE_FORBIDDEN_IMPORTS)
+
+        lean_files = []
+        for s in checker.MODULE_SPECS:
+            p = checker.LEAN_ROOT / s["rel"]
+            text = p.read_text(encoding="utf-8")
+            if s["mod"] == mod:
+                text = text.replace(
+                    "all_four_axes_strictly_reverse_under_relational_phase",
+                    "tampered_sd7_thm",
+                )
+            lean_files.append((s["rel"], text))
+        with self.assertRaisesRegex(
+            RuntimeError,
+            r"Expected theorems missing.*all_four_axes_strictly_reverse_under_relational_phase",
+        ):
+            checker.check_anti_drift_on_package(lean_files)
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            src_text = src_path.read_text(encoding="utf-8")
+            bad_p = Path(td) / "RelationalReversalTamper.lean"
+            bad_p.write_text(src_text + "\ndef relational_budget : Nat := 0\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
+                checker.scan_source(bad_p, checker.CORE_FORBIDDEN_IMPORTS)
+
 
 if __name__ == "__main__":
     import argparse

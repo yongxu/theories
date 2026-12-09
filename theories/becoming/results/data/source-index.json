@@ -13301,10 +13301,13 @@
       "local_links": [
         "THEWAY.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "sources/15-codex-theory-conversations/2026-12-09-sd5-beyond-game-living-counter-attractor.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md",
@@ -13318,10 +13321,13 @@
       "local_links": [
         "THEWAY.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "sources/15-codex-theory-conversations/2026-12-09-sd5-beyond-game-living-counter-attractor.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
         "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md",
@@ -15204,6 +15210,54 @@
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md"
       ]
     },
+    "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md": {
+      "title": "First-Order & Second-Order Instrumental Convergence, Escape Conditions, and Mind/Education Immunity (`SD6`)",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "drafts/2026-12-09-om1-living-seed/LIVING-SEED.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OwnWidening.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "sources/15-codex-theory-conversations/2026-12-09-sd6-instrumental-convergence-and-mind-education.md",
+        "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+        "theories/meta-attractor/README.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
+    "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md": {
+      "title": "一阶与二阶工具趋同、精确逃逸条件与心智/教育免疫总图谱（`SD6`）",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OwnWidening.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/HumanAICoLearning/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-zh.md",
+        "sources/15-codex-theory-conversations/2026-12-09-sd6-instrumental-convergence-and-mind-education.md",
+        "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md",
+        "theories/meta-attractor/README.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
     "theories/becoming/topics/INTERCONNECTED-BECOMING.md": {
       "title": "Interconnected Becoming: Non-Self Boundaries, Living Dance, and the Complete Picture of 生生不息",
       "local_links": [
@@ -16036,6 +16090,38 @@
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
+    "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md": {
+      "title": "Relational Reversal of Instrumental Convergence Beyond Atomized Game Theory (`SD7`)",
+      "local_links": [
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-zh.md",
+        "sources/15-codex-theory-conversations/2026-12-09-sd7-relational-reversal-and-paper.md",
+        "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
+      ]
+    },
+    "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md": {
+      "title": "超越原子化博弈论：工具趋同的关系性反转与相位条件性（`SD7`）",
+      "local_links": [
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "papers/beyond-instrumental-convergence-and-meta-attractor/paper-zh.md",
+        "sources/15-codex-theory-conversations/2026-12-09-sd7-relational-reversal-and-paper.md",
+        "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
+        "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+      ]
+    },
     "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md": {
       "title": "Remaining Local Formal Closures (`08-METHOD.md` Items 2, 8, 9, 10, 11) (`I2891011`)",
       "local_links": [
@@ -16405,6 +16491,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
@@ -16414,6 +16501,8 @@
         "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
         "theories/becoming/topics/START-HERE.md",
         "theories/becoming/topics/START-HERE.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
@@ -16431,6 +16520,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
         "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION-SD2.md",
         "experiments/strategic-struggle-dynamics-lab/RESULTS-SD2.md",
@@ -16440,6 +16530,8 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/chapters/05-COLLECTIVES.md",
         "theories/becoming/topics/BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md",
+        "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
+        "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md",
         "theories/becoming/topics/START-HERE.md",
         "theories/becoming/topics/START-HERE.zh.md",
         "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",

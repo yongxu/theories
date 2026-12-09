@@ -9,25 +9,35 @@ import AlignmentDeepFrontiers.ContinuumAlignmentBridge
 import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction
 import AlignmentDeepFrontiers.MultiHeadResidualSuperposition
 import AlignmentDeepFrontiers.VerifiedContinuousRefinement
+import AlignmentDeepFrontiers.PrivateMonitoringBeliefFree
+import AlignmentDeepFrontiers.BayesianBriberyMechanism
+import AlignmentDeepFrontiers.UCThresholdCoGovernance
 
 /-!
-# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`) — L2 Mathlib Deep Alignment Frontiers
+# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1 + PMBC1`) — L2 Mathlib Deep Alignment Frontiers
 
 Standard-Mathlib (`Classical.choice`, `Quot.sound`, `propext`) L2 root barrel (`0` custom axioms,
 `0` `UniversalKernel`, `0` `sorry`, `0` `private`/`lemma`/`class`/`instance`, `-DwarningAsError=true`)
-uniting all eleven submodules of `AlignmentDeepFrontiers`:
+uniting all fourteen submodules of `AlignmentDeepFrontiers`:
 
 ## Limitations & Failure Walls
 - **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships
   inside mathematical models over `ℝ`, finite Boolean spaces, and probability/game spaces; they
   never prove that deployed LLMs, training runs, or governance protocols satisfy `ρ`, `L`-smoothness,
-  parity triggers, OGP step-stability, `3 * c < n`, or `δ ≥ δ*` without empirical recognition.
+  parity triggers, OGP step-stability, `3 * c < n`, `δ ≥ δ*`, private noise ceilings, or UC hiding/binding
+  assumptions without empirical recognition.
 - **Model–World boundary (`验 ⊭`):** finite prefix logs up to step `T` never certify against
-  post-`T` lag/overshoot breaches, crowding switches, scaling collapses, delayed deception, or collusion.
-- **Normative independence (`独 ⊭`):** continuous training, circuit, and co-governance laws never
-  entail `Becoming.Unrestricted`.
+  post-`T` lag/overshoot breaches, crowding switches, scaling collapses, delayed deception, hidden-type
+  bribery, UC session compromise, or collusion.
+- **Normative independence (`独 ⊭`):** continuous training, circuit, mechanism-design, UC, and
+  co-governance laws never entail `Becoming.Unrestricted`.
 - **Sharpness walls:** uncapped `η > 2 / L` overshoots, empty feasible interior forces exit,
-  downstream branches evade early cuts, and `c ≥ t` or `δ < δ*` breaks co-governance.
+  downstream branches evade early cuts, `c ≥ t` or `δ < δ*` breaks co-governance, private noise
+  `ε ≥ s / (2 * s + b + l)` kills 2-state belief-free surplus, independent signals kill cheap-talk,
+  bilateral uniform trade forces `≥ 1/6` Myerson–Satterthwaite fiscal deficit, VCG collapses under
+  size-2 collusion at zero bribe, insulated zero-stake subtypes break budget-balanced bribery
+  resistance, `2 ^ lam` super-poly sessions break UC composition, and `t ≤ |C|` breaks threshold
+  revocation simulation.
 
 1. `AlignmentDeepFrontiers.NonConvexRepresentationLag` (`ncrl_` prefix — `AF2`, Frontier 1 & Discovery 5):
    `d`-dimensional feature superposition lag `1 / (1 - ρ)`, `ncrl_b1_headroom_12_collapse_witness`,
@@ -108,4 +118,35 @@ uniting all eleven submodules of `AlignmentDeepFrontiers`:
     Check #10 × `PcgtQNat` reserved slow-harm bandwidth Wald–Ville restoration vs. truthful crowding
     collapse (`pcgtv_continuous_commons_ville_and_op16_guard`, `pcgtv_unreserved_commons_crowding_breaches_despite_check10`),
     plus `验 ⊭` and `独 ⊭`.
+12. `AlignmentDeepFrontiers.PrivateMonitoringBeliefFree` (`pmbf_` prefix — `PMBC1`, `order: 324`, Layer 1):
+    Private-monitoring repeated game & strictly private automaton (`PmbfPrivateGame`, `PmbfPrivateAutomaton`,
+    diagonal `APS.PublicGame` embedding), belief-free sequential equilibrium for ALL prior beliefs &
+    arbitrary multi-period private-history unilateral deviations (`pmbf_belief_free_sequential_eq_for_all_beliefs`),
+    exact Ely–Välimäki 2-state co-governance automaton (`ΔV = s - (ε / (1 - 2*ε)) * (b + l)`,
+    `pmbf_ely_valimaki_belief_free_cogov`, concrete witness `ΔV = 7/4`, `δ*_BF = 5/12`), failure walls
+    (`pmbf_private_noise_ceiling_wall` at `ε ≥ s / (2*s + b + l)`, `pmbf_private_history_fiber_split_wall`),
+    cheap-talk correlation dichotomy (`pmbf_indep_signals_kill_cheap_talk`, `pmbf_correlated_peer_check_recovers_aps`,
+    `pmbf_comm_window_correlation_dichotomy`), plus `验 ⊭` and `独 ⊭`.
+13. `AlignmentDeepFrontiers.BayesianBriberyMechanism` (`bbm_` prefix — `PMBC1`, `order: 324`, Layer 2):
+    Zero-smoothness continuous Myerson envelope (`bbm_myerson_envelope`, `0` `Differentiable`/`Continuous`
+    assumptions via monotone Riemann-sandwich telescoping) & virtual-surplus identity
+    (`bbm_myerson_virtual_surplus_identity`), continuous bilateral uniform `[0, 1]^2` Myerson–Satterthwaite
+    impossibility (`≥ 1/6` strict fiscal deficit, `bbm_myerson_satterthwaite_impossibility`) & `n`-guardian
+    virtual-surplus deficit (`bbm_n_guardian_virtual_surplus_deficit`), AGV budget-balanced BIC vs. IIR
+    separation witness (`bbm_agv_budget_balanced_breaks_iir_witness`), VCG size-2 collusion collapse at
+    zero bribe (`bbm_vcg_collusion_bribe_collapse_wall`), co-fate quorum-slashing coalition-bribe-proof BIC
+    (`bbm_cofate_quorum_slashing_bribe_proof_bic`, `(4,3,1)` witness `bbm_cofate_quorum_slashing_witness_431`),
+    insulated-subtype / excess-bribe collapse wall (`bbm_insulated_hidden_type_or_excess_bribe_wall`),
+    plus `验 ⊭` and `独 ⊭`.
+14. `AlignmentDeepFrontiers.UCThresholdCoGovernance` (`uctc_` prefix — `PMBC1`, `order: 324`, Layer 3):
+    `Type 0` total reactive UC mother structures (`UctcReactiveSystem`, `UctcEnvTree`, `UctcOracleProg`,
+    `UctcWrapper`, `0 partial`, `0 Fintype State`), exact compose/inline equivalence (`uctc_execProb_compose_eq_inline`)
+    & 1-query `AsympCompIndist` equivalence (`uctc_one_query_iff_asympCompIndist`), single-session &
+    `q(lam)`-hybrid poly-session UC composition (`uctc_universal_composition`, `uctc_poly_session_composition`)
+    paired with super-poly & unbounded-env walls (`uctc_superpoly_sessions_break_uc_wall`,
+    `uctc_unbounded_env_breaks_comp_uc_wall`), concrete Verifiable Threshold Revocation (`VTR`, Shamir +
+    `KeyedCommit`) 3-step hybrid UC realization (`uctc_vtr_uc_realizes_brake_ideal`), zero-axiom `ZMod 5`
+    `(3,4)` `QueryBounded` inhabited witness (`uctc_vtr_inhabited_queryBounded_witness`), multi-round
+    `CollusionResistantCoGovernance` viability/`OpenFuture` bridge (`uctc_uc_composed_cogov_preserves_viability_and_open_future`),
+    and `t ≤ |C|` Lagrange quorum-capture wall (`uctc_corrupted_quorum_breaks_uc_sim_wall`), plus `验 ⊭` and `独 ⊭`.
 -/
