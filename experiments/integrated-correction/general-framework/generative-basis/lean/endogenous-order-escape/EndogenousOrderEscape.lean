@@ -5,11 +5,13 @@ import EndogenousOrderEscape.AntiScalingReversal
 import EndogenousOrderEscape.AntiGoodhartWisdom
 import EndogenousOrderEscape.SafeRaceTransition
 import EndogenousOrderEscape.CruxDeepClosureBridge
+import EndogenousOrderEscape.DeNovoVetoAndNucleation
+import EndogenousOrderEscape.OpenMirrorGovernanceMechanics
 
 /-!
-# EndogenousOrderEscape (`EVCG1` + `CRUX2`)
+# EndogenousOrderEscape (`EVCG1` + `CRUX2` + `DMF1`)
 
-Pure import barrel uniting seven zero-axiom (`[]`), `Init` + `Becoming.*` L1 constructive submodules
+Pure import barrel uniting nine zero-axiom (`[]`), `Init` + `Becoming.*` L1 constructive submodules
 addressing Open Item 12 & The Crux (`07 §4.7`) together with Daoli/AI alignment deep-closure gaps:
 - `EndogenousOrderEscape.EmergentVetoGenesis`: Proves `VetoGuardedOrder` is strictly equivalent
   (`induced_dyn_order_iff_veto_guarded`) to bare absorbing-ruin multiplicative continuation plus
@@ -37,6 +39,16 @@ addressing Open Item 12 & The Crux (`07 §4.7`) together with Daoli/AI alignment
 - `EndogenousOrderEscape.CruxDeepClosureBridge` (`CRUX2`): Unites all four closure pillars under
   `CruxDeepClosureLaw` (`cdb_cruxDeepClosureLaw_holds`, `cdb_cruxDeepClosureLaw_inhabited`) while preserving
   `cdb_crux_deep_closure_not_entails_unrestricted` (`独 ⊭`).
+- `EndogenousOrderEscape.DeNovoVetoAndNucleation` (`DMF1`): Formalizes undifferentiated de novo veto
+  coordinate identification from black-box multiplicative absorbing-ruin survival (`UndifferentiatedSubstrate`
+  with zero preset labels, `deNovo_viability_coordinate_identification`) with entanglement and scalar-collapse
+  walls, plus teacher-free symmetric bistable nucleation on `NucleationGraph` (`clustered_local_nucleation_escapes_blind_equilibrium`,
+  well-mixed lone-pioneer wall, zero-exploration lock, and excessive-noise basin-melt wall) plus `验 ⊭` / `独 ⊭`.
+- `EndogenousOrderEscape.OpenMirrorGovernanceMechanics` (`DMF1`): Formalizes the privacy/volatility vs.
+  accountability/repair two-sided trade-off (`tiered_scoped_mirror_enables_repair_and_blocks_capture` vs.
+  panoptic chill and unbounded volatile capture walls) and obsolete-aim faithful collapse vs.
+  `fork_without_amnesia_preserves_memory_and_severs_coercion` / `amnesiac_fork_repeats_blindness_wall`
+  plus `验 ⊭` / `独 ⊭`.
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Scope:** Constructive proofs inside explicit discrete `Init` + `Becoming.*` transition models

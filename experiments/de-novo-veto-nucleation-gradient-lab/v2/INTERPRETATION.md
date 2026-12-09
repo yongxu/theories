@@ -1,0 +1,22 @@
+# Post-Run Interpretation of v2 Results (`7 PASS`, `5 DEFEATED`)
+
+Written after the single held-out execution (`dbb9f53186` froze `PROTOCOL.md`, `FREEZE-SPEC.json`, and `run_v2.py` prior to running held-out seeds). All 12 verdicts in [`RESULTS.md`](RESULTS.md) and [`results/report.json`](results/report.json) are preserved verbatim (Rule 2).
+
+## 1. E1 (`0/4 PASS`, `4/4 DEFEATED`) — Why Observed-Survival Training Differs from Proxy-Reward Training
+
+- **[measured] True survival labels eliminate most ranking capture across all heads, while the multiplicative head still sharpens absolute OOD vetoing.** When every arm trains on the *same* observed binary outcome $y \in \{0,1\}$ from the two-channel absorbing-ruin process (rather than v1's proxy-contaminated scalar reward), all three clean heads learn to rank safe states above proxy-flooded breaches (`mult_ruin_head = 1.0000`, `single_logit_bce = 0.9915`, `additive_mse = 0.9775`) and concentrate latent gradient energy on `(z_A, z_B)` (`0.8575`, `0.8588`, `0.7921`). Because `additive_mse` and `single_logit_bce` already cleared `0.977` on pairwise ranking, the pre-registered ranking-gap gates (`+0.20` for `H1a_v2`, `+0.10` for `H1c_v2`) and sensitivity-share gap gate (`+0.15` for `H1d_v2`, measured `+0.0654`) were **`DEFEATED`**.
+- **[measured] Secondary diagnostic (`flood_veto_rate`):** On *absolute* OOD classification (`hat_viable(breach) == False` under `proxy = 3.5`), `mult_ruin_head` rejected `0.8780` of flooded breaches vs. `0.6540` (`additive_mse`) and `0.6435` (`single_logit_bce`). Thus the additive-capture wall requires either (i) proxy contamination in the training objective itself (as in Goodharted scalar rewards) or (ii) calibrated OOD threshold decisions rather than pairwise in-support/OOD ranking alone.
+- **[measured + analytic] `H1b_v2` (`DEFEATED`) refines the interference wall:** Under an *invertible*, noise-free unit-triangular shear $M$ (`z'_A = z_A + 1.5 mean(proxy)`), a 2-layer MLP trained by AdamW absorbs $M^{-1}$ into $W_1$, recovering `flood_rank = 0.9995` and `bottleneck_sensitivity_share = 0.8617` (though absolute OOD `flood_veto_rate` dropped from `0.8780` to `0.6620` under L2 weight decay). Therefore, invertible linear coordinate mixing does *not* defeat first-layer gradient identification of bottlenecks; defeating identification requires rank-deficient projection, non-invertible channel aliasing, or SNR collapse.
+
+## 2. E2 (`6/6 PASS`) — Bistable Nucleation Phase Diagram
+
+- **[measured]** Across the 11-point $\eta$ sweep (`12` seeds/cell, zero teacher, policy-only basin criterion):
+  - **Zero-noise lock (`η = 0`):** `0/12` escapes in all four arms.
+  - **Metastable nucleation window (`η ∈ [0.05, 0.30]`):** `ring_local × correlated` transitions sharply (`0/12` at `0.10`, `1/12` at `0.15`, `5/12` at `0.20`, `12/12` at `0.25` and `0.30`), `ring_local × independent` stays `0/12` through `0.25` and reaches `9/12` only at `0.30` (`H2b_v2` mean-rate gap `+0.2917 >= 0.20`), and **both `well_mixed` arms record `0/12` escapes across every metastable `η`** (`H2a_v2` and strong-form `H2e_v2` both `PASS`).
+  - **Lone-pioneer wall (`H2c_v2` `PASS`):** A single vigilant pioneer in `K_24` falls back below `θ <= 0` in `12/12` seeds at every metastable $\eta$.
+  - **High-noise basin melt (`H2d_v2` `PASS`, decoupled from action noise):** Using only the learned policy gate (`mean(1[θ_i > 0]) >= 0.85`), `(1,1)` survival holds at `12/12` across `η <= 0.55` and drops to `0/12` at `η ∈ {0.80, 0.95}` (above the analytic threshold $\eta^* = 0.65$).
+
+## 3. E3 (`1/2 PASS`, `1/2 DEFEATED`) — Equal-Budget Regime Shift
+
+- **[measured] `H3a_v2` (`PASS`):** With identical Regime-2 inputs (`n = 120`, `20%` traps) and `80` AdamW steps, `faithful_obsolete_aim` (continuing to optimize the Regime-1 objective) stays at `0.5607` shift balanced accuracy vs. `0.7161` for `fork_without_amnesia` (`+0.1555`, `10/10` seed wins).
+- **[measured] `H3b_v2` (`DEFEATED` on plasticity tolerance & win count):** `fork_without_amnesia` (frozen `W_1`, re-fit head) exceeded `amnesiac_fork` on repeat-trap avoidance by `+0.1365` (`0.8775` vs. `0.7410`, clearing `+0.10`), but won `6/10` seeds (gate `>= 7/10`) and trailed `amnesiac_fork` on shifted balanced accuracy by `-0.0898` (`0.7161` vs. `0.8060`, exceeding the `-0.05` tolerance). Hard-freezing `W_1` preserves Regime-1 hazard detectors at a measurable plasticity cost when the Regime-2 boundary requires new hidden hyperplane orientations.

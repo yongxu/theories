@@ -8,7 +8,9 @@ Deterministic computational boundary lab paired with the `0`-axiom `Init`-only L
 2. **Finite single-step realizability sweep:** exhaustively checks `4,096` pairs over `(0..3)^3` confirming closed step realizability ↔ `total h1 == total h0`, dissipative realizability ↔ `total h1 <= total h0`, and unit net-gain obstruction.
 3. **Six obstruction walls:** explicitly witnesses (1) unbounded simultaneous takers, (2) indefinite causal order quantum switch, (3) future boundary-value `AgreeUpTo 0` split, (4) dense `DyadicPos` halving without minimum quantum, (5) Specker triangle local/pairwise solvability with `0/8` global sections, and (6) Lawvere diagonal escape across finite carriers `n = 1..8`.
 4. **Grammar-lifting twins:** computational `ScaleTwin` (relational skeleton vs arithmetic balance & threshold) and `SupportTwin` (scale ledger vs `Web.Dependent`) mutual non-redundancy.
-5. **Dual non-entailments (`验 ⊭`, `独 ⊭`):** delayed-jump prefix horizon sweep (`T = 1..32`) and orientation independence (`countsExternal ∈ {False, True}`).
+5. **Ordered-scale lifting:** `Nat` Archimedean finite-time exhaustion vs. dense `dyadicOrderedScale` Zeno non-exhaustion (above `1/2`), fixed-quantum escape, and `withAct` rest-sum invariance.
+6. **Causal-cone selection barrier:** `RelationalUnfolding.edge` coupling blindness and downstream invariance across Walls 1, 2, 4, and 5.
+7. **Dual non-entailments (`验 ⊭`, `独 ⊭`):** delayed-jump prefix horizon sweep (`T = 1..32`) and orientation independence (`countsExternal ∈ {False, True}`).
 
 ## Run
 
