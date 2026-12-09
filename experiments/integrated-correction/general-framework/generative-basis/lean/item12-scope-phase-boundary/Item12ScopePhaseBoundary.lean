@@ -14,17 +14,21 @@ import Item12ScopePhaseBoundary.MicroscopicMarkovNucleation
 import Item12ScopePhaseBoundary.CheegerAndPlasticityBifurcation
 import Item12ScopePhaseBoundary.ContinuousTimeVolterraAndBranching
 import Item12ScopePhaseBoundary.FirstPrinciplesToKernelBridge
+import Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential
+import Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD
+import Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence
 
 /-!
-# Item 12 Endogenous Scope Phase Boundary (`Item12ScopePhaseBoundary`, Row `IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H`)
+# Item 12 Endogenous Scope Phase Boundary (`Item12ScopePhaseBoundary`, Row `IT12` / `IT12C` / `IT12E` / `IT12G` / `IT12H` / `IT12I`)
 
-Unified root barrel re-exporting sixteen submodules characterizing the discrete, continuous-time,
+Unified root barrel re-exporting nineteen submodules characterizing the discrete, continuous-time,
 and microscopic stochastic multi-agent phase boundaries, `07 §4.2, §4.6–4.7` Crux/invariance
 structure, universal continuous self-concern genesis, continuous/non-binary course-menu equilibria,
 spatial & microscopic Markov nucleation, discrete/continuous-time non-Markovian Volterra open
 carriers, coordinate-free spectral blankets with two-sided Cheeger & plasticity bifurcation,
-`L2 -> L1` Core Kernel bridges, and irreducible impossibility walls for Method §12 Open Item 12 and
-`07-SIGNIFICANCE.md`:
+non-equilibrium steady-state flow & TUR/quasipotential, continuous-state Langevin/SGD & Edge-of-Stability,
+dynamic open-carrier graph emergence & over-splitting walls, `L2 -> L1` Core Kernel bridges, and
+irreducible impossibility walls for Method §12 Open Item 12 and `07-SIGNIFICANCE.md`:
 
 - `Item12ScopePhaseBoundary.EndogenousCouplingEvolution` (L1 zero-axiom `[]`, `Init`-only, zero `Mathlib`):
   formalizes co-evolving coupling-graph + reserve persistence, the decoupling wall-building trap
@@ -118,21 +122,43 @@ carriers, coordinate-free spectral blankets with two-sided Cheeger & plasticity 
   continuous-time Volterra `W*_cont` to `Becoming.Kernel.Modal.Gfp` / `Viability.Kernel`, and
   microscopic Markov nucleation to `Becoming.ClosedCapture` escape & pocket viability
   (`first_principles_grand_unification_master`), preserving `验 ⊭` and `独 ⊭`.
+- `Item12ScopePhaseBoundary.NonEquilibriumFlowAndQuasipotential` (L2 Std-3 Mathlib):
+  formalizes finite-state NESS flux decomposition (`ness_flux_decomp`, `ness_kirchhoff_conservation`),
+  Fill additive/multiplicative reversibilizations (`ness_var_step_identity`, `ness_dirichlet_addRev_eq`),
+  Schnakenberg entropy production & exact discrete TUR (`ness_entropyProd_eq_zero_iff`, `ness_tur_bound`),
+  directed shortest-action quasipotentials (`ness_quasipotential_triangle`, `ness_quasipotential_detailed_balance`),
+  and concrete heterogeneous `Fin 3` cycle asymmetry & spectral acceleration over `A`
+  (`nonequilibrium_flow_quasipotential_master`), plus `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.ContinuousStateLangevinAndNonConvexSGD` (L2 Std-3 Mathlib):
+  formalizes `Fin d → ℝ` discrete Onsager–Machlup action & exact Gaussian Girsanov path ratios
+  (`langevin_girsanov_path_ratio`, `langevin_omAction_uphill_barrier_lower`), non-convex descent &
+  local PL geometric contraction (`sgd_expected_descent`, `sgd_pl_isotropic_noise_ball`), strict
+  saddle amplification & escape (`sgd_saddle_finite_step_escape`), multi-channel log-barrier
+  `VetoGuardedOrder` viability (`sgd_veto_sublevel_viability`), Edge-of-Stability overshoot wall
+  (`WALL_LANGEVIN_EOS`, `langevin_eos_overshoot_wall`), and living temperature window
+  (`continuous_langevin_nonconvex_sgd_master`), plus `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.DynamicGraphSpectralEmergence` (L2 Std-3 Mathlib):
+  formalizes `Equiv.Perm ℕ`-invariant `OpenCouplingGraph` operators (`dynGraph_birth`,
+  `dynGraph_split`, `dynGraph_merge` Dirichlet/Rayleigh pullback contraction, `dynGraph_plasticityStep`),
+  mitosis budding blanket strengthening (`dynGraph_budding_blanket_preservation`), supercritical
+  over-splitting & weak-sibling dissociation (`WALL_DYN_OVERSPLIT`, `dynGraph_wall_oversplit_dilution`,
+  `dynGraph_wall_weak_sibling_fragmentation`), and concrete 2-blanket kernel bridge
+  (`dynamic_graph_spectral_emergence_master`), plus `验 ⊭` / `独 ⊭`.
 
 ## Limitations & Failure Walls
 What is not proved: (1) empirical correspondence between discrete/continuous/stochastic/microscopic
-models and real-world biological lineages, markets, or deployed AI agents remains outside these
+models and real-world biological lineages, adaptive networks, or deployed AI agents remains outside these
 proofs (Rule 2 correspondence boundary); (2) finite passing traces never certify eternal coupling or
 safety (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); (3) explicit failure walls defeat wide-scope
 formation whenever severing is cheaper than sustaining (`WALL_IT12_1`), signal-headroom
 `T_headroom * Δ` falls below the Le Cam / KL-DPI confusion bound (`WALL_IT12_2`), generational
 overlap terminates (`WALL_IT12_3`), proxy overpowering or steep discounting blocks gradient genesis
 (`Wall G1`/`G2`), gate rate falls below `((N - 1)R)/(2N)`, noise/temperature leaves the living
-window or unshielded exposure cancels driving, unbounded/power-law Volterra memory or ungated
-branching/split dilution defeats finite Markov truncation / carrier floor, or uniform-expander /
+window or unshielded exposure cancels driving, step size exceeds Edge-of-Stability `η > 2/L`
+(`WALL_LANGEVIN_EOS`), unbounded/power-law Volterra memory or ungated branching/over-splitting
+defeats finite Markov truncation / carrier floor (`WALL_DYN_OVERSPLIT`), or uniform-expander /
 thermal homogenization forbids low-conductance blankets (`FiberSplit` / `ClosedCapture` lock); and
-(4) dynamical persistence, continuous-time Grönwall absorption, universal gradient genesis,
-microscopic/macroscopic nucleation, Volterra/branching conservation, Cheeger/plasticity spectral
-blanket emergence, or `L2 -> L1` kernel unification never entails normative ethical choices toward
+(4) dynamical persistence, non-equilibrium steady-state currents, Langevin/SGD barrier viability,
+dynamic graph mitosis, or `L2 -> L1` kernel unification never entails normative ethical choices toward
 `U_oneWay` (`独 ⊭`).
 -/
