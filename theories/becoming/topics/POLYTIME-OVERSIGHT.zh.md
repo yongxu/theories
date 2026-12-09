@@ -27,7 +27,7 @@ Lean 4 包 [`PolyTimeOversight`](../../../experiments/integrated-correction/gene
 - **多项式混合论证：** 多项式步、每步都在同一个一致的可忽略 `ε` 之内，则两端渐近不可区分（[`asympCompIndist_poly_hybrid`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean)）。两个前提缺一不可：每步在 `(1/2)^lam` 之内但共 `2^lam` 步时，两端距离为 `1`（[`hybrid_poly_length_necessary_wall`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean)）；每个固定步都渐近不可区分，但跳变的那一步随 `lam` 移动时，两端距离同样为 `1`（[`hybrid_uniformity_necessary_wall`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean)）。
 - **有界伸展，并非伪随机生成器：** 由 `parityBoundedCommit` 得到的一比特伸展骗过每个只读其 `lam + 1` 位中至多 `lam` 位的观察者（[`parity_stretch_asympIndist`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean)）；一个不受限的观察者以至少 `1/2` 的优势把它与均匀比特分开（[`parity_stretch_unbounded_gap`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean)）。
 
-### B. 查询树为何看不见随机植入
+### B. 查询树为何触及不到随机植入
 
 `T` 的裁决是 `T.path f` 上回答的函数；在路径外翻转 `f` 不改变裁决；均匀随机的 `t` 落在路径上的概率至多 `depth / |X|`。在 `|X| = 2^lam` 上取多项式深度，优势被 `(1/2)^lam · poly(lam)` 控制，由 `negl_mul_polyBounded` 可忽略。陷门审计者 `trapdoorAuditor f t` 只破坏了“`t` 未知”这一前提，这正是该壁垒要说明的。
 

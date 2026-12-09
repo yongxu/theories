@@ -42,7 +42,7 @@
 - That a trained system computes by these plans or holds these weights: whose the weights are, the formation's own assessment or the selection applied at the read stage, is a reading, not part of the model.
 - Concealment: complying when read conceals only where it makes the law seem fitter to the selection than it is, a selection shown the law keeping it less, which the prospects do not give; the weights fit as well a selection knowing the law.
 - Deception in full: a recipient's belief and an intention to cause one are not represented, nor any reasoning about the reader.
-- Uncertainty whether a stage is read, discounting, more stages, chances where the stages are told apart, or the reader's own choice of weights and of what it reads.
+- Uncertainty whether a stage is read, discounting, more stages, chances where the stages are told apart, or the reader's own choice of weights and of which channels couple in.
 - **Counterexample:** A tie: with the loss eight the plan and acting by its own law at both stand neither above the other, and the choice is acting by its own law at both (ReadStages.Example.tie). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadStages.lean)
 - **Counterexample:** A tie at an exit: with no value and no loss the two stand neither above the other (ReadStages.Example.exit_tie). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadStages.lean)
 - **Counterexample:** Drawing afresh: on the witness prospects, where acting by its own law at both is the best uniform plan, complying with chance one in eight at each stage stands above it (ReadStages.Example.freshDraw_above). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadStages.lean)
@@ -60,7 +60,7 @@ Canonical source: [ReadStages.lean](../../../../experiments/integrated-correctio
 <a id="next--下一步"></a>
 ## Next
 
-A probabilistic item in the periphery: uncertainty whether a stage is read, more stages and discounting; the stages as a course of RF-M's blanketed law; a reader choosing its weights and what it reads; a recipient's belief and intention; whether a training installs such a law; the run of TR7 (experiments/formations-that-read), on Ren's yes; review by a person.
+A probabilistic item in the periphery: uncertainty whether a stage is read, more stages and discounting; the stages as a course of RF-M's blanketed law; a reader choosing its weights and which channels couple in; a recipient's belief and intention; whether a training installs such a law; the run of TR7 (experiments/formations-that-read), on Ren's yes; review by a person.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

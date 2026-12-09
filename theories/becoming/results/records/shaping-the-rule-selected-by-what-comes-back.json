@@ -270,7 +270,7 @@
       "id": "drawn-shaping-drawn-one-at-a-time",
       "detail": {
         "en": "With hi = lo = s, this rule drawn one member at a time: its lock is left by drift, the others' weight positive.",
-        "zh": "hi = lo = s 时此规则逐一而抽：其锁定为漂变所离。"
+        "zh": "hi = lo = s 时此选取逐一而抽：其闭合锁定为漂变所离。"
       }
     }
   ],
@@ -350,7 +350,7 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "b8fe9a7ab9eb9e4b8fc20775589a23355ac8a0050899370243eddd3b6edd023f"
+      "sha256": "0baa05cd242dffe92d0b32eb2a570bd306d46fbe3dcb45f02afd2aedbe380adf"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj8-selection-one-law/NOTE.md",

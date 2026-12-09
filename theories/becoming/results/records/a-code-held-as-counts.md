@@ -91,7 +91,7 @@ Curie's principle (1894) for codes held as counts: a symmetric cause, the start 
 - related, not a proved adapter: [imposing-a-code-breaks-the-symmetry](imposing-a-code-breaks-the-symmetry.md). An imposed code breaks the symmetry by privileging forms; here a preferred word in the order of speaking does (Witness.sayFirst_not_alike).
 - related, not a proved adapter: [identical-cells-under-a-descent-treating-them-alike](identical-cells-under-a-descent-treating-them-alike.md). The same symmetry argument for identical cells: a third part of the principle's containment.
 - related, not a proved adapter: [identical-cells-under-noise](identical-cells-under-noise.md). Under noise the deterministic law gives way to an exchangeable law; for codes held as counts that step is open.
-- related, not a proved adapter: [capture-by-counted-choices](capture-by-counted-choices.md). A third part of the free-energy principle's containment: a statement of its literature, read as a guarantee, that a landed law forbids on a model in its terms.
+- related, not a proved adapter: [capture-by-counted-choices](capture-by-counted-choices.md). A third part of the free-energy principle's containment: a statement of its literature, read as a guarantee, that a landed law excludes on a model in its terms.
 
 <a id="sources--来源"></a>
 ### Sources

@@ -218,7 +218,7 @@
       ]
     },
     {
-      "en": "X-ray lowering dichotomy and empirical/normative symbol boundary (FormalChinese.XRayDichotomy, Init 0-ax): forbids opaque escape execution and isolates contract validity from evaluative parameters (xray_never_executes_opaque_escape, xray_dichotomy, contractValidLaw_paramIndep, symbol_to_world_boundary_remains_empirical).",
+      "en": "X-ray lowering dichotomy and empirical/normative symbol boundary (FormalChinese.XRayDichotomy, Init 0-ax): excludes opaque escape execution and isolates contract validity from evaluative parameters (xray_never_executes_opaque_escape, xray_dichotomy, contractValidLaw_paramIndep, symbol_to_world_boundary_remains_empirical).",
       "declarations": [
         "FormalChineseContract.xray_never_executes_opaque_escape",
         "FormalChineseContract.xray_dichotomy",

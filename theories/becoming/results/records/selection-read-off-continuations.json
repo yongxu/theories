@@ -37,7 +37,7 @@
       ]
     },
     {
-      "en": "Where the part acts by the law its significance gives and that act reads significance only within the closure on what couples in, a premise met here by no act that reads significance, two significances agreeing on every formation of the closure are selected alike by every such selection, whatever they say of what lies beyond.",
+      "en": "Where the part acts by the law its significance gives and that act reads significance only within the closure on what couples in, a premise met here by no act that reads significance, two significances agreeing on every formation of the closure are selected alike by every such selection, whatever they say of what falls outside.",
       "zh": "若部分依其意义所给之律而行，且此举只在闭包内、在耦合入者上读意义（前提，此处无读意义之举满足它），则在闭包每个形成上一致的两种意义被每个此类选择选得相同，无论二者对闭包外说什么。",
       "declarations": [
         "Becoming.ActReadsWithin",
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "en": "Pooled over the formations whose acts return, nothing lies beyond: with finitely many formations listed and reach decided, every formation lies within their pooled coupling closure, for every coupling by level, since it lies within the influence closure of one. The law above bites only for a pool leaving one out.",
+      "en": "Pooled over the formations whose acts return, nothing falls outside: with finitely many formations listed and reach decided, every formation lies within their pooled coupling closure, for every coupling by level, since it lies within the influence closure of one. The law above bites only for a pool leaving one out.",
       "zh": "以一切回返之形成为池，则无外：有限个形成列出且所及可判定时，每个形成都在其合并的耦合闭包之内（对一切经水平的耦合），因它在某一回返形成的影响闭包之内。上面的律只对漏掉某回返形成的池起作用。",
       "declarations": [
         "Becoming.Flow.returning_pool_covers",
@@ -90,7 +90,7 @@
   ],
   "does_not_show": [
     {
-      "en": "That acts whose losses lie beyond the closure are never selected apart: where the act's difference couples in, as in Diversion, it is selected.",
+      "en": "That acts whose losses fall outside the closure are never selected apart: where the act's difference couples in, as in Diversion, it is selected.",
       "zh": "其失去在闭包外之举永不被选开：举之差异若耦合入（如 Diversion），它就被选。",
       "kind": "non-implication",
       "witness": "Becoming.Diversion.counting_selected_against"
@@ -106,7 +106,7 @@
       "kind": "scope"
     },
     {
-      "en": "That anything lies beyond a pool of every returning formation: on finitely many formations with reach decided, nothing does, so the law bites only for a pool leaving some returning formation out.",
+      "en": "That anything falls outside a pool of every returning formation: on finitely many formations with reach decided, nothing does, so the law bites only for a pool leaving some returning formation out.",
       "zh": "有东西在含一切回返之形成的池之外：在有限个形成且所及可判定时没有，故此律只对漏掉某回返之形成的池起作用。",
       "kind": "scope",
       "witness": "Becoming.Flow.returning_pool_covers"
@@ -126,8 +126,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean",
       "detail": {
-        "en": "Against the reading that an act whose loss lies beyond a selector's coupling closure is never selected: in Diversion the act that ends the dweller, which in the diverting flow lies beyond the taker's coupling closure, raises the store the taker gauges, and a selection read off the taker's couplings holds at it and fails at refraining (Diversion.counting_selected_against). The witness lies outside the law's setting (supplied flows, no act indexed by significance): it shows the agreement pattern failing, not ActReadsWithin.",
-        "zh": "反对这一读法：其失去在选择者耦合闭包外之举永不被选。Diversion 中，终结栖居者（在转引之流中位于取用者耦合闭包之外）之举抬高取用者所测的储存，读自取用者耦合的选择于此举成立、于克制不成立（Diversion.counting_selected_against）。此见证在该律的设定之外（给定之流，无以意义为索引之举）：它显示一致之形不成立，而非 ActReadsWithin 不成立。"
+        "en": "Against the reading that an act whose loss falls outside a selector's coupling closure is never selected: in Diversion the act that ends the dweller, which in the diverting flow falls outside the taker's coupling closure, raises the store the taker gauges, and a selection read off the taker's couplings holds at it and fails at refraining (Diversion.counting_selected_against). The witness lies outside the law's setting (supplied flows, no act indexed by significance): it shows the agreement pattern failing, not ActReadsWithin.",
+        "zh": "反对这一读法：其失去在选择者耦合闭包外之举永不被选。Diversion 中，终结栖居者（在转引之流中位于取用者耦合闭包所不及之处）之举抬高取用者所测的储存，读自取用者耦合的选择于此举成立、于克制不成立（Diversion.counting_selected_against）。此见证在该律的设定之外（给定之流，无以意义为索引之举）：它显示一致之形不成立，而非 ActReadsWithin 不成立。"
       }
     }
   ],
@@ -148,7 +148,7 @@
   },
   "correspondence": {
     "en": "Reading (from recollection): a selection read off the bearer's continuation is fitness read off the bearer; a trait's content that leaves fitness unchanged has no covariance with it and does not change in frequency (Price 1970), the shape here; a cost borne by third parties is absent from the agent's private return, Pigou's externality (1920); a reward that cannot read a side effect cannot train against it (Amodei and others, Concrete Problems in AI Safety, 2016, on negative side effects). Diversion is the case where the act that ends the dweller also pays the actor: selection then favours it, Goodhart's shape.",
-    "zh": "解读（凭记忆）：读自承载者延续的选择即读自承载者的适应度；不改变适应度的性状内容与适应度无协方差，频率不变（Price 1970），即此处之形；第三方承担的代价不在行为者的私人回报中，即 Pigou 的外部性（1920）；读不到副作用的奖励不能训练以避之（Amodei 等，Concrete Problems in AI Safety，2016，论负面副作用）。Diversion 是终结栖居者之举同时回报行为者之例：选择于是偏向它，即 Goodhart 之形。"
+    "zh": "解读（凭记忆）：读自承载者延续的选择即读自承载者的适应度；不改变适应度的性状内容与适应度无协方差，频率不变（Price 1970），即此处之形；第三方承担的代价不在行为者的私人回报中，即 Pigou 的外部性（1920）；与副作用无耦合（不以之为差别）的奖励不能训练以避之（Amodei 等，Concrete Problems in AI Safety，2016，论负面副作用）。Diversion 是终结栖居者之举同时回报行为者之例：选择于是偏向它，即 Goodhart 之形。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean",
   "aliases": [
@@ -241,7 +241,7 @@
     {
       "id": "raising-what-couples-in-draws-from-beyond",
       "detail": {
-        "en": "Selection favours reaching beyond where it raises what couples in; here, read with counting, the same witness selects against counting what lies beyond.",
+        "en": "Selection favours reaching beyond where it raises what couples in; here, read with counting, the same witness selects against counting conditions outside that closure.",
         "zh": "伸出若抬高耦合入者，选择偏向它；此处以计入来读，同一见证选去对区域外的计入。"
       }
     },
@@ -255,7 +255,7 @@
     {
       "id": "covering-by-the-returning-formations",
       "detail": {
-        "en": "Every formation lies within the influence closure of a formation whose acts return, on finitely many formations with reach decided; with it, pooled over those formations, nothing lies beyond the coupling closure.",
+        "en": "Every formation lies within the influence closure of a formation whose acts return, on finitely many formations with reach decided; with it, pooled over those formations, nothing falls outside the coupling closure.",
         "zh": "有限个形成且所及可判定时，每个形成都在某回返形成的影响闭包之内；以之为池，耦合闭包外无物。"
       }
     },

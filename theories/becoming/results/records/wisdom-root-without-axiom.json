@@ -60,8 +60,8 @@
       ]
     },
     {
-      "en": "明 (others' couplings): what the clearer cannot test the dweller can, and together they test what neither can alone; selection through the couplings is blind beyond the coupling closure, and pooled couplings select what it misses.",
-      "zh": "明（他者的耦合）：清除者不能检验的栖居者能，合起来能检验各自都不能的；经耦合的选择在耦合闭包之外不见，合起来的耦合选出它。",
+      "en": "明 (others' couplings): what the clearer cannot test the dweller can, and together they test what neither can alone; selection through the couplings is constant across differences outside the coupling closure, and pooled couplings distinguish what a single closure leaves unseparated.",
+      "zh": "明（他者的耦合）：清除者不能检验的栖居者能，合起来能检验各自都不能的；经耦合的选择在耦合闭包所不及之处不见，合起来的耦合选出它。",
       "declarations": [
         "Becoming.Clearing.tested_by_dweller",
         "Becoming.Clearing.pooled",
@@ -88,7 +88,7 @@
     },
     {
       "en": "Proxies: selection and training go only through the selector's couplings or the data; values beyond the data stay as free as the class leaves them; reaching beyond the coupling closure to raise what couples in is selected.",
-      "zh": "代理：选择与训练只经选择者的耦合或数据，数据之外的值与类同样自由，伸出耦合闭包之外而抬高耦合入者被选中。",
+      "zh": "代理：选择与训练只经选择者的耦合或数据，数据之外的值与类同样自由，伸到耦合闭包所不及处而抬高耦合入者被选中。",
       "declarations": [
         "Becoming.Web.selects_alike_iff",
         "Becoming.Learning.Training.loss_through",
@@ -295,7 +295,7 @@
       },
       "interface": {
         "output": {
-          "zh": "经耦合的选择恰及耦合入选择者的；在耦合闭包之外不见；合起来的耦合选出缺口中的终结。",
+          "zh": "经耦合的选择恰及耦合入选择者的；在耦合闭包所不及之处不见；合起来的耦合选出缺口中的终结。",
           "en": "Selection through the couplings reaches exactly what couples into the selector; blind beyond the coupling closure; pooled couplings select the ending in the gap."
         },
         "input": {

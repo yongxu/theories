@@ -10,7 +10,7 @@
   "family": "F04",
   "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
-    "zh": "主张只经耦合入者的差别被排除，相对于模型的排除是对模型与主张一起的排除。成员只经自己的耦合回应时，耦合闭包之外的不在其中显出；检验是关系的。",
+    "zh": "主张只经耦合入者的差别被排除，相对于模型的排除是对模型与主张一起的排除。成员只经自己的耦合回应时，耦合闭包所不及的不在其中显出；检验是关系的。",
     "en": "A claim is excluded only through a difference in what couples in, and exclusion relative to a model excludes the model and the claim together. Where members respond only through their own couplings, nothing beyond the coupling closure shows within it; testing is relational."
   },
   "laws": [
@@ -94,8 +94,8 @@
       ]
     },
     {
-      "zh": "其余交换固定、在耦合入闭包内者的条件上逐步平衡时：成员都在耦合闭包之外的部分，闭包之内每步有与无它都经其耦合无别；无部分的水平所满足的主张在闭包之内不被排除；相对于模型的排除靠模型对部分之交换的排除；闭包之内的判断在有与无部分时都可容许。",
-      "en": "With the rest of the exchange fixed and balance at each step on what couples in within the closure, the worlds with and without a part whose members all lie beyond the coupling closure are alike through the couplings within it at every step; no claim met by the levels without it is excluded there; an exclusion there relative to a model rests on the model excluding its exchange; a judgment there is admissible with and without it.",
+      "zh": "其余交换固定、在耦合入闭包内者的条件上逐步平衡时：成员皆在耦合闭包所不及处的部分，闭包之内每步有与无它都经其耦合无别；无部分的水平所满足的主张在闭包之内不被排除；相对于模型的排除靠模型对部分之交换的排除；闭包之内的判断在有与无部分时都可容许。",
+      "en": "With the rest of the exchange fixed and balance at each step on what couples in within the closure, the worlds with and without a part whose members all fall outside the coupling closure are alike through the couplings within it at every step; no claim met by the levels without it is excluded there; an exclusion there relative to a model rests on the model excluding its exchange; a judgment there is admissible with and without it.",
       "declarations": [
         "Becoming.Flow.uncoupled_beyond_coupling",
         "Becoming.Flow.Balances.uncoupled_beyond_influence",
@@ -126,7 +126,7 @@
     },
     {
       "zh": "Prey 中不依存于自身的猎物，捕食者在其影响闭包之外、量度自身时的耦合闭包之内：有与无捕食者的部分，两个世界经猎物的支持每步无别，量度自身则在被咬之后传递其取用；这靠被省略的关系。",
-      "en": "In Prey, the prey not depending on itself, the predator lies beyond its influence closure and within its coupling closure under a gauge of itself: the worlds with and without the predator's part are alike through the prey's support at every step, and the gauge passes the taking after the bite; this rests on omitted relations.",
+      "en": "In Prey, the prey not depending on itself, the predator falls outside its influence closure and within its coupling closure under a gauge of itself: the worlds with and without the predator's part are alike through the prey's support at every step, and the gauge passes the taking after the bite; this rests on omitted relations.",
       "declarations": [
         "Becoming.ownStanding",
         "Becoming.Prey.couples_taking",
@@ -170,7 +170,7 @@
   ],
   "does_not_show": [
     {
-      "zh": "反馈的三种不见各只在其范围内成立：阈下在交换随耦合入者之处，视界之外在延续开放之处，耦合闭包之外在成员只经自己的耦合回应之处。",
+      "zh": "反馈的三种不见各只在其范围内成立：阈下在交换随耦合入者之处，视界之外在延续开放之处，耦合闭包所不及之处在成员只经自己的耦合回应之处。",
       "en": "Each feedback blindness holds only in its scope: below threshold where exchange follows what couples in, beyond the horizon where continuation is open, beyond the coupling closure where members respond only through their own couplings.",
       "kind": "correspondence"
     },
@@ -202,7 +202,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Testing.lean",
       "detail": {
         "zh": "耦合闭包可以严格大于影响闭包：Prey 中捕食者在猎物的影响闭包之外，量度自身时在其耦合闭包之内（Prey.couples_taking）；耦合入的差别对猎物不起作用，猎物不承担自身（Prey.omits），所以这一见证靠被省略的关系。",
-        "en": "The coupling closure can be strictly larger than the influence closure: in Prey the predator lies beyond the prey's influence closure and, under a gauge of itself, within its coupling closure (Prey.couples_taking); the difference coupled in does nothing to the prey, which does not bear on itself (Prey.omits), so the witness rests on omitted relations."
+        "en": "The coupling closure can be strictly larger than the influence closure: in Prey the predator falls outside the prey's influence closure and, under a gauge of itself, within its coupling closure (Prey.couples_taking); the difference coupled in does nothing to the prey, which does not bear on itself (Prey.omits), so the witness rests on omitted relations."
       }
     }
   ],

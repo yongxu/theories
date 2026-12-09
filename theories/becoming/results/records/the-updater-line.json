@@ -83,7 +83,7 @@
       "zh": "所给：网络、剖面、递推常数、选择律与任务；两条更新规则、承载者历史的循环与单位取用（每循环四单位来源，维护四单位存量，安装两单位）；0 与 1 处的精确参照读数、漂移与噪声之界以及非零的最初增益。"
     },
     {
-      "en": "Ages count local changes, not seconds; recall margins are how far a response lies beyond zero in its pattern's sign.",
+      "en": "Ages count local changes, not seconds; recall margins are how far a response exceeds zero in its pattern's sign.",
       "zh": "年龄计局部改变，不是秒；回忆余量是回应在其模式之号上超出零的距离。"
     }
   ],

@@ -298,7 +298,7 @@
     {
       "path": "theories/becoming/topics/OPENING.md",
       "role": "statement",
-      "sha256": "831c20284a0a5d6f507d9f1591a03afca4bd2a95dd9dbefdeea8b1857aac70f7"
+      "sha256": "5262d2e9b0f447ab0bb5a30ecab4ad8243fe323c6b211f5be00fa735b6318b37"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

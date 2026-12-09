@@ -231,7 +231,7 @@
     {
       "id": "testing-within-couplings",
       "detail": {
-        "zh": "B3、B4 的一部分：主张只经耦合入者的差别被排除；耦合闭包之外的不耦合入。",
+        "zh": "B3、B4 的一部分：主张只经耦合入者的差别被排除；耦合闭包所不及的不耦合入。",
         "en": "Part of B3 and B4: a claim is excluded only through a difference in what couples in; nothing beyond the coupling closure couples in."
       }
     },

@@ -10,12 +10,12 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-29T11:59:44+00:00",
   "statement": {
-    "en": "Over inhabited types with values' equality decided, some family of readings indexed by what it reads is complete exactly where nothing differs; where a map moves every value, completing it is an unfolding incomplete at every step, not returning, held by no finite stock; the liar has no still value.",
+    "en": "Over inhabited types with values' equality decided, some family of readings indexed by its own domain is complete exactly where nothing differs; where a map moves every value, completing it is an unfolding incomplete at every step, not returning, held by no finite stock; the liar has no still value.",
     "zh": "在类型非空、值的相等可判定时，某个以所读者为索引的读法族恰在没有差别处完备；映射移动每个值时，补全它是每一步都不完备、从不返回、不被有限储存持有的展开；说谎者没有静值。"
   },
   "laws": [
     {
-      "en": "For any family ψ : A → A → B of readings indexed by what it reads and any likeness of values, a member says a reading g where its value is alike with g's at every argument, and the gap of a map f is x ↦ f (ψ x x). Where f moves every value, none alike with its image, no member says the gap.",
+      "en": "For any family ψ : A → A → B of readings indexed by its own domain and any likeness of values, a member says a reading g where its value is alike with g's at every argument, and the gap of a map f is x ↦ f (ψ x x). Where f moves every value, none alike with its image, no member says the gap.",
       "zh": "对以所读者为索引的任意读法族 ψ : A → A → B 与值的任意相同关系：某成员说出读法 g，是指它在每个自变量上的值与 g 的相同；映射 f 的缺口是 x ↦ f (ψ x x)。f 移动每个值、没有值与其像相同时，没有成员说出缺口。",
       "declarations": [
         "Becoming.Diagonal.Says",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "en": "No claim is equivalent to its negation, so no family of claims indexed by what it reads says every reading, none saying x ↦ ¬ ψ x x, and no frame whose claims are its own configurations realizes with them every pattern of claims about them.",
+      "en": "No claim is equivalent to its negation, so no family of claims indexed by its own domain says every reading, none saying x ↦ ¬ ψ x x, and no frame whose claims are its own configurations realizes with them every pattern of claims about them.",
       "zh": "没有主张与其否定等价，故没有以所读者为索引的主张族说出每个读法，没有一个说出 x ↦ ¬ ψ x x；主张即其自身构形的框架，不能以这些构形实现关于它们的每种主张模式。",
       "declarations": [
         "Becoming.Diagonal.moves_not",

@@ -25,7 +25,7 @@
       ]
     },
     {
-      "en": "A chooser has the amounts it may take, a generative model predicting the level after a step from what it reads and takes, and a preferred level; its risk is the predicted distance from that level (gap), and its choice the first amount of least risk; restraint, taking only nothing, is one chooser (Chooser and six more).",
+      "en": "A chooser has the amounts it may take, a generative model predicting the level after a step from the observed level and the amount taken, and a preferred level; its risk is the predicted distance from that level (gap), and its choice the first amount of least risk; restraint, taking only nothing, is one chooser (Chooser and six more).",
       "zh": "选择者有可取之量、依所读与所取预测一步后水平之生成模型、及偏好之水平；其风险为预测与该水平之距离（gap），其选择为风险最少之首量；克制（唯取零）为一选择者（Chooser 等七项）。",
       "declarations": [
         "Becoming.FreeEnergyGuarantees.RiskAndNeeds.Chooser",
@@ -164,7 +164,7 @@
       "kind": "non-implication"
     },
     {
-      "en": "That the outrun law forbids the authors' gloss of risk minimization: it forbids only the wording that risk minimization ensures needs are met.",
+      "en": "That the outrun law rules out the authors' gloss of risk minimization as a whole: it excludes only the claim that risk minimization ensures needs are met.",
       "zh": "超出律禁作者对风险最小化之注解：其所禁唯风险最小化保证需求得满足之措辞。",
       "kind": "non-implication"
     },
@@ -388,7 +388,7 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "af6f1f5b38d22d6e965b3a0a5ac54f7193b0d40bd1e4c4fcc2ac4ce53749219d"
+      "sha256": "f1fe7bb281a157caddcfe06ddd939315e2ca16b497e037ce4142332893ca9345"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

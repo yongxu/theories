@@ -10,12 +10,12 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Where the rule is read through a pool whose readers of what lies beyond the share are present only where the course leaves them, a lock read off the share is kept along every stretch whose reading steps read as the share-readers do and whose share does not fall; closed, it stays closed.",
+    "en": "Where the update rule is formed through a pool whose indicators of conditions outside the share are present only where the course leaves them, a lock formed from the share is kept along every stretch whose update steps match the share-indicators and whose share does not fall; closed, it stays closed.",
     "zh": "规则经一池而读、池中读份额之外者唯于进程留之处而在时，由份额而读之锁沿凡读步皆如份额读者所读、份额不降之段而保；已闭则常闭。"
   },
   "laws": [
     {
-      "en": "Where no reader of what lies beyond the share is present, the rule read is the share-readers' rule, read off the share alone; two such configurations alike in share give one rule read, whatever lies beyond.",
+      "en": "Where no indicator of conditions outside the share is present, the update rule is the share-indicators' rule, determined by the share alone; two such configurations alike in share give the same update rule, whatever stands outside the share.",
       "zh": "无读份额之外者在处，所读之规则即份额读者之规则，唯由份额而读；两此类构形份额相同，则所读之规则同一，无论其外为何。",
       "declarations": [
         "Becoming.PoolFromCourse.ReadsThroughPresent",
@@ -49,11 +49,11 @@
       "zh": "离散步。"
     },
     {
-      "en": "The two-level course with a fixed schedule of reading steps; the fast configuration the share and what lies beyond it.",
+      "en": "The two-level course with a fixed schedule of update steps; the fast configuration as the pair of the share and the part outside the share.",
       "zh": "带固定读步之两层进程；快构形为份额与其外者。"
     },
     {
-      "en": "Where a reader of what lies beyond is present is a supplied predicate on the configuration; that the rule read is the share-readers' where none is, and that none is brought back, are supplied.",
+      "en": "Whether an indicator of conditions outside the share is present is a supplied predicate on the configuration; that the update rule matches the share-indicators' where none is present, and that none is brought back, are supplied.",
       "zh": "读份额之外者何处在，为构形上所给之谓词；无读者在处所读即份额读者之规则、且无读者复召，皆为所给。"
     },
     {
@@ -208,7 +208,7 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "b8fe9a7ab9eb9e4b8fc20775589a23355ac8a0050899370243eddd3b6edd023f"
+      "sha256": "0baa05cd242dffe92d0b32eb2a570bd306d46fbe3dcb45f02afd2aedbe380adf"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md",

@@ -5,7 +5,7 @@
 
 `route-b-universal-form-closed` · **recorded-checked** · theorem · F07 · [record](route-b-universal-form-closed.json) · [register](../../../../RESULTS.md)
 
-> Read as each center's closure under a relation, significance is the continuation condition exactly where every closure is the whole; two distinct centers break it on a relation with no cycle; and where a center's own closure lies within its coupling closure, what lies beyond has none from it.
+> Read as each center's closure under a relation, significance is the continuation condition exactly where every closure is the whole; two distinct centers break it on a relation with no cycle; and where a center's own closure lies within its coupling closure, what falls outside has none from it.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -14,9 +14,9 @@
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 2. On a relation with no cycle, wherever two standpoints have distinct centers, it is not the condition: held de se it is the root's 续无外 at the one of the relation, and where that holds on a net with no cycle every standpoint has the same center, on a net going forward in time because nothing other than the center may lie at or before its step. (`Becoming.ownClosure_not_unrestricted_of_acyclic`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
-3. Where a center's own closure lies within its coupling closure, what lies beyond the coupling closure has no significance from its standpoint at any step, and the significance is a rival. So along every relation within coupling in (whatever is related to a formation exchanges with a condition coupled into it), and along affecting at a center whose acts return. (`Becoming.Flow.ownClosure_rival_of_within`, `Becoming.Flow.couplingIn_ownClosure_rival`, `Becoming.Flow.reachReturns_ownClosure_rival`)
+3. Where a center's own closure lies within its coupling closure, what falls outside the coupling closure has no significance from its standpoint at any step, and the significance is a rival. So along every relation within coupling in (whatever is related to a formation exchanges with a condition coupled into it), and along affecting at a center whose acts return. (`Becoming.Flow.ownClosure_rival_of_within`, `Becoming.Flow.couplingIn_ownClosure_rival`, `Becoming.Flow.reachReturns_ownClosure_rival`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
-4. Witness. In Clearing the dweller exchanges with nothing, so in the clearing flow it lies beyond the clearer's coupling closure for every coupling by level: every relation within coupling in leaves it out and the condition fails. Along affecting the clearer's own closure holds it, so its own closure is not within its coupling closure there. (`Becoming.Clearing.dweller_beyond_every_coupling`, `Becoming.Clearing.couplingIn_leaves_dweller`)
+4. Witness. In Clearing the dweller exchanges with nothing, so in the clearing flow it falls outside the clearer's coupling closure for every coupling by level: every relation within coupling in leaves it out and the condition fails. Along affecting the clearer's own closure holds it, so its own closure is not within its coupling closure there. (`Becoming.Clearing.dweller_beyond_every_coupling`, `Becoming.Clearing.couplingIn_leaves_dweller`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
@@ -24,7 +24,7 @@
 
 - No axiom. Any type of formations and of standpoints; the relation and each standpoint's center supplied, not read off the flow.
 - The second law: the relation has no cycle (无环), and two standpoints have distinct centers.
-- The third law: a flow, a web and a coupling by level; the center's own closure lies within its coupling closure (given by a relation within coupling in, or by the center's acts returning along affecting), and something lies beyond it.
+- The third law: a flow, a web and a coupling by level; the center's own closure lies within its coupling closure (given by a relation within coupling in, or by the center's acts returning along affecting), and something falls outside it.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show

@@ -104,7 +104,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPool.lean",
       "detail": {
-        "en": "Reading another does not reach what lies beyond both closures: in Clearing the source reading the clearer's couplings still selects the cleared and the spared world alike (Clearing.reading_clearer_unselected).",
+        "en": "Reading another does not reach what falls outside both closures: in Clearing the source reading the clearer's couplings still selects the cleared and the spared world alike (Clearing.reading_clearer_unselected).",
         "zh": "读取他者不及于两个闭包之外者：Clearing 中源读取清除者的耦合，仍同样选择被清除与被保留的世界（Clearing.reading_clearer_unselected）。"
       }
     }
@@ -172,7 +172,7 @@
       "interface": {
         "output": {
           "en": "An act differing only beyond the coupling closure is selected alike.",
-          "zh": "仅在耦合闭包之外有别的动作被同样选择。"
+          "zh": "仅在耦合闭包所不及之处有别的动作被同样选择。"
         },
         "input": {
           "en": "The same for the reader's act-selection.",

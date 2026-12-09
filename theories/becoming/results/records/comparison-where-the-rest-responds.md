@@ -10,7 +10,7 @@
 <a id="laws--规律"></a>
 ## Laws
 
-1. Responsive reach: for two flows, two webs, a coupling by level (obs) and a part (a decided family of formations), a formation lies within the part's responsive reach when it lies within some member's closure under the relation ‘a exchanges, in one of the two flows, with a condition coupled into b’; every member lies within it, and what lies beyond is outside the part. (`Becoming.Flow.WithinResponse`, `Becoming.Flow.CoupledFromEither`, `Becoming.WithinClosure`, `Becoming.Flow.member_within_response`, `Becoming.Flow.outside_part_of_beyond_response`)
+1. Responsive reach: for two flows, two webs, a coupling by level (obs) and a part (a decided family of formations), a formation lies within the part's responsive reach when it lies within some member's closure under the relation ‘a exchanges, in one of the two flows, with a condition coupled into b’; every member lies within it, and what falls outside is outside the part. (`Becoming.Flow.WithinResponse`, `Becoming.Flow.CoupledFromEither`, `Becoming.WithinClosure`, `Becoming.Flow.member_within_response`, `Becoming.Flow.outside_part_of_beyond_response`)
    - *Shared laws, by Lean dependency:* its declarations include the anchor `Becoming.WithinClosure` itself; closure; its declarations reach the grammar.
 2. The closure under a converse is the converse of the closure, so a formation lies within the responsive reach exactly when some member lies within its coupling closure drawn through both flows; with one flow, exactly when some member lies within its coupling closure. (`Becoming.WithinClosure.converse`, `Becoming.Flow.withinResponse_iff_coupling`, `Becoming.Flow.WithinCoupling`, `Becoming.Flow.withinResponse_self_iff`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
@@ -87,7 +87,7 @@ After the AI compared the theory with a general cause–effect system (x_{t+1} =
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- **formal-reuse**: [testing-within-couplings](testing-within-couplings.md). Reuses Flow.CoupledFrom, Flow.CoupledFromEither, Flow.WithinCoupling, thresholdOnly, Web.CoupledInto, Web.AlikeThroughUpTo, Flow.exchange_agrees_within and Flow.withheld_eq_of_false; the confinement is the instance of Flow.alike_within_closed whose region is what lies beyond the responsive reach.
+- **formal-reuse**: [testing-within-couplings](testing-within-couplings.md). Reuses Flow.CoupledFrom, Flow.CoupledFromEither, Flow.WithinCoupling, thresholdOnly, Web.CoupledInto, Web.AlikeThroughUpTo, Flow.exchange_agrees_within and Flow.withheld_eq_of_false; the confinement is the instance of Flow.alike_within_closed whose region is what falls outside the responsive reach.
   - Output: From a region's side: for a region closed under being affected through what couples in, its members responding only through their own couplings, the flows are alike through the members' couplings.
   - Input: From a part's side: the region beyond the responsive reach is closed, and the flows are alike through its members' couplings and its members exchange alike.
   - Preserved conditions: Balance at each step on what couples into the region's members; the same formations present; a common start; the rest responding through its couplings. [Testing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Testing.lean)

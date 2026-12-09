@@ -90,7 +90,7 @@
       ]
     },
     {
-      "en": "One verdict only. Widening joined to ranking whatever includes the other course or its mirror above whatever the growing course or its mirror includes is a strict partial order containing widening and unchanged by the exchange; it ranks the other course above the growing one. The cycle forbids ranking the growing course above the other, not the reverse.",
+      "en": "One verdict only. Widening joined to ranking whatever includes the other course or its mirror above whatever the growing course or its mirror includes is a strict partial order containing widening and unchanged by the exchange; it ranks the other course above the growing one. The cycle excludes ranking the growing course above the other, not the reverse.",
       "zh": "只禁一种判定。扩大并上“凡包含另一进程或其镜像者，排在凡为生长之进程或其镜像所包含者之上”，是包含扩大、不因交换而变的严格偏序；它把另一进程排在生长之进程之上。此环禁止的是把生长之进程排在另一进程之上，而非其反。",
       "declarations": [
         "Becoming.Sides.Above",

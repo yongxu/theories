@@ -11,7 +11,7 @@
   "reviewed_at_utc": "2026-10-22T06:48:43+00:00",
   "statement": {
     "en": "Two rules each read as a monotone function of one share are read so together; where selection under both favouring does not lower the share and both favour at every share, the pair is locked from the step after the first reading step.",
-    "zh": "两条规则各为同一份额之单调函数时，合读亦然；两者皆偏向时选择不降份额、且在每一份额皆偏向，则这一对规则自首个读取步之后锁定。"
+    "zh": "两条规则各为同一份额之单调函数时，合读亦然；两者皆偏向时选择不降份额、且在每一份额皆偏向，则这一对更新方式自首个读取步之后保持锁定之态。"
   },
   "laws": [
     {

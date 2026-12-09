@@ -37,7 +37,7 @@
 - That a system's internal states are conditions coupled into it, and which of them a reader can read, is a correspondence the laws do not supply.
 - Reading a system does not close what its own act does beyond its closure, unless the reader's own couplings reach there.
 - Without its hypothesis the closure identity can fail: where the one read exchanges with nothing it couples into, it need not lie within the reader's closure.
-- **Counterexample:** Reading another does not reach what lies beyond both closures: in Clearing the source reading the clearer's couplings still selects the cleared and the spared world alike (Clearing.reading_clearer_unselected). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPool.lean)
+- **Counterexample:** Reading another does not reach what falls outside both closures: in Clearing the source reading the clearer's couplings still selects the cleared and the spared world alike (Clearing.reading_clearer_unselected). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPool.lean)
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 

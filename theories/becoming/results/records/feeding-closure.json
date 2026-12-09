@@ -55,7 +55,7 @@
     },
     {
       "zh": "Clearing 中栖居者在清除者的闭包之外；闭包之内的每步都被支持，清除者每步活跃，而栖居者从第 2 步起不被支持。",
-      "en": "In Clearing the dweller lies beyond the clearer's closure; everything within that closure is supported at every step and the clearer is active at every step, while the dweller is unsupported from step 2 on.",
+      "en": "In Clearing the dweller falls outside the clearer's closure; everything within that closure is supported at every step and the clearer is active at every step, while the dweller is unsupported from step 2 on.",
       "declarations": [
         "Becoming.Clearing.dweller_beyond",
         "Becoming.Clearing.closure_supported",
@@ -198,7 +198,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Interdependence.lean",
       "detail": {
         "zh": "供给闭包不是沿每个已形成关系的范围：Clearing 中栖居者与清除者经栖息地相关（Clearing.center_not_derived），却在清除者的供给闭包之外（Clearing.dweller_beyond）。",
-        "en": "The feeding closure is not the extent along every formed relation: in Clearing the dweller is related to the clearer through the habitat (Clearing.center_not_derived), yet lies beyond the clearer's feeding closure (Clearing.dweller_beyond)."
+        "en": "The feeding closure is not the extent along every formed relation: in Clearing the dweller is related to the clearer through the habitat (Clearing.center_not_derived), yet falls outside the clearer's feeding closure (Clearing.dweller_beyond)."
       }
     }
   ],

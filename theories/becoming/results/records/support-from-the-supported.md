@@ -86,7 +86,7 @@ Ren wrote that being generative is that “its existence creates more possibilit
   - Input: This record's local laws assume it at the conditions and steps they use.
   - Preserved conditions: None. [Flow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean)
 - related, not a proved adapter: [own-count-misses-joint-excess](own-count-misses-joint-excess.md). The two earlier boundary results: no condition is drawn down without end (Flow.excess_bounded), and joint excess bringing a level below a need ends what depends at that need (Flow.joint_excess_ends); the absorbing end here is the third.
-- related, not a proved adapter: [continuing-self-fed-from-beyond](continuing-self-fed-from-beyond.md). Inflow's giver lies beyond the family, read as feeding from beyond; there a continuing family is shown to need feeding from beyond.
+- related, not a proved adapter: [continuing-self-fed-from-beyond](continuing-self-fed-from-beyond.md). Inflow's giver is outside the family, read as feeding across its boundary; there a continuing family is shown to need feeding across its boundary.
 - related, not a proved adapter: [continued-change-needs-openness](continued-change-needs-openness.md). Of worlds: a world enclosed around what stands comes to rest; here, of the whole: once nothing is supported, nothing is supported or active again. Their premises differ, and no instance theorem joins them.
 - related, not a proved adapter: [relational-renewal-classification](relational-renewal-classification.md). RenewalBridge gives the support-gated family's balance, givers_supported and Flow.restores, the premises of this result's laws; the instance itself is not yet stated.
 

@@ -14,7 +14,7 @@
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 2. Where every formation is some standpoint's center, the condition held de se along being affected holds exactly where the flow is mutually dependent, and likewise along affecting. (`Becoming.Flow.mutuallyDependent_iff_unrestricted`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
-3. In the clearer's world, every formation its own center, neither de se reading is the condition: the dweller lies beyond the clearer's influence closure. (`Becoming.Clearing.not_unrestricted_ownClosure`)
+3. In the clearer's world, every formation its own center, neither de se reading is the condition: the dweller falls outside the clearer's influence closure. (`Becoming.Clearing.not_unrestricted_ownClosure`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
