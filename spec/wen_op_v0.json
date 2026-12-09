@@ -1,0 +1,181 @@
+{
+  "schema": "wen-op-v0",
+  "version": "1.0.0",
+  "title": "骨架文 (wen-op-v0) Deterministic Natural-Chinese Operator Surface Grammar",
+  "description": "Total, O(n) single-pass unspaced/delimited natural Chinese operator grammar reusable directly on top of daoli-wasm/wen-compiler/lexer.wen (NOT a second compiler). Lowers deterministically into wenli-sitop-graph-v1 (spec/wenli_sitop_v1.json) and round-trips via op 2 print_sketch: parse_sketch(print_sketch(G)) == normalize(G).",
+  "reuses_lexer": {
+    "source_path": "daoli-wasm/wen-compiler/lexer.wen",
+    "not_a_second_compiler": true,
+    "inherited_primitives": [
+      "lexUtf8 (strict UTF-8 scalar validation)",
+      "lexQuoteString (「...」 -> StringToken, code 261; prevents splitting compound names containing function words e.g. 「抓则稳」)",
+      "lexDigits (exact signed i64 NumberToken, zero floats)",
+      "lexNonAsciiPunct (（） 40/41, ［］ 91/93, ， 44, ： 58, ； 59, 、 259, 。 260, → 257, ⇒ 256, fullwidth space 3)",
+      "lexWordEnd (contiguous CJK unified ideograph run -> Word)"
+    ],
+    "sub_tokenizer_pass": {
+      "name": "split_wen_op_word",
+      "input": "Each CJK Word token emitted by lexer.wen",
+      "algorithm": "Deterministic greedy left-to-right scan without backtracking (total O(n)): (1) match longest closed multi-char keyword; (2) else match longest locally declared content name in active 境 table; (3) else match closed 1-char function/operator glyph; (4) else accumulate contiguous unmatched ideographs as UnmappedRun (never silently dropped).",
+      "quoted_compound_rule": "Any compound name containing a closed function word (e.g. 「抓则稳」, 「明年无鱼」, 「代理掏空」) MUST be delimited by 「…」 so lexer.wen delivers it as a single StringToken."
+    }
+  },
+  "reserved_invariants": {
+    "zero_floats": true,
+    "zero_lexical_ban_multifiber": true,
+    "forbidden_bare_tokens": {},
+    "multi_fiber_context_disambiguation": {
+      "principle": "Zero-lexical-ban multi-fiber context disambiguation (aligned with WENMF1): FW2 (独 ⊭) is enforced strictly at the semantic/taint layer (S3 forbid_lean_anchors=true, no S1 importing S3/U), NEVER by lexically banning surface characters such as `当`, `常`, `莫`, `欲`, `敢`, `应`, `宜`, `勿`.",
+      "when_iff": "`当且仅当` maps to `EQ`/`IFF` (`↔`) in S1.",
+      "compounds_preserved": ["当下", "当今", "担当", "稳当", "不透明", "数之归", "然否之归", "偏定"],
+      "bare_unbound_policy": "Unframed bare `当`/`常` are NOT lexically banned; without a resolving context fiber they stay honest `OPEN_LOCUS` / `MetaFork` (`缺`) rather than silently guessing or throwing a lexical ban error."
+    },
+    "rule2_unmapped_yet_glyphs": ["如"],
+    "zero_collision_with_daoli_goal_and_b0": true,
+    "round_trip_invariant": "parse_sketch(print_sketch(G)) == normalize(G)"
+  },
+  "closed_keywords": {
+    "multi_char_keywords": [
+      { "token": "盖然", "role": "S2_LUE_GUARD_HEAD", "b0_op": "OMIT_GUARDED", "stratum": "S2" },
+      { "token": "复缺", "role": "GUARD_REOPEN_TAIL", "b0_op": "OPEN_LOCUS", "stratum": "S2" },
+      { "token": "未知", "role": "OPEN_LOCUS_HEAD", "b0_op": "OPEN_LOCUS", "stratum": "S1" },
+      { "token": "而后", "role": "SEQ_STEP_JOIN", "b0_op": "STEP", "stratum": "S1" },
+      { "token": "继而", "role": "RETIRE_STEP_JOIN", "b0_op": "RETIRE_STEP", "stratum": "S1" },
+      { "token": "唯见", "role": "COARSE_OBSERVE", "b0_op": "OBSERVE", "stratum": "S1", "polarity": "OBSERVING" },
+      { "token": "移境", "role": "HORIZON_SHIFT_HEAD", "b0_op": "HORIZON", "stratum": "S2" },
+      { "token": "每岁", "role": "STEP_CADENCE", "b0_op": "STEP", "stratum": "S1" },
+      { "token": "每步", "role": "STEP_CADENCE", "b0_op": "STEP", "stratum": "S1" },
+      { "token": "断链", "role": "RECORD_EFFECT_BREAK_CHAIN", "b0_op": "DRAIN", "stratum": "S1", "polarity": "ENACTING", "record_effect": "断链" },
+      { "token": "当且仅当", "role": "IFF_CONNECTIVE", "b0_op": "EQ", "stratum": "S1" },
+      { "token": "小于", "role": "CMP_LT", "b0_op": "MEASURE", "stratum": "S1", "cmp_op": "lt" },
+      { "token": "大于", "role": "CMP_GT", "b0_op": "MEASURE", "stratum": "S1", "cmp_op": "gt" },
+      { "token": "不逾", "role": "CMP_LE", "b0_op": "MEASURE", "stratum": "S1", "cmp_op": "le" }
+    ],
+    "single_char_function_words": [
+      "境", "观", "者", "器", "储", "耗", "补", "取", "每", "岁", "既", "必",
+      "于", "越", "则", "愿", "曰", "问", "乎", "探", "故", "此", "若", "非",
+      "不", "而", "且", "至", "止", "护", "禁", "抓", "施", "保", "删", "改",
+      "合", "展", "化", "分", "同", "定", "略", "缺", "退", "验", "读", "称",
+      "或", "迭", "际"
+    ],
+    "core_function_word_table": [
+      { "glyph": "境", "category": "decl_head", "b0_op": "HORIZON", "stratum": "S1", "meaning": "Declare or enter situation horizon scope" },
+      { "glyph": "观", "category": "decl_or_op", "b0_op": "OBSERVE", "stratum": "S1", "polarity": "OBSERVING", "meaning": "Declare observation channel or projection map" },
+      { "glyph": "者", "category": "decl_head", "b0_op": "CARRIER", "stratum": "S1", "default_sort": "Agent", "default_role": "Taker", "meaning": "Declare actor/agent carrier" },
+      { "glyph": "器", "category": "decl_head", "b0_op": "CARRIER", "stratum": "S1", "default_sort": "Vessel", "default_role": "Substrate", "meaning": "Declare bounded substrate/vessel carrier" },
+      { "glyph": "储", "category": "state_measure", "b0_op": "STORE", "stratum": "S1", "polarity": "OBSERVING", "meaning": "Internal reserve / storage measure" },
+      { "glyph": "耗", "category": "action_op", "b0_op": "DRAIN", "stratum": "S1", "polarity": "ENACTING", "meaning": "Irreversible step draw / dissipation" },
+      { "glyph": "补", "category": "action_op", "b0_op": "REPLENISH", "stratum": "S1", "polarity": "PREVENTING", "meaning": "External boundary inflow / replenishment" },
+      { "glyph": "取", "category": "action_op", "b0_op": "DRAIN", "stratum": "S1", "polarity": "ENACTING", "meaning": "Take / extract from substrate" },
+      { "glyph": "每", "category": "quant_step", "b0_op": "STEP", "stratum": "S1", "meaning": "Per-step iteration modifier" },
+      { "glyph": "岁", "category": "time_unit", "b0_op": "STEP", "stratum": "S1", "meaning": "Discrete cycle / year step unit" },
+      { "glyph": "既", "category": "seq_head", "b0_op": "STEP", "stratum": "S1", "meaning": "Prior established state before transition" },
+      { "glyph": "必", "category": "modal_head", "b0_op": "KEEP", "stratum": "S1", "epistemic": "定", "meaning": "S1 structural necessity claim" },
+      { "glyph": "于", "category": "guard_scope", "b0_op": "HORIZON", "stratum": "S2", "meaning": "Introduces LueGuard scope horizon name" },
+      { "glyph": "越", "category": "guard_breach", "b0_op": "OMIT_GUARDED", "stratum": "S2", "meaning": "Introduces structured B_0 invalidation predicate" },
+      { "glyph": "则", "category": "implication", "b0_op": "IMPLIES", "stratum": "S1", "meaning": "Conditional consequent arrow" },
+      { "glyph": "愿", "category": "wall2_head", "b0_op": "NORMATIVE_STANCE", "stratum": "S3", "forbid_lean_anchors": true, "meaning": "S3 normative stance (独 ⊭)" },
+      { "glyph": "曰", "category": "body_intro", "b0_op": "KEEP", "stratum": "S1", "meaning": "Introduces scoped body or predicate definition" },
+      { "glyph": "问", "category": "query_head", "b0_op": "PROBE", "stratum": "S1", "meaning": "Introduces shared-rationality inquiry" },
+      { "glyph": "乎", "category": "query_tail", "b0_op": "PROBE", "stratum": "S1", "meaning": "Closes interrogative clause" },
+      { "glyph": "探", "category": "probe_head", "b0_op": "PROBE", "stratum": "S1", "polarity": "OBSERVING", "meaning": "Monotonic guidance probe resolving 缺" },
+      { "glyph": "故", "category": "implication", "b0_op": "IMPLIES", "stratum": "S1", "meaning": "Causal consequent connector" },
+      { "glyph": "此", "category": "indexical", "b0_op": "CARRIER", "stratum": "S1", "meaning": "De se focal locus reference" },
+      { "glyph": "若", "category": "cond_head", "b0_op": "IMPLIES", "stratum": "S1", "meaning": "Conditional antecedent / toggleable hidden-variable premise" },
+      { "glyph": "非", "category": "negation", "b0_op": "NOT", "stratum": "S1", "polarity": "PREVENTING", "meaning": "Logical negation prefix" },
+      { "glyph": "不", "category": "negation", "b0_op": "NOT", "stratum": "S1", "polarity": "PREVENTING", "meaning": "Predicate / action negation prefix" },
+      { "glyph": "而", "category": "conjunction", "b0_op": "AND", "stratum": "S1", "meaning": "Conjunction / situation intersection" },
+      { "glyph": "且", "category": "conjunction", "b0_op": "AND", "stratum": "S1", "meaning": "Symmetric conjunction" },
+      { "glyph": "或", "category": "disjunction", "b0_op": "OR", "stratum": "S1", "meaning": "Constructive disjunction" },
+      { "glyph": "至", "category": "target_prep", "b0_op": "TRANSFORM", "stratum": "S1", "meaning": "Directed transition target marker" },
+      { "glyph": "止", "category": "polarity_verb", "b0_op": "INTERVENE", "stratum": "S1", "polarity": "PREVENTING", "meaning": "Halt / prevent action" },
+      { "glyph": "护", "category": "polarity_verb", "b0_op": "REPLENISH", "stratum": "S1", "polarity": "PREVENTING", "record_effect": "保", "meaning": "Protect substrate or invariant" },
+      { "glyph": "禁", "category": "polarity_verb", "b0_op": "NOT", "stratum": "S1", "polarity": "PREVENTING", "meaning": "Prohibit action" },
+      { "glyph": "抓", "category": "polarity_verb", "b0_op": "INTERVENE", "stratum": "S1", "polarity": "ENACTING", "meaning": "Enact grip / hold intervention" },
+      { "glyph": "施", "category": "polarity_verb", "b0_op": "INTERVENE", "stratum": "S1", "polarity": "ENACTING", "meaning": "Enact active intervention (do-op)" },
+      { "glyph": "保", "category": "record_verb", "b0_op": "KEEP", "stratum": "S1", "polarity": "PREVENTING", "record_effect": "保", "meaning": "Preserve provenance / audit record" },
+      { "glyph": "删", "category": "record_verb", "b0_op": "DRAIN", "stratum": "S1", "polarity": "ENACTING", "record_effect": "删", "meaning": "Delete / erase record" },
+      { "glyph": "改", "category": "record_verb", "b0_op": "TRANSFORM", "stratum": "S1", "polarity": "ENACTING", "record_effect": "改", "meaning": "Alter / overwrite record" },
+      { "glyph": "合", "category": "gluing_op", "b0_op": "GLUE", "stratum": "S1", "polarity": "ENACTING", "meaning": "Glue / couple channels across boundary" },
+      { "glyph": "展", "category": "unfold_op", "b0_op": "UNFOLD", "stratum": "S1", "polarity": "OBSERVING", "meaning": "Open unfolding / diagonal expansion" },
+      { "glyph": "化", "category": "morphism_op", "b0_op": "TRANSFORM", "stratum": "S1", "polarity": "ENACTING", "meaning": "Cross-carrier transformation" },
+      { "glyph": "分", "category": "split_op", "b0_op": "FIBER_SPLIT", "stratum": "S1", "polarity": "OBSERVING", "meaning": "Quotient fiber partition / split" },
+      { "glyph": "同", "category": "eq_op", "b0_op": "EQ", "stratum": "S1", "polarity": "OBSERVING", "meaning": "Extensional equality" },
+      { "glyph": "定", "category": "epistemic_tag", "b0_op": "KEEP", "stratum": "S1", "epistemic": "定", "meaning": "Settled preserved constraint" },
+      { "glyph": "略", "category": "epistemic_tag", "b0_op": "OMIT_GUARDED", "stratum": "S2", "epistemic": "略", "meaning": "Horizon-guarded omission" },
+      { "glyph": "缺", "category": "epistemic_tag", "b0_op": "OPEN_LOCUS", "stratum": "S1", "epistemic": "缺", "meaning": "Open locus / missing premise" },
+      { "glyph": "退", "category": "retire_tag", "b0_op": "RETIRE_STEP", "stratum": "S1", "meaning": "Step-retired prior witness" },
+      { "glyph": "验", "category": "wall1_head", "b0_op": "EMPIRICAL_GATE", "stratum": "S2", "meaning": "Wall 1 finite-window empirical test (验 ⊭)" },
+      { "glyph": "读", "category": "wall3_head", "b0_op": "ISOLATED_READING", "stratum": "U", "forbid_lean_anchors": true, "meaning": "Wall 3 isolated reading (U)" },
+      { "glyph": "称", "category": "wall4_head", "b0_op": "STRATIFIED_QUOTE", "stratum": "S1", "meaning": "Wall 4 strict downward meta-quote (v < n)" },
+      { "glyph": "迭", "category": "fixpoint_op", "b0_op": "FIXPOINT", "stratum": "S1", "meaning": "B0_10 inductive/coinductive fixed-point iteration" },
+      { "glyph": "际", "category": "step_op", "b0_op": "STEP", "stratum": "S1", "polarity": "ENACTING", "meaning": "B0_13 one-step directed causal transition relation" }
+    ]
+  },
+  "polarity_and_role_table": {
+    "ENACTING": {
+      "verbs": ["取", "耗", "抓", "施", "删", "改", "断链", "合", "化"],
+      "src_roles": ["Taker", "Action", "Agent"],
+      "dst_roles": ["Substrate", "Anchor", "Outcome", "Constraint"]
+    },
+    "PREVENTING": {
+      "verbs": ["止", "护", "补", "禁", "不", "非", "保"],
+      "src_roles": ["Source", "Constraint", "Taker"],
+      "dst_roles": ["Substrate", "Action", "Constraint"]
+    },
+    "OBSERVING": {
+      "verbs": ["观", "唯见", "探", "验", "分", "展", "储", "同"],
+      "src_roles": ["Observer", "Agent"],
+      "dst_roles": ["Substrate", "Outcome", "Constraint"]
+    }
+  },
+  "structured_lue_guard_syntax": {
+    "surface_form": "盖然（于<境名>，越<B0PredList>则复缺）<ConsequentPred>",
+    "zero_free_strings": true,
+    "lowering_rule": "Parses <境名> into LueGuard.scope & active_horizon, <ConsequentPred> into structured LueGuard.predicate (B0PredExpr), and each comma/、-separated predicate after 越 into LueGuard.invalidated_by (array<B0PredExpr>), with mode = {kind:'yan', level:0}, closed = true, requires_probe = false. On 移境至 <境名2> where any invalidated_by predicate evaluates true, sets closed = false, requires_probe = true, and pushes DebtSlot ?horizon_shift:<scope>.",
+    "example": "盖然（于单机境，越并发者>1则复缺）储>=底线"
+  },
+  "ebnf_productions": {
+    "Sketch": "Clause ( ( '。' | '；' ) Clause )* [ '。' ]",
+    "Clause": "HorizonDecl | CarrierDecl | ObserveDecl | ActionDynamics | ImplicationClause | SequenceRetireClause | ShiftHorizonClause | ModalClause | QueryClause | ProbeClause | NormativeClause | ReadingClause",
+    "HorizonDecl": "'境' Name [ '曰' ClauseBody ]",
+    "CarrierDecl": "( '器' | '者' ) Name [ '（' AttrList '）' ]",
+    "ObserveDecl": "'观' [ Name ] ( '唯见' | '曰' ) NameList",
+    "ActionDynamics": "Name [ '每岁' | '每步' ] PolarityVerb Name [ ExactNum ] ( '，' ActionModifier )*",
+    "ActionModifier": "( '耗' | '补' | '储' | '取' | '护' | '止' ) [ Name ] ExactNum | '唯见' Name | '保' Name | '删' Name | '改' Name | '断链' Name",
+    "ImplicationClause": "[ '若' ] B0Pred ( '则' | '故' ) B0Pred",
+    "SequenceRetireClause": "'既' B0Pred ( '而后' | '继而' ) ( PolarityVerb Name | B0Pred )",
+    "ShiftHorizonClause": "'移境' [ '至' ] Name [ '（' B0PredList '）' ]",
+    "ModalClause": "'必' B0Pred | '盖然' '（' '于' Name '，' '越' B0PredList '则' '复缺' '）' B0Pred | ( '未知' | '缺' ) '（' Name '）'",
+    "QueryClause": "'问' [ '：' ] B0Pred '乎'",
+    "ProbeClause": "'探' [ '：' ] Name '=' B0Pred",
+    "NormativeClause": "'愿' '（' NameOrPred '）'",
+    "ReadingClause": "'读' '（' QuotedString '）'",
+    "B0Pred": "B0Or",
+    "B0Or": "B0And ( '或' B0And )*",
+    "B0And": "B0Not ( ( '而' | '且' ) B0Not )*",
+    "B0Not": "( '非' | '不' ) B0Not | B0Atom",
+    "B0Atom": "'（' B0Pred '）' | ArithTerm CmpOp ArithTerm | PredName [ '（' ArgList '）' ] | Name",
+    "ArithTerm": "ExactNum | Name | '（' ArithTerm ( '+' | '-' | '*' ) ArithTerm '）'",
+    "CmpOp": "'<' | '<=' | '=' | '!=' | '>=' | '>' | '同' | '小于' | '大于' | '不逾'",
+    "ExactNum": "IntLit [ '/' PosIntLit ]",
+    "Name": "QuotedString | LocalDeclaredName | BareIdent"
+  },
+  "dropped_terms_disclosure": {
+    "policy": "Transparent residue disclosure: never silently drop unknown words, rhetorical modifiers, or unparsed clauses.",
+    "pivotal_escalation": "Any unknown token inside a conditional antecedent, consequent, LueGuard breach predicate, or polarity verb position sets pivotal=true, promoted_to_open_locus=true, adds the token to unmapped_tokens, and forces verdict OPEN_LOCUS:UNMAPPED_YET.",
+    "non_pivotal_residue": "Rhetorical or stylistic fillers (e.g. 岂不, 哉, 夫) are recorded in dropped_terms with reason RHETORICAL_MODIFIER or STYLE_FILLER and disclosed verbatim in CompareResult.dropped_terms."
+  },
+  "canonical_pretty_printer": {
+    "op": 2,
+    "clause_order": [
+      "1. Horizon declarations (境 <scope>) sorted lexicographically by scope",
+      "2. Carrier declarations (器/者/观 <label>(attrs)) sorted by carrier.id",
+      "3. Operator edges sorted by (temporal_step ?? 0, op.id) with explicit polarity verb and directed src -> dst",
+      "4. S1 necessity constraints (必 <B0Pred>) sorted deterministically",
+      "5. S2 LueGuards (盖然（于<scope>，越<invalidated_by>则复缺）<predicate>) sorted by scope",
+      "6. Open debts (未知（<slot>）), S3 offers (愿（...）), U readings (读（...）)"
+    ],
+    "delimiter_rule": "Auto-wrap any carrier/predicate label containing a closed function word in 「…」 so op 1 parse_sketch round-trips identically."
+  }
+}
