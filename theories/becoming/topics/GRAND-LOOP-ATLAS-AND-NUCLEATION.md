@@ -159,7 +159,7 @@ Pre-registered pure-Python-3-stdlib lab (`grand-loop-phase-lab-sd5-sd9-v1`, veri
 
 ### 5.3 Refactored `Open Mirror` Runtime Ledger (`tools/non_sovereign_mirror/`, `用 ▷` — Live Integration on `SD10`)
 
-Integrated directly atop post-`WENLI2` (`order: 360`) + post-`DMF1` (`order: 362`) + post-`SD9` (`order: 372`) `main` (`94b80f23ea`) in `swarm-mirror-refactor-72f16849` (`_process/board/rows/SD10.md`, provisional `order: 377`):
+Integrated atop post-`WENLI2` (`order: 360`) + post-`DMF1` (`order: 362`) + post-`SD9` (`order: 372`) `main` and locked at **`order: 378`** after `OM3` (`order: 376`) and `OQSYNC1` (`order: 377`) (`_process/board/rows/SD10.md`):
 - **Modular Split:** `detectors.py`, `action_gate.py`, `cards.py`, and `loop_tracker.py` cleanly split behind `mirror_core.py` as a 100% backwards-compatible facade re-exporting all `101` symbols from `main` (`MISSING: []`), preserving `WENLI2` (`mirror_grow_candidates`) and `DMF1` (`trace_tier` / `governance_mechanics` / `/api/check-action`) hooks with `0` third-party imports and `127.0.0.1` loopback intact.
 - **Additive `SD5–SD9` Loop Detectors:** `ESCALATION_LOOP_RISK` (`SD8`), `RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED` (`SD5`/`SD7`), and bounded `CoLearningSessionTracker` (`max_sessions=64`, `SD6`/`SD7`), remaining dormant in healthy `澄明` runs and never overriding `OBSTRUCTED`, `COVERT_ERASURE_CAPTURE`, or `验 ⊭`/`独 ⊭`.
 - **Unit Test Suite (`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`):** **`Ran 43 tests` — `OK`** (`test_mirror.py` + `test_governance_falsification.py` + `test_loop_tracker.py`, zero warnings, zero `__pycache__`).

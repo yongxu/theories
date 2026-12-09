@@ -159,7 +159,7 @@
 
 ### 5.3 重构后 `Open Mirror` 运行期总账（`tools/non_sovereign_mirror/`，`用 ▷` — 于 `SD10` 接续落地）
 
-已在合并 `WENLI2`（`order: 360`）、`DMF1`（`order: 362`）与 `SD9`（`order: 372`）后的 `main`（`94b80f23ea`）之上在 `swarm-mirror-refactor-72f16849` 直接完成整合（`_process/board/rows/SD10.md`，暂定 `order: 377`）：
+已在合并 `WENLI2`（`order: 360`）、`DMF1`（`order: 362`）与 `SD9`（`order: 372`）后的 `main` 之上完成整合，并按 `OM3`（`order: 376`）与 `OQSYNC1`（`order: 377`）对齐至 **`order: 378`**（`_process/board/rows/SD10.md`）：
 - **模块化拆分：** `detectors.py`、`action_gate.py`、`cards.py`、`loop_tracker.py` 拆出独立模块，同时保留 `mirror_core.py` 作为 100% 向后兼容外观门面（完整重导出 `main` 全部 `101` 个符号，`MISSING: []`），完整保留 `WENLI2` `mirror_grow_candidates` 与 `DMF1` `trace_tier` / `governance_mechanics` / `/api/check-action` 挂钩，零第三方依赖且严守 `127.0.0.1` 本地环回。
 - **增量 `SD5–SD9` 回路侦测：** `ESCALATION_LOOP_RISK`（`SD8`）、`RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED`（`SD5`/`SD7`）与有界 `CoLearningSessionTracker`（`max_sessions=64`，`SD6`/`SD7`），在健康`澄明`运行中保持静默，永不覆盖 `OBSTRUCTED`、`COVERT_ERASURE_CAPTURE` 或 `验 ⊭`/`独 ⊭`。
 - **单元测试（`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`）：** **`Ran 43 tests` — `OK`**（覆盖 `test_mirror.py`、`test_governance_falsification.py` 与 `test_loop_tracker.py`，零告警、零 `__pycache__`）。

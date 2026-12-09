@@ -873,12 +873,12 @@
     {
       "path": "theories/becoming/topics/GRAND-LOOP-ATLAS-AND-NUCLEATION.md",
       "role": "provenance",
-      "sha256": "a687671bf44768393acd2334892ff01777a83cb8a48e0bd4fcd18fcc3f025790"
+      "sha256": "f07dcc0732edf08bee4b99d870aeb4d46dd9495020b9f2b353d794d1597a7824"
     },
     {
       "path": "theories/becoming/topics/GRAND-LOOP-ATLAS-AND-NUCLEATION.zh.md",
       "role": "provenance",
-      "sha256": "8863cfe4ddd789b752a52454efbb2bd62e0f8740e3d80fd4f10c0c04cb101de0"
+      "sha256": "86693e92beab52a668aebfa3a45acf8e090542a0b15f9e2ccf7527dd51fdade6"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-12-09-sd5-beyond-game-living-counter-attractor.md",
