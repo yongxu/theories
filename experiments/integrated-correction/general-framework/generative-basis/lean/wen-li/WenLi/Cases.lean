@@ -306,26 +306,31 @@ def flightlessBirdCalibratedEdge :
     intro hF
     exact Bool.noConfusion (hnf.symm.trans hF)
 
-theorem cliff_case5_penguin_splits_s2_zero_s1_breakage :
-    -- (1) Penguin counterexample splits S2 CalibratedEdge (`p_名("鸟") → 飞`) and reopens QueV
-    (¬ LueV birdFliesCalibratedEdge.view cliffOntology.flying ∧
-      QueV birdFliesCalibratedEdge.view cliffOntology.flying true) ∧
-    -- (2) S2 refines cleanly into flyingBirdScope vs flightlessBirdScope (penguin ∈ flightlessBirdScope)
-    (flyingBirdScope .flyingBird ∧ flightlessBirdScope .penguin ∧
+structure PenguinSplitRecord : Prop where
+  /-- (1) Penguin counterexample splits S2 CalibratedEdge (`p_名("鸟") → 飞`) and reopens QueV. -/
+  reopensQue : ¬ LueV birdFliesCalibratedEdge.view cliffOntology.flying ∧
+      QueV birdFliesCalibratedEdge.view cliffOntology.flying true
+  /-- (2) S2 refines cleanly into flyingBirdScope vs flightlessBirdScope (`penguin ∈ flightlessBirdScope`). -/
+  scopesRefined : flyingBirdScope .flyingBird ∧ flightlessBirdScope .penguin ∧
       ¬ ModeHom birdFliesCalibratedEdge.mode (.li 0) ∧
-      ¬ ModeHom flightlessBirdCalibratedEdge.mode (.li 0)) ∧
-    -- (3) Zero S1 breakage: all 3 analytic StructEdges remain 100% intact across CliffEntity
-    (StructEdge (FlyingNode cliffOntology) (UnanchoredNode cliffOntology) ∧
+      ¬ ModeHom flightlessBirdCalibratedEdge.mode (.li 0)
+  /-- (3) Zero S1 breakage: all 3 analytic StructEdges remain 100% intact across CliffEntity. -/
+  s1Intact : StructEdge (FlyingNode cliffOntology) (UnanchoredNode cliffOntology) ∧
       StructEdge (LightUnanchoredNode cliffOntology) (NotLoadBearingAnchor cliffOntology) ∧
-      StructEdge (RigidBoundedVessel cliffOntology) (DiscreteDissipativeNode cliffOntology)) :=
-  ⟨calibratedEdge_shift_reopens_que birdFliesCalibratedEdge
-     (b := true) (ePos := .flyingBird) (eNeg := .penguin) rfl rfl rfl Bool.noConfusion,
-   ⟨rfl, ⟨rfl, rfl⟩,
-    calibratedEdge_not_s1 birdFliesCalibratedEdge 0,
-    calibratedEdge_not_s1 flightlessBirdCalibratedEdge 0⟩,
-   ⟨structEdge_flying_to_unanchored cliffOntology,
-    structEdge_lightUnanchored_to_notLoadBearing cliffOntology,
-    structEdge_rigidBounded_to_discreteDissipative cliffOntology⟩⟩
+      StructEdge (RigidBoundedVessel cliffOntology) (DiscreteDissipativeNode cliffOntology)
+
+theorem cliff_case5_penguin_splits_s2_zero_s1_breakage : PenguinSplitRecord where
+  reopensQue :=
+    calibratedEdge_shift_reopens_que birdFliesCalibratedEdge
+      (b := true) (ePos := .flyingBird) (eNeg := .penguin) rfl rfl rfl Bool.noConfusion
+  scopesRefined :=
+    ⟨rfl, ⟨rfl, rfl⟩,
+     calibratedEdge_not_s1 birdFliesCalibratedEdge 0,
+     calibratedEdge_not_s1 flightlessBirdCalibratedEdge 0⟩
+  s1Intact :=
+    ⟨structEdge_flying_to_unanchored cliffOntology,
+     structEdge_lightUnanchored_to_notLoadBearing cliffOntology,
+     structEdge_rigidBounded_to_discreteDissipative cliffOntology⟩
 
 /-! ### Case 6: `断铁索` (`BrokenIronChain`) → `StepRetired(Intact)` → `Fall` -/
 

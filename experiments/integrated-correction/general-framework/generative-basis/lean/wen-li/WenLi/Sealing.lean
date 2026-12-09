@@ -337,13 +337,21 @@ structure QuotedRef (v n : Nat) where
   strict : StrictQuote v n
   inner : CoreTerm v
 
+structure Wall4QuoteSoundness (v n : Nat) (q : QuotedRef v n) : Prop where
+  strictLt : v < n
+  distinctStrata : v ≠ n
+  liftedHom : ModeHom (.li v) (.li n)
+  cleanS1Seal : IsCleanS1Term (Seal q.inner).term
+
 /-- **Wall-4 Quoting Soundness (`wall4_quote_sound_lift`):**
 Every valid `QuotedRef v n` strictly separates `v ≠ n`, lifts via `ModeHom (.li v) (.li n)`,
 and seals cleanly to `CleanS1Term` without self-quotation. -/
 theorem wall4_quote_sound_lift {v n : Nat} (q : QuotedRef v n) :
-    v < n ∧ v ≠ n ∧ ModeHom (.li v) (.li n) ∧ IsCleanS1Term (Seal q.inner).term :=
-  ⟨q.strict, (ge_chu_ge_stratum_lift q.strict).2, (ge_chu_ge_stratum_lift q.strict).1,
-   q.inner.clean⟩
+    Wall4QuoteSoundness v n q where
+  strictLt := q.strict
+  distinctStrata := (ge_chu_ge_stratum_lift q.strict).2
+  liftedHom := (ge_chu_ge_stratum_lift q.strict).1
+  cleanS1Seal := q.inner.clean
 
 /-- Self-quotation `QuotedRef n n` is strictly uninhabited. -/
 theorem wall4_no_self_quotedRef (n : Nat) : ¬ Nonempty (QuotedRef n n) :=
@@ -386,6 +394,18 @@ theorem non_sealable_stepRetired {State : Type u} {Outer : Type v}
     ¬ StepCarries Step P ∧ ¬ DingV view P (view.proj s₂) :=
   ⟨stepRetired_refutes_closed ret, fun hD => ret.retired (hD.2 s₂ rfl)⟩
 
+structure FiveBarrierNonSealable
+    {Inner : Type u} {Outer : Type v} {State : Type u}
+    (id : ConstId) (lvls : List Level) (offs vars : List Nat)
+    (v : View Inner Outer) (A : Inner → Prop) (b : Outer)
+    (Step : State → State → Prop) (P : State → Prop) (s₁ s₂ : State)
+    (sView : View State Outer) : Prop where
+  blocksS2 : ¬ IsCleanS1Term (.const id lvls [⟨.S2, offs, vars⟩])
+  blocksS3 : ¬ IsCleanS1Term (.const id lvls [⟨.S3, offs, vars⟩])
+  blocksU : ¬ IsCleanS1Term (.const id lvls [⟨.U, offs, vars⟩])
+  blocksQueV : ¬ DingV v A b
+  blocksStepRetired : ¬ StepCarries Step P ∧ ¬ DingV sView P (sView.proj s₂)
+
 /-- Unified five-barrier non-sealability theorem (`S2`, `S3`, `U`, `QueV`, `StepRetired`). -/
 theorem non_sealable_five_barriers
     {Inner : Type u} {Outer : Type v} {State : Type u}
@@ -393,15 +413,11 @@ theorem non_sealable_five_barriers
     {v : View Inner Outer} {A : Inner → Prop} {b : Outer} (hQ : QueV v A b)
     {Step : State → State → Prop} {P : State → Prop} {s₁ s₂ : State}
     (ret : StepRetired Step P s₁ s₂) (sView : View State Outer) :
-    ¬ IsCleanS1Term (.const id lvls [⟨.S2, offs, vars⟩]) ∧
-    ¬ IsCleanS1Term (.const id lvls [⟨.S3, offs, vars⟩]) ∧
-    ¬ IsCleanS1Term (.const id lvls [⟨.U, offs, vars⟩]) ∧
-    ¬ DingV v A b ∧
-    (¬ StepCarries Step P ∧ ¬ DingV sView P (sView.proj s₂)) :=
-  ⟨non_sealable_s2 id lvls offs vars,
-   non_sealable_s3 id lvls offs vars,
-   (non_sealable_u id lvls offs vars [] []).1,
-   non_sealable_queV hQ,
-   non_sealable_stepRetired ret sView⟩
+    FiveBarrierNonSealable id lvls offs vars v A b Step P s₁ s₂ sView where
+  blocksS2 := non_sealable_s2 id lvls offs vars
+  blocksS3 := non_sealable_s3 id lvls offs vars
+  blocksU := (non_sealable_u id lvls offs vars [] []).1
+  blocksQueV := non_sealable_queV hQ
+  blocksStepRetired := non_sealable_stepRetired ret sView
 
 end WenLi

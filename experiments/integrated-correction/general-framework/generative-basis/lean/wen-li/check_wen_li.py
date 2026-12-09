@@ -433,11 +433,14 @@ def main() -> int:
     ver_proc = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, check=False)
     lean_version = (ver_proc.stdout.strip() or TOOLCHAIN).splitlines()[0]
 
+    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     receipt = {
         "package": PACKAGE,
         "toolchain": TOOLCHAIN,
         "lean_version": lean_version,
-        "verified_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "status": "passed",
+        "utc": now_utc,
+        "verified_utc": now_utc,
         "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
         "axioms_union": [],
         "warnings_count": 0,

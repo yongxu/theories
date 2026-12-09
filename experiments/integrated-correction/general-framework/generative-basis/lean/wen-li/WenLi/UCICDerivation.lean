@@ -202,7 +202,7 @@ theorem lawOrigin_surjective (o : LawOrigin) :
   | heng_app => exact ⟨.app (.var 0) (.var 1), rfl, fun _ h => nomatch h⟩
   | jing_let => exact ⟨.letIn Term.prop (.var 0) (.var 0), rfl, fun _ h => nomatch h⟩
 
-private theorem mem_append_split {α : Type} {x : α} {xs ys : List α}
+private theorem wenli_mem_append_split {α : Type} {x : α} {xs ys : List α}
     (h : x ∈ xs ++ ys) : x ∈ xs ∨ x ∈ ys := by
   induction xs with
   | nil => exact .inr h
@@ -250,7 +250,7 @@ def CoreTerm.mkPi {n : Nat} (role : RoleSlot) (domEff latentEff : TaintEffect)
       cases he₁ with
       | head => exact hLatEff
       | tail _ he₂ =>
-        cases mem_append_split he₂ with
+        cases wenli_mem_append_split he₂ with
         | inl hd => exact dom.clean e hd
         | inr hc => exact cod.clean e hc
   status := .ding
@@ -268,7 +268,7 @@ def CoreTerm.mkLam {n : Nat} (role : RoleSlot) (domEff captureEff : TaintEffect)
       cases he₁ with
       | head => exact hCapEff
       | tail _ he₂ =>
-        cases mem_append_split he₂ with
+        cases wenli_mem_append_split he₂ with
         | inl hd => exact dom.clean e hd
         | inr hb => exact body.clean e hb
   status := .ding
@@ -278,7 +278,7 @@ def CoreTerm.mkLam {n : Nat} (role : RoleSlot) (domEff captureEff : TaintEffect)
 def CoreTerm.mkApp {n : Nat} (fn arg : CoreTerm n) : CoreTerm n where
   body := .app fn.body arg.body
   clean := fun e he => by
-    cases mem_append_split he with
+    cases wenli_mem_append_split he with
     | inl hf => exact fn.clean e hf
     | inr ha => exact arg.clean e ha
   status := .ding
@@ -288,26 +288,36 @@ def CoreTerm.mkApp {n : Nat} (fn arg : CoreTerm n) : CoreTerm n where
 def CoreTerm.mkLetIn {n : Nat} (dom val body : CoreTerm n) : CoreTerm n where
   body := .letIn dom.body val.body body.body
   clean := fun e he => by
-    cases mem_append_split he with
+    cases wenli_mem_append_split he with
     | inl hdv =>
-      cases mem_append_split hdv with
+      cases wenli_mem_append_split hdv with
       | inl hd => exact dom.clean e hd
       | inr hv => exact val.clean e hv
     | inr hb => exact body.clean e hb
   status := .ding
   isDing := rfl
 
+structure SmartCtorOriginRecord (n : Nat) (l : Level) (i : Nat) (id : ConstId)
+    (dom cod body arg val : CoreTerm n) : Prop where
+  sortOrigin : termLawOrigin (Seal (CoreTerm.mkSort n l)).term = .ge_sort
+  varOrigin : termLawOrigin (Seal (CoreTerm.mkVar n i)).term = .jing_var
+  constOrigin : termLawOrigin (Seal (CoreTerm.mkConst n id [] [] (fun _ h => nomatch h))).term = .die_ge_const
+  piOrigin : termLawOrigin (Seal (CoreTerm.mkPi .any .cleanS1 .cleanS1 cleanS1_isCleanS1Taint cleanS1_isCleanS1Taint dom cod)).term = .heng_pi
+  lamOrigin : termLawOrigin (Seal (CoreTerm.mkLam .any .cleanS1 .cleanS1 cleanS1_isCleanS1Taint cleanS1_isCleanS1Taint dom body)).term = .heng_lam
+  appOrigin : termLawOrigin (Seal (CoreTerm.mkApp body arg)).term = .heng_app
+  letInOrigin : termLawOrigin (Seal (CoreTerm.mkLetIn dom val body)).term = .jing_let
+
 /-- Every smart constructor carries its exact expected `LawOrigin` and seals cleanly (`rfl`). -/
 theorem coreTerm_smart_ctors_origin (n : Nat) (l : Level) (i : Nat) (id : ConstId)
     (dom cod body arg val : CoreTerm n) :
-    termLawOrigin (Seal (CoreTerm.mkSort n l)).term = .ge_sort ∧
-    termLawOrigin (Seal (CoreTerm.mkVar n i)).term = .jing_var ∧
-    termLawOrigin (Seal (CoreTerm.mkConst n id [] [] (fun _ h => nomatch h))).term = .die_ge_const ∧
-    termLawOrigin (Seal (CoreTerm.mkPi .any .cleanS1 .cleanS1 cleanS1_isCleanS1Taint cleanS1_isCleanS1Taint dom cod)).term = .heng_pi ∧
-    termLawOrigin (Seal (CoreTerm.mkLam .any .cleanS1 .cleanS1 cleanS1_isCleanS1Taint cleanS1_isCleanS1Taint dom body)).term = .heng_lam ∧
-    termLawOrigin (Seal (CoreTerm.mkApp body arg)).term = .heng_app ∧
-    termLawOrigin (Seal (CoreTerm.mkLetIn dom val body)).term = .jing_let :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    SmartCtorOriginRecord n l i id dom cod body arg val where
+  sortOrigin := rfl
+  varOrigin := rfl
+  constOrigin := rfl
+  piOrigin := rfl
+  lamOrigin := rfl
+  appOrigin := rfl
+  letInOrigin := rfl
 
 /-- `Seal` commutes definitionally with `CoreTerm.betaContract`, `CoreTerm.zetaContract`, and
 `DaoliUCIC.Term.subst` on smart-constructed terms. -/

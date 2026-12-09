@@ -2,7 +2,9 @@
   "package": "WenLi",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
-  "verified_utc": "2026-12-08T23:44:59Z",
+  "status": "passed",
+  "utc": "2026-12-09T00:30:53Z",
+  "verified_utc": "2026-12-09T00:30:53Z",
   "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "axioms_union": [],
   "warnings_count": 0,
@@ -10,8 +12,8 @@
   "counts": {
     "theorem": 166,
     "def": 126,
-    "type": 35,
-    "total": 327
+    "type": 39,
+    "total": 331
   },
   "axiom_checked_count": 292,
   "source_paths": {
@@ -27,11 +29,11 @@
   "source_sha256": {
     "WenLi.Laws": "b89c4ba8121a0f6e5b4b40eea4a49f41dece29a37025dd2fa3811f853da31c61",
     "WenLi.Naming": "6aff2bc333dfc1ab3e3b7bdcd6785d786c00da54552d595dcefb50e2bd74317e",
-    "WenLi.Taxonomy": "2280b9e26946a9a43bc7aa93e3bb86cf102eda25aced2672d6b2cbbecc3b5e7f",
-    "WenLi.Sealing": "826e012f3c0c3a4e65e1b4c4f8eb2229343edad11b4c45e34be211ee6ee9b47a",
-    "WenLi.UCICDerivation": "9818609894b74f8464a5a55950d1c339b33667b760c806368b66925550617daf",
-    "WenLi.Pillars": "5fa9622566e1653887e224138e8c905a5a39c37f0933047d0571657c53919f78",
-    "WenLi.Cases": "12132d8b2bf28a46871f18353f6686611bdcb94d736c73547ac7ba9d48c80655",
+    "WenLi.Taxonomy": "eea7ff07e9565879f069f5277691a9525214c180e869cd41ff2917fb7877f46c",
+    "WenLi.Sealing": "06c44a0c7ee0fb06123a56f08889395b4cc8540fc57b14b4027914fb560c7d0f",
+    "WenLi.UCICDerivation": "24bcb692e2d12d3826e0cffe8bca58323d8ae1ab0da2962558a023600542bca3",
+    "WenLi.Pillars": "abe468e9f59cf3ae17174082b98e85a9bd28e55f6931d15d2bcc41eb782b09ed",
+    "WenLi.Cases": "4c2ececfe10051a3f3386e56f98f05be02f9d649c56e61d48a3cd56e4dcacad6",
     "WenLi": "3246206a80566fb78dc6d68fa40fa531fe28b005013f61b1406ebd948079e1a8"
   },
   "modules": {
@@ -553,7 +555,7 @@
     },
     "WenLi.Taxonomy": {
       "file": "wen-li/WenLi/Taxonomy.lean",
-      "sha256": "2280b9e26946a9a43bc7aa93e3bb86cf102eda25aced2672d6b2cbbecc3b5e7f",
+      "sha256": "eea7ff07e9565879f069f5277691a9525214c180e869cd41ff2917fb7877f46c",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.Naming",
@@ -639,7 +641,7 @@
     },
     "WenLi.Sealing": {
       "file": "wen-li/WenLi/Sealing.lean",
-      "sha256": "826e012f3c0c3a4e65e1b4c4f8eb2229343edad11b4c45e34be211ee6ee9b47a",
+      "sha256": "06c44a0c7ee0fb06123a56f08889395b4cc8540fc57b14b4027914fb560c7d0f",
       "header_imports": [
         "WenLi.Laws",
         "DaoliUCIC.LevelAlgebra",
@@ -802,12 +804,12 @@
       },
       "authored_def_count": 12,
       "authored_theorem_count": 26,
-      "authored_type_count": 3,
+      "authored_type_count": 5,
       "union_axioms": []
     },
     "WenLi.UCICDerivation": {
       "file": "wen-li/WenLi/UCICDerivation.lean",
-      "sha256": "9818609894b74f8464a5a55950d1c339b33667b760c806368b66925550617daf",
+      "sha256": "24bcb692e2d12d3826e0cffe8bca58323d8ae1ab0da2962558a023600542bca3",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.Sealing",
@@ -955,12 +957,12 @@
       },
       "authored_def_count": 22,
       "authored_theorem_count": 12,
-      "authored_type_count": 3,
+      "authored_type_count": 4,
       "union_axioms": []
     },
     "WenLi.Pillars": {
       "file": "wen-li/WenLi/Pillars.lean",
-      "sha256": "5fa9622566e1653887e224138e8c905a5a39c37f0933047d0571657c53919f78",
+      "sha256": "abe468e9f59cf3ae17174082b98e85a9bd28e55f6931d15d2bcc41eb782b09ed",
       "header_imports": [
         "WenLi.Laws",
         "Becoming.Kernel.Modal",
@@ -1005,7 +1007,7 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "WenLi.bridge_finitePrefixFirewall_to_queV": {
+        "WenLi.bridge_finitePrefix_to_queV": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -1065,7 +1067,7 @@
     },
     "WenLi.Cases": {
       "file": "wen-li/WenLi/Cases.lean",
-      "sha256": "12132d8b2bf28a46871f18353f6686611bdcb94d736c73547ac7ba9d48c80655",
+      "sha256": "4c2ececfe10051a3f3386e56f98f05be02f9d649c56e61d48a3cd56e4dcacad6",
       "header_imports": [
         "WenLi.Laws",
         "WenLi.Naming",
@@ -1320,7 +1322,7 @@
       },
       "authored_def_count": 41,
       "authored_theorem_count": 20,
-      "authored_type_count": 7,
+      "authored_type_count": 8,
       "union_axioms": []
     },
     "WenLi": {
@@ -1343,6 +1345,6 @@
     }
   },
   "checker_files": {
-    "check_wen_li.py": "00abc63da07f9daf9eb8160ec67f25b6105a23bb43a57dbdd8a4df2f9b5a941a"
+    "check_wen_li.py": "e3a602a573f141273d059c752b147007e3e9dcf5158943db5aba960aacb70c31"
   }
 }

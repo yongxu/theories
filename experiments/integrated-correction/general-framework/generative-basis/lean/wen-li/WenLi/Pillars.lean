@@ -21,7 +21,7 @@ with **zero edits** to any target module:
    - `P3` (`合与阻`): `p3_gluing_crossed_refutes_total`, `p3_he_er_bu_tong_witness`;
    - `P4` (`展与开`): `p4_diagonal_forces_stratification`, `p4_dao_ke_dao_homogeneous`.
 2. **Firewalls → `Becoming.FinitePrefixFirewall` & `Becoming.EvaluativeIndependence`:**
-   - `bridge_finitePrefixFirewall_to_queV`, `bridge_evaluativeIndependence_to_wall2`.
+   - `bridge_finitePrefix_to_queV`, `bridge_evaluativeIndependence_to_wall2`.
 3. **`DaoliNativeKernel` (`字 × 数学`):**
    - `bridge_lueV_iff_native_closed`, `bridge_wall2_iff_native_du`,
      `bridge_gfpViable_iff_native_he`, `bridge_queV_to_native_si_mang`.
@@ -125,7 +125,7 @@ theorem p4_dao_ke_dao_homogeneous {Code : Type u} (eval : Code → Code → Prop
 
 /-! ## 2. Firewalls → `Becoming.FinitePrefixFirewall` & `Becoming.EvaluativeIndependence` -/
 
-theorem bridge_finitePrefixFirewall_to_queV {S : Type u} (T : Nat)
+theorem bridge_finitePrefix_to_queV {S : Type u} (T : Nat)
     {Eternal : (Nat → S) → Prop} {q₀ : Fin T → S}
     (hQ : QueV (prefixView T) Eternal q₀)
     (cert : (Nat → S) → Prop) (hClosed : Closed (ViewAgree (prefixView T)) cert) :

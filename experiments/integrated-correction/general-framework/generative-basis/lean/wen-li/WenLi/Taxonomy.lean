@@ -143,7 +143,7 @@ private theorem total_ge_len (l : List Nat) (f : Nat → Nat)
       (Nat.le_trans (Nat.le_of_eq (Nat.add_comm (Becoming.total tl f) 1))
         (Nat.add_le_add_right (hPos a) (Becoming.total tl f)))
 
-private theorem steps_length (S n : Nat) : (Becoming.steps S n).length = n := by
+private theorem wenli_steps_length (S n : Nat) : (Becoming.steps S n).length = n := by
   induction n generalizing S with
   | zero => rfl
   | succ n ih => exact congrArg Nat.succ (ih (S + 1))
@@ -163,7 +163,7 @@ theorem qi_finite_dissipation_fails_unfed {X : Type u} {U : Type v} {Y : Type w}
   have hIn0 : Becoming.total (Becoming.steps 0 n) (fun t => D.inRate (u t) (D.out (x t) (u t))) = 0 :=
     total_eq_zero_of_all_zero (Becoming.steps 0 n) _ (fun t => hZeroIn (u t) (D.out (x t) (u t)))
   have hOutGe : n ≤ Becoming.total (Becoming.steps 0 n) (fun t => D.outRate (u t) (D.out (x t) (u t))) :=
-    Nat.le_trans (Nat.le_of_eq (steps_length 0 n).symm)
+    Nat.le_trans (Nat.le_of_eq (wenli_steps_length 0 n).symm)
       (total_ge_len (Becoming.steps 0 n) _ (fun t => hPosOut (u t) (D.out (x t) (u t))))
   have hLeft : n ≤ D.storage (x (0 + n)) + Becoming.total (Becoming.steps 0 n) (fun t => D.outRate (u t) (D.out (x t) (u t))) :=
     Nat.le_trans hOutGe (Nat.le_add_left _ _)
