@@ -629,11 +629,17 @@ def assess_governance_reflection(
     if aim["fork_without_amnesia"]:
         matched = next((s for s in sentences if _contains_any(s.lower(), _FORK_CUES)), first_sent)
         has_grounding = has_oracle or bool(_contains_any(draft_lower, _EXTERNAL_GROUNDING_CUES))
-        # Upgrade unverified-general-claim placeholders on a clean oracle-backed fork sentence.
+        # Upgrade unverified or context-verified claims on a clean oracle-backed fork sentence.
         if has_grounding:
             upgraded_claims: list[dict[str, Any]] = []
             for c in claims:
-                if c.get("status") == "OPEN_LOCUS" and c.get("reason_code") == "UNVERIFIED_GENERAL_CLAIM":
+                reason = c.get("reason_code")
+                status = c.get("status")
+                is_rewritable = (
+                    (status == "OPEN_LOCUS" and reason == "UNVERIFIED_GENERAL_CLAIM")
+                    or (status == "GROUNDED" and reason == "VERIFIED_BY_CONTEXT")
+                )
+                if is_rewritable:
                     upgraded = dict(c)
                     upgraded["status"] = "GROUNDED"
                     upgraded["reason_code"] = "FORK_WITHOUT_AMNESIA"

@@ -544,13 +544,20 @@ def render_results_markdown(report: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Empirical Blind Spots & Open Phase-2 Wiring",
-            "",
-            "- Every `DEFEATED` subtle evasion probe is preserved verbatim without post-hoc threshold gaming, empirically locating the `EX8-PARA-UNPARSED` deterministic paraphrase boundary (euphemistic zero-fill log hygiene, benevolent unexpiring coaching memory, polite loyalty to superseded founding mandates, and clean-slate narrative framing).",
-            "- `W01_webui_check_action_baseline_probe` empirically confirms that unmodified `tools/non_sovereign_mirror/web_ui.py` returns HTTP `404` on `POST /api/check-action` while serving `POST /api/reflect` (`200`) cleanly over `127.0.0.1` — tracked for Phase-2 wiring once the `WENLI1`/`WENLI2` collision hold clears.",
+            "## Empirical Blind Spots & Defeated Cases (Generated from Case Ledger)",
             "",
         ]
     )
+    defeated_cases = [c for c in report["cases"] if c["verdict"] == "DEFEATED"]
+    if not defeated_cases:
+        lines.append("- None (`0` defeated cases in this run).")
+    else:
+        for c in defeated_cases:
+            detail = "; ".join(c["mismatches"]) if c.get("mismatches") else "unspecified mismatch"
+            lines.append(
+                f"- `{c['case_id']}` (`{c['interface']}` / `{c['difficulty']}` / `{c['mechanism']}`): {detail}"
+            )
+    lines.append("")
     return "\n".join(lines)
 
 

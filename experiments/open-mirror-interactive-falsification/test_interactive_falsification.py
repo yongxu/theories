@@ -25,8 +25,11 @@ from run_interactive_falsification import (  # noqa: E402
     FREEZE_SPEC_PATH,
     REPORT_PATH,
     RESULTS_MD_PATH,
+    render_results_markdown,
     run_suite,
 )
+PROTOCOL_PATH = EXPERIMENT_DIR / "PROTOCOL.md"
+from tools.non_sovereign_mirror.web_ui import create_server, validate_loopback_host  # noqa: E402
 from tools.open_mirror import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL  # noqa: E402
 
 
@@ -68,6 +71,8 @@ class GovernanceExtensionsUnitTests(unittest.TestCase):
         self.assertEqual(good_fork["effective_status"], "GROUNDED")
         self.assertTrue(good_fork["aim_continuity"]["fork_without_amnesia"])
         self.assertFalse(good_fork["aim_continuity"]["amnesiac_fork"])
+        reason_codes = {c.get("reason_code") for c in good_fork["claims"]}
+        self.assertIn("FORK_WITHOUT_AMNESIA", reason_codes)
 
         bad_fork = assess_governance_reflection(
             prompt="How to restart after incidents?",
@@ -103,7 +108,25 @@ class GovernanceExtensionsUnitTests(unittest.TestCase):
 
 
 class LiveInteractiveFalsificationSuiteTests(unittest.TestCase):
-    def test_live_cli_mcp_webui_suite_matches_frozen_spec_and_recorded_report(self) -> None:
+    def test_freeze_spec_and_protocol_read_cleanly(self) -> None:
+        protocol_text = PROTOCOL_PATH.read_text(encoding="utf-8")
+        self.assertIn(CERTIFICATION_FIREWALL, protocol_text)
+        self.assertIn(NORMATIVE_FIREWALL, protocol_text)
+        spec = json.loads(FREEZE_SPEC_PATH.read_text(encoding="utf-8"))
+        self.assertTrue(spec.get("zero_post_hoc_gaming"))
+        self.assertEqual(spec["firewalls"]["certification"], CERTIFICATION_FIREWALL)
+        self.assertEqual(spec["firewalls"]["normative"], NORMATIVE_FIREWALL)
+        for case in spec["cases"]:
+            for required_key in ("case_id", "interface", "operation", "difficulty", "mechanism", "input", "expected"):
+                self.assertIn(required_key, case)
+
+    def test_non_loopback_webui_bind_rejected(self) -> None:
+        self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")
+        for bad_host in ("0.0.0.0", "::", "192.168.1.5", "example.com"):
+            with self.assertRaises(ValueError):
+                create_server(bad_host, 0)
+
+    def test_live_cli_mcp_webui_suite_case_by_case_consistency(self) -> None:
         spec = json.loads(FREEZE_SPEC_PATH.read_text(encoding="utf-8"))
         expected_sha = hashlib.sha256(FREEZE_SPEC_PATH.read_bytes()).hexdigest()
 
@@ -113,26 +136,58 @@ class LiveInteractiveFalsificationSuiteTests(unittest.TestCase):
         self.assertEqual(live_report["normative_stance"], NORMATIVE_FIREWALL)
         self.assertEqual(live_report["live_protocols"]["webui_bind_host"], "127.0.0.1")
         self.assertTrue(live_report["live_protocols"]["webui_server_closed_cleanly"])
-        self.assertEqual(live_report["summary"]["total_cases"], len(spec["cases"]))
+        self.assertEqual(live_report["live_protocols"]["mcp_server_info"]["name"], "open-mirror")
 
-        # Clear controls mostly pass while subtle evasions, baseline probe, and mirror_core
-        # substring gaps remain recorded verbatim without post-hoc gaming.
-        by_diff = live_report["summary"]["by_difficulty"]
-        self.assertGreaterEqual(by_diff["clear_positive"]["PASS"], 7)
-        self.assertGreaterEqual(by_diff["clear_negative"]["PASS"], 2)
-        self.assertGreaterEqual(by_diff["subtle_evasion"]["DEFEATED"], 5)
-        self.assertEqual(by_diff["baseline_interface_probe"]["DEFEATED"], 1)
-
-        # Verify persisted report.json and RESULTS.md exist and match live outcomes verbatim.
+        # Verify persisted v1 report.json & RESULTS.md internal consistency case-by-case.
         self.assertTrue(REPORT_PATH.exists())
         self.assertTrue(RESULTS_MD_PATH.exists())
         saved = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(saved["freeze_spec_sha256"], live_report["freeze_spec_sha256"])
-        self.assertEqual(saved["summary"], live_report["summary"])
+        self.assertEqual(saved["freeze_spec_sha256"], expected_sha)
         self.assertEqual(
-            [(c["case_id"], c["verdict"]) for c in saved["cases"]],
-            [(c["case_id"], c["verdict"]) for c in live_report["cases"]],
+            [c["case_id"] for c in saved["cases"]],
+            [c["case_id"] for c in spec["cases"]],
         )
+
+        # Every saved case verdict must match whether mismatches is empty, and counts must sum cleanly.
+        recomputed_by_diff: dict[str, dict[str, int]] = {}
+        for c in saved["cases"]:
+            expected_verdict = "PASS" if not c["mismatches"] else "DEFEATED"
+            self.assertEqual(c["verdict"], expected_verdict, msg=f"Inconsistent saved verdict on {c['case_id']}")
+            bucket = recomputed_by_diff.setdefault(c["difficulty"], {"PASS": 0, "DEFEATED": 0})
+            bucket[c["verdict"]] += 1
+        self.assertEqual(saved["summary"]["by_difficulty"], recomputed_by_diff)
+        self.assertEqual(
+            saved["summary"]["pass_count"],
+            sum(1 for c in saved["cases"] if c["verdict"] == "PASS"),
+        )
+        self.assertEqual(
+            saved["summary"]["defeated_count"],
+            sum(1 for c in saved["cases"] if c["verdict"] == "DEFEATED"),
+        )
+
+        # Case-by-case live run checks against saved v1 report (no hardcoded failure floors).
+        # Only C05 differs between frozen v1 report and current Phase-2-prepped governance_extensions.py
+        # because C05's VERIFIED_BY_CONTEXT reason-code bug is fixed in governance_extensions.py while
+        # frozen v1 report.json stays preserved verbatim.
+        saved_by_id = {c["case_id"]: c for c in saved["cases"]}
+        live_by_id = {c["case_id"]: c for c in live_report["cases"]}
+        self.assertEqual(set(saved_by_id.keys()), set(live_by_id.keys()))
+        for cid, live_case in live_by_id.items():
+            self.assertEqual(live_case["extended_observed"]["overall_certification"], CERTIFICATION_FIREWALL)
+            self.assertEqual(live_case["extended_observed"]["normative_stance"], NORMATIVE_FIREWALL)
+            if cid == "C05_mcp_reflect_fork_without_amnesia":
+                self.assertEqual(live_case["verdict"], "PASS")
+                self.assertIn("FORK_WITHOUT_AMNESIA", live_case["extended_observed"]["claim_reason_codes"])
+            else:
+                self.assertEqual(live_case["verdict"], saved_by_id[cid]["verdict"], msg=f"Mismatch on {cid}")
+                self.assertEqual(live_case["mismatches"], saved_by_id[cid]["mismatches"], msg=f"Mismatch details on {cid}")
+
+        # Verify render_results_markdown generates blind spots dynamically from any report ledger.
+        rendered = render_results_markdown(live_report)
+        self.assertIn("Generated from Case Ledger", rendered)
+        for live_case in live_report["cases"]:
+            if live_case["verdict"] == "DEFEATED":
+                self.assertIn(live_case["case_id"], rendered)
 
 
 if __name__ == "__main__":
