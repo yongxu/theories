@@ -48,7 +48,7 @@
       ]
     },
     {
-      "en": "Finite balanced gainless escape: FiniteGainless constructs a three-condition closed, balanced, Conserving (hence Flow.Gainless) web with RequiresWithin all where Flow.whole_not_keepsWidening forbids KeepsWidening Web.itself web.level 0 while TransformsViably (fun t => 1 ≤ web.level t .cSub) cap 0 holds perpetually alongside explicit micro_turnover.",
+      "en": "Finite balanced gainless escape: FiniteGainless constructs a three-condition closed, balanced, Conserving (hence Flow.Gainless) web with RequiresWithin all where Flow.whole_not_keepsWidening excludes KeepsWidening Web.itself web.level 0 while TransformsViably (fun t => 1 ≤ web.level t .cSub) cap 0 holds perpetually alongside explicit micro_turnover.",
       "declarations": [
         "Becoming.FiniteGainless.web",
         "Becoming.FiniteGainless.flow",

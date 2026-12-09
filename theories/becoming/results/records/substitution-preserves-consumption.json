@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-10-14T03:30:00+00:00",
   "statement": {
-    "zh": "整段读法下，以转化依存的方式持续的消耗者在每一种这样的转化下仍是消耗的，恰在损失落在它所转化的依存之外的依存上时；这是对每个依存网成立的定律，能替代条件的支持门控规律是其实例。",
+    "zh": "整段读法下，以转化依存的方式持续的消耗者在每一种这样的转化下仍是消耗的，恰在受损之依存不在其所转化者之列时；这是对每个依存网成立的定律，能替代条件的支持门控规律是其实例。",
     "en": "On the whole-run reading a consumer that persists by transforming its dependence still consumes under every such transformation exactly where the loss falls on a dependence other than the transformed one; a law of every web, with the support-gated law with a substitutable condition as an instance."
   },
   "laws": [

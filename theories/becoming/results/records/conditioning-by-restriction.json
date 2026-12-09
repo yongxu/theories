@@ -266,7 +266,7 @@
     {
       "id": "what-the-existence-claim-forbids",
       "detail": {
-        "en": "What the existence claim forbids: the point weighting read off a course is this restriction to the course itself.",
+        "en": "In the existence-claim record (`what-the-existence-claim-excludes`): the point weighting read off a course is this restriction to the course itself.",
         "zh": "存在之主张所禁者：读自一历程之点权重，即限于该历程本身之此限制。"
       }
     },

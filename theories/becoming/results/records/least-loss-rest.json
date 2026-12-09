@@ -147,7 +147,7 @@
       ]
     },
     {
-      "en": "Without the bound by least losses: in layered amounts, a coarse dyadic layer and a fine whole-number layer counting only where the coarse layers agree, a stock falls by a least loss of one fine unit at every step, lies beyond every multiple of it, and never rests.",
+      "en": "Without the bound by least losses: in layered amounts, a coarse dyadic layer and a fine whole-number layer counting only where the coarse layers agree, a stock falls by a least loss of one fine unit at every step, stands above every multiple of it, and never rests.",
       "zh": "没有被最小损失所界：在分层的量中（粗层为二进分数，细层为整数，仅在粗层相互不超过时才计），存量每步至少下降一个细单位的最小损失，处于其每一倍数之上，从不停息。",
       "declarations": [
         "Becoming.Layered",

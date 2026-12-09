@@ -445,7 +445,7 @@
   ],
   "does_not_show": [
     {
-      "en": "The step of invariance where it is still needed: what lies beyond every center's closure, and each center counting from another's standpoint beyond its part as a condition.",
+      "en": "The step of invariance where it is still needed: what is outside every center's closure, and each center counting from another's standpoint outside its part as a condition.",
       "zh": "不变之步仍被需要之处：位于每个中心闭包之外者，以及每个中心在作为条件之外、从他者立场算数。",
       "kind": "non-implication"
     },
@@ -666,7 +666,7 @@
     {
       "id": "loss-beyond-a-region",
       "detail": {
-        "en": "What lies beyond every center's closure, as Clearing's dweller does, is left to the step.",
+        "en": "What is outside every center's closure, as Clearing's dweller is, is left to the step.",
         "zh": "位于每个中心闭包之外者（如 Clearing 中的居者）留给那一步。"
       }
     },

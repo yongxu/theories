@@ -10,7 +10,7 @@
   "family": "F04",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "zh": "两段历史被每个经选择者之耦合的选择选得相同，恰当它们经这些耦合无别。其余交换固定时选择在耦合闭包之外不见；所及闭包之内、耦合闭包之外的终结不被选出，合起来的耦合选出它；伸出而抬高耦合入者的流被选中。",
+    "zh": "两段历史被每个经选择者之耦合的选择选得相同，恰当它们经这些耦合无别。其余交换固定时选择在耦合闭包所不及之处不见；所及闭包之内、耦合闭包所不及的终结不被选出，合起来的耦合选出它；伸出而抬高耦合入者的流被选中。",
     "en": "Every selection through a selector's couplings selects histories alike exactly when they are alike through them. With the rest fixed, selection is blind beyond the coupling closure; pooled couplings select an ending beyond it within reach, and a flow raising what couples in from beyond is selected."
   },
   "laws": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "zh": "耦合闭包之外的不见：扣留一个部分（其余交换固定），平衡只在耦合入一个形成之耦合闭包成员的条件上逐步成立，部分的每个成员都在该闭包之外时，经闭包内任一形成之耦合的每个选择与评分，把有无该部分的水平选得相同、评得相同；成员都在闭包之内的一组合起来亦然。",
+      "zh": "耦合闭包所不及的不见：扣留一个部分（其余交换固定），平衡只在耦合入一个形成之耦合闭包成员的条件上逐步成立，部分的每个成员都在该闭包之外时，经闭包内任一形成之耦合的每个选择与评分，把有无该部分的水平选得相同、评得相同；成员都在闭包之内的一组合起来亦然。",
       "en": "Blindness beyond the coupling closure: with a part withheld and the rest of the exchange fixed, balance at each step on what couples into members of a formation's coupling closure, and every member of the part beyond that closure, every selection and score through the couplings of a formation within the closure treats the levels with and without the part alike, as does every group whose members lie within it.",
       "declarations": [
         "Becoming.Flow.WithinCoupling",
@@ -101,8 +101,8 @@
       ]
     },
     {
-      "zh": "见证 Clearing：经清除者之耦合（只有支持）的每个选择在每一步都把清除与不清除的世界选得相同，栖居者在前者中被终结、在后者中不然，“栖居者被终结”在任何一步都不经清除者的耦合；栖居者在清除者的所及闭包之内、耦合闭包之外，栖息地不耦合入清除者。",
-      "en": "In Clearing every selection through the clearer's couplings (support only) selects the cleared and the spared world alike at every step, while the dweller is ended in the first and not in the second, and that the dweller is ended goes through the clearer's couplings at no step; the dweller lies within the clearer's reach closure and beyond its coupling closure, and the habitat does not couple into the clearer.",
+      "zh": "见证 Clearing：经清除者之耦合（只有支持）的每个选择在每一步都把清除与不清除的世界选得相同，栖居者在前者中被终结、在后者中不然，“栖居者被终结”在任何一步都不经清除者的耦合；栖居者在清除者的所及闭包之内、耦合闭包所不及之处，栖息地不耦合入清除者。",
+      "en": "In Clearing every selection through the clearer's couplings (support only) selects the cleared and the spared world alike at every step, while the dweller is ended in the first and not in the second, and that the dweller is ended goes through the clearer's couplings at no step; the dweller lies within the clearer's reach closure and outside its coupling closure, and the habitat does not couple into the clearer.",
       "declarations": [
         "Becoming.Clearing.unselected",
         "Becoming.Clearing.dweller_within_reach",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "zh": "见证 Diversion：转移的流从栖居者所依存的来源取一个单位给经水平耦合入取用者的存储，伸到耦合闭包之外的栖居者；“存储在第二步至少为一”经取用者的耦合，在转移的流成立、在不分流的流不成立。",
+      "zh": "见证 Diversion：转移的流从栖居者所依存的来源取一个单位给经水平耦合入取用者的存储，伸到耦合闭包所不及处的栖居者；“存储在第二步至少为一”经取用者的耦合，在转移的流成立、在不分流的流不成立。",
       "en": "In Diversion the diverting flow takes a unit from the source a dweller depends on and gives it to the store coupled into the taker by level, reaching the dweller beyond the coupling closure; that the store stands at least one at the second step goes through the taker's couplings, holds in the diverting flow and fails in the undiverted one.",
       "declarations": [
         "Becoming.Diversion.diverting",
@@ -144,7 +144,7 @@
       "en": "That a selection goes through the couplings (Web.SelectsThrough, Web.ScoresThrough, Web.SelectsThroughAll) is a supplied condition written into each theorem that uses it, never derived; a selection is any claim about level histories."
     },
     {
-      "zh": "耦合闭包之外的不见另设 Flow.uncoupled_beyond_coupling 的条件：其余交换固定（扣留的部分，WithheldLevels）；平衡只在耦合入耦合闭包成员的条件上逐步假设（Flow.BalancesOn）；部分的每个成员都在耦合闭包之外。",
+      "zh": "耦合闭包所不及的不见另设 Flow.uncoupled_beyond_coupling 的条件：其余交换固定（扣留的部分，WithheldLevels）；平衡只在耦合入耦合闭包成员的条件上逐步假设（Flow.BalancesOn）；部分的每个成员都在耦合闭包所不及之处。",
       "en": "Blindness beyond the coupling closure further assumes the conditions of Flow.uncoupled_beyond_coupling: the rest of the exchange fixed (a part withheld, WithheldLevels); balance assumed only on the conditions coupled into members of the coupling closure, at each step (Flow.BalancesOn); every member of the part beyond the coupling closure."
     },
     {
@@ -170,7 +170,7 @@
   ],
   "does_not_show": [
     {
-      "zh": "这些规律不推出谁选择、什么耦合入选择者、一个实际的选择是否经耦合、后代是否随选择、伸向耦合闭包之外是否被选取。",
+      "zh": "这些规律不推出谁选择、什么耦合入选择者、一个实际的选择是否经耦合、后代是否随选择、伸向耦合闭包所不及之处是否被选取。",
       "en": "The laws do not derive who selects, what couples into the selector, whether an actual selection goes through the couplings, whether offspring follow the selection, or whether reaching beyond is chosen.",
       "kind": "non-implication"
     },
@@ -237,7 +237,7 @@
     "zh": "结合传递、后代和开放（Capture 的 descent_needs_unrun），由流导出记录 what-a-rise-draws-from-beyond 作为前提者：后代更多者归于升高者。"
   },
   "correspondence": {
-    "zh": "2026-10-12，Ren 问“hows cause–effect system comparing to our theory?”，并贴入一段作者未注明的因果系统说明（不是 Ren 的话，也不是前提）；AI 作比较并提出五项可学之处后，Ren 写“Great, let's finish all of them, you can spawn sub agents in a wise order if needed”。本记录是其中第一项，五项提议是 AI 的。读法（依 Ren 的交托采用）：任何由耦合入选择者者决定的选择（保留、奖励、繁殖、训练）恰及耦合入选择者的，对候选者的部分在选择者耦合闭包之外所做的不见，无论其所及闭包延伸多远；缺口是所及闭包减去耦合闭包，只经依存、经水平的耦合或他者的耦合合起来才合上；伸出而抬高耦合入者之处，选择偏向它，连同 share_rises，伸出者的份额在世界开放时上升；以 AI 训练读，奖励过程是选择者，训练只及耦合入奖励的。AI 把这与 Ren 一篇论文的标题 “When Capability Outruns Correction” 相接；这是 AI 的联系。见整合文档 §86。",
+    "zh": "2026-10-12，Ren 问“hows cause–effect system comparing to our theory?”，并贴入一段作者未注明的因果系统说明（不是 Ren 的话，也不是前提）；AI 作比较并提出五项可学之处后，Ren 写“Great, let's finish all of them, you can spawn sub agents in a wise order if needed”。本记录是其中第一项，五项提议是 AI 的。读法（依 Ren 的交托采用）：任何由耦合入选择者者决定的选择（保留、奖励、繁殖、训练）恰及耦合入选择者的，对候选者的部分在选择者耦合闭包所不及之处所做的不见，无论其所及闭包延伸多远；缺口是所及闭包减去耦合闭包，只经依存、经水平的耦合或他者的耦合合起来才合上；伸出而抬高耦合入者之处，选择偏向它，连同 share_rises，伸出者的份额在世界开放时上升；以 AI 训练读，奖励过程是选择者，训练只及耦合入奖励的。AI 把这与 Ren 一篇论文的标题 “When Capability Outruns Correction” 相接；这是 AI 的联系。见整合文档 §86。",
     "en": "On 12 October 2026 Ren asked “hows cause–effect system comparing to our theory?” and pasted an explanation of causal systems of unstated authorship (neither Ren's wording nor a premise); after the AI's comparison and its five proposals, Ren wrote “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”. This record is the first of them. Readings (adopted on Ren's delegation): any selection decided by what couples into a selector (keeping, rewarding, reproducing, training) reaches exactly what couples into it, blind to whatever a candidate's part does beyond the selector's coupling closure, however far its reach closure extends; the gap is the reach closure less the coupling closure, closing only through dependence, coupling by level or another's couplings pooled; where reaching beyond raises what couples in, selection favours it, and with share_rises the share of what reaches beyond rises while the world is open; for AI training, a reward process is a selector and training reaches only what couples into the reward. The AI, on its own account, connects this with the title of Ren's paper “When Capability Outruns Correction”. See §86 of the integration note."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
@@ -276,16 +276,16 @@
       "id": "testing-within-couplings",
       "relation": "formal-reuse",
       "detail": {
-        "zh": "复用 Web.AlikeThrough、Web.AlikeThroughUpTo（refl、symm、earlier、of_obs）、Web.ClassThrough、Web.Excludes（not_meets）、Web.AlikeThroughAll、Flow.WithinCoupling、Flow.withinCoupling_thresholdOnly、Flow.uncoupled_beyond_coupling、Flow.alike_within_coupling，以及见证 Clearing.alike_for_clearer、tested_by_dweller、DwellerEnded、resourceGone、clearerAndDweller。增量是把经耦合无别移到选择上：经耦合的选择恰及耦合入者，耦合闭包之外的不见对每个经耦合的选择成立。",
+        "zh": "复用 Web.AlikeThrough、Web.AlikeThroughUpTo（refl、symm、earlier、of_obs）、Web.ClassThrough、Web.Excludes（not_meets）、Web.AlikeThroughAll、Flow.WithinCoupling、Flow.withinCoupling_thresholdOnly、Flow.uncoupled_beyond_coupling、Flow.alike_within_coupling，以及见证 Clearing.alike_for_clearer、tested_by_dweller、DwellerEnded、resourceGone、clearerAndDweller。增量是把经耦合无别移到选择上：经耦合的选择恰及耦合入者，耦合闭包所不及的不见对每个经耦合的选择成立。",
         "en": "Reuses Web.AlikeThrough, Web.AlikeThroughUpTo (refl, symm, earlier, of_obs), Web.ClassThrough, Web.Excludes (not_meets), Web.AlikeThroughAll, Flow.WithinCoupling, Flow.withinCoupling_thresholdOnly, Flow.uncoupled_beyond_coupling, Flow.alike_within_coupling, and the witness's Clearing.alike_for_clearer, tested_by_dweller, DwellerEnded, resourceGone and clearerAndDweller. The delta carries being alike through the couplings over to selection: selection through the couplings reaches exactly what couples in, and blindness beyond the coupling closure holds of every such selection."
       },
       "interface": {
         "output": {
-          "zh": "什么经耦合无别；耦合闭包；耦合闭包之外的不在其中显出；清除者与栖居者的检验。",
+          "zh": "什么经耦合无别；耦合闭包；耦合闭包所不及的不在其中显出；清除者与栖居者的检验。",
           "en": "What is alike through the couplings; the coupling closure; nothing beyond it shows within it; the clearer's and the dweller's testing."
         },
         "input": {
-          "zh": "经耦合的选择所能分辨的；它在耦合闭包之外的不见；缺口的见证。",
+          "zh": "经耦合的选择所能分辨的；它在耦合闭包所不及的不见；缺口的见证。",
           "en": "What a selection through the couplings can tell apart; its blindness beyond the coupling closure; the witnesses of the gap."
         },
         "conditions": {

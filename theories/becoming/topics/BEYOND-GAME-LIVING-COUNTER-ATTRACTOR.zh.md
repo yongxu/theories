@@ -37,7 +37,7 @@
    共同面对真实问题，把原子化的局部算计转化为带共同回应 `Becoming.«共应»` 的组织结构，让有效协同规模跨越 `kCrit` 并稳固进入 `Becoming.Viability.Kernel`；而且这种主动建设协调赶在 `Becoming.ReadInTime.deadline` 关闭反转窗口**之前**落地，彻底打破 Collingridge 困境下的等待耗死。
 3. **建设性中枢的真正原理（`constructive_center_self_revises_and_nourishes_base`）：**
    真正的建设性中枢协调与“独裁僵化中心”在构造上有明确判分：
-   - 建设性中枢接到一线失败回执后，**真的改写自己的工作方法与接触地址**（`method_changed`：`[n] → [n+1, n]`），打开原先看不见的新可辨识选择（`new_available_choice`），从而在下一轮依然能活下去（`formed_and_continues`）；
+   - 建设性中枢接到一线失败回执后，**真的改写自己的工作方法与接触地址**（`method_changed`：`[n] → [n+1, n]`），打开原先未能触及的新可辨识选择（`new_available_choice`），从而在下一轮依然能活下去（`formed_and_continues`）；
    - 一旦中枢冻结旧方案拒绝改写（`frozen_plan_no_return`），或者切断对生产底座的回补（`cut_stops_next`、`yield = 0`），运行立刻停摆。
 4. **精确的养基阈值定律（`nourishment_yield_threshold_exact`）：**
    借 `ContinuingRevision.repeats_iff`，一个组织能否在自身边界内不断完成更新并对外反哺底座，存在一道硬门槛：**`9 ≤ yield`**（当 `yield = 9 + e` 时，每轮稳定累出盈余 `e` 厚植底座；一旦 `yield < 9`，**不管初期意志多高尚、控制手段多严厉，都绝不可能长期重复运转**）。

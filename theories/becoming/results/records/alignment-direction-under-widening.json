@@ -536,14 +536,14 @@
       ]
     },
     {
-      "en": "With the rest following one law of exchange reading through coupling, the admission that tells two moves apart lies beyond the acting group's coupling closure and is selected through the pooled coupling of every group holding that formation, and of no group within the closure.",
-      "zh": "其余依循一条经耦合读取的交换之律时，区分两个动作的接纳在行动组的耦合闭包之外，经持有该形成的每个组的合起来的耦合被选择，而不经闭包之内任何组的。",
+      "en": "With the rest following one law of exchange reading through coupling, the admission that tells two moves apart falls outside the acting group's coupling closure and is selected through the pooled coupling of every group holding that formation, and of no group within the closure.",
+      "zh": "其余依循一条经耦合读取的交换之律时，区分两个动作的接纳在行动组的耦合闭包所不及之处，经持有该形成的每个组的合起来的耦合被选择，而不经闭包之内任何组的。",
       "declarations": [
         "Becoming.Direction.widening_selected_by_pool"
       ]
     },
     {
-      "en": "The moves can be a world's own exchanges: a move is a part's act under one law of exchange, the rest acting by the law from the same start, its outcome the levels that course generates. With the rest and the acts laws of what has stood, the rest reading through coupling, the acts agreeing on the conditions coupled into the acting group's closure and both courses feasible, balance, presence and start hold by construction; an act whose outcome another's widens is not chosen under J1/J2, wherever it is decided whether the widening adds a basic admission, and the admission telling them apart lies beyond the closure and is selected through every pool holding it and no pool within the closure.",
+      "en": "The moves can be a world's own exchanges: a move is a part's act under one law of exchange, the rest acting by the law from the same start, its outcome the levels that course generates. With the rest and the acts laws of what has stood, the rest reading through coupling, the acts agreeing on the conditions coupled into the acting group's closure and both courses feasible, balance, presence and start hold by construction; an act whose outcome another's widens is not chosen under J1/J2, wherever it is decided whether the widening adds a basic admission, and the admission telling them apart falls outside the closure and is selected through every pool holding it and no pool within the closure.",
       "zh": "动作可以是一个世界自身的交换：一个动作是部分在一条交换之律下的行动，其余按此律、从同一起点行动，其结果是该进程所生成的水平。其余与诸行动都是已立之律，其余经耦合来读，诸行动在耦合入行动之组闭包的条件上一致，两进程都可行时，平衡、在场与起点由构造成立；结果被另一行动之结果扩大的行动在 J1/J2 之下不被选（凡扩大是否增加基本接纳可判定之处），区分二者的接纳在闭包之外，经持有它的每个池被选择，不经闭包内的任何池。",
       "declarations": [
         "Becoming.Direction.exchangeOutcome",

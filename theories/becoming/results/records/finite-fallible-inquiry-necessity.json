@@ -95,7 +95,7 @@
       ]
     },
     {
-      "en": "Over listed alternatives with natural weights, each a pair of balanced courses, the same formations present, alike initial levels on what couples in beyond the varying part's reach and one exchange law through the couplings outside it, answers read through the reader's couplings up to its time, with no decision: where every reader lies beyond reach, committed weight equals the two error weights.",
+      "en": "Over listed alternatives with natural weights, each a pair of balanced courses, the same formations present, alike initial levels on what couples in outside the varying part's reach and one exchange law through the couplings outside it, answers through the reader's couplings up to its time, with no decision: where every reader is outside reach, committed weight equals the two error weights.",
       "zh": "权重为自然数的列出备选，每个是一对平衡历程：在场形成相同，变化部分所及之外耦合入者初始水平相同，部分之外遵从同一经耦合的交换律；答案经读者至其时刻的耦合读出，无需判定：每个读者都在所及之外时，作答权重恰等于两项错误权重。",
       "declarations": [
         "Becoming.FallibleInquiry.beyond_reach_coverage_eq_errors"
@@ -135,7 +135,7 @@
     },
     {
       "en": "Describing both courses of Witness by the first course's exchanges leaves no exchange at all and puts the reader beyond reach, and fails balance on the second course's levels though the same law still holds there; the answers stay correct, and the coverage bound with zero reach weight fails.",
-      "zh": "用第一个历程的交换描述 Witness 的两个历程：没有任何交换，读者落在所及之外，对第二个历程的水平平衡不成立，但同一律在那里仍成立；答案仍然正确，而所及权重取零的覆盖界不成立。",
+      "zh": "用第一个历程的交换描述 Witness 的两个历程：没有任何交换，读者为所及所不及，对第二个历程的水平平衡不成立，但同一律在那里仍成立；答案仍然正确，而所及权重取零的覆盖界不成立。",
       "declarations": [
         "Becoming.FallibleInquiry.Witness.omitted_exchange_none",
         "Becoming.FallibleInquiry.Witness.omitted_exchange_no_reach",

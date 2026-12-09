@@ -302,7 +302,7 @@
     },
     {
       "en": "Witness DeferredBranching: late steps to mid, which steps to a or to b; early steps at once to ma or to mb, which step to a and to b. late and early cover each other, yet one step on the next configuration of every course from late widens what can be reached over that of every course from early; late simulates early, and no simulation relates late to early. Covering cannot see when a commitment is made.",
-      "zh": "见证 DeferredBranching：late 步至 mid，mid 步至 a 或 b；early 即步至 ma 或 mb，二者分别步至 a 与 b。late 与 early 互相覆盖，然一步之后，自 late 之每一进程的下一构型扩大可达者于自 early 者之上；late 模拟 early，而无模拟把 late 关联于 early。覆盖看不见承诺何时作出。",
+      "zh": "见证 DeferredBranching：late 步至 mid，mid 步至 a 或 b；early 即步至 ma 或 mb，二者分别步至 a 与 b。late 与 early 互相覆盖，然一步之后，自 late 之每一进程的下一构型扩大可达者于自 early 者之上；late 模拟 early，而无模拟把 late 关联于 early。覆盖不区分承诺何时作出。",
       "declarations": [
         "Becoming.DeferredBranching.Config",
         "Becoming.DeferredBranching.process",
@@ -382,7 +382,7 @@
     },
     {
       "en": "Anything about learning or quasi-option value: covering cannot see when a commitment is made.",
-      "zh": "关于学习或准选择价值之任何结论：覆盖看不见承诺何时作出。",
+      "zh": "关于学习或准选择价值之任何结论：覆盖不区分承诺何时作出。",
       "kind": "scope"
     },
     {

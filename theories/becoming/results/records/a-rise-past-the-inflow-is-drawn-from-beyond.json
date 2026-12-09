@@ -109,7 +109,7 @@
     "zh": "流入由交换之律读出，而非随流给定；哪个构成汲取，与选择所奖励者相连；独立审查。"
   },
   "correspondence": {
-    "en": "Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading: an open whole is not exempt from drawing on what lies beyond what couples in; only the part of a rise that its inflow covers need not come from beyond.",
+    "en": "Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading: an open whole is not exempt from drawing on conditions uncoupled into its selection; only the part of a rise that its inflow covers need not come from outside what couples in.",
     "zh": "开放系统上的存量记账：存量至多升高流入加上取自周围者，如物质流与能量收支。解读：开放的整体并不免于汲取耦合之外者；只有流入所覆盖的那部分上升不必来自其外。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean",

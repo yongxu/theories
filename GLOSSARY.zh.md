@@ -2,6 +2,8 @@
 
 [English](GLOSSARY.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · [检验](TESTS.zh.md) · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · **术语表** · [审查包](theories/becoming/review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 12 月 9 日的[英文版](GLOSSARY.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 生灭变化之论的词语，每一个只有一义、一个所属之处：定义它的那一章的那一节。别处用到一个词，都取这一义，并链接到那里。全仓统一的**二维认识论×组合阶梯骨架**（`见道 · 一脉、三域（理 ⊢ · 用 ▷ · 向〔生〕 ∅_dyn）、二不推（验 ⊭ · 独 ⊭），贯以 公（⇄）`）与 **18 项标准术语表**（如 `自盲吸锁` 取代旧称 *元吸引子*、`算析拓域` 取代 *外围*、`验凭` 取代 *收据* 等，保留 1 行历史别名）见[下文总表](#二维骨架与-18-项标准术语表)与英文总表 [`TERMINOLOGY.md`](TERMINOLOGY.md)。汉语术语在引入之处释义一次。除第六章外，各章与理论图皆为英文（理论图的各章一览有中文版）。文法的每一个概念及其 Lean 名称，都列在[理论图](theories/becoming/results/THEORY-GRAPH.md#the-grammars-concepts)中；较早文本所用的标签与现行术语的对照，见[方法一章](theories/becoming/chapters/08-METHOD.md#names)。本页所取代的术语表（规范章的 §10，连同其形式术语索引及其与语料词汇的对照）与该章一同保存在历史之中；九月的语料术语表（192 个词条）保存在[它自己的历史](_process/history/2026-09-consolidation/GLOSSARY.md)中。
 
 ## 名称
