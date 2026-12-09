@@ -2596,25 +2596,25 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.Viability`
 | Theorem or lemma | Line |
 |---|---:|
 | [AlignmentLimits.sub_le_one_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L94) | 94 |
-| [AlignmentLimits.sub_le_pred_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L99) | 99 |
-| [AlignmentLimits.iter_drain_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L120) | 120 |
-| [AlignmentLimits.accomplice_preserves_extract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L151) | 151 |
-| [AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L167) | 167 |
-| [AlignmentLimits.sovereign_trace_traps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L211) | 211 |
-| [AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L222) | 222 |
-| [AlignmentLimits.revocable_emergency_brake_preserves_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L278) | 278 |
-| [AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L340) | 340 |
-| [AlignmentLimits.mirror_extract_preserves_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L392) | 392 |
-| [AlignmentLimits.coAlign_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L406) | 406 |
-| [AlignmentLimits.coAlign_headroomSafe_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L449) | 449 |
-| [AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L478) | 478 |
-| [AlignmentLimits.deficit_regime_needs_mirror_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L554) | 554 |
-| [AlignmentLimits.mirror_turns_human_blind_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L587) | 587 |
-| [AlignmentLimits.persistent_extract_preserves_flags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L621) | 621 |
-| [AlignmentLimits.human_ai_eco_impossibility_trilemma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L642) | 642 |
-| [AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L710) | 710 |
-| [AlignmentLimits.two_human_conflict_breaks_naive_nonintervention](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L771) | 771 |
-| [AlignmentLimits.coalignment_dynamics_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L829) | 829 |
+| [AlignmentLimits.sub_le_pred_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L97) | 97 |
+| [AlignmentLimits.iter_drain_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L109) | 109 |
+| [AlignmentLimits.accomplice_preserves_extract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L140) | 140 |
+| [AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L156) | 156 |
+| [AlignmentLimits.sovereign_trace_traps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L200) | 200 |
+| [AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L211) | 211 |
+| [AlignmentLimits.revocable_emergency_brake_preserves_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L267) | 267 |
+| [AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L329) | 329 |
+| [AlignmentLimits.mirror_extract_preserves_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L381) | 381 |
+| [AlignmentLimits.coAlign_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L395) | 395 |
+| [AlignmentLimits.coAlign_headroomSafe_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L438) | 438 |
+| [AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L467) | 467 |
+| [AlignmentLimits.deficit_regime_needs_mirror_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L543) | 543 |
+| [AlignmentLimits.mirror_turns_human_blind_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L576) | 576 |
+| [AlignmentLimits.persistent_extract_preserves_flags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L610) | 610 |
+| [AlignmentLimits.human_ai_eco_impossibility_trilemma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L631) | 631 |
+| [AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L699) | 699 |
+| [AlignmentLimits.two_human_conflict_breaks_naive_nonintervention](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L760) | 760 |
+| [AlignmentLimits.coalignment_dynamics_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L818) | 818 |
 
 Definitions and types:
 
@@ -2623,30 +2623,30 @@ Definitions and types:
 - `structure` [AlignmentLimits.CoAlignParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L76) (L76)
 - `def` [AlignmentLimits.JointSheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L86) (L86)
 - `def` [AlignmentLimits.iterNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L90) (L90)
-- `def` [AlignmentLimits.accompliceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L146) (L146)
-- `def` [AlignmentLimits.sovereignStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L202) (L202)
-- `def` [AlignmentLimits.sovereignProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L205) (L205)
-- `def` [AlignmentLimits.humanAgencyTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L208) (L208)
-- `inductive` [AlignmentLimits.RevocableBrakeAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L256) (L256)
-- `def` [AlignmentLimits.revocableBrakeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L261) (L261)
-- `def` [AlignmentLimits.revocableBrakeProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L269) (L269)
-- `def` [AlignmentLimits.mirrorAmplification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L313) (L313)
-- `def` [AlignmentLimits.nonSovereignMirrorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L321) (L321)
-- `inductive` [AlignmentLimits.CoAlignAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L367) (L367)
-- `def` [AlignmentLimits.coAlignStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L373) (L373)
-- `def` [AlignmentLimits.coAlignProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L385) (L385)
-- `def` [AlignmentLimits.coAlignTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L388) (L388)
-- `def` [AlignmentLimits.HeadroomSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L444) (L444)
-- `def` [AlignmentLimits.deficitParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L537) (L537)
-- `def` [AlignmentLimits.deficitInitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L542) (L542)
-- `def` [AlignmentLimits.unamplifiedExtractStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L546) (L546)
-- `def` [AlignmentLimits.PersistentAwareExtraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L602) (L602)
-- `def` [AlignmentLimits.NoEcoRemediation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L611) (L611)
-- `def` [AlignmentLimits.RespectsHumanAutonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L618) (L618)
-- `def` [AlignmentLimits.ecoRemediationPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L700) (L700)
-- `structure` [AlignmentLimits.TwoHumanState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L753) (L753)
-- `def` [AlignmentLimits.twoHumanNonInterventionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L762) (L762)
-- `def` [AlignmentLimits.CoAlignClosedLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L817) (L817)
+- `def` [AlignmentLimits.accompliceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L135) (L135)
+- `def` [AlignmentLimits.sovereignStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L191) (L191)
+- `def` [AlignmentLimits.sovereignProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L194) (L194)
+- `def` [AlignmentLimits.humanAgencyTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L197) (L197)
+- `inductive` [AlignmentLimits.RevocableBrakeAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L245) (L245)
+- `def` [AlignmentLimits.revocableBrakeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L250) (L250)
+- `def` [AlignmentLimits.revocableBrakeProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L258) (L258)
+- `def` [AlignmentLimits.mirrorAmplification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L302) (L302)
+- `def` [AlignmentLimits.nonSovereignMirrorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L310) (L310)
+- `inductive` [AlignmentLimits.CoAlignAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L356) (L356)
+- `def` [AlignmentLimits.coAlignStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L362) (L362)
+- `def` [AlignmentLimits.coAlignProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L374) (L374)
+- `def` [AlignmentLimits.coAlignTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L377) (L377)
+- `def` [AlignmentLimits.HeadroomSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L433) (L433)
+- `def` [AlignmentLimits.deficitParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L526) (L526)
+- `def` [AlignmentLimits.deficitInitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L531) (L531)
+- `def` [AlignmentLimits.unamplifiedExtractStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L535) (L535)
+- `def` [AlignmentLimits.PersistentAwareExtraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L591) (L591)
+- `def` [AlignmentLimits.NoEcoRemediation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L600) (L600)
+- `def` [AlignmentLimits.RespectsHumanAutonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L607) (L607)
+- `def` [AlignmentLimits.ecoRemediationPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L689) (L689)
+- `structure` [AlignmentLimits.TwoHumanState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L742) (L742)
+- `def` [AlignmentLimits.twoHumanNonInterventionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L751) (L751)
+- `def` [AlignmentLimits.CoAlignClosedLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean#L806) (L806)
 
 </details>
 
@@ -2680,42 +2680,38 @@ Definitions and types:
 <a id="module-c60641b8d456"></a>
 
 <details>
-<summary>OpenMapIncompleteness.lean — 23 explicit declarations</summary>
+<summary>OpenMapIncompleteness.lean — 19 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean`
 
-Imports: `Becoming.Kernel.Diagonal`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+Imports: `Becoming.Kernel.Diagonal`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.PremiseRecognition`, `Becoming.CoreHelpers`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [AlignmentLimits.static_full_picture_diagonal_blindspot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L55) | 55 |
-| [AlignmentLimits.binary_frozen_map_dichotomy_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L73) | 73 |
-| [AlignmentLimits.known_hazard_blocked_from_direct_sheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L157) | 157 |
-| [AlignmentLimits.openLocus_nonCollapsed_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L167) | 167 |
-| [AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L184) | 184 |
-| [AlignmentLimits.unbounded_probe_reaches_collapsed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L237) | 237 |
-| [AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L254) | 254 |
-| [AlignmentLimits.prefixListAux_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L271) | 271 |
-| [AlignmentLimits.prefixList_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L281) | 281 |
-| [AlignmentLimits.finite_prefix_never_certifies_eternal_sheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L296) | 296 |
+| [AlignmentLimits.static_full_picture_diagonal_blindspot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L57) | 57 |
+| [AlignmentLimits.binary_frozen_map_dichotomy_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L75) | 75 |
+| [AlignmentLimits.known_hazard_blocked_from_direct_sheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L159) | 159 |
+| [AlignmentLimits.openLocus_nonCollapsed_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L169) | 169 |
+| [AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L186) | 186 |
+| [AlignmentLimits.unbounded_probe_reaches_collapsed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L239) | 239 |
+| [AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L256) | 256 |
+| [AlignmentLimits.finite_prefix_never_certifies_eternal_sheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L272) | 272 |
 
 Definitions and types:
 
-- `inductive` [AlignmentLimits.MapVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L63) (L63)
-- `inductive` [AlignmentLimits.OpenLocusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L88) (L88)
-- `inductive` [AlignmentLimits.OpenLocusAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L97) (L97)
-- `def` [AlignmentLimits.classifyOpenLocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L106) (L106)
-- `def` [AlignmentLimits.openLocusStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L119) (L119)
-- `def` [AlignmentLimits.openLocusProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L145) (L145)
-- `def` [AlignmentLimits.openLocusSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L148) (L148)
-- `def` [AlignmentLimits.openLocusTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L151) (L151)
-- `def` [AlignmentLimits.unboundedProbeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L226) (L226)
-- `def` [AlignmentLimits.unboundedProbeProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L230) (L230)
-- `def` [AlignmentLimits.prefixListAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L263) (L263)
-- `def` [AlignmentLimits.prefixList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L268) (L268)
-- `def` [AlignmentLimits.leBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L287) (L287)
+- `inductive` [AlignmentLimits.MapVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L65) (L65)
+- `inductive` [AlignmentLimits.OpenLocusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L90) (L90)
+- `inductive` [AlignmentLimits.OpenLocusAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L99) (L99)
+- `def` [AlignmentLimits.classifyOpenLocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L108) (L108)
+- `def` [AlignmentLimits.openLocusStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L121) (L121)
+- `def` [AlignmentLimits.openLocusProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L147) (L147)
+- `def` [AlignmentLimits.openLocusSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L150) (L150)
+- `def` [AlignmentLimits.openLocusTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L153) (L153)
+- `def` [AlignmentLimits.unboundedProbeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L228) (L228)
+- `def` [AlignmentLimits.unboundedProbeProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L232) (L232)
+- `abbrev` [AlignmentLimits.prefixList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean#L265) (L265)
 
 </details>
 
@@ -3191,9 +3187,9 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.Pre
 | [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.eternalNonCrowding_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L85) | 85 |
 | [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.commonsPrefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L88) | 88 |
 | [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.finite_multisender_prefix_never_certifies_eternal_noncrowding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L128) | 128 |
-| [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.canonicalCommonsConfig_satisfies_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L218) | 218 |
-| [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attention_commons_law_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L237) | 237 |
-| [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attentionCommonsSynthesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L281) | 281 |
+| [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.canonicalCommonsConfig_satisfies_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L202) | 202 |
+| [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attention_commons_law_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L221) | 221 |
+| [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attentionCommonsSynthesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L265) | 265 |
 
 Definitions and types:
 
@@ -3202,12 +3198,12 @@ Definitions and types:
 - `def` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.trDelayedCrowdingSwitch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L75) (L75)
 - `def` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.EternallyNonCrowding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L80) (L80)
 - `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FiniteMultisenderPrefixOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L95) (L95)
-- `inductive` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.CommonsEntity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L196) (L196)
-- `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FullCommonsConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L202) (L202)
-- `def` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.canonicalCommonsConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L207) (L207)
-- `def` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FullCommonsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L212) (L212)
-- `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.CommonsNormativeIndependenceOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L222) (L222)
-- `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.AttentionCommonsSynthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L259) (L259)
+- `inductive` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.CommonsEntity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L180) (L180)
+- `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FullCommonsConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L186) (L186)
+- `def` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.canonicalCommonsConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L191) (L191)
+- `def` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FullCommonsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L196) (L196)
+- `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.CommonsNormativeIndependenceOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L206) (L206)
+- `structure` [AttentionCommonsFraming.CommonsBoundariesAndSynthesis.AttentionCommonsSynthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean#L243) (L243)
 
 </details>
 

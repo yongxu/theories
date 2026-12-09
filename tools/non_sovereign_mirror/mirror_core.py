@@ -1070,6 +1070,172 @@ def propose_unmapped_edge_candidate(
     }
 
 
+def _load_wenli_growth() -> Callable[..., Any] | None:
+    """Lazily import `daoli.semantic_compiler.wenli_growth.grow_candidates_from_jsonl`."""
+    try:
+        from daoli.semantic_compiler import wenli_growth
+
+        return wenli_growth.grow_candidates_from_jsonl
+    except Exception:
+        return None
+
+
+def mirror_grow_candidates(
+    log_path: str | Path,
+    *,
+    min_occurrences: int = 1,
+    strict: bool = False,
+) -> dict[str, Any]:
+    """Opt-in `验 -> 名` candidate growth from an append-only Open Mirror feedback JSONL log.
+
+    Lazily delegates to `daoli.semantic_compiler.wenli_growth.grow_candidates_from_jsonl`
+    with a pure-stdlib fallback preserving identical firewalls (`E_S1_IMMUTABLE`,
+    `E_FW2_BLOCK`, `NEVER_CERTIFIED_BY_FINITE_LOGS`, `outside_dcert=True`,
+    `mutates_s1=False`, `lean_anchors=[]`).
+    """
+    path = Path(log_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Feedback log not found: {path}")
+
+    grow_fn = _load_wenli_growth()
+    if grow_fn is not None:
+        rep = grow_fn(path, min_occurrences=min_occurrences, strict=strict)
+        payload = rep.to_dict()
+        payload["engine"] = "wenli_growth"
+        return payload
+
+    # Pure-stdlib fallback (zero external dependencies)
+    if not isinstance(min_occurrences, int) or isinstance(min_occurrences, bool) or min_occurrences < 1:
+        raise ValueError("min_occurrences must be a positive integer")
+
+    total_read = 0
+    unmapped_count = 0
+    rejected: list[dict[str, Any]] = []
+    buckets: dict[tuple[str, str, str], dict[str, Any]] = {}
+    s1_markers = {"S1", "LI", "理", "STRUCTEDGE", "STRUCT_EDGE", "STRUCT"}
+    fw2_markers = {"S3", "U", "YUAN", "DU", "愿", "应", "读", "NORMATIVE", "ISOLATED_GLOSS"}
+
+    for idx, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        s = raw_line.strip()
+        if not s:
+            continue
+        row = json.loads(s)
+        total_read += 1
+        raw_edge = row.get("unmapped_edge")
+        if raw_edge is None or (isinstance(raw_edge, str) and not raw_edge.strip()):
+            continue
+        unmapped_count += 1
+        note = str(row.get("note", "")).strip()
+        ts = str(row.get("timestamp", "")).strip()
+
+        edge_dict: dict[str, Any]
+        if isinstance(raw_edge, dict):
+            edge_dict = dict(raw_edge)
+        else:
+            cleaned = str(raw_edge).strip()
+            if cleaned.startswith("{"):
+                edge_dict = json.loads(cleaned)
+            else:
+                edge_dict = {"node_name": cleaned}
+
+        req_stratum = str(
+            edge_dict.get("requested_stratum")
+            or edge_dict.get("stratum")
+            or row.get("requested_stratum")
+            or ""
+        ).strip().upper()
+        edge_kind = str(edge_dict.get("edge_kind") or edge_dict.get("target_edge_kind") or "").strip().upper()
+
+        err_code: str | None = None
+        err_msg: str = ""
+        if bool(edge_dict.get("certify_eternal")) or bool(row.get("certify_eternal")):
+            err_code = CERTIFICATION_FIREWALL
+            err_msg = "Finite empirical feedback cannot certify eternal safety"
+        elif bool(edge_dict.get("mutate_s1")) or req_stratum in s1_markers or edge_kind in s1_markers:
+            err_code = "E_S1_IMMUTABLE"
+            err_msg = "Empirical feedback cannot mutate S1 StructEdge"
+        elif req_stratum in fw2_markers or bool(edge_dict.get("lean_anchors")):
+            err_code = "E_FW2_BLOCK"
+            err_msg = "Empirical feedback cannot promote into S3/U or attach lean_anchors"
+        elif "outside_dcert" in edge_dict and edge_dict["outside_dcert"] is not True:
+            err_code = "E_OUTSIDE_DCERT_REQUIRED"
+            err_msg = "CalibratedEdge candidate must keep outside_dcert=True"
+
+        if err_code is not None:
+            if strict:
+                raise ValueError(f"{err_code}: {err_msg}")
+            rejected.append(
+                {
+                    "record_index": idx,
+                    "error_code": err_code,
+                    "detail": f"{err_code}: {err_msg}",
+                    "timestamp": ts,
+                }
+            )
+            continue
+
+        prop = propose_unmapped_edge_candidate(edge_dict, note=note)
+        if prop is None:
+            continue
+        key = (
+            str(prop["node_name"]),
+            str(prop["target_struct_node"]),
+            str(prop["horizon_guard"]["scope"]),
+        )
+        b = buckets.setdefault(
+            key,
+            {
+                "prop": prop,
+                "count": 0,
+                "days": set(),
+                "timestamps": [],
+                "notes": [],
+            },
+        )
+        b["count"] += 1
+        if ts:
+            b["timestamps"].append(ts)
+            if len(ts) >= 10:
+                b["days"].add(ts[:10])
+        if note and note not in b["notes"]:
+            b["notes"].append(note)
+
+    candidates: list[dict[str, Any]] = []
+    for key in sorted(buckets.keys()):
+        b = buckets[key]
+        if b["count"] < min_occurrences:
+            continue
+        cand = dict(b["prop"])
+        cand["observation_count"] = b["count"]
+        cand["distinct_days"] = len(b["days"])
+        cand["timestamps"] = sorted(b["timestamps"])
+        cand["notes"] = b["notes"]
+        cand["outside_dcert"] = True
+        cand["mutates_s1"] = False
+        cand["lean_anchors"] = []
+        cand["overall_certification"] = CERTIFICATION_FIREWALL
+        cand["normative_stance"] = NORMATIVE_FIREWALL
+        candidates.append(cand)
+
+    return {
+        "source": path.name,
+        "engine": "stdlib_fallback",
+        "total_records_read": total_read,
+        "unmapped_edge_records": unmapped_count,
+        "min_occurrences": min_occurrences,
+        "candidate_count": len(candidates),
+        "rejected_count": len(rejected),
+        "candidates": candidates,
+        "rejected_records": rejected,
+        "failure_ledger": [],
+        "prepopulated_cyc_entries": 0,
+        "mutates_s1": False,
+        "outside_dcert": True,
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Core deterministic engine
 # ---------------------------------------------------------------------------

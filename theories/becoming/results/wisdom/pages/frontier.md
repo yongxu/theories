@@ -31,9 +31,17 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | Triage subkind | Meaning | Links | Share of open-dyn |
 |---|---|---:|---:|
 | `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 25.5% |
-| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 121 | 40.1% |
+| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 147 | 48.7% |
 | `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 25.8% |
-| `untriaged` | Not yet triaged (`unmapped_yet`) | 26 | 8.6% |
+
+### Saying-level deduplicated frontier (append-only relink-aware)
+
+| Slice | Raw link rows | Unique sayings | Superseded by relink | Active sayings |
+|---|---:|---:|---:|---:|
+| Open dynamical frontier (`unproved-dynamics` + `mixed`) | 302 | 264 | — | 264 |
+| Dynamics `open-mechanism` queue | 77 | 69 | 23 | 46 |
+| `no-counterpart` (`open-mechanism` active) | — | 133 | 19 | 2 |
+| Combined active `open-mechanism` sayings | — | — | — | 48 |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -198,10 +206,9 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 |---|---|---:|---:|
 | `normative-or-theological` | Purely normative, liturgical, or theological (`独 ⊭`) | 54 | 40.6% |
 | `already-covered-relink` | Covered by newly landed Lean theorems (queued/ready to relink) | 13 | 9.8% |
-| `empirical-historical` | Contingent historical/empirical assertion (`验 ⊭`) | 25 | 18.8% |
+| `empirical-historical` | Contingent historical/empirical assertion (`验 ⊭`) | 27 | 20.3% |
 | `metaphysical-ontology` | Trans-empirical metaphysical postulate | 28 | 21.1% |
-| `open-mechanism` | Genuine unformalized dynamical mechanism (Lean queue) | 8 | 6.0% |
-| `untriaged` | Not yet triaged (`unmapped_yet`) | 5 | 3.8% |
+| `open-mechanism` | Genuine unformalized dynamical mechanism (Lean queue) | 11 | 8.3% |
 
 ### abrahamic (42)
 

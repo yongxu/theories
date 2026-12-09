@@ -969,8 +969,80 @@ class TestDivergenceSplit(unittest.TestCase):
             front = wisdom.frontier_page(conn)
             self.assertIn('### Open Dynamical Frontier triage', front)
             self.assertIn('| `open-mechanism` |', front)
+            self.assertIn('### Saying-level deduplicated frontier (append-only relink-aware)', front)
             self.assertIn('### No-counterpart triage', front)
             self.assertIn('| `normative-or-theological` |', front)
+
+    def test_saying_level_dedup_collapses_relinks_and_multi_pass_duplicates(self):
+        with tempfile.TemporaryDirectory() as d:
+            p1 = self._setup_store(d)
+            jsonl(p1 / 'sayings.jsonl', [
+                saying('s-chinese-n1', '知足不辱'),
+                saying('s-chinese-n2', '生生之谓易'),
+                saying('s-chinese-n3', '道可道'),
+                saying('s-chinese-n4', '未见其止'),
+            ])
+            # Append-only links:
+            # - s-chinese-n1 has two open-mechanism links AND is superseded by concrete record relink scope-rec
+            # - s-chinese-n2 has two open-mechanism links (neither superseded) -> dedups to 1 active saying
+            # - s-chinese-n3 has a no-counterpart link superseded by scope-rec
+            # - s-chinese-n4 has an active no-counterpart open-mechanism link
+            jsonl(p1 / 'links.jsonl', [
+                {'saying': 's-chinese-n1', 'wisdom': 'w-measure', 'relation': 'divergence',
+                 'divergence_kind': 'unproved-dynamics', 'part': 'p1', 'note': 'n1', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n1', 'wisdom': 'law-a', 'relation': 'divergence',
+                 'divergence_kind': 'mixed', 'part': 'p1b', 'note': 'n1b', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n1', 'wisdom': 'rec-rel', 'relation': 'divergence',
+                 'divergence_kind': 'unproved-dynamics', 'part': 'p1c', 'note': 'n1c', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n2', 'wisdom': 'w-measure', 'relation': 'divergence',
+                 'divergence_kind': 'unproved-dynamics', 'part': 'p2', 'note': 'n2', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n2', 'wisdom': 'law-x', 'relation': 'divergence',
+                 'divergence_kind': 'unproved-dynamics', 'part': 'p2b', 'note': 'n2b', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n3', 'wisdom': None, 'relation': 'no-counterpart',
+                 'part': 'p3', 'note': 'nc3', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n3', 'wisdom': 'rec-rel', 'relation': 'scope',
+                 'part': 'p3b', 'note': 'scope3', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n4', 'wisdom': None, 'relation': 'no-counterpart',
+                 'part': 'p4', 'note': 'nc4', 'read_by': 'r', 'checked': True},
+            ])
+            ft = Path(d, 'theories', 'becoming', 'results', 'wisdom', 'frontier_triage')
+            jsonl(ft / 'triage.jsonl', [
+                {'saying': 's-chinese-n1', 'wisdom': 'w-measure', 'triage_type': 'dynamics',
+                 'kind': 'open-mechanism', 'owner': 'T', 'reason': 'old pass'},
+                {'saying': 's-chinese-n1', 'wisdom': 'law-a', 'triage_type': 'dynamics',
+                 'kind': 'open-mechanism', 'owner': 'T', 'reason': 'old pass 2'},
+                {'saying': 's-chinese-n1', 'wisdom': 'rec-rel', 'triage_type': 'dynamics',
+                 'kind': 'empirical-or-historical', 'owner': 'T', 'reason': 'relinked to concrete record'},
+                {'saying': 's-chinese-n2', 'wisdom': 'w-measure', 'triage_type': 'dynamics',
+                 'kind': 'open-mechanism', 'owner': 'T', 'reason': 'open dyn'},
+                {'saying': 's-chinese-n2', 'wisdom': 'law-x', 'triage_type': 'dynamics',
+                 'kind': 'open-mechanism', 'owner': 'T', 'reason': 'same saying second row'},
+                {'saying': 's-chinese-n3', 'triage_type': 'no-counterpart',
+                 'kind': 'open-mechanism', 'owner': 'T', 'reason': 'prior nc superseded by scope'},
+                {'saying': 's-chinese-n4', 'triage_type': 'no-counterpart',
+                 'kind': 'open-mechanism', 'owner': 'T', 'reason': 'active nc open mechanism'},
+            ])
+            rep = wisdom.Report()
+            rows_by = wisdom.check_folders([str(p1)], [], REG, d, rep)
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            self.addCleanup(conn.close)
+            store_dir = Path(d, 'theories', 'becoming', 'results', 'wisdom')
+            wisdom.index_tables(conn, rows_by, REG, {'rec-rel', 'law-x'}, checks={},
+                                div_kinds=wisdom.load_divergence_kinds(str(store_dir), REG),
+                                frontier_triage=wisdom.load_frontier_triage(str(store_dir), REG))
+            dedup = wisdom._dedup_open_frontier(conn)
+            self.assertEqual(dedup['open_dynamics_unique_sayings'], 2)
+            self.assertEqual(dedup['open_mechanism_link_rows'], 4)
+            self.assertEqual(dedup['open_mechanism_unique_sayings'], 2)
+            self.assertEqual(dedup['open_mechanism_superseded_by_relink'], 1)
+            self.assertEqual(dedup['open_mechanism_active_sayings'], 1)
+            self.assertEqual(dedup['no_counterpart_unique_sayings'], 2)
+            self.assertEqual(dedup['no_counterpart_superseded_by_link'], 1)
+            self.assertEqual(dedup['no_counterpart_active_by_kind'], {'open-mechanism': 1})
+            self.assertEqual(dedup['combined_active_open_mechanism_sayings'], 2)
+            front = wisdom.frontier_page(conn)
+            self.assertIn('| Combined active `open-mechanism` sayings | — | — | — | 2 |', front)
 
 
 if __name__ == '__main__':

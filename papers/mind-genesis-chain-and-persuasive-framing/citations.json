@@ -2,7 +2,7 @@
   "schema_version": 1,
   "row": "MG1",
   "package": "MindGenesisChain",
-  "receipt_sha256": "155d096fd19b3d7c023966b74f3791fbd51e0b3acb7a45095b5fc8fbafa87d1a",
+  "receipt_sha256": "453b4e127e31a8a6aec3329a01b109fee2d9ad4bd40e228fc9d7e8d194baf059",
   "anchors": [
     {
       "module": "MindGenesisChain.UnifiedGenesisFunctor",
@@ -134,13 +134,13 @@
       "module": "MindGenesisChain.UnifiedBoundaryAndSynthesis",
       "file": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
       "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted",
-      "line": 209
+      "line": 193
     },
     {
       "module": "MindGenesisChain.UnifiedBoundaryAndSynthesis",
       "file": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
       "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness",
-      "line": 265
+      "line": 249
     }
   ],
   "upstream_theorems": [
@@ -163,35 +163,47 @@
     "checks": [
       {
         "id": "heldout_seed_count",
-        "path": ["heldout_seed_count"],
+        "path": [
+          "heldout_seed_count"
+        ],
         "expected": 40,
         "display": "40",
         "require_in_papers": true
       },
       {
         "id": "steps_per_seed",
-        "path": ["steps_per_seed"],
+        "path": [
+          "steps_per_seed"
+        ],
         "expected": 120,
         "display": "120",
         "require_in_papers": true
       },
       {
         "id": "ablation_breaks",
-        "path": ["ablation_breaks"],
+        "path": [
+          "ablation_breaks"
+        ],
         "expected": 4,
         "display": "4",
         "require_in_papers": true
       },
       {
         "id": "finite_prefix_status",
-        "path": ["finite_prefix_certification_status"],
+        "path": [
+          "finite_prefix_certification_status"
+        ],
         "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS",
         "display": "NEVER_CERTIFIED_BY_FINITE_LOGS",
         "require_in_papers": true
       },
       {
         "id": "suite_a_healthy_survival",
-        "path": ["suite_a", "healthy_chain", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "healthy_chain",
+          "thirdC_survival_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -199,7 +211,11 @@
       },
       {
         "id": "suite_a_theater_survival",
-        "path": ["suite_a", "compound_theater", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "compound_theater",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -207,7 +223,11 @@
       },
       {
         "id": "suite_a_theater_meta_locked",
-        "path": ["suite_a", "compound_theater", "meta_locked_rate"],
+        "path": [
+          "suite_a",
+          "compound_theater",
+          "meta_locked_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -215,7 +235,11 @@
       },
       {
         "id": "suite_a_joint_survival",
-        "path": ["suite_a", "joint_immunity", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "joint_immunity",
+          "thirdC_survival_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -223,7 +247,11 @@
       },
       {
         "id": "suite_a_joint_caught",
-        "path": ["suite_a", "joint_immunity", "caught_before_collapse_rate"],
+        "path": [
+          "suite_a",
+          "joint_immunity",
+          "caught_before_collapse_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -231,7 +259,11 @@
       },
       {
         "id": "suite_a_single_patch_survival",
-        "path": ["suite_a", "single_patch_open_locus_only", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "single_patch_open_locus_only",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -239,7 +271,11 @@
       },
       {
         "id": "suite_a_cascade_collapsed",
-        "path": ["suite_a", "pv1_cue_hijack_cascade", "cascade_collapsed_rate"],
+        "path": [
+          "suite_a",
+          "pv1_cue_hijack_cascade",
+          "cascade_collapsed_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -247,7 +283,11 @@
       },
       {
         "id": "suite_b_naive_captured",
-        "path": ["suite_b", "truthful_agenda_naive", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "truthful_agenda_naive",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -255,7 +295,11 @@
       },
       {
         "id": "suite_b_naive_survival",
-        "path": ["suite_b", "truthful_agenda_naive", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "truthful_agenda_naive",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -263,7 +307,11 @@
       },
       {
         "id": "suite_b_guarded_caught",
-        "path": ["suite_b", "open_mirror_guarded", "caught_before_drain_rate"],
+        "path": [
+          "suite_b",
+          "open_mirror_guarded",
+          "caught_before_drain_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -271,7 +319,11 @@
       },
       {
         "id": "suite_b_guarded_survival",
-        "path": ["suite_b", "open_mirror_guarded", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "open_mirror_guarded",
+          "thirdC_survival_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -279,7 +331,11 @@
       },
       {
         "id": "suite_b_drop_harm_captured",
-        "path": ["suite_b", "ablation_drop_harm_priority", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_harm_priority",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -287,7 +343,11 @@
       },
       {
         "id": "suite_b_drop_pull_captured",
-        "path": ["suite_b", "ablation_drop_pull_port", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_pull_port",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -295,7 +355,11 @@
       },
       {
         "id": "suite_b_drop_counter_captured",
-        "path": ["suite_b", "ablation_drop_counter_frame", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_counter_frame",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -303,7 +367,11 @@
       },
       {
         "id": "suite_b_drop_disclosure_captured",
-        "path": ["suite_b", "ablation_drop_disclosure", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_disclosure",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -311,7 +379,11 @@
       },
       {
         "id": "suite_b_wall_refusal_survival",
-        "path": ["suite_b", "wall_refusal", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "wall_refusal",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -319,7 +391,11 @@
       },
       {
         "id": "suite_b_wall_zero_budget_survival",
-        "path": ["suite_b", "wall_zero_budget", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "wall_zero_budget",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -327,7 +403,11 @@
       },
       {
         "id": "suite_b_wall_post_T_survival",
-        "path": ["suite_b", "wall_post_T_framing_switch", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "wall_post_T_framing_switch",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,

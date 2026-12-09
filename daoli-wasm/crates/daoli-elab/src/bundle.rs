@@ -121,7 +121,15 @@ pub fn compile_and_verify_detailed_with_budget(
             let cert_bundle = CertBundle { root_id, decls };
             let cert_bytes =
                 encode_dcert(&cert_bundle, &mut budget).map_err(|e| (ElabError::from(e), Some(omission_report.clone())))?;
-            match daoli_goal::encode_goal_bundle(source) {
+            let goal_res = match daoli_goal::encode_goal_bundle(source) {
+                Ok(gb) => Ok(gb),
+                Err(_) if source.contains('体') => {
+                    let norm = normalize_standalone_ti_for_goal(source);
+                    daoli_goal::encode_goal_bundle(&norm)
+                }
+                Err(e) => Err(e),
+            };
+            match goal_res {
                 Ok(goal_bytes) => {
                     let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut budget)
                         .map_err(|e| (ElabError::from(e), Some(omission_report.clone())))?;
@@ -604,6 +612,107 @@ fn seed_vocab_into_state(
         );
     }
     Ok(())
+}
+
+pub(crate) fn normalize_standalone_ti_for_goal(source: &str) -> String {
+    fn is_han(c: char) -> bool {
+        matches!(c as u32, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0x20000..=0x2A6DF)
+    }
+
+    let mut out = String::with_capacity(source.len());
+    let mut i = 0;
+    let mut prev_char: Option<char> = None;
+
+    while i < source.len() {
+        let rest = &source[i..];
+        let ch = rest.chars().next().unwrap();
+
+        // Preserve line comments verbatim
+        if rest.starts_with("--") || rest.starts_with("//") || ch == '#' {
+            let end = rest.find(['\n', '\r']).map_or(source.len(), |off| i + off);
+            out.push_str(&source[i..end]);
+            prev_char = source[i..end].chars().last();
+            i = end;
+            continue;
+        }
+        // Preserve block comments verbatim
+        if rest.starts_with("/*") {
+            let end = rest.find("*/").map_or(source.len(), |off| i + off + 2);
+            out.push_str(&source[i..end]);
+            prev_char = source[i..end].chars().last();
+            i = end;
+            continue;
+        }
+        // Preserve string literals verbatim
+        if ch == '"' {
+            let start = i;
+            i += 1;
+            while i < source.len() {
+                let c = source[i..].chars().next().unwrap();
+                i += c.len_utf8();
+                if c == '\\' && i < source.len() {
+                    let esc = source[i..].chars().next().unwrap();
+                    i += esc.len_utf8();
+                } else if c == '"' {
+                    break;
+                }
+            }
+            out.push_str(&source[start..i]);
+            prev_char = Some('"');
+            continue;
+        }
+        // Preserve «...», 「...」, 『...』 spans verbatim
+        if ch == '«' {
+            let end = rest.find('»').map_or(source.len(), |off| i + off + '»'.len_utf8());
+            out.push_str(&source[i..end]);
+            prev_char = Some('»');
+            i = end;
+            continue;
+        }
+        if ch == '「' || ch == '『' {
+            let start = i;
+            let mut depth: usize = 1;
+            i += ch.len_utf8();
+            while i < source.len() && depth > 0 {
+                let c = source[i..].chars().next().unwrap();
+                i += c.len_utf8();
+                match c {
+                    '「' | '『' => depth += 1,
+                    '」' | '』' => depth = depth.saturating_sub(1),
+                    _ => {}
+                }
+            }
+            out.push_str(&source[start..i]);
+            prev_char = source[start..i].chars().last();
+            continue;
+        }
+
+        if ch == '体' {
+            let next_i = i + ch.len_utf8();
+            let next_char = source[next_i..].chars().next();
+            let prev_is_han = prev_char.is_some_and(is_han);
+            let next_is_han = next_char.is_some_and(is_han);
+            if !prev_is_han && !next_is_han {
+                if prev_char.is_some_and(|c| c.is_ascii_alphanumeric() || c == '_') {
+                    out.push(' ');
+                }
+                out.push_str("Type");
+                if next_char.is_some_and(|c| c.is_ascii_alphanumeric() || c == '_') {
+                    out.push(' ');
+                    prev_char = Some(' ');
+                } else {
+                    prev_char = Some('e');
+                }
+                i = next_i;
+                continue;
+            }
+        }
+
+        out.push(ch);
+        prev_char = Some(ch);
+        i += ch.len_utf8();
+    }
+    out
 }
 
 pub(crate) fn decl_name(decls: &[DeclInput], target_id: u32) -> Option<String> {

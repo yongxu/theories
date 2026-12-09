@@ -247,7 +247,7 @@
         "MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness",
         "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted"
       ],
-      "sha256": "1a5943485656c9715c0e194e2b3cde808264d9f346d3dc2e5f6af3f73080263b"
+      "sha256": "9a9354a5cffb3319ee7912d8362629436ca0edf474292aea57bb05bfc3a1fef9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean",
@@ -259,7 +259,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/mind-genesis-chain-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "40876a29701299583784582b8d7b0b8d66184cf7d204934c7b04cdf591d8229a"
+      "sha256": "453b4e127e31a8a6aec3329a01b109fee2d9ad4bd40e228fc9d7e8d194baf059"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/check_mind_genesis_chain.py",

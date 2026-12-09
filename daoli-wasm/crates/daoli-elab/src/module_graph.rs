@@ -577,7 +577,18 @@ fn compile_module_graph_inner(
             )
         })?;
     let mut g_budget = base_budget.clone();
-    let (goal_bytes, root_name, goal_origin) = match daoli_goal::encode_goal_graph(entry, modules) {
+    let goal_graph_res = match daoli_goal::encode_goal_graph(entry, modules) {
+        Ok(gb) => Ok(gb),
+        Err(_) if modules.values().any(|s| s.contains('体')) => {
+            let norm_mods: BTreeMap<String, String> = modules
+                .iter()
+                .map(|(k, v)| (k.clone(), crate::bundle::normalize_standalone_ti_for_goal(v)))
+                .collect();
+            daoli_goal::encode_goal_graph(entry, &norm_mods)
+        }
+        Err(e) => Err(e),
+    };
+    let (goal_bytes, root_name, goal_origin) = match goal_graph_res {
         Ok(goal_bytes) => {
             let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut g_budget)
                 .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;

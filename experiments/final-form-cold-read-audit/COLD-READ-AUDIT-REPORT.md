@@ -25,7 +25,7 @@
 
 ## 3. Markdown Link Integrity (Three Doors + Convergence Pages)
 
-- **Checked files:** `27` files · **Local links verified:** `2023` · **Broken links:** `0` · **Missing target files:** `[]`
+- **Checked files:** `27` files · **Local links verified:** `2036` · **Broken links:** `0` · **Missing target files:** `[]`
 - All local relative markdown links across the Three Doors and `FINAL-FORM-CONVERGENCE{.zh}.md` resolve on disk.
 
 ## 4. Front-Page vs. Live-Receipt Discrepancies Caught

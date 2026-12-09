@@ -24,6 +24,7 @@ from .mirror_core import (
     format_compact_card,
     format_reflection_text,
     get_scenario,
+    mirror_grow_candidates,
     reflect_with_provider,
 )
 from .web_ui import serve_forever, validate_loopback_host
@@ -150,6 +151,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_report = sub.add_parser("report", help="Evaluate 7-day usability kill-criterion log.")
     p_report.add_argument("log_path", help="Path to local JSONL log created with --log.")
     p_report.add_argument("--json", action="store_true", dest="as_json")
+
+    # grow-candidates (opt-in L3 验 -> 名 empirical S2 candidate growth)
+    p_grow = sub.add_parser(
+        "grow-candidates",
+        help="Aggregate unmapped_edge feedback JSONL into verified 3阶 CalibratedEdge [S2] candidates (0 S1 mutation).",
+    )
+    p_grow.add_argument("log_path", help="Path to local Open Mirror feedback JSONL log.")
+    p_grow.add_argument(
+        "--min-occurrences",
+        type=int,
+        default=1,
+        help="Minimum recurring observations before proposing a 3阶 S2 candidate (default: 1).",
+    )
+    p_grow.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail immediately on E_S1_IMMUTABLE / E_FW2_BLOCK / NEVER_CERTIFIED_BY_FINITE_LOGS guard violations.",
+    )
+    p_grow.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -394,6 +414,34 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_grow_candidates(args: argparse.Namespace) -> int:
+    res = mirror_grow_candidates(
+        args.log_path,
+        min_occurrences=args.min_occurrences,
+        strict=bool(args.strict),
+    )
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    print("Open Mirror — Honest 验 -> 名 CalibratedEdge [S2] Candidate Growth")
+    print(
+        f"Records / Unmapped: {res['total_records_read']} total / {res['unmapped_edge_records']} unmapped_edge "
+        f"| Candidates: {res['candidate_count']} | Rejected: {res['rejected_count']} | Engine: {res.get('engine')}"
+    )
+    for cand in res["candidates"]:
+        scope = cand.get("horizon_guard", {}).get("scope", "")
+        print(
+            f"  - [3阶 S2 | count={cand.get('observation_count', 1)}] "
+            f"{cand['node_name']} -> {cand['target_struct_node']} @ {scope} "
+            f"(sha={cand['provenance_sha256'][:12]}..., outside_dcert=True, mutates_s1=False)"
+        )
+    for rej in res["rejected_records"]:
+        print(f"  - [REJECTED | {rej['error_code']}] record #{rej['record_index']}: {rej['detail']}")
+    print(f"Firewalls         : {res['overall_certification']} | {res['normative_stance']}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -412,6 +460,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_serve(args)
         if args.command == "report":
             return _cmd_report(args)
+        if args.command == "grow-candidates":
+            return _cmd_grow_candidates(args)
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

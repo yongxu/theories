@@ -146,7 +146,14 @@ structure StructNode (Carrier : Type u) where
 def StructNode.mode {Carrier : Type u} (N : StructNode Carrier) : ModeBase :=
   .li N.stratum
 
-/-- Proof-carrying `S1` analytic edge (`Child ⊑ Parent`) inside the structural ontology. -/
+/-- Proof-carrying `S1` analytic edge (`Child ⊑ Parent`) inside the structural ontology.
+
+Note on Lean semantic entailment vs Python syntactic acyclicity:
+At the Lean semantic level, `StructEdge` models logical entailment (`Child.spec x → Parent.spec x`),
+which forms a preorder (`StructEdge.refl`, `StructEdge.comp`) where mutually equivalent predicates
+can entail each other symmetrically. Strict syntactic DAG acyclicity (`E_CIRCULAR_DISCHARGE`,
+forbidding definitional cycles across named `S1` nodes) is enforced on the serialized naming graph
+in Python by `NamingTree.verify_acyclic_struct_dag` (`daoli/semantic_compiler/wenli_kernel.py`). -/
 structure StructEdge {Carrier : Type u} (Child Parent : StructNode Carrier) : Prop where
   entails : ∀ x : Carrier, Child.spec x → Parent.spec x
 
@@ -260,16 +267,21 @@ theorem calibratedEdge_not_s1 {Carrier : Type u} {Obs : Type v} {Target : Carrie
   exact no_yan_to_li n
 
 /-- **`calibratedEdge_shift_reopens_que` (`0` axioms):**
-When an empirical counterexample breaks the full-carrier `Target` inside the same observation
-fiber `b` as a calibrated positive instance, `shift_reopens_que` refutes unconditional `LueV`
-on `edge.view` and reopens `QueV` — while leaving every `S1` `StructEdge` completely intact. -/
+When an empirical counterexample `eNeg` breaks the full-carrier `Target` inside the same
+observation fiber `b` as a calibrated positive instance `ePos` inside `edge.subScope`,
+`edge.calibratedLue` forces `¬ edge.subScope eNeg`, while `shift_reopens_que` refutes
+unconditional `LueV` on `edge.view` and reopens `QueV` — leaving every `S1` `StructEdge` intact. -/
 theorem calibratedEdge_shift_reopens_que {Carrier : Type u} {Obs : Type v}
     {Target : Carrier → Prop} (edge : CalibratedEdge Carrier Obs Target)
     {b : Obs} {ePos eNeg : Carrier}
+    (hPosSub : edge.subScope ePos)
     (hPosObs : edge.view.proj ePos = b) (hNegObs : edge.view.proj eNeg = b)
     (hPosT : Target ePos) (hNegT : ¬ Target eNeg) :
-    ¬ LueV edge.view Target ∧ QueV edge.view Target b :=
-  shift_reopens_que ⟨ePos, eNeg, hPosObs, hNegObs, hPosT, hNegT⟩
+    ¬ edge.subScope eNeg ∧ ¬ LueV edge.view Target ∧ QueV edge.view Target b := by
+  have hOutOfScope : ¬ edge.subScope eNeg := fun hNegSub =>
+    hNegT (edge.calibratedLue ⟨ePos, hPosSub⟩ hPosT ⟨eNeg, hNegSub⟩ (hPosObs.trans hNegObs.symm))
+  have hShift := shift_reopens_que ⟨ePos, eNeg, hPosObs, hNegObs, hPosT, hNegT⟩
+  exact ⟨hOutOfScope, hShift.1, hShift.2⟩
 
 /-- Refining an `S2` `CalibratedEdge` by restricting to a tighter `subScope'` preserves `LueV`
 without mutating any `S1` `StructEdge`. -/

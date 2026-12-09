@@ -8,7 +8,7 @@
   "kind": "target",
   "status": "open",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T17:02:48+00:00",
+  "reviewed_at_utc": "2026-12-09T00:48:00+00:00",
   "statement": {
     "en": "Target: the deductive necessity of Becoming as a whole, with zero added substantive axioms: formally, every central law over every law of exchange; philosophically, its determinations as moments of one unfolding; generation, persistence, degeneration, dissolution, life, evolution, evaluation within it.",
     "zh": "目标：无需附加实质公理，建立Becoming整体的演绎必然性（形式上，每条中心规律都对每个交换之律陈述；哲学上，其诸规定是同一展开中内在相关的环节），生成、维持、转化、退化、消解、生命、演化与评价皆在其中。"
@@ -283,8 +283,8 @@
   ],
   "proof_bindings": [],
   "next_delta": {
-    "en": "October's next step; from 20 November 2026 the aim is on the direction page. Formal part: every central law of the spine (K1) stated over every law of exchange, as premises-read-off-the-exchange and premises-that-are-states-of-the-law do for the World premises, the families joined by definition (worlds-are-runs). Philosophical part: the whole relationally constituted, not only consistently stated.",
-    "zh": "十月的下一步；目标现见方向页。 形式部分：把脊柱的每条中心规律（K1）对每个交换之律陈述，如 premises-read-off-the-exchange 与 premises-that-are-states-of-the-law 对 World 前提所做，两族由定义相连（worlds-are-runs）。哲学部分：整体确由关系构成，而不只是被一致陈述。"
+    "en": "Reassessed after Dec 8 `EXR1` (`ExchangeLawRepresentation`): universal finite-course `ExchangeLaw` representation is refuted by 6 independent 0-axiom obstruction walls (`RepresentationObstructionWalls`), and arithmetic/conservation laws cannot collapse into pure relational grammar (`GrammarLiftingBoundary.ScaleTwin` / `SupportTwin`), establishing `(RelationalUnfolding, OrderedScale)` as the minimal two-layer base. Remaining formal lifts: (1) `10` `Optimum`/`Web.frontier_*` declarations plus `Flow.no_new_dependence` onto `ExchangeLaw` (`law.withAct`) / `withRest`; (2) `Flow` conservation-margin, `Optimum.Room`/`Rising`, and `RegimeMargin` laws lifted from `Nat` onto `Interchange` + `RightCancellative` `OrderedScale` (with quantum/Archimedean premise isolated to finite-time exhaustion); (3) coupling-blindness (`unselected_beyond_coupling`, `apart_only_downstream`, `act_courses_unselected`) lifted onto `RelationalUnfolding` causal cones; alongside philosophical relational constitution (`01-ROOT.md`).",
+    "zh": "依 12 月 8 日 `EXR1`（`ExchangeLawRepresentation`）重估目标：全量有限进程 `ExchangeLaw` 表示已被 6 道独立 0-公理阻障墙（`RepresentationObstructionWalls`）证伪，算术/守恒律亦永不能坍缩为纯关系语法（`ScaleTwin` / `SupportTwin`），从而确立 `(RelationalUnfolding, OrderedScale)` 为极小二层底盘。真正余下的形式抬升为：（1）补齐漏检的 `10` 条 `Optimum`/`Web.frontier_*` 声明与 `Flow.no_new_dependence` 向任意 `ExchangeLaw` 的抬升；（2）将 `Flow` 守恒余量、`Optimum.Room`/`Rising` 与 `RegimeMargin` 从硬编码 `Nat` 一次抬升至 `Interchange` + `RightCancellative` `OrderedScale`（仅在有限时间耗尽处显式标出量子/阿基米德前提）；（3）将耦合失明律抬升至 `RelationalUnfolding` 因果锥以跨越有限 `present` 与 `Nat` 时钟墙；外加哲学层面的整体关系构成（`01-ROOT.md`）。"
   },
   "history": [
     {
@@ -360,6 +360,10 @@
     {
       "en": "20 November 2026: the goal record this target belongs to (`theory-of-becoming`) was adjusted toward the direction page (`_process/DIRECTION.md`) after Ren's words of that day; this target is October's and is kept as worded, its status unchanged. A short sentence saying so stands at the head of the next step. AI-written.",
       "zh": "2026年11月20日：本目标所属的目标记录（`theory-of-becoming`）在 Ren 当日的话之后，已向方向页（`_process/DIRECTION.md`）调整；本目标是十月的目标，措辞照原样保留，状态不变。“下一步”开头有一短句说明此事。AI 所写。"
+    },
+    {
+      "en": "2026-12-09 (OM1 bookkeeping sync): Synced `next_delta` with landed `EXR1` (`ExchangeLawRepresentation`): 6 obstruction walls refute universal finite `ExchangeLaw` representation, `ScaleTwin`/`SupportTwin` establish `(RelationalUnfolding, OrderedScale)` as the minimal two-layer base, and the remaining formal work narrows to the `10` `Optimum`/`frontier` + `Flow.no_new_dependence` lifts, `OrderedScale` arithmetic lifts, and `RelationalUnfolding` causal-cone blindness.",
+      "zh": "2026-12-09（OM1 账目对齐）：依已落地的 `EXR1`（`ExchangeLawRepresentation`）同步 `next_delta`：6 道阻障墙证伪全量有限 `ExchangeLaw` 表示，`ScaleTwin`/`SupportTwin` 确立 `(RelationalUnfolding, OrderedScale)` 为极小二层底盘，剩余形式工作收窄为 `10` 条 `Optimum`/`frontier` 与 `Flow.no_new_dependence` 抬升、`OrderedScale` 算术抬升及 `RelationalUnfolding` 因果锥失明律。"
     }
   ],
   "text_versions": [

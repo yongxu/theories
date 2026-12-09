@@ -46,21 +46,13 @@ private def boolCond {α : Type} : Bool → α → α → α
   | true, t, _ => t
   | false, _, e => e
 
-private def natBeq : Nat → Nat → Bool
-  | 0, 0 => true
-  | 0, _ + 1 => false
-  | _ + 1, 0 => false
-  | a + 1, b + 1 => natBeq a b
+private theorem cond_natBeq_false {α : Type} {a b : Nat} (hne : a ≠ b) (t e : α) :
+    boolCond (Nat.beq a b) t e = e :=
+  congrArg (fun bb => boolCond bb t e) (Becoming.ListTests.beq_false_of_ne hne)
 
-private theorem natBeq_refl : ∀ n : Nat, natBeq n n = true
-  | 0 => rfl
-  | n + 1 => natBeq_refl n
-
-private theorem natBeq_false_of_ne : ∀ {a b : Nat}, a ≠ b → natBeq a b = false
-  | 0, 0, h => False.elim (h rfl)
-  | 0, _ + 1, _ => rfl
-  | _ + 1, 0, _ => rfl
-  | a + 1, b + 1, h => natBeq_false_of_ne (a := a) (b := b) (fun heq => h (congrArg Nat.succ heq))
+private theorem cond_natBeq_true {α : Type} {a : Nat} (t e : α) :
+    boolCond (Nat.beq a a) t e = t :=
+  congrArg (fun bb => boolCond bb t e) (Becoming.beq_self a)
 
 private theorem eq_bin {α β γ : Type} (op : α → β → γ) {a₁ a₂ : α} {b₁ b₂ : β}
     (ha : a₁ = a₂) (hb : b₁ = b₂) : op a₁ b₁ = op a₂ b₂ :=
@@ -79,7 +71,7 @@ theorem nsb_xorParity_congr :
 
 /-- Single-bit toggle at coordinate `i : Fin n` (pure Boolean equality, zero `ite`/`propext`). -/
 def flipBit {n : Nat} (i : Fin n) (x : Fin n → Bool) : Fin n → Bool :=
-  fun j => boolCond (natBeq j.val i.val) (!(x j)) (x j)
+  fun j => boolCond (Nat.beq j.val i.val) (!(x j)) (x j)
 
 private theorem xor_not_left (a b : Bool) : xor (!a) b = !(xor a b) := by
   cases a <;> cases b <;> rfl
@@ -87,13 +79,7 @@ private theorem xor_not_left (a b : Bool) : xor (!a) b = !(xor a b) := by
 private theorem xor_not_right (a b : Bool) : xor a (!b) = !(xor a b) := by
   cases a <;> cases b <;> rfl
 
-private theorem cond_natBeq_false {α : Type} {a b : Nat} (hne : a ≠ b) (t e : α) :
-    boolCond (natBeq a b) t e = e :=
-  congrArg (fun bb => boolCond bb t e) (natBeq_false_of_ne hne)
 
-private theorem cond_natBeq_true {α : Type} {a : Nat} (t e : α) :
-    boolCond (natBeq a a) t e = t :=
-  congrArg (fun bb => boolCond bb t e) (natBeq_refl a)
 
 private theorem xorParity_flipBit_aux :
     ∀ (n iv : Nat) (hiv : iv < n) (x : Fin n → Bool),

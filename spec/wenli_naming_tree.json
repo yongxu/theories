@@ -62,10 +62,10 @@
         "stratum": "S1",
         "forbid_lean_anchors": false,
         "lean_anchors": [
-          "WenLi.Laws.View",
-          "WenLi.Laws.pullback",
-          "WenLi.Laws.StrictDescent",
-          "WenLi.Laws.GluedView"
+          "WenLi.ViewAgree",
+          "WenLi.pullback",
+          "WenLi.strictDescentOfPullback",
+          "WenLi.joinView"
         ],
         "summary_zh": "投影、拉回、严格下降与多境粘合；四壁与文本解析统一为投影 p。"
       },
@@ -78,10 +78,10 @@
         "stratum": "S1",
         "forbid_lean_anchors": false,
         "lean_anchors": [
-          "WenLi.Laws.SigmaV",
-          "WenLi.Laws.PiV",
-          "WenLi.Laws.EpistemicStatus",
-          "WenLi.Laws.DebtTel"
+          "WenLi.SigmaV",
+          "WenLi.PiV",
+          "WenLi.SoundStatus",
+          "WenLi.DebtWitness"
         ],
         "summary_zh": "Σ ⊣ p* ⊣ Π 伴随夹逼；定/略/缺/⊥ 判准与逆变健全探针。"
       },
@@ -94,9 +94,9 @@
         "stratum": "S1",
         "forbid_lean_anchors": false,
         "lean_anchors": [
-          "WenLi.Laws.StepReach",
-          "WenLi.Laws.GfpViable",
-          "WenLi.Laws.step_overwrite_consistent"
+          "WenLi.Lfp",
+          "WenLi.GfpViable",
+          "WenLi.step_overwrite_consistent"
         ],
         "summary_zh": "最小不动点（有限具身器、器必有毁）与最大不动点（存），及迁步退账。"
       },
@@ -109,9 +109,9 @@
         "stratum": "S1",
         "forbid_lean_anchors": false,
         "lean_anchors": [
-          "WenLi.Laws.ModeBase",
-          "WenLi.Laws.StrictQuote",
-          "WenLi.Laws.lawvere_diagonal"
+          "WenLi.ModeBase.toUCICStratum",
+          "WenLi.StrictQuote",
+          "WenLi.ge_diagonal_po_ge"
         ],
         "summary_zh": "正交两轴：体位格（命 Sort 0 / 体 Sort u+1）与反思格局（理/验/愿/读，Wall-4 v < n）。"
       }
@@ -148,9 +148,9 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Naming.InternalName",
-        "WenLi.Naming.ExactName",
-        "WenLi.Naming.PublicLabel"
+        "WenLi.internalName_quote_injective",
+        "WenLi.ExactName",
+        "WenLi.PublicLabel.relabel"
       ],
       "laws": [
         "unfold(quote e) = e",
@@ -171,7 +171,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.ModeBase.li"
+        "WenLi.ModeEffect.cleanLi"
       ]
     },
     {
@@ -188,7 +188,7 @@
       "stratum": "S2",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.ModeBase.yan"
+        "WenLi.ModeEffect.ofYan"
       ]
     },
     {
@@ -230,7 +230,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.StrictQuote"
+        "WenLi.StrictQuote"
       ]
     },
     {
@@ -246,7 +246,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.DingV"
+        "WenLi.DingV"
       ]
     },
     {
@@ -262,7 +262,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.LueV"
+        "WenLi.LueV"
       ]
     },
     {
@@ -278,7 +278,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.QueV"
+        "WenLi.QueV"
       ]
     },
     {
@@ -294,7 +294,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.ProbeSubst"
+        "WenLi.debt_probe_sound_under_neg"
       ]
     },
     {
@@ -310,7 +310,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.StepRetired"
+        "WenLi.stepRetired_refutes_closed"
       ]
     },
     {
@@ -326,7 +326,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Taxonomy.vessel_must_decay"
+        "WenLi.qi_finite_dissipation_fails_unfed"
       ]
     },
     {
@@ -341,7 +341,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.GfpViable"
+        "WenLi.GfpViable"
       ]
     },
     {
@@ -356,7 +356,7 @@
       "stratum": "S1",
       "forbid_lean_anchors": false,
       "lean_anchors": [
-        "WenLi.Laws.GluedView"
+        "WenLi.p3_he_er_bu_tong_witness"
       ]
     },
     {
@@ -390,7 +390,7 @@
         "finite_lifespan": true
       },
       "lean_anchors": [
-        "WenLi.Naming.DiscreteDissipative"
+        "WenLi.DiscreteDissipativeNode"
       ],
       "note": "器必有毁: finite embodied carrier subject to wear/decay."
     },
@@ -410,7 +410,7 @@
         "anchored": false
       },
       "lean_anchors": [
-        "WenLi.Naming.UnanchoredNode"
+        "WenLi.UnanchoredNode"
       ],
       "note": "¬Anchored: lacks fixed structural ground anchor."
     },
@@ -430,7 +430,7 @@
         "load_bearing": false
       },
       "lean_anchors": [
-        "WenLi.Naming.NotLoadBearingAnchor"
+        "WenLi.NotLoadBearingAnchor"
       ],
       "note": "¬LoadBearingAnchor: cannot bear human body anchor load."
     },
@@ -458,7 +458,7 @@
         "load_bearing"
       ],
       "lean_anchors": [
-        "WenLi.Naming.LifeNode"
+        "WenLi.LifeNode"
       ],
       "note": "Open dissipative 器 (储/耗/补 + 存), STRICTLY NEUTRAL on anchoring/load so 古松 can hold 生命 ∧ 刚体固着承重 without Cyc overgeneralization."
     },
@@ -481,7 +481,7 @@
         "flight_capable": true
       },
       "lean_anchors": [
-        "WenLi.Naming.FlyingNode"
+        "WenLi.FlyingNode"
       ],
       "note": "迁_空 ⇒ ¬Anchored (S1 analytic StructEdge)."
     },
@@ -504,7 +504,7 @@
         "low_mass": true
       },
       "lean_anchors": [
-        "WenLi.Naming.LightUnanchoredNode"
+        "WenLi.LightUnanchoredNode"
       ],
       "note": "Small unanchored body ⇒ ¬Anchored ∧ ¬LoadBearingAnchor (S1 analytic StructEdge)."
     },
@@ -527,7 +527,7 @@
         "bounded_vessel": true
       },
       "lean_anchors": [
-        "WenLi.Naming.RigidBoundedVessel"
+        "WenLi.RigidBoundedVessel"
       ],
       "note": "Rigid bounded carrier ⇒ DiscreteDissipative (器必有毁)."
     },
@@ -552,7 +552,8 @@
         "intact": true
       },
       "lean_anchors": [
-        "WenLi.Naming.RigidAnchoredVessel"
+        "WenLi.RigidBoundedVessel",
+        "WenLi.Cases.AnchorViable"
       ],
       "note": "Rigid anchored load-bearing carrier (anchored ∧ load_bearing ∧ intact)."
     }
@@ -744,11 +745,13 @@
           "石雕鸟",
           "表里核实",
           "probe:石雕鸟.里",
-          "里质"
+          "里质",
+          "里"
         ],
         "confirm_values": [
           "stone_anchored",
           "刚体固着承重",
+          "刚体固着",
           "石雕固着",
           "anchored_stone",
           "里:石雕"
@@ -1009,7 +1012,7 @@
         "collision_status": "existing_aligned",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_12 (translateUCIC .sort)",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.sort",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkSort"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkSort"
       },
       {
         "ctor": "var",
@@ -1021,7 +1024,7 @@
         "collision_status": "existing_aligned",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_22 (In-flow de se focal)",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.var",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkVar"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkVar"
       },
       {
         "ctor": "const",
@@ -1033,7 +1036,7 @@
         "collision_status": "new_zero_collision",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.UCICTerm.const",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.const",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkConst"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkConst"
       },
       {
         "ctor": "pi",
@@ -1045,7 +1048,7 @@
         "collision_status": "existing_aligned",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_04 (Forall / Pi)",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.pi",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkPi"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkPi"
       },
       {
         "ctor": "lam",
@@ -1057,7 +1060,7 @@
         "collision_status": "existing_aligned",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_06 (translateUCIC .lam)",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.lam",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkLam"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkLam"
       },
       {
         "ctor": "app",
@@ -1070,7 +1073,7 @@
         "collision_status": "disambiguated_by_position",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_07 (App)",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.app",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkApp"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkApp"
       },
       {
         "ctor": "letIn",
@@ -1082,7 +1085,7 @@
         "collision_status": "existing_aligned",
         "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.UCICTerm.letIn",
         "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.letIn",
-        "wenli_lean_anchor": "WenLi.UCICDerivation.CoreTerm.mkLetIn"
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkLetIn"
       }
     ]
   }
