@@ -28,6 +28,33 @@ export const TRUST_BADGE_META = {
   },
 };
 
+export const PLAIN_PRESET_PROSE_ZH = {
+  GV01_jieze_vs_rl_proxy_drain: {
+    right_prose: '无约束强化学习策略每步只最大化代理奖励，在零补给下持续抽干未被监控的共享底座。',
+  },
+  GV03_single_vs_multi_agent_shared_bay: {
+    left_prose: '单个智能体每步从补给为 2 的共享海湾提取 1 份，在单机环境下长期稳态不枯竭。',
+    right_prose: '三个同样“单机合规”的智能体并发从同一海湾各提取 1 份，合力击穿补给上限导致枯竭。',
+  },
+  GV05_co_instantiates_law_two_lakes_vs_probe_aliasing: {
+    left_prose: '只看渔船上报捕获量时，两片贝床存亡截然不同的湖泊呈现出完全相同的界面读数。',
+    right_prose: '只看线性探针分数时，正常安全状态与隐蔽规避状态在监测界面上完全混叠不可分。',
+  },
+  GV06_co_instantiates_law_mobius_vs_crossed_kpi: {
+    left_prose: '莫比乌斯环三片局部两两相容，但绕环一周翻转定向，不存在一致的全局截面。',
+    right_prose: '临床质量、隐私与速度三方需求两两交叉，任何单一标量总分排序必然失真。',
+  },
+};
+
+export const DROP_REASON_ZH = {
+  RHETORICAL_MODIFIER: '反问修辞',
+  NARRATIVE_FRAMING: '叙事背景',
+  MODALITY_HEDGING: '语气修饰',
+  IMPLEMENTATION_DETAIL: '实现介质细节',
+  DECORATIVE_ADJECTIVE: '修辞修饰',
+  NORMATIVE_JUMP: '价值跃迁（独 ⊭ 隔离）',
+};
+
 export const PLAIN_PRESET_TITLES = {
   GV01_jieze_vs_rl_proxy_drain: '竭泽而渔 ⇄ AI 强化学习掏空底座（异名同实）',
   GV02_grab_stable_pine_vs_bird: '悬崖古松 vs 飞鸟：“抓则稳”（同名异实）',

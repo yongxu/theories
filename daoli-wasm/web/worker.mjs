@@ -2947,6 +2947,7 @@ export async function createHandler(readBytes = null, options = {}) {
           certificate: [...tam.certBytes],
           goal: [...tam.goalBytes],
           lean4: elabRes.lean4 ?? null,
+          ...(typeof elabRes.core7_asm === 'string' ? { core7_asm: elabRes.core7_asm } : {}),
           declarations: elabRes.declarations ?? [],
           projections: {
             wen: projectUnifiedSurface(source, 'wen'),

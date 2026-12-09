@@ -138,6 +138,7 @@ export async function runSitopCompare({
             ? 'S2_UNTRUSTED_SKETCH'
             : rawBadge;
           return {
+            ok: true,
             ...cmpRes,
             sketch_origin: sketchOrigin,
             trust_badge: effectiveBadge,
@@ -423,7 +424,7 @@ export async function runSelfProofChain({
           wasm_native: true,
           status_label: ok ? 'SELF-HOSTED PASS' : 'FAIL',
           ms: Math.round(nowMs() - s0),
-          detail: `wen-sitop.wasm 现场重放通过（零浮点、0 导入；空壳 ⊥ ≅ ⊥ 拒判 VACUOUS_CONFLICT；存耗器 3 步击穿→退${compileParityNote}）。`,
+          detail: `wen-sitop.wasm 现场重放通过（零浮点、0 导入；空壳矛盾自动拒判 VACUOUS_CONFLICT；存耗器 3 步击穿→退${compileParityNote}）。`,
           digest: `schema=${info?.schema || 'wen-sitop-v1'} · ops=${JSON.stringify(info?.ops || [])} · vacuity_rejected=${Boolean(botCmp?.vacuity_rejected)}`,
         });
       } else {

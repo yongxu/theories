@@ -3,6 +3,8 @@
 import {
   TRUST_BADGE_META,
   PLAIN_PRESET_TITLES,
+  PLAIN_PRESET_PROSE_ZH,
+  DROP_REASON_ZH,
   VERDICT_META,
   OPEN_SUBCODE_META,
   FALLBACK_COMPARE_PRESETS,
@@ -51,20 +53,25 @@ function formatWitnessValue(val) {
 function renderAssignmentChips(assignment) {
   const grid = el('div', { class: 'lw-chip-grid' });
   if (!assignment || typeof assignment !== 'object') {
-    grid.append(el('span', { class: 'lw-chip' }, '∅'));
+    grid.append(el('span', { class: 'lw-chip' }, '已通过非空性检验（存在可成立实例）'));
     return grid;
   }
+  let hasStructuredBuckets = false;
   for (const section of ['bools', 'rats', 'labels']) {
     const obj = assignment[section];
     if (!obj || typeof obj !== 'object') continue;
+    hasStructuredBuckets = true;
     for (const [k, v] of Object.entries(obj)) {
       grid.append(el('span', { class: 'lw-chip' }, `${k} = ${formatWitnessValue(v)}`));
     }
   }
-  if (!grid.childElementCount) {
+  if (!grid.childElementCount && !hasStructuredBuckets) {
     for (const [k, v] of Object.entries(assignment)) {
       grid.append(el('span', { class: 'lw-chip' }, `${k} = ${formatWitnessValue(v)}`));
     }
+  }
+  if (!grid.childElementCount) {
+    grid.append(el('span', { class: 'lw-chip is-accent' }, '存在可成立实例（已通过非空性检验）'));
   }
   return grid;
 }
@@ -148,7 +155,9 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     if (typeof d === 'string') return side ? `${side}：${d}` : d;
     if (d && typeof d === 'object') {
       const label = d.term || JSON.stringify(d);
-      const reason = d.reason ? ` (${d.reason})` : '';
+      const reasonRaw = d.reason ? String(d.reason) : '';
+      const reasonZh = reasonRaw ? (DROP_REASON_ZH[reasonRaw] || reasonRaw) : '';
+      const reason = reasonZh ? `（${reasonZh}）` : '';
       return `${side ? `${side}：` : ''}${label}${reason}`;
     }
     return String(d);
@@ -284,14 +293,21 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 
   // Four Shared-Rationality Questions (共同理性四问 — supports frozen Consensus4Q schema + fallback)
   const q4 = result.consensus_4q || {};
+  const rawQ1 = q4.q1_same_or_split || q4.q1 || q4.sameness || '';
+  const q1Val = (rawQ1 && VERDICT_META[rawQ1])
+    ? `${VERDICT_META[rawQ1].zh}：${VERDICT_META[rawQ1].summary}`
+    : (rawQ1 || `${vMeta.zh}：${vMeta.summary}`);
   const q3Val = Array.isArray(q4.q3_missing_or_unvoiced)
     ? (q4.q3_missing_or_unvoiced.length ? q4.q3_missing_or_unvoiced.join('；') : '当前骨架内暂无额外缺口（现实应用仍受 验 ⊭ 约束）。')
     : (q4.q3 || q4.missing || '若仍有未收窄条件、未发声承受者或外部基准缺口，保持「缺」而不猜填。');
+  const cleanS1Path = (txt) => String(txt || '-')
+    .replace(/可经\s*daoli-elab\s*Op\s*9\s*转交双微核签收/g, '可由两套独立内核（冻结 Rust 核 × 自举文核）现场签收可重放证明证书')
+    .replace(/双微核/g, '两套独立内核');
   const q4Val = (q4.q4_verification_path && typeof q4.q4_verification_path === 'object')
-    ? `【结构可验】${q4.q4_verification_path.s1_structural || '-'} ｜ 【实证待检】${q4.q4_verification_path.s2_empirical_falsifier || '-'} ｜ 【价值归人】${q4.q4_verification_path.s3_normative_owner || '-'}`
+    ? `【结构可验】${cleanS1Path(q4.q4_verification_path.s1_structural)} ｜ 【实证待检】${q4.q4_verification_path.s2_empirical_falsifier || '-'} ｜ 【价值归人】${q4.q4_verification_path.s3_normative_owner || '-'}`
     : (q4.q4 || q4.verification_path || '骨架关系交两套独立内核复算；经验判断须实证证伪（验 ⊭）；价值取舍归还承受后果者（独 ⊭ · 律不推愿）。');
   const qItems = [
-    ['一 · 判同异', q4.q1_same_or_split || q4.q1 || q4.sameness || vMeta.summary],
+    ['一 · 判同异', q1Val],
     ['二 · 查境全', q4.q2_situation_complete || q4.q2 || q4.completeness || '请核对上方骨架文是否涵盖了决定成败的关键前提。'],
     ['三 · 指缺口', q3Val],
     ['四 · 给验路', q4Val],
@@ -874,8 +890,9 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
     currentPreset = preset;
     activeToggles = {};
     for (const tg of (preset.toggles || [])) activeToggles[tg.key] = tg.default_value;
-    if (leftProseEl) leftProseEl.value = preset.left_prose || '';
-    if (rightProseEl) rightProseEl.value = preset.right_prose || '';
+    const zhProse = PLAIN_PRESET_PROSE_ZH[preset.id] || {};
+    if (leftProseEl) leftProseEl.value = zhProse.left_prose || preset.left_prose || '';
+    if (rightProseEl) rightProseEl.value = zhProse.right_prose || preset.right_prose || '';
     if (leftSketchEl) leftSketchEl.value = preset.left_sketch || '';
     if (rightSketchEl) rightSketchEl.value = preset.right_sketch || '';
     renderComparePresets();

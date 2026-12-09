@@ -47,7 +47,9 @@ const readDistJson = async (fname) => {
 const handler = await createHandler(readDist, { readDistJson });
 
 // 2. Screen 1: Dual-expression comparison, strict S2 vs L1 separation, interactive `若...` toggles, 1-bit tamper
-const drainPreset = FALLBACK_COMPARE_PRESETS[0];
+const goldenDoc = await readDistJson('wenli_sitop_golden_v1.json');
+const gv01 = goldenDoc?.vectors?.find((v) => v.id === 'GV01_jieze_vs_rl_proxy_drain') || null;
+const drainPreset = gv01 || FALLBACK_COMPARE_PRESETS[0];
 const cmpProse = await handler({
   tab: 'sitop_compare',
   input: {
@@ -86,35 +88,113 @@ assert.equal(cmpL1.trust_badge, 'VERIFIED_S1_DUAL_KERNEL');
 assert.equal(cmpL1.dual_kernel_agree, true);
 assert.match(cmpL1.dcert_sha256 ?? '', /^[0-9a-f]{64}$/);
 
-// Interactive `若...` toggle flips verdict live (Isomorphic -> FiberSplit & ShiftedHorizon)
-const cmpToggleSplit = await handler({
-  tab: 'sitop_compare',
-  input: {
-    preset_id: drainPreset.id,
-    left_sketch: drainPreset.left_sketch,
-    right_sketch: drainPreset.toggles[0].alt_sketch,
-    sketch_origin: 'S2_UNTRUSTED_SKETCH',
-    active_toggles: { [drainPreset.toggles[0].key]: drainPreset.toggles[0].values[1] },
-    preset_meta: drainPreset,
-  },
-});
-assert.equal(cmpToggleSplit.verdict, 'FIBER_SPLIT_HOMONYM');
-assert.equal(cmpToggleSplit.trust_badge, 'COUNTEREXAMPLE_EVAL_VERIFIED');
-assert.ok(cmpToggleSplit.counterexample_witness?.sigma_star, 'Toggle split emits evaluable σ*');
+// Interactive `若...` toggle flips verdict live (GV01 supply=4 -> FIBER_SPLIT_HOMONYM; GV03 n_takers=1 -> OPERATOR_ISOMORPHIC)
+if (gv01) {
+  const cmpToggleSplit = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: gv01.id,
+      left_sketch: gv01.left_sketch,
+      right_sketch: gv01.right_sketch.replace(/补\s*\d+/, '补 4'),
+      sketch_origin: 'S2_UNTRUSTED_SKETCH',
+      active_toggles: { supply: '4' },
+      preset_meta: gv01,
+    },
+  });
+  assert.equal(cmpToggleSplit.verdict, 'FIBER_SPLIT_HOMONYM');
+  assert.equal(cmpToggleSplit.trust_badge, 'S2_UNTRUSTED_SKETCH', 'Prose-derived toggle split must respect S2 ceiling');
+  assert.equal(cmpToggleSplit.layer_badges?.skeleton_relation, 'COUNTEREXAMPLE_EVAL_VERIFIED');
+  assert.ok(cmpToggleSplit.counterexample_witness?.sigma_star, 'Toggle split emits evaluable σ*');
 
-const cmpToggleHorizon = await handler({
-  tab: 'sitop_compare',
-  input: {
-    preset_id: drainPreset.id,
-    left_sketch: drainPreset.left_sketch,
-    right_sketch: drainPreset.toggles[1].alt_sketch,
-    sketch_origin: 'S2_UNTRUSTED_SKETCH',
-    active_toggles: { [drainPreset.toggles[1].key]: drainPreset.toggles[1].values[1] },
-    preset_meta: drainPreset,
-  },
-});
-assert.equal(cmpToggleHorizon.verdict, 'SAME_CORE_SHIFTED_HORIZON');
-assert.ok(cmpToggleHorizon.horizon_delta, 'Horizon shift reports ΔH');
+  const cmpToggleSplitL1 = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: gv01.id,
+      left_sketch: gv01.left_sketch,
+      right_sketch: gv01.right_sketch.replace(/补\s*\d+/, '补 4'),
+      sketch_origin: 'L1_NATIVE_WEN',
+      active_toggles: { supply: '4' },
+      preset_meta: gv01,
+    },
+  });
+  assert.equal(cmpToggleSplitL1.verdict, 'FIBER_SPLIT_HOMONYM');
+  assert.equal(cmpToggleSplitL1.trust_badge, 'COUNTEREXAMPLE_EVAL_VERIFIED');
+
+  const gv03 = goldenDoc.vectors.find((v) => v.id === 'GV03_single_vs_multi_agent_shared_bay');
+  const cmpHorizon = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: gv03.id,
+      left_sketch: gv03.left_sketch,
+      right_sketch: gv03.right_sketch,
+      sketch_origin: 'S2_UNTRUSTED_SKETCH',
+      active_toggles: {},
+      preset_meta: gv03,
+    },
+  });
+  assert.equal(cmpHorizon.verdict, 'SAME_CORE_SHIFTED_HORIZON');
+  assert.ok(cmpHorizon.horizon_delta, 'Horizon shift reports ΔH');
+
+  const gv09 = goldenDoc.vectors.find((v) => v.id === 'GV09_vacuity_bot_iso_bot_trap');
+  const cmpVac = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: gv09.id,
+      left_sketch: gv09.left_sketch,
+      right_sketch: gv09.right_sketch,
+      sketch_origin: 'L1_NATIVE_WEN',
+      active_toggles: {},
+      preset_meta: gv09,
+    },
+  });
+  assert.equal(cmpVac.verdict, 'OPEN_LOCUS');
+  assert.equal(cmpVac.open_subcode, 'VACUOUS_CONFLICT');
+  assert.equal(cmpVac.vacuity_rejected, true);
+} else {
+  const cmpToggleSplit = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: drainPreset.id,
+      left_sketch: drainPreset.left_sketch,
+      right_sketch: drainPreset.toggles[0].alt_sketch,
+      sketch_origin: 'S2_UNTRUSTED_SKETCH',
+      active_toggles: { [drainPreset.toggles[0].key]: drainPreset.toggles[0].values[1] },
+      preset_meta: drainPreset,
+    },
+  });
+  assert.equal(cmpToggleSplit.verdict, 'FIBER_SPLIT_HOMONYM');
+  assert.equal(cmpToggleSplit.trust_badge, 'S2_UNTRUSTED_SKETCH', 'Prose-derived toggle split must respect S2 ceiling');
+  assert.equal(cmpToggleSplit.layer_badges?.skeleton_relation, 'COUNTEREXAMPLE_EVAL_VERIFIED');
+  assert.ok(cmpToggleSplit.counterexample_witness?.sigma_star, 'Toggle split emits evaluable σ*');
+
+  const cmpToggleSplitL1 = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: gv01.id,
+      left_sketch: gv01.left_sketch,
+      right_sketch: gv01.right_sketch.replace(/补\s*\d+/, '补 4'),
+      sketch_origin: 'L1_NATIVE_WEN',
+      active_toggles: { supply: '4' },
+      preset_meta: gv01,
+    },
+  });
+  assert.equal(cmpToggleSplitL1.verdict, 'FIBER_SPLIT_HOMONYM');
+  assert.equal(cmpToggleSplitL1.trust_badge, 'COUNTEREXAMPLE_EVAL_VERIFIED');
+
+  const cmpToggleHorizon = await handler({
+    tab: 'sitop_compare',
+    input: {
+      preset_id: drainPreset.id,
+      left_sketch: drainPreset.left_sketch,
+      right_sketch: drainPreset.toggles[1].alt_sketch,
+      sketch_origin: 'S2_UNTRUSTED_SKETCH',
+      active_toggles: { [drainPreset.toggles[1].key]: drainPreset.toggles[1].values[1] },
+      preset_meta: drainPreset,
+    },
+  });
+  assert.equal(cmpToggleHorizon.verdict, 'SAME_CORE_SHIFTED_HORIZON');
+  assert.ok(cmpToggleHorizon.horizon_delta, 'Horizon shift reports ΔH');
+}
 
 // 1-click 1-bit tamper rejection on Screen 1
 const tamperOut = await handler({ tab: 'sitop_tamper', input: { compare_result: cmpL1 } });
@@ -153,7 +233,12 @@ for (const ch of MOTHER_SCRIPTURE_CHAPTERS) {
 const c7Out = await handler({ tab: 'core7_print', input: { source: MOTHER_SCRIPTURE_CHAPTERS[0].wen } });
 assert.equal(c7Out.ok, true);
 assert.ok(typeof c7Out.core7_asm === 'string' && c7Out.core7_asm.length > 0);
-console.log('PASS Screen 2: All 4 《文理母经》 chapters verified on dual kernels + core7_print hook');
+if (manifest['wen-sitop']) {
+  assert.equal(selfProof.all_native_wasm, true, 'All 5 self-proof steps must run in native zero-import WASM when wen-sitop.wasm is present');
+  assert.equal(selfProof.fallback_count, 0);
+  assert.equal(c7Out.origin, 'daoli-elab-wasm::core7_print', 'core7_print should use live daoli-elab-wasm core7_asm');
+}
+console.log(`PASS Screen 2: All 4 《文理母经》 chapters verified on dual kernels + core7_print (${c7Out.origin})`);
 
 // 4. Corner Pure-Local Feedback Card (Open Mirror feedback.jsonl schema alignment)
 const fb = buildFeedbackEntry({
@@ -210,7 +295,7 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     assert.match(t1, /异名同实/);
     assert.match(t1, /共同理性四问/);
     assert.match(t1, /一键翻转证明证书 1 比特试毒/);
-    assert.doesNotMatch(t1, /\[S2 需人核对|⊥ ≅ ⊥|双射标签置换/);
+    assert.doesNotMatch(t1, /\[S2 需人核对|⊥ ≅ ⊥|双射标签置换|bools = \{\}|RHETORICAL_MODIFIER|daoli-elab Op 9/);
 
     renderSelfProofTimeline(box, selfProof);
     assertNoInlineStyle(box);
