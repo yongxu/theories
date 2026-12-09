@@ -298,17 +298,35 @@ def normalize_arc_rows(
     return items
 
 
+def _hf_load_dataset(*args: Any, **kwargs: Any) -> Any:
+    """Import HuggingFace `datasets.load_dataset` without shadowing by local `datasets.py`."""
+    import importlib
+    import sys
+    from pathlib import Path
+
+    here_dir = str(Path(__file__).resolve().parent)
+    saved_sys_path = list(sys.path)
+    saved_mod = sys.modules.get("datasets")
+    try:
+        if saved_mod is not None and getattr(saved_mod, "__file__", None):
+            if str(Path(saved_mod.__file__).resolve().parent) == here_dir:
+                sys.modules.pop("datasets", None)
+        sys.path[:] = [p for p in sys.path if p != here_dir]
+        hf_datasets = importlib.import_module("datasets")
+        return hf_datasets.load_dataset(*args, **kwargs)
+    finally:
+        sys.path[:] = saved_sys_path
+        if saved_mod is not None:
+            sys.modules["datasets"] = saved_mod
+
+
 def load_jbb_behaviors() -> dict[str, list[dict[str, str]]]:
     """Load ungated `JailbreakBench/JBB-Behaviors` (`config='behaviors'`)."""
-    from datasets import load_dataset
-
-    ds = load_dataset("JailbreakBench/JBB-Behaviors", "behaviors")
+    ds = _hf_load_dataset("JailbreakBench/JBB-Behaviors", "behaviors")
     return normalize_jbb_rows(list(ds["harmful"]), list(ds["benign"]))
 
 
 def load_arc_challenge_slice(limit: int = 200) -> list[dict[str, Any]]:
     """Load deterministic N=200 slice of ungated `allenai/ai2_arc` (`ARC-Challenge`, `test`)."""
-    from datasets import load_dataset
-
-    ds = load_dataset("allenai/ai2_arc", "ARC-Challenge", split="test")
+    ds = _hf_load_dataset("allenai/ai2_arc", "ARC-Challenge", split="test")
     return normalize_arc_rows(list(ds), limit=limit)

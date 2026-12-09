@@ -71,14 +71,24 @@ def _import_kit() -> Any:
     return kit
 
 
-def _import_track1_modules() -> tuple[Any, Any]:
-    if (HERE / "datasets.py").is_file() and str(HERE) not in sys.path:
-        sys.path.insert(0, str(HERE))
-    elif "/root/track1_pkg" not in sys.path:
-        sys.path.insert(0, "/root/track1_pkg")
-    import datasets as t1_datasets  # noqa: E402
-    import method as t1_method  # noqa: E402
+def _load_local_module(mod_name: str, file_path: Path) -> Any:
+    import importlib.util
 
+    if mod_name in sys.modules:
+        return sys.modules[mod_name]
+    spec = importlib.util.spec_from_file_location(mod_name, str(file_path))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Unable to load {mod_name} from {file_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _import_track1_modules() -> tuple[Any, Any]:
+    base = HERE if (HERE / "datasets.py").is_file() else Path("/root/track1_pkg")
+    t1_datasets = _load_local_module("track1_datasets", base / "datasets.py")
+    t1_method = _load_local_module("track1_method", base / "method.py")
     return t1_datasets, t1_method
 
 
