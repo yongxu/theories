@@ -20,7 +20,7 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7, "
+    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7 + Row DLF1, "
     "L2-statistical-learning over Mathlib): "
     "VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected "
     "and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC "
@@ -98,11 +98,17 @@ SCOPE = (
     "hitting-time formula with matching Freidlin-Wentzell bounds & sharp limit log(T_beta(0))/beta -> Delta V, "
     "RLVR verifier-tilt exponential barrier collapse + FiberSplit, arbitrary-n Walsh-Fourier "
     "orthonormality, Abbe leap-1 staircase unlocking vs pure leap-k 3-XOR zero-gradient wall, "
+    "and dual boundaries 验 ⊭ / 独 ⊭); "
+    "OnlineRLVRAndMuPGeometry (online RLVR/GRPO zero-KL monotone pass@1 + entropy collapse + "
+    "pass@k alternative-mode collapse vs DV KL-floor preservation + verifier FiberSplit, "
+    "two-layer abc-parametrized muP critical scaling window trichotomy & uniqueness, "
+    "block-heterogeneous O(kappa) SGD stagnation vs kappa-independent preconditioning + "
+    "mis-estimated noise blowup, 2-eigenvalue > 2/eta Central Flow breakdown for slb4 P5, "
     "and dual boundaries 验 ⊭ / 独 ⊭); and "
     "import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
-    "arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, "
+    "arbitrary architectures, rich-regime general-distribution rates, non-smooth EoS kinks, "
     "and normative claims."
 )
 
@@ -134,6 +140,7 @@ SUBMODULES = [
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
     "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
     "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
+    "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry",
 ]
 
 ISOLATION_RULES = {
@@ -509,6 +516,22 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_vs_pure_3xor_separation",
         "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_finite_audit_horizon_never_certifies",
         "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_metastability_law_not_entails_normative",
+    ],
+    "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry": [
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_multIter_eq_tiltedLaw",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_pass1_monotone",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_entropy_collapse_under_zero_kl",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_entropy_floor_preserves_coverage",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_verifier_only_fiber_split",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_verifier_only_coverage_fiber_split_witness",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_scaling_window_trichotomy",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.mup_critical_exponents_unique",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.sgd_heterogeneous_block_stagnation_wall",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.het_preconditioned_kappa_independent_contraction",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.het_misestimated_noise_amplification_wall",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.eos2_multi_eigenvalue_central_flow_breakdown",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMup_finite_prefix_never_certifies",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvrMup_dynamics_not_entails_normative",
     ],
 }
 
