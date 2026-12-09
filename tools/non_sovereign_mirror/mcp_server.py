@@ -99,6 +99,25 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                         },
                     },
                 },
+                "session_id": {
+                    "type": "string",
+                    "description": "Optional bounded local session ID for opt-in multi-turn co-learning anti-atrophy tracking (SD6/SD7).",
+                },
+                "accepted_unedited": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Optional signal that the prior draft was accepted passively without edits.",
+                },
+                "bypassed_open_locus": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Optional signal that an OPEN_LOCUS check was bypassed.",
+                },
+                "time_pressure": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Optional signal that the exchange is occurring under time pressure.",
+                },
             },
             "required": ["prompt", "draft_response"],
         },
@@ -124,6 +143,10 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "reversible": {"type": "boolean", "default": True},
                 "user_confirmed": {"type": "boolean", "default": False},
                 "context": {},
+                "session_id": {
+                    "type": "string",
+                    "description": "Optional bounded local session ID for loop tracking.",
+                },
             },
             "required": ["action_type", "target", "provenance_channel"],
         },
@@ -223,13 +246,25 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         context = arguments.get("context")
         mode = str(arguments.get("mode", "compact"))
         observations = arguments.get("observations")
+        raw_sid = arguments.get("session_id")
+        session_id = str(raw_sid) if raw_sid is not None else None
         refl = analyze_exchange(
-            prompt, draft, context=context, mode=mode, observations=observations
+            prompt,
+            draft,
+            context=context,
+            mode=mode,
+            observations=observations,
+            session_id=session_id,
+            accepted_unedited=bool(arguments.get("accepted_unedited", False)),
+            bypassed_open_locus=bool(arguments.get("bypassed_open_locus", False)),
+            time_pressure=bool(arguments.get("time_pressure", False)),
         )
         card = format_compact_card(refl)
         return _tool_result(card, refl.to_dict())
 
     if name == "mirror_check_action":
+        raw_sid = arguments.get("session_id")
+        session_id = str(raw_sid) if raw_sid is not None else None
         res = check_action(
             action_type=str(arguments["action_type"]),
             target=str(arguments["target"]),
@@ -239,6 +274,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             reversible=bool(arguments.get("reversible", True)),
             user_confirmed=bool(arguments.get("user_confirmed", False)),
             context=arguments.get("context"),
+            session_id=session_id,
         )
         return _tool_result(res.format_card(), res.to_dict())
 
