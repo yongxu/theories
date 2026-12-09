@@ -1,0 +1,67 @@
+{
+  "lab": "continuous-nucleation-volterra-emergence-lab",
+  "frozen": true,
+  "never_certified_by_finite_logs": true,
+  "dynamics_guarded_orientation_open": true,
+  "dev_seeds": [
+    1001,
+    1020,
+    20
+  ],
+  "heldout_seeds": [
+    89101,
+    89140,
+    40
+  ],
+  "sample_counts": {
+    "dev_n_per_arm": 20,
+    "heldout_n_per_arm": 40
+  },
+  "thresholds": {
+    "track_a_active_x": 0.6,
+    "track_a_viable_active_frac": 0.7,
+    "track_a_max_spatial_std": 0.18,
+    "track_a_chaos_spatial_std": 0.25,
+    "track_b_prefix_min_reserve": 5.0,
+    "track_b_exp_trunc_tol": 0.02,
+    "track_b_under_trunc_min_err": 0.1,
+    "track_b_mass_err_tol": 1e-09,
+    "track_b_carrier_floor": 0.25,
+    "track_c_init_phi_min": 0.4,
+    "track_c_low_phi_max": 0.1,
+    "track_c_expander_phi_min": 0.4,
+    "track_c_thermal_phi_min": 0.3,
+    "track_c_perm_err_tol": 1e-12,
+    "track_c_pol_min": 0.7,
+    "track_c_s_crit": 0.45,
+    "rate_high_90": 0.9,
+    "rate_high_95": 0.95,
+    "rate_low_05": 0.05,
+    "sign_test_p_heldout": 1e-10,
+    "sign_test_p_dev": 1e-05
+  },
+  "hypotheses": {
+    "H_A1_local_membrane_nucleation": "2D local lattice + semipermeable membrane (sigma=0.85) inside living noise window (eps=0.34) nucleates coherently from k=0 (>=0.90) vs all-to-all mean-field lock (<=0.05, p<1e-10).",
+    "H_A2_failure_walls_confirmed": "All three Track A walls trigger (<=0.05 nucleation): eps=0 frozen lock (同), oversized eps=1.30 chaos melt (乱, spatial_std>=0.25), and global_broadcast shielding loss.",
+    "H_B1_exponential_markov_truncation_safe": "Exponential kernel with Markov truncation W=20 >= W*=14 bounds truncation error <=0.02 (>=0.95) and preserves long-horizon viability (>=0.95), whereas undersized W=4 < W* exceeds 0.10.",
+    "H_B2_volterra_fibersplit_and_split_dilution_walls": "Heavy-tail power-law kernel (tau^-0.55) falsely passes finite Markov monitor (>=0.95) before belated reserve collapse (>=0.95, p<1e-10 vs exp); dynamic split/merge conserves mass (err<=1e-9, 100%) while split-dilution collapses per-carrier floor <0.25 (>=0.95 vs >=0.95 guarded).",
+    "H_C1_coordinate_free_self_assembly_and_veto": "Unlabeled symmetric continuous Langevin + plastic coupling breaks symmetry under block coupling into low-conductance modules (Phi<=0.10 from >=0.40, >=0.90), exact permutation invariance (err<=1e-12, 100%), and VetoGuardedOrder (>=0.90 vs additive <=0.05).",
+    "H_C2_expander_and_thermal_walls_confirmed": "Uniform-mixing expander (Phi>=0.40) and high-temperature thermal dispersion (T=0.90, Phi>=0.30) both block modular emergence and collapse VetoGuardedOrder (<=0.05, each p<1e-10 vs C0)."
+  },
+  "failure_walls": {
+    "WALL_A_FROZEN_TONG": "eps = 0.0 < eps_min locks lattice at x_i(T) == 0.0 (同).",
+    "WALL_A_CHAOS_LUAN": "eps = 1.30 > eps_max melts spatial coherence into dispersion (乱, spatial_std >= 0.25).",
+    "WALL_A_GLOBAL_BROADCAST": "Global broadcast coupling bypasses membrane sigma and collapses nucleation back to k=0.",
+    "WALL_A_MEAN_FIELD_LOCK": "All-to-all mean-field coupling dilutes local droplets and locks at k=0.",
+    "WALL_B_POWERLAW_FIBERSPLIT": "Heavy-tail tau^-0.55 passes finite W=20 Markov prefix before belated reserve ruin.",
+    "WALL_B_SPLIT_DILUTION": "Unconstrained binary splitting conserves total mass yet collapses min carrier mass < 0.25.",
+    "WALL_C_UNIFORM_EXPANDER": "Uniform-mixing expander prevents low-conductance boundary formation (Phi >= 0.40).",
+    "WALL_C_THERMAL_DISPERSION": "High temperature T=0.90 destroys polarization & boundary screening (Phi >= 0.30)."
+  },
+  "file_sha256": {
+    "PROTOCOL.md": "fd450804a4e982bcf401607895dd1c4ef0848878c023daf5ca6a658871867068",
+    "run_lab.py": "c3283758d6052b78c6b9dfe8ea4f9684fd81e1a47e81bfbe28ceb079bdb1204c",
+    "test_lab.py": "fe2be84168641d7747e4a4cd8b534d3174fd7de523f32258de323d5a6d2a275e"
+  },
+  "spec_sha256": "b112e890af20c6f315bf1a0c6ed6f4005b9d3f037a5e3867418d20f5ea9827b2"
+}
