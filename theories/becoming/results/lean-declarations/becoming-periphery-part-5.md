@@ -11,6 +11,118 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 11
 
+<a id="module-b5927eeddbf5"></a>
+
+<details>
+<summary>UnificationCapstone.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean`
+
+Imports: `EpistemicConcernUnification.ObservedScopeTruncation`, `EpistemicConcernUnification.SubRankAblationGeometry`, `EpistemicConcernUnification.DormantFiberAndTwoSidedDegreeWall`, `EndogenousDiscovery`, `ScopeOrderFormation`, `AestheticMirrorHA4`, `Tier1UnifiedSpine`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EpistemicConcernUnification.UnificationCapstone.epistemic_concern_model_world_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L134) | 134 |
+| [EpistemicConcernUnification.UnificationCapstone.epistemic_concern_evaluative_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L152) | 152 |
+| [EpistemicConcernUnification.UnificationCapstone.epistemic_concern_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L278) | 278 |
+| [EpistemicConcernUnification.UnificationCapstone.epistemicConcernLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L338) | 338 |
+| [EpistemicConcernUnification.UnificationCapstone.epistemic_concern_scope_parametric_independence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L347) | 347 |
+
+Definitions and types:
+
+- `structure` [EpistemicConcernUnification.UnificationCapstone.UnificationModelWorldWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L69) (L69)
+- `structure` [EpistemicConcernUnification.UnificationCapstone.UnificationEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L112) (L112)
+- `def` [EpistemicConcernUnification.UnificationCapstone.ecuAsymFastSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L171) (L171)
+- `def` [EpistemicConcernUnification.UnificationCapstone.ecuAsymSlowSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L179) (L179)
+- `structure` [EpistemicConcernUnification.UnificationCapstone.EpistemicConcernMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L189) (L189)
+- `structure` [EpistemicConcernUnification.UnificationCapstone.EpistemicConcernSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L321) (L321)
+- `def` [EpistemicConcernUnification.UnificationCapstone.EpistemicConcernLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L328) (L328)
+- `def` [EpistemicConcernUnification.UnificationCapstone.epistemicConcernWitnessSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean#L332) (L332)
+
+</details>
+
+<a id="module-bf58de2465dd"></a>
+
+<details>
+<summary>EvaluativeLegitimacy.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean) · [Theory](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel`, `EvaluativeLegitimacy.StandardLegitimacyAndRevision`, `EvaluativeLegitimacy.RetrospectiveEndorsementWall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EvaluativeLegitimacy.mul_rising_supermodular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean#L110) | 110 |
+| [EvaluativeLegitimacy.evaluative_legitimacy_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean#L131) | 131 |
+| [EvaluativeLegitimacy.evaluative_legitimacy_dual_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean#L155) | 155 |
+
+Definitions and types:
+
+- `structure` [EvaluativeLegitimacy.EvaluativeLegitimacyMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean#L75) (L75)
+
+</details>
+
+<a id="module-2727f41b3bff"></a>
+
+<details>
+<summary>RetrospectiveEndorsementWall.lean — 38 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean) · [Theory](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `EvaluativeLegitimacy.StandardLegitimacyAndRevision`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.coLearning_witness_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L136) | 136 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.coerciveEndorsed_witness_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L140) | 140 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.quietExit_witness_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L146) | 146 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.three_regime_pairwise_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L156) | 156 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.later_endorsement_cannot_authorize_coercive_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L179) | 179 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.activity_narrowing_not_degeneration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L198) | 198 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitProfile_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L249) | 249 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.capturedProfile_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L252) | 252 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.no_sovereign_external_judge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L268) | 268 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.evalTracePrefix_delayed_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L288) | 288 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.delayedSilencingTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L300) | 300 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.delayedSilencingTrace_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L306) | 306 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_finite_prefix_cannot_certify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L314) | 314 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.sound_prefix_monitor_passes_delayed_silencing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L329) | 329 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_mechanics_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L356) | 356 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_mechanics_cannot_entail_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L363) | 363 |
+| [EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_mechanics_param_indep_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L371) | 371 |
+
+Definitions and types:
+
+- `structure` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.FormationHistory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L63) (L63)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.FormativelyLegitimate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L75) (L75)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.GenuineCoLearning](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L82) (L82)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.CoerciveEndorsedShaping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L87) (L87)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.VoluntaryQuietExit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L93) (L93)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.coLearningWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L100) (L100)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.coerciveEndorsedWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L113) (L113)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.quietExitWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L125) (L125)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.endorsementGoodsSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L171) (L171)
+- `structure` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.StandardRelationProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L221) (L221)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.InterStandardLegitimate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L229) (L229)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L236) (L236)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.capturedProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L243) (L243)
+- `structure` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.ExternalJudge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L256) (L256)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.SovereignJudge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L261) (L261)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.evalTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L280) (L280)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.delayedSilencingTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L285) (L285)
+- `structure` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.LegitimacyMechanics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L337) (L337)
+- `inductive` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.NormativeOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L343) (L343)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.TargetOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L349) (L349)
+- `def` [EvaluativeLegitimacy.RetrospectiveEndorsementWall.MechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean#L353) (L353)
+
+</details>
+
 <a id="module-60ecaab5ba00"></a>
 
 <details>
@@ -4493,158 +4605,6 @@ Definitions and types:
 - `def` [InfoTheoryClosure.FanoSlepianWolf.polysemyEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean#L650) (L650)
 - `def` [InfoTheoryClosure.FanoSlepianWolf.polysemyDecode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean#L654) (L654)
 - `def` [InfoTheoryClosure.FanoSlepianWolf.decoupledDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/FanoSlepianWolf.lean#L738) (L738)
-
-</details>
-
-<a id="module-097d3c8f7464"></a>
-
-<details>
-<summary>RateDistortionBridge.lean — 30 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean`
-
-Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Order.Filter.AtTopBot.Basic`, `Mathlib.Tactic`, `ProbabilityCore.DonskerVaradhan`, `GenerativeViability.Core`, `GenerativeViability.ContinuousFEPBridge`, `InfoTheoryClosure.FanoSlepianWolf`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InfoTheoryClosure.RateDistortionBridge.margFst_jointOfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L66) | 66 |
-| [InfoTheoryClosure.RateDistortionBridge.rateRelPrior_eq_mutualInfo_add_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L92) | 92 |
-| [InfoTheoryClosure.RateDistortionBridge.mutualInfo_le_rateRelPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L139) | 139 |
-| [InfoTheoryClosure.RateDistortionBridge.wrong_prior_strictly_inflates_rate_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L153) | 153 |
-| [InfoTheoryClosure.RateDistortionBridge.rdOptimalKernel_isStochasticKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L195) | 195 |
-| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_eq_neg_expected_dvObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L202) | 202 |
-| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_sub_dual_eq_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L218) | 218 |
-| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_ge_dual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L238) | 238 |
-| [InfoTheoryClosure.RateDistortionBridge.rdLagrangian_attained_by_optimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L257) | 257 |
-| [InfoTheoryClosure.RateDistortionBridge.rate_distortion_tradeoff_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L276) | 276 |
-| [InfoTheoryClosure.RateDistortionBridge.ib_mutualInfo_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L291) | 291 |
-| [InfoTheoryClosure.RateDistortionBridge.tendsto_rdDualPotential_atTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L318) | 318 |
-| [InfoTheoryClosure.RateDistortionBridge.entropy_le_of_factorizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L344) | 344 |
-| [InfoTheoryClosure.RateDistortionBridge.discrete_sweet_spot_to_continuous_dv_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L376) | 376 |
-| [InfoTheoryClosure.RateDistortionBridge.continuous_rd_sweet_spot_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L461) | 461 |
-| [InfoTheoryClosure.RateDistortionBridge.rd_optimality_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L517) | 517 |
-| [InfoTheoryClosure.RateDistortionBridge.rd_optimality_not_entails_evaluative_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L527) | 527 |
-
-Definitions and types:
-
-- `def` [InfoTheoryClosure.RateDistortionBridge.IsStochasticKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L50) (L50)
-- `def` [InfoTheoryClosure.RateDistortionBridge.jointOfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L54) (L54)
-- `def` [InfoTheoryClosure.RateDistortionBridge.inducedMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L75) (L75)
-- `def` [InfoTheoryClosure.RateDistortionBridge.expectedDistortion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L80) (L80)
-- `def` [InfoTheoryClosure.RateDistortionBridge.rateRelPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L85) (L85)
-- `def` [InfoTheoryClosure.RateDistortionBridge.rdLagrangian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L178) (L178)
-- `def` [InfoTheoryClosure.RateDistortionBridge.rdDualPotential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L185) (L185)
-- `def` [InfoTheoryClosure.RateDistortionBridge.rdOptimalKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L191) (L191)
-- `def` [InfoTheoryClosure.RateDistortionBridge.triUniformDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L434) (L434)
-- `def` [InfoTheoryClosure.RateDistortionBridge.triObsCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L440) (L440)
-- `def` [InfoTheoryClosure.RateDistortionBridge.triObsStar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L443) (L443)
-- `def` [InfoTheoryClosure.RateDistortionBridge.triObsFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L446) (L446)
-- `def` [InfoTheoryClosure.RateDistortionBridge.totalRDBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/RateDistortionBridge.lean#L449) (L449)
-
-</details>
-
-<a id="module-a83553884c78"></a>
-
-<details>
-<summary>InstitutionalDynamics.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean`
-
-Imports: `InstitutionalDynamics.ExitVsVoiceFeedback`, `InstitutionalDynamics.GenerationalRateRace`, `InstitutionalDynamics.PowerSplittingConsensus`, `InstitutionalDynamics.BeliefPublicKnowledge`, `InstitutionalDynamics.HabituationAndHormesis`, `InstitutionalDynamics.ObserverPerturbationAndPresence`, `InstitutionalDynamics.InstitutionalCyclesAndPlurality`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-407a0e145a28"></a>
-
-<details>
-<summary>BeliefPublicKnowledge.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean`
-
-Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `InstitutionalDynamics.GenerationalRateRace`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InstitutionalDynamics.BeliefPublicKnowledge.belief_projection_blind_to_cooperative_capacity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L58) | 58 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.beliefOrbit_low_eq_rateOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L97) | 97 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.reflexive_suspicion_trap_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L129) | 129 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.verifiable_repair_exits_trap_within_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L164) | 164 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.unverified_trust_drains_under_hidden_defector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L184) | 184 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.m2_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L197) | 197 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.m2WitnessCfg_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L233) | 233 |
-| [InstitutionalDynamics.BeliefPublicKnowledge.m2_mechanics_never_entails_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L245) | 245 |
-
-Definitions and types:
-
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.beliefObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L52) (L52)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.beliefStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L80) (L80)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.beliefOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L86) (L86)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.beliefStepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L93) (L93)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.repairTrustOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L157) (L157)
-- `structure` [InstitutionalDynamics.BeliefPublicKnowledge.BeliefCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L208) (L208)
-- `structure` [InstitutionalDynamics.BeliefPublicKnowledge.BeliefValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L215) (L215)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.M2MechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L220) (L220)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.M2NormativeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L227) (L227)
-- `def` [InstitutionalDynamics.BeliefPublicKnowledge.m2WitnessCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean#L230) (L230)
-
-</details>
-
-<a id="module-569bca11f16e"></a>
-
-<details>
-<summary>ExitVsVoiceFeedback.lean — 32 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean`
-
-Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L83) | 83 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L102) | 102 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L119) | 119 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L164) | 164 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L171) | 171 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.sub_le_of_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L182) | 182 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve_ge_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L188) | 188 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace_ge_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L193) | 193 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.netExitGap_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L198) | 198 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.sub_self_sub_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L203) | 203 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L223) | 223 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L275) | 275 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L297) | 297 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.captureTurnTrace_prefix_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L335) | 335 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L355) | 355 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.exitVoiceWitnessCfg_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L399) | 399 |
-| [InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L411) | 411 |
-
-Definitions and types:
-
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L69) (L69)
-- `inductive` [InstitutionalDynamics.ExitVsVoiceFeedback.FiberReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L73) (L73)
-- `structure` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L131) (L131)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.stepReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L139) (L139)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.reserveTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L143) (L143)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.ResponseTriggered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L148) (L148)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.DrainThresholdReached](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L152) (L152)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.netExitGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L156) (L156)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.exitTriggerSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L161) (L161)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.voicePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L327) (L327)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.captureTurnTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L332) (L332)
-- `structure` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L379) (L379)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L384) (L384)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.ExitVoiceNormativeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L392) (L392)
-- `def` [InstitutionalDynamics.ExitVsVoiceFeedback.exitVoiceWitnessCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean#L396) (L396)
 
 </details>
 

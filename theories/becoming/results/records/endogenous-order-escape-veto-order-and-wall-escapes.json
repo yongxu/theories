@@ -189,23 +189,23 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "e62e5f9160e632834afd9ed849cee6a368b2d9c178599c9112d0b44f6ddbc73f"
+      "sha256": "b27dcf4af57cdddeff2bfc03189be1448e25a168a61f197cf32a33bdde9f02c8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/endogenous-order-escape-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e1c51e379dea6a3aa6bcacb5bc5dab822d3a8945130e2e028e68b32c23ac142a"
+      "sha256": "7c780fa350a9c93eee44757172bf3a60d39916bb2b3ba4840e6bca2f718844a3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/check_endogenous_order_escape.py",
       "role": "integration",
-      "sha256": "b2cb3b81e1a2cc50f3de3b8bb552f95a2f6e8ce76333d2deea4c19b7999ad466"
+      "sha256": "3ae7b317f34c29d280b412c7d2ce3848cedda428109ab319430bbef60298f7f1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/test_endogenous_order_escape_tampers.py",
       "role": "provenance",
-      "sha256": "09c87ce28b32b744b720acdb11fe99027d4025a4d19f2aa1297e25315b6f9cfd"
+      "sha256": "8839b1ab1882ce1fb5d823a1704c68ae4a807a9d4631507da79b10a827b64a9c"
     },
     {
       "path": "experiments/endogenous-order-escape-lab/RESULTS.md",

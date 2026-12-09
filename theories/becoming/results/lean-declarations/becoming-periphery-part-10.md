@@ -11,6 +11,84 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 10 of 11
 
+<a id="module-74111ae8b8b0"></a>
+
+<details>
+<summary>Item10MultiStepBeyondOptima.lean — 59 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean) · [Theory](../../topics/REMAINING-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Optimum`, `Becoming.DrawnBeyond`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.le_of_add_le_add_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L59) | 59 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_add_cancel_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L67) | 67 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.le_sub_of_add_le_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L74) | 74 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_le_sub_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L87) | 87 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_le_sub_right_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L99) | 99 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.add_sub_add_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L111) | 111 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_sub_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L117) | 117 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_sub_self_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L124) | 124 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat_le_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L152) | 152 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L160) | 160 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_balance_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L168) | 168 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_end_le_noDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L190) | 190 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_valued_le_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L207) | 207 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.noDraw_validCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L242) | 242 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_zero_draw_attains_and_beats_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L275) | 275 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.v_eq_one_indifferent_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L292) | 292 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.constrained_peak_le_ceiling_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L309) | 309 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHold_valid_and_attains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L349) | 349 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.unreachable_peak_gap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L403) | 403 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.outside_mbr_preserves_need_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L455) | 455 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat_double](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L536) | 536 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat_double_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L544) | 544 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.mbr_cumul_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L552) | 552 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDraw_pair_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L570) | 570 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDraw_pair_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L574) | 574 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.non_mbr_long_horizon_strict_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L614) | 614 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.suboptimal_overdraw_still_breaks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L628) | 628 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.open_whole_multistep_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L651) | 651 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.external_replenishment_shields_beyond_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L673) | 673 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.external_cutoff_collapse_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L725) | 725 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix_delayed_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L748) | 748 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L759) | 759 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_finite_prefix_cannot_certify_self_sustaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L768) | 768 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_optima_cannot_entail_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L782) | 782 |
+
+Definitions and types:
+
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L135) (L135)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.noDrawLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L140) (L140)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.ValidCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L145) (L145)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.valuedWorth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L149) (L149)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.growthR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L251) (L251)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.oneStepHoldX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L253) (L253)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.oneStepHoldDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L258) (L258)
+- `structure` [RemainingFormalClosures.Item10MultiStepBeyondOptima.MultiStepGapWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L263) (L263)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHoldX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L343) (L343)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHoldDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L346) (L346)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cappedPeakR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L396) (L396)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.gatedLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L446) (L446)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.mbrLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L522) (L522)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.mbrDrawPlayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L527) (L527)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L532) (L532)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDrawP1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L549) (L549)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDrawP2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L550) (L550)
+- `structure` [RemainingFormalClosures.Item10MultiStepBeyondOptima.NonMbrDominanceWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L599) (L599)
+- `structure` [RemainingFormalClosures.Item10MultiStepBeyondOptima.OpenWholeTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L641) (L641)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffDs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L694) (L694)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L695) (L695)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffBeyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L696) (L696)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L698) (L698)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L741) (L741)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L745) (L745)
+
+</details>
+
 <a id="module-aa4984b42d92"></a>
 
 <details>
@@ -69,7 +147,7 @@ Definitions and types:
 <details>
 <summary>Item12BlanketDelayNucleation.lean — 99 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item12BlanketDelayNucleation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item12BlanketDelayNucleation.lean) · [Theory](../../topics/ITEM12-AND-CRUX-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item12BlanketDelayNucleation.lean`
 
