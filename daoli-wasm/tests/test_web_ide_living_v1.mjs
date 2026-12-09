@@ -292,10 +292,19 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     assertNoInlineStyle(box);
     const t1 = collectText(box);
     assert.match(t1, /自然语言映射（需人核对 \/ 验⊭）/);
+    assert.match(t1, /自然语言草案模式 · 未双核签收/);
+    assert.doesNotMatch(t1, /本机自举文核 wen-sitop\.wasm/);
+    assert.doesNotMatch(t1, /op_drain_lake|catch_obs|op_step_deplete/);
     assert.match(t1, /异名同实/);
     assert.match(t1, /共同理性四问/);
     assert.match(t1, /一键翻转证明证书 1 比特试毒/);
-    assert.doesNotMatch(t1, /\[S2 需人核对|⊥ ≅ ⊥|双射标签置换|bools = \{\}|RHETORICAL_MODIFIER|daoli-elab Op 9/);
+    assert.doesNotMatch(t1, /\[S2 需人核对|⊥ ≅ ⊥|双射标签置换|bools = \{\}|RHETORICAL_MODIFIER|daoli-elab Op 9|对证伪前提/);
+
+    // Checked L1 native skeleton mode DOES show the signed dual-kernel header & badge
+    renderCompareVerdict(box, cmpL1);
+    const t1L1 = collectText(box);
+    assert.match(t1L1, /已由两套独立内核复算签收/);
+    assert.match(t1L1, /两套独立内核已验/);
 
     renderSelfProofTimeline(box, selfProof);
     assertNoInlineStyle(box);
@@ -327,11 +336,10 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     renderSeedScreen(box, 'zh');
     assertNoInlineStyle(box);
     const t3 = collectText(box);
-    assert.match(t3, /Formal v1\.0 Freeze/);
-    assert.match(t3, /formal\/Dao\.\*/);
+    assert.match(t3, /形式内核定格/);
     assert.match(t3, /open-mirror/);
     assert.match(t3, /四堵硬墙（三项真机实测 \+ 一项合成模拟）/);
-    assert.doesNotMatch(t3, /四堵真机硬墙|二级元捕获|\(境·衡·迭·格\)/);
+    assert.doesNotMatch(t3, /四堵真机硬墙|二级元捕获|\(境·衡·迭·格\)|Formal v1\.0 Freeze|formal\/Dao\.\*/);
   } finally {
     delete globalThis.document;
   }

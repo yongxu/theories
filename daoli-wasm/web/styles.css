@@ -1109,7 +1109,7 @@ body {
 .lw-living-footer {
   max-width: 1420px;
   margin: 0 auto;
-  padding: 1.25rem 3.5vw 2.5rem;
+  padding: 1.25rem clamp(13rem, 16vw, 15rem) 2.5rem 3.5vw;
   border-top: 1px solid var(--lw-border);
   display: flex;
   justify-content: space-between;

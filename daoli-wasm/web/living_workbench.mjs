@@ -180,22 +180,26 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 
   // Band 2: Structural Skeleton Verdict Layer (骨架关系裁决层)
   const structBand = el('div', {
-    class: `lw-epistemic-band lw-verdict-card is-${vMeta.tone}`,
+    class: `lw-epistemic-band lw-verdict-card is-${isNativeL1 ? vMeta.tone : 'warn'}`,
     'data-band': 'skeleton-verdict',
   });
+  const band2Kicker = isNativeL1
+    ? '第二层 · 条件骨架之间的结构比对（已由两套独立内核复算签收）'
+    : '第二层 · 条件骨架结构草案比对（自然语言草案模式 · 尚未两套独立内核签收）';
+  const enginePillText = isNativeL1
+    ? (result.engine_label || '本机两套独立内核已签收（改证明证书 1 比特即拒收）')
+    : '自然语言草案模式 · 未双核签收';
   const verdictTop = el('div', { class: 'lw-verdict-top' },
     el('div', { class: 'lw-verdict-title-row' },
-      el('span', { class: `lw-glyph-seal is-${vMeta.tone}` }, vMeta.glyph),
+      el('span', { class: `lw-glyph-seal is-${isNativeL1 ? vMeta.tone : 'warn'}` }, vMeta.glyph),
       el('div', {},
-        el('div', { class: 'lw-band-kicker' }, '第二层 · 条件骨架之间的结构比对（本机两套独立内核复算）'),
+        el('div', { class: 'lw-band-kicker' }, band2Kicker),
         el('h3', { class: 'lw-verdict-heading' }, vMeta.zh),
       ),
     ),
     el('div', { class: 'lw-badge-stack' },
       el('span', { class: `lw-pill is-${badgeMeta.tone}`, 'data-trust-badge': effectiveBadge }, `[${badgeMeta.zh}]`),
-      result.engine_label
-        ? el('span', { class: 'lw-pill is-neutral' }, result.engine_label)
-        : null,
+      el('span', { class: `lw-pill ${isNativeL1 ? 'is-ok' : 'is-s2'}` }, enginePillText),
     ),
   );
   structBand.append(verdictTop);
@@ -303,8 +307,9 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
   const cleanS1Path = (txt) => String(txt || '-')
     .replace(/可经\s*daoli-elab\s*Op\s*9\s*转交双微核签收/g, '可由两套独立内核（冻结 Rust 核 × 自举文核）现场签收可重放证明证书')
     .replace(/双微核/g, '两套独立内核');
+  const cleanS2Path = (txt) => String(txt || '-').replace(/对证伪前提/g, '证伪前提');
   const q4Val = (q4.q4_verification_path && typeof q4.q4_verification_path === 'object')
-    ? `【结构可验】${cleanS1Path(q4.q4_verification_path.s1_structural)} ｜ 【实证待检】${q4.q4_verification_path.s2_empirical_falsifier || '-'} ｜ 【价值归人】${q4.q4_verification_path.s3_normative_owner || '-'}`
+    ? `【结构可验】${cleanS1Path(q4.q4_verification_path.s1_structural)} ｜ 【实证待检】${cleanS2Path(q4.q4_verification_path.s2_empirical_falsifier)} ｜ 【价值归人】${q4.q4_verification_path.s3_normative_owner || '-'}`
     : (q4.q4 || q4.verification_path || '骨架关系交两套独立内核复算；经验判断须实证证伪（验 ⊭）；价值取舍归还承受后果者（独 ⊭ · 律不推愿）。');
   const qItems = [
     ['一 · 判同异', q1Val],
@@ -323,7 +328,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
   // Action Bar: L1 re-check, core7_asm/DCERT Audit Drawer, 1-Click 1-Bit Tamper Test
   const actionRow = el('div', { class: 'lw-action-row' });
   const auditBtn = el('button', { type: 'button', class: 'quiet', id: 'lw-audit-drawer-btn' },
-    '展开审计抽屉（七字底码与证明证书）');
+    '展开审计抽屉（七字极简底码与证明证书）');
   const tamperBtn = el('button', { type: 'button', class: 'quiet lw-tamper-btn', id: 'lw-compare-tamper-btn' },
     '一键翻转证明证书 1 比特试毒');
   actionRow.append(auditBtn, tamperBtn);
@@ -336,8 +341,8 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     const open = auditDrawer.hidden;
     auditDrawer.hidden = !open;
     auditBtn.textContent = open
-      ? '收起审计抽屉（七字底码与证明证书）'
-      : '展开审计抽屉（七字底码与证明证书）';
+      ? '收起审计抽屉（七字极简底码与证明证书）'
+      : '展开审计抽屉（七字极简底码与证明证书）';
     if (open && typeof callbacks.onOpenAudit === 'function') {
       callbacks.onOpenAudit(auditDrawer, result);
     }
@@ -514,7 +519,7 @@ export function renderSelfProofTimeline(container, result) {
     ? `总耗时 ${result.total_ms ?? 0} ms · ${steps.length}/${steps.length} 步全 WASM 通过`
     : `总耗时 ${result.total_ms ?? 0} ms · ${nativeWasmCount}/${steps.length} WASM + ${fallbackCount}/${steps.length} 参考回退`;
   const bannerNote = allNativeWasm
-    ? '全部 5 步计算均在您本机浏览器的零外部导入 WebAssembly 沙箱内完成，零联网、零上传；遵循「验 ⊭」：通过本地自证仅代表当前算力链条无误，永不替现实签发永恒安全证书。'
+    ? '全部 5 步计算均在您本机浏览器的零外部导入 WebAssembly 沙箱内完成，零联网、零上传；遵循「验 ⊭」：通过本地自证仅代表当前验证链条无误，永不替现实签发永恒安全证书。'
     : '其中 4 步核心验证均在您本机零外部导入 WebAssembly 沙箱内实跑完成；步骤 2 因当前预览包尚未放入 wen-sitop.wasm，诚实降级为同源参考核回退（绝不冒充全量自举 WASM）；且遵循「验 ⊭」，有限测试永不替现实签发永恒安全证书。';
 
   const banner = el('div', {
@@ -556,7 +561,7 @@ export function renderScriptureChapter(container, chapter, surfaceMode, opts = {
       el('div', { class: 'lw-action-row' },
         el('button', { type: 'button', class: 'primary', id: 'lw-verify-chapter-btn' }, '用两套独立内核当场重验本卷'),
         el('button', { type: 'button', class: 'quiet', id: 'lw-chapter-core7-btn' },
-          opts.showCore7 ? '隐藏七字底码视图' : '展开七字底码视图'),
+          opts.showCore7 ? '隐藏七字极简底码' : '展开七字极简底码'),
       ),
     ),
   );
@@ -987,6 +992,7 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
             sketch_origin: r.sketch_origin,
             trust_badge: r.trust_badge,
             bijection: r.bijection || null,
+            bijection_raw: r.bijection_raw || null,
             positive_witness: r.positive_witness || null,
             counterexample_witness: r.counterexample_witness || null,
             matched_laws: r.matched_laws || [],

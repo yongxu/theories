@@ -55,6 +55,40 @@ export async function runCore7Print({ input, handleElab }) {
   };
 }
 
+function buildGraphLabelMaps(graph) {
+  const carrierLabels = {};
+  for (const c of (graph?.carriers || [])) {
+    if (c?.id) carrierLabels[c.id] = c.label || c.id;
+  }
+  const opLabels = {};
+  for (const o of (graph?.ops || [])) {
+    if (!o?.id) continue;
+    const glyph = o.b0_glyph || o.b0_op || o.id;
+    const src = (o.src || []).map((id) => carrierLabels[id] || id).join('、');
+    const dst = (o.dst || []).map((id) => carrierLabels[id] || id).join('、');
+    opLabels[o.id] = src && dst && src !== dst
+      ? `${glyph}（${src}→${dst}）`
+      : (src || dst)
+        ? `${glyph}（${src || dst}）`
+        : glyph;
+  }
+  return { carrierLabels, opLabels };
+}
+
+function humanizeBijection(bijection, leftGraph, rightGraph) {
+  if (!bijection || typeof bijection !== 'object') return bijection;
+  const L = buildGraphLabelMaps(leftGraph);
+  const R = buildGraphLabelMaps(rightGraph);
+  return {
+    carriers: (bijection.carriers || []).map((pair) => Array.isArray(pair) && pair.length >= 2
+      ? [L.carrierLabels[pair[0]] || pair[0], R.carrierLabels[pair[1]] || pair[1]]
+      : pair),
+    ops: (bijection.ops || []).map((pair) => Array.isArray(pair) && pair.length >= 2
+      ? [L.opLabels[pair[0]] || pair[0], R.opLabels[pair[1]] || pair[1]]
+      : pair),
+  };
+}
+
 export async function runSitopCompare({
   input,
   tryGetModuleInvoker,
@@ -137,14 +171,19 @@ export async function runSitopCompare({
           const effectiveBadge = (sketchOrigin !== 'L1_NATIVE_WEN' && rawBadge === 'VERIFIED_S1_DUAL_KERNEL')
             ? 'S2_UNTRUSTED_SKETCH'
             : rawBadge;
+          const displayBijection = humanizeBijection(cmpRes.bijection, leftGraph, rightGraph);
           return {
             ok: true,
             ...cmpRes,
+            bijection: displayBijection,
+            bijection_raw: cmpRes.bijection || null,
             sketch_origin: sketchOrigin,
             trust_badge: effectiveBadge,
             skeleton_trust_badge: rawBadge,
             layer_badges: cmpRes.layer_badges || { prose_to_sketch: sketchOrigin, skeleton_relation: rawBadge },
-            engine_label: '本机自举文核 wen-sitop.wasm（改证明证书 1 比特即拒收）',
+            engine_label: sketchOrigin === 'L1_NATIVE_WEN'
+              ? '本机两套独立内核已签收（改证明证书 1 比特即拒收）'
+              : '自然语言草案模式 · 尚未双核签收',
             overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
             ...dcertInfo,
           };
@@ -279,7 +318,9 @@ export async function runSitopCompare({
     matched_laws: matchedLaws,
     dropped_terms: droppedTerms,
     consensus_4q: consensus4q,
-    engine_label: '本机两套独立内核离线复算（改证明证书 1 比特即拒收）',
+    engine_label: sketchOrigin === 'L1_NATIVE_WEN'
+      ? '本机两套独立内核已签收（改证明证书 1 比特即拒收）'
+      : '自然语言草案模式 · 尚未双核签收',
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
     normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
     ...dcertInfo,
@@ -481,9 +522,9 @@ export async function runSelfProofChain({
       status_label: ok ? '2/2 ACCEPTED' : 'REJECTED',
       ms: Math.round(nowMs() - s0),
       detail: ok
-        ? `《文理母经 · 卷一》现场编译为 ${out.dcert_bytes} B 证明证书（独立目标解码：${out.goal_origin}），冻结 Rust 核与自举 wen-kernel.wasm 两套独立内核各自重放通过且根哈希一致。`
+        ? `《文理母经 · 卷一》现场编译为 ${out.dcert_bytes} B 证明证书（独立目标校验通过），冻结 Rust 核与自举文核两套独立内核各自重放通过且根哈希一致。`
         : `两套独立内核重放失败：Rust=${out?.rust_verdict?.code} · Wen=${out?.wen_verdict?.code}`,
-      digest: out?.dcert_sha256 ? `证明证书（DCERT）SHA-256: ${out.dcert_sha256}` : '',
+      digest: out?.dcert_sha256 ? `证明证书 SHA-256: ${out.dcert_sha256}` : '',
     });
   }
 
