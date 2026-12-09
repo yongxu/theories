@@ -1987,13 +1987,35 @@ _SLOT_ROLE_ALIASES: dict[str, frozenset[str]] = {
 }
 
 
+_DIRECTIONAL_LABELS: frozenset[str] = frozenset({"外", "内", "向外", "向内"})
+
+
+def _has_lock_motion_op(md: Mapping[str, Any]) -> bool:
+    if md.get("effect_kind") == "lock":
+        return True
+    graph_ops = md.get("graph_ops")
+    if isinstance(graph_ops, (list, tuple, set, frozenset)):
+        return any(
+            isinstance(op, str) and ("restrict_transitions:free_move" in op or "lock" in op)
+            for op in graph_ops
+        )
+    return False
+
+
+def _has_directional_push_agent(node: SemExpr) -> bool:
+    return any(
+        rk == "agent" and isinstance(rv, SemExpr) and rv.label in _DIRECTIONAL_LABELS
+        for rk, rv in node.roles
+    )
+
+
 def _is_frame_slot_satisfied(
     node: SemExpr,
     base_glyph: str,
     slot_name: str,
     md: Mapping[str, Any],
 ) -> bool:
-    """Return True iff ``slot_name`` is explicitly witnesses on ``node``."""
+    """Return True iff ``slot_name`` is explicitly witnessed on ``node``."""
     role_keys = {k for k, _ in node.roles}
     if slot_name in role_keys:
         return True
@@ -2010,16 +2032,13 @@ def _is_frame_slot_satisfied(
             return True
 
     if base_glyph == "抓" and slot_name == "motion_freedom":
-        if md.get("effect_kind") == "lock" and bool(role_keys & _SLOT_ROLE_ALIASES["grasped_object"]):
+        if _has_lock_motion_op(md) and bool(role_keys & _SLOT_ROLE_ALIASES["grasped_object"]):
             return True
     elif base_glyph == "推" and slot_name == "push_direction":
-        if md.get("scope") in ("external", "self"):
+        if md.get("scope") in ("external", "self") or _has_directional_push_agent(node):
             return True
     elif base_glyph == "推" and slot_name == "pushed_object":
-        if md.get("scope") in ("external", "self") and any(
-            rk == "agent" and isinstance(rv, SemExpr) and rv.label in ("外", "内", "向外", "向内")
-            for rk, rv in node.roles
-        ):
+        if _has_directional_push_agent(node):
             return True
 
     return False

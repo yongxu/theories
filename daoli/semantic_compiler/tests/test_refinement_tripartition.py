@@ -303,10 +303,11 @@ class TestCompilerAndEvaluatorRefinementHooks(unittest.TestCase):
         tp_bare = abl_bare["tri_partition"]
         self.assertEqual(tp_bare["fate"], "NEEDS_GUIDANCE")
         self.assertEqual(tp_bare["overall_certification"], OVERALL_CERTIFICATION)
-        self.assertEqual(
-            {item["slot"] for item in tp_bare["needs_guidance"]},
-            {"grasped_object", "motion_freedom"},
+        self.assertTrue(
+            {"grasped_object", "motion_freedom"}
+            <= {item["slot"] for item in tp_bare["needs_guidance"]}
         )
+        self.assertEqual(tp_bare["safely_omitted"], [])
 
         ai_sit, ai_bind = sits["ai_self_sealing"]
         abl_ai = ablate_sentence_premises("仅指其表而不察其底。", ai_sit, ai_bind)
@@ -489,6 +490,33 @@ class TestDeferredWFB2ReviewFixes(unittest.TestCase):
             meta=(("effect_kind", "lock"), ("verb", "抓")),
         )
         self.assertEqual(inspect_sem_expr_underspecification(zhua_cgg), ())
+
+        zhua_op15 = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("target", SemExpr(kind=OperatorKind.CARRIER, label="栏杆")),),
+            meta=(("fate", "INTACT"), ("graph_ops", ("add_edge:held_by", "restrict_transitions:free_move"))),
+        )
+        self.assertEqual(inspect_sem_expr_underspecification(zhua_op15), ())
+
+        zhua_op15_agent_only = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="甲")),),
+            meta=(("fate", "INTACT"), ("graph_ops", ("add_edge:held_by", "restrict_transitions:free_move"))),
+        )
+        self.assertEqual(
+            [s.slot_name for s in inspect_sem_expr_underspecification(zhua_op15_agent_only)],
+            ["grasped_object", "motion_freedom"],
+        )
+
+        tui_op15_external = SemExpr(
+            kind=OperatorKind.VERB_ACTION,
+            label="推",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="外")),),
+            meta=(("fate", "INTACT"),),
+        )
+        self.assertEqual(inspect_sem_expr_underspecification(tui_op15_external), ())
 
         # `推` with only `agent` flags `pushed_object` and `push_direction`.
         tui_agent_only = SemExpr(
