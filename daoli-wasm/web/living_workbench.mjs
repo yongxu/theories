@@ -136,13 +136,13 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
   const mapHeader = el('div', { class: 'lw-band-hdr' },
     el('span', { class: 'lw-band-kicker' }, '第一层 · 自然语言到条件骨架的翻译（永远可错，须由人核对）'),
     el('span', { class: `lw-pill ${isNativeL1 ? 'is-ok' : 'is-s2'}` },
-      isNativeL1 ? '原生骨架文（已核对形式输入）' : '句意归约映射 [S2 需人核对 / 验⊭]'),
+      isNativeL1 ? '原生骨架文（已核对形式输入）' : '自然语言映射（需人核对 / 验⊭）'),
   );
   mapBand.append(mapHeader);
   mapBand.append(el('p', { class: 'lw-band-note' },
     isNativeL1
-      ? '当前直接按您核对过的原生骨架文送交独立双核复算，不经自然语言猜测；但将其对应回现实世界依然受「验 ⊭」约束。'
-      : '自然语言翻译成上方骨架文永远可能有偏差（受「验 ⊭」约束），绝不佩戴最高级双核签收徽章。您可以直接改写上方骨架文，或核对无误后勾选上方「按原生骨架文复算」并点击「立即照见同异」。',
+      ? '当前直接按您核对过的原生骨架文送交两套独立内核（冻结 Rust 核 × 自举文核）复算，不经自然语言猜测；将其对应回现实世界依然受「验 ⊭」约束。'
+      : '把自然语言翻译成上方骨架文永远可能有偏差（受「验 ⊭」约束），因此绝不佩戴最高级独立核签收徽章。您可以直接改写上方骨架文，或核对无误后勾选上方复选框再点击「立即照见同异」。',
   ));
   const formatDroppedItem = (d, side = '') => {
     if (typeof d === 'string') return side ? `${side}：${d}` : d;
@@ -178,7 +178,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     el('div', { class: 'lw-verdict-title-row' },
       el('span', { class: `lw-glyph-seal is-${vMeta.tone}` }, vMeta.glyph),
       el('div', {},
-        el('div', { class: 'lw-band-kicker' }, '第二层 · 条件骨架之间的结构比对（本机独立核复算）'),
+        el('div', { class: 'lw-band-kicker' }, '第二层 · 条件骨架之间的结构比对（本机两套独立内核复算）'),
         el('h3', { class: 'lw-verdict-heading' }, vMeta.zh),
       ),
     ),
@@ -192,7 +192,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
   structBand.append(verdictTop);
   if (!isNativeL1 && skeletonBadgeKey !== effectiveBadge) {
     structBand.append(el('p', { class: 'lw-band-note', 'data-skeleton-badge': skeletonBadgeKey },
-      `骨架说明：若您确认上方骨架文准确反映了原意，则这两套骨架本身的结构关系为「${skeletonBadgeMeta.zh}」（勾选上方复选框即可切换为原生骨架文双核签收）。`));
+      `骨架说明：若您确认上方骨架文准确反映了原意，则这两套骨架本身的结构关系为「${skeletonBadgeMeta.zh}」（勾选上方复选框即可切换为两套独立内核签收）。`));
   }
 
   const openSubcode = result.open_subcode || result.subcode || null;
@@ -200,7 +200,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     structBand.append(el('div', { class: 'lw-subcode-banner' }, `未定子因（${openSubcode}）：${OPEN_SUBCODE_META[openSubcode]}`));
   }
   if (result.vacuity_rejected) {
-    structBand.append(el('div', { class: 'lw-subcode-banner' }, '非空性护栏已触发：检测到空壳矛盾，已拒绝 ⊥ ≅ ⊥ 伪同构。'));
+    structBand.append(el('div', { class: 'lw-subcode-banner' }, '非空性护栏已触发：检测到空壳矛盾，已拒绝把两个自相矛盾误判为同构。'));
   }
   structBand.append(el('p', { class: 'lw-verdict-summary' }, result.summary_zh || vMeta.summary));
   structBand.append(el('p', { class: 'lw-trust-explain' }, badgeMeta.explain));
@@ -210,7 +210,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 
   if (result.bijection && (result.bijection.carriers?.length || result.bijection.ops?.length)) {
     const bioCard = el('div', { class: 'lw-mini-card is-ok' },
-      el('div', { class: 'lw-mini-title' }, '保持因果角色的双射映射 π'),
+      el('div', { class: 'lw-mini-title' }, '角色一一对应表（换名不改因果结构）'),
     );
     const chips = el('div', { class: 'lw-chip-grid' });
     for (const pair of (result.bijection.carriers || [])) {
@@ -225,7 +225,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 
   if (result.positive_witness && (result.positive_witness.sigma_a || result.positive_witness.sigma_b)) {
     const posCard = el('div', { class: 'lw-mini-card is-ok' },
-      el('div', { class: 'lw-mini-title' }, '非空成立见证（拒绝空壳 ⊥ ≅ ⊥）'),
+      el('div', { class: 'lw-mini-title' }, '可成立实例见证（拒绝把两个空壳矛盾误判为同构）'),
     );
     if (result.positive_witness.sigma_a) {
       posCard.append(el('div', { class: 'lw-mini-sub' }, '见证 σ_A（甲侧成立）：'), renderAssignmentChips(result.positive_witness.sigma_a));
@@ -269,11 +269,11 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 
   if (Array.isArray(result.matched_laws) && result.matched_laws.length) {
     const lawCard = el('div', { class: 'lw-mini-card is-ok' },
-      el('div', { class: 'lw-mini-title' }, '命中的零公理母律'),
+      el('div', { class: 'lw-mini-title' }, '命中的已证母律（不依赖隐藏公理）'),
       el('div', { class: 'lw-chip-grid' }, ...result.matched_laws.map((l) => {
         const label = typeof l === 'string'
           ? l
-          : `${l.law_name_zh || l.law_id}${l.status === 'CANDIDATE_UNPROVED_S2' ? ' [候选 S2]' : ''}`;
+          : `${l.law_name_zh || l.law_id}${l.status === 'CANDIDATE_UNPROVED_S2' ? ' [待证候选]' : ''}`;
         return el('span', { class: 'lw-chip is-accent' }, label);
       })),
     );
@@ -288,8 +288,8 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     ? (q4.q3_missing_or_unvoiced.length ? q4.q3_missing_or_unvoiced.join('；') : '当前骨架内暂无额外缺口（现实应用仍受 验 ⊭ 约束）。')
     : (q4.q3 || q4.missing || '若仍有未收窄条件、未发声承受者或外部基准缺口，保持「缺」而不猜填。');
   const q4Val = (q4.q4_verification_path && typeof q4.q4_verification_path === 'object')
-    ? `【理 S1】${q4.q4_verification_path.s1_structural || '-'} ｜ 【验 S2】${q4.q4_verification_path.s2_empirical_falsifier || '-'} ｜ 【愿 S3】${q4.q4_verification_path.s3_normative_owner || '-'}`
-    : (q4.q4 || q4.verification_path || '骨架关系交独立核复算；经验判断须实证证伪（验 ⊭）；价值取舍归还承受后果者（独 ⊭）。');
+    ? `【结构可验】${q4.q4_verification_path.s1_structural || '-'} ｜ 【实证待检】${q4.q4_verification_path.s2_empirical_falsifier || '-'} ｜ 【价值归人】${q4.q4_verification_path.s3_normative_owner || '-'}`
+    : (q4.q4 || q4.verification_path || '骨架关系交两套独立内核复算；经验判断须实证证伪（验 ⊭）；价值取舍归还承受后果者（独 ⊭ · 律不推愿）。');
   const qItems = [
     ['一 · 判同异', q4.q1_same_or_split || q4.q1 || q4.sameness || vMeta.summary],
     ['二 · 查境全', q4.q2_situation_complete || q4.q2 || q4.completeness || '请核对上方骨架文是否涵盖了决定成败的关键前提。'],
@@ -307,9 +307,9 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
   // Action Bar: L1 re-check, core7_asm/DCERT Audit Drawer, 1-Click 1-Bit Tamper Test
   const actionRow = el('div', { class: 'lw-action-row' });
   const auditBtn = el('button', { type: 'button', class: 'quiet', id: 'lw-audit-drawer-btn' },
-    '展开审计抽屉（七字底码 core7_asm / DCERT）');
+    '展开审计抽屉（七字底码与证明证书）');
   const tamperBtn = el('button', { type: 'button', class: 'quiet lw-tamper-btn', id: 'lw-compare-tamper-btn' },
-    '一键 1 比特篡改试毒');
+    '一键翻转证明证书 1 比特试毒');
   actionRow.append(auditBtn, tamperBtn);
   structBand.append(actionRow);
 
@@ -320,8 +320,8 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
     const open = auditDrawer.hidden;
     auditDrawer.hidden = !open;
     auditBtn.textContent = open
-      ? '收起审计抽屉（七字底码 core7_asm / DCERT）'
-      : '展开审计抽屉（七字底码 core7_asm / DCERT）';
+      ? '收起审计抽屉（七字底码与证明证书）'
+      : '展开审计抽屉（七字底码与证明证书）';
     if (open && typeof callbacks.onOpenAudit === 'function') {
       callbacks.onOpenAudit(auditDrawer, result);
     }
@@ -337,8 +337,8 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 
   // Permanent honesty footer inside verdict card
   structBand.append(el('div', { class: 'lw-firewall-bar' },
-    el('span', {}, '验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS（有限校验永不签发永恒安全）'),
-    el('span', {}, '独 ⊭ 纯动力学与算子结构永不推出「应当」'),
+    el('span', {}, '验 ⊭ 有限校验永不签发永恒安全证书（NEVER_CERTIFIED_BY_FINITE_LOGS）'),
+    el('span', {}, '独 ⊭（律不推愿） 纯动力学与结构规律永不推出“应当如何选择”'),
   ));
 
   wrap.append(structBand);
@@ -348,7 +348,7 @@ export function renderCompareVerdict(container, result, callbacks = {}) {
 export function renderAuditDrawerContents(drawer, payload) {
   drawer.replaceChildren();
   const box = el('div', { class: 'lw-drawer-inner' });
-  box.append(el('div', { class: 'lw-mini-title' }, '可独立重放审计凭证（DCERT / 双核 / 七字底码 core7_asm）'));
+  box.append(el('div', { class: 'lw-mini-title' }, '可独立重放的证明证书（DCERT）与七字底码视图'));
 
   const badges = el('div', { class: 'lw-chip-grid' });
   if (payload.dcert_sha256) badges.append(el('span', { class: 'lw-chip is-accent' }, `DCERT SHA-256: ${payload.dcert_sha256.slice(0, 16)}…`));
@@ -414,9 +414,9 @@ export function renderSingleAbduceCard(container, result) {
         ),
       ),
       el('div', { class: 'lw-badge-stack' },
-        el('span', { class: 'lw-pill is-s2' }, '句意归约映射 [S2 需人核对 / 验⊭]'),
+        el('span', { class: 'lw-pill is-s2' }, '自然语言映射（需人核对 / 验⊭）'),
         el('span', { class: `lw-pill ${result.information_preserved ? 'is-ok' : 'is-warn'}` },
-          `跨句信息未擦除：${result.information_preserved ? '是' : '否'}`),
+          `保留跨句前提：${result.information_preserved ? '是' : '否'}`),
       ),
     ),
   );
@@ -463,15 +463,15 @@ export function renderSingleAbduceCard(container, result) {
 
   const ms = result.mode_split || {};
   const splitRow = el('div', { class: 'lw-4q-grid' },
-    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '理 · 结构层 (S1)'), el('p', { class: 'lw-4q-body' }, (ms.li_s1 || []).join(' · ') || '∅')),
-    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '验 · 经验层 (S2)'), el('p', { class: 'lw-4q-body' }, (ms.yan_s2 || []).join(' · ') || '∅')),
-    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '愿 · 立向层 (S3 · 独⊭)'), el('p', { class: 'lw-4q-body' }, (ms.yuan_s3 || []).join(' · ') || '∅')),
-    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '读 · 外部解读 (U)'), el('p', { class: 'lw-4q-body' }, (ms.du_u || []).join(' · ') || '∅')),
+    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '理 · 结构层（可机检）'), el('p', { class: 'lw-4q-body' }, (ms.li_s1 || []).join(' · ') || '∅')),
+    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '验 · 经验层（需实证）'), el('p', { class: 'lw-4q-body' }, (ms.yan_s2 || []).join(' · ') || '∅')),
+    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '愿 · 价值立向（独⊭ · 律不推愿）'), el('p', { class: 'lw-4q-body' }, (ms.yuan_s3 || []).join(' · ') || '∅')),
+    el('div', { class: 'lw-4q-card' }, el('div', { class: 'lw-4q-title' }, '读 · 外部俗解（隔离防污）'), el('p', { class: 'lw-4q-body' }, (ms.du_u || []).join(' · ') || '∅')),
   );
   card.append(el('div', { class: 'lw-band-kicker lw-mt' }, '四壁分流（绝不混淆结构、经验与价值）'), splitRow);
   card.append(el('div', { class: 'lw-firewall-bar' },
-    el('span', {}, '验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS'),
-    el('span', {}, '独 ⊭ 纯动力学永不推出「应当」'),
+    el('span', {}, '验 ⊭ 有限校验永不签发永恒安全证书（NEVER_CERTIFIED_BY_FINITE_LOGS）'),
+    el('span', {}, '独 ⊭（律不推愿） 纯动力学永不推出“应当如何选择”'),
   ));
   container.append(card);
 }
@@ -538,9 +538,9 @@ export function renderScriptureChapter(container, chapter, surfaceMode, opts = {
         el('p', { class: 'lw-band-note' }, surfaceMode === 'en' ? chapter.summary_en : chapter.summary_zh),
       ),
       el('div', { class: 'lw-action-row' },
-        el('button', { type: 'button', class: 'primary', id: 'lw-verify-chapter-btn' }, '在双核里当场重验本卷'),
+        el('button', { type: 'button', class: 'primary', id: 'lw-verify-chapter-btn' }, '用两套独立内核当场重验本卷'),
         el('button', { type: 'button', class: 'quiet', id: 'lw-chapter-core7-btn' },
-          opts.showCore7 ? '隐藏七字底码 core7_asm' : '展开七字底码 core7_asm'),
+          opts.showCore7 ? '隐藏七字底码视图' : '展开七字底码视图'),
       ),
     ),
   );
@@ -554,8 +554,8 @@ export function renderScriptureChapter(container, chapter, surfaceMode, opts = {
   if (opts.showCore7) {
     box.append(
       el('div', { class: 'lw-audit-drawer' },
-        el('div', { class: 'lw-mini-title' }, '七字底码归约视图（core7_asm：{体, 此, 典, 凡, 函, 施, 令}）'),
-        el('pre', { class: 'lw-code-pre' }, opts.core7Text || '点击「在双核里当场重验本卷」以生成本卷的七字底码与双核证书摘要。'),
+        el('div', { class: 'lw-mini-title' }, '七字底码归约视图（仅用 7 个基础操作字：体 / 此 / 典 / 凡 / 函 / 施 / 令）'),
+        el('pre', { class: 'lw-code-pre' }, opts.core7Text || '点击「用两套独立内核当场重验本卷」以生成本卷的七字底码与双核证明证书摘要。'),
       ),
     );
   }
@@ -564,7 +564,7 @@ export function renderScriptureChapter(container, chapter, surfaceMode, opts = {
     const ok = Boolean(vr.ok && vr.agree);
     box.append(el('div', { class: `lw-tamper-card ${ok ? 'is-rejected-ok' : 'is-bad'}` },
       el('div', { class: 'lw-band-hdr' },
-        el('span', { class: 'lw-mini-title' }, ok ? '本卷双核现场验真通过（冻结 Rust 核 × 自举文核）' : '本卷验真未通过'),
+        el('span', { class: 'lw-mini-title' }, ok ? '本卷两套独立内核现场验真通过（冻结 Rust 核 × 自举文核）' : '本卷验真未通过'),
         el('span', { class: `lw-pill ${ok ? 'is-ok' : 'is-bad'}` },
           `Rust=${vr.rust_verdict?.code ?? '?'} · Wen=${vr.wen_verdict?.code ?? '?'}`),
       ),
@@ -617,9 +617,9 @@ export function renderSeedScreen(container, lang = 'zh', onToggleLang = null) {
   );
   wrap.append(seedSec);
 
-  // Section 2: Four Real-World Walls & Honest Defeats
+  // Section 2: Four Hard Walls (3 Real-Model Empirical + 1 Synthetic) & Honest Defeats
   const wallSec = el('section', { class: 'lw-card' },
-    el('div', { class: 'lw-band-kicker' }, '二 · 实证 · 四堵真机硬墙与全部公开败绩'),
+    el('div', { class: 'lw-band-kicker' }, '二 · 实证 · 四堵硬墙（三项真机实测 + 一项合成模拟）与全部公开败绩'),
     el('h2', { class: 'lw-sec-title' }, '不经真实碰撞的理论，本身就是封闭闭环'),
     el('p', { class: 'lw-band-note' }, '全部预注册 DEFEATED 败绩与诚实边界原样留存，不事后调参、不藏进附录。'),
     el('div', { class: 'lw-walls-grid' },
@@ -1055,7 +1055,7 @@ export function initLivingWorkbench({ runWorker, onToggleAuditMode, getAuditMode
   async function runLiveSelfProof() {
     if (!selfProofOut || !selfProofBtn) return;
     selfProofBtn.disabled = true;
-    selfProofOut.replaceChildren(el('p', { class: 'lw-band-note' }, '正在浏览器沙箱内依次运行 5 步全链离线自证（自编译不动点 · 情境算子核 · 异构双核 · 高阶元证 · 1 比特篡改试毒）…'));
+    selfProofOut.replaceChildren(el('p', { class: 'lw-band-note' }, '正在浏览器沙箱内依次运行 5 步全链离线自证（自编译不动点 · 情境算子核 · 两套独立内核 · 层间不自封元证 · 1 比特篡改试毒）…'));
     try {
       const res = await runWorker({
         tab: 'self_proof_chain',

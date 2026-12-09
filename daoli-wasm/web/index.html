@@ -3,7 +3,7 @@
 <body>
 <header class="lw-header">
   <div class="lw-brand-group">
-    <a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>活文工作台<small>离线可验 · 改 1 比特即拒收</small></span></a>
+    <a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>活文工作台<small>离线可验 · 改证明证书 1 比特即拒收</small></span></a>
   </div>
   <nav class="lw-nav" aria-label="主工作台三屏">
     <button type="button" class="lw-nav-btn" id="nav-screen-mirror" data-living-screen="screen-mirror" aria-selected="true">一 · 问境与同异之镜</button>
@@ -25,12 +25,12 @@
         <div>
           <p class="eyebrow">屏一 · 问境得理与同异之镜</p>
           <h1 class="lw-hero-title">万物皆是“收窄情境”的算子</h1>
-          <p class="lw-hero-sub">每说一句话，本质上都在把敞开的现实收窄到某些隐含前提里。把两段跨时代、跨学科的表达拆回最小条件骨架，立刻照出它们究竟是<em>异名同实</em>，还是<em>同名异实</em>。</p>
+          <p class="lw-hero-sub">每一句话、一条规则或一个模型判断，本质上都在把敞开的现实收窄到某些隐含前提里。把两段跨时代、跨学科的表达拆回最小条件骨架，立刻照出它们究竟是<em>异名同实</em>，还是<em>同名异实</em>。</p>
         </div>
         <div class="lw-boundary-strip">
           <span><strong>验 ⊭</strong> 有限校验永不替现实签发永恒安全证书</span>
-          <span><strong>独 ⊭</strong> 结构规律照亮暗礁，永不替生命立心</span>
-          <button type="button" id="lw-jump-tamper-proof" class="lw-inline-link">不想轻信作者？去「二 · 自证之经」亲手改 1 比特试毒 →</button>
+          <span><strong>独 ⊭（律不推愿）</strong> 结构规律只照亮暗礁，推不出“应当如何选择”</span>
+          <button type="button" id="lw-jump-tamper-proof" class="lw-inline-link">不想轻信作者？去「二 · 自证之经」亲手翻转证明证书 1 比特试毒 →</button>
         </div>
       </div>
 
@@ -52,13 +52,13 @@
           <div class="lw-card">
             <label class="lw-expr-label" for="lw-left-prose"><span>表达甲 · 原句</span><span class="lw-pill is-s2">自然语言输入</span></label>
             <textarea id="lw-left-prose" class="lw-prose-input" rows="2" spellcheck="false" placeholder="输入第一段表达，例如：竭泽而渔，岂不获得，而明年无鱼"></textarea>
-            <label class="lw-sketch-label" for="lw-left-sketch"><span>可编辑骨架文（甲）</span><span>句意归约映射 [S2 需人核对 / 验⊭]</span></label>
+            <label class="lw-sketch-label" for="lw-left-sketch"><span>可编辑骨架文（甲）</span><span>自然语言翻译草案（需人核对 / 验⊭）</span></label>
             <textarea id="lw-left-sketch" class="lw-sketch-input" rows="2" spellcheck="false" placeholder="骨架文（可自行修改前提并复算）"></textarea>
           </div>
           <div class="lw-card">
             <label class="lw-expr-label" for="lw-right-prose"><span>表达乙 · 对照句</span><span class="lw-pill is-s2">自然语言输入</span></label>
             <textarea id="lw-right-prose" class="lw-prose-input" rows="2" spellcheck="false" placeholder="输入第二段表达，例如：强化学习策略只看代理奖励持续抽干共享底座"></textarea>
-            <label class="lw-sketch-label" for="lw-right-sketch"><span>可编辑骨架文（乙）</span><span>句意归约映射 [S2 需人核对 / 验⊭]</span></label>
+            <label class="lw-sketch-label" for="lw-right-sketch"><span>可编辑骨架文（乙）</span><span>自然语言翻译草案（需人核对 / 验⊭）</span></label>
             <textarea id="lw-right-sketch" class="lw-sketch-input" rows="2" spellcheck="false" placeholder="骨架文（可自行修改前提并复算）"></textarea>
           </div>
         </div>
@@ -68,7 +68,7 @@
         <div class="lw-control-bar">
           <label class="lw-origin-check">
             <input type="checkbox" id="lw-origin-l1">
-            <span>我已核对上方骨架文，按原生骨架文（跳过自然语言猜测）送交独立双核复算</span>
+            <span>我已核对上方骨架文，按原生骨架文（跳过自然语言猜测）送交两套独立内核复算</span>
           </label>
           <button type="button" id="lw-run-compare" class="primary">立即照见同异</button>
         </div>
@@ -85,7 +85,7 @@
           </div>
           <label class="lw-expr-label" for="lw-single-text">待反推之表达（文言或中文短句）</label>
           <textarea id="lw-single-text" class="lw-prose-input" rows="2" spellcheck="false" placeholder="例如：抓则稳"></textarea>
-          <label class="lw-sketch-label" for="lw-single-context">可选上文情境（跨句信息未擦除核销）</label>
+          <label class="lw-sketch-label" for="lw-single-context">可选上文情境（保留前句已提供的条件，避免漏判）</label>
           <textarea id="lw-single-context" class="lw-sketch-input" rows="2" spellcheck="false" placeholder="例如：登危崖，见铁索（留空则仅分析主句）"></textarea>
           <div class="lw-action-row">
             <button type="button" id="lw-run-single" class="primary">问境得理 · 反推隐含前提</button>
@@ -105,7 +105,7 @@
         </div>
         <div class="lw-boundary-strip">
           <span><strong>不自封</strong> 把对角线不可说尽定理与高阶分层写进经文</span>
-          <span><strong>双核锚</strong> 冻结 Rust 核 × 自举文核 独立互验</span>
+          <span><strong>双核互验</strong> 两套独立内核（冻结 Rust 核 × 自举文核）各自复算</span>
         </div>
       </div>
 
@@ -117,10 +117,10 @@
           </div>
           <div class="lw-action-row">
             <button type="button" id="lw-run-selfproof" class="primary">运行全链离线自证</button>
-            <button type="button" id="lw-screen2-tamper-btn" class="quiet lw-tamper-btn">亲手翻转 1 比特试毒</button>
+            <button type="button" id="lw-screen2-tamper-btn" class="quiet lw-tamper-btn">亲手翻转证明证书 1 比特试毒</button>
           </div>
         </div>
-        <p class="lw-band-note">依次实测：① 自举编译器比特不动点（wen-stage2 == wen-stage3）· ② 情境算子核重放（wen-sitop.wasm）· ③ 冻结 Rust 核 × 自举文核双核复算 · ④ 高一阶元证（Sort (u+1)）与对角缝（Diagonal.gap_unsaid）· ⑤ 1 比特篡改与污点偷渡双核拦截。</p>
+        <p class="lw-band-note">依次实测：① 自举编译器比特不动点（wen-stage2 == wen-stage3）· ② 情境算子核重放（wen-sitop.wasm）· ③ 两套独立内核互验（冻结 Rust 核 × 自举文核）· ④ 层间不自封元证（高一阶核验与对角线敞口）· ⑤ 证明证书 1 比特篡改与外部污点拦截。</p>
         <div id="lw-screen2-tamper-slot" class="lw-tamper-slot" hidden></div>
         <div id="lw-selfproof-output" aria-live="polite"></div>
       </div>
@@ -129,7 +129,7 @@
         <div class="lw-band-hdr">
           <div>
             <div class="lw-band-kicker">可读《文理母经》</div>
-            <h2 class="lw-sec-title">古典文 ⇄ 白话骨架 ⇄ English 三面可读，逐卷现场双核重验</h2>
+            <h2 class="lw-sec-title">古典文 ⇄ 白话骨架 ⇄ English 三面可读，逐卷现场用两套独立内核重验</h2>
           </div>
           <div class="lw-pill-switch" role="group" aria-label="母经可读表面切换">
             <button type="button" data-scripture-surface="wen" aria-pressed="true">文（源码）</button>
@@ -147,8 +147,8 @@
       <div class="lw-hero">
         <div>
           <p class="eyebrow">屏三 · 立言 · 实证 · 敞镜</p>
-          <h1 class="lw-hero-title">精粹立言、真机硬墙与 5 秒敞镜接入</h1>
-          <p class="lw-hero-sub">把活的智慧、AI 对齐与共同理性合为一处；全部真机败绩公开摆在台前；五秒把<em>敞镜（Open Mirror）</em>接入日常人机协作。</p>
+          <h1 class="lw-hero-title">精粹立言、四堵硬墙（三真机 + 一仿真）与 5 秒敞镜接入</h1>
+          <p class="lw-hero-sub">把活的智慧、AI 对齐与共同理性合为一处；全部实测与仿真败绩公开摆在台前；五秒把<em>敞镜（Open Mirror）</em>接入日常人机协作。</p>
         </div>
         <div class="lw-boundary-strip">
           <span><strong>零藏拙</strong> 全部预注册 DEFEATED 败绩原样保留</span>
@@ -161,7 +161,7 @@
 
   <footer class="lw-living-footer">
     <span>见道 · 活文工作台（纯离线 · 零导入 · 零遥测）</span>
-    <span>验 ⊭ 有限观察永不签发永恒安全证书 · 独 ⊭ 规律照亮路，迈步归于生命自己</span>
+    <span>验 ⊭ 有限观察永不签发永恒安全证书 · 独 ⊭（律不推愿）规律照亮路，迈步归于生命自己</span>
   </footer>
 </div>
 

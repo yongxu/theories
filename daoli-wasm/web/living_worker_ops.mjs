@@ -143,7 +143,7 @@ export async function runSitopCompare({
             trust_badge: effectiveBadge,
             skeleton_trust_badge: rawBadge,
             layer_badges: cmpRes.layer_badges || { prose_to_sketch: sketchOrigin, skeleton_relation: rawBadge },
-            engine_label: '本机自举文核 wen-sitop.wasm（改 1 比特即拒收）',
+            engine_label: '本机自举文核 wen-sitop.wasm（改证明证书 1 比特即拒收）',
             overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
             ...dcertInfo,
           };
@@ -278,7 +278,7 @@ export async function runSitopCompare({
     matched_laws: matchedLaws,
     dropped_terms: droppedTerms,
     consensus_4q: consensus4q,
-    engine_label: '本机双核离线复算（改 1 比特即拒收）',
+    engine_label: '本机两套独立内核离线复算（改证明证书 1 比特即拒收）',
     overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
     normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
     ...dcertInfo,
@@ -475,18 +475,18 @@ export async function runSelfProofChain({
     }
     steps.push({
       id: 'dual_kernel_replay',
-      title: '步骤 3 · 异构双核互验（冻结 Rust 核 × 自举文核）',
+      title: '步骤 3 · 两套独立内核互验（冻结 Rust 核 × 自举文核）',
       ok,
       status_label: ok ? '2/2 ACCEPTED' : 'REJECTED',
       ms: Math.round(nowMs() - s0),
       detail: ok
-        ? `《文理母经 · 卷一》现场细化为 ${out.dcert_bytes} B 证书（独立目标解码：${out.goal_origin}），冻结 Rust 核与自举 wen-kernel.wasm 双双独立重放通过且根哈希一致。`
-        : `双核重放失败：Rust=${out?.rust_verdict?.code} · Wen=${out?.wen_verdict?.code}`,
-      digest: out?.dcert_sha256 ? `DCERT SHA-256: ${out.dcert_sha256}` : '',
+        ? `《文理母经 · 卷一》现场编译为 ${out.dcert_bytes} B 证明证书（独立目标解码：${out.goal_origin}），冻结 Rust 核与自举 wen-kernel.wasm 两套独立内核各自重放通过且根哈希一致。`
+        : `两套独立内核重放失败：Rust=${out?.rust_verdict?.code} · Wen=${out?.wen_verdict?.code}`,
+      digest: out?.dcert_sha256 ? `证明证书（DCERT）SHA-256: ${out.dcert_sha256}` : '',
     });
   }
 
-  // Step 4: Wall-4 Sort (u+1) + Diagonal.gap_unsaid live dual-kernel proof
+  // Step 4: Stratified Sort (u+1) + Diagonal.gap_unsaid live dual-kernel proof
   {
     const s0 = nowMs();
     const wall4Source = input?.wall4_diagonal_source || MOTHER_SCRIPTURE_CHAPTERS[2].wen;
@@ -494,14 +494,14 @@ export async function runSelfProofChain({
     const ok = Boolean(out?.ok && out?.agree && out?.rust_verdict?.ok && out?.wen_verdict?.ok);
     steps.push({
       id: 'wall4_diagonal',
-      title: '步骤 4 · 高阶元证 Sort (u+1) 与对角缝 Diagonal.gap_unsaid',
+      title: '步骤 4 · 层间不自封元证（高一阶核验与对角线敞口）',
       ok,
       status_label: ok ? '2/2 ACCEPTED' : 'REJECTED',
       ms: Math.round(nowMs() - s0),
       detail: ok
-        ? `现场双核证明了 Lawvere 对角缝（gap_unsaid，任意编码族永有未言之隙）与高一宇宙层核验低一层微核（Sort (u+1) over Sort u，${out.dcert_bytes} B），证明透明而不自封。`
-        : `高阶元证失败：${out?.verdict || out?.error?.code}`,
-      digest: out?.dcert_sha256 ? `Wall-4 + Diagonal DCERT SHA-256: ${out.dcert_sha256}` : '',
+        ? `现场两套独立内核证明了 Lawvere 对角线定理（任何有限编码都必然存在说不尽的敞口）与高一阶核验低一阶微核（Sort (u+1) 核验 Sort u，证明证书 ${out.dcert_bytes} B），证明透明而不自封。`
+        : `层间不自封元证失败：${out?.verdict || out?.error?.code}`,
+      digest: out?.dcert_sha256 ? `层间不自封 + 对角线证明证书 SHA-256: ${out.dcert_sha256}` : '',
     });
   }
 

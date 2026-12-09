@@ -206,10 +206,11 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     renderCompareVerdict(box, cmpProse);
     assertNoInlineStyle(box);
     const t1 = collectText(box);
-    assert.match(t1, /句意归约映射 \[S2 需人核对 \/ 验⊭\]/);
+    assert.match(t1, /自然语言映射（需人核对 \/ 验⊭）/);
     assert.match(t1, /异名同实/);
     assert.match(t1, /共同理性四问/);
-    assert.match(t1, /一键 1 比特篡改试毒/);
+    assert.match(t1, /一键翻转证明证书 1 比特试毒/);
+    assert.doesNotMatch(t1, /\[S2 需人核对|⊥ ≅ ⊥|双射标签置换/);
 
     renderSelfProofTimeline(box, selfProof);
     assertNoInlineStyle(box);
@@ -221,6 +222,8 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
       assert.doesNotMatch(t2, /全部 5 步计算均在您本机浏览器的零外部导入 WebAssembly 沙箱内完成/);
     }
     assert.match(t2, /wen-stage2 == wen-stage3/);
+    assert.match(t2, /层间不自封元证/);
+    assert.doesNotMatch(t2, /Wall-4/);
 
     // Also verify all-native WASM banner renders cleanly when all 5 steps are native WASM
     renderSelfProofTimeline(box, {
@@ -242,6 +245,8 @@ console.log('PASS Corner Pure-Local Feedback Card aligned with Open Mirror feedb
     assert.match(t3, /Formal v1\.0 Freeze/);
     assert.match(t3, /formal\/Dao\.\*/);
     assert.match(t3, /open-mirror/);
+    assert.match(t3, /四堵硬墙（三项真机实测 \+ 一项合成模拟）/);
+    assert.doesNotMatch(t3, /四堵真机硬墙|二级元捕获|\(境·衡·迭·格\)/);
   } finally {
     delete globalThis.document;
   }
