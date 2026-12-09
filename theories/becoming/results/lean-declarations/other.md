@@ -12,13 +12,13 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
-This group's 170 modules are listed on 3 parts of about equal size, the largest 619,871 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 182 modules are listed on 3 parts of about equal size, the largest 633,271 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 3](../lean-declarations/other-part-1.md) | 54, from FiniteWitnessSoundness.lean to DissipativeOpenEquiv.lean | 2,417 |
-| [Part 2 of 3](../lean-declarations/other-part-2.md) | 22, from EnrichedEquiv.lean to ViabilityExport.lean | 2,518 |
-| [Part 3 of 3](../lean-declarations/other-part-3.md) | 94, from DiagonalIdealEquiv.lean to boundary_check.lean | 2,582 |
+| [Part 1 of 3](../lean-declarations/other-part-1.md) | 55, from FiniteWitnessSoundness.lean to EnrichedEquiv.lean | 2,550 |
+| [Part 2 of 3](../lean-declarations/other-part-2.md) | 26, from EvaluativeIndependenceEquiv.lean to OpenGrowthSeamLoopEquiv.lean | 2,538 |
+| [Part 3 of 3](../lean-declarations/other-part-3.md) | 101, from PersistenceIdealEquiv.lean to boundary_check.lean | 2,620 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -76,7 +76,7 @@ This group's 170 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-c0f4c378228a"></a>[P4DiagonalExport.lean](../lean-declarations/other-part-1.md#module-c0f4c378228a) | part 1 | 24 |
 | <a id="module-fd82e5d06164"></a>[DiagonalEquiv.lean](../lean-declarations/other-part-1.md#module-fd82e5d06164) | part 1 | 79 |
 | <a id="module-f99686d41fc1"></a>[DissipativeOpenEquiv.lean](../lean-declarations/other-part-1.md#module-f99686d41fc1) | part 1 | 152 |
-| <a id="module-e3d04a0c1649"></a>[EnrichedEquiv.lean](../lean-declarations/other-part-2.md#module-e3d04a0c1649) | part 2 | 133 |
+| <a id="module-e3d04a0c1649"></a>[EnrichedEquiv.lean](../lean-declarations/other-part-1.md#module-e3d04a0c1649) | part 1 | 133 |
 | <a id="module-25fa9eafdd7e"></a>[EvaluativeIndependenceEquiv.lean](../lean-declarations/other-part-2.md#module-25fa9eafdd7e) | part 2 | 279 |
 | <a id="module-d7e43e1e0578"></a>[EvaluativeIndependenceLowerEquiv.lean](../lean-declarations/other-part-2.md#module-d7e43e1e0578) | part 2 | 128 |
 | <a id="module-4d46a6961ae7"></a>[FiniteBasisRefinementEquiv.lean](../lean-declarations/other-part-2.md#module-4d46a6961ae7) | part 2 | 165 |
@@ -98,11 +98,11 @@ This group's 170 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-538c26f5eb21"></a>[ModalExport.lean](../lean-declarations/other-part-2.md#module-538c26f5eb21) | part 2 | 91 |
 | <a id="module-0038dba36163"></a>[PredicateIterationExport.lean](../lean-declarations/other-part-2.md#module-0038dba36163) | part 2 | 43 |
 | <a id="module-889d62fb8fb0"></a>[ViabilityExport.lean](../lean-declarations/other-part-2.md#module-889d62fb8fb0) | part 2 | 142 |
-| <a id="module-046bccd2ec85"></a>[DiagonalIdealEquiv.lean](../lean-declarations/other-part-3.md#module-046bccd2ec85) | part 3 | 14 |
-| <a id="module-09acc13e3cb5"></a>[FirewallIdealEquiv.lean](../lean-declarations/other-part-3.md#module-09acc13e3cb5) | part 3 | 18 |
-| <a id="module-6c05ebd64799"></a>[GluingIdealEquiv.lean](../lean-declarations/other-part-3.md#module-6c05ebd64799) | part 3 | 11 |
-| <a id="module-5fcfe4070ace"></a>[ModalIdealEquiv.lean](../lean-declarations/other-part-3.md#module-5fcfe4070ace) | part 3 | 15 |
-| <a id="module-7f71cd352eff"></a>[OpenGrowthSeamLoopEquiv.lean](../lean-declarations/other-part-3.md#module-7f71cd352eff) | part 3 | 95 |
+| <a id="module-046bccd2ec85"></a>[DiagonalIdealEquiv.lean](../lean-declarations/other-part-2.md#module-046bccd2ec85) | part 2 | 14 |
+| <a id="module-09acc13e3cb5"></a>[FirewallIdealEquiv.lean](../lean-declarations/other-part-2.md#module-09acc13e3cb5) | part 2 | 18 |
+| <a id="module-6c05ebd64799"></a>[GluingIdealEquiv.lean](../lean-declarations/other-part-2.md#module-6c05ebd64799) | part 2 | 11 |
+| <a id="module-5fcfe4070ace"></a>[ModalIdealEquiv.lean](../lean-declarations/other-part-2.md#module-5fcfe4070ace) | part 2 | 15 |
+| <a id="module-7f71cd352eff"></a>[OpenGrowthSeamLoopEquiv.lean](../lean-declarations/other-part-2.md#module-7f71cd352eff) | part 2 | 95 |
 | <a id="module-6f2aaffcfed6"></a>[PersistenceIdealEquiv.lean](../lean-declarations/other-part-3.md#module-6f2aaffcfed6) | part 3 | 17 |
 | <a id="module-c06a5b8bce77"></a>[SeamLoopIdealEquiv.lean](../lean-declarations/other-part-3.md#module-c06a5b8bce77) | part 3 | 24 |
 | <a id="module-ae9d92c31206"></a>[DiagonalIdealExport.lean](../lean-declarations/other-part-3.md#module-ae9d92c31206) | part 3 | 7 |
@@ -170,6 +170,12 @@ This group's 170 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-143ecd3aed3c"></a>[TwoRoundGrid.lean](../lean-declarations/other-part-3.md#module-143ecd3aed3c) | part 3 | 3 |
 | <a id="module-3f7ba2898947"></a>[TwoRoundResponse.lean](../lean-declarations/other-part-3.md#module-3f7ba2898947) | part 3 | 2 |
 | <a id="module-89f448de7125"></a>[WholeReading.lean](../lean-declarations/other-part-3.md#module-89f448de7125) | part 3 | 6 |
+| <a id="module-827d08b1dc44"></a>[Alignment.lean](../lean-declarations/other-part-3.md#module-827d08b1dc44) | part 3 | 0 |
+| <a id="module-0112d0fdde72"></a>[CoAlignment.lean](../lean-declarations/other-part-3.md#module-0112d0fdde72) | part 3 | 15 |
+| <a id="module-885a29ba30b8"></a>[CoGovernance.lean](../lean-declarations/other-part-3.md#module-885a29ba30b8) | part 3 | 6 |
+| <a id="module-0b2cb0c8f772"></a>[Mechanistic.lean](../lean-declarations/other-part-3.md#module-0b2cb0c8f772) | part 3 | 10 |
+| <a id="module-13c79d6de5da"></a>[Refinement.lean](../lean-declarations/other-part-3.md#module-13c79d6de5da) | part 3 | 53 |
+| <a id="module-a3b845566cd5"></a>[ReflectiveAgency.lean](../lean-declarations/other-part-3.md#module-a3b845566cd5) | part 3 | 9 |
 | <a id="module-f5d0adacdb8a"></a>[Analysis.lean](../lean-declarations/other-part-3.md#module-f5d0adacdb8a) | part 3 | 0 |
 | <a id="module-44209691d7ef"></a>[Dynamics.lean](../lean-declarations/other-part-3.md#module-44209691d7ef) | part 3 | 32 |
 | <a id="module-663a9082367e"></a>[Operational.lean](../lean-declarations/other-part-3.md#module-663a9082367e) | part 3 | 113 |
@@ -186,6 +192,12 @@ This group's 170 modules are listed on 3 parts of about equal size, the largest 
 | <a id="module-afb3d57516e4"></a>[SituationOperator.lean](../lean-declarations/other-part-3.md#module-afb3d57516e4) | part 3 | 30 |
 | <a id="module-c25b251c3717"></a>[Unfolding.lean](../lean-declarations/other-part-3.md#module-c25b251c3717) | part 3 | 36 |
 | <a id="module-29a2e553d618"></a>[Witnesses.lean](../lean-declarations/other-part-3.md#module-29a2e553d618) | part 3 | 15 |
+| <a id="module-0913a3ddd021"></a>[Learning.lean](../lean-declarations/other-part-3.md#module-0913a3ddd021) | part 3 | 0 |
+| <a id="module-65d2484f1190"></a>[AttentionAndICL.lean](../lean-declarations/other-part-3.md#module-65d2484f1190) | part 3 | 17 |
+| <a id="module-87da3e10d04f"></a>[CompressionAndGrokking.lean](../lean-declarations/other-part-3.md#module-87da3e10d04f) | part 3 | 12 |
+| <a id="module-df3b3b12c2fd"></a>[RelationalGenesis.lean](../lean-declarations/other-part-3.md#module-df3b3b12c2fd) | part 3 | 42 |
+| <a id="module-c4b5fab754f2"></a>[ResidualAndNorm.lean](../lean-declarations/other-part-3.md#module-c4b5fab754f2) | part 3 | 13 |
+| <a id="module-3dbbc9ae6879"></a>[SuperpositionAndLoRA.lean](../lean-declarations/other-part-3.md#module-3dbbc9ae6879) | part 3 | 14 |
 | <a id="module-cf6bb3e552ae"></a>[Test.lean](../lean-declarations/other-part-3.md#module-cf6bb3e552ae) | part 3 | 0 |
 | <a id="module-206bcffb9729"></a>[Axioms.lean](../lean-declarations/other-part-3.md#module-206bcffb9729) | part 3 | 0 |
 | <a id="module-66f965e20ed2"></a>[Challenge.lean](../lean-declarations/other-part-3.md#module-66f965e20ed2) | part 3 | 12 |
