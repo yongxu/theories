@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from tools.research import merge_train
 
@@ -635,6 +636,101 @@ class MergeTrainTests(unittest.TestCase):
         self.assertEqual(ok_code, 0, ok_res)
         self.assertEqual(ok_res['status'], 'landed')
         self.assertTrue((self.root / 'normal.txt').is_file())
+
+    def test_resolve_conversation_owner_walks_child_to_root_and_persists_on_ticket(self) -> None:
+        conv_map = {
+            'child-1': {
+                'id': 'child-1',
+                'metadata': {
+                    'parentConversationId': 'root-1',
+                    'rootConversationId': 'root-1',
+                },
+                'annotations': {},
+                'state': {},
+            },
+            'root-1': {
+                'id': 'root-1',
+                'metadata': {'rootConversationId': 'root-1'},
+                'annotations': {'title': 'Main Session'},
+                'state': {'summary': 'Fallback summary'},
+            },
+        }
+        owner = merge_train.resolve_conversation_owner('child-1', fetcher=conv_map.get)
+        self.assertEqual(owner['conversation_id'], 'child-1')
+        self.assertEqual(owner['root_conversation_id'], 'root-1')
+        self.assertTrue(owner['is_child_session'])
+        self.assertEqual(owner['parent_conversation_id'], 'root-1')
+        self.assertEqual(owner['root_title'], 'Main Session')
+        self.assertEqual(owner['root_link'], '[Main Session](conversation://root-1)')
+
+        # Graceful fallback when fetcher fails or returns None, and empty when ID missing
+        def _boom(_cid: str) -> dict | None:
+            raise RuntimeError('ls offline')
+
+        orphan = merge_train.resolve_conversation_owner('orphan-1', fetcher=_boom)
+        self.assertEqual(orphan['root_conversation_id'], 'orphan-1')
+        self.assertFalse(orphan['is_child_session'])
+        self.assertEqual(merge_train.resolve_conversation_owner('', env={}), {})
+
+        # Verify enqueue persists root_conversation_id & owner_conversation onto ticket JSON
+        self._make_branch('feat-owned', {'owned.txt': 'ok\n'}, 'owned')
+        merge_train._CONVERSATION_OWNER_CACHE.clear()
+        with mock.patch.dict(
+            os.environ,
+            {
+                'ANTIGRAVITY_LS_ADDRESS': '127.0.0.1:1',
+                'ANTIGRAVITY_CSRF_TOKEN': 'tok',
+                'ANTIGRAVITY_CONVERSATION_ID': 'child-1',
+            },
+            clear=False,
+        ), mock.patch.object(
+            merge_train,
+            '_fetch_conversation_ls',
+            side_effect=lambda _addr, _csrf, cid, timeout=2.0: conv_map.get(cid),
+        ):
+            eq_res = merge_train.enqueue('feat-owned', here=self.root, row='OWN1')
+
+        self.assertTrue(eq_res['enqueued'])
+        ticket_data = json.loads(Path(eq_res['ticket_file']).read_text(encoding='utf-8'))
+        self.assertEqual(ticket_data['root_conversation_id'], 'root-1')
+        self.assertEqual(ticket_data['owner_conversation']['root_link'], '[Main Session](conversation://root-1)')
+        merge_train._CONVERSATION_OWNER_CACHE.clear()
+
+    def test_preflight_and_strict_enqueue_catch_anti_drift_violations(self) -> None:
+        lean_rel = 'experiments/integrated-correction/general-framework/generative-basis/lean/demo-pkg/Demo.lean'
+        bad_src = (
+            'namespace Demo\n'
+            'theorem bad_prem (_hUnused : True) : True := trivial\n'
+            'theorem bad_conj (a b c d : Prop) (ha : a) (hb : b) (hc : c) (hd : d) :\n'
+            '    a ∧ b ∧ c ∧ d :=\n'
+            '  ⟨ha, hb, hc, hd⟩\n'
+            'end Demo\n'
+        )
+        self._make_branch('feat-bad-lean', {lean_rel: bad_src}, 'bad lean gates')
+        pf_bad = merge_train.preflight_branch('feat-bad-lean', here=self.root)
+        self.assertFalse(pf_bad['clean'])
+        gates = {v['gate'] for v in pf_bad['anti_drift_violations']}
+        self.assertEqual(gates, {'gate2_unused_premise', 'gate3b_tuple_conjunction'})
+
+        strict_fail = merge_train.enqueue('feat-bad-lean', here=self.root, row='BL1', strict_clean=True)
+        self.assertFalse(strict_fail['enqueued'])
+        self.assertEqual(strict_fail['status'], 'preflight_failed')
+
+        good_src = (
+            'namespace Demo\n'
+            'theorem good_prem : True := trivial\n'
+            'theorem good_conj (a b c d : Prop) (ha : a) (hb : b) (hc : c) (hd : d) :\n'
+            '    a ∧ b ∧ c ∧ d := by\n'
+            '  have h1 : a ∧ b := ⟨ha, hb⟩\n'
+            '  exact ⟨h1.1, h1.2, hc, hd⟩\n'
+            'end Demo\n'
+        )
+        self._make_branch('feat-good-lean', {lean_rel: good_src}, 'good lean gates')
+        pf_good = merge_train.preflight_branch('feat-good-lean', here=self.root)
+        self.assertTrue(pf_good['clean'])
+        self.assertEqual(pf_good['anti_drift_violations'], [])
+        strict_ok = merge_train.enqueue('feat-good-lean', here=self.root, row='GL1', strict_clean=True)
+        self.assertTrue(strict_ok['enqueued'])
 
 
 if __name__ == '__main__':

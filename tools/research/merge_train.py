@@ -25,6 +25,8 @@ import subprocess
 import sys
 import tempfile
 import time
+from typing import Callable
+import urllib.request
 
 sys.dont_write_bytecode = True
 
@@ -33,6 +35,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DEFAULT_HOT_WORKTREE_REL = '.claude/worktrees/hc-train-auto'
 PY = (sys.executable, '-B', '-O')
+_LEAN_ROOT_REL = 'experiments/integrated-correction/general-framework/generative-basis/lean'
+_CONVERSATION_OWNER_CACHE: dict[tuple[str, str], dict] = {}
 HOTSPOT_GENERATED = frozenset({
     'sources/README.md',
     '_process/DIRECTIVE-INDEX.md',
@@ -407,6 +411,130 @@ def _active_hc1_trains(
     return active
 
 
+def _fetch_conversation_ls(addr: str, csrf: str, cid: str, timeout: float = 2.0) -> dict | None:
+    """Query the local Antigravity language server for conversation metadata."""
+    try:
+        req = urllib.request.Request(
+            f'http://{addr}/product.v1.ConversationService/GetConversation',
+            data=json.dumps({'conversationId': cid}).encode('utf-8'),
+            headers={
+                'Content-Type': 'application/json',
+                'Connect-Protocol-Version': '1',
+                'x-antigravity-csrf-token': csrf,
+            },
+            method='POST',
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def resolve_conversation_owner(
+    conversation_id: str | None = None,
+    *,
+    env: dict[str, str] | None = None,
+    timeout: float = 2.0,
+    fetcher: Callable[[str], dict | None] | None = None,
+) -> dict:
+    """Resolve a conversation ID (or `$ANTIGRAVITY_CONVERSATION_ID`) to its top-level root owner."""
+    env_map = os.environ if env is None else env
+    cid = (conversation_id or env_map.get('ANTIGRAVITY_CONVERSATION_ID') or '').strip()
+    if not cid:
+        return {}
+
+    addr = (env_map.get('ANTIGRAVITY_LS_ADDRESS') or '').strip()
+    csrf = (env_map.get('ANTIGRAVITY_CSRF_TOKEN') or '').strip()
+    if fetcher is None and (addr, cid) in _CONVERSATION_OWNER_CACHE:
+        return dict(_CONVERSATION_OWNER_CACHE[(addr, cid)])
+
+    def _safe_fetch(target_id: str) -> dict | None:
+        if fetcher is not None:
+            try:
+                res = fetcher(target_id)
+                return res if isinstance(res, dict) else None
+            except Exception:
+                return None
+        if addr and csrf:
+            return _fetch_conversation_ls(addr, csrf, target_id, timeout=timeout)
+        return None
+
+    conv = _safe_fetch(cid)
+    meta = (conv or {}).get('metadata') or {}
+    parent_id = str(meta.get('parentConversationId') or '').strip()
+    root_id = str(meta.get('rootConversationId') or '').strip() or cid
+    root_conv = _safe_fetch(root_id) if root_id != cid else conv
+    ann = (root_conv or {}).get('annotations') or {}
+    st = (root_conv or {}).get('state') or {}
+    raw_title = str(ann.get('title') or st.get('summary') or '').strip().replace('\n', ' ')
+
+    result: dict[str, object] = {
+        'conversation_id': cid,
+        'root_conversation_id': root_id,
+        'is_child_session': bool(parent_id) or (root_id != cid),
+    }
+    if parent_id:
+        result['parent_conversation_id'] = parent_id
+    if raw_title:
+        result['root_title'] = raw_title[:160]
+    result['root_link'] = f'[{raw_title[:80]}](conversation://{root_id})' if raw_title else f'conversation://{root_id}'
+
+    if fetcher is None:
+        _CONVERSATION_OWNER_CACHE[(addr, cid)] = dict(result)
+    return result
+
+
+def _preflight_anti_drift(source: Path, sha: str, changed: list[str]) -> list[dict]:
+    """Run read-only anti-drift checks (Gates 2, 3a, 3b, 3c) on changed active `.lean` files."""
+    prefix = f'{_LEAN_ROOT_REL}/'
+    lean_paths = [
+        p for p in changed
+        if p.startswith(prefix) and p.endswith('.lean') and '/.lake/' not in p
+    ]
+    if not lean_paths:
+        return []
+
+    from tools.research.tests import test_anti_drift_gates as adg
+
+    lake_proc = _git('show', f'{sha}:{_LEAN_ROOT_REL}/lakefile.toml', cwd=source, check=False)
+    active_src_dirs: set[str] | None = None
+    if lake_proc.returncode == 0 and lake_proc.stdout.strip():
+        active_src_dirs = set()
+        for block in lake_proc.stdout.split('[[lean_lib]]')[1:]:
+            m = re.search(r'(?m)^srcDir\s*=\s*"([^"]+)"', block)
+            if m:
+                sd = m.group(1)
+                if not sd.startswith('..') and sd not in adg.LEGACY_SRC_DIRS:
+                    active_src_dirs.add(sd)
+
+    pairs: list[tuple[str, str]] = []
+    for p in lean_paths:
+        rel = p[len(prefix):]
+        if active_src_dirs is not None:
+            if rel != 'GenerativeCore.lean' and not any(rel.startswith(f'{sd}/') for sd in active_src_dirs):
+                continue
+        show_proc = _git('show', f'{sha}:{p}', cwd=source, check=False)
+        if show_proc.returncode == 0:
+            pairs.append((rel, show_proc.stdout))
+    if not pairs:
+        return []
+
+    theorems = adg.scan_theorems(pairs)
+    decls = adg.scan_declarations(pairs)
+    violations: list[dict] = []
+    for rel, name in sorted(adg.find_underscore_premises(theorems) - adg.GRANDFATHERED_UNDERSCORE_PREMISES):
+        violations.append({'gate': 'gate2_unused_premise', 'file': rel, 'theorem': name})
+    for rel, line_no, name in adg.find_empty_firewall2(theorems):
+        if (rel, name) not in adg.GRANDFATHERED_EMPTY_FIREWALL2:
+            violations.append({'gate': 'gate3a_empty_firewall2', 'file': rel, 'line': line_no, 'theorem': name})
+    for rel, name in sorted(adg.find_tuple_conjunctions(theorems) - adg.GRANDFATHERED_TUPLE_CONJUNCTIONS):
+        violations.append({'gate': 'gate3b_tuple_conjunction', 'file': rel, 'theorem': name})
+    for rel, name in sorted(adg.find_new_firewall_boilerplate(decls)):
+        violations.append({'gate': 'gate3c_firewall_boilerplate', 'file': rel, 'declaration': name})
+    return violations
+
+
 def _preflight_resolved(
     source: Path,
     branch: str,
@@ -478,6 +606,8 @@ def _preflight_resolved(
             'order': int(om.group(1)),
         })
 
+    anti_drift = _preflight_anti_drift(source, sha, changed)
+
     report = {
         'branch': branch,
         'sha': sha[:12],
@@ -488,8 +618,9 @@ def _preflight_resolved(
         'rendered_files_count': len(rendered_all),
         'rendered_files_touched': rendered_all[:50],
         'new_paper_label_warnings': warnings,
+        'anti_drift_violations': anti_drift,
         'board_orders': board_orders,
-        'clean': (len(rendered_all) == 0 and len(warnings) == 0),
+        'clean': (len(rendered_all) == 0 and len(warnings) == 0 and len(anti_drift) == 0),
     }
     return report, changed
 
@@ -512,6 +643,7 @@ def _pending_batch_analysis(source: Path, main_sha: str, pending_tickets: list[d
             'order_collisions': [],
             'rendered_dirty_tickets': [],
             'paper_label_warnings': [],
+            'anti_drift_dirty_tickets': [],
         }
     gen_paths = _load_generated_manifest_paths(source, main_sha)
     allocated_slugs = _load_catalog_allocated_slugs(source, main_sha)
@@ -519,6 +651,7 @@ def _pending_batch_analysis(source: Path, main_sha: str, pending_tickets: list[d
     order_to_tickets: dict[int, list[str]] = {}
     rendered_dirty: list[dict] = []
     paper_warnings: list[dict] = []
+    anti_drift_dirty: list[dict] = []
 
     for ticket in pending_tickets:
         tid = str(ticket.get('id') or ticket.get('file') or ticket.get('branch') or '')
@@ -556,6 +689,12 @@ def _pending_batch_analysis(source: Path, main_sha: str, pending_tickets: list[d
                 'row': row,
                 'warnings': pf['new_paper_label_warnings'],
             })
+        if pf.get('anti_drift_violations'):
+            anti_drift_dirty.append({
+                'id': tid,
+                'row': row,
+                'violations': pf['anti_drift_violations'],
+            })
 
     overlaps_all = [
         {
@@ -577,6 +716,7 @@ def _pending_batch_analysis(source: Path, main_sha: str, pending_tickets: list[d
         'order_collisions': order_collisions,
         'rendered_dirty_tickets': rendered_dirty,
         'paper_label_warnings': paper_warnings,
+        'anti_drift_dirty_tickets': anti_drift_dirty,
     }
 
 
@@ -707,6 +847,7 @@ def enqueue(
     verify_cmds: list[str] | None = None,
     allow_lean: bool = False,
     strict_clean: bool = False,
+    owner_conversation_id: str | None = None,
 ) -> dict:
     source = main_checkout(here)
     common = git_common_dir(source)
@@ -734,6 +875,10 @@ def enqueue(
         'allow_lean': bool(allow_lean),
         'preflight': pf,
     }
+    owner_info = resolve_conversation_owner(owner_conversation_id)
+    if owner_info:
+        ticket['root_conversation_id'] = owner_info['root_conversation_id']
+        ticket['owner_conversation'] = owner_info
     target = qdirs['pending'] / f'{ticket_id}.json'
     _atomic_write_json(target, ticket)
     return {'enqueued': True, 'ticket_file': str(target), 'ticket': ticket, 'preflight': pf}
@@ -1733,6 +1878,9 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument('--limit', type=int, default=50, help='max unmerged peers to inspect')
     pr.add_argument('--include-trains', action='store_true', help='include antigravity/hc-train-* branches')
 
+    ro = sub.add_parser('resolve-owner', help='resolve a conversation ID (or $ANTIGRAVITY_CONVERSATION_ID) to its top-level rootConversationId and clickable link')
+    ro.add_argument('--conversation-id', help='conversation ID to resolve (defaults to $ANTIGRAVITY_CONVERSATION_ID)')
+
     eq = sub.add_parser('enqueue', help='queue a ready branch into <git-common-dir>/train-queue/pending/ (no main commit)')
     eq.add_argument('--branch', required=True, help='branch, tag, or commit SHA to enqueue')
     eq.add_argument('--row', help='optional board row ID (e.g. BO4)')
@@ -1741,6 +1889,7 @@ def main(argv: list[str] | None = None) -> int:
     eq.add_argument('--verify-cmd', action='append', default=[], help='optional command to run inside combined hot worktree')
     eq.add_argument('--allow-lean', action='store_true', help='permit Lean core-run trains')
     eq.add_argument('--strict-clean', action='store_true', help='refuse enqueue (exit 2) if preflight reports warnings or derived edits')
+    eq.add_argument('--owner-conversation-id', help='explicit conversation ID to resolve to rootConversationId (defaults to $ANTIGRAVITY_CONVERSATION_ID)')
 
     rn = sub.add_parser('run', help='merge, verify, and atomically fast-forward main')
     rn.add_argument('--branch', action='append', default=[], help='explicit branch/SHA to merge (repeatable)')
@@ -1783,6 +1932,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == 'peers':
             print(json.dumps(peers(base=args.base, limit=args.limit, include_trains=args.include_trains), ensure_ascii=False, indent=2))
             return 0
+        if args.command == 'resolve-owner':
+            print(json.dumps(resolve_conversation_owner(args.conversation_id), ensure_ascii=False, indent=2))
+            return 0
         if args.command == 'enqueue':
             res = enqueue(
                 args.branch,
@@ -1792,6 +1944,7 @@ def main(argv: list[str] | None = None) -> int:
                 verify_cmds=args.verify_cmd,
                 allow_lean=args.allow_lean,
                 strict_clean=args.strict_clean,
+                owner_conversation_id=args.owner_conversation_id,
             )
             print(json.dumps(res, ensure_ascii=False, indent=2))
             return 0 if res.get('enqueued', True) else 2
