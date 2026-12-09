@@ -224,7 +224,8 @@ theorem welch_crowded_regime_lower_bound {M d : ℕ} (hd : 0 < d) (hMd : d < M)
       congr 1
       refine Finset.sum_congr rfl fun i _ => sq (v i a)
     rw [hEq]
-    exact Finset.single_le_sum (fun b _ => sq_nonneg _) (Finset.mem_univ a)
+    exact Finset.single_le_sum
+      (fun b _ => sq_nonneg (∑ i : Fin M, v i a * v i b)) (Finset.mem_univ a)
   have hGramId :
       (∑ a : Fin d, ∑ b : Fin d, (∑ i : Fin M, v i a * v i b) ^ 2) =
         ∑ i : Fin M, ∑ j : Fin M, (eucDot (v i) (v j)) ^ 2 := by
@@ -240,16 +241,18 @@ theorem welch_crowded_regime_lower_bound {M d : ℕ} (hd : 0 < d) (hMd : d < M)
       unfold eucDot
       rw [sq, Finset.sum_mul_sum]
     simp_rw [hL, hR]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    calc ∑ a : Fin d, ∑ b : Fin d, ∑ j : Fin M, (v i a * v i b) * (v j a * v j b)
-        = ∑ a : Fin d, ∑ j : Fin M, ∑ b : Fin d, (v i a * v i b) * (v j a * v j b) := by
+    calc ∑ a : Fin d, ∑ b : Fin d, ∑ i : Fin M, ∑ j : Fin M, (v i a * v i b) * (v j a * v j b)
+        = ∑ a : Fin d, ∑ i : Fin M, ∑ b : Fin d, ∑ j : Fin M, (v i a * v i b) * (v j a * v j b) := by
           refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
-      _ = ∑ j : Fin M, ∑ a : Fin d, ∑ b : Fin d, (v i a * v i b) * (v j a * v j b) :=
+      _ = ∑ i : Fin M, ∑ a : Fin d, ∑ b : Fin d, ∑ j : Fin M, (v i a * v i b) * (v j a * v j b) :=
           Finset.sum_comm
-      _ = ∑ j : Fin M, ∑ a : Fin d, ∑ b : Fin d, (v i a * v j a) * (v i b * v j b) := by
-          refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun a _ =>
-            Finset.sum_congr rfl fun b _ => by ring
+      _ = ∑ i : Fin M, ∑ a : Fin d, ∑ j : Fin M, ∑ b : Fin d, (v i a * v i b) * (v j a * v j b) := by
+          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a _ => Finset.sum_comm
+      _ = ∑ i : Fin M, ∑ j : Fin M, ∑ a : Fin d, ∑ b : Fin d, (v i a * v i b) * (v j a * v j b) := by
+          refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      _ = ∑ i : Fin M, ∑ j : Fin M, ∑ a : Fin d, ∑ b : Fin d, (v i a * v j a) * (v i b * v j b) := by
+          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+            Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
   let offSum : ℝ := ∑ i : Fin M, ∑ j ∈ Finset.univ.erase i, (eucDot (v i) (v j)) ^ 2
   have hSplitDiag : ∑ i : Fin M, ∑ j : Fin M, (eucDot (v i) (v j)) ^ 2 = (M : ℝ) + offSum := by
     have hRow : ∀ i : Fin M,
@@ -271,7 +274,7 @@ theorem welch_crowded_regime_lower_bound {M d : ℕ} (hd : 0 < d) (hMd : d < M)
     linarith
   refine ⟨hMain, ?_⟩
   by_contra hAll
-  push_neg at hAll
+  push Not at hAll
   let B : ℝ := ((M : ℝ) - (d : ℝ)) / ((d : ℝ) * ((M : ℝ) - 1))
   have hOffLt : offSum < (M : ℝ) * ((M : ℝ) - 1) * B := by
     have hRowLt : ∀ i : Fin M,
@@ -357,7 +360,7 @@ theorem ropeRot2D_norm_sq (θ : ℝ) (x : Fin 2 → ℝ) :
     eucSqNorm (ropeRot2D θ x) = eucSqNorm x := by
   unfold eucSqNorm eucDot ropeRot2D
   rw [Fin.sum_univ_two, Fin.sum_univ_two]
-  simp only [if_pos rfl, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+  rw [if_pos (rfl : (0 : Fin 2) = 0), if_neg (by decide : (1 : Fin 2) ≠ 0)]
   have hTrig : Real.sin θ ^ 2 + Real.cos θ ^ 2 = 1 := Real.sin_sq_add_cos_sq θ
   linear_combination (x 0 ^ 2 + x 1 ^ 2) * hTrig
 
@@ -369,7 +372,7 @@ theorem ropeRot2D_dot (θ_q θ_k : ℝ) (q k : Fin 2 → ℝ) :
       (q 0 * k 1 - q 1 * k 0) * Real.sin (θ_q - θ_k) := by
   unfold eucDot ropeRot2D
   rw [Fin.sum_univ_two]
-  simp only [if_pos rfl, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+  rw [if_pos (rfl : (0 : Fin 2) = 0), if_neg (by decide : (1 : Fin 2) ≠ 0)]
   rw [Real.cos_sub, Real.sin_sub]
   ring
 
@@ -454,9 +457,9 @@ theorem rope_geometric_distractor_envelope {K : ℕ} {c₀ r : ℝ}
     induction n with
     | zero => simp
     | succ m ih =>
-      rw [Fin.sum_univ_castSucc, mul_add, ih]
+      rw [Fin.sum_univ_castSucc, mul_add]
       simp only [Fin.val_castSucc, Fin.val_last]
-      rw [pow_succ r m]
+      rw [ih, pow_succ r m]
       ring
   have hSumLe : ∑ k : Fin K, r ^ (k.1 + 1) ≤ r / (1 - r) := by
     have h1r : 0 < 1 - r := sub_pos.mpr hr1
@@ -486,20 +489,20 @@ theorem rope_prefix_crowding_blindness_wall {K : ℕ} (hK : 0 < K)
   have hInj : Function.Injective f := by
     intro a b hab
     ext
-    have := congrArg Fin.val hab
+    have hVal : a.1 + 1 = b.1 + 1 := congrArg Fin.val hab
     omega
   have hDistSum : (K : ℝ) * Real.exp s_dist ≤ ∑ i : Fin (K + 2), Real.exp (z i) := by
     have hKExp : (K : ℝ) * Real.exp s_dist = ∑ _k : Fin K, Real.exp s_dist := by
       simp [Finset.sum_const, nsmul_eq_mul]
     have hLeDist : ∑ _k : Fin K, Real.exp s_dist ≤ ∑ k : Fin K, Real.exp (z (f k)) :=
       Finset.sum_le_sum fun k _ => Real.exp_le_exp.mpr (hDist k)
-    have hImg : ∑ k : Fin K, Real.exp (z (f k)) =
-        ∑ i ∈ Finset.univ.image f, Real.exp (z i) :=
-      (Finset.sum_image (fun a _ b _ hab => hInj hab)).symm
+    have hImg : ∑ i ∈ Finset.univ.image f, Real.exp (z i) =
+        ∑ k : Fin K, Real.exp (z (f k)) :=
+      Finset.sum_image fun _ _ _ _ hab => hInj hab
     have hSub : ∑ i ∈ Finset.univ.image f, Real.exp (z i) ≤
         ∑ i : Fin (K + 2), Real.exp (z i) :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => (Real.exp_pos _).le)
-    exact hKExp ▸ (hLeDist.trans (hImg ▸ hSub))
+    linarith
   have hKPos : (0 : ℝ) < (K : ℝ) := Nat.cast_pos.mpr hK
   have hDenPos : 0 < (K : ℝ) * Real.exp s_dist := mul_pos hKPos (Real.exp_pos s_dist)
   have hSoftBound : attnFlow_softmax z 0 ≤ Real.exp (s_pre - s_dist) / (K : ℝ) := by
@@ -711,7 +714,7 @@ private theorem eucNorm_finset_sum_le {ι : Type*} {d : ℕ} (s : Finset ι)
   | empty => simp [eucNorm_zero]
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact (eucNorm_add_le _ _).trans (add_le_add_left ih _)
+    exact (eucNorm_add_le _ _).trans (add_le_add le_rfl ih)
 
 /-- **Coupled Transformer Block Norm/Spread Envelope & Feature-Overwrite Interference Wall
 (`coupled_transformer_block_envelope_and_overwrite_wall`):**
@@ -808,7 +811,7 @@ theorem coupled_transformer_block_envelope_and_overwrite_wall {N d w : ℕ}
     have hTri : eucNorm (X i₁ - X i₂) ≤
         eucNorm (Z i₁ - Z i₂) + (eucNorm (Z i₁ - X i₁) + eucNorm (Z i₂ - X i₂)) := by
       conv_lhs => rw [hEq]
-      exact (eucNorm_sub_le _ _).trans (add_le_add_left (eucNorm_sub_le _ _) _)
+      exact (eucNorm_sub_le _ _).trans (add_le_add le_rfl (eucNorm_sub_le _ _))
     linarith [hStepNorm i₁, hStepNorm i₂]
   have hOverwrite : ∀ (u : Fin d → ℝ) (i : Fin N) (τ_safe τ_crit δ_ow : ℝ),
       eucDot u (Z i - X i) ≤ -δ_ow →

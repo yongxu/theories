@@ -385,7 +385,7 @@ theorem neural_transformer_frontiers_unified_theorem :
           RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax z (Fin.last (K + 1)))) ∧
     ((∀ {n : ℕ} (S : Finset (Fin n)), S.card < n →
         ∑ σ : Fin n → Bool, bipolarParity n σ * bipolarMonomial S σ = 0) ∧
-      (∀ {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q) (T : ℕ) (target : Q → Prop),
+      (∀ {Q Sym : Type} (step : Q → Sym → Q) (q₀ : Q) (T : ℕ) (target : Q → Prop),
         ¬ Becoming.Kernel.Modal.FiberSplit
           (fun inp => cotUnfold step q₀ inp T)
           (fun inp => target (cotUnfold step q₀ inp T))) ∧
@@ -420,7 +420,7 @@ theorem neural_transformer_frontiers_unified_theorem :
     exact (post_decision_slot_dominates_prefix K z hPre hPost hDistSum).2
   · intro n S hCard
     exact cot_externalization_breaks_depth_wall.1 S hCard
-  · intro Q Σ step q₀ T target
+  · intro Q Sym step q₀ T target
     exact (cot_externalization_breaks_depth_wall.2.2 step q₀ T target).2.1
   · exact cot_unfaithful_scratchpad_fiberSplit_wall.1.1
   · intro r N hrN L
