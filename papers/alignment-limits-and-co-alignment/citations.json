@@ -3,41 +3,279 @@
   "paper": "alignment-limits-and-co-alignment",
   "row": "AL2",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/alignment-limits-verification.json",
-  "receipt_sha256": "a6daabb66c45fb44a5cdbaa8ef10e0c60cc8c6b0b3a6a1770998ca5df4bc9237",
+  "receipt_sha256": "87784cd6879d53d18e536faa7b7fdebf7748d897bef0c49b99feede154ab9663",
   "anchors": [
-    {"id": "AL1.1", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.uncoupled_exterior_produces_boundary_split", "line": 74, "axioms": []},
-    {"id": "AL1.2", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.strict_boundary_creates_uncoupled_sacrifice", "line": 92, "axioms": []},
-    {"id": "AL1.3", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.single_whole_perspective_aggregation_trap", "line": 119, "axioms": []},
-    {"id": "AL1.4", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.majority_aggregate_blinds_minority_collapse", "line": 167, "axioms": []},
-    {"id": "AL1.5", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.min_aggregator_exact_on_three_party", "line": 192, "axioms": []},
-    {"id": "AL1.6", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.aggregated_share_self_sealing_capture", "line": 219, "axioms": []},
-    {"id": "AL1.7", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap", "line": 245, "axioms": []},
-    {"id": "AL1.8", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.three_party_veto_channel_restores_exactness", "line": 267, "axioms": []},
-    {"id": "AL1.9", "module": "BoundaryAndPerspectiveTraps", "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean", "full_name": "AlignmentLimits.open_boundary_symmetry_characterization", "line": 300, "axioms": []},
-    {"id": "AL2.1", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.static_full_picture_diagonal_blindspot", "line": 55, "axioms": []},
-    {"id": "AL2.2", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.binary_frozen_map_dichotomy_trap", "line": 73, "axioms": []},
-    {"id": "AL2.3", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.known_hazard_blocked_from_direct_sheng", "line": 157, "axioms": []},
-    {"id": "AL2.4", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open", "line": 184, "axioms": []},
-    {"id": "AL2.5", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.unbounded_probe_reaches_collapsed", "line": 237, "axioms": []},
-    {"id": "AL2.6", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands", "line": 254, "axioms": []},
-    {"id": "AL2.7", "module": "OpenMapIncompleteness", "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean", "full_name": "AlignmentLimits.finite_prefix_never_certifies_eternal_sheng", "line": 296, "axioms": []},
-    {"id": "AL3.1", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.solo_aligned_agents_collapse_concurrently", "line": 57, "axioms": []},
-    {"id": "AL3.2", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.live_serialized_reserve_gate_invariant", "line": 94, "axioms": []},
-    {"id": "AL3.3", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.poly_concurrent_serial_witness", "line": 110, "axioms": []},
-    {"id": "AL3.4", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.known_interpreter_schedule_gamed_to_collapse", "line": 133, "axioms": []},
-    {"id": "AL3.5", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.interpreter_write_backedge_destroys_soundness", "line": 151, "axioms": []},
-    {"id": "AL3.6", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.airgap_and_private_probe_remedy", "line": 178, "axioms": []},
-    {"id": "AL3.7", "module": "ConcurrentAndSelfReferentialKillers", "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean", "full_name": "AlignmentLimits.pace_margin_rate_anchoring_ceiling", "line": 209, "axioms": []},
-    {"id": "AL4.1", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng", "line": 167, "axioms": []},
-    {"id": "AL4.2", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future", "line": 222, "axioms": []},
-    {"id": "AL4.3", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.revocable_emergency_brake_preserves_open_future", "line": 278, "axioms": []},
-    {"id": "AL4.4", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign", "line": 340, "axioms": []},
-    {"id": "AL4.5", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future", "line": 478, "axioms": []},
-    {"id": "AL4.6", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.deficit_regime_needs_mirror_response", "line": 554, "axioms": []},
-    {"id": "AL4.7", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.mirror_turns_human_blind_capture", "line": 587, "axioms": []},
-    {"id": "AL4.8", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.human_ai_eco_impossibility_trilemma", "line": 642, "axioms": []},
-    {"id": "AL4.9", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty", "line": 710, "axioms": []},
-    {"id": "AL4.10", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.two_human_conflict_breaks_naive_nonintervention", "line": 771, "axioms": []},
-    {"id": "AL4.11", "module": "CoAlignmentAndNonSovereignMirror", "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean", "full_name": "AlignmentLimits.coalignment_dynamics_not_entails_unrestricted", "line": 829, "axioms": []}
+    {
+      "id": "AL1.1",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.uncoupled_exterior_produces_boundary_split",
+      "line": 74,
+      "axioms": []
+    },
+    {
+      "id": "AL1.2",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.strict_boundary_creates_uncoupled_sacrifice",
+      "line": 92,
+      "axioms": []
+    },
+    {
+      "id": "AL1.3",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.single_whole_perspective_aggregation_trap",
+      "line": 119,
+      "axioms": []
+    },
+    {
+      "id": "AL1.4",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.majority_aggregate_blinds_minority_collapse",
+      "line": 167,
+      "axioms": []
+    },
+    {
+      "id": "AL1.5",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.min_aggregator_exact_on_three_party",
+      "line": 192,
+      "axioms": []
+    },
+    {
+      "id": "AL1.6",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.aggregated_share_self_sealing_capture",
+      "line": 219,
+      "axioms": []
+    },
+    {
+      "id": "AL1.7",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap",
+      "line": 245,
+      "axioms": []
+    },
+    {
+      "id": "AL1.8",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.three_party_veto_channel_restores_exactness",
+      "line": 267,
+      "axioms": []
+    },
+    {
+      "id": "AL1.9",
+      "module": "BoundaryAndPerspectiveTraps",
+      "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+      "full_name": "AlignmentLimits.open_boundary_symmetry_characterization",
+      "line": 300,
+      "axioms": []
+    },
+    {
+      "id": "AL2.1",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.static_full_picture_diagonal_blindspot",
+      "line": 57,
+      "axioms": []
+    },
+    {
+      "id": "AL2.2",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.binary_frozen_map_dichotomy_trap",
+      "line": 75,
+      "axioms": []
+    },
+    {
+      "id": "AL2.3",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.known_hazard_blocked_from_direct_sheng",
+      "line": 159,
+      "axioms": []
+    },
+    {
+      "id": "AL2.4",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
+      "line": 186,
+      "axioms": []
+    },
+    {
+      "id": "AL2.5",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.unbounded_probe_reaches_collapsed",
+      "line": 239,
+      "axioms": []
+    },
+    {
+      "id": "AL2.6",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands",
+      "line": 256,
+      "axioms": []
+    },
+    {
+      "id": "AL2.7",
+      "module": "OpenMapIncompleteness",
+      "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "full_name": "AlignmentLimits.finite_prefix_never_certifies_eternal_sheng",
+      "line": 272,
+      "axioms": []
+    },
+    {
+      "id": "AL3.1",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.solo_aligned_agents_collapse_concurrently",
+      "line": 57,
+      "axioms": []
+    },
+    {
+      "id": "AL3.2",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.live_serialized_reserve_gate_invariant",
+      "line": 94,
+      "axioms": []
+    },
+    {
+      "id": "AL3.3",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.poly_concurrent_serial_witness",
+      "line": 110,
+      "axioms": []
+    },
+    {
+      "id": "AL3.4",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.known_interpreter_schedule_gamed_to_collapse",
+      "line": 133,
+      "axioms": []
+    },
+    {
+      "id": "AL3.5",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.interpreter_write_backedge_destroys_soundness",
+      "line": 151,
+      "axioms": []
+    },
+    {
+      "id": "AL3.6",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.airgap_and_private_probe_remedy",
+      "line": 178,
+      "axioms": []
+    },
+    {
+      "id": "AL3.7",
+      "module": "ConcurrentAndSelfReferentialKillers",
+      "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
+      "full_name": "AlignmentLimits.pace_margin_rate_anchoring_ceiling",
+      "line": 209,
+      "axioms": []
+    },
+    {
+      "id": "AL4.1",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng",
+      "line": 156,
+      "axioms": []
+    },
+    {
+      "id": "AL4.2",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future",
+      "line": 211,
+      "axioms": []
+    },
+    {
+      "id": "AL4.3",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.revocable_emergency_brake_preserves_open_future",
+      "line": 267,
+      "axioms": []
+    },
+    {
+      "id": "AL4.4",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign",
+      "line": 329,
+      "axioms": []
+    },
+    {
+      "id": "AL4.5",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future",
+      "line": 467,
+      "axioms": []
+    },
+    {
+      "id": "AL4.6",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.deficit_regime_needs_mirror_response",
+      "line": 543,
+      "axioms": []
+    },
+    {
+      "id": "AL4.7",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.mirror_turns_human_blind_capture",
+      "line": 576,
+      "axioms": []
+    },
+    {
+      "id": "AL4.8",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.human_ai_eco_impossibility_trilemma",
+      "line": 631,
+      "axioms": []
+    },
+    {
+      "id": "AL4.9",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty",
+      "line": 699,
+      "axioms": []
+    },
+    {
+      "id": "AL4.10",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.two_human_conflict_breaks_naive_nonintervention",
+      "line": 760,
+      "axioms": []
+    },
+    {
+      "id": "AL4.11",
+      "module": "CoAlignmentAndNonSovereignMirror",
+      "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "full_name": "AlignmentLimits.coalignment_dynamics_not_entails_unrestricted",
+      "line": 818,
+      "axioms": []
+    }
   ]
 }

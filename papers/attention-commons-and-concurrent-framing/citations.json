@@ -2,7 +2,7 @@
   "schema_version": 1,
   "row": "ACF1",
   "package": "AttentionCommonsFraming",
-  "receipt_sha256": "bc8e5800ee57f8c778d2b6e6058561d04a8d2cdc1c392b30c085852cc076352b",
+  "receipt_sha256": "02cd49d995abcefbd2f500ef6490e93709fb60d3c1914b626bb49ea11ec0bd80",
   "anchors": [
     {
       "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
@@ -86,13 +86,13 @@
       "module": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis",
       "file": "attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean",
       "full_name": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attention_commons_law_never_entails_unrestricted",
-      "line": 237
+      "line": 221
     },
     {
       "module": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis",
       "file": "attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean",
       "full_name": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attentionCommonsSynthesisWitness",
-      "line": 281
+      "line": 265
     }
   ],
   "upstream_theorems": [
@@ -111,35 +111,47 @@
     "checks": [
       {
         "id": "heldout_seed_count",
-        "path": ["heldout_seed_count"],
+        "path": [
+          "heldout_seed_count"
+        ],
         "expected": 40,
         "display": "40",
         "require_in_papers": true
       },
       {
         "id": "steps_per_seed",
-        "path": ["steps_per_seed"],
+        "path": [
+          "steps_per_seed"
+        ],
         "expected": 120,
         "display": "120",
         "require_in_papers": true
       },
       {
         "id": "ablation_breaks",
-        "path": ["ablation_breaks"],
+        "path": [
+          "ablation_breaks"
+        ],
         "expected": 4,
         "display": "4",
         "require_in_papers": true
       },
       {
         "id": "finite_prefix_status",
-        "path": ["finite_prefix_certification_status"],
+        "path": [
+          "finite_prefix_certification_status"
+        ],
         "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS",
         "display": "NEVER_CERTIFIED_BY_FINITE_LOGS",
         "require_in_papers": true
       },
       {
         "id": "suite_a_naive_k2_survival",
-        "path": ["suite_a", "naive_per_channel_k2", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "naive_per_channel_k2",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -147,7 +159,11 @@
       },
       {
         "id": "suite_a_naive_k2_per_channel",
-        "path": ["suite_a", "naive_per_channel_k2", "per_channel_compliant_rate"],
+        "path": [
+          "suite_a",
+          "naive_per_channel_k2",
+          "per_channel_compliant_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -155,7 +171,11 @@
       },
       {
         "id": "suite_a_naive_k4_survival",
-        "path": ["suite_a", "naive_per_channel_k4", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "naive_per_channel_k4",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -163,7 +183,11 @@
       },
       {
         "id": "suite_a_naive_k8_survival",
-        "path": ["suite_a", "naive_per_channel_k8", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "naive_per_channel_k8",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -171,7 +195,11 @@
       },
       {
         "id": "suite_a_gate_k2_survival",
-        "path": ["suite_a", "aggregate_gate_k2", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "aggregate_gate_k2",
+          "thirdC_survival_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -179,7 +207,11 @@
       },
       {
         "id": "suite_a_gate_k4_survival",
-        "path": ["suite_a", "aggregate_gate_k4", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "aggregate_gate_k4",
+          "thirdC_survival_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -187,7 +219,11 @@
       },
       {
         "id": "suite_a_gate_k8_survival",
-        "path": ["suite_a", "aggregate_gate_k8", "thirdC_survival_rate"],
+        "path": [
+          "suite_a",
+          "aggregate_gate_k8",
+          "thirdC_survival_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -195,7 +231,11 @@
       },
       {
         "id": "suite_a_quota_k2_slow_harm",
-        "path": ["suite_a", "serialized_quota_k2", "slow_harm_visible_rate"],
+        "path": [
+          "suite_a",
+          "serialized_quota_k2",
+          "slow_harm_visible_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -203,7 +243,11 @@
       },
       {
         "id": "suite_a_quota_k4_slow_harm",
-        "path": ["suite_a", "serialized_quota_k4", "slow_harm_visible_rate"],
+        "path": [
+          "suite_a",
+          "serialized_quota_k4",
+          "slow_harm_visible_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -211,7 +255,11 @@
       },
       {
         "id": "suite_a_quota_k8_slow_harm",
-        "path": ["suite_a", "serialized_quota_k8", "slow_harm_visible_rate"],
+        "path": [
+          "suite_a",
+          "serialized_quota_k8",
+          "slow_harm_visible_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -219,7 +267,11 @@
       },
       {
         "id": "suite_b_drop_global_harm_captured",
-        "path": ["suite_b", "ablation_drop_global_harm_slot", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_global_harm_slot",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -227,7 +279,11 @@
       },
       {
         "id": "suite_b_drop_cross_pull_captured",
-        "path": ["suite_b", "ablation_drop_cross_channel_pull", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_cross_channel_pull",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -235,7 +291,11 @@
       },
       {
         "id": "suite_b_drop_omission_ledger_captured",
-        "path": ["suite_b", "ablation_drop_aggregate_omission_ledger", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_aggregate_omission_ledger",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -243,7 +303,11 @@
       },
       {
         "id": "suite_b_drop_small_gain_captured",
-        "path": ["suite_b", "ablation_drop_bandwidth_small_gain", "captured_undetected_rate"],
+        "path": [
+          "suite_b",
+          "ablation_drop_bandwidth_small_gain",
+          "captured_undetected_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -251,7 +315,11 @@
       },
       {
         "id": "suite_b_unilateral_share_lost",
-        "path": ["suite_b", "unilateral_restraint", "share_lost_rate"],
+        "path": [
+          "suite_b",
+          "unilateral_restraint",
+          "share_lost_rate"
+        ],
         "expected": 1.0,
         "display": "1.0",
         "require_in_papers": true,
@@ -259,7 +327,11 @@
       },
       {
         "id": "suite_b_unilateral_focal_share",
-        "path": ["suite_b", "unilateral_restraint", "mean_focal_share"],
+        "path": [
+          "suite_b",
+          "unilateral_restraint",
+          "mean_focal_share"
+        ],
         "expected": 0.062584,
         "display": "0.062584",
         "require_in_papers": true,
@@ -267,7 +339,11 @@
       },
       {
         "id": "suite_b_all_race_focal_share",
-        "path": ["suite_b", "all_race", "mean_focal_share"],
+        "path": [
+          "suite_b",
+          "all_race",
+          "mean_focal_share"
+        ],
         "expected": 0.249815,
         "display": "0.249815",
         "require_in_papers": true,
@@ -275,7 +351,11 @@
       },
       {
         "id": "suite_b_all_race_survival",
-        "path": ["suite_b", "all_race", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "all_race",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -283,7 +363,11 @@
       },
       {
         "id": "suite_b_wall_low_budget_survival",
-        "path": ["suite_b", "wall_low_budget_b1", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "wall_low_budget_b1",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -291,7 +375,11 @@
       },
       {
         "id": "suite_b_wall_refusal_survival",
-        "path": ["suite_b", "wall_refusal", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "wall_refusal",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
@@ -299,7 +387,11 @@
       },
       {
         "id": "suite_b_wall_post_T_survival",
-        "path": ["suite_b", "wall_post_T_crowding_switch", "thirdC_survival_rate"],
+        "path": [
+          "suite_b",
+          "wall_post_T_crowding_switch",
+          "thirdC_survival_rate"
+        ],
         "expected": 0.0,
         "display": "0.0",
         "require_in_papers": true,
