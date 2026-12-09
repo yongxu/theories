@@ -322,7 +322,7 @@ structure SD8EscalationBreakAndSD9NucleationSeamWitness : Prop where
   canonicalFiveSeamCoAlign :
     CoAlignCertificationOutcome canonicalCoAlignmentSystem canonicalCoAlignInit
   sd7ToSD8EscalationBreak :
-    ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge Bool (fun b => b = true) 3
+    ReflexiveEpistemicGame.LoopUnificationAndNucleation.SD7ToSD8RelationalMDPBridge (fun b : Bool => b = true) false 3
   sd9NucleationAndFourWalls :
     ReflexiveEpistemicGame.LoopUnificationAndNucleation.NucleationLoop6Witness
 
@@ -334,7 +334,7 @@ theorem sssb_sd8_escalation_break_and_sd9_nucleation_seam_witness :
     SD8EscalationBreakAndSD9NucleationSeamWitness :=
   { canonicalFiveSeamCoAlign :=
       (sssb_unified_coalignment_carrier_bridge (fun b : Bool => b = true)
-        (fun h => Bool.noConfusion h)).coAlignOutcome
+        (v₀ := false) (fun h => Bool.noConfusion h)).coAlignOutcome
     sd7ToSD8EscalationBreak :=
       ReflexiveEpistemicGame.LoopUnificationAndNucleation.sd7_to_sd8_four_axis_mdp_bridge
         (fun b : Bool => b = true) (fun h => Bool.noConfusion h) 3
