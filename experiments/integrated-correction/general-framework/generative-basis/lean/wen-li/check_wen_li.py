@@ -24,7 +24,7 @@ TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
-    "WenLi (Row WENLI1, 8-module 0-axiom Init-only Lean 4.30.0-rc2 package): "
+    "WenLi (Row WENLI1 + WENLI4 P3, 9-module 0-axiom Init-only Lean 4.30.0-rc2 package): "
     "Unifies the Four Intrinsic Laws (境 · 衡 · 迭 · 格) with 3-stage internal 名 and "
     "2-edge Anti-Cyc schema (StructEdge [S1] vs CalibratedEdge [S2]), the complete Eightfold "
     "Taxonomy (道 · 律 · 愿 · 法 · 术 · 器 · 验 · 名) plus eightfold_cycle_feedback, "
@@ -37,8 +37,12 @@ SCOPE = (
     "with TypedCoreTerm.toUCIC and evalCoreTerm_beta_sound/zeta_sound, exhaustive 7-arm "
     "termLawOrigin + clean-S1 smart ctors on untyped DaoliUCIC.Term, and StepReach initial-algebra "
     "induction stepReach_ind/base/step anchoring DeclKind inductive/ctor/recursor; full untyped "
-    "μCIC typechecker soundness remains in DaoliUCIC.CarneiroSoundness), downward bridge theorems to Becoming.Kernel.*, "
-    "Becoming.{FinitePrefixFirewall,EvaluativeIndependence}, DaoliNativeKernel, and "
+    "μCIC typechecker soundness remains in DaoliUCIC.CarneiroSoundness), native Law 1 境 fiber-bundle "
+    "gluing & holonomy obstruction (WenLi.GluingBundle: HorizonAtlas/LocalSection/GlobalSection/"
+    "PairwiseOverlapAgree/LocalTriviality/TwistHolonomy, downward GluedView fold, 0-axiom "
+    "MobiusTriCycle holonomy obstruction, zero-duplication Becoming.Context Glues/Specker/Square "
+    "bridges, and P1xP3 twisted_atlas_refutes_flat_lueV), downward bridge theorems to Becoming.Kernel.*, "
+    "Becoming.{FinitePrefixFirewall,EvaluativeIndependence,Context}, DaoliNativeKernel, and "
     "DaoliGrammar.FiniteBasisRefinement (EpistemicStatus <-> WFB1.TriState bijection), and "
     "the 6-case CliffScene + IronChainCase + TianXingJian + SeamLoop suite. "
     "Not proved (Rule 2 / 验 ⊭ / 独 ⊭): finite checks never certify eternal reality on external "
@@ -59,6 +63,7 @@ MODULES = [
     ("WenLi.Taxonomy", "wen-li/WenLi/Taxonomy.lean"),
     ("WenLi.Sealing", "wen-li/WenLi/Sealing.lean"),
     ("WenLi.UCICDerivation", "wen-li/WenLi/UCICDerivation.lean"),
+    ("WenLi.GluingBundle", "wen-li/WenLi/GluingBundle.lean"),
     ("WenLi.Pillars", "wen-li/WenLi/Pillars.lean"),
     ("WenLi.Cases", "wen-li/WenLi/Cases.lean"),
     ("WenLi", "wen-li/WenLi.lean"),

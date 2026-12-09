@@ -1,4 +1,5 @@
 import WenLi.Laws
+import WenLi.GluingBundle
 import Becoming.Kernel.Modal
 import Becoming.Kernel.DissipativeOpen
 import Becoming.Kernel.Enriched
@@ -18,7 +19,8 @@ with **zero edits** to any target module:
 1. **Four Pillars (`P1–P4`) → `Becoming.Kernel.*`:**
    - `P1` (`观与盲`): `p1_adjoint_gap_refutes_closed_cert`, `p1_lue_iff_exact_summary`;
    - `P2` (`存与耗`): `p2_gfp_viable_iff_modal_gfp`, `p2_cyclic_dissipative_viable`;
-   - `P3` (`合与阻`): `p3_gluing_crossed_refutes_total`, `p3_he_er_bu_tong_witness`;
+   - `P3` (`合与阻`): `p3_gluing_crossed_refutes_total`, `p3_he_er_bu_tong_witness`,
+     `p3_twisted_bundle_no_global_section`;
    - `P4` (`展与开`): `p4_diagonal_forces_stratification`, `p4_dao_ke_dao_homogeneous`.
 2. **Firewalls → `Becoming.FinitePrefixFirewall` & `Becoming.EvaluativeIndependence`:**
    - `bridge_finitePrefix_to_queV`, `bridge_evaluativeIndependence_to_wall2`.
@@ -113,6 +115,18 @@ theorem p3_he_er_bu_tong_witness :
      cases e₂ with
      | false => exact Bool.noConfusion (hEq.symm.trans hGlue)
      | true => exact Bool.noConfusion (hEq.symm.trans hGlue)⟩
+
+theorem p3_twisted_bundle_no_global_section :
+    (LocalTriviality mobiusAtlas ∧ PairwiseOverlapConsistent mobiusAtlas ∧ ¬ GlobalSection mobiusAtlas) ∧
+    (LocalTriviality speckerAtlas ∧ PairwiseOverlapConsistent speckerAtlas ∧ ¬ GlobalSection speckerAtlas) ∧
+    (LocalTriviality squareAtlas ∧ PairwiseOverlapConsistent squareAtlas ∧ ¬ GlobalSection squareAtlas) :=
+  ⟨mobius_tricycle_locally_valid_no_global,
+   ⟨specker_horizon_locally_valid_no_global.2.1,
+    specker_horizon_locally_valid_no_global.2.2.1,
+    specker_horizon_locally_valid_no_global.2.2.2.1⟩,
+   ⟨square_horizon_locally_valid_no_global.2.1,
+    square_horizon_locally_valid_no_global.2.2.1,
+    square_horizon_locally_valid_no_global.2.2.2⟩⟩
 
 theorem p4_diagonal_forces_stratification {A : Type u} {B : Type v}
     {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) :
