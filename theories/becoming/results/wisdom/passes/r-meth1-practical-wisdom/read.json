@@ -1,0 +1,21 @@
+{
+  "id": "r-meth1-practical-wisdom",
+  "owner": "METH1",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "Row METH1 (Milestone M2)",
+  "date": "2026-12-09",
+  "scope": "Expand curated wisdom node dt-practical-wisdom (经权与时中) from 7 to 24 entries, integrating the Buddhist Four Noble Truths diagnostic paradigm (苦·集·灭·道), Upāya / Raft Parable (筏喻), Wang Yangming 事上磨练, strategic gradient steering (因势利导), Zhuangzi 庖丁解牛, and the Stoic dichotomy of control.",
+  "method": "Searched existing store passes (r-wt-buddhist, r-wt-greek-roman, r-buddhist, r-fm1-aesthetic-mirror, r-sd1-strategic-struggle, r-wt-chinese-beyond) and git-tracked sources/ files first. Reused 6 existing stored sayings from r-wt-buddhist and r-wt-greek-roman by id without copying; added 8 newly stored verbatim sayings verified by SHA-256 and decoder against tracked sources/ files (FO1-S-DIAMOND.txt, chuanxilu-shang.json, chuanxilu-xia.json, BI1-S-SZ.txt, ZH1-S03.txt, tlg0557.tlg002.perseus-grc2.xml); used basis='recalled' (text='', non-empty eng/zho renderings, sense, and 'recalled; verbatim source text owed') for 3 passages without tracked primary files in sources/ (Majjhima Nikāya 22 Alagaddūpama Sutta, Shiji 65 因其势而利导之, Marcus Aurelius Meditations V.20). Every link carries 4-step relation reasoning under registry.json v7, sets checked=false awaiting independent blind second read, and preserves divergence under 二不推 (验 ⊭, 独 ⊭).",
+  "absent": [
+    "Majjhima Nikāya 22 (Alagaddūpama Sutta, Pali kullūpama raft simile): not present in sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/; held as basis='recalled' with renderings until Pali root JSON is tracked.",
+    "《史記》卷六十五〈孫子吳起列傳〉 (Sun Bin's 善戰者因其勢而利導之): juan 65 is not present in sources/world-traditions-texts/zh.wikisource.org/ (which holds juan 6, 30, 74, 129, 130); held as basis='recalled' with renderings while Sunzi BI1-S-SZ.txt provides stored classical parallels.",
+    "Marcus Aurelius, Meditations V.20 (τὸ ἐμπόδιον τῆς πράξεως προάγει τὴν πρᾶξιν): Greek primary text of Meditations is not tracked in sources/; held as basis='recalled' with renderings while Epictetus Enchiridion 1 and 8 provide stored Stoic texts."
+  ],
+  "summary": {
+    "en": "17 new links under curated node dt-practical-wisdom (bringing total entries from 7 to 24): 6 reusing stored sayings from r-wt-buddhist and r-wt-greek-roman, 8 newly stored verbatim sayings from tracked sources/, and 3 recalled sayings with explicit renderings and provenance notes. All 17 links read as divergence (distinguishing normative/soteriological commitments under 独 ⊭ and unproved dynamical claims under 验 ⊭) with checked=false pending blind second read.",
+    "zh": "在节点 dt-practical-wisdom（经权与时中）下新增 17 条链接（总数由 7 条扩至 24 条）：其中 6 条复用 r-wt-buddhist 与 r-wt-greek-roman 中已存原文说法，8 条自仓库已追踪 sources/ 文件提取逐字原文并附 SHA-256 校验，3 条因仓库未存原文而标为 recalled 并附中英译述与出处待补说明。全部 17 条链接依第 7 版关系定义四步审读判为 divergence（严格保留火墙二 独 ⊭ 下的规范/解脱剩余与火墙一 验 ⊭ 下的未证动力学主张），checked=false 待盲审复核。"
+  },
+  "recheck": []
+}

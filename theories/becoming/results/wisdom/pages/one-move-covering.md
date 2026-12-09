@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 3 | 0 | 1 | 0 | 3 | 0 | 1 of 4 |
+| 4 | 4 | 2 | 3 | 0 | 1 | 0 | 4 | 0 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -41,6 +41,14 @@ An independent line counts sayings that come from one another (translation, comm
   Aristotle, Nicomachean Ethics, VI.5, 4th century BCE; stored, verbatim through `tei` at `exact`; saying `s-greek-aristotle-practical-wisdom`, independent line s-greek-aristotle-practical-wisdom
   - rendering (eng, W. D. Ross): <span lang="eng">able to deliberate well</span>
   - **divergence**: Aristotle describes deliberating well about living well as a whole as a mark of practical wisdom, beyond deliberation about a particular end such as health. — The law proves when a goal can be ensured and, in its witnesses, that goals ensured separately need not be ensured together, which bears on the source's contrast between partial ends and the good life as a whole. The source gives a mark of a virtue and an end (living well as a whole) that no law defines; the account neither proves nor denies that such deliberation is wisdom. The record practical-judgment-under-living-significance takes its commitments as premises and gives no law to read this against. Version 7 re-read r-ur3-06: The separate-goal witness distinguishes ensuring two ends separately from ensuring them together, while the good life in the Greek passage supplies a standard for deliberation that neither move covering nor its witness specifies. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
+#### greek/stoic/epictetan
+
+- <span lang="grc-Grek">τὰ μέν ἐστιν ἐφʼ ἡμῖν, τὰ δὲ οὐκ ἐφʼ ἡμῖν</span>  
+  Epictetus, Handbook (compiled by Arrian), 1.1–5, late 1st–early 2nd century CE; stored, verbatim through `html` at `exact`; saying `s-greek-epictetus-control`, independent line s-greek-epictetus-control
+  - rendering (eng, Elizabeth Carter): <span lang="eng">Some things are in our control and others not.</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): ἐφʼ ἡμῖν vs οὐκ ἐφʼ ἡμῖν (dichotomy of control). — Step 1: speaks to partitioning what lies within an agent's own move/assent ('ἐφʼ ἡμῖν') from external boundary conditions outside its control ('οὐκ ἐφʼ ἡμῖν'). Step 2: characterizes externals normatively as 'weak, slavish, hindered, alien' and grounds Stoic freedom in limiting desire/aversion to one's own choice. Step 3: one-move-covering characterizes when an agent's moves ensure a goal across successors, while Stoic freedom and evaluative detachment lie outside dynamics under 独 ⊭ (what-the-dynamics-leave-open): divergence. (read by METH1 (Milestone M2, 2026-12-09))
   - not read by a second reader
 
 ### Standard Arabic (`arb`)

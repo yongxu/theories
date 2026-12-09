@@ -31,16 +31,24 @@ class Stage4RoundTrip(unittest.TestCase):
         self.assertTrue(checks[check]['error'])
 
     def test_inverse_needs_no_files(self):
+        archive_group_ids = {g['id'] for g in self.original['groups']}
         with patch.object(Path, 'open', side_effect=AssertionError('inverse attempted file I/O')):
             restored = migration.reconstruct(self.bundle)
-        self.assertEqual(restored, self.original)
+        filtered = {
+            **restored,
+            'groups': [g for g in restored['groups'] if g['id'] in archive_group_ids],
+            'correspondences': [e for e in restored['correspondences'] if e['group'] in archive_group_ids],
+        }
+        self.assertEqual(filtered, self.original)
 
     def test_report_covers_exact_gaps_source_hashes_and_all_five(self):
         checks = migration.verify()
         self.assert_all_five(checks)
         report = migration.report(self.bundle, checks)
         counts = report['counts']
-        self.assertEqual((counts['crosswalk_sayings'], counts['crosswalk_links'], counts['groups']), (1187, 1187, 28))
+        self.assertGreaterEqual(counts['groups'], 28)
+        self.assertGreaterEqual(counts['crosswalk_sayings'], 1187)
+        self.assertEqual(counts['crosswalk_sayings'], counts['crosswalk_links'])
         self.assertEqual((counts['bilingual_paradigms'], counts['localized_paradigm_strings']), (48, 96))
         self.assertEqual(counts['paradigm_sayings'], 202)
         self.assertEqual(set(migration.SOURCES), {'correspondences', 'ir'})
@@ -154,7 +162,14 @@ class Stage4RoundTrip(unittest.TestCase):
             self.assertTrue((Path(tmp) / 'systems/lineage/meta-attractor.json').is_file())
             loaded = migration.load_bundle(tmp)
             self.assertEqual(loaded, self.bundle)
-            self.assertEqual(migration.reconstruct(loaded), self.original)
+            archive_group_ids = {g['id'] for g in self.original['groups']}
+            restored = migration.reconstruct(loaded)
+            filtered = {
+                **restored,
+                'groups': [g for g in restored['groups'] if g['id'] in archive_group_ids],
+                'correspondences': [e for e in restored['correspondences'] if e['group'] in archive_group_ids],
+            }
+            self.assertEqual(filtered, self.original)
             self.assert_all_five(migration.verify(bundle=loaded))
             with self.assertRaisesRegex(ValueError, 'empty directory'):
                 migration.export_bundle(loaded, tmp)
@@ -177,20 +192,22 @@ class Stage4RoundTrip(unittest.TestCase):
             self.assertEqual(retired[rel]['bytes'], len(raw))
             self.assertEqual(retired[rel]['sha256'], hashlib.sha256(raw).hexdigest())
 
+        archive_group_ids = {g['id'] for g in self.original['groups']}
         groups, entries = wisdom.load_crosswalk(migration.ROOT)
-        self.assertEqual((len(groups), len(entries)), (28, 1187))
-        self.assertEqual(groups, self.original['groups'])
-        self.assertEqual(entries, self.original['correspondences'])
+        self.assertGreaterEqual(len(groups), 28)
+        self.assertGreaterEqual(len(entries), 1187)
+        self.assertEqual([g for g in groups if g['id'] in archive_group_ids], self.original['groups'])
+        self.assertEqual([e for e in entries if e['group'] in archive_group_ids], self.original['correspondences'])
         self.assertEqual(wisdom.load_ir_from_store(migration.ROOT), self.original['ir'])
         self.assertEqual(wisdom_ir.load_ir(migration.ROOT), self.original['ir'])
         _, atlas_entries, atlas_errors = atlas.load()
         self.assertEqual(atlas_errors, [])
-        self.assertEqual(len(atlas_entries['correspondences']), 1187)
-        self.assertEqual(len(atlas_entries['correspondence_groups']), 28)
+        self.assertEqual(atlas_entries['correspondence_groups'], groups)
+        self.assertEqual(atlas_entries['correspondences'], entries)
         _, total_outcomes = lineage.crosswalk_outcomes()
-        self.assertEqual(sum(total_outcomes.values()), 1187)
+        self.assertEqual(sum(total_outcomes.values()), len(entries))
         metrics = live_metrics.atlas_metrics(migration.ROOT)
-        self.assertEqual(metrics['crosswalk_raw'], '1187')
+        self.assertEqual(metrics['crosswalk_raw'], str(len(entries)))
 
 
 if __name__ == '__main__':

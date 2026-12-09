@@ -29,6 +29,8 @@
 - **审计 AI 评判者或训练流水线** → [评判者审计表单](USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) + [对齐基础](../ALIGNMENT-FOUNDATION.zh.md)
 - **检视锁定的制度样式** → 下文[共同生活中的锁定](#locks-in-shared-life) + [公共机构拟制案例](USES-EXAMPLES.zh.md#public-agency-platform-renewal)
 
+*实践方法论总桥：若需从观境、辨同异、诊病归因到择机行动与防自锁舍筏的完整五步排查线索（连接[第八章方法论（英文）](../chapters/08-METHOD.md)与本页，不复述定理），见[观境·诊病·行动方法论](PRACTICAL-METHODOLOGY.zh.md)。*
+
 **你可以停在这里**，直接跳往任一路径。贯穿全图，因果诊断与伦理承诺始终分开。请问三个问题：*什么在维持它？损失能否及时传到决策并使其转向？即使该损失永远不会回来，决策者是否仍将它算在内？* 动力学在模型上回答前两个问题。给定立场（`p : Pos`）、形成（`f : F`）与一条可满足的纯动力学律，没有任何这样的律会对一切意义赋值蕴涵 `Unrestricted`（`ReadsOnlyDynamics.not_entails`，[07 §1](../chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）。将单向损失也算在内，是为生命、为生生（AI 也在其中）而提出的，并非由动力学所蕴涵。
 
 <a id="field-by-field"></a>
@@ -139,4 +141,4 @@
 <a id="what-this-page-does"></a>
 ## 本页做什么
 
-从所链接的所属之处汇集读者今天就能用到的部分：一份五分钟导读、各领域看到的程度、五类制度锁定与出路机制、模型出路与实例；不增添任何新定理（[审查包](../review/README.zh.md)）。
+从所链接的所属之处汇集读者今天就能用到的部分：一份五分钟导读、各领域看到的程度、五类制度锁定与出路机制、模型出路与实例；不增添任何新定理（[审查包](../review/README.zh.md)）。中文实践方法论总桥另见[观境·诊病·行动方法论](PRACTICAL-METHODOLOGY.zh.md)。

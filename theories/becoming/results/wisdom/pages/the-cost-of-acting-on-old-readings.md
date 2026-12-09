@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 4 | 0 | 1 | 0 | 3 | 0 | 3 of 4 |
+| 7 | 7 | 1 | 7 | 0 | 1 | 0 | 6 | 0 | 3 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -25,6 +25,15 @@ An independent line counts sayings that come from one another (translation, comm
 
 ### Literary Chinese (`lzh`)
 
+#### buddhist/prajnaparamita/vajracchedika
+
+- <span lang="lzh-Hant">汝等比丘，知我說法，如筏喻者，法尚應捨，何況非法。</span>  
+  《金剛般若波羅蜜經》, T08n0235，如筏喻者（鳩摩羅什譯）, Kumārajīva translation, c. 402 CE; stored, verbatim through `raw` at `exact`; saying `s-meth1-diamond-raft-parable`, independent line s-meth1-diamond-raft-parable
+  - rendering (eng, METH1 working rendering): <span lang="eng">Bhikṣus, understand my teaching of the Dharma as like a raft: even the Dharma is to be relinquished, how much more so what is not-Dharma.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">比丘们，应当知道我所说的法如同渡河的木筏；连正法尚且应当舍弃，何况非法呢？</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 如筏喻者，法尚應捨（工具性法则不作终极执取）. — Step 1: speaks to treating a rule or teaching as a provisional crossing instrument rather than an unchangeable absolute, matching the dynamical limits of holding onto old readings/routes when conditions shift or revision dominates. Step 2: issues a monastic precept ('even Dharma is to be relinquished') grounded in non-attachment and emptiness of dharma-marks. Step 3: formal laws establish when keeping an old reading/route falls short against revision (a-reading-informed-and-revalued, when-no-route-stands-above-a-revision), while non-attachment precepts lie outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
 #### chinese/confucian/mencian
 
 - <span lang="lzh-Hans">子莫‘执中’，执中为近之。执中无权，犹执一也。所恶执一者，为其贼道也，举一而废百也。</span>  
@@ -40,6 +49,24 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">The noble person keeps the mean; the petty person goes against it. The noble person&#x27;s mean is being timely in the mean; the petty person&#x27;s is having no restraint.</span>
   - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 时中. — Step 2: 时中, the mean that moves with the time, is part of the law that an act must move with the course (late_reading_margin_iff, a case of ReadingAge's drift-times-age law). What remains is a contrast of bearers and virtue: the gentleman keeps the mean in time, the petty man is without restraint. Step 3: adds, denies nothing: divergence. Earlier marked scope, as the second reader judged. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
+
+#### chinese/military/sunzi
+
+- <span lang="lzh-Hant">水因地而制行，兵因敵而制勝。故兵無成勢，無恒形，能因敵變化而取勝者，謂之神。</span>  
+  《孫子兵法》, 虛實第六（水因地而制行）, Late Spring and Autumn / Warring States, c. 5th–4th c. BCE; stored, verbatim through `raw` at `exact`; saying `s-meth1-sunzi-water-channel`, independent line s-meth1-sunzi-water-channel
+  - rendering (eng, METH1 working rendering): <span lang="eng">Water shapes its course according to the terrain; an army secures victory according to the adversary. Therefore warfare has no fixed momentum and no permanent form; one who can win by adapting to the adversary&#x27;s changes is called marvellous.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">水顺着地形决定流向，用兵顺着敌情制定胜策。因此没有一成不变的定势或常形；能随境况变化而制胜的，称之为神。</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 無成勢，無恒形，因敵變化而取勝. — Step 1: directly speaks to dt-practical-wisdom's core point — no fixed posture or frozen rule ('無成勢，無恒形') suffices across shifting terrain and adversaries; action must track observed configuration ('因地而制行', '因敵變化'). Step 2: adds praise ('謂之神') and military victory framing. Step 3: formal laws prove fixed rules fail on moving courses (d > 0) and across split fibers, while military victory and the praise term '神' remain outside bare dynamics: divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
+
+#### chinese/neo-confucian/wang-yangming
+
+- <span lang="lzh-Hant">人須在事上磨，方立得住，方能靜亦定，動亦定。</span>  
+  王守仁《傳習錄》上, 第23條（陸澄錄）, 16th century CE (1518); stored, verbatim through `mediawiki` at `ws-even`; saying `s-meth1-yangming-shishang-molian`, independent line s-meth1-yangming-shishang-molian
+  - rendering (eng, METH1 working rendering): <span lang="eng">One must polish and refine oneself in actual affairs; only thus can one stand firm, and only thus can one remain settled both in stillness and in action.</span>
+  - rendering (zho, METH1 working rendering): <span lang="zho">人必须在具体的行事与现实应对中磨砺工夫，才能真正站得住，才能在静处与动处皆保持安定不乱。</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 事上磨（于行动与反馈中炼成判断，非孤立静养）. — Step 1: speaks to testing and refining practical judgment in lived encounters rather than relying on detached static rules ('徒知養靜，臨事便要傾倒'). Step 2: asserts a Neo-Confucian self-cultivation imperative ('人須在事上磨', '克己工夫') and inner equipoise ('靜亦定，動亦定'). Step 3: formal laws show that unprobed fixed acts fail under drift and active inquiry/practice rounds require live execution and feedback, while moral self-cultivation remains outside dynamics (独 ⊭): divergence. (read by METH1 (Milestone M2, 2026-12-09))
+  - not read by a second reader
 
 #### chinese/statecraft/qingzhong
 

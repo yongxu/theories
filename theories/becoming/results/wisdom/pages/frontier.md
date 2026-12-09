@@ -13,7 +13,7 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | agreement | 46 | 4% |
 | scope | 214 | 19% |
 | situational | 17 | 2% |
-| divergence | 682 | 62% |
+| divergence | 699 | 63% |
 | contrary-reading | 9 | 1% |
 | no-counterpart | 133 | 12% |
 
@@ -21,26 +21,27 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 
 | Divergence kind | Meaning | Links | Share of divergence |
 |---|---|---:|---:|
-| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 379 | 55.6% |
-| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 230 | 33.7% |
-| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 72 | 10.6% |
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 384 | 54.9% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 232 | 33.2% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 82 | 11.7% |
 | `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.1% |
 
 ### Open Dynamical Frontier triage (`理 ⊢` vs. `验 ⊭` vs. metaphysical)
 
 | Triage subkind | Meaning | Links | Share of open-dyn |
 |---|---|---:|---:|
-| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 25.5% |
-| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 147 | 48.7% |
-| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 25.8% |
+| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 24.5% |
+| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 147 | 46.8% |
+| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 24.8% |
+| `untriaged` | Not yet triaged (`unmapped_yet`) | 12 | 3.8% |
 
 ### Saying-level deduplicated frontier (append-only relink-aware)
 
 | Slice | Raw link rows | Unique sayings | Superseded by relink | Active sayings |
 |---|---:|---:|---:|---:|
-| Open dynamical frontier (`unproved-dynamics` + `mixed`) | 302 | 264 | — | 264 |
+| Open dynamical frontier (`unproved-dynamics` + `mixed`) | 314 | 276 | — | 276 |
 | Dynamics `open-mechanism` queue | 77 | 69 | 23 | 46 |
-| `no-counterpart` (`open-mechanism` active) | — | 133 | 19 | 2 |
+| `no-counterpart` (`open-mechanism` active) | — | 133 | 21 | 2 |
 | Combined active `open-mechanism` sayings | — | — | — | 48 |
 
 ## Each wisdom node: how much of it the laws prove
@@ -55,9 +56,9 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 | [w-reversal](w-reversal.md) | in-part | 33 | 7 | 43 | 4 | 30 | 2 | 0 |
 | [w-measure](w-measure.md) | in-part | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
 | [w-repair](w-repair.md) | in-part | 25 | 9 | 28 | 2 | 22 | 1 | 2 |
+| [dt-practical-wisdom](dt-practical-wisdom.md) | in-part | 24 | 7 | 24 | 1 | 21 | 0 | 2 |
 | [w-aesthetic-mirror-and-learning](w-aesthetic-mirror-and-learning.md) | in-part | 9 | 3 | 9 | 2 | 7 | 0 | 0 |
 | [dt-ending-and-letting-go](dt-ending-and-letting-go.md) | in-part | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
-| [dt-practical-wisdom](dt-practical-wisdom.md) | in-part | 7 | 4 | 7 | 1 | 4 | 0 | 2 |
 | [dt-flourishing-beyond-continuing](dt-flourishing-beyond-continuing.md) | in-part | 4 | 2 | 8 | 0 | 8 | 0 | 0 |
 
 ## The laws the sayings say most beside
@@ -68,29 +69,29 @@ Laws that many sayings bear on but most of which they say more than, or other th
 |---|---:|---:|---:|---:|
 | [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 61 | 1 | 58 | 2 |
 | [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../../records/wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 27 | 0 | 27 | 0 |
+| [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 25 | 0 | 25 | 0 |
 | [strategic-struggle-coalition-and-asymmetric-games](../../records/strategic-struggle-coalition-and-asymmetric-games.md) | 27 | 3 | 24 | 0 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 26 | 5 | 21 | 0 |
-| [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 21 | 0 | 21 | 0 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 25 | 5 | 19 | 0 |
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
+| [when-to-inquire-and-when-to-respond](../../records/when-to-inquire-and-when-to-respond.md) | 21 | 6 | 15 | 0 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
 | [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 12 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
+| [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 15 | 4 | 11 | 0 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
 | [selection-through-couplings](../../records/selection-through-couplings.md) | 14 | 5 | 9 | 0 |
 | [a-pattern-lasts-through-passing](../../records/a-pattern-lasts-through-passing.md) | 8 | 0 | 8 | 0 |
 | [a-pool-read-by-its-majority](../../records/a-pool-read-by-its-majority.md) | 8 | 0 | 8 | 0 |
+| [aesthetic-mirror-frustration-and-cognitive-learning](../../records/aesthetic-mirror-frustration-and-cognitive-learning.md) | 10 | 2 | 8 | 0 |
 | [basins-of-a-determined-law](../../records/basins-of-a-determined-law.md) | 9 | 0 | 8 | 1 |
 | [learned-procedure-transmission](../../records/learned-procedure-transmission.md) | 8 | 0 | 8 | 0 |
 | [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) | 10 | 1 | 8 | 0 |
 | [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 15 | 7 | 8 | 0 |
 | [reviewers-count-by-independent-causes](../../records/reviewers-count-by-independent-causes.md) | 12 | 4 | 8 | 0 |
-| [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 12 | 4 | 8 | 0 |
-| [aesthetic-mirror-frustration-and-cognitive-learning](../../records/aesthetic-mirror-frustration-and-cognitive-learning.md) | 9 | 2 | 7 | 0 |
 | [giving-that-waits-on-giving](../../records/giving-that-waits-on-giving.md) | 10 | 3 | 7 | 0 |
 | [non-possessive-support](../../records/non-possessive-support.md) | 8 | 1 | 7 | 0 |
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
-| [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 14 | 7 | 7 | 0 |
 
 ## Regions of the laws' maps no saying is placed on
 

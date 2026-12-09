@@ -26,7 +26,7 @@
 | greek/presocratic/heraclitean | 12 | 12 | 13 |
 | greek/presocratic/milesian | 1 | 1 | 1 |
 | greek/pyrrhonist | 6 | 6 | 7 |
-| greek/stoic/epictetan | 2 | 2 | 2 |
+| greek/stoic/epictetan | 3 | 3 | 4 |
 | greek/stoic/hieroclean | 1 | 1 | 1 |
 
 ## greek/biography/plutarchan
@@ -971,6 +971,7 @@ Original text owed
 
 - `s-greek-epictetus-control` · independent line `s-greek-epictetus-control` · [grc](../by-language/grc.md)
 - Source: Epictetus, Handbook (compiled by Arrian), 1.1–5, Heinrich Schenkl, Teubner, 1916, Greek (Perseus)
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — ἐφʼ ἡμῖν vs οὐκ ἐφʼ ἡμῖν (dichotomy of control)
 - [one-move-covering](../one-move-covering.md) · **scope** · **checked** by a second reader — Owning a choice versus being able to secure the external outcome.
 
 <span lang="grc-Grek">ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα· οἷον ὁ θάνατος οὐδὲν δεινόν (ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο), ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν.</span>
@@ -978,6 +979,12 @@ Original text owed
 - `s-greek-epictetus-death-judgment` · independent line `s-greek-epictetus-death-judgment` · [grc](../by-language/grc.md)
 - Source: Epictetus, Handbook (compiled by Arrian), 5, Elizabeth Carter, English translation
 - [dt-ending-and-letting-go](../dt-ending-and-letting-go.md) · **divergence** · **checked** by a second reader
+
+<span lang="grc-Grek">μὴ ζήτει τὰ γινόμενα γίνεσθαι ὡς θέλεις, ἀλλὰ θέλε τὰ γινόμενα ὡς γίνεται καὶ εὐροήσεις.</span>
+
+- `s-meth1-epictetus-enchiridion-8` · independent line `s-meth1-epictetus-enchiridion-8` · [grc](../by-language/grc.md)
+- Source: Epictetus, Handbook (compiled by Arrian), 8
+- [dt-practical-wisdom](../dt-practical-wisdom.md) · **divergence** · not read by a second reader — θέλε τὰ γινόμενα ὡς γίνεται (accepting fixed boundary conditions)
 
 
 ## greek/stoic/hieroclean
