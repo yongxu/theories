@@ -13884,6 +13884,46 @@
         "theories/becoming/topics/IMMANENT-CAUSAL-CHAIN.zh.md"
       ]
     },
+    "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.md": {
+      "title": "Continuous Stochastic Nucleation, Volterra Open Carriers, & Coordinate-Free Spectral Emergence (`Item12ScopePhaseBoundary`, Row `IT12G`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/continuous-nucleation-volterra-emergence-lab/PROTOCOL.md",
+        "experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousOneWayFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
+    "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md": {
+      "title": "连续随机成核、Volterra 开放载体与无坐标谱毯涌现（`Item12ScopePhaseBoundary`，看板行 `IT12G`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/continuous-nucleation-volterra-emergence-lab/PROTOCOL.md",
+        "experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousOneWayFirewall.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CruxAndInvarianceDissection.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
     "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md": {
       "title": "Continuum Spacetime Emergence & 4D Viability Selection (`CONTINUUM-SPACETIME-EMERGENCE` · `CFP11`)",
       "local_links": [
@@ -15423,6 +15463,7 @@
       "local_links": [
         "OPEN-QUESTIONS.md",
         "THEWAY.md",
+        "experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md",
         "experiments/endogenous-order-escape-lab/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
@@ -15436,6 +15477,7 @@
         "experiments/item12-crux-genesis-menu-lab/RESULTS.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md"
       ]
@@ -15445,6 +15487,7 @@
       "local_links": [
         "OPEN-QUESTIONS.md",
         "THEWAY.md",
+        "experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md",
         "experiments/endogenous-order-escape-lab/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
@@ -15458,6 +15501,7 @@
         "experiments/item12-crux-genesis-menu-lab/RESULTS.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md"
       ]
@@ -15868,6 +15912,7 @@
         "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
         "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
+        "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
       ]
     },
@@ -15895,6 +15940,7 @@
         "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
         "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
+        "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
@@ -16313,6 +16359,7 @@
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
         "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
+        "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
       ]
     },
@@ -16339,6 +16386,7 @@
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
         "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
+        "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
@@ -16802,6 +16850,58 @@
         "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
         "theories/meta-attractor/COMMON-ORGANIZATION.md",
         "theories/meta-attractor/README.md"
+      ]
+    },
+    "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.md": {
+      "title": "Strong Wall 2 Wave 3: 4D BMS Corner Algebra, Radiative Spin-2 Shear, Coherent Raychaudhuri Bounce & Self-Consistent Causal Superposition (`SW3` · `MultiObserverQRFGluing`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/BMSEdgeModesAndShear.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
+        "experiments/pga4-interacting-manybody-qnec/RESULTS.md",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/RESULTS.json",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/RESULTS.md",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/preregistered_predictions.json",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/sw3_raychaudhuri_bms_lab.py",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/test_sw3_lab.py",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
+        "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.zh.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
+      ]
+    },
+    "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.zh.md": {
+      "title": "强 Wall 2 第三波：4D BMS 边角代数、辐射自旋-2 剪切、相干 Raychaudhuri 反弹与自洽因果叠加（`SW3` · `MultiObserverQRFGluing`）",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/BMSEdgeModesAndShear.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SelfConsistentCausalSuperposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
+        "experiments/pga4-interacting-manybody-qnec/RESULTS.md",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/RESULTS.json",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/RESULTS.md",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/preregistered_predictions.json",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/sw3_raychaudhuri_bms_lab.py",
+        "experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/test_sw3_lab.py",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
+        "theories/becoming/topics/STRONG-WALL2-BMS-SHEAR-AND-COHERENT-BOUNCE.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
     "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md": {
