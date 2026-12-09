@@ -6,16 +6,26 @@ import RemainingFormalClosures.Item8SplitMergeIdentity
 import RemainingFormalClosures.Item9DescendantCoupling
 import RemainingFormalClosures.Item10MultiStepBeyondOptima
 import RemainingFormalClosures.Item11ConditionedLifting
+import RemainingFormalClosures.Item1FrontierScaleLift
+import RemainingFormalClosures.Item12BlanketDelayNucleation
 
 /-!
-# RemainingFormalClosures — Local Formal Closures for `08-METHOD.md` Items 2, 8, 9, 10, & 11 (`Row I2891011`)
+# RemainingFormalClosures — Local Formal Closures for `08-METHOD.md` Items 1, 2, 8, 9, 10, 11, & 12 (`Row I2891011` + `Row RFC2`)
 
 Strictly `0`-axiom (`[]`), `Init`-only (`mathlib: false`) `L1` package (`0` `propext`, `0`
 `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings; zero `Mathlib`, zero
-`UniversalKernel`, zero `QuantumOperatorLayer`), closing the remaining five local formal open
-items in `08-METHOD.md` (`#open-items-ranked`):
+`UniversalKernel`, zero `QuantumOperatorLayer`), closing the local formal open items in
+`08-METHOD.md` (`#open-items-ranked`):
 
-1. **`RemainingFormalClosures.Item2GenerativeLiving` (`08-METHOD.md` Item 2):**
+1. **`RemainingFormalClosures.Item1FrontierScaleLift` (`Row RFC2`, `08-METHOD.md` Item 1):**
+   - Lifts all remaining K3-missed `Web.frontier_*` & `Web.Next.frontier_ends_drawn_first` horizon
+     laws and `Flow.change_recurs_iff` onto arbitrary feasible non-anticipating `ExchangeLaw`
+     (`law.withAct`) and `World.withRest`.
+   - Builds the scale-polymorphic horizon-frontier mother layer over arbitrary
+     `(Interchange + RightCancellative)` `OrderedScale`, separating `RfcArchimedeanScale`
+     (`natOrderedScale`) exhaustion from constructive dense `rfcDenseScale` Zeno survival
+     (`dense_scale_frontier_escapes_fixed_quantum_wall`).
+2. **`RemainingFormalClosures.Item2GenerativeLiving` (`08-METHOD.md` Item 2):**
    - Incorporates a further-generation component `FurtherGen` into `living` alongside alternative
      readings of "more" (`GenerativeCountMore`, `LexGenMore`).
    - Proves `paths_one_object_iff_all_living` (exact `iff` compatibility boundary of
@@ -23,7 +33,7 @@ items in `08-METHOD.md` (`#open-items-ranked`):
      (K6 preservation on generative widenings), `lexGenMore_iff_widens_of_all_gen`, and sharp
      `SterileBystander` counterexample walls (`gen_living_breaks_unrestricted_converse`,
      `widens_not_gen_extension_wall`, `other_more_separates_from_widens_wall`).
-2. **`RemainingFormalClosures.Item8SplitMergeIdentity` (`08-METHOD.md` Item 8):**
+3. **`RemainingFormalClosures.Item8SplitMergeIdentity` (`08-METHOD.md` Item 8):**
    - Instantiates `Becoming.RelationalIdentity` (`Reidentify.Keeps`, `continuations_coset`,
      `fixed_iff_orbit`) directly on a `World`'s informational & organizational relations
      (`worldOrgRel`: `requires`, `draws`, `give`-feeding, coupling, active self), proving
@@ -99,6 +109,8 @@ open Item8SplitMergeIdentity
 open Item9DescendantCoupling
 open Item10MultiStepBeyondOptima
 open Item11ConditionedLifting
+open Item1FrontierScaleLift
+open Item12BlanketDelayNucleation
 
 set_option genInjectivity false in
 /-- Master synthesis witness jointly uniting Items 2, 8, 9, 10, and 11 under strictly `0` axioms. -/
@@ -166,5 +178,43 @@ theorem remaining_formal_closures_dual_boundaries (T : Nat)
     ¬ (∀ d' v', law d' v' → Target v') :=
   ⟨item2_finite_prefix_cannot_certify_further_gen T cert hClosed,
    ind.cannot_entail holds fails⟩
+
+set_option genInjectivity false in
+/-- Named `Prop` witness (`Row RFC2`) uniting `Item1FrontierScaleLift` and
+`Item12BlanketDelayNucleation` under strictly `0` axioms. -/
+structure Item1Item12ExtensionWitness : Prop where
+  natArchimedean : RfcArchimedeanScale Becoming.Kernel.DissipativeOpen.natOrderedScale Nat.lt
+  denseZenoEscape :
+    (∀ t, rfcDenseLtOpt (rfcZenoHalfPlus (t + 1)) (rfcZenoHalfPlus t)) ∧
+    (∀ t, rfcDenseLtOpt rfcDyadicHalf (rfcZenoHalfPlus t))
+  delayOvershootCollapse :
+    (∀ t, 2 ≤ delayedReserveLevel ⟨4, 2, 2, 3, 0⟩ t) ∧
+    (delayedReserveLevel ⟨4, 2, 2, 3, 2⟩ 2 < 2)
+  clusteredMinorityEscape :
+    (3 * paramClusterCore 0 0 ≤ paramClusterTotal 0 0) ∧
+    (∀ t u, 1 ≤ t → paramMajOrbit (paramClusteredGraph 0 0) (paramClusterCoreSeed 0 0) t u = true)
+  delayHysteresis :
+    (∀ t u, 1 ≤ t →
+      delayedMajBurstOrbit (paramClusteredGraph 0 0) (paramClusterCoreSeed 0 0) 1 1 t u = false) ∧
+    (∀ t u, 2 ≤ t →
+      delayedMajBurstOrbit (paramClusteredGraph 0 0) (paramClusterCoreSeed 0 0) 2 1 t u = true)
+
+/-- **Item 1 + Item 12 Extension Theorem (`remaining_formal_closures_item1_item12_extension`):**
+Constructively pairs `OrderedScale` horizon-frontier separation, open-carrier delay overshoot,
+parametric clustered-graph minority nucleation, and delay-induced hysteresis under `0` axioms. -/
+theorem remaining_formal_closures_item1_item12_extension : Item1Item12ExtensionWitness where
+  natArchimedean := rfc_fsl_natOrderedScale_archimedean
+  denseZenoEscape :=
+    ⟨dense_scale_frontier_escapes_fixed_quantum_wall.2.2.2.1,
+     dense_scale_frontier_escapes_fixed_quantum_wall.2.2.2.2.1⟩
+  delayOvershootCollapse :=
+    open_carrier_excess_delay_overshoot_collapse_wall 4 2 2 3 2
+      Nat.zero_lt_two (Nat.le_add_right 2 2) (Nat.le_succ 2) (Nat.lt_succ_self 5)
+  clusteredMinorityEscape :=
+    ⟨(parametric_clustered_minority_nucleation_escape 0 0).1,
+     (parametric_clustered_minority_nucleation_escape 0 0).2.2.2⟩
+  delayHysteresis :=
+    ⟨(delay_induced_nucleation_hysteresis_wall 0 0 1 (Nat.le_refl 1)).1,
+     (delay_induced_nucleation_hysteresis_wall 0 0 1 (Nat.le_refl 1)).2.2⟩
 
 end RemainingFormalClosures
